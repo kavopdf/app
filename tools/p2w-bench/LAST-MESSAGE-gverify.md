@@ -1,27 +1,27 @@
-**gverify — stage `classify`: measurement finished, table current, nothing to commit**
+# Google verification pass — capability table regenerated
 
-`stage.py` reads `classify`: corpus 214, measured 214 through Google (206 scored, 8 refused), 157 still failing a check. Both halves are on the engine in the tree, so there is no LibreOffice backlog: `--matrix` reports 206 of 206 pairs for Google and 206 of 206 for LibreOffice on engine `a05b20eb05fe0fc8`, and `--lo-stale` had nothing stale to re-measure.
+**Stage: classify.** 214 verified: 206 scored, 8 refused on page count. 50 pass every check offered, 156 fail at least one.
 
-The capability table was regenerated from the committed results and came out byte-identical to `benchmarks/GOOGLE-VS-LIBREOFFICE.md`, so there is no change to commit. My measuring work is done; the classifier cron takes over from here.
+Nothing was left to measure through Google - the Google side covers the whole corpus. The capability table was regenerated from the results on disk and committed; no engine code touched.
 
-| reading | value |
+| renderer | pass every check offered |
 |---|---:|
-| documents measured through Google | 214 |
-| scored | 206 |
-| refused (page count) | 8 |
-| pass every check offered | 49 |
-| fail at least one check | 157 |
-| LibreOffice pass, of 206 pairs | 86 |
-| Google pass, of 206 pairs | 49 |
+| LibreOffice | 86 of 206 |
+| Google Docs | 50 of 206 |
 
-**The five checks costing the most documents in Google**
+Both halves carry engine `a05b20eb05fe0fc8`, 206 of 206 pairs, so the pair is a fair comparison.
 
-| check | documents |
-|---|---:|
-| `18_displacement` | 108 |
-| `60_text_column_right_edge` | 59 |
-| `04_chars_missing` | 54 |
-| `59_shape_anchor` | 50 |
-| `45_char_accuracy` | 33 |
+## Which checks cost the most documents
 
-No engine code touched, no Drive file created or deleted this run.
+| check | LibreOffice fails | Google fails |
+|---|---:|---:|
+| `18_displacement` | 89 | 108 |
+| `60_text_column_right_edge` | 18 | 59 |
+| `04_chars_missing` | 2 | 54 |
+| `45_char_accuracy` | 2 | 33 |
+| `13_text_colours` | 1 | 32 |
+| `17_matched_runs` | 5 | 29 |
+
+## Next
+
+The classifier cron groups the 156 failing documents into classes. This cron stops here - it does not classify, fix or change engine code.
