@@ -11228,3 +11228,7 @@
 {"t": 1795867961.0902998, "ist": "17:42:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1795867961.8570035, "ist": "17:42:41", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1795867961.9666743, "ist": "17:42:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795867969.38835, "ist": "17:42:49", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795867969.5347993, "ist": "17:42:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795867970.4417987, "ist": "17:42:50", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795867970.563978, "ist": "17:42:50", "ev": "beat", "d": "pending.py: reading the pending gate"}

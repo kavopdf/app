@@ -44,7 +44,7 @@ unfinished work, not as a result.
 | 415_zero SSIM-01 | 415_inline_images | zero SSIM | Are 415_inline_images and 411_nested_xobject_transforms a regression,  | 14:59 | converts yes/no, page and image count, which code yields 0.00, any commit that could cause it | running |  |
 | 60_tA-01 | 60_text_column_right_edge | A | is the produced table 2.4x the source or does the check misread it | 16:57 | 16:22 | landed | FINDINGS/60_text_column_right_edge-GEOMETRY-OR-INSTRUMENT-28NOV-agent.md |
 | 415_A-01 | 415_inline_images | A | is the zero SSIM a regression or a metric misread | 17:00 | 17:58 | landed | FINDINGS/415_inline_images-ZERO-SSIM-REGRESSION-OR-METRIC-28NOV-agent.md |
-| 18_dA-03 | 18_displacement | A | is the class one construct or many, and which single engine change clo | 17:42 | 17:08 | running |  |
+| 18_dA-03 | 18_displacement | A | is the class one construct or many, and which single engine change clo | 17:42 | 17:08 | landed | FINDINGS/18_dA-03-18-DISPLACEMENT-FOUR-SHAPES-28NOV-agent.md |
 | 60_tB-01 | 60_text_column_right_edge | B | can a locally built .docx be rendered in Google and scored by the repo | 17:42 | 17:08 | landed | FINDINGS/GOOGLE-LOOP-PROVEN-28NOV-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
@@ -52,7 +52,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `10:33` attempt 11 on 60_text_column_right_edge -> lead
 - `11:29` attempt 4 on t08_line_order -> kept
 - `12:34` attempt 12 on 60_text_column_right_edge -> lead
 - `12:36` attempt 13 on 60_text_column_right_edge -> lead
@@ -76,6 +75,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:42` agent deployed: 60_text_column_right_edge / B - can a locally built .docx be rendered in Google and scored by the repo verifier 
 - `17:42` agent landed: 18_displacement / A -> FINDINGS/18-DISPLACEMENT-FOUR-SHAPES-28NOV-agent.md
 - `17:42` agent landed: 60_text_column_right_edge / B -> FINDINGS/GOOGLE-LOOP-PROVEN-28NOV-agent.md
+- `17:42` agent landed: 18_displacement / A -> FINDINGS/18_dA-03-18-DISPLACEMENT-FOUR-SHAPES-28NOV-agent.md
 - `17:42` agent landed: 18_displacement / A -> FINDINGS/18_dA-03-18-DISPLACEMENT-FOUR-SHAPES-28NOV-agent.md
 
 ## Where the rest of the state lives
