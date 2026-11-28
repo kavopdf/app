@@ -1,31 +1,8 @@
 {
-  "baseline_started": 1795880801.6532252,
-  "classifier_started": 0,
-<<<<<<< HEAD
-  "fixer_doing": "p2w.py: scoring balance-sheet-and-profit-los (10 in this pass)",
-  "fixer_doing_since": 1795880730.3972042,
-  "fixer_engine_at_claim": "99fefe2a",
-  "fixer_last_beat": 1795880730.3972049,
-  "fixer_started": 1795881071.7552204,
-=======
-  "fixer_engine_at_claim": "483243d",
-  "fixer_last_beat": 1795876045.1451476,
-  "fixer_started": 1795881179.6063552,
->>>>>>> origin/main
-  "history": [
-    {
-      "at": "2026-11-28 06:52",
-      "phase": "measure",
-      "round": 1
-    },
-    {
-      "at": "2026-11-28 07:55",
-      "phase": "classify",
-      "round": 1
-    }
-  ],
-  "phase": "fix",
+  "fixer_started": 0,
+  "history": [],
+  "phase": "measure",
   "round": 1,
   "rounds_total": 3,
-  "started": 1795824735.8565679
+  "started": 1795881300.2325008
 }
