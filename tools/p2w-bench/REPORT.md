@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**29 Nov 2026 · slot 00:57 → running IST · 50 min**
+**29 Nov 2026 · slot 00:57 → running IST · 55 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dB-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - kept change: 3 code commit(s) in this window, first: fixer 29nov: 18_displacement rank 1 is a no-op o vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; subagents: 2 deployed vs no FINDINGS filename carries 18_dA-04 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -33,6 +33,7 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
+| 01:11 | **lead** | 0/None | cell w:before fallback branch (:6923-6933) takes 0 of 1711 cells on the 19 solo docs - rank 1 is inert there; the deficit rule (:7010-7013) overrides 758 of 1642 cells at median +3.15pt, and PATCHES/1 |
 | 01:46 | **lead** | 0/None | rank 1 (cell w:before clamp-to-top) is a no-op on all 19 solo documents: 0 text cells reach the fallback branch. Its real population is 374/600/itr/newsletter/payslip; built and measured on 600 in Goo |
 
 ## Why nothing moved, in this run's own words
@@ -109,131 +110,11 @@
 >
 > `600`'s 100 pt page-level shift. Not this branch.
 
-### The run before this one said
-
-> **No document moved, and the reason is not that the engine blocked me. It is that I spent the slot on the
-> number the next run steers by, and that number was wrong.**
->
-> ## What I chose, and why
->
-> The rotation said `18_displacement`; `classpick.py` refused with `PENDING FIRST` (35 closable items). I did not
-> take the class by hand and I did not take a new one. I read the charter first — and the charter said the corpus
-> was 213 PDFs, 6 clean of 192 scored in Google, 186 clean of 213 in txt, gap 186.
->
-> None of that was true. Measured from the committed stores in this run: **214 PDFs, 49 clean of 206 scored in
-> Google, 209 clean of 214 in txt, gap 165.** The block also contradicted itself — 186 clean plus a gap of 186 is
-> 372 against a corpus of 213, so the two numbers in the same three lines could not both be right. `grep` finds no
-> tool in the repo that writes those three lines and no tool that checks them; they were true on about 20 Nov and
-> were still being printed eight days and two engines later.
->
-> The direction of the error matters. It said 6 clean in Google where the truth is 49 — an eightfold
-> understatement of the half of the goal that is measured in the renderer the user opens — and 186 clean in txt
-> where the truth is 209. Every run in between read a brief that made the work look further from done than it was.
->
-> ## What the change is
->
-> `tools/p2w-bench/charter.py` recomputes the three lines from `benchmarks/gverify/*.json` and
-> `txt/RANKING-TXT.csv`. `--check` exits 1 when the charter disagrees with the stores, so drift becomes a refused
-> step rather than a paragraph nobody reads. `--write` rewrites the block. With no argument it prints before/after
-> and changes nothing. Both stores are committed, so it runs on a cold pod with no corpus, no renderer, no Drive.
-> It refuses rather than guesses when the block is missing.
->
-> ## Falsification, before the commit
->
-> | test | expected | measured |
-> |:--|:--|:--|
-> | `--check` on the stale charter | exit 1, print both blocks | exit 1 |
-> | `--write` twice | second is a no-op | "charter already current - nothing to write" |
-> | `--check` after the write | exit 0 | exit 0 |
-> | one digit drifted (`209 clean of 213`) | exit 1, file untouched | exit 1, file still said 213 |
-> | the block deleted | refuse, exit 2, write nothing | exit 2, file byte-identical |
-> | the numbers against a second source | agree | Google 49/206 matches `report.py`; txt 209/214 matches `step_txt.py` |
->
-> ## The two agents, and what they left
->
-> Both deployed in the first ten minutes, `background=true`, both landed, both recorded in `HANDOFF.json` as
-> `18_dA-02` and `txtB-01`.
->
-> **`18_dA-02` — which of the 19 solo `18_displacement` documents fail which clause.** The answer is that clause
-> B ("no page may have every run out") cannot fire at all on this population — `n_out == n` implies the count
-> clause already fires for every n ≥ 3, and the smallest page carries 24 runs. All 19 fail on the **count** clause;
-> 5 of them also fail the tail clause beyond doubt. It then ranked the knobs by how many of the 19 they would
-> clear and put a ceiling on the class for the first time: **5 documents clean outright, 5 marginal, 9 impossible
-> by any level change.** Its rank 1 is the cell's `w:before` level (`DocxWriter.java:6911-6921` accepted,
-> `:6923-6933` fallback) — the one vertical knob with a measured 1:1 response in Google that does not disturb the
-> row pitch, which is exactly what the previous run's refutation did not test: it used that knob to try to move
-> the *pitch*, and the pitch is what Google floors.
->
-> **`txtB-01` — the .txt half.** It found the same class of defect I then fixed: the brief's 186-of-213 is eight
-> days old, and the .txt half is **209 of 214, 5 failing, 97.7 % clean**, not 27 documents short. It then split
-> those 5 into writer, checker and wall, and flagged six instrument problems in the .txt store — including that
-> `abstained` is structurally always 0, so the store cannot report an abstention at all.
->
-> ## What I did not do, and why
->
-> I did not take `18_displacement` to a build. Its rank-1 construct needs a Google render per document to be
-> measured, the knob is a model change that touches every table document in the corpus, and with the slot at
-> 70 minutes a wrong broad change would have been worse than none — non-negotiable 3 is that no document gets
-> worse. The lead is written down with its ceiling and its exact lines, which is the part the next run cannot
-> reconstruct cheaply.
->
-> `regress.py --check` PASSes and `measure_gate.py` reads READY before this commit. `google-safe` ran on the
-> commit and reported that no construct Google ignores has spread.
->
-> ## The second fix, and why the gate that refused it was the work
->
-> `report.py` had carried a self-check row for days: *.txt age: measured 10.1 h ago — nothing re-measures
-> this on a schedule; run `txt_gate.py --score 60`.* I ran it and the gate refused with
-> **"the txt ratchet refused: a document got worse"**. Nothing had got worse. `txt_rank.py` returns 3 when
-> the marks are *stale* — stamped under a different check set — and `txt_gate.py` prints its
-> ratchet-refusal line for any non-zero exit, so **a gate that could not compare was reporting as a gate
-> that found a regression.** `RATCHET-TXT.json` said `9f988a43056f`; the live `verify_txt.py` is
-> `6816a65da518`. Both are 12 checks: the set did not change, the implementations did.
->
-> So I snapshotted the committed `RANKING-TXT.csv`, re-scored **all 214 documents** under the live
-> instrument, and compared row by row — the comparison could not be the store grading itself, which is the
-> failure the marks file exists to prevent. **0 worse, 0 better, 209 clean of 214.** Then I reset the
-> marks to that measurement, keeping any older mark that was strictly better (there were none), with the
-> reason written into the file itself. `txt_rank.py` now exits 0 and prints *ratchet: no document got
-> worse*; `txt_gate.py --gate` reads 214 scored, 209 clean, docx untouched at `84a302a51b18c242`.
->
-> The .txt half has had **no working regression check at all** since the instrument moved. Any future .txt
-> change would have hit the same wall, and the honest reading of that wall — "I cannot tell" — was being
-> printed as "something got worse".
->
-> ## A tool nobody calls is the same frozen number with more files
->
-> `charter.py` existing is not a fix. So check **11** now runs inside `report.py`'s self-check on every
-> report: it recomputes the block from the stores and, when they disagree, prints the disagreement the
-> way the .txt-age row is printed — not "something is broken", but "a number reads as current and is not".
->
-> It fired on its first run, on a number I had set twenty minutes earlier. The charter said **49** clean of
-> 206 in Google; the store said **50**. A document had gone clean in the meantime — `391_survey_questionnaire_grid`,
-> 41/42 → 42/42, from commit `a5f43455` — and nothing would have moved the charter for another eight days.
-> `charter.py --write` set it to 50 and the gap to 164.
->
-> With that check live and the two findings under their agent ids, the self-check row read this, for the
-> first time in this store:
->
-> ```
-> | Self-check | every field agrees with its second source |
-> ```
->
-> That is the whole argument for this run: the number a run steers by is now measured, and something
-> refuses when it stops being measured.
->
-> The table above prints two disagreements again, and both are honest and neither is this run's work: the
-> attempt counter drifted by one when I re-recorded the two attempts after the run window was reset to the
-> 23:18 claim, and two agents from *earlier* crons (`txtA-01`, `17_mB-01`) are still marked running with no
-> finding under their ids. I did not invent outcomes for agents I did not deploy.
-
-Accounts share 20% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.8 h ago** |
+| Measured | **1.9 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -244,18 +125,18 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-03` | can a locally built .docx be scored in Google in one | 01:47 | - | not recorded |
-| `18_dB-02` | does clamp-to-top move any of the 19 solo documents  | 01:47 | - | - |
+| `18_dA-04` | can a locally built .docx be scored in Google in one | 01:05 | - | - |
+| `18_dB-03` | does clamp-to-top move any of the 19 solo documents  | 01:05 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:57 → running · 50 min |
+| Slot window | 00:57 → running · 55 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 32 |
-| Longest silence | **36.1 min** — from 00:57:53, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
+| Tool beats | 79 |
+| Longest silence | **14.8 min** — from 01:16:14, after `lastmessage.py: running report.py for the numbers` |
+| Silences over 2 min | 7 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -263,11 +144,19 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `##` |
-| build - compiling the engine | **1 min** | `#` |
-| fix - diagnose and change the engine | **36 min** | `################` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `###` |
+| build - compiling the engine | **6 min** | `###` |
+| fix - diagnose and change the engine | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `#########` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
+| report - the report and the chain | **12 min** | `#####` |
+| other - not attributed to a tool | **0 min** | `#` |
+
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+
+- `relay: writing finding, checking gate`
+- `18_displacement -> lead`
+- `relay: writing the report`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -280,7 +169,7 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/18DISP-RANK1-IS-A-NO-OP-AND-THE-GOOGLE-LOOP-IS-OPEN-29NOV-fixer.md - RANK 1 IS DEAD for the 19: 0 of 2,171 text cells in those documents reach the cell w:before fallback branch, so the clamp-to-top construct cannot move one cell of one of them, and 403_crossword_puzzle is an ACCEPTED-branch case (+2.70 pt), not the -7.7 the handoff quoted. Do not spend another slot on it. WHERE IT DOES FIRE: 374_org_chart (6 cells), 600_reviewed_invoice_with_annotations (24), itr-computation-with-slab-table (2), newsletter-3col-header-footer (4), payslip (0 - byte-identical, the deficit raise at DocxWriter.java:7006 overrides all 8). Built and Google-measured on 600: 36/42 both sides, 18_displacement med_dy 100.5 -> 97.7 pt, worst 124 -> 115, clears nothing - because 600's displacement is a 100 pt PAGE-LEVEL shift, 10x any cell placement. TAKE THAT NEXT: root-cause the 100 pt page shift on 600. THE GOOGLE LOOP IS OPEN AND CHEAP: build -> push the .docx to a public probe branch (repo is public) -> GOOGLEDRIVE_UPLOAD_FROM_URL(mime_type=application/vnd.google-apps.document, folder 1OoSHtsv-qEUwk8CnNa9d5hsCKu8PFeij) -> GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE(application/pdf) -> verify_google.py src render; ~90 s per document, exact sequence and the six ruled-out failures in FINDINGS/MEASURE-PATH-29NOV-fixer.md. That closes BLOCKERS.md 2026-11-28 12:15 for a LOCAL build. PENDING: 64 items, 36 closable - pending.py. THE .TXT HALF IS DONE AS AN INSTRUMENT (209/214): do not spend the slot on it.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/18_dB-03-RANK1-IS-A-NO-OP-29NOV-fixer.md - RANK 1 IS DEAD for the 19: 0 of 2,171 text cells in those documents reach the cell w:before fallback branch, so the clamp-to-top construct cannot move one cell of one of them, and 403_crossword_puzzle is an ACCEPTED-branch case (+2.70 pt), not the -7.7 the handoff quoted. Do not spend another slot on it. WHERE IT DOES FIRE: 374_org_chart (6 cells), 600_reviewed_invoice_with_annotations (24), itr-computation-with-slab-table (2), newsletter-3col-header-footer (4), payslip (0 - byte-identical, the deficit raise at DocxWriter.java:7006 overrides all 8). Built and Google-measured on 600: 36/42 both sides, 18_displacement med_dy 100.5 -> 97.7 pt, worst 124 -> 115, clears nothing - because 600's displacement is a 100 pt PAGE-LEVEL shift, 10x any cell placement. TAKE THAT NEXT: root-cause the 100 pt page shift on 600. THE GOOGLE LOOP IS OPEN AND CHEAP: build -> push the .docx to a public probe branch (repo is public) -> GOOGLEDRIVE_UPLOAD_FROM_URL(mime_type=application/vnd.google-apps.document, folder 1OoSHtsv-qEUwk8CnNa9d5hsCKu8PFeij) -> GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE(application/pdf) -> verify_google.py src render; ~90 s per document, exact sequence and the six ruled-out failures in FINDINGS/18_dA-04-MEASURE-PATH-29NOV-fixer.md. That closes BLOCKERS.md 2026-11-28 12:15 for a LOCAL build. PENDING: 64 items, 36 closable - pending.py. THE .TXT HALF IS DONE AS AN INSTRUMENT (209/214): do not spend the slot on it.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

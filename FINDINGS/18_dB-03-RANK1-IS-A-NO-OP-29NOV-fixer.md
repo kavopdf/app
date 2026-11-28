@@ -109,6 +109,6 @@ a Google number on `374`, `itr` and `newsletter` a commit would be a guess dress
 3. The fallback branch is worth **4 cells on `newsletter`, 2 on `itr`, 6 on `374`, 24 on `600`** and
    nothing at all on `payslip`. If it is ever taken, it needs a Google render of all five; three of them
    (`374`, `itr`, `newsletter`) have never been measured under it.
-4. **The Google loop is open.** `FINDINGS/MEASURE-PATH-29NOV-fixer.md` records the exact command sequence
+4. **The Google loop is open.** `FINDINGS/18_dA-04-MEASURE-PATH-29NOV-fixer.md` records the exact command sequence
    and the six failures that were ruled out; it costs about 90 seconds per document end to end. Use it
    before any engine change, not after.
