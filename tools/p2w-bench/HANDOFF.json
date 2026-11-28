@@ -40,9 +40,17 @@
   {
    "at": "23:50",
    "text": "attempt 137 on 18_displacement -> reverted (0/19 moved)"
+  },
+  {
+   "at": "00:02",
+   "text": "agent deployed: txt / A - root-cause the 5 txt-failing documents on a real build"
+  },
+  {
+   "at": "00:02",
+   "text": "agent deployed: 17_matched_runs / B - measure which engine txt fix is regression-free"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 34 item(s) you can close - run pending.py and take them in its order before the class below. ",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below. ",
  "agents": [
   {
    "id": "18_dA-01",
@@ -90,6 +98,28 @@
    "finding": "tools/p2w-bench/FINDINGS/txtB-01-txt-half-28NOV-relay.md",
    "deployed_at": "2026-11-28T23:37",
    "landed_at": "2026-11-28T23:37"
+  },
+  {
+   "id": "txtA-01",
+   "class": "txt",
+   "angle": "A",
+   "question": "root-cause the 5 txt-failing documents on a real build",
+   "expected": "23:36",
+   "deployed": "00:02",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-11-29T00:02"
+  },
+  {
+   "id": "17_mB-01",
+   "class": "17_matched_runs",
+   "angle": "B",
+   "question": "measure which engine txt fix is regression-free",
+   "expected": "23:52",
+   "deployed": "00:02",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-11-29T00:02"
   }
  ],
  "run": {
