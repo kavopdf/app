@@ -116,6 +116,14 @@
    "id": "72WHVVHM1G8J9A44JC9K8F8VZX",
    "question": "root-cause the 5 txt-failing documents on a real build - which document, which check, which code line",
    "status": "landed"
+  },
+  {
+   "angle": "B",
+   "class": "47_margins",
+   "deployed": "02:47",
+   "id": "0K3CZA5V1E9A5AT051CEY213Z3",
+   "question": "root-cause 47_margins: what the check compares, which engine site could move it, and whether the 3 sole-47 failures are the engine's to fix",
+   "status": "landed"
   }
  ],
  "history": [

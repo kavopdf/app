@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**29 Nov 2026 · slot 02:22 → running IST · 22 min**
+**29 Nov 2026 · slot 02:22 → running IST · 26 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,7 +15,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - kept change: 2 code commit(s) in this window, first: fixer 29nov 02:22: three carried claims re-verif vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
+| **Self-check** | **1 disagreement(s)** - kept change: 3 code commit(s) in this window, first: fixer 29nov: correct the /Text door - it is not  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -65,7 +65,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2.7 h ago** |
+| Measured | **2.8 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -77,16 +77,17 @@
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
 | `72WHVVHM1G8J9A44JC9K8F8VZX` | root-cause the 5 txt-failing documents on a real bui | 02:30 | - | - |
+| `0K3CZA5V1E9A5AT051CEY213Z3` | root-cause 47_margins: what the check compares, whic | 02:47 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 02:22 → running · 22 min |
+| Slot window | 02:22 → running · 26 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 40 |
 | Longest silence | **5.4 min** — from 02:34:04, after `relay: corpus slice 3` |
-| Silences over 2 min | 3 |
+| Silences over 2 min | 4 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -94,12 +95,12 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `########` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `#######` |
 | build - compiling the engine | **1 min** | `##` |
 | measure or build - a conversion, screen or compile writes no beacon | **5 min** | `#####` |
 | record - attempt, handoff, class rows | **1 min** | `##` |
-| report - the report and the chain | **3 min** | `###` |
-| other - not attributed to a tool | **1 min** | `##` |
+| report - the report and the chain | **7 min** | `######` |
+| other - not attributed to a tool | **1 min** | `#` |
 
 The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 

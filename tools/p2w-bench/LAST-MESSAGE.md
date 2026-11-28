@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**29 Nov 2026 · slot 02:22 → running IST · 22 min**
+**29 Nov 2026 · slot 02:22 → running IST · 26 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,7 +12,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - kept change: 2 code commit(s) in this window, first: fixer 29nov 02:22: three carried claims re-verif vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
+| **Self-check** | **1 disagreement(s)** - kept change: 3 code commit(s) in this window, first: fixer 29nov: correct the /Text door - it is not  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -62,7 +62,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2.7 h ago** |
+| Measured | **2.8 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -74,16 +74,17 @@
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
 | `72WHVVHM1G8J9A44JC9K8F8VZX` | root-cause the 5 txt-failing documents on a real bui | 02:30 | - | - |
+| `0K3CZA5V1E9A5AT051CEY213Z3` | root-cause 47_margins: what the check compares, whic | 02:47 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 02:22 → running · 22 min |
+| Slot window | 02:22 → running · 26 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 40 |
 | Longest silence | **5.4 min** — from 02:34:04, after `relay: corpus slice 3` |
-| Silences over 2 min | 3 |
+| Silences over 2 min | 4 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -91,12 +92,12 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `########` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `#######` |
 | build - compiling the engine | **1 min** | `##` |
 | measure or build - a conversion, screen or compile writes no beacon | **5 min** | `#####` |
 | record - attempt, handoff, class rows | **1 min** | `##` |
-| report - the report and the chain | **3 min** | `###` |
-| other - not attributed to a tool | **1 min** | `##` |
+| report - the report and the chain | **7 min** | `######` |
+| other - not attributed to a tool | **1 min** | `#` |
 
 The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 
@@ -172,15 +173,19 @@ height - and that is a hypothesis worth one Google round trip, not a finding.
 | the engine in the tree is the one the tables describe | a fingerprint mismatch | `regress.py --check` PASS on `b030e6edde531cbf` built from HEAD |
 | the `59` check under-reports position | a box that slid 40 pt reading as not moved | the class-count test is a population test, so a slid box keeps its size class and reads as moved - the check does catch it |
 
-## The agent
+## The two agents
 
-One agent, deployed at 02:30 and landed: `72WHVVHM1G8J9A44JC9K8F8VZX`, on the 5 `.txt`-failing
-documents. It returned `FINDINGS/72WHVVHM1G8J9A44-txtA-01-TXT-5-FAILING-ROOT-CAUSE-29NOV.md` with a
-per-document cause and code line, and it corrected the brief I gave it: the file it was told to read
-(`tools/p2w-bench/RANKING-TXT.csv`) is stale at 64 failing rows, while the live store
-(`tools/p2w-bench/txt/RANKING-TXT.csv`) has exactly 5. Its own headline is that two of the five
-(`041122-Account_Opening_Form`, `Account_Opening_Form_Fillable_filled`) carry 127 U+FFFD from Effra
-ligatures that it measured as unrecoverable, so the `.txt` ceiling is 211 of 214, not 214.
+Both deployed inside the slot, both landed, and both returned something the report could not have
+guessed.
+
+| agent | question | what it returned |
+|:--|:--|:--|
+| `72WHVVHM1G8J9A44JC9K8F8VZX` | root-cause the 5 `.txt`-failing documents | a per-document cause with code lines, and a correction of the brief I gave it: `tools/p2w-bench/RANKING-TXT.csv` is stale at 64 failing rows while the live store (`tools/p2w-bench/txt/RANKING-TXT.csv`) has exactly 5. Two of the five (`041122-Account_Opening_Form`, `Account_Opening_Form_Fillable_filled`) carry 127 U+FFFD from Effra ligatures it measured as unrecoverable, so the `.txt` ceiling is 211 of 214, not 214. |
+| `0K3CZA5V1E9A5AT051CEY213Z3` | root-cause `47_margins` (27 documents, worth 8.9) | the check is a **left-edge, horizontal-only** test (`verify_google.py:4305-4538`, `LM_TOL = 3.0` at `:4368-4372`), it reads the source PDF and Google's export and never the `.docx`, and the engine writes **no margin at all** - `pgMar` appears once in the Java tree, `DocxWriter.java:2454`, all four sides 0. Two of the three sole-`47` documents (`380_runbook_terminal_output`, `392_statistical_console_output`) **pass 47_margins in `benchmarks/gverify-lo/`** and fail only in Google: `392`'s mechanism is measured - Google substitutes Verdana for DejaVuSansMono and a 29-character mono run lands 34.1 pt short. 20 prior attempts, three refuted constructs, no single live construct supported. |
+
+The second one changes what the next run should believe about `47_margins`: it is not a margin defect
+at all, and on two of its three cheapest documents the failure is the renderer's font substitution,
+not the engine's geometry.
 
 ## What changed in the repo
 
@@ -188,6 +193,7 @@ ligatures that it measured as unrecoverable, so the `.txt` ceiling is 211 of 214
 |:--|:--|
 | `FINDINGS/29NOV-RELAY-THREE-CARRIED-CLAIMS-RE-VERIFIED-AND-ONE-FALSIFIED.md` | the three corrections, the picture measurement, and the redirect |
 | `FINDINGS/72WHVVHM1G8J9A44-txtA-01-TXT-5-FAILING-ROOT-CAUSE-29NOV.md` | the agent's per-document root cause of the 5 `.txt` failures |
+| `FINDINGS/0K3CZA5V1E9A5AT051CEY213Z3-47_mB-02-MARGINS-ROOT-CAUSE-29NOV.md` | the 47_margins root cause, and the two sole-47 documents that pass it in LibreOffice and fail it only in Google |
 | `tools/p2w-bench/HANDOFF.json` | `next` rewritten: 59-C as written is dead, the `/Text` door and its exact site, `401_trifold_brochure` as the one live page-count suspect |
 | `tools/p2w-bench/RUN.json` | attempts counter corrected 3 -> 2 (the window reset at claim left it one high; `ATTEMPTS.json` records 2 attempts in this window) |
 
