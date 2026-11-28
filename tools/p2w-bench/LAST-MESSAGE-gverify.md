@@ -1,19 +1,19 @@
-**Google verification - stage `classify`.** The Google side is complete and both renderers are on one engine. This run's deliverable, the capability table, is regenerated and byte-identical to the committed one, so no document needed re-measuring and the table is current.
+**gverify — stage `classify`: capability table regenerated and committed**
 
-| | documents |
+Stage is `classify`. The Google side is complete: 214 documents, 214 measured, 206 scored, 8 refused on page count, 49 pass every check offered, 157 fail at least one.
+
+Both halves sit on the engine in the tree, `a05b20eb05fe0fc8` — Google on 206 of 206 pairs, LibreOffice on 206 of 206 — so there was nothing left to measure this run.
+
+**The pair, same 206 documents:**
+
+| renderer | pass every check |
 |---|---:|
-| corpus | 214 |
-| measured through Google | 214 |
-| scored | 206 |
-| refused on page count | 8 |
-| pass every check offered | 48 |
-| fail at least one check | 158 |
+| LibreOffice | 86 |
+| Google Docs | 49 |
 
-## Where the two renderers disagree
+**Checks where Google is stricter — documents failing, LibreOffice vs Google:**
 
-LibreOffice passes 86 of 206; Google Docs passes 48 of 206. Engine in the tree `a05b20eb05fe0fc8`, carried by both halves on all 206 pairs.
-
-| check | LibreOffice fails | Google fails |
+| check | LO | Google |
 |---|---:|---:|
 | `18\_displacement` | 89 | 108 |
 | `60\_text\_column\_right\_edge` | 18 | 59 |
@@ -23,13 +23,13 @@ LibreOffice passes 86 of 206; Google Docs passes 48 of 206. Engine in the tree `
 | `13\_text\_colours` | 1 | 32 |
 | `17\_matched\_runs` | 5 | 30 |
 | `47\_margins` | 15 | 27 |
-| `26\_text\_overlap` | 3 | 19 |
 | `44\_header\_footer` | 0 | 19 |
+| `26\_text\_overlap` | 3 | 19 |
 | `27\_text\_off\_page` | 2 | 17 |
 | `43\_within\_10pt\_x` | 7 | 13 |
 
-A zero in the LibreOffice column is the point of the table: LibreOffice honours a construct Google drops. That set is `44\_header\_footer` 19 documents, `10\_font\_sizes` 6, `46\_text\_crossing\_rule` 6, `32\_stroke\_lines` 5, `23\_line\_pitch` 4, `31\_pages\_lost\_their\_text` 1 and `42\_justification\_edges` 1. Google honours `14\_filled\_shapes` on 3 documents that LibreOffice does not.
+**Constructs LibreOffice honours and Google drops:** `44\_header\_footer` 19 documents, `10\_font\_sizes` 6, `46\_text\_crossing\_rule` 6, `23\_line\_pitch` 4, `32\_stroke\_lines` 4, `31\_pages\_lost\_their\_text` 1, `42\_justification\_edges` 1. **The reverse direction:** `14\_filled\_shapes`, 3 documents.
 
-`gverify.py --lo-stale` re-measured 0 documents: the LibreOffice half already carries the engine in the tree everywhere it could be checked, so the pair names a construct for every document it covers.
+**Done this run:** regenerated `benchmarks/GOOGLE-VS-LIBREOFFICE.md` from `gverify.py --matrix` and committed it. The committed copy had drifted from the results it summarises. No engine code touched.
 
-**Next:** classify - 158 failing documents to group into classes. That is the classifier's table, not this cron's; measuring work here is finished and no engine code was touched.
+**Next:** the classifier cron groups the 157 failing documents into `DEFECT-CLASSES-GOOGLE.md`, which is what moves the stage to `fix`. Not my stage after that.
