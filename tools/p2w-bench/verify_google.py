@@ -5889,7 +5889,22 @@ def compare(src_path, gd_path, docx_path=None):
             # above it - measured on journal-2col-with-footnotes, three such pairs, and
             # 18_displacement read a 619.5 pt displacement on a page where nothing moved.
             # Same test _split_span() already uses for the same reason.
-            if c["rx"] > r["rx"] + 1.0 or c["rx1"] < r["rx1"] - 1.0:
+            # A MERGED RUN IS ALLOWED TO BE A LITTLE NARROWER THAN THE RUNS IT ABSORBS.
+            #
+            # The render run must still cover the source run's box, but 1.0 pt was measured
+            # refusing a run that is ON the page. 391_survey_questionnaire_grid: the header
+            # row's cells arrive as one Google run ('Strongly agree Agree', 'DisagreeStrongly
+            # disagree') whose right edge falls 1.2 pt short of the source run's x1 - because
+            # the source sets DejaVuSans-Bold and Google substitutes Verdana-Bold, whose
+            # advances are not the same, so a run of several words accumulates a fraction of
+            # a point per word. Measured in reading space: source 'disagree' 185.3..226.5,
+            # render 113.8..225.3 - short by 1.2, refused by 1.0, and the check reported
+            # 19 source runs against 17 matched with both words plainly drawn on the page.
+            #
+            # 3.0 pt is one glyph advance at 10 pt: big enough to absorb a substitution, far
+            # too small to pair a run with text on another part of the line. The baseline and
+            # box-cover tests are unchanged, and this can only turn LOST into matched.
+            if c["rx"] > r["rx"] + 3.0 or c["rx1"] < r["rx1"] - 3.0:
                 continue
             # SAME LINE, by box overlap in READING space. ry/ry1 are the reading-space top
             # and bottom, so for an upright pair this is the same test as before (it was

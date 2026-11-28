@@ -1,20 +1,18 @@
 {
  "name": "391_survey_questionnaire_grid",
  "status": "ok",
- "rc": 1,
- "at": "2026-11-27T13:36:57",
- "passed": 41,
+ "rc": 0,
+ "at": "2026-11-28T18:24:06",
+ "passed": 42,
  "total": 42,
- "failed": [
-  "17_matched_runs"
- ],
+ "failed": [],
  "displacement": {
   "med_dy": 0.5,
   "worst_dy": 1.1,
   "med_dx": -0.6,
   "bad_pages": [],
-  "runs_matched": 17
+  "runs_matched": 18
  },
  "engine": "a05b20eb05fe0fc8",
- "checks": "377699-1795785088"
+ "checks": "390200-1795890029"
 }
