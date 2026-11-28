@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**29 Nov 2026 · slot 23:18 → 00:05 IST · 46 min**
+**29 Nov 2026 · slot 00:18 → running IST · 55 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,8 +12,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 5 vs ATTEMPTS.json history 4; subagents: 2 deployed vs no FINDINGS filename carries txtA-01, 17_mB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Self-check | **every field agrees with its second source** |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -23,19 +23,48 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `t12_word_invention` - taken from the pending list (63 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `t12_word_invention` by hand instead |
+| Working on | `-` - taken from the pending list (65 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 00:05 | **reverted** | 0/19 | instrument fix, not a document fix: the charter at the top of FIXER-BRIEF.md said 6 clean of 192 scored in Google and 186 clean of 213 in txt; the stores said 49 of 206 and 209 of 214. charter.py now |
-| 00:05 | **reverted** | 0/5 | instrument fix: the .txt ratchet could not speak. RATCHET-TXT.json was stamped under check-set 9f988a43056f, live verify_txt.py is 6816a65da518, so txt_rank.py returned 3 (stale) for every document an |
-| 23:50 | **reverted** | 0/19 | instrument fix, not a document fix: the charter at the top of FIXER-BRIEF.md said 6 clean of 192 scored in Google and 186 clean of 213 in txt; the stores say 49 of 206 and 209 of 214. tools/p2w-bench/ |
-| 23:54 | **kept** | 1/None | Google merges adjacent table cells into one run; the 1.0 pt coverage test in _inside() refused a merged run 1.2 pt narrower (DejaVuSans->Verdana substitution) and charged 2 runs as LOST. Tolerance 1.0 |
+| 01:11 | **lead** | 0/None | cell w:before fallback branch (:6923-6933) takes 0 of 1711 cells on the 19 solo docs - rank 1 is inert there; the deficit rule (:7010-7013) overrides 758 of 1642 cells at median +3.15pt, and PATCHES/1 |
 
 ## Why nothing moved, in this run's own words
+
+> ## Why nothing moved, in this run's own words
+>
+> The carry-over said: take 18_displacement rank 1, the cell's `w:before` level, the accepted placement at
+> `DocxWriter.java:6911-6921` and the fallback at `:6923-6933`. I instrumented both branches and counted them on
+> the population the instruction named: the 19 documents that fail `18_displacement` alone.
+>
+> **The fallback branch takes 0 of 1,711 table cells there.** 1,642 take the accepted branch, 69 take neither
+> (no measured baseline). A branch that never runs cannot clear a document, so rank 1 as written predicts 0.
+> That is the first half of the slot.
+>
+> The second half is the branch directly below it, the deficit rule at `:7010-7013`, which overwrites the
+> `w:before` the accepted branch just wrote on **758 of those 1,642 cells**, median **+3.15 pt**. That is the
+> branch `PATCHES/18-small-dy-cellbefore.patch` rescales, and applying the patch to today's HEAD compiles to
+> engine fingerprint `f4ce54f257d15f1c` — the same engine the 27 Nov run rendered in Google, where
+> `74_balance_sheet_indented_subitems` went 41/42 → 42/42 and `72_bank_statement` stayed 41/42.
+>
+> So the change is worth +1 clean document, already measured in Google on this exact engine. What is missing is
+> not the patch and not the Google render: it is the corpus pass that the commit gate demands. I ran it with
+> `P2W_ENGINE_SRC=/scratch/work/CS` and it reached **30 of 213 documents in 4 minutes** before the slot ended,
+> with soffice returning no render for a whole batch of 12. At that rate it needs ~28 minutes, which was not
+> there. `RANKING.csv` was not touched (the tool writes `RANKING.partial.csv`), the engine was reverted with
+> `git checkout`, and `regress.py --check` passes on the reverted tree.
+>
+> One thing this run found that the 27 Nov sample could not: the rescale pushes four of the 19 *further* from
+> zero (`10_stamp_as_image` −1.8 → −5.3, `eway-bill` −2.7 → −4.5, `72` −1.0 → −2.7,
+> `balance-sheet-two-columns` −0.5 → −2.7), and `bus-timetable` is the document that grew
+> `46_text_crossing_rule` at 3.1 pt on 27 Nov. All five still fail `18` either way, so the check-level argument
+> that "a dy that moves inside a failing check is not a regression" holds — but a *new check* is a regression,
+> and this construct has already produced one. That is what the corpus pass is for.
+
+### The run before this one said
 
 > **No document moved, and the reason is not that the engine blocked me. It is that I spent the slot on the
 > number the next run steers by, and that number was wrong.**
@@ -75,7 +104,7 @@
 > | the block deleted | refuse, exit 2, write nothing | exit 2, file byte-identical |
 > | the numbers against a second source | agree | Google 49/206 matches `report.py`; txt 209/214 matches `step_txt.py` |
 >
-> ## The two agents, and what they left
+> ## The agents, and what they left
 >
 > Both deployed in the first ten minutes, `background=true`, both landed, both recorded in `HANDOFF.json` as
 > `18_dA-02` and `txtB-01`.
@@ -150,14 +179,16 @@
 >
 > The table above prints two disagreements again, and both are honest and neither is this run's work: the
 > attempt counter drifted by one when I re-recorded the two attempts after the run window was reset to the
-> 23:18 claim, and two agents from *earlier* crons (`txtA-01`, `17_mB-01`) are still marked running with no
+> 23:18 claim, and agents from *earlier* crons (`txtA-01`, `17_mB-01`) are still marked running with no
 > finding under their ids. I did not invent outcomes for agents I did not deploy.
+
+Accounts share 16% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **7 min ago** |
+| Measured | **1.2 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -166,20 +197,17 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `txtA-01` | root-cause the 5 txt-failing documents on a real bui | 00:02 | - | - |
-| `17_mB-01` | measure which engine txt fix is regression-free | 00:02 | - | - |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 23:18 → 00:05 · 46 min |
+| Slot window | 00:18 → running · 55 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 65 |
-| Longest silence | **13.9 min** — from 23:23:17, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
+| Tool beats | 57 |
+| Longest silence | **23.6 min** — from 00:24:31, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 6 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -187,11 +215,17 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `###` |
-| fix - diagnose and change the engine | **9 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `###########` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| report - the report and the chain | **6 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| build - compiling the engine | **4 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **40 min** | `################` |
+| report - the report and the chain | **1 min** | `#` |
+| other - not attributed to a tool | **8 min** | `###` |
+
+The unattributed row is 7 distinct beat(s) that matched no phase. They said:
+
+- `relay: checking pod prep`
+- `relay: applying 18-small-dy-cellbefore.patch`
+- `relay: measuring corpus on patched engine (slice 1)`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -204,7 +238,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below. TAKE 18_displacement RANK 1: the cell's w:before level. FINDINGS/18_dA-02-18clauses-28NOV-relay.md ranks the knobs and puts a CEILING on the class for the first time - 5 of the 19 solo documents clean outright, 5 marginal, 9 impossible by any level change, so the best case is 6 and the realistic case 2-3. Rank 1 is the accepted placement at DocxWriter.java:6911-6921 and the fallback at :6923-6933: when the source baseline sits ABOVE the minimum placeable position (wantPt < LINE_BASE*cellSz) the fallback drops the cell to the FOOT of the row, which is the worst of the two ends, and 403_crossword_puzzle's -7.7 pt median dy is that 7.1 pt disagreement. This is the one vertical knob with a MEASURED 1:1 response in Google that does not disturb the row pitch - the 27NOV refutation used it to move the PITCH, which Google floors, and never tested it as a LEVEL. Before building: every document it could move is a table document, so measure at least 403, 10_stamp_as_image, 70_magazine and two controls in Google, not LibreOffice. THE .TXT HALF IS DONE AS AN INSTRUMENT: it is 209/214 clean, the ratchet speaks again (FINDINGS/TXT-RATCHET-COULD-NOT-SPEAK-28NOV-relay.md), and the charter recomputes itself (FINDINGS/CHARTER-WAS-STALE-28NOV-relay.md) - do not spend the slot on either.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 37 item(s) you can close - run pending.py and take them in its order before the class below. TAKE 18_displacement, but NOT rank 1 as previously written: FINDINGS/18dA-03-CELLBEFORE-CENSUS-29NOV-relay.md measures that the fallback branch (DocxWriter.java:6923-6933) takes 0 of 1711 table cells on the 19 solo documents - it is inert there, and forcing the accepted branch predicts 0 clears. The live lever is the deficit rule at :7010-7013, which overrides 758 of 1642 accepted cells at median +3.15 pt. PATCHES/18-small-dy-cellbefore.patch rescales exactly that branch and compiles to engine f4ce54f257d15f1c - the engine Google measured on 27 Nov, where 74_balance_indented_subitems went 41/42 -> 42/42 and 72_bank_statement stayed 41/42. Worth +1 clean document, measured, NOT 7 and NOT 53.9. What is missing is only the corpus pass: run it with P2W_ENGINE_SRC=/scratch/work/CS or p2w.py builds /scratch/work/p2w/repo (a separate clone at 78fe0481 without the patch - measured this run). Before committing, check 46_text_crossing_rule on bus-timetable, which this construct created at 3.1 pt on 27 Nov, and the four documents it pushes further from zero: 10_stamp_as_image, eway-bill, 72_bank_statement, balance-sheet-two-columns-of-figures.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

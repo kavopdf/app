@@ -6,10 +6,6 @@
 | 21 Nov 07:16 | fixer | attempt | 47_margins -> partial (0/26 moved) |
 | 21 Nov 07:58 | fixer | claim | fixer claimed the slot |
 | 21 Nov 07:58 | fixer | stale-claim | fixer slot was stale (41 min) - the previous run ended without releasing it |
-| 24 Nov 05:44 | fixer | build-engine | started |
-| 24 Nov 05:44 | fixer | build-engine | engine built in 35s |
-| 24 Nov 05:44 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Nov 05:48 | fixer | build-engine | started |
 | 24 Nov 05:48 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Nov 05:49 | fixer | build-engine | started |
 | 24 Nov 05:49 | fixer | build-engine | engine built in 36s |
@@ -406,3 +402,7 @@
 | 28 Nov 23:50 | fixer | attempt | 18_displacement -> reverted (0/19 moved) |
 | 29 Nov 00:05 | fixer | attempt | 18_displacement -> reverted (0/19 moved) |
 | 29 Nov 00:05 | fixer | attempt | t12_word_invention -> reverted (0/5 moved) |
+| 29 Nov 00:18 | fixer | claim | fixer claimed the slot |
+| 29 Nov 00:54 | fixer | build-engine | started |
+| 29 Nov 00:54 | fixer | build-engine | engine unchanged, compile skipped |
+| 29 Nov 01:11 | fixer | attempt | 18_displacement -> lead (0/? moved) |
