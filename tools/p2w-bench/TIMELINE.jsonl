@@ -12215,3 +12215,11 @@
 {"t": 1795908816.9615085, "ist": "05:03:36", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
 {"t": 1795908843.8209043, "ist": "05:04:03", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
 {"t": 1795908844.0115945, "ist": "05:04:04", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795909070.0717776, "ist": "05:07:50", "ev": "beat", "d": "corpus-slice: 6 of 43 converted"}
+{"t": 1795909079.1507154, "ist": "05:07:59", "ev": "beat", "d": "corpus-slice: 12 of 43 converted"}
+{"t": 1795909079.872259, "ist": "05:07:59", "ev": "beat", "d": "corpus-slice: 18 of 43 converted"}
+{"t": 1795909080.5706096, "ist": "05:08:00", "ev": "beat", "d": "corpus-slice: 24 of 43 converted"}
+{"t": 1795909081.0806873, "ist": "05:08:01", "ev": "beat", "d": "corpus-slice: 30 of 43 converted"}
+{"t": 1795909081.7561562, "ist": "05:08:01", "ev": "beat", "d": "corpus-slice: 36 of 43 converted"}
+{"t": 1795909091.0902188, "ist": "05:08:11", "ev": "beat", "d": "corpus-slice: 42 of 43 converted"}
+{"t": 1795909238.4756746, "ist": "05:10:38", "ev": "beat", "d": "attempt.py: recording an attempt"}

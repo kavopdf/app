@@ -1186,7 +1186,7 @@
   "status": "OPEN"
  },
  "47_margins": {
-  "attempts": 22,
+  "attempts": 23,
   "first_seen": 1794518680.890611,
   "history": [
    {
@@ -1337,10 +1337,23 @@
     "outcome": "lead",
     "reason": "DejaVuSansMono->Courier New in DocxWriter.faceName (BASE14). MEASURED IN GOOGLE via Drive round trip on the patched engine: 380_runbook_terminal_output 41/42 (47_margins) -> 42/42, 392_statistical_con",
     "total": null
+   },
+   {
+    "at": "2026-11-29 05:10",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "txt: hoist a paragraph the model parked at the end back to its own top"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "FALSIFIED MY OWN PATCH, then fixed it. The two BASE14 entries (dejavusansmono, dejavu sans mono) do NOT cover the hyphen form: Prakashan_Print_Fidelity_Handbook carries IKCJUC+DejaVu-Sans-Mono on 75 r",
+    "total": null
    }
   ],
   "last": 1794521923.5603442,
-  "last_engine": "99fefe2a",
+  "last_engine": "99fefe2a+1a68fd3d71",
   "last_moved": 0,
   "last_total": 200,
   "outcomes": [
@@ -1365,9 +1378,10 @@
    "kept",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
-  "reason": "DejaVuSansMono->Courier New in DocxWriter.faceName (BASE14). MEASURED IN GOOGLE via Drive round trip on the patched engine: 380_runbook_terminal_output 41/42 (47_margins) -> 42/42, 392_statistical_console_output 41/42 (47_margins) -> 42/42, control 362_price_list_dense 42/42 -> 42/42. 50->52 clean if landed. NOT COMMITTED: regress.py refuses any docx change until the full-corpus share5 table is re-measured on the new engine (engine_fingerprint hashes every .java), and gverify --collect does not write share5. Blast radius measured with pymupdf: 15 of 214 PDFs declare a DejaVu mono face, so only those 15 need a Google render. Patch reverted, store rows restored; FINDINGS/29NOV-MONO-FACE-TO-COURIER-MEASURED-IN-GOOGLE-2-CLEAN-0545-fixer.md",
+  "reason": "FALSIFIED MY OWN PATCH, then fixed it. The two BASE14 entries (dejavusansmono, dejavu sans mono) do NOT cover the hyphen form: Prakashan_Print_Fidelity_Handbook carries IKCJUC+DejaVu-Sans-Mono on 75 runs and faceName's dash rule takes only the text before the FIRST hyphen (DejaVu), so the map was never reached and the .docx still declared DejaVu-Sans-Mono - a face Google substitutes. Added a dash-stripped whole-name lookup. MEASURED after: Prakashan 75 runs -> Courier New, 380 13 runs -> Courier New, 392 19 runs -> Courier New, page counts unchanged (10, 1, 1). So the blast radius is 3 documents proven, not the 15 the PDF font census suggested: 35_four_typefaces_one_page declares the face in the PDF but emits no mono run at all, so a PDF font census over-counts. Still not committed: docx stamp needs the full-corpus share5 re-measure. Patch reverted.",
   "reasons": [
    "The spaces a page wrote as indent were emitted as run text, so the indent was n x whichever face's space advance rendered it: 392's 20-space row landed at 64.2 instead of 107.5 pt under a substituted face. Stripping the leading spaces and emitting inkX-b.x as w:ind w:left drives the check's own counter to zero (392 2->0, 380 3->0, 383 7->0 under the substitution proxy) and moves nothing the wrong way anywhere: 9 class documents same or better on share@5px, line and page counts unchanged, p2w.py --validate GATE PASS. Not kept because flowFromBox is the emitter in only 3 of 13 documents - the space-led lines in 40, 77 and 78 are anchored, in a cell, or merged - and a Google-only mechanism is flat in a LibreOffice measurement by construction. Diff and numbers in FINDINGS/47_margins-MECHANISM-133500-f2.md.",
    "Pin the centred line's own extent [b.x, b.right] and drop w:jc, so a centred line stops delegating its left edge to the renderer's text width. Under the substitution proxy it fixes the check on 317_rti_response ((0.1,3)->(0.1,0)) but moves the whole width error onto the line's right end: screen over all 13 class documents gave 11 same, 0 better, 2 worse - 317 share@5px 0.65->2.54, 318 0.00->0.71. A patch that moves the number up and looks worse is not a fix. Diff in FINDINGS/47_margins-MECHANISM-133500-f2.md.",
@@ -1387,7 +1401,8 @@
    "",
    "field-pin tab stops emitted (21 w:tab on the target) but share5 unmoved on it (4.97->4.97) and 4 documents worse on 200 scored; patch reverted, FINDINGS/47-margins-TAB-FIELD-PINS-REFUTED-ON-CORPUS-28NOV-fixer.md",
    "agent 0K3CZA5V1E9A5AT051CEY213Z3 root-caused 47_margins: it is a left-edge horizontal test (verify_google.py:4305-4538, LM_TOL 3.0) over the source PDF and Google's export, and the engine writes no margin at all (pgMar once, DocxWriter.java:2454, all sides 0). 2 of the 3 sole-47 documents pass it in gverify-lo and fail only in Google; 392's mechanism is measured (Verdana substituted for DejaVuSansMono, 29-char mono run 34.1 pt short). No live construct; 20 prior attempts, 3 refuted",
-   "DejaVuSansMono->Courier New in DocxWriter.faceName (BASE14). MEASURED IN GOOGLE via Drive round trip on the patched engine: 380_runbook_terminal_output 41/42 (47_margins) -> 42/42, 392_statistical_console_output 41/42 (47_margins) -> 42/42, control 362_price_list_dense 42/42 -> 42/42. 50->52 clean if landed. NOT COMMITTED: regress.py refuses any docx change until the full-corpus share5 table is re-measured on the new engine (engine_fingerprint hashes every .java), and gverify --collect does not write share5. Blast radius measured with pymupdf: 15 of 214 PDFs declare a DejaVu mono face, so only those 15 need a Google render. Patch reverted, store rows restored; FINDINGS/29NOV-MONO-FACE-TO-COURIER-MEASURED-IN-GOOGLE-2-CLEAN-0545-fixer.md"
+   "DejaVuSansMono->Courier New in DocxWriter.faceName (BASE14). MEASURED IN GOOGLE via Drive round trip on the patched engine: 380_runbook_terminal_output 41/42 (47_margins) -> 42/42, 392_statistical_console_output 41/42 (47_margins) -> 42/42, control 362_price_list_dense 42/42 -> 42/42. 50->52 clean if landed. NOT COMMITTED: regress.py refuses any docx change until the full-corpus share5 table is re-measured on the new engine (engine_fingerprint hashes every .java), and gverify --collect does not write share5. Blast radius measured with pymupdf: 15 of 214 PDFs declare a DejaVu mono face, so only those 15 need a Google render. Patch reverted, store rows restored; FINDINGS/29NOV-MONO-FACE-TO-COURIER-MEASURED-IN-GOOGLE-2-CLEAN-0545-fixer.md",
+   "FALSIFIED MY OWN PATCH, then fixed it. The two BASE14 entries (dejavusansmono, dejavu sans mono) do NOT cover the hyphen form: Prakashan_Print_Fidelity_Handbook carries IKCJUC+DejaVu-Sans-Mono on 75 runs and faceName's dash rule takes only the text before the FIRST hyphen (DejaVu), so the map was never reached and the .docx still declared DejaVu-Sans-Mono - a face Google substitutes. Added a dash-stripped whole-name lookup. MEASURED after: Prakashan 75 runs -> Courier New, 380 13 runs -> Courier New, 392 19 runs -> Courier New, page counts unchanged (10, 1, 1). So the blast radius is 3 documents proven, not the 15 the PDF font census suggested: 35_four_typefaces_one_page declares the face in the PDF but emits no mono run at all, so a PDF font census over-counts. Still not committed: docx stamp needs the full-corpus share5 re-measure. Patch reverted."
   ],
   "requeues": 0,
   "status": "OPEN"
