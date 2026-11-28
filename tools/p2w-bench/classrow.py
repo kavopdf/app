@@ -275,7 +275,22 @@ def main(argv):
     # documents only (measured 19 Nov: 212 of the table's 213 rows - 416_many_tiny_pages has an
     # empty share5 and is skipped). The total therefore has to add the exempt ones back.
     _scored = len(rank)
-    _total = table_rows() or (len(rank) + len(EXEMPTED))
+    # AND THE TABLE DOES NOT HOLD THE EXEMPT ONE, SO ITS ROW COUNT IS NOT THE CORPUS.
+    # Measured 28 Nov: RANKING.csv carries 213 rows, every one with a numeric share5, and
+    # 416_many_tiny_pages is not among them - the txt ranking is the only file that has it. So
+    # `table_rows()` returns 213 and the exempt document is a 214th that no row accounts for.
+    #
+    # The line above was `_total = table_rows() or (len(rank) + len(EXEMPTED))`. The fallback had the
+    # right formula and never ran, because table_rows() returns a truthy 213. So the header printed
+    # "213 of 213" beside its own sentence "1 exempt, counted in the total and never scored" - a line
+    # that contradicts itself, and four tools read four different totals from it.
+    #
+    # Adding the exempt back to whatever the table holds is right whether or not a row for it exists:
+    # if a row is ever written, table_rows() already includes it and this must not add it twice - so
+    # the exempt is only added when the table does not already name it.
+    _named = {r.get("document") for r in rank} if rank else set()
+    _extra = [e for e in EXEMPTED if e not in _named]
+    _total = table_rows() + len(_extra)
     _head = ("Documents measured: **%d of %d**" % (_scored, _total))
     if EXEMPTED:
         _head += (" - %d exempt (%s), counted in the total and never scored"
