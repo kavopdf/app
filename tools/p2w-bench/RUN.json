@@ -6,6 +6,17 @@
  "ended": null,
  "attempts": 1,
  "kept": 0,
- "agents": [],
+ "agents": [
+  {
+   "id": "18dA-03",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "census of the cell w:before fallback branch on the 19 solo documents",
+   "deployed_ts": 1795892400,
+   "deployed": "00:40",
+   "status": "landed",
+   "finding": "tools/p2w-bench/FINDINGS/18dA-03-CELLBEFORE-CENSUS-29NOV-relay.md"
+  }
+ ],
  "docs_improved": 0
 }

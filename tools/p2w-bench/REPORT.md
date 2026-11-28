@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**29 Nov 2026 · slot 00:18 → running IST · 55 min**
+**29 Nov 2026 · slot 00:18 → running IST · 57 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,7 +15,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - kept change: 3 code commit(s) in this window, first: 18_displacement: the rank-1 fallback branch take vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -69,6 +69,37 @@
 
 ### The run before this one said
 
+> ## Why nothing moved, in this run's own words
+>
+> The carry-over said: take 18_displacement rank 1, the cell's `w:before` level, the accepted placement at
+> `DocxWriter.java:6911-6921` and the fallback at `:6923-6933`. I instrumented both branches and counted them on
+> the population the instruction named: the 19 documents that fail `18_displacement` alone.
+>
+> **The fallback branch takes 0 of 1,711 table cells there.** 1,642 take the accepted branch, 69 take neither
+> (no measured baseline). A branch that never runs cannot clear a document, so rank 1 as written predicts 0.
+> That is the first half of the slot.
+>
+> The second half is the branch directly below it, the deficit rule at `:7010-7013`, which overwrites the
+> `w:before` the accepted branch just wrote on **758 of those 1,642 cells**, median **+3.15 pt**. That is the
+> branch `PATCHES/18-small-dy-cellbefore.patch` rescales, and applying the patch to today's HEAD compiles to
+> engine fingerprint `f4ce54f257d15f1c` — the same engine the 27 Nov run rendered in Google, where
+> `74_balance_sheet_indented_subitems` went 41/42 → 42/42 and `72_bank_statement` stayed 41/42.
+>
+> So the change is worth +1 clean document, already measured in Google on this exact engine. What is missing is
+> not the patch and not the Google render: it is the corpus pass that the commit gate demands. I ran it with
+> `P2W_ENGINE_SRC=/scratch/work/CS` and it reached **30 of 213 documents in 4 minutes** before the slot ended,
+> with soffice returning no render for a whole batch of 12. At that rate it needs ~28 minutes, which was not
+> there. `RANKING.csv` was not touched (the tool writes `RANKING.partial.csv`), the engine was reverted with
+> `git checkout`, and `regress.py --check` passes on the reverted tree.
+>
+> One thing this run found that the 27 Nov sample could not: the rescale pushes four of the 19 *further* from
+> zero (`10_stamp_as_image` −1.8 → −5.3, `eway-bill` −2.7 → −4.5, `72` −1.0 → −2.7,
+> `balance-sheet-two-columns` −0.5 → −2.7), and `bus-timetable` is the document that grew
+> `46_text_crossing_rule` at 3.1 pt on 27 Nov. All five still fail `18` either way, so the check-level argument
+> that "a dy that moves inside a failing check is not a regression" holds — but a *new check* is a regression,
+> and this construct has already produced one. That is what the corpus pass is for.
+>
+>
 > **No document moved, and the reason is not that the engine blocked me. It is that I spent the slot on the
 > number the next run steers by, and that number was wrong.**
 >
@@ -107,7 +138,7 @@
 > | the block deleted | refuse, exit 2, write nothing | exit 2, file byte-identical |
 > | the numbers against a second source | agree | Google 49/206 matches `report.py`; txt 209/214 matches `step_txt.py` |
 >
-> ## The two agents, and what they left
+> ## The agents, and what they left
 >
 > Both deployed in the first ten minutes, `background=true`, both landed, both recorded in `HANDOFF.json` as
 > `18_dA-02` and `txtB-01`.
@@ -182,16 +213,18 @@
 >
 > The table above prints two disagreements again, and both are honest and neither is this run's work: the
 > attempt counter drifted by one when I re-recorded the two attempts after the run window was reset to the
-> 23:18 claim, and two agents from *earlier* crons (`txtA-01`, `17_mB-01`) are still marked running with no
+> 23:18 claim, and agents from *earlier* crons (`txtA-01`, `17_mB-01`) are still marked running with no
 > finding under their ids. I did not invent outcomes for agents I did not deploy.
+>
+> Accounts share 16% of their significant words - a different account (the cut is 50%).
 
-Accounts share 16% of their significant words - a different account (the cut is 50%).
+Accounts share 34% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.2 h ago** |
+| Measured | **1.3 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -206,7 +239,7 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 00:18 → running · 55 min |
+| Slot window | 00:18 → running · 57 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 57 |
 | Longest silence | **23.6 min** — from 00:24:31, after `pending.py: reading the pending gate` |
@@ -220,8 +253,8 @@ Accounts share 16% of their significant words - a different account (the cut is 
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **0 min** | `#` |
 | build - compiling the engine | **4 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **40 min** | `################` |
-| report - the report and the chain | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **40 min** | `###############` |
+| report - the report and the chain | **3 min** | `#` |
 | other - not attributed to a tool | **8 min** | `###` |
 
 The unattributed row is 7 distinct beat(s) that matched no phase. They said:
