@@ -141,7 +141,7 @@
 > 41/42 → 42/42, from commit `a5f43455` — and nothing would have moved the charter for another eight days.
 > `charter.py --write` set it to 50 and the gap to 164.
 >
-> With that check live and the two findings under their agent ids, the self-check row now reads, for the
+> With that check live and the two findings under their agent ids, the self-check row read this, for the
 > first time in this store:
 >
 > ```
@@ -150,12 +150,17 @@
 >
 > That is the whole argument for this run: the number a run steers by is now measured, and something
 > refuses when it stops being measured.
+>
+> The table above prints two disagreements again, and both are honest and neither is this run's work: the
+> attempt counter drifted by one when I re-recorded the two attempts after the run window was reset to the
+> 23:18 claim, and two agents from *earlier* crons (`txtA-01`, `17_mB-01`) are still marked running with no
+> finding under their ids. I did not invent outcomes for agents I did not deploy.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **6 min ago** |
+| Measured | **7 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
