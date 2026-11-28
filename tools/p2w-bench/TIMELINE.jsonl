@@ -11890,3 +11890,8 @@
 {"t": 1795900271.9510953, "ist": "02:41:11", "ev": "beat", "d": "relay: measuring anchored-picture overflow on the 4 zero-word extra pages"}
 {"t": 1795900275.070319, "ist": "02:41:15", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1795900289.1552536, "ist": "02:41:29", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795900291.782172, "ist": "02:41:31", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1795900291.8951254, "ist": "02:41:31", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795900291.9815688, "ist": "02:41:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795900292.4904335, "ist": "02:41:32", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1795900294.1283782, "ist": "02:41:34", "ev": "beat", "d": "attempt.py: recording an attempt"}
