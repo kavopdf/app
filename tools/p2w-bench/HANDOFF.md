@@ -9,9 +9,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 00:57 |
-| ended | 01:53 |
-| how it ended | forced |
+| started | 02:22 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## What the next run should do first
@@ -57,6 +57,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `01:47` agent deployed: 18_displacement / B - does clamp-to-top move any of the 19 solo documents - engine branch census
 - `01:47` agent landed: 18_displacement / A -> FINDINGS/18_dA-04-MEASURE-PATH-29NOV-fixer.md
 - `01:47` agent landed: 18_displacement / B -> FINDINGS/18_dB-03-RANK1-IS-A-NO-OP-29NOV-fixer.md
+- `02:41` attempt 140 on 18_displacement -> lead
+- `02:41` attempt 11 on 00_page_count -> lead
 
 ## Where the rest of the state lives
 

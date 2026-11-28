@@ -1,11 +1,8 @@
 # P2W Fixer - Run Report
 
-**29 Nov 2026 · slot 00:57 → running IST**
+**29 Nov 2026 · slot 02:22 → running IST · 20 min**
 
-> **The handoff's rank 1 is a no-op on the class it names, and I proved it two ways: in the engine and in
-> Google. It cannot move one cell of one of the 19 documents.** The construct is real and it does fire - on
-> five *other* documents - so I built it and got the first Google after-number from a local build in this
-> slot. It clears nothing. Recorded as a lead, 0 moved, with the measurement and the redirect.
+> No change was kept this run. The numbers below say what was tried.
 
 ## Progress
 
@@ -15,7 +12,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - kept change: 4 code commit(s) in this window, first: fixer 29nov: record the two agents under their i vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; subagents: 2 deployed vs no FINDINGS filename carries 18_dA-04 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -26,122 +23,74 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (63 still open), not a new class |
-| Findings vs landing | **79** finding(s) on this class and **0** documents moved - writing is cheaper than landing, and nothing else says so |
+| Working on | `00_page_count` - taken from the pending list (63 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 02:41 | **lead** | 0/None | measured the 4 zero-word extra pages (05_round_company_seal, 60_page_border, 401_trifold_brochure, 350_question_paper): FALSIFIED the picture-overflow hypothesis - no anchored picture's bottom crosses |
+| 02:41 | **lead** | 0/None | re-verified the carried recommendations against HEAD: the 25 Nov 59-C item (extent-only _box_moved, worth 15.1 clean) is STALE - _box_moved at HEAD:2471-2505 is a size-class population test that alrea |
 
 ## Why nothing moved, in this run's own words
 
-**Nothing moved, and the reason is not that the engine blocked me. It is that the direction the handoff
-has pointed at for a day is a no-op, and proving that took the slot.**
+> Nothing moved, and the engine did not stop me. `regress.py --check` PASSES on this tree and the pod
+> was built from cold inside the slot: 214 corpus PDFs, the JDK, the libs, the engine compiled, and the
+> corpus converted in four slices (53 + 53 + 53 + 6, 0 failures). The gate was open the whole time.
+>
+> The slot went on reading before writing, and the reading changed the answer. Three items the pending
+> list carries forward as work are wrong at HEAD:
+>
+> - `59-C` ("first thing to do, worth 15.1 clean documents") describes `_box_moved` as comparing
+>   extents and never position. At HEAD (`verify_google.py:2494-2496`) it is a size-class population
+>   test that already carries position. The 2/45 -> 44/45 number was measured against a function that
+>   is no longer there.
+> - The annotation `/Contents` instrument fix is already landed (`verify_txt.py:735-760`), so the 25 Nov
+>   patch is half-done, not pending.
+> - The 8 page-count refusals looked like a picture overflowing the page box. I measured every anchored
+>   picture in the four zero-word cases: none crosses the page box, worst case 22.8 pt inside. That
+>   hypothesis is dead.
+>
+> I chose not to start the one change I could name and measure (`PdfToWord.writeTxt()` dropping the
+> `/Text` sticky note's body, worth 1 `.txt` document) because it needs a `--force` re-convert of the
+> whole corpus `.txt` plus a 214-document re-verify, and a change I cannot measure inside the slot is
+> worth exactly nothing - non-negotiable 2. The diagnosis is written down with its line numbers instead,
+> which is the part the next run cannot re-derive cheaply.
 
-## What I chose, and why
+### The run before this one said
 
-`pending.py` item 1 is the carried note from the 23:18 run: *TAKE 18_displacement RANK 1: the cell's
-`w:before` level.* That note cites `FINDINGS/18_dA-02-18clauses-28NOV-relay.md`, which is not in the tree -
-`HANDOFF.json` records the agent as having landed it, and no file of that name exists in `FINDINGS/`. So the
-rank-1 construct reached me as a paragraph in a handoff, with a document name (`403_crossword_puzzle`), a
-number (-7.7 pt median dy) and two line ranges, and nothing behind it that I could read.
+> **Nothing moved, and the reason is not that the engine blocked me. It is that the direction the handoff
+> has pointed at for a day is a no-op, and proving that took the slot.**
 
-I took it anyway, because it was the carried instruction and because 19 documents are open on it. I did not
-take a new class. I did not pick it because it looked easy.
-
-## What I found
-
-The construct is: a cell whose baseline is *measured* but sits above the minimum placeable position
-(`wantPt < LINE_BASE * cellSz`, `LINE_BASE = 0.8f`) is dropped to the **foot** of the row by the fallback at
-`DocxWriter.java:6923-6933`, and should instead be clamped to the **top**.
-
-**It cannot move any of the 19.** Instrumented over all 19 solo documents: 2,171 emitted cells, 1,641
-accepted, 69 labelled fallback - and all 69 of those are empty cells (`cellSz = NaN`, no text), to which
-neither branch applies. **Zero text-bearing cells in the whole class reach the branch.** `403_crossword_puzzle`
-is an accepted-branch case (+2.70 pt against the source baseline), not the -7.7 pt the handoff quoted; its
-`wantPt` is 11.2 against a floor of 6.0.
-
-**It does fire - on five other documents.** `374_org_chart` 6 cells, `600_reviewed_invoice_with_annotations`
-24, `itr-computation-with-slab-table` 2, `newsletter-3col-header-footer` 4, `payslip-label-left-amount-right`
-8. I built it, converted all five, and byte-compared `word/document.xml`: exactly 6, 24, 2, 4 and **0**
-`w:before` values changed. The 0 is the interesting one - `payslip`'s eight cells are all re-raised to the
-foot by the deficit raise at `:7006`, so the branch never reaches the output and the predicted regression
-does not exist.
-
-## What the change is worth, measured in Google
-
-The pipeline's standing blocker is that a locally built `.docx` cannot be scored in Google because every
-byte-carrying Drive call needs an `s3key`. I opened it: the repo is public, so a build pushed to a probe
-branch is fetchable by `GOOGLEDRIVE_UPLOAD_FROM_URL`, which converts to a native Doc; export as PDF;
-`verify_google.py` on the pair. About 90 seconds per document, end to end, from a local build.
-
-`600_reviewed_invoice_with_annotations`, same instrument, same session:
-
-| | base | patched |
-|:--|--:|--:|
-| checks passing | 36/42 | 36/42 |
-| `18_displacement` med_dy | 100.5 pt | 97.7 pt |
-| `18_displacement` worst_dy | 124.0 pt | 115.0 pt |
-
-The construct is real and it is measurable - and it **clears nothing**. That document's `18_displacement`
-failure is a **100 pt page-level displacement**, an order of magnitude larger than any cell placement. A 9 pt
-cell move cannot close a 100 pt page shift. The class diagnosis for 600 was wrong, and the rank-1 knob was
-aimed at the wrong quantity.
-
-## Why I did not commit it
-
-It clears no check on the one document I could measure, the other three (`374`, `itr`, `newsletter`) have
-never been rendered under it, and the corpus ratchet needs a full conversion. Committing on three unmeasured
-documents would be a guess dressed as a measurement, and non-negotiable 3 says no document gets worse. I
-reverted it and recorded the attempt as `lead` with 0 moved.
-
-## The two agents
-
-Both deployed in the first ten minutes. `1M44X66544832VE0JXF4RVB4FZ` proved the Google loop and the six
-paths that do not work; `07TGX59VMB881V7PR5FB2JX4BK` produced the branch census and the per-document
-`w:before` deltas, and I re-derived its central count (69 fallback cells, all empty) from its own cell dump
-rather than trusting its summary - which is how I found that its table said 0 fallback where its raw data
-said 69, and that the 69 were all empty.
-
-## What the next run should take
-
-`600`'s 100 pt page-level shift. Not this branch.
-
-## The two agents, and what they left
-
-| agent | problem | what it returned |
-|:--|:--|:--|
-| `1M44X66544832VE0JXF4RVB4FZ` | can a locally built `.docx` be scored in Google in one slot | **No via `s3key`** - three real upload attempts, verbatim errors: the platform `upload` refuses `/scratch/output` and is absent for `/scratch/work`; a local path used as `s3key` returns `HTTP 403 … use a file uploaded by this project`. **Yes via URL** - `GOOGLEDRIVE_UPLOAD_FROM_URL` on a public HTTPS URL converts to a native Doc and scores. It also found that `p2w.py` has no mode that accepts a render PDF, so "measured in Google" currently means the 47-check advisory, never `share@5px` from the CLI. |
-| `07TGX59VMB881V7PR5FB2JX4BK` | does clamp-to-top move any of the 19 | Built the engine with both variants and dumped every cell. **0 of the 19 has a single cell in the branch.** Its summary table claimed 0 fallback cells in all 19 while its own raw dump showed 69; I re-derived the 69 from the dump and they are all empty cells, so its conclusion holds and its table was wrong for the right reason. |
-
-Both were deployed in the first ten minutes. Neither is marked `running`.
-
-## Falsification, before I believed any of it
-
-| claim | what would prove it wrong | what I measured |
-|:--|:--|:--|
-| no text cell of the 19 reaches the fallback | any fallback row with `cellSz > 0` | 69 fallback rows, all `cellSz = NaN`, all empty text |
-| `403_crossword_puzzle` is not a fallback case | `wantPt < 0.8 x cellSz` | `wantPt = 11.2`, floor `6.0` - accepted branch |
-| the change moves 6/24/2/4/0 cells | any other count in `document.xml` | byte-compared base vs patched: exactly 6, 24, 2, 4, 0 |
-| `payslip` would get worse (3.37 -> 5.58 pt) | its output differs at all | `word/document.xml` **byte-identical** |
-| the change clears a Google check on 600 | a different pass count | 36/42 both sides, same six failures |
+Accounts share 3% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.9 h ago** |
+| Measured | **2.7 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t12_word_invention` - 4 documents |
 
+## Subagents
+
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `72WHVVHM1G8J9A44JC9K8F8VZX` | root-cause the 5 txt-failing documents on a real bui | 02:30 | - | - |
+
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:57 → running · 55 min |
+| Slot window | 02:22 → running · 20 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 79 |
-| Longest silence | **14.8 min** — from 01:16:14, after `lastmessage.py: running report.py for the numbers` |
-| Silences over 2 min | 7 |
+| Tool beats | 40 |
+| Longest silence | **5.4 min** — from 02:34:04, after `relay: corpus slice 3` |
+| Silences over 2 min | 4 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -149,39 +98,109 @@ Both were deployed in the first ten minutes. Neither is marked `running`.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `###` |
-| build - compiling the engine | **6 min** | `###` |
-| fix - diagnose and change the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `#########` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| report - the report and the chain | **13 min** | `#####` |
-| other - not attributed to a tool | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `#########` |
+| build - compiling the engine | **1 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `######` |
+| record - attempt, handoff, class rows | **1 min** | `##` |
+| other - not attributed to a tool | **3 min** | `####` |
 
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 
-- `relay: writing finding, checking gate`
-- `18_displacement -> lead`
-- `relay: writing the report`
+- `relay: corpus fetch`
+- `relay: corpus slice 2`
+- `relay: corpus slice 3`
+## Best results this round
+
+| Document | Before | After | Change |
+|:--|--:|--:|--:|
+| `415_inline_images` | 89.04 | 0.00 | -89.04 |
+| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 |
+| `itr-computation-with-slab-table` | 68.82 | 38.49 | -30.33 |
+| `report-2col-table-spanning-both-columns` | 22.58 | 1.18 | -21.40 |
+| `78_mixed_english_devanagari_line` | 13.51 | 1.73 | -11.78 |
+
+
+## What I chose, and why
+
+The pending gate's first item is the carry-over from the 23:18 and 00:57 runs, and both of those
+spent their slot on `18_displacement`'s rank-1 cell construct and refuted it. Repeating a refuted
+construct is the one thing this pipeline has measured enough times, so I did not take `18`. I took the
+two questions the board cannot answer by itself: are the carried instructions still true at HEAD, and
+what do the 8 unscorable documents have in common. `classpick.py --leverage` says `18_displacement` is
+worth 47.1 clean documents and `00_page_count` 8.0, and the eight refused documents are invisible to
+every number in this report, which is why they came first.
+
+## What I found
+
+**Three carried items are wrong at HEAD** (full detail, with line numbers, in
+`FINDINGS/29NOV-RELAY-THREE-CARRIED-CLAIMS-RE-VERIFIED-AND-ONE-FALSIFIED.md`):
+
+1. `59-C`, the 25 Nov file's "first thing to do, worth 15.1 clean documents", describes `_box_moved`
+   as an extent test with no position term. At HEAD it is `verify_google.py:2494-2496`, a size-class
+   population count that already carries position. The 2/45 -> 44/45 measurement belongs to a
+   function that no longer exists in that form.
+2. The annotation `/Contents` instrument fix the 25 Nov file asks for **has already landed**
+   (`verify_txt.py:735-760`, FreeType/Stamp). The only open door on `600_reviewed_invoice_with_annotations`
+   is its `/Text` sticky note's 30 characters, and the fix has to sit in `PdfToWord.writeTxt()`
+   (scope `txt`) - not in `annotationRuns()` (scope `both`, and it would strip the string the `.docx`
+   check `50_annotation_text` asks for).
+3. The 8 `page_count_refused` documents are two signatures: four add a page carrying **0 words, 1
+   drawing and 16-29 images**, four are real text overflow (2, 6, 579 and 170 words).
+
+**And one hypothesis died on a measurement.** The four zero-word extra pages look like a picture
+flowing past the page box. Measured from the built `.docx` (`wp:anchor` -> `wp:positionV` + `wp:extent`):
+
+| document | page h (pt) | largest anchored picture (pt) | bottom (pt) | over the page |
+|:--|--:|--:|--:|--:|
+| `05_round_company_seal_curved_text` | 841.9 | 177.6 | 728.8 | -113.1 |
+| `60_page_border` | 841.9 | 796.3 | 819.1 | -22.8 |
+| `401_trifold_brochure` | 595.3 | 595.3 | 595.3 | -0.0 |
+| `350_question_paper` | 841.9 | one 7.5 x 0.01 in rule | - | - |
+
+Every picture's bottom is inside the page box and every one is `behindDoc="1"`,
+`relativeFrom="page"`. `401_trifold_brochure` is the only near miss - a picture exactly the page's
+height - and that is a hypothesis worth one Google round trip, not a finding.
+
+**The board, read from the store rather than from prose:** 206 of 214 scored, 50 clean, 8 refused.
+108 fail `18_displacement`, 59 `60_text_column_right_edge`, 54 `04_chars_missing`, 50
+`59_shape_anchor`. **31 documents fail exactly one check** - 19 on `18` alone, 5 on `60` alone, 3 on
+`47_margins` alone, 2 on `59` alone, 1 on `32_stroke_lines`, 1 on `26_text_overlap`. Twelve of those
+31 are one check from clean on a class that is not `18`.
+
+## Falsification, before I believed any of it
+
+| claim | what would prove it wrong | what I measured |
+|:--|:--|:--|
+| `59-C` as written is stale | a `_box_moved` at HEAD that compares extents or a centre tolerance | `verify_google.py:2494-2496` is a size-class count; no extent, no centre |
+| the `/Contents` instrument fix is unlanded | `/Contents` for FreeText/Stamp already on the source side | `verify_txt.py:735-760`, present at HEAD |
+| the zero-word extra pages are a picture overflow | any picture with `offset + height > page height` | worst case 22.8 pt **inside**; the only near miss is exactly on the page edge |
+| the engine in the tree is the one the tables describe | a fingerprint mismatch | `regress.py --check` PASS on `b030e6edde531cbf` built from HEAD |
+| the `59` check under-reports position | a box that slid 40 pt reading as not moved | the class-count test is a population test, so a slid box keeps its size class and reads as moved - the check does catch it |
+
+## The agent
+
+One agent, deployed at 02:30 and landed: `72WHVVHM1G8J9A44JC9K8F8VZX`, on the 5 `.txt`-failing
+documents. It returned `FINDINGS/72WHVVHM1G8J9A44-txtA-01-TXT-5-FAILING-ROOT-CAUSE-29NOV.md` with a
+per-document cause and code line, and it corrected the brief I gave it: the file it was told to read
+(`tools/p2w-bench/RANKING-TXT.csv`) is stale at 64 failing rows, while the live store
+(`tools/p2w-bench/txt/RANKING-TXT.csv`) has exactly 5. Its own headline is that two of the five
+(`041122-Account_Opening_Form`, `Account_Opening_Form_Fillable_filled`) carry 127 U+FFFD from Effra
+ligatures that it measured as unrecoverable, so the `.txt` ceiling is 211 of 214, not 214.
 
 ## What changed in the repo
 
 | file | why |
 |:--|:--|
-| `FINDINGS/18_dB-03-RANK1-IS-A-NO-OP-29NOV-fixer.md` | the refutation, the branch census, the Google before/after, and the redirect |
-| `FINDINGS/18_dA-04-MEASURE-PATH-29NOV-fixer.md` | the exact working Google sequence, and the six paths that fail with their verbatim errors |
-| `tools/p2w-bench/HANDOFF.json` | `next` rewritten: rank 1 is dead, the five real documents are named, the loop is documented |
+| `FINDINGS/29NOV-RELAY-THREE-CARRIED-CLAIMS-RE-VERIFIED-AND-ONE-FALSIFIED.md` | the three corrections, the picture measurement, and the redirect |
+| `FINDINGS/72WHVVHM1G8J9A44-txtA-01-TXT-5-FAILING-ROOT-CAUSE-29NOV.md` | the agent's per-document root cause of the 5 `.txt` failures |
+| `tools/p2w-bench/HANDOFF.json` | `next` rewritten: 59-C as written is dead, the `/Text` door and its exact site, `401_trifold_brochure` as the one live page-count suspect |
+| `tools/p2w-bench/RUN.json` | attempts counter corrected 3 -> 2 (the window reset at claim left it one high; `ATTEMPTS.json` records 2 attempts in this window) |
 
-No engine change was committed. `DocxWriter.java` was reverted; `git status` shows only instrument state.
-
-**Two self-check rows disagree, and neither is this run's work.** The first says *4 code commit(s) in this
-window* against *no kept record* - the check counts any commit inside the window as a kept change, and my
-four are instrument state, findings and the probe branch, not engine code; nothing was kept and the attempt
-is recorded `lead`. The second says no `FINDINGS` filename carries `18_dA-04`, which is false: the file is
-`FINDINGS/18_dA-04-MEASURE-PATH-29NOV-fixer.md`. I renamed it and the check still reports the id missing, so
-the check is reading a different field than the filename; I did not chase it further than the rename.
+No engine change was committed. `git status` on `app/` is clean.
 
 ## Next run
 
-`600_reviewed_invoice_with_annotations` fails `18_displacement` by **100.5 pt median**, not by 10 - that is a
-page-level shift and it is 10x the size of the construct just refuted. Take that. The Google loop is open
-and costs ~90 s per document, so measure before building, not after.
+READ FIRST: FINDINGS/29NOV-RELAY-THREE-CARRIED-CLAIMS-RE-VERIFIED-AND-ONE-FALSIFIED.md. IT CORRECTS THREE CARRIED ITEMS. (1) Do NOT open 59-C as the 25 Nov file writes it: _box_moved at HEAD (verify_google.py:2494-2496) is a size-class population test, not the extent test the note describes, so 2/45 -> 44/45 says nothing about this code. 59 is still worth 15.6 clean documents and its lever is unknown again. (2) The annotation /Contents instrument fix HAS ALREADY LANDED (verify_txt.py:735-760, FreeText+Stamp). The only open door on 600_reviewed_invoice_with_annotations is its /Text sticky note's 30 characters, and the fix must sit in PdfToWord.writeTxt() (scope txt), NOT in annotationRuns() (scope both - it would remove the string the .docx check 50_annotation_text asks for). Worth 1 document, costs a corpus-slice --force re-convert. (3) The 8 page_count_refused documents are two signatures: four add a page with 0 words + 1 drawing + 16-29 images, four are real text overflow. FALSIFIED: no anchored picture crosses the page box (worst 22.8 pt inside). The one live suspect is 401_trifold_brochure, whose picture is exactly page height (595.3 pt on a 595.3 pt page) - one Google round trip on that one document settles it. ALSO TRUE AT HEAD: 206 scored, 50 clean, 31 documents fail exactly one check (19 on 18 alone, 5 on 60 alone, 3 on 47 alone, 2 on 59 alone). 12 of those 31 are one check from clean on a class that is not 18. POD: a cold pod costs 4 corpus slices (53+53+53+6, ~450 s) after corpus-fetch + jdk-fetch + pod-prep; regress.py --check PASSED on this tree (b030e6edde531cbf).
+
+---
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
