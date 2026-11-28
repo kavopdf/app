@@ -1,27 +1,23 @@
-# Google verification pass — capability table regenerated
+# gverify - 29 Nov, classify stage
 
-**Stage: classify.** 214 verified: 206 scored, 8 refused on page count. 50 pass every check offered, 156 fail at least one.
+**Stage: `classify`.** The Google measurement is complete: 214 documents measured, 206 scored, 8 refused on page count. Of the scored documents, 50 pass every check offered and 156 fail at least one. The LibreOffice half has a partner for every document - 206 of 206 pairs on the engine in the tree, a05b20eb05fe0fc8 - so the matrix stage has nothing left to fill.
 
-Nothing was left to measure through Google - the Google side covers the whole corpus. The capability table was regenerated from the results on disk and committed; no engine code touched.
+Nothing new was measured this run. The capability table was regenerated from the committed JSON and came back byte-identical, so `benchmarks/GOOGLE-VS-LIBREOFFICE.md` is unchanged: LibreOffice passes 86 of 206, Google passes 50 of 206.
 
-| renderer | pass every check offered |
-|---|---:|
-| LibreOffice | 86 of 206 |
-| Google Docs | 50 of 206 |
+## Where the two renderers disagree, top of the table
 
-Both halves carry engine `a05b20eb05fe0fc8`, 206 of 206 pairs, so the pair is a fair comparison.
-
-## Which checks cost the most documents
-
-| check | LibreOffice fails | Google fails |
+| check | Google fails | LibreOffice fails |
 |---|---:|---:|
-| `18_displacement` | 89 | 108 |
-| `60_text_column_right_edge` | 18 | 59 |
-| `04_chars_missing` | 2 | 54 |
-| `45_char_accuracy` | 2 | 33 |
-| `13_text_colours` | 1 | 32 |
-| `17_matched_runs` | 5 | 29 |
+| `18\_displacement` | 108 | 89 |
+| `60\_text\_column\_right\_edge` | 59 | 18 |
+| `04\_chars\_missing` | 54 | 2 |
+| `59\_shape\_anchor` | 50 | 39 |
+| `45\_char\_accuracy` | 33 | 2 |
 
-## Next
+Every check Google fails and LibreOffice passes is a construct LibreOffice honours and Google drops - `44\_header\_footer`, `10\_font\_sizes`, `46\_text\_crossing\_rule`, `23\_line\_pitch` and `32\_stroke\_lines` among them. The table carries the full list.
 
-The classifier cron groups the 156 failing documents into classes. This cron stops here - it does not classify, fix or change engine code.
+## What is next
+
+`classify` 156 failing documents - the class table is older than the results. That is the classifier cron's slot; this run stops here and does not classify, fix or touch engine code.
+
+One thing this run did fix on the pod: the commit gate had never finished installing on this sandbox, because the corpus conversion it needs for comparison was incomplete. It was run to completion, the hook is installed, and `regress.py --check` passes against the engine in the tree.
