@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**29 Nov 2026 · slot 23:18 → running IST · 43 min**
+**29 Nov 2026 · slot 23:18 → running IST · 45 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,7 +15,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries txtA-01, 17_mB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -26,8 +26,8 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (61 still open), not a new class |
-| Findings vs landing | **79** finding(s) on this class and **0** documents moved - writing is cheaper than landing, and nothing else says so |
+| Working on | `-` - taken from the pending list (63 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
@@ -153,7 +153,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2 min ago** |
+| Measured | **4 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -164,16 +164,16 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-02` | which of the 19 solo documents fail which clause, an | 23:37 | 23:50 | 13 min |
-| `txtB-01` | root-cause the documents not clean on the .txt half, | 23:37 | - | not recorded |
+| `txtA-01` | root-cause the 5 txt-failing documents on a real bui | 00:02 | - | - |
+| `17_mB-01` | measure which engine txt fix is regression-free | 00:02 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 23:18 → running · 43 min |
+| Slot window | 23:18 → running · 45 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 41 |
+| Tool beats | 49 |
 | Longest silence | **13.9 min** — from 23:23:17, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 5 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
@@ -183,11 +183,11 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `###` |
 | fix - diagnose and change the engine | **9 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `############` |
+| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `###########` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **4 min** | `##` |
+| report - the report and the chain | **5 min** | `###` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -200,7 +200,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 34 item(s) you can close - run pending.py and take them in its order before the class below.
+TAKE 18_displacement RANK 1: the cell's w:before level. FINDINGS/18_dA-02-18clauses-28NOV-relay.md ranks the knobs and puts a CEILING on the class for the first time - 5 of the 19 solo documents clean outright, 5 marginal, 9 impossible by any level change, so the best case is 6 and the realistic case 2-3. Rank 1 is the accepted placement at DocxWriter.java:6911-6921 and the fallback at :6923-6933: when the source baseline sits ABOVE the minimum placeable position (wantPt < LINE_BASE*cellSz) the fallback drops the cell to the FOOT of the row, which is the worst of the two ends, and 403_crossword_puzzle's -7.7 pt median dy is that 7.1 pt disagreement. This is the one vertical knob with a MEASURED 1:1 response in Google that does not disturb the row pitch - the 27NOV refutation used it to move the PITCH, which Google floors, and never tested it as a LEVEL. Before building: every document it could move is a table document, so measure at least 403, 10_stamp_as_image, 70_magazine and two controls in Google, not LibreOffice. THE .TXT HALF IS DONE AS AN INSTRUMENT: it is 209/214 clean, the ratchet speaks again (FINDINGS/TXT-RATCHET-COULD-NOT-SPEAK-28NOV-relay.md), and the charter recomputes itself (FINDINGS/CHARTER-WAS-STALE-28NOV-relay.md) - do not spend the slot on either.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
