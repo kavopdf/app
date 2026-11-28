@@ -12,7 +12,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - kept change: 4 code commit(s) in this window, first: fixer 29nov: land the 47_margins root-cause agen vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
+| **Self-check** | **1 disagreement(s)** - kept change: 5 code commit(s) in this window, first: fixer 29nov: final report - 3 attempts, counter  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -206,7 +206,7 @@ re-stamping the window; it is corrected to 3.
 | `FINDINGS/72WHVVHM1G8J9A44-txtA-01-TXT-5-FAILING-ROOT-CAUSE-29NOV.md` | the agent's per-document root cause of the 5 `.txt` failures |
 | `FINDINGS/0K3CZA5V1E9A5AT051CEY213Z3-47_mB-02-MARGINS-ROOT-CAUSE-29NOV.md` | the 47_margins root cause, and the two sole-47 documents that pass it in LibreOffice and fail it only in Google |
 | `tools/p2w-bench/HANDOFF.json` | `next` rewritten: 59-C as written is dead, the `/Text` door and its exact site, `401_trifold_brochure` as the one live page-count suspect |
-| `tools/p2w-bench/RUN.json` | attempts counter corrected 3 -> 2 (the window reset at claim left it one high; `ATTEMPTS.json` records 2 attempts in this window) |
+| `tools/p2w-bench/RUN.json` | attempts counter corrected 4 -> 3 (the window re-stamped by `attempt.py` left it one high; `ATTEMPTS.json` records 3 attempts in this window) |
 
 No engine change was committed. `git status` on `app/` is clean.
 
