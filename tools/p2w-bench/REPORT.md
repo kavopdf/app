@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**28 Nov 2026 · slot 17:41 → running IST · 1 min**
+**28 Nov 2026 · slot 17:41 → running IST · 2 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,7 +15,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - kept change: 3 code commit(s) in this window, first: fixer 28 Nov: findings renamed to their agent id vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; run window: RUN.json says this run began at 17:41 vs TIMELINE.jsonl records the claim at 17:02, so the window was reset and the duration is short |
+| **Self-check** | **2 disagreement(s)** - kept change: 6 code commit(s) in this window, first: fixer 28 Nov: agent landings recorded vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; run window: RUN.json says this run began at 17:41 vs TIMELINE.jsonl records the claim at 17:02, so the window was reset and the duration is short |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -82,7 +82,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 17:41 → running · 1 min |
+| Slot window | 17:41 → running · 2 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 22 |
 | Silences over 2 min | 0 |
@@ -93,8 +93,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `########` |
-| other - not attributed to a tool | **0 min** | `##############` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `############` |
+| other - not attributed to a tool | **0 min** | `##########` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 

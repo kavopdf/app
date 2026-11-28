@@ -1,6 +1,9 @@
+# Fixer report - 2026-11-28 17:41
+
+```
 # P2W Fixer - Run Report
 
-**28 Nov 2026 · slot 17:41 → running IST · 1 min**
+**28 Nov 2026 · slot 17:41 → running IST · 2 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,7 +15,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - kept change: 3 code commit(s) in this window, first: fixer 28 Nov: findings renamed to their agent id vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; run window: RUN.json says this run began at 17:41 vs TIMELINE.jsonl records the claim at 17:02, so the window was reset and the duration is short |
+| **Self-check** | **2 disagreement(s)** - kept change: 6 code commit(s) in this window, first: fixer 28 Nov: agent landings recorded vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; run window: RUN.json says this run began at 17:41 vs TIMELINE.jsonl records the claim at 17:02, so the window was reset and the duration is short |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -79,7 +82,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 17:41 → running · 1 min |
+| Slot window | 17:41 → running · 2 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 22 |
 | Silences over 2 min | 0 |
@@ -90,8 +93,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `########` |
-| other - not attributed to a tool | **0 min** | `##############` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `############` |
+| other - not attributed to a tool | **0 min** | `##########` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
@@ -113,3 +116,49 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+```
+
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
+
+---
+
+## Next run (this run's own, replacing the generic list above)
+
+1. **First test, stated so it can fail:** declare each pitch-bound row at the source row pitch
+   (`rowEdge[r+1] - rowEdge[r]`, already computed in that loop for `footRoom`) and set the rung to 0.
+   Prediction: `306_clinical_protocol_synopsis` and `eway-bill` both return to within 1 pt of med_dy 0 at
+   the same setting. Refutation: either moves further from 0, or a document that is clean today stops
+   being clean.
+2. **Then shape A, which nothing has tested in Google:** `eway-bill` is a uniform -2.7 pt and
+   `bus-timetable-station-left-times-right` a uniform +4.2 pt — opposite signs, same shape. The lever is
+   where the table's top edge is placed (`SPACER_SPEND_FRAC`, `DocxWriter.java:58`, spent at `:6171`),
+   and a fraction that moves both the same way cannot fix both. Separate "table top edge" from "first
+   baseline above the table" before choosing a constant.
+3. **Do not quote a `dy.py` median as the check's number.** `dy.py` said -2.27 for
+   `306_clinical_protocol_synopsis` where `18_displacement` said -0.4 on the same PDF. The check pairs
+   per page; `dy.py` medians over every matched run.
+4. **The Google loop is open to a fixer run.** Six renders this slot, ~40 s each:
+   `upload(path=…, tool_slug="GOOGLEDRIVE_CREATE_FILE", toolkit="googledrive")` → `GOOGLEDRIVE_CREATE_FILE`
+   with `file_to_upload={name, mimetype, s3key}` and `parents=[…]` → `GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE`
+   → `verify_google.compare`. Fresh renders reproduced the committed store to the digit on all three
+   documents tested. `BLOCKERS.md` 28 Nov 12:15 is wrong about this and should be closed.
+
+### The measurement this run is worth
+
+`ROW_RUNG_UNDER_TW` 10 → 0, rendered in Google, on the two documents the shape-B hypothesis was built
+from: `306_clinical_protocol_synopsis` 41/42 → **40/42** (med_dy -0.4 → +6.3, worst 6.6 → 56.3,
+`59_shape_anchor` 0 → 1) and `eway-bill` med_dy -2.7 → +1.9 but worst 4.7 → 6.6, still 41/42. Refuted,
+reverted, nothing committed to the engine — `git diff 1fe170ca HEAD -- app/` is empty.
+
+What the two points say: ten twips of row declaration is worth **4.6 pt** of page on `eway-bill` and
+**6.7 pt** on `306`, because the rung is applied per ruled row and Google lays ~0.75 pt of row per ten
+twips. A 9x-13x amplifier used as a fine trim — and the corrections the two documents need differ
+(+1.9 pt and +6.3 pt), so no constant rung, and no row-count-scaled rung either, can zero both.
+Evidence: `FINDINGS/RUNG-AMPLIFICATION-IS-PER-ROW-AND-NO-CONSTANT-FITS-28NOV-fixer.md`.
+
+Both agents landed: `18_dA-03` (18_displacement is four shapes over 19 solo documents, largest 5 — not
+one construct) and `60_tB-01` (the Google loop, step by step, and why a delegated subagent cannot take
+the `s3key` step).
