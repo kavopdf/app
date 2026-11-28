@@ -12042,3 +12042,80 @@
 {"t": 1795901992.2258291, "ist": "03:09:52", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1795901992.379471, "ist": "03:09:52", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1795902027.3638494, "ist": "03:10:27", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1795902207.388878, "ist": "03:13:27", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1795902207.5390012, "ist": "03:13:27", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795902207.6281002, "ist": "03:13:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795902209.507937, "ist": "03:13:29", "ev": "beat", "d": "relay: claimed, reading charter"}
+{"t": 1795902496.4166417, "ist": "03:18:16", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795902496.5798259, "ist": "03:18:16", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795902496.7536154, "ist": "03:18:16", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795902496.9209633, "ist": "03:18:16", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795902497.1024034, "ist": "03:18:17", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795902497.270375, "ist": "03:18:17", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795902497.4320924, "ist": "03:18:17", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795902497.6207564, "ist": "03:18:17", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795902512.7330954, "ist": "03:18:32", "ev": "beat", "d": "relay: reading brief+lastmessage"}
+{"t": 1795902518.3122196, "ist": "03:18:38", "ev": "beat", "d": "relay: gaps+status"}
+{"t": 1795902518.4469252, "ist": "03:18:38", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1795902534.3301237, "ist": "03:18:54", "ev": "beat", "d": "relay: classpick+ratchet code"}
+{"t": 1795902534.7360463, "ist": "03:18:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795902537.036162, "ist": "03:18:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795902541.9532232, "ist": "03:19:01", "ev": "beat", "d": "relay: ratchet provenance"}
+{"t": 1795903186.2058108, "ist": "03:29:46", "ev": "beat", "d": "relay: toolbox read"}
+{"t": 1795903189.35736, "ist": "03:29:49", "ev": "beat", "d": "relay: commit-gate status"}
+{"t": 1795903194.6178505, "ist": "03:29:54", "ev": "beat", "d": "relay: corpus build slice 1 (regress --check)"}
+{"t": 1795903398.6966474, "ist": "03:33:18", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795903400.096624, "ist": "03:33:20", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795903403.2168925, "ist": "03:33:23", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795903404.022547, "ist": "03:33:24", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795903404.5069125, "ist": "03:33:24", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795903404.6933353, "ist": "03:33:24", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795903404.8319216, "ist": "03:33:24", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795903405.0162477, "ist": "03:33:25", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795903409.2582464, "ist": "03:33:29", "ev": "beat", "d": "relay: corpus locate"}
+{"t": 1795903410.9069102, "ist": "03:33:30", "ev": "beat", "d": "relay: corpus status"}
+{"t": 1795903413.835482, "ist": "03:33:33", "ev": "beat", "d": "relay: corpus slice A"}
+{"t": 1795903603.8939996, "ist": "03:36:43", "ev": "beat", "d": "corpus-slice: 6 of 55 converted"}
+{"t": 1795903605.5025747, "ist": "03:36:45", "ev": "beat", "d": "corpus-slice: 12 of 55 converted"}
+{"t": 1795903607.193007, "ist": "03:36:47", "ev": "beat", "d": "corpus-slice: 18 of 55 converted"}
+{"t": 1795903608.6952739, "ist": "03:36:48", "ev": "beat", "d": "corpus-slice: 24 of 55 converted"}
+{"t": 1795903610.095952, "ist": "03:36:50", "ev": "beat", "d": "corpus-slice: 30 of 55 converted"}
+{"t": 1795903611.399812, "ist": "03:36:51", "ev": "beat", "d": "corpus-slice: 36 of 55 converted"}
+{"t": 1795903612.8117955, "ist": "03:36:52", "ev": "beat", "d": "corpus-slice: 42 of 55 converted"}
+{"t": 1795903620.22184, "ist": "03:37:00", "ev": "beat", "d": "corpus-slice: 48 of 55 converted"}
+{"t": 1795903621.0003896, "ist": "03:37:01", "ev": "beat", "d": "corpus-slice: 54 of 55 converted"}
+{"t": 1795903631.3038123, "ist": "03:37:11", "ev": "beat", "d": "relay: corpus slice B"}
+{"t": 1795903851.3138, "ist": "03:40:51", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795903852.5957265, "ist": "03:40:52", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795903854.0240312, "ist": "03:40:54", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795903855.427365, "ist": "03:40:55", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795903858.3996465, "ist": "03:40:58", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795903859.102144, "ist": "03:40:59", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795903860.0354822, "ist": "03:41:00", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795903860.9193428, "ist": "03:41:00", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795903878.032038, "ist": "03:41:18", "ev": "beat", "d": "relay: counting before-first-para at HEAD"}
+{"t": 1795903888.4308774, "ist": "03:41:28", "ev": "beat", "d": "relay: locate w:before emission"}
+{"t": 1795903902.6115274, "ist": "03:41:42", "ev": "beat", "d": "relay: corpus-convert args"}
+{"t": 1795903918.0421236, "ist": "03:41:58", "ev": "beat", "d": "relay: regress --check WITH corpus built"}
+{"t": 1795903941.3603227, "ist": "03:42:21", "ev": "beat", "d": "relay: applying 600 patch + compile"}
+{"t": 1795904092.9807339, "ist": "03:44:52", "ev": "beat", "d": "relay: recording attempt"}
+{"t": 1795904093.1471906, "ist": "03:44:53", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795904108.5139844, "ist": "03:45:08", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795904110.4068751, "ist": "03:45:10", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795904113.378744, "ist": "03:45:13", "ev": "beat", "d": "relay: report numbers"}
+{"t": 1795904122.1227381, "ist": "03:45:22", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795904124.539181, "ist": "03:45:24", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1795904124.9358418, "ist": "03:45:24", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795904127.480539, "ist": "03:45:27", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795904132.0330422, "ist": "03:45:32", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795904134.1982143, "ist": "03:45:34", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1795904134.5778177, "ist": "03:45:34", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795904136.9109466, "ist": "03:45:36", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795904142.1076915, "ist": "03:45:42", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795904144.5176518, "ist": "03:45:44", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1795904144.895404, "ist": "03:45:44", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795904147.0940094, "ist": "03:45:47", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795904153.6175258, "ist": "03:45:53", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795904156.014674, "ist": "03:45:56", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1795904156.461411, "ist": "03:45:56", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795904158.7082453, "ist": "03:45:58", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}

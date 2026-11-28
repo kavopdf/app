@@ -1,4 +1,3 @@
-| 26 Nov 00:51 | fixer | attempt 60_text_column_right_edge -> reverted |
 | 26 Nov 01:25 | fixer | slot claimed - fixer running |
 | 26 Nov 01:45 | fixer | attempt 59_shape_anchor -> lead (0/? moved) |
 | 26 Nov 01:47 | fixer | attempt 59_shape_anchor -> lead (0/? moved) |
@@ -199,3 +198,4 @@
 | 29 Nov 02:49 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 29 Nov 03:02 | fixer | attempt 18_displacement -> lead (1/? moved) |
 | 29 Nov 03:05 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 29 Nov 03:13 | fixer | slot claimed - fixer running |
