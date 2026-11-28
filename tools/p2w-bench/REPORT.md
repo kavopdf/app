@@ -15,7 +15,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - kept change: 3 code commit(s) in this window, first: fixer 29nov: 18_displacement rank 1 is a no-op o vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; subagents: 2 deployed vs no FINDINGS filename carries 18_dA-04 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **2 disagreement(s)** - kept change: 4 code commit(s) in this window, first: fixer 29nov: record the two agents under their i vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; subagents: 2 deployed vs no FINDINGS filename carries 18_dA-04 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -149,7 +149,7 @@
 | fix - diagnose and change the engine | **2 min** | `#` |
 | measure or build - a conversion, screen or compile writes no beacon | **23 min** | `#########` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
-| report - the report and the chain | **12 min** | `#####` |
+| report - the report and the chain | **13 min** | `#####` |
 | other - not attributed to a tool | **0 min** | `#` |
 
 The unattributed row is 4 distinct beat(s) that matched no phase. They said:
