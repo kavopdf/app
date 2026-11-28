@@ -52,7 +52,7 @@
    "expected": "21:49",
    "deployed": "22:01",
    "status": "landed",
-   "finding": "FINDINGS/18_dA-02-18clauses-28NOV-relay.md",
+   "finding": "tools/p2w-bench/FINDINGS/18_dA-02-18clauses-28NOV-relay.md",
    "deployed_at": "2026-11-28T22:01",
    "landed_at": "2026-11-28T23:37"
   },
@@ -75,7 +75,7 @@
    "expected": "18:20",
    "deployed": "23:37",
    "status": "landed",
-   "finding": "FINDINGS/18_dA-02-18clauses-28NOV-relay.md",
+   "finding": "tools/p2w-bench/FINDINGS/18_dA-02-18clauses-28NOV-relay.md",
    "deployed_at": "2026-11-28T23:37",
    "landed_at": "2026-11-28T23:50"
   },
@@ -87,7 +87,7 @@
    "expected": "18:20",
    "deployed": "23:37",
    "status": "landed",
-   "finding": "FINDINGS/txtB-01-txt-half-28NOV-relay.md",
+   "finding": "tools/p2w-bench/FINDINGS/txtB-01-txt-half-28NOV-relay.md",
    "deployed_at": "2026-11-28T23:37",
    "landed_at": "2026-11-28T23:37"
   }

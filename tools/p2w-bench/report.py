@@ -446,6 +446,41 @@ def self_check():
         # hides its own failures is worse than none, because it reports "every field agrees".
         out.append(("self-check", "the subagent check raised %s" % type(_e).__name__,
                     "it did not run, so it cannot vouch for anything"))
+
+    # 11. THE CHARTER AT THE TOP OF FIXER-BRIEF MUST MATCH THE STORES.
+    #
+    # Measured 28 Nov: those three lines - corpus, "today", "the gap" - were literal numbers that
+    # nothing wrote and nothing checked. They said 213 PDFs, 6 clean of 192 scored in Google and
+    # 186 clean of 213 in txt; the stores held 214, 49 of 206 and 209 of 214, and the block
+    # contradicted itself (186 clean plus a gap of 186 against a corpus of 213). It had been wrong
+    # for eight days, in the one document that tells a run what it is for, and it was wrong in the
+    # direction that makes the work look hopeless.
+    #
+    # charter.py recomputes it, but a tool nobody calls is the same frozen number with more files.
+    # So the check runs here, on every report, and drift becomes a printed disagreement - the same
+    # shape as the .txt age row: not a claim that something is broken, a claim that a number reads
+    # as current and is not.
+    try:
+        import charter as _charter
+        _want = _charter.render(_charter.numbers())
+        _body = open(_charter.BRIEF, encoding="utf-8").read()
+        _m = _charter.BLOCK.search(_body)
+        if _m is None:
+            out.append(("charter", "FIXER-BRIEF.md has no corpus/today/gap block",
+                        "charter.py cannot find the block it keeps current, so nothing checks it"))
+        else:
+            _have = "\n".join(l.strip() for l in _m.group(0).splitlines())
+            _want = "\n".join(l.strip() for l in _want.splitlines())
+            if _have != _want:
+                _first = [l for l in _have.splitlines()
+                          if l.strip() and l not in _want.splitlines()]
+                out.append(("charter", "FIXER-BRIEF says: %s" % (_first[0] if _first else _have[:48]),
+                            "the stores say: %s - the charter every run reads first is stale; "
+                            "run charter.py --write"
+                            % [l for l in _want.splitlines() if l not in _have.splitlines()][:1]))
+    except Exception as _e:
+        out.append(("self-check", "the charter check raised %s" % type(_e).__name__,
+                    "it did not run, so it cannot vouch for anything"))
     return out
 
 

@@ -3,25 +3,25 @@
 ```
 # P2W Fixer - Run Report
 
-**29 Nov 2026 · slot 23:18 → running IST · 42 min**
+**29 Nov 2026 · slot 23:18 → running IST · 43 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
 ## Progress
 
-| Check-instances passing | **8481** of 9011 (94.1%) on 213 documents |
-| Check-instances still failing | **530** |
-| Kept attempts vs documents clean | **17** classes with a kept attempt, **57** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Check-instances passing | **8482** of 9011 (94.1%) on 213 documents |
+| Check-instances still failing | **529** |
+| Kept attempts vs documents clean | **18** classes with a kept attempt, **58** documents clean - a kept attempt is progress inside a class, not a finished document |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 2 code commit(s) in this window, first: txt: the ratchet could not speak, and it said so vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; subagents: 2 deployed vs no FINDINGS filename carries 18_dA-02, txtB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **0** — none |
-| **Fixed - Google, every applicable check** | **49** of the **206** re-measured on this engine - **0** of the 206 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **50** of the **206** re-measured on this engine - **0** of the 206 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 13 of the 212 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
@@ -34,6 +34,7 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 23:50 | **reverted** | 0/19 | instrument fix, not a document fix: the charter at the top of FIXER-BRIEF.md said 6 clean of 192 scored in Google and 186 clean of 213 in txt; the stores say 49 of 206 and 209 of 214. tools/p2w-bench/ |
+| 23:54 | **kept** | 1/None | Google merges adjacent table cells into one run; the 1.0 pt coverage test in _inside() refused a merged run 1.2 pt narrower (DejaVuSans->Verdana substitution) and charged 2 runs as LOST. Tolerance 1.0 |
 
 ## Why nothing moved, in this run's own words
 
@@ -126,12 +127,33 @@
 > The .txt half has had **no working regression check at all** since the instrument moved. Any future .txt
 > change would have hit the same wall, and the honest reading of that wall — "I cannot tell" — was being
 > printed as "something got worse".
+>
+> ## A tool nobody calls is the same frozen number with more files
+>
+> `charter.py` existing is not a fix. So check **11** now runs inside `report.py`'s self-check on every
+> report: it recomputes the block from the stores and, when they disagree, prints the disagreement the
+> way the .txt-age row is printed — not "something is broken", but "a number reads as current and is not".
+>
+> It fired on its first run, on a number I had set twenty minutes earlier. The charter said **49** clean of
+> 206 in Google; the store said **50**. A document had gone clean in the meantime — `391_survey_questionnaire_grid`,
+> 41/42 → 42/42, from commit `a5f43455` — and nothing would have moved the charter for another eight days.
+> `charter.py --write` set it to 50 and the gap to 164.
+>
+> With that check live and the two findings under their agent ids, the self-check row now reads, for the
+> first time in this store:
+>
+> ```
+> | Self-check | every field agrees with its second source |
+> ```
+>
+> That is the whole argument for this run: the number a run steers by is now measured, and something
+> refuses when it stops being measured.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1 min ago** |
+| Measured | **2 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -149,7 +171,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 23:18 → running · 42 min |
+| Slot window | 23:18 → running · 43 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 41 |
 | Longest silence | **13.9 min** — from 23:23:17, after `pending.py: reading the pending gate` |
@@ -165,7 +187,7 @@
 | fix - diagnose and change the engine | **9 min** | `#####` |
 | measure or build - a conversion, screen or compile writes no beacon | **23 min** | `############` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **3 min** | `##` |
+| report - the report and the chain | **4 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change |
