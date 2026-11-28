@@ -1397,6 +1397,30 @@ recovers, or a tool that accepts a local path or file bytes directly instead of 
 the Google measurement advances at whatever rate the bridge allows, not at sixty documents a run, and
 `--plan` remains the honest count.
 
+### OVERTURNED - 28 Nov 15:08 IST. The loop works. And the 403 that made three runs call it a permission problem is a path rule.
+
+**The overturn condition above was met exactly as written.** `bank-statement-5-pages` went through
+upload -> create -> export -> collect end to end and scored **42 of 47**, failing exactly the five checks already
+stored for it, `med_dy -54.1`, on the same engine. **The path reproduces the stored number, so it measures the
+same thing.**
+
+**Three earlier runs read the failure as a permission problem. It is not.** The platform `upload` tool mints the
+`s3key`, and:
+
+- **it is not importable**, and **it is not named `GOOGLEDRIVE_*`** - so a run that looks only at the Drive tool
+  list concludes the s3key does not exist;
+- **it refuses a file under `/scratch/work` before any Drive call is made**, and
+- **that refusal arrives as the Drive tool's 403 `file key does not belong to this project or session`**, which
+  reads like an authorisation failure and is a **path rule**.
+
+**So: stage from `/scratch/output`, use the platform `upload` tool, and read that 403 as "wrong directory", not as
+"no permission".** A run that reads it as permissions concludes the whole Google loop is blocked and reports a
+blocker that is not there - which is what this entry did for a day.
+
+**The single-slot finding below still holds** and is worth keeping: one upload per message, consumed by the create
+that follows it. **The batch-gather advice in `GVERIFY-BRIEF.md` predates that measurement and should be read
+against it.**
+
 ## 2026-11-27 09:10 IST - the fixer slot was held by a run that stopped speaking mid-slice; released
 
 The :50 fixer claimed the slot at 08:34 IST. Its last beat was at 08:40:38 IST with
