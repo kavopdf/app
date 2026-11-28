@@ -12017,3 +12017,7 @@
 {"t": 1795901506.9248753, "ist": "03:01:46", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
 {"t": 1795901516.5031888, "ist": "03:01:56", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1795901539.1659284, "ist": "03:02:19", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795901543.1135614, "ist": "03:02:23", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1795901543.2226548, "ist": "03:02:23", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795901543.328041, "ist": "03:02:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795901543.9129584, "ist": "03:02:23", "ev": "beat", "d": "classrow.py: refreshing the class file"}
