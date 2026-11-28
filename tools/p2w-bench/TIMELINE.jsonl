@@ -11268,3 +11268,40 @@
 {"t": 1795871138.4494126, "ist": "18:35:38", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1795871138.5639365, "ist": "18:35:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1795871139.1595643, "ist": "18:35:39", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1795870093.1696923, "ist": "18:18:13", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1795870093.4738042, "ist": "18:18:13", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795870093.6542976, "ist": "18:18:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795870102.0458918, "ist": "18:18:22", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1795870114.2647278, "ist": "18:18:34", "ev": "beat", "d": "relay: pod-prep, fetching corpus"}
+{"t": 1795870116.4792337, "ist": "18:18:36", "ev": "beat", "d": "relay: pod-prep step (engine compile)"}
+{"t": 1795870383.046585, "ist": "18:23:03", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795870383.4490235, "ist": "18:23:03", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795870383.960123, "ist": "18:23:03", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795870384.5553746, "ist": "18:23:04", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795870384.9772966, "ist": "18:23:04", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795870385.3125005, "ist": "18:23:05", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795870385.622501, "ist": "18:23:05", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795870385.9310648, "ist": "18:23:05", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795870390.8899293, "ist": "18:23:10", "ev": "beat", "d": "relay: reading classpick/report"}
+{"t": 1795870397.5357614, "ist": "18:23:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795870402.7572165, "ist": "18:23:22", "ev": "beat", "d": "relay: pending gate"}
+{"t": 1795870403.1056988, "ist": "18:23:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795870406.514564, "ist": "18:23:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795870422.1094754, "ist": "18:23:42", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795870422.2137625, "ist": "18:23:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795870428.9498985, "ist": "18:23:48", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795870429.1147246, "ist": "18:23:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795870430.2163181, "ist": "18:23:50", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795870430.3544044, "ist": "18:23:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795870431.296269, "ist": "18:23:51", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795871960.787958, "ist": "18:49:20", "ev": "beat", "d": "relay: agent A returned, filing its finding"}
+{"t": 1795871975.3581455, "ist": "18:49:35", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795871975.4973447, "ist": "18:49:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795872097.2375412, "ist": "18:51:37", "ev": "beat", "d": "relay: reading the Google loop recipe"}
+{"t": 1795872115.8912635, "ist": "18:51:55", "ev": "beat", "d": "relay: converting probe docs for the Term B test"}
+{"t": 1795872196.303401, "ist": "18:53:16", "ev": "beat", "d": "relay: scoring the two Google renders"}
+{"t": 1795872250.080116, "ist": "18:54:10", "ev": "beat", "d": "relay: scoring arm 2 (row height + before)"}
+{"t": 1795872292.9234338, "ist": "18:54:52", "ev": "beat", "d": "relay: scoring arm 3 (mid row shrink)"}
+{"t": 1795872313.9694412, "ist": "18:55:13", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795872325.1100202, "ist": "18:55:25", "ev": "beat", "d": "relay: recording the attempt"}
+{"t": 1795872325.3309264, "ist": "18:55:25", "ev": "beat", "d": "attempt.py: recording an attempt"}
