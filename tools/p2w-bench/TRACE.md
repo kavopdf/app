@@ -400,6 +400,7 @@
 | 28 Nov 16:47 | fixer | build-engine | engine built in 36s |
 | 28 Nov 16:47 | fixer | attempt | 18_displacement -> lead |
 | 28 Nov 17:02 | fixer | claim | fixer claimed the slot |
+| 28 Nov 17:16 | baseline | claim | baseline claimed the slot |
 | 28 Nov 17:33 | fixer | build-engine | started |
 | 28 Nov 17:33 | fixer | build-engine | engine unchanged, compile skipped |
 | 28 Nov 17:35 | fixer | build-engine | started |
