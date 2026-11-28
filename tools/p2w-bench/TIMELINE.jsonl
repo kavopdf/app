@@ -11510,3 +11510,7 @@
 {"t": 1795884572.5080595, "ist": "22:19:32", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1795884584.9494176, "ist": "22:19:44", "ev": "beat", "d": "committing the 32 instrument fix"}
 {"t": 1795884588.4689364, "ist": "22:19:48", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795884591.2686417, "ist": "22:19:51", "ev": "attempt", "d": "32_stroke_lines -> kept"}
+{"t": 1795884591.4706335, "ist": "22:19:51", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795884591.5888722, "ist": "22:19:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795884592.339063, "ist": "22:19:52", "ev": "beat", "d": "classrow.py: refreshing the class file"}
