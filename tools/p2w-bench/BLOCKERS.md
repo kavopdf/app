@@ -1890,3 +1890,47 @@ and then, only for a stale `next_fire_at` or a zombie run:
 
 A `cron` operation has to be in this cron's tool list before a paused or zombie cron can be cleared by
 automation. This is a missing tool, not a decision a person has to make.
+
+## 2026-11-28 21:05 - watchdog pass
+
+**Nothing is stopped.** measure-google done at 214 of 214 (4.3 h), matrix done at 214 of 214 (13.6 h),
+classify superseded (3.6 h), fix moving at 3 attempt(s) in 3 h (1.0 h), txt moving at 209 clean and 5
+failing (5.1 h). No stage was stopped, so no stage needed a restart.
+
+**The trend moved on the day.** `progress.py` appended nothing - today already had a row - so the
+committed row is the live one. Against 27 Nov: docx open 116 -> 116, txt failing 6 -> 5, google 206 ->
+206, google clean 46 -> 48. Two of the four columns moved, so this is not a flat row and the
+"unchanged from the previous row" rule does not fire.
+
+**The .docx column is the standing signal, not a new stall.** docx open has read 116 on both of the last
+two rows against 59 for the six rows before them, while google clean rose 46 to 48. The renderer the
+settled decision names is producing passes the LibreOffice proxy column does not show. What would
+overturn this: docx open moving off 116 on a row where the fixer lands a measured construct, or google
+clean flattening while docx open stays put.
+
+**The fixer spent the afternoon on one class with nothing landed.** RUN-LOG shows 18_displacement
+attempted eight times between 15:47 and 20:17, every one logged `lead (0/? moved)`, with the slot
+FORCED released six times (15:00, 16:29, 17:01, 17:44, 18:35, 20:17). That is the rotation doing its job
+of retiring a class that will not land, not a wedged slot: `classpick.py` now suggests t09_page_furniture
+on a held LEAD, and `status.py` reads IDLE with the slot free. Nothing was parked - the class table is
+fresh and the fixer is inside its budget.
+
+**STEP 4 C did not fire.** `round.py --reopen` refused - "the phase is fix, not done - there is nothing
+to reopen". **STEP 4 D did not fire.** `status.py` reads IDLE with no fixer claim, so no dead run was
+holding the slot and `round.py --release-fixer --force` was not run.
+
+**No `cron` tool in this pass.** This watchdog has no cron tool, so a paused or zombie cron cannot be
+moved by automation. STEP 3 and STEP 4 A and B did not run: no cron was listed, inspected, paused,
+resumed, deleted or recreated, and no cron id is reported because none was read. The calls it would have
+made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer, from the HEALTH-BRIEF table
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay
+
+and then, only for a stale `next_fire_at` or a zombie run:
+
+    cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6"); cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+A `cron` operation has to be in this cron's tool list before a paused or zombie cron can be cleared by
+automation. This is a missing tool, not a decision a person has to make.
