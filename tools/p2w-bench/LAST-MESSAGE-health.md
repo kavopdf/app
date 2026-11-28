@@ -1,21 +1,21 @@
 # P2W Watchdog - Run Report
 
-**29 Nov 2026 · 00:14 IST**
+**29 Nov 2026 · 03:08 IST**
 
-> **1 stage(s) stopped: classify**
+> Nothing is stopped.
 
-The pipeline is moving: the fixer landed a construct this evening and the .txt half shed a failing document. The one red row is classify, and it is red because the round is in its fix phase, where the classifier's own brief tells it to stand down, while the fixer keeps committing fresh measurements the class table cannot catch up with. No cron restart would change that, and this watchdog has no cron tool to try one. I reopened nothing, released nothing and moved no phase; the details are in BLOCKERS.md.
+Nothing is stopped, and that is the whole of the measurement. The fixer is alive and taking attempts, the text stage is still trimming failures, and the Google measurement is complete. Two things this pass could not settle sit outside that picture: the open gate blocker recorded before this run means an attempt can be made and still not land as a commit, and this run has no cron tool, so whether the schedules themselves are firing, paused or wedged with a free slot is not known here - the repository looks the same either way. Both are in BLOCKERS.md. A quiet fix stage next pass, with the same open document count, is the signal to look at the gate rather than the fixer.
 
 ## Stages
 
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 214 of 214 | 0.3 h |
-| matrix | done | 214 of 214 | 16.7 h |
-| classify | **stopped** |  | 6.7 h |
-| fix | moving | 8 attempt(s) in 3 h | 0.2 h |
-| txt | moving | 209 clean, 5 failing | 0.2 h |
+| measure-google | done | 214 of 214 | 3.2 h |
+| matrix | done | 214 of 214 | 19.6 h |
+| classify | superseded |  | 0.6 h |
+| fix | moving | 6 attempt(s) in 3 h | 0.1 h |
+| txt | moving | 209 clean, 5 failing | 2.3 h |
 
 ## Trend
 
@@ -29,5 +29,5 @@ The pipeline is moving: the fixer landed a construct this evening and the .txt h
 ## What this pass did
 
 * Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
-* **A stage is stopped** - see BLOCKERS.md.
+* Nothing needed moving.
 
