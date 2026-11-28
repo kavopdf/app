@@ -1,10 +1,10 @@
 # P2W Baseline - Run Report
 
-**28 Nov 2026 · 20:52 IST**
+**29 Nov 2026 · 05:01 IST**
 
 > 98 of 214 documents are at or under 1% share@5px in LibreOffice. The corpus is -24.3% closer to the 15 Nov baseline than it started.
 
-This was a fix-phase run, so nothing here was re-measured for the .docx half: the phase is still with the fixer, and a baseline run does not claim the round or advance it. What this run did do is rebuild the corpus from the release zips and re-score the .txt half from scratch, then compare it with the table already committed - the re-score reproduced the committed rows document for document, with nothing newly clean and nothing newly failing, so there was no table change to commit. The remaining .txt failures are real defects for the fixer, not a stale instrument. The commit gate passed on this tree, and the baseline slot was released at the end.
+This was a fix-phase run, so the phase stays with the fixer and this run neither claimed the round nor advanced it. It did claim the baseline slot and rebuild the corpus from the release zips, then re-measure every document with the engine as it stands - that measurement is the evidence behind the `.txt` re-score, and it is not committed here because a fix-phase run does not publish the `.docx` table. The `.txt` half was re-scored from scratch against the current verifier and reproduced the committed rows document for document: nothing newly clean, nothing newly failing, so there was no table change to commit and the remaining `.txt` failures are real defects rather than a stale instrument. One document, the account-opening form, could not be rendered through the pipeline's own soffice profile within any per-command budget and needed a direct soffice render before it could be measured at all - worth knowing, because that class of document is invisible to the measurement otherwise. The conversion loop and the render write no beacon, so this run's work does not show up in the stage ages.
 
 ## Corpus
 
@@ -16,7 +16,7 @@ This was a fix-phase run, so nothing here was re-measured for the .docx half: th
 | .txt clean | **209** |
 | .txt failing | **5** |
 | Google measured | **206** of 214 |
-| Google clean | **48** |
+| Google clean | **50** |
 
 ## Against the 15 Nov baseline
 

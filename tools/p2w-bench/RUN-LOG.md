@@ -1,5 +1,3 @@
-| 26 Nov 01:25 | fixer | slot claimed - fixer running |
-| 26 Nov 01:45 | fixer | attempt 59_shape_anchor -> lead (0/? moved) |
 | 26 Nov 01:47 | fixer | attempt 59_shape_anchor -> lead (0/? moved) |
 | 26 Nov 01:48 | fixer | attempt 59_shape_anchor -> lead (0/? moved) |
 | 26 Nov 01:53 | fixer | slot FORCED released - see INCIDENTS.md for why |
@@ -200,3 +198,4 @@
 | 29 Nov 03:05 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 29 Nov 03:13 | fixer | slot claimed - fixer running |
 | 29 Nov 03:46 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 29 Nov 04:19 | baseline | slot claimed - baseline running |
