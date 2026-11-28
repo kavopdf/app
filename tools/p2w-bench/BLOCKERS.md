@@ -1934,3 +1934,63 @@ and then, only for a stale `next_fire_at` or a zombie run:
 
 A `cron` operation has to be in this cron's tool list before a paused or zombie cron can be cleared by
 automation. This is a missing tool, not a decision a person has to make.
+
+## 2026-11-29 00:15 IST - watchdog pass: classify is the one red row, and it is a phase artefact, not a dead cron
+
+**The picture, from `health.py --json`.** corpus 214. measure-google **done** at 214 of 214 (0.3 h).
+matrix **done** at 214 of 214 (16.7 h), all 214 carrying the engine in the tree. classify **stopped**,
+6.7 h. fix **moving**, 8 attempt(s) in 3 h (0.1 h). txt **moving**, 209 clean and 5 failing (0.2 h).
+`health.py --stalled` exits 1 naming classify. `round.py --phase` is `fix` - round 1 of 3, 117 open
+classes. `stage.py` prints `next: classify 156 failing documents - the table is older than the results`.
+`status.py` reads IDLE with no fixer claim, so the slot is free.
+
+**Why classify reads stopped, and why it is not a dead classifier.** `benchmarks/DEFECT-CLASSES-GOOGLE.md`
+was last committed 2026-11-28 12:02 UTC. The newest `benchmarks/gverify/` result was committed 18:28 UTC
+(`a5f43455`, the fixer's 17_matched_runs landing); the one before it was 16:49 UTC. So the table was
+current at 12:02, went stale the moment the fixer committed a result at 16:49, and `health.py` reads
+`stopped` because the table is older than the results and older than six hours. One classifier slot
+(`:40` at 17:40 UTC) has elapsed since the results landed.
+
+**But the classifier cannot clear it in this phase, and that is its brief working.** `CLASSIFIER-BRIEF.md`
+step one: "If the phase is not `classify`, output exactly `not my turn - phase is <PHASE>` and STOP."
+The round has been in `fix` since 22:03 IST. So no classifier run - alive or dead - will regenerate the
+table until the phase returns to `classify` on the next remeasure. A pause/resume or a recreate of the
+classifier cron would change nothing, because the cron's first instruction is to stand down. This is the
+same reading the 27 Nov 15:45 pass took, and that row cleared itself on the next remeasure without anyone
+touching a cron.
+
+**What it costs the fixer: nothing measurable this pass.** `classpick.py` suggests `t09_page_furniture`,
+and its reason is "it holds an open LEAD - a construct measured and not yet landed", not a count read off
+the stale table. The fixer is finishing a measured lead, so the stale table is not steering the pick.
+
+**Decision: nothing was restarted, released, reopened or re-measured.** STEP 4 C did not fire -
+`round.py --reopen` refused: "the phase is fix, not done - there is nothing to reopen." STEP 4 D did not
+fire - `status.py` reads IDLE with no claim, so no dead run holds the slot and `round.py --release-fixer
+--force` was not run. The round phase was not moved: `--remeasure` would blank this round's classify work
+and force a corpus pass, and the evidence does not support it.
+
+**No `cron` tool in this pass.** This watchdog has no cron tool, so a paused or zombie cron cannot be
+moved by automation. STEP 3 and STEP 4 A and B did not run: no cron was listed, inspected, paused,
+resumed, deleted or recreated, and no cron id is reported because none was read. The calls it would have
+made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M733RFR3D71C2E0T2TQ9PW0R")   # classifier, from the HEALTH-BRIEF table
+
+and then, only for a stale `next_fire_at` or a zombie run:
+
+    cron(action="pause", cron_id="01M733RFR3D71C2E0T2TQ9PW0R"); cron(action="resume", cron_id="01M733RFR3D71C2E0T2TQ9PW0R")
+
+This is a missing tool, not a decision waiting for a person.
+
+**What would overturn this reading.** The phase returning to `classify` and the classifier failing to
+commit a `DEFECT-CLASSES-GOOGLE.md` newer than the results within its slot - that would be a dead
+classifier, and the only pass that can see it. Or a `classpick.py` whose reason cites a count from the
+stale table rather than a held lead, which would mean the staleness is steering the fixer.
+
+**The trend row was amended, not appended.** `progress.py` found today's row already present and appended
+nothing; `cronreport.py` flagged it stale (committed google clean 48, the data 50), so `progress.py
+--amend` rewrote today's row from the live tables: "amended: was docx 116, txt 5, google 206/48". It now
+reads 116 open, 5 txt failing, 206 google, 50 clean. No past row was touched. Against 27 Nov: docx open
+116 -> 116, txt failing 6 -> 5, google 206 -> 206, google clean 46 -> 50. Three of the four columns moved
+or held with txt falling and clean rising, so the flat-row signal does not fire.
