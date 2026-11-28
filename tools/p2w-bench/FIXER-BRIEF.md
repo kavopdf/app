@@ -144,6 +144,21 @@ Six, and they are not preferences - each one is a mistake this project has alrea
    how evidence disappears and how the next run repeats this one.
 6. **No secret in the repo, and nothing in the user's Drive root.**
 
+   **AND WHEN YOU CLEAN UP YOUR OWN PROBES, DO IT BY EXACT FILE ID. NEVER BY A NAME QUERY.**
+
+   **On 28 Nov a run trashed its nine probe copies with `name contains 'relay-probe-'`. Drive's `contains` is
+   token-based, so it also matched `probe-ladder-relay-2` and `394_map_with_legend (relay tblpPr probe)` - two
+   files that run did not create. It restored both within the minute and verified `trashed = false`, so nothing
+   was lost, and that was luck rather than a rule: the query matched what it matched.
+
+   **A name query is a guess about which files are yours. A file id is a fact.** Capture the id of every probe
+   you upload, keep the list, and delete exactly those ids. **If you did not record the id, leave the file** -
+   a leftover probe costs nothing, and the alternative is deleting somebody else's work.
+
+   **The same applies to anything else you tidy: exact ids, never a pattern.** A `contains` on a name, a glob on
+   a path, a `like` on a row - each one is a filter that can match more than you meant, and the cost of being
+   wrong is not recoverable by being careful next time.
+
 **Everything else is yours.** Which class, which construct, which approach, which tool, which document to
 prove it on, whether to write a new tool, whether to change a table, whether the rotation is right, whether
 the instrument is lying - all of it. There is no person behind this pipeline to ask. Decide on evidence,
