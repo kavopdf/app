@@ -649,6 +649,20 @@ def claim(name):
             _prev = _j.load(open(_rp, encoding="utf-8"))
             if _prev.get("started") and _prev.get("ended") is None:
                 _prev["ended_how"] = "killed - never released the slot"
+                # AND RECORD WHEN IT STOPPED, OR NOBODY CAN EVER MEASURE A SLOT.
+                # Measured 28 Nov: of 60 runs in RUN-HISTORY.json, 60 had started_ts and 0 had ended_ts -
+                # not one, ever. So every question about run length ("why are the slots 13 and 46 minutes
+                # against a 90-minute target?") was unanswerable from the record, and three reports guessed
+                # at the cause. This branch is the only place a dead run is archived, and it wrote the label
+                # without the time.
+                #
+                # The honest timestamp is the LAST HEARTBEAT, not now: a run that died at 15:20 and was
+                # found at 15:47 stopped at 15:20, and `now` would overstate its life by 27 minutes. Fall
+                # back to now only when there is no beat to read, and say which one was used.
+                import time as _t
+                _beat = _prev.get("last_beat_ts") or _prev.get("fixer_last_beat")
+                _prev["ended_ts"] = float(_beat) if _beat else _t.time()
+                _prev["ended_source"] = "last heartbeat" if _beat else "found dead, no beat"
                 _prev["ended"] = _prev.get("ended") or "(never)"
                 _hp = os.path.join(HERE, "RUN-HISTORY.json")
                 try:
