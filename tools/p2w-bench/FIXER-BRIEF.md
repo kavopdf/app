@@ -1279,8 +1279,13 @@ floor is your decision, and the decision has been "done" after one attempt.
 2. `python3 tools/p2w-bench/classpick.py --leverage` - what is the next class worth in CLEAN documents? If
    your attempt moved its class, the next attempt is the same class with the next construct. If it did not,
    the next attempt is the class the arithmetic says is worth more.
-3. `python3 tools/p2w-bench/runclock.py` - if it says less than 70 minutes and you are about to write the
-   report, **you are stopping early**. A 90-minute run is four to six attempts.
+3. `python3 tools/p2w-bench/runclock.py` - it prints the elapsed minutes and **no stopping point, because
+   there is not one**. It used to say "less than 70 minutes and you are stopping early"; **that number is gone
+   and this line was still quoting it.** The only checkpoint in the tool is **60 minutes**, and its own words are
+   "CHECKPOINT PASSED. Not a reason to stop - a reason to make sure the report is already complete and
+   committed." **So: refresh and commit the report after every attempt, and keep working.** A 90-minute run is
+   four to six attempts; the run ends when the platform ends it or the engine genuinely blocks, never because a
+   clock said so.
 
 **The setup is where the time goes, so spend it once and use what it bought.** The brief is 2,193 lines and
 you read it every run; the six reports are now one `--unread` call instead of six opens; `report.py` prints
