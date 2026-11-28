@@ -199,3 +199,4 @@
 | 28 Nov 17:44 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 28 Nov 18:05 | fixer | slot claimed - fixer running |
 | 28 Nov 18:32 | fixer | attempt 60_text_column_right_edge -> lead (0/? moved) |
+| 28 Nov 18:35 | fixer | slot FORCED released - see INCIDENTS.md for why |
