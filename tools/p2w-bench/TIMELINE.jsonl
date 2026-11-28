@@ -11488,3 +11488,25 @@
 {"t": 1795883526.9984763, "ist": "22:02:06", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1795883527.3847833, "ist": "22:02:07", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1795883529.4304476, "ist": "22:02:09", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795883587.8865569, "ist": "22:03:07", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1795883588.0803602, "ist": "22:03:08", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795883588.1985447, "ist": "22:03:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795883600.2419114, "ist": "22:03:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795883604.0985358, "ist": "22:03:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795884042.0500183, "ist": "22:10:42", "ev": "beat", "d": "building 49_ docx to measure in Google"}
+{"t": 1795884070.7595584, "ist": "22:11:10", "ev": "beat", "d": "collecting Google render for 49_"}
+{"t": 1795884133.1426682, "ist": "22:12:13", "ev": "beat", "d": "building 407_ before-state"}
+{"t": 1795884192.599709, "ist": "22:13:12", "ev": "beat", "d": "rendering 407_ in Google to measure the 32 change"}
+{"t": 1795884290.0833895, "ist": "22:14:50", "ev": "beat", "d": "scoring 331/400/600 for the 32 change"}
+{"t": 1795884334.1000166, "ist": "22:15:34", "ev": "beat", "d": "running regress gate before commit"}
+{"t": 1795884553.4447162, "ist": "22:19:13", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795884555.1066294, "ist": "22:19:15", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795884556.5930054, "ist": "22:19:16", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795884558.4711907, "ist": "22:19:18", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795884568.070408, "ist": "22:19:28", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795884568.2840383, "ist": "22:19:28", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795884568.5084727, "ist": "22:19:28", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795884568.70883, "ist": "22:19:28", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795884572.5080595, "ist": "22:19:32", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795884584.9494176, "ist": "22:19:44", "ev": "beat", "d": "committing the 32 instrument fix"}
+{"t": 1795884588.4689364, "ist": "22:19:48", "ev": "beat", "d": "attempt.py: recording an attempt"}
