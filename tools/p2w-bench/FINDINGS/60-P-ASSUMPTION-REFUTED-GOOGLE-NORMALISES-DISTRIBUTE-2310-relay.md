@@ -46,6 +46,26 @@ lines reach **543.78 pt against a 540.00 column** (+3.78 pt overrun, inside the 
 Google justifies *intermediate* lines correctly. It is only the **last (or only) line** that stays at natural
 width, and that is the line a table of amounts, an address block or a heading actually is.
 
+### The same bytes in LibreOffice, for the contrast
+
+`soffice --headless --convert-to pdf` on the identical probe file, read the same way:
+
+| paragraph | LibreOffice x1 | Google x1 | column edge |
+|:--|--:|--:|--:|
+| P1left | 411.24 | 415.95 | 540.00 |
+| P2both | 418.23 | 423.00 | 540.00 |
+| **P3dist** | **539.12** | **418.11** | 540.00 |
+| **P4dist0** | **539.05** | **425.10** | 540.00 |
+| P5both0 | 425.22 | 429.99 | 540.00 |
+| P6dist, last line | 539.27 | 519.86 | 540.00 |
+
+LibreOffice pins the `distribute` line to **539.12 of 540.00** — 0.88 pt short — and stretches the multi-line
+paragraph's **last** line too (539.27). Google leaves the same paragraph **121.89 pt** short and its last line
+20.14 pt short. Same file, same day, one renderer 0.9 pt from the column edge and the other 122 pt from it.
+
+That is the whole reason 60-P measured 42/42 in the proxy: **the proxy honours the construct and the phone
+does not keep it.** A 42/42 in LibreOffice is not evidence about `w:jc` at all.
+
 ## Why this matters beyond 60-P
 
 - **`60_text_column_right_edge` has no construct Google honours for a single-line paragraph.** The four
