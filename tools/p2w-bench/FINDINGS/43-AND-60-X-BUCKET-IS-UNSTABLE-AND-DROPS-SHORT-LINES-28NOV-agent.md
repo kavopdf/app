@@ -65,3 +65,54 @@ one. And `43_within_10pt_x` is charged on 13 with 7 documents.
 
 **If the bucket is unstable, part of that 59 is the instrument, not the documents.** That is why this is worth a
 slot to settle rather than a patch to guess at.
+
+## Reproduced on purchase-order, and the mechanism is a tie between two buckets
+
+Measured the source PDF directly, with the same line collector the check uses.
+
+    purchase-order.pdf   1 page, 595.3 x 841.9, 106 text lines
+
+    lines UNDER 10 pt (invisible to the check)    19   (18 percent)
+    lines 10 pt or wider (judged)                 87
+
+**The 19 dropped lines are the invoice's own amounts.** Seven of them are the quantity `18` at 7.78 pt on
+x = 466.3, and one is `Sl.` at 8.56 pt. **A purchase order's numbers are the content, and this check cannot see
+them.**
+
+And the bucket distribution of the 87 judged lines:
+
+    round(midpoint) 335  ->  9 lines
+    round(midpoint) 534  ->  9 lines
+    round(midpoint)  92  ->  8 lines
+    round(midpoint) 389  ->  7 lines
+
+**The mode is a tie: two buckets hold nine lines each.** `statistics.mode` resolves a tie by returning the first
+value it meets, so **which bucket wins depends on the order the lines were collected in, not on the page.**
+One line crossing a rounding boundary flips the reported mode from 335 to 534 - **a 199 pt difference** - on a
+document that did not move.
+
+**And one line sits exactly on a boundary:** the most exposed line needs a shift of **0.00 pt** to move to the next
+bucket. It is already there.
+
+**That is the +103.36 against a real +2.79.** The charge is not the page moving; it is the mode flipping between
+two buckets that hold the same number of lines.
+
+## What this settles, and what it does not
+
+**Settled:** the location, the 18 percent blind spot, the tie, and the 0.00 pt exposure. **All measured on the
+source, not inferred.**
+
+**Not settled: the fix.** Changing the mode logic or the width floor re-scores `43` and `60` on all 213 documents,
+and that needs a full re-measure before and after with `regress.py --check` passing. **No engine and no Google
+batch were available in this session, so the change was not made.**
+
+**Two candidates, in order of how much they cost:**
+
+1. **Refuse to judge when the mode is tied.** A tie means the bucket is ambiguous, and an ambiguous bucket must not
+   charge a document. **Smallest change, and it can only ever remove a false charge, never add one.**
+2. **Stop bucketing by a rounded midpoint and compare the same line across source and render.** The pairing already
+   exists in `pairs`; the bucket throws it away. **This is the real fix and it is a design change.**
+
+**The 10 pt floor is a separate question and needs its own decision:** dropping a line under 10 pt wide is
+reasonable for *position* - a short word's left edge is noisy - but it means an invoice's amounts are never
+compared at all. **The honest answer may be to judge them with a wider tolerance rather than to skip them.**
