@@ -1,48 +1,122 @@
-# Fixer report - 2026-11-28 19:15
+# Fixer report - 2026-11-28 22:03
 
 ```
 # P2W Fixer - Run Report
 
-**28 Nov 2026 · slot 19:15 → 22:01 IST · 2h 46m**
+**28 Nov 2026 · slot 22:03 → running IST · 18 min**
 
-> No change was kept this run. The numbers below say what was tried.
+> **1 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Progress
 
-| Check-instances passing | **8480** of 9011 (94.1%) on 213 documents |
-| Check-instances still failing | **531** |
-| Kept attempts vs documents clean | **17** classes with a kept attempt, **56** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Check-instances passing | **8481** of 9011 (94.1%) on 213 documents |
+| Check-instances still failing | **530** |
+| Kept attempts vs documents clean | **17** classes with a kept attempt, **57** documents clean - a kept attempt is progress inside a class, not a finished document |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 4 vs ATTEMPTS.json history 3; kept change: 4 code commit(s) in this window, first: p2w-bench: 18_displacement patch C refuted in Go vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 8.2 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 8.6 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **1** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **0** — none |
-| **Fixed - Google, every applicable check** | **48** of the **206** re-measured on this engine - **0** of the 206 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **49** of the **206** re-measured on this engine - **0** of the 206 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 13 of the 212 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (62 still open), not a new class |
-| Findings vs landing | **79** finding(s) on this class and **0** documents moved - writing is cheaper than landing, and nothing else says so |
+| Working on | `32_stroke_lines` - taken from the pending list (62 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `32_stroke_lines` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 20:00 | **lead** | 0/1 | rowTopPt is one pitch not 0.8 of one: proved on emitted XML (spacer 127->61 tw = 3.30 pt up, matching the 18:55 run's +4.2 pt Google dy in sign and size); patch saved, gate needs a full measure to sta |
-| 21:21 | **lead** | 0/200 | field-pin tab stops emitted (21 w:tab on the target) but share5 unmoved on it (4.97->4.97) and 4 documents worse on 200 scored; patch reverted, FINDINGS/47-margins-TAB-FIELD-PINS-REFUTED-ON-CORPUS-28N |
-| 22:00 | **lead** | 0/None | patch C (cell fill = line box) proved in LibreOffice by sub-agent A (bus-timetable 41->42/42, med_dy +3.2->-0.0) and REFUTED in Google on the same bytes: control +3.22 -> -5.37 pt, still 41/42. before |
+| 22:19 | **kept** | 1/1 | Google exports the 4.00pt accent strip as a 4.50pt image band; RULE_BAND_REN 4.25 dropped it. Width test made relative for picture bands only; 49_ 41/42 -> 42/42 in Google, other four 32-failures unch |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> > **A document was never broken and the check could not see it.** `49_coloured_background_block_paragraph`
+> > draws a shaded block with a 4.00 pt accent strip down its left edge. The source has three isolated rules:
+> > the strip (`v`, x=52, y 146→262, t=4.00), a 0.9 pt rule at y=84 and a 0.5 pt rule at y=793.9. The Google
+> > export keeps the two thin ones and was scored as having lost the fat one — the exact inverse of what a real
+> > loss looks like. It is in the export, as an anchored-shape image:
+> >
+> >     xref 11  bbox Rect(49.625, 145.625, 54.125, 262.625)   -> 4.50 pt wide, 117 pt tall
+> >
+> > 4.50 > `RULE_BAND_REN` (4.25), so `_stroke_pictures()` never returned it as a band and the source's rule
+> > had no candidate on its page. Both PDFs cropped at 150 dpi over the strip's own box are the same picture:
+> > same edge, same width, same place. The ink was right; the measurement was wrong.
+> >
+> > ## Why this class, and why it is not a class this time
+> >
+> > The last run's table closed every large prize with a measurement: `18_displacement` (47.1) has a collectable
+> > subset of **0**; `60_text_column_right_edge` (21.1) is closed by Google deleting embedded faces;
+> > `59_shape_anchor` (15.6) is an instrument, not a construct; `04_chars_missing` (11.2) has 0 solo documents.
+> >
+> > So I asked the question the brief puts before every attempt — *if this works, which documents become CLEAN?*
+> > — and answered it from the store instead of from the leverage table: **33 of 206 documents are exactly one
+> > check from clean, and 24 of those 33 are already refuted by a finding.** The genuinely reachable set is **9
+> > documents**, and `32_stroke_lines` holds **2** of them (`49_coloured_background_block_paragraph`,
+> > `407_id_card_front_back`) with no recorded mechanism either way — the only class in the reachable set with
+> > two solo documents and no refutation against it.
+> >
+> > ## What the change is
+> >
+> > The width test becomes **relative, and only for picture bands**: `_rule_segments(..., pic_band=8.0)` makes
+> > picture bands up to 8 pt *candidates*, tagged `pic`, and `_rules_lost()` lets a `pic` candidate stand in for
+> > a source rule only when `o.t <= max(RULE_BAND_REN, s.t + 1.0)`. Vector bands keep `RULE_BAND_REN` exactly
+> > as before, so this can only turn LOST into preserved, and only where the ink is at the right position *and*
+> > the right width for that rule. No document that passes today can move through this path.
+> >
+> > ## Falsification, because a check that passes on a broken page is worse than no check
+> >
+> > The same Google export was redacted to white over the strip's box and re-scored: `40/42 FAIL`,
+> > `32_stroke_lines source=3 render=1` — still LOST. The check still fails when the ink goes.
+> >
+> > ## Corpus effect — every document that could move, measured
+> >
+> > Only 5 of 213 documents fail 32, so only 5 could change; all five were re-rendered in Google **in this run**
+> > and re-scored. The four unchanged ones reproduce the store's totals exactly (33/42, 35/42, 37/44, 41/42), so
+> > the instrument is otherwise untouched. **One document moved, none moved down.**
+> >
+> > | document | before | after | `32_stroke_lines` |
+> > |:--|:--|:--|:--|
+> > | `49_coloured_background_block_paragraph` | 41/42 | **42/42** | **PASS** |
+> > | `407_id_card_front_back` | 41/42 | 41/42 | still FAIL — 8 of 46 lost |
+> > | `331_pid_diagram` | 33/42 | 33/42 | still FAIL — 9 lost |
+> > | `400_comic_page_speech_bubbles` | 35/42 | 35/42 | still FAIL — 35 lost |
+> > | `600_reviewed_invoice_with_annotations` | 37/44 | 37/44 | still FAIL — 2 lost |
+> >
+> > `49_`'s `.txt` was already 9/9 clean, so the document is now clean on both halves: 42/42 Google, 9/9 txt.
+> >
+> > ## Why this is the second time, in one sentence
+> >
+> > `RULE_BAND_REN` was raised 4.00 → 4.25 on an earlier run for **this same document**, because LibreOffice
+> > exports the strip 4.10 pt wide. Google is fatter again at 4.50 pt. A single global ceiling tracks whichever
+> > renderer was measured last; the width test is now per-rule on the picture path, so it stops tracking.
+> >
+> > ## The lead the next run starts from
+> >
+> > `407_id_card_front_back` loses **8 of 46** rules and they are the two ID-card frames — `h` at y=70 and
+> > y=220, `v` at x=40 and x=280, and the same four for the second card at y 250/400. 1 pt black rectangles,
+> > none of them anywhere near the source coordinates in the render's 38 segments (tolerance 24 pt). It is the
+> > **only other document whose sole failure is 32**, so it is worth exactly one clean document, and the
+> > question is a construct one, not a width one.
+> >
+> > ## The blocker filed at 12:15 is a path rule, not a permission
+> >
+> > A fresh `.docx` built by this run was rendered in Google end to end — `/scratch/output` → `upload` →
+> > `GOOGLEDRIVE_CREATE_FILE` → export → `gverify --collect` — and reproduced the store's `41/42 fail:
+> > 32_stroke_lines` exactly. What fails is a *delegated* sub-agent, which cannot stage from `/scratch/output`
+> > at all. Five documents were measured this way in this run, so the .docx after-side is not blocked for a
+> > parent run.
 
 ### The run before this one said
 
+>
+>
 > **Because the fix was proved in the renderer that does not count, and refuted in the one that does - before
 > it was committed, not after.**
 >
@@ -368,11 +442,13 @@
 >
 > Accounts share 32% of their significant words - a different account (the cut is 50%).
 
+Accounts share 17% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **8.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -381,20 +457,17 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dA-01` | Term B: replace the 0.8*rowPitch ascent at PdfToWord | 22:01 | - | - |
-| `18_dB-01` | ascent lead: rowTopPt 0.8*lastPitch -> lastPitch, de | 22:01 | - | - |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 19:15 → 22:01 · 2h 46m |
+| Slot window | 22:03 → running · 18 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 106 |
-| Longest silence | **36.2 min** — from 21:24:31, after `lastmessage.py: running report.py for the numbers` |
-| Silences over 2 min | 17 |
+| Tool beats | 26 |
+| Longest silence | **7.3 min** — from 22:03:24, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -402,18 +475,16 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **13 min** | `##` |
-| build - compiling the engine | **10 min** | `#` |
-| fix - diagnose and change the engine | **38 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 08m** | `#########` |
-| report - the report and the chain | **32 min** | `####` |
-| other - not attributed to a tool | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `##############` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| report - the report and the chain | **0 min** | `#` |
+| other - not attributed to a tool | **4 min** | `######` |
 
-The unattributed row is 7 distinct beat(s) that matched no phase. They said:
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
-- `deployed 2 agents, working 18_displacement ascent`
-- `attempt 1: rowTopPt 0.8*lastPitch -> lastPitch, measuring`
-- `attempt 1: running the gate on the rowtop change`
+- `building 407_ before-state`
+- `running regress gate before commit`
+- `committing the 32 instrument fix`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -426,7 +497,7 @@ The unattributed row is 7 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 34 item(s) you can close - run pending.py and take them in its order before the class below.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
