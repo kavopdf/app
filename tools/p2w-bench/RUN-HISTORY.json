@@ -830,10 +830,10 @@
   "ended_how": "killed - slot cleared by a force release"
  },
  {
-  "started": "00:18",
-  "started_ts": 1795891698.422679,
+  "started": "00:57",
+  "started_ts": 1795894058.2412608,
   "ended": "(never)",
-  "ended_ts": 1795891701.9009566,
+  "ended_ts": 1795894061.4500608,
   "attempts": 0,
   "kept": 0,
   "agents": [],

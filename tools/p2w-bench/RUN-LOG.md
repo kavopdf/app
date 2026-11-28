@@ -196,5 +196,5 @@
 | 29 Nov 00:05 | fixer | attempt 18_displacement -> reverted (0/19 moved) |
 | 29 Nov 00:05 | fixer | attempt t12_word_invention -> reverted (0/5 moved) |
 | 29 Nov 00:05 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 29 Nov 00:18 | fixer | slot claimed - fixer running |
-| 29 Nov 01:11 | fixer | attempt 18_displacement -> lead (0/? moved) |
+| 29 Nov 00:57 | fixer | slot claimed - fixer running |
+| 29 Nov 01:46 | fixer | attempt 18_displacement -> lead (0/? moved) |
