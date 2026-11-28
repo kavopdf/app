@@ -1,9 +1,9 @@
-# Fixer report - 2026-11-28 19:15
+# Fixer report - 2026-11-28 22:40
 
 ```
 # P2W Fixer - Run Report
 
-**28 Nov 2026 · slot 19:15 → 22:01 IST · 2h 46m**
+**28 Nov 2026 · slot 22:40 → running IST · 1 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 4 vs ATTEMPTS.json history 3; kept change: 4 code commit(s) in this window, first: p2w-bench: 18_displacement patch C refuted in Go vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 8.2 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - kept change: 1 code commit(s) in this window, first: findings: add the LibreOffice contrast - 539.12  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 8.9 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 22:40 vs TIMELINE.jsonl records the claim at 22:16, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,23 +26,56 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (62 still open), not a new class |
-| Findings vs landing | **79** finding(s) on this class and **0** documents moved - writing is cheaper than landing, and nothing else says so |
+| Working on | `-` - taken from the pending list (62 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 20:00 | **lead** | 0/1 | rowTopPt is one pitch not 0.8 of one: proved on emitted XML (spacer 127->61 tw = 3.30 pt up, matching the 18:55 run's +4.2 pt Google dy in sign and size); patch saved, gate needs a full measure to sta |
-| 21:21 | **lead** | 0/200 | field-pin tab stops emitted (21 w:tab on the target) but share5 unmoved on it (4.97->4.97) and 4 documents worse on 200 scored; patch reverted, FINDINGS/47-margins-TAB-FIELD-PINS-REFUTED-ON-CORPUS-28N |
-| 22:00 | **lead** | 0/None | patch C (cell fill = line box) proved in LibreOffice by sub-agent A (bus-timetable 41->42/42, med_dy +3.2->-0.0) and REFUTED in Google on the same bytes: control +3.22 -> -5.37 pt, still 41/42. before |
+| 22:39 | **lead** | 0/None | 60-P's load-bearing assumption tested in Google on a synthetic probe: Google normalises w:jc=distribute to w:jc=both on import (5x both, 0x distribute in its own export) and both leaves a one-line par |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> > **Because the run tested the one assumption a planned patch rests on, and the test came back "no" -
+> > in Google, in one round trip, before the patch was built.**
+>
+> The open work this slot was pointed at is `60_text_column_right_edge`. The map left by the 25 Nov
+> three-class root-cause run ends with a short ordered list, and its second item is a falsification, not a
+> build: patch 60-P pins a text column's right edge with `w:jc="distribute"` plus a per-line right indent, it
+> measured 42/42 on five documents in LibreOffice, and **nobody had ever asked Google whether it keeps the
+> construct.** The finding says what to do about it in one sentence - if Google honours it, land it; if not,
+> record the refutation and stop proposing it.
+>
+> Google does not honour it. A synthetic probe - six paragraphs of one line of text, the same page geometry as
+> the corpus - was uploaded, converted, exported and measured. Google **rewrites every `w:jc="distribute"` to
+> `w:jc="both"` on import**: the source file carries three `distribute` and two `both`, and Google's own export
+> of the same document carries five `both` and no `distribute` at all. And `both` leaves a one-line paragraph at
+> its natural width, so the line sits the same distance from the column edge as a plain left-aligned line.
+>
+> The same file through LibreOffice pins that line to within a point of the column edge and stretches even the
+> last line of a multi-line paragraph. Same bytes, one renderer right at the edge and the other far from it -
+> the proxy/phone disagreement in a single table, and the fifth construct in this repository where a
+> LibreOffice pass was never evidence about Google.
+>
+> So 60-P is refuted before a line of it was written for the corpus, and the class's remaining avenue is a
+> trade, not a fix: make the text itself the right width, which collides with `10_font_sizes`. That trade is
+> now the first thing to measure, and the measurement is the same five calls this run used.
+>
+> Two things came out of it that outlive the class. **The Google loop is not blocked**: blocker 12:15 says a
+> patched `.docx` cannot be rendered in Google in the slot it is built because the upload needs an `s3key`, and
+> this run uploaded, converted, exported and measured a file that did not exist an hour before it, in one slot,
+> in four calls - the `s3key` is what the platform `upload` tool returns, and the only trap is that the file
+> must be copied to `/scratch/output` first. And the run leaves the mechanism of a construct written down, with
+> both renderers measured on it, which is what the next slot needs to avoid rebuilding 60-P.
+>
+> Full numbers, both renderers, in
+> `tools/p2w-bench/FINDINGS/60-P-ASSUMPTION-REFUTED-GOOGLE-NORMALISES-DISTRIBUTE-2310-relay.md`.
 
 ### The run before this one said
 
+>
+>
 > **Because the fix was proved in the renderer that does not count, and refuted in the one that does - before
 > it was committed, not after.**
 >
@@ -368,11 +401,13 @@
 >
 > Accounts share 32% of their significant words - a different account (the cut is 50%).
 
+Accounts share 15% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **8.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -381,20 +416,16 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dA-01` | Term B: replace the 0.8*rowPitch ascent at PdfToWord | 22:01 | - | - |
-| `18_dB-01` | ascent lead: rowTopPt 0.8*lastPitch -> lastPitch, de | 22:01 | - | - |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 19:15 → 22:01 · 2h 46m |
+| Slot window | 22:40 → running · 1 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 106 |
-| Longest silence | **36.2 min** — from 21:24:31, after `lastmessage.py: running report.py for the numbers` |
-| Silences over 2 min | 17 |
+| Tool beats | 6 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -402,18 +433,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **13 min** | `##` |
-| build - compiling the engine | **10 min** | `#` |
-| fix - diagnose and change the engine | **38 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 08m** | `#########` |
-| report - the report and the chain | **32 min** | `####` |
-| other - not attributed to a tool | **2 min** | `#` |
-
-The unattributed row is 7 distinct beat(s) that matched no phase. They said:
-
-- `deployed 2 agents, working 18_displacement ascent`
-- `attempt 1: rowTopPt 0.8*lastPitch -> lastPitch, measuring`
-- `attempt 1: running the gate on the rowtop change`
+| record - attempt, handoff, class rows | **1 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -426,7 +446,7 @@ The unattributed row is 7 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 34 item(s) you can close - run pending.py and take them in its order before the class below.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
