@@ -4,10 +4,10 @@
   "0K3CZA5V1E9A5AT051CEY213Z3"
  ],
  "attempts": 3,
- "class": "00_page_count",
+ "class": "47_margins",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "02:49",
+ "ended_ts": 1795900765.9174643,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,

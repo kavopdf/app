@@ -10,13 +10,13 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 02:22 |
-| ended | still running |
-| how it ended | - |
+| ended | 02:49 |
+| how it ended | forced |
 | plan | - |
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/18_dB-03-RANK1-IS-A-NO-OP-29NOV-fixer.md - RANK 1 IS DEAD for the 19: 0 of 2,171 text cells in those documents reach the cell w:before fallback branch, so the clamp-to-top construct cannot move one cell of one of them, and 403_crossword_puzzle is an ACCEPTED-branch case (+2.70 pt), not the -7.7 the handoff quoted. Do not spend another slot on it. WHERE IT DOES FIRE: 374_org_chart (6 cells), 600_reviewed_invoice_with_annotations (24), itr-computation-with-slab-table (2), newsletter-3col-header-footer (4), payslip (0 - byte-identical, the deficit raise at DocxWriter.java:7006 overrides all 8). Built and Google-measured on 600: 36/42 both sides, 18_displacement med_dy 100.5 -> 97.7 pt, worst 124 -> 115, clears nothing - because 600's displacement is a 100 pt PAGE-LEVEL shift, 10x any cell placement. TAKE THAT NEXT: root-cause the 100 pt page shift on 600. THE GOOGLE LOOP IS OPEN AND CHEAP: build -> push the .docx to a public probe branch (repo is public) -> GOOGLEDRIVE_UPLOAD_FROM_URL(mime_type=application/vnd.google-apps.document, folder 1OoSHtsv-qEUwk8CnNa9d5hsCKu8PFeij) -> GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE(application/pdf) -> verify_google.py src render; ~90 s per document, exact sequence and the six ruled-out failures in FINDINGS/18_dA-04-MEASURE-PATH-29NOV-fixer.md. That closes BLOCKERS.md 2026-11-28 12:15 for a LOCAL build. PENDING: 64 items, 36 closable - pending.py. THE .TXT HALF IS DONE AS AN INSTRUMENT (209/214): do not spend the slot on it.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/29NOV-RELAY-THREE-CARRIED-CLAIMS-RE-VERIFIED-AND-ONE-FALSIFIED.md. IT CORRECTS THREE CARRIED ITEMS. (1) Do NOT open 59-C as the 25 Nov file writes it: _box_moved at HEAD (verify_google.py:2494-2496) is a size-class population test, not the extent test the note describes, so 2/45 -> 44/45 says nothing about this code. 59 is still worth 15.6 clean documents and its lever is unknown again. (2) The annotation /Contents instrument fix HAS ALREADY LANDED (verify_txt.py:735-760, FreeText+Stamp). The only open door on 600_reviewed_invoice_with_annotations is its /Text sticky note's 30 characters, and the fix CANNOT be txt-only: PdfToWord.writeTxt (10013-10015) is a one-line delegate with no PDPage, so the comment flag must be set in pageText (scope both), proven docx-byte-identical by scope.py --prove (4 corpus slices, ~450 s) before the .txt re-convert. Filtering annotationRuns() is still wrong - it would remove the string the .docx check 50_annotation_text asks for. Worth 1 document. (3) The 8 page_count_refused documents are two signatures: four add a page with 0 words + 1 drawing + 16-29 images, four are real text overflow. FALSIFIED: no anchored picture crosses the page box (worst 22.8 pt inside). The one live suspect is 401_trifold_brochure, whose picture is exactly page height (595.3 pt on a 595.3 pt page) - one Google round trip on that one document settles it. ALSO TRUE AT HEAD: 206 scored, 50 clean, 31 documents fail exactly one check (19 on 18 alone, 5 on 60 alone, 3 on 47 alone, 2 on 59 alone). 12 of those 31 are one check from clean on a class that is not 18. POD: a cold pod costs 4 corpus slices (53+53+53+6, ~450 s) after corpus-fetch + jdk-fetch + pod-prep; regress.py --check PASSED on this tree (b030e6edde531cbf).
 
 ## Agents deployed and not yet accounted for
 
@@ -32,6 +32,8 @@ unfinished work, not as a result.
 | 18_dB-02 | 18_displacement | B | does clamp-to-top move any of the 19 solo documents - engine branch ce | 01:47 | 01:05 | running |  |
 | 18_dA-04 | 18_displacement | A | can a locally built .docx be scored in Google in one slot - the upload | 01:05 |  | landed |  |
 | 18_dB-03 | 18_displacement | B | does clamp-to-top move any of the 19 solo documents - engine branch ce | 01:05 |  | landed |  |
+| 72WHVVHM1G8J9A44JC9K8F8VZX | txt | A | root-cause the 5 txt-failing documents on a real build - which documen | 02:30 |  | landed |  |
+| 0K3CZA5V1E9A5AT051CEY213Z3 | 47_margins | B | root-cause 47_margins: what the check compares, which engine site coul | 02:47 |  | landed |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
@@ -59,6 +61,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `01:47` agent landed: 18_displacement / B -> FINDINGS/18_dB-03-RANK1-IS-A-NO-OP-29NOV-fixer.md
 - `02:41` attempt 140 on 18_displacement -> lead
 - `02:41` attempt 11 on 00_page_count -> lead
+- `02:48` attempt 21 on 47_margins -> lead
 
 ## Where the rest of the state lives
 
