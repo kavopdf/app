@@ -41,18 +41,26 @@ proportional to the document's ruled-row count.** That is why no single constant
 ratio of the two amplifications (1.46) only if the row counts are close - they are not, which is the
 whole point.
 
-## Refuted, and what is not
+## Refuted, and the lead it leaves
 
 - **Refuted:** "the rung fires on rows whose declaration already equals the source pitch, so making it
   conditional fixes the ramp." Removing the rung entirely makes 306 worse by 6.7 pt of median and costs
   it a check. The rung is load-bearing on the document the hypothesis was built from.
-- **Not refuted, and now the lead:** the rung's page effect should be **scaled by
-  `1/pageRuledRowCount`** instead of being a constant, so it delivers a constant number of points
-  rather than a constant number of twips. `ctx.pageRuledRowCount` already exists and is already used
-  one function up (`rowExcessTw`, `:6150`), so this is a one-line change with a stated prediction:
-  a row-count-scaled rung should put both documents near dy = 0 at the same time, where a constant
-  cannot. **Test:** the same two documents, rung scaled, three settings; if the two optimum rungs do
-  not collapse onto one constant multiple of `1/rows`, the lead is wrong.
+- **Also refuted, and this one cost nothing to catch before it was built:** "scale the rung by
+  `1/pageRuledRowCount` so it delivers a constant number of points." A constant page correction cannot
+  be right either, because the correction the two documents need is **not the same**: +6.3 pt on 306
+  against +1.9 pt on `eway-bill`. A constant, a row-scaled constant, and a per-document constant are all
+  the same shape of answer, and the two measurements say the answer is not a rung at all.
+- **The lead:** the rung is a 9x-13x amplifier being used as a fine trim, which is why it can only ever
+  be right on one document. The residual it is cancelling is created earlier - in the row's declaration
+  against the source pitch - and the place to remove it is there, at the declaration, where one twip buys
+  one twip. Until that is measured, the rung's 10 twips should be treated as a document-specific
+  constant, not a construct.
+- **Next run's first test, stated so it can fail:** declare each pitch-bound row at the source row pitch
+  (`rowEdge[r+1] - rowEdge[r]`, already computed in this loop for `footRoom`) and set the rung to 0.
+  Prediction: `306` med_dy returns to within 1 pt of 0 and `eway-bill` within 1 pt of 0 at the same
+  setting, because both are then declaring the page's own pitch. Refutation: either document moves
+  further from 0 than it is now, or a third document that is clean today stops being clean.
 
 ## The Google loop this run proved (the pipeline's stated blocker)
 

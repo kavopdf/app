@@ -16,22 +16,20 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 36 item(s) you can close - run pending.py and take them in its order before the class below. 
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below. 
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 63_tB-01 | 63_table_rows | B | what exactly differs in the docx for table-with-no-header-row: per-row | 23:17 | mechanism by 00:00 | running |  |
-| row_A-01 | row_rung | A | which of the 84 docx regressions vs the 15 Nov baseline does ROW_RUNG_ | 03:41 | 03:55 | landed | FINDINGS/GATE-REFUSES-MAIN-ITSELF-AND-THE-RUNG-IS-27-NET-28NOV-relay.md |
 | commB-01 | commit_gate | B | is the gate's 84 a real quality loss or an inflated count - baseline p | 03:41 | 04:10 | landed | FINDINGS/GATE-REFUSES-MAIN-ITSELF-AND-THE-RUNG-IS-27-NET-28NOV-relay.md |
 | 18prize-01 | 18_displacement | A | which documents would become CLEAN if 18_displacement passed, and what | 04:05 | 04:15 | landed | FINDINGS/18prize-01-18-DISPLACEMENT-PRIZE-CENSUS-28NOV-agent.md |
 | 61rank-02 | 18_displacement | B | among the 61 genuine losses, which single Google check would clean the | 04:31 | 04:35 | landed | FINDINGS/61rank-02-SIXTY-ONE-LOSSES-RANKED-BY-CHECK-28NOV-agent.md |
 | 60_tA-03 | 60_text_column_right_edge | A | which engine construct sets a body line's right edge - is 60 an engine | 05:40 | 08:05 | landed | FINDINGS/60-THE-LINE-OBJECT-IS-A-TABLE-ROW-28NOV-fixer.md |
 | 18_dB-01 | 18_displacement | B | test the 0.961 spacer model at the current engine and quantify the inv | 05:40 | 08:05 | landed | FINDINGS/18-DISPLACEMENT-SPACER-MODEL-REFUTED-DRIFT-IS-THE-LEAD-28NOV-fixer.md |
-| 18_dA-01 | 18_displacement | A | root cause of cell displacement; landed c8056b8 | 06:04 | landed 06:02 | running |  |
+| 18_dA-01 | 18_displacement | A | root cause of cell displacement; landed c8056b8 | 06:04 | landed 06:02 | landed | FINDINGS/18-DISPLACEMENT-FOUR-SHAPES-28NOV-agent.md |
 | 63_tB-02 | 63_table_rows | B | ROW_RUNG_UNDER_TW bug or compensation; landed 0b15dc2 | 06:04 | landed 06:26 | running |  |
-| 18_dA-02 | 18_displacement | A | take a real Google export of 35_four_typefaces_one_page and test wheth | 08:56 | 08:31 | running |  |
+| 18_dA-02 | 18_displacement | A | take a real Google export of 35_four_typefaces_one_page and test wheth | 08:56 | 08:31 | landed | FINDINGS/18_dA-03-18-DISPLACEMENT-FOUR-SHAPES-28NOV-agent.md |
 | 05_cB-01 | 05_chars_extra | B | test whether the U+FFFD ligature glyphs resolve by advance width | 09:05 | 08:58 | running |  |
 | 18_dA-05 | 18_displacement | A | is the cell w:line natural-box rewrite right in GOOGLE on 35_four_type | 09:42 | 18:00 | landed | FINDINGS/18d-WLINE-GOOGLE-MEASURED-AGENT-28NOV.md |
 | 18_dB-03 | 18_displacement | B | census the 19 documents that fail only 18_displacement and test the me | 09:42 | 18:00 | landed | FINDINGS/18D-CENSUS-19-AND-THE-GAP-LAW-AGENT-28NOV.md |
@@ -46,17 +44,14 @@ unfinished work, not as a result.
 | 415_zero SSIM-01 | 415_inline_images | zero SSIM | Are 415_inline_images and 411_nested_xobject_transforms a regression,  | 14:59 | converts yes/no, page and image count, which code yields 0.00, any commit that could cause it | running |  |
 | 60_tA-01 | 60_text_column_right_edge | A | is the produced table 2.4x the source or does the check misread it | 16:57 | 16:22 | landed | FINDINGS/60_text_column_right_edge-GEOMETRY-OR-INSTRUMENT-28NOV-agent.md |
 | 415_A-01 | 415_inline_images | A | is the zero SSIM a regression or a metric misread | 17:00 | 17:58 | landed | FINDINGS/415_inline_images-ZERO-SSIM-REGRESSION-OR-METRIC-28NOV-agent.md |
+| 18_dA-03 | 18_displacement | A | is the class one construct or many, and which single engine change clo | 17:42 | 17:08 | running |  |
+| 60_tB-01 | 60_text_column_right_edge | B | can a locally built .docx be rendered in Google and scored by the repo | 17:42 | 17:08 | landed | FINDINGS/GOOGLE-LOOP-PROVEN-28NOV-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `09:44` attempt 127 on 18_displacement -> lead
-- `10:00` agent deployed: --class /  - 
-- `10:21` attempt 6 on t09_page_furniture -> lead
-- `10:22` agent deployed: --class /  - 
-- `10:33` attempt 10 on 60_text_column_right_edge -> lead
 - `10:33` attempt 11 on 60_text_column_right_edge -> lead
 - `11:29` attempt 4 on t08_line_order -> kept
 - `12:34` attempt 12 on 60_text_column_right_edge -> lead
@@ -77,6 +72,11 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:00` agent deployed: 415_inline_images / A - is the zero SSIM a regression or a metric misread
 - `17:00` agent landed: 415_inline_images / A -> FINDINGS/415_inline_images-ZERO-SSIM-REGRESSION-OR-METRIC-28NOV-agent.md
 - `17:41` attempt 132 on 18_displacement -> lead
+- `17:42` agent deployed: 18_displacement / A - is the class one construct or many, and which single engine change closes the mo
+- `17:42` agent deployed: 60_text_column_right_edge / B - can a locally built .docx be rendered in Google and scored by the repo verifier 
+- `17:42` agent landed: 18_displacement / A -> FINDINGS/18-DISPLACEMENT-FOUR-SHAPES-28NOV-agent.md
+- `17:42` agent landed: 60_text_column_right_edge / B -> FINDINGS/GOOGLE-LOOP-PROVEN-28NOV-agent.md
+- `17:42` agent landed: 18_displacement / A -> FINDINGS/18_dA-03-18-DISPLACEMENT-FOUR-SHAPES-28NOV-agent.md
 
 ## Where the rest of the state lives
 

@@ -1,29 +1,6 @@
 {
  "agents": [
   {
-   "id": "63_tB-01",
-   "class": "63_table_rows",
-   "angle": "B",
-   "question": "what exactly differs in the docx for table-with-no-header-row: per-row placement diff, independent of RANKING.csv",
-   "expected": "mechanism by 00:00",
-   "deployed": "23:17",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-11-27T23:17"
-  },
-  {
-   "id": "row_A-01",
-   "class": "row_rung",
-   "angle": "A",
-   "question": "which of the 84 docx regressions vs the 15 Nov baseline does ROW_RUNG_UNDER_TW account for, and can a per-row rung keep the one row it earns while releasing the rest",
-   "expected": "03:55",
-   "deployed": "03:41",
-   "status": "landed",
-   "finding": "FINDINGS/GATE-REFUSES-MAIN-ITSELF-AND-THE-RUNG-IS-27-NET-28NOV-relay.md",
-   "deployed_at": "2026-11-28T03:41",
-   "landed_at": "2026-11-28T03:41"
-  },
-  {
    "id": "commB-01",
    "class": "commit_gate",
    "angle": "B",
@@ -92,9 +69,10 @@
    "question": "root cause of cell displacement; landed c8056b8",
    "expected": "landed 06:02",
    "deployed": "06:04",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-11-28T06:04"
+   "status": "landed",
+   "finding": "FINDINGS/18-DISPLACEMENT-FOUR-SHAPES-28NOV-agent.md",
+   "deployed_at": "2026-11-28T06:04",
+   "landed_at": "2026-11-28T17:42"
   },
   {
    "id": "63_tB-02",
@@ -114,9 +92,10 @@
    "question": "take a real Google export of 35_four_typefaces_one_page and test whether Google preserves the cell baseline",
    "expected": "08:31",
    "deployed": "08:56",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-11-28T08:56"
+   "status": "landed",
+   "finding": "FINDINGS/18_dA-03-18-DISPLACEMENT-FOUR-SHAPES-28NOV-agent.md",
+   "deployed_at": "2026-11-28T08:56",
+   "landed_at": "2026-11-28T17:42"
   },
   {
    "id": "05_cB-01",
@@ -275,6 +254,29 @@
    "finding": "FINDINGS/415_inline_images-ZERO-SSIM-REGRESSION-OR-METRIC-28NOV-agent.md",
    "deployed_at": "2026-11-28T17:00",
    "landed_at": "2026-11-28T17:00"
+  },
+  {
+   "id": "18_dA-03",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "is the class one construct or many, and which single engine change closes the most documents",
+   "expected": "17:08",
+   "deployed": "17:42",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-11-28T17:42"
+  },
+  {
+   "id": "60_tB-01",
+   "class": "60_text_column_right_edge",
+   "angle": "B",
+   "question": "can a locally built .docx be rendered in Google and scored by the repo verifier inside one slot - the s3key blocker",
+   "expected": "17:08",
+   "deployed": "17:42",
+   "status": "landed",
+   "finding": "FINDINGS/GOOGLE-LOOP-PROVEN-28NOV-agent.md",
+   "deployed_at": "2026-11-28T17:42",
+   "landed_at": "2026-11-28T17:42"
   }
  ],
  "history": [
@@ -379,28 +381,8 @@
    "plan": ""
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 36 item(s) you can close - run pending.py and take them in its order before the class below. ",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below. ",
  "notes": [
-  {
-   "at": "23:09",
-   "text": "attempt 118 on 18_displacement -> lead"
-  },
-  {
-   "at": "23:17",
-   "text": "agent deployed: 63_table_rows / A - which engine commit between d28ca7516c3f9165 and a05b20eb05fe0fc8 broke table ro"
-  },
-  {
-   "at": "23:17",
-   "text": "agent deployed: 63_table_rows / B - what exactly differs in the docx for table-with-no-header-row: per-row placement"
-  },
-  {
-   "at": "23:56",
-   "text": "attempt 2 on 63_table_rows -> lead"
-  },
-  {
-   "at": "01:27",
-   "text": "attempt 3 on 63_table_rows -> reverted"
-  },
   {
    "at": "02:43",
    "text": "attempt 4 on 63_table_rows -> lead"
@@ -620,6 +602,26 @@
   {
    "at": "17:41",
    "text": "attempt 132 on 18_displacement -> lead"
+  },
+  {
+   "at": "17:42",
+   "text": "agent deployed: 18_displacement / A - is the class one construct or many, and which single engine change closes the mo"
+  },
+  {
+   "at": "17:42",
+   "text": "agent deployed: 60_text_column_right_edge / B - can a locally built .docx be rendered in Google and scored by the repo verifier "
+  },
+  {
+   "at": "17:42",
+   "text": "agent landed: 18_displacement / A -> FINDINGS/18-DISPLACEMENT-FOUR-SHAPES-28NOV-agent.md"
+  },
+  {
+   "at": "17:42",
+   "text": "agent landed: 60_text_column_right_edge / B -> FINDINGS/GOOGLE-LOOP-PROVEN-28NOV-agent.md"
+  },
+  {
+   "at": "17:42",
+   "text": "agent landed: 18_displacement / A -> FINDINGS/18_dA-03-18-DISPLACEMENT-FOUR-SHAPES-28NOV-agent.md"
   }
  ],
  "plan": "",
