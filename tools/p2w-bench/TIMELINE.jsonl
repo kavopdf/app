@@ -12021,3 +12021,15 @@
 {"t": 1795901543.2226548, "ist": "03:02:23", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1795901543.328041, "ist": "03:02:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1795901543.9129584, "ist": "03:02:23", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1795901560.2488396, "ist": "03:02:40", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795901562.2757282, "ist": "03:02:42", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1795901562.618033, "ist": "03:02:42", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795901564.6487508, "ist": "03:02:44", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795901577.019917, "ist": "03:02:57", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795901579.090356, "ist": "03:02:59", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1795901579.476514, "ist": "03:02:59", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795901581.479709, "ist": "03:03:01", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795901588.4649904, "ist": "03:03:08", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795901590.4843304, "ist": "03:03:10", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1795901590.8146358, "ist": "03:03:10", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795901592.90445, "ist": "03:03:12", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
