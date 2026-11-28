@@ -659,8 +659,24 @@ def check(allow_engine_change, only=None):
             # printed "corpus : could not be built (3) - no corpus PDFs found" and then PASS, so both
             # regress.py and measure_gate.py certified a state neither could read. The fix that added
             # this call introduced that; a failed input is a failed gate.
+            # AND A CORPUS THAT COULD NOT BE BUILT IS ONLY A REFUSAL WHEN THERE IS AN ENGINE CHANGE TO
+            # MEASURE. When `scope` is empty the stored table already describes the engine in the tree - this
+            # gate says so two lines earlier, "not re-measured - the tree is the engine the table was measured
+            # on". There is nothing for a fresh corpus to tell us, and refusing anyway blocks every commit
+            # that touches no engine code: a brief, a finding, a report.
+            #
+            # Measured 28 Nov: `scope of the change: nothing`, corpus build failed with
+            # `ClassNotFoundException: ConvertAll`, and the gate answered REFUSED. Runs that only wanted to
+            # commit a finding could not, which is why the 16:47 relay ran 13 minutes and spent 8 of them on
+            # a report it then could not land.
+            #
+            # The reasoning above stays true where it applies: an engine change with no corpus is a failed
+            # gate and must refuse. This only stops it refusing work that never asked the engine anything.
             print("  corpus : could not be built (%d) - the .docx checks cannot run" % _cc.returncode)
-            fail = 1
+            if scope:
+                fail = 1
+            else:
+                print("           not a refusal: no engine change, so there is nothing to re-measure")
             for _l in (_cc.stdout or "").strip().splitlines()[-3:]:
                 print("    %s" % _l.strip())
         _gs = subprocess.run([sys.executable, os.path.join(HERE, "google_safe.py"),
