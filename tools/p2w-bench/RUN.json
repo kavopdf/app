@@ -3,12 +3,13 @@
   "REGRESSIONS: 84 of 84 .docx regressions attributed to two commits (33863086 cell fill, 8fb4f503 row rung); isolated revert falsified (53/53 restored, 13 collateral)",
   "SINGLE-CHECK: census reproduced (31 one-check docs); 47_margins best unblocked check; 380+392 one defect - DejaVuSansMono substituted by Google"
  ],
- "attempts": 3,
+ "attempts": 4,
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
  "started": "04:00",
  "started_ts": 1795905057.0031495,
- "window_for_claim": 1795905057.0031495
+ "window_for_claim": 1795905057.0031495,
+ "class": "47_margins"
 }

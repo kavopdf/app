@@ -95,3 +95,28 @@ narrow and however provable at the XML level, costs a full corpus re-render befo
 is the mechanism behind "0 of the day's patches landed" and it is an instrument defect, not an
 engine one. The blast-radius measurement above (`pymupdf` over the declared fonts, 15 of 214) is the
 shape a `scope.py` proof for `.docx` would have.
+
+## The falsification, run after the measurement above - and it caught a real gap
+
+I tried to prove the patch wrong before trusting it. The PDF font census said 15 documents; the
+`BASE14` map only matches a **whole** name, and `faceName()`'s dash rule takes only the text before
+the **first** hyphen. `Prakashan_Print_Fidelity_Handbook` carries `IKCJUC+DejaVu-Sans-Mono`, which
+the dash rule reduces to `DejaVu`, so the map was never reached: after the first patch its `.docx`
+still declared `DejaVu-Sans-Mono` on **75 runs** - a face Google substitutes. The patch as first
+written fixed 380 and 392 and silently left the third document broken.
+
+The fix is one more line, a dash-stripped whole-name lookup placed beside the whole-name lookup:
+
+```java
+String deDashed = BASE14.get(f.toLowerCase(Locale.ROOT).replace("-", ""));
+if (deDashed != null) return deDashed;
+```
+
+Measured after: `Prakashan` 75 runs -> `Courier New`; `380` 13 runs -> `Courier New`; `392` 19 runs
+-> `Courier New`; page counts unchanged (10, 1, 1).
+
+**The blast radius is therefore 3 documents proven, not 15 estimated.** A PDF font census
+over-counts: `35_four_typefaces_one_page` declares `dejavu sans mono book` in the PDF and emits **no
+mono run at all** (its `.docx` is Noto Sans, Times New Roman, Arial, DejaVu Serif). The honest radius
+is "documents whose `.docx` declares the face", which is measured by converting and grepping, not by
+reading the PDF's font list.
