@@ -1,22 +1,13 @@
 {
- "started_ts": 1795891701.846192,
- "started": "00:18",
- "window_for_claim": 1795891701.846192,
- "ended_ts": null,
- "ended": null,
+ "agents": [],
  "attempts": 1,
+ "class": "",
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
- "agents": [
-  {
-   "id": "18dA-03",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "census of the cell w:before fallback branch on the 19 solo documents",
-   "deployed_ts": 1795892400,
-   "deployed": "00:40",
-   "status": "landed",
-   "finding": "tools/p2w-bench/FINDINGS/18dA-03-CELLBEFORE-CENSUS-29NOV-relay.md"
-  }
- ],
- "docs_improved": 0
+ "needs_human": 0,
+ "obstacles_cleared": 0,
+ "started": "00:57",
+ "started_ts": 1795894062.260946
 }

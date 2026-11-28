@@ -11773,3 +11773,22 @@
 {"t": 1795896682.8633494, "ist": "01:41:22", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1795896683.2171836, "ist": "01:41:23", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1795896683.7618792, "ist": "01:41:23", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1795894055.3522792, "ist": "00:57:35", "ev": "beat", "d": "cloned, about to read"}
+{"t": 1795894061.411787, "ist": "00:57:41", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1795894061.6073751, "ist": "00:57:41", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795894061.7039583, "ist": "00:57:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795894073.468698, "ist": "00:57:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795896240.3504038, "ist": "01:34:00", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795896263.1591034, "ist": "01:34:23", "ev": "beat", "d": "pod-prep: corpus+jdk+libs+engine build for a Google-measured attempt"}
+{"t": 1795896562.585705, "ist": "01:39:22", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795896562.8072906, "ist": "01:39:22", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795896610.354559, "ist": "01:40:10", "ev": "beat", "d": "building patched engine, converting 5 fallback docs"}
+{"t": 1795896971.6137323, "ist": "01:46:11", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795896972.7270482, "ist": "01:46:12", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795896975.726997, "ist": "01:46:15", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795896976.5339358, "ist": "01:46:16", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795896977.2285912, "ist": "01:46:17", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795896977.5091293, "ist": "01:46:17", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795896977.7443867, "ist": "01:46:17", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795896977.955962, "ist": "01:46:17", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795896992.5729268, "ist": "01:46:32", "ev": "beat", "d": "attempt.py: recording an attempt"}

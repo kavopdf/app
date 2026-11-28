@@ -1,5 +1,121 @@
 {
- "plan": "",
+ "agents": [
+  {
+   "angle": "A",
+   "class": "18_displacement",
+   "deployed": "22:01",
+   "deployed_at": "2026-11-28T22:01",
+   "expected": "21:49",
+   "finding": "tools/p2w-bench/FINDINGS/18_dA-02-18clauses-28NOV-relay.md",
+   "id": "18_dA-01",
+   "landed_at": "2026-11-28T23:37",
+   "question": "Term B: replace the 0.8*rowPitch ascent at PdfToWord.java:9502 with the face ascent; returned a proven LibreOffice patch at DocxWriter.java:7010-7014 which Google refuted",
+   "status": "landed"
+  },
+  {
+   "angle": "B",
+   "class": "18_displacement",
+   "deployed": "22:01",
+   "deployed_at": "2026-11-28T22:01",
+   "expected": "20:15",
+   "finding": "",
+   "id": "18_dB-01",
+   "question": "ascent lead: rowTopPt 0.8*lastPitch -> lastPitch, deployed by the run whose beats are in this timeline",
+   "status": "running"
+  },
+  {
+   "angle": "A",
+   "class": "18_displacement",
+   "deployed": "23:37",
+   "deployed_at": "2026-11-28T23:37",
+   "expected": "18:20",
+   "finding": "tools/p2w-bench/FINDINGS/18_dA-02-18clauses-28NOV-relay.md",
+   "id": "18_dA-02",
+   "landed_at": "2026-11-28T23:50",
+   "question": "which of the 19 solo documents fail which clause, and which DocxWriter knob sets a cell baseline",
+   "status": "landed"
+  },
+  {
+   "angle": "B",
+   "class": "txt",
+   "deployed": "23:37",
+   "deployed_at": "2026-11-28T23:37",
+   "expected": "18:20",
+   "finding": "tools/p2w-bench/FINDINGS/txtB-01-txt-half-28NOV-relay.md",
+   "id": "txtB-01",
+   "landed_at": "2026-11-28T23:37",
+   "question": "root-cause the documents not clean on the .txt half, and say which are checker problems",
+   "status": "landed"
+  },
+  {
+   "angle": "A",
+   "class": "txt",
+   "deployed": "00:02",
+   "deployed_at": "2026-11-29T00:02",
+   "expected": "23:36",
+   "finding": "",
+   "id": "txtA-01",
+   "question": "root-cause the 5 txt-failing documents on a real build",
+   "status": "running"
+  },
+  {
+   "angle": "B",
+   "class": "17_matched_runs",
+   "deployed": "00:02",
+   "deployed_at": "2026-11-29T00:02",
+   "expected": "23:52",
+   "finding": "",
+   "id": "17_mB-01",
+   "question": "measure which engine txt fix is regression-free",
+   "status": "running"
+  },
+  {
+   "angle": "18_displacement",
+   "class": "18dA-03",
+   "deployed": "00:24",
+   "deployed_at": "2026-11-29T00:24",
+   "expected": "census of the cell w:before fallback branch on the 19 solo documents",
+   "finding": "",
+   "id": "18dA18_displacement-01",
+   "question": "A",
+   "status": "running"
+  },
+  {
+   "angle": "60_text_column_right_edge",
+   "class": "60B-01",
+   "deployed": "00:24",
+   "deployed_at": "2026-11-29T00:24",
+   "expected": "what construct sets a text column's right edge, and which of the 16 docs can it clear",
+   "finding": "",
+   "id": "60B-60_text_column_right_edge-01",
+   "question": "B",
+   "status": "running"
+  }
+ ],
+ "history": [
+  {
+   "at": "22:01",
+   "how": "released",
+   "plan": ""
+  },
+  {
+   "at": "22:22",
+   "how": "forced",
+   "plan": ""
+  },
+  {
+   "at": "22:42",
+   "how": "released",
+   "plan": ""
+  },
+  {
+   "at": "00:05",
+   "how": "forced",
+   "plan": ""
+  }
+ ],
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 36 item(s) you can close - run pending.py and take them in its order before the class below. TAKE 18_displacement RANK 1: the cell's w:before level. FINDINGS/18_dA-02-18clauses-28NOV-relay.md ranks the knobs and puts a CEILING on the class for the first time - 5 of the 19 solo documents clean outright, 5 marginal, 9 impossible by any level change, so the best case is 6 and the realistic case 2-3. Rank 1 is the accepted placement at DocxWriter.java:6911-6921 and the fallback at :6923-6933: when the source baseline sits ABOVE the minimum placeable position (wantPt < LINE_BASE*cellSz) the fallback drops the cell to the FOOT of the row, which is the worst of the two ends, and 403_crossword_puzzle's -7.7 pt median dy is that 7.1 pt disagreement. This is the one vertical knob with a MEASURED 1:1 response in Google that does not disturb the row pitch - the 27NOV refutation used it to move the PITCH, which Google floors, and never tested it as a LEVEL. Before building: every document it could move is a table document, so measure at least 403, 10_stamp_as_image, 70_magazine and two controls in Google, not LibreOffice. THE .TXT HALF IS DONE AS AN INSTRUMENT: it is 209/214 clean, the ratchet speaks again (FINDINGS/TXT-RATCHET-COULD-NOT-SPEAK-28NOV-relay.md), and the charter recomputes itself (FINDINGS/CHARTER-WAS-STALE-28NOV-relay.md) - do not spend the slot on either.",
+ "next_class": "balance-sheet-two-columns-of-figures",
  "notes": [
   {
    "at": "22:00",
@@ -70,126 +186,10 @@
    "text": "attempt 139 on 18_displacement -> lead"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 37 item(s) you can close - run pending.py and take them in its order before the class below. TAKE 18_displacement, but NOT rank 1 as previously written: FINDINGS/18dA-03-CELLBEFORE-CENSUS-29NOV-relay.md measures that the fallback branch (DocxWriter.java:6923-6933) takes 0 of 1711 table cells on the 19 solo documents - it is inert there, and forcing the accepted branch predicts 0 clears. The live lever is the deficit rule at :7010-7013, which overrides 758 of 1642 accepted cells at median +3.15 pt. PATCHES/18-small-dy-cellbefore.patch rescales exactly that branch and compiles to engine f4ce54f257d15f1c - the engine Google measured on 27 Nov, where 74_balance_indented_subitems went 41/42 -> 42/42 and 72_bank_statement stayed 41/42. Worth +1 clean document, measured, NOT 7 and NOT 53.9. What is missing is only the corpus pass: run it with P2W_ENGINE_SRC=/scratch/work/CS or p2w.py builds /scratch/work/p2w/repo (a separate clone at 78fe0481 without the patch - measured this run). Before committing, check 46_text_crossing_rule on bus-timetable, which this construct created at 3.1 pt on 27 Nov, and the four documents it pushes further from zero: 10_stamp_as_image, eway-bill, 72_bank_statement, balance-sheet-two-columns-of-figures.",
- "agents": [
-  {
-   "id": "18_dA-01",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "Term B: replace the 0.8*rowPitch ascent at PdfToWord.java:9502 with the face ascent; returned a proven LibreOffice patch at DocxWriter.java:7010-7014 which Google refuted",
-   "expected": "21:49",
-   "deployed": "22:01",
-   "status": "landed",
-   "finding": "tools/p2w-bench/FINDINGS/18_dA-02-18clauses-28NOV-relay.md",
-   "deployed_at": "2026-11-28T22:01",
-   "landed_at": "2026-11-28T23:37"
-  },
-  {
-   "id": "18_dB-01",
-   "class": "18_displacement",
-   "angle": "B",
-   "question": "ascent lead: rowTopPt 0.8*lastPitch -> lastPitch, deployed by the run whose beats are in this timeline",
-   "expected": "20:15",
-   "deployed": "22:01",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-11-28T22:01"
-  },
-  {
-   "id": "18_dA-02",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "which of the 19 solo documents fail which clause, and which DocxWriter knob sets a cell baseline",
-   "expected": "18:20",
-   "deployed": "23:37",
-   "status": "landed",
-   "finding": "tools/p2w-bench/FINDINGS/18_dA-02-18clauses-28NOV-relay.md",
-   "deployed_at": "2026-11-28T23:37",
-   "landed_at": "2026-11-28T23:50"
-  },
-  {
-   "id": "txtB-01",
-   "class": "txt",
-   "angle": "B",
-   "question": "root-cause the documents not clean on the .txt half, and say which are checker problems",
-   "expected": "18:20",
-   "deployed": "23:37",
-   "status": "landed",
-   "finding": "tools/p2w-bench/FINDINGS/txtB-01-txt-half-28NOV-relay.md",
-   "deployed_at": "2026-11-28T23:37",
-   "landed_at": "2026-11-28T23:37"
-  },
-  {
-   "id": "txtA-01",
-   "class": "txt",
-   "angle": "A",
-   "question": "root-cause the 5 txt-failing documents on a real build",
-   "expected": "23:36",
-   "deployed": "00:02",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-11-29T00:02"
-  },
-  {
-   "id": "17_mB-01",
-   "class": "17_matched_runs",
-   "angle": "B",
-   "question": "measure which engine txt fix is regression-free",
-   "expected": "23:52",
-   "deployed": "00:02",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-11-29T00:02"
-  },
-  {
-   "id": "18dA18_displacement-01",
-   "class": "18dA-03",
-   "angle": "18_displacement",
-   "question": "A",
-   "expected": "census of the cell w:before fallback branch on the 19 solo documents",
-   "deployed": "00:24",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-11-29T00:24"
-  },
-  {
-   "id": "60B-60_text_column_right_edge-01",
-   "class": "60B-01",
-   "angle": "60_text_column_right_edge",
-   "question": "B",
-   "expected": "what construct sets a text column's right edge, and which of the 16 docs can it clear",
-   "deployed": "00:24",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-11-29T00:24"
-  }
- ],
+ "plan": "",
  "run": {
-  "started": "00:18",
   "ended": null,
-  "ended_how": null
- },
- "history": [
-  {
-   "at": "22:01",
-   "how": "released",
-   "plan": ""
-  },
-  {
-   "at": "22:22",
-   "how": "forced",
-   "plan": ""
-  },
-  {
-   "at": "22:42",
-   "how": "released",
-   "plan": ""
-  },
-  {
-   "at": "00:05",
-   "how": "forced",
-   "plan": ""
-  }
- ],
- "next_class": "balance-sheet-two-columns-of-figures"
+  "ended_how": null,
+  "started": "00:18"
+ }
 }

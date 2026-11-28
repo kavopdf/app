@@ -563,6 +563,17 @@
     "outcome": "lead",
     "reason": "cell w:before fallback branch (:6923-6933) takes 0 of 1711 cells on the 19 solo docs - rank 1 is inert there; the deficit rule (:7010-7013) overrides 758 of 1642 cells at median +3.15pt, and PATCHES/1",
     "total": null
+   },
+   {
+    "at": "2026-11-29 01:46",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "txt: hoist a paragraph the model parked at the end back to its own top"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "rank 1 (cell w:before clamp-to-top) is a no-op on all 19 solo documents: 0 text cells reach the fallback branch. Its real population is 374/600/itr/newsletter/payslip; built and measured on 600 in Goo",
+    "total": null
    }
   ],
   "last": null,
