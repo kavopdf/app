@@ -12199,3 +12199,11 @@
 {"t": 1795908376.7272112, "ist": "04:56:16", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1795908377.0780966, "ist": "04:56:17", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1795908379.1684663, "ist": "04:56:19", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795908591.0772085, "ist": "04:59:51", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795908592.3661208, "ist": "04:59:52", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795908594.458015, "ist": "04:59:54", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795908595.1756124, "ist": "04:59:55", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795908596.0517235, "ist": "04:59:56", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795908596.573986, "ist": "04:59:56", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795908596.721494, "ist": "04:59:56", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795908596.8802426, "ist": "04:59:56", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
