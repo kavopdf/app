@@ -1,16 +1,5 @@
 [
  {
-  "started": "10:05",
-  "started_ts": 1795754128.5828493,
-  "ended": "(never)",
-  "ended_ts": null,
-  "attempts": 0,
-  "kept": 0,
-  "agents": [],
-  "docs_improved": 0,
-  "ended_how": "killed - never released the slot"
- },
- {
   "agents": [
    "18_dA-03",
    "60_tB-01"
@@ -861,5 +850,17 @@
   "obstacles_cleared": 0,
   "needs_human": 0,
   "ended_how": "killed - slot cleared by a force release"
+ },
+ {
+  "started": "03:57",
+  "started_ts": 1795904842.2624826,
+  "ended": "(never)",
+  "ended_ts": 1795905057.0312414,
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat"
  }
 ]

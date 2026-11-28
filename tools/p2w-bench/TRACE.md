@@ -6,8 +6,11 @@
 | 21 Nov 07:16 | fixer | attempt | 47_margins -> partial (0/26 moved) |
 | 21 Nov 07:58 | fixer | claim | fixer claimed the slot |
 | 21 Nov 07:58 | fixer | stale-claim | fixer slot was stale (41 min) - the previous run ended without releasing it |
+<<<<<<< HEAD
 | 24 Nov 07:00 | fixer | claim | fixer claimed the slot |
 | 24 Nov 07:05 | fixer | build-engine | started |
+=======
+>>>>>>> 79c5f229 (fixer 29nov: two attempts, both measured, neither landable - 84 regressions root-caused to two commits, mono face proven in Google (50->52) but the docx stamp needs a 15-document re-render)
 | 24 Nov 07:06 | fixer | build-engine | engine built in 37s |
 | 24 Nov 07:11 | fixer | attempt | 25_invisible_text -> kept (2/5 moved) |
 | 24 Nov 07:12 | fixer | attempt | 25_invisible_text -> kept (5/5 moved) |
@@ -405,4 +408,10 @@
 | 29 Nov 02:48 | fixer | attempt | 47_margins -> lead (0/? moved) |
 | 29 Nov 03:02 | ? | attempt | 18_displacement -> lead (1/? moved) |
 | 29 Nov 03:13 | fixer | claim | fixer claimed the slot |
+<<<<<<< HEAD
 | 29 Nov 04:19 | baseline | claim | baseline claimed the slot |
+=======
+| 29 Nov 04:00 | fixer | claim | fixer claimed the slot |
+| 29 Nov 04:51 | fixer | attempt | 47_margins -> lead (0/? moved) |
+| 29 Nov 04:51 | fixer | attempt | 18_displacement -> lead (0/? moved) |
+>>>>>>> 79c5f229 (fixer 29nov: two attempts, both measured, neither landable - 84 regressions root-caused to two commits, mono face proven in Google (50->52) but the docx stamp needs a 15-document re-render)

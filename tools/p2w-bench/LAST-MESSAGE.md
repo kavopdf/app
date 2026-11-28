@@ -1,9 +1,9 @@
-# Fixer report - 2026-11-29 03:13
+# Fixer report - 2026-11-29 04:00
 
 ```
 # P2W Fixer - Run Report
 
-**29 Nov 2026 · slot 03:13 → running IST · 32 min**
+**29 Nov 2026 · slot 04:00 → running IST · 55 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - kept change: 1 code commit(s) in this window, first: finding: the ratchet mark is correct at HEAD (21 vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Self-check | **every field agrees with its second source** |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,23 +26,72 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (62 still open), not a new class |
+| Working on | `-` - taken from the pending list (61 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 04:51 | **lead** | 0/None | ROOT CAUSE OF ALL 84 REGRESSIONS, two commits, no third mechanism. Cell w:before raised to fill the row (33863086, DocxWriter.java:7010-7014): fires on 74 docs, 58 regressed, 53 in the pure-A cluster, |
+| 04:51 | **lead** | 0/None | DejaVuSansMono->Courier New in DocxWriter.faceName (BASE14). MEASURED IN GOOGLE via Drive round trip on the patched engine: 380_runbook_terminal_output 41/42 (47_margins) -> 42/42, 392_statistical_con |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> # Why no document moved this run
+>
+> Two attempts, both measured, neither landed. The reason is the same for both and it is a property of
+> the gate, not of the evidence.
+>
+> **Attempt 1 — 47_margins, `DejaVuSansMono` -> `Courier New`.** Nine lines in
+> `DocxWriter.faceName()`'s `BASE14`, the map that already sends `liberationmono` to `Courier New` for
+> exactly this reason. The change is **measured in Google**, not proxied: engine rebuilt, three
+> documents converted, each uploaded and created as a Google Doc, exported to PDF and scored.
+> `380_runbook_terminal_output` 41/42 (`47_margins`) -> **42/42**;
+> `392_statistical_console_output` 41/42 (`47_margins`) -> **42/42**; the clean control
+> `362_price_list_dense` 42/42 -> **42/42** with 84 runs moved to the new face. That is 50 -> 52 clean
+> documents.
+>
+> It did not land because `regress.py` refuses any `.docx` change until the whole corpus is re-measured
+> on the new engine - `engine_fingerprint()` hashes every `.java` in the engine, so nine added lines
+> move the stamp - and `gverify.py --collect` writes the 42-check verdicts but **not** `share5`, the
+> column the `.docx` table is built from. The blast radius is measured, not guessed: `pymupdf` over all
+> 214 PDFs shows **15** declare a DejaVu mono face, so 15 Google renders would settle it, not 214. The
+> re-measure did not fit in what was left of the slot. Patch reverted, probe rows restored, evidence in
+> `FINDINGS/29NOV-MONO-FACE-TO-COURIER-MEASURED-IN-GOOGLE-2-CLEAN-0545-fixer.md`.
+>
+> **Attempt 2 — 18_displacement, the 84 regressions.** Root-caused, completely. Every one of the 84
+> `.docx` regressions against the 15 Nov baseline falls into two commits, and the partition is exact:
+> raising a cell's `w:before` to fill the row (`33863086`, `DocxWriter.java:7010-7014`) fires on 74
+> documents and 58 of them regressed; declaring `trHeight` 10 tw under the pitch (`8fb4f503`) fires on
+> 62 and 31 regressed; on the 96 documents where neither fires, **zero** regressed. Reverting the cell
+> fill alone restores 53/53 to 15 Nov geometry with no page-count change in 214, but it also moves 13
+> documents that are not regressions - so the falsification test the previous runs never ran is now
+> run, and it says "this is a trade, not a revert". The direction of that trade is not stated by
+> anything in the repo: there is no committed 15 Nov `gverify` baseline to compare the 34 collateral
+> documents against. Landing it blind would be gambling 34 documents to win 29.
+>
+> So: one class is diagnosed to the line and one document pair is proven in the renderer the user
+> opens, and neither is committed, because committing either needs a measurement that costs more than
+> the slot had left. That is what the next run inherits, with the blast radius already counted.
+
+### The run before this one said
+
+
+Accounts share 2% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **3.8 h ago** |
+| Measured | **4.9 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t12_word_invention` - 4 documents |
+
+```
 
 ## Subagents
 
@@ -52,11 +101,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 03:13 → running · 32 min |
+| Slot window | 04:00 → running · 55 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 61 |
-| Longest silence | **10.7 min** — from 03:19:01, after `relay: ratchet provenance` |
-| Silences over 2 min | 6 |
+| Tool beats | 39 |
+| Longest silence | **39.5 min** — from 04:00:57, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 4 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -64,17 +113,16 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
-| build - compiling the engine | **7 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `########` |
-| report - the report and the chain | **0 min** | `#` |
-| other - not attributed to a tool | **8 min** | `#####` |
+| build - compiling the engine | **1 min** | `#` |
+| fix - diagnose and change the engine | **44 min** | `##################` |
+| record - attempt, handoff, class rows | **3 min** | `#` |
+| other - not attributed to a tool | **5 min** | `##` |
 
-The unattributed row is 12 distinct beat(s) that matched no phase. They said:
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
-- `relay: gaps+status`
-- `relay: toolbox read`
-- `relay: commit-gate status`
+- `mono face mapped, rebuilding engine`
+- `47_margins -> lead`
+- `18_displacement -> lead`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -85,71 +133,40 @@ The unattributed row is 12 distinct beat(s) that matched no phase. They said:
 | `report-2col-table-spanning-both-columns` | 22.58 | 1.18 | -21.40 |
 | `78_mixed_english_devanagari_line` | 13.51 | 1.73 | -11.78 |
 
+## Subagents
+
+Two, deployed in the first ten minutes, both returned inside the slot with a root cause and a
+falsification test rather than a grep.
+
+| Agent | What it settled |
+|:--|:--|
+| Root-cause the 82 regressions | All **84** measured `.docx` regressions belong to two commits and nothing else: cell `w:before` raised to fill the row (`33863086`, `DocxWriter.java:7010-7014`; fires on 74, 58 regressed) and `trHeight` 10 tw under the pitch (`8fb4f503`; fires on 62, 31 regressed). On the 96 documents where neither fires, **0** regressed. The isolated revert restores 53/53 to 15 Nov geometry with 0 page-count changes in 214 - and moves 13 documents that are not regressions, so it is a trade, not a revert. |
+| Single-check leverage | Reproduced the census (206 scored, 50 clean, 31 failing exactly one check) and ranked the unblocked checks. `60` is a trap: all five of its documents are drawn in DejaVu, Google carries no DejaVu, and the rename that fixes 60 costs 53 on all five. `47_margins` is 3 documents, and two of them are one defect. |
+
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 34 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/29NOV-RELAY-THREE-CARRIED-CLAIMS-RE-VERIFIED-AND-ONE-FALSIFIED.md. IT CORRECTS THREE CARRIED ITEMS. (1) Do NOT open 59-C as the 25 Nov file writes it: _box_moved at HEAD (verify_google.py:2494-2496) is a size-class population test, not the extent test the note describes, so 2/45 -> 44/45 says nothing about this code. 59 is still worth 15.6 clean documents and its lever is unknown again. (2) The annotation /Contents instrument fix HAS ALREADY LANDED (verify_txt.py:735-760, FreeText+Stamp). The only open door on 600_reviewed_invoice_with_annotations is its /Text sticky note's 30 characters, and the fix CANNOT be txt-only: PdfToWord.writeTxt (10013-10015) is a one-line delegate with no PDPage, so the comment flag must be set in pageText (scope both), proven docx-byte-identical by scope.py --prove (4 corpus slices, ~450 s) before the .txt re-convert. Filtering annotationRuns() is still wrong - it would remove the string the .docx check 50_annotation_text asks for. Worth 1 document. (3) The 8 page_count_refused documents are two signatures: four add a page with 0 words + 1 drawing + 16-29 images, four are real text overflow. FALSIFIED: no anchored picture crosses the page box (worst 22.8 pt inside). The one live suspect is 401_trifold_brochure, whose picture is exactly page height (595.3 pt on a 595.3 pt page) - one Google round trip on that one document settles it. ALSO TRUE AT HEAD: 206 scored, 50 clean, 31 documents fail exactly one check (19 on 18 alone, 5 on 60 alone, 3 on 47 alone, 2 on 59 alone). 12 of those 31 are one check from clean on a class that is not 18. POD: a cold pod costs 4 corpus slices (53+53+53+6, ~450 s) after corpus-fetch + jdk-fetch + pod-prep; regress.py --check PASSED on this tree (b030e6edde531cbf).
+**Do this first - it is 25 minutes and worth 2 clean documents, measured.** The evidence is in
+`FINDINGS/29NOV-MONO-FACE-TO-COURIER-MEASURED-IN-GOOGLE-2-CLEAN-0545-fixer.md`.
 
----
-*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+1. Add to `BASE14` in `DocxWriter.faceName()`: `dejavusansmono` and `dejavu sans mono` -> `"Courier New"`.
+   Rebuild (`javac`, 25 s). `corpus-convert.py --force -j 6` needs its **own** call - it is killed at
+   290 s in a 300 s call, and a killed run leaves no stamp.
+2. `pymupdf` over the 214 PDFs says **15** documents declare a DejaVu mono face. That is the whole
+   blast radius; the other 199 cannot change a byte. 380, 392 and 362 are already known 42/42 - 42/42 -
+   42/42 on the patched engine, so **12** remain.
+3. Measure those 12 in Google (the round trip is
+   `FINDINGS/GOOGLE-LOOP-UNBLOCKED-COPY-TO-OUTPUT-FIRST-26NOV-fixer.md`: copy to `/scratch/output`
+   first, or `upload` 403s), write their `share5` into `benchmarks/RANKING.csv`, then
+   `regress.py --stamp` and `regress.py --check`. Commit.
 
-```
+**Then, and only with a Google re-measure in hand, the 84.** The two hunks are
+`DocxWriter.java:7010-7014` (disable the cell-fill guard) and `ROW_RUNG_UNDER_TW = 0`. Do not land
+them on the XML argument alone: the combined revert restores 84/84 but touches 34 currently-passing
+documents and nothing in the repo says whether those 34 were better on 15 Nov. Measure those 34
+first - that is the one number nobody has.
 
-Written by report.py from committed files only. Every number above is read from
-ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
-and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
-
-## The handoff was wrong, and following it would have cost two documents
-
-The 02:22 run told the next run to re-record `w:before-first-para` at "its true pre-change level of
-212". I built the whole corpus on this pod (214 documents, engine `a05b20eb05fe0fc8`) and counted:
-
-| | carriers of `w:before-first-para` |
-|:--|--:|
-| corpus at HEAD | **210** of 214 |
-| `GOOGLE-SAFE-MARK.json` | **210** of 214 |
-| `600_reviewed_invoice_with_annotations` | **0** - not a carrier |
-
-The mark is correct. The 213 that run measured was a **post-change** number, taken from a corpus it
-built with its own patch applied. Re-recording 212 would have written a looser mark over a correct
-one, permanently.
-
-## The gate is not blocked at HEAD
-
-`regress.py --check` with the corpus present - so `google-safe` actually runs - prints:
-
-```
-txt : no document worse than baseline
-google-safe : no construct Google ignores has spread
-PASS
-```
-
-The carried blocker *"no engine change can be committed by anyone"* is false at HEAD. What is true is
-narrower and correct: an engine change that **spreads** the construct is refused.
-
-## The patch spreads it by exactly one, and that is why it cannot land
-
-`patches/29nov-600-annotation-overlay.patch`, rebuilt with javac (0 errors), `ConvertOne` on 600:
-
-| 600 | `w:before-first-para` | first two body strings | last two |
-|:--|--:|:--|:--|
-| HEAD | **0** | `Rate for HSN 8536 confirmed with PO.`, `Approved` | `Amount in words: ...`, `APPROVED` |
-| + patch | **1** | `TAX INVOICE`, `Invoice No.` | `Rate for HSN 8536 confirmed with PO.`, `Approved` |
-
-The hoist does what it claims. It also uncovers the page's own first paragraph, `TAX INVOICE`, which
-carries a direct `w:before="1190"` - **99.17 pt**, not the 102 pt the handoff quotes. 210 -> 211
-against the mark at 210, refused correctly.
-
-The repair is **not** to move the mark: Google drops `w:before` at a page top (55.15 pt asked, 0.33
-rendered), so the gap is a construct Google ignores and emitting it buys nothing. It has to be
-suppressed where the hoist creates it. My guard for that compiles and **did not fire** - 600 still
-measured 1 carrier with the first paragraph still at `w:before="1190"`. The engine is reverted to
-HEAD and nothing is committed from it. `FINDINGS/29NOV-RELAY-RATCHET-MARK-MEASURED-AT-HEAD.md` names
-the suspect: whether `result.pages.get(0)` is the same `Page` object `addAll(annotationParas)` wrote to.
-
-## Honesty notes
-
-- **No Google measurement this run.** Every number above is XML and a local conversion, not a Google
-  export. I did not re-run the 100.5 -> 4.9 pt displacement figure and it is not claimed here.
-- The 600 patch's Google gain is the **previous** run's measurement, carried, not reproduced.
-- The corpus is built and stamped for engine `a05b20eb05fe0fc8` on this pod, so the next run starts
-  warm and `regress.py --check` gates immediately.
+**The instrument gap worth fixing next.** `scope.py` can prove a `.txt` change cannot reach a
+`.docx` byte, and `regress.py` honours that proof - it is how the 20 Nov per-table-column fix landed.
+There is no equivalent for `.docx`, so every `.docx` fix costs a full-corpus `share5` re-render
+however narrow it is. The 15-of-214 font census above is exactly the shape such a proof would take,
+and without it this pipeline will keep producing measured, Google-verified, uncommittable fixes.
