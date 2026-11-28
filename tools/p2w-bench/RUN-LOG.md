@@ -198,3 +198,4 @@
 >>>>>>> 79c5f229 (fixer 29nov: two attempts, both measured, neither landable - 84 regressions root-caused to two commits, mono face proven in Google (50->52) but the docx stamp needs a 15-document re-render)
 | 29 Nov 05:10 | fixer | attempt 47_margins -> lead (0/? moved) |
 | 29 Nov 05:13 | fixer | attempt 47_margins -> lead (0/? moved) |
+| 29 Nov 05:14 | fixer | slot FORCED released - see INCIDENTS.md for why |
