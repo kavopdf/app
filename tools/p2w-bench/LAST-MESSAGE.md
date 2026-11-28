@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**28 Nov 2026 · slot 18:55 → running IST · 51 min**
+**28 Nov 2026 · slot 20:01 → running IST · 1h 21m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,7 +12,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 1 vs ATTEMPTS.json history 2; kept change: 5 code commit(s) in this window, first: 60_text_column_right_edge: font embedding refute vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 1 code commit(s) in this window, first: finding: 47_margins field-pin tabs emitted but r vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 7.6 h ago vs nothing re-measures it on a schedule |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -23,17 +23,65 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (62 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `47_margins` - taken from the pending list (62 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `47_margins` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 18:55 | **lead** | 0/1 | Term B measured in Google on bus-timetable with 4 renders (control +3 arms). Control reproduces the store exactly: med_dy +4.2. Arm1 (w:before 317->251, row kept 328) -> +1.4, i.e. 1:1 for 2.75 pt of |
-| 19:44 | **lead** | 0/None | Font embedding measured in Google on 313_power_of_attorney: a verified-valid embedded DejaVu Serif renders identically to the control (Calibri, x1 480.14 pt both). Exporting the Google Doc back to .do |
+| 21:21 | **lead** | 0/200 | field-pin tab stops emitted (21 w:tab on the target) but share5 unmoved on it (4.97->4.97) and 4 documents worse on 200 scored; patch reverted, FINDINGS/47-margins-TAB-FIELD-PINS-REFUTED-ON-CORPUS-28N |
 
 ## Why nothing moved, in this run's own words
+
+> ## Why this run went to `47_margins`
+>
+> `classpick.py --leverage` is worth reading before the class, and it refused the class for me: every
+> larger prize is closed by a measurement that already exists.
+>
+> | check | worth, clean docs | why I did not take it |
+> |:--|--:|:--|
+> | `18_displacement` | 47.1 | `FINDINGS/18-displacement-SPLIT-28NOV.md`: collectable subset of its 19 solo documents is **0**; four engine hypotheses already refuted in Google |
+> | `60_text_column_right_edge` | 21.1 | Google deletes embedded faces at import — `FINDINGS/60-EDGE-IS-THE-FACE-BOTH-WAYS-28NOV-fixer.md` |
+> | `59_shape_anchor` | 15.6 | instrument, not a construct — predicted CLEAN documents from a shape-only patch: 0 |
+> | `04_chars_missing` | 11.2 | Google rasterises the box; no text layer to fix — 0 solo documents |
+> | **`47_margins`** | **8.9** | **3 solo documents, and a construct nobody had built yet** |
+>
+> The reason is in the leverage table and in the three finding files above, not in the tool's suggestion.
+>
+> ## What I built, and what it measured
+>
+> **Hypothesis:** a field the page started at its own x should be reached by a `w:tab` stop at that x, not
+> by a run of spaces — a tab stop is absolute and survives font substitution, a space is not. This is the
+> construct `flowRow` already uses for a row of boxes, applied inside one box.
+>
+> **Built and compiled** (JDK 17 + PDFBox-Android 2.0.27.0, `pod-prep.sh` then `javac`, 36 s). All 214
+> `.docx` rebuilt with the patched engine (`corpus-slice.py --force`, four slices, stamp
+> `25ae964c8d3ed855`), then scored: **200 of 213** documents, `p2w.py` in five slices.
+>
+> | | documents |
+> |:--|--:|
+> | compared, patched engine vs published `RANKING.csv` | **200** of 213 |
+> | unchanged (share5 within 0.01) | **195** |
+> | **worse** | **4** |
+> | better | 1 |
+> | **became clean** | **0** |
+>
+> Worst: `39_small_caps_letter_spacing` **0.70 → 6.44**. And the document the whole construct was aimed at,
+> `table-of-contents-dot-leaders`, reads `share5` **4.97 → 4.97** — identical to the hundredth — while its
+> `.docx` carries **21** `w:tab` elements where it carried 1.
+>
+> **That is a refutation, not an untested idea.** The construct fires, it is in the file Google would
+> receive, and the page does not move on the target while four other documents get worse. A claim of
+> 40/42 → 41/42 for this document was made earlier this slot through `verify_google.py` against a
+> LibreOffice render; the corpus metric the commit gate reads does not move at all, so the claim does not
+> survive the renderer it was aimed at.
+>
+> Patch **reverted**. Written up as
+> `FINDINGS/47-margins-TAB-FIELD-PINS-REFUTED-ON-CORPUS-28NOV-fixer.md`. Recorded as attempt 20, outcome
+> `lead`, 0 of 200 moved.
+
+### The run before this one said
 
 > **The last open question on the corpus's second-biggest check was answered in Google, in both directions,
 > and the answer is no — so the route is closed rather than half-built.**
@@ -86,9 +134,8 @@
 >
 > No engine change was made, so nothing moved, and nothing was made worse: `regress.py --check` passed on
 > this tree twice, the second time with google-safe running.
-
-### The run before this one said
-
+>
+>
 > Nothing was kept because the change was measured in Google and it did not finish the job, and the
 > measurement is worth more than a kept change would have been.
 >
@@ -176,14 +223,16 @@
 > said it could not is wrong, and six renders this run are the evidence.
 >
 > Accounts share 16% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 20% of their significant words - a different account (the cut is 50%).
 
-Accounts share 20% of their significant words - a different account (the cut is 50%).
+Accounts share 15% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **6.0 h ago** |
+| Measured | **7.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -198,20 +247,30 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 18:55 → running · 51 min |
+| Slot window | 20:01 → running · 1h 21m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 8 |
-| Longest silence | **46.4 min** — from 18:59:28, after `lastmessage.py: running report.py for the numbers` |
-| Silences over 2 min | 1 |
-| Obstacles | 2 cleared · 0 parked, with the evidence to re-open them |
+| Tool beats | 144 |
+| Longest silence | **30.9 min** — from 20:01:51, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 6 |
+| Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| report - the report and the chain | **49 min** | `#####################` |
+| build - compiling the engine | **5 min** | `#` |
+| fix - diagnose and change the engine | **5 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **58 min** | `################` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| report - the report and the chain | **1 min** | `#` |
+| other - not attributed to a tool | **9 min** | `###` |
+
+The unattributed row is 9 distinct beat(s) that matched no phase. They said:
+
+- `corpus rebuild slice 2`
+- `corpus rebuild slice 3`
+- `corpus rebuild slice 4 (final)`
 ## Best results this round
 
 | Document | Before | After | Change |

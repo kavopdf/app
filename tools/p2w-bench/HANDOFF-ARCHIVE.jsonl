@@ -618,3 +618,4 @@
 {"_list": "notes", "_entry": {"at": "03:40", "text": "attempt 5 on 63_table_rows -> lead"}}
 {"_list": "notes", "_entry": {"at": "03:41", "text": "agent deployed: row_rung / A - which of the 84 docx regressions vs the 15 Nov baseline does ROW_RUNG_UNDER_TW a"}}
 {"_list": "agents", "_entry": {"id": "commB-01", "class": "commit_gate", "angle": "B", "question": "is the gate's 84 a real quality loss or an inflated count - baseline provenance, noise floor, zero-baseline rows", "expected": "04:10", "deployed": "03:41", "status": "landed", "finding": "FINDINGS/GATE-REFUSES-MAIN-ITSELF-AND-THE-RUNG-IS-27-NET-28NOV-relay.md", "deployed_at": "2026-11-28T03:41", "landed_at": "2026-11-28T03:41"}}
+{"_list": "notes", "_entry": {"at": "03:41", "text": "agent deployed: commit_gate / B - is the gate's 84 a real quality loss or an inflated count - baseline provenance,"}}

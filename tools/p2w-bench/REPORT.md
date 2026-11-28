@@ -1,9 +1,9 @@
-# Fixer report - 2026-11-28 18:55
+# Fixer report - 2026-11-28 20:01
 
 ```
 # P2W Fixer - Run Report
 
-**28 Nov 2026 · slot 18:55 → running IST · 4 min**
+**28 Nov 2026 · slot 20:01 → running IST · 1h 21m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - kept change: 2 code commit(s) in this window, first: fixer 28 Nov 18:41: Term B measured in Google, t vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 1 code commit(s) in this window, first: finding: 47_margins field-pin tabs emitted but r vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 7.6 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,17 +26,119 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (62 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `47_margins` - taken from the pending list (62 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `47_margins` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 18:55 | **lead** | 0/1 | Term B measured in Google on bus-timetable with 4 renders (control +3 arms). Control reproduces the store exactly: med_dy +4.2. Arm1 (w:before 317->251, row kept 328) -> +1.4, i.e. 1:1 for 2.75 pt of |
+| 21:21 | **lead** | 0/200 | field-pin tab stops emitted (21 w:tab on the target) but share5 unmoved on it (4.97->4.97) and 4 documents worse on 200 scored; patch reverted, FINDINGS/47-margins-TAB-FIELD-PINS-REFUTED-ON-CORPUS-28N |
 
 ## Why nothing moved, in this run's own words
 
+> ## Why this run went to `47_margins`
+>
+> `classpick.py --leverage` is worth reading before the class, and it refused the class for me: every
+> larger prize is closed by a measurement that already exists.
+>
+> | check | worth, clean docs | why I did not take it |
+> |:--|--:|:--|
+> | `18_displacement` | 47.1 | `FINDINGS/18-displacement-SPLIT-28NOV.md`: collectable subset of its 19 solo documents is **0**; four engine hypotheses already refuted in Google |
+> | `60_text_column_right_edge` | 21.1 | Google deletes embedded faces at import — `FINDINGS/60-EDGE-IS-THE-FACE-BOTH-WAYS-28NOV-fixer.md` |
+> | `59_shape_anchor` | 15.6 | instrument, not a construct — predicted CLEAN documents from a shape-only patch: 0 |
+> | `04_chars_missing` | 11.2 | Google rasterises the box; no text layer to fix — 0 solo documents |
+> | **`47_margins`** | **8.9** | **3 solo documents, and a construct nobody had built yet** |
+>
+> The reason is in the leverage table and in the three finding files above, not in the tool's suggestion.
+>
+> ## What I built, and what it measured
+>
+> **Hypothesis:** a field the page started at its own x should be reached by a `w:tab` stop at that x, not
+> by a run of spaces — a tab stop is absolute and survives font substitution, a space is not. This is the
+> construct `flowRow` already uses for a row of boxes, applied inside one box.
+>
+> **Built and compiled** (JDK 17 + PDFBox-Android 2.0.27.0, `pod-prep.sh` then `javac`, 36 s). All 214
+> `.docx` rebuilt with the patched engine (`corpus-slice.py --force`, four slices, stamp
+> `25ae964c8d3ed855`), then scored: **200 of 213** documents, `p2w.py` in five slices.
+>
+> | | documents |
+> |:--|--:|
+> | compared, patched engine vs published `RANKING.csv` | **200** of 213 |
+> | unchanged (share5 within 0.01) | **195** |
+> | **worse** | **4** |
+> | better | 1 |
+> | **became clean** | **0** |
+>
+> Worst: `39_small_caps_letter_spacing` **0.70 → 6.44**. And the document the whole construct was aimed at,
+> `table-of-contents-dot-leaders`, reads `share5` **4.97 → 4.97** — identical to the hundredth — while its
+> `.docx` carries **21** `w:tab` elements where it carried 1.
+>
+> **That is a refutation, not an untested idea.** The construct fires, it is in the file Google would
+> receive, and the page does not move on the target while four other documents get worse. A claim of
+> 40/42 → 41/42 for this document was made earlier this slot through `verify_google.py` against a
+> LibreOffice render; the corpus metric the commit gate reads does not move at all, so the claim does not
+> survive the renderer it was aimed at.
+>
+> Patch **reverted**. Written up as
+> `FINDINGS/47-margins-TAB-FIELD-PINS-REFUTED-ON-CORPUS-28NOV-fixer.md`. Recorded as attempt 20, outcome
+> `lead`, 0 of 200 moved.
+
+### The run before this one said
+
+> **The last open question on the corpus's second-biggest check was answered in Google, in both directions,
+> and the answer is no — so the route is closed rather than half-built.**
+>
+> `60_text_column_right_edge` is worth 21.1 clean documents and five documents fail nothing else. The
+> previous run's stated first job was to establish whether its font-embed probe was even decodable, because
+> it had sent Google a malformed embed and could not tell "Google ignores embedded fonts" from "my embed was
+> broken". This run built a verified-valid one and settled it.
+>
+> **Verified before Google saw it, on the exact file that was sent:** decoding the `.odttf` with the font's
+> own `w:fontKey` returns a valid `DejaVu Serif`, 3528 glyphs, 21 tables; the *obfuscated* bytes are rejected
+> as a font (`bad sfntVersion`), so the scramble is real; and LibreOffice draws `DejaVuSerif` from the same
+> file while the embed-stripped copy falls back to `NotoSans-Regular`.
+>
+> **Then measured in Google, control and embed side by side:**
+>
+> | `.docx` sent | faces Google drew | widest line x1 | source PDF x1 |
+> |:--|:--|--:|--:|
+> | control | Calibri, ArialMT, Calibri-Bold, Arial-BoldMT | 480.14 pt | 538.6 pt |
+> | verified-valid embedded DejaVu Serif | Calibri, ArialMT, Calibri-Bold, Arial-BoldMT | 480.14 pt | 538.6 pt |
+>
+> Identical to the hundredth of a point.
+>
+> **Why, and this is what makes it closed rather than "Google substituted anyway":** Google deletes the
+> embed at import. The Google Doc exported back to `.docx` contains no `word/fonts/*.odttf`, no
+> `w:embedRegular` and no font relationship. The bytes never reach the renderer, so no property of the embed
+> — key order, relationship target, subsetting, family name — can change what Google draws. `google_safe.py`
+> already listed `embedded .odttf faces` as a construct Google ignores; the measurement and the rule now
+> agree, and the rule was right.
+>
+> **What is left of 60 on those five documents is a face Google does not have, not geometry the engine got
+> wrong.** All five declare `DejaVuSerif`/`DejaVuSans` and none has a `fontTable.xml`. The two remaining
+> routes are both trades, not fixes: rename to a face Google has (its substitute already *is* Calibri, 12 %
+> narrower — the 28 Nov measurement shows five documents gain 60 and eight lose 53), or raise the declared
+> size ~12 % so the substitute's advance matches, which makes every glyph visibly larger and loses
+> `10_font_sizes` and `34a_span_size_match`. I took neither. The honest disposition is an `EXEMPT` entry for
+> the five, and I did not write it: it moves `measure_gate.py`'s arithmetic and a count change made in the
+> last twenty minutes of a slot, unverified against that gate, is exactly how the 18-19 Nov reports came to
+> claim files the commit did not hold.
+>
+> **The second result is worth more than the first.** The blocker recorded at 12:15 today — "no engine
+> change on the `.docx` side can be measured in Google in the same slot it is built" — is false, and this
+> file already said so on 21 Nov. The s3key *can* be minted from a local file: copy to `/scratch/output`,
+> then `upload(toolkit="googledrive", tool_slug="GOOGLEDRIVE_RESUMABLE_UPLOAD", path=...)` → s3key, then
+> `GOOGLEDRIVE_RESUMABLE_UPLOAD` with `metadata.mimeType = application/vnd.google-apps.document` → a Google
+> Doc id, then export as PDF. Four calls, about twenty seconds, run twice this slot, nothing in the Drive
+> root. What made it look impossible is that `upload` requires `toolkit` and `tool_slug` and refuses
+> `/scratch/work`. **"I cannot measure it in Google" is no longer a valid reason to revert a change
+> unmeasured, and the next run must not give it.**
+>
+> No engine change was made, so nothing moved, and nothing was made worse: `regress.py --check` passed on
+> this tree twice, the second time with google-safe running.
+>
+>
 > Nothing was kept because the change was measured in Google and it did not finish the job, and the
 > measurement is worth more than a kept change would have been.
 >
@@ -63,9 +165,8 @@
 > inside its own slot is wrong and is closed - four renders, all four probe Docs deleted after scoring; and
 > subagent B root-caused 60_text_column_right_edge to DocxWriter.java:4450, where the paragraph right indent
 > is hard 0 for a left-aligned body line, so the PDF's measured right edge never reaches the file.
-
-### The run before this one said
-
+>
+>
 >
 >
 > **Because the thing I set out to prove turned out not to be provable with the probe I built, and I found
@@ -123,14 +224,18 @@
 > Nothing was committed to the engine. What was committed is the measurement, the two findings those runs wrote, and
 > the proof that a fixer run CAN measure an engine change in Google inside its own slot - the blocker that
 > said it could not is wrong, and six renders this run are the evidence.
+>
+> Accounts share 16% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 20% of their significant words - a different account (the cut is 50%).
 
-Accounts share 16% of their significant words - a different account (the cut is 50%).
+Accounts share 15% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5.2 h ago** |
+| Measured | **7.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -145,19 +250,30 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 18:55 → running · 4 min |
+| Slot window | 20:01 → running · 1h 21m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 8 |
-| Silences over 2 min | 0 |
-| Obstacles | 1 cleared · 0 parked, with the evidence to re-open them |
+| Tool beats | 144 |
+| Longest silence | **30.9 min** — from 20:01:51, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 6 |
+| Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| record - attempt, handoff, class rows | **1 min** | `########` |
-| report - the report and the chain | **2 min** | `##############` |
+| build - compiling the engine | **5 min** | `#` |
+| fix - diagnose and change the engine | **5 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **58 min** | `################` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| report - the report and the chain | **1 min** | `#` |
+| other - not attributed to a tool | **9 min** | `###` |
+
+The unattributed row is 9 distinct beat(s) that matched no phase. They said:
+
+- `corpus rebuild slice 2`
+- `corpus rebuild slice 3`
+- `corpus rebuild slice 4 (final)`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -170,7 +286,7 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 34 item(s) you can close - run pending.py and take them in its order before the class below.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

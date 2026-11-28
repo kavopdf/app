@@ -385,10 +385,6 @@
  "notes": [
   {
    "at": "03:41",
-   "text": "agent deployed: commit_gate / B - is the gate's 84 a real quality loss or an inflated count - baseline provenance,"
-  },
-  {
-   "at": "03:41",
    "text": "agent landed: row_rung / A -> FINDINGS/GATE-REFUSES-MAIN-ITSELF-AND-THE-RUNG-IS-27-NET-28NOV-relay.md"
   },
   {
@@ -622,6 +618,10 @@
   {
    "at": "18:33",
    "text": "agent deployed: --help /  - "
+  },
+  {
+   "at": "21:21",
+   "text": "attempt 20 on 47_margins -> lead (0/200 moved)"
   }
  ],
  "plan": "",
