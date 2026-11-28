@@ -10,13 +10,13 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 23:18 |
-| ended | still running |
-| how it ended | - |
+| ended | 00:05 |
+| how it ended | forced |
 | plan | - |
 
 ## What the next run should do first
 
-> TAKE 18_displacement RANK 1: the cell's w:before level. FINDINGS/18_dA-02-18clauses-28NOV-relay.md ranks the knobs and puts a CEILING on the class for the first time - 5 of the 19 solo documents clean outright, 5 marginal, 9 impossible by any level change, so the best case is 6 and the realistic case 2-3. Rank 1 is the accepted placement at DocxWriter.java:6911-6921 and the fallback at :6923-6933: when the source baseline sits ABOVE the minimum placeable position (wantPt < LINE_BASE*cellSz) the fallback drops the cell to the FOOT of the row, which is the worst of the two ends, and 403_crossword_puzzle's -7.7 pt median dy is that 7.1 pt disagreement. This is the one vertical knob with a MEASURED 1:1 response in Google that does not disturb the row pitch - the 27NOV refutation used it to move the PITCH, which Google floors, and never tested it as a LEVEL. Before building: every document it could move is a table document, so measure at least 403, 10_stamp_as_image, 70_magazine and two controls in Google, not LibreOffice. THE .TXT HALF IS DONE AS AN INSTRUMENT: it is 209/214 clean, the ratchet speaks again (FINDINGS/TXT-RATCHET-COULD-NOT-SPEAK-28NOV-relay.md), and the charter recomputes itself (FINDINGS/CHARTER-WAS-STALE-28NOV-relay.md) - do not spend the slot on either.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below. TAKE 18_displacement RANK 1: the cell's w:before level. FINDINGS/18_dA-02-18clauses-28NOV-relay.md ranks the knobs and puts a CEILING on the class for the first time - 5 of the 19 solo documents clean outright, 5 marginal, 9 impossible by any level change, so the best case is 6 and the realistic case 2-3. Rank 1 is the accepted placement at DocxWriter.java:6911-6921 and the fallback at :6923-6933: when the source baseline sits ABOVE the minimum placeable position (wantPt < LINE_BASE*cellSz) the fallback drops the cell to the FOOT of the row, which is the worst of the two ends, and 403_crossword_puzzle's -7.7 pt median dy is that 7.1 pt disagreement. This is the one vertical knob with a MEASURED 1:1 response in Google that does not disturb the row pitch - the 27NOV refutation used it to move the PITCH, which Google floors, and never tested it as a LEVEL. Before building: every document it could move is a table document, so measure at least 403, 10_stamp_as_image, 70_magazine and two controls in Google, not LibreOffice. THE .TXT HALF IS DONE AS AN INSTRUMENT: it is 209/214 clean, the ratchet speaks again (FINDINGS/TXT-RATCHET-COULD-NOT-SPEAK-28NOV-relay.md), and the charter recomputes itself (FINDINGS/CHARTER-WAS-STALE-28NOV-relay.md) - do not spend the slot on either.
 
 ## Agents deployed and not yet accounted for
 
@@ -46,6 +46,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `23:50` attempt 137 on 18_displacement -> reverted (0/19 moved)
 - `00:02` agent deployed: txt / A - root-cause the 5 txt-failing documents on a real build
 - `00:02` agent deployed: 17_matched_runs / B - measure which engine txt fix is regression-free
+- `00:05` attempt 138 on 18_displacement -> reverted (0/19 moved)
+- `00:05` attempt 15 on t12_word_invention -> reverted (0/5 moved)
 
 ## Where the rest of the state lives
 

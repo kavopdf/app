@@ -300,3 +300,5 @@
 {"at": "2026-11-28 22:00", "attempt": 136, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-11-28 22:19", "attempt": 18, "class": "32_stroke_lines", "outcome": "kept", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-11-28 23:50", "attempt": 137, "class": "18_displacement", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
+{"at": "2026-11-29 00:05", "attempt": 138, "class": "18_displacement", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
+{"at": "2026-11-29 00:05", "attempt": 15, "class": "t12_word_invention", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}

@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**29 Nov 2026 · slot 23:18 → running IST · 45 min**
+**29 Nov 2026 · slot 23:18 → 00:05 IST · 46 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,8 +12,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries txtA-01, 17_mB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 5 vs ATTEMPTS.json history 4; subagents: 2 deployed vs no FINDINGS filename carries txtA-01, 17_mB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -23,13 +23,15 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (63 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `t12_word_invention` - taken from the pending list (63 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `t12_word_invention` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
+| 00:05 | **reverted** | 0/19 | instrument fix, not a document fix: the charter at the top of FIXER-BRIEF.md said 6 clean of 192 scored in Google and 186 clean of 213 in txt; the stores said 49 of 206 and 209 of 214. charter.py now |
+| 00:05 | **reverted** | 0/5 | instrument fix: the .txt ratchet could not speak. RATCHET-TXT.json was stamped under check-set 9f988a43056f, live verify_txt.py is 6816a65da518, so txt_rank.py returned 3 (stale) for every document an |
 | 23:50 | **reverted** | 0/19 | instrument fix, not a document fix: the charter at the top of FIXER-BRIEF.md said 6 clean of 192 scored in Google and 186 clean of 213 in txt; the stores say 49 of 206 and 209 of 214. tools/p2w-bench/ |
 | 23:54 | **kept** | 1/None | Google merges adjacent table cells into one run; the 1.0 pt coverage test in _inside() refused a merged run 1.2 pt narrower (DejaVuSans->Verdana substitution) and charged 2 runs as LOST. Tolerance 1.0 |
 
@@ -150,7 +152,7 @@
 
 | | |
 |:--|:--|
-| Measured | **4 min ago** |
+| Measured | **6 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -168,9 +170,9 @@
 
 | | |
 |:--|:--|
-| Slot window | 23:18 → running · 45 min |
+| Slot window | 23:18 → 00:05 · 46 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 49 |
+| Tool beats | 65 |
 | Longest silence | **13.9 min** — from 23:23:17, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 5 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
@@ -180,11 +182,11 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `###` |
-| fix - diagnose and change the engine | **9 min** | `#####` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `###` |
+| fix - diagnose and change the engine | **9 min** | `####` |
 | measure or build - a conversion, screen or compile writes no beacon | **23 min** | `###########` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **5 min** | `###` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| report - the report and the chain | **6 min** | `###` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -197,7 +199,7 @@
 
 ## Next run
 
-TAKE 18_displacement RANK 1: the cell's w:before level. FINDINGS/18_dA-02-18clauses-28NOV-relay.md ranks the knobs and puts a CEILING on the class for the first time - 5 of the 19 solo documents clean outright, 5 marginal, 9 impossible by any level change, so the best case is 6 and the realistic case 2-3. Rank 1 is the accepted placement at DocxWriter.java:6911-6921 and the fallback at :6923-6933: when the source baseline sits ABOVE the minimum placeable position (wantPt < LINE_BASE*cellSz) the fallback drops the cell to the FOOT of the row, which is the worst of the two ends, and 403_crossword_puzzle's -7.7 pt median dy is that 7.1 pt disagreement. This is the one vertical knob with a MEASURED 1:1 response in Google that does not disturb the row pitch - the 27NOV refutation used it to move the PITCH, which Google floors, and never tested it as a LEVEL. Before building: every document it could move is a table document, so measure at least 403, 10_stamp_as_image, 70_magazine and two controls in Google, not LibreOffice. THE .TXT HALF IS DONE AS AN INSTRUMENT: it is 209/214 clean, the ratchet speaks again (FINDINGS/TXT-RATCHET-COULD-NOT-SPEAK-28NOV-relay.md), and the charter recomputes itself (FINDINGS/CHARTER-WAS-STALE-28NOV-relay.md) - do not spend the slot on either.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below. TAKE 18_displacement RANK 1: the cell's w:before level. FINDINGS/18_dA-02-18clauses-28NOV-relay.md ranks the knobs and puts a CEILING on the class for the first time - 5 of the 19 solo documents clean outright, 5 marginal, 9 impossible by any level change, so the best case is 6 and the realistic case 2-3. Rank 1 is the accepted placement at DocxWriter.java:6911-6921 and the fallback at :6923-6933: when the source baseline sits ABOVE the minimum placeable position (wantPt < LINE_BASE*cellSz) the fallback drops the cell to the FOOT of the row, which is the worst of the two ends, and 403_crossword_puzzle's -7.7 pt median dy is that 7.1 pt disagreement. This is the one vertical knob with a MEASURED 1:1 response in Google that does not disturb the row pitch - the 27NOV refutation used it to move the PITCH, which Google floors, and never tested it as a LEVEL. Before building: every document it could move is a table document, so measure at least 403, 10_stamp_as_image, 70_magazine and two controls in Google, not LibreOffice. THE .TXT HALF IS DONE AS AN INSTRUMENT: it is 209/214 clean, the ratchet speaks again (FINDINGS/TXT-RATCHET-COULD-NOT-SPEAK-28NOV-relay.md), and the charter recomputes itself (FINDINGS/CHARTER-WAS-STALE-28NOV-relay.md) - do not spend the slot on either.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

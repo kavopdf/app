@@ -1,17 +1,5 @@
 [
  {
-  "started_ts": 1795740570.1311493,
-  "started": "06:19",
-  "window_for_claim": 1795740570.1311493,
-  "ended_ts": null,
-  "ended": "(never)",
-  "attempts": 1,
-  "kept": 0,
-  "agents": [],
-  "docs_improved": 0,
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "started": "07:00",
   "started_ts": 1795743006.7588573,
   "ended": "(never)",
@@ -835,5 +823,21 @@
   "docs_improved": 0,
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat"
+ },
+ {
+  "agents": [
+   "txtA-01",
+   "17_mB-01"
+  ],
+  "attempts": 5,
+  "class": "t12_word_invention",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": null,
+  "kept": 0,
+  "started": "23:18",
+  "started_ts": 1795888131.6919167,
+  "window_for_claim": 1795888131.6919167,
+  "ended_how": "killed - slot cleared by a force release"
  }
 ]
