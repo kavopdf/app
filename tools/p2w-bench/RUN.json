@@ -3,12 +3,13 @@
   "18_dA-03",
   "60_tB-01"
  ],
- "attempts": 2,
+ "attempts": 3,
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "17:44",
+ "ended_ts": 1795868068.5781095,
  "kept": 0,
  "started": "17:41",
  "started_ts": 1795867893.484055,
- "window_for_claim": 1795867893.484055
+ "window_for_claim": 1795867893.484055,
+ "class": "18_displacement"
 }

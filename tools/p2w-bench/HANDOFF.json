@@ -282,11 +282,6 @@
  ],
  "history": [
   {
-   "at": "15:34",
-   "how": "forced",
-   "plan": ""
-  },
-  {
    "at": "16:46",
    "how": "forced",
    "plan": ""
@@ -380,14 +375,15 @@
    "at": "17:01",
    "how": "forced",
    "plan": ""
+  },
+  {
+   "at": "17:44",
+   "how": "forced",
+   "plan": ""
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below. ",
  "notes": [
-  {
-   "at": "03:24",
-   "text": "attempt 120 on 18_displacement -> lead"
-  },
   {
    "at": "03:40",
    "text": "attempt 5 on 63_table_rows -> lead"
@@ -623,12 +619,16 @@
   {
    "at": "17:42",
    "text": "agent landed: 18_displacement / A -> FINDINGS/18_dA-03-18-DISPLACEMENT-FOUR-SHAPES-28NOV-agent.md"
+  },
+  {
+   "at": "17:44",
+   "text": "attempt 133 on 18_displacement -> lead"
   }
  ],
  "plan": "",
  "run": {
   "started": "17:02",
-  "ended": null,
-  "ended_how": null
+  "ended": "17:44",
+  "ended_how": "forced"
  }
 }

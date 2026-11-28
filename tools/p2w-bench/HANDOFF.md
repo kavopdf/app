@@ -10,8 +10,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 17:02 |
-| ended | still running |
-| how it ended | - |
+| ended | 17:44 |
+| how it ended | forced |
 | plan | - |
 
 ## What the next run should do first
@@ -52,7 +52,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `11:29` attempt 4 on t08_line_order -> kept
 - `12:34` attempt 12 on 60_text_column_right_edge -> lead
 - `12:36` attempt 13 on 60_text_column_right_edge -> lead
 - `13:41` attempt 16 on 60_text_column_right_edge -> lead
@@ -77,6 +76,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:42` agent landed: 60_text_column_right_edge / B -> FINDINGS/GOOGLE-LOOP-PROVEN-28NOV-agent.md
 - `17:42` agent landed: 18_displacement / A -> FINDINGS/18_dA-03-18-DISPLACEMENT-FOUR-SHAPES-28NOV-agent.md
 - `17:42` agent landed: 18_displacement / A -> FINDINGS/18_dA-03-18-DISPLACEMENT-FOUR-SHAPES-28NOV-agent.md
+- `17:44` attempt 133 on 18_displacement -> lead
 
 ## Where the rest of the state lives
 
