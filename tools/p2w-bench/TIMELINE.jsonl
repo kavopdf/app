@@ -11193,3 +11193,21 @@
 {"t": 1795865544.5340033, "ist": "17:02:24", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1795865544.9568775, "ist": "17:02:24", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1795865547.5147827, "ist": "17:02:27", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795865576.0665874, "ist": "17:02:56", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1795865576.7294905, "ist": "17:02:56", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795865576.9990976, "ist": "17:02:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795865592.2042923, "ist": "17:03:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795865595.2427044, "ist": "17:03:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795867381.731035, "ist": "17:33:01", "ev": "beat", "d": "two agents landed; testing shape-B rung hypothesis locally"}
+{"t": 1795867399.925836, "ist": "17:33:19", "ev": "beat", "d": "building engine + fetching corpus"}
+{"t": 1795867517.0645566, "ist": "17:35:17", "ev": "beat", "d": "Google before-numbers landed; testing ROW_RUNG_UNDER_TW=0 on 306"}
+{"t": 1795867858.0348341, "ist": "17:40:58", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795867860.335908, "ist": "17:41:00", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795867865.1749418, "ist": "17:41:05", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795867866.344332, "ist": "17:41:06", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795867867.0139585, "ist": "17:41:07", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795867867.2072396, "ist": "17:41:07", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795867867.4787827, "ist": "17:41:07", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795867867.7273626, "ist": "17:41:07", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795867871.6616588, "ist": "17:41:11", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795867890.8878012, "ist": "17:41:30", "ev": "beat", "d": "attempt.py: recording an attempt"}
