@@ -12177,3 +12177,8 @@
 {"t": 1795907692.1503196, "ist": "04:44:52", "ev": "beat", "d": "mono face mapped, rebuilding engine"}
 {"t": 1795907771.6550772, "ist": "04:46:11", "ev": "beat", "d": "mono fix: 380+392 42/42 in Google, converting corpus to find blast radius"}
 {"t": 1795908097.389911, "ist": "04:51:37", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795908099.7986522, "ist": "04:51:39", "ev": "attempt", "d": "47_margins -> lead"}
+{"t": 1795908099.926416, "ist": "04:51:39", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795908100.0248122, "ist": "04:51:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795908100.6106567, "ist": "04:51:40", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1795908103.360046, "ist": "04:51:43", "ev": "beat", "d": "attempt.py: recording an attempt"}
