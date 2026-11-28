@@ -1,10 +1,10 @@
 {
-  "baseline_started": 1795894601.230009,
-  "fixer_doing": "cloned, about to read",
-  "fixer_doing_since": 1795894055.3531463,
-  "fixer_engine_at_claim": "99fefe2a",
-  "fixer_last_beat": 1795890667.8837755,
-  "fixer_started": 1795894058.2402012,
+  "baseline_started": 1795891236.9807923,
+  "fixer_doing": "corpus-slice: 42 of 45 converted",
+  "fixer_doing_since": 1795894898.3694024,
+  "fixer_engine_at_claim": "3c2fbd6",
+  "fixer_last_beat": 1795894898.3694031,
+  "fixer_started": 1795891698.420575,
   "history": [
     {
       "at": "2026-11-28 22:03",

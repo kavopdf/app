@@ -1,15 +1,16 @@
 {
  "agents": [
-  "txtA-01",
-  "17_mB-01"
+  "18dA18_displacement-01",
+  "60B-60_text_column_right_edge-01"
  ],
- "attempts": 5,
- "class": "t12_word_invention",
+ "attempts": 1,
+ "class": "",
  "docs_improved": 0,
- "ended": "00:05",
- "ended_ts": 1795890949.94422,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
- "started": "23:18",
- "started_ts": 1795888131.6919167,
- "window_for_claim": 1795888131.6919167
+ "needs_human": 0,
+ "obstacles_cleared": 0,
+ "started": "00:18",
+ "started_ts": 1795891703.1934116
 }

@@ -11654,3 +11654,52 @@
 {"t": 1795891024.5216694, "ist": "00:07:04", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1795891025.0804946, "ist": "00:07:05", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1795891028.367625, "ist": "00:07:08", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795891692.4879818, "ist": "00:18:12", "ev": "beat", "d": "heartbeat before any claim: relay: cloned, about to read"}
+{"t": 1795891701.846192, "ist": "00:18:21", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1795891702.168969, "ist": "00:18:22", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795891702.3722126, "ist": "00:18:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795892012.2807612, "ist": "00:23:32", "ev": "beat", "d": "relay: checking pod prep"}
+{"t": 1795892024.779101, "ist": "00:23:44", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1795892029.004772, "ist": "00:23:49", "ev": "beat", "d": "relay: reading class evidence"}
+{"t": 1795892029.68575, "ist": "00:23:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795892030.3871331, "ist": "00:23:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795892031.5043821, "ist": "00:23:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795892032.5471544, "ist": "00:23:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795892035.7516973, "ist": "00:23:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795892036.8771021, "ist": "00:23:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795892062.3913603, "ist": "00:24:22", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795892062.5534656, "ist": "00:24:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795892070.4801414, "ist": "00:24:30", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795892070.687748, "ist": "00:24:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795892071.7418067, "ist": "00:24:31", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795892071.957101, "ist": "00:24:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795893487.2403681, "ist": "00:48:07", "ev": "beat", "d": "relay: applying 18-small-dy-cellbefore.patch"}
+{"t": 1795893521.036303, "ist": "00:48:41", "ev": "beat", "d": "relay: corpus-convert on patched engine"}
+{"t": 1795893532.8476214, "ist": "00:48:52", "ev": "beat", "d": "relay: measuring corpus on patched engine (slice 1)"}
+{"t": 1795893776.9907491, "ist": "00:52:56", "ev": "beat", "d": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
+{"t": 1795893782.2304878, "ist": "00:53:02", "ev": "beat", "d": "p2w.py: scoring 04_stamp_180deg_upside_down (4 in this pass)"}
+{"t": 1795893788.1360385, "ist": "00:53:08", "ev": "beat", "d": "p2w.py: scoring 06_rect_paid_stamp_red_trans (6 in this pass)"}
+{"t": 1795893794.1453059, "ist": "00:53:14", "ev": "beat", "d": "p2w.py: scoring 08_two_overlapping_stamps (8 in this pass)"}
+{"t": 1795893800.0716946, "ist": "00:53:20", "ev": "beat", "d": "p2w.py: scoring 10_stamp_as_image (10 in this pass)"}
+{"t": 1795893806.1378164, "ist": "00:53:26", "ev": "beat", "d": "p2w.py: scoring 13_stamp_non_english (12 in this pass)"}
+{"t": 1795893846.2118142, "ist": "00:54:06", "ev": "beat", "d": "relay: corpus pass on patched engine P2W_ENGINE_SRC=CS"}
+{"t": 1795894000.7069635, "ist": "00:56:40", "ev": "beat", "d": "p2w.py: scoring 15_stamp_on_scanned_page (2 in this pass)"}
+{"t": 1795894006.6917512, "ist": "00:56:46", "ev": "beat", "d": "p2w.py: scoring 17_three_column_widths_txtpo (4 in this pass)"}
+{"t": 1795894012.7070558, "ist": "00:56:52", "ev": "beat", "d": "p2w.py: scoring 19_hanging_indent_txtpos (6 in this pass)"}
+{"t": 1795894019.2326431, "ist": "00:56:59", "ev": "beat", "d": "p2w.py: scoring 21_form_labels_x60_values_x3 (8 in this pass)"}
+{"t": 1795894024.7600718, "ist": "00:57:04", "ev": "beat", "d": "p2w.py: scoring 23_timetable_grid_txtpos (10 in this pass)"}
+{"t": 1795894030.1538203, "ist": "00:57:10", "ev": "beat", "d": "p2w.py: scoring 25_signature_block_underscor (12 in this pass)"}
+{"t": 1795894056.202299, "ist": "00:57:36", "ev": "beat", "d": "p2w.py: scoring 27_two_column_left_short_txt (2 in this pass)"}
+{"t": 1795894061.7127762, "ist": "00:57:41", "ev": "beat", "d": "p2w.py: scoring 29_dot_leaders_txtpos (4 in this pass)"}
+{"t": 1795894068.4802666, "ist": "00:57:48", "ev": "beat", "d": "p2w.py: scoring 301_lab_report_panel (6 in this pass)"}
+{"t": 1795894150.4790063, "ist": "00:59:10", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795894169.6595156, "ist": "00:59:29", "ev": "beat", "d": "relay: writing finding, checking gate"}
+{"t": 1795894628.4213433, "ist": "01:07:08", "ev": "beat", "d": "relay: gate slice 1 (corpus build)"}
+{"t": 1795894896.997461, "ist": "01:11:36", "ev": "beat", "d": "corpus-slice: 6 of 45 converted"}
+{"t": 1795894897.2140462, "ist": "01:11:37", "ev": "beat", "d": "corpus-slice: 12 of 45 converted"}
+{"t": 1795894897.4246519, "ist": "01:11:37", "ev": "beat", "d": "corpus-slice: 18 of 45 converted"}
+{"t": 1795894897.6703732, "ist": "01:11:37", "ev": "beat", "d": "corpus-slice: 24 of 45 converted"}
+{"t": 1795894897.8897047, "ist": "01:11:37", "ev": "beat", "d": "corpus-slice: 30 of 45 converted"}
+{"t": 1795894898.146267, "ist": "01:11:38", "ev": "beat", "d": "corpus-slice: 36 of 45 converted"}
+{"t": 1795894898.3685627, "ist": "01:11:38", "ev": "beat", "d": "corpus-slice: 42 of 45 converted"}
+{"t": 1795894903.5257413, "ist": "01:11:43", "ev": "beat", "d": "attempt.py: recording an attempt"}
