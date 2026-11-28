@@ -55,14 +55,24 @@ So `600_reviewed_invoice_with_annotations` still fails `t12_word_invention` by e
 note's **30 characters** (`RateforHSN8536confirmedwithPO.`), and the only remaining door is the one
 the comment names: stop the comment body reaching the `.txt`.
 
-**Where that door is, precisely.** `PdfToWord.java:956-966` appends every `annotationRuns(pdPage)` run
-as a body paragraph with no subtype filter, and `TxtWriter` walks the same `result.blocks`. A
-`.txt`-only fix therefore has to sit in `PdfToWord.writeTxt()` (which `scope.py`'s METHOD_FORMAT maps
-to `txt`) and drop the paragraph whose text equals a `/Text` annotation's `/Contents`, read from the
-page it already has. Do **not** filter in `annotationRuns` itself: that is `PdfToWord.convert()`, scope
-`both`, and it also removes the string from the `.docx`, where `50_annotation_text`
-(`verify_google.py:1747-1756`) asks for it and `05_chars_extra` currently counts it — a trade that
+**Where that door is, precisely - and it is NOT the txt-only door it looks like.** `PdfToWord.java:956-966`
+appends every `annotationRuns(pdPage)` run as a body paragraph with no subtype filter, and `TxtWriter`
+walks the same `result.blocks`. `scope.py`'s METHOD_FORMAT maps `PdfToWord.writeTxt` to `txt`, which
+makes that method look like the cheap place to do it. It is not: at HEAD `PdfToWord.writeTxt`
+(`:10013-10015`) is one line, `TxtWriter.write(result, out)`, and it never sees a `PDPage`. The only
+place that can tell a comment paragraph from a form-value paragraph is the loop that builds it, in
+`PdfToWord.pageText()` - i.e. `PdfToWord.convert()`, scope **both**. So the change needs a field on
+`Para`, set where the block is appended, and read by `TxtWriter`. Do **not** filter in
+`annotationRuns` itself: it also removes the string from the `.docx`, where `50_annotation_text`
+(`verify_google.py:1747-1756`) asks for it and `05_chars_extra` currently counts it - a trade that
 cannot be settled without a Google render.
+
+**What that costs, stated as the price of the only honest route:** scope `both` means `scope.py --prove`
+must convert the whole corpus to `.docx` with the patched engine and byte-compare it against HEAD's
+output to earn the "the .docx cannot move" claim (which it should earn: `DocxWriter` never reads the
+new field). That is four corpus slices (~450 s measured this slot) on top of the `--force` `.txt`
+re-convert. A slot with ~40 minutes of conversion budget can do it; this one had the diagnosis at the
+end of its own conversion budget, not the start.
 
 **What it is worth, honestly:** 1 document (`.txt` 209 → 210 of 214), and it costs a `--force`
 re-convert of the whole corpus `.txt` plus a 214-document re-verify, because

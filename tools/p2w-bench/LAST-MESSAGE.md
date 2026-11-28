@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**29 Nov 2026 · slot 02:22 → running IST · 20 min**
+**29 Nov 2026 · slot 02:22 → running IST · 22 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,7 +12,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - kept change: 2 code commit(s) in this window, first: fixer 29nov 02:22: three carried claims re-verif vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -58,13 +58,6 @@
 > worth exactly nothing - non-negotiable 2. The diagnosis is written down with its line numbers instead,
 > which is the part the next run cannot re-derive cheaply.
 
-### The run before this one said
-
-> **Nothing moved, and the reason is not that the engine blocked me. It is that the direction the handoff
-> has pointed at for a day is a no-op, and proving that took the slot.**
-
-Accounts share 3% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -86,11 +79,11 @@ Accounts share 3% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 02:22 → running · 20 min |
+| Slot window | 02:22 → running · 22 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 40 |
 | Longest silence | **5.4 min** — from 02:34:04, after `relay: corpus slice 3` |
-| Silences over 2 min | 4 |
+| Silences over 2 min | 3 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -98,11 +91,12 @@ Accounts share 3% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `#########` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `########` |
 | build - compiling the engine | **1 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `#####` |
 | record - attempt, handoff, class rows | **1 min** | `##` |
-| other - not attributed to a tool | **3 min** | `####` |
+| report - the report and the chain | **3 min** | `###` |
+| other - not attributed to a tool | **1 min** | `##` |
 
 The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 
@@ -118,7 +112,6 @@ The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 | `itr-computation-with-slab-table` | 68.82 | 38.49 | -30.33 |
 | `report-2col-table-spanning-both-columns` | 22.58 | 1.18 | -21.40 |
 | `78_mixed_english_devanagari_line` | 13.51 | 1.73 | -11.78 |
-
 
 ## What I chose, and why
 
@@ -141,9 +134,11 @@ every number in this report, which is why they came first.
    function that no longer exists in that form.
 2. The annotation `/Contents` instrument fix the 25 Nov file asks for **has already landed**
    (`verify_txt.py:735-760`, FreeType/Stamp). The only open door on `600_reviewed_invoice_with_annotations`
-   is its `/Text` sticky note's 30 characters, and the fix has to sit in `PdfToWord.writeTxt()`
-   (scope `txt`) - not in `annotationRuns()` (scope `both`, and it would strip the string the `.docx`
-   check `50_annotation_text` asks for).
+   is its `/Text` sticky note's 30 characters - and that fix is **not** the txt-only change it looks
+   like: `PdfToWord.writeTxt` (`:10013-10015`) is a one-line delegate with no `PDPage`, so the flag has
+   to be set in `pageText()` (scope `both`) and proved `.docx`-byte-identical by `scope.py --prove`,
+   which is four more corpus slices (~450 s) before the `.txt` re-convert starts. Filtering
+   `annotationRuns()` is still wrong - it would strip the string `50_annotation_text` asks for.
 3. The 8 `page_count_refused` documents are two signatures: four add a page carrying **0 words, 1
    drawing and 16-29 images**, four are real text overflow (2, 6, 579 and 170 words).
 
@@ -200,7 +195,7 @@ No engine change was committed. `git status` on `app/` is clean.
 
 ## Next run
 
-READ FIRST: FINDINGS/29NOV-RELAY-THREE-CARRIED-CLAIMS-RE-VERIFIED-AND-ONE-FALSIFIED.md. IT CORRECTS THREE CARRIED ITEMS. (1) Do NOT open 59-C as the 25 Nov file writes it: _box_moved at HEAD (verify_google.py:2494-2496) is a size-class population test, not the extent test the note describes, so 2/45 -> 44/45 says nothing about this code. 59 is still worth 15.6 clean documents and its lever is unknown again. (2) The annotation /Contents instrument fix HAS ALREADY LANDED (verify_txt.py:735-760, FreeText+Stamp). The only open door on 600_reviewed_invoice_with_annotations is its /Text sticky note's 30 characters, and the fix must sit in PdfToWord.writeTxt() (scope txt), NOT in annotationRuns() (scope both - it would remove the string the .docx check 50_annotation_text asks for). Worth 1 document, costs a corpus-slice --force re-convert. (3) The 8 page_count_refused documents are two signatures: four add a page with 0 words + 1 drawing + 16-29 images, four are real text overflow. FALSIFIED: no anchored picture crosses the page box (worst 22.8 pt inside). The one live suspect is 401_trifold_brochure, whose picture is exactly page height (595.3 pt on a 595.3 pt page) - one Google round trip on that one document settles it. ALSO TRUE AT HEAD: 206 scored, 50 clean, 31 documents fail exactly one check (19 on 18 alone, 5 on 60 alone, 3 on 47 alone, 2 on 59 alone). 12 of those 31 are one check from clean on a class that is not 18. POD: a cold pod costs 4 corpus slices (53+53+53+6, ~450 s) after corpus-fetch + jdk-fetch + pod-prep; regress.py --check PASSED on this tree (b030e6edde531cbf).
+READ FIRST: FINDINGS/29NOV-RELAY-THREE-CARRIED-CLAIMS-RE-VERIFIED-AND-ONE-FALSIFIED.md. IT CORRECTS THREE CARRIED ITEMS. (1) Do NOT open 59-C as the 25 Nov file writes it: _box_moved at HEAD (verify_google.py:2494-2496) is a size-class population test, not the extent test the note describes, so 2/45 -> 44/45 says nothing about this code. 59 is still worth 15.6 clean documents and its lever is unknown again. (2) The annotation /Contents instrument fix HAS ALREADY LANDED (verify_txt.py:735-760, FreeText+Stamp). The only open door on 600_reviewed_invoice_with_annotations is its /Text sticky note's 30 characters, and the fix CANNOT be txt-only: PdfToWord.writeTxt (10013-10015) is a one-line delegate with no PDPage, so the comment flag must be set in pageText (scope both), proven docx-byte-identical by scope.py --prove (4 corpus slices, ~450 s) before the .txt re-convert. Filtering annotationRuns() is still wrong - it would remove the string the .docx check 50_annotation_text asks for. Worth 1 document. (3) The 8 page_count_refused documents are two signatures: four add a page with 0 words + 1 drawing + 16-29 images, four are real text overflow. FALSIFIED: no anchored picture crosses the page box (worst 22.8 pt inside). The one live suspect is 401_trifold_brochure, whose picture is exactly page height (595.3 pt on a 595.3 pt page) - one Google round trip on that one document settles it. ALSO TRUE AT HEAD: 206 scored, 50 clean, 31 documents fail exactly one check (19 on 18 alone, 5 on 60 alone, 3 on 47 alone, 2 on 59 alone). 12 of those 31 are one check from clean on a class that is not 18. POD: a cold pod costs 4 corpus slices (53+53+53+6, ~450 s) after corpus-fetch + jdk-fetch + pod-prep; regress.py --check PASSED on this tree (b030e6edde531cbf).
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
