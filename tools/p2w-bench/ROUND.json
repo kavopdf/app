@@ -1,7 +1,18 @@
 {
-  "fixer_started": 0,
-  "history": [],
-  "phase": "measure",
+  "fixer_started": 1795883585.130632,
+  "history": [
+    {
+      "at": "2026-11-28 22:03",
+      "phase": "measure",
+      "round": 1
+    },
+    {
+      "at": "2026-11-28 22:03",
+      "phase": "classify",
+      "round": 1
+    }
+  ],
+  "phase": "fix",
   "round": 1,
   "rounds_total": 3,
   "started": 1795881300.2325008
