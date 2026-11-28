@@ -1,16 +1,5 @@
 [
  {
-  "started": "22:20",
-  "started_ts": 1795711838.785013,
-  "ended": "(never)",
-  "ended_ts": null,
-  "attempts": 0,
-  "kept": 0,
-  "agents": [],
-  "docs_improved": 0,
-  "ended_how": "killed - never released the slot"
- },
- {
   "agents": [
    "aa49newsletter content-loss root cause-01",
    "gateratchet floor vs engine match-01"
@@ -807,5 +796,16 @@
   ],
   "docs_improved": 0,
   "ended_how": "killed - slot cleared by a force release"
+ },
+ {
+  "started": "17:02",
+  "started_ts": 1795865562.4287133,
+  "ended": "(never)",
+  "ended_ts": null,
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot"
  }
 ]

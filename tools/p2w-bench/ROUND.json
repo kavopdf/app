@@ -1,11 +1,11 @@
 {
   "baseline_started": 1795866379.5397716,
   "classifier_started": 0,
-  "fixer_doing": "corpus-slice: 48 of 53 converted",
-  "fixer_doing_since": 1795867867.7281387,
+  "fixer_doing": "writing the report",
+  "fixer_doing_since": 1795867896.5572076,
   "fixer_engine_at_claim": "99fefe2a",
-  "fixer_last_beat": 1795867867.7281399,
-  "fixer_started": 1795865562.4272509,
+  "fixer_last_beat": 1795867896.5572083,
+  "fixer_started": 1795867893.484055,
   "history": [
     {
       "at": "2026-11-28 06:52",

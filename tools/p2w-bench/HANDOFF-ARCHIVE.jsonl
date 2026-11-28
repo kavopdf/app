@@ -605,3 +605,4 @@
 {"_list": "notes", "_entry": {"at": "20:57", "text": "attempt 115 on 18_displacement -> lead (0/1 moved)"}}
 {"_list": "agents", "_entry": {"id": "63_tA-01", "class": "63_table_rows", "angle": "A", "question": "which engine commit between d28ca7516c3f9165 and a05b20eb05fe0fc8 broke table row placement", "expected": "root cause by 00:00", "deployed": "23:17", "status": "running", "finding": "", "deployed_at": "2026-11-27T23:17"}}
 {"_list": "notes", "_entry": {"at": "21:08", "text": "attempt 116 on 18_displacement -> lead (0/4 moved)"}}
+{"_list": "notes", "_entry": {"at": "23:07", "text": "attempt 1 on 63_table_rows -> lead"}}
