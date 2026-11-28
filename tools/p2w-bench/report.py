@@ -766,7 +766,16 @@ def corpus():
             "improved": len(improved), "regressed": len(regressed), "unchanged": unchanged,
             "measurement_committed": not identical,
             "best": [{"doc": k, "before": round(b[k], 2), "after": round(c[k], 2)}
-                     for k in sorted(improved, key=lambda k: c[k] - b[k])[:5]]}
+                     for k in sorted(improved, key=lambda k: c[k] - b[k])[:5]],
+            # THE REGRESSIONS ROW NAMED THE IMPROVEMENTS. It printed the COUNT of `regressed` and
+            # then listed `best[:3]` - the three biggest IMPROVEMENTS - as its examples, so every
+            # report since the row was written has named a document that got better as a document
+            # that got worse. Measured on 28 Nov: 415_inline_images and 411_nested_xobject_transforms
+            # were printed as regressions at "89.04 -> 0.00" and "31.05 -> 0.00" when share5 0.00 is
+            # the BEST possible value, and 415 is CLEAN at 42/42 in Google. The list is now the
+            # regressed documents, largest first, which is what the row's own number counts.
+            "worst": [{"doc": k, "before": round(b[k], 2), "after": round(c[k], 2)}
+                      for k in sorted(regressed, key=lambda k: c[k] - b[k], reverse=True)[:3]]}
 
 
 
@@ -1525,7 +1534,7 @@ def main(argv):
                  % (co["pct"], co["baseline_mean"], co["current_mean"]))
         L.append("| Regressions | %s |"
                  % ("**none**" if not co["regressed"] else "**%d** — %s"
-                    % (co["regressed"], ", ".join(x["doc"] for x in best[:3]) or "see RANKING.csv")))
+                    % (co["regressed"], ", ".join(x["doc"] for x in co.get("worst") or []) or "see RANKING.csv")))
         # "Not measured" was true of one population and false of the other: this document is exempt
         # from the LibreOffice comparison (212 of the 213) and IS in the Google population (190 of
         # 213). Said without the qualifier, the row contradicted the Google row two lines below it -

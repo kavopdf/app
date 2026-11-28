@@ -22,7 +22,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 63_tA-01 | 63_table_rows | A | which engine commit between d28ca7516c3f9165 and a05b20eb05fe0fc8 brok | 23:17 | root cause by 00:00 | running |  |
 | 63_tB-01 | 63_table_rows | B | what exactly differs in the docx for table-with-no-header-row: per-row | 23:17 | mechanism by 00:00 | running |  |
 | row_A-01 | row_rung | A | which of the 84 docx regressions vs the 15 Nov baseline does ROW_RUNG_ | 03:41 | 03:55 | landed | FINDINGS/GATE-REFUSES-MAIN-ITSELF-AND-THE-RUNG-IS-27-NET-28NOV-relay.md |
 | commB-01 | commit_gate | B | is the gate's 84 a real quality loss or an inflated count - baseline p | 03:41 | 04:10 | landed | FINDINGS/GATE-REFUSES-MAIN-ITSELF-AND-THE-RUNG-IS-27-NET-28NOV-relay.md |
@@ -46,14 +45,13 @@ unfinished work, not as a result.
 | 60_tcolumn geometry-01 | 60_text_column_right_edge | column geometry | Is the produced .docx table 2.4x wider than the source, or is check 60 | 14:59 | per-column w:tcW vs source rule positions, and the code path that sets them | running |  |
 | 415_zero SSIM-01 | 415_inline_images | zero SSIM | Are 415_inline_images and 411_nested_xobject_transforms a regression,  | 14:59 | converts yes/no, page and image count, which code yields 0.00, any commit that could cause it | running |  |
 | 60_tA-01 | 60_text_column_right_edge | A | is the produced table 2.4x the source or does the check misread it | 16:57 | 16:22 | landed | FINDINGS/60_text_column_right_edge-GEOMETRY-OR-INSTRUMENT-28NOV-agent.md |
+| 415_A-01 | 415_inline_images | A | is the zero SSIM a regression or a metric misread | 17:00 | 17:58 | landed | FINDINGS/415_inline_images-ZERO-SSIM-REGRESSION-OR-METRIC-28NOV-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `09:42` agent deployed: 18_displacement / B - census the 19 documents that fail only 18_displacement and test the measured gap
-- `09:42` agent landed: 18_dA-05 /  -> FINDINGS/18d-WLINE-GOOGLE-MEASURED-AGENT-28NOV.md
 - `09:42` agent landed: 18_dB-03 /  -> FINDINGS/18D-CENSUS-19-AND-THE-GAP-LAW-AGENT-28NOV.md
 - `09:44` attempt 127 on 18_displacement -> lead
 - `10:00` agent deployed: --class /  - 
@@ -77,6 +75,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `16:47` attempt 131 on 18_displacement -> lead
 - `16:57` agent deployed: 60_text_column_right_edge / A - is the produced table 2.4x the source or does the check misread it
 - `16:57` agent landed: 60_text_column_right_edge / A -> FINDINGS/60_text_column_right_edge-GEOMETRY-OR-INSTRUMENT-28NOV-agent.md
+- `17:00` agent deployed: 415_inline_images / A - is the zero SSIM a regression or a metric misread
+- `17:00` agent landed: 415_inline_images / A -> FINDINGS/415_inline_images-ZERO-SSIM-REGRESSION-OR-METRIC-28NOV-agent.md
 
 ## Where the rest of the state lives
 

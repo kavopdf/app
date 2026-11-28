@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**28 Nov 2026 · slot 16:47 → running IST · 9 min**
+**28 Nov 2026 · slot 16:47 → running IST · 12 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,11 +15,11 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - kept change: 1 code commit(s) in this window, first: attempt 131: 18_displacement dither - 18 closes, vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; subagents: 1 deployed vs no FINDINGS filename carries 60_tA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **2 disagreement(s)** - kept change: 3 code commit(s) in this window, first: fixer 28 Nov: two Google-measured leads on 18_di vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; subagents: 2 deployed vs no FINDINGS filename carries 60_tA-01, 415_A-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
-| Regressions | **82** — 415_inline_images, 411_nested_xobject_transforms, itr-computation-with-slab-table |
+| Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **0** — none |
 | **Fixed - Google, every applicable check** | **48** of the **206** re-measured on this engine - **0** of the 206 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 13 of the 212 compared - a renderer the user does not open |
@@ -41,6 +41,27 @@
 
 ### The run before this one said
 
+> `18_displacement` is a **ladder bias**, and this run walked it from both ends. Google lays a declared
+> `w:trHeight` on `laid(d) = 0.75*(round(d/0.75)+1)`, so a 14.00 pt row can only be declared to land at
+> **+0.25 pt** (275 tw) or **-0.50 pt** (255/260 tw) - nothing in between. Sixteen rows of +0.25 is the
+> `worst_dy 4.5` that still fails. Cancelling it with -0.50 rows closes the check (`worst_dy 2.8`) and pays
+> `46_text_crossing_rule` and `59_shape_anchor`, because the rows that must give up the rung have only 4.25 pt
+> and 3.75 pt of clearance and a -0.50 row is a 1.25 pt shrink.
+>
+> **So the declaration arithmetic is spent.** The next lever is the **rule**: if a row's bottom rule is drawn
+> from the row's own box instead of the page's edge, a shorter row moves its rule with its text and 46 stops
+> charging the shrink. That is a different construct in a different place, and it should be proved on `320` with
+> the three-call loop before anything else is built.
+>
+> The Google loop is cheap and proven: stage into `/scratch/output`, mint the `s3key` with the platform `upload`
+> tool, `GOOGLEDRIVE_CREATE_FILE`, export, `gverify.py --collect`. One document is ~90 s of Drive calls, so an
+> engine change is measurable inside a slot - this run did it three times.
+>
+> **On the self-check.** `report.py` reads `attempt 131` as a kept change because its subject says "18 closes".
+> It touches no file under `app/`. Nothing was kept, the engine is byte-identical to HEAD, and `measure_gate.py`
+> confirms tree = engine `a05b20eb05fe0fc8`.
+>
+>
 > **Three things were measured. The first unblocks every future slot, the third moved the drift 3x closer to
 > zero, and none of them turned a document CLEAN — which is the standard, so the honest count is 0 kept.**
 >
@@ -128,16 +149,17 @@
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
 | `60_tA-01` | is the produced table 2.4x the source or does the ch | 16:57 | - | not recorded |
+| `415_A-01` | is the zero SSIM a regression or a metric misread | 17:00 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 16:47 → running · 9 min |
+| Slot window | 16:47 → running · 12 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 12 |
+| Tool beats | 16 |
 | Longest silence | **5.2 min** — from 16:47:39, after `classrow.py: refreshing the class file` |
-| Silences over 2 min | 2 |
+| Silences over 2 min | 3 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -145,8 +167,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `############` |
-| report - the report and the chain | **4 min** | `##########` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `#########` |
+| report - the report and the chain | **7 min** | `#############` |
 ## Best results this round
 
 | Document | Before | After | Change |

@@ -1,17 +1,6 @@
 {
  "agents": [
   {
-   "id": "63_tA-01",
-   "class": "63_table_rows",
-   "angle": "A",
-   "question": "which engine commit between d28ca7516c3f9165 and a05b20eb05fe0fc8 broke table row placement",
-   "expected": "root cause by 00:00",
-   "deployed": "23:17",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-11-27T23:17"
-  },
-  {
    "id": "63_tB-01",
    "class": "63_table_rows",
    "angle": "B",
@@ -274,6 +263,18 @@
    "finding": "FINDINGS/60_text_column_right_edge-GEOMETRY-OR-INSTRUMENT-28NOV-agent.md",
    "deployed_at": "2026-11-28T16:57",
    "landed_at": "2026-11-28T16:57"
+  },
+  {
+   "id": "415_A-01",
+   "class": "415_inline_images",
+   "angle": "A",
+   "question": "is the zero SSIM a regression or a metric misread",
+   "expected": "17:58",
+   "deployed": "17:00",
+   "status": "landed",
+   "finding": "FINDINGS/415_inline_images-ZERO-SSIM-REGRESSION-OR-METRIC-28NOV-agent.md",
+   "deployed_at": "2026-11-28T17:00",
+   "landed_at": "2026-11-28T17:00"
   }
  ],
  "history": [
@@ -380,14 +381,6 @@
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 36 item(s) you can close - run pending.py and take them in its order before the class below. ",
  "notes": [
-  {
-   "at": "20:57",
-   "text": "attempt 115 on 18_displacement -> lead (0/1 moved)"
-  },
-  {
-   "at": "21:08",
-   "text": "attempt 116 on 18_displacement -> lead (0/4 moved)"
-  },
   {
    "at": "23:07",
    "text": "attempt 1 on 63_table_rows -> lead"
@@ -619,6 +612,14 @@
   {
    "at": "16:57",
    "text": "agent landed: 60_text_column_right_edge / A -> FINDINGS/60_text_column_right_edge-GEOMETRY-OR-INSTRUMENT-28NOV-agent.md"
+  },
+  {
+   "at": "17:00",
+   "text": "agent deployed: 415_inline_images / A - is the zero SSIM a regression or a metric misread"
+  },
+  {
+   "at": "17:00",
+   "text": "agent landed: 415_inline_images / A -> FINDINGS/415_inline_images-ZERO-SSIM-REGRESSION-OR-METRIC-28NOV-agent.md"
   }
  ],
  "plan": "",
