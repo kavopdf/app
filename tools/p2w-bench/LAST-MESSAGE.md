@@ -1,8 +1,8 @@
 # P2W Fixer - Run Report
 
-**28 Nov 2026 · slot 22:03 → running IST · 18 min**
+**28 Nov 2026 · slot 23:18 → running IST · 0 min**
 
-> **1 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
+> No change was kept this run. The numbers below say what was tried.
 
 ## Progress
 
@@ -12,8 +12,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 8.6 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **1** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 9.5 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -23,16 +23,14 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `32_stroke_lines` - taken from the pending list (62 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `32_stroke_lines` by hand instead |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 22:19 | **kept** | 1/1 | Google exports the 4.00pt accent strip as a 4.50pt image band; RULE_BAND_REN 4.25 dropped it. Width test made relative for picture bands only; 49_ 41/42 -> 42/42 in Google, other four 32-failures unch |
+| Working on | `-` - taken from the pending list (63 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > > **A document was never broken and the check could not see it.** `49_coloured_background_block_paragraph`
 > > draws a shaded block with a 4.00 pt accent strip down its left edge. The source has three isolated rules:
@@ -109,9 +107,8 @@
 > > 32_stroke_lines` exactly. What fails is a *delegated* sub-agent, which cannot stage from `/scratch/output`
 > > at all. Five documents were measured this way in this run, so the .docx after-side is not blocked for a
 > > parent run.
-
-### The run before this one said
-
+>
+>
 >
 >
 > **Because the fix was proved in the renderer that does not count, and refuted in the one that does - before
@@ -438,14 +435,14 @@
 > Accounts share 32% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 32% of their significant words - a different account (the cut is 50%).
-
-Accounts share 17% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 17% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **8.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **9.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -460,28 +457,12 @@ Accounts share 17% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 22:03 → running · 18 min |
+| Slot window | 23:18 → running · 0 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 26 |
-| Longest silence | **7.3 min** — from 22:03:24, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
+| Tool beats | 3 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `##############` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| report - the report and the chain | **0 min** | `#` |
-| other - not attributed to a tool | **4 min** | `######` |
-
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
-
-- `building 407_ before-state`
-- `running regress gate before commit`
-- `committing the 32 instrument fix`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -498,5 +479,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

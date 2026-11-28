@@ -12,9 +12,9 @@ and the .txt.**
 That is the whole job. Everything below this charter is a means to it, and any means that does not move a
 document towards 99% is wasted time however tidy it looks.
 
-    corpus      213 PDFs
-    today       6 clean of 192 scored in Google;  186 clean of 213 in txt
-    the gap     186 documents, and they are the reason this exists
+    corpus      214 PDFs
+    today       49 clean of 206 scored in Google;  209 clean of 214 in txt
+    the gap     165 documents, and they are the reason this exists
 
 ## WHAT DONE LOOKS LIKE
 
