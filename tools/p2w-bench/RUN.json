@@ -1,31 +1,13 @@
 {
- "agents": [
-  {
-   "angle": "A",
-   "class": "18_displacement",
-   "deployed": "01:05",
-   "id": "18_dA-04",
-   "question": "can a locally built .docx be scored in Google in one slot - the upload s3key blocker",
-   "status": "landed"
-  },
-  {
-   "angle": "B",
-   "class": "18_displacement",
-   "deployed": "01:05",
-   "id": "18_dB-03",
-   "question": "does clamp-to-top move any of the 19 solo documents - engine branch census",
-   "status": "landed"
-  }
- ],
- "attempts": 2,
- "class": "18_displacement",
+ "agents": [],
+ "attempts": 1,
+ "class": "",
  "docs_improved": 0,
- "ended": "01:53",
- "ended_ts": 1795897423.5091262,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
- "obstacles_cleared": 1,
- "started": "00:57",
- "started_ts": 1795894062.260946,
- "window_for_claim": 1795894062.260946
+ "obstacles_cleared": 0,
+ "started": "02:22",
+ "started_ts": 1795899128.6086183
 }

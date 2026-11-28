@@ -1,7 +1,9 @@
 {
   "baseline_started": 0,
+  "fixer_doing": "relay: measuring anchored-picture overflow on the 4 zero-word extra pages",
+  "fixer_doing_since": 1795900271.952077,
   "fixer_engine_at_claim": "99fefe2a",
-  "fixer_last_beat": 1795897281.2638147,
+  "fixer_last_beat": 1795900271.952078,
   "fixer_started": 1795899124.894675,
   "history": [
     {

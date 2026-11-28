@@ -11859,3 +11859,34 @@
 {"t": 1795899747.3658574, "ist": "02:32:27", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1795899747.8097255, "ist": "02:32:27", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1795899748.3619382, "ist": "02:32:28", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1795899127.755053, "ist": "02:22:07", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1795899127.9534466, "ist": "02:22:07", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795899128.049434, "ist": "02:22:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795899135.2565985, "ist": "02:22:15", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1795899137.9042387, "ist": "02:22:17", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1795899146.2392354, "ist": "02:22:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795899149.9650087, "ist": "02:22:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795899403.2082605, "ist": "02:26:43", "ev": "beat", "d": "relay: corpus fetch"}
+{"t": 1795899417.9006553, "ist": "02:26:57", "ev": "beat", "d": "relay: pod-prep libs+engine compile"}
+{"t": 1795899645.185954, "ist": "02:30:45", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795899645.381947, "ist": "02:30:45", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795899645.5565045, "ist": "02:30:45", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795899645.7711275, "ist": "02:30:45", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795899645.932053, "ist": "02:30:45", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795899646.115276, "ist": "02:30:46", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795899646.3090904, "ist": "02:30:46", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795899646.508642, "ist": "02:30:46", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795899649.0680218, "ist": "02:30:49", "ev": "beat", "d": "relay: corpus slice 2"}
+{"t": 1795899840.44909, "ist": "02:34:00", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795899840.6460083, "ist": "02:34:00", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795899840.8134367, "ist": "02:34:00", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795899840.9982193, "ist": "02:34:00", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795899841.1623461, "ist": "02:34:01", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795899841.3283124, "ist": "02:34:01", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795899841.5185103, "ist": "02:34:01", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795899841.705282, "ist": "02:34:01", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795899844.0044258, "ist": "02:34:04", "ev": "beat", "d": "relay: corpus slice 3"}
+{"t": 1795900168.8300626, "ist": "02:39:28", "ev": "beat", "d": "corpus-slice: 6 of 6 converted"}
+{"t": 1795900271.9510953, "ist": "02:41:11", "ev": "beat", "d": "relay: measuring anchored-picture overflow on the 4 zero-word extra pages"}
+{"t": 1795900275.070319, "ist": "02:41:15", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795900289.1552536, "ist": "02:41:29", "ev": "beat", "d": "attempt.py: recording an attempt"}
