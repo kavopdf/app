@@ -2036,3 +2036,31 @@ that document's Google render improves from share@5px 55.26% to 9.37%, is a "spr
 **What would overturn this reading.** A `regress.py --check` on a clean tree that prints
 `w:before-first-para: 210 documents carry it, the mark is 210`. It does not: it prints 213 with this run's
 change and 212 without it.
+
+## 2026-11-29 03:10 - OPEN - this watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation
+
+This run's tool list has no `cron` operation, and `tool_search` over the 326 available tools returned no
+cron service. So STEP 3 and STEP 4 A/B of the watchdog prompt could not run at all this pass, and this
+report does not claim they did.
+
+What that leaves unobserved, every pass:
+
+* a cron enabled but not firing - `next_fire_at` in the past while its stage is stopped;
+* a cron left `paused` - nothing in the repository knows;
+* a zombie run - newest run `running`, `ended_at` null, slot free, blocking every later run.
+
+The exact call I would have made, and the exact call that cannot be made here:
+
+    cron(action="list")
+
+and, for a stalled stage, `cron(action="runs", cron_id="<id from the HEALTH-BRIEF table>")`, then
+`cron(action="pause")` / `cron(action="resume")` in the same pass, or `cron(action="delete")` +
+`cron(action="create")` for a zombie.
+
+What still covers the gap from inside the repository: `health.py` and `health.py --stalled` read the
+result files, `round.py --phase` and `status.py` read the claim. Those are green this pass - no stage
+stopped, the fixer slot free, a live fixer run 46 minutes in. A cron that is paused or wedged with a
+free slot would look exactly the same to them.
+
+**What would overturn this.** A run whose tool list contains `cron`, or a `tool_search` hit naming it.
+Until then the cron-platform half of the watchdog is missing, not delegated.
