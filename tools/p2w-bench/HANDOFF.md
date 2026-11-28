@@ -10,8 +10,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 22:03 |
-| ended | 22:22 |
-| how it ended | forced |
+| ended | 22:42 |
+| how it ended | released |
 | plan | - |
 
 ## What the next run should do first
