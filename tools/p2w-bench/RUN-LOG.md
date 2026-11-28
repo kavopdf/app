@@ -1,6 +1,3 @@
-| 25 Nov 14:08 | baseline | slot claimed - baseline running |
-| 25 Nov 14:17 | fixer | slot claimed - fixer running |
-| 25 Nov 15:05 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 25 Nov 17:02 | fixer | attempt t12_word_invention -> kept (5/8 moved) |
 | 25 Nov 17:03 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 25 Nov 17:05 | fixer | attempt t12_word_invention -> kept (5/8 moved) |
@@ -200,3 +197,4 @@
 | 28 Nov 20:00 | fixer | attempt 18_displacement -> lead (0/1 moved) |
 | 28 Nov 20:17 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 28 Nov 20:12 | baseline | slot claimed - baseline running |
+| 28 Nov 22:00 | fixer | attempt 18_displacement -> lead (0/? moved) |

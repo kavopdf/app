@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 2 code commit(s) in this window, first: finding: 47_margins field-pin tabs emitted but r vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 7.6 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 4 vs ATTEMPTS.json history 1; kept change: 3 code commit(s) in this window, first: finding: 47_margins field-pin tabs emitted but r vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 8.2 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,7 +26,7 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (61 still open), not a new class |
+| Working on | `18_displacement` - taken from the pending list (62 still open), not a new class |
 | Findings vs landing | **79** finding(s) on this class and **0** documents moved - writing is cheaper than landing, and nothing else says so |
 
 ## What was tried
@@ -36,6 +36,10 @@
 | 20:00 | **lead** | 0/1 | rowTopPt is one pitch not 0.8 of one: proved on emitted XML (spacer 127->61 tw = 3.30 pt up, matching the 18:55 run's +4.2 pt Google dy in sign and size); patch saved, gate needs a full measure to sta |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > ## Why this run went to `47_margins`
 >
@@ -83,9 +87,56 @@
 > Patch **reverted**. Written up as
 > `FINDINGS/47-margins-TAB-FIELD-PINS-REFUTED-ON-CORPUS-28NOV-fixer.md`. Recorded as attempt 20, outcome
 > `lead`, 0 of 200 moved.
-
-### The run before this one said
-
+>
+>
+> ## Why this run went to `47_margins`
+>
+> `classpick.py --leverage` is worth reading before the class, and it refused the class for me: every
+> larger prize is closed by a measurement that already exists.
+>
+> | check | worth, clean docs | why I did not take it |
+> |:--|--:|:--|
+> | `18_displacement` | 47.1 | `FINDINGS/18-displacement-SPLIT-28NOV.md`: collectable subset of its 19 solo documents is **0**; four engine hypotheses already refuted in Google |
+> | `60_text_column_right_edge` | 21.1 | Google deletes embedded faces at import — `FINDINGS/60-EDGE-IS-THE-FACE-BOTH-WAYS-28NOV-fixer.md` |
+> | `59_shape_anchor` | 15.6 | instrument, not a construct — predicted CLEAN documents from a shape-only patch: 0 |
+> | `04_chars_missing` | 11.2 | Google rasterises the box; no text layer to fix — 0 solo documents |
+> | **`47_margins`** | **8.9** | **3 solo documents, and a construct nobody had built yet** |
+>
+> The reason is in the leverage table and in the three finding files above, not in the tool's suggestion.
+>
+> ## What I built, and what it measured
+>
+> **Hypothesis:** a field the page started at its own x should be reached by a `w:tab` stop at that x, not
+> by a run of spaces — a tab stop is absolute and survives font substitution, a space is not. This is the
+> construct `flowRow` already uses for a row of boxes, applied inside one box.
+>
+> **Built and compiled** (JDK 17 + PDFBox-Android 2.0.27.0, `pod-prep.sh` then `javac`, 36 s). All 214
+> `.docx` rebuilt with the patched engine (`corpus-slice.py --force`, four slices, stamp
+> `25ae964c8d3ed855`), then scored: **200 of 213** documents, `p2w.py` in five slices.
+>
+> | | documents |
+> |:--|--:|
+> | compared, patched engine vs published `RANKING.csv` | **200** of 213 |
+> | unchanged (share5 within 0.01) | **195** |
+> | **worse** | **4** |
+> | better | 1 |
+> | **became clean** | **0** |
+>
+> Worst: `39_small_caps_letter_spacing` **0.70 → 6.44**. And the document the whole construct was aimed at,
+> `table-of-contents-dot-leaders`, reads `share5` **4.97 → 4.97** — identical to the hundredth — while its
+> `.docx` carries **21** `w:tab` elements where it carried 1.
+>
+> **That is a refutation, not an untested idea.** The construct fires, it is in the file Google would
+> receive, and the page does not move on the target while four other documents get worse. A claim of
+> 40/42 → 41/42 for this document was made earlier this slot through `verify_google.py` against a
+> LibreOffice render; the corpus metric the commit gate reads does not move at all, so the claim does not
+> survive the renderer it was aimed at.
+>
+> Patch **reverted**. Written up as
+> `FINDINGS/47-margins-TAB-FIELD-PINS-REFUTED-ON-CORPUS-28NOV-fixer.md`. Recorded as attempt 20, outcome
+> `lead`, 0 of 200 moved.
+>
+>
 > ## Why this run went to `47_margins`
 >
 > `classpick.py --leverage` is worth reading before the class, and it refused the class for me: every
@@ -278,14 +329,16 @@
 > Accounts share 20% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 15% of their significant words - a different account (the cut is 50%).
-
-Accounts share 32% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 32% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 32% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **7.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -294,7 +347,10 @@ Accounts share 32% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-01` | Term B: replace the 0.8*rowPitch ascent at PdfToWord | 22:01 | - | - |
+| `18_dB-01` | ascent lead: rowTopPt 0.8*lastPitch -> lastPitch, de | 22:01 | - | - |
 
 ## Timing
 
@@ -332,6 +388,10 @@ The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 | `itr-computation-with-slab-table` | 68.82 | 38.49 | -30.33 |
 | `report-2col-table-spanning-both-columns` | 22.58 | 1.18 | -21.40 |
 | `78_mixed_english_devanagari_line` | 13.51 | 1.73 | -11.78 |
+
+## Next run
+
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 34 item(s) you can close - run pending.py and take them in its order before the class below.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

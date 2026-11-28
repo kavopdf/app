@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**28 Nov 2026 · slot 20:01 → 21:36 IST · 1h 35m**
+**28 Nov 2026 · slot 19:15 → 20:17 IST · 1h 02m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,8 +12,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - kept change: 4 code commit(s) in this window, first: finding: 47_margins field-pin tabs emitted but r vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 7.6 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries ag-a18_displacem, ag-g18_displacem - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 4 vs ATTEMPTS.json history 1; kept change: 3 code commit(s) in this window, first: finding: 47_margins field-pin tabs emitted but r vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 8.2 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -23,7 +23,7 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `47_margins` - chosen on evidence: every larger prize is closed by an existing measurement (see the narrative below) |
+| Working on | `18_displacement` - taken from the pending list (62 still open), not a new class |
 | Findings vs landing | **79** finding(s) on this class and **0** documents moved - writing is cheaper than landing, and nothing else says so |
 
 ## What was tried
@@ -31,9 +31,41 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 20:00 | **lead** | 0/1 | rowTopPt is one pitch not 0.8 of one: proved on emitted XML (spacer 127->61 tw = 3.30 pt up, matching the 18:55 run's +4.2 pt Google dy in sign and size); patch saved, gate needs a full measure to sta |
-| 21:21 | **lead** | 0/200 | field-pin tab stops emitted (21 w:tab on the target) but share5 unmoved on it (4.97->4.97) and 4 documents worse on 200 scored; patch reverted, FINDINGS/47-margins-TAB-FIELD-PINS-REFUTED-ON-CORPUS-28N |
 
 ## Why nothing moved, in this run's own words
+
+**Because the fix was proved in the renderer that does not count, and refuted in the one that does - before
+it was committed, not after.**
+
+The run opened with a sub-agent proving, in LibreOffice, that the row-fill rule at
+`DocxWriter.java:7010-7014` is the 18_displacement term: change `cellBeforeTw = rowHeightTw - cellBoxTw` to
+`cellBeforeTw = 0; cellBoxTw = rowHeightTw` and bus-timetable goes 41/42 to 42/42, median dy +3.2 to -0.0,
+worst 3.2 to 0.5, crossings 0 to 0, with three guard documents also improving. That is a clean local result.
+
+I built it, converted the document, and rendered the result in Google. **Google moved the median the other
+way: +3.22 pt to -5.37 pt, and the check still failed.** Same bytes, opposite verdict - a 5.4 pt disagreement
+between the proxy and the phone.
+
+Then I tried to find the constant that would zero it. Re-rendering the unmodified build in this run gave the
+control at +3.22 pt (the store's +4.20 is from an older engine and is stale by a point). `before` = 140 and
+`before` = 92 both gave +2.82 pt - the same median to the digit, with the worst run collapsing from -1.36 pt
+to -25.86 pt. So the knob is not a dial: Google snaps the row's text to a rung, the reachable medians are
+-5.37 and +2.82, and nothing in between exists. A check with a ~2.2 pt tolerance cannot be met by any value
+of it.
+
+The synthetic ladder explains why. In a 16.4 pt-row table, stepping `w:before` by 2 pt per row moved each row
+exactly 18.50 pt from the next, eight times over - Google honours `w:before` one-for-one, but because the row
+is `hRule="atLeast"` the ROW GROWS and the text keeps its place inside it. The displacement lands on every
+row below, not on the row that carries it, which is why a per-row fill constant cannot cancel it. Varying
+`w:line` with `before` at 0 gave spacings of 18.19, 17.53, 17.53, 17.53, 17.53, 16.50, 16.50 - non-monotonic,
+so the exact-line box is not a lever either.
+
+The engine tree is byte-identical to HEAD: `git diff` on `app/` is empty, `regress.py --check` PASSes, and
+`measure_gate.py` says READY on the engine the table was measured on. Three arms measured in Google, one
+patch refused, one finding written - and the next run starts from a ladder that costs one upload per table
+instead of four hand-edited renders on a real document.
+
+### The run before this one said
 
 > ## Why this run went to `47_margins`
 >
@@ -81,9 +113,8 @@
 > Patch **reverted**. Written up as
 > `FINDINGS/47-margins-TAB-FIELD-PINS-REFUTED-ON-CORPUS-28NOV-fixer.md`. Recorded as attempt 20, outcome
 > `lead`, 0 of 200 moved.
-
-### The run before this one said
-
+>
+>
 > ## Why this run went to `47_margins`
 >
 > `classpick.py --leverage` is worth reading before the class, and it refused the class for me: every
@@ -326,14 +357,14 @@
 > Accounts share 15% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 32% of their significant words - a different account (the cut is 50%).
-
-Accounts share 32% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 32% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **7.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -342,17 +373,22 @@ Accounts share 32% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*None deployed this run.*
+**An agent was deployed, it returned, and its result is the reason this run has anything to say.** It was given the
+18_displacement Term B lead (the `0.8 * rowPitch` ascent at `PdfToWord.java:9500-9502`) and told to find the
+face's real ascent. It found that 9502 is cancelled by `DocxWriter.java:6662` and that the displacement is
+written by the fill rule at 7013 instead, then proved a patch there in LibreOffice and measured four guard
+documents. Its numbers were right about the engine and wrong about the renderer, and the Google arms above
+are what caught that. Full write-up: `FINDINGS/18-displacement-GOOGLE-CELL-BEFORE-RESPONSE-AND-PATCH-C-REFUTED-2200-relay.md`.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 19:15 → 21:25 · 2h 09m |
+| Slot window | 19:15 → 20:17 · 1h 02m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 95 |
-| Longest silence | **35.5 min** — from 20:17:23, after `dead claim cleared by force release` |
-| Silences over 2 min | 16 |
+| Tool beats | 92 |
+| Longest silence | **11.4 min** — from 20:00:57, after `lastmessage.py: running report.py for the numbers` |
+| Silences over 2 min | 14 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -360,14 +396,13 @@ Accounts share 32% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **12 min** | `##` |
-| build - compiling the engine | **10 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **12 min** | `#####` |
+| build - compiling the engine | **10 min** | `####` |
 | fix - diagnose and change the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 08m** | `############` |
-| report - the report and the chain | **32 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **32 min** | `############` |
 | other - not attributed to a tool | **2 min** | `#` |
 
-The unattributed row is 7 distinct beat(s) that matched no phase. They said:
+The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 
 - `deployed 2 agents, working 18_displacement ascent`
 - `attempt 1: rowTopPt 0.8*lastPitch -> lastPitch, measuring`
@@ -384,7 +419,7 @@ The unattributed row is 7 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 33 item(s) you can close - run pending.py and take them in its order before the class below.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 34 item(s) you can close - run pending.py and take them in its order before the class below.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
