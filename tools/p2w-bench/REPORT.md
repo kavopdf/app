@@ -15,7 +15,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - kept change: 5 code commit(s) in this window, first: txt: restamp the .txt table on the current engin vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; subagents: 2 deployed vs no FINDINGS filename carries 60_tA-01, 415_A-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **2 disagreement(s)** - kept change: 6 code commit(s) in this window, first: fixer 28 Nov: report - quote the previous run, n vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; subagents: 2 deployed vs no FINDINGS filename carries 60_tA-01, 415_A-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -41,6 +41,36 @@
 
 ### The run before this one said
 
+> `18_displacement` is a **ladder bias**, and this run walked it from both ends. Google lays a declared
+> `w:trHeight` on `laid(d) = 0.75*(round(d/0.75)+1)`, so a 14.00 pt row can only be declared to land at
+> **+0.25 pt** (275 tw) or **-0.50 pt** (255/260 tw) - nothing in between. Sixteen rows of +0.25 is the
+> `worst_dy 4.5` that still fails. Cancelling it with -0.50 rows closes the check (`worst_dy 2.8`) and pays
+> `46_text_crossing_rule` and `59_shape_anchor`, because the rows that must give up the rung have only 4.25 pt
+> and 3.75 pt of clearance and a -0.50 row is a 1.25 pt shrink.
+>
+> **So the declaration arithmetic is spent.** The next lever is the **rule**: if a row's bottom rule is drawn
+> from the row's own box instead of the page's edge, a shorter row moves its rule with its text and 46 stops
+> charging the shrink. That is a different construct in a different place, and it should be proved on `320` with
+> the three-call loop before anything else is built.
+>
+> **The tool that was lying is fixed.** Every report since the row was written printed the three biggest
+> IMPROVEMENTS as its "Regressions" examples, next to a count of the real regressions. Measured on the two
+> documents it named every time: `415_inline_images` 89.04 -> 0.00 and `411_nested_xobject_transforms`
+> 31.05 -> 0.00, where 0.00 is the best possible share5, and `415` is CLEAN at 42/42 in Google. `report.py` now
+> lists the regressed documents, largest first - verified independently against `RANKING.csv`:
+> `table-with-no-header-row` 0.61 -> 47.48, `boq-tender-bill-of-quantities` 7.10 -> 41.95,
+> `very-long-single-column-table` 6.87 -> 41.14.
+>
+> **And check 60 was measuring the wrong edge.** The agent's own measurement over the 56 store-failing
+> documents: the produced `.docx` table is a median **1.000x** the source's (max 1.342x, none at 2.0x). The
+> "2.4x" is the source's masthead edge being filed into a table column by the check's left-edge clustering.
+> Ceiling if fixed: **5** documents. Do not spend a run on table geometry for that class.
+>
+> The Google loop is cheap and proven: stage into `/scratch/output`, mint the `s3key` with the platform `upload`
+> tool, `GOOGLEDRIVE_CREATE_FILE`, export, `gverify.py --collect`. One document is ~90 s of Drive calls, so an
+> engine change is measurable inside a slot - this run did it three times.
+>
+>
 > `18_displacement` is a **ladder bias**, and this run walked it from both ends. Google lays a declared
 > `w:trHeight` on `laid(d) = 0.75*(round(d/0.75)+1)`, so a 14.00 pt row can only be declared to land at
 > **+0.25 pt** (275 tw) or **-0.50 pt** (255/260 tw) - nothing in between. Sixteen rows of +0.25 is the
