@@ -16,16 +16,16 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below. 
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 34 item(s) you can close - run pending.py and take them in its order before the class below. 
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-01 | 18_displacement | A | Term B: replace the 0.8*rowPitch ascent at PdfToWord.java:9502 with th | 22:01 | 21:49 | landed | FINDINGS/AGENT-A-18clauses-28NOV-relay.md |
+| 18_dA-01 | 18_displacement | A | Term B: replace the 0.8*rowPitch ascent at PdfToWord.java:9502 with th | 22:01 | 21:49 | landed | FINDINGS/18_dA-02-18clauses-28NOV-relay.md |
 | 18_dB-01 | 18_displacement | B | ascent lead: rowTopPt 0.8*lastPitch -> lastPitch, deployed by the run  | 22:01 | 20:15 | running |  |
-| 18_dA-02 | 18_displacement | A | which of the 19 solo documents fail which clause, and which DocxWriter | 23:37 | 18:20 | running |  |
-| txtB-01 | txt | B | root-cause the documents not clean on the .txt half, and say which are | 23:37 | 18:20 | landed | FINDINGS/AGENT-B-txt-28NOV-relay.md |
+| 18_dA-02 | 18_displacement | A | which of the 19 solo documents fail which clause, and which DocxWriter | 23:37 | 18:20 | landed | FINDINGS/18_dA-02-18clauses-28NOV-relay.md |
+| txtB-01 | txt | B | root-cause the documents not clean on the .txt half, and say which are | 23:37 | 18:20 | landed | FINDINGS/txtB-01-txt-half-28NOV-relay.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
@@ -40,6 +40,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `23:37` agent deployed: txt / B - root-cause the documents not clean on the .txt half, and say which are checker p
 - `23:37` agent landed: 18_displacement / A -> FINDINGS/AGENT-A-18clauses-28NOV-relay.md
 - `23:37` agent landed: txt / B -> FINDINGS/AGENT-B-txt-28NOV-relay.md
+- `23:50` agent landed: 18_displacement / A -> FINDINGS/18_dA-02-18clauses-28NOV-relay.md
+- `23:50` attempt 137 on 18_displacement -> reverted (0/19 moved)
 
 ## Where the rest of the state lives
 
