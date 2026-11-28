@@ -1,13 +1,13 @@
 {
- "agents": [],
- "attempts": 3,
- "class": "18_displacement",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1795864658.8441896,
+ "started": "16:47",
+ "window_for_claim": 1795864658.8441896,
  "ended_ts": null,
+ "ended": null,
+ "attempts": 1,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "16:39",
- "started_ts": 1795864192.4452157
+ "agents": [
+  "60_tA-01"
+ ],
+ "docs_improved": 0
 }

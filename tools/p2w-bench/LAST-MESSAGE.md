@@ -1,11 +1,10 @@
-# Fixer report - 2026-11-28 15:47
-
-```
 # P2W Fixer - Run Report
 
-**28 Nov 2026 · slot 15:47 → running IST · 39 min**
+**28 Nov 2026 · slot 16:47 → running IST · 9 min**
 
-> No change was kept this run. The numbers below say what was tried.
+> **Nothing was kept, and both attempts were measured in Google.** The second is the useful one: it closes
+> `18_displacement` on `320_balance_sheet_statutory` and opens two other checks, 46/47 -> 45/47. The ladder
+> construct is now bounded from both ends by measurement, which is what the next run needs.
 
 ## Progress
 
@@ -15,8 +14,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; kept change: 1 code commit(s) in this window, first: fixer 28 Nov 15:08: google loop proven end-to-en vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; run window: RUN.json says this run began at 15:47 vs TIMELINE.jsonl records the claim at 15:08, so the window was reset and the duration is short |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - kept change: 1 code commit(s) in this window, first: attempt 131: 18_displacement dither - 18 closes, vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; subagents: 1 deployed vs no FINDINGS filename carries 60_tA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — 415_inline_images, 411_nested_xobject_transforms, itr-computation-with-slab-table |
@@ -26,16 +25,40 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (64 still open), not a new class |
+| Working on | `-` - taken from the pending list (63 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 15:47 | **lead** | None/None | Google loop proven end-to-end (42/47 reproduced on bank-statement-5-pages, same 5 failures, engine a05b20eb); ROW_RUNG_UNDER_TW 10->25 refuted as inert on 320_balance_sheet_statutory - all 21 rows emi |
-| 16:27 | **lead** | None/None | footRoom is the false predicate, measured: pitchBinds true on all 21 rows of 320_balance_sheet_statutory, footRoom false on all 21 (clearance 4.25/3.75 pt vs a 5.0 pt threshold). FOOT_ROOM_MIN_TW 100- |
+| 16:47 | **lead** | 0/None | per-row ladder declaration: `FOOT_ROOM_MIN_TW` 100->75 plus a per-row `d` minimising `|laid(d)-pitch|`. `320` emits 275/245 tw against the HEAD 280/260. Google: 46/47, `med_dy 7.2 -> 0.4`, `worst_dy 16.2 -> 4.5`; `18_displacement` still fails on the +0.25 pt/row bias |
+| 17:16 | **lead** | 0/None | dither the rung: carry `rungDriftPt` down the table and declare each row at the `u` that cancels it (275,260,275,... / 245,260,...). Google on `320`: **45/47** - `18_displacement` PASSES (`worst_dy 2.8`, `bad_pages []`) but `46_text_crossing_rule` and `59_shape_anchor` open. Net loss |
+| | | | Both engine changes reverted; engine rebuilt to HEAD; `320` re-measured in Google at HEAD to restore its row (46/47, `med_dy 7.2`, `worst_dy 16.2`, `a05b20eb`, 11:14 today) |
 
 ## Why nothing moved, in this run's own words
+
+`18_displacement` is a **ladder bias**, and this run walked it from both ends. Google lays a declared
+`w:trHeight` on `laid(d) = 0.75*(round(d/0.75)+1)`, so a 14.00 pt row can only be declared to land at
+**+0.25 pt** (275 tw) or **-0.50 pt** (255/260 tw) - nothing in between. Sixteen rows of +0.25 is the
+`worst_dy 4.5` that still fails. Cancelling it with -0.50 rows closes the check (`worst_dy 2.8`) and pays
+`46_text_crossing_rule` and `59_shape_anchor`, because the rows that must give up the rung have only 4.25 pt
+and 3.75 pt of clearance and a -0.50 row is a 1.25 pt shrink.
+
+**So the declaration arithmetic is spent.** The next lever is the **rule**: if a row's bottom rule is drawn
+from the row's own box instead of the page's edge, a shorter row moves its rule with its text and 46 stops
+charging the shrink. That is a different construct in a different place, and it should be proved on `320` with
+the three-call loop before anything else is built.
+
+The Google loop is cheap and proven: stage into `/scratch/output`, mint the `s3key` with the platform `upload`
+tool, `GOOGLEDRIVE_CREATE_FILE`, export, `gverify.py --collect`. One document is ~90 s of Drive calls, so an
+engine change is measurable inside a slot - this run did it three times.
+
+**On the self-check.** `report.py` reads `attempt 131` as a kept change because its subject says "18 closes".
+It touches no file under `app/`. Nothing was kept, the engine is byte-identical to HEAD, and `measure_gate.py`
+confirms tree = engine `a05b20eb05fe0fc8`.
+
+### The run before this one said
 
 > **Three things were measured. The first unblocks every future slot, the third moved the drift 3x closer to
 > zero, and none of them turned a document CLEAN — which is the standard, so the honest count is 0 kept.**
@@ -69,9 +92,8 @@
 > is 11 pt closer with a named residual: T2's five rows are ladder-inert at 260 -> 250, because both land on
 > 13.50 pt, and they need 240 twips to move. Apply both in one change, measure `320` first — three minutes with
 > the loop above — and 19 documents that fail `18_displacement` alone are in reach.
-
-### The run before this one said
-
+>
+>
 > **Two things were measured and neither moved a document, and that is the honest shape of this slot.**
 >
 > The first is a blocker, and unblocking it was worth more than a document. `BLOCKERS.md` says, at 12:15
@@ -106,14 +128,14 @@
 > next run should do first is the experiment this one could not finish: drop the `footRoom` guard (or lower
 > its threshold) and measure `320` in Google with the loop above — one document, one number, 19 documents at
 > stake. The measurement apparatus now exists for it; when this slot began, it did not.
-
-Accounts share 44% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 44% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2.7 h ago** |
+| Measured | **3.2 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -122,18 +144,19 @@ Accounts share 44% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-Two, both run inside the turn rather than in the background. **drive-unblock-01** — *can a locally built `.docx` reach Google without an s3key?* Answer: not from a local path, yes through the platform `upload` tool, which is the basis of the loop in section 1 of the finding. **footRoom-lever-01** — *which predicate is false on every row of `320`, and does relaxing it clip?* Answer: `footRoom`, by 0.75 and 1.25 pt, no clipping, and its per-row table is what the 16.2 -> 5.2 pt result rests on. Both findings are folded into
-`FINDINGS/GOOGLE-LOOP-PROVEN-TODAY-AND-RUNG-CONSTANT-INERT-28NOV-fixer.md`.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `60_tA-01` | is the produced table 2.4x the source or does the ch | 16:57 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 15:47 → running · 39 min |
+| Slot window | 16:47 → running · 9 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 32 |
-| Longest silence | **15.8 min** — from 15:48:37, after `lastmessage.py: running report.py for the numbers` |
-| Silences over 2 min | 6 |
+| Tool beats | 12 |
+| Longest silence | **5.2 min** — from 16:47:39, after `classrow.py: refreshing the class file` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -141,16 +164,8 @@ Two, both run inside the turn rather than in the background. **drive-unblock-01*
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **4 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **33 min** | `###################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **0 min** | `#` |
-
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
-
-- `18_displacement -> lead`
-- `google-measuring 320 with foot-room engine`
-- `re-measuring 320 at HEAD to restore the stored row`
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `############` |
+| report - the report and the chain | **4 min** | `##########` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -167,9 +182,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-```
-
-Written by report.py from committed files only. Every number above is read from
-ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
-and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.

@@ -599,3 +599,6 @@
 {"_list": "notes", "_entry": {"at": "17:27", "text": "attempt 111 on 18_displacement -> kept"}}
 {"_list": "notes", "_entry": {"at": "17:27", "text": "attempt 111 on 18_displacement -> kept"}}
 {"_list": "notes", "_entry": {"at": "18:58", "text": "attempt 112 on 18_displacement -> lead"}}
+{"_list": "notes", "_entry": {"at": "19:56", "text": "attempt 22 on t01_word_accuracy -> kept (3/6 moved)"}}
+{"_list": "agents", "_entry": {"id": "txtform-feed lead-01", "class": "txt", "angle": "form-feed lead", "question": "is _txt_lines dropping page separators, and how many documents does it clear", "expected": "a fixture proving the bug and a count of verdicts moved", "deployed": "16:45", "status": "running", "finding": "", "deployed_at": "2026-11-27T16:45"}}
+{"_list": "notes", "_entry": {"at": "20:52", "text": "attempt 114 on 18_displacement -> lead (1/2 moved)"}}

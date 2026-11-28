@@ -1,10 +1,10 @@
 {
   "baseline_started": 1795855532.7152963,
   "classifier_started": 0,
-  "fixer_doing": "relay: Google export of 320 collected, scoring",
-  "fixer_doing_since": 1795864379.9092708,
+  "fixer_doing": "relay: checking the gate",
+  "fixer_doing_since": 1795864969.6964185,
   "fixer_engine_at_claim": "99fefe2a",
-  "fixer_last_beat": 1795864379.9092717,
+  "fixer_last_beat": 1795864969.69642,
   "fixer_started": 1795864658.8441896,
   "history": [
     {

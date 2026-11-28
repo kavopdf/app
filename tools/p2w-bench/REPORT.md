@@ -1,9 +1,9 @@
-# Fixer report - 2026-11-28 15:47
+# Fixer report - 2026-11-28 16:47
 
 ```
 # P2W Fixer - Run Report
 
-**28 Nov 2026 · slot 15:47 → running IST · 39 min**
+**28 Nov 2026 · slot 16:47 → running IST · 9 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; kept change: 1 code commit(s) in this window, first: fixer 28 Nov 15:08: google loop proven end-to-en vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; run window: RUN.json says this run began at 15:47 vs TIMELINE.jsonl records the claim at 15:08, so the window was reset and the duration is short |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - kept change: 1 code commit(s) in this window, first: attempt 131: 18_displacement dither - 18 closes, vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; subagents: 1 deployed vs no FINDINGS filename carries 60_tA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — 415_inline_images, 411_nested_xobject_transforms, itr-computation-with-slab-table |
@@ -26,16 +26,20 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (64 still open), not a new class |
+| Working on | `-` - taken from the pending list (63 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 15:47 | **lead** | None/None | Google loop proven end-to-end (42/47 reproduced on bank-statement-5-pages, same 5 failures, engine a05b20eb); ROW_RUNG_UNDER_TW 10->25 refuted as inert on 320_balance_sheet_statutory - all 21 rows emi |
-| 16:27 | **lead** | None/None | footRoom is the false predicate, measured: pitchBinds true on all 21 rows of 320_balance_sheet_statutory, footRoom false on all 21 (clearance 4.25/3.75 pt vs a 5.0 pt threshold). FOOT_ROOM_MIN_TW 100- |
+| 16:47 | **lead** | None/None | dither on the rung: 320 in Google worst_dy 2.8 and 18_displacement PASSES, but 46_text_crossing_rule and 59_shape_anchor fail - 45/47, net loss; reverted, row restored at HEAD |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > **Three things were measured. The first unblocks every future slot, the third moved the drift 3x closer to
 > zero, and none of them turned a document CLEAN — which is the standard, so the honest count is 0 kept.**
@@ -69,9 +73,8 @@
 > is 11 pt closer with a named residual: T2's five rows are ladder-inert at 260 -> 250, because both land on
 > 13.50 pt, and they need 240 twips to move. Apply both in one change, measure `320` first — three minutes with
 > the loop above — and 19 documents that fail `18_displacement` alone are in reach.
-
-### The run before this one said
-
+>
+>
 > **Two things were measured and neither moved a document, and that is the honest shape of this slot.**
 >
 > The first is a blocker, and unblocking it was worth more than a document. `BLOCKERS.md` says, at 12:15
@@ -106,14 +109,14 @@
 > next run should do first is the experiment this one could not finish: drop the `footRoom` guard (or lower
 > its threshold) and measure `320` in Google with the loop above — one document, one number, 19 documents at
 > stake. The measurement apparatus now exists for it; when this slot began, it did not.
-
-Accounts share 44% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 44% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2.7 h ago** |
+| Measured | **3.2 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -122,17 +125,19 @@ Accounts share 44% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `60_tA-01` | is the produced table 2.4x the source or does the ch | 16:57 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 15:47 → running · 39 min |
+| Slot window | 16:47 → running · 9 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 32 |
-| Longest silence | **15.8 min** — from 15:48:37, after `lastmessage.py: running report.py for the numbers` |
-| Silences over 2 min | 6 |
+| Tool beats | 12 |
+| Longest silence | **5.2 min** — from 16:47:39, after `classrow.py: refreshing the class file` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -140,16 +145,8 @@ Accounts share 44% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **4 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **33 min** | `###################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **0 min** | `#` |
-
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
-
-- `18_displacement -> lead`
-- `google-measuring 320 with foot-room engine`
-- `re-measuring 320 at HEAD to restore the stored row`
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `############` |
+| report - the report and the chain | **4 min** | `##########` |
 ## Best results this round
 
 | Document | Before | After | Change |

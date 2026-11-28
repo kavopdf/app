@@ -1,17 +1,6 @@
 {
  "agents": [
   {
-   "id": "txtform-feed lead-01",
-   "class": "txt",
-   "angle": "form-feed lead",
-   "question": "is _txt_lines dropping page separators, and how many documents does it clear",
-   "expected": "a fixture proving the bug and a count of verdicts moved",
-   "deployed": "16:45",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-11-27T16:45"
-  },
-  {
    "id": "63_tA-01",
    "class": "63_table_rows",
    "angle": "A",
@@ -273,6 +262,18 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-11-28T14:59"
+  },
+  {
+   "id": "60_tA-01",
+   "class": "60_text_column_right_edge",
+   "angle": "A",
+   "question": "is the produced table 2.4x the source or does the check misread it",
+   "expected": "16:22",
+   "deployed": "16:57",
+   "status": "landed",
+   "finding": "FINDINGS/60_text_column_right_edge-GEOMETRY-OR-INSTRUMENT-28NOV-agent.md",
+   "deployed_at": "2026-11-28T16:57",
+   "landed_at": "2026-11-28T16:57"
   }
  ],
  "history": [
@@ -379,14 +380,6 @@
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 36 item(s) you can close - run pending.py and take them in its order before the class below. ",
  "notes": [
-  {
-   "at": "19:56",
-   "text": "attempt 22 on t01_word_accuracy -> kept (3/6 moved)"
-  },
-  {
-   "at": "20:52",
-   "text": "attempt 114 on 18_displacement -> lead (1/2 moved)"
-  },
   {
    "at": "20:57",
    "text": "attempt 115 on 18_displacement -> lead (0/1 moved)"
@@ -618,6 +611,14 @@
   {
    "at": "16:47",
    "text": "attempt 131 on 18_displacement -> lead"
+  },
+  {
+   "at": "16:57",
+   "text": "agent deployed: 60_text_column_right_edge / A - is the produced table 2.4x the source or does the check misread it"
+  },
+  {
+   "at": "16:57",
+   "text": "agent landed: 60_text_column_right_edge / A -> FINDINGS/60_text_column_right_edge-GEOMETRY-OR-INSTRUMENT-28NOV-agent.md"
   }
  ],
  "plan": "",
