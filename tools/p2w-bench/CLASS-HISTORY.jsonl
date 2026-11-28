@@ -292,4 +292,8 @@
 {"at": "2026-11-28 17:41", "attempt": 132, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-11-28 17:44", "attempt": 133, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-11-28 18:32", "attempt": 18, "class": "60_text_column_right_edge", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
+<<<<<<< HEAD
 {"at": "2026-11-28 21:21", "attempt": 20, "class": "47_margins", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
+=======
+{"at": "2026-11-28 20:00", "attempt": 135, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
+>>>>>>> origin/main
