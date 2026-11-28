@@ -9,20 +9,19 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 17:02 |
-| ended | 17:44 |
-| how it ended | forced |
+| started | 18:05 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below. 
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 33 item(s) you can close - run pending.py and take them in its order before the class below. 
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| commB-01 | commit_gate | B | is the gate's 84 a real quality loss or an inflated count - baseline p | 03:41 | 04:10 | landed | FINDINGS/GATE-REFUSES-MAIN-ITSELF-AND-THE-RUNG-IS-27-NET-28NOV-relay.md |
 | 18prize-01 | 18_displacement | A | which documents would become CLEAN if 18_displacement passed, and what | 04:05 | 04:15 | landed | FINDINGS/18prize-01-18-DISPLACEMENT-PRIZE-CENSUS-28NOV-agent.md |
 | 61rank-02 | 18_displacement | B | among the 61 genuine losses, which single Google check would clean the | 04:31 | 04:35 | landed | FINDINGS/61rank-02-SIXTY-ONE-LOSSES-RANKED-BY-CHECK-28NOV-agent.md |
 | 60_tA-03 | 60_text_column_right_edge | A | which engine construct sets a body line's right edge - is 60 an engine | 05:40 | 08:05 | landed | FINDINGS/60-THE-LINE-OBJECT-IS-A-TABLE-ROW-28NOV-fixer.md |
@@ -46,14 +45,13 @@ unfinished work, not as a result.
 | 415_A-01 | 415_inline_images | A | is the zero SSIM a regression or a metric misread | 17:00 | 17:58 | landed | FINDINGS/415_inline_images-ZERO-SSIM-REGRESSION-OR-METRIC-28NOV-agent.md |
 | 18_dA-03 | 18_displacement | A | is the class one construct or many, and which single engine change clo | 17:42 | 17:08 | landed | FINDINGS/18_dA-03-18-DISPLACEMENT-FOUR-SHAPES-28NOV-agent.md |
 | 60_tB-01 | 60_text_column_right_edge | B | can a locally built .docx be rendered in Google and scored by the repo | 17:42 | 17:08 | landed | FINDINGS/GOOGLE-LOOP-PROVEN-28NOV-agent.md |
+| --he-01 | --help |  |  | 18:33 |  | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `12:34` attempt 12 on 60_text_column_right_edge -> lead
-- `12:36` attempt 13 on 60_text_column_right_edge -> lead
 - `13:41` attempt 16 on 60_text_column_right_edge -> lead
 - `13:42` agent deployed: 60_text_column_right_edge / font-map - produce a (family,size) table of which Google face each source face must be decl
 - `13:42` agent deployed: 60_text_column_right_edge / edge-probe - extend edgeprobe.py to print the far>=2 safety net that makes marksheet-subject-
@@ -77,6 +75,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:42` agent landed: 18_displacement / A -> FINDINGS/18_dA-03-18-DISPLACEMENT-FOUR-SHAPES-28NOV-agent.md
 - `17:42` agent landed: 18_displacement / A -> FINDINGS/18_dA-03-18-DISPLACEMENT-FOUR-SHAPES-28NOV-agent.md
 - `17:44` attempt 133 on 18_displacement -> lead
+- `18:32` attempt 18 on 60_text_column_right_edge -> lead
+- `18:33` agent deployed: --help /  - 
 
 ## Where the rest of the state lives
 

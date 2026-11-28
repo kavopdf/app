@@ -1,9 +1,9 @@
-# Fixer report - 2026-11-28 17:41
+# Fixer report - 2026-11-28 18:05
 
 ```
 # P2W Fixer - Run Report
 
-**28 Nov 2026 · slot 17:41 → running IST · 2 min**
+**28 Nov 2026 · slot 18:05 → running IST · 28 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - kept change: 6 code commit(s) in this window, first: fixer 28 Nov: agent landings recorded vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; run window: RUN.json says this run began at 17:41 vs TIMELINE.jsonl records the claim at 17:02, so the window was reset and the duration is short |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 1 code commit(s) in this window, first: finding: 60's edge is the face, measured both wa vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; subagents: 1 deployed vs no FINDINGS filename carries --he-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,16 +26,20 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (63 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `60_text_column_right_edge` - taken from the pending list (62 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `60_text_column_right_edge` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 17:41 | **lead** | 0/None | ROW_RUNG_UNDER_TW=0 tested in Google on 306_clinical_protocol_synopsis and eway-bill: 306 goes 41/42 -> 40/42 (med_dy -0.4 -> +6.3, worst 6.6 -> 56.3), eway median -2.7 -> +1.9 but worst 4.7 -> 6.6. R |
+| 18:32 | **lead** | 0/None | probe measured: 313 is 42/42 with DejaVu (LO) and 41/42 without it (Google, Calibri). Embedding probe inconclusive - LO did not decode the .odttf, so Google's substitution is not a verdict on embedded |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > The run's one hypothesis was refuted in Google rather than in a proxy, and the refutation is worth more
 > than a kept change would have been: it kills a change that a local measurement had already half-approved.
@@ -64,7 +68,7 @@
 
 | | |
 |:--|:--|
-| Measured | **3.9 h ago** |
+| Measured | **4.8 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -75,17 +79,17 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-03` | is the class one construct or many, and which single | 17:42 | - | not recorded |
-| `60_tB-01` | can a locally built .docx be rendered in Google and  | 17:42 | - | not recorded |
+| `--he-01` | --help | 18:33 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 17:41 → running · 2 min |
+| Slot window | 18:05 → running · 28 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 22 |
-| Silences over 2 min | 0 |
+| Tool beats | 14 |
+| Longest silence | **24.3 min** — from 18:05:59, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -93,13 +97,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `############` |
-| other - not attributed to a tool | **0 min** | `##########` |
-
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
-
-- `18_displacement -> lead`
-- `writing the report`
+| fix - diagnose and change the engine | **2 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **24 min** | `###################` |
+| report - the report and the chain | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -112,7 +112,7 @@ The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 33 item(s) you can close - run pending.py and take them in its order before the class below.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

@@ -1,6 +1,3 @@
-| 25 Nov 12:03 | fixer | attempt content-present-partly-displaced -> lead (0/23 moved) |
-| 25 Nov 12:07 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 25 Nov 12:13 | fixer | slot claimed - fixer running |
 | 25 Nov 13:21 | fixer | attempt content-present-partly-displaced -> lead (0/? moved) |
 | 25 Nov 13:22 | fixer | attempt content-present-partly-displaced -> error (0/? moved) |
 | 25 Nov 13:22 | fixer | attempt content-present-partly-displaced -> kept (0/? moved) |
@@ -200,3 +197,5 @@
 | 28 Nov 17:41 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 28 Nov 17:44 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 28 Nov 17:44 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 28 Nov 18:05 | fixer | slot claimed - fixer running |
+| 28 Nov 18:32 | fixer | attempt 60_text_column_right_edge -> lead (0/? moved) |
