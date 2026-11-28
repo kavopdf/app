@@ -1,0 +1,76 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+index ad56dac1..ba5e3404 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
++++ b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+@@ -126,6 +126,25 @@ public final class PdfToWord {
+          * margin over "Name of candidate". See {@code DocxWriter.pinnedBoxes}.
+          */
+         public boolean pinned;
++        /**
++         * True when this paragraph holds the words of a PDF annotation - a sticky note, a review
++         * comment, a free-text box, a stamp's caption - on a page that already draws its own text.
++         *
++         * <p>Such a paragraph is an overlay, not part of the reading flow: the page drew it over
++         * text that is already there. Writing it BEFORE the page's own first line makes the page
++         * charge for its height first, and every line after it is pushed down by exactly that
++         * much. Measured on 600_reviewed_invoice_with_annotations, whose three annotation
++         * paragraphs (one Text, one FreeText, one Stamp) sat at the top of w:body: in the Google
++         * render every matched line on the page moved down by a median of 102.09 pt with a span of
++         * 37.3 pt and a fitted drift of 6.8 pt over the whole page - a step, not a drift - and
++         * 'TAX INVOICE' alone moved from y 42.90 to 141.63. Margins, headers, footers, sections and
++         * row heights were all excluded by byte offsets in the XML.
++         *
++         * <p>The writer therefore reads these after the page's own words, which is the same ruling
++         * it already applies to a rotated stamp: an overlay is met by the reader after the page.
++         * See {@code PdfToWord.readPage} and the overlay pass in {@code ordered}.
++         */
++        public boolean overlay;
+         public int column;           // which column band it sits in
+         /** The lines the PDF actually drew, in order. A .txt has no paragraph concept, so the
+          *  plain-text output keeps them instead of hard-wrapping a paragraph back into lines
+@@ -931,6 +950,12 @@ public final class PdfToWord {
+         // A filled form keeps its answers in the field's /V, never in the content stream, so
+         // they are read on every page - not only on a page with no text layer. Without this a
+         // filled form converted to Word kept its printed labels and lost every answer.
++        // The words of an annotation on a page that already draws its own text. They are read
++        // here, but they are NOT put into the page's blocks yet: an annotation is an overlay, and
++        // a flowed paragraph before the page's first line charges the page for its own height and
++        // pushes every line after it down by that much. Measured on 600: +102.09 pt median, every
++        // line on the page, from three annotation paragraphs. See Para.overlay.
++        List<Para> annotationParas = new ArrayList<>();
+         if (chars >= MIN_TEXT_CHARS) {
+             String flat = pageOwn;
+             // A stamp, a comment or a free-text box sits on a page that already has text, so
+@@ -948,7 +973,8 @@ public final class PdfToWord {
+                 Para p = new Para();
+                 p.runs.add(new Run(v, false, false, 11f));
+                 p.top = 0;
+-                page.blocks.add(p);
++                p.overlay = true;
++                annotationParas.add(p);
+                 report.paragraphs++;
+             }
+             // An annotation's words are not a body paragraph: the appearance knows the size
+@@ -960,7 +986,8 @@ public final class PdfToWord {
+                 Para p = new Para();
+                 p.runs.add(ar);
+                 p.top = 0;
+-                page.blocks.add(p);
++                p.overlay = true;
++                annotationParas.add(p);
+                 report.paragraphs++;
+             }
+         }
+@@ -1663,6 +1690,12 @@ public final class PdfToWord {
+                 report.tables++;
+             }
+         }
++        // The annotation words go in AFTER the page's own blocks, for the reason in Para.overlay:
++        // they are an overlay the page drew over its own text, so they must not charge the flow
++        // for their height before the page's first line. They stay in the document because
++        // 50_annotation_text asks for every annotation /Contents, and this hoist is the only copy
++        // of those strings.
++        page.blocks.addAll(annotationParas);
+         List<Table> written = new ArrayList<>();
+         for (Object o : ordered) if (o instanceof Table) written.add((Table) o);
+         attachShapes(page, rules, page.height, written, turn);

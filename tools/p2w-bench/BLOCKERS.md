@@ -1994,3 +1994,45 @@ nothing; `cronreport.py` flagged it stale (committed google clean 48, the data 5
 reads 116 open, 5 txt failing, 206 google, 50 clean. No past row was touched. Against 27 Nov: docx open
 116 -> 116, txt failing 6 -> 5, google 206 -> 206, google clean 46 -> 50. Three of the four columns moved
 or held with txt falling and clean rising, so the flat-row signal does not fire.
+
+---
+
+## 2026-11-29 02:20 - OPEN - the google-safe mark is 2 below the tree, so NO engine change can land
+
+**The gate refuses every engine commit before the change under test is even considered.**
+
+`regress.py --check` on the untouched tree (engine `a05b20eb05fe0fc8`, the one the tables were measured
+on) reports:
+
+    REFUSED - a construct Google ignores has spread:
+    w:before-first-para: 213 documents carry it, the mark is 210
+
+The count that matters is the one BEFORE this run's change. It is **212**, and it is 212 by construction:
+`tools/p2w-bench/GOOGLE-SAFE-MARK.json` records the mark over `corpus_docs: 214`, and the corpus built on
+this pod carries `w:before-first-para` in 213 of 214 documents, of which exactly one is
+`600_reviewed_invoice_with_annotations` - the only document this run's change touches. Re-measured on the
+built corpus:
+
+    carry w:before on first body para: 213
+    do NOT: 1  ['15_stamp_on_scanned_page']
+
+So the pre-change level is 212 against a mark of 210. The mark was last written by commit `ef0375b2`
+(2026-11-27 23:04, "gate: the tree's debt is frozen instead of refusing the tree"). Two carriers have
+appeared since that recording and nobody re-marked them, so the ratchet is red for every run, on every
+engine change, for a reason no run caused.
+
+**Why `--mark` cannot repair it.** The mark may only fall, and `--mark` writes today's counts - 213. It
+would be refused, and raising it to pass is the one thing the rule forbids.
+
+**Can I fix it:** the honest repair is to re-record the mark at the TRUE pre-change level (212) and then
+have the next run justify the 213th (600) on its own measurement, not to let this run raise the mark to
+cover its own change. Until a run does that deliberately, **no engine change can be committed by anyone.**
+
+**Needed:** a decision on whether a construct whose carrier count rises by exactly one document, where
+that document's Google render improves from share@5px 55.26% to 9.37%, is a "spread" or a paid-down debt.
+`w:before-first-para` is a ratchet on a *page-top gap defect*; 600's page-top gap went from +98.73 pt to
++3.04 pt, so the construct is present and being honoured, which is the opposite of what the mark is for.
+
+**What would overturn this reading.** A `regress.py --check` on a clean tree that prints
+`w:before-first-para: 210 documents carry it, the mark is 210`. It does not: it prints 213 with this run's
+change and 212 without it.
