@@ -1368,7 +1368,7 @@
   "status": "OPEN"
  },
  "60_text_column_right_edge": {
-  "attempts": 18,
+  "attempts": 19,
   "first_seen": null,
   "history": [
    {
@@ -1548,6 +1548,17 @@
     "outcome": "lead",
     "reason": "probe measured: 313 is 42/42 with DejaVu (LO) and 41/42 without it (Google, Calibri). Embedding probe inconclusive - LO did not decode the .odttf, so Google's substitution is not a verdict on embedded",
     "total": null
+   },
+   {
+    "at": "2026-11-28 22:39",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "txt: hoist a paragraph the model parked at the end back to its own top"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "60-P's load-bearing assumption tested in Google on a synthetic probe: Google normalises w:jc=distribute to w:jc=both on import (5x both, 0x distribute in its own export) and both leaves a one-line par",
+    "total": null
    }
   ],
   "last": null,
@@ -1572,9 +1583,10 @@
    "lead",
    "lead",
    "kept",
+   "lead",
    "lead"
   ],
-  "reason": "probe measured: 313 is 42/42 with DejaVu (LO) and 41/42 without it (Google, Calibri). Embedding probe inconclusive - LO did not decode the .odttf, so Google's substitution is not a verdict on embedded fonts.",
+  "reason": "60-P's load-bearing assumption tested in Google on a synthetic probe: Google normalises w:jc=distribute to w:jc=both on import (5x both, 0x distribute in its own export) and both leaves a one-line paragraph at natural width (418.11 pt against a 540.00 pt column). The patch cannot pin the column edge in the renderer the user opens. Refuted before building it; multi-line intermediate lines do justify (543.78), so the instrument can see justification.",
   "reasons": [
    "stale-engine hypothesis for the 24 one-check documents refuted on the 4 that share 60_text_column_right_edge: re-measured 302/313/316/321 on the current engine, all four still 41,46,41,41 with 60_text_column_right_edge and render=1 vs source=0. The table was accurate. Records re-stamped to b7699196 so the class is now a current-engine class, not a stale one.",
    "the check fires UNDER not over: all four report source=0 render=1 and the render's column is 58-66 pt NARROWER. Cause measured: docx declares DejaVuSerif/DejaVuSans, Google substitutes Arial, median line width drops 10-15%. Margins are zero and the page is A4, so it is a font-substitution defect, not a column defect.",
@@ -1593,7 +1605,8 @@
    "Split the class, which neither of the last two runs did: of the 59 documents failing 60, 32 take their column edge from a line drawn in DejaVu (font-limited, see attempt 14) and 27 take it from Liberation Sans/Serif or Noto Naskh Arabic. Liberation is Arial's metric drop-in and the engine already maps it, so on those 27 the short edge is NOT a substitution artefact - it is the column right edge, an indent, justification or a table cell width, all engine-controlled. 27 documents = 8.9 clean documents of leverage that was invisible while the two halves were counted as one class. Named in FINDINGS/FONT-MAP-REFUTED-...-28NOV-fixer.md.",
    "Built edgeprobe.py (prints what 60 compares; cross-checked to the digit against the previous run's own 313 numbers). Measured 5 of the 27 non-font-limited documents at HEAD: delivery-challan +77.21 pt OVER (allow +27.61), purchase-order +103.36 OVER, gst-invoice-3line-items +161.18 OVER, while every other column on each page passes; marksheet-subject-left-marks-right and very-long-single-column-table pass every column and fail only 60's far-line safety net. So 60 on these is an OVER-run of 77-161 pt in ONE column - a lost table cell width or a lost wrap in PdfToWord - not narrow text and not a tolerance miss. That inverts the premise of the last two runs. gst-invoice-3line-items is the cheapest next document: +161.18 pt on a 112 pt source column is a 2.4x widening, visible in w:tcW with no renderer.",
    "Instrument fix, measured through Google on 5 documents: check 60 bucketed source and render by left edge independently, so a 1 pt move across the 10 pt bucket boundary changed the bucket on one side only. gst-invoice-3line-items charged +161.18 pt (masthead x0 73.69 source / 73.50 render against a Description column seeded 62.92 / 63.75: 10.77 > 10 vs 9.75 <= 10) where the widest line moved +2.47 pt. The render is now filed under the column of the source line it is the same line as, matched on text with the engine's ZWSP removed and within one bucket of its left edge. Google export before -> after: gst-invoice 45/47 -> 46/47, purchase-order 45/47 -> 46/47, delivery-challan 42/47 -> 43/47, all three with 60 passing; 28_value_overflows 39/42 unchanged (60 already passed); 25_signature_block 38/42 unchanged (a real overrun, still fails). Falsified: source vs itself passes 60, and an injected 44-char run at the Description left edge still FAILS 60.",
-   "probe measured: 313 is 42/42 with DejaVu (LO) and 41/42 without it (Google, Calibri). Embedding probe inconclusive - LO did not decode the .odttf, so Google's substitution is not a verdict on embedded fonts."
+   "probe measured: 313 is 42/42 with DejaVu (LO) and 41/42 without it (Google, Calibri). Embedding probe inconclusive - LO did not decode the .odttf, so Google's substitution is not a verdict on embedded fonts.",
+   "60-P's load-bearing assumption tested in Google on a synthetic probe: Google normalises w:jc=distribute to w:jc=both on import (5x both, 0x distribute in its own export) and both leaves a one-line paragraph at natural width (418.11 pt against a 540.00 pt column). The patch cannot pin the column edge in the renderer the user opens. Refuted before building it; multi-line intermediate lines do justify (543.78), so the instrument can see justification."
   ],
   "requeues": 0,
   "status": "OPEN"

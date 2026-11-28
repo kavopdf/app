@@ -1,7 +1,8 @@
 {
-  "fixer_doing": "relay: cloned, checking phase",
-  "fixer_doing_since": 1795884347.763565,
-  "fixer_last_beat": 1795884347.7635658,
+  "fixer_doing": "fixer: recording the attempt",
+  "fixer_doing_since": 1795885794.7433329,
+  "fixer_engine_at_claim": "99fefe2a",
+  "fixer_last_beat": 1795885794.743334,
   "fixer_started": 1795884366.9728208,
   "history": [
     {

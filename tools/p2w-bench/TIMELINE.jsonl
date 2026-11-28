@@ -11488,3 +11488,29 @@
 {"t": 1795883526.9984763, "ist": "22:02:06", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1795883527.3847833, "ist": "22:02:07", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1795883529.4304476, "ist": "22:02:09", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795884347.7625642, "ist": "22:15:47", "ev": "beat", "d": "relay: cloned, checking phase"}
+{"t": 1795884369.8129315, "ist": "22:16:09", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1795884370.0611591, "ist": "22:16:10", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795884370.1852555, "ist": "22:16:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795884377.3534505, "ist": "22:16:17", "ev": "beat", "d": "fixer: reading brief and last report"}
+{"t": 1795884381.818268, "ist": "22:16:21", "ev": "beat", "d": "fixer: gaps/status/report"}
+{"t": 1795884382.0025194, "ist": "22:16:22", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1795884390.83108, "ist": "22:16:30", "ev": "beat", "d": "fixer: classpick leverage"}
+{"t": 1795884391.4150426, "ist": "22:16:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795884931.2076318, "ist": "22:25:31", "ev": "beat", "d": "fixer: reading pending list"}
+{"t": 1795884931.4509327, "ist": "22:25:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795884943.3844342, "ist": "22:25:43", "ev": "beat", "d": "fixer: reading 18/60/59 root causes"}
+{"t": 1795884964.1395724, "ist": "22:26:04", "ev": "beat", "d": "fixer: pod-prep (JDK, corpus, engine build)"}
+{"t": 1795885262.870312, "ist": "22:31:02", "ev": "beat", "d": "fixer: testing Google upload path"}
+{"t": 1795885341.766441, "ist": "22:32:21", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795885353.43414, "ist": "22:32:33", "ev": "beat", "d": "fixer: writing finding for the distribute probe"}
+{"t": 1795885788.8947804, "ist": "22:39:48", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795885789.1128604, "ist": "22:39:49", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795885789.3668761, "ist": "22:39:49", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795885789.6454835, "ist": "22:39:49", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795885789.8446918, "ist": "22:39:49", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795885790.029426, "ist": "22:39:50", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795885790.20535, "ist": "22:39:50", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795885790.3792317, "ist": "22:39:50", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795885794.7423983, "ist": "22:39:54", "ev": "beat", "d": "fixer: recording the attempt"}
+{"t": 1795885797.7318594, "ist": "22:39:57", "ev": "beat", "d": "attempt.py: recording an attempt"}
