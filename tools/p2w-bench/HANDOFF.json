@@ -39,6 +39,15 @@
    "deployed_at": "2026-11-28T22:01"
   }
  ],
- "run": {},
- "history": []
+ "run": {
+  "ended": "22:01",
+  "ended_how": "released"
+ },
+ "history": [
+  {
+   "at": "22:01",
+   "how": "released",
+   "plan": ""
+  }
+ ]
 }

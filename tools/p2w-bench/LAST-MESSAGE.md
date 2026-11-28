@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**28 Nov 2026 · slot 19:15 → 20:17 IST · 1h 02m**
+**28 Nov 2026 · slot 19:15 → 22:01 IST · 2h 46m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,7 +12,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 4 vs ATTEMPTS.json history 1; kept change: 3 code commit(s) in this window, first: finding: 47_margins field-pin tabs emitted but r vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 8.2 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 4 vs ATTEMPTS.json history 3; kept change: 4 code commit(s) in this window, first: p2w-bench: 18_displacement patch C refuted in Go vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 8.2 h ago vs nothing re-measures it on a schedule |
 | Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -31,42 +31,47 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 20:00 | **lead** | 0/1 | rowTopPt is one pitch not 0.8 of one: proved on emitted XML (spacer 127->61 tw = 3.30 pt up, matching the 18:55 run's +4.2 pt Google dy in sign and size); patch saved, gate needs a full measure to sta |
+| 21:21 | **lead** | 0/200 | field-pin tab stops emitted (21 w:tab on the target) but share5 unmoved on it (4.97->4.97) and 4 documents worse on 200 scored; patch reverted, FINDINGS/47-margins-TAB-FIELD-PINS-REFUTED-ON-CORPUS-28N |
+| 22:00 | **lead** | 0/None | patch C (cell fill = line box) proved in LibreOffice by sub-agent A (bus-timetable 41->42/42, med_dy +3.2->-0.0) and REFUTED in Google on the same bytes: control +3.22 -> -5.37 pt, still 41/42. before |
 
 ## Why nothing moved, in this run's own words
 
-**Because the fix was proved in the renderer that does not count, and refuted in the one that does - before
-it was committed, not after.**
-
-The run opened with a sub-agent proving, in LibreOffice, that the row-fill rule at
-`DocxWriter.java:7010-7014` is the 18_displacement term: change `cellBeforeTw = rowHeightTw - cellBoxTw` to
-`cellBeforeTw = 0; cellBoxTw = rowHeightTw` and bus-timetable goes 41/42 to 42/42, median dy +3.2 to -0.0,
-worst 3.2 to 0.5, crossings 0 to 0, with three guard documents also improving. That is a clean local result.
-
-I built it, converted the document, and rendered the result in Google. **Google moved the median the other
-way: +3.22 pt to -5.37 pt, and the check still failed.** Same bytes, opposite verdict - a 5.4 pt disagreement
-between the proxy and the phone.
-
-Then I tried to find the constant that would zero it. Re-rendering the unmodified build in this run gave the
-control at +3.22 pt (the store's +4.20 is from an older engine and is stale by a point). `before` = 140 and
-`before` = 92 both gave +2.82 pt - the same median to the digit, with the worst run collapsing from -1.36 pt
-to -25.86 pt. So the knob is not a dial: Google snaps the row's text to a rung, the reachable medians are
--5.37 and +2.82, and nothing in between exists. A check with a ~2.2 pt tolerance cannot be met by any value
-of it.
-
-The synthetic ladder explains why. In a 16.4 pt-row table, stepping `w:before` by 2 pt per row moved each row
-exactly 18.50 pt from the next, eight times over - Google honours `w:before` one-for-one, but because the row
-is `hRule="atLeast"` the ROW GROWS and the text keeps its place inside it. The displacement lands on every
-row below, not on the row that carries it, which is why a per-row fill constant cannot cancel it. Varying
-`w:line` with `before` at 0 gave spacings of 18.19, 17.53, 17.53, 17.53, 17.53, 16.50, 16.50 - non-monotonic,
-so the exact-line box is not a lever either.
-
-The engine tree is byte-identical to HEAD: `git diff` on `app/` is empty, `regress.py --check` PASSes, and
-`measure_gate.py` says READY on the engine the table was measured on. Three arms measured in Google, one
-patch refused, one finding written - and the next run starts from a ladder that costs one upload per table
-instead of four hand-edited renders on a real document.
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ### The run before this one said
 
+> **Because the fix was proved in the renderer that does not count, and refuted in the one that does - before
+> it was committed, not after.**
+>
+> The run opened with a sub-agent proving, in LibreOffice, that the row-fill rule at
+> `DocxWriter.java:7010-7014` is the 18_displacement term: change `cellBeforeTw = rowHeightTw - cellBoxTw` to
+> `cellBeforeTw = 0; cellBoxTw = rowHeightTw` and bus-timetable goes 41/42 to 42/42, median dy +3.2 to -0.0,
+> worst 3.2 to 0.5, crossings 0 to 0, with three guard documents also improving. That is a clean local result.
+>
+> I built it, converted the document, and rendered the result in Google. **Google moved the median the other
+> way: +3.22 pt to -5.37 pt, and the check still failed.** Same bytes, opposite verdict - a 5.4 pt disagreement
+> between the proxy and the phone.
+>
+> Then I tried to find the constant that would zero it. Re-rendering the unmodified build in this run gave the
+> control at +3.22 pt (the store's +4.20 is from an older engine and is stale by a point). `before` = 140 and
+> `before` = 92 both gave +2.82 pt - the same median to the digit, with the worst run collapsing from -1.36 pt
+> to -25.86 pt. So the knob is not a dial: Google snaps the row's text to a rung, the reachable medians are
+> -5.37 and +2.82, and nothing in between exists. A check with a ~2.2 pt tolerance cannot be met by any value
+> of it.
+>
+> The synthetic ladder explains why. In a 16.4 pt-row table, stepping `w:before` by 2 pt per row moved each row
+> exactly 18.50 pt from the next, eight times over - Google honours `w:before` one-for-one, but because the row
+> is `hRule="atLeast"` the ROW GROWS and the text keeps its place inside it. The displacement lands on every
+> row below, not on the row that carries it, which is why a per-row fill constant cannot cancel it. Varying
+> `w:line` with `before` at 0 gave spacings of 18.19, 17.53, 17.53, 17.53, 17.53, 16.50, 16.50 - non-monotonic,
+> so the exact-line box is not a lever either.
+>
+> The engine tree is byte-identical to HEAD: `git diff` on `app/` is empty, `regress.py --check` PASSes, and
+> `measure_gate.py` says READY on the engine the table was measured on. Three arms measured in Google, one
+> patch refused, one finding written - and the next run starts from a ladder that costs one upload per table
+> instead of four hand-edited renders on a real document.
+>
+>
 > ## Why this run went to `47_margins`
 >
 > `classpick.py --leverage` is worth reading before the class, and it refused the class for me: every
@@ -373,22 +378,20 @@ instead of four hand-edited renders on a real document.
 
 ## Subagents
 
-**An agent was deployed, it returned, and its result is the reason this run has anything to say.** It was given the
-18_displacement Term B lead (the `0.8 * rowPitch` ascent at `PdfToWord.java:9500-9502`) and told to find the
-face's real ascent. It found that 9502 is cancelled by `DocxWriter.java:6662` and that the displacement is
-written by the fill rule at 7013 instead, then proved a patch there in LibreOffice and measured four guard
-documents. Its numbers were right about the engine and wrong about the renderer, and the Google arms above
-are what caught that. Full write-up: `FINDINGS/18-displacement-GOOGLE-CELL-BEFORE-RESPONSE-AND-PATCH-C-REFUTED-2200-relay.md`.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-01` | Term B: replace the 0.8*rowPitch ascent at PdfToWord | 22:01 | - | - |
+| `18_dB-01` | ascent lead: rowTopPt 0.8*lastPitch -> lastPitch, de | 22:01 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 19:15 → 20:17 · 1h 02m |
+| Slot window | 19:15 → 22:01 · 2h 46m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 92 |
-| Longest silence | **11.4 min** — from 20:00:57, after `lastmessage.py: running report.py for the numbers` |
-| Silences over 2 min | 14 |
+| Tool beats | 106 |
+| Longest silence | **36.2 min** — from 21:24:31, after `lastmessage.py: running report.py for the numbers` |
+| Silences over 2 min | 17 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -396,13 +399,14 @@ are what caught that. Full write-up: `FINDINGS/18-displacement-GOOGLE-CELL-BEFOR
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **12 min** | `#####` |
-| build - compiling the engine | **10 min** | `####` |
-| fix - diagnose and change the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **32 min** | `############` |
+| setup - claim, housekeeping, reading the gate | **13 min** | `##` |
+| build - compiling the engine | **10 min** | `#` |
+| fix - diagnose and change the engine | **38 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 08m** | `#########` |
+| report - the report and the chain | **32 min** | `####` |
 | other - not attributed to a tool | **2 min** | `#` |
 
-The unattributed row is 6 distinct beat(s) that matched no phase. They said:
+The unattributed row is 7 distinct beat(s) that matched no phase. They said:
 
 - `deployed 2 agents, working 18_displacement ascent`
 - `attempt 1: rowTopPt 0.8*lastPitch -> lastPitch, measuring`
