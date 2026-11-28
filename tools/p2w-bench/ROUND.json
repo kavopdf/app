@@ -1,8 +1,6 @@
 {
-  "fixer_doing": "relay: cloned, checking phase",
-  "fixer_doing_since": 1795884347.763565,
   "fixer_last_beat": 1795884347.7635658,
-  "fixer_started": 1795884366.9728208,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-11-28 22:03",
