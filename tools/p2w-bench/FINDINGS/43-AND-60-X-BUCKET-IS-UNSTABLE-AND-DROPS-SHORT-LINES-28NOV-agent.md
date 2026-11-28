@@ -116,3 +116,34 @@ batch were available in this session, so the change was not made.**
 **The 10 pt floor is a separate question and needs its own decision:** dropping a line under 10 pt wide is
 reasonable for *position* - a short word's left edge is noisy - but it means an invoice's amounts are never
 compared at all. **The honest answer may be to judge them with a wider tolerance rather than to skip them.**
+
+## CORRECTION - the payoff is 5 documents, not 59. This file overstated it.
+
+**The 28 Nov 16:47 relay measured what fixing check 60 would actually buy, and it is not what the section above
+implied.** Writing "59 documents charged in Google against 18 in LibreOffice" reads like 41 documents waiting to be
+collected. They are not.
+
+**The agent's own measurement over the 56 store-failing documents:**
+
+- **the produced `.docx` table is a median 1.000x the source's** - max 1.342x, **none at 2.0x**
+- **the "2.4x" is the source's masthead edge being filed into a table column by the check's left-edge clustering**,
+  not a table that was built wrong
+- **ceiling if fixed: 5 documents**
+
+**So check 60 is an instrument misread that costs 5 documents, not 41.** The instrument is still wrong and still
+worth fixing - a wrong number steers every decision - but **"do not spend a run on table geometry for that class"
+is the correct conclusion**, and this file should have said so.
+
+**That is the same disease this file is about, in this file.** A number that does not describe the thing it is
+printed against: 59 is the count of documents the check charges, and it was read as the count of documents that
+fixing it would free. **Those are different numbers and only one of them is worth a slot.**
+
+**What this changes about the fix, if anything:**
+
+- **The tie-and-boundary defect is real and stays real** - the reproduction below stands on its own, measured on the
+  source.
+- **The prize is smaller than the write-up implied.** If a run is choosing between this and a class worth 20
+  documents, it should choose the other one.
+- **The cheapest candidate - refuse to judge when the mode is tied - is still the right first move**, because it can
+  only remove a false charge and never add one, and at a 5-document ceiling the risk of a bigger change is not
+  worth it.
