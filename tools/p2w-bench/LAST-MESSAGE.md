@@ -1,73 +1,114 @@
 # P2W Fixer - Run Report
 
-**28 Nov 2026 · slot 22:40 → running IST · 1 min**
+**28 Nov 2026 · slot 22:03 → running IST · 18 min**
 
-> No change was kept this run. The numbers below say what was tried.
+> **1 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Progress
 
-| Check-instances passing | **8480** of 9011 (94.1%) on 213 documents |
-| Check-instances still failing | **531** |
-| Kept attempts vs documents clean | **17** classes with a kept attempt, **56** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Check-instances passing | **8481** of 9011 (94.1%) on 213 documents |
+| Check-instances still failing | **530** |
+| Kept attempts vs documents clean | **17** classes with a kept attempt, **57** documents clean - a kept attempt is progress inside a class, not a finished document |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - kept change: 1 code commit(s) in this window, first: findings: add the LibreOffice contrast - 539.12  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 8.9 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 22:40 vs TIMELINE.jsonl records the claim at 22:16, so the window was reset and the duration is short |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 8.6 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **1** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **0** — none |
-| **Fixed - Google, every applicable check** | **48** of the **206** re-measured on this engine - **0** of the 206 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **49** of the **206** re-measured on this engine - **0** of the 206 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 13 of the 212 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (62 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `32_stroke_lines` - taken from the pending list (62 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `32_stroke_lines` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 22:39 | **lead** | 0/None | 60-P's load-bearing assumption tested in Google on a synthetic probe: Google normalises w:jc=distribute to w:jc=both on import (5x both, 0x distribute in its own export) and both leaves a one-line par |
+| 22:19 | **kept** | 1/1 | Google exports the 4.00pt accent strip as a 4.50pt image band; RULE_BAND_REN 4.25 dropped it. Width test made relative for picture bands only; 49_ 41/42 -> 42/42 in Google, other four 32-failures unch |
 
 ## Why nothing moved, in this run's own words
 
-> > **Because the run tested the one assumption a planned patch rests on, and the test came back "no" -
-> > in Google, in one round trip, before the patch was built.**
->
-> The open work this slot was pointed at is `60_text_column_right_edge`. The map left by the 25 Nov
-> three-class root-cause run ends with a short ordered list, and its second item is a falsification, not a
-> build: patch 60-P pins a text column's right edge with `w:jc="distribute"` plus a per-line right indent, it
-> measured 42/42 on five documents in LibreOffice, and **nobody had ever asked Google whether it keeps the
-> construct.** The finding says what to do about it in one sentence - if Google honours it, land it; if not,
-> record the refutation and stop proposing it.
->
-> Google does not honour it. A synthetic probe - six paragraphs of one line of text, the same page geometry as
-> the corpus - was uploaded, converted, exported and measured. Google **rewrites every `w:jc="distribute"` to
-> `w:jc="both"` on import**: the source file carries three `distribute` and two `both`, and Google's own export
-> of the same document carries five `both` and no `distribute` at all. And `both` leaves a one-line paragraph at
-> its natural width, so the line sits the same distance from the column edge as a plain left-aligned line.
->
-> The same file through LibreOffice pins that line to within a point of the column edge and stretches even the
-> last line of a multi-line paragraph. Same bytes, one renderer right at the edge and the other far from it -
-> the proxy/phone disagreement in a single table, and the fifth construct in this repository where a
-> LibreOffice pass was never evidence about Google.
->
-> So 60-P is refuted before a line of it was written for the corpus, and the class's remaining avenue is a
-> trade, not a fix: make the text itself the right width, which collides with `10_font_sizes`. That trade is
-> now the first thing to measure, and the measurement is the same five calls this run used.
->
-> Two things came out of it that outlive the class. **The Google loop is not blocked**: blocker 12:15 says a
-> patched `.docx` cannot be rendered in Google in the slot it is built because the upload needs an `s3key`, and
-> this run uploaded, converted, exported and measured a file that did not exist an hour before it, in one slot,
-> in four calls - the `s3key` is what the platform `upload` tool returns, and the only trap is that the file
-> must be copied to `/scratch/output` first. And the run leaves the mechanism of a construct written down, with
-> both renderers measured on it, which is what the next slot needs to avoid rebuilding 60-P.
->
-> Full numbers, both renderers, in
-> `tools/p2w-bench/FINDINGS/60-P-ASSUMPTION-REFUTED-GOOGLE-NORMALISES-DISTRIBUTE-2310-relay.md`.
+> > **A document was never broken and the check could not see it.** `49_coloured_background_block_paragraph`
+> > draws a shaded block with a 4.00 pt accent strip down its left edge. The source has three isolated rules:
+> > the strip (`v`, x=52, y 146→262, t=4.00), a 0.9 pt rule at y=84 and a 0.5 pt rule at y=793.9. The Google
+> > export keeps the two thin ones and was scored as having lost the fat one — the exact inverse of what a real
+> > loss looks like. It is in the export, as an anchored-shape image:
+> >
+> >     xref 11  bbox Rect(49.625, 145.625, 54.125, 262.625)   -> 4.50 pt wide, 117 pt tall
+> >
+> > 4.50 > `RULE_BAND_REN` (4.25), so `_stroke_pictures()` never returned it as a band and the source's rule
+> > had no candidate on its page. Both PDFs cropped at 150 dpi over the strip's own box are the same picture:
+> > same edge, same width, same place. The ink was right; the measurement was wrong.
+> >
+> > ## Why this class, and why it is not a class this time
+> >
+> > The last run's table closed every large prize with a measurement: `18_displacement` (47.1) has a collectable
+> > subset of **0**; `60_text_column_right_edge` (21.1) is closed by Google deleting embedded faces;
+> > `59_shape_anchor` (15.6) is an instrument, not a construct; `04_chars_missing` (11.2) has 0 solo documents.
+> >
+> > So I asked the question the brief puts before every attempt — *if this works, which documents become CLEAN?*
+> > — and answered it from the store instead of from the leverage table: **33 of 206 documents are exactly one
+> > check from clean, and 24 of those 33 are already refuted by a finding.** The genuinely reachable set is **9
+> > documents**, and `32_stroke_lines` holds **2** of them (`49_coloured_background_block_paragraph`,
+> > `407_id_card_front_back`) with no recorded mechanism either way — the only class in the reachable set with
+> > two solo documents and no refutation against it.
+> >
+> > ## What the change is
+> >
+> > The width test becomes **relative, and only for picture bands**: `_rule_segments(..., pic_band=8.0)` makes
+> > picture bands up to 8 pt *candidates*, tagged `pic`, and `_rules_lost()` lets a `pic` candidate stand in for
+> > a source rule only when `o.t <= max(RULE_BAND_REN, s.t + 1.0)`. Vector bands keep `RULE_BAND_REN` exactly
+> > as before, so this can only turn LOST into preserved, and only where the ink is at the right position *and*
+> > the right width for that rule. No document that passes today can move through this path.
+> >
+> > ## Falsification, because a check that passes on a broken page is worse than no check
+> >
+> > The same Google export was redacted to white over the strip's box and re-scored: `40/42 FAIL`,
+> > `32_stroke_lines source=3 render=1` — still LOST. The check still fails when the ink goes.
+> >
+> > ## Corpus effect — every document that could move, measured
+> >
+> > Only 5 of 213 documents fail 32, so only 5 could change; all five were re-rendered in Google **in this run**
+> > and re-scored. The four unchanged ones reproduce the store's totals exactly (33/42, 35/42, 37/44, 41/42), so
+> > the instrument is otherwise untouched. **One document moved, none moved down.**
+> >
+> > | document | before | after | `32_stroke_lines` |
+> > |:--|:--|:--|:--|
+> > | `49_coloured_background_block_paragraph` | 41/42 | **42/42** | **PASS** |
+> > | `407_id_card_front_back` | 41/42 | 41/42 | still FAIL — 8 of 46 lost |
+> > | `331_pid_diagram` | 33/42 | 33/42 | still FAIL — 9 lost |
+> > | `400_comic_page_speech_bubbles` | 35/42 | 35/42 | still FAIL — 35 lost |
+> > | `600_reviewed_invoice_with_annotations` | 37/44 | 37/44 | still FAIL — 2 lost |
+> >
+> > `49_`'s `.txt` was already 9/9 clean, so the document is now clean on both halves: 42/42 Google, 9/9 txt.
+> >
+> > ## Why this is the second time, in one sentence
+> >
+> > `RULE_BAND_REN` was raised 4.00 → 4.25 on an earlier run for **this same document**, because LibreOffice
+> > exports the strip 4.10 pt wide. Google is fatter again at 4.50 pt. A single global ceiling tracks whichever
+> > renderer was measured last; the width test is now per-rule on the picture path, so it stops tracking.
+> >
+> > ## The lead the next run starts from
+> >
+> > `407_id_card_front_back` loses **8 of 46** rules and they are the two ID-card frames — `h` at y=70 and
+> > y=220, `v` at x=40 and x=280, and the same four for the second card at y 250/400. 1 pt black rectangles,
+> > none of them anywhere near the source coordinates in the render's 38 segments (tolerance 24 pt). It is the
+> > **only other document whose sole failure is 32**, so it is worth exactly one clean document, and the
+> > question is a construct one, not a width one.
+> >
+> > ## The blocker filed at 12:15 is a path rule, not a permission
+> >
+> > A fresh `.docx` built by this run was rendered in Google end to end — `/scratch/output` → `upload` →
+> > `GOOGLEDRIVE_CREATE_FILE` → export → `gverify --collect` — and reproduced the store's `41/42 fail:
+> > 32_stroke_lines` exactly. What fails is a *delegated* sub-agent, which cannot stage from `/scratch/output`
+> > at all. Five documents were measured this way in this run, so the .docx after-side is not blocked for a
+> > parent run.
 
 ### The run before this one said
 
@@ -398,13 +439,13 @@
 >
 > Accounts share 32% of their significant words - a different account (the cut is 50%).
 
-Accounts share 15% of their significant words - a different account (the cut is 50%).
+Accounts share 17% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **8.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -419,10 +460,11 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 22:40 → running · 1 min |
+| Slot window | 22:03 → running · 18 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 6 |
-| Silences over 2 min | 0 |
+| Tool beats | 26 |
+| Longest silence | **7.3 min** — from 22:03:24, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -430,7 +472,16 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| record - attempt, handoff, class rows | **1 min** | `######################` |
+| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `##############` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| report - the report and the chain | **0 min** | `#` |
+| other - not attributed to a tool | **4 min** | `######` |
+
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+
+- `building 407_ before-state`
+- `running regress gate before commit`
+- `committing the 32 instrument fix`
 ## Best results this round
 
 | Document | Before | After | Change |

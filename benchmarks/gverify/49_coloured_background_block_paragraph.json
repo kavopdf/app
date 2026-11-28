@@ -1,13 +1,11 @@
 {
  "name": "49_coloured_background_block_paragraph",
  "status": "ok",
- "rc": 1,
- "at": "2026-11-27T13:44:32",
- "passed": 41,
+ "rc": 0,
+ "at": "2026-11-28T16:45:09",
+ "passed": 42,
  "total": 42,
- "failed": [
-  "32_stroke_lines"
- ],
+ "failed": [],
  "displacement": {
   "med_dy": 0.5,
   "worst_dy": 1.1,
@@ -16,5 +14,5 @@
   "runs_matched": 20
  },
  "engine": "a05b20eb05fe0fc8",
- "checks": "377699-1795785088"
+ "checks": "388985-1795884172"
 }

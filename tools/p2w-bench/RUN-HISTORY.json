@@ -1,18 +1,5 @@
 [
  {
-  "agents": [],
-  "attempts": 3,
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": null,
-  "kept": 0,
-  "started": "05:25",
-  "started_ts": 1795737300.0,
-  "window_for_claim": 1795738496.7331765,
-  "class": "18_displacement",
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "started": "05:56",
   "started_ts": 1795739186.713276,
   "ended": "(never)",
@@ -806,15 +793,46 @@
   "ended_how": "killed - slot cleared by a force release"
  },
  {
-  "started": "22:16",
-  "started_ts": 1795884366.9742303,
+  "started": "22:03",
+  "started_ts": 1795883585.1315763,
   "ended": "(never)",
-  "ended_ts": 1795884369.8853676,
+  "ended_ts": 1795883587.9388907,
   "attempts": 0,
   "kept": 0,
   "agents": [],
   "docs_improved": 0,
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat"
+ },
+ {
+  "agents": [
+   {
+    "id": "4G8GKW56MK8F0V39DND5X30Z2N",
+    "title": "Google render upload path",
+    "finding": "Route A works from a parent run: /scratch/output -> upload -> GOOGLEDRIVE_CREATE_FILE -> export -> gverify --collect, reproduced 41/42 fail 32_stroke_lines. A delegated sub-agent cannot stage from /scratch/output at all; Route B (public URL) works but a sub-agent cannot publish its own bytes."
+   },
+   {
+    "id": "64G3HKAQ8Q9KMT3A8A3TMP9F4P",
+    "title": "Solo-document census",
+    "finding": "33 of 206 documents are exactly one check from clean; 24 of those are refuted by a finding, so the reachable set is 9. 32_stroke_lines holds 2 solo documents with no recorded mechanism - which is the class this run took."
+   }
+  ],
+  "attempts": 2,
+  "class": "32_stroke_lines",
+  "docs_improved": 1,
+  "ended": "(never)",
+  "ended_ts": null,
+  "kept": 1,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "22:03",
+  "started_ts": 1795883588.7550364,
+  "counted": [
+   [
+    "32_stroke_lines",
+    1
+   ]
+  ],
+  "ended_how": "killed - slot cleared by a force release"
  }
 ]

@@ -1184,6 +1184,28 @@ RULE_THIN_REN = 4.25
 # (4.10 > RULE_BAND, so the rect was classified as neither a band nor a rule and never
 # reached the RULE_THIN test at all). Both widths move together on the render side.
 RULE_BAND_REN = 4.25
+# ...AND GOOGLE IS WIDER THAN LIBREOFFICE, WHICH IS WHY ONE CONSTANT COULD NOT HOLD BOTH.
+#
+# MEASURED 28 Nov 2026, engine a05b20eb05fe0fc8, on a fresh Google export of
+# 49_coloured_background_block_paragraph: the same 4.00 pt accent strip comes back from
+# Google as an anchored-shape IMAGE whose bbox is 49.625..54.125 pt - 4.50 pt wide, not the
+# 4.10 pt LibreOffice draws. 4.50 > RULE_BAND_REN (4.25), so _stroke_pictures() threw the
+# band away, the source's rule had no candidate, and the document read 41/42 on a page whose
+# ink is pixel-for-pixel where the source put it (crops at 150 dpi differ by nothing the eye
+# can find; the bar is the left edge of the shaded block in both).
+#
+# A GLOBAL WIDENING WOULD BE A FALSE-PASS MACHINE: at 4.5 pt a band can no longer be told
+# from a genuinely fat rule, and any lost 1 pt rule would be paid for by any 4.5 pt band on
+# the same page. So the width test becomes RELATIVE and it is applied only to picture bands:
+# a picture band may stand in for a source rule only when the band is no wider than THAT
+# rule plus the rasteriser's fattening (RULE_PIC_FATTEN). Vector bands keep RULE_BAND_REN
+# exactly as before, so no document that passes today can change verdict through this path.
+#
+# FALSIFICATION (the test that matters, 28 Nov): take the Google export of 49_, paint the
+# bar's pixels white, re-run 32 - the modified check must still report the rule LOST. It does.
+# A rule that passes whether the ink is there or not is not a check.
+RULE_PIC_MAX = 8.0       # widest picture band we will even look at
+RULE_PIC_FATTEN = 1.0    # ...but it may only stand in for a rule this much narrower than it
 # A face taller than this is not a band between two rules; it is the page frame or a
 # panel, and testing every pair of rules across it is quadratic for no answer.
 FACE_MAX_H = 900.0
@@ -1217,7 +1239,7 @@ def _paints(col, alpha):
     return lum < PAGE_WHITE
 
 
-def _rule_segments(page, band=None, pictures=False):
+def _rule_segments(page, band=None, pictures=False, pic_band=None):
     """Every straight axis-aligned segment the page draws.
 
     perp is the coordinate across the segment (y for horizontal, x for vertical);
@@ -1277,15 +1299,21 @@ def _rule_segments(page, band=None, pictures=False):
                         out.append({"o": o, "perp": perp, "a": a, "b": b,
                                     "t": t_s, "col": col})
     if pictures:
-        for pic in _stroke_pictures(page, band=band):
+        # pic_band: how wide a picture band may be before it is not a candidate at all. It is
+        # deliberately wider than `band` - the width test that decides whether a band IS this
+        # rule is applied per rule in _rules_lost(), where the source rule's own thickness is
+        # known. Passing `band` here as well would keep the global 4.25 pt ceiling that threw
+        # Google's 4.50 pt copy of a 4.00 pt strip away (see RULE_PIC_MAX).
+        pb = band if pic_band is None else pic_band
+        for pic in _stroke_pictures(page, band=pb):
             r = pic["rect"]
             h, w = r.height, r.width
-            if h <= band and w > h:
+            if h <= pb and w > h:
                 out.append({"o": "h", "perp": (r.y0 + r.y1) / 2.0, "a": r.x0, "b": r.x1,
-                            "t": max(0.05, h), "col": pic.get("colour")})
-            elif w <= band and h > w:
+                            "t": max(0.05, h), "col": pic.get("colour"), "pic": True})
+            elif w <= pb and h > w:
                 out.append({"o": "v", "perp": (r.x0 + r.x1) / 2.0, "a": r.y0, "b": r.y1,
-                            "t": max(0.05, w), "col": pic.get("colour")})
+                            "t": max(0.05, w), "col": pic.get("colour"), "pic": True})
     return out
 
 
@@ -1308,12 +1336,14 @@ def _rule_touches(seg, others, gap):
     return False
 
 
-def _rules(page, isolated=True, thin=None, band=None, pictures=False):
-    segs = _rule_segments(page, band, pictures=pictures)
+def _rules(page, isolated=True, thin=None, band=None, pictures=False,
+           pic_band=None, pic_thin=None):
+    segs = _rule_segments(page, band, pictures=pictures, pic_band=pic_band)
     thin = RULE_THIN if thin is None else thin
+    pic_thin = thin if pic_thin is None else pic_thin
     out = []
     for s in segs:
-        if s["t"] > thin or (s["b"] - s["a"]) < RULE_LONG:
+        if s["t"] > (pic_thin if s.get("pic") else thin) or (s["b"] - s["a"]) < RULE_LONG:
             continue
         if isolated and _rule_touches(s, segs, RULE_GAP):
             continue
@@ -1321,10 +1351,12 @@ def _rules(page, isolated=True, thin=None, band=None, pictures=False):
     return out
 
 
-def _doc_rules(doc, isolated=True, thin=None, band=None, pictures=False):
+def _doc_rules(doc, isolated=True, thin=None, band=None, pictures=False,
+               pic_band=None, pic_thin=None):
     out = []
     for i, p in enumerate(doc):
-        for s in _rules(p, isolated, thin, band, pictures=pictures):
+        for s in _rules(p, isolated, thin, band, pictures=pictures,
+                        pic_band=pic_band, pic_thin=pic_thin):
             s = dict(s)
             s["page"] = i
             out.append(s)
@@ -1344,6 +1376,13 @@ def _rules_lost(src_rules, ren_segs, tol=RULE_TOL, overlap=RULE_OVERLAP):
         for o in cands:
             ov = min(s["b"], o["b"]) - max(s["a"], o["a"])
             if ov <= 0 or ov < overlap * L or abs(o["perp"] - s["perp"]) > tol:
+                continue
+            # THE WIDTH TEST, MADE RELATIVE, FOR PICTURE BANDS ONLY. A rasterised band is
+            # allowed to be wider than the rule it stands for by at most RULE_PIC_FATTEN;
+            # beyond that it is a different mark and the rule stays LOST. Vector segments
+            # are untouched, so this can only ever turn a LOST rule into a preserved one
+            # where the ink is at the right place AND is the right width for that rule.
+            if o.get("pic") and o["t"] > max(RULE_BAND_REN, s["t"] + RULE_PIC_FATTEN):
                 continue
             key = (abs(o["perp"] - s["perp"]), -ov)
             if best_key is None or key < best_key:
@@ -3134,7 +3173,7 @@ def extra_checks(src, gd, s_runs, g_runs, pairs, docx_path=None):
     # at the source coordinates. The band limit is RULE_BAND_REN - the same width the vector
     # path uses - so a 3 pt rule counts either way.
     g_segs = _doc_rules(gd, isolated=False, thin=RULE_THIN_REN, band=RULE_BAND_REN,
-                        pictures=True)
+                        pictures=True, pic_band=RULE_PIC_MAX, pic_thin=RULE_PIC_MAX)
     _, s_lost = _rules_lost(s_rules, g_segs)
     # THE SECOND FIELD IS "LOST", NOT "RENDERED". It read (source, render, ok) to anyone looking at
     # the JSON, so "source=2 render=2" looked like a document whose rules were intact and was in

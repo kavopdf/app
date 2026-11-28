@@ -3,7 +3,7 @@
 Same source PDF, same instrument. Only the renderer differs.
 
     LibreOffice : 86 of 206 pass every check offered
-    Google Docs : 48 of 206 pass every check offered
+    Google Docs : 49 of 206 pass every check offered
 
 ## Which engine each half was measured on
 
@@ -29,8 +29,8 @@ Same source PDF, same instrument. Only the renderer differs.
 | `43_within_10pt_x` | 7 | 13 | **Google** |
 | `10_font_sizes` | 0 | 6 | **Google** |
 | `46_text_crossing_rule` | 0 | 6 | **Google** |
-| `32_stroke_lines` | 0 | 5 | **Google** |
 | `23_line_pitch` | 0 | 4 | **Google** |
+| `32_stroke_lines` | 0 | 4 | **Google** |
 | `25_invisible_text` | 1 | 4 | **Google** |
 | `38_list_markers` | 1 | 2 | **Google** |
 | `31_pages_lost_their_text` | 0 | 1 | **Google** |
@@ -56,8 +56,8 @@ Same source PDF, same instrument. Only the renderer differs.
 * `44_header_footer` - 19 documents
 * `10_font_sizes` - 6 documents
 * `46_text_crossing_rule` - 6 documents
-* `32_stroke_lines` - 5 documents
 * `23_line_pitch` - 4 documents
+* `32_stroke_lines` - 4 documents
 * `31_pages_lost_their_text` - 1 documents
 * `42_justification_edges` - 1 documents
 

@@ -1,11 +1,30 @@
 {
- "started_ts": 1795885800.6326075,
- "started": "22:40",
- "window_for_claim": 1795885800.6326075,
- "ended_ts": null,
- "ended": null,
- "attempts": 0,
- "kept": 0,
- "agents": [],
- "docs_improved": 0
+ "agents": [
+  {
+   "id": "4G8GKW56MK8F0V39DND5X30Z2N",
+   "title": "Google render upload path",
+   "finding": "Route A works from a parent run: /scratch/output -> upload -> GOOGLEDRIVE_CREATE_FILE -> export -> gverify --collect, reproduced 41/42 fail 32_stroke_lines. A delegated sub-agent cannot stage from /scratch/output at all; Route B (public URL) works but a sub-agent cannot publish its own bytes."
+  },
+  {
+   "id": "64G3HKAQ8Q9KMT3A8A3TMP9F4P",
+   "title": "Solo-document census",
+   "finding": "33 of 206 documents are exactly one check from clean; 24 of those are refuted by a finding, so the reachable set is 9. 32_stroke_lines holds 2 solo documents with no recorded mechanism - which is the class this run took."
+  }
+ ],
+ "attempts": 2,
+ "class": "32_stroke_lines",
+ "docs_improved": 1,
+ "ended": "22:22",
+ "ended_ts": 1795884737.8625157,
+ "kept": 1,
+ "needs_human": 0,
+ "obstacles_cleared": 0,
+ "started": "22:03",
+ "started_ts": 1795883588.7550364,
+ "counted": [
+  [
+   "32_stroke_lines",
+   1
+  ]
+ ]
 }
