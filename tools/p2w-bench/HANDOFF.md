@@ -40,7 +40,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `22:01` agent deployed: 18_displacement / A - Term B: replace the 0.8*rowPitch ascent at PdfToWord.java:9502 with the face asc
 - `22:01` agent deployed: 18_displacement / B - ascent lead: rowTopPt 0.8*lastPitch -> lastPitch, deployed by the run whose beat
 - `22:19` attempt 18 on 32_stroke_lines -> kept (1/1 moved)
 - `23:37` agent deployed: 18_displacement / A - which of the 19 solo documents fail which clause, and which DocxWriter knob sets
@@ -65,6 +64,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:51` attempt 22 on 47_margins -> lead
 - `04:51` attempt 142 on 18_displacement -> lead
 - `05:10` attempt 23 on 47_margins -> lead
+- `05:13` attempt 24 on 47_margins -> lead
 
 ## Where the rest of the state lives
 

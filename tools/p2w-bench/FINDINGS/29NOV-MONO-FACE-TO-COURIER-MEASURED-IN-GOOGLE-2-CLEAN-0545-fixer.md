@@ -120,3 +120,28 @@ over-counts: `35_four_typefaces_one_page` declares `dejavu sans mono book` in th
 mono run at all** (its `.docx` is Noto Sans, Times New Roman, Arial, DejaVu Serif). The honest radius
 is "documents whose `.docx` declares the face", which is measured by converting and grepping, not by
 reading the PDF's font list.
+
+## The third document, measured in Google too - and it is not a regression
+
+`Prakashan_Print_Fidelity_Handbook` was put through the same round trip with the dash-stripped
+lookup applied. `gverify.py --collect` **refused it: 11 pages rendered against a 10-page source**
+(170 words, 27 drawings, 41 images on page 11).
+
+That refusal is **pre-existing, not caused by this patch**. The committed store row for this document
+on the unpatched engine `a05b20eb05fe0fc8` already reads `status: page_count_refused, pages: 11`. It
+is one of the 8 `page_count_refused` documents the previous run split into two signatures - this one
+is in the "adds a page with 0 words + 1 drawing + 16-29 images" family, here 170 words and 27
+drawings.
+
+So the honest scoreboard for the patch is:
+
+| document | before | after | note |
+|:--|:--|:--|:--|
+| `380_runbook_terminal_output` | 41/42, `47_margins` | **42/42** | proven |
+| `392_statistical_console_output` | 41/42, `47_margins` | **42/42** | proven |
+| `362_price_list_dense` (control) | 42/42 | **42/42** | proven, no loss |
+| `Prakashan_Print_Fidelity_Handbook` | `page_count_refused`, 11 vs 10 | `page_count_refused`, 11 vs 10 | unchanged; cannot be scored until the page count is fixed |
+
+**50 -> 52 clean**, and the fourth document is a page-count defect that this patch neither fixes nor
+worsens. The dash-stripped lookup is still required for correctness - without it the map silently
+misses the hyphen form - but it wins nothing until Prakashan's extra page is fixed.
