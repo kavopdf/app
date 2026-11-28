@@ -9,21 +9,19 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 18:05 |
-| ended | 18:35 |
-| how it ended | forced |
+| started | 19:15 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 34 item(s) you can close - run pending.py and take them in its order before the class below. 
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 36 item(s) you can close - run pending.py and take them in its order before the class below. 
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18prize-01 | 18_displacement | A | which documents would become CLEAN if 18_displacement passed, and what | 04:05 | 04:15 | landed | FINDINGS/18prize-01-18-DISPLACEMENT-PRIZE-CENSUS-28NOV-agent.md |
-| 61rank-02 | 18_displacement | B | among the 61 genuine losses, which single Google check would clean the | 04:31 | 04:35 | landed | FINDINGS/61rank-02-SIXTY-ONE-LOSSES-RANKED-BY-CHECK-28NOV-agent.md |
 | 60_tA-03 | 60_text_column_right_edge | A | which engine construct sets a body line's right edge - is 60 an engine | 05:40 | 08:05 | landed | FINDINGS/60-THE-LINE-OBJECT-IS-A-TABLE-ROW-28NOV-fixer.md |
 | 18_dB-01 | 18_displacement | B | test the 0.961 spacer model at the current engine and quantify the inv | 05:40 | 08:05 | landed | FINDINGS/18-DISPLACEMENT-SPACER-MODEL-REFUTED-DRIFT-IS-THE-LEAD-28NOV-fixer.md |
 | 18_dA-01 | 18_displacement | A | root cause of cell displacement; landed c8056b8 | 06:04 | landed 06:02 | landed | FINDINGS/18-DISPLACEMENT-FOUR-SHAPES-28NOV-agent.md |
@@ -46,15 +44,14 @@ unfinished work, not as a result.
 | 18_dA-03 | 18_displacement | A | is the class one construct or many, and which single engine change clo | 17:42 | 17:08 | landed | FINDINGS/18_dA-03-18-DISPLACEMENT-FOUR-SHAPES-28NOV-agent.md |
 | 60_tB-01 | 60_text_column_right_edge | B | can a locally built .docx be rendered in Google and scored by the repo | 17:42 | 17:08 | landed | FINDINGS/GOOGLE-LOOP-PROVEN-28NOV-agent.md |
 | --he-01 | --help |  |  | 18:33 |  | running |  |
+| ag-a18_displacement-01 | ag-ascent-01 | 18_displacement | where the ascent comes from | 19:35 | Which engine code knows a face's real ascent at the PdfToWord rowTopPt call site, and what exact expression replaces 0.8f*lastPitch? expected by 20:00 | running |  |
+| ag-g18_displacement-01 | ag-google-line-01 | 18_displacement | Google line-rule import behaviour | 19:37 | Does Google rewrite w:line lineRule=exact to a multiple of natural pitch, and does it keep w:before verbatim? expected by 20:05 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `13:41` attempt 16 on 60_text_column_right_edge -> lead
-- `13:42` agent deployed: 60_text_column_right_edge / font-map - produce a (family,size) table of which Google face each source face must be decl
-- `13:42` agent deployed: 60_text_column_right_edge / edge-probe - extend edgeprobe.py to print the far>=2 safety net that makes marksheet-subject-
 - `14:35` attempt 14 on t12_word_invention -> lead
 - `14:57` attempt 17 on 60_text_column_right_edge -> kept
 - `14:59` agent deployed: 60_text_column_right_edge / column geometry - Is the produced .docx table 2.4x wider than the source, or is check 60 misreadin
@@ -77,6 +74,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:44` attempt 133 on 18_displacement -> lead
 - `18:32` attempt 18 on 60_text_column_right_edge -> lead
 - `18:33` agent deployed: --help /  - 
+- `19:35` agent deployed: ag-ascent-01 / 18_displacement - where the ascent comes from
+- `19:37` agent deployed: ag-google-line-01 / 18_displacement - Google line-rule import behaviour
+- `20:00` attempt 135 on 18_displacement -> lead (0/1 moved)
 
 ## Where the rest of the state lives
 

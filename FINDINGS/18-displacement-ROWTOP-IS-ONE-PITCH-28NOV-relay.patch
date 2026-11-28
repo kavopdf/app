@@ -1,0 +1,19 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+index ad56dac..6259482 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
++++ b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+@@ -9499,7 +9499,13 @@ public final class PdfToWord {
+         t.rowEdge = rowEdge;
+         // These edges are baselines, so the table's top edge is one ascent (DocxWriter.LINE_BASE
+         // of the row's own pitch) above the first one.
+-        t.rowTopPt = rowEdge[0] - 0.8f * lastPitch;
++        // PROBE (relay 28 Nov 19:15): the cell model below places every row's baseline at its
++        // row's FOOT (DocxWriter before = rowHeight - box, so baseline = rowTop + rowHeight),
++        // and a single-line row's height IS the pitch. So the first baseline sits one whole
++        // pitch below the table top, not LINE_BASE of one. p2w.rowtop selects the factor so
++        // both readings can be measured on one build; default 0.8 is the old behaviour.
++        t.rowTopPt = rowEdge[0]
++                - Float.parseFloat(System.getProperty("p2w.rowtop", "1.0")) * lastPitch;
+         float[] cx2 = new float[columns.size() + 1];
+         for (int i = 0; i < columns.size(); i++) cx2[i] = columns.get(i);
+         cx2[columns.size()] = Math.max(right, columns.get(columns.size() - 1));

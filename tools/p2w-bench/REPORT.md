@@ -1,9 +1,9 @@
-# Fixer report - 2026-11-28 18:55
+# Fixer report - 2026-11-28 19:15
 
 ```
 # P2W Fixer - Run Report
 
-**28 Nov 2026 · slot 18:55 → running IST · 4 min**
+**28 Nov 2026 · slot 19:15 → running IST · 45 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - kept change: 2 code commit(s) in this window, first: fixer 28 Nov 18:41: Term B measured in Google, t vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 6.2 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries ag-a18_displacem, ag-g18_displacem - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,16 +26,20 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (62 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - taken from the pending list (64 still open), not a new class |
+| Findings vs landing | **79** finding(s) on this class and **0** documents moved - writing is cheaper than landing, and nothing else says so |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 18:55 | **lead** | 0/1 | Term B measured in Google on bus-timetable with 4 renders (control +3 arms). Control reproduces the store exactly: med_dy +4.2. Arm1 (w:before 317->251, row kept 328) -> +1.4, i.e. 1:1 for 2.75 pt of |
+| 20:00 | **lead** | 0/1 | rowTopPt is one pitch not 0.8 of one: proved on emitted XML (spacer 127->61 tw = 3.30 pt up, matching the 18:55 run's +4.2 pt Google dy in sign and size); patch saved, gate needs a full measure to sta |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Nothing was kept because the change was measured in Google and it did not finish the job, and the
 > measurement is worth more than a kept change would have been.
@@ -63,9 +67,8 @@
 > inside its own slot is wrong and is closed - four renders, all four probe Docs deleted after scoring; and
 > subagent B root-caused 60_text_column_right_edge to DocxWriter.java:4450, where the paragraph right indent
 > is hard 0 for a left-aligned body line, so the PDF's measured right edge never reaches the file.
-
-### The run before this one said
-
+>
+>
 >
 >
 > **Because the thing I set out to prove turned out not to be provable with the probe I built, and I found
@@ -123,14 +126,14 @@
 > Nothing was committed to the engine. What was committed is the measurement, the two findings those runs wrote, and
 > the proof that a fixer run CAN measure an engine change in Google inside its own slot - the blocker that
 > said it could not is wrong, and six renders this run are the evidence.
-
-Accounts share 16% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 16% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5.2 h ago** |
+| Measured | **6.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -139,25 +142,38 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `ag-a18_displacement-01` | where the ascent comes from | 19:35 | - | - |
+| `ag-g18_displacement-01` | Google line-rule import behaviour | 19:37 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 18:55 → running · 4 min |
+| Slot window | 19:15 → running · 45 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 8 |
-| Silences over 2 min | 0 |
-| Obstacles | 1 cleared · 0 parked, with the evidence to re-open them |
+| Tool beats | 86 |
+| Longest silence | **5.3 min** — from 19:15:18, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 11 |
+| Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| record - attempt, handoff, class rows | **1 min** | `########` |
-| report - the report and the chain | **2 min** | `##############` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
+| build - compiling the engine | **10 min** | `#####` |
+| fix - diagnose and change the engine | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **21 min** | `##########` |
+| other - not attributed to a tool | **2 min** | `#` |
+
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+
+- `deployed 2 agents, working 18_displacement ascent`
+- `attempt 1: rowTopPt 0.8*lastPitch -> lastPitch, measuring`
+- `attempt 1: running the gate on the rowtop change`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -170,7 +186,7 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 34 item(s) you can close - run pending.py and take them in its order before the class below.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 36 item(s) you can close - run pending.py and take them in its order before the class below.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

@@ -1,11 +1,16 @@
 {
- "started_ts": 1795872314.1899183,
- "started": "18:55",
- "window_for_claim": 1795872314.1899183,
- "ended_ts": null,
+ "agents": [
+  "ag-a18_displacement-01",
+  "ag-g18_displacement-01"
+ ],
+ "attempts": 2,
+ "class": "18_displacement",
+ "docs_improved": 0,
  "ended": null,
- "attempts": 1,
+ "ended_ts": null,
  "kept": 0,
- "agents": [],
- "docs_improved": 0
+ "needs_human": 0,
+ "obstacles_cleared": 0,
+ "started": "19:15",
+ "started_ts": 1795873519.1577241
 }

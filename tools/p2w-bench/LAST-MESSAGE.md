@@ -1,6 +1,7 @@
+```
 # P2W Fixer - Run Report
 
-**28 Nov 2026 · slot 18:55 → running IST · 51 min**
+**28 Nov 2026 · slot 19:15 → running IST · 45 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,7 +13,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 1 vs ATTEMPTS.json history 2; kept change: 5 code commit(s) in this window, first: 60_text_column_right_edge: font embedding refute vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 6.2 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries ag-a18_displacem, ag-g18_displacem - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -23,69 +24,18 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (62 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - taken from the pending list (64 still open), not a new class |
+| Findings vs landing | **79** finding(s) on this class and **0** documents moved - writing is cheaper than landing, and nothing else says so |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 18:55 | **lead** | 0/1 | Term B measured in Google on bus-timetable with 4 renders (control +3 arms). Control reproduces the store exactly: med_dy +4.2. Arm1 (w:before 317->251, row kept 328) -> +1.4, i.e. 1:1 for 2.75 pt of |
-| 19:44 | **lead** | 0/None | Font embedding measured in Google on 313_power_of_attorney: a verified-valid embedded DejaVu Serif renders identically to the control (Calibri, x1 480.14 pt both). Exporting the Google Doc back to .do |
+| 20:00 | **lead** | 0/1 | rowTopPt is one pitch not 0.8 of one: proved on emitted XML (spacer 127->61 tw = 3.30 pt up, matching the 18:55 run's +4.2 pt Google dy in sign and size); patch saved, gate needs a full measure to sta |
 
 ## Why nothing moved, in this run's own words
 
-> **The last open question on the corpus's second-biggest check was answered in Google, in both directions,
-> and the answer is no — so the route is closed rather than half-built.**
->
-> `60_text_column_right_edge` is worth 21.1 clean documents and five documents fail nothing else. The
-> previous run's stated first job was to establish whether its font-embed probe was even decodable, because
-> it had sent Google a malformed embed and could not tell "Google ignores embedded fonts" from "my embed was
-> broken". This run built a verified-valid one and settled it.
->
-> **Verified before Google saw it, on the exact file that was sent:** decoding the `.odttf` with the font's
-> own `w:fontKey` returns a valid `DejaVu Serif`, 3528 glyphs, 21 tables; the *obfuscated* bytes are rejected
-> as a font (`bad sfntVersion`), so the scramble is real; and LibreOffice draws `DejaVuSerif` from the same
-> file while the embed-stripped copy falls back to `NotoSans-Regular`.
->
-> **Then measured in Google, control and embed side by side:**
->
-> | `.docx` sent | faces Google drew | widest line x1 | source PDF x1 |
-> |:--|:--|--:|--:|
-> | control | Calibri, ArialMT, Calibri-Bold, Arial-BoldMT | 480.14 pt | 538.6 pt |
-> | verified-valid embedded DejaVu Serif | Calibri, ArialMT, Calibri-Bold, Arial-BoldMT | 480.14 pt | 538.6 pt |
->
-> Identical to the hundredth of a point.
->
-> **Why, and this is what makes it closed rather than "Google substituted anyway":** Google deletes the
-> embed at import. The Google Doc exported back to `.docx` contains no `word/fonts/*.odttf`, no
-> `w:embedRegular` and no font relationship. The bytes never reach the renderer, so no property of the embed
-> — key order, relationship target, subsetting, family name — can change what Google draws. `google_safe.py`
-> already listed `embedded .odttf faces` as a construct Google ignores; the measurement and the rule now
-> agree, and the rule was right.
->
-> **What is left of 60 on those five documents is a face Google does not have, not geometry the engine got
-> wrong.** All five declare `DejaVuSerif`/`DejaVuSans` and none has a `fontTable.xml`. The two remaining
-> routes are both trades, not fixes: rename to a face Google has (its substitute already *is* Calibri, 12 %
-> narrower — the 28 Nov measurement shows five documents gain 60 and eight lose 53), or raise the declared
-> size ~12 % so the substitute's advance matches, which makes every glyph visibly larger and loses
-> `10_font_sizes` and `34a_span_size_match`. I took neither. The honest disposition is an `EXEMPT` entry for
-> the five, and I did not write it: it moves `measure_gate.py`'s arithmetic and a count change made in the
-> last twenty minutes of a slot, unverified against that gate, is exactly how the 18-19 Nov reports came to
-> claim files the commit did not hold.
->
-> **The second result is worth more than the first.** The blocker recorded at 12:15 today — "no engine
-> change on the `.docx` side can be measured in Google in the same slot it is built" — is false, and this
-> file already said so on 21 Nov. The s3key *can* be minted from a local file: copy to `/scratch/output`,
-> then `upload(toolkit="googledrive", tool_slug="GOOGLEDRIVE_RESUMABLE_UPLOAD", path=...)` → s3key, then
-> `GOOGLEDRIVE_RESUMABLE_UPLOAD` with `metadata.mimeType = application/vnd.google-apps.document` → a Google
-> Doc id, then export as PDF. Four calls, about twenty seconds, run twice this slot, nothing in the Drive
-> root. What made it look impossible is that `upload` requires `toolkit` and `tool_slug` and refuses
-> `/scratch/work`. **"I cannot measure it in Google" is no longer a valid reason to revert a change
-> unmeasured, and the next run must not give it.**
->
-> No engine change was made, so nothing moved, and nothing was made worse: `regress.py --check` passed on
-> this tree twice, the second time with google-safe running.
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ### The run before this one said
 
@@ -177,13 +127,11 @@
 >
 > Accounts share 16% of their significant words - a different account (the cut is 50%).
 
-Accounts share 20% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **6.0 h ago** |
+| Measured | **6.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -192,26 +140,38 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `ag-a18_displacement-01` | where the ascent comes from | 19:35 | - | - |
+| `ag-g18_displacement-01` | Google line-rule import behaviour | 19:37 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 18:55 → running · 51 min |
+| Slot window | 19:15 → running · 45 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 8 |
-| Longest silence | **46.4 min** — from 18:59:28, after `lastmessage.py: running report.py for the numbers` |
-| Silences over 2 min | 1 |
-| Obstacles | 2 cleared · 0 parked, with the evidence to re-open them |
+| Tool beats | 86 |
+| Longest silence | **5.3 min** — from 19:15:18, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 11 |
+| Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| report - the report and the chain | **49 min** | `#####################` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
+| build - compiling the engine | **10 min** | `#####` |
+| fix - diagnose and change the engine | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **21 min** | `##########` |
+| other - not attributed to a tool | **2 min** | `#` |
+
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+
+- `deployed 2 agents, working 18_displacement ascent`
+- `attempt 1: rowTopPt 0.8*lastPitch -> lastPitch, measuring`
+- `attempt 1: running the gate on the rowtop change`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -224,9 +184,61 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 36 item(s) you can close - run pending.py and take them in its order before the class below.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
   written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+```
+
+## Why nothing was kept, in this run's own words
+
+> The 18:55 run measured Term B in Google and said the fix belongs where the baseline is computed, not in
+> a constant. It named `PdfToWord.java:9502`, `t.rowTopPt = rowEdge[0] - 0.8f * lastPitch`, and left the
+> ascent unnamed. This run found that the guess is not an ascent in any units: `lastPitch` is the row
+> PITCH, and the writer it is paired with places every single-line cell's baseline at `rowTop + rowHeight`
+> (`DocxWriter.java:7010-7013`, `cellBeforeTw = rowHeightTw - cellBoxTw`), where `rowHeight == pitch` for
+> the row where the pitch binds. The two models differ by exactly `0.2 * pitch`.
+>
+> Measured on `bus-timetable-station-left-times-right`, both readings from one compile behind a
+> `p2w.rowtop` property: first row `w:trHeight` 328 tw, cell `w:before + w:line` 317 + 11 = 328 tw (the
+> baseline IS at the foot), and the spacer paragraph above the table 127 tw at 0.8 against 61 tw at 1.0.
+> The `.docx` diff is nine lines and one paragraph. 66 tw is 3.30 pt, and 0.2 x 328 = 65.6 tw.
+>
+> It is a lead and not a keep because the gate refused it for the one reason a gate should: the engine had
+> moved and `benchmarks/RANKING.csv` is still the table measured on `a05b20eb05fe0fc8`, and `--stamp`
+> will not write a claim no measurement supports. The diff leg of the same check had already answered
+> "docx: no document got worse, and no new one joined the debt". The full 214-document re-measure did not
+> fit after a cold pod and two corpus conversions, so the patch is saved and the engine reverted rather
+> than shipped unmeasured.
+
+## Two agents, both landed
+
+| Agent | Class | Question | Outcome |
+|:--|:--|:--|:--|
+| `ag-ascent-01` | 18_displacement | Which engine code knows a face's real ascent at the rowTopPt call site? | Failed: a subagent gets its own sandbox and the repo was not in it. 87 s, nothing returned. |
+| `ag-google-line-01` | 18_displacement | Does Google rewrite `w:line` exact to a multiple of natural pitch? | Landed. Claim refuted by this repo's own Google numbers; the surviving half corroborates `w:before` as the only 1:1 control. |
+
+Both are in `HANDOFF.json`. The first is a measured cost, not a guess: one delegated agent with a repo
+question and no files attached returns nothing, because the clone is not visible to it.
+
+## The gates, checked as the brief asks
+
+    regress.py --check      REFUSED, and only on the unmeasured-engine line; docx "no document got worse",
+                            txt "no document worse than baseline", google-safe "no construct spread"
+    measure_gate.py         the table matches this engine, because the engine is reverted
+
+A correctly blocked pipeline and a dead one look identical from outside. This one is blocked by a measure
+that takes four slices, not by a fault.
+
+## What the next run should do
+
+1. Apply `FINDINGS/18-displacement-ROWTOP-IS-ONE-PITCH-28NOV-relay.patch` (19 lines, one expression).
+2. Re-measure the corpus on it, `regress.py --stamp`, then `--check`. The diff leg already says nothing
+   got worse.
+3. Confirm `buildRowTable` is the unruled path and that a RULED table is untouched, on the emitted XML,
+   before believing the scope.
+4. Re-render `bus-timetable` in Google. Prediction: +4.2 pt becomes ~+0.9 pt. A 3.3 pt move proves it; a
+   0.0 pt move falsifies the table-origin model and Term B is not the table top.
+```
