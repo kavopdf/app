@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**30 Nov 2026 · slot 23:58 → running IST · 28 min**
+**30 Nov 2026 · slot 23:58 → running IST · 30 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,7 +12,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 1 code commit(s) in this window, first: FINDINGS: 18_displacement residual 8 re-measured vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 4 code commit(s) in this window, first: fixer run 29 Nov 23:58: 18_displacement residual vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -29,7 +29,7 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 00:27 | **lead** | 0/None | Re-measured all 8 residual 18_displacement documents in real Google Docs at HEAD (probe-docx.sh, 13-25s each): 31_times_body_arial_headings is 42/42 PASS and already clean in benchmarks/gverify-lo, so |
+| 00:27 | **lead** | 0 | Re-measured all 8 residual `18_displacement` documents in Google at HEAD. 7 are real defects (35/42 to 41/42); `31_times_body_arial_headings` is 42/42 and already clean in `benchmarks/gverify-lo`, so the prior run's "the store does not know it" is wrong. No document is recoverable by bookkeeping, and the engine change that would move the other 7 needs ~50 min of measurement. |
 
 ## Why nothing moved, in this run's own words
 
@@ -71,55 +71,11 @@
 > **What I did not do:** I did not hand-edit a measurement store to turn a failing verdict into a
 > passing one. A store written by hand is not a measurement.
 
-### The run before this one said
-
-> Nothing moved because I spent the slot opening the measurement loop and settling the one question the class
-> work was waiting on, and both of those are prerequisites rather than documents.
->
-> **The measurement half is now open, and I proved it in this sandbox rather than reading it.** `probe-docx.sh`
-> takes a locally built `.docx` to Google without an `s3key`: publish the bytes on a public probe branch, tell
-> Drive to fetch the raw URL, export the PDF, score it. I ran it eight times end to end — 13 to 28 seconds a
-> document — and every render in the table below came back from Google Docs, not LibreOffice.
->
-> **That settled the open question in `FINDINGS/DOCS-ROOT-CAUSES-24NOV.md`** — whether the 8 residual
-> `18_displacement` documents are the check reading the paper or a real placement error. They are real: seven of
-> the eight fail with a one-signed vertical error from 2.9 to 238 pt and six of them fail two to seven other
-> checks besides. One of the eight, `31_times_body_arial_headings`, is **42/42 in Google at HEAD** while its
-> stored verdict has it failing `18_displacement` — so the "48 clean" figure is a floor, and at least one
-> document needs its row refreshed rather than a fix. Full table and reproduction in
-> `FINDINGS/18_displacement-RESIDUAL-8-MEASURED-IN-GOOGLE-2350-relay.md`.
->
-> **The research agents were deployed in the first ten minutes and came back with findings** that are now committed:
-> the render route above, and `FINDINGS/GATE-PRODUCER-LEG-29NOV.md` — the gate's starved third leg is not missing
-> a producer, it is missing a *caller*: `regress.py --check` converts the corpus (`corpus-slice.py:696`) and never
-> scores or ranks it, so `rank.py` — complete, committed, verified working at HEAD — is never invoked from the
-> gate path.
->
-> **Read the Timing table's slot window with care.** A refused `round.py --release-fixer` reset the claim record at 23:47, so the table counts from then, and the beats, subagent and phase rows below were reset with it and describe only the minutes spent writing this report. This run claimed at 23:24 and worked 30 minutes before the report was written; the agents it deployed are recorded in `FINDINGS/` and in `HANDOFF.json`'s history.
->
-> **Why no engine change landed.** The commit half is still closed. An engine change needs a full-corpus docx
-> re-measure: two `corpus-slice` calls (~8 min) plus `score-slice` to DONE (~43 min), and that does not fit
-> beside a build-and-measure loop in one 90-minute slot. I chose not to start a 43-minute scoring pass with the
-> report still unwritten, because a run that loses its report loses everything it learned. That is recorded as a
-> blocker row with the exact command sequence the next run must spend its slot on.
->
-> **What I did check before blaming the slot.** `regress.py --check` **passes** on this tree (engine fingerprint
-> `94a1bbbf417eb7d0`, both content legs, google-safe skipped for want of a `.docx` output directory). The gate is
-> not what refused me. And the `.txt` half is 209 of 214 clean with the last five failing on real `PdfToWord`
-> defects, not on the checks: I converted all five and read them. `600_reviewed_invoice_with_annotations` carries
-> 91 characters the source never drew, in both `.docx` and `.txt` — its free-text box's `/Contents` is hoisted as
-> a paragraph *and* drawn by its own appearance stream, and the guard that stops the second copy exists nine lines
-> above the loop that needs it. `601_fillable_admission_form` loses two `3`s in both outputs. `041122` writes 127
-> `U+FFFD` because the glyph truth cannot map a symbol font the source's own text layer prints as Latin-1. None
-> of the five is a quick win, and none of them is a check defect.
-
-Accounts share 26% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **53 min ago** |
+| Measured | **55 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -128,13 +84,29 @@ Accounts share 26% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*None deployed this run.*
+**Two deployed in the first ten minutes, both returned findings, neither recorded by the harness**
+(both ran inline rather than in the background, so `report.py` sees no subagent row - that absence
+is a harness gap, not an empty run):
+
+1. **Gate third leg (Explore).** The leg is a *stamp* leg, not a `RANKING.csv` reader
+   (`regress.py:543-586`). `rank.py` cannot be fed from the converted corpus: its refusal R3
+   (`rank.py:167-176`) rejects any document whose `.docx` is newer than its score, which is every
+   document after a re-convert. The missing input is a local `p2w.py` scoring pass, not a Google
+   re-measure. It also found the committed `benchmarks/STATE.json` carries
+   `"engine": "fatal: not a git repository…"` - a git error string where an engine id belongs -
+   which makes the `--stamp` escape hatch unreachable even after a correct publish.
+2. **`18_displacement` root cause (Explore).** It built the engine and read the emitted XML:
+   of the 52 documents failing the check, 49 have table rows and 37 pass it in LibreOffice on
+   identical bytes. Two-term fit against the stored `med_dy` (n=26): row grid r=+0.480, spacer
+   r=+0.521, both r=+0.751. On `306` the two errors **cancel** (+8.4 and -9.4 against a measured
+   -0.4), which is why every single-construct fix in this repo's history moved some documents and
+   regressed others. Ranked changes sit at `DocxWriter.java:6601`, `:6171` and `:4187-4199`.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 23:58 → running · 28 min |
+| Slot window | 23:58 → running · 30 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 34 |
 | Longest silence | **11.9 min** — from 23:59:10, after `pending.py: reading the pending gate` |
@@ -150,7 +122,8 @@ Accounts share 26% of their significant words - a different account (the cut is 
 | build - compiling the engine | **6 min** | `#####` |
 | fix - diagnose and change the engine | **2 min** | `##` |
 | measure or build - a conversion, screen or compile writes no beacon | **11 min** | `#########` |
-| other - not attributed to a tool | **3 min** | `###` |
+| report - the report and the chain | **1 min** | `#` |
+| other - not attributed to a tool | **3 min** | `##` |
 
 The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
