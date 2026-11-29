@@ -1,7 +1,9 @@
 {
-  "baseline_started": 1795934849.6847162,
+  "baseline_started": 0,
+  "fixer_doing": "relay: corpus done, running gate",
+  "fixer_doing_since": 1795936380.8442793,
   "fixer_engine_at_claim": "f6814b7a",
-  "fixer_last_beat": 1795933428.021519,
+  "fixer_last_beat": 1795936380.8442802,
   "fixer_started": 1795934820.458847,
   "history": [
     {
