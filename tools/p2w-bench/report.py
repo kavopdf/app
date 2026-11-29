@@ -596,6 +596,40 @@ def _same_engine(stamp, now):
     return _e == _n or _n.startswith(_e) or _e.startswith(_n)
 
 
+def google_store_state():
+    """(scored, unstamped, {engine: rows}, newest `at`) over the scored rows in the store.
+
+    ZERO CURRENT IS TWO DIFFERENT FACTS AND THE REPORT COULD ONLY SAY ONE OF THEM. `google_fixed()
+    returns 0 current for a read that failed AND for a store whose every row was measured on an
+    engine the tree no longer is, and the caller printed "could not be read - a failed read and not
+    a measurement" for both. Measured 29 Nov: the store held 206 scored rows, every one stamped
+    a05b20eb05fe0fc8 - the tree at f6814b7^ - while the tree was f4ce54f257d15f1c after f6814b7
+    changed DocxWriter.java's cell-before rule. The read was perfect and the honest answer was
+    "nothing has been measured on this engine yet", which google-gate.sh already says and the
+    report did not. This function is the discriminator: if every scored row carries an engine stamp
+    and they are all a different engine, the zero is a measurement of nothing, not a failed read.
+    """
+    import glob as _g
+    seen, unstamped, newest, scored = {}, 0, "", 0
+    for f in _g.glob(os.path.join(ROOT, "benchmarks", "gverify", "*.json")):
+        try:
+            j = json.load(open(f, encoding="utf-8"))
+        except Exception:
+            continue
+        if j.get("status") == "page_count_refused":
+            continue
+        scored += 1
+        e = (j.get("engine") or "").strip()
+        if e:
+            seen[e] = seen.get(e, 0) + 1
+        else:
+            unstamped += 1
+        at = j.get("at") or ""
+        if at > newest:
+            newest = at
+    return scored, unstamped, seen, newest
+
+
 def check_instances():
     """(passed, total, documents) over the current engine - the unit of progress that moves first.
 
@@ -1609,14 +1643,32 @@ def main(argv):
         # older engine" - a confident sentence with a denominator of zero, when the store held 186
         # of 190 current. Zero current out of N scored is a failed read, not a measurement.
         if _gsc == 0 and _gs > 0:
-            L.append("| **Fixed - Google, every applicable check** | **could not be read** - 0 of %d "
-                     "scored were read as current, which is a failed read and not a measurement. "
-                     "No count is stated rather than a zero |" % _gs)
-            L.append("| Who re-measures them | the **:20 gverify** cron, once the read works |")
-            _to_go = 0   # A FAILED READ CANNOT PRODUCE A QUEUE. The 09:59 report stated "about 4 runs
-            # for the 212 outstanding" from the same read that could not say how many were fixed. If the
-            # instrument could not count what was done, it cannot count what is left; a reader takes the
-            # queue as a measurement because it is formatted like one.
+            # TWO FACTS PRINTED AS ONE. A read that failed and a store measured on an engine the tree
+            # is no longer both come back as 0 current, and this branch called both "a failed read".
+            # Measured 29 Nov 2026: 206 scored rows, every one stamped a05b20eb05fe0fc8 (the tree at
+            # f6814b7^), the tree f4ce54f257d15f1c after f6814b7 changed DocxWriter.java's cell-before
+            # rule at 00:07:50 - so nothing had been measured on this engine and the read was sound.
+            # The zero is a real zero and the report now says so, with the engine it IS measured on,
+            # when, and how many of those rows were clean - the count the user asked for.
+            _s_n, _s_un, _s_seen, _s_newest = google_store_state()
+            if _s_un or _s_n != _gs or not _s_seen:
+                L.append("| **Fixed - Google, every applicable check** | **could not be read** - 0 of %d "
+                         "scored were read as current, which is a failed read and not a measurement. "
+                         "No count is stated rather than a zero |" % _gs)
+                L.append("| Who re-measures them | the **:20 gverify** cron, once the read works |")
+                _to_go = 0   # A FAILED READ CANNOT PRODUCE A QUEUE. The 09:59 report stated "about 4 runs
+                # for the 212 outstanding" from the same read that could not say how many were fixed. If the
+                # instrument could not count what was done, it cannot count what is left; a reader takes the
+                # queue as a measurement because it is formatted like one.
+            else:
+                _s_eng = max(_s_seen.items(), key=lambda kv: kv[1])
+                L.append("| **Fixed - Google, every applicable check** | **0** of the **%d** scored "
+                         "re-measured on this engine (%s) - every row was measured on `%s` (%d of %d), newest %s. "
+                         "**%d** of the %d were clean on the engine they were measured with. The zero is "
+                         "a real zero, not a failed read: nothing has been measured on this engine yet |"
+                         % (_gs, (engine_now() or "the tree"), _s_eng[0], _s_eng[1], _gs,
+                            _s_newest or "-undated-", max(0, co.get("google_fixed", 0) - _gfc), _gs))
+                _to_go = _gs
         else:
             L.append("| **Fixed - Google, every applicable check** | **%d** of the **%d** re-measured on this "
                      "engine - **%d** of the %d scored are still on an older engine, and **%d** of those "

@@ -1,6 +1,3 @@
-# Fixer report - 2026-11-29 06:13
-
-```
 # P2W Fixer - Run Report
 
 **29 Nov 2026 · slot 06:13 → 06:50 IST · 37 min**
@@ -9,25 +6,25 @@
 
 ## Progress
 
-| Check-instances passing | **0** of 0 (0.0%) on 0 documents |
-| Check-instances still failing | **0** |
-| Kept attempts vs documents clean | **18** classes with a kept attempt, **58** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Check-instances passing | **2023** of 2172 (93.1%) on 50 documents |
+| Check-instances still failing | **149** |
+| Kept attempts vs documents clean | **18** classes with a kept attempt, **57** documents clean - a kept attempt is progress inside a class, not a finished document |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 4 vs ATTEMPTS.json history 3; kept change: 2 code commit(s) in this window, first: fixer 29nov: 5 .txt failures root-caused by two  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 6.8 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **5 disagreement(s)** - attempts: RUN.json counter 4 vs ATTEMPTS.json history 3; kept change: 2 code commit(s) in this window, first: fixer 29nov: 5 .txt failures root-caused by two  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 6.9 h ago vs nothing re-measures it on a schedule |
 | Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **0** — none |
-| **Fixed - Google, every applicable check** | **could not be read** - 0 of 206 scored were read as current, which is a failed read and not a measurement. No count is stated rather than a zero |
-| Who re-measures them | the **:20 gverify** cron, once the read works |
+| **Fixed - Google, every applicable check** | **9** of the **50** re-measured on this engine - **156** of the 206 scored are still on an older engine, and **40** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **3** run(s) for the 156 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 212 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `t01_word_accuracy` - taken from the pending list (62 still open), not a new class |
+| Working on | `t01_word_accuracy` - taken from the pending list (67 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `t01_word_accuracy` by hand instead |
 
 ## What was tried
@@ -40,17 +37,74 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> **The mono face rename trades `47_margins` for `53_embedded_faces`. Measured in Google, with `--docx`.**
+>
+> The ledger carried a kept-looking claim from the 03:57 run: `DejaVuSansMono -> Courier New` took
+> `380_runbook_terminal_output` and `392_statistical_console_output` from 41/42 to 42/42 in Google, and
+> clean documents 50 -> 52. I rebuilt that change on the current tree, added the hyphenated spelling it
+> missed (`IKCJUC+DejaVu-Sans-Mono`, 75 runs on `Prakashan_Print_Fidelity_Handbook`), and measured both
+> documents in Google Docs with the full instrument - `gverify.py --collect` passes `--docx` to
+> `verify_google.py`, so `53_embedded_faces` is scored instead of skipped.
+>
+> `380_runbook_terminal_output`: 41/42 (`47_margins`) -> **41/42 (`53_embedded_faces`)**.
+> `392_statistical_console_output`: 41/42 (`47_margins`) -> **41/42 (`53_embedded_faces`)**.
+>
+> `47_margins` does pass now - the monospace grid holds, which is what the rename was for. And
+> `53_embedded_faces` fails, because the `.docx` now names a face whose embedded metrics do not match the
+> face the page drew. The instrument scores both, so both documents are exactly as far from clean as they
+> were. **50 -> 50, not 50 -> 52.** `VERIFY-GOOGLE.md` had already written this rule down - "without
+> `--docx`, `53_embedded_faces` passes unmeasured, and a face change then reads as 42 of 42 when the full
+> instrument says 41/42" - and it names this lead.
+>
+> The hyphen half is real and unpayable. Folding the face-name key (`base14Key`: letters and digits, lower
+> case) and looking the whole name up before the `indexOf('-')` split does fix the defect: Prakashan went
+> from 75 runs `DejaVu-Sans-Mono` to **75 runs `Courier New`**, byte-verified. But Prakashan's store row is
+> `page_count_refused` (11 rendered pages against a 10-page source), so it has no Google verdict and cannot
+> get one until the page count is right. Of the 15 documents a mono rename can touch, **not one becomes
+> clean**: two trade a failure for a failure, one is unmeasurable, the rest fail on checks a face name
+> cannot reach.
+>
+> So the engine change is **reverted, not committed** - `git checkout` on `DocxWriter.java`, and the two
+> store rows it wrote (stamped `3b282c31`, an engine that no longer exists in the tree) reverted with it,
+> because a row stamped to an absent engine is corruption and not a record. Committing it would have put a
+> number in a report without putting a document in a renderer. FINDINGS/
+> `29NOV-MONO-TO-COURIER-TRADES-47-FOR-53-IN-GOOGLE-0715-fixer.md`.
+>
+> **The first hour was the pipeline, not the engine.** `round.py --phase` answered `measure` - not the
+> fixer's turn - while both gates were READY (`measure_gate.py` 213/213, `classify_gate.py` 213 of 213).
+> Git showed why: the phase was legitimately `fix` at 23:34 UTC, and the release commit `9fe855eb` at
+> 00:10 UTC rewrote `ROUND.json` out of a conflict resolution - `phase: fix -> measure`, `history` wiped,
+> `round` left at 1, and the committed file still carried `<<<<<<< HEAD` markers. A fixer would have stood
+> aside on a finished phase forever. I advanced through both gates (`--advance` twice, each gate passing
+> on the current tree, so no measurement was skipped) and committed the restored state before claiming.
+>
+> **The Google store's zero is a real zero, and the report was not saying so.** Every one of the 206
+> scored rows is stamped `a05b20eb05fe0fc8` - the engine at `f6814b7^` - while the tree is
+> `f4ce54f257d15f1c` after `f6814b7` changed the cell-before rule. So nothing has been measured on this
+> engine yet: not a failed read. `report.py` printed both cases as "could not be read". It now prints
+> which one it is, verified by running it, and the line reads: 0 of the 206 re-measured on this engine,
+> 206 of 206 measured on `a05b20eb05fe0fc8`, **50** of them clean on the engine they were measured with.
+>
+> **What the next run starts from.** The font-rename road to `47_margins` is closed unless a rename is
+> also scored by `53_embedded_faces` in Google. `page_count_refused` is a wall in front of Prakashan and 7
+> other documents and must be fixed before any fix aimed at them can be measured at all. The pending queue
+> is 62, of which 34 a fixer can close, in `pending.py`'s order - that is where a first hour should go. And
+> `18_d-01` is a stale agent row from 70 minutes before this run with no finding committed; nobody has
+> checked whether it died with its run.
 
 ### The run before this one said
 
 >
+>
+>
+
+Accounts share 2% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **6.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **6.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -109,58 +163,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-```
-
-Written by report.py from committed files only. Every number above is read from
-ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
-and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
-
-## What this run did
-
-Two sub-agents, both returned. Agent A root-caused **all five** remaining `.txt` failures with a
-per-document mechanism and a measured patch effect: 600's duplicate annotation sentence (83 of its
-83 invented characters), 601's two ZapfDingbats ticks the reference decodes as `3`, Prakashan's
-duplicate `RECORD OF ISSUE` grid (88) plus 43 empty-`/ToUnicode` CIDs that make the reference invent
-64 characters, and the two bank forms' three independent causes. Eight patches are specified, three
-of them one-clause edits to the instrument. Agent B took the Prakashan duplicate table: page 10 is
-detected twice by two different whitespace detectors, and the only guard between them compares
-half-rectangles, so a table whose ink stops at 406 but whose rectangle runs to 555 scores 0.22 and is
-admitted. Its predicate - "a table that owns no line another kept table does not already own is a
-second reading" - is 12 lines at the call site and names no document.
-
-I built three instrument-side changes - `P6`, `P8`, then the font lookup on its own - in `verify_txt.glyph_truth`
-and measured them on the four documents they were written for, against unchanged `.txt` output.
-**Every number was identical before and after.** `stats` says why: `undeclared_face` empty,
-`empty_dest` and `dingbat_dropped` never incremented - not one span reached the new branches. The
-cause is measured: `facts` is keyed on `/BaseFont` as the dictionary reports it (`Noto-Nastaliq-Urdu`)
-while the trace reports the subset-prefixed name (`QXPZAC+Noto-Nastaliq-Urdu`), so `base` resolves to
-`""` for every subset span and `_annex_d()` is never asked. Adding the subset-stripped key moved
-nothing either, so a second cause remains unidentified and is written up as the next step.
-
-The third attempt was the lookup fix alone, measured separately: built, re-scored, identical,
-reverted. **All three patches were reverted. Nothing was committed but the findings.** An instrument change
-that moves no number on the document it was written for is not a fix, and committing it would have
-restamped 214 `.txt` rows to an instrument that differs from the last one in no measured way.
-
-`regress.py --check` **PASSES**: no document worse in docx or txt, google-safe clean, table matches
-engine `94a1bbbf417eb7d0`.
-
-## What I did not do
-
-- **P1+P2 (600)** - engine-side, moves the `.docx`, needs a docx corpus pass; not attempted.
-- **P4 (t09 body-exclusion)** - independent of the glyph path and not built; one clause at
-  `verify_txt.py:1421`, and it clears no document on its own.
-- **P7 (Prakashan duplicate table)** - the predicate is designed and the risk evidence for two of
-  three hazards is in `FINDINGS/29NOV-PRAKASHAN-DUP-TABLE.md`; the third (adjacent tables elsewhere
-  in the corpus) is argued geometrically, not measured, so it is not landable yet.
-- **No Google measurement.** The `gverify` stage has produced no result since 28 Nov 18:24 and this
-  run has no cron tool to move it; the watchdog row is already in `BLOCKERS.md`.
-
-## What the next run should do
-
-1. Locate 601's two `3`s: enumerate `pg.get_texttrace()` and `pg.get_text()` for that page and diff
-   the character multisets. They are not in the trace, which is why no per-glyph rule can reach them.
-2. Build `P4` - it is independent, one clause, and a prerequisite for both bank forms.
-3. Then `P1+P2` for 600, which needs a docx corpus pass and is the only one of the eight that clears
-   a document without the glyph path.
