@@ -1,7 +1,5 @@
 {
  "agents": [
-  "60_c60_text_column_right_edge-01",
-  "04_c04_chars_missing-01",
   "60_tcensus-01",
   "04_ccensus-01"
  ],

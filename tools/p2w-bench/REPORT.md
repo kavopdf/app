@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**29 Nov 2026 · slot 14:19 → running IST · 52 min**
+**29 Nov 2026 · slot 14:19 → 15:15 IST · 55 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - kept change: 4 code commit(s) in this window, first: FINDINGS+attempt: zganchor=false measured in Goo vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; subagents: 4 deployed vs no FINDINGS filename carries 60_c60_text_colu, 04_c04_chars_mis - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; kept change: 4 code commit(s) in this window, first: FINDINGS+attempt: zganchor=false measured in Goo vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; subagents: 2 deployed vs no FINDINGS filename carries 60_tcensus-01, 04_ccensus-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,21 +26,32 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (67 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `04_chars_missing` - taken from the pending list (67 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `04_chars_missing` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 15:06 | **lead** | 2/None | zganchor=false measured in Google on 3 docs: policy-2col 34/42->41/42 (recall 8.52->100), academic-paper-ieee 39/47->43/47 (29.87->100), 69_two_col 34/42->34/42 recall 32.46->88.13 but share 24.66->43 |
+| 15:13 | **lead** | 2/None | zganchor=false measured in Google on 3 docs: policy-2col 34/42->41/42 (recall 8.52->100), academic-paper-ieee 39/47->43/47 (29.87->100), 69_two_col 34/42->34/42 recall 32.46->88.13 share 24.66->43.31. |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Nothing moved because the one change this class needs is a trade, and I measured both sides of it
+> rather than the side I wanted. Turning the zero-gap anchor rule off recovers 100% of the text layer on
+> two documents in Google (34/42 -> 41/42, 39/47 -> 43/47) and costs `69_two_col_legal_numbered_clauses`
+> 19 points of share@5px to buy its 56 points of recall. The rule exists to serve `18_displacement`,
+> which is worth 53.2 clean documents, so a global flip is a regression dressed as a fix. What is
+> missing is not effort but a discriminator: the size of the placement error the box is correcting
+> (`err`, already computed at DocxWriter.java:4647) has to decide which lines are anchored. That sweep
+> is written down with a prediction in FINDINGS/04_chars_missing-ZGANCHOR-OFF-MEASURED-3DOCS-145400-relay.md
+> and it did not fit the slot after two agents and three Google probes.
 
 ### The run before this one said
 
+>
+>
 > **The gate had no third leg, and now it has one.** `regress.py --check` compares `ENGINE-STAMP.json`
 > against a live fingerprint of the engine tree, and refuses a commit when they differ - correctly, because
 > an unmeasured change is not a pass. But nothing in the pipeline wrote the two files that evidence is made
@@ -85,11 +96,13 @@
 > `18_displacement` documents are one row-height mechanism - the census is in
 > `FINDINGS/18-DISPLACEMENT-CENSUS-26-SOLO-ROW-HEIGHT-29NOV-agent.md`.
 
+Accounts share 7% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **4.6 h ago** |
+| Measured | **4.8 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -107,9 +120,9 @@
 
 | | |
 |:--|:--|
-| Slot window | 14:19 → running · 52 min |
+| Slot window | 14:19 → 15:15 · 55 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 17 |
+| Tool beats | 27 |
 | Longest silence | **31.8 min** — from 14:35:47, after `lastmessage.py: running a tool for its numbers` |
 | Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
@@ -119,9 +132,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **31 min** | `###################` |
-| report - the report and the chain | **3 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **31 min** | `##################` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| report - the report and the chain | **4 min** | `###` |
 ## Best results this round
 
 | Document | Before | After | Change |
