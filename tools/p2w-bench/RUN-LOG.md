@@ -1,5 +1,3 @@
-| 27 Nov 03:01 | fixer | slot claimed - fixer running |
-| 27 Nov 03:28 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 27 Nov 04:17 | fixer | attempt 18_displacement -> reverted |
 | 27 Nov 05:31 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 27 Nov 05:44 | fixer | attempt t09_page_furniture -> lead (0/? moved) |
@@ -198,3 +196,5 @@
 | 30 Nov 00:29 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 30 Nov 00:53 | fixer | slot claimed - fixer running |
 | 30 Nov 01:36 | fixer | attempt 18_displacement -> lead (0/? moved) |
+| 30 Nov 01:54 | fixer | slot claimed - fixer running |
+| 30 Nov 02:25 | fixer | attempt 18_displacement -> lead (0/? moved) |

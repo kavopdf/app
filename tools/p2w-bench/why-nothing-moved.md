@@ -1,26 +1,24 @@
-Nothing was kept because the change was measured in Google and it did not finish the job, and the
-measurement is worth more than a kept change would have been.
+The class was not the problem and the engine was not the problem. The slot was spent finding out
+*which* 3 pt a near-miss document was carrying, and it found them.
 
-The run's hypothesis was Term B of 18_displacement: the emitted table places every row's content at the
-row's foot (DocxWriter.java:7010-7013 rewrites w:before to rowHeight minus the line box) instead of at the
-page's baseline, and on an unruled table the row top it measures against is invented - PdfToWord.java:9502
-uses 0.8 * rowPitch as the ascent. That predicts a uniform, per-row displacement, which is the shape
-bus-timetable shows at +4.2 pt.
+`70_magazine_drop_cap_photo_caption` was 41/42 at HEAD, failing only `18_displacement` at
+med +3.00 / worst +3.27 pt against a 3.22 pt tolerance - failing by five hundredths of a point on
+the body and by 0.47 pt on the footer. `dy.py` showed the page does not drift and is not shifted at
+the top: a single +1.67 pt step is created inside the drop-cap paragraph (a 34 pt glyph in a 0.65 pt
+exact line box) and every paragraph below inherits it. The top three runs are within 1.6 pt of the
+PDF and never move.
 
-Four renders in Google, engine untouched, only the emitted .docx edited. The control reproduced the
-committed store to the digit (+4.2 pt, worst 5.9), so the deltas are the edit and not the renderer. Arm 1,
-lifting the baseline 2.75 pt inside a row kept 328 tw, bought 2.8 pt: 1:1, exactly as the hypothesis said,
-and cost 17 new text-crossing-rule crossings because the text rose inside a row whose rule did not move.
-Arm 2 moved the row with the text (328 to 262 tw) and went to -1.1 pt, worst 2.7, one crossing. Arm 3, half
-of arm 2, landed at -0.3 pt but with 51 crossings.
+One attribute changed - the next paragraph's `w:before`, 195 -> 161 twips - and Google went
+**41/42 -> 42/42**, med_dy +3.00 -> +1.42, `n_out` 8 -> 0, with the top three runs identical to the
+twip. The 42/42 is the instrument's verdict, not a number this run computed.
 
-So Term B is real and it is worth 2.8 of the 4.2 pt, and the last 1.1 pt cannot be trimmed by any constant:
-the crossing count is not monotonic in the shrink (17, 51, 1 across 0, 52, 66 tw). That is the same shape as
-the 17:41 run's refutation of a constant row rung, and it says the fix belongs where the baseline is
-computed - replace the 0.8 * lastPitch guess with the face's ascent - not in a constant. The document is
-still 41/42, so nothing is kept and the engine is untouched: git diff against the engine is empty.
+It is recorded as a **lead**, not a kept change, for one reason: 34 twips is *this* glyph's reserve.
+A general engine rule needs the reserve as a function of (glyph height - declared line box), and that
+function has one point on it. Landing the constant would be fitting one document. The rule itself is
+one line at `DocxWriter.java:155-176`, and `regress.py --check` cannot be earned without a
+full-corpus docx re-measure (2 `corpus-slice.py` calls + `score-slice.py`, ~51 min) that does not fit
+beside the measurement in one slot - the same wall `BLOCKERS.md` recorded at 23:45.
 
-Two side results this slot: the 12:15 blocker that said a fixer run cannot render a patched .docx in Google
-inside its own slot is wrong and is closed - four renders, all four probe Docs deleted after scoring; and
-subagent B root-caused 60_text_column_right_edge to DocxWriter.java:4450, where the paragraph right indent
-is hard 0 for a left-aligned body line, so the PDF's measured right edge never reaches the file.
+What this slot bought: the second document is now cheap. `probe-docx.sh` measured a locally built
+.docx in Google in **15 seconds, with no `s3key`**, twice, end to end. The next run can put the second
+point on the curve in the time this one spent finding the first.

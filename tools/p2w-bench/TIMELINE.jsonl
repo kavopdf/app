@@ -13652,3 +13652,23 @@
 {"t": 1795985706.938259, "ist": "02:25:06", "ev": "beat", "d": "writing FINDINGS for the drop-cap reserve"}
 {"t": 1795985708.5191247, "ist": "02:25:08", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1795985710.1461017, "ist": "02:25:10", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795985712.6388478, "ist": "02:25:12", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1795985712.7666082, "ist": "02:25:12", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795985712.865388, "ist": "02:25:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795985713.474434, "ist": "02:25:13", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1795985912.7320445, "ist": "02:28:32", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795985914.4068673, "ist": "02:28:34", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795985917.5149062, "ist": "02:28:37", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795985918.244005, "ist": "02:28:38", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795985918.5327199, "ist": "02:28:38", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795985918.70849, "ist": "02:28:38", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795985918.8726616, "ist": "02:28:38", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795985919.0452082, "ist": "02:28:39", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795986117.7207975, "ist": "02:31:57", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795986117.867679, "ist": "02:31:57", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795986118.0337803, "ist": "02:31:58", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795986118.222737, "ist": "02:31:58", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795986118.377842, "ist": "02:31:58", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795986118.5395393, "ist": "02:31:58", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795986118.7317934, "ist": "02:31:58", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795986118.9065433, "ist": "02:31:58", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}

@@ -9,14 +9,14 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 00:53 |
+| started | 01:54 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 25 item(s) you can close - run pending.py and take them in its order before the class below. 
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 26 item(s) you can close - run pending.py and take them in its order before the class below. 
 
 ## Agents deployed and not yet accounted for
 
@@ -50,7 +50,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `15:08` agent deployed: 60_text_column_right_edge / census - Which docs fail only 60 and which engine site sets the right edge
 - `15:08` agent deployed: 04_chars_missing / census - Which docs lose characters and is the wps:txbx anchor rule the cause
 - `15:13` attempt 13 on 04_chars_missing -> lead
 - `18:12` attempt 147 on 18_displacement -> partial (2/26 moved)
@@ -75,6 +74,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `01:36` attempt 149 on 18_displacement -> lead
 - `01:37` agent deployed: 18_displacement / A - measure the .txt half of the 18_displacement class: is it one construct or sever
 - `01:37` agent deployed: pending / B - triage the 38 closeable items in pending.py against HEAD and say which are stale
+- `02:25` attempt 150 on 18_displacement -> lead
 
 ## Where the rest of the state lives
 
