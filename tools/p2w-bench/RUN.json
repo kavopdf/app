@@ -1,16 +1,11 @@
 {
- "agents": [
-  "18_dResearch-01",
-  "gateExplore-02"
- ],
- "attempts": 2,
- "class": "content-present-partly-displaced",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1795976266.7360187,
+ "started": "23:47",
+ "window_for_claim": 1795976266.7360187,
  "ended_ts": null,
+ "ended": null,
+ "attempts": 1,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "23:24",
- "started_ts": 1795974867.0942545
+ "agents": [],
+ "docs_improved": 0
 }

@@ -58,3 +58,18 @@ Engine at HEAD (`engine fingerprint 94a1bbbf417eb7d0`), every `.docx` converted 
 
 `probe-docx.sh` never deletes: each run keeps its Drive Doc in the verify subfolder, named
 `<name>__probe-<content8>`, and adds one commit to the `probe-docx` branch.
+
+## Follow-up, measured in the same slot: refreshing the verdict is not enough
+
+I collected `31_times_body_arial_headings`'s probe render into the verdict store with
+`gverify.py --collect 31_times_body_arial_headings <export.pdf>`: the record now reads **GOOGLE 42/42**
+(`benchmarks/gverify/31_times_body_arial_headings.json`, changed in this run's commit).
+
+**The headline number did not move.** `report.py` still prints "Fixed - Google, every applicable check
+**48** of the **206**", because that count reads `benchmarks/RANKING.csv`, not the gverify records — and
+`RANKING.csv` is only rewritten by `rank.py`, which nothing calls from the gate path
+(`FINDINGS/GATE-PRODUCER-LEG-29NOV.md`). So a document can be clean in Google, have a correct verdict on
+disk, and still be counted open until a 43-minute `score-slice` pass plus `rank.py` runs.
+
+That is the same missing caller, seen from the other end: it is not only what stops a fix landing, it is
+what stops a correct verdict reaching the number the goal is stated in.
