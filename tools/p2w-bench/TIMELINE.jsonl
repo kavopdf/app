@@ -12414,3 +12414,8 @@
 {"t": 1795918391.5366046, "ist": "07:43:11", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1795920187.521833, "ist": "08:13:07", "ev": "beat", "d": "re-splicing report on 77-measured store"}
 {"t": 1795920192.544288, "ist": "08:13:12", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795920196.0704255, "ist": "08:13:16", "ev": "attempt", "d": "00_page_count -> lead"}
+{"t": 1795920196.1949356, "ist": "08:13:16", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795920196.3133197, "ist": "08:13:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795920196.8477523, "ist": "08:13:16", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1795920197.06883, "ist": "08:13:17", "ev": "beat", "d": "attempt.py: recording an attempt"}

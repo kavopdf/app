@@ -1,6 +1,7 @@
 {
  "agents": [],
- "attempts": 2,
+ "attempts": 3,
+ "class": "00_page_count",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
