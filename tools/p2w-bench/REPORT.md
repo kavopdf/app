@@ -1,9 +1,9 @@
-# Fixer report - 2026-11-29 12:44
+# Fixer report - 2026-11-29 12:57
 
 ```
 # P2W Fixer - Run Report
 
-**29 Nov 2026 · slot 12:44 → running IST · 8 min**
+**29 Nov 2026 · slot 12:57 → running IST · 1h 03m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 5 vs ATTEMPTS.json history 4; kept change: 3 code commit(s) in this window, first: FINDINGS: 47_margins on 380 is a face substituti vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; run window: RUN.json says this run began at 12:44 vs TIMELINE.jsonl records the claim at 12:17, so the window was reset and the duration is short |
-| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 4 vs ATTEMPTS.json history 3; kept change: 2 code commit(s) in this window, first: FINDINGS: the row-snap patch moves bytes on 16 a vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; run window: RUN.json says this run began at 12:57 vs TIMELINE.jsonl records the claim at 12:17, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,19 +26,22 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `60_text_column_right_edge` - taken from the pending list (68 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `60_text_column_right_edge` by hand instead |
+| Working on | `none` - taken from the pending list (65 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `none` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 12:44 | **lead** | None/None | three Google arms on 302 (baseline / rename to 'DejaVu Sans' / name-matched embedded fontTable+odttf): all 41/42, 60 FAIL, body right edge 400.0 pt in every arm - the embed is a no-op in Google; lette |
-| 12:51 | **lead** | None/None | three Google arms on 302 (baseline / rename to 'DejaVu Sans' / name-matched embedded fontTable+odttf): all 41/42, 60 FAIL, body right edge 400.0 pt in every arm - the embed is a no-op in Google; lette |
-| 12:52 | **lead** | None/None | 380_runbook_terminal_output: the 3-unregistered-run failure is NOT a duplicate-key mispair - the pairing is one-to-one on both sides (verify_google.py:5790, :5835-5837, :5984-5992) and 20 source runs |
-| 12:52 | **error** | None/None | could not produce a known-good embedded-font .docx to settle whether Google honours embeds at all: LibreOffice with EmbedFonts+EmbedOnlyUsedFonts in a private profile wrote fontTable.xml with zero odt |
+| 13:59 | **lead** | 0/None | row-snap patch applied, engine built, 214/214 documents converted on the patched engine (0 failed), but corpus-changed.py --record said '0 changed' because its manifest had already rotated past a patc |
+| 14:00 | **lead** | 0/None | gate third leg gets its producer (no check class, recorded as none): regress.py --check compares ENGINE-STAMP to the tree and nothing wrote benchmarks/RANKING.csv+STATE.json outside a full gate.py --b |
+| 14:00 | **lead** | 0/None | the 127 U+FFFD in 041122-Account_Opening_Form and its fillable twin are written into the PDF's own /ToUnicode CMap (<0123>/<0124>/<0126> -> FFFD) and the embedded subset carries no cmap and no post ta |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Nothing moved because I took the one class where the missing measurement was a yes/no question, and the
 > answer was no.
@@ -89,7 +92,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2.3 h ago** |
+| Measured | **3.4 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -98,19 +101,17 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `60_tA-01` | font embedding path + insertion points + subset metr | 12:49 | - | - |
-| `47_mB-01` | is the 3-unregistered-run failure a duplicate-key mi | 12:51 | - | not recorded |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 12:44 → running · 8 min |
+| Slot window | 12:57 → running · 1h 03m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 27 |
-| Silences over 2 min | 0 |
+| Tool beats | 56 |
+| Longest silence | **8.1 min** — from 13:42:58, after `corpus-slice: 12 of 14 converted` |
+| Silences over 2 min | 7 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -118,9 +119,16 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `######` |
-| record - attempt, handoff, class rows | **0 min** | `##` |
-| report - the report and the chain | **5 min** | `##############` |
+| build - compiling the engine | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **21 min** | `#############` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| other - not attributed to a tool | **12 min** | `########` |
+
+The unattributed row is 8 distinct beat(s) that matched no phase. They said:
+
+- `attempt 2: apply 15twip row snap, build`
+- `checking gate after engine revert`
+- `finishing corpus on HEAD for the gate (1/3)`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -133,7 +141,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 38 item(s) you can close - run pending.py and take them in its order before the class below.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

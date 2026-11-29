@@ -1,12 +1,11 @@
 {
- "agents": [],
- "attempts": 3,
- "class": "t06_encoding",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1795941026.6867173,
+ "started": "14:00",
+ "window_for_claim": 1795941026.6867173,
  "ended_ts": null,
+ "ended": null,
+ "attempts": 2,
  "kept": 0,
- "started": "12:57",
- "started_ts": 1795937255.16017,
- "window_for_claim": 1795937255.16017
+ "agents": [],
+ "docs_improved": 0
 }

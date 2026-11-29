@@ -6,9 +6,6 @@
 | 21 Nov 07:16 | fixer | attempt | 47_margins -> partial (0/26 moved) |
 | 21 Nov 07:58 | fixer | claim | fixer claimed the slot |
 | 21 Nov 07:58 | fixer | stale-claim | fixer slot was stale (41 min) - the previous run ended without releasing it |
-| 24 Nov 19:49 | fixer | claim | fixer claimed the slot |
-| 24 Nov 19:53 | fixer | attempt | 04_chars_missing -> lead (0/? moved) |
-| 24 Nov 20:15 | ? | build-engine | started |
 | 24 Nov 20:16 | ? | build-engine | engine built in 51s |
 | 24 Nov 20:25 | fixer | claim | fixer claimed the slot |
 | 24 Nov 20:35 | fixer | build-engine | started |
@@ -406,3 +403,6 @@
 | 29 Nov 12:51 | fixer | attempt | 60_text_column_right_edge -> lead |
 | 29 Nov 12:52 | fixer | attempt | 47_margins -> lead |
 | 29 Nov 12:52 | fixer | attempt | 60_text_column_right_edge -> error |
+| 29 Nov 14:00 | baseline | attempt | 18_displacement -> lead (0/? moved) |
+| 29 Nov 14:00 | fixer | attempt | t06_encoding -> lead (0/? moved) |
+| 29 Nov 14:00 | fixer | attempt | none -> lead (0/? moved) |
