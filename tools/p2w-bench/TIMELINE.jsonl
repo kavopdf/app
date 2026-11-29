@@ -13486,3 +13486,12 @@
 {"t": 1795978458.9361444, "ist": "00:24:18", "ev": "beat", "d": "probing 31_times_body_arial_headings in Google"}
 {"t": 1795978633.712267, "ist": "00:27:13", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1795978635.863876, "ist": "00:27:15", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795978638.4384286, "ist": "00:27:18", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1795978638.5609274, "ist": "00:27:18", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795978638.6554964, "ist": "00:27:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795978639.2471354, "ist": "00:27:19", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1795978656.936168, "ist": "00:27:36", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795978663.9020052, "ist": "00:27:43", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795978666.2315164, "ist": "00:27:46", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1795978666.7001164, "ist": "00:27:46", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795978669.0996375, "ist": "00:27:49", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
