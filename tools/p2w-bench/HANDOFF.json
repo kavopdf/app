@@ -188,9 +188,17 @@
   {
    "at": "20:30",
    "text": "agent deployed: 00_page_count / A - why does p2w.py --budget 250 score 0 of 213 on a fresh pod; trace the run() prec"
+  },
+  {
+   "at": "21:18",
+   "text": "agent deployed: google-render-route / Research - prove a local .docx can reach Google render + 42 checks without an s3key"
+  },
+  {
+   "at": "21:18",
+   "text": "agent deployed: gate-producer-leg / Explore - find why regress.py --check's third leg is starved and where rank.py must be cal"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 36 item(s) you can close - run pending.py and take them in its order before the class below. ",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 37 item(s) you can close - run pending.py and take them in its order before the class below. ",
  "agents": [
   {
    "id": "18_d-01",
@@ -379,6 +387,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-11-29T20:30"
+  },
+  {
+   "id": "googResearch-01",
+   "class": "google-render-route",
+   "angle": "Research",
+   "question": "prove a local .docx can reach Google render + 42 checks without an s3key",
+   "expected": "14:45",
+   "deployed": "21:18",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-11-29T21:18"
+  },
+  {
+   "id": "gateExplore-01",
+   "class": "gate-producer-leg",
+   "angle": "Explore",
+   "question": "find why regress.py --check's third leg is starved and where rank.py must be called",
+   "expected": "15:10",
+   "deployed": "21:18",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-11-29T21:18"
   }
  ],
  "run": {

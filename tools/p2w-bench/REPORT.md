@@ -1,9 +1,9 @@
-# Fixer report - 2026-11-29 19:22
+# Fixer report - 2026-11-29 20:29
 
 ```
 # P2W Fixer - Run Report
 
-**29 Nov 2026 · slot 19:22 → running IST · 1h 08m**
+**29 Nov 2026 · slot 20:29 → running IST · 51 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 1 code commit(s) in this window, first: findings: P-A scored corpus-wide for the first t vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 9.9 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - kept change: 6 code commit(s) in this window, first: watchdog 21:07: report wording tightened, number vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 10.7 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 20:29 vs TIMELINE.jsonl records the claim at 19:22, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,8 +26,8 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `00_page_count` - taken from the pending list (66 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+| Working on | `-` - taken from the pending list (68 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
@@ -36,6 +36,10 @@
 | 20:29 | **lead** | 0/203 | P-A fit-reserve patch built (44s), converted 214/214 on it, then scored 203 of 213 documents: 56 worse, 10 better, 137 identical, net -222.7 share5, page count unchanged everywhere. Patch reverted. Th |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Nothing moved because the change this run was sent to make is a trade, and this is the first run that could price it.
 >
@@ -48,9 +52,8 @@
 > What is left is no longer "the gate has no producer" - `rank.py` and the `gate.py` extractions are committed and this run drove them with real `dist2` output for the first time. It is ten documents that `soffice` will not render: `041122-Account_Opening_Form`, `324_loan_amortisation_schedule`, `412_page_labels_roman`, `Account_Opening_Form_Fillable_filled`, `Prakashan_Print_Fidelity_Handbook`, `bank-statement-5-pages`, `gst-invoice-multipage-item-table`, `landscape-page-inside-portrait-document`, `table-across-page-break-repeated-header`, `very-long-single-column-table`. Two of them never even start - the log shows a whole batch of twelve "no render in 0s" once, which is a wedged soffice process, not twelve slow documents - and after two failures `p2w.py:766` retires a document permanently. A render timeout that permanently retires a document makes every engine change unclosable, whatever the engine does. That is the next run's work, and it is worth more than any class: it is the difference between a gate that can be earned and one that cannot.
 >
 > One self-check disagreement is real and not a bookkeeping accident: `RUN.json` says 2 attempts because `attempt.py` derives the counter from every ledger row inside the round's window, and the round window starts before the 18:06 run, so that run's record is counted here. This run made one attempt. The counter's definition and the report's "history" count disagree by design, and the design is wrong in the direction that flatters a run.
-
-### The run before this one said
-
+>
+>
 > Nothing moved because the change this run was sent to make does not exist. The lead it inherited said
 > "raising the zero-gap floor clears the boxes on the two column documents, because their anchored errors
 > are 108-139 pt". I instrumented the anchor rule and measured the number it acts on, per document, on the
@@ -82,7 +85,7 @@
 > missing is not effort but a discriminator: the size of the placement error the box is correcting
 > (`err`, already computed at DocxWriter.java:4647) has to decide which lines are anchored. That sweep
 > is written down with a prediction in FINDINGS/04_chars_missing-ZGANCHOR-OFF-MEASURED-3DOCS-145400-relay.md
-> and it did not fit the slot after two agents and three Google probes.
+> and it did not fit the slot after the sub-agents and three Google probes.
 >
 >
 >
@@ -134,14 +137,14 @@
 > Accounts share 7% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 13% of their significant words - a different account (the cut is 50%).
-
-Accounts share 17% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 17% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **9.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **10.7 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -152,17 +155,18 @@ Accounts share 17% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `00_pA-01` | why does p2w.py --budget 250 score 0 of 213 on a fre | 20:30 | - | - |
+| `googResearch-01` | prove a local .docx can reach Google render + 42 che | 21:18 | - | - |
+| `gateExplore-01` | find why regress.py --check's third leg is starved a | 21:18 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 19:22 → running · 1h 08m |
+| Slot window | 20:29 → running · 51 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 153 |
-| Longest silence | **7.8 min** — from 19:41:42, after `corpus-slice: 48 of 51 converted` |
-| Silences over 2 min | 7 |
+| Tool beats | 15 |
+| Longest silence | **35.8 min** — from 20:32:41, after `relay: probing soffice render failure on the 10 unmeasured documents` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -170,12 +174,10 @@ Accounts share 17% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `##` |
-| build - compiling the engine | **0 min** | `#` |
-| fix - diagnose and change the engine | **7 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **53 min** | `#################` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| report - the report and the chain | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `###############` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| report - the report and the chain | **14 min** | `######` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -188,7 +190,7 @@ Accounts share 17% of their significant words - a different account (the cut is 
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 36 item(s) you can close - run pending.py and take them in its order before the class below.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 37 item(s) you can close - run pending.py and take them in its order before the class below.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

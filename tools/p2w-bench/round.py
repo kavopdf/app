@@ -578,10 +578,20 @@ def claim(name):
     # Git is the only state the two sandboxes share, so git has to be the arbiter. Push the claim; if
     # the push is rejected, someone else claimed first - pull, look at what they wrote, and stand down.
     # A run that claims without pushing has claimed nothing.
+    # THE PUSH IS BOUNDED TO LESS THAN THE CALL IT RUNS IN. 29 Nov, measured: the claim's push
+    # (timeout=250) hung on the network, the fallback retry below (timeout=180) then ran inside the
+    # same 300 s bash call, the call was killed at 300 s, and the run's claim sat in its own sandbox
+    # with nothing printed. origin never saw it, fixer_last_beat was an hour old, and the :45 fixer
+    # cron legitimately claimed the slot at 15:41 while the first run believed it was working. The
+    # run did 40 minutes of real work - a full corpus conversion - and held nothing.
+    #
+    # 250 + 180 = 430 s cannot fit in a 300 s call. Each push is now bounded so that claim(), the
+    # fallback, and the verdict all return inside one call, and the verdict is verified against
+    # origin rather than assumed from this sandbox's exit code.
     _pushed = sh("git add tools/p2w-bench/ROUND.json && "
                  "git -c user.email=320240581+Onyx-Node@users.noreply.github.com "
                  "-c user.name=Onyx-Node commit -q -m 'claim: %s takes the slot' && "
-                 "git push -q origin main" % name, timeout=250)
+                 "git push -q origin main" % name, timeout=90)
     if _pushed[0] != 0:
         # A REJECTED PUSH IS USUALLY AN UNRELATED COMMIT ON ORIGIN, NOT A RIVAL CLAIM.
         # Measured 25 Nov 06:07: the claim's push was rejected because origin had moved by one
@@ -593,7 +603,7 @@ def claim(name):
         # decides on the remote claim exactly as before.
         _retry = sh("git -c core.hooksPath=/dev/null rebase -q origin/main >/dev/null 2>&1 "
                     "|| git -c core.hooksPath=/dev/null rebase --abort >/dev/null 2>&1; "
-                    "git push -q origin main", timeout=180)
+                    "git push -q origin main", timeout=60)
         if _retry[0] == 0:
             _pushed = (0, "", "")
     if _pushed[0] != 0:
@@ -640,13 +650,26 @@ def claim(name):
         sh("git add tools/p2w-bench/ROUND.json tools/p2w-bench/RUN.json 2>/dev/null", timeout=60)
         sh("git -c user.email=320240581+Onyx-Node@users.noreply.github.com -c user.name=Onyx-Node "
            "commit -q -m 'claim: %s' 2>/dev/null" % name, timeout=90)
-        r = sh("git pull -q --rebase origin main && git push -q origin main", timeout=180)
+        r = sh("git pull -q --rebase origin main && git push -q origin main", timeout=60)
         if r[0] != 0:
             print("%s - the claim never reached origin (%s). Standing down rather than working a "
                   "slot the other run cannot see." % (name, (r[1] or "").strip().splitlines()[-1][:160]
                                                       if (r[1] or "").strip() else "push refused"))
             return 1
-    print("%s claimed at %s" % (name, ist("%H:%M")))
+    # A CLAIM IS ONLY A CLAIM ON ORIGIN. The exit code of the push above says what this sandbox
+    # believes; origin/main says what the other cron will see. 29 Nov: the two disagreed for 53
+    # minutes and the run lost the slot it had held since 14:48. So read it back, and say which one
+    # it is - a run that reads "claimed" here and is invisible there is the failure this file has
+    # been fixing over and over.
+    _origin_started = _remote_json().get("%s_started" % name)
+    _mine = s.get(key)
+    if not (_origin_started and _mine and abs(_origin_started - _mine) < 1):
+        print("%s - WARNING: the claim is LOCAL ONLY (origin says %s). Re-run --claim-fixer; do not "
+              "start work on a slot the other cron cannot see."
+              % (name, time.strftime("%d %b %H:%M", time.gmtime(_origin_started + 5 * 3600 + 30 * 60))
+                 if _origin_started else "no claim"))
+        return 1
+    print("%s claimed at %s (on origin)" % (name, ist("%H:%M")))
     note("claim", "%s claimed the slot" % name)
     _timeline("claim", "%s claimed the slot" % name)
     if name == "fixer":
