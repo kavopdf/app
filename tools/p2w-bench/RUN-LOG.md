@@ -198,3 +198,4 @@
 | 29 Nov 14:00 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 29 Nov 14:00 | fixer | attempt t06_encoding -> lead (0/? moved) |
 | 29 Nov 14:00 | fixer | attempt none -> lead (0/? moved) |
+| 29 Nov 14:12 | baseline | slot claimed - baseline running |
