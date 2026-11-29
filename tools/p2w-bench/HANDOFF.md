@@ -55,6 +55,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `11:50` attempt 25 on 47_margins -> lead
 - `11:51` attempt 20 on 60_text_column_right_edge -> lead
 - `11:53` attempt 21 on 60_text_column_right_edge -> lead
+- `12:44` attempt 22 on 60_text_column_right_edge -> lead
 
 ## Where the rest of the state lives
 

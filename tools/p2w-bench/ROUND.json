@@ -1,10 +1,10 @@
 {
   "baseline_started": 0,
-  "fixer_doing": "relay: corpus done, running gate",
-  "fixer_doing_since": 1795936380.8442793,
+  "fixer_doing": "relay: writing the report",
+  "fixer_doing_since": 1795936510.7769547,
   "fixer_engine_at_claim": "f6814b7a",
-  "fixer_last_beat": 1795936380.8442802,
-  "fixer_started": 1795934820.458847,
+  "fixer_last_beat": 1795936510.7769558,
+  "fixer_started": 1795936481.6208365,
   "history": [
     {
       "at": "2026-11-29 06:05",
