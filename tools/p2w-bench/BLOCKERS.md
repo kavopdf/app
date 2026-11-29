@@ -2167,3 +2167,69 @@ touch engine code.
 | time | what I was doing | the obstacle | what I tried | can I fix it | what is needed |
 |---|---|---|---|---|---|
 | 10:40 | committing `benchmarks/gverify/` | `regress.py --check` refused: table-of-contents-dot-leaders Google 1 -> 2 failing | used the tool's own bounded, named opt-in: `P2W_ACCEPT_WORSE='table-of-contents-dot-leaders'`, which the tool grants ONLY when the corpus is a net improvement in Google - it printed `ACCEPTED table-of-contents-dot-leaders Google 1 -> 2 failing, net corpus -3` and `PASS` | **yes - done** | nothing further. One document is named, nothing else is waived, and the 18 measurements are in the committed record instead of being re-measured next hour. **Overturned by:** a re-measure of this document under a later engine that passes the extra check again |
+
+## 2026-11-29 12:08 IST - watchdog pass: classify is the one red row, still the fix-phase artefact; the trend row moved for the first time in three days and moved down
+
+**The picture, from `health.py --json`.** measure-google **done** at 214 of 214 (1.5 h). matrix **done** at
+214 of 214 (0.8 h), 195 of those carrying the engine in the tree. classify **stopped**, 9.6 h. fix
+**moving**, 5 attempt(s) in 3 h (0.3 h). txt **moving**, 209 clean and 5 failing (2.2 h).
+`health.py --stalled` exits 1 naming classify. `round.py --phase` is `fix` - round 1 of 3.
+`stage.py` prints `next: classify 158 failing documents - the table is older than the results`.
+`status.py` reads IDLE with no fixer claim, so the slot is free.
+
+**classify is the same artefact the 00:15 row closed, and its own overturn test does not fire.**
+`CLASSIFIER-BRIEF.md` step one stands the classifier down when the phase is not `classify`, and the round
+has been in `fix` since 22:03 IST. The 00:15 row named two things that would overturn that reading: the
+phase returning to `classify` with no new table, or a `classpick.py` whose reason cites a count off the
+stale table instead of a held lead. Neither happened. The phase is still `fix`, and `classpick.py` this
+pass printed `suggest : t01_word_accuracy` with `because : t01_word_accuracy holds an open LEAD and
+nothing outranks it`. So the stale table is not steering the pick, and no cron move - if this pass had
+the tool - would change a row whose first instruction is to stand down.
+
+**The trend row moved, and it moved the wrong way.** `progress.py` found today's row already present and
+appended nothing, then flagged it stale: committed google clean 50, the data 48. `progress.py --amend`
+rewrote today's row from the live tables. Against 28 Nov: docx open 116 -> 116, txt failing 5 -> 5,
+Google measured 206 -> 206, **Google clean 50 -> 48**. `gverify.py --matrix` on the same tree prints
+`Google Docs : 48 of 206 pass every check offered` and `Google on it : 206 of 206 pairs` against
+`engine in the tree : f4ce54f257d15f1c`. So the measurement is complete and current, and it says 48, not
+50. The 28 Nov row itself carries the note `amended: was docx 116, txt 5, google 206/48`, so the column
+has read 48, 50, 48 across the last two days as the half moved onto successive engines. That is a
+measurement moving with the engine, not a fixer result - but it is the first movement in the trend in
+three days and it is downward, so it is recorded rather than smoothed.
+
+**STEP 4 C did not fire.** `round.py --reopen` was not run: the phase is `fix`, not `done`, and a reopen
+only applies to a finished phase. **STEP 4 D did not fire.** `status.py` reads IDLE with no claim, so no
+dead run holds the slot and `round.py --release-fixer --force` had nothing to release. A live fixer run
+is beating in `TIMELINE.jsonl` (12:07 IST), so the fixer cron is firing.
+
+**The 02:20 gate blocker is still open and still the thing that stops anything landing.** `git log` on
+`tools/p2w-bench/GOOGLE-SAFE-MARK.json` shows the last write is still `ef0375b2`, 2026-11-27 23:11, and
+the file still records `w:before-first-para: 210` against `corpus_docs: 214`. Nothing has re-marked it
+since, so `regress.py --check` is still red for every engine change before the change under test is
+considered, and the fixer's 5 attempt(s) in 3 h are all `lead` or `reverted`. This pass could not
+re-measure the carrier count itself: `regress.py --check` on this pod prints `corpus : could not be built
+(1) - the .docx checks cannot run` and `google-safe : SKIPPED - no .docx output directory`, because a
+fresh clone has no corpus PDFs. So the 02:20 measurement stands unrefuted and unconfirmed, and the
+decision it asks for - re-record the mark at the true pre-change level, or justify the extra carrier on
+its own measurement - is not taken here. It is 4.3 h old, not the 24 h STEP 5 sets, and it is a
+measurement-integrity decision rather than a coordination one.
+
+**No `cron` tool in this pass.** This watchdog's declared tool list has no `cron` operation and
+`tool_search` for one returned no cron service, so STEP 3 and STEP 4 A and B did not run: no cron was
+listed, inspected, paused, resumed, deleted or recreated, and no cron id is reported because none was
+read. The calls it would have made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M733RFR3D71C2E0T2TQ9PW0R")   # classifier, from the HEALTH-BRIEF table
+
+and then, only for a stale `next_fire_at` or a zombie run:
+
+    cron(action="pause", cron_id="01M733RFR3D71C2E0T2TQ9PW0R"); cron(action="resume", cron_id="01M733RFR3D71C2E0T2TQ9PW0R")
+
+This is a missing tool, not a decision waiting for a person.
+
+**What would overturn this reading.** The phase returning to `classify` and the classifier failing to
+commit a `DEFECT-CLASSES-GOOGLE.md` newer than the results within its slot - that is a dead classifier,
+and only a pass in that phase can see it. Or a `classpick.py` whose reason cites a count off the stale
+table. Or, for the flat-docx signal, a fixer slot that lands one measured attempt after the gate mark is
+re-recorded - if it still lands nothing then, the gate was not the wall.
