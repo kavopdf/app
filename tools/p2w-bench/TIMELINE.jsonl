@@ -12680,3 +12680,4 @@
 {"t": 1795936881.799702, "ist": "12:51:21", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1795936882.1993735, "ist": "12:51:22", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1795936884.896814, "ist": "12:51:24", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795936898.8972948, "ist": "12:51:38", "ev": "beat", "d": "attempt.py: recording an attempt"}
