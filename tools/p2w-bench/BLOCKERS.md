@@ -2233,3 +2233,87 @@ commit a `DEFECT-CLASSES-GOOGLE.md` newer than the results within its slot - tha
 and only a pass in that phase can see it. Or a `classpick.py` whose reason cites a count off the stale
 table. Or, for the flat-docx signal, a fixer slot that lands one measured attempt after the gate mark is
 re-recorded - if it still lands nothing then, the gate was not the wall.
+
+## 2026-11-29 15:05 IST - watchdog pass: fix is the one dead row and its slot expired on its own; classify is still the phase artefact; STEP 5 decision taken on the gate
+
+**The picture, from `health.py --json`.** measure-google **done** at 214 of 214 (4.4 h). matrix **done** at
+214 of 214 (2.3 h), 213 of those carrying the engine in the tree. classify **stopped**, 12.6 h. fix
+**stopped**, 7 attempt(s) in 3 h (1.1 h). txt **moving**, 209 clean and 5 failing (2.1 h).
+`health.py --stalled` exits 1 naming classify and fix. `round.py --phase` is `fix` - round 1 of 3, 213
+documents scored of 213, 117 open classes.
+
+**fix is a dead run, and the slot cleared itself while this pass watched.** `status.py` read SILENT at a
+claim age of 44.5 min, then LIKELY DEAD at 45.4 min - "the run has not refreshed its claim for 45 min,
+past the 45-min stale window - the next run will take it over". The claim was taken at 14:19 IST
+(`ROUND.json` `fixer_started`), the run started 14:00 (`RUN.json` `started`), it holds 2 attempt(s), 0
+kept, 0 partial, and its last beat is 14:01 IST. So STEP 4 D was deliberately not fired:
+`round.py --release-fixer --force` would stamp `killed` on a run that `round.py` already treats as free,
+and the next fixer run claims it either way. **The consequence is the one worth carrying forward:** that
+run deployed `18_dcensus-01` and `gatethird leg-01` and neither has committed a finding - `pending.py`
+prints both as "deployed 63 min ago and no finding committed - it may have died with its run". The work
+in flight died with the wedge, so the next fixer re-deploys those two rather than reading findings that
+do not exist.
+
+**classify is the same artefact the 00:15 and 12:08 rows closed, and neither overturn test fires.**
+`CLASSIFIER-BRIEF.md` step one stands the classifier down when the phase is not `classify`; the phase has
+been `fix` since 22:03 IST yesterday. `classpick.py` this pass printed `suggest : t01_word_accuracy`
+with `because : t01_word_accuracy holds an open LEAD and nothing outranks it`, so the stale class table
+(09:32 IST) is not steering the pick. No cron move - if this pass had the tool - would change a row whose
+first instruction is to stand down.
+
+**STEP 4 C did not fire.** `round.py --reopen` was not run: the phase is `fix`, not `done`.
+
+**STEP 5 - the docx stall is past a day, and the decision is that the instrument is the wall.**
+`benchmarks/PROGRESS.md` reads docx open 116 on 27, 28 and 29 Nov: three rows, no movement. txt failing
+has read 5 across the last two. `ATTEMPTS.json` carries 31 attempt rows dated today with 0 kept and 0
+partial, 7 of them inside the last 3 h. What the attempts themselves say is that the classes are being
+worked, not that they are unwinnable: the `04_chars_missing` census found 54 of 206 failing and 42
+carrying a text box with 0 of 152 passes doing so, one site at `DocxWriter.java:4627-4650`; the
+`60_text_column_right_edge` census found 5 documents failing it alone with the cause at
+`DocxWriter:4450`. So the class work is not the stall and the approach is not wrong.
+
+The wall is the commit gate, and both of its stale legs are measurement artefacts, not measurements:
+
+* `GOOGLE-SAFE-MARK.json` was last written by `ef0375b2` on 2026-11-27 23:11 and still records
+  `w:before-first-para: 210` against `corpus_docs: 214`. Nothing has re-marked it since, so
+  `regress.py --check` is red for every engine change before the change under test is considered.
+* the 12:57 fixer report records the other leg: `corpus-changed --record` reported 0 changed "because
+  its manifest had already rotated past the comparison", so the row-snap patch that was proved on bytes
+  could not be credited.
+
+**Decision taken (not left to a person):** the gate is the instrument that is lying, and what replaces
+the current behaviour is a re-record of both legs from the pre-change tree on a pod that has the corpus -
+`google_safe.py --corpus --mark` and `corpus-changed --record` - before the change under test is
+measured, not after it. The fixer must not spend another slot on an engine change until both legs are
+re-recorded against the tree it is actually building; a slot spent before then produces another `lead`
+and no movement, which is what 31 rows today show.
+
+**Why this pass cannot do it itself.** A fresh clone has no corpus PDFs: `regress.py --check` here prints
+`corpus : could not be built (1) - the .docx checks cannot run` and `google-safe : SKIPPED - no .docx
+output directory`, so `google_safe.py --corpus` has nothing to count. Re-marking on an unmeasured tree
+would be inventing the number the gate exists to defend, and `regress.py` is off-limits to this watchdog
+in any case. This is a corpus-bearing run's job, written here because `BLOCKERS.md` is what the fixer
+reads as a wall.
+
+**What would overturn this decision.** A corpus-bearing run that re-records both legs and then measures a
+change that still lands nothing - if the gate is green and the docx number stays at 116, the gate was not
+the wall, the limit is what the engine can emit, and the docx classes are then parked with
+`classpick.py --exhaust`. Conversely, a run that shows either leg already green against the current tree
+makes this row wrong and the flat number a fixer problem again.
+
+**No `cron` tool in this pass.** This watchdog's declared tool list has no `cron` operation and
+`tool_search` for one returned no cron service, so STEP 3 and STEP 4 A and B did not run: no cron was
+listed, inspected, paused, resumed, deleted or recreated, and no cron id is reported because none was
+read. The calls it would have made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer, from the HEALTH-BRIEF table
+    cron(action="runs", cron_id="01M733RFR3D71C2E0T2TQ9PW0R")   # classifier, from the same table
+
+and then, only for a stale `next_fire_at` or a zombie run:
+
+    cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6"); cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+This is a missing tool, not a decision waiting for a person. In particular the fixer pair was not touched:
+:50 and :10 sharing one claim is the mechanism that survives a wedged run, and the :10 relay is what will
+take the slot this pass left expired.
