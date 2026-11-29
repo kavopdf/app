@@ -328,3 +328,4 @@
 {"at": "2026-11-29 13:59", "attempt": 146, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-11-29 14:00", "attempt": 1, "class": "t06_encoding", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-11-29 14:00", "attempt": 2, "class": "none", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-11-29 15:13", "attempt": 13, "class": "04_chars_missing", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}

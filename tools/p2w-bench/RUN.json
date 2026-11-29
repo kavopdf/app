@@ -5,12 +5,13 @@
   "60_tcensus-01",
   "04_ccensus-01"
  ],
- "attempts": 2,
+ "attempts": 3,
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
  "started": "14:19",
  "started_ts": 1795942180.4473805,
- "window_for_claim": 1795942180.4473805
+ "window_for_claim": 1795942180.4473805,
+ "class": "04_chars_missing"
 }
