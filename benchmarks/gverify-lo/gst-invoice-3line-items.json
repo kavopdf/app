@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/gst-invoice-3line-items.pdf",
-  "render": "/scratch/tmp/lo-one-yadhuwvq/gst-invoice-3line-items.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-wj4cjq5h/gst-invoice-3line-items.pdf",
+  "passed": 46,
   "total": 47,
-  "failed": [],
-  "engine": "a05b20eb05fe0fc8",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "f4ce54f257d15f1c",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,13 +51,15 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": -0.1,
-        "worst_dy": 3.6,
+        "med_dy": -0.5,
+        "worst_dy": 2.5,
         "med_dx": 0.5,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 106
       }
     },
@@ -227,7 +231,7 @@
     },
     "59_shape_anchor": {
       "source": 89,
-      "render": 86,
+      "render": 89,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -276,5 +280,5 @@
   },
   "document": "gst-invoice-3line-items",
   "source_file": "/scratch/work/p2w/corpus/gst-invoice-3line-items.pdf",
-  "render_file": "/scratch/tmp/lo-one-yadhuwvq/gst-invoice-3line-items.pdf"
+  "render_file": "/scratch/tmp/lo-one-wj4cjq5h/gst-invoice-3line-items.pdf"
 }

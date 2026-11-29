@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/eway-bill.pdf",
-  "render": "/scratch/tmp/lo-one-tihd_ov7/eway-bill.pdf",
+  "render": "/scratch/tmp/lo-one-ewaqdrlk/eway-bill.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "a05b20eb05fe0fc8",
+  "engine": "f4ce54f257d15f1c",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -231,7 +231,7 @@
     },
     "59_shape_anchor": {
       "source": 123,
-      "render": 121,
+      "render": 123,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -280,5 +280,5 @@
   },
   "document": "eway-bill",
   "source_file": "/scratch/work/p2w/corpus/eway-bill.pdf",
-  "render_file": "/scratch/tmp/lo-one-tihd_ov7/eway-bill.pdf"
+  "render_file": "/scratch/tmp/lo-one-ewaqdrlk/eway-bill.pdf"
 }

@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/gst-invoice-horizontal-rules-only.pdf",
-  "render": "/scratch/tmp/lo-one-bea4y3pu/gst-invoice-horizontal-rules-only.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-k12a94x2/gst-invoice-horizontal-rules-only.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "60_text_column_right_edge"
-  ],
-  "engine": "a05b20eb05fe0fc8",
-  "ok": false,
+  "failed": [],
+  "engine": "f4ce54f257d15f1c",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -234,8 +232,8 @@
     },
     "60_text_column_right_edge": {
       "source": 0,
-      "render": 1,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -253,5 +251,5 @@
   },
   "document": "gst-invoice-horizontal-rules-only",
   "source_file": "/scratch/work/p2w/corpus/gst-invoice-horizontal-rules-only.pdf",
-  "render_file": "/scratch/tmp/lo-one-bea4y3pu/gst-invoice-horizontal-rules-only.pdf"
+  "render_file": "/scratch/tmp/lo-one-k12a94x2/gst-invoice-horizontal-rules-only.pdf"
 }
