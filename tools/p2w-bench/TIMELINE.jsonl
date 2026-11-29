@@ -13624,3 +13624,31 @@
 {"t": 1795982905.2202258, "ist": "01:38:25", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1795982905.6579406, "ist": "01:38:25", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1795982908.036534, "ist": "01:38:28", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795983867.7490525, "ist": "01:54:27", "ev": "beat", "d": "heartbeat before any claim: cloned, about to read"}
+{"t": 1795983873.5340974, "ist": "01:54:33", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1795983873.7309375, "ist": "01:54:33", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795983873.8572001, "ist": "01:54:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795984164.4586809, "ist": "01:59:24", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795984164.6292908, "ist": "01:59:24", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795984164.8072608, "ist": "01:59:24", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795984164.966542, "ist": "01:59:24", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795984165.1333702, "ist": "01:59:25", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795984165.332327, "ist": "01:59:25", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795984165.5044596, "ist": "01:59:25", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795984165.658086, "ist": "01:59:25", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795984179.2072942, "ist": "01:59:39", "ev": "beat", "d": "reading report"}
+{"t": 1795984183.04448, "ist": "01:59:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795984183.6577563, "ist": "01:59:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795984184.242903, "ist": "01:59:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795984184.8126566, "ist": "01:59:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795984185.7221334, "ist": "01:59:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795984188.6540484, "ist": "01:59:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795984191.8800294, "ist": "01:59:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795985587.4445336, "ist": "02:23:07", "ev": "beat", "d": "checking gates and the pagetop patch"}
+{"t": 1795985591.7140243, "ist": "02:23:11", "ev": "beat", "d": "reading blocker 3 and measure_gate"}
+{"t": 1795985601.879332, "ist": "02:23:21", "ev": "beat", "d": "checking build/probe readiness"}
+{"t": 1795985610.5238578, "ist": "02:23:30", "ev": "beat", "d": "probing 70_magazine_drop_cap_photo_caption in Google"}
+{"t": 1795985669.2196858, "ist": "02:24:29", "ev": "beat", "d": "A/B: drop-cap paragraph line reserve on 70_magazine"}
+{"t": 1795985706.938259, "ist": "02:25:06", "ev": "beat", "d": "writing FINDINGS for the drop-cap reserve"}
+{"t": 1795985708.5191247, "ist": "02:25:08", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795985710.1461017, "ist": "02:25:10", "ev": "beat", "d": "attempt.py: recording an attempt"}
