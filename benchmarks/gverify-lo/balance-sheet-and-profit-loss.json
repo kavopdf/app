@@ -1,13 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/balance-sheet-and-profit-loss.pdf",
-  "render": "/scratch/tmp/lo-one-u9x_wt30/balance-sheet-and-profit-loss.pdf",
-  "passed": 45,
+  "render": "/scratch/tmp/lo-one-3d4u7nv8/balance-sheet-and-profit-loss.pdf",
+  "passed": 46,
   "total": 47,
   "failed": [
-    "18_displacement",
-    "60_text_column_right_edge"
+    "18_displacement"
   ],
-  "engine": "a05b20eb05fe0fc8",
+  "engine": "f4ce54f257d15f1c",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -238,8 +237,8 @@
     },
     "60_text_column_right_edge": {
       "source": 0,
-      "render": 1,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -282,5 +281,5 @@
   },
   "document": "balance-sheet-and-profit-loss",
   "source_file": "/scratch/work/p2w/corpus/balance-sheet-and-profit-loss.pdf",
-  "render_file": "/scratch/tmp/lo-one-u9x_wt30/balance-sheet-and-profit-loss.pdf"
+  "render_file": "/scratch/tmp/lo-one-3d4u7nv8/balance-sheet-and-profit-loss.pdf"
 }
