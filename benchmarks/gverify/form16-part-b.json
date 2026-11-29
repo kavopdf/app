@@ -2,14 +2,13 @@
  "name": "form16-part-b",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-27T14:45:59",
- "passed": 43,
+ "at": "2026-11-29T04:29:17",
+ "passed": 44,
  "total": 47,
  "failed": [
   "04_chars_missing",
   "18_displacement",
-  "27_text_off_page",
-  "60_text_column_right_edge"
+  "27_text_off_page"
  ],
  "displacement": {
   "med_dy": -0.7,
@@ -20,6 +19,6 @@
   ],
   "runs_matched": 113
  },
- "engine": "a05b20eb05fe0fc8",
- "checks": "377699-1795789156"
+ "engine": "f4ce54f257d15f1c",
+ "checks": "390200-1795924727"
 }

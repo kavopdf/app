@@ -2,12 +2,11 @@
  "name": "marksheet-university-consolidated",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-27T14:46:34",
- "passed": 45,
+ "at": "2026-11-29T04:30:02",
+ "passed": 46,
  "total": 47,
  "failed": [
-  "18_displacement",
-  "60_text_column_right_edge"
+  "18_displacement"
  ],
  "displacement": {
   "med_dy": -0.6,
@@ -18,6 +17,6 @@
   ],
   "runs_matched": 164
  },
- "engine": "a05b20eb05fe0fc8",
- "checks": "377699-1795789156"
+ "engine": "f4ce54f257d15f1c",
+ "checks": "390200-1795924727"
 }
