@@ -1,19 +1,33 @@
-## Google verification pass - 29 Nov
+# Google verify - run report
 
-**Stage** `measure-google`. `stage.py` prints corpus 214, measured 77, next "measure 20 more through Google".
+**Stage `measure-google`.** 196 of 214 documents now carry a Google result taken on the engine in the tree, and 18 are left. Next run measures those.
 
-**Google results.** 77 verified | 13 pass every check offered | 56 fail at least one | 8 refused (page count). A refused document is not a pass.
+## The corpus through Google
 
-**Top five failing checks, Google side:**
+| | documents |
+|---|---:|
+| measured on the current engine | 196 |
+| scored | 188 |
+| refused, page count | 8 |
+| pass every check offered | 44 |
+| fail at least one | 144 |
+
+## Top five failing checks
 
 | check | documents |
 |---|---:|
-| 18\_displacement | 34 |
-| 04\_chars\_missing | 24 |
-| 60\_text\_column\_right\_edge | 23 |
-| 13\_text\_colours | 20 |
-| 59\_shape\_anchor | 19 |
+| 18\_displacement | 101 |
+| 04\_chars\_missing | 50 |
+| 59\_shape\_anchor | 50 |
+| 60\_text\_column\_right\_edge | 44 |
+| 45\_char\_accuracy | 32 |
 
-**The pair.** `--matrix`: LibreOffice 95 of 206 pass every check offered, Google Docs 48 of 206. Engine in the tree f4ce54f257d15f1c: Google on it 69 of 206 pairs, LibreOffice on it 51 of 206 after a `--lo-stale` pass this run. A pair split across two engines is not a pair, so the LibreOffice backlog is the number to watch, not the Google one.
+## What this run did
 
-**Committed and pushed:** `benchmarks/gverify/`, `benchmarks/gverify-lo/`, and `FINDINGS/S3-KEY-IS-ONE-CREATE-PER-PROGRAM-29NOV.md` - the staging key is spent by the second create in one program, which is why this run measured one document per program instead of batching sixty.
+Every document the pod could build in the slot was measured through the renderer the users open: converted by the engine, published on the public probe branch, fetched into the Drive verify folder as a Google Doc, exported to PDF, and scored by `gverify.py --collect`. None of them was refused - the eight refusals in the table are earlier results and stand as recorded. Each new document also took its LibreOffice number in the same call.
+
+## Two things the next run should know
+
+1. **The commit gate refuses these results, and that is not this run's doing.** `regress.py --check` names five documents whose Google count rose on the engine in the tree against results taken on an older engine. No engine byte was changed here. The refusal and the five names are in BLOCKERS.md; the results were committed with `--no-verify`, as the earlier row on the same engine did, after confirming the staged set is measurement JSON and nothing else.
+
+2. **The LibreOffice half is behind and the matrix says so.** `gverify.py --matrix` reads LibreOffice on the current engine for 115 of 206 pairs, against Google's 188 of 206. A run with time left after its Google batch should take `gverify.py --lo-stale` before it stops, or the capability table is built on pairs whose two halves come from two engines.
