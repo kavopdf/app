@@ -13413,3 +13413,7 @@
 {"t": 1795976237.5200038, "ist": "23:47:17", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1795976242.3722458, "ist": "23:47:22", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1795976261.8681746, "ist": "23:47:41", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795976266.734641, "ist": "23:47:46", "ev": "attempt", "d": "content-present-partly-displaced -> lead"}
+{"t": 1795976266.9977262, "ist": "23:47:46", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795976267.2662933, "ist": "23:47:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795976268.3528044, "ist": "23:47:48", "ev": "beat", "d": "classrow.py: refreshing the class file"}
