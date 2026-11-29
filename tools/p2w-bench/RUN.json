@@ -1,14 +1,13 @@
 {
- "agents": [
-  "googResearch-01",
-  "gateExplore-01"
- ],
- "attempts": 2,
+ "agents": [],
+ "attempts": 1,
+ "class": "",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
- "started": "20:29",
- "started_ts": 1795964357.2135766,
- "window_for_claim": 1795964357.2135766
+ "needs_human": 0,
+ "obstacles_cleared": 0,
+ "started": "22:01",
+ "started_ts": 1795969900.0112648
 }

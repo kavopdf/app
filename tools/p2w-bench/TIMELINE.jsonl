@@ -13297,6 +13297,23 @@
 {"t": 1795967461.535519, "ist": "21:21:01", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1795967463.5847888, "ist": "21:21:03", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1795967474.2558525, "ist": "21:21:14", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
-{"t": 1795971982.279823, "ist": "22:36:22", "ev": "beat", "d": "attempt.py: recording an attempt"}
-{"t": 1795971984.5277333, "ist": "22:36:24", "ev": "beat", "d": "attempt.py: recording an attempt"}
-{"t": 1795971987.213668, "ist": "22:36:27", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795969898.5729558, "ist": "22:01:38", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1795969898.9022827, "ist": "22:01:38", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795969899.0644922, "ist": "22:01:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795970205.729438, "ist": "22:06:45", "ev": "beat", "d": "claimed slot, reading state"}
+{"t": 1795970217.4889562, "ist": "22:06:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795970224.178755, "ist": "22:07:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795970228.2299984, "ist": "22:07:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795971945.4528365, "ist": "22:35:45", "ev": "beat", "d": "verifying rank.py caller claim"}
+{"t": 1795971989.4817464, "ist": "22:36:29", "ev": "beat", "d": "testing score-slice on 42 converted docs"}
+{"t": 1795971991.0244107, "ist": "22:36:31", "ev": "beat", "d": "score-slice: slice 1 starting, 213 to go"}
+{"t": 1795972191.858071, "ist": "22:39:51", "ev": "beat", "d": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
+{"t": 1795972198.5833256, "ist": "22:39:58", "ev": "beat", "d": "p2w.py: scoring 04_stamp_180deg_upside_down (4 in this pass)"}
+{"t": 1795972204.5741029, "ist": "22:40:04", "ev": "beat", "d": "p2w.py: scoring 06_rect_paid_stamp_red_trans (6 in this pass)"}
+{"t": 1795972209.722631, "ist": "22:40:09", "ev": "beat", "d": "p2w.py: scoring 08_two_overlapping_stamps (8 in this pass)"}
+{"t": 1795972287.6798728, "ist": "22:41:27", "ev": "beat", "d": "score-slice: slice 1 starting, 205 to go"}
+{"t": 1795972340.3807828, "ist": "22:42:20", "ev": "beat", "d": "p2w.py: scoring 10_stamp_as_image (2 in this pass)"}
+{"t": 1795972492.845821, "ist": "22:44:52", "ev": "beat", "d": "re-testing slice completion line"}
+{"t": 1795972497.4632254, "ist": "22:44:57", "ev": "beat", "d": "score-slice: slice 1 starting, 203 to go"}
+{"t": 1795972697.0306132, "ist": "22:48:17", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795972709.7957442, "ist": "22:48:29", "ev": "beat", "d": "attempt.py: recording an attempt"}

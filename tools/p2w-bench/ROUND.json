@@ -1,8 +1,10 @@
 {
-  "baseline_started": 1795970886.6474705,
+  "baseline_started": 1795959601.2345984,
+  "fixer_doing": "score-slice: slice 1 starting, 203 to go",
+  "fixer_doing_since": 1795972497.4646413,
   "fixer_engine_at_claim": "f6814b7a",
-  "fixer_last_beat": 1795970819.4553568,
-  "fixer_started": 0,
+  "fixer_last_beat": 1795972497.464642,
+  "fixer_started": 1795969895.1091602,
   "history": [
     {
       "at": "2026-11-29 06:05",
