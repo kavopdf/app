@@ -2497,3 +2497,67 @@ cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6"); cron(action="resume"
 This is a missing tool, not a decision waiting for a person. A paused or zombie cron cannot be moved by
 automation from this run, and nothing else in the system reports a paused cron. Both fixer crons were left
 alone: the pair sharing one slot through round.py --claim-fixer is what survives a wedged run.
+
+
+## 2026-11-30 03:10 IST - watchdog pass: txt is the one red row, its table is current, and the gate still refuses every engine change for a pod reason
+
+**The picture.** health.py --stalled exited 1 and printed STOPPED: txt. measure-google done 214 of 214 at
+1.6 h; matrix done 214 of 214 at 14.4 h with 213 carrying the engine in the tree; classify superseded at
+1.5 h; fix moving with 5 attempt(s) in 3 h at 0.5 h; txt stopped, 209 clean and 5 failing at 14.2 h.
+round.py --phase prints fix.
+
+**The txt row is red on age, and the age is not a dead feeder.** A restamp of all 214 documents landed in
+the last hour - commit c7af2d16, "txt: restamp all 214 against verifier 3b519a47 on engine 94a1bbbf -
+table reproduces byte-identical" - so the table was re-scored and did not change, which is why its commit
+date still reads 14.2 h. The fingerprint recorded in `txt/ENGINE-STAMP.json` is 94a1bbbf417eb7d0 and
+`regress.engine_fingerprint()` on this tree returns 94a1bbbf417eb7d0: the table's inputs are the tree.
+The 5 failures are therefore today's failures, not a stale measurement. The row is correctly red for the
+other reason the health.py comment gives: a current measurement of 5 failures is a current measurement OF
+5 failures, and nothing has cleared one.
+
+**One instrument was wrong and is now right.** `txt/DEFECT-CLASSES-TXT.md` was behind RANKING-TXT.csv: it
+read 208 clean and 6 failing and carried `t08_line_order` for a document that now passes, against the
+current table's 209 clean and 5 failing. `classpick.py` ranks that file (`CLASSES_TXT`, ranking_txt()), so
+the rotation could have spent a fixer slot on a class with no failing document under it. Re-ran
+`classify_txt.py` from the current table: 6 classes holding 5 failing documents, `t08_line_order` gone,
+and the census, causes and unmeasured records rewritten to match. Committed with this pass. This is a
+derived table regenerated from a measurement that already existed - no measurement was changed.
+
+**The slot is free, not held by a dead run.** status.py verdict IDLE, "no fixer claim - the slot is
+free"; ROUND.json fixer_started 0, phase fix. STEP 4 D did not fire: `round.py --release-fixer --force`
+would have taken the slot from nobody. STEP 4 C did not fire: the phase is fix, not done, so
+`round.py --reopen` had nothing to reopen and was not run.
+
+**STEP 5 - the txt half is not parked, because the class is not what is failing.** The .txt score last
+moved on 28 Nov (t08 kept at 11:29) and the last two trend rows read 5. A measured fix exists and is on
+disk: `FINDINGS/28dAtxt-01-T12-ANNOTATION-SURPLUS-IS-83-28NOV-relay.md` attributes t12 on
+`600_reviewed_invoice_with_annotations` to 83 surplus characters from annotation `/Contents`, measures the
+patch at surplus 83 -> 0 and 8/8 passed, and records why it did not land - regress.py refused, because the
+docx table could not be re-measured in a slot that cannot upload to Drive. That is the instrument, not the
+class. `classpick.py --exhaust` would park a class that has a working patch, so it was not run.
+**The standing decision from 21:07 therefore holds, with new confirmation from the gate itself.** In this
+clone `regress.py --check` prints: corpus could not be built (1) - the .docx checks cannot run, no corpus
+PDFs found; google-safe: SKIPPED - no .docx output directory; REFUSED. So no engine change can land here
+for a pod reason, and the fixer's attempts are being measured but never committed, which is exactly the
+shape the 5-in-3-h attempt count and the flat trend row show.
+**What would overturn it.** A slot in which the corpus builds and google-safe runs, and the gate then still
+refuses the t12 annotation patch: that puts the wall back at the gate. Or the retirement rule at
+p2w.py:766 and the soffice launch fixed, the ten documents rendering in a clean batch, and the gate still
+red. This pass did not fetch the corpus or build the engine: that is a fixer-slot job and both prior
+passes left it there.
+
+**No cron tool in this pass.** This watchdog's declared tool list carries no cron operation, so STEP 3 and
+STEP 4 A and B did not run: no cron was listed, inspected, paused, resumed, deleted or recreated, and no
+cron id is reported because none was read. The calls it would have made, exactly:
+
+cron(action="list")
+cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50, from the HEALTH-BRIEF table
+cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10, from the same table
+
+and then, only for a stale next_fire_at or a zombie run:
+
+cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6"); cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+This is a missing tool, not a decision waiting for a person. A paused or zombie cron cannot be moved by
+automation from this run, and nothing else in the system reports a paused cron. Both fixer crons were left
+alone: the pair sharing one slot through round.py --claim-fixer is what survives a wedged run.

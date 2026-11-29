@@ -250,12 +250,10 @@
  },
  "305_vaccination_certificate": {
   "applicable": 7,
-  "baseline_failed": 1,
-  "cause": "t08_line_order",
-  "failed": 1,
-  "failed_ids": [
-   "t08_line_order"
-  ]
+  "baseline_failed": 0,
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
  },
  "306_clinical_protocol_synopsis": {
   "applicable": 7,

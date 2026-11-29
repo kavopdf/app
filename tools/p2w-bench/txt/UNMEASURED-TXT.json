@@ -1,20 +1,18 @@
 {
  "counts": {
   "baseline_not_scored": [],
-  "clean": 208,
-  "failing": 6,
+  "clean": 209,
+  "failing": 5,
   "in_baseline": 214,
-  "in_marks": 213,
+  "in_marks": 214,
   "scored": 214,
   "scored_not_in_baseline": [],
-  "scored_not_in_marks": [
-   "Prakashan_Print_Fidelity_Handbook"
-  ]
+  "scored_not_in_marks": []
  },
  "instrument": {
   "checks": 12,
   "error": "",
-  "sha": "9f988a43056f",
+  "sha": "6816a65da518",
   "tool": "verify_txt.py"
  }
 }

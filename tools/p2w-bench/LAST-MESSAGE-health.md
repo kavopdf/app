@@ -1,11 +1,38 @@
-Watchdog, 30 Nov, 00:10 IST - nothing is stopped; the fixer holds the slot and is working
+# P2W Watchdog - Run Report
 
-**Five rows, all moving.** measure-google done, 214 of 214, 0.2 h. matrix done, 214 of 214, 0.2 h, with 213 carrying the engine in the tree and the rest re-measured by gverify.py --lo-stale. classify superseded, 0.2 h. fix moving, 3 attempt(s) in 3 h, 0.2 h. txt moving, 209 clean and 5 failing, 0.2 h. health.py --stalled printed nothing is stopped.
+**30 Nov 2026 · 03:10 IST**
 
-**The trend row is flat.** progress.py appended nothing because 29 Nov already has a row. It printed 28 Nov -> 29 Nov: docx open 116 -> 116, txt failing 5 -> 5, google 206 -> 206, google clean 50 -> 48. docx open has now read 116 on three consecutive rows and txt failing 5 on two, with the fixer's 3 attempt(s) in 3 h beside it. That is the signal, and it is written into BLOCKERS.md.
+> **1 stage(s) stopped: txt**
 
-**The round is in fix, and the fixer is live.** round.py --phase prints fix. The slot was claimed 0.2 h before this pass and the newest attempt landed at 23:47 IST, so nothing is wedged. The reopen path did not fire because the phase is not done; the release path did not fire because the slot is held by a working run, not a dead one.
+## Stages
 
-**No cron was touched, and none could be.** This watchdog's tool list carries no cron operation, so the platform step and both the pause/resume and the delete/recreate paths did not run: no cron was listed, paused, resumed, deleted or recreated, and no cron id is reported because none was read. A paused or zombie cron cannot be moved by automation from this run. That is a missing tool, not a decision waiting for a person, and the exact calls are written into BLOCKERS.md.
+| stage | state | progress | age |
+|:--|:--|--:|--:|
+| measure-google | done | 214 of 214 | 1.6 h |
+| matrix | done | 214 of 214 (213 on the engine in the tree) | 14.4 h |
+| classify | superseded |  | 1.5 h |
+| fix | moving | 5 attempt(s) in 3 h | 0.5 h |
+| txt | **stopped** | 209 clean, 5 failing | 14.2 h |
 
-**STEP 5 - the wall stays the instrument.** An earlier pass decided the wall is the soffice launch and the retirement rule in p2w.py, not the commit gate. Nothing since contradicts it: the evening's attempts were page_count, chars_missing and content-present, none kept, and the launch was not touched. The decision, its evidence and what would overturn it are in BLOCKERS.md, unchanged.
+## Trend
+
+| | 2026-11-28 | 2026-11-29 | |
+|:--|--:|--:|:--|
+| .docx open | 116 | **116** | no change |
+| .txt failing | 5 | **5** | no change |
+| Google measured | 206 | **206** | no change |
+| Google clean | 50 | **48** | -2 |
+
+## What this pass did
+
+**The one red row is red on age, and its table is not stale.** A restamp of all 214 documents was committed in the last hour (c7af2d16) and reproduced RANKING-TXT.csv byte for byte, and the engine fingerprint recorded in the .txt records equals regress.py's fingerprint of the engine in this tree. So the 5 failures are today's failures, not an old measurement: nothing has cleared a .txt check, rather than nothing having looked.
+
+**One instrument was wrong and is now right.** txt/DEFECT-CLASSES-TXT.md was behind the measurement: it counted a document that now passes and carried a line-order class with nothing under it. classpick.py ranks that file, so a fixer slot could have gone to a dead class. classify_txt.py has been re-run from the current table (209 clean, 5 failing) and committed with this pass.
+
+**The fixer slot is free, not dead.** status.py verdict IDLE with no claim, ROUND.json phase fix. round.py --release-fixer --force was not run, because there is nothing to release, and round.py --reopen was not run because the phase is fix, not done.
+
+**The trend row is flat and this pass added none.** progress.py appended nothing because 29 Nov already has a row. It printed 28 Nov -> 29 Nov: .docx open 116 -> 116, .txt failing 5 -> 5, Google measured 206 -> 206, Google clean 50 -> 48. .docx open has read 116 on three consecutive rows and .txt failing 5 on two, with 5 fixer attempts in the last 3 h beside them.
+
+**STEP 5: the txt half is not parked, because the class is not what is failing.** A measured fix for t12\_word\_invention on `600_reviewed_invoice_with_annotations` sits on disk in FINDINGS, measured at zero surplus, and it cannot land: regress.py --check here reports that the corpus could not be built and that google-safe was skipped, because a fresh clone carries no corpus PDFs. The 21:07 decision stands - the wall is the instrument, not the class - and this pass adds the gate's own output as confirmation. What would overturn it: a slot where the corpus builds and google-safe runs and the gate still refuses that patch.
+
+**No cron was listed, paused, resumed, deleted or recreated.** This watchdog's tool list carries no cron operation, so a paused or zombie cron cannot be moved from here. The calls it would have made, exactly: cron(action="list"), then cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6") for the fixer cron and cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D") for the relay cron, and only for a stale next_fire_at or a zombie run, pause then resume on the same id. No cron id is reported as read, because none was read. Both fixer crons were left alone.
