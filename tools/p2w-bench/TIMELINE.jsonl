@@ -13802,3 +13802,16 @@
 {"t": 1795990642.7763052, "ist": "03:47:22", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1795990643.1677756, "ist": "03:47:23", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1795990645.5511706, "ist": "03:47:25", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795990846.640298, "ist": "03:50:46", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795990848.147802, "ist": "03:50:48", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795990850.8186505, "ist": "03:50:50", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795990851.5351076, "ist": "03:50:51", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795990852.2266102, "ist": "03:50:52", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795990852.59078, "ist": "03:50:52", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795990852.757282, "ist": "03:50:52", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795990852.9358087, "ist": "03:50:52", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795990859.266127, "ist": "03:50:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795990982.325625, "ist": "03:53:02", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1795990984.3084867, "ist": "03:53:04", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795990985.8354063, "ist": "03:53:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795990994.0088847, "ist": "03:53:14", "ev": "killed", "d": "dead claim cleared by force release"}
