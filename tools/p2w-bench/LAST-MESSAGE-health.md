@@ -1,21 +1,21 @@
 # P2W Watchdog - Run Report
 
-**29 Nov 2026 · 06:11 IST**
+**29 Nov 2026 · 09:12 IST**
 
-> **1 stage(s) stopped: measure-google**
-
-This pass found one stage stopped and nothing inside the repository that would restart it. The Google measurement has not landed a result since yesterday evening, the engine has moved since, and the cron that produces those results is outside what this run can see or touch - the operation that would list it, pause it or recreate it is not in this run's tool list, so the exact calls I could not make are written into BLOCKERS.md instead. What the repository can still show is there too. I also cleared the merge-conflict markers that a rebase had committed into the trace and the run log, keeping every line of both sides.
+> Nothing is stopped.
 
 ## Stages
+
+> **Today's row is stale** - google_clean: committed row says 50, the data says 48. The trend below is the committed row; the data has moved.
 
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | **stopped** | 8 of 214 | 6.2 h |
-| matrix | done | 214 of 214 (0 on the engine in the tree) | 22.7 h |
-| classify | waiting |  | 3.7 h |
-| fix | moving | 4 attempt(s) in 3 h | 1.0 h |
-| txt | moving | 209 clean, 5 failing | 5.3 h |
+| measure-google | moving | 137 of 214 | 0.4 h |
+| matrix | done | 214 of 214 (118 on the engine in the tree) | 0.0 h |
+| classify | waiting |  | 6.7 h |
+| fix | moving | 7 attempt(s) in 3 h | 0.1 h |
+| txt | moving | 209 clean, 5 failing | 8.4 h |
 
 ## Trend
 
@@ -29,5 +29,11 @@ This pass found one stage stopped and nothing inside the repository that would r
 ## What this pass did
 
 * Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
-* **A stage is stopped** - see BLOCKERS.md.
+* Nothing needed moving.
 
+
+## The round, and the cron platform
+
+round.py --phase reads fix: the round is open and the fixer owns the work, so the reopen path does not apply. The fixer slot is held by a live run, not a dead one, so nothing was force-released.
+
+No cron was recreated, paused or resumed this pass. This run's tool list has no cron operation, so a paused or zombie cron cannot be moved by automation - that is a missing tool, not a decision. BLOCKERS.md carries the exact calls that would have been made and the evidence behind them.
