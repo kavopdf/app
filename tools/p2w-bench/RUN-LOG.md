@@ -198,3 +198,4 @@
 | 29 Nov 22:18 | baseline | slot claimed - baseline running |
 | 29 Nov 23:24 | fixer | slot claimed - fixer running |
 | 29 Nov 23:47 | fixer | attempt content-present-partly-displaced -> lead (0/? moved) |
+| 29 Nov 23:50 | fixer | slot FORCED released - see INCIDENTS.md for why |

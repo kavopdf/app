@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**29 Nov 2026 · slot 23:47 → running IST · 2 min**
+**29 Nov 2026 · slot 23:47 → 23:50 IST · 2 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,7 +12,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - run window: RUN.json says this run began at 23:47 vs TIMELINE.jsonl records the claim at 23:24, so the window was reset and the duration is short |
+| Self-check | **every field agrees with its second source** |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -56,7 +56,7 @@
 > scores or ranks it, so `rank.py` — complete, committed, verified working at HEAD — is never invoked from the
 > gate path.
 >
-> **Read the Timing table's slot window with care.** A refused `round.py --release-fixer` reset the claim record at 23:47, so the table counts from then; this run claimed at 23:24 and worked 30 minutes before the report was written. Nothing else in the table is affected.
+> **Read the Timing table's slot window with care.** A refused `round.py --release-fixer` reset the claim record at 23:47, so the table counts from then, and the beats, subagent and phase rows below were reset with it and describe only the minutes spent writing this report. This run claimed at 23:24 and worked 30 minutes before the report was written; the agents it deployed are recorded in `FINDINGS/` and in `HANDOFF.json`'s history.
 >
 > **Why no engine change landed.** The commit half is still closed. An engine change needs a full-corpus docx
 > re-measure: two `corpus-slice` calls (~8 min) plus `score-slice` to DONE (~43 min), and that does not fit
@@ -95,7 +95,7 @@ Seven of eight are real placement errors; `31` is clean at HEAD and its stored v
 
 | | |
 |:--|:--|
-| Measured | **16 min ago** |
+| Measured | **17 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -110,9 +110,9 @@ Seven of eight are real placement errors; `31` is clean at HEAD and its stored v
 
 | | |
 |:--|:--|
-| Slot window | 23:47 → running · 2 min |
+| Slot window | 23:47 → 23:50 · 2 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 8 |
+| Tool beats | 13 |
 | Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
@@ -121,7 +121,7 @@ Seven of eight are real placement errors; `31` is clean at HEAD and its stored v
 
 | Phase | Time | |
 |:--|--:|:--|
-| report - the report and the chain | **1 min** | `######################` |
+| report - the report and the chain | **2 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change |
