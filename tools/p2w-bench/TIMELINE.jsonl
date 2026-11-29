@@ -13680,3 +13680,6 @@
 {"t": 1795986414.0306706, "ist": "02:36:54", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
 {"t": 1795986414.1766415, "ist": "02:36:54", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
 {"t": 1795986414.3467932, "ist": "02:36:54", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795986461.4568682, "ist": "02:37:41", "ev": "beat", "d": "attempt 2: second point on the drop-cap curve (brochure-3col)"}
+{"t": 1795986536.278649, "ist": "02:38:56", "ev": "beat", "d": "writing the brochure refutation"}
+{"t": 1795986539.474469, "ist": "02:38:59", "ev": "beat", "d": "attempt.py: recording an attempt"}
