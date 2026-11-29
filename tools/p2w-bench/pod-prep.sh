@@ -226,5 +226,19 @@ if [ -f "$HERE/corpus-slice.py" ]; then
   python3 "$HERE/corpus-slice.py" || say corpus "slice did not finish - the gate will report what it can"
 fi
 
+# ---- SCORING IS THE SECOND HALF, AND IT HAS NO DRIVER IN THIS SCRIPT --------------
+# pod-prep must stay cheap: it leaves the pod usable, and it is called from a 300 s window. A full
+# score is ~43 min, so it does NOT belong here - but it must be findable from here, because a
+# converted corpus with no score table is exactly the state that made every engine patch unlandable.
+#
+# Measured 29 Nov: rank.py is the publisher for benchmarks/RANKING.csv and is complete and
+# committed, and nothing in the repository called it. score-slice.py is the caller - it runs one
+# bounded p2w.py --budget slice, reads p2w's own `remaining` back, and says "DONE" when the corpus
+# is fully scored. Then rank.py publishes.
+say corpus "to earn the gate's third leg on a NEW engine, after this conversion:"
+say corpus "  python3 tools/p2w-bench/score-slice.py     # repeat until it says DONE (~43 min total)"
+say corpus "  python3 tools/p2w-bench/rank.py            # publishes RANKING.csv + STATE.json"
+say corpus "  python3 tools/p2w-bench/regress.py --stamp --only docx && python3 tools/p2w-bench/regress.py --check"
+
 echo "pod-prep: ready - corpus $HAVE PDFs, java $("$JDK/bin/java" -version 2>&1 | head -1 | awk '{print $3}' | tr -d '"'), classpath $CP"
 exit 0
