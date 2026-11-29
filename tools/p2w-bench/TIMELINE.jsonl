@@ -12570,3 +12570,8 @@
 {"t": 1795933121.6564748, "ist": "11:48:41", "ev": "beat", "d": "gate now >280s: corpus must be rebuilt at f4ce54f; slicing"}
 {"t": 1795933166.4408274, "ist": "11:49:26", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1795933204.3251438, "ist": "11:50:04", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795933208.034859, "ist": "11:50:08", "ev": "attempt", "d": "18_displacement -> reverted"}
+{"t": 1795933208.1652858, "ist": "11:50:08", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795933208.2658257, "ist": "11:50:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795933208.9359868, "ist": "11:50:08", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1795933212.077491, "ist": "11:50:12", "ev": "beat", "d": "attempt.py: recording an attempt"}
