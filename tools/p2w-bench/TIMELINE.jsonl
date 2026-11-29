@@ -12575,3 +12575,9 @@
 {"t": 1795933208.2658257, "ist": "11:50:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1795933208.9359868, "ist": "11:50:08", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1795933212.077491, "ist": "11:50:12", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795933215.7609544, "ist": "11:50:15", "ev": "attempt", "d": "47_margins -> lead"}
+{"t": 1795933215.9132254, "ist": "11:50:15", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795933216.0164642, "ist": "11:50:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795933216.8054569, "ist": "11:50:16", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1795933221.3017974, "ist": "11:50:21", "ev": "beat", "d": "attempt 3: 60_text_column_right_edge on 302_radiology_report"}
+{"t": 1795933285.5772805, "ist": "11:51:25", "ev": "beat", "d": "attempt.py: recording an attempt"}

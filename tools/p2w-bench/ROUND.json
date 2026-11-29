@@ -1,10 +1,10 @@
 {
   "baseline_started": 0,
-  "fixer_doing": "gate now >280s: corpus must be rebuilt at f4ce54f; slicing",
-  "fixer_doing_since": 1795933121.6569345,
+  "fixer_doing": "attempt 3: 60_text_column_right_edge on 302_radiology_report",
+  "fixer_doing_since": 1795933221.3039694,
   "fixer_engine_at_claim": "f6814b7a",
-  "fixer_last_beat": 1795933121.6569352,
-  "fixer_started": 1795933208.035257,
+  "fixer_last_beat": 1795933221.3039706,
+  "fixer_started": 1795933215.7633672,
   "history": [
     {
       "at": "2026-11-29 06:05",
