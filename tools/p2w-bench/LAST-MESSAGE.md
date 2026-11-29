@@ -1,3 +1,6 @@
+# Fixer report - 2026-11-29 06:13
+
+```
 # P2W Fixer - Run Report
 
 **29 Nov 2026 · slot 06:13 → 06:50 IST · 37 min**
@@ -41,6 +44,7 @@
 
 ### The run before this one said
 
+>
 
 ## The txt
 
@@ -105,3 +109,58 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+```
+
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
+
+## What this run did
+
+Two sub-agents, both returned. Agent A root-caused **all five** remaining `.txt` failures with a
+per-document mechanism and a measured patch effect: 600's duplicate annotation sentence (83 of its
+83 invented characters), 601's two ZapfDingbats ticks the reference decodes as `3`, Prakashan's
+duplicate `RECORD OF ISSUE` grid (88) plus 43 empty-`/ToUnicode` CIDs that make the reference invent
+64 characters, and the two bank forms' three independent causes. Eight patches are specified, three
+of them one-clause edits to the instrument. Agent B took the Prakashan duplicate table: page 10 is
+detected twice by two different whitespace detectors, and the only guard between them compares
+half-rectangles, so a table whose ink stops at 406 but whose rectangle runs to 555 scores 0.22 and is
+admitted. Its predicate - "a table that owns no line another kept table does not already own is a
+second reading" - is 12 lines at the call site and names no document.
+
+I built three instrument-side changes - `P6`, `P8`, then the font lookup on its own - in `verify_txt.glyph_truth`
+and measured them on the four documents they were written for, against unchanged `.txt` output.
+**Every number was identical before and after.** `stats` says why: `undeclared_face` empty,
+`empty_dest` and `dingbat_dropped` never incremented - not one span reached the new branches. The
+cause is measured: `facts` is keyed on `/BaseFont` as the dictionary reports it (`Noto-Nastaliq-Urdu`)
+while the trace reports the subset-prefixed name (`QXPZAC+Noto-Nastaliq-Urdu`), so `base` resolves to
+`""` for every subset span and `_annex_d()` is never asked. Adding the subset-stripped key moved
+nothing either, so a second cause remains unidentified and is written up as the next step.
+
+The third attempt was the lookup fix alone, measured separately: built, re-scored, identical,
+reverted. **All three patches were reverted. Nothing was committed but the findings.** An instrument change
+that moves no number on the document it was written for is not a fix, and committing it would have
+restamped 214 `.txt` rows to an instrument that differs from the last one in no measured way.
+
+`regress.py --check` **PASSES**: no document worse in docx or txt, google-safe clean, table matches
+engine `94a1bbbf417eb7d0`.
+
+## What I did not do
+
+- **P1+P2 (600)** - engine-side, moves the `.docx`, needs a docx corpus pass; not attempted.
+- **P4 (t09 body-exclusion)** - independent of the glyph path and not built; one clause at
+  `verify_txt.py:1421`, and it clears no document on its own.
+- **P7 (Prakashan duplicate table)** - the predicate is designed and the risk evidence for two of
+  three hazards is in `FINDINGS/29NOV-PRAKASHAN-DUP-TABLE.md`; the third (adjacent tables elsewhere
+  in the corpus) is argued geometrically, not measured, so it is not landable yet.
+- **No Google measurement.** The `gverify` stage has produced no result since 28 Nov 18:24 and this
+  run has no cron tool to move it; the watchdog row is already in `BLOCKERS.md`.
+
+## What the next run should do
+
+1. Locate 601's two `3`s: enumerate `pg.get_texttrace()` and `pg.get_text()` for that page and diff
+   the character multisets. They are not in the trace, which is why no per-glyph rule can reach them.
+2. Build `P4` - it is independent, one clause, and a prerequisite for both bank forms.
+3. Then `P1+P2` for 600, which needs a docx corpus pass and is the only one of the eight that clears
+   a document without the glyph path.
