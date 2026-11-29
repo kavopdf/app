@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**29 Nov 2026 · slot 17:20 → running IST · 1h 04m**
+**29 Nov 2026 · slot 17:20 → running IST · 1h 42m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; .txt age: measured 7.8 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries 60_tA-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 4 vs ATTEMPTS.json history 3; kept change: 3 code commit(s) in this window, first: findings: the zero-gap floor sweep is refuted -  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 8.4 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,8 +26,8 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `60_text_column_right_edge` - taken from the pending list (65 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `60_text_column_right_edge` by hand instead |
+| Working on | `04_chars_missing` - taken from the pending list (66 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `04_chars_missing` by hand instead |
 
 ## What was tried
 
@@ -35,13 +35,34 @@
 |--:|:--|--:|:--|
 | 18:12 | **partial** | 2/26 | Ruled-per-row border patch (18-DISPLACEMENT-RULED-PERROW-BORDER-29NOV.patch) MEASURED in Google: 303_discharge_summary 46/47->47/47, 342_packing_list 46/47->47/47, both solo-18 so 2 CLEAN. Prediction |
 | 18:12 | **error** | None/None | Right-tab pin (w:tab w:val=right at source edge) REFUTED in Google on 302_radiology_report: 41/42->39/42, body-col edge 478.1->440.4 pt (wrong way), 17 U+200B spans, last word wraps; 17_matched_runs 3 |
+| 19:02 | **lead** | 0/None | zgtrace measured the anchored err per document on 6 carriers: policy-2col latches at 13.5 pt into 124 boxes, academic-ieee 34.6 -> 102, 69_two_col 15.5 -> 72, magazine has 74 boxes and NO zero-gap anc |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Nothing moved because the change this run was sent to make does not exist. The lead it inherited said
+> "raising the zero-gap floor clears the boxes on the two column documents, because their anchored errors
+> are 108-139 pt". I instrumented the anchor rule and measured the number it acts on, per document, on the
+> six largest carriers: policy-2col latches its page at 13.5 pt, 69_two_col at 15.5, academic-ieee at 34.6,
+> and magazine-2col has 74 boxes with no zero-gap anchor at all. The 108-139 pt band the prediction rests
+> on holds for one line of one document. So the floor is not the discriminator, and no value of it can be.
+>
+> The measurement also says where the boxes really come from: 124 boxes from a 13.5 pt miss is not a
+> threshold effect, it is a page-level latch, and with the latch moved out of the way (zglatch=24, a new
+> switch whose default is 0 and therefore changes nothing) policy-2col loses 4 boxes of 124 while 041122
+> loses 114 of 378 and Prakashan 86 of 704. The 120 that stay on policy-2col are not the zero-gap rule's,
+> so they enter through the wide-gap latch - an inference from the count, and the next thing to trace.
+>
+> Nothing was landed because the gate still cannot be fed inside a slot, and I measured that too rather
+> than assuming it: the 18_displacement ruled patch converts 214 of 214 with 0 failures in four slices of
+> 250 s, and then p2w.py scores 0 of the 214 documents in its first 250 s slice, so rank.py has nothing to publish and
+> RANKING.csv cannot be stamped for the new engine. rank.py is the producer the gate is missing and it
+> exists; pod-prep.sh and regress.py --check both stop one call short of it. That is a caller, not an
+> engine change, and it is the cheapest thing in this repository that unblocks every proved patch.
 
 ### The run before this one said
 
+>
+>
 > Nothing moved because the one change this class needs is a trade, and I measured both sides of it
 > rather than the side I wanted. Turning the zero-gap anchor rule off recovers 100% of the text layer on
 > two documents in Google (34/42 -> 41/42, 39/47 -> 43/47) and costs `69_two_col_legal_numbered_clauses`
@@ -101,11 +122,13 @@
 >
 > Accounts share 7% of their significant words - a different account (the cut is 50%).
 
+Accounts share 13% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **7.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.4 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -123,11 +146,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 17:20 → running · 1h 04m |
+| Slot window | 17:20 → running · 1h 42m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 119 |
-| Longest silence | **5.0 min** — from 18:07:24, after `p2w.py: scoring 360_restaurant_menu (12 in this pass)` |
-| Silences over 2 min | 8 |
+| Tool beats | 124 |
+| Longest silence | **36.7 min** — from 18:25:25, after `lastmessage.py: running report.py for the numbers` |
+| Silences over 2 min | 9 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -135,15 +158,15 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **9 min** | `###` |
-| build - compiling the engine | **17 min** | `######` |
-| fix - diagnose and change the engine | **5 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `####` |
+| setup - claim, housekeeping, reading the gate | **9 min** | `##` |
+| build - compiling the engine | **17 min** | `####` |
+| fix - diagnose and change the engine | **41 min** | `#########` |
+| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `###` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
-| report - the report and the chain | **10 min** | `####` |
-| other - not attributed to a tool | **8 min** | `###` |
+| report - the report and the chain | **12 min** | `###` |
+| other - not attributed to a tool | **8 min** | `##` |
 
-The unattributed row is 8 distinct beat(s) that matched no phase. They said:
+The unattributed row is 9 distinct beat(s) that matched no phase. They said:
 
 - `relay: probing 302 baseline in Google`
 - `relay: probing 302 after right-tab pin`

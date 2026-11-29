@@ -43,7 +43,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `11:53` attempt 21 on 60_text_column_right_edge -> lead
 - `12:44` attempt 22 on 60_text_column_right_edge -> lead
 - `12:49` agent deployed: 60_text_column_right_edge / A - font embedding path + insertion points + subset metrics
 - `12:51` agent deployed: 47_margins / B - is the 3-unregistered-run failure a duplicate-key mispair on 380
@@ -68,6 +67,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `18:15` agent deployed: 60_text_column_right_edge / A - audit right-tab patch against current DocxWriter
 - `18:15` agent landed: 18_displacement / A -> 2 docs 46/47->47/47 in Google; landing blocked by soffice
 - `18:15` agent landed: 60_text_column_right_edge / A -> right-tab refuted in Google
+- `19:02` attempt 14 on 04_chars_missing -> lead
 
 ## Where the rest of the state lives
 
