@@ -1,3 +1,6 @@
+# Fixer report - 2026-11-29 06:13
+
+
 # P2W Fixer - Run Report
 
 **29 Nov 2026 · slot 06:13 → 06:50 IST · 37 min**
@@ -12,7 +15,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - attempts: RUN.json counter 4 vs ATTEMPTS.json history 3; kept change: 2 code commit(s) in this window, first: fixer 29nov: 5 .txt failures root-caused by two  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 6.9 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **5 disagreement(s)** - attempts: RUN.json counter 4 vs ATTEMPTS.json history 3; kept change: 3 code commit(s) in this window, first: fixer 29nov 06:05: mono->Courier New refuted in  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 6.9 h ago vs nothing re-measures it on a schedule |
 | Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -91,14 +94,15 @@
 > is 62, of which 34 a fixer can close, in `pending.py`'s order - that is where a first hour should go. And
 > `18_d-01` is a stale agent row from 70 minutes before this run with no finding committed; nobody has
 > checked whether it died with its run.
-
-### The run before this one said
-
 >
->
->
-
-Accounts share 2% of their significant words - a different account (the cut is 50%).
+> **Two fixers shared this slot, and that is why the window above reads 06:13 -> 06:50.** I claimed at
+> 06:05; a second fixer claimed at 06:13 and released at 06:50, and `RUN.json` on `main` is that run's
+> record. My work continued in parallel and is in this report's tables and in FINDINGS/. Its `gverify`
+> pass measured 51 documents, so the Google store now reads 9 of 50 re-measured on this engine and 156
+> still on an older one - which is a real improvement on the "0 of 206" this run found, and it does not
+> change any number below: the refutation is two per-document measurements on the patched engine
+> (`3b282c31`), and those rows were reverted with the patch because a row stamped to an engine that no
+> longer exists in the tree is corruption, not a record.
 
 ## The txt
 
@@ -163,3 +167,9 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+
+
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
