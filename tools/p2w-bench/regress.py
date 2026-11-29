@@ -47,6 +47,41 @@ STAMP = os.path.join(HERE, "txt", "ENGINE-STAMP.json")
 ENGINE_DIR = os.path.join(ROOT, "app", "src", "main", "java", "com", "kavopdf", "app", "engine")
 
 
+def _cat_file_batch(specs, timeout=180):
+    """Read many git objects in ONE process. Returns {spec: text} for the ones that exist.
+
+    `git show <spec>` per object is 0.8-2.7 s on this pod and this file asks for 214 of them;
+    the pre-commit hook runs that and could not finish. `git cat-file --batch` answers the whole
+    list in one process (8.2 s measured 29 Nov). A missing object comes back as "<spec> missing"
+    on one line and is skipped, which is the same outcome the per-object call had.
+    """
+    if not specs:
+        return {}
+    try:
+        r = subprocess.run(["git", "cat-file", "--batch"], input="\n".join(specs) + "\n",
+                           capture_output=True, text=True, timeout=timeout, cwd=ROOT)
+    except Exception:
+        return {}
+    if r.returncode != 0:
+        return {}
+    out = {}
+    buf = r.stdout
+    i = 0
+    for spec in specs:
+        nl = buf.find("\n", i)
+        if nl < 0:
+            break
+        head = buf[i:nl]
+        i = nl + 1
+        parts = head.split()
+        if len(parts) == 3 and parts[1] == "blob":
+            n = int(parts[2])
+            out[spec] = buf[i:i + n]
+            i += n + 1
+        # "<spec> missing" / "<spec> ambiguous": one line, nothing to skip
+    return out
+
+
 def sh(cmd, timeout=120):
     try:
         return subprocess.run(cmd, shell=True, capture_output=True, text=True,
@@ -193,15 +228,22 @@ def google_failed_committed():
     r = sh("git ls-tree -r --name-only HEAD benchmarks/gverify 2>/dev/null", timeout=60)
     if r is None or r.returncode != 0:
         return out
-    for rel in (r.stdout or "").splitlines():
-        rel = rel.strip()
-        if not rel.endswith(".json"):
-            continue
-        rr = sh("git show HEAD:%s" % rel, timeout=60)
-        if rr is None or rr.returncode != 0:
+    rels = [x.strip() for x in (r.stdout or "").splitlines()
+            if x.strip().endswith(".json")]
+    # ONE git PROCESS FOR ALL 214 BLOBS, NOT 214 OF THEM.
+    #
+    # Measured 29 Nov: `git show HEAD:<path>` costs 0.8-2.7 s on this pod's filesystem, and this
+    # loop made 214 of those calls, so `regress.py --check` never finished inside a 300 s call
+    # (4 m 45 s and still running, killed). The pre-commit hook runs exactly this function, so
+    # NO commit could land through the gate at all - the hook is not strict, it is unaffordable.
+    # `git cat-file --batch` reads the same blobs in one process: 8.2 s for all 214.
+    blobs = _cat_file_batch(["HEAD:%s" % x for x in rels]) if rels else {}
+    for rel in rels:
+        txt = blobs.get("HEAD:%s" % rel)
+        if txt is None:
             continue
         try:
-            d = json.loads(rr.stdout)
+            d = json.loads(txt)
         except Exception:
             continue
         if d.get("status") == "page_count_refused":

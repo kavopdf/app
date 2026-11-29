@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**29 Nov 2026 · slot 20:29 → running IST · 51 min**
+**29 Nov 2026 · slot 21:11 → running IST · 1h 24m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,8 +12,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - kept change: 6 code commit(s) in this window, first: watchdog 21:07: report wording tightened, number vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 10.7 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 20:29 vs TIMELINE.jsonl records the claim at 19:22, so the window was reset and the duration is short |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 12.0 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -23,71 +23,54 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (68 still open), not a new class |
+| Working on | `-` - taken from the pending list (67 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
-
-## This run: the slot was lost to a claim that never reached origin
-
-The slot was taken at 14:48 UTC and lost at 15:41 UTC to the :45 fixer cron, which was right to take
-it: origin still showed a claim from 13:52 whose last beat was 11:12.
-
-The reason origin never saw this run's claim is a defect in `round.py`, not in the run's work.
-`claim()` pushed with `timeout=250` and, on failure, retried with `timeout=180`. That is 430 s of
-possible work inside a 300 s call. The push hung, the call was killed at 300 s, the claim commit
-stayed in this sandbox, and nothing was printed - not success, not failure. Everything local then
-said "you hold the slot", and the heartbeats kept saying it for 53 minutes.
-
-Fixed in this commit, both halves of the same fault:
-
-1. Every push in `claim()` is bounded so the function returns inside one call: 250 -> 90 s, retry
-   180 -> 60 s, fallback 180 -> 60 s (worst case 210 s).
-2. The claim is verified against `origin/main:ROUND.json`, not against the push's exit code. A claim
-   that is local only prints `WARNING: the claim is LOCAL ONLY (origin says ...)` and returns 1.
-
-Evidence: `--claim-fixer` on the live tree returns `fixer busy - last activity 4 min ago` in 4.4 s
-(the fast path, and it did not steal the rival's slot); the new verdict was exercised on the two cases
-it must separate and printed `LOCAL ONLY` for this run's unpushed 14:48 claim and `on origin` for the
-rival's. The timeout path itself was not reproduced - it needs a slow network on demand - so that half
-rests on the killed call, the timestamps and the arithmetic 250 + 180 > 300.
-
-Written up in `FINDINGS/claim-push-race-lost-slot-1529-f1x.md`.
-
-## The one number that moved: the gate
-
-The corpus was 134 documents short of a build when this run started, and the commit gate rebuilds what
-it needs. A first commit attempt was killed at 250 s inside `regress.py --check`. After finishing the
-conversion in `corpus-slice.py` slices (214/214, stamp written for engine `f4ce54f2`), the same commit
-with the same hook took 68 s and printed `PASS - nothing got worse in both formats, and the table
-matches this engine`. So the gate is not what refused this run.
-
-## Two agents, and what each returned
-
-- **google-render-route.** Proved `ConvertOne` -> local .docx -> Drive import -> export PDF -> 42
-  checks can run from a fixer slot in one command, and built `gverify-local.py` for it. Proved the
-  limit honestly too: bytes not already in Drive cannot be uploaded - the platform `upload` tool is
-  not bound to this agent, and a sandbox path as `s3key` returns `HTTP 403: The file key does not
-  belong to this project or session`. Its control matched the committed verdict (41/42,
-  `60_text_column_right_edge`).
-- **gate-producer-leg.** Diagnosed the starved leg to file:line: `check()` calls only
-  `corpus-slice.py` (regress.py:654) and `google_safe.py` (682) and never `rank.py`; also found
-  `benchmarks/STATE.json` stores `"engine": "fatal: not a git repository ..."`, so
-  `_measured_on_this_tree()` compares against a git error string. It ran out of budget before
-  implementing the fix.
-
-## The class I would have taken
-
-`18_displacement` - 53.2 clean documents by `classpick.py --leverage`, the largest block, and its
-patch is already ruled: it converts 214/214. It is blocked on the gate's producer, not on the engine.
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 20:29 | **lead** | 0/203 | P-A fit-reserve patch built (44s), converted 214/214 on it, then scored 203 of 213 documents: 56 worse, 10 better, 137 identical, net -222.7 share5, page count unchanged everywhere. Patch reverted. Th |
+| 21:56 | **kept** | 0/214 | launch attribution: a conversion granted < 10 s, or one that returned in under 10 s having written nothing, is no longer charged to the document. Stub-renderer probe, before 2 of 3 scenarios charged the never-ran case, after 0 of 3 with the real no-render still charged (the control) |
+| 22:14 | **lead** | 0/214 | the ten unrenderable documents are 13-65 s each, three over a minute, ~300 s for all ten; a 250 s `prerender()` pass from a clean cache renders 3 of 10 and never launches six. `ConvertAll` on a shard of symlinks does 10 in 90 s where the corpus slicer does 7 per 240 s |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Nothing moved because the thing in front of this pipeline is not a document, it is the gate. The last
+> run left a precise instruction - the ten documents that stop `rank.py` publishing "render in 7-9 s by
+> hand and 6 of 6 in one 9 s batch", so the failure is the launch and the fix is to stop charging a
+> 0-second no-render to the document. I took that as the hypothesis and tried to refute it before
+> building on it.
+>
+> The first half does not reproduce. One plain soffice launch over the same ten `.docx`, fresh profile,
+> no warm-up, does not finish in 200 s. Run one at a time, the ten take 14.6, 17.8, 17.0, 13.2, 14.3,
+> 15.9 and 34.6 s, and three of them (`041122-Account_Opening_Form`,
+> `Account_Opening_Form_Fillable_filled`, and `324_loan_amortisation_schedule` on a bad day) produce
+> nothing inside 60 s. That is ~300 s of renderer time for ten documents, which does not fit one
+> `p2w.py --budget 250` call - so the pass that has to feed `rank.py` cannot complete in a call on the
+> strength of the cache alone, and the retire rule is what turns "not this call" into "never".
+>
+> The second half is real, and I could reproduce it deterministically instead of hoping for it. With a
+> stub in place of soffice that exits 0 and writes no PDF, the old code charged the document 1 of 2
+> when the launch never ran at all (0.2 s of conversion, 30 s granted), and two of those retire it.
+> The clock that decided the charge started before `_soffice_warm()`, so warm-up, the profile sweep and
+> the fresh-profile recursion all counted as the document's own time. `benchmarks/p2w.py` now records
+> what the conversion was granted and how long it ran, measured after the warm-up, keeps the best
+> attempt in a call rather than the last, and charges only when both are at least the 10 s floor. The
+> control still charges: a 20 s conversion with a 60 s window that writes nothing is a fact about the
+> document, and the ledger keeps saying so.
+>
+> The gate is the other half, and it is worse than reported. `regress.py --check` never finished - 4 m
+> 45 s and still running, killed - because it reads 214 committed Google verdicts with 214 separate
+> `git show` calls at 0.8-2.7 s each on this pod. One `git cat-file --batch` does the same 206 verdicts
+> in 16.5 s, verified against 8 sampled blobs and against the 515 failing check-instances the report
+> quotes. That was one of two costs; the other is the corpus build inside the same check, which is 194
+> documents short on a cold pod and pays a JVM start per document. `ConvertAll` on a directory of
+> symlinked PDFs reuses one JVM and converted all ten of mine in 90 s, 0 failed. Making the slicer use
+> it is worth more than any class in the table: it is the difference between a gate that can be earned
+> inside a slot and one that cannot, and it is the first thing the next run should do.
+
+
+---
 
 ### The run before this one said
 
@@ -194,7 +177,7 @@ patch is already ruled: it converts 214/214. It is blocked on the gate's produce
 
 | | |
 |:--|:--|
-| Measured | **10.7 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **12.0 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -203,20 +186,17 @@ patch is already ruled: it converts 214/214. It is blocked on the gate's produce
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `googResearch-01` | prove a local .docx can reach Google render + 42 che | 21:18 | - | - |
-| `gateExplore-01` | find why regress.py --check's third leg is starved a | 21:18 | - | - |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 20:29 → running · 51 min |
+| Slot window | 21:11 → running · 1h 24m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 15 |
-| Longest silence | **35.8 min** — from 20:32:41, after `relay: probing soffice render failure on the 10 unmeasured documents` |
-| Silences over 2 min | 2 |
+| Tool beats | 24 |
+| Longest silence | **33.4 min** — from 21:45:19, after `relay: isolating the slow batch - warm-up vs plain soffice` |
+| Silences over 2 min | 8 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -224,10 +204,10 @@ patch is already ruled: it converts 214/214. It is blocked on the gate's produce
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `###############` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **14 min** | `######` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `##` |
+| build - compiling the engine | **3 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 00m** | `################` |
+| report - the report and the chain | **13 min** | `####` |
 ## Best results this round
 
 | Document | Before | After | Change |

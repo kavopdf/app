@@ -508,6 +508,22 @@ def _settled(path, settle=0.7):
     except OSError:
         return False
 
+# WHAT THE CONVERSION ITSELF WAS GIVEN, PER OUTPUT PATH.
+#
+# Measured 29 Nov, probe_launch.py, with a stub in place of soffice that exits 0 and writes no
+# PDF: a launch that never ran - 0.2 s, granted a 30 s deadline - was charged to the document,
+# and two of those retire it in PRE/.soffice-fail for good. The caller's clock (prerender's
+# t_one) starts before _soffice_warm(), so warm-up time, kills and the fresh-profile recursion
+# all count as the document's own time; a document can be charged for a conversion that was
+# never given a second. Evidence is recorded here instead, measured from after the warm-up, so
+# the charge is decided on what the CONVERSION had and how long it actually ran.
+CONV_EVIDENCE = {}
+
+
+def _conv_evidence(path):
+    return CONV_EVIDENCE.get(path) or {}
+
+
 def soffice_pdf(files, outdir, deadline=None, extra=None):
     """Convert `files` to PDF in `outdir`; return the paths that appeared.
 
@@ -518,6 +534,7 @@ def soffice_pdf(files, outdir, deadline=None, extra=None):
     want = [os.path.join(outdir, os.path.splitext(os.path.basename(f))[0] + ".pdf") for f in files]
     prof = _soffice_profile()
     _soffice_warm(prof)
+    t_conv = time.time()   # the warm-up is over; the conversion's own clock starts here
     cmd = [_soffice_exe(), "--headless", "--norestore", prof] + list(extra or []) + \
           ["--convert-to", "pdf", "--outdir", outdir] + list(files)
     end = deadline if deadline else time.time() + 280
@@ -565,6 +582,17 @@ def soffice_pdf(files, outdir, deadline=None, extra=None):
         # soffice.bin, and the binary can outlive a group that was killed before it started.
         # Sweeping by profile is the only kill that covers it (see _kill_profile_holders).
         _kill_profile_holders(prof)
+    # THE BEST ATTEMPT DECIDES, NOT THE LAST ONE. A document is converted twice in a call (the
+    # batch, then an isolated retry) and the retry is deliberately given less time; keeping the
+    # last attempt's numbers let a truncated retry erase a fair attempt that wrote nothing, and
+    # the probe above showed a 20 s no-render conversion with a 60 s window being excused by a
+    # 6 s retry. So an entry is replaced only by an attempt that had a better chance.
+    for w in want:
+        new = dict(granted=round(end - t_conv, 1), ran=round(time.time() - t_conv, 1))
+        old_ev = CONV_EVIDENCE.get(w)
+        if not old_ev or min(new["granted"], new["ran"]) > min(old_ev.get("granted", 0.0),
+                                                              old_ev.get("ran", 0.0)):
+            CONV_EVIDENCE[w] = new
     if not got:
         got = [w for w in want if os.path.exists(w) and os.path.getsize(w) > 0]
     # A LAUNCH THAT PRODUCED NOTHING GETS ONE MORE CHANCE, AND IT IS ANNOUNCED.
@@ -676,6 +704,21 @@ SOFFICE_FAIL_LIMIT = 2
 SOFFICE_MIN_LAUNCH_S = 10.0
 
 
+def _never_ran(path):
+    """True when the conversion was not given, or did not use, a fair chance to render.
+
+    Both halves matter: a launch granted almost no time never had the chance (the spent-budget
+    case), and a launch that returned in a second having written nothing never ran at all (the
+    wedged-renderer case). Neither is evidence about the document. A conversion that was granted
+    its full window AND ran for it and still wrote no PDF is evidence about the document, and
+    the caller charges it.
+    """
+    ev = _conv_evidence(path)
+    if not ev:
+        return False          # no evidence recorded: charge as before, do not launder a failure
+    return ev.get("granted", 0.0) < SOFFICE_MIN_LAUNCH_S or ev.get("ran", 0.0) < SOFFICE_MIN_LAUNCH_S
+
+
 def _fails_load():
     try:
         with open(PRE + "/.soffice-fail", encoding="utf-8") as fh:
@@ -759,6 +802,17 @@ def prerender(names,end):
                     # documents that render perfectly in 70 s.
                     log("prerender: %s got %.1fs - too little to judge, not counted as a failure"
                         % (b, time.time()-t_one))
+                elif _never_ran(PRE+"/"+b+".pdf"):
+                    # A LAUNCH THAT NEVER RAN IS THE RENDERER'S FAILURE, NOT THE DOCUMENT'S.
+                    # Measured 29 Nov (probe_launch.py): a stub that exits 0 in 0.2 s and writes
+                    # nothing is charged to the document by the branch below, twice, and the
+                    # document is then skipped on every later call. The evidence is recorded by
+                    # soffice_pdf after the warm-up, so it describes the conversion and not the
+                    # launch that preceded it. Nothing is recorded against the document here.
+                    log("prerender: %s - the conversion was given %.1fs and ran %.1fs; that is "
+                        "the launch, not the document - nothing recorded against it"
+                        % (b, _conv_evidence(PRE+"/"+b+".pdf").get("granted", 0.0),
+                           _conv_evidence(PRE+"/"+b+".pdf").get("ran", 0.0)))
                 else:
                     k=fkey(b)
                     fails[k]=fails.get(k,0)+1; _fails_save(fails)
