@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
-  "render": "/scratch/tmp/lo-one-2rhbjanv/Prakashan_Print_Fidelity_Handbook.pdf",
+  "render": "/scratch/tmp/lo-one-2kzloykh/Prakashan_Print_Fidelity_Handbook.pdf",
   "passed": 26,
   "total": 47,
   "failed": [
@@ -26,7 +26,7 @@
     "59_shape_anchor",
     "60_text_column_right_edge"
   ],
-  "engine": "a05b20eb05fe0fc8",
+  "engine": "f4ce54f257d15f1c",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -66,7 +66,7 @@
     },
     "17_matched_runs": {
       "source": 1110,
-      "render": 794,
+      "render": 808,
       "ok": false
     },
     "18_displacement": {
@@ -87,7 +87,7 @@
           8,
           9
         ],
-        "runs_matched": 794
+        "runs_matched": 808
       }
     },
     "23_line_pitch": {
@@ -185,7 +185,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 97,
+      "render": 98,
       "ok": false
     },
     "44_header_footer": {
@@ -263,12 +263,12 @@
     },
     "59_shape_anchor": {
       "source": 756,
-      "render": 245,
+      "render": 218,
       "ok": false
     },
     "60_text_column_right_edge": {
-      "source": 2,
-      "render": 1,
+      "source": 1,
+      "render": 3,
       "ok": false
     },
     "61_blank_not_filled": {
@@ -336,7 +336,7 @@
         },
         {
           "page": 8,
-          "unregistered": 5,
+          "unregistered": 6,
           "worst_pt": 229.9
         }
       ]
@@ -344,5 +344,5 @@
   },
   "document": "Prakashan_Print_Fidelity_Handbook",
   "source_file": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
-  "render_file": "/scratch/tmp/lo-one-2rhbjanv/Prakashan_Print_Fidelity_Handbook.pdf"
+  "render_file": "/scratch/tmp/lo-one-2kzloykh/Prakashan_Print_Fidelity_Handbook.pdf"
 }

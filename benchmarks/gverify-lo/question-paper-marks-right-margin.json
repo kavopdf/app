@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/question-paper-marks-right-margin.pdf",
-  "render": "/scratch/tmp/lo-one-rae_mfbn/question-paper-marks-right-margin.pdf",
+  "render": "/scratch/tmp/lo-one-m5vbo4lo/question-paper-marks-right-margin.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "60_text_column_right_edge"
   ],
-  "engine": "a05b20eb05fe0fc8",
+  "engine": "f4ce54f257d15f1c",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": true,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 1.7,
+        "worst_dy": 0.1,
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 65
@@ -253,5 +253,5 @@
   },
   "document": "question-paper-marks-right-margin",
   "source_file": "/scratch/work/p2w/corpus/question-paper-marks-right-margin.pdf",
-  "render_file": "/scratch/tmp/lo-one-rae_mfbn/question-paper-marks-right-margin.pdf"
+  "render_file": "/scratch/tmp/lo-one-m5vbo4lo/question-paper-marks-right-margin.pdf"
 }

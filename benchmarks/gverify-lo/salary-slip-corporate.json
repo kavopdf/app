@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/salary-slip-corporate.pdf",
-  "render": "/scratch/tmp/lo-one-3zrzd0s1/salary-slip-corporate.pdf",
+  "render": "/scratch/tmp/lo-one-adk1d2_l/salary-slip-corporate.pdf",
   "passed": 44,
   "total": 47,
   "failed": [
@@ -8,7 +8,7 @@
     "53_embedded_faces",
     "59_shape_anchor"
   ],
-  "engine": "a05b20eb05fe0fc8",
+  "engine": "f4ce54f257d15f1c",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,8 +56,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -1.9,
-        "worst_dy": 3.8,
+        "med_dy": -1.8,
+        "worst_dy": 69.2,
         "med_dx": 0.5,
         "bad_pages": [
           0
@@ -175,7 +175,7 @@
     },
     "47_margins": {
       "source": 0.6,
-      "render": 0,
+      "render": 2,
       "ok": true
     },
     "48_image_area": {
@@ -275,12 +275,12 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.6,
-      "worst_unregistered": 0,
+      "worst_unregistered": 2,
       "margin_bad": [],
       "indent_bad": []
     }
   },
   "document": "salary-slip-corporate",
   "source_file": "/scratch/work/p2w/corpus/salary-slip-corporate.pdf",
-  "render_file": "/scratch/tmp/lo-one-3zrzd0s1/salary-slip-corporate.pdf"
+  "render_file": "/scratch/tmp/lo-one-adk1d2_l/salary-slip-corporate.pdf"
 }

@@ -9,20 +9,16 @@ Same source PDF, same instrument. Only the renderer differs.
 
     engine in the tree : f4ce54f257d15f1c
     Google on it       : 206 of 206 pairs
-    LibreOffice on it  : 189 of 206 pairs
-
-A pair whose two halves were measured on two engines is not a pair: the LibreOffice
-column describes the .docx an older engine wrote. Read a row as a construct Google
-drops only for the 189 pairs where both halves are on the engine above.
+    LibreOffice on it  : 206 of 206 pairs
 
 ## Where they disagree
 
 | check | LibreOffice fails | Google fails | who is stricter |
 |---|---:|---:|---|
-| `18_displacement` | 52 | 111 | **Google** |
+| `18_displacement` | 51 | 111 | **Google** |
 | `04_chars_missing` | 2 | 54 | **Google** |
 | `59_shape_anchor` | 16 | 51 | **Google** |
-| `60_text_column_right_edge` | 16 | 48 | **Google** |
+| `60_text_column_right_edge` | 15 | 48 | **Google** |
 | `45_char_accuracy` | 2 | 33 | **Google** |
 | `13_text_colours` | 1 | 32 | **Google** |
 | `17_matched_runs` | 2 | 26 | **Google** |
