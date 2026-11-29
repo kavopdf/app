@@ -1,9 +1,9 @@
 {
   "baseline_started": 1795959601.2345984,
-  "fixer_doing": "p2w.py: scoring 602_bookmarked_annual_report (12 in this pass)",
-  "fixer_doing_since": 1795963896.1681495,
+  "fixer_doing": "relay: probing soffice render failure on the 10 unmeasured documents",
+  "fixer_doing_since": 1795964561.2855785,
   "fixer_engine_at_claim": "f6814b7a",
-  "fixer_last_beat": 1795963896.1681502,
+  "fixer_last_beat": 1795964561.2855794,
   "fixer_started": 1795964357.2135766,
   "history": [
     {

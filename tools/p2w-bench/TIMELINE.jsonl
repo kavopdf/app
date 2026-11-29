@@ -13258,3 +13258,4 @@
 {"t": 1795964480.5341957, "ist": "20:31:20", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1795964480.9037912, "ist": "20:31:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1795964483.2770112, "ist": "20:31:23", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795964561.2828884, "ist": "20:32:41", "ev": "beat", "d": "relay: probing soffice render failure on the 10 unmeasured documents"}
