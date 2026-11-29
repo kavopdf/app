@@ -1,0 +1,49 @@
+### 1. the gate on the patched engine, before the producer runs
+  engine fingerprint : 2d3f1b5447c74137
+  scope of the change: docx, txt   (scope.py: both)
+  ENGINE CHANGED (docx): table measured on f4ce54f257d15f1c, the tree is 38bc2a3f85511ec2
+             An unmeasured change is not a pass. Re-measure, then --stamp.
+  ENGINE CHANGED (txt): table measured on 94a1bbbf417eb7d0, the tree is 2d3f1b5447c74137
+             An unmeasured change is not a pass. Re-measure, then --stamp.
+
+### 2. rank.py refuses while the converted corpus belongs to the previous engine
+rank.py: engine docx 38bc2a3f85511ec2, expecting 212 document(s), 1 exempt
+REFUSED: the converted corpus was built by engine f4ce54f257d15f1c, the tree is 38bc2a3f85511ec2
+         re-convert on this tree: python3 tools/p2w-bench/corpus-slice.py (repeat until DONE)
+Nothing was written to benchmarks/. The published table is untouched.
+
+### 3. corpus rebuilt on the patched engine (corpus-slice.py writes this stamp), then rank.py
+rank.py: engine docx 38bc2a3f85511ec2, expecting 212 document(s), 1 exempt
+rank.py: 213 rows, 213 scored; worst: 041122-Account_Opening_Form 98.65, Prakashan_Print_Fidelity_Handbook 98.19, Account_Opening_Form_Fillable_filled 97.62, one-page-rotated-180-degrees 81.64, 600_reviewed_invoice_with_annotations 61.86
+[07:42:49] re-applied 0 exemption(s) after the publish
+[07:42:49] published RANKING.csv into the repository
+rank.py: published 213 rows (0 exempt re-applied) to /scratch/work/CS-e2e/benchmarks/RANKING.csv
+rank.py: STATE.json engine 206fd79+7ab9f3c711, verdict 'OK: no regressions against baseline'
+rank.py: regress.py accepts this STATE.json as evidence (206fd79+7ab9f3c711, 212 document(s) scored) - --stamp can be earned
+rank.py: next: python3 tools/p2w-bench/measure_gate.py
+rank.py:       python3 tools/p2w-bench/regress.py --stamp --only docx
+
+### 4. regress.py --stamp
+  stamped docx to engine 2d3f1b5447c74137
+
+### 5. measure_gate.py
+docx   213/213 scored, 1 exempt, 0 blocking, 212 expected
+round  measurement 1, machine 1
+engine docx 38bc2a3f85511ec2, tree 38bc2a3f85511ec2
+READY - every document measured
+
+### 6. regress.py --check
+  engine fingerprint : 2d3f1b5447c74137
+  scope of the change: docx, txt   (scope.py: both)
+  ENGINE CHANGED (txt): table measured on 94a1bbbf417eb7d0, the tree is 2d3f1b5447c74137
+             An unmeasured change is not a pass. Re-measure, then --stamp.
+  docx: no document got worse, and no new one joined the debt
+  docx: 84 document(s) are still worse than the 15 Nov baseline at HEAD -
+        frozen, not forgiven: the table may pay that debt down, never up
+  txt : no document worse than baseline
+
+  corpus : could not be built (1) - the .docx checks cannot run
+    no java on PATH and no JAVA_HOME - run jdk-fetch.sh
+  google-safe : no construct Google ignores has spread
+  REFUSED. This commit would land a regression or an unmeasured engine.
+  There is no override. Fix the change or revert it.

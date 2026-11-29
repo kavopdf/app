@@ -69,9 +69,13 @@ RAW = "https://raw.githubusercontent.com/kavopdf/app/main/benchmarks/RANKING.csv
 BENCH = "/scratch/work/p2w/repo/tools/p2w-bench"
 
 
-def _write_state(S):
-    """The delivered copy and the repository's copy, from one dict."""
-    for p in (STATE, STATE_REPO):
+def _write_state(S, paths=None):
+    """The delivered copy and the repository's copy, from one dict.
+
+    `paths` exists so a caller that must not write into the repository (rank.py --dry-run, the
+    tests) writes the same bytes somewhere else instead of re-implementing the dump.
+    """
+    for p in (paths or (STATE, STATE_REPO)):
         try:
             json.dump(S, open(p, "w"), indent=1)
         except Exception as e:
@@ -90,9 +94,18 @@ def _result_files():
             if not f.endswith(".partial.json")]
 
 
-def sh(c, t=280):
+def sh(c, t=280, cwd=None):
+    # cwd DEFAULTS TO THE CALLER'S, AND FOR A git COMMAND THAT IS NOT GOOD ENOUGH.
+    # engine_id() below ran `git log` from whatever directory the cron happened to be in; the
+    # baseline cron copies this file into /scratch/work and runs it there, which is not a
+    # repository, so git wrote its complaint to stderr, sh() concatenates stderr into the
+    # return value, and benchmarks/STATE.json committed on 28 Nov records
+    #   "engine": "fatal: not a git repository (or any parent up to mount point /)..."
+    # regress.py's _measured_on_this_tree() compares that field against the live identity, so a
+    # completed measurement could never be accepted as evidence and --stamp could never be
+    # earned. One keyword argument, and the record can say what it measured.
     try:
-        r = subprocess.run(c, shell=True, capture_output=True, text=True, timeout=t)
+        r = subprocess.run(c, shell=True, capture_output=True, text=True, timeout=t, cwd=cwd)
         return r.returncode, (r.stdout or "") + (r.stderr or "")
     except subprocess.TimeoutExpired:
         return 124, "timeout"
@@ -200,6 +213,111 @@ def _expected_docs():
     return n + real - exempt
 
 
+def publish_ranking(src=None, dest=None):
+    """Copy a COMPLETED measurement into the repository, re-applying EXEMPT.json.
+
+    This is the body that used to sit inline in main(), moved out unchanged so that the second
+    producer of benchmarks/RANKING.csv (tools/p2w-bench/rank.py) publishes with THIS code instead
+    of a copy of it. A publish is a copy plus one exemption rule; a second implementation of it is
+    how two files in one commit come to disagree about the same run - which is the defect the
+    STATE/STATE_REPO comment above records.
+
+    Returns (ok, rows, exempted). ok is False when there is nothing to publish, and the caller is
+    expected to refuse rather than to continue quietly: main() logged "published RANKING.csv into
+    the repository" after a silent no-op for as long as the copy was guarded by os.path.exists().
+    """
+    src = src or RANK
+    dest = dest or os.path.join(HERE, "RANKING.csv")
+    if not os.path.exists(src):
+        return False, 0, 0
+    try:
+        shutil.copyfile(src, dest)
+    except Exception as e:
+        log("could not publish RANKING.csv: %s" % str(e)[:120])
+        return False, 0, 0
+    # EXEMPT.json IS THE AUTHORITY, AND THE MEASUREMENT DOES NOT KNOW IT.
+    #
+    # p2w.py writes share5=0.0 and problem=none for a document it could not measure, so
+    # 416_many_tiny_pages read as PERFECT in the table the whole pipeline is judged on - a 300-page
+    # document that EXEMPT.json says was never measured at all. Copying that file over the committed
+    # ranking put the lie back every time. Re-apply the exemption after the copy: blank the scores,
+    # name the problem "exempt", and let the corpus mean skip it instead of being dragged down by a
+    # zero that means "unknown".
+    n = 0
+    try:
+        ex_path = os.path.join(HERE, "..", "tools", "p2w-bench", "EXEMPT.json")
+        exempt = set()
+        if os.path.exists(ex_path):
+            exempt = set((json.load(open(ex_path, encoding="utf-8")).get("docx") or {}))
+        if exempt:
+            rows = list(csv.DictReader(open(dest, encoding="utf-8")))
+            if rows:
+                fields = list(rows[0].keys())
+                for r in rows:
+                    if r.get("document") in exempt:
+                        for k in ("share1", "share2", "share3", "share5", "share10",
+                                  "median_pt", "p90_pt", "max_pt", "text_recall"):
+                            if k in r:
+                                r[k] = ""
+                        r["problem"] = "exempt"
+                        n += 1
+                import io as _io
+                buf = _io.StringIO()
+                w = csv.DictWriter(buf, fieldnames=fields, lineterminator="\n")
+                w.writeheader()
+                w.writerows(rows)
+                open(dest, "w", encoding="utf-8", newline="").write(buf.getvalue())
+                log("re-applied %d exemption(s) after the publish" % n)
+    except Exception as e:
+        log("could not re-apply exemptions: %s" % e)
+    try:
+        n_rows = sum(1 for _ in csv.DictReader(open(dest, encoding="utf-8")))
+    except Exception:
+        n_rows = 0
+    log("published RANKING.csv into the repository")
+    return True, n_rows, n
+
+
+ENGINE_REL = "app/src/main/java/com/kavopdf/app/engine/"
+# git's sha1 of an empty input - the "no uncommitted diff" sentinel.
+EMPTY_SHA1 = "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+
+
+def engine_id(cwd=None):
+    """WHICH ENGINE PRODUCED THESE NUMBERS, as HEAD's engine commit plus the uncommitted diff.
+
+    The file recorded everything about the run except the one thing every later reader needs: what
+    it measured. Without it, round.py's release guard could only guess whether the tree it was
+    about to ship had ever been ratcheted - it inferred it from the attempt ledger's outcome list,
+    which is a proxy, and on 18 Nov that proxy said "reverted" about an engine that had been
+    ratcheted cleanly.
+
+    This is also the exact formula regress.py::_measured_on_this_tree() re-computes (regress.py
+    lines 409-418), and that equality is the ONLY evidence that lets regress.py --stamp accept a
+    measurement made in the working tree before the commit that carries it. So the two must agree
+    character for character, and this function must never return git's stderr as if it were an id:
+    a failed git call is "unknown", which _measured_on_this_tree() will refuse, which is correct.
+    """
+    cwd = cwd or os.path.dirname(HERE)
+    try:
+        rc, out = sh("git log -1 --format=%h -- " + ENGINE_REL, 30, cwd=cwd)
+        if rc != 0:
+            return "unknown"
+        h = (out or "").strip().splitlines()[-1].strip() if (out or "").strip() else ""
+        if not h or " " in h or "fatal" in h:
+            return "unknown"
+        rc, out = sh("{ git diff -- " + ENGINE_REL + "; git diff --cached -- " + ENGINE_REL +
+                     "; } | sha1sum", 60, cwd=cwd)
+        d = ((out or "").split() or [""])[0]
+        if rc != 0 or len(d) != 40 or any(c not in "0123456789abcdef" for c in d):
+            return h
+        if d != EMPTY_SHA1:
+            return "%s+%s" % (h, d[:10])
+        return h
+    except Exception:
+        return "unknown"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--budget", type=int, default=250)
@@ -210,25 +328,7 @@ def main():
     if a.ratchet_only:
         r = ratchet(); print(json.dumps(r, indent=1)); return 0
 
-    # WHICH ENGINE PRODUCED THESE NUMBERS. The file recorded everything about the run except the
-    # one thing every later reader needs: what it measured. Without it, round.py's release guard
-    # could only guess whether the tree it was about to ship had ever been ratcheted - it inferred
-    # it from the attempt ledger's outcome list, which is a proxy, and on 18 Nov that proxy said
-    # "reverted" about an engine that had been ratcheted cleanly. Record the identity, including
-    # the uncommitted diff, and the guard can ask the exact question instead.
-    def _engine_id():
-        try:
-            h = sh("git log -1 --format=%h -- app/src/main/java/com/kavopdf/app/engine/", 30)[1].strip()
-            d = sh("{ git diff -- app/src/main/java/com/kavopdf/app/engine/; "
-                   "git diff --cached -- app/src/main/java/com/kavopdf/app/engine/; } | sha1sum", 60)[1]
-            d = (d.split() or [""])[0]
-            if d and d != "da39a3ee5e6b4b0d3255bfef95601890afd80709":
-                return "%s+%s" % (h, d[:10])
-            return h or "unknown"
-        except Exception:
-            return "unknown"
-
-    S = dict(ran_at=time.strftime("%Y-%m-%dT%H:%M:%S"), engine=_engine_id(), layers={})
+    S = dict(ran_at=time.strftime("%Y-%m-%dT%H:%M:%S"), engine=engine_id(), layers={})
 
     # ---- layer 1: ground truth ----
     # The instrument needs scipy, and on a fresh pod it is not installed yet: p2w.py
@@ -358,48 +458,9 @@ def main():
     # Published only when the measurement is complete, for the same reason the verdict refuses to
     # speak on a partial one: a ranking half-written is worse than a ranking one run old.
     if S["layers"]["measurement"].get("complete"):
-        try:
-            if os.path.exists(RANK):
-                dest = os.path.join(HERE, "RANKING.csv")
-                shutil.copyfile(RANK, dest)
-                # EXEMPT.json IS THE AUTHORITY, AND THE MEASUREMENT DOES NOT KNOW IT.
-                #
-                # p2w.py writes share5=0.0 and problem=none for a document it could not measure, so
-                # 416_many_tiny_pages read as PERFECT in the table the whole pipeline is judged on -
-                # a 300-page document that EXEMPT.json says was never measured at all. Copying that
-                # file over the committed ranking put the lie back every time. Re-apply the exemption
-                # after the copy: blank the scores, name the problem "exempt", and let the corpus mean
-                # skip it instead of being dragged down by a zero that means "unknown".
-                try:
-                    ex_path = os.path.join(HERE, "..", "tools", "p2w-bench", "EXEMPT.json")
-                    exempt = set()
-                    if os.path.exists(ex_path):
-                        exempt = set((json.load(open(ex_path, encoding="utf-8")).get("docx") or {}))
-                    if exempt:
-                        rows = list(csv.DictReader(open(dest, encoding="utf-8")))
-                        if rows:
-                            fields = list(rows[0].keys())
-                            n = 0
-                            for r in rows:
-                                if r.get("document") in exempt:
-                                    for k in ("share1", "share2", "share3", "share5", "share10",
-                                              "median_pt", "p90_pt", "max_pt", "text_recall"):
-                                        if k in r:
-                                            r[k] = ""
-                                    r["problem"] = "exempt"
-                                    n += 1
-                            import io as _io
-                            buf = _io.StringIO()
-                            w = csv.DictWriter(buf, fieldnames=fields, lineterminator="\n")
-                            w.writeheader()
-                            w.writerows(rows)
-                            open(dest, "w", encoding="utf-8", newline="").write(buf.getvalue())
-                            log("re-applied %d exemption(s) after the publish" % n)
-                except Exception as e:
-                    log("could not re-apply exemptions: %s" % e)
-                log("published RANKING.csv into the repository")
-        except Exception as e:
-            log("could not publish RANKING.csv: %s" % str(e)[:120])
+        ok, _rows, _ex = publish_ranking()
+        if not ok:
+            log("could not publish RANKING.csv: no completed measurement at " + RANK)
 
     # ---- verdict ----
     #

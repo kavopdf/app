@@ -1730,7 +1730,16 @@ def results():
     """
     return [f for f in glob.glob(DIST+"/*.json") if not f.endswith(".partial.json")]
 
-def rank():
+def rank(out_dir=None):
+    """Write the published table for the documents measured so far.
+
+    `out_dir` is the ONLY change: the directory the table is written into, defaulting to
+    /scratch/output exactly as before. It exists so tools/p2w-bench/rank.py can call THIS function
+    - the one implementation of the score and of the 21-column layout - and then publish the file
+    through gate.py, instead of writing a second table writer that could disagree with this one.
+    A partial measurement still goes to RANKING.partial.csv and still leaves the published table
+    alone, whatever out_dir is.
+    """
     seen={}; errs={}
     for f in results():
         try: d=json.load(open(f))
@@ -1767,7 +1776,8 @@ def rank():
                 if os.path.basename(_p)[:-4] not in _exempt])
     have = len(seen) + len(errs)
     complete = (want > 0 and have >= want)
-    out_path = '/scratch/output/RANKING.csv' if complete else '/scratch/output/RANKING.partial.csv'
+    _od = out_dir or '/scratch/output'
+    out_path = _od + '/RANKING.csv' if complete else _od + '/RANKING.partial.csv'
     if not complete:
         log(f"  PARTIAL: {have} of {want} measured - writing {os.path.basename(out_path)}, "
             f"the published RANKING.csv is untouched")
