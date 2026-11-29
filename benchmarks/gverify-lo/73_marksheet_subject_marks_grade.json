@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/73_marksheet_subject_marks_grade.pdf",
-  "render": "/scratch/tmp/lo-one-hv2y6w63/73_marksheet_subject_marks_grade.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-jaofvxqw/73_marksheet_subject_marks_grade.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "a05b20eb05fe0fc8",
-  "ok": false,
+  "failed": [],
+  "engine": "f4ce54f257d15f1c",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,15 +49,13 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": 3.7,
-        "worst_dy": 3.7,
+        "med_dy": 0.0,
+        "worst_dy": 0.8,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 64
       }
     },
@@ -255,5 +251,5 @@
   },
   "document": "73_marksheet_subject_marks_grade",
   "source_file": "/scratch/work/p2w/corpus/73_marksheet_subject_marks_grade.pdf",
-  "render_file": "/scratch/tmp/lo-one-hv2y6w63/73_marksheet_subject_marks_grade.pdf"
+  "render_file": "/scratch/tmp/lo-one-jaofvxqw/73_marksheet_subject_marks_grade.pdf"
 }
