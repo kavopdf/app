@@ -16,7 +16,7 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below. 
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 36 item(s) you can close - run pending.py and take them in its order before the class below. 
 
 ## Agents deployed and not yet accounted for
 
@@ -31,14 +31,14 @@ unfinished work, not as a result.
 | 60 a-01 | 60 and font-metric family: only 2 of 5 solo-60 documents are earned; 04/45/13/17 are not one construct; 14 refutations tabulated |  |  | 10:46 |  | running |  |
 | 60_tA-01 | 60_text_column_right_edge | A | font embedding path + insertion points + subset metrics | 12:49 | 13:05 | landed | FINDINGS/60-EMBED-IS-A-NO-OP-IN-GOOGLE-29NOV-fixer.md |
 | 47_mB-01 | 47_margins | B | is the 3-unregistered-run failure a duplicate-key mispair on 380 | 12:51 | 14:11 | landed | FINDINGS/47-MARGINS-380-IS-A-FACE-NOT-A-MISPAIR-29NOV-fixer.md |
+| 18_dcensus-01 | 18_displacement | census | for every document failing only 18_displacement, which mechanism and w | 14:01 | a census with a ranked mechanism and the fix site, in FINDINGS/ | running |  |
+| gatethird leg-01 | gate | third leg | what does regress.py --check's engine stamp need, and why is there no  | 14:01 | a working producer with tests, in FINDINGS/ | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `06:48` agent landed: t09_page_furniture / B -> FINDINGS/29NOV-PRAKASHAN-DUP-TABLE.md
-- `06:49` attempt 24 on t01_word_accuracy -> lead (0/1 moved)
 - `08:13` attempt 12 on 00_page_count -> lead
 - `08:13` attempt 13 on 00_page_count -> lead
 - `08:13` agent deployed: 18_displacement / A - which single engine mechanism explains 18_displacement on the docs that fail it 
@@ -62,6 +62,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `14:00` attempt 146 on 18_displacement -> lead
 - `14:00` attempt 1 on t06_encoding -> lead
 - `14:00` attempt 2 on none -> lead
+- `14:01` agent deployed: 18_displacement / census - for every document failing only 18_displacement, which mechanism and which code 
+- `14:01` agent deployed: gate / third leg - what does regress.py --check's engine stamp need, and why is there no producer -
 
 ## Where the rest of the state lives
 

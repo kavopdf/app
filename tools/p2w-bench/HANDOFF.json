@@ -124,9 +124,17 @@
   {
    "at": "14:00",
    "text": "attempt 2 on none -> lead"
+  },
+  {
+   "at": "14:01",
+   "text": "agent deployed: 18_displacement / census - for every document failing only 18_displacement, which mechanism and which code "
+  },
+  {
+   "at": "14:01",
+   "text": "agent deployed: gate / third leg - what does regress.py --check's engine stamp need, and why is there no producer -"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below. ",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 36 item(s) you can close - run pending.py and take them in its order before the class below. ",
  "agents": [
   {
    "id": "18_d-01",
@@ -234,6 +242,28 @@
    "finding": "FINDINGS/47-MARGINS-380-IS-A-FACE-NOT-A-MISPAIR-29NOV-fixer.md",
    "deployed_at": "2026-11-29T12:51",
    "landed_at": "2026-11-29T12:51"
+  },
+  {
+   "id": "18_dcensus-01",
+   "class": "18_displacement",
+   "angle": "census",
+   "question": "for every document failing only 18_displacement, which mechanism and which code site - delivered 26 solo docs, row-height quantisation, DocxWriter.java:6601",
+   "expected": "a census with a ranked mechanism and the fix site, in FINDINGS/",
+   "deployed": "14:01",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-11-29T14:01"
+  },
+  {
+   "id": "gatethird leg-01",
+   "class": "gate",
+   "angle": "third leg",
+   "question": "what does regress.py --check's engine stamp need, and why is there no producer - delivered rank.py + ten refusals + STATE.json engine field was git stderr",
+   "expected": "a working producer with tests, in FINDINGS/",
+   "deployed": "14:01",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-11-29T14:01"
   }
  ],
  "run": {

@@ -6,6 +6,9 @@
  "ended": null,
  "attempts": 2,
  "kept": 0,
- "agents": [],
+ "agents": [
+  "18_dcensus-01",
+  "gatethird leg-01"
+ ],
  "docs_improved": 0
 }
