@@ -82,15 +82,20 @@ spacer split at `:6183` — move a length out of a property Google does not hono
   (glyph height − declared line), and nothing has yet measured that on a second document. Landing the
   constant would be fitting one document.
 - `regress.py --check` needs a full-corpus docx re-measure — 2 `corpus-slice.py` calls (~8 min) plus
-  `score-slice.py` (~43 min) — and that does not fit beside a build-and-measure loop in one 90-minute
-  slot (`BLOCKERS.md` 2026-11-29 23:45 says the same about every docx-side change).
+  `score-slice.py`, which the 30 Nov 01:24 relay measured at **2.8 s/doc, ~10 min, not the 43 min the
+  23:45 row assumed**. That does fit in a slot, so this is now a sequencing job, not a budget wall.
 - The Google half is now cheap and proved: **15 s a document, no `s3key`**, so the next run can measure
   the second document's reserve in the time this one spent on the first.
 
 ## Next run, concretely
 
-1. `probe-docx.sh brochure-3col-with-sidebar-box` (0.9/4.1, the other near-miss) and `dy.py` it. If its
-   step is at a drop cap too, the function has a second point.
+1. ~~`probe-docx.sh brochure-3col-with-sidebar-box`~~ — **done in this same run and it is NOT a drop
+   cap.** Its 18_displacement is a +0.306 pt/row gradient in a bottom-anchored sidebar, and the
+   `w:line -> w:before` correction was tried and doubled the gradient. See
+   `FINDINGS/18_displacement-BROCHURE-SIDEBAR-IS-NOT-A-DROPCAP-AND-THE-PITCH-LAW-INVERTS-0215-fixer.md`.
+   **The curve below still has one point on it** — the second point has to come from a document that
+   actually opens with a decorative initial (`annual-review-2col-uneven-columns` is named as one in
+   `DocxWriter.java:1666`).
 2. Add the arithmetic at `DocxWriter.java:155-176`, then the full-corpus measure in a slot of its own:
    2 `corpus-slice.py` calls, `score-slice.py` to DONE, `rank.py`, `regress --stamp --only docx`,
    `regress --check`.

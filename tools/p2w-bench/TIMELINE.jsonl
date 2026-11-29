@@ -13693,3 +13693,11 @@
 {"t": 1795986680.4585605, "ist": "02:41:20", "ev": "beat", "d": "attempt 4: does the +15 twip row reserve generalise? 341 and 342"}
 {"t": 1795986783.010893, "ist": "02:43:03", "ev": "beat", "d": "writing the row-reserve finding"}
 {"t": 1795986785.1326668, "ist": "02:43:05", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795986788.4147663, "ist": "02:43:08", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1795986788.5389068, "ist": "02:43:08", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795986788.6500843, "ist": "02:43:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795986789.3516328, "ist": "02:43:09", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1795986821.2633832, "ist": "02:43:41", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795986823.4181104, "ist": "02:43:43", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1795986823.7489972, "ist": "02:43:43", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795986826.0293958, "ist": "02:43:46", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
