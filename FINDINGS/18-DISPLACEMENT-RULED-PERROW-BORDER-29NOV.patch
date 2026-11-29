@@ -1,0 +1,189 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index b0e4800d..79892759 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -52,6 +52,22 @@ public final class DocxWriter {
+     private static final double TWIPS_PER_PT = 20.0;
+     /** How far under a pitch-bound row's own pitch w:trHeight is declared (see the row loop). */
+     private static final int ROW_RUNG_UNDER_TW = 10;
++    /**
++     * The renderer's own row grid, in twips: 0.75 pt, one CSS pixel.
++     *
++     * <p>MEASURED, not chosen. Google lays a declared {@code w:trHeight} on this grid and never
++     * off it: 15 documents, {@code laid = 0.75 * round((trHeight + rule) / 0.75)} fits 9 of 10
++     * where the declaration binds, including three that snap DOWN
++     * (FINDINGS/18DISPLACEMENT-COUNT-0125-27NOV.md, section 5). So a row whose declaration is
++     * not on the grid is laid at a pitch the page never drew, by up to half a rung, and the
++     * error is one-signed per row and accumulates down the table.
++     *
++     * <p>It is not a height constant of the refuted kind (ROW_RUNG_UNDER_TW): that took a fixed
++     * 10 twips off every pitch-bound row whatever rule the row carried. This is the renderer's
++     * quantisation and it is applied to a value that has already been netted of that row's own
++     * rule - see the row loop.
++     */
++    private static final int ROW_RUNG_TW = 15;
+     /** A row gives up a rung only when its own text leaves at least this much below it. */
+     private static final int FOOT_ROOM_MIN_TW = 100;
+     /** The share of a table gap moved from w:line (Google draws 21.6 %) into w:before (1:1). */
+@@ -153,13 +169,26 @@ public final class DocxWriter {
+ 
+     /** One paragraph's {@code w:spacing}, in the construct the mode selects. */
+     private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst) {
++        return spacing(beforeTw, lineTw, 0, size, auto, pageFirst);
++    }
++
++    /**
++     * The same spacing with a {@code w:after}, which is how a cell's content is made to reach the
++     * bottom of a row whose declaration was declared net of its own rule (see the row loop).
++     *
++     * <p>{@code w:after} sits BELOW the line box, so it grows the cell without moving the
++     * baseline - which is the whole point: the row's bottom rule moves to the row's new bottom
++     * edge and the text stays where the page drew it, so nothing is stranded.
++     */
++    private static String spacing(int beforeTw, int lineTw, int afterTw, float size, boolean auto,
++                                  boolean pageFirst) {
+         if (!auto) {
+             return "<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\""
+-                    + beforeTw + "\" w:after=\"0\" w:line=\"" + lineTw
++                    + beforeTw + "\" w:after=\"" + Math.max(0, afterTw) + "\" w:line=\"" + lineTw
+                     + "\" w:lineRule=\"exact\"/>";
+         }
+         int boxTw = (int) Math.round(AUTO_LINE_EM * Math.max(1f, size) * TWIPS_PER_PT);
+-        long b = (long) beforeTw + lineTw - boxTw;
++        long b = (long) beforeTw + lineTw - boxTw - Math.max(0, afterTw);
+         // The PAGE'S FIRST LINE is the one line whose baseline is not carried by the pitch
+         // above it: it is placed absolutely, at `before` + LINE_BASE * box. Auto's box is
+         // 1.15 em against the hairline's 0.069 em, so at the same `before` its baseline
+@@ -6441,6 +6470,13 @@ public final class DocxWriter {
+         // The height this table is really written at: the sum of the row heights below. It is
+         // what the page budget must read (see the flow charge after the loop).
+         int writtenRowsTw = 0;
++        // THE RUNG CARRY - see the per-row border block in the row loop. The page's cumulative
++        // demand and the cumulative height actually declared, both in twips, so that a pitch
++        // that is not a whole number of rungs is absorbed by the rows that follow instead of
++        // accumulating down the table. Reset per table: a table is laid from its own top.
++        long rungPageTw = 0;
++        int rungLaidTw = 0;
++        boolean tableRungOk = !t.hasParas();
+         // WHAT THE LAST ROW LEAVES UNDER ITS OWN TEXT - see the flow anchor after the table.
+         // Only the last row can be seen by the flow, because it is the only one the next
+         // paragraph is spaced from.
+@@ -6599,12 +6635,84 @@ public final class DocxWriter {
+                 }
+             }
+             if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW) rowHeightTw -= ROW_RUNG_UNDER_TW;
+-            // The budget is charged what the renderer will LAY OUT, which is the content plus
+-            // the rule - not the content alone. Charging the content alone under-measures every
+-            // ruled table by one rule a row, and this is the number the flow after the table is
+-            // placed from.
+-            writtenRowsTw += Math.max(0, Math.max(pitchTwHere,
+-                    Math.max(rowTwHere, rowLineTw) + ruleTwHere));
++            // ---------------------------------------------------------------- PER-ROW BORDER
++            //
++            // THE ROW'S RULE IS PART OF THE ROW, AND THE DECLARATION HAS TO BE NET OF IT.
++            //
++            // A ruled row carries two horizontal borders - the one above it and the one below -
++            // and the two renderers put them in DIFFERENT places relative to the declared box:
++            //
++            //   LibreOffice   row = max(w:trHeight, cell content + rule)     the rule is INSIDE
++            //   Google        row = rung( w:trHeight + rule )              the rule is OUTSIDE
++            //
++            // Both forms are measured. The LibreOffice form is the engine's own note above and
++            // this run re-measured it on synthetic tables (trHeight 280 + content 197 lays 14.00
++            // pt; the same table with content 285 lays 14.60 = 14.25 + 0.375, one rule; the same
++            // pitch with the border at sz 24 instead of sz 3 lays 14.00 pt, i.e. the declaration
++            // still binds). The Google form is 18DISPLACEMENT-COUNT-0125's law, fitted on 10
++            // documents where the declaration binds: 303's box is 15.00 = 20 rungs and Google
++            // lays 15.75 = 21, and the +0.75 is exactly that row's two 0.375 pt rules.
++            //
++            // So ONE declaration cannot be right for both, and the difference is one rule a row:
++            // declare the page's pitch and LibreOffice is exact while Google is one rule too tall
++            // (320: 21 rows, +1.00 pt a row, worst_dy 16.2); declare the pitch less that rule and
++            // Google is exact while LibreOffice is one rule too SHORT - and a row that is short has
++            // moved its bottom rule up through text that did not move, which is the 320 refutation
++            // (46_text_crossing_rule, 59_shape_anchor).
++            //
++            // THE WAY OUT IS TO FILL THE ROW. If the cell's own content is made to reach the
++            // row's new bottom edge, then LibreOffice's floor (content + rule) is the same number
++            // as Google's (trHeight + rule), the row is laid at that one number by both, and
++            // the bottom rule lands where the row ends rather than being stranded above it. The
++            // fill goes in w:AFTER, below the text, so the baseline - which is w:before plus
++            // LINE_BASE of the box - does not move.
++            //
++            // The invariant, per row r, in twips:
++            //     rule_r  = the row's own half-sum horizontal rule (ruleTwHere, above)
++            //     laid_r  = ROW_RUNG_TW * round(pitch_r / ROW_RUNG_TW)   the rung nearest the page
++            //     trHeight_r = laid_r - rule_r            Google: laid_r + rule_r = laid_r
++            //     content_r  = laid_r - rule_r            LibreOffice: content_r + rule_r = laid_r
++            //     cellAfter  = content_r - (before + box), never below 0
++            //
++            // A row is written this way only when its declaration binds (pitchBinds: its content
++            // is at or under the pitch, which is the only case the two renderers disagree on),
++            // only when the cell really is one line (rowParts == 1) and only in a table with no
++            // paragraph list (t.hasParas() false), because the fill is a property of the single
++            // paragraph this writer places in the cell. Every other row keeps the declaration it
++            // had, so a table that already lays right is not touched.
++            int rowLaidTw = rowHeightTw;
++            int rowFillTw = 0;
++            if (tableRungOk && rowTwHere > 0) {
++                int wantTw = Math.max(pitchTwHere, rowLineTw + ruleTwHere);
++                rungPageTw += wantTw;
++                if (rowParts == 1) {
++                    // THE RUNG IS TAKEN ON THE CUMULATIVE DEMAND, NOT ON THIS ROW ALONE.
++                    //
++                    // 320's pitch is 14.00 pt and the renderer's rung is 0.75 pt: 14.00 is not
++                    // on the grid, so every row declared on its own rounds to 14.25 and the
++                    // table still ramps +0.25 pt a row - 4.0 pt by the sixteenth row, which is
++                    // past 18_displacement's 2.975 pt tolerance at 8.5 pt. Carrying the
++                    // remainder makes the rows that follow give back what this one rounded up:
++                    // two rows at 14.25 then one at 13.50 averages exactly 14.00, and the
++                    // running error never exceeds half a rung (0.375 pt) anywhere in the table.
++                    // That is the whole difference between "each row is nearly right" and "the
++                    // table ends where the page ends".
++                    int laidTw = ROW_RUNG_TW * Math.round(rungPageTw / (float) ROW_RUNG_TW)
++                            - rungLaidTw;
++                    int declTw = laidTw - ruleTwHere;
++                    int fillTw = laidTw - ruleTwHere;
++                    if (declTw > 0 && fillTw > 0 && laidTw > 0) {
++                        rowLaidTw = laidTw;
++                        rowFillTw = fillTw;
++                        rowHeightTw = declTw;
++                    }
++                }
++                rungLaidTw += rowLaidTw;
++            }
++            // The budget is charged what the renderer will LAY OUT - the laid rung, which is what
++            // both renderers above lay for this row - and not the declaration, which is now one
++            // rule under it. The flow after the table is placed from this number.
++            writtenRowsTw += Math.max(0, rowLaidTw);
+             // THE ROW'S OWN TOP EDGE IN THE PAGE'S COORDINATES, when the pass that built the
+             // table measured the row edges. The cells below are placed from it.
+             //
+@@ -7071,10 +7179,15 @@ public final class DocxWriter {
+                     c += span;
+                     continue;
+                 }
++                // THE FILL, per cell: whatever the row's new box leaves under the text goes into
++                // w:after, so content = laid - rule and LibreOffice's floor is the laid row.
++                int cellAfterTw = rowFillTw > 0
++                        ? Math.max(0, rowFillTw - cellBeforeTw - cellBoxTw) : 0;
+                 inner.append("</w:tcPr>")
+                         .append("<w:p><w:pPr><w:pStyle w:val=\"TableText\"/>")
+                         .append("<w:snapToGrid w:val=\"0\"/>")
+-                        .append(spacing(cellBeforeTw, cellBoxTw, cellSz, autoCellBoxes(), false));
++                        .append(spacing(cellBeforeTw, cellBoxTw, cellAfterTw, cellSz,
++                                autoCellBoxes(), false));
+                 if (insetTw > 0) inner.append("<w:ind w:left=\"").append(insetTw).append("\"/>");
+                 inner.append("</w:pPr>");
+                 if (!cell.isEmpty()) {
+@@ -7172,7 +7285,9 @@ public final class DocxWriter {
+                 c += span;
+             }
+             if (r == keepRows - 1) {
+-                lastRowHeightTw = rowHeightTw;
++                // The anchor is the box bottom the RENDERER lays, which is the laid rung - not the
++                // declaration, which is now one rule under it.
++                lastRowHeightTw = rowLaidTw;
+                 lastRowTopPagePt = rowTopPagePt;
+             }
+             inner.append("</w:tr>");
