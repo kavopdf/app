@@ -29,9 +29,9 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | Prakashan_Print_Fidelity_Handbook | 98.19 | -0.1 | 11.5 | 0.0 | 27.0% |
 | Account_Opening_Form_Fillable_fill | 97.62 | 3.1 | -17.8 | 2.0 | 66.0% |
 | one-page-rotated-180-degrees | 81.64 | 0.0 | 0.0 | 0.0 | 23.0% |
-| 600_reviewed_invoice_with_annotati | 61.86 | 0.0 | 102.2 | 22.0 | 1.0% |
+| 600_reviewed_invoice_with_annotati | 61.86 | 0.0 | 102.2 | 14.0 | 0.0% |
 | 601_fillable_admission_form | 52.39 | 0.0 | 26.9 | 15.0 | 8.0% |
-| 360_restaurant_menu | 50.18 | 0.0 | 0.0 | 0.0 | 16.0% |
+| 360_restaurant_menu | 50.18 | 0.0 | 0.0 | 0.0 | 3.0% |
 | table-with-no-header-row | 47.48 | 0.0 | 0.0 | 0.0 | 0.0% |
 | boq-tender-bill-of-quantities | 41.95 | 0.5 | 0.0 | 1.0 | 0.0% |
 | very-long-single-column-table | 41.14 | 0.0 | 0.0 | 0.0 | 0.0% |
@@ -48,7 +48,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | mutual-fund-statement | 27.8 | 0.0 | 0.0 | 0.0 | 0.0% |
 | property-tax-receipt | 27.45 | 0.0 | 0.0 | 0.0 | 0.0% |
 | marksheet-university-consolidated | 27.14 | 0.0 | 0.0 | 0.0 | 0.0% |
-| 71_invoice_space_aligned_no_rules | 26.99 | 0.0 | 3.4 | 5.0 | 0.0% |
+| 71_invoice_space_aligned_no_rules | 26.99 | 0.0 | 1.4 | 4.0 | 0.0% |
 | 75_merged_header_cell_three_column | 26.77 | 0.0 | 0.0 | 0.0 | 0.0% |
 | form16-part-b | 26.45 | 0.0 | 0.0 | 0.0 | 0.0% |
 | insurance-policy-schedule | 22.66 | 0.0 | 0.0 | 0.0 | 0.0% |

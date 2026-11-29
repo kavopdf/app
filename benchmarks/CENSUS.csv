@@ -3,9 +3,9 @@ document,problem,share5,max_pt,worst_page,pages,src_chars,docx_chars,src_images,
 Prakashan_Print_Fidelity_Handbook,content-missing-nothing-in-its-place,98.19,731.52,9,10,23231,10995,300,33,1280,13,316,0,300,images-mostly-missing,-0.1,11.5,0.0,27.0
 Account_Opening_Form_Fillable_filled,content-missing-partly-replaced,97.62,358.08,7,9,48936,48702,1,1,2534,26,659,0,1,none-identified,3.1,-17.8,2.0,66.0
 one-page-rotated-180-degrees,content-missing-partly-replaced,81.64,177.6,2,2,1951,1923,0,0,42,2,59,0,0,none-identified,0.0,0.0,0.0,23.0
-600_reviewed_invoice_with_annotations,content-missing-partly-replaced,61.86,63.84,1,1,776,831,0,0,23,2,50,6,0,annotations-present,0.0,102.2,22.0,1.0
+600_reviewed_invoice_with_annotations,content-missing-partly-replaced,61.86,63.84,1,1,776,831,0,0,23,2,50,6,0,annotations-present,0.0,102.2,14.0,0.0
 601_fillable_admission_form,content-missing-partly-replaced,52.39,27.84,1,1,562,539,0,0,13,0,0,0,0,none-identified,0.0,26.9,15.0,8.0
-360_restaurant_menu,content-missing-partly-replaced,50.18,46.08,1,1,1778,2116,0,0,45,2,82,0,0,none-identified,0.0,0.0,0.0,16.0
+360_restaurant_menu,content-missing-partly-replaced,50.18,46.08,1,1,1778,2116,0,0,45,2,82,0,0,none-identified,0.0,0.0,0.0,3.0
 table-with-no-header-row,content-present-wholly-displaced,47.48,15.84,1,1,1731,1520,0,0,38,1,208,0,0,none-identified,0.0,0.0,0.0,0.0
 boq-tender-bill-of-quantities,content-partly-lost-and-displaced,41.95,15.84,1,1,2794,2643,0,0,38,1,156,0,0,none-identified,0.5,0.0,1.0,0.0
 very-long-single-column-table,content-present-wholly-displaced,41.14,14.88,3,3,5112,4611,0,0,129,3,495,0,0,none-identified,0.0,0.0,0.0,0.0
@@ -22,7 +22,7 @@ price-list-2col-dense-right-aligned,content-present-wholly-displaced,27.89,8.64,
 mutual-fund-statement,content-present-wholly-displaced,27.8,9.6,1,2,3995,3779,0,0,89,4,217,0,0,none-identified,0.0,0.0,0.0,0.0
 property-tax-receipt,content-present-wholly-displaced,27.45,18.24,1,1,1609,1490,0,0,43,2,99,0,0,none-identified,0.0,0.0,0.0,0.0
 marksheet-university-consolidated,content-present-wholly-displaced,27.14,8.64,1,1,1566,1404,0,0,54,3,151,0,0,none-identified,0.0,0.0,0.0,0.0
-71_invoice_space_aligned_no_rules,content-present-wholly-displaced,26.99,11.52,1,1,1441,1464,0,0,2,2,58,0,0,none-identified,0.0,3.4,5.0,0.0
+71_invoice_space_aligned_no_rules,content-present-wholly-displaced,26.99,11.52,1,1,1441,1464,0,0,2,2,58,0,0,none-identified,0.0,1.4,4.0,0.0
 75_merged_header_cell_three_columns,content-present-wholly-displaced,26.77,20.16,1,1,743,785,0,0,21,1,48,0,0,none-identified,0.0,0.0,0.0,0.0
 form16-part-b,content-present-wholly-displaced,26.45,7.2,2,2,2822,2664,0,0,51,2,124,0,0,none-identified,0.0,0.0,0.0,0.0
 insurance-policy-schedule,content-present-wholly-displaced,22.66,8.64,1,1,1817,1716,0,0,249,3,98,0,0,none-identified,0.0,0.0,0.0,0.0
