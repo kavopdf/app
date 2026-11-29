@@ -13009,3 +13009,8 @@
 {"t": 1795955844.0312812, "ist": "18:07:24", "ev": "beat", "d": "p2w.py: scoring 360_restaurant_menu (12 in this pass)"}
 {"t": 1795956145.6336489, "ist": "18:12:25", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1795956151.8040369, "ist": "18:12:31", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795956164.0823195, "ist": "18:12:44", "ev": "attempt", "d": "18_displacement -> partial"}
+{"t": 1795956164.8471012, "ist": "18:12:44", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795956165.562168, "ist": "18:12:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795956167.3366146, "ist": "18:12:47", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1795956168.2918432, "ist": "18:12:48", "ev": "beat", "d": "attempt.py: recording an attempt"}
