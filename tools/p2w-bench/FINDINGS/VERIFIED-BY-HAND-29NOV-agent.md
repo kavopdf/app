@@ -73,3 +73,44 @@ on documents whose answer is already known, before any run relies on it.
 **The 84-regression attribution** (two commits, partition exact, 0 of 96 regressed where neither fires) was
 **not** re-measured here. It is a partition over 214 documents and needs the corpus built; this session had
 no Java. **It is recorded as the report states it, not as verified.**
+
+## CORRECTION - the mono fix is refuted. Section 1 of this file is wrong about what it buys.
+
+**The 06:05 run rebuilt the rename on the current tree, added the hyphenated spelling, and measured both
+documents in Google with the FULL instrument** - `gverify.py --collect --docx` passes `--docx` to
+`verify_google.py`, so `53_embedded_faces` is scored instead of skipped:
+
+    document                          before (store, a05b20eb)   after (Google, patched 3b282c31)
+    380_runbook_terminal_output       41/42 - 47_margins          41/42 - 53_embedded_faces
+    392_statistical_console_output    41/42 - 47_margins          41/42 - 53_embedded_faces
+
+**`47_margins` does pass now - the monospace grid holds, which is what the rename was for. And
+`53_embedded_faces` fails, because the .docx now names a face whose embedded metrics do not match the face the
+page drew. The instrument scores both, so both documents are exactly as far from clean as they were.
+50 -> 50, not 50 -> 52.**
+
+**And the rule that predicted this was already written down.** `VERIFY-GOOGLE.md`:
+
+> Without `--docx`, `53_embedded_faces` and `54_image_dpi` pass unmeasured, and a face change then reads as
+> 42 of 42 when the full instrument says 41/42. **That exact hole is what made the font-map lead look landed on
+> 27 Nov.**
+
+**That sentence names this lead.** It was measured around anyway - by the earlier run that claimed 42/42, and
+then again by this file, which copied the claim into section 1 as though it were established.
+
+**What section 1 got right and what it got wrong.** The `BASE14` table really has no DejaVu entry of any
+spelling, and the dash-stripped lookup really already exists - both were read from the source here and both
+hold. **What does not hold is the consequence.** A table entry that changes a face name does not move a document
+towards clean when the instrument scores the face's embedded metrics too. **The gap is real; the prize is zero.**
+
+**The hyphen gap is real and currently unpayable.** `faceName()` split the name at the first `-` before looking
+it up, so `IKCJUC+DejaVu-Sans-Mono` was read as family `DejaVu`, missed the table, and was written into
+`w:rFonts` whole - 75 runs on `Prakashan_Print_Fidelity_Handbook`. Folding the key to letters-and-digits and
+looking the whole name up before the split does fix that, byte-verified: 75 runs `DejaVu-Sans-Mono` -> 75 runs
+`Courier New`. **It buys no document**: Prakashan's store row is `page_count_refused` (11 rendered pages against
+a 10-page source), so it has no Google verdict and cannot get one until the page count is right.
+
+**The general rule, which is what matters more than this one font:** any face rename must be scored by
+`53_embedded_faces` in Google, or it reads as landed when it has only moved the failure from one check to
+another. **A check that stops failing is not the same as a document that got cleaner, and only the full
+instrument can tell the difference.**
