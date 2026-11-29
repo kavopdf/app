@@ -1,11 +1,13 @@
 {
  "name": "33_sans_nondefault_body",
  "status": "ok",
- "rc": 0,
- "at": "2026-11-27T12:47:20",
- "passed": 42,
+ "rc": 1,
+ "at": "2026-11-29T02:22:54",
+ "passed": 41,
  "total": 42,
- "failed": [],
+ "failed": [
+  "59_shape_anchor"
+ ],
  "displacement": {
   "med_dy": -2.2,
   "worst_dy": 3.0,
@@ -13,6 +15,6 @@
   "bad_pages": [],
   "runs_matched": 35
  },
- "engine": "a05b20eb05fe0fc8",
- "checks": "377699-1795780738"
+ "engine": "f4ce54f257d15f1c",
+ "checks": "390200-1795917348"
 }
