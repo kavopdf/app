@@ -2,15 +2,14 @@
  "name": "very-long-single-column-table",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-27T14:48:14",
- "passed": 42,
+ "at": "2026-11-29T05:10:18",
+ "passed": 43,
  "total": 47,
  "failed": [
   "04_chars_missing",
   "18_displacement",
   "27_text_off_page",
-  "44_header_footer",
-  "60_text_column_right_edge"
+  "44_header_footer"
  ],
  "displacement": {
   "med_dy": -3.0,
@@ -23,6 +22,6 @@
   ],
   "runs_matched": 511
  },
- "engine": "a05b20eb05fe0fc8",
- "checks": "377699-1795789156"
+ "engine": "f4ce54f257d15f1c",
+ "checks": "390200-1795928167"
 }

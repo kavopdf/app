@@ -2,7 +2,7 @@
  "name": "question-paper-marks-right-margin",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-27T14:47:30",
+ "at": "2026-11-29T05:09:40",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -10,7 +10,7 @@
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 2.6,
+  "med_dy": 2.0,
   "worst_dy": 4.9,
   "med_dx": -0.4,
   "bad_pages": [
@@ -18,6 +18,6 @@
   ],
   "runs_matched": 65
  },
- "engine": "a05b20eb05fe0fc8",
- "checks": "377699-1795789156"
+ "engine": "f4ce54f257d15f1c",
+ "checks": "390200-1795928167"
 }

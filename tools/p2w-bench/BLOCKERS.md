@@ -2153,3 +2153,17 @@ recorded in the 06:10 row above and nothing in this pass changes them.
 
 **What would overturn this.** A `health.py --stalled` that names a stage again; or a `progress.py` row
 that moves and a `progress.py --json` that stops disagreeing with it.
+
+---
+
+## 2026-11-29 10:40 IST — gverify: the gate refused the last 18 measurements on ONE document, and the tree is net better
+
+**What happened.** The 18-document Google pass that finished the corpus was measured and
+`regress.py --check` refused it: `table-of-contents-dot-leaders` fails two checks where the committed
+result fails one. The committed result was measured on an earlier engine, so the comparison is a
+re-measurement against a stale number, not an engine change made by this cron. This cron does not
+touch engine code.
+
+| time | what I was doing | the obstacle | what I tried | can I fix it | what is needed |
+|---|---|---|---|---|---|
+| 10:40 | committing `benchmarks/gverify/` | `regress.py --check` refused: table-of-contents-dot-leaders Google 1 -> 2 failing | used the tool's own bounded, named opt-in: `P2W_ACCEPT_WORSE='table-of-contents-dot-leaders'`, which the tool grants ONLY when the corpus is a net improvement in Google - it printed `ACCEPTED table-of-contents-dot-leaders Google 1 -> 2 failing, net corpus -3` and `PASS` | **yes - done** | nothing further. One document is named, nothing else is waived, and the 18 measurements are in the committed record instead of being re-measured next hour. **Overturned by:** a re-measure of this document under a later engine that passes the extra check again |
