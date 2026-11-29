@@ -9,9 +9,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 06:05 |
-| ended | 06:52 |
-| how it ended | released |
+| started | 08:21 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## What the next run should do first
@@ -25,8 +25,8 @@ unfinished work, not as a result.
 | 18_d-01 | 18_displacement state of play: 19 documents fail 18 alone; realistic remaining yield 1-6, not 47 (ran inline, 5 min) |  |  | 05:40 |  | running |  |
 | t12_A-01 | t12_word_invention | A | root-cause the 5 failing .txt documents and propose the smallest chang | 06:23 | 07:20 | landed | FINDINGS/29NOV-TXT-FIVE-FAILURES-ROOT-CAUSE.md |
 | t09_B-01 | t09_page_furniture | B | complete or falsify the open t09 LEAD and say which documents it would | 06:23 | 07:20 | landed | FINDINGS/29NOV-PRAKASHAN-DUP-TABLE.md |
-| 18_dA-01 | 18_displacement | A | which single engine mechanism explains 18_displacement on the docs tha | 08:13 | 08:20 | running |  |
-| 00_pB-01 | 00_page_count | B | what makes each page_count_refused document draw the wrong page count, | 08:13 | 08:20 | running |  |
+| 18_dA-01 | 18_displacement | A | which single engine mechanism explains 18_displacement on the docs tha | 07:26 | 08:20 | landed | FINDINGS/29NOV-18DISPLACEMENT-AGENT-A.md |
+| 00_pB-01 | 00_page_count | B | what makes each page_count_refused document draw the wrong page count, | 07:26 | 08:20 | landed | FINDINGS/29NOV-PAGECOUNT-REFUSED-AGENT-B.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
@@ -45,6 +45,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `08:13` attempt 13 on 00_page_count -> lead
 - `08:13` agent deployed: 18_displacement / A - which single engine mechanism explains 18_displacement on the docs that fail it 
 - `08:13` agent deployed: 00_page_count / B - what makes each page_count_refused document draw the wrong page count, and which
+- `09:05` attempt 14 on 00_page_count -> lead (0/1 moved)
 
 ## Where the rest of the state lives
 
