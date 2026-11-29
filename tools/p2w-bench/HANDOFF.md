@@ -16,7 +16,7 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 39 item(s) you can close - run pending.py and take them in its order before the class below. 
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 40 item(s) you can close - run pending.py and take them in its order before the class below. 
 
 ## Agents deployed and not yet accounted for
 
@@ -25,6 +25,8 @@ unfinished work, not as a result.
 | 18_d-01 | 18_displacement state of play: 19 documents fail 18 alone; realistic remaining yield 1-6, not 47 (ran inline, 5 min) |  |  | 05:40 |  | running |  |
 | t12_A-01 | t12_word_invention | A | root-cause the 5 failing .txt documents and propose the smallest chang | 06:23 | 07:20 | landed | FINDINGS/29NOV-TXT-FIVE-FAILURES-ROOT-CAUSE.md |
 | t09_B-01 | t09_page_furniture | B | complete or falsify the open t09 LEAD and say which documents it would | 06:23 | 07:20 | landed | FINDINGS/29NOV-PRAKASHAN-DUP-TABLE.md |
+| 18_dA-01 | 18_displacement | A | which single engine mechanism explains 18_displacement on the docs tha | 08:13 | 08:20 | running |  |
+| 00_pB-01 | 00_page_count | B | what makes each page_count_refused document draw the wrong page count, | 08:13 | 08:20 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
@@ -39,6 +41,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `06:48` agent landed: t12_word_invention / A -> FINDINGS/29NOV-TXT-FIVE-FAILURES-ROOT-CAUSE.md
 - `06:48` agent landed: t09_page_furniture / B -> FINDINGS/29NOV-PRAKASHAN-DUP-TABLE.md
 - `06:49` attempt 24 on t01_word_accuracy -> lead (0/1 moved)
+- `08:13` attempt 12 on 00_page_count -> lead
+- `08:13` attempt 13 on 00_page_count -> lead
+- `08:13` agent deployed: 18_displacement / A - which single engine mechanism explains 18_displacement on the docs that fail it 
+- `08:13` agent deployed: 00_page_count / B - what makes each page_count_refused document draw the wrong page count, and which
 
 ## Where the rest of the state lives
 

@@ -1,4 +1,3 @@
-| 26 Nov 10:13 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 26 Nov 10:22 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 26 Nov 11:38 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 26 Nov 11:44 | fixer | slot FORCED released - see INCIDENTS.md for why |
@@ -197,3 +196,5 @@
 | 29 Nov 06:48 | fixer | attempt t01_word_accuracy -> lead (0/1 moved) |
 | 29 Nov 06:49 | fixer | attempt t01_word_accuracy -> lead (0/1 moved) |
 | 29 Nov 06:50 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 29 Nov 08:13 | fixer | attempt 00_page_count -> lead (0/? moved) |
+| 29 Nov 08:13 | fixer | attempt 00_page_count -> lead (0/? moved) |

@@ -1,0 +1,48 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index b0e4800d..f4ff9f82 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -1247,9 +1247,13 @@ public final class DocxWriter {
+             // guard works to, so that the page's own w:before + w:line + w:trHeight is what
+             // ends at the paper's edge and not the model's idea of it.
+             int overheadTw = Math.max(0, writtenTw - ctx.flowTw);
++            int fitReserveTw = Integer.parseInt(System.getProperty("p2w.fitreserve", "260"));
++            // P-A (29 Nov): the reserve is now visible to the squeeze, not only to the shave, and the
++            // guard acts on the flow model too - a page whose spacingTw() reads under budget while its
++            // flowTw reads over is exactly the page Google answers with a break (itr-computation).
+             float usedF = 1f;
+ 
+-            if (writtenTw > pageBudgetTw) {
++            if (writtenTw > pageBudgetTw || needTw > pageBudgetTw) {
+                 // budget/height first, then corrected by what the pass really wrote, because a
+                 // squeezed page also gives up less of its own gap and the two do not scale quite
+                 // alike. Each attempt is kept only if it is the best one: the corrections are not
+@@ -1267,7 +1271,8 @@ public final class DocxWriter {
+                 // supposed to remove and the renderer answered with a page break.
+                 String bestXml = pg.toString();
+                 int bestWritten = writtenTw;
+-                float f = Math.min(1f, Math.max(SQUEEZE_FLOOR, (float) pageBudgetTw / (float) needTw));
++                int squeezeTargetTw = needTw > pageBudgetTw ? pageBudgetTw - fitReserveTw : pageBudgetTw;
++                float f = Math.min(1f, Math.max(SQUEEZE_FLOOR, (float) squeezeTargetTw / (float) needTw));
+                 for (int attempt = 0; attempt < 3; attempt++) {
+                     ctx.media.subList(mediaMark, ctx.media.size()).clear();
+                     ctx.shapeSeq = shapeMark;
+@@ -1300,8 +1305,8 @@ public final class DocxWriter {
+                         bestXml = pg.toString();
+                         usedF = f;
+                     }
+-                    if (w <= pageBudgetTw) break;
+-                    float next = Math.min(1f, f * (float) pageBudgetTw / (float) w);
++                    if (w <= squeezeTargetTw) break;
++                    float next = Math.min(1f, f * (float) squeezeTargetTw / (float) w);
+                     if (next <= SQUEEZE_FLOOR) {
+                         if (f == SQUEEZE_FLOOR) break;
+                         next = SQUEEZE_FLOOR;
+@@ -1332,7 +1337,6 @@ public final class DocxWriter {
+             // the reserve applied to every page: 2, 12, 24, 48, 96 and 144 twips all still
+             // render 10 pages, 300 renders 5. So the renderer needs more than 7.2 pt of slack on
+             // a sheet the model calls full, and 15 pt is the first value that holds.
+-            int fitReserveTw = Integer.parseInt(System.getProperty("p2w.fitreserve", "96"));
+             if (writtenTw > pageBudgetTw - fitReserveTw
+                     && !"1".equals(System.getProperty("p2w.noshave"))) {
+                 // Still over the paper after squeezing: the residue is the part of the flow the

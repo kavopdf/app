@@ -1,6 +1,9 @@
 {
- "agents": [],
- "attempts": 3,
+ "agents": [
+  "18_dA-01",
+  "00_pB-01"
+ ],
+ "attempts": 4,
  "class": "00_page_count",
  "docs_improved": 0,
  "ended": null,

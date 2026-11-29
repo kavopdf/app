@@ -1,44 +1,48 @@
-# Fixer report - 2026-11-29 06:13
+# Fixer report - 2026-11-29 07:13
 
 ```
 # P2W Fixer - Run Report
 
-**29 Nov 2026 · slot 06:13 → 06:50 IST · 37 min**
+**29 Nov 2026 · slot 07:13 → running IST · 1h 00m**
 
 > No change was kept this run. The numbers below say what was tried.
 
 ## Progress
 
-| Check-instances passing | **2023** of 2172 (93.1%) on 50 documents |
-| Check-instances still failing | **149** |
-| Kept attempts vs documents clean | **18** classes with a kept attempt, **57** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Check-instances passing | **2821** of 3015 (93.6%) on 69 documents |
+| Check-instances still failing | **194** |
+| Kept attempts vs documents clean | **18** classes with a kept attempt, **56** documents clean - a kept attempt is progress inside a class, not a finished document |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - attempts: RUN.json counter 4 vs ATTEMPTS.json history 3; kept change: 3 code commit(s) in this window, first: fixer 29nov 06:05: mono->Courier New refuted in  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 6.9 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **5 disagreement(s)** - attempts: RUN.json counter 4 vs ATTEMPTS.json history 3; kept change: 8 code commit(s) in this window, first: gverify-lo: stale LibreOffice results re-measure vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 8.2 h ago vs nothing re-measures it on a schedule |
 | Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **0** — none |
-| **Fixed - Google, every applicable check** | **9** of the **50** re-measured on this engine - **156** of the 206 scored are still on an older engine, and **40** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **3** run(s) for the 156 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **13** of the **69** re-measured on this engine - **137** of the 206 scored are still on an older engine, and **35** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **3** run(s) for the 137 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 212 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `t01_word_accuracy` - taken from the pending list (67 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `t01_word_accuracy` by hand instead |
+| Working on | `00_page_count` - taken from the pending list (68 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 06:48 | **lead** | 0/1 | sub-agent root-caused all 5 remaining .txt failures with per-document mechanism and measured patch effect (FINDINGS/29NOV-TXT-FIVE-FAILURES-ROOT-CAUSE.md); three patches need the glyph path that is in |
-| 06:48 | **lead** | 0/4 | built P6 (ZapfDingbats no-character) and P8 (empty /ToUnicode destination) in verify_txt.glyph_truth; measured inert on all four target docs - zero spans reach the new branches because base resolves ' |
-| 06:49 | **lead** | 0/1 | third attempt: added the subset-stripped key to glyph_truth's font lookup (facts is keyed on /BaseFont 'Noto-Nastaliq-Urdu' while the trace reports 'QXPZAC+Noto-Nastaliq-Urdu', so base resolved '' on |
+| 07:43 | **lead** | 0/47 | doc 30: lineRule=auto refuted in Google (41/42 -> 40/42, med_dy 2.3 -> 9.8, opens 59); floor-capped w:line for size>9.4 re-solves before on Google's charge and takes n_out 8 -> 5, worst_dy 4.2 -> 4.0, |
+| 08:13 | **lead** | 0/None | P-A fit-reserve patch measured in Google: 350_question_paper 2->1 page (BEFORE probe page 2 held 8 chars), itr 2->1. Both gain a verdict, 40/42 and 43/47, neither clean. App reverted - corpus re-score |
+| 08:13 | **lead** | 0/None | 96 vs 260 reserve separated in Google on 350: 96 gives 2 pages and 36/42, 260 gives 1 page and 40/42. The reserve is load-bearing; residual checks are not the squeeze |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > **The mono face rename trades `47_margins` for `53_embedded_faces`. Measured in Google, with `--docx`.**
 >
@@ -108,7 +112,7 @@
 
 | | |
 |:--|:--|
-| Measured | **6.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -119,18 +123,18 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `t12_A-01` | root-cause the 5 failing .txt documents and propose  | 06:23 | 06:48 | 25 min |
-| `t09_B-01` | complete or falsify the open t09 LEAD and say which  | 06:23 | 06:48 | 25 min |
+| `18_dA-01` | which single engine mechanism explains 18_displaceme | 07:26 | 08:05 | 39 min |
+| `00_pB-01` | what makes each page_count_refused document draw the | 07:26 | 08:05 | 39 min |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 06:13 → 06:50 · 37 min |
+| Slot window | 07:13 → running · 1h 00m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 54 |
-| Longest silence | **20.5 min** — from 06:23:11, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
+| Tool beats | 22 |
+| Longest silence | **29.9 min** — from 07:43:11, after `attempt.py: recording an attempt` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -138,19 +142,14 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **0 min** | `#` |
-| fix - diagnose and change the engine | **3 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `############` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **8 min** | `#####` |
-| other - not attributed to a tool | **0 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `####################` |
+| other - not attributed to a tool | **3 min** | `##` |
 
-The unattributed row is 7 distinct beat(s) that matched no phase. They said:
+The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 
-- `relay: classpick`
-- `relay: landing txt instrument fixes`
-- `relay: recording attempts and report`
+- `probe-docx path in; starting 18_displacement w:before absorber`
+- `Google probe: dy profile on 30_mixed_font_sizes`
+- `Google probe: lineRule=auto on 30_mixed_font_sizes`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -163,7 +162,7 @@ The unattributed row is 7 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 34 item(s) you can close - run pending.py and take them in its order before the class below.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 40 item(s) you can close - run pending.py and take them in its order before the class below.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

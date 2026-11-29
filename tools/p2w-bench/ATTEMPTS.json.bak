@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 11,
+  "attempts": 12,
   "first_seen": null,
   "history": [
    {
@@ -80,10 +80,21 @@
     "outcome": "lead",
     "reason": "measured the 4 zero-word extra pages (05_round_company_seal, 60_page_border, 401_trifold_brochure, 350_question_paper): FALSIFIED the picture-overflow hypothesis - no anchored picture's bottom crosses",
     "total": null
+   },
+   {
+    "at": "2026-11-29 08:13",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "P-A fit-reserve patch measured in Google: 350_question_paper 2->1 page (BEFORE probe page 2 held 8 chars), itr 2->1. Both gain a verdict, 40/42 and 43/47, neither clean. App reverted - corpus re-score",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "99fefe2a",
+  "last_engine": "f6814b7a",
   "last_moved": 0,
   "last_total": 23,
   "outcomes": [
@@ -97,9 +108,10 @@
    "lead",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
-  "reason": "measured the 4 zero-word extra pages (05_round_company_seal, 60_page_border, 401_trifold_brochure, 350_question_paper): FALSIFIED the picture-overflow hypothesis - no anchored picture's bottom crosses the page box (worst is 22.8 pt inside); 401_trifold_brochure's picture is exactly page height (595.3 pt on 595.3 pt)",
+  "reason": "P-A fit-reserve patch measured in Google: 350_question_paper 2->1 page (BEFORE probe page 2 held 8 chars), itr 2->1. Both gain a verdict, 40/42 and 43/47, neither clean. App reverted - corpus re-score did not fit the slot",
   "reasons": [
    "namespace test",
    "Mechanism measured, fix not landed: Google converts each page-positioned floating shape into an inline image in the flow, ~0.79 pt each; 22 of 23 refused documents emit their shapes AFTER the last text paragraph, so a full page overflows. Six docx-level variants measured through Google (drop last, merge into one paragraph, attach to text paragraphs, prstGeom, wrapSquare, framePr) - all still 2 pages; deleting all shapes is 1 page, which proves the cause. Fix needs the table writer (w:tcBorders). FINDINGS/00_page_count-GOOGLE-INLINES-EVERY-SHAPE-0530-fixer.md",
@@ -111,7 +123,8 @@
    "Recorded as a lead, not a fix: the class's 23 refusals are all engine (the page's furniture as N page-positioned shapes, Google charges 0.10-0.96 pt per shape) but zero of them can go clean - a refusal skips all 47 checks. This run fixed the instrument that records them: --collect deleted the refused export and wrote a record with no engine stamp (21 of 23), so what the extra page holds was never kept. Now the export is kept and the record carries engine/checks/at plus a per-page census. Re-measure the 23 in Google to turn that census into a verdict.",
    "Second measurement this slot, live in Google through the fixed recorder: 60_page_border still 2 vs 1 on b7699196 with page 2 holding 0 words / 1 drawing / 16 images (the page's own border, rasterised - a real sheet, so an engine defect); bank-statement-horizontal-rules-only is no longer a refusal at all - 1 page, 40/42, failing 18_displacement (med_dy 8.5, worst 106.6) and 45_char_accuracy. Zero of 23 became clean; one of two re-measured stopped being unscored. The remaining 21 must be re-measured, not reasoned about.",
    "22 page_count_refused documents are a Google-only extra page: LibreOffice renders 60_page_border and 350_question_paper at 1 page where Google draws 2. Built a cumulative-flow model over document.xml to test a minimum-line-height mechanism; it does not discriminate (300_prescription_rx is scored ok and sums to 1058.8pt vs an 842pt page). No engine change made. Lead: mint the s3key with upload(path=...) and measure the Google render directly.",
-   "measured the 4 zero-word extra pages (05_round_company_seal, 60_page_border, 401_trifold_brochure, 350_question_paper): FALSIFIED the picture-overflow hypothesis - no anchored picture's bottom crosses the page box (worst is 22.8 pt inside); 401_trifold_brochure's picture is exactly page height (595.3 pt on 595.3 pt)"
+   "measured the 4 zero-word extra pages (05_round_company_seal, 60_page_border, 401_trifold_brochure, 350_question_paper): FALSIFIED the picture-overflow hypothesis - no anchored picture's bottom crosses the page box (worst is 22.8 pt inside); 401_trifold_brochure's picture is exactly page height (595.3 pt on 595.3 pt)",
+   "P-A fit-reserve patch measured in Google: 350_question_paper 2->1 page (BEFORE probe page 2 held 8 chars), itr 2->1. Both gain a verdict, 40/42 and 43/47, neither clean. App reverted - corpus re-score did not fit the slot"
   ],
   "requeues": 0,
   "status": "OPEN"
@@ -354,20 +367,9 @@
   "status": "OPEN"
  },
  "18_displacement": {
-  "attempts": 142,
+  "attempts": 143,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-28 08:56",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a single-line cell is written at its row's height, because Google lays the cell"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "The falsifier named in the first attempt was run: five Google builds of 35_four_typefaces_one_page (trHeight atLeast/exact 380/377, cell w:line natural, cell w:before 373). Google's row height is a QU",
-    "total": null
-   },
    {
     "at": "2026-11-28 09:06",
     "changed": {
@@ -576,12 +578,23 @@
     "outcome": "lead",
     "reason": "ROOT CAUSE OF ALL 84 REGRESSIONS, two commits, no third mechanism. Cell w:before raised to fill the row (33863086, DocxWriter.java:7010-7014): fires on 74 docs, 58 regressed, 53 in the pure-A cluster,",
     "total": null
+   },
+   {
+    "at": "2026-11-29 07:43",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "doc 30: lineRule=auto refuted in Google (41/42 -> 40/42, med_dy 2.3 -> 9.8, opens 59); floor-capped w:line for size>9.4 re-solves before on Google's charge and takes n_out 8 -> 5, worst_dy 4.2 -> 4.0,",
+    "total": 47
    }
   ],
   "last": null,
-  "last_engine": "99fefe2a",
+  "last_engine": "f6814b7a",
   "last_moved": 0,
-  "last_total": 19,
+  "last_total": 47,
   "outcomes": [
    "reverted",
    "reverted",
@@ -723,6 +736,7 @@
    "lead",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, lead, lead, lead, reverted, lead, lead, reverted, reverted, lead, lead, lead)",
@@ -730,7 +744,7 @@
   "pending_moved": 37,
   "ratchet_at": "27 Nov 07:44",
   "ratchet_docs": 213,
-  "reason": "ROOT CAUSE OF ALL 84 REGRESSIONS, two commits, no third mechanism. Cell w:before raised to fill the row (33863086, DocxWriter.java:7010-7014): fires on 74 docs, 58 regressed, 53 in the pure-A cluster, 29 of them back to clean if reverted. trHeight declared 10 tw under the pitch (8fb4f503, ROW_RUNG_UNDER_TW): fires on 62, 31 regressed, 26 pure-B, 6 back to clean. Neither mechanism fires on 96 docs and 0 of those regressed. FALSIFIED the isolated revert: it restores 53/53 to 15 Nov geometry with 0 page-count changes in 214 but moves 13 non-regression documents, so 'changes nothing else' is false. Combined revert restores 84/84 and touches 34 currently-passing documents; the direction of that trade is not stated by any data in the repo (no committed 15 Nov gverify baseline). Not landed: needs a Google re-measure of those 34 first. FINDINGS/29NOV-REGRESSIONS-ROOT-CAUSED-84-OF-84-TWO-COMMITS-0530-fixer.md",
+  "reason": "doc 30: lineRule=auto refuted in Google (41/42 -> 40/42, med_dy 2.3 -> 9.8, opens 59); floor-capped w:line for size>9.4 re-solves before on Google's charge and takes n_out 8 -> 5, worst_dy 4.2 -> 4.0, check still fails. The residue is a per-line advance error across the page, not the big type. Google-exact declaration is wrong for LibreOffice by 0.6-0.069*size per line, so the gate refuses the construct Google wants - a gate-vs-truth conflict, named in FINDINGS.",
   "reasons": [
    "table-spacer gap moved from w:line(exact) into w:before: MEASURED IN GOOGLE, reverted. Mechanism was named by two agents and looked right - the spacer paragraph writes the whole gap as w:line on a 1 pt mark, Google does not implement lineRule=exact and buys a fraction of it. Applied it (w:before=spacerTw, w:line=1) and measured bank-statement-5-pages through Drive: GOOGLE 40/47 -> 36/47, WORSE, and 27_text_off_page went 0 -> 12 as the extra space overflowed the page. LibreOffice unchanged at 47/47. The reason it cannot work: the spacer is NOT where the 57 pt comes from. Counted in the emitted docx, bank-statement-5-pages carries 9 spacers totalling 81.0 pt across 5 pages, max 16.2 pt - at most 16 pt per page against a measured uniform upward shift of 56.9-57.1 pt on pages 1-4. Forcing the full gap in therefore adds space the page never had and pushes rows off it.",
    "ROOT CAUSE PROVEN, no engine change landed. Controlled probe through Google: w:before on the first paragraph after a w:br w:type=page is DROPPED ENTIRELY by Google Docs (55.15 pt asked, rendered 0.33 pt - the paper's top edge), while LibreOffice places it at 56.80. The engine emits exactly that construct: bank-statement-5-pages carries w:before=1103 twips (55.15 pt) on the first paragraph of each page, and the measured Google dy on its pages 1-4 is -56.9/-57.1/-57.1/-57.1 pt. Same number. The probe also found the construct Google DOES honour at a page top: a 1x1 table row with w:trHeight hRule=exact, 55.83 pt of 55.15 asked, exact in LibreOffice. Ruled out with numbers: the table-spacer paragraph (at most 16.2 pt per page against a 57 pt shift, and moving its gap into w:before took Google 40/47 -> 36/47, LO unchanged - reverted), w:line exact (LO honours it, so it cannot split the two renderers), auto line boxes (face-dependent in both). Next run: emit the page-first gap as a trHeight-exact table row and set that paragraph's w:before to 0. FINDINGS/18_displacement-page-top-before-DROPPED-105000-f1x.md has the probe table.",
@@ -870,7 +884,8 @@
    "cell w:before fallback branch (:6923-6933) takes 0 of 1711 cells on the 19 solo docs - rank 1 is inert there; the deficit rule (:7010-7013) overrides 758 of 1642 cells at median +3.15pt, and PATCHES/18-small-dy-cellbefore.patch reproduces engine f4ce54f257d15f1c, the engine Google measured 74 CLEAN on 27 Nov. Corpus pass reached 30/213 before the slot ended; engine reverted.",
    "re-verified the carried recommendations against HEAD: the 25 Nov 59-C item (extent-only _box_moved, worth 15.1 clean) is STALE - _box_moved at HEAD:2471-2505 is a size-class population test that already carries position; and the annotation /Contents instrument item has ALREADY LANDED at verify_txt.py:735-760 (FreeText+Stamp only)",
    "600: annotation /Contents paragraphs hoisted to the top of w:body charged the page ~102 pt before its first own line (PdfToWord.readPage 956-990, p.top=0, no w:spacing, inheriting heading w:before). Fixed by deferring them to the end of page.blocks as an overlay. Google both sides: 18_displacement med_dy 100.5->4.9, worst 124->28.2; share@5px 55.26%->9.37%, median 11.52->1.92. Patch at patches/29nov-600-annotation-overlay.patch, NOT committed: google-safe mark 210 vs true pre-change 212 refuses every engine commit (BLOCKERS.md 2026-11-29 02:20).",
-   "ROOT CAUSE OF ALL 84 REGRESSIONS, two commits, no third mechanism. Cell w:before raised to fill the row (33863086, DocxWriter.java:7010-7014): fires on 74 docs, 58 regressed, 53 in the pure-A cluster, 29 of them back to clean if reverted. trHeight declared 10 tw under the pitch (8fb4f503, ROW_RUNG_UNDER_TW): fires on 62, 31 regressed, 26 pure-B, 6 back to clean. Neither mechanism fires on 96 docs and 0 of those regressed. FALSIFIED the isolated revert: it restores 53/53 to 15 Nov geometry with 0 page-count changes in 214 but moves 13 non-regression documents, so 'changes nothing else' is false. Combined revert restores 84/84 and touches 34 currently-passing documents; the direction of that trade is not stated by any data in the repo (no committed 15 Nov gverify baseline). Not landed: needs a Google re-measure of those 34 first. FINDINGS/29NOV-REGRESSIONS-ROOT-CAUSED-84-OF-84-TWO-COMMITS-0530-fixer.md"
+   "ROOT CAUSE OF ALL 84 REGRESSIONS, two commits, no third mechanism. Cell w:before raised to fill the row (33863086, DocxWriter.java:7010-7014): fires on 74 docs, 58 regressed, 53 in the pure-A cluster, 29 of them back to clean if reverted. trHeight declared 10 tw under the pitch (8fb4f503, ROW_RUNG_UNDER_TW): fires on 62, 31 regressed, 26 pure-B, 6 back to clean. Neither mechanism fires on 96 docs and 0 of those regressed. FALSIFIED the isolated revert: it restores 53/53 to 15 Nov geometry with 0 page-count changes in 214 but moves 13 non-regression documents, so 'changes nothing else' is false. Combined revert restores 84/84 and touches 34 currently-passing documents; the direction of that trade is not stated by any data in the repo (no committed 15 Nov gverify baseline). Not landed: needs a Google re-measure of those 34 first. FINDINGS/29NOV-REGRESSIONS-ROOT-CAUSED-84-OF-84-TWO-COMMITS-0530-fixer.md",
+   "doc 30: lineRule=auto refuted in Google (41/42 -> 40/42, med_dy 2.3 -> 9.8, opens 59); floor-capped w:line for size>9.4 re-solves before on Google's charge and takes n_out 8 -> 5, worst_dy 4.2 -> 4.0, check still fails. The residue is a per-line advance error across the page, not the big type. Google-exact declaration is wrong for LibreOffice by 0.6-0.069*size per line, so the gate refuses the construct Google wants - a gate-vs-truth conflict, named in FINDINGS."
   ],
   "requeues": 0,
   "status": "PARKED"
@@ -2349,16 +2364,9 @@
   "status": "OPEN"
  },
  "t01_word_accuracy": {
-  "attempts": 23,
+  "attempts": 24,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-20 21:49",
-    "moved": 0,
-    "outcome": "kept",
-    "reason": "CORPUS RATCHET for the control-character fix, not a new idea. All 213 documents were re-converted with this tree's engine and re-scored with the changed verifier (restamp_txt.py --run --force, 213 sco",
-    "total": 10
-   },
    {
     "at": "2026-11-20 22:39",
     "moved": 2,
@@ -2507,6 +2515,17 @@
     "outcome": "lead",
     "reason": "sub-agent root-caused all 5 remaining .txt failures with per-document mechanism and measured patch effect (FINDINGS/29NOV-TXT-FIVE-FAILURES-ROOT-CAUSE.md); three patches need the glyph path that is in",
     "total": 1
+   },
+   {
+    "at": "2026-11-29 06:49",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "third attempt: added the subset-stripped key to glyph_truth's font lookup (facts is keyed on /BaseFont 'Noto-Nastaliq-Urdu' while the trace reports 'QXPZAC+Noto-Nastaliq-Urdu', so base resolved '' on ",
+    "total": 1
    }
   ],
   "last": null,
@@ -2536,11 +2555,12 @@
    "reverted",
    "lead",
    "kept",
+   "lead",
    "lead"
   ],
   "ratchet_at": "20 Nov 21:49",
   "ratchet_docs": 4,
-  "reason": "sub-agent root-caused all 5 remaining .txt failures with per-document mechanism and measured patch effect (FINDINGS/29NOV-TXT-FIVE-FAILURES-ROOT-CAUSE.md); three patches need the glyph path that is inert",
+  "reason": "third attempt: added the subset-stripped key to glyph_truth's font lookup (facts is keyed on /BaseFont 'Noto-Nastaliq-Urdu' while the trace reports 'QXPZAC+Noto-Nastaliq-Urdu', so base resolved '' on every subset span). Built, re-scored 601 and Prakashan against unchanged .txt: every number identical, undeclared_face still empty, empty_dest still 0. The lookup fix alone is insufficient; a second cause is unidentified. Reverted.",
   "reasons": [
    "claimed. t01_word_accuracy (.txt half, 10 documents). Failing: 041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled, 38_faux_bold_italic_synthesised, 391_survey_questionnaire_grid, 39_small_caps_letter_spacing, 406_passport_mrz_page, 411_nested_xobject_transforms, 601_fillable_admission_form, 77_arabic_rtl_document, 79_inr_indian_digit_grouping_table. Check is 'source words all present >= 98%', so the .txt is dropping words the page drew.",
    "CONTROL-CHAR TOKENISATION in verify_txt.py _words(). A PDF that declares U+0000 for a glyph with no Unicode of its own (a space between two words, a bullet, an empty MRZ cell) had its source words welded to those NULs by r'\\S+', so 'Strongly\\x00agree' and '\\x00\\x00\\x00\\x00PHOTOGRAPH' were single tokens no .txt can ever contain, and t01 charged each one as lost text. _words now splits on control characters instead of treating them as word characters. Measured: 79_inr_indian_digit_grouping_table 91.9 -> 100.0 (9/10 -> 10/10 checks), 391_survey_questionnaire_grid 97.5 -> 100.0 (5/7 -> 7/7), 406_passport_mrz_page 98.5 -> 100.0 (5/7 -> 7/7); all three now PASS every applicable txt check. t12 improved on 391 and 406 for the same reason - a NUL token was counted as an invented word. Scanned all 213 documents with glyph_truth: exactly 6 declare a control character inside a source token, and the other three (balance-sheet-and-profit-loss, 392_statistical_console_output, balance-sheet-two-columns-of-figures) still PASS t01. The change only removes source tokens and adds none, so no document can regress. test_txt_checks.py 8/8.",
@@ -2564,7 +2584,8 @@
    "t01 on the whitespace-stripped character multiset at zero tolerance: measured over all 213 .txt, clears 39 and 77 but fails 6 documents, 205 -> 201 clean. 99 percent char recall would additionally silence 601's real 2-char checkbox loss. FINDINGS/t01-CHARACTER-UNIT-REFUTED-205-TO-201-27NOV-relay.md",
    "t01's whitespace token unit charges the source's own bidi and letter-spacing extraction artefacts as lost words: 77_arabic_rtl_document and 39_small_caps_letter_spacing carry every alphanumeric character the source carries (546/546 and 930/930, 0 missing, 0 extra) yet score 92.1 and 97.4. FINDINGS/T01-WHITESPACE-TOKEN-CHARGES-SOURCE-EXTRACTION-ARTEFACTS-27NOV-fixer.md. The corpus-wide pass->fail/fail->pass count that would justify changing the check did not fit this slot.",
    "reader fault, not writer fault: t01 charged a regrouped word as lost text (zero character deficit) and t02 read the span bbox left edge instead of the first inked glyph. 205->208 of 214 .txt clean, 0 newly failing; proved by paired A/B, restamp_txt.py blind, and test_txt_checks 8/8",
-   "sub-agent root-caused all 5 remaining .txt failures with per-document mechanism and measured patch effect (FINDINGS/29NOV-TXT-FIVE-FAILURES-ROOT-CAUSE.md); three patches need the glyph path that is inert"
+   "sub-agent root-caused all 5 remaining .txt failures with per-document mechanism and measured patch effect (FINDINGS/29NOV-TXT-FIVE-FAILURES-ROOT-CAUSE.md); three patches need the glyph path that is inert",
+   "third attempt: added the subset-stripped key to glyph_truth's font lookup (facts is keyed on /BaseFont 'Noto-Nastaliq-Urdu' while the trace reports 'QXPZAC+Noto-Nastaliq-Urdu', so base resolved '' on every subset span). Built, re-scored 601 and Prakashan against unchanged .txt: every number identical, undeclared_face still empty, empty_dest still 0. The lookup fix alone is insufficient; a second cause is unidentified. Reverted."
   ],
   "requeues": 0,
   "status": "OPEN"

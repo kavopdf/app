@@ -313,3 +313,5 @@
 {"at": "2026-11-29 06:48", "attempt": 16, "class": "t12_word_invention", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-11-29 06:48", "attempt": 23, "class": "t01_word_accuracy", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-11-29 06:49", "attempt": 24, "class": "t01_word_accuracy", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-11-29 08:13", "attempt": 12, "class": "00_page_count", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-11-29 08:13", "attempt": 13, "class": "00_page_count", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
