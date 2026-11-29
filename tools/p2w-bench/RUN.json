@@ -1,13 +1,13 @@
 {
  "agents": [],
- "attempts": 2,
- "class": "18_displacement",
+ "attempts": 1,
+ "class": "",
  "docs_improved": 0,
- "ended": "00:29",
- "ended_ts": 1795978787.5276837,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "23:58",
- "started_ts": 1795976935.103034
+ "started": "00:53",
+ "started_ts": 1795980181.9092662
 }

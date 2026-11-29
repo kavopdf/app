@@ -13525,3 +13525,74 @@
 {"t": 1795978786.7655227, "ist": "00:29:46", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1795978786.8695793, "ist": "00:29:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1795978787.5264053, "ist": "00:29:47", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1795980181.1043506, "ist": "00:53:01", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1795980181.2885442, "ist": "00:53:01", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795980181.3837428, "ist": "00:53:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795980478.2530594, "ist": "00:57:58", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795980478.4537413, "ist": "00:57:58", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795980478.621219, "ist": "00:57:58", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795980478.8022323, "ist": "00:57:58", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795980478.9881704, "ist": "00:57:58", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795980479.1853404, "ist": "00:57:59", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795980479.3968217, "ist": "00:57:59", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795980479.5827417, "ist": "00:57:59", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795980505.8350933, "ist": "00:58:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795980506.4736812, "ist": "00:58:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795980507.1087303, "ist": "00:58:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795980507.7751992, "ist": "00:58:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795980510.3054006, "ist": "00:58:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795980512.7781951, "ist": "00:58:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795981309.7246099, "ist": "01:11:49", "ev": "beat", "d": "verified two pending.py instrument bugs; measuring before"}
+{"t": 1795981309.8893957, "ist": "01:11:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795981327.0862732, "ist": "01:12:07", "ev": "beat", "d": "measured pending.py fix; checking"}
+{"t": 1795981327.215402, "ist": "01:12:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795981327.8883584, "ist": "01:12:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795981330.7288013, "ist": "01:12:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795981334.8090386, "ist": "01:12:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795981345.0147688, "ist": "01:12:25", "ev": "beat", "d": "second pending.py fix; measuring"}
+{"t": 1795981345.1696813, "ist": "01:12:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795981345.8543546, "ist": "01:12:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795981346.455071, "ist": "01:12:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795981361.413732, "ist": "01:12:41", "ev": "beat", "d": "third pending.py fix: one rule, one copy"}
+{"t": 1795981361.5613954, "ist": "01:12:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795981364.166647, "ist": "01:12:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795981365.021003, "ist": "01:12:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795981375.3195431, "ist": "01:12:55", "ev": "beat", "d": "pending.py: finding-landed case/path fix"}
+{"t": 1795981375.4695015, "ist": "01:12:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795981378.7704756, "ist": "01:12:58", "ev": "beat", "d": "pending.py instrument fixes done; running regress --check before commit"}
+{"t": 1795981576.5772655, "ist": "01:16:16", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795981577.9727182, "ist": "01:16:17", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795981581.1821337, "ist": "01:16:21", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795981581.780864, "ist": "01:16:21", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795981581.9300692, "ist": "01:16:21", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795981582.1110346, "ist": "01:16:22", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795981582.2819562, "ist": "01:16:22", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795981582.4275439, "ist": "01:16:22", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795981771.4985497, "ist": "01:19:31", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795981771.6823237, "ist": "01:19:31", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795981771.8673177, "ist": "01:19:31", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795981772.0176473, "ist": "01:19:32", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795981772.1990688, "ist": "01:19:32", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795981772.372231, "ist": "01:19:32", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795981772.5121381, "ist": "01:19:32", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795981772.6829662, "ist": "01:19:32", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795982063.417315, "ist": "01:24:23", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795982063.580606, "ist": "01:24:23", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795982063.770466, "ist": "01:24:23", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795982063.924173, "ist": "01:24:23", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795982064.0862803, "ist": "01:24:24", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795982064.277367, "ist": "01:24:24", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795982064.4203305, "ist": "01:24:24", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795982064.5887947, "ist": "01:24:24", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795982072.559225, "ist": "01:24:32", "ev": "beat", "d": "instrument fix committed+pushed; now reading 18_displacement root cause"}
+{"t": 1795982095.372018, "ist": "01:24:55", "ev": "beat", "d": "converting corpus slice 1/3 so the gate's google-safe leg can run"}
+{"t": 1795982110.413704, "ist": "01:25:10", "ev": "beat", "d": "corpus converted 214/214; running all three gate legs"}
+{"t": 1795982118.5585103, "ist": "01:25:18", "ev": "beat", "d": "probing 60_page_border in real Google at HEAD"}
+{"t": 1795982142.3259606, "ist": "01:25:42", "ev": "beat", "d": "probing 4 more page_count_refused docs in Google at HEAD"}
+{"t": 1795982332.9158707, "ist": "01:28:52", "ev": "beat", "d": "probing remaining page_count_refused docs"}
+{"t": 1795982675.5738966, "ist": "01:34:35", "ev": "beat", "d": "collecting 7 real Google measurements at HEAD into the store"}
+{"t": 1795982681.9554644, "ist": "01:34:41", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795982701.3593776, "ist": "01:35:01", "ev": "beat", "d": "findings written; committing measurement"}
+{"t": 1795982753.2819793, "ist": "01:35:53", "ev": "beat", "d": "testing a 2pt bottom reserve on 60_page_border in Google"}
+{"t": 1795982791.7610753, "ist": "01:36:31", "ev": "beat", "d": "recording the attempt as a lead"}
+{"t": 1795982791.954931, "ist": "01:36:31", "ev": "beat", "d": "attempt.py: recording an attempt"}
