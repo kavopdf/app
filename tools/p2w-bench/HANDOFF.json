@@ -228,9 +228,21 @@
   {
    "at": "00:27",
    "text": "attempt 148 on 18_displacement -> lead"
+  },
+  {
+   "at": "01:36",
+   "text": "attempt 149 on 18_displacement -> lead"
+  },
+  {
+   "at": "01:37",
+   "text": "agent deployed: 18_displacement / A - measure the .txt half of the 18_displacement class: is it one construct or sever"
+  },
+  {
+   "at": "01:37",
+   "text": "agent deployed: pending / B - triage the 38 closeable items in pending.py against HEAD and say which are stale"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 38 item(s) you can close - run pending.py and take them in its order before the class below. ",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 25 item(s) you can close - run pending.py and take them in its order before the class below. ",
  "agents": [
   {
    "id": "18_d-01",
@@ -465,6 +477,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-11-29T23:46"
+  },
+  {
+   "id": "18_dA-03",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "measure the .txt half of the 18_displacement class: is it one construct or several TxtWriter defects",
+   "expected": "01:05",
+   "deployed": "01:37",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-11-30T01:37"
+  },
+  {
+   "id": "pendB-01",
+   "class": "pending",
+   "angle": "B",
+   "question": "triage the 38 closeable items in pending.py against HEAD and say which are stale",
+   "expected": "01:07",
+   "deployed": "01:37",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-11-30T01:37"
   }
  ],
  "run": {

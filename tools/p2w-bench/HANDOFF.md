@@ -9,14 +9,14 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 23:58 |
-| ended | 00:29 |
-| how it ended | forced |
+| started | 00:53 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 37 item(s) you can close - run pending.py and take them in its order before the class below. 
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 25 item(s) you can close - run pending.py and take them in its order before the class below. 
 
 ## Agents deployed and not yet accounted for
 
@@ -42,15 +42,14 @@ unfinished work, not as a result.
 | gateExplore-01 | gate-producer-leg | Explore | find why regress.py --check's third leg is starved and where rank.py m | 21:18 | 15:10 | landed | FINDINGS/GATE-PRODUCER-LEG-29NOV.md |
 | 18_dResearch-01 | 18_displacement | Research | prove a local .docx reaches Google render without an s3key | 23:46 | 23:30 | landed | FINDINGS/GOOGLE-RENDER-ROUTE-29NOV.md |
 | gateExplore-02 | gate-producer-leg | Explore | find why regress.py --check's third leg is starved and where rank.py i | 23:46 | 23:32 | running |  |
+| 18_dA-03 | 18_displacement | A | measure the .txt half of the 18_displacement class: is it one construc | 01:37 | 01:05 | running |  |
+| pendB-01 | pending | B | triage the 38 closeable items in pending.py against HEAD and say which | 01:37 | 01:07 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `14:01` agent deployed: gate / third leg - what does regress.py --check's engine stamp need, and why is there no producer -
-- `15:08` agent deployed: 60_census-01 / 60_text_column_right_edge - census
-- `15:08` agent deployed: 04_census-01 / 04_chars_missing - census
 - `15:08` agent deployed: 60_text_column_right_edge / census - Which docs fail only 60 and which engine site sets the right edge
 - `15:08` agent deployed: 04_chars_missing / census - Which docs lose characters and is the wps:txbx anchor rule the cause
 - `15:13` attempt 13 on 04_chars_missing -> lead
@@ -73,6 +72,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `23:46` agent landed: gate-producer-leg / Explore -> FINDINGS/GATE-PRODUCER-LEG-29NOV.md
 - `23:47` attempt 25 on content-present-partly-displaced -> lead
 - `00:27` attempt 148 on 18_displacement -> lead
+- `01:36` attempt 149 on 18_displacement -> lead
+- `01:37` agent deployed: 18_displacement / A - measure the .txt half of the 18_displacement class: is it one construct or sever
+- `01:37` agent deployed: pending / B - triage the 38 closeable items in pending.py against HEAD and say which are stale
 
 ## Where the rest of the state lives
 

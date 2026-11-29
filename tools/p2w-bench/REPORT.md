@@ -1,22 +1,22 @@
-# Fixer report - 2026-11-29 23:58
+# Fixer report - 2026-11-30 00:53
 
 ```
 # P2W Fixer - Run Report
 
-**30 Nov 2026 · slot 23:58 → running IST · 30 min**
+**30 Nov 2026 · slot 00:53 → running IST · 44 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
 ## Progress
 
-| Check-instances passing | **8496** of 9011 (94.3%) on 206 documents |
+| Check-instances passing | **8496** of 9011 (94.3%) on 213 documents |
 | Check-instances still failing | **515** |
 | Kept attempts vs documents clean | **18** classes with a kept attempt, **56** documents clean - a kept attempt is progress inside a class, not a finished document |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 4 code commit(s) in this window, first: fixer run 29 Nov 23:58: 18_displacement residual vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - kept change: 4 code commit(s) in this window, first: 18-page-count: the fit reserve was tested in Goo vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,15 +26,20 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (67 still open), not a new class |
+| Working on | `-` - taken from the pending list (55 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 00:27 | **lead** | 0/None | Re-measured all 8 residual 18_displacement documents in real Google Docs at HEAD (probe-docx.sh, 13-25s each): 31_times_body_arial_headings is 42/42 PASS and already clean in benchmarks/gverify-lo, so |
+| 01:36 | **lead** | 0/None | 8 page_count_refused documents re-rendered in Google at HEAD: 6 refuse again with the page-2 content listed, so the row was not stale. Three distinct causes found (anchored-shape overflow, real text o |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > No document moved this run, and the reason is arithmetic, not effort.
 >
@@ -57,11 +62,11 @@
 > proved part of its conclusion wrong:
 >
 > - `31_times_body_arial_headings` is **42/42 PASS** in Google, *and* `benchmarks/gverify-lo/` already
->   carries it at `"passed": 42, "total": 42, "ok": true` on this engine. The prior run wrote "the
->   store does not know it"; the live store does know it. The stale row it was reading is in
->   `benchmarks/RANKING-25NOV.csv`, a 25 November snapshot that is historical by construction.
+> carries it at `"passed": 42, "total": 42, "ok": true` on this engine. The prior run wrote "the
+> store does not know it"; the live store does know it. The stale row it was reading is in
+> `benchmarks/RANKING-25NOV.csv`, a 25 November snapshot that is historical by construction.
 > - The other seven genuinely fail, 35/42 to 41/42, with real one-signed vertical errors. None of
->   them is recoverable by bookkeeping.
+> them is recoverable by bookkeeping.
 >
 > **Which means `18_displacement` has 7 real residuals, not 8, and not one of them can be moved
 > without the engine change that the 50-minute measurement gates.** That is the whole finding of
@@ -78,7 +83,7 @@
 
 | | |
 |:--|:--|
-| Measured | **55 min ago** |
+| Measured | **2.1 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -93,11 +98,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 23:58 → running · 30 min |
+| Slot window | 00:53 → running · 44 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 34 |
-| Longest silence | **11.9 min** — from 23:59:10, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
+| Tool beats | 80 |
+| Longest silence | **13.3 min** — from 00:58:32, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 6 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -105,18 +110,18 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `###` |
-| build - compiling the engine | **6 min** | `#####` |
-| fix - diagnose and change the engine | **2 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `#########` |
-| report - the report and the chain | **1 min** | `#` |
-| other - not attributed to a tool | **3 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **8 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `###########` |
+| record - attempt, handoff, class rows | **4 min** | `##` |
+| report - the report and the chain | **0 min** | `#` |
+| other - not attributed to a tool | **4 min** | `##` |
 
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+The unattributed row is 7 distinct beat(s) that matched no phase. They said:
 
-- `finishing corpus conversion on HEAD for the gate`
-- `corpus stamped; running the gate`
-- `probing 31_times_body_arial_headings in Google`
+- `probing 60_page_border in real Google at HEAD`
+- `probing 4 more page_count_refused docs in Google at HEAD`
+- `probing remaining page_count_refused docs`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -129,7 +134,7 @@ The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 38 item(s) you can close - run pending.py and take them in its order before the class below.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 25 item(s) you can close - run pending.py and take them in its order before the class below.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
