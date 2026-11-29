@@ -1,22 +1,18 @@
 {
  "name": "74_balance_sheet_indented_subitems",
  "status": "ok",
- "rc": 1,
- "at": "2026-11-27T14:44:34",
- "passed": 41,
+ "rc": 0,
+ "at": "2026-11-29T04:18:22",
+ "passed": 42,
  "total": 42,
- "failed": [
-  "18_displacement"
- ],
+ "failed": [],
  "displacement": {
-  "med_dy": 1.5,
-  "worst_dy": 4.6,
+  "med_dy": 0.6,
+  "worst_dy": 2.5,
   "med_dx": -0.1,
-  "bad_pages": [
-   0
-  ],
+  "bad_pages": [],
   "runs_matched": 54
  },
- "engine": "a05b20eb05fe0fc8",
- "checks": "377699-1795789156"
+ "engine": "f4ce54f257d15f1c",
+ "checks": "390200-1795924727"
 }

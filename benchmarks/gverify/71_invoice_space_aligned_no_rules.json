@@ -2,21 +2,21 @@
  "name": "71_invoice_space_aligned_no_rules",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-27T14:44:22",
+ "at": "2026-11-29T04:18:11",
  "passed": 41,
  "total": 42,
  "failed": [
   "18_displacement"
  ],
  "displacement": {
-  "med_dy": 2.9,
-  "worst_dy": 26.3,
+  "med_dy": 1.1,
+  "worst_dy": 6.7,
   "med_dx": 0.1,
   "bad_pages": [
    0
   ],
   "runs_matched": 72
  },
- "engine": "a05b20eb05fe0fc8",
- "checks": "377699-1795789156"
+ "engine": "f4ce54f257d15f1c",
+ "checks": "390200-1795924727"
 }

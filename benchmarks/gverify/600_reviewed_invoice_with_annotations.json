@@ -2,7 +2,7 @@
  "name": "600_reviewed_invoice_with_annotations",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-28T16:45:22",
+ "at": "2026-11-29T04:17:23",
  "passed": 37,
  "total": 44,
  "failed": [
@@ -15,14 +15,14 @@
   "62_table_columns"
  ],
  "displacement": {
-  "med_dy": 100.5,
-  "worst_dy": 124.0,
+  "med_dy": 98.5,
+  "worst_dy": 121.0,
   "med_dx": 0.0,
   "bad_pages": [
    0
   ],
   "runs_matched": 56
  },
- "engine": "a05b20eb05fe0fc8",
- "checks": "388985-1795884172"
+ "engine": "f4ce54f257d15f1c",
+ "checks": "390200-1795924727"
 }

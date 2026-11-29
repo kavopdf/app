@@ -2,24 +2,23 @@
  "name": "76_devanagari_table",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-27T14:33:00",
- "passed": 43,
+ "at": "2026-11-29T04:18:29",
+ "passed": 44,
  "total": 47,
  "failed": [
-  "17_matched_runs",
   "18_displacement",
   "34a_span_size_match",
   "47_margins"
  ],
  "displacement": {
-  "med_dy": 5.9,
-  "worst_dy": 10.2,
-  "med_dx": -0.5,
+  "med_dy": 6.0,
+  "worst_dy": 8.7,
+  "med_dx": -0.4,
   "bad_pages": [
    0
   ],
-  "runs_matched": 56
+  "runs_matched": 65
  },
- "engine": "a05b20eb05fe0fc8",
- "checks": "377699-1795789156"
+ "engine": "f4ce54f257d15f1c",
+ "checks": "390200-1795924727"
 }

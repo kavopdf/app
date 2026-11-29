@@ -12489,3 +12489,20 @@
 {"t": 1795923846.3549812, "ist": "09:14:06", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1795923846.5481977, "ist": "09:14:06", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1795923893.013305, "ist": "09:14:53", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1795925080.397483, "ist": "09:34:40", "ev": "beat", "d": "gverify: pod-prep resume, corpus convert then measure 60 through Google"}
+{"t": 1795925296.4087641, "ist": "09:38:16", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795925311.215957, "ist": "09:38:31", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795925312.0226316, "ist": "09:38:32", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795925312.8447623, "ist": "09:38:32", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795925313.6365755, "ist": "09:38:33", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795925314.7413166, "ist": "09:38:34", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795925315.7195506, "ist": "09:38:35", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795925316.6039467, "ist": "09:38:36", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795926249.3370163, "ist": "09:54:09", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795926250.302625, "ist": "09:54:10", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795926251.1592848, "ist": "09:54:11", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795926252.2377286, "ist": "09:54:12", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795926253.1243727, "ist": "09:54:13", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795926254.1235228, "ist": "09:54:14", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795926284.699462, "ist": "09:54:44", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795926284.9557674, "ist": "09:54:44", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}

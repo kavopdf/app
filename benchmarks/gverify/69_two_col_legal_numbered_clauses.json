@@ -2,8 +2,8 @@
  "name": "69_two_col_legal_numbered_clauses",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-27T14:44:22",
- "passed": 35,
+ "at": "2026-11-29T04:18:05",
+ "passed": 34,
  "total": 42,
  "failed": [
   "04_chars_missing",
@@ -12,7 +12,8 @@
   "17_matched_runs",
   "38_list_markers",
   "44_header_footer",
-  "45_char_accuracy"
+  "45_char_accuracy",
+  "60_text_column_right_edge"
  ],
  "displacement": {
   "med_dy": 0.8,
@@ -21,6 +22,6 @@
   "bad_pages": [],
   "runs_matched": 15
  },
- "engine": "a05b20eb05fe0fc8",
- "checks": "377699-1795789156"
+ "engine": "f4ce54f257d15f1c",
+ "checks": "390200-1795924727"
 }

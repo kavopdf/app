@@ -1,22 +1,22 @@
 {
-  "baseline_started": 1795923665.6031203,
-  "fixer_engine_at_claim": "f6814b7a",
-  "fixer_last_beat": 1795923362.1790507,
-  "fixer_started": 1795924001.4342256,
-  "history": [
-    {
-      "at": "2026-11-29 06:05",
-      "phase": "measure",
-      "round": 1
-    },
-    {
-      "at": "2026-11-29 06:05",
-      "phase": "classify",
-      "round": 1
-    }
-  ],
-  "phase": "fix",
-  "round": 1,
-  "rounds_total": 3,
-  "started": 1795911054.6268907
+ "baseline_started": 1795923665.6031203,
+ "fixer_engine_at_claim": "f6814b7a",
+ "fixer_last_beat": 1795923362.1790507,
+ "fixer_started": 1795924001.4342256,
+ "history": [
+  {
+   "at": "2026-11-29 06:05",
+   "phase": "measure",
+   "round": 1
+  },
+  {
+   "at": "2026-11-29 06:05",
+   "phase": "classify",
+   "round": 1
+  }
+ ],
+ "phase": "fix",
+ "round": 1,
+ "rounds_total": 3,
+ "started": 1795911054.6268907
 }

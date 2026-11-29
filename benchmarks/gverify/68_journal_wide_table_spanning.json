@@ -2,7 +2,7 @@
  "name": "68_journal_wide_table_spanning",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-27T14:44:20",
+ "at": "2026-11-29T04:18:01",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -10,14 +10,14 @@
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": -32.6,
-  "worst_dy": 35.5,
+  "med_dy": -36.8,
+  "worst_dy": 37.5,
   "med_dx": -0.4,
   "bad_pages": [
    0
   ],
   "runs_matched": 74
  },
- "engine": "a05b20eb05fe0fc8",
- "checks": "377699-1795789156"
+ "engine": "f4ce54f257d15f1c",
+ "checks": "390200-1795924727"
 }
