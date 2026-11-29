@@ -2114,3 +2114,40 @@ against the current engine at all.
 **What would overturn this.** A watchdog pass whose `cron(action="list")` shows gverify firing and a new
 `benchmarks/gverify/` commit after 2026-11-28 18:24; or a `health.py --stalled` that no longer names
 `measure-google`. Either one ends this row.
+
+## 2026-11-29 09:10 - CLOSED - measure-google is running again; the trend row is flat and that is now the only signal
+
+**The 06:10 row is cleared, by its own test.** That entry said it would end when `health.py --stalled`
+no longer names `measure-google`. This pass: `measure-google` reads `moving`, `137 of 214`, age `0.3 h`
+against the `4 h` threshold, and `health.py --stalled` exits `0` with `nothing is stopped`. `matrix`
+reads `done` at `214 of 214` with `52` of those carrying the engine in the tree, up from `0` at 06:10 -
+so the `gverify.py --lo-stale` backlog the earlier row described is being worked down, not stuck.
+
+**The trend row, unchanged.** `progress.py` printed `today already has a row - nothing appended`, then:
+
+    docx open     116 -> 116   no change
+    txt failing     5 -> 5     no change
+    google        206 -> 206   no change
+    google clean   50 -> 50    no change
+
+Beside that, the fixer's own count from `health.py`: `6 attempt(s) in 3 h`, `fix` reading `moving` at
+age `0.9 h`. So the fixer is running at roughly twice the attempt rate of the 06:10 pass (`4 attempt(s)
+in 3 h`) and no attempt has reached the corpus. `docx open` has now printed `116` on three consecutive
+rows (`2026-11-27`, `2026-11-28`, `2026-11-29`).
+
+**One live number disagrees with the stored row and is worth watching.** `progress.py --json` recomputes
+`google_clean` as `48` now, while today's stored row and the day-on-day diff both say `50`. The diff reads
+stored rows; the JSON recomputes from the result files. A drop of two clean Google documents inside one
+day would be a regression, so the next pass should check whether a kept attempt cost two documents rather
+than treat the row as flat. I did not amend today's row - it is the row the 06:xx pass wrote, and a past
+row is not mine to rewrite.
+
+**What I did not do, and why.** No stage is stopped, `round.py --phase` reads `fix` and not `done`, so
+`round.py --reopen` does not apply. The fixer slot is held by a live run - `fixer_started` is `9.6` minutes
+old, well inside the `45`-minute stale limit - so STEP 4 D has nothing to release and I ran no
+`--release-fixer --force`. No `cron` tool exists in this run's tool list and one `tool_search` for it
+returned no cron service, so STEP 3 and STEP 4 A/B could not run; the exact calls I would have made are
+recorded in the 06:10 row above and nothing in this pass changes them.
+
+**What would overturn this.** A `health.py --stalled` that names a stage again; or a `progress.py` row
+that moves and a `progress.py --json` that stops disagreeing with it.
