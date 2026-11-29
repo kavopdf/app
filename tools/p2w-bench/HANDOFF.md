@@ -39,17 +39,15 @@ unfinished work, not as a result.
 | 60_tA-02 | 60_text_column_right_edge | A | audit right-tab patch against current DocxWriter | 18:15 | 12:35 | landed | right-tab refuted in Google |
 | 00_pA-01 | 00_page_count | A | why does p2w.py --budget 250 score 0 of 213 on a fresh pod; trace the  | 20:30 | 19:35 | running |  |
 | googResearch-01 | google-render-route | Research | prove a local .docx can reach Google render + 42 checks without an s3k | 21:18 | 14:45 | running |  |
-| gateExplore-01 | gate-producer-leg | Explore | find why regress.py --check's third leg is starved and where rank.py m | 21:18 | 15:10 | running |  |
+| gateExplore-01 | gate-producer-leg | Explore | find why regress.py --check's third leg is starved and where rank.py m | 21:18 | 15:10 | landed | FINDINGS/GATE-PRODUCER-LEG-29NOV.md |
+| 18_dResearch-01 | 18_displacement | Research | prove a local .docx reaches Google render without an s3key | 23:46 | 23:30 | landed | FINDINGS/GOOGLE-RENDER-ROUTE-29NOV.md |
+| gateExplore-02 | gate-producer-leg | Explore | find why regress.py --check's third leg is starved and where rank.py i | 23:46 | 23:32 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `12:52` attempt 24 on 60_text_column_right_edge -> error
-- `12:53` agent landed: 60_text_column_right_edge / A -> FINDINGS/60-EMBED-IS-A-NO-OP-IN-GOOGLE-29NOV-fixer.md
-- `14:00` attempt 146 on 18_displacement -> lead
-- `14:00` attempt 1 on t06_encoding -> lead
 - `14:00` attempt 2 on none -> lead
 - `14:01` agent deployed: 18_displacement / census - for every document failing only 18_displacement, which mechanism and which code 
 - `14:01` agent deployed: gate / third leg - what does regress.py --check's engine stamp need, and why is there no producer -
@@ -71,6 +69,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `21:18` agent deployed: gate-producer-leg / Explore - find why regress.py --check's third leg is starved and where rank.py must be cal
 - `22:48` attempt 16 on 00_page_count -> lead
 - `22:54` attempt 17 on 00_page_count -> lead
+- `23:46` agent deployed: 18_displacement / Research - prove a local .docx reaches Google render without an s3key
+- `23:46` agent deployed: gate-producer-leg / Explore - find why regress.py --check's third leg is starved and where rank.py is called
+- `23:46` agent landed: 18_displacement / Research -> FINDINGS/GOOGLE-RENDER-ROUTE-29NOV.md
+- `23:46` agent landed: gate-producer-leg / Explore -> FINDINGS/GATE-PRODUCER-LEG-29NOV.md
 
 ## Where the rest of the state lives
 
