@@ -2,36 +2,40 @@
 
 Same source PDF, same instrument. Only the renderer differs.
 
-    LibreOffice : 86 of 206 pass every check offered
-    Google Docs : 50 of 206 pass every check offered
+    LibreOffice : 112 of 206 pass every check offered
+    Google Docs : 48 of 206 pass every check offered
 
 ## Which engine each half was measured on
 
-    engine in the tree : a05b20eb05fe0fc8
+    engine in the tree : f4ce54f257d15f1c
     Google on it       : 206 of 206 pairs
-    LibreOffice on it  : 206 of 206 pairs
+    LibreOffice on it  : 189 of 206 pairs
+
+A pair whose two halves were measured on two engines is not a pair: the LibreOffice
+column describes the .docx an older engine wrote. Read a row as a construct Google
+drops only for the 189 pairs where both halves are on the engine above.
 
 ## Where they disagree
 
 | check | LibreOffice fails | Google fails | who is stricter |
 |---|---:|---:|---|
+| `18_displacement` | 52 | 111 | **Google** |
 | `04_chars_missing` | 2 | 54 | **Google** |
-| `60_text_column_right_edge` | 18 | 59 | **Google** |
+| `59_shape_anchor` | 16 | 51 | **Google** |
+| `60_text_column_right_edge` | 16 | 48 | **Google** |
 | `45_char_accuracy` | 2 | 33 | **Google** |
 | `13_text_colours` | 1 | 32 | **Google** |
-| `17_matched_runs` | 5 | 29 | **Google** |
-| `18_displacement` | 89 | 108 | **Google** |
+| `17_matched_runs` | 2 | 26 | **Google** |
 | `44_header_footer` | 0 | 19 | **Google** |
-| `26_text_overlap` | 3 | 19 | **Google** |
+| `26_text_overlap` | 3 | 18 | **Google** |
 | `27_text_off_page` | 2 | 17 | **Google** |
 | `47_margins` | 15 | 27 | **Google** |
-| `59_shape_anchor` | 39 | 50 | **Google** |
 | `43_within_10pt_x` | 7 | 13 | **Google** |
 | `10_font_sizes` | 0 | 6 | **Google** |
-| `46_text_crossing_rule` | 0 | 6 | **Google** |
-| `23_line_pitch` | 0 | 4 | **Google** |
 | `32_stroke_lines` | 0 | 4 | **Google** |
 | `25_invisible_text` | 1 | 4 | **Google** |
+| `23_line_pitch` | 0 | 3 | **Google** |
+| `46_text_crossing_rule` | 0 | 3 | **Google** |
 | `38_list_markers` | 1 | 2 | **Google** |
 | `31_pages_lost_their_text` | 0 | 1 | **Google** |
 | `42_justification_edges` | 0 | 1 | **Google** |
@@ -49,19 +53,15 @@ Same source PDF, same instrument. Only the renderer differs.
 | `52_outline` | 1 | 1 | same |
 | `64_table_span_across` | 1 | 1 | same |
 | `65_table_span_down` | 1 | 1 | same |
-| `14_filled_shapes` | 3 | 0 | LibreOffice |
+| `14_filled_shapes` | 3 | 1 | LibreOffice |
 
 ## Constructs LibreOffice honours and Google does not
 
 * `44_header_footer` - 19 documents
 * `10_font_sizes` - 6 documents
-* `46_text_crossing_rule` - 6 documents
-* `23_line_pitch` - 4 documents
 * `32_stroke_lines` - 4 documents
+* `23_line_pitch` - 3 documents
+* `46_text_crossing_rule` - 3 documents
 * `31_pages_lost_their_text` - 1 documents
 * `42_justification_edges` - 1 documents
-
-## Constructs Google honours and LibreOffice does not
-
-* `14_filled_shapes` - 3 documents
 
