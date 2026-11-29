@@ -269,6 +269,7 @@
    "text": "attempt 141 on 18_displacement -> lead"
   },
   {
+<<<<<<< HEAD
    "at": "04:51",
    "text": "attempt 22 on 47_margins -> lead"
   },
@@ -283,6 +284,10 @@
   {
    "at": "05:13",
    "text": "attempt 24 on 47_margins -> lead"
+=======
+   "at": "05:38",
+   "text": "attempt 142 on 18_displacement -> kept"
+>>>>>>> d32a14b (attempt: 18_displacement kept (1 moved))
   }
  ],
  "plan": "",

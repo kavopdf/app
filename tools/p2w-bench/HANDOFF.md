@@ -61,10 +61,14 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `02:41` attempt 11 on 00_page_count -> lead
 - `02:48` attempt 21 on 47_margins -> lead
 - `03:02` attempt 141 on 18_displacement -> lead
+<<<<<<< HEAD
 - `04:51` attempt 22 on 47_margins -> lead
 - `04:51` attempt 142 on 18_displacement -> lead
 - `05:10` attempt 23 on 47_margins -> lead
 - `05:13` attempt 24 on 47_margins -> lead
+=======
+- `05:38` attempt 142 on 18_displacement -> kept
+>>>>>>> d32a14b (attempt: 18_displacement kept (1 moved))
 
 ## Where the rest of the state lives
 
