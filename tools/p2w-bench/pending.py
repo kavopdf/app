@@ -76,19 +76,27 @@ def _finding_landed(a):
     10,100 bytes and B at 12,406 bytes, committed an hour earlier. The run that read this list would
     have re-deployed work it already had.
     """
+    # A LANDED FINDING IS A LANDED FINDING WHATEVER CASE IT WAS FILED IN, AND THE ANGLE IS NOT IN
+    # THE FILENAME. Two more ways this test lied, found 30 Nov: agent gateExplore-02 was reported
+    # "deployed 86 min ago and no finding committed - it may have died" while
+    # FINDINGS/GATE-PRODUCER-LEG-29NOV.md had been sitting there for a day, because (a) the match was
+    # case-sensitive and (b) it also demanded the agent's ANGLE ("Explore") appear in the filename -
+    # but the angle is the approach, not the subject, and no finding is ever named after it.
+    # Normalise both sides and match on the class alone.
+    def _norm(t):
+        return "".join(ch for ch in str(t).lower() if ch.isalnum())
     d = os.path.join(HERE, "FINDINGS")
     if not os.path.isdir(d):
         return ""
     cls = (a.get("class") or "").split(" / ")[0].strip()
-    angle = (a.get("angle") or "").strip()
     if not cls:
         return ""
+    _c = _norm(cls)
+    if not _c:
+        return ""
     for f in sorted(os.listdir(d)):
-        if cls not in f:
-            continue
-        if angle and ("-%s-" % angle) not in f:
-            continue
-        return f
+        if _c in _norm(f):
+            return f
     return ""
 
 
@@ -345,6 +353,11 @@ def collect():
             if len(cells) < 6 or "what I was doing" in cells[1]:
                 continue
             can = (cells[4] or "").lower()
+            # MARKDOWN EMPHASIS IS PART OF THE CELL, NOT PART OF THE ANSWER. 24 rows answer
+            # "**yes - done.**" or "**decided - ...**"; the raw startswith below read every one
+            # of them as still open, so closures written down in the cell the gate itself asks for
+            # never left the gate. Strip the markers the cell was formatted with, then judge it.
+            can = can.lstrip("*_`~ \"'")
             if can.startswith(("yes", "fixed", "solved", "cleared", "done", "decided")):
                 continue                      # the run cleared it; it is not a wall any more
             # A BLOCKER NEEDS A WAY TO CLOSE BY EVIDENCE, NOT ONLY BY A RUN DECIDING IT IS DONE.
@@ -365,8 +378,13 @@ def collect():
             # no longer a wall: the next run can read FINDINGS/ and act. Gating on it stops a class being
             # named, which stops the reading too.
             import re as _re
+            # AND IT MUST LOOK WHERE THE FINDINGS ACTUALLY ARE. Two FINDINGS/ trees are committed:
+            # tools/p2w-bench/FINDINGS/ (555 files) and the repo-root FINDINGS/ (98), and every
+            # 29-30 Nov finding lands in the second. This checked only the first, so a blocker whose
+            # own row names the file that answers it stayed on the gate.
             _f = _re.search(r"FINDINGS/([A-Za-z0-9_.-]+[.]md)", " ".join(cells))
-            if _f and os.path.exists(os.path.join(HERE, "FINDINGS", _f.group(1))):
+            if _f and any(os.path.exists(os.path.join(_d, "FINDINGS", _f.group(1)))
+                          for _d in (HERE, os.path.join(HERE, "..", ".."))):
                 continue
 
             # AND A BLOCKER THAT IS A COMPARISON AGAINST A RETIRED FILE IS NOT WORK AT ALL.
@@ -465,7 +483,12 @@ def collect():
                 if _e:
                     _c[_e] = _c.get(_e, 0) + 1
             _eng = max(_c, key=_c.get) if _c else ""
-        _old = [d for d, _j in _gv.items() if str(_j.get("engine") or "")[:8] != _eng]
+        # COMPARE LIKE WITH LIKE. The fallback above yields an 8-char prefix, but _engine_now() yields
+        # the full 16-char id, and the comparison truncated only the STORED side. On 30 Nov that read
+        # every one of 214 documents as "from an older engine" when the true count was 8 - the gate
+        # was reporting a number it had manufactured. Normalise both sides to the same prefix.
+        _e8 = str(_eng or "")[:8]
+        _old = [d for d, _j in _gv.items() if str(_j.get("engine") or "")[:8] != _e8]
         if _old:
             items.append({"kind": "measure", "who": "the docx table",
                           "what": "%d document(s) still carry a verdict from an older engine: %s"
@@ -515,6 +538,24 @@ def collect():
     return items
 
 
+def fixer_can(it):
+    """Does a fixer own this item, or does it need a ruling nobody in the pipeline can give?
+
+    THE ANSWER IS "NO" IN MANY MORE WORDS THAN "no", AND EVERY COPY OF THIS TEST MATCHED ONLY ONE.
+    Measured 30 Nov: 27 items were counted as "a fixer can close" while 15 of them answered the gate's
+    own question with "n/a", "not needed", "no action - it is a record, not a lock", "no, deliberately",
+    "no - missing tool", "not with the tools this pass has". None of those is closeable by a fixer, and
+    every one of them was holding classpick shut. Three separate copies of the rule existed - here, in
+    main()'s summary line, and in classpick.py's _pending() - so the same store printed two different
+    closeable counts. This is the one copy; the other two call it.
+    """
+    w = (it.get("why") or "").lower()
+    if "can i fix it:" not in w:
+        return True                       # no answer written: open work, the fixer owns it
+    ans = w.split("can i fix it:", 1)[1].strip().lstrip("*_`~ \"'")
+    return ans.startswith(("yes", "actionable", "fixed", "partly", "measured", "decided"))
+
+
 def main(argv):
     beat("pending.py", "reading the pending gate")
     items = collect()
@@ -541,8 +582,7 @@ def main(argv):
         # never open), and a slot release must never be gated on them either: pending work existing
         # is the normal state of this pipeline, not a reason to hold a slot.
         dec = [i for i in items
-               if i.get("kind") == "blocker"
-               and (i.get("why") or "").lower().startswith("can i fix it: no")]
+               if i.get("kind") == "blocker" and not fixer_can(i)]
         if not dec:
             print("NO DECISIONS OWED - every open item is one a fixer can close.")
             return 0
@@ -568,8 +608,7 @@ def main(argv):
     # Same rule classpick.py's _pending() applies: a blocker whose own "can I fix it" says no needs a
     # person, not a patch, so it is counted but does not hold the gate.
     _dec = [i for i in items
-            if i.get("kind") == "blocker"
-            and (i.get("why") or "").lower().startswith("can i fix it: no")]
+            if i.get("kind") == "blocker" and not fixer_can(i)]
     print("%d a fixer can close; %d need a decision (pending.py --decisions)." % (len(items) - len(_dec), len(_dec)))
     print("")
     for n, it in enumerate(items, 1):

@@ -591,10 +591,19 @@ def _pending():
         items = d.get("pending") or []
     except Exception:
         return 0, 0, ""
+    # ONE RULE, ONE COPY. This used to test the literal string "can i fix it: no", so an item that
+    # answered "n/a", "not needed" or "no action - it is a record, not a lock" counted as work a fixer
+    # could close and held this gate shut. pending.py.fixer_can() is the single definition.
+    try:
+        sys.path.insert(0, HERE)
+        from pending import fixer_can as _fixer_can
+    except Exception:
+        def _fixer_can(it):
+            why = (it.get("why") or "").lower()
+            return not why.startswith("can i fix it: no")
     act, dec = [], 0
     for it in items:
-        why = (it.get("why") or "").lower()
-        if it.get("kind") == "blocker" and why.startswith("can i fix it: no"):
+        if it.get("kind") == "blocker" and not _fixer_can(it):
             dec += 1
         else:
             act.append(it)
