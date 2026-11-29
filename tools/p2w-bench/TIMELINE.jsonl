@@ -13457,7 +13457,32 @@
 {"t": 1795976469.9620013, "ist": "23:51:09", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1795976470.6195548, "ist": "23:51:10", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1795976473.5226834, "ist": "23:51:13", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
-{"t": 1795977638.9844506, "ist": "00:10:38", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
-{"t": 1795977661.459162, "ist": "00:11:01", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
-{"t": 1795977661.6520708, "ist": "00:11:01", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
-{"t": 1795977684.5643153, "ist": "00:11:24", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1795976934.1138108, "ist": "23:58:54", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1795976934.331199, "ist": "23:58:54", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795976934.4526794, "ist": "23:58:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795976946.4766405, "ist": "23:59:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795976950.044097, "ist": "23:59:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795977661.8450167, "ist": "00:11:01", "ev": "beat", "d": "pod-prep: jdk + libs + engine build"}
+{"t": 1795977888.2363415, "ist": "00:14:48", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795977888.423644, "ist": "00:14:48", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795977888.6247578, "ist": "00:14:48", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795977888.8240032, "ist": "00:14:48", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795977888.9999015, "ist": "00:14:48", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795977889.1844628, "ist": "00:14:49", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795977889.4005675, "ist": "00:14:49", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795977889.666318, "ist": "00:14:49", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795977935.513943, "ist": "00:15:35", "ev": "beat", "d": "finishing corpus conversion on HEAD for the gate"}
+{"t": 1795978118.8330357, "ist": "00:18:38", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795978119.220861, "ist": "00:18:39", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795978119.4173102, "ist": "00:18:39", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795978119.661083, "ist": "00:18:39", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795978119.8813345, "ist": "00:18:39", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795978120.116062, "ist": "00:18:40", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795978120.3480566, "ist": "00:18:40", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795978120.5496373, "ist": "00:18:40", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795978407.2045524, "ist": "00:23:27", "ev": "beat", "d": "corpus-slice: 6 of 55 converted"}
+{"t": 1795978438.6080296, "ist": "00:23:58", "ev": "beat", "d": "corpus-slice: 6 of 6 converted"}
+{"t": 1795978440.832891, "ist": "00:24:00", "ev": "beat", "d": "corpus stamped; running the gate"}
+{"t": 1795978458.9361444, "ist": "00:24:18", "ev": "beat", "d": "probing 31_times_body_arial_headings in Google"}
+{"t": 1795978633.712267, "ist": "00:27:13", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795978635.863876, "ist": "00:27:15", "ev": "beat", "d": "attempt.py: recording an attempt"}
