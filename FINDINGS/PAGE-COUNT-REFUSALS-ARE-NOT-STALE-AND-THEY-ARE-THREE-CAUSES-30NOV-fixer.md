@@ -137,3 +137,24 @@ $ python3 tools/p2w-bench/regress.py --check
    That is `32_stroke_lines`, it fails on five of these seven, and it is the one item here whose fix
    would move more than two documents.
 3. Only then the fit reserve — and expect it to move 2 documents, not 7.
+
+## 4b. The fit reserve was tested against Cause A this slot, in Google, and it does not fix it
+
+Before recommending the carried *P-A fit-reserve* patch, the cheapest form of it was tried by hand on
+one document, in the renderer that matters. `60_page_border.docx` was copied with one edit — `w:pgMar`
+`w:bottom` from `0` to `40` twips (2 pt of bottom reserve) — and re-probed in real Google Docs
+(`probe-docx.sh 60_page_border --docx ...reserve.docx`, 17 s).
+
+```
+before   01_page_count {source: 1, render: 2}   36/42 FAIL
+after    01_page_count {source: 1, render: 2}   36/42 FAIL   render pages = 2
+```
+
+**No change.** The reason is visible in what page 2 carries: a drawing and 16 images, not text. The
+overflowing content is *anchored* shapes with `wp:positionV relativeFrom="page"`, and a page margin
+does not constrain an absolutely-positioned anchor. So a bottom reserve is the wrong instrument for
+this family — it reserves space in the text flow, and the text flow is not what is overflowing.
+
+That refutation is worth more than the test cost: the carried P-A fit-reserve patch is priced at 8.0
+clean documents and this slot's evidence says it will not move these seven. The next run should not
+spend 43 minutes of scoring to find that out.
