@@ -29,7 +29,7 @@
 
 **One instrument was wrong and is now right.** txt/DEFECT-CLASSES-TXT.md was behind the measurement: it counted a document that now passes and carried a line-order class with nothing under it. classpick.py ranks that file, so a fixer slot could have gone to a dead class. classify_txt.py has been re-run from the current table (209 clean, 5 failing) and committed with this pass.
 
-**The fixer slot is free, not dead.** status.py verdict IDLE with no claim, ROUND.json phase fix. round.py --release-fixer --force was not run, because there is nothing to release, and round.py --reopen was not run because the phase is fix, not done.
+**The fixer slot was free when this pass checked, and a fixer has claimed it since.** status.py read verdict IDLE with no claim and ROUND.json read phase fix at the time of the check; the push that carries this report went out on top of commit a002f38c, a fixer claiming the slot. round.py --release-fixer --force was not run, because there was nothing to release, and round.py --reopen was not run because the phase is fix, not done.
 
 **The trend row is flat and this pass added none.** progress.py appended nothing because 29 Nov already has a row. It printed 28 Nov -> 29 Nov: .docx open 116 -> 116, .txt failing 5 -> 5, Google measured 206 -> 206, Google clean 50 -> 48. .docx open has read 116 on three consecutive rows and .txt failing 5 on two, with 5 fixer attempts in the last 3 h beside them.
 
