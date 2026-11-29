@@ -38,7 +38,11 @@ waiting, and that is correct.
 | `matrix` | the gverify cron | the same run fills it; if Google is complete and this is not, `gverify.py --lo` |
 | `classify` | the classifier cron, hourly :40 | is it reporting `not my stage`? then the stage machine disagrees with the evidence |
 | `fix` | the fixer cron, hourly :50 | is the slot held by a dead run? `round.py --phase`, and `status.py` |
-| `txt` | the baseline cron, hourly :00 | the .txt table has not been regenerated |
+| `txt` | **the :20 gverify cron** - it runs `txt_gate.py --score 60` beside the Google pass (gverify.py:838) | the .txt table has not been regenerated |
+
+**THIS ROW NAMED THE WRONG CRON AND IT MATTERED.** It said "the baseline cron, hourly :00". Measured 29 Nov: `pending.py:393` records that `RANKING-TXT.csv` is regenerated only by `txt_gate.py` and that no cron does it, and `gverify.py:838` is what actually calls it, at 60 documents per run. So a watchdog reading this row would go and check the baseline cron, find it healthy, and report the txt stage as covered while the table aged for 6.8 hours - which is exactly what the 06:11 watchdog pass did before this line was corrected.
+
+**The consequence to understand:** the txt table goes stale whenever gverify stops, because gverify is its only feeder. A stopped gverify is therefore two stopped stages, not one - Google measurement and the .txt table - and the second one looks healthy from every angle except its age.
 
 ## STEP 3 — act, within these limits
 
