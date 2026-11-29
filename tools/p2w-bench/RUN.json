@@ -1,15 +1,13 @@
 {
- "agents": [
-  "18_d-02",
-  "60 a-01"
- ],
- "attempts": 2,
+ "agents": [],
+ "attempts": 1,
+ "class": "",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
- "started": "09:16",
- "started_ts": 1795924001.4342256,
- "window_for_claim": 1795924001.4342256,
- "class": "18_displacement"
+ "needs_human": 0,
+ "obstacles_cleared": 0,
+ "started": "11:00",
+ "started_ts": 1795930214.8474755
 }

@@ -1,7 +1,9 @@
 {
   "baseline_started": 0,
+  "fixer_doing": "gate now >280s: corpus must be rebuilt at f4ce54f; slicing",
+  "fixer_doing_since": 1795933121.6569345,
   "fixer_engine_at_claim": "f6814b7a",
-  "fixer_last_beat": 1795923362.1790507,
+  "fixer_last_beat": 1795933121.6569352,
   "fixer_started": 1795930211.3435948,
   "history": [
     {

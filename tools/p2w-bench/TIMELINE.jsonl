@@ -12537,3 +12537,36 @@
 {"t": 1795931537.4994981, "ist": "11:22:17", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1795931538.1352074, "ist": "11:22:18", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1795931539.052263, "ist": "11:22:19", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1795930214.113397, "ist": "11:00:14", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1795930214.2607949, "ist": "11:00:14", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795930214.3531559, "ist": "11:00:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795930518.994683, "ist": "11:05:18", "ev": "beat", "d": "install-gate timed out at 300s, inspecting"}
+{"t": 1795930527.96322, "ist": "11:05:27", "ev": "beat", "d": "pod warm: corpus 214, jdk+engine compiled; testing gate"}
+{"t": 1795930760.160922, "ist": "11:09:20", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795930761.7521493, "ist": "11:09:21", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795930764.4843142, "ist": "11:09:24", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795930764.8032813, "ist": "11:09:24", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795930765.0262713, "ist": "11:09:25", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795930765.2846122, "ist": "11:09:25", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795930765.5754128, "ist": "11:09:25", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795930765.8666975, "ist": "11:09:25", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795930965.9644978, "ist": "11:12:45", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795930966.16062, "ist": "11:12:46", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795930966.3812473, "ist": "11:12:46", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795930966.6370902, "ist": "11:12:46", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795930966.8712077, "ist": "11:12:46", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795930967.1389778, "ist": "11:12:47", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795930967.3588521, "ist": "11:12:47", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795930967.577893, "ist": "11:12:47", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795931075.0650537, "ist": "11:14:35", "ev": "beat", "d": "brief read, gathering numbers"}
+{"t": 1795931078.069995, "ist": "11:14:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795931081.1069424, "ist": "11:14:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795931084.3600907, "ist": "11:14:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795932596.6765952, "ist": "11:39:56", "ev": "beat", "d": "agent 1 returned: 18_displacement census + patch lead"}
+{"t": 1795932610.7805817, "ist": "11:40:10", "ev": "beat", "d": "applying 18_displacement unruled-snap patch; will Google-measure 362"}
+{"t": 1795932667.3522885, "ist": "11:41:07", "ev": "beat", "d": "engine d5915508 built; probing 362 in Google"}
+{"t": 1795932754.161235, "ist": "11:42:34", "ev": "beat", "d": "probing 47_margins pair 380/392 in Google"}
+{"t": 1795932838.6859157, "ist": "11:43:58", "ev": "beat", "d": "findings written; gate check before commit"}
+{"t": 1795933121.6564748, "ist": "11:48:41", "ev": "beat", "d": "gate now >280s: corpus must be rebuilt at f4ce54f; slicing"}
+{"t": 1795933166.4408274, "ist": "11:49:26", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795933204.3251438, "ist": "11:50:04", "ev": "beat", "d": "attempt.py: recording an attempt"}

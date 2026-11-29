@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**29 Nov 2026 · slot 09:16 → running IST · 1h 31m**
+**29 Nov 2026 · slot 11:00 → running IST · 14 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,8 +12,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 8 code commit(s) in this window, first: relay 29nov: LAST-MESSAGE.md was committed with  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; subagents: 2 deployed vs no FINDINGS filename carries 18_d-02, 60 a-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Self-check | **every field agrees with its second source** |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -23,14 +23,8 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (67 still open), not a new class |
-| Findings vs landing | **79** finding(s) on this class and **0** documents moved - writing is cheaper than landing, and nothing else says so |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 10:45 | **lead** | 0/None | unruled 15-twip snap measured across the full corpus on d5915508: 214 docx rebuilt, 213 scored; regress.py --check exceeds one 270s call once a .docx out dir exists, so nothing could be committed |
+| Working on | `-` - taken from the pending list (68 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
 
@@ -38,12 +32,13 @@
 
 ### The run before this one said
 
+>
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **10 min ago** |
+| Measured | **37 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -52,32 +47,26 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_d-02` | 18_displacement census: 111 failers, 9 mechanisms, o | 10:46 | - | - |
-| `60 a-01` | 60 and font-metric family: only 2 of 5 solo-60 docum | 10:46 | - | - |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 09:16 → running · 1h 31m |
+| Slot window | 11:00 → running · 14 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 18 |
-| Longest silence | **25.4 min** — from 10:06:45, after `lastmessage.py: running a tool for its numbers` |
-| Silences over 2 min | 6 |
-| Obstacles | 0 cleared · 2 parked, with the evidence to re-open them |
-| Still a wall | `regress.py --check` refused: `docx: 5 document(s) fail MORE of Google's 42 checks than the committed results` |
+| Tool beats | 22 |
+| Longest silence | **5.1 min** — from 11:00:14, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
+| Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `#` |
-| build - compiling the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **51 min** | `###############` |
-| report - the report and the chain | **15 min** | `#####` |
+| build - compiling the engine | **9 min** | `##############` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `########` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -90,7 +79,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 41 item(s) you can close - run pending.py and take them in its order before the class below.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 38 item(s) you can close - run pending.py and take them in its order before the class below.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

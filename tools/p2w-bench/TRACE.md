@@ -6,40 +6,6 @@
 | 21 Nov 07:16 | fixer | attempt | 47_margins -> partial (0/26 moved) |
 | 21 Nov 07:58 | fixer | claim | fixer claimed the slot |
 | 21 Nov 07:58 | fixer | stale-claim | fixer slot was stale (41 min) - the previous run ended without releasing it |
-<<<<<<< HEAD
-| 24 Nov 12:17 | fixer | build-engine | started |
-| 24 Nov 12:17 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Nov 12:28 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 24 Nov 13:07 | ? | attempt | 18_displacement -> lead (0/129 moved) |
-| 24 Nov 13:12 | fixer | claim | fixer claimed the slot |
-| 24 Nov 13:20 | fixer | build-engine | started |
-| 24 Nov 13:21 | fixer | build-engine | engine built in 38s |
-| 24 Nov 13:27 | fixer | build-engine | started |
-| 24 Nov 13:27 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Nov 13:37 | fixer | build-engine | started |
-| 24 Nov 13:38 | fixer | build-engine | engine built in 49s |
-| 24 Nov 13:38 | fixer | build-engine | started |
-| 24 Nov 13:38 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Nov 13:43 | fixer | build-engine | started |
-| 24 Nov 13:43 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Nov 13:45 | fixer | build-engine | started |
-| 24 Nov 13:45 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Nov 13:47 | fixer | build-engine | started |
-| 24 Nov 13:49 | fixer | build-engine | engine built in 64s |
-| 24 Nov 13:52 | fixer | build-engine | started |
-| 24 Nov 13:52 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Nov 13:59 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-=======
->>>>>>> aa470b1 (relay 29nov: unruled 15-twip snap measured across the full corpus on d5915508; regress.py --check now exceeds one 270s call, so nothing could be committed)
-| 24 Nov 14:46 | fixer | build-engine | started |
-| 24 Nov 14:47 | fixer | build-engine | engine built in 38s |
-| 24 Nov 15:36 | fixer | attempt | 18_displacement -> lead |
-| 24 Nov 16:00 | fixer | claim | fixer claimed the slot |
-| 24 Nov 16:28 | fixer | build-engine | started |
-| 24 Nov 16:29 | fixer | build-engine | engine built in 48s |
-| 24 Nov 16:40 | fixer | build-engine | started |
-| 24 Nov 16:41 | fixer | build-engine | engine built in 38s |
-| 24 Nov 16:42 | fixer | build-engine | started |
 | 24 Nov 16:43 | fixer | build-engine | engine built in 38s |
 | 24 Nov 16:46 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 24 Nov 17:53 | fixer | claim | fixer claimed the slot |
@@ -435,3 +401,8 @@
 | 29 Nov 10:32 | fixer | build-engine | engine unchanged, compile skipped |
 | 29 Nov 10:45 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 >>>>>>> aa470b1 (relay 29nov: unruled 15-twip snap measured across the full corpus on d5915508; regress.py --check now exceeds one 270s call, so nothing could be committed)
+| 29 Nov 11:00 | fixer | claim | fixer claimed the slot |
+| 29 Nov 11:40 | fixer | build-engine | started |
+| 29 Nov 11:40 | fixer | build-engine | engine built in 43s |
+| 29 Nov 11:41 | fixer | build-engine | started |
+| 29 Nov 11:42 | fixer | build-engine | engine built in 41s |
