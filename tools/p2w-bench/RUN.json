@@ -1,15 +1,15 @@
 {
  "agents": [
-  "REGRESSIONS: 84 of 84 .docx regressions attributed to two commits (33863086 cell fill, 8fb4f503 row rung); isolated revert falsified (53/53 restored, 13 collateral)",
-  "SINGLE-CHECK: census reproduced (31 one-check docs); 47_margins best unblocked check; 380+392 one defect - DejaVuSansMono substituted by Google"
+  "18_displacement state of play (inline, 5 min): 19 docs fail 18 alone, realistic yield 1-6 documents, not the 47 the leverage table prints",
+  "18_d-01"
  ],
- "attempts": 5,
- "class": "47_margins",
- "docs_improved": 0,
- "ended": "05:14",
- "ended_ts": 1795909457.4647045,
- "kept": 0,
- "started": "04:00",
- "started_ts": 1795905057.0031495,
- "window_for_claim": 1795905057.0031495
+ "attempts": 1,
+ "class": "18_displacement",
+ "docs_improved": 1,
+ "ended": "05:26",
+ "ended_ts": 1795910200.0,
+ "kept": 1,
+ "started": "04:23",
+ "started_ts": 1795906393.0,
+ "window_for_claim": 1795906393.0
 }
