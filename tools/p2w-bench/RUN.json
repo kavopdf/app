@@ -1,14 +1,14 @@
 {
- "started_ts": 1795964357.2135766,
- "started": "20:29",
- "window_for_claim": 1795964357.2135766,
- "ended_ts": null,
- "ended": null,
- "attempts": 1,
- "kept": 0,
  "agents": [
   "googResearch-01",
   "gateExplore-01"
  ],
- "docs_improved": 0
+ "attempts": 2,
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
+ "started": "20:29",
+ "started_ts": 1795964357.2135766,
+ "window_for_claim": 1795964357.2135766
 }

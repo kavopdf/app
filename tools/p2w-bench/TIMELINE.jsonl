@@ -13297,3 +13297,6 @@
 {"t": 1795967461.535519, "ist": "21:21:01", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1795967463.5847888, "ist": "21:21:03", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1795967474.2558525, "ist": "21:21:14", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795971982.279823, "ist": "22:36:22", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795971984.5277333, "ist": "22:36:24", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795971987.213668, "ist": "22:36:27", "ev": "beat", "d": "attempt.py: recording an attempt"}
