@@ -12406,3 +12406,8 @@
 {"t": 1795916084.5948367, "ist": "07:04:44", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1795916084.985609, "ist": "07:04:44", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1795918194.401682, "ist": "07:39:54", "ev": "beat", "d": "probe-docx path in; starting 18_displacement w:before absorber"}
+{"t": 1795918273.1604373, "ist": "07:41:13", "ev": "beat", "d": "Google probe: dy profile on 30_mixed_font_sizes"}
+{"t": 1795918311.784032, "ist": "07:41:51", "ev": "beat", "d": "Google probe: lineRule=auto on 30_mixed_font_sizes"}
+{"t": 1795918344.3888516, "ist": "07:42:24", "ev": "beat", "d": "Google probe: capped w:line on 30 (floor-capped hairline)"}
+{"t": 1795918364.8594215, "ist": "07:42:44", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795918376.69637, "ist": "07:42:56", "ev": "beat", "d": "committing findings"}
