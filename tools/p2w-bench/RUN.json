@@ -1,17 +1,13 @@
 {
- "agents": [
-  "18_dA-02",
-  "60_tA-02"
- ],
- "attempts": 4,
- "class": "04_chars_missing",
+ "agents": [],
+ "attempts": 1,
+ "class": "",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "partial": 1,
- "started": "17:20",
- "started_ts": 1795953059.3179018
+ "started": "19:22",
+ "started_ts": 1795960353.3898447
 }
