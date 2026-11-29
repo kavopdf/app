@@ -1,10 +1,10 @@
 {
   "baseline_started": 0,
-  "fixer_doing": "attempt 3: 60_text_column_right_edge on 302_radiology_report",
-  "fixer_doing_since": 1795933221.3039694,
+  "fixer_doing": "probing 302 with Noto Sans instead of DejaVuSans",
+  "fixer_doing_since": 1795933308.100671,
   "fixer_engine_at_claim": "f6814b7a",
-  "fixer_last_beat": 1795933221.3039706,
-  "fixer_started": 1795933215.7633672,
+  "fixer_last_beat": 1795933308.100672,
+  "fixer_started": 1795933290.4806063,
   "history": [
     {
       "at": "2026-11-29 06:05",

@@ -12581,3 +12581,9 @@
 {"t": 1795933216.8054569, "ist": "11:50:16", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1795933221.3017974, "ist": "11:50:21", "ev": "beat", "d": "attempt 3: 60_text_column_right_edge on 302_radiology_report"}
 {"t": 1795933285.5772805, "ist": "11:51:25", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795933290.4795282, "ist": "11:51:30", "ev": "attempt", "d": "60_text_column_right_edge -> lead"}
+{"t": 1795933290.6848726, "ist": "11:51:30", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795933290.7966413, "ist": "11:51:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795933291.4651208, "ist": "11:51:31", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1795933308.1000936, "ist": "11:51:48", "ev": "beat", "d": "probing 302 with Noto Sans instead of DejaVuSans"}
+{"t": 1795933392.642128, "ist": "11:53:12", "ev": "beat", "d": "attempt.py: recording an attempt"}
