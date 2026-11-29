@@ -670,6 +670,10 @@ def conv(dx,od):
 # a fresh chance and a document that has failed twice costs no launch at all after that, while
 # still being named in the log on every call. Nothing is deleted - the record IS the evidence.
 SOFFICE_FAIL_LIMIT = 2
+# Below this many seconds a conversion has not had a chance, so its silence is not evidence about
+# the document. Measured 29 Nov: a spent deadline leaves the wait loop in 1-3 s, and those launches
+# were being counted as failures until two of them retired a document that renders in 70 s.
+SOFFICE_MIN_LAUNCH_S = 10.0
 
 
 def _fails_load():
@@ -729,6 +733,20 @@ def prerender(names,end):
                 % (len(miss), len(fs)))
             for f in miss:
                 if time.time()>=end: break
+                # A LAUNCH WITH NO BUDGET IS NOT A BROKEN DOCUMENT.
+                # Measured 29 Nov: soffice_pdf is handed `min(end, t_one+PER_DOC)` and when the
+                # docx-conversion phase has already spent `end`, that deadline is in the past - it
+                # leaves its wait loop in 1-3 s, writes no PDF, and the branch below recorded a
+                # failure. Two of those retire the document in PRE/.soffice-fail and the corpus
+                # pass then reports it as unrenderable forever. 310_court_judgment.docx converts by
+                # hand in 70 s and writes its PDF; the cache was recording a spent budget.
+                #
+                # So: do not start a conversion that cannot finish. Below the floor there is no
+                # point launching at all, and nothing is recorded against the document.
+                if (end - time.time()) < SOFFICE_MIN_LAUNCH_S: 
+                    log("prerender: %.0fs of budget left - not launching the rest; "
+                        "nothing recorded against them" % max(0.0, end - time.time()))
+                    break
                 t_one=time.time()
                 launches+=1
                 soffice_pdf([f], PRE, deadline=min(end, t_one+PER_DOC))
@@ -736,6 +754,11 @@ def prerender(names,end):
                 if os.path.exists(PRE+"/"+b+".pdf"):
                     log("prerender: %s rendered alone in %.0fs" % (b, time.time()-t_one))
                     fails[fkey(b)]=0; _fails_save(fails)
+                elif (time.time()-t_one) < SOFFICE_MIN_LAUNCH_S:
+                    # It was not given a chance, so it did not fail. Counting this is what retired
+                    # documents that render perfectly in 70 s.
+                    log("prerender: %s got %.1fs - too little to judge, not counted as a failure"
+                        % (b, time.time()-t_one))
                 else:
                     k=fkey(b)
                     fails[k]=fails.get(k,0)+1; _fails_save(fails)
