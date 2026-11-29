@@ -13317,3 +13317,19 @@
 {"t": 1795972497.4632254, "ist": "22:44:57", "ev": "beat", "d": "score-slice: slice 1 starting, 203 to go"}
 {"t": 1795972697.0306132, "ist": "22:48:17", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1795972709.7957442, "ist": "22:48:29", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795972712.423253, "ist": "22:48:32", "ev": "attempt", "d": "00_page_count -> lead"}
+{"t": 1795972712.58528, "ist": "22:48:32", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795972712.687271, "ist": "22:48:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795972713.3445833, "ist": "22:48:33", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1795972715.3186789, "ist": "22:48:35", "ev": "beat", "d": "running measure_gate"}
+{"t": 1795972718.6693304, "ist": "22:48:38", "ev": "beat", "d": "running regress --check"}
+{"t": 1795972992.92089, "ist": "22:53:12", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795972993.1807547, "ist": "22:53:13", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795972993.460694, "ist": "22:53:13", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795972993.6727936, "ist": "22:53:13", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795972993.9183762, "ist": "22:53:13", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795972994.1691282, "ist": "22:53:14", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795972994.438875, "ist": "22:53:14", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795972994.765822, "ist": "22:53:14", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795973041.8437483, "ist": "22:54:01", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795973046.1733828, "ist": "22:54:06", "ev": "beat", "d": "attempt.py: recording an attempt"}

@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 16,
+  "attempts": 17,
   "first_seen": null,
   "history": [
    {
@@ -135,6 +135,17 @@
     "outcome": "lead",
     "reason": "Built and measured the missing caller for rank.py: score-slice.py drives p2w.py --budget in bounded resumable slices and reads p2w's own remaining count. Proved on this pod: 42 docx, 0 results -> slic",
     "total": null
+   },
+   {
+    "at": "2026-11-29 22:54",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "LANDED but moved 0, so it is a lead and not a kept fix - attempt.py refuses kept with moved=0 and it is right to. Commits: 209c53f7 tools/p2w-bench/score-slice.py, 538d4a09 pod-prep.sh pointer. rank.p",
+    "total": null
    }
   ],
   "last": null,
@@ -157,9 +168,10 @@
    "lead",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
-  "reason": "Built and measured the missing caller for rank.py: score-slice.py drives p2w.py --budget in bounded resumable slices and reads p2w's own remaining count. Proved on this pod: 42 docx, 0 results -> slice 1 measured 10, remaining 203; slice 2 measured 11, remaining 202. No document moved: a caller is not an engine change. It unblocks leg 3 for every future patch.",
+  "reason": "LANDED but moved 0, so it is a lead and not a kept fix - attempt.py refuses kept with moved=0 and it is right to. Commits: 209c53f7 tools/p2w-bench/score-slice.py, 538d4a09 pod-prep.sh pointer. rank.py existed and nothing called it (grep proves it); score-slice.py is the caller, driving p2w.py --budget in bounded resumable slices. Measured here: remaining 213 -> 203 -> 202 across two consecutive slices, each inside one call. NEXT RUN: run score-slice.py to DONE, then rank.py, then regress.py --stamp --only docx - and expect that last step to refuse, because DocxWriter.java is scoped BOTH and the txt table needs txt_rank.py too.",
   "reasons": [
    "namespace test",
    "Mechanism measured, fix not landed: Google converts each page-positioned floating shape into an inline image in the flow, ~0.79 pt each; 22 of 23 refused documents emit their shapes AFTER the last text paragraph, so a full page overflows. Six docx-level variants measured through Google (drop last, merge into one paragraph, attach to text paragraphs, prstGeom, wrapSquare, framePr) - all still 2 pages; deleting all shapes is 1 page, which proves the cause. Fix needs the table writer (w:tcBorders). FINDINGS/00_page_count-GOOGLE-INLINES-EVERY-SHAPE-0530-fixer.md",
@@ -176,7 +188,8 @@
    "96 vs 260 reserve separated in Google on 350: 96 gives 2 pages and 36/42, 260 gives 1 page and 40/42. The reserve is load-bearing; residual checks are not the squeeze",
    "P-A applied, engine built 43s, full corpus converted on the patched engine (214/214, 3 slices, ~9 min). Gate passed both content legs - no document worse, google-safe clean - refused only on the RANKING.csv stamp: nothing in this repo writes benchmarks/RANKING.csv. Reverted; next run must find the docx score-table producer before applying any patch.",
    "P-A fit-reserve patch built (44s), converted 214/214 on it, then scored 203 of 213 documents: 56 worse, 10 better, 137 identical, net -222.7 share5, page count unchanged everywhere. Patch reverted. The docx score path is now proven in-slot (conversion 14 min + scoring 43 min); the remaining third-leg blocker is 10 documents soffice will not render.",
-   "Built and measured the missing caller for rank.py: score-slice.py drives p2w.py --budget in bounded resumable slices and reads p2w's own remaining count. Proved on this pod: 42 docx, 0 results -> slice 1 measured 10, remaining 203; slice 2 measured 11, remaining 202. No document moved: a caller is not an engine change. It unblocks leg 3 for every future patch."
+   "Built and measured the missing caller for rank.py: score-slice.py drives p2w.py --budget in bounded resumable slices and reads p2w's own remaining count. Proved on this pod: 42 docx, 0 results -> slice 1 measured 10, remaining 203; slice 2 measured 11, remaining 202. No document moved: a caller is not an engine change. It unblocks leg 3 for every future patch.",
+   "LANDED but moved 0, so it is a lead and not a kept fix - attempt.py refuses kept with moved=0 and it is right to. Commits: 209c53f7 tools/p2w-bench/score-slice.py, 538d4a09 pod-prep.sh pointer. rank.py existed and nothing called it (grep proves it); score-slice.py is the caller, driving p2w.py --budget in bounded resumable slices. Measured here: remaining 213 -> 203 -> 202 across two consecutive slices, each inside one call. NEXT RUN: run score-slice.py to DONE, then rank.py, then regress.py --stamp --only docx - and expect that last step to refuse, because DocxWriter.java is scoped BOTH and the txt table needs txt_rank.py too."
   ],
   "requeues": 0,
   "status": "OPEN"
