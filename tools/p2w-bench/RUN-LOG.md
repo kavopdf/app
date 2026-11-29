@@ -1,19 +1,3 @@
-<<<<<<< HEAD
-=======
-| 26 Nov 01:48 | fixer | attempt 59_shape_anchor -> lead (0/? moved) |
-| 26 Nov 01:53 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 26 Nov 02:15 | fixer | attempt 18_displacement -> lead (9/? moved) |
-| 26 Nov 02:15 | baseline | slot claimed - baseline running |
-| 26 Nov 03:31 | fixer | attempt 18_displacement -> lead (0/25 moved) |
-| 26 Nov 04:27 | fixer | slot claimed - fixer running |
-| 26 Nov 05:33 | fixer | attempt t12_word_invention -> lead (0/213 moved) |
-| 26 Nov 06:16 | baseline | slot claimed - baseline running |
->>>>>>> d32a14b (attempt: 18_displacement kept (1 moved))
-| 26 Nov 06:32 | fixer | attempt t02_position -> kept (1/? moved) |
-| 26 Nov 06:35 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 26 Nov 07:11 | fixer | slot claimed - fixer running |
-| 26 Nov 08:24 | fixer | attempt 18_displacement -> lead (1/25 moved) |
-| 26 Nov 09:23 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 26 Nov 10:13 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 26 Nov 10:22 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 26 Nov 11:38 | fixer | attempt 18_displacement -> lead (0/? moved) |
@@ -214,3 +198,4 @@
 =======
 | 29 Nov 05:38 | fixer | attempt 18_displacement -> kept (1/? moved) |
 >>>>>>> d32a14b (attempt: 18_displacement kept (1 moved))
+| 29 Nov 06:05 | fixer | slot claimed - fixer running |

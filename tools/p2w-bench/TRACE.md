@@ -6,38 +6,6 @@
 | 21 Nov 07:16 | fixer | attempt | 47_margins -> partial (0/26 moved) |
 | 21 Nov 07:58 | fixer | claim | fixer claimed the slot |
 | 21 Nov 07:58 | fixer | stale-claim | fixer slot was stale (41 min) - the previous run ended without releasing it |
-<<<<<<< HEAD
-| 24 Nov 07:19 | fixer | build-engine | started |
-| 24 Nov 07:19 | fixer | build-engine | engine built in 37s |
-| 24 Nov 07:20 | fixer | build-engine | started |
-| 24 Nov 07:21 | fixer | build-engine | engine built in 36s |
-| 24 Nov 07:21 | fixer | attempt | 18_displacement -> reverted (0/2 moved) |
-| 24 Nov 07:57 | fixer | claim | fixer claimed the slot |
-| 24 Nov 08:11 | fixer | build-engine | started |
-| 24 Nov 08:12 | fixer | build-engine | engine built in 37s |
-| 24 Nov 08:18 | fixer | attempt | 60_text_column_right_edge -> lead (0/? moved) |
-| 24 Nov 08:18 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 24 Nov 08:57 | fixer | claim | fixer claimed the slot |
-| 24 Nov 09:01 | fixer | build-engine | started |
-| 24 Nov 09:02 | fixer | build-engine | engine built in 37s |
-| 24 Nov 09:17 | fixer | attempt | 18_displacement -> lead (1/10 moved) |
-| 24 Nov 11:15 | fixer | claim | fixer claimed the slot |
-| 24 Nov 11:15 | fixer | stale-claim | fixer slot was stale (75 min) - the previous run ended without releasing it |
-| 24 Nov 11:22 | fixer | build-engine | started |
-| 24 Nov 11:24 | fixer | build-engine | engine built in 53s |
-| 24 Nov 11:33 | fixer | build-engine | started |
-=======
->>>>>>> d32a14b (attempt: 18_displacement kept (1 moved))
-| 24 Nov 11:33 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Nov 11:38 | fixer | build-engine | started |
-| 24 Nov 11:38 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Nov 11:43 | fixer | build-engine | started |
-| 24 Nov 11:43 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Nov 11:48 | fixer | build-engine | started |
-| 24 Nov 11:48 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Nov 11:53 | fixer | build-engine | started |
-| 24 Nov 11:53 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Nov 11:58 | fixer | build-engine | started |
 | 24 Nov 11:58 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Nov 12:03 | fixer | build-engine | started |
 | 24 Nov 12:03 | fixer | build-engine | engine unchanged, compile skipped |
@@ -437,3 +405,4 @@
 | 29 Nov 05:26 | fixer | build-engine | engine unchanged, compile skipped |
 | 29 Nov 05:38 | fixer | attempt | 18_displacement -> kept (1/? moved) |
 >>>>>>> d32a14b (attempt: 18_displacement kept (1 moved))
+| 29 Nov 06:05 | fixer | claim | fixer claimed the slot |
