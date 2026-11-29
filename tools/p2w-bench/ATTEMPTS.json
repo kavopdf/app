@@ -1538,16 +1538,9 @@
   "status": "OPEN"
  },
  "60_text_column_right_edge": {
-  "attempts": 23,
+  "attempts": 24,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-24 08:18",
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "measured all 5 single-check documents: 4 are 42/42 in LibreOffice and fail only in Google, and both probes (font name, embedded face) are refuted - Google has no DejaVu and ignores an embedded face. 7",
-    "total": null
-   },
    {
     "at": "2026-11-24 18:34",
     "moved": 0,
@@ -1752,6 +1745,17 @@
     "outcome": "lead",
     "reason": "three Google arms on 302 (baseline / rename to 'DejaVu Sans' / name-matched embedded fontTable+odttf): all 41/42, 60 FAIL, body right edge 400.0 pt in every arm - the embed is a no-op in Google; lette",
     "total": null
+   },
+   {
+    "at": "2026-11-29 12:52",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": null,
+    "outcome": "error",
+    "reason": "could not produce a known-good embedded-font .docx to settle whether Google honours embeds at all: LibreOffice with EmbedFonts+EmbedOnlyUsedFonts in a private profile wrote fontTable.xml with zero odt",
+    "total": null
    }
   ],
   "last": null,
@@ -1781,9 +1785,10 @@
    "lead",
    "lead",
    "lead",
-   "lead"
+   "lead",
+   "error"
   ],
-  "reason": "three Google arms on 302 (baseline / rename to 'DejaVu Sans' / name-matched embedded fontTable+odttf): all 41/42, 60 FAIL, body right edge 400.0 pt in every arm - the embed is a no-op in Google; letter-spacing and w:w are on google_safe's ignore list, and any other rename breaks 53",
+  "reason": "could not produce a known-good embedded-font .docx to settle whether Google honours embeds at all: LibreOffice with EmbedFonts+EmbedOnlyUsedFonts in a private profile wrote fontTable.xml with zero odttf parts and dropped the setting on the next launch; no UNO, no embedded-font fixture in the repo",
   "reasons": [
    "stale-engine hypothesis for the 24 one-check documents refuted on the 4 that share 60_text_column_right_edge: re-measured 302/313/316/321 on the current engine, all four still 41,46,41,41 with 60_text_column_right_edge and render=1 vs source=0. The table was accurate. Records re-stamped to b7699196 so the class is now a current-engine class, not a stale one.",
    "the check fires UNDER not over: all four report source=0 render=1 and the render's column is 58-66 pt NARROWER. Cause measured: docx declares DejaVuSerif/DejaVuSans, Google substitutes Arial, median line width drops 10-15%. Margins are zero and the page is A4, so it is a font-substitution defect, not a column defect.",
@@ -1807,7 +1812,8 @@
    "302_radiology_report: Google 41/42, 60_text_column_right_edge source=0 render=1. Text-matched diff of source vs exported Google PDF: dx0=-0.2 on all 33 lines, but 5 body-prose lines are 59.3-70.0pt NARROWER in the render on identical words (worst: src 34.0-529.0, ren 33.8-459.0), while 4 bold headings are 6.2-12.1pt wider. Same words on the same line means the wrapping is identical, so it is not a column width, a right tab or justification - it is a font metric. 22 of 33 lines are >=3pt out on the right. Next: compare the family named in word/fontTable.xml against the source PDF's embedded font program. Evidence: FINDINGS/60-302-RIGHT-EDGE-IS-A-FONT-METRIC-NOT-A-TAB-29NOV-fixer.md",
    "302_radiology_report, three Google renders differing only in the family named in document.xml: DejaVuSans (engine's own) 41/42 with 60 FAIL and right edges -59.3..-70.0pt; Noto Sans 41/42 with 60 PASS but 53_embedded_faces FAIL and residual -24.4..-32.2pt; Verdana 39/42 both fail. Left edges -0.2pt in all three. Source draws AAAAAA+DejaVuSans embedded; Google has no DejaVu Sans so it substitutes a 13% narrower face. The engine writes no word/fontTable.xml and embeds no font. Next experiment needs no engine change: embed the extracted DejaVuSans as an obfuscated odttf and probe 302; pass condition 42/42. Evidence: FINDINGS/60-FONT-NAME-IS-THE-LEVER-AND-IT-TRADES-AGAINST-53-29NOV-fixer.md",
    "three Google arms on 302 (baseline / rename to 'DejaVu Sans' / name-matched embedded fontTable+odttf): all 41/42, 60 FAIL, body right edge 400.0 pt in every arm - the embed is a no-op in Google; letter-spacing and w:w are on google_safe's ignore list, and any other rename breaks 53",
-   "three Google arms on 302 (baseline / rename to 'DejaVu Sans' / name-matched embedded fontTable+odttf): all 41/42, 60 FAIL, body right edge 400.0 pt in every arm - the embed is a no-op in Google; letter-spacing and w:w are on google_safe's ignore list, and any other rename breaks 53"
+   "three Google arms on 302 (baseline / rename to 'DejaVu Sans' / name-matched embedded fontTable+odttf): all 41/42, 60 FAIL, body right edge 400.0 pt in every arm - the embed is a no-op in Google; letter-spacing and w:w are on google_safe's ignore list, and any other rename breaks 53",
+   "could not produce a known-good embedded-font .docx to settle whether Google honours embeds at all: LibreOffice with EmbedFonts+EmbedOnlyUsedFonts in a private profile wrote fontTable.xml with zero odttf parts and dropped the setting on the next launch; no UNO, no embedded-font fixture in the repo"
   ],
   "requeues": 0,
   "status": "OPEN"

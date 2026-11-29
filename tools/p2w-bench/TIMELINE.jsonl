@@ -12698,3 +12698,8 @@
 {"t": 1795936936.02657, "ist": "12:52:16", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1795936938.9928825, "ist": "12:52:18", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1795936963.7395396, "ist": "12:52:43", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795936967.1556964, "ist": "12:52:47", "ev": "attempt", "d": "47_margins -> lead"}
+{"t": 1795936967.2747078, "ist": "12:52:47", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795936967.378171, "ist": "12:52:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795936968.05675, "ist": "12:52:48", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1795936968.2540019, "ist": "12:52:48", "ev": "beat", "d": "attempt.py: recording an attempt"}
