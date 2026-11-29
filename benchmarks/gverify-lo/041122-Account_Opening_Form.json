@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/041122-Account_Opening_Form.pdf",
-  "render": "/scratch/tmp/lo-one-t3ir2_ny/041122-Account_Opening_Form.pdf",
+  "render": "/scratch/tmp/lo-one-kf47u9fc/041122-Account_Opening_Form.pdf",
   "passed": 27,
   "total": 47,
   "failed": [
@@ -25,7 +25,7 @@
     "65_table_span_down",
     "66_table_cell_width"
   ],
-  "engine": "a05b20eb05fe0fc8",
+  "engine": "f4ce54f257d15f1c",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -65,7 +65,7 @@
     },
     "17_matched_runs": {
       "source": 1344,
-      "render": 803,
+      "render": 817,
       "ok": false
     },
     "18_displacement": {
@@ -74,7 +74,7 @@
       "ok": false,
       "detail": {
         "med_dy": 1.9,
-        "worst_dy": 586.6,
+        "worst_dy": 586.9,
         "med_dx": 0.1,
         "bad_pages": [
           0,
@@ -85,7 +85,7 @@
           7,
           8
         ],
-        "runs_matched": 803
+        "runs_matched": 817
       }
     },
     "23_line_pitch": {
@@ -130,7 +130,7 @@
     },
     "34b_span_colour_match": {
       "source": 100,
-      "render": 97,
+      "render": 96,
       "ok": true
     },
     "34c_span_weight_match": {
@@ -145,7 +145,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 47,
+      "render": 28,
       "ok": true
     },
     "37_super_subscript": {
@@ -256,7 +256,7 @@
     },
     "59_shape_anchor": {
       "source": 1344,
-      "render": 341,
+      "render": 342,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -332,5 +332,5 @@
   },
   "document": "041122-Account_Opening_Form",
   "source_file": "/scratch/work/p2w/corpus/041122-Account_Opening_Form.pdf",
-  "render_file": "/scratch/tmp/lo-one-t3ir2_ny/041122-Account_Opening_Form.pdf"
+  "render_file": "/scratch/tmp/lo-one-kf47u9fc/041122-Account_Opening_Form.pdf"
 }
