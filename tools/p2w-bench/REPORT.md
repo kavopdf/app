@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**30 Nov 2026 · slot 01:54 → running IST · 49 min**
+**30 Nov 2026 · slot 01:54 → 02:44 IST · 49 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -70,94 +70,22 @@
 > matches engine `94a1bbbf417eb7d0`), so the "no producer for `benchmarks/RANKING.csv`" wall recorded in
 > `BLOCKERS.md` at 09:07 no longer refuses a docx-side change. What refuses one now is the evidence, not
 > the gate.
-
-### The run before this one said
-
-> No engine change was landed this slot, and the honest reason is that I spent it testing the
-> arithmetic that the last two runs used to refuse one - and that arithmetic is wrong.
 >
-> The last report refused the `18_displacement` engine change because "a full score pass is ~43
-> minutes" and "re-converting cost 440 s", so 50 minutes did not fit beside a report. I measured both
-> halves on this pod instead of inheriting them. `corpus-convert.py --ensure -j 2` brought the corpus
-> from 183 to 214 documents in **64 s** and stamped it for engine `f4ce54f257d15f1c` - `--ensure` is
-> incremental, so an engine edit rebuilds only what the hash invalidates, not all 214. Then
-> `benchmarks/p2w.py --budget 250` scored **79 of 213** in 220 s of measurement, which is **2.8 s per
-> document** and extrapolates to **~10 minutes for the full 213**, not 43.
+> **The one self-check disagreement is the rebase, and it is named.** The report says a code commit sits
+> in this window with no kept record in the ledger, and names it: `relay 30 Nov 01:24`. That commit is the
+> previous run's relay, not a change this run made. It lands inside the window only because a
+> `git pull --rebase` replayed the remote commits and git rewrote their committer dates to now, and
+> `report.py` reads `--since` on the committer date. Nothing was kept, so there is no kept record to find —
+> the two sources disagree because the window was rewritten under them, not because a change went
+> unrecorded. I have not touched another run's commit to make the number go green.
 >
-> So the price of an engine change is ~15-20 minutes, not 50. `18_displacement` - 26 documents failing
-> it and nothing else, the largest single block in the corpus - was affordable all along. Refusing it
-> on a cold-pod number cost the last two runs their slots.
->
-> Having refuted the excuse, I looked for what is actually in the way, and it is not the clock.
-> **soffice is failing in batches.** `chunk 8` and `chunk 9` both printed `measured 79 of 273` - two
-> consecutive chunks advanced the count by zero - after `prerender` logged `12 of 12 produced nothing in
-> the batch` for `407_id_card_front_back`, `40_devanagari_shaping_font`, `410_form_xobject_reused`,
-> `411_nested_xobject_transforms` and eight more. Twelve one-second timeouts, then the whole batch
-> abandoned, and `1s of budget left - not launching the rest`. That is why a warm pass measures 79 and
-> stops. No `--budget` value fixes it and no engine change can be scored past it: **134 documents are
-> unmeasurable per pass until `prerender()` stops letting one dead soffice poison twelve.**
->
-> I did not land the one-line fix I found in `benchmarks/p2w.py`, and that is a choice, not an omission.
-> `:1956` sets `end`, then `:1985-1991` runs `corpus-convert.py --ensure` with `timeout=2700`, unbounded
-> by `end` - on a cold pod that pre-step converts all 214 at ~11 s each, the call is killed inside it,
-> `_conv_end` collapses to `_now` at `:1993`, `run()` breaks on its first chunk at `:1720`, and the pass
-> prints an honest-looking `measured 0/N`. That is the `0 of 213` three runs reported. The fix is
-> `timeout=max(30, int((end - time.time()) * CONVERT_SHARE))`. **It is unmeasurable on this pod**: my
-> first `--ensure` returned `could not be prepared (2)` in about a second, so the pre-step spent no
-> budget and my before-run measured 12 documents, not 0. A change whose effect I cannot show differs
-> from its absence does not get committed here. It is written up in
-> `FINDINGS/30NOV-SCORE-PASS-IS-10-MIN-NOT-43-AND-SOFFICE-STARVES-IT.md` with the commands, and it is
-> worth landing the moment soffice is cleared - it is the difference between a silent `0 of 213` and a
-> pass that says why it measured nothing.
->
-> What the next run should do, in order: (1) give each document its own soffice process, or a longer
-> first timeout, in `prerender()` - worth up to 134 documents a pass and it is one edit; (2) then land
-> `ROW_RUNG_UNDER_TW = 10 -> 0` at `DocxWriter.java:54`, the change the 27 Nov finding proved restores
-> four named documents digit for digit, and measure it in the ~15 minutes that is now known to be
-> enough.
->
->
-> No document moved this run, and the reason is arithmetic, not effort.
->
-> **The gate is not the obstacle any more.** I converted the whole corpus on HEAD (three
-> `corpus-slice.py` slices, 440 s measured) so that the third leg could actually run instead of
-> skipping with "no .docx output directory". `regress.py --check` now reports all three legs and
-> **PASSES** in 15 s. The carried blocker that said the gate was starved is closed.
->
-> **What is left is the price of an engine change, and it is ~50 minutes.** `corpus-slice.py` keys
-> each document on *(engine fingerprint, pdf content hash)*, so one engine edit makes all 214
-> documents stale - there is no "only the affected ones" shortcut. Re-converting them cost 440 s
-> measured this slot. Then `score-slice.py --status` reads `scored 0/213, 213 to go`, and a full
-> score pass is ~43 minutes. Only after that can `rank.py` publish, `--stamp` be earned and the
-> commit land. 50 minutes does not fit beside a report inside the slot, and a run that loses its
-> report loses everything it learned. I chose not to start a 43-minute scoring pass at minute 55.
->
-> **So I spent the remaining time on the one thing that could move a document for free: the Google
-> truth.** I re-measured all eight residual `18_displacement` documents in real Google Docs at HEAD,
-> through `probe-docx.sh` (13-25 s each). The prior run's table reproduced exactly - and then I
-> proved part of its conclusion wrong:
->
-> - `31_times_body_arial_headings` is **42/42 PASS** in Google, *and* `benchmarks/gverify-lo/` already
-> carries it at `"passed": 42, "total": 42, "ok": true` on this engine. The prior run wrote "the
-> store does not know it"; the live store does know it. The stale row it was reading is in
-> `benchmarks/RANKING-25NOV.csv`, a 25 November snapshot that is historical by construction.
-> - The other seven genuinely fail, 35/42 to 41/42, with real one-signed vertical errors. None of
-> them is recoverable by bookkeeping.
->
-> **Which means `18_displacement` has 7 real residuals, not 8, and not one of them can be moved
-> without the engine change that the 50-minute measurement gates.** That is the whole finding of
-> this slot, and it is written down in
-> `FINDINGS/18-DISPLACEMENT-RESIDUAL-8-REMEASURED-AND-GATE-WHOLE-29NOV-2345.md` with every number
-> and the commands that produced it. `HANDOFF.md` now carries the exact seven-command sequence the
-> next run must spend its slot on, including the two prepared patches that apply clean and the
-> warning that step 4 must start by minute 25 or not at all.
->
-> **What I did not do:** I did not hand-edit a measurement store to turn a failing verdict into a
-> passing one. A store written by hand is not a measurement.
->
-> Accounts share 16% of their significant words - a different account (the cut is 50%).
-
-Accounts share 12% of their significant words - a different account (the cut is 50%).
+> **One process failure, recorded because it cost 23 minutes of the slot.** The two-agent brief says
+> `background=true`, never wait. I asked for a background agent and it ran **inside this turn** instead —
+> the tool returned its finished result, 1,376 s later, and that is the 23.3-minute silence in the timing
+> table. It was worth its cost (its census is `FINDINGS/18dA-01-AGENT-CENSUS-111-IN-GOOGLE-TWO-CONSTRUCTS-0200.md`
+> and it is what turned "46 documents" into the real 111 in the Google store), but a run that waits is a
+> run that cannot work its own third angle in parallel. Only one agent went out; the second angle was the
+> fixer's own.
 
 ## The txt
 
@@ -172,15 +100,17 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18dA-01` | root-cause 18_displacement across the whole class: w | 01:56 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 01:54 → running · 49 min |
+| Slot window | 01:54 → 02:44 · 49 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 72 |
+| Tool beats | 77 |
 | Longest silence | **23.3 min** — from 01:59:51, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 5 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
@@ -196,7 +126,7 @@ Accounts share 12% of their significant words - a different account (the cut is 
 | record - attempt, handoff, class rows | **4 min** | `##` |
 | other - not attributed to a tool | **7 min** | `###` |
 
-The unattributed row is 13 distinct beat(s) that matched no phase. They said:
+The unattributed row is 15 distinct beat(s) that matched no phase. They said:
 
 - `checking gates and the pagetop patch`
 - `checking build/probe readiness`

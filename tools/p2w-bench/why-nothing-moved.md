@@ -30,3 +30,19 @@ The run also cleared a real blocker on the way: `regress.py --check` now **PASSE
 matches engine `94a1bbbf417eb7d0`), so the "no producer for `benchmarks/RANKING.csv`" wall recorded in
 `BLOCKERS.md` at 09:07 no longer refuses a docx-side change. What refuses one now is the evidence, not
 the gate.
+
+**The one self-check disagreement is the rebase, and it is named.** The report says a code commit sits
+in this window with no kept record in the ledger, and names it: `relay 30 Nov 01:24`. That commit is the
+previous run's relay, not a change this run made. It lands inside the window only because a
+`git pull --rebase` replayed the remote commits and git rewrote their committer dates to now, and
+`report.py` reads `--since` on the committer date. Nothing was kept, so there is no kept record to find —
+the two sources disagree because the window was rewritten under them, not because a change went
+unrecorded. I have not touched another run's commit to make the number go green.
+
+**One process failure, recorded because it cost 23 minutes of the slot.** The two-agent brief says
+`background=true`, never wait. I asked for a background agent and it ran **inside this turn** instead —
+the tool returned its finished result, 1,376 s later, and that is the 23.3-minute silence in the timing
+table. It was worth its cost (its census is `FINDINGS/18dA-01-AGENT-CENSUS-111-IN-GOOGLE-TWO-CONSTRUCTS-0200.md`
+and it is what turned "46 documents" into the real 111 in the Google store), but a run that waits is a
+run that cannot work its own third angle in parallel. Only one agent went out; the second angle was the
+fixer's own.

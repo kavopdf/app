@@ -499,6 +499,17 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-11-30T01:37"
+  },
+  {
+   "id": "18dA-01",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "root-cause 18_displacement across the whole class: which construct costs the most documents, where in DocxWriter, and what is the smallest change",
+   "expected": "02:20",
+   "deployed": "01:56",
+   "status": "landed",
+   "finding": "FINDINGS/18dA-01-AGENT-CENSUS-111-IN-GOOGLE-TWO-CONSTRUCTS-0200.md",
+   "deployed_at": "2026-11-30T01:56"
   }
  ],
  "run": {
