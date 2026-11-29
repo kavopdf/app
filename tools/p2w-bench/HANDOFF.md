@@ -9,14 +9,14 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 19:22 |
+| started | 22:01 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 37 item(s) you can close - run pending.py and take them in its order before the class below. 
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 38 item(s) you can close - run pending.py and take them in its order before the class below. 
 
 ## Agents deployed and not yet accounted for
 
@@ -46,8 +46,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `12:51` attempt 23 on 60_text_column_right_edge -> lead
-- `12:52` attempt 26 on 47_margins -> lead
 - `12:52` attempt 24 on 60_text_column_right_edge -> error
 - `12:53` agent landed: 60_text_column_right_edge / A -> FINDINGS/60-EMBED-IS-A-NO-OP-IN-GOOGLE-29NOV-fixer.md
 - `14:00` attempt 146 on 18_displacement -> lead
@@ -71,6 +69,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `20:30` agent deployed: 00_page_count / A - why does p2w.py --budget 250 score 0 of 213 on a fresh pod; trace the run() prec
 - `21:18` agent deployed: google-render-route / Research - prove a local .docx can reach Google render + 42 checks without an s3key
 - `21:18` agent deployed: gate-producer-leg / Explore - find why regress.py --check's third leg is starved and where rank.py must be cal
+- `22:48` attempt 16 on 00_page_count -> lead
+- `22:54` attempt 17 on 00_page_count -> lead
 
 ## Where the rest of the state lives
 

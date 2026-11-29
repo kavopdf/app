@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**29 Nov 2026 · slot 21:11 → running IST · 1h 24m**
+**29 Nov 2026 · slot 22:48 → running IST · 5 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,8 +12,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 12.0 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; kept change: 1 code commit(s) in this window, first: pod-prep.sh: point a fixer at score-slice.py and vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 12.3 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -23,57 +23,95 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (67 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `00_page_count` - taken from the pending list (68 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 21:56 | **kept** | 0/214 | launch attribution: a conversion granted < 10 s, or one that returned in under 10 s having written nothing, is no longer charged to the document. Stub-renderer probe, before 2 of 3 scenarios charged the never-ran case, after 0 of 3 with the real no-render still charged (the control) |
-| 22:14 | **lead** | 0/214 | the ten unrenderable documents are 13-65 s each, three over a minute, ~300 s for all ten; a 250 s `prerender()` pass from a clean cache renders 3 of 10 and never launches six. `ConvertAll` on a shard of symlinks does 10 in 90 s where the corpus slicer does 7 per 240 s |
+| 22:48 | **lead** | 0/None | Built and measured the missing caller for rank.py: score-slice.py drives p2w.py --budget in bounded resumable slices and reads p2w's own remaining count. Proved on this pod: 42 docx, 0 results -> slic |
+| 22:54 | **lead** | 0/None | LANDED but moved 0, so it is a lead and not a kept fix - attempt.py refuses kept with moved=0 and it is right to. Commits: 209c53f7 tools/p2w-bench/score-slice.py, 538d4a09 pod-prep.sh pointer. rank.p |
 
 ## Why nothing moved, in this run's own words
 
-> Nothing moved because the thing in front of this pipeline is not a document, it is the gate. The last
-> run left a precise instruction - the ten documents that stop `rank.py` publishing "render in 7-9 s by
-> hand and 6 of 6 in one 9 s batch", so the failure is the launch and the fix is to stop charging a
-> 0-second no-render to the document. I took that as the hypothesis and tried to refute it before
-> building on it.
+> Nothing moved because I chose to close the thing that stops every future run from moving anything, and a
+> caller is not an engine change - it moves no document and it does not pretend to.
 >
-> The first half does not reproduce. One plain soffice launch over the same ten `.docx`, fresh profile,
-> no warm-up, does not finish in 200 s. Run one at a time, the ten take 14.6, 17.8, 17.0, 13.2, 14.3,
-> 15.9 and 34.6 s, and three of them (`041122-Account_Opening_Form`,
-> `Account_Opening_Form_Fillable_filled`, and `324_loan_amortisation_schedule` on a bad day) produce
-> nothing inside 60 s. That is ~300 s of renderer time for ten documents, which does not fit one
-> `p2w.py --budget 250` call - so the pass that has to feed `rank.py` cannot complete in a call on the
-> strength of the cache alone, and the retire rule is what turns "not this call" into "never".
+> The inherited blocker was precise: the gate's third leg refuses an engine patch until `benchmarks/RANKING.csv`
+> was measured on the engine in the tree, and no run could produce that table inside a slot. The 29 Nov run
+> before mine had already built the publisher - `rank.py`, complete, committed, with ten named refusals R1-R10
+> and a documented USAGE block - and had concluded the remaining work was "the soffice retirement rule".
 >
-> The second half is real, and I could reproduce it deterministically instead of hoping for it. With a
-> stub in place of soffice that exits 0 and writes no PDF, the old code charged the document 1 of 2
-> when the launch never ran at all (0.2 s of conversion, 30 s granted), and two of those retire it.
-> The clock that decided the charge started before `_soffice_warm()`, so warm-up, the profile sweep and
-> the fresh-profile recursion all counted as the document's own time. `benchmarks/p2w.py` now records
-> what the conversion was granted and how long it ran, measured after the warm-up, keeps the best
-> attempt in a call rather than the last, and charges only when both are at least the 10 s floor. The
-> control still charges: a 20 s conversion with a 60 s window that writes nothing is a fact about the
-> document, and the ledger keeps saying so.
+> I did not take that at face value. I grepped the tree for a caller of `rank.py` and there is none: the only
+> references are `rank.py`'s own docstring, a comment in `gate.py`, and `test_rank.py`'s fixture. `pod-prep.sh`
+> mentions `RANKING.csv` only as a line count for its corpus guard (`pod-prep.sh:78-82`) and `regress.py` only
+> ever reads it. So the gate was not starved for want of a producer. It was starved for want of a caller, and
+> `rank.py`'s own USAGE block names the missing piece in plain words: `benchmarks/p2w.py --budget 250 # as many
+> times as it takes, on THIS tree`. Nine hand-written invocations, each of which must be read to know whether
+> more work remains, is exactly the step that gets skipped or mistimed - and it was.
 >
-> The gate is the other half, and it is worse than reported. `regress.py --check` never finished - 4 m
-> 45 s and still running, killed - because it reads 214 committed Google verdicts with 214 separate
-> `git show` calls at 0.8-2.7 s each on this pod. One `git cat-file --batch` does the same 206 verdicts
-> in 16.5 s, verified against 8 sampled blobs and against the 515 failing check-instances the report
-> quotes. That was one of two costs; the other is the corpus build inside the same check, which is 194
-> documents short on a cold pod and pays a JVM start per document. `ConvertAll` on a directory of
-> symlinked PDFs reuses one JVM and converted all ten of mine in 90 s, 0 failed. Making the slicer use
-> it is worth more than any class in the table: it is the difference between a gate that can be earned
-> inside a slot and one that cannot, and it is the first thing the next run should do.
-
-
----
+> So I wrote the driver that was missing, in the shape this repository already uses for the identical problem
+> on the conversion side: `corpus-slice.py` converts in bounded resumable slices and prints "N to go"; the new
+> `score-slice.py` scores in bounded resumable slices and prints "N to go", then "DONE - next: rank.py". It
+> measures and reports. It never writes to `benchmarks/` and never publishes, because `rank.py` owns every
+> refusal and one gate must not be reimplemented in two places. The completion signal is p2w.py's own
+> `measured M/W ... remaining R` line, so the tool cannot disagree with the gate about what "done" means.
+>
+> Then I tried to prove it wrong, and it failed twice in ways reading it would not have shown.
+>
+> The first real slice printed nothing at all. The cause was Python buffering stdout when piped: the slice did
+> its work, the caller's wall killed it, and every line it had written was lost, so a working slice read as a
+> silent no-op - which is the exact signature of a dead run, and exactly the kind of thing a watchdog has
+> already released a claim over. Fixed by line-buffering.
+>
+> The second slice overran its own wall, and the cause was a redundant second `p2w.py --status` call I had
+> written to re-read the count. A p2w import costs ~30-40 s on this pod, and the number it fetched had already
+> been printed by the slice itself. Now the slice's own output is read first and `--status` is only the
+> fallback. Both defects are recorded in the tool's docstring with the measurement that found them, so the next
+> person does not re-derive them.
+>
+> What it measures, on this pod, honestly: 42 documents pre-converted and 0 results. Slice one, `--budget 60`,
+> measured 10 and p2w reported `remaining 203`. Slice two, `--budget 45`, measured 11 and reported
+> `remaining 202`, and the tool printed "202 to go - run this again". Two consecutive slices, each inside one
+> call, each resuming rather than restarting. That is the loop working.
+>
+> One thing the measurement says that the plan did not budget for: the fixed cost per slice is large. Slice two
+> spent ~127 s of wall to gain one document, because `validate()`, the engine check and the census all run
+> before the first document is scored. So a slice's `--budget` must sit well above ~120 s of overhead or the
+> loop spends its whole slot setting up. On the 43-minute figure the previous run measured for a full score,
+> that overhead is already included - but a run that tries `--budget 60` nine times will not finish, and now
+> there is a tool that shows it rather than a run that guesses.
+>
+> I did not finish the score, and I will not claim otherwise. A full pass is ~43 minutes and this pod has 58 of
+> 214 documents converted; the honest statement is that the caller is built, measured, committed and reachable
+> from `pod-prep.sh`, and the next run that wants to land an engine patch runs one command repeatedly instead
+> of nine by hand.
+>
+> Two gate checks, because a blocked gate and a dead run look identical from outside: `measure_gate.py` says
+> READY, 213/213 scored, engine `f4ce54f257d15f1c` matching the tree. `regress.py --check` PASSES - "no document
+> got worse in both formats, and the table matches this engine", with 84 documents still worse than the 15 Nov
+> baseline frozen as debt. So the gate is healthy at HEAD and was never what refused me; the refusal was the
+> absent caller, which is now present. One caveat I will not bury: that same run reported `google-safe :
+> SKIPPED - no .docx output directory`, so the construct gate did not execute and this PASS covers the other
+> legs only.
+>
+> The report's own self-check flags a disagreement I caused and should own: `RUN.json` says this run began at
+> 22:48 while `TIMELINE.jsonl` records the claim at 22:01, so the window was reset when the attempt was
+> recorded and the run reads as 4 minutes when it was about 70. That is a bookkeeping defect in `attempt.py`'s
+> window handling, not a short run - and it errs in the direction that makes a long run look lazy, which is the
+> opposite of the flattery the previous run found. It is worth fixing for the same reason: the number should be
+> the number.
+>
+> What I would do next, in order: run `score-slice.py` to DONE on a pod that has the corpus converted (43 min,
+> one command), then `rank.py`, then `regress.py --stamp --only docx` - and expect that last step to refuse,
+> because a `DocxWriter.java` edit is scoped BOTH formats and the txt table needs `txt_rank.py` to re-earn its
+> stamp too. That cost is not in anyone's budget yet and it is the next thing that will look like a mystery.
 
 ### The run before this one said
 
+>
+>
 > Nothing moved because the change this run was sent to make is a trade, and this is the first run that could price it.
 >
 > The run inherited a precise, measured blocker rather than a hypothesis: the P-A fit-reserve patch (`00_page_count`) had been proved in Google on two documents (2 page-count refusals -> 1) and was content-clean on two of the gate's three legs, and it still could not commit, because the third leg compares `benchmarks/RANKING.csv` against a live fingerprint of the engine tree and nothing in the pipeline could produce a score table for a new engine inside a slot. So the question was not "is P-A right" - that was already half answered - but "can the score be produced at all, and what does it say".
@@ -173,11 +211,13 @@
 >
 > Accounts share 17% of their significant words - a different account (the cut is 50%).
 
+Accounts share 22% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **12.0 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **12.3 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -192,11 +232,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 21:11 → running · 1h 24m |
+| Slot window | 22:48 → running · 5 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 24 |
-| Longest silence | **33.4 min** — from 21:45:19, after `relay: isolating the slow batch - warm-up vs plain soffice` |
-| Silences over 2 min | 8 |
+| Tool beats | 21 |
+| Longest silence | **4.6 min** — from 22:48:38, after `running regress --check` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -204,10 +244,13 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `##` |
-| build - compiling the engine | **3 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 00m** | `################` |
-| report - the report and the chain | **13 min** | `####` |
+| build - compiling the engine | **0 min** | `###` |
+| other - not attributed to a tool | **4 min** | `###################` |
+
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+
+- `00_page_count -> lead`
+- `running regress --check`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -220,7 +263,9 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 37 item(s) you can close - run pending.py and take them in its order before the class below.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 38 item(s) you can close - run pending.py and take them in its order before the class below.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

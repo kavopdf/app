@@ -1,9 +1,6 @@
 document,problem,share5,max_pt,worst_page,pages,src_chars,docx_chars,src_images,docx_images,src_drawings,docx_tables,docx_cells,src_annots,src_images_any,signal,dx_pt,dy_pt,explains,moved_gt20
 041122-Account_Opening_Form,content-missing-partly-replaced,98.65,937.92,9,9,48837,48623,1,1,2534,26,659,0,1,none-identified,38.6,-39.8,1.0,70.0
-360_restaurant_menu,content-missing-partly-replaced,50.18,46.08,1,1,1778,2116,0,0,45,2,82,0,0,none-identified,0.0,0.0,0.0,3.0
 03_stamp_vertical_90deg,content-present-partly-displaced,34.38,8.16,1,1,1611,1467,0,0,23,2,108,0,0,none-identified,0.0,0.0,0.0,0.0
-33_sans_nondefault_body,content-present-partly-displaced,10.73,36.0,1,1,1469,1438,0,0,11,1,18,0,0,none-identified,,,,
-35_four_typefaces_one_page,content-present-wholly-displaced,9.1,36.48,1,1,1175,1127,0,0,12,1,35,0,0,none-identified,,,,
 06_rect_paid_stamp_red_transparent,content-present-partly-displaced,6.9,4.32,1,1,1500,1403,0,0,20,1,84,0,0,none-identified,,,,
 311_fir_police_form,content-present-partly-displaced,5.59,3.84,1,1,1417,1139,0,0,62,3,60,0,0,text-missing,,,,
 23_timetable_grid_txtpos,content-missing-partly-replaced,5.58,46.56,1,1,909,847,0,0,26,1,56,0,0,none-identified,,,,
@@ -13,9 +10,7 @@ document,problem,share5,max_pt,worst_page,pages,src_chars,docx_chars,src_images,
 16_right_aligned_amounts_txtpos,content-present-wholly-displaced,3.83,4.8,1,1,1292,1240,0,0,17,1,65,0,0,none-identified,,,,
 02_stamp_rotated_15deg_upleft,content-present-partly-displaced,3.68,5.28,1,1,1430,1338,0,0,23,2,65,0,0,none-identified,,,,
 22_invoice_four_columns_txtpos,content-present-wholly-displaced,3.49,4.32,1,1,1394,1331,0,0,4,2,56,0,0,none-identified,,,,
-352_certificate_ornate_border,content-missing-partly-replaced,3.0,5.28,1,1,484,409,1,2,16,0,0,0,2,text-missing,,,,
 13_stamp_non_english,content-present-partly-displaced,3.0,4.8,1,1,897,827,0,0,13,1,12,0,0,none-identified,,,,
-332_bom_on_drawing,content-partly-lost-and-displaced,2.83,14.88,1,1,650,598,0,0,58,1,42,0,0,none-identified,,,,
 11_stamp_with_signature_image,content-missing-partly-replaced,2.77,25.92,1,1,1107,1043,1,1,4,0,0,0,1,none-identified,,,,
 07_stamp_over_table,content-partly-lost-and-displaced,2.75,66.24,1,1,1221,1128,0,0,19,2,63,0,0,none-identified,,,,
 304_package_insert_small_print,content-present-partly-displaced,2.47,12.96,1,1,2272,2238,0,0,0,0,0,0,0,none-identified,,,,
@@ -26,7 +21,6 @@ document,problem,share5,max_pt,worst_page,pages,src_chars,docx_chars,src_images,
 326_itr_computation,content-present-partly-displaced,1.36,13.92,1,1,1329,1275,0,0,288,2,55,0,0,none-identified,,,,
 302_radiology_report,content-present-wholly-displaced,1.36,3.84,1,1,1228,1195,0,0,2,1,16,0,0,none-identified,,,,
 01_stamp_rotated_15deg_upright,content-present-partly-displaced,1.27,4.8,1,1,1471,1383,0,0,19,2,42,0,0,none-identified,,,,
-333_datasheet_spec_tables,content-present-partly-displaced,1.23,6.72,1,1,1282,1160,0,0,132,3,131,0,0,none-identified,,,,
 08_two_overlapping_stamps,content-present-partly-displaced,1.12,11.04,1,1,837,774,0,0,16,1,10,0,0,none-identified,,,,
 306_clinical_protocol_synopsis,content-present-partly-displaced,1.11,4.32,1,1,1131,1056,0,0,95,2,94,0,0,none-identified,,,,
 312_affidavit_stamp_paper,content-missing-nothing-in-its-place,1.07,53.76,1,1,1387,1297,0,0,4,0,0,0,0,none-identified,,,,
