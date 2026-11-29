@@ -156,7 +156,7 @@
   "status": "OPEN"
  },
  "04_chars_missing": {
-  "attempts": 11,
+  "attempts": 12,
   "first_seen": null,
   "history": [
    {
@@ -263,10 +263,21 @@
     "outcome": "lead",
     "reason": "p2w.pagepos=0 alone - 8 of 213 document.xml changed, boxed chars 27501 -> 22476 (-5025), total chars +37; NOT kept, the flag's own comment records 21 overlaps and median |dy| 105.7pt when both positio",
     "total": 213
+   },
+   {
+    "at": "2026-11-29 15:06",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 2,
+    "outcome": "lead",
+    "reason": "zganchor=false measured in Google on 3 docs: policy-2col 34/42->41/42 (recall 8.52->100), academic-paper-ieee 39/47->43/47 (29.87->100), 69_two_col 34/42->34/42 recall 32.46->88.13 but share 24.66->43",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "85b8735f",
+  "last_engine": "f6814b7a",
   "last_moved": 8,
   "last_total": 213,
   "outcomes": [
@@ -280,9 +291,10 @@
    "lead",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
-  "reason": "p2w.pagepos=0 alone - 8 of 213 document.xml changed, boxed chars 27501 -> 22476 (-5025), total chars +37; NOT kept, the flag's own comment records 21 overlaps and median |dy| 105.7pt when both positioners live and this run had no Google path",
+  "reason": "zganchor=false measured in Google on 3 docs: policy-2col 34/42->41/42 (recall 8.52->100), academic-paper-ieee 39/47->43/47 (29.87->100), 69_two_col 34/42->34/42 recall 32.46->88.13 but share 24.66->43.31 (position cost). 48 of 206 docx carry wps:txbx = blast radius. Not landed: global flip trades 18_displacement (53.2 docs).",
   "reasons": [
    "txbxContent 4->0 on 4 of 5 (27,61,55,67; 66 stays 16), read from word/document.xml; LO share5 unchanged 27 1.62->1.62 55 0.00->0.00 because LibreOffice renders the anchored box and Google does not - the proxy is blind to this class in both directions; patch saved to patches/foot-band-spend-the-gap.patch, Google render is the next run's measurement",
    "anchored-text-box census: the 120 pt cap is 16% of the box text and the pagepos cascade 17%; spending every gap removes 15.9% but displaces 3 documents worse, and no document has 04/45 as its only failure, so emptying boxes would clean ZERO documents today. Recorded in FINDINGS/ANCHORED-BOX-CENSUS-CAP-IS-16PCT-24NOV.md",
@@ -294,7 +306,8 @@
    "2x2 dose over the 133 cached documents: the 120 pt cap alone removes 10% of box characters (8176->7386), the negative-gap anchor alone 71% (->2374), both 86% (->1122, 12 body-text documents zeroed). 15 stamp documents invariant under all three. 0 of 14 page counts moved in LibreOffice. Google: 27_two_column_left_short_txtpos 40/42 (b7699196, failing 04_chars_missing + 44_header_footer) -> 42/42 PASS with both knobs, box characters 43->0. Not shipped: neither knob is shippable without a corpus-wide restamp (~54 min) and 18_displacement's tolerance was not measured in Google.",
    "foot-band spend (SPEND_FOOT_GAP) applied and A/B'd: fires on 2 of 12 documents, 57+71 boxed chars -> 0, share5 1.62 -> 1.62 and pages 1 -> 1 on the one doc measured in both arms; not committable - full-corpus stamp is ~8 measure passes",
    "inColumn guard at :3591 (the asymmetry against :4474) - built, all 213 converted, word/document.xml changed on 0 of 213; unreachable on this corpus, reverted",
-   "p2w.pagepos=0 alone - 8 of 213 document.xml changed, boxed chars 27501 -> 22476 (-5025), total chars +37; NOT kept, the flag's own comment records 21 overlaps and median |dy| 105.7pt when both positioners live and this run had no Google path"
+   "p2w.pagepos=0 alone - 8 of 213 document.xml changed, boxed chars 27501 -> 22476 (-5025), total chars +37; NOT kept, the flag's own comment records 21 overlaps and median |dy| 105.7pt when both positioners live and this run had no Google path",
+   "zganchor=false measured in Google on 3 docs: policy-2col 34/42->41/42 (recall 8.52->100), academic-paper-ieee 39/47->43/47 (29.87->100), 69_two_col 34/42->34/42 recall 32.46->88.13 but share 24.66->43.31 (position cost). 48 of 206 docx carry wps:txbx = blast radius. Not landed: global flip trades 18_displacement (53.2 docs)."
   ],
   "requeues": 0,
   "status": "OPEN"
