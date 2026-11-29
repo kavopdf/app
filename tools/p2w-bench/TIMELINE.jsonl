@@ -13352,3 +13352,15 @@
 {"t": 1795973327.1211822, "ist": "22:58:47", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1795973327.3248236, "ist": "22:58:47", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1795973327.6036859, "ist": "22:58:47", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1795974860.2517536, "ist": "23:24:20", "ev": "beat", "d": "heartbeat before any claim: relay: gate install slow, checking phase"}
+{"t": 1795974866.2547622, "ist": "23:24:26", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1795974866.448356, "ist": "23:24:26", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795974866.545532, "ist": "23:24:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795974871.8445523, "ist": "23:24:31", "ev": "beat", "d": "reading last run"}
+{"t": 1795974873.3231814, "ist": "23:24:33", "ev": "beat", "d": "gaps+status"}
+{"t": 1795974873.4751563, "ist": "23:24:33", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1795974876.6509652, "ist": "23:24:36", "ev": "beat", "d": "report+classpick"}
+{"t": 1795974880.6648154, "ist": "23:24:40", "ev": "beat", "d": "classpick leverage"}
+{"t": 1795974881.0731037, "ist": "23:24:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795974884.3506985, "ist": "23:24:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795975165.3946626, "ist": "23:29:25", "ev": "beat", "d": "commit findings"}

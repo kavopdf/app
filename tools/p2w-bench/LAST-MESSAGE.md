@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**29 Nov 2026 · slot 22:48 → running IST · 5 min**
+**29 Nov 2026 · slot 23:24 → running IST · 0 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,8 +12,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; kept change: 1 code commit(s) in this window, first: pod-prep.sh: point a fixer at score-slice.py and vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 12.3 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 12.8 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -23,17 +23,14 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `00_page_count` - taken from the pending list (68 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 22:48 | **lead** | 0/None | Built and measured the missing caller for rank.py: score-slice.py drives p2w.py --budget in bounded resumable slices and reads p2w's own remaining count. Proved on this pod: 42 docx, 0 results -> slic |
-| 22:54 | **lead** | 0/None | LANDED but moved 0, so it is a lead and not a kept fix - attempt.py refuses kept with moved=0 and it is right to. Commits: 209c53f7 tools/p2w-bench/score-slice.py, 538d4a09 pod-prep.sh pointer. rank.p |
+| Working on | `-` - taken from the pending list (69 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Nothing moved because I chose to close the thing that stops every future run from moving anything, and a
 > caller is not an engine change - it moves no document and it does not pretend to.
@@ -107,9 +104,8 @@
 > one command), then `rank.py`, then `regress.py --stamp --only docx` - and expect that last step to refuse,
 > because a `DocxWriter.java` edit is scoped BOTH formats and the txt table needs `txt_rank.py` to re-earn its
 > stamp too. That cost is not in anyone's budget yet and it is the next thing that will look like a mystery.
-
-### The run before this one said
-
+>
+>
 >
 >
 > Nothing moved because the change this run was sent to make is a trade, and this is the first run that could price it.
@@ -210,14 +206,14 @@
 > Accounts share 13% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 17% of their significant words - a different account (the cut is 50%).
-
-Accounts share 22% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 22% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **12.3 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **12.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -232,25 +228,12 @@ Accounts share 22% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 22:48 → running · 5 min |
+| Slot window | 23:24 → running · 0 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 21 |
-| Longest silence | **4.6 min** — from 22:48:38, after `running regress --check` |
-| Silences over 2 min | 1 |
+| Tool beats | 7 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| build - compiling the engine | **0 min** | `###` |
-| other - not attributed to a tool | **4 min** | `###################` |
-
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
-
-- `00_page_count -> lead`
-- `running regress --check`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -263,9 +246,7 @@ The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 38 item(s) you can close - run pending.py and take them in its order before the class below.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 39 item(s) you can close - run pending.py and take them in its order before the class below.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
