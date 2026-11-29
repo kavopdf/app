@@ -2440,3 +2440,60 @@ cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6"); cron(action="resume"
 This is a missing tool, not a decision waiting for a person. A paused or zombie cron cannot be moved by
 automation from this run, and nothing else in the system reports a paused cron. Both fixer crons were left
 alone: the pair sharing one slot through round.py --claim-fixer is what survives a wedged run.
+
+
+## 2026-11-30 00:10 IST - watchdog pass: nothing is stopped, the fixer holds the slot and is working, and the trend row is flat again
+
+**The picture.** health.py --stalled exited 0 and printed nothing is stopped. measure-google done 214 of 214
+at 0.2 h, matrix done 214 of 214 at 0.2 h (213 carrying the engine in the tree, the rest re-measured by
+gverify.py --lo-stale), classify superseded at 0.2 h, fix moving with 3 attempt(s) in 3 h at 0.2 h, txt
+moving at 209 clean and 5 failing at 0.2 h. No row is stopped, so the pause/resume path had no stage to act
+on even if this pass had the tool to act with.
+
+**The fixer slot is live, not free and not dead.** ROUND.json carries fixer_started 18:28 UTC (23:58 IST),
+0.17 h before this pass, and the newest commit in the clone is 7bdd735 "claim: fixer takes the slot". The
+newest attempt in ATTEMPTS.json landed at 23:47 IST. fixer_last_beat reads 18:19 UTC, which is older than
+the claim, and that is not a stale slot: round.py's own liveness rule at line 1217 takes
+`newest = max(started, last_beat, doing_since)`, so the fresh start is what keeps the slot alive. Nothing
+here is over an hour old, so it is not a zombie.
+
+**STEP D did not fire - the slot is live, so there is nothing to release.** round.py --release-fixer --force
+would have taken the slot away from a working run, which is the one thing the two-fixer pair exists to
+prevent. Not run.
+
+**The reopen path did not fire.** round.py --phase prints fix, not done, so round.py --reopen was not run.
+
+**The trend row is flat, and this pass did not move it.** progress.py appended nothing because 29 Nov already
+has a row, and printed 28 Nov -> 29 Nov: docx open 116 -> 116, txt failing 5 -> 5, google 206 -> 206, google
+clean 50 -> 48. docx open has now read 116 on three consecutive rows (27, 28, 29 Nov) and txt failing 5 on
+two, with the fixer's attempt count at 3 in the last 3 h beside it. The work is real and uncredited:
+ATTEMPTS.json carries 222 history rows in total and 40 dated today - 34 lead, 3 reverted, 1 partial, 2 error,
+0 kept. Four of today's attempts did move something (18_displacement moved 1 then 2, 04_chars_missing moved 2
+twice), and none of them was kept, so no document gained a check. That is the same shape the 18:11 and 21:07
+entries recorded: the fixer is not idle, and the score is not being credited.
+
+**STEP 5 - the wall stays the instrument, and nothing measured since overturns it.** The 21:07 pass decided
+the wall is the instrument - the soffice launch and the retirement rule at p2w.py that retires a document
+after two failed renders - and not the commit gate, because a corpus-wide score now exists and it refused
+the last patch correctly. Nothing in this pass contradicts that: the evening's attempts were page_count,
+chars_missing and content-present, none kept, and the launch was not touched. So the decision stands
+unchanged and is not re-litigated here. What would overturn it, as recorded at 21:07: the ten documents
+rendering in a clean batch while the gate stays red puts the wall back at the gate; a construct change
+landing a kept attempt before the launch is fixed says the launch was never the wall.
+
+**No cron tool in this pass.** This watchdog's declared tool list carries no cron operation, so the platform
+step and the pause/resume and delete/recreate paths did not run: no cron was listed, inspected, paused,
+resumed, deleted or recreated, and no cron id is reported because none was read. The calls it would have
+made, exactly:
+
+cron(action="list")
+cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50, from the HEALTH-BRIEF table
+cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10, from the same table
+
+and then, only for a stale next_fire_at or a zombie run:
+
+cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6"); cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+This is a missing tool, not a decision waiting for a person. A paused or zombie cron cannot be moved by
+automation from this run, and nothing else in the system reports a paused cron. Both fixer crons were left
+alone: the pair sharing one slot through round.py --claim-fixer is what survives a wedged run.

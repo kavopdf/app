@@ -1,53 +1,11 @@
-# P2W Watchdog - Run Report
+Watchdog, 30 Nov, 00:10 IST - nothing is stopped; the fixer holds the slot and is working
 
-**29 Nov 2026 · 21:07 IST**
+**Five rows, all moving.** measure-google done, 214 of 214, 0.2 h. matrix done, 214 of 214, 0.2 h, with 213 carrying the engine in the tree and the rest re-measured by gverify.py --lo-stale. classify superseded, 0.2 h. fix moving, 3 attempt(s) in 3 h, 0.2 h. txt moving, 209 clean and 5 failing, 0.2 h. health.py --stalled printed nothing is stopped.
 
-> Nothing is stopped. The pipeline is moving; the headline number is not.
+**The trend row is flat.** progress.py appended nothing because 29 Nov already has a row. It printed 28 Nov -> 29 Nov: docx open 116 -> 116, txt failing 5 -> 5, google 206 -> 206, google clean 50 -> 48. docx open has now read 116 on three consecutive rows and txt failing 5 on two, with the fixer's 3 attempt(s) in 3 h beside it. That is the signal, and it is written into BLOCKERS.md.
 
-## Stages
+**The round is in fix, and the fixer is live.** round.py --phase prints fix. The slot was claimed 0.2 h before this pass and the newest attempt landed at 23:47 IST, so nothing is wedged. The reopen path did not fire because the phase is not done; the release path did not fire because the slot is held by a working run, not a dead one.
 
-| stage | state | progress | age |
-|:--|:--|--:|--:|
-| measure-google | done | 214 of 214 | 10.4 h |
-| matrix | done | 214 of 214 (213 on the engine in the tree) | 8.3 h |
-| classify | superseded |  | 4.4 h |
-| fix | moving | 4 attempt(s) in 3 h | 0.6 h |
-| txt | moving | 209 clean, 5 failing | 8.2 h |
+**No cron was touched, and none could be.** This watchdog's tool list carries no cron operation, so the platform step and both the pause/resume and the delete/recreate paths did not run: no cron was listed, paused, resumed, deleted or recreated, and no cron id is reported because none was read. A paused or zombie cron cannot be moved by automation from this run. That is a missing tool, not a decision waiting for a person, and the exact calls are written into BLOCKERS.md.
 
-## Trend
-
-| | 2026-11-28 | 2026-11-29 | |
-|:--|--:|--:|:--|
-| .docx open | 116 | **116** | no change |
-| .txt failing | 5 | **5** | no change |
-| Google measured | 206 | **206** | no change |
-| Google clean | 50 | **48** | -2 |
-
-## What this pass did
-
-- health.py --stalled exited 0 and printed nothing is stopped, so there was no stage for a pause, a resume or a zombie recreation to act on.
-- The fixer slot is free, not held by a dead run. ROUND.json carries fixer_started at 0 and the newest commit is release: fixer frees the slot, landed half an hour before this pass. round.py --release-fixer --force was not run: there was nothing to release, and forcing it on a live claim would hand one slot to two runs.
-- round.py --phase prints fix, so round.py --reopen had nothing to reopen.
-- progress.py appended nothing, because today already has a row.
-
-## The flat row, and what is behind it
-
-docx open has read 116 on three consecutive rows ending today, and txt failing has read 5 on the last two. The fix stage is not idle - health reports 4 attempt(s) in 3 h - but no attempt today is recorded as kept, so the work is landing as leads and reverts rather than as documents.
-
-## The wall moved: it is the instrument now, not the commit gate
-
-The pass at 15:05 IST, reaffirmed at 18:11, decided the wall was the commit gate. The fixer's own measurement at 20:31 overtakes that reading and this pass adopts the newer evidence:
-
-- The gate has a producer. The P-A patch was converted across the whole corpus in fourteen minutes and scored across most of the 213-document table in forty-three minutes, and rank.py and the gate.py extractions were driven with real dist2 output for the first time.
-- The patch lost and was reverted. More scored documents got worse than got better, with a median delta of zero, which is a working measurement refusing a bad change - what the gate exists for.
-- What is left is ten documents that soffice will not render. Two never start at all: one batch logged no render in 0 s, which is a wedged soffice process and not a slow document. After two failures p2w.py retires a document permanently.
-
-Decision: the instrument is the wall. The class work is not exhausted and the approach is not wrong. The gate cannot be earned while a launch failure is recorded as a document that can never render, so the next fixer slot belongs to the retirement rule in p2w.py and the soffice launch, not to another construct. The fixer's own finding supports that order: the same documents render by hand in seconds, and six of six in one batch, so the paper is fine and the launch is not.
-
-What would overturn it: the ten documents rendering in a clean batch while the gate stays red would put the wall back at the gate. A construct change landing a kept attempt before the launch is fixed would say the launch was never the wall.
-
-## No cron tool in this pass
-
-This watchdog's declared tool list carries no cron operation, so no cron was listed, inspected, paused, resumed, deleted or recreated, and no cron id is reported because none was read. The calls it would have made: cron(action=list), then cron(action=runs, cron_id=...) for the fixer and the fixer relay, and pause followed by resume only for a stale next_fire_at.
-
-A paused or zombie cron cannot be moved by automation from this pass, and nothing else in the system reports a paused cron. This is a missing tool, not a decision waiting for a person. Both fixer crons were left alone: the pair sharing one slot through round.py --claim-fixer is what survives a wedged run.
+**STEP 5 - the wall stays the instrument.** An earlier pass decided the wall is the soffice launch and the retirement rule in p2w.py, not the commit gate. Nothing since contradicts it: the evening's attempts were page_count, chars_missing and content-present, none kept, and the launch was not touched. The decision, its evidence and what would overturn it are in BLOCKERS.md, unchanged.
