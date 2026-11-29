@@ -1,0 +1,84 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index b0e4800d..a0289e9e 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -6529,6 +6529,9 @@ public final class DocxWriter {
+             // Science" sitting on its own border. The type size is the floor, and a row whose
+             // text needs more than the average gets more.
+             int rowLineTw = baseLineTw;
++            // The type's own floor, apart from the line the cell is given: what the text
++            // itself needs, which is the number a shortened row must still seat.
++            int typeOnlyTw = 0;
+             for (int q = 0; q < row.size() && q < cols; q++) {
+                 // The cell's own point size, from the size table the model keeps.
+                 //
+@@ -6543,7 +6546,11 @@ public final class DocxWriter {
+                 // w:sz is written from, so the line and the type now agree.
+                 float sz = r < t.sizes.size() && q < t.sizes.get(r).size()
+                         && t.sizes.get(r).get(q) != null ? t.sizes.get(r).get(q) : 0f;
+-                if (sz > 0f) rowLineTw = Math.max(rowLineTw, (int) Math.round(sz * 1.25f * TWIPS_PER_PT));
++                if (sz > 0f) {
++                    int szFloorTw = (int) Math.round(sz * 1.25f * TWIPS_PER_PT);
++                    rowLineTw = Math.max(rowLineTw, szFloorTw);
++                    if (szFloorTw > typeOnlyTw) typeOnlyTw = szFloorTw;
++                }
+             }
+             // A table is part of the page's height, so a squeezed page squeezes it too - but
+             // never below the type it holds: a row that shrinks past its own text is a row whose
+@@ -6598,7 +6605,55 @@ public final class DocxWriter {
+                                - FOOT_ROOM_MIN_TW / (float) TWIPS_PER_PT;
+                 }
+             }
+-            if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW) rowHeightTw -= ROW_RUNG_UNDER_TW;
++            // GOOGLE ADDS THE ROW'S OWN HORIZONTAL BORDER PAIR ON TOP OF THE DECLARED w:trHeight.
++            //
++            // Measured 30 Nov in Google Docs, on 303_discharge_summary (declared 300, sz 3 top,
++            // bottom and insideH, so the pair is 6/8 pt = 15 twips): the laid rows step 0.75 pt
++            // apiece - dy = -2.97, -2.22, -1.47, ... - and the source page's own row pitch is
++            // 15.00 pt. Laid = 315 twips against a declared 300, and 315 - 300 is exactly the
++            // border pair. The same reading fits 341 (declared 260, laid 270) and 342.
++            //
++            // So the declaration is not a row height; it is a row height MINUS the pair, because
++            // the renderer puts the pair back. Declaring the pitch itself is what makes every
++            // ruled table 0.75 pt a row too tall, and it is the whole of 18_displacement's ruled
++            // population - the largest class in the corpus.
++            //
++            // AND IT IS THE ROW WHERE THE DECLARATION BINDS. A row whose content is taller than
++            // its declaration is laid at its content, and shortening the floor would not shorten
++            // it - only make the text cross the rule. pitchBinds is that test.
++            //
++            // The declared value is then put on Google's own 15-twip ladder (the rung the
++            // renderer rounds to), so the pair lands on the page's pitch rather than between two
++            // rungs. On an unruled table the pair is 0, the correction does not apply, and the
++            // measured 10-twip rung below is kept for it unchanged.
++            int borderPairTw = (int) Math.round((szAbove + szBelow) * TWIPS_PER_PT / 8.0);
++            boolean pairCorrected = false;
++            // THE PAIR IS ONLY CORRECTED WHERE IT FITS INSIDE ONE RUNG OF THE LADDER.
++            //
++            // The renderer rounds the declaration to a 15-twip rung and adds the pair, so a
++            // correction of the pair is exact only while the pair is at most one rung: the row
++            // then moves down exactly one rung, which is the step the page's pitch needs.
++            // Measured 30 Nov, and this is what bounds it: `electricity-bill` has 0.5 pt rules
++            // (sz 4, pair 20 twips) and a 18.0/19.0 pt row alternation, and a full-pair
++            // correction on it took it from 47/47 CLEAN to 46/47 on 18_displacement - it
++            // responds to a declaration change at about a fifth of the pair (measured +0.13
++            // pt/row for a 1 pt change), so the ladder model does not hold there and the pair
++            // is not what the row is paying. A pair of 20 twips is therefore left to the
++            // measured rung below, unchanged.
++            if (pitchBinds && borderPairTw > 0 && borderPairTw <= 15 && rowHeightTw > borderPairTw) {
++                int declTw = Math.max(15, 15 * Math.round((rowHeightTw - borderPairTw) / 15f));
++                // Never declare the row shorter than the type it holds: the pair comes back out
++                // of the declaration, and what is left has to still seat the text.
++                if (declTw - borderPairTw >= Math.max(1, typeOnlyTw)) {
++                    rowHeightTw = declTw;
++                    contentTwHere = Math.max(1, declTw - borderPairTw);
++                    rowLineTw = Math.max(Math.max(1, typeOnlyTw), Math.min(rowLineTw, contentTwHere));
++                    pairCorrected = true;
++                }
++            }
++            if (!pairCorrected && pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW) {
++                rowHeightTw -= ROW_RUNG_UNDER_TW;
++            }
+             // The budget is charged what the renderer will LAY OUT, which is the content plus
+             // the rule - not the content alone. Charging the content alone under-measures every
+             // ruled table by one rule a row, and this is the number the flow after the table is
