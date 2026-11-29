@@ -445,7 +445,33 @@ def claim(name):
     # a retry inside the same slot, or a second call after its own push landed - reads its own
     # stamp back out of origin. time.time() floats do not collide, so an exact match is the same
     # record. Without this a run stands down from the slot it is itself holding.
-    if _remote and _local_claim and _remote.get(key) == _local_claim:
+    # AND "IDENTICAL" IS ONLY EVIDENCE WHEN THIS RUN WROTE IT - WHICH ROUND.json CANNOT SAY.
+    #
+    # The test above compares the claim in the local working copy with the claim on origin. A run that
+    # re-enters its own claim has both, so they match, and that is the case it was written for.
+    #
+    # But a FRESH run also has both: its first act is `git checkout -- tools/p2w-bench/`, which brings
+    # origin's ROUND.json into the working copy, so `_local_claim` is the PREVIOUS run's stamp and it
+    # equals origin's by construction. The test then concludes "that is my own claim" and sets the slot
+    # to 0 - freeing a slot another run is holding.
+    #
+    # Measured 29 Nov: one fixer claimed at 06:05, a second claimed at 06:13, eight minutes inside the
+    # 45-minute limit. Both worked the same tree, both wrote attempts, and the reports of both runs say
+    # their beats and attempt rows were mixed into a shared TIMELINE and RUN.json. Named three times
+    # that day - "the claim did not stop a second run" - and the mechanism is this line.
+    #
+    # RUN.json IS the per-run witness: claim() resets it below, so a fresh run's `started_ts` is either
+    # absent or from an older run, while a run re-entering its own claim has `started_ts` equal to the
+    # stamp it wrote. Requiring the two to agree keeps the re-entry case and refuses the fresh one.
+    _run_started = 0.0
+    try:
+        import json as _j2
+        with open(os.path.join(HERE, "RUN.json"), encoding="utf-8") as _rf:
+            _run_started = float(_j2.load(_rf).get("started_ts") or 0)
+    except Exception:
+        _run_started = 0.0
+    _own = bool(_run_started) and abs(_run_started - float(_local_claim or 0)) < 120.0
+    if _remote and _local_claim and _remote.get(key) == _local_claim and _own:
         s[key] = 0
     age_min = claim_age_min(s.get(key))
     if age_min is None:
