@@ -9,7 +9,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 17:20 |
+| started | 19:22 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -37,14 +37,13 @@ unfinished work, not as a result.
 | 04_ccensus-01 | 04_chars_missing | census | Which docs lose characters and is the wps:txbx anchor rule the cause | 15:08 | a census with the mechanism and the site, in FINDINGS/ | landed | FINDINGS/04_chars_missing-census-144928-e7c1.md - 42 of 54 carry wps:txbx, 0 of 152 passes; zganchor=false removes 58.7% of boxed chars |
 | 18_dA-02 | 18_displacement | A | consolidate one falsifiable engine change and prediction | 18:15 | 12:35 | landed | 2 docs 46/47->47/47 in Google; landing blocked by soffice |
 | 60_tA-02 | 60_text_column_right_edge | A | audit right-tab patch against current DocxWriter | 18:15 | 12:35 | landed | right-tab refuted in Google |
+| 00_pA-01 | 00_page_count | A | why does p2w.py --budget 250 score 0 of 213 on a fresh pod; trace the  | 20:30 | 19:35 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `12:44` attempt 22 on 60_text_column_right_edge -> lead
-- `12:49` agent deployed: 60_text_column_right_edge / A - font embedding path + insertion points + subset metrics
 - `12:51` agent deployed: 47_margins / B - is the 3-unregistered-run failure a duplicate-key mispair on 380
 - `12:51` agent landed: 47_margins / B -> FINDINGS/47-MARGINS-380-IS-A-FACE-NOT-A-MISPAIR-29NOV-fixer.md
 - `12:51` attempt 23 on 60_text_column_right_edge -> lead
@@ -68,6 +67,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `18:15` agent landed: 18_displacement / A -> 2 docs 46/47->47/47 in Google; landing blocked by soffice
 - `18:15` agent landed: 60_text_column_right_edge / A -> right-tab refuted in Google
 - `19:02` attempt 14 on 04_chars_missing -> lead
+- `20:29` attempt 15 on 00_page_count -> lead (0/203 moved)
+- `20:30` agent deployed: 00_page_count / A - why does p2w.py --budget 250 score 0 of 213 on a fresh pod; trace the run() prec
 
 ## Where the rest of the state lives
 

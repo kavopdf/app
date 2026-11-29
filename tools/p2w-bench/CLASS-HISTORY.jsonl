@@ -332,3 +332,4 @@
 {"at": "2026-11-29 18:12", "attempt": 147, "class": "18_displacement", "outcome": "partial", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-11-29 18:12", "attempt": 25, "class": "60_text_column_right_edge", "outcome": "error", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-11-29 19:02", "attempt": 14, "class": "04_chars_missing", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
+{"at": "2026-11-29 20:29", "attempt": 15, "class": "00_page_count", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}

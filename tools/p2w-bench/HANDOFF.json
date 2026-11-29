@@ -180,9 +180,17 @@
   {
    "at": "19:02",
    "text": "attempt 14 on 04_chars_missing -> lead"
+  },
+  {
+   "at": "20:29",
+   "text": "attempt 15 on 00_page_count -> lead (0/203 moved)"
+  },
+  {
+   "at": "20:30",
+   "text": "agent deployed: 00_page_count / A - why does p2w.py --budget 250 score 0 of 213 on a fresh pod; trace the run() prec"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 37 item(s) you can close - run pending.py and take them in its order before the class below. ",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 36 item(s) you can close - run pending.py and take them in its order before the class below. ",
  "agents": [
   {
    "id": "18_d-01",
@@ -360,6 +368,17 @@
    "finding": "right-tab refuted in Google",
    "deployed_at": "2026-11-29T18:15",
    "landed_at": "2026-11-29T18:15"
+  },
+  {
+   "id": "00_pA-01",
+   "class": "00_page_count",
+   "angle": "A",
+   "question": "why does p2w.py --budget 250 score 0 of 213 on a fresh pod; trace the run() preconditions and the score rate",
+   "expected": "19:35",
+   "deployed": "20:30",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-11-29T20:30"
   }
  ],
  "run": {

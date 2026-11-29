@@ -1,9 +1,9 @@
-# Fixer report - 2026-11-29 17:20
+# Fixer report - 2026-11-29 19:22
 
 ```
 # P2W Fixer - Run Report
 
-**29 Nov 2026 · slot 17:20 → running IST · 1h 42m**
+**29 Nov 2026 · slot 19:22 → running IST · 1h 08m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 4 vs ATTEMPTS.json history 3; kept change: 3 code commit(s) in this window, first: findings: the zero-gap floor sweep is refuted -  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 8.4 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 1 code commit(s) in this window, first: findings: P-A scored corpus-wide for the first t vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 9.9 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,18 +26,30 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `04_chars_missing` - taken from the pending list (66 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `04_chars_missing` by hand instead |
+| Working on | `00_page_count` - taken from the pending list (66 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 18:12 | **partial** | 2/26 | Ruled-per-row border patch (18-DISPLACEMENT-RULED-PERROW-BORDER-29NOV.patch) MEASURED in Google: 303_discharge_summary 46/47->47/47, 342_packing_list 46/47->47/47, both solo-18 so 2 CLEAN. Prediction |
-| 18:12 | **error** | None/None | Right-tab pin (w:tab w:val=right at source edge) REFUTED in Google on 302_radiology_report: 41/42->39/42, body-col edge 478.1->440.4 pt (wrong way), 17 U+200B spans, last word wraps; 17_matched_runs 3 |
-| 19:02 | **lead** | 0/None | zgtrace measured the anchored err per document on 6 carriers: policy-2col latches at 13.5 pt into 124 boxes, academic-ieee 34.6 -> 102, 69_two_col 15.5 -> 72, magazine has 74 boxes and NO zero-gap anc |
+| 20:29 | **lead** | 0/203 | P-A fit-reserve patch built (44s), converted 214/214 on it, then scored 203 of 213 documents: 56 worse, 10 better, 137 identical, net -222.7 share5, page count unchanged everywhere. Patch reverted. Th |
 
 ## Why nothing moved, in this run's own words
+
+> Nothing moved because the change this run was sent to make is a trade, and this is the first run that could price it.
+>
+> The run inherited a precise, measured blocker rather than a hypothesis: the P-A fit-reserve patch (`00_page_count`) had been proved in Google on two documents (2 page-count refusals -> 1) and was content-clean on two of the gate's three legs, and it still could not commit, because the third leg compares `benchmarks/RANKING.csv` against a live fingerprint of the engine tree and nothing in the pipeline could produce a score table for a new engine inside a slot. So the question was not "is P-A right" - that was already half answered - but "can the score be produced at all, and what does it say".
+>
+> It can be produced. The measurement is 57 minutes of work, and this run measured both halves of that number instead of quoting it: conversion of all 214 documents on the patched engine in four `corpus-slice.py -j 4` calls, 51/51/51/26, 0 failed, 14 minutes; then scoring, 203 of 213 documents in nine `p2w.py --budget 250` calls, 43 minutes, 20 to 59 documents a call. The 48-72 documents per 250 s that `p2w.py:658` records is optimistic on this pod by about 2x. That is why eight earlier runs said "an engine change costs a full-corpus re-score and it does not fit the slot": it does fit, barely, and only if nothing else is attempted.
+>
+> And the score says no. Against the committed table on the same instrument, 137 of 203 documents land within +/-0.01 share5 - that is the control, and it is what makes the other 66 a measurement rather than an artifact - 10 improve, and 56 get worse, for a net -222.7 share5 points and a median delta of exactly 0.00. No document changed its page count on either engine. The shape is diagnostic: `max_pt` falls while `share5` collapses (`price-list-2col-dense-right-aligned` 27.89 -> 2.69 with max_pt 8.64 -> 7.20), which is what a squeeze does - it moves the page bodily and pulls in the worst single outlier. P-A buys its two Google page-count wins by moving body text on a quarter of the corpus, and `rank.py` would refuse that table, correctly. The patch is reverted.
+>
+> What is left is no longer "the gate has no producer" - `rank.py` and the `gate.py` extractions are committed and this run drove them with real `dist2` output for the first time. It is ten documents that `soffice` will not render: `041122-Account_Opening_Form`, `324_loan_amortisation_schedule`, `412_page_labels_roman`, `Account_Opening_Form_Fillable_filled`, `Prakashan_Print_Fidelity_Handbook`, `bank-statement-5-pages`, `gst-invoice-multipage-item-table`, `landscape-page-inside-portrait-document`, `table-across-page-break-repeated-header`, `very-long-single-column-table`. Two of them never even start - the log shows a whole batch of twelve "no render in 0s" once, which is a wedged soffice process, not twelve slow documents - and after two failures `p2w.py:766` retires a document permanently. A render timeout that permanently retires a document makes every engine change unclosable, whatever the engine does. That is the next run's work, and it is worth more than any class: it is the difference between a gate that can be earned and one that cannot.
+>
+> One self-check disagreement is real and not a bookkeeping accident: `RUN.json` says 2 attempts because `attempt.py` derives the counter from every ledger row inside the round's window, and the round window starts before the 18:06 run, so that run's record is counted here. This run made one attempt. The counter's definition and the report's "history" count disagree by design, and the design is wrong in the direction that flatters a run.
+
+### The run before this one said
 
 > Nothing moved because the change this run was sent to make does not exist. The lead it inherited said
 > "raising the zero-gap floor clears the boxes on the two column documents, because their anchored errors
@@ -58,9 +70,8 @@
 > RANKING.csv cannot be stamped for the new engine. rank.py is the producer the gate is missing and it
 > exists; pod-prep.sh and regress.py --check both stop one call short of it. That is a caller, not an
 > engine change, and it is the cheapest thing in this repository that unblocks every proved patch.
-
-### The run before this one said
-
+>
+>
 >
 >
 > Nothing moved because the one change this class needs is a trade, and I measured both sides of it
@@ -121,14 +132,16 @@
 > `FINDINGS/18-DISPLACEMENT-CENSUS-26-SOLO-ROW-HEIGHT-29NOV-agent.md`.
 >
 > Accounts share 7% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 13% of their significant words - a different account (the cut is 50%).
 
-Accounts share 13% of their significant words - a different account (the cut is 50%).
+Accounts share 17% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **8.4 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **9.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -139,18 +152,17 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-02` | consolidate one falsifiable engine change and predic | 18:15 | - | not recorded |
-| `60_tA-02` | audit right-tab patch against current DocxWriter | 18:15 | - | not recorded |
+| `00_pA-01` | why does p2w.py --budget 250 score 0 of 213 on a fre | 20:30 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 17:20 → running · 1h 42m |
+| Slot window | 19:22 → running · 1h 08m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 124 |
-| Longest silence | **36.7 min** — from 18:25:25, after `lastmessage.py: running report.py for the numbers` |
-| Silences over 2 min | 9 |
+| Tool beats | 153 |
+| Longest silence | **7.8 min** — from 19:41:42, after `corpus-slice: 48 of 51 converted` |
+| Silences over 2 min | 7 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -158,19 +170,12 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **9 min** | `##` |
-| build - compiling the engine | **17 min** | `####` |
-| fix - diagnose and change the engine | **41 min** | `#########` |
-| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `##` |
+| build - compiling the engine | **0 min** | `#` |
+| fix - diagnose and change the engine | **7 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **53 min** | `#################` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
-| report - the report and the chain | **12 min** | `###` |
-| other - not attributed to a tool | **8 min** | `##` |
-
-The unattributed row is 9 distinct beat(s) that matched no phase. They said:
-
-- `relay: probing 302 baseline in Google`
-- `relay: probing 302 after right-tab pin`
-- `relay: probing 302 v2 tab pin`
+| report - the report and the chain | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change |

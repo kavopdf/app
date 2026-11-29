@@ -1,5 +1,3 @@
-| 26 Nov 20:35 | fixer | attempt t09_page_furniture -> lead (0/? moved) |
-| 26 Nov 20:46 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 26 Nov 21:41 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 26 Nov 22:20 | fixer | slot claimed - fixer running |
 | 27 Nov 01:05 | fixer | attempt none -> lead (0/? moved) |
@@ -173,7 +171,6 @@
 | 29 Nov 06:49 | fixer | attempt t01_word_accuracy -> lead (0/1 moved) |
 | 29 Nov 06:50 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 29 Nov 08:13 | fixer | attempt 00_page_count -> lead (0/? moved) |
-| 29 Nov 08:13 | fixer | attempt 00_page_count -> lead (0/? moved) |
 | 29 Nov 08:21 | fixer | slot claimed - fixer running |
 | 29 Nov 09:05 | fixer | attempt 00_page_count -> lead (0/1 moved) |
 | 29 Nov 09:08 | fixer | slot FORCED released - see INCIDENTS.md for why |
@@ -198,4 +195,8 @@
 | 29 Nov 18:12 | fixer | attempt 18_displacement -> partial (2/26 moved) |
 | 29 Nov 18:12 | fixer | attempt 60_text_column_right_edge -> error |
 | 29 Nov 19:02 | fixer | attempt 04_chars_missing -> lead (0/? moved) |
+| 29 Nov 19:22 | fixer | slot claimed - fixer running |
+| 29 Nov 20:29 | fixer | attempt 00_page_count -> lead (0/203 moved) |
+| 26 Nov 20:35 | fixer | attempt t09_page_furniture -> lead (0/? moved) |
+| 26 Nov 20:46 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 29 Nov 19:10 | baseline | slot claimed - baseline running |
