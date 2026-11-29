@@ -1,12 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/344_customs_declaration.pdf",
-  "render": "/scratch/tmp/lo-one-br2j4x1l/344_customs_declaration.pdf",
-  "passed": 46,
+  "render": "/scratch/tmp/lo-one-uka4kzag/344_customs_declaration.pdf",
+  "passed": 45,
   "total": 47,
   "failed": [
-    "18_displacement"
+    "18_displacement",
+    "60_text_column_right_edge"
   ],
-  "engine": "a05b20eb05fe0fc8",
+  "engine": "f4ce54f257d15f1c",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -236,8 +237,8 @@
     },
     "60_text_column_right_edge": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 1,
+      "ok": false
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -280,5 +281,5 @@
   },
   "document": "344_customs_declaration",
   "source_file": "/scratch/work/p2w/corpus/344_customs_declaration.pdf",
-  "render_file": "/scratch/tmp/lo-one-br2j4x1l/344_customs_declaration.pdf"
+  "render_file": "/scratch/tmp/lo-one-uka4kzag/344_customs_declaration.pdf"
 }
