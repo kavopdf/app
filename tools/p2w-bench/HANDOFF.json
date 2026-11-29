@@ -4,6 +4,14 @@
   {
    "at": "05:40",
    "text": "agent deployed: 18_displacement state of play: 19 documents fail 18 alone; realistic remaining yield 1-6, not 47 (ran inline, 5 min) /  - "
+  },
+  {
+   "at": "06:23",
+   "text": "agent deployed: t12_word_invention / A - root-cause the 5 failing .txt documents and propose the smallest change that cle"
+  },
+  {
+   "at": "06:23",
+   "text": "agent deployed: t09_page_furniture / B - complete or falsify the open t09 LEAD and say which documents it would clean"
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below. ",
@@ -18,6 +26,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-11-29T05:40"
+  },
+  {
+   "id": "t12_A-01",
+   "class": "t12_word_invention",
+   "angle": "A",
+   "question": "root-cause the 5 failing .txt documents and propose the smallest change that clears each, measured with verify_txt",
+   "expected": "07:20",
+   "deployed": "06:23",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-11-29T06:23"
+  },
+  {
+   "id": "t09_B-01",
+   "class": "t09_page_furniture",
+   "angle": "B",
+   "question": "complete or falsify the open t09 LEAD and say which documents it would clean",
+   "expected": "07:20",
+   "deployed": "06:23",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-11-29T06:23"
   }
  ],
  "run": {

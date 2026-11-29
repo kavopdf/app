@@ -12300,3 +12300,31 @@
 {"t": 1795913148.2377563, "ist": "06:15:48", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1795913148.5472314, "ist": "06:15:48", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1795913209.3821049, "ist": "06:16:49", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1795913507.1002398, "ist": "06:21:47", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795913508.6882868, "ist": "06:21:48", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795913509.4062252, "ist": "06:21:49", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795913509.9328613, "ist": "06:21:49", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795913510.113071, "ist": "06:21:50", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795913510.294409, "ist": "06:21:50", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795913510.4371576, "ist": "06:21:50", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795913510.6123972, "ist": "06:21:50", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795913549.9591808, "ist": "06:22:29", "ev": "beat", "d": "relay: reading brief"}
+{"t": 1795913551.8093634, "ist": "06:22:31", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1795913561.1911104, "ist": "06:22:41", "ev": "beat", "d": "relay: classpick"}
+{"t": 1795913561.536944, "ist": "06:22:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795913562.0431552, "ist": "06:22:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795913562.5523975, "ist": "06:22:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795913563.0917723, "ist": "06:22:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795913565.837021, "ist": "06:22:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795913569.1073477, "ist": "06:22:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795913576.8122199, "ist": "06:22:56", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795913576.944619, "ist": "06:22:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795913590.6419365, "ist": "06:23:10", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795913590.7633119, "ist": "06:23:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795913591.4372113, "ist": "06:23:11", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795913591.5643191, "ist": "06:23:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795914823.116588, "ist": "06:43:43", "ev": "beat", "d": "relay: landing txt instrument fixes"}
+{"t": 1795914867.3280637, "ist": "06:44:27", "ev": "beat", "d": "relay: converting corpus for txt restamp"}
+{"t": 1795915094.6186502, "ist": "06:48:14", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795915104.1985643, "ist": "06:48:24", "ev": "beat", "d": "relay: recording attempts and report"}
+{"t": 1795915104.3438768, "ist": "06:48:24", "ev": "beat", "d": "attempt.py: recording an attempt"}
