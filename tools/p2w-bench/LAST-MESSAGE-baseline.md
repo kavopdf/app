@@ -1,11 +1,10 @@
 # P2W Baseline - Run Report
 
-**29 Nov 2026 · 09:56 IST**
+**29 Nov 2026 · 12:57 IST**
 
 > 98 of 214 documents are at or under 1% share@5px in LibreOffice. The corpus is -24.3% closer to the 15 Nov baseline than it started.
 
-This was a fix-phase run, so the phase stays with the fixer and this run neither claimed the round nor advanced it. It did claim the baseline slot, rebuild the corpus from the release zips and re-measure every document with the engine as it stands - that measurement is the evidence behind the .txt re-score and is not committed here, because a fix-phase run does not publish the .docx table. The .txt half was re-scored from scratch against the current verifier and reproduced the committed rows document for document: nothing newly clean, nothing newly failing, so there was no table change to commit and the remaining .txt failures are real defects rather than a stale instrument. Two documents refused to render through soffice inside a single batch and measured cleanly once retried on their own. The conversion loop and the render write no beacon, so this run's work does not show up in the stage ages.
-
+This run was not the measure phase, so it republished nothing: the docx table above is the one already committed. What it did do was rebuild the corpus from the release in an empty sandbox, convert every document again, and re-score the whole .txt half with the current verifier, then commit that table. No document changed status, and the fixer's slot was left alone throughout.
 
 ## Corpus
 
