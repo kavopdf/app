@@ -2317,3 +2317,60 @@ and then, only for a stale `next_fire_at` or a zombie run:
 This is a missing tool, not a decision waiting for a person. In particular the fixer pair was not touched:
 :50 and :10 sharing one claim is the mechanism that survives a wedged run, and the :10 relay is what will
 take the slot this pass left expired.
+
+## 2026-11-29 18:11 IST - watchdog pass: nothing is stopped, the fixer slot is live, and the STEP 5 gate decision from 15:05 still stands
+
+**The picture.** `health.py --stalled` exited 0 and printed `nothing is stopped`: measure-google done 214
+of 214 at 7.5 h, matrix done 214 of 214 at 5.4 h (213 of them carrying the engine in the tree, the rest
+re-measured by `gverify.py --lo-stale`), classify superseded at 1.5 h, fix moving with 1 attempt in 3 h
+at 3.0 h, txt moving at 209 clean and 5 failing, 5.2 h. No row is stopped, so STEP 4 A and B had no
+stage to act on even if this pass had the tool to act with.
+
+**The slot is live, not dead - STEP 4 D did not fire.** `ROUND.json` carries `fixer_started`
+2026-11-29 12:36:16 UTC, five minutes before this pass read it, and the matching commit is `d7879beb`
+`claim: fixer takes the slot` at 12:36:17 UTC. A run that claimed the slot five minutes ago has not had
+time to beat, so `round.py --release-fixer --force` would have released a slot that is in use. It was not
+run. `fixer_last_beat` reads 11:12 UTC and belongs to the previous claim, which released at 11:40 UTC
+(`b775a4c9`); the two are different runs and the older beat is not evidence that the current one is dead.
+
+**STEP 4 C did not fire.** `round.py --phase` prints `fix`, not `done`, so `round.py --reopen` was not
+run - there is nothing for it to reopen.
+
+**No `cron` tool in this pass.** This watchdog's declared tool list carries no `cron` operation, so STEP 3
+and STEP 4 A and B did not run: no cron was listed, inspected, paused, resumed, deleted or recreated, and
+no cron id is reported because none was read. The calls it would have made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50, from the HEALTH-BRIEF table
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10, from the same table
+
+and then, only for a stale `next_fire_at` or a zombie run:
+
+    cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6"); cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+This is a missing tool, not a decision waiting for a person. A paused or zombie cron cannot be moved by
+automation from this run, and nothing else in the system reports a paused cron.
+
+**The trend row is flat for the third day and this pass did not move it.** `progress.py` appended nothing
+because 29 Nov already has a row, and printed 28 Nov -> 29 Nov: docx open 116 -> 116, txt failing 5 -> 5,
+google 206 -> 206, google clean 50 -> 48. The docx number has now read 116 on 27, 28 and 29 Nov, and txt
+failing has read 5 on 28 and 29. `ATTEMPTS.json` carries 33 attempt rows dated today: 29 `lead`, 3
+`reverted`, 1 `error`, and 0 `kept` or `partial`. The latest rows are not idle - `04_chars_missing` at
+15:13 IST measured zganchor=false on three documents in Google and moved 2 (policy-2col 34/42 -> 41/42,
+recall 8.52 -> 100) and still recorded `lead`. Work is being done and nothing is being credited.
+
+**STEP 5 - the 15:05 IST decision is reaffirmed, not replaced.** That pass decided the wall is the commit
+gate, not the class work and not the approach, and named both legs. Neither leg has been re-recorded
+since: `GOOGLE-SAFE-MARK.json` was last written by `ef0375b2` on 2026-11-27 23:04 and still records
+`w:before-first-para: 210` against `corpus_docs: 214`. The 0 `kept` of 33 attempts today is what a red
+gate looks like from the outside. This pass cannot re-record either leg: a fresh clone has no corpus
+PDFs, so `google_safe.py --corpus --mark` has nothing to count, and `regress.py` is off-limits to this
+watchdog in any case. Re-marking on an unmeasured tree would invent the number the gate exists to defend.
+
+**What would overturn this.** A corpus-bearing run that re-records both legs against the tree it builds
+and then measures a change that still lands nothing - if the gate is green and docx open stays at 116,
+the gate was not the wall, the limit is what the engine can emit, and the docx classes are parked with
+`classpick.py --exhaust`. Conversely, either leg found already green against the current tree makes this
+row wrong and the flat number a fixer problem again. One further signal this pass adds: google clean fell
+50 -> 48 on today's row, which is movement downward and worth a look on the next gverify pass rather than
+a stall.
