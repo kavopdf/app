@@ -2391,7 +2391,7 @@
   "status": "OPEN"
  },
  "none": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -2404,16 +2404,29 @@
     "outcome": "lead",
     "reason": "no class worked: re-measured the corpus on the tree (212/212), 0 regressions vs baseline, 153 clean (was 120); gate blocked by a ratchet floor measured on the reverted aa496ebe; topmost-block re-land ",
     "total": null
+   },
+   {
+    "at": "2026-11-29 14:00",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "gate third leg gets its producer (no check class, recorded as none): regress.py --check compares ENGINE-STAMP to the tree and nothing wrote benchmarks/RANKING.csv+STATE.json outside a full gate.py --b",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "ee5a00d6",
+  "last_engine": "f6814b7a",
   "outcomes": [
+   "lead",
    "lead"
   ],
-  "reason": "no class worked: re-measured the corpus on the tree (212/212), 0 regressions vs baseline, 153 clean (was 120); gate blocked by a ratchet floor measured on the reverted aa496ebe; topmost-block re-land refuted on 5 docs, nothing moved",
+  "reason": "gate third leg gets its producer (no check class, recorded as none): regress.py --check compares ENGINE-STAMP to the tree and nothing wrote benchmarks/RANKING.csv+STATE.json outside a full gate.py --budget run, so no engine patch could ever be stamped. rank.py + gate/p2w refactor, commit 48467687; test_rank.py 0 failures, ten named refusals fire, p2w.rank() rebuilds the committed table byte for byte; STATE.json's engine field was git's stderr and is now a git identity. Real work, no document moved - engine untouched.",
   "reasons": [
-   "no class worked: re-measured the corpus on the tree (212/212), 0 regressions vs baseline, 153 clean (was 120); gate blocked by a ratchet floor measured on the reverted aa496ebe; topmost-block re-land refuted on 5 docs, nothing moved"
+   "no class worked: re-measured the corpus on the tree (212/212), 0 regressions vs baseline, 153 clean (was 120); gate blocked by a ratchet floor measured on the reverted aa496ebe; topmost-block re-land refuted on 5 docs, nothing moved",
+   "gate third leg gets its producer (no check class, recorded as none): regress.py --check compares ENGINE-STAMP to the tree and nothing wrote benchmarks/RANKING.csv+STATE.json outside a full gate.py --budget run, so no engine patch could ever be stamped. rank.py + gate/p2w refactor, commit 48467687; test_rank.py 0 failures, ten named refusals fire, p2w.rank() rebuilds the committed table byte for byte; STATE.json's engine field was git's stderr and is now a git identity. Real work, no document moved - engine untouched."
   ],
   "requeues": 0,
   "status": "OPEN"
