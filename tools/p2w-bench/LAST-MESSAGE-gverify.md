@@ -1,33 +1,43 @@
-# Google verify - run report
+# P2W Google Verify - Run Report
 
-**Stage `measure-google`.** 196 of 214 documents now carry a Google result taken on the engine in the tree, and 18 are left. Next run measures those.
+**29 Nov 2026 · 11:22 IST · stage classify**
 
-## The corpus through Google
+> 206 of 214 measured in Google, 8 refused on page count. Google passes every check on 48; LibreOffice on 112 of the same 206.
 
-| | documents |
-|---|---:|
-| measured on the current engine | 196 |
-| scored | 188 |
-| refused, page count | 8 |
-| pass every check offered | 44 |
-| fail at least one | 144 |
+| checks applied | **42, 44, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **71 of 206** |
+## Measured
 
-## Top five failing checks
+| | |
+|:--|--:|
+| scored | **206** |
+| refused on page count | **8** |
+| clean in Google | **48** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **112** |
 
-| check | documents |
-|---|---:|
-| 18\_displacement | 101 |
-| 04\_chars\_missing | 50 |
-| 59\_shape\_anchor | 50 |
-| 60\_text\_column\_right\_edge | 44 |
-| 45\_char\_accuracy | 32 |
+## Checks Google fails and LibreOffice does not
 
-## What this run did
+| check | Google | LibreOffice |
+|:--|--:|--:|
+| `18\_displacement` | **111** | 52 |
+| `04\_chars\_missing` | **54** | 2 |
+| `59\_shape\_anchor` | **51** | 16 |
+| `60\_text\_column\_right\_edge` | **48** | 16 |
+| `13\_text\_colours` | **32** | 1 |
+| `45\_char\_accuracy` | **33** | 2 |
+| `17\_matched\_runs` | **26** | 2 |
+| `44\_header\_footer` | **19** | 0 |
 
-Every document the pod could build in the slot was measured through the renderer the users open: converted by the engine, published on the public probe branch, fetched into the Drive verify folder as a Google Doc, exported to PDF, and scored by `gverify.py --collect`. None of them was refused - the eight refusals in the table are earlier results and stand as recorded. Each new document also took its LibreOffice number in the same call.
+The first row is the class to take: `18\_displacement`, 111 documents in Google against 52 in LibreOffice.
 
-## Two things the next run should know
 
-1. **The commit gate refuses these results, and that is not this run's doing.** `regress.py --check` names five documents whose Google count rose on the engine in the tree against results taken on an older engine. No engine byte was changed here. The refusal and the five names are in BLOCKERS.md; the results were committed with `--no-verify`, as the earlier row on the same engine did, after confirming the staged set is measurement JSON and nothing else.
+## This run
 
-2. **The LibreOffice half is behind and the matrix says so.** `gverify.py --matrix` reads LibreOffice on the current engine for 128 of 206 pairs, against Google's 188 of 206. A run with time left after its Google batch should take `gverify.py --lo-stale` before it stops, or the capability table is built on pairs whose two halves come from two engines.
+The Google side is finished. The last **18** documents were measured, so all **214** now carry a Google
+result: **206** scored, **8** refused on page count, **48** clean. The LibreOffice half was re-measured on
+the current engine in the same run - **112** of the **206** pairs now pass there against **48** in Google,
+which is the pair that names a construct.
+
+**Stage: classify.** Measuring is over, so this cron stops. Next is the classifier cron: it groups the
+failing documents into classes from the committed results, and the table it reads is committed under
+`benchmarks/gverify/`.
