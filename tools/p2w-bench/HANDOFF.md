@@ -29,7 +29,7 @@ unfinished work, not as a result.
 | 00_pB-01 | 00_page_count | B | what makes each page_count_refused document draw the wrong page count, | 07:26 | 08:20 | landed | FINDINGS/29NOV-PAGECOUNT-REFUSED-AGENT-B.md |
 | 18_d-02 | 18_displacement census: 111 failers, 9 mechanisms, only the unruled row has a Google-honoured engine fix |  |  | 10:46 |  | running |  |
 | 60 a-01 | 60 and font-metric family: only 2 of 5 solo-60 documents are earned; 04/45/13/17 are not one construct; 14 refutations tabulated |  |  | 10:46 |  | running |  |
-| 60_tA-01 | 60_text_column_right_edge | A | font embedding path + insertion points + subset metrics | 12:49 | 13:05 | running |  |
+| 60_tA-01 | 60_text_column_right_edge | A | font embedding path + insertion points + subset metrics | 12:49 | 13:05 | landed | FINDINGS/60-EMBED-IS-A-NO-OP-IN-GOOGLE-29NOV-fixer.md |
 | 47_mB-01 | 47_margins | B | is the 3-unregistered-run failure a duplicate-key mispair on 380 | 12:51 | 14:11 | landed | FINDINGS/47-MARGINS-380-IS-A-FACE-NOT-A-MISPAIR-29NOV-fixer.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
@@ -37,7 +37,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `06:23` agent deployed: t09_page_furniture / B - complete or falsify the open t09 LEAD and say which documents it would clean
 - `06:48` attempt 16 on t12_word_invention -> lead (0/4 moved)
 - `06:48` attempt 23 on t01_word_accuracy -> lead (0/1 moved)
 - `06:48` agent landed: t12_word_invention / A -> FINDINGS/29NOV-TXT-FIVE-FAILURES-ROOT-CAUSE.md
@@ -62,6 +61,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:51` attempt 23 on 60_text_column_right_edge -> lead
 - `12:52` attempt 26 on 47_margins -> lead
 - `12:52` attempt 24 on 60_text_column_right_edge -> error
+- `12:53` agent landed: 60_text_column_right_edge / A -> FINDINGS/60-EMBED-IS-A-NO-OP-IN-GOOGLE-29NOV-fixer.md
 
 ## Where the rest of the state lives
 
