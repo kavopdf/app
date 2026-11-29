@@ -1,13 +1,11 @@
 {
  "name": "48_form_coloured_border_coloured_values",
  "status": "ok",
- "rc": 1,
- "at": "2026-11-27T13:44:18",
- "passed": 41,
+ "rc": 0,
+ "at": "2026-11-29T03:19:36",
+ "passed": 42,
  "total": 42,
- "failed": [
-  "59_shape_anchor"
- ],
+ "failed": [],
  "displacement": {
   "med_dy": 1.4,
   "worst_dy": 2.6,
@@ -15,6 +13,6 @@
   "bad_pages": [],
   "runs_matched": 33
  },
- "engine": "a05b20eb05fe0fc8",
- "checks": "377699-1795785088"
+ "engine": "f4ce54f257d15f1c",
+ "checks": "390200-1795920687"
 }

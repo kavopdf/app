@@ -2,14 +2,13 @@
  "name": "360_restaurant_menu",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-27T12:48:16",
- "passed": 38,
+ "at": "2026-11-29T03:15:37",
+ "passed": 39,
  "total": 42,
  "failed": [
   "18_displacement",
   "43_within_10pt_x",
-  "47_margins",
-  "60_text_column_right_edge"
+  "47_margins"
  ],
  "displacement": {
   "med_dy": -6.4,
@@ -20,6 +19,6 @@
   ],
   "runs_matched": 66
  },
- "engine": "a05b20eb05fe0fc8",
- "checks": "377699-1795780738"
+ "engine": "f4ce54f257d15f1c",
+ "checks": "390200-1795920687"
 }

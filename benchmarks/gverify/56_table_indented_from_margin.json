@@ -2,23 +2,22 @@
  "name": "56_table_indented_from_margin",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-27T13:45:08",
- "passed": 39,
+ "at": "2026-11-29T03:19:58",
+ "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
-  "59_shape_anchor",
-  "60_text_column_right_edge"
+  "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": -7.0,
-  "worst_dy": 9.9,
+  "med_dy": -10.5,
+  "worst_dy": 118.5,
   "med_dx": -0.1,
   "bad_pages": [
    0
   ],
   "runs_matched": 51
  },
- "engine": "a05b20eb05fe0fc8",
- "checks": "377699-1795785088"
+ "engine": "f4ce54f257d15f1c",
+ "checks": "390200-1795920687"
 }
