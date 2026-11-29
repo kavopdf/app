@@ -1,3 +1,6 @@
+| 27 Nov 01:05 | fixer | attempt none -> lead (0/? moved) |
+| 27 Nov 01:05 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 27 Nov 01:13 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 27 Nov 01:44 | baseline | .txt refresh in fix phase - corpus rebuilt, 213 re-scored, 0 moved (205 clean, 8 failing) |
 | 27 Nov 01:51 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 27 Nov 01:52 | fixer | attempt 18_displacement -> lead (0/? moved) |
@@ -198,3 +201,4 @@
 | 29 Nov 22:01 | fixer | slot claimed - fixer running |
 | 29 Nov 22:48 | fixer | attempt 00_page_count -> lead (0/? moved) |
 | 29 Nov 22:54 | fixer | attempt 00_page_count -> lead (0/? moved) |
+| 29 Nov 22:18 | baseline | slot claimed - baseline running |

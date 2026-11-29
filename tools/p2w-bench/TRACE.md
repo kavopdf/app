@@ -6,6 +6,8 @@
 | 21 Nov 07:16 | fixer | attempt | 47_margins -> partial (0/26 moved) |
 | 21 Nov 07:58 | fixer | claim | fixer claimed the slot |
 | 21 Nov 07:58 | fixer | stale-claim | fixer slot was stale (41 min) - the previous run ended without releasing it |
+| 25 Nov 01:09 | fixer | attempt | 18_displacement -> lead (0/? moved) |
+| 25 Nov 01:23 | ? | build-engine | started |
 | 25 Nov 01:24 | ? | build-engine | engine built in 36s |
 | 25 Nov 02:00 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 25 Nov 02:59 | fixer | attempt | 04_chars_missing -> lead (0/64 moved) |
@@ -338,9 +340,7 @@
 | 29 Nov 08:45 | fixer | build-engine | started |
 | 29 Nov 08:46 | fixer | build-engine | engine built in 43s |
 | 29 Nov 09:05 | fixer | attempt | 00_page_count -> lead (0/1 moved) |
-<<<<<<< HEAD
 | 29 Nov 09:11 | baseline | claim | baseline claimed the slot |
-=======
 | 29 Nov 09:43 | fixer | build-engine | started |
 | 29 Nov 09:43 | fixer | build-engine | engine built in 39s |
 | 29 Nov 09:49 | fixer | build-engine | started |
@@ -364,7 +364,6 @@
 | 29 Nov 10:32 | fixer | build-engine | started |
 | 29 Nov 10:32 | fixer | build-engine | engine unchanged, compile skipped |
 | 29 Nov 10:45 | fixer | attempt | 18_displacement -> lead (0/? moved) |
->>>>>>> aa470b1 (relay 29nov: unruled 15-twip snap measured across the full corpus on d5915508; regress.py --check now exceeds one 270s call, so nothing could be committed)
 | 29 Nov 11:00 | fixer | claim | fixer claimed the slot |
 | 29 Nov 11:40 | fixer | build-engine | started |
 | 29 Nov 11:40 | fixer | build-engine | engine built in 43s |
@@ -406,3 +405,5 @@
 | 29 Nov 22:01 | fixer | stale-claim | fixer slot was stale (50 min) - the previous run ended without releasing it |
 | 29 Nov 22:48 | fixer | attempt | 00_page_count -> lead (0/? moved) |
 | 29 Nov 22:54 | fixer | attempt | 00_page_count -> lead (0/? moved) |
+| 29 Nov 22:18 | baseline | claim | baseline claimed the slot |
+| 29 Nov 22:18 | baseline | stale-claim | baseline slot was stale (188 min) - the previous run ended without releasing it |
