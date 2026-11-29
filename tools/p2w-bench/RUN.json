@@ -3,7 +3,8 @@
   "t12_A-01",
   "t09_B-01"
  ],
- "attempts": 1,
+ "attempts": 2,
+ "class": "t12_word_invention",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
