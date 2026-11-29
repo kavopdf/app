@@ -97,3 +97,17 @@ run ends with the same report.
   the zero-gap branch. It does not: that branch takes one line at 13.5 pt.
 * A document where raising the floor to 24 removes most of its boxes. `041122` (-114) and `Prakashan`
   (-86) are the two that do move, and neither was predicted to.
+
+## 6. Addendum, 19:30 IST — one document measured in Google, after the report was written
+
+`041122-Account_Opening_Form` converted with `-Dp2w.zglatch=24` on the same tree, published at
+`probe/zglatch-29nov` (sha256 `85bdb69aafb85c33`), uploaded to Drive, exported, and scored by
+`verify_google.py`: **24 of 47 FAIL**. Boxes 378 -> 258 on this tree (the ruled `18_displacement` hunks
+were applied too, which is why it is 258 and not the 264 of the sweep table above).
+
+**There is no before number and this is why it is not a move.** `041122-Account_Opening_Form` is listed in
+`UNMEASURED-GOOGLE.json`: it has never had a Google measurement, and its render draws 11 pages against the
+source's 9, so it sits in the "not scored - page count did not match" bucket. A number with nothing to
+compare against is a baseline, not a result. What it does establish is that the route works end to end from
+this pod: publish -> Drive create -> export -> score, in about four minutes, with the scoring step needing
+more than the probe's default 90 s timeout on a 9-page, 2.2 MB export.
