@@ -44,15 +44,14 @@ unfinished work, not as a result.
 | gateExplore-02 | gate-producer-leg | Explore | find why regress.py --check's third leg is starved and where rank.py i | 23:46 | 23:32 | running |  |
 | 18_dA-03 | 18_displacement | A | measure the .txt half of the 18_displacement class: is it one construc | 01:37 | 01:05 | running |  |
 | pendB-01 | pending | B | triage the 38 closeable items in pending.py against HEAD and say which | 01:37 | 01:07 | running |  |
+| 18dA-01 | 18_displacement | A | root-cause 18_displacement across the whole class: which construct cos | 01:56 | 02:20 | landed | FINDINGS/18dA-01-AGENT-CENSUS-111-IN-GOOGLE-TWO-CONSTRUCTS-0200.md |
+| 18_dA-04 | 18_displacement | A | what condition makes Google lay a w:trHeight row a border pair taller, | 03:47 | 03:45 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `18:12` attempt 147 on 18_displacement -> partial (2/26 moved)
-- `18:13` attempt 25 on 60_text_column_right_edge -> error
-- `18:15` agent deployed: 18_displacement / A - consolidate one falsifiable engine change and prediction
 - `18:15` agent deployed: 60_text_column_right_edge / A - audit right-tab patch against current DocxWriter
 - `18:15` agent landed: 18_displacement / A -> 2 docs 46/47->47/47 in Google; landing blocked by soffice
 - `18:15` agent landed: 60_text_column_right_edge / A -> right-tab refuted in Google
@@ -75,6 +74,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `02:25` attempt 150 on 18_displacement -> lead
 - `02:39` attempt 151 on 18_displacement -> lead
 - `02:43` attempt 152 on 18_displacement -> lead
+- `03:46` attempt 153 on 18_displacement -> lead
+- `03:46` attempt 154 on 18_displacement -> lead
+- `03:47` agent deployed: 18_displacement / A - what condition makes Google lay a w:trHeight row a border pair taller, and does 
 
 ## Where the rest of the state lives
 

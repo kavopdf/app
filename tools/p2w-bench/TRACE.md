@@ -6,17 +6,6 @@
 | 21 Nov 07:16 | fixer | attempt | 47_margins -> partial (0/26 moved) |
 | 21 Nov 07:58 | fixer | claim | fixer claimed the slot |
 | 21 Nov 07:58 | fixer | stale-claim | fixer slot was stale (41 min) - the previous run ended without releasing it |
-| 25 Nov 05:34 | baseline | attempt | 25_invisible_text -> lead (0/? moved) |
-| 25 Nov 05:45 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 25 Nov 06:14 | fixer | claim | fixer claimed the slot |
-| 25 Nov 06:41 | fixer | attempt | 00_page_count -> lead (0/? moved) |
-| 25 Nov 06:43 | fixer | build-engine | started |
-| 25 Nov 06:44 | fixer | build-engine | engine built in 34s |
-| 25 Nov 07:02 | fixer | claim | fixer claimed the slot |
-| 25 Nov 07:32 | fixer | attempt | 04_chars_missing -> lead (0/212 moved) |
-| 25 Nov 07:47 | fixer | attempt | 04_chars_missing -> lead (0/? moved) |
-| 25 Nov 08:29 | fixer | build-engine | started |
-| 25 Nov 08:29 | fixer | build-engine | engine unchanged, compile skipped |
 | 25 Nov 08:38 | fixer | build-engine | started |
 | 25 Nov 08:38 | fixer | build-engine | engine built in 34s |
 | 25 Nov 09:22 | fixer | build-engine | started |
@@ -409,4 +398,11 @@
 | 30 Nov 02:25 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
+| 30 Nov 02:11 | baseline | claim | baseline claimed the slot || 30 Nov 03:29 | fixer | build-engine | started |
+| 30 Nov 03:30 | fixer | build-engine | engine built in 35s |
+| 30 Nov 03:30 | fixer | build-engine | started |
+| 30 Nov 03:31 | fixer | build-engine | engine built in 38s |
+| 30 Nov 03:33 | fixer | build-engine | started |
+| 30 Nov 03:33 | fixer | build-engine | engine built in 36s |
+| 30 Nov 03:46 | fixer | attempt | 18_displacement -> lead (2/? moved) |
+| 30 Nov 03:46 | fixer | attempt | 18_displacement -> lead (0/? moved) |

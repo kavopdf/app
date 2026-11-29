@@ -3,14 +3,6 @@
  "notes": [
   {
    "at": "06:48",
-   "text": "attempt 23 on t01_word_accuracy -> lead (0/1 moved)"
-  },
-  {
-   "at": "06:48",
-   "text": "agent landed: t12_word_invention / A -> FINDINGS/29NOV-TXT-FIVE-FAILURES-ROOT-CAUSE.md"
-  },
-  {
-   "at": "06:48",
    "text": "agent landed: t09_page_furniture / B -> FINDINGS/29NOV-PRAKASHAN-DUP-TABLE.md"
   },
   {
@@ -240,9 +232,17 @@
   {
    "at": "03:46",
    "text": "attempt 153 on 18_displacement -> lead"
+  },
+  {
+   "at": "03:46",
+   "text": "attempt 154 on 18_displacement -> lead"
+  },
+  {
+   "at": "03:47",
+   "text": "agent deployed: 18_displacement / A - what condition makes Google lay a w:trHeight row a border pair taller, and does "
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 26 item(s) you can close - run pending.py and take them in its order before the class below. ",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 25 item(s) you can close - run pending.py and take them in its order before the class below. ",
  "agents": [
   {
    "id": "18_d-01",
@@ -510,6 +510,17 @@
    "status": "landed",
    "finding": "FINDINGS/18dA-01-AGENT-CENSUS-111-IN-GOOGLE-TWO-CONSTRUCTS-0200.md",
    "deployed_at": "2026-11-30T01:56"
+  },
+  {
+   "id": "18_dA-04",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "what condition makes Google lay a w:trHeight row a border pair taller, and does it separate the two documents a -15 twip correction cleans from 341_shipping_manifest which it destroyed - returned the ladder law laid=15*round(d/15)+B and named electricity-bill as the sz-4 boundary",
+   "expected": "03:45",
+   "deployed": "03:47",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-11-30T03:47"
   }
  ],
  "run": {

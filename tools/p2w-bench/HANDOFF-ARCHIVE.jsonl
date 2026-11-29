@@ -626,3 +626,6 @@
 {"_list": "notes", "_entry": {"at": "05:40", "text": "agent deployed: 18_displacement state of play: 19 documents fail 18 alone; realistic remaining yield 1-6, not 47 (ran inline, 5 min) /  - "}}
 {"_list": "notes", "_entry": {"at": "06:23", "text": "agent deployed: t12_word_invention / A - root-cause the 5 failing .txt documents and propose the smallest change that cle"}}
 {"_list": "notes", "_entry": {"at": "06:23", "text": "agent deployed: t09_page_furniture / B - complete or falsify the open t09 LEAD and say which documents it would clean"}}
+{"_list": "notes", "_entry": {"at": "06:48", "text": "attempt 16 on t12_word_invention -> lead (0/4 moved)"}}
+{"_list": "notes", "_entry": {"at": "06:48", "text": "attempt 23 on t01_word_accuracy -> lead (0/1 moved)"}}
+{"_list": "notes", "_entry": {"at": "06:48", "text": "agent landed: t12_word_invention / A -> FINDINGS/29NOV-TXT-FIVE-FAILURES-ROOT-CAUSE.md"}}
