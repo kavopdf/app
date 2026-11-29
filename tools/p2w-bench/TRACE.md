@@ -405,4 +405,5 @@
 | 29 Nov 14:00 | fixer | attempt | none -> lead (0/? moved) |
 | 29 Nov 14:12 | baseline | claim | baseline claimed the slot |
 | 29 Nov 14:12 | baseline | stale-claim | baseline slot was stale (61 min) - the previous run ended without releasing it |
+| 29 Nov 14:19 | fixer | claim | fixer claimed the slot (line restored after a git reset in this run) |
 | 29 Nov 15:13 | fixer | attempt | 04_chars_missing -> lead (2/? moved) |

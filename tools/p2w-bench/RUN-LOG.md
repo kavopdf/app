@@ -198,3 +198,4 @@
 | 29 Nov 14:00 | fixer | attempt none -> lead (0/? moved) |
 | 29 Nov 14:12 | baseline | slot claimed - baseline running |
 | 29 Nov 15:13 | fixer | attempt 04_chars_missing -> lead (2/? moved) |
+| 29 Nov 15:15 | fixer | slot FORCED released - see INCIDENTS.md for why |
