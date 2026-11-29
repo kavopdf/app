@@ -196,3 +196,4 @@
 | 29 Nov 06:48 | fixer | attempt t12_word_invention -> lead (0/4 moved) |
 | 29 Nov 06:48 | fixer | attempt t01_word_accuracy -> lead (0/1 moved) |
 | 29 Nov 06:49 | fixer | attempt t01_word_accuracy -> lead (0/1 moved) |
+| 29 Nov 06:50 | fixer | slot FORCED released - see INCIDENTS.md for why |

@@ -74,8 +74,14 @@
  ],
  "run": {
   "started": "06:05",
-  "ended": null,
-  "ended_how": null
+  "ended": "06:50",
+  "ended_how": "forced"
  },
- "history": []
+ "history": [
+  {
+   "at": "06:50",
+   "how": "forced",
+   "plan": ""
+  }
+ ]
 }
