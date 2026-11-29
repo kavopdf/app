@@ -12431,3 +12431,39 @@
 {"t": 1795920221.9185362, "ist": "08:13:41", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1795920222.2837083, "ist": "08:13:42", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1795920224.486827, "ist": "08:13:44", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1795920671.019084, "ist": "08:21:11", "ev": "beat", "d": "heartbeat before any claim: relay: pull+install-gate (timed out, retrying in parts)"}
+{"t": 1795920685.2764163, "ist": "08:21:25", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1795920685.7443533, "ist": "08:21:25", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795920685.8989422, "ist": "08:21:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795920692.1499438, "ist": "08:21:32", "ev": "beat", "d": "relay: running gaps/status/report"}
+{"t": 1795920692.4095085, "ist": "08:21:32", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1795920707.1721506, "ist": "08:21:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795920710.224353, "ist": "08:21:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795920713.3028917, "ist": "08:21:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795920721.7158792, "ist": "08:22:01", "ev": "beat", "d": "relay: deploying 2 agents (18_displacement re-deploy, 59_shape_anchor)"}
+{"t": 1795922113.989769, "ist": "08:45:13", "ev": "beat", "d": "relay: agent A returned 18_displacement census; now applying P-A page-count patch"}
+{"t": 1795922127.63981, "ist": "08:45:27", "ev": "beat", "d": "relay: P-A patch applied, building engine"}
+{"t": 1795922173.876942, "ist": "08:46:13", "ev": "beat", "d": "relay: patched engine built (43s); starting regress.py --check corpus pass"}
+{"t": 1795922708.6933048, "ist": "08:55:08", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795922710.0338233, "ist": "08:55:10", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795922712.8561635, "ist": "08:55:12", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795922713.6344194, "ist": "08:55:13", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795922714.1703734, "ist": "08:55:14", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795922714.3657408, "ist": "08:55:14", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795922714.6504197, "ist": "08:55:14", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795922715.0398421, "ist": "08:55:15", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795922725.6406953, "ist": "08:55:25", "ev": "beat", "d": "relay: running corpus-slice directly (unbuffered)"}
+{"t": 1795922929.10438, "ist": "08:58:49", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1795922929.4236157, "ist": "08:58:49", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1795922929.726792, "ist": "08:58:49", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1795922930.0445635, "ist": "08:58:50", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1795922930.3585055, "ist": "08:58:50", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1795922930.620545, "ist": "08:58:50", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1795922930.959994, "ist": "08:58:50", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1795922931.298211, "ist": "08:58:51", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
+{"t": 1795922934.957126, "ist": "08:58:54", "ev": "beat", "d": "relay: corpus slice 2 of 3 (56 docs left)"}
+{"t": 1795923222.8205485, "ist": "09:03:42", "ev": "beat", "d": "relay: corpus slice 3 (resuming)"}
+{"t": 1795923261.7853518, "ist": "09:04:21", "ev": "beat", "d": "corpus-slice: 6 of 6 converted"}
+{"t": 1795923327.3297222, "ist": "09:05:27", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795923350.6840675, "ist": "09:05:50", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795923353.6375053, "ist": "09:05:53", "ev": "beat", "d": "attempt.py: recording an attempt"}

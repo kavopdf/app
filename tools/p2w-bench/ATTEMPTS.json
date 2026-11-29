@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 13,
+  "attempts": 14,
   "first_seen": null,
   "history": [
    {
@@ -102,12 +102,23 @@
     "outcome": "lead",
     "reason": "96 vs 260 reserve separated in Google on 350: 96 gives 2 pages and 36/42, 260 gives 1 page and 40/42. The reserve is load-bearing; residual checks are not the squeeze",
     "total": null
+   },
+   {
+    "at": "2026-11-29 09:05",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "P-A applied, engine built 43s, full corpus converted on the patched engine (214/214, 3 slices, ~9 min). Gate passed both content legs - no document worse, google-safe clean - refused only on the RANKI",
+    "total": 1
    }
   ],
   "last": null,
   "last_engine": "f6814b7a",
   "last_moved": 0,
-  "last_total": 23,
+  "last_total": 1,
   "outcomes": [
    "error",
    "lead",
@@ -121,9 +132,10 @@
    "lead",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
-  "reason": "96 vs 260 reserve separated in Google on 350: 96 gives 2 pages and 36/42, 260 gives 1 page and 40/42. The reserve is load-bearing; residual checks are not the squeeze",
+  "reason": "P-A applied, engine built 43s, full corpus converted on the patched engine (214/214, 3 slices, ~9 min). Gate passed both content legs - no document worse, google-safe clean - refused only on the RANKING.csv stamp: nothing in this repo writes benchmarks/RANKING.csv. Reverted; next run must find the docx score-table producer before applying any patch.",
   "reasons": [
    "namespace test",
    "Mechanism measured, fix not landed: Google converts each page-positioned floating shape into an inline image in the flow, ~0.79 pt each; 22 of 23 refused documents emit their shapes AFTER the last text paragraph, so a full page overflows. Six docx-level variants measured through Google (drop last, merge into one paragraph, attach to text paragraphs, prstGeom, wrapSquare, framePr) - all still 2 pages; deleting all shapes is 1 page, which proves the cause. Fix needs the table writer (w:tcBorders). FINDINGS/00_page_count-GOOGLE-INLINES-EVERY-SHAPE-0530-fixer.md",
@@ -137,7 +149,8 @@
    "22 page_count_refused documents are a Google-only extra page: LibreOffice renders 60_page_border and 350_question_paper at 1 page where Google draws 2. Built a cumulative-flow model over document.xml to test a minimum-line-height mechanism; it does not discriminate (300_prescription_rx is scored ok and sums to 1058.8pt vs an 842pt page). No engine change made. Lead: mint the s3key with upload(path=...) and measure the Google render directly.",
    "measured the 4 zero-word extra pages (05_round_company_seal, 60_page_border, 401_trifold_brochure, 350_question_paper): FALSIFIED the picture-overflow hypothesis - no anchored picture's bottom crosses the page box (worst is 22.8 pt inside); 401_trifold_brochure's picture is exactly page height (595.3 pt on 595.3 pt)",
    "P-A fit-reserve patch measured in Google: 350_question_paper 2->1 page (BEFORE probe page 2 held 8 chars), itr 2->1. Both gain a verdict, 40/42 and 43/47, neither clean. App reverted - corpus re-score did not fit the slot",
-   "96 vs 260 reserve separated in Google on 350: 96 gives 2 pages and 36/42, 260 gives 1 page and 40/42. The reserve is load-bearing; residual checks are not the squeeze"
+   "96 vs 260 reserve separated in Google on 350: 96 gives 2 pages and 36/42, 260 gives 1 page and 40/42. The reserve is load-bearing; residual checks are not the squeeze",
+   "P-A applied, engine built 43s, full corpus converted on the patched engine (214/214, 3 slices, ~9 min). Gate passed both content legs - no document worse, google-safe clean - refused only on the RANKING.csv stamp: nothing in this repo writes benchmarks/RANKING.csv. Reverted; next run must find the docx score-table producer before applying any patch."
   ],
   "requeues": 0,
   "status": "OPEN"
