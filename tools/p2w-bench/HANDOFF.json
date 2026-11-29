@@ -3,10 +3,6 @@
  "notes": [
   {
    "at": "06:23",
-   "text": "agent deployed: t12_word_invention / A - root-cause the 5 failing .txt documents and propose the smallest change that cle"
-  },
-  {
-   "at": "06:23",
    "text": "agent deployed: t09_page_furniture / B - complete or falsify the open t09 LEAD and say which documents it would clean"
   },
   {
@@ -240,9 +236,13 @@
   {
    "at": "02:25",
    "text": "attempt 150 on 18_displacement -> lead"
+  },
+  {
+   "at": "02:39",
+   "text": "attempt 151 on 18_displacement -> lead"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 26 item(s) you can close - run pending.py and take them in its order before the class below. ",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 25 item(s) you can close - run pending.py and take them in its order before the class below. ",
  "agents": [
   {
    "id": "18_d-01",

@@ -13683,3 +13683,13 @@
 {"t": 1795986461.4568682, "ist": "02:37:41", "ev": "beat", "d": "attempt 2: second point on the drop-cap curve (brochure-3col)"}
 {"t": 1795986536.278649, "ist": "02:38:56", "ev": "beat", "d": "writing the brochure refutation"}
 {"t": 1795986539.474469, "ist": "02:38:59", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795986542.851986, "ist": "02:39:02", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1795986542.9582129, "ist": "02:39:02", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795986543.0599208, "ist": "02:39:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795986543.6849654, "ist": "02:39:03", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1795986549.253991, "ist": "02:39:09", "ev": "beat", "d": "regress.py --check at HEAD"}
+{"t": 1795986556.6691234, "ist": "02:39:16", "ev": "beat", "d": "attempt 3: second drop-cap point on annual-review-2col"}
+{"t": 1795986579.1159825, "ist": "02:39:39", "ev": "beat", "d": "attempt 3: 303_discharge_summary in Google"}
+{"t": 1795986680.4585605, "ist": "02:41:20", "ev": "beat", "d": "attempt 4: does the +15 twip row reserve generalise? 341 and 342"}
+{"t": 1795986783.010893, "ist": "02:43:03", "ev": "beat", "d": "writing the row-reserve finding"}
+{"t": 1795986785.1326668, "ist": "02:43:05", "ev": "beat", "d": "attempt.py: recording an attempt"}
