@@ -6,7 +6,6 @@
 | 21 Nov 07:16 | fixer | attempt | 47_margins -> partial (0/26 moved) |
 | 21 Nov 07:58 | fixer | claim | fixer claimed the slot |
 | 21 Nov 07:58 | fixer | stale-claim | fixer slot was stale (41 min) - the previous run ended without releasing it |
-| 24 Nov 18:28 | fixer | attempt | 00_page_count -> lead (0/23 moved) |
 | 24 Nov 18:30 | fixer | attempt | 00_page_count -> lead (0/23 moved) |
 | 24 Nov 18:34 | fixer | attempt | 60_text_column_right_edge -> lead (0/5 moved) |
 | 24 Nov 19:49 | fixer | claim | fixer claimed the slot |
@@ -406,3 +405,4 @@
 | 29 Nov 11:53 | fixer | attempt | 60_text_column_right_edge -> lead |
 | 29 Nov 12:17 | fixer | claim | fixer claimed the slot |
 | 29 Nov 12:44 | fixer | attempt | 60_text_column_right_edge -> lead |
+| 29 Nov 12:51 | fixer | attempt | 60_text_column_right_edge -> lead |

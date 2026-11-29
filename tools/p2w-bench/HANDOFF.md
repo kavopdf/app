@@ -61,6 +61,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:49` agent deployed: 60_text_column_right_edge / A - font embedding path + insertion points + subset metrics
 - `12:51` agent deployed: 47_margins / B - is the 3-unregistered-run failure a duplicate-key mispair on 380
 - `12:51` agent landed: 47_margins / B -> FINDINGS/47-MARGINS-380-IS-A-FACE-NOT-A-MISPAIR-29NOV-fixer.md
+- `12:51` attempt 23 on 60_text_column_right_edge -> lead
 
 ## Where the rest of the state lives
 
