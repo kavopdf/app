@@ -2,11 +2,12 @@
  "name": "10_stamp_as_image",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-27T12:15:15",
- "passed": 41,
+ "at": "2026-11-29T01:15:13",
+ "passed": 40,
  "total": 42,
  "failed": [
-  "18_displacement"
+  "18_displacement",
+  "59_shape_anchor"
  ],
  "displacement": {
   "med_dy": -1.8,
@@ -17,6 +18,6 @@
   ],
   "runs_matched": 52
  },
- "engine": "a05b20eb05fe0fc8",
- "checks": "377699-1795780738"
+ "engine": "f4ce54f257d15f1c",
+ "checks": "390200-1795913940"
 }

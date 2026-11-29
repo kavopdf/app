@@ -1,18 +1,22 @@
 {
  "name": "16_right_aligned_amounts_txtpos",
  "status": "ok",
- "rc": 0,
- "at": "2026-11-27T11:57:15",
- "passed": 42,
+ "rc": 1,
+ "at": "2026-11-29T01:15:20",
+ "passed": 41,
  "total": 42,
- "failed": [],
+ "failed": [
+  "18_displacement"
+ ],
  "displacement": {
-  "med_dy": -0.1,
-  "worst_dy": 3.0,
+  "med_dy": -2.8,
+  "worst_dy": 4.6,
   "med_dx": -0.1,
-  "bad_pages": [],
+  "bad_pages": [
+   0
+  ],
   "runs_matched": 64
  },
- "engine": "a05b20eb05fe0fc8",
- "checks": "377699-1795779677"
+ "engine": "f4ce54f257d15f1c",
+ "checks": "390200-1795913940"
 }

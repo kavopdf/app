@@ -2,15 +2,16 @@
  "name": "04_stamp_180deg_upside_down",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-27T12:14:57",
- "passed": 37,
+ "at": "2026-11-29T01:15:02",
+ "passed": 36,
  "total": 42,
  "failed": [
   "04_chars_missing",
   "13_text_colours",
   "18_displacement",
   "35_rotation",
-  "59_shape_anchor"
+  "59_shape_anchor",
+  "60_text_column_right_edge"
  ],
  "displacement": {
   "med_dy": -4.4,
@@ -21,6 +22,6 @@
   ],
   "runs_matched": 48
  },
- "engine": "a05b20eb05fe0fc8",
- "checks": "377699-1795780738"
+ "engine": "f4ce54f257d15f1c",
+ "checks": "390200-1795913940"
 }
