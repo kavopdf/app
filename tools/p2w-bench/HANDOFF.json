@@ -156,6 +156,26 @@
   {
    "at": "18:12",
    "text": "attempt 147 on 18_displacement -> partial (2/26 moved)"
+  },
+  {
+   "at": "18:13",
+   "text": "attempt 25 on 60_text_column_right_edge -> error"
+  },
+  {
+   "at": "18:15",
+   "text": "agent deployed: 18_displacement / A - consolidate one falsifiable engine change and prediction"
+  },
+  {
+   "at": "18:15",
+   "text": "agent deployed: 60_text_column_right_edge / A - audit right-tab patch against current DocxWriter"
+  },
+  {
+   "at": "18:15",
+   "text": "agent landed: 18_displacement / A -> 2 docs 46/47->47/47 in Google; landing blocked by soffice"
+  },
+  {
+   "at": "18:15",
+   "text": "agent landed: 60_text_column_right_edge / A -> right-tab refuted in Google"
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 36 item(s) you can close - run pending.py and take them in its order before the class below. ",
@@ -312,6 +332,30 @@
    "finding": "FINDINGS/04_chars_missing-census-144928-e7c1.md - 42 of 54 carry wps:txbx, 0 of 152 passes; zganchor=false removes 58.7% of boxed chars",
    "deployed_at": "2026-11-29T15:08",
    "landed": "15:10"
+  },
+  {
+   "id": "18_dA-02",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "consolidate one falsifiable engine change and prediction",
+   "expected": "12:35",
+   "deployed": "18:15",
+   "status": "landed",
+   "finding": "2 docs 46/47->47/47 in Google; landing blocked by soffice",
+   "deployed_at": "2026-11-29T18:15",
+   "landed_at": "2026-11-29T18:15"
+  },
+  {
+   "id": "60_tA-02",
+   "class": "60_text_column_right_edge",
+   "angle": "A",
+   "question": "audit right-tab patch against current DocxWriter",
+   "expected": "12:35",
+   "deployed": "18:15",
+   "status": "landed",
+   "finding": "right-tab refuted in Google",
+   "deployed_at": "2026-11-29T18:15",
+   "landed_at": "2026-11-29T18:15"
   }
  ],
  "run": {

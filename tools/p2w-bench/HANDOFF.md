@@ -9,14 +9,14 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 12:17 |
-| ended | 15:15 |
-| how it ended | forced |
+| started | 17:20 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 37 item(s) you can close - run pending.py and take them in its order before the class below. 
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 36 item(s) you can close - run pending.py and take them in its order before the class below. 
 
 ## Agents deployed and not yet accounted for
 
@@ -35,18 +35,14 @@ unfinished work, not as a result.
 | gatethird leg-01 | gate | third leg | what does regress.py --check's engine stamp need, and why is there no  | 14:01 | a working producer with tests, in FINDINGS/ | running |  |
 | 60_tcensus-01 | 60_text_column_right_edge | census | Which docs fail only 60 and which engine site sets the right edge | 15:08 | a census with the mechanism and the site, in FINDINGS/ | landed | FINDINGS/60_text_column_right_edge-census-144329-cc9f.md - 5 docs fail it alone; face rename fixes 60 but breaks 53 (exemption, not a fix) |
 | 04_ccensus-01 | 04_chars_missing | census | Which docs lose characters and is the wps:txbx anchor rule the cause | 15:08 | a census with the mechanism and the site, in FINDINGS/ | landed | FINDINGS/04_chars_missing-census-144928-e7c1.md - 42 of 54 carry wps:txbx, 0 of 152 passes; zganchor=false removes 58.7% of boxed chars |
+| 18_dA-02 | 18_displacement | A | consolidate one falsifiable engine change and prediction | 18:15 | 12:35 | landed | 2 docs 46/47->47/47 in Google; landing blocked by soffice |
+| 60_tA-02 | 60_text_column_right_edge | A | audit right-tab patch against current DocxWriter | 18:15 | 12:35 | landed | right-tab refuted in Google |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `10:45` attempt 144 on 18_displacement -> lead
-- `10:46` agent deployed: 18_displacement census: 111 failers, 9 mechanisms, only the unruled row has a Google-honoured engine fix /  - 
-- `10:46` agent deployed: 60 and font-metric family: only 2 of 5 solo-60 documents are earned; 04/45/13/17 are not one construct; 14 refutations tabulated /  - 
-- `11:50` attempt 145 on 18_displacement -> reverted (0/42 moved)
-- `11:50` attempt 25 on 47_margins -> lead
-- `11:51` attempt 20 on 60_text_column_right_edge -> lead
 - `11:53` attempt 21 on 60_text_column_right_edge -> lead
 - `12:44` attempt 22 on 60_text_column_right_edge -> lead
 - `12:49` agent deployed: 60_text_column_right_edge / A - font embedding path + insertion points + subset metrics
@@ -66,6 +62,12 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `15:08` agent deployed: 60_text_column_right_edge / census - Which docs fail only 60 and which engine site sets the right edge
 - `15:08` agent deployed: 04_chars_missing / census - Which docs lose characters and is the wps:txbx anchor rule the cause
 - `15:13` attempt 13 on 04_chars_missing -> lead
+- `18:12` attempt 147 on 18_displacement -> partial (2/26 moved)
+- `18:13` attempt 25 on 60_text_column_right_edge -> error
+- `18:15` agent deployed: 18_displacement / A - consolidate one falsifiable engine change and prediction
+- `18:15` agent deployed: 60_text_column_right_edge / A - audit right-tab patch against current DocxWriter
+- `18:15` agent landed: 18_displacement / A -> 2 docs 46/47->47/47 in Google; landing blocked by soffice
+- `18:15` agent landed: 60_text_column_right_edge / A -> right-tab refuted in Google
 
 ## Where the rest of the state lives
 

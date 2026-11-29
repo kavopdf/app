@@ -6,14 +6,6 @@
 | 21 Nov 07:16 | fixer | attempt | 47_margins -> partial (0/26 moved) |
 | 21 Nov 07:58 | fixer | claim | fixer claimed the slot |
 | 21 Nov 07:58 | fixer | stale-claim | fixer slot was stale (41 min) - the previous run ended without releasing it |
-| 24 Nov 20:35 | fixer | build-engine | engine built in 46s |
-| 24 Nov 20:50 | fixer | attempt | 04_chars_missing -> lead (0/26 moved) |
-| 24 Nov 21:49 | baseline | claim | baseline claimed the slot |
-| 24 Nov 22:12 | fixer | build-engine | started |
-| 24 Nov 22:13 | fixer | build-engine | engine built in 40s |
-| 24 Nov 22:20 | fixer | claim | fixer claimed the slot |
-| 24 Nov 22:21 | fixer | build-engine | started |
-| 24 Nov 22:22 | fixer | build-engine | engine built in 38s |
 | 24 Nov 22:28 | fixer | build-engine | started |
 | 24 Nov 22:29 | fixer | build-engine | engine built in 37s |
 | 24 Nov 22:39 | fixer | attempt | 18_displacement -> lead (0/? moved) |
@@ -407,3 +399,10 @@
 | 29 Nov 14:12 | baseline | stale-claim | baseline slot was stale (61 min) - the previous run ended without releasing it |
 | 29 Nov 14:19 | fixer | claim | fixer claimed the slot (line restored after a git reset in this run) |
 | 29 Nov 15:13 | fixer | attempt | 04_chars_missing -> lead (2/? moved) |
+| 29 Nov 17:20 | fixer | claim | fixer claimed the slot |
+| 29 Nov 17:59 | fixer | build-engine | started |
+| 29 Nov 18:00 | fixer | build-engine | engine built in 41s |
+| 29 Nov 18:05 | fixer | build-engine | started |
+| 29 Nov 18:05 | fixer | build-engine | engine unchanged, compile skipped |
+| 29 Nov 18:12 | fixer | attempt | 18_displacement -> partial (2/26 moved) |
+| 29 Nov 18:12 | fixer | attempt | 60_text_column_right_edge -> error |

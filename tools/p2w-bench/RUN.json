@@ -1,7 +1,10 @@
 {
- "agents": [],
- "attempts": 2,
- "class": "18_displacement",
+ "agents": [
+  "18_dA-02",
+  "60_tA-02"
+ ],
+ "attempts": 3,
+ "class": "60_text_column_right_edge",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,

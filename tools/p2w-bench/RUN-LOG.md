@@ -1,7 +1,3 @@
-| 26 Nov 17:12 | fixer | slot claimed - fixer running |
-| 26 Nov 17:39 | fixer | attempt 44_header_footer -> lead (0/? moved) |
-| 26 Nov 19:42 | fixer | attempt 18_displacement -> lead (0/? moved) |
-| 26 Nov 19:45 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 26 Nov 20:10 | baseline | slot claimed - baseline running |
 | 26 Nov 20:35 | fixer | attempt t09_page_furniture -> lead (0/? moved) |
 | 26 Nov 20:46 | fixer | slot FORCED released - see INCIDENTS.md for why |
@@ -199,3 +195,6 @@
 | 29 Nov 14:12 | baseline | slot claimed - baseline running |
 | 29 Nov 15:13 | fixer | attempt 04_chars_missing -> lead (2/? moved) |
 | 29 Nov 15:15 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 29 Nov 17:20 | fixer | slot claimed - fixer running |
+| 29 Nov 18:12 | fixer | attempt 18_displacement -> partial (2/26 moved) |
+| 29 Nov 18:12 | fixer | attempt 60_text_column_right_edge -> error |
