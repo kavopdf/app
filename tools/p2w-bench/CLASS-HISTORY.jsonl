@@ -292,11 +292,8 @@
 {"at": "2026-11-28 17:41", "attempt": 132, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-11-28 17:44", "attempt": 133, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-11-28 18:32", "attempt": 18, "class": "60_text_column_right_edge", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
-<<<<<<< HEAD
 {"at": "2026-11-28 21:21", "attempt": 20, "class": "47_margins", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
-=======
 {"at": "2026-11-28 20:00", "attempt": 135, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
->>>>>>> origin/main
 {"at": "2026-11-28 22:00", "attempt": 136, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-11-28 22:19", "attempt": 18, "class": "32_stroke_lines", "outcome": "kept", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-11-28 23:50", "attempt": 137, "class": "18_displacement", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
@@ -308,14 +305,11 @@
 {"at": "2026-11-29 02:41", "attempt": 11, "class": "00_page_count", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-11-29 02:48", "attempt": 21, "class": "47_margins", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-11-29 03:02", "attempt": 141, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
-<<<<<<< HEAD
 {"at": "2026-11-29 04:51", "attempt": 22, "class": "47_margins", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-11-29 04:51", "attempt": 142, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-11-29 05:10", "attempt": 23, "class": "47_margins", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-11-29 05:13", "attempt": 24, "class": "47_margins", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
-=======
 {"at": "2026-11-29 05:38", "attempt": 142, "class": "18_displacement", "outcome": "kept", "requeues": 0, "round": 1, "status": "PARKED"}
->>>>>>> d32a14b (attempt: 18_displacement kept (1 moved))
 {"at": "2026-11-29 06:48", "attempt": 16, "class": "t12_word_invention", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-11-29 06:48", "attempt": 23, "class": "t01_word_accuracy", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-11-29 06:49", "attempt": 24, "class": "t01_word_accuracy", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
