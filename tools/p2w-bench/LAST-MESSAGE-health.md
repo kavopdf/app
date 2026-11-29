@@ -1,33 +1,33 @@
 # P2W Watchdog - Run Report
 
-**29 Nov 2026 · 03:08 IST**
+**29 Nov 2026 · 06:11 IST**
 
-> Nothing is stopped.
+> **1 stage(s) stopped: measure-google**
 
-Nothing is stopped, and that is the whole of the measurement. The fixer is alive and taking attempts, the text stage is still trimming failures, and the Google measurement is complete. Two things this pass could not settle sit outside that picture: the open gate blocker recorded before this run means an attempt can be made and still not land as a commit, and this run has no cron tool, so whether the schedules themselves are firing, paused or wedged with a free slot is not known here - the repository looks the same either way. Both are in BLOCKERS.md. A quiet fix stage next pass, with the same open document count, is the signal to look at the gate rather than the fixer.
+This pass found one stage stopped and nothing inside the repository that would restart it. The Google measurement has not landed a result since yesterday evening, the engine has moved since, and the cron that produces those results is outside what this run can see or touch - the operation that would list it, pause it or recreate it is not in this run's tool list, so the exact calls I could not make are written into BLOCKERS.md instead. What the repository can still show is there too. I also cleared the merge-conflict markers that a rebase had committed into the trace and the run log, keeping every line of both sides.
 
 ## Stages
 
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 214 of 214 | 3.2 h |
-| matrix | done | 214 of 214 | 19.6 h |
-| classify | superseded |  | 0.6 h |
-| fix | moving | 6 attempt(s) in 3 h | 0.1 h |
-| txt | moving | 209 clean, 5 failing | 2.3 h |
+| measure-google | **stopped** | 8 of 214 | 6.2 h |
+| matrix | done | 214 of 214 (0 on the engine in the tree) | 22.7 h |
+| classify | waiting |  | 3.7 h |
+| fix | moving | 4 attempt(s) in 3 h | 1.0 h |
+| txt | moving | 209 clean, 5 failing | 5.3 h |
 
 ## Trend
 
-| | 2026-11-27 | 2026-11-28 | |
+| | 2026-11-28 | 2026-11-29 | |
 |:--|--:|--:|:--|
 | .docx open | 116 | **116** | no change |
-| .txt failing | 6 | **5** | -1 |
+| .txt failing | 5 | **5** | no change |
 | Google measured | 206 | **206** | no change |
-| Google clean | 46 | **50** | +4 |
+| Google clean | 50 | **50** | no change |
 
 ## What this pass did
 
 * Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
-* Nothing needed moving.
+* **A stage is stopped** - see BLOCKERS.md.
 

@@ -2064,3 +2064,52 @@ free slot would look exactly the same to them.
 
 **What would overturn this.** A run whose tool list contains `cron`, or a `tool_search` hit naming it.
 Until then the cron-platform half of the watchdog is missing, not delegated.
+## 2026-11-29 06:10 - OPEN - measure-google stopped: no gverify result has landed since 2026-11-28 18:24, and this watchdog cannot see or move the cron that produces them
+
+**What is stopped.** `health.py --stalled` names `measure-google`: `8 of 214`, age `6.1 h` against a 4 h
+threshold. `matrix` reads `done` at `214 of 214` but `0` of those carry the engine in the tree, so the
+Google half is a backlog waiting on `gverify.py --lo-stale`, not a finished stage.
+
+**Since when, on the repository's own clock.** The last commit touching `benchmarks/gverify/` is
+`a5f43455`, 2026-11-28 18:24:14 UTC. The engine moved after that - `f6814b7a`, 2026-11-29 00:07:50 UTC -
+and no measurement was committed against it. The gverify cron fires hourly at :20, so six of its slots
+have passed without a result landing. The fixer, the baseline and the relay all committed in that window,
+so it is not a broken clone, a broken push or a dead repository: it is one stage that is not running.
+
+**Why this pass could not move it.** This run's tool list has no `cron` operation, and one `tool_search`
+for cron over the available tools returned no cron service. So STEP 3 and STEP 4 A/B could not run at
+all. The exact call I would have made, in this order:
+
+    cron(action="list")                                   # is gverify's next_fire_at in the past, or is it paused?
+    cron(action="runs", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")   # gverify, from the HEALTH-BRIEF table
+    # a stale next_fire_at, nothing running -> pause then resume in this same pass
+    cron(action="pause",  cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")
+    cron(action="resume", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")
+    # a run still `running` with ended_at null and the slot free -> zombie -> delete and recreate,
+    # then update the id in HEALTH-BRIEF.md and in the watchdog prompt
+
+None of that is executable here, and a paused or zombie gverify cron looks exactly like a slow one from
+inside the repository. This is a missing tool, not a decision anyone is being asked to make.
+
+**What I did instead, inside the repository.** `round.py --phase` read `measure` when this pass started
+and reads `fix` now, after the fixer restored it in `1b79b568`; either way it is not `done`, so
+`round.py --reopen` does not apply - it only reopens a finished phase. A live fixer run claimed the slot
+at 06:05 and was beating seven minutes later (`status.py`: `WORKING`), so no slot is held by a dead run
+and STEP 4 D has nothing to release.
+
+Two files on `main` carried committed merge-conflict markers from the rebase at `d32a14b`:
+`tools/p2w-bench/TRACE.md` (one region) and `tools/p2w-bench/RUN-LOG.md` (two regions, one of them
+nested from `79c5f229`). `round.py` reads `TRACE.md` to count a run's attempts (`_attempts_this_run`,
+`round.py:716`), and the conflicted region duplicates attempt lines, so the release guard was counting
+some attempts twice. Both files were resolved by keeping every line from both sides and deleting only the
+marker lines - no log row was dropped, reordered or rewritten. Committed in this pass.
+
+**The trend, unchanged.** Today's row against yesterday's, from `progress.py`:
+`.docx open 116 -> 116`, `.txt failing 5 -> 5`, `Google measured 206 -> 206`, `Google clean 50 -> 50`,
+all `no change`. Beside it, the fixer's own count from `health.py`: `4 attempt(s) in 3 h`. So the fixer
+is running and producing nothing that reaches the corpus, and the Google half has not been re-measured
+against the current engine at all.
+
+**What would overturn this.** A watchdog pass whose `cron(action="list")` shows gverify firing and a new
+`benchmarks/gverify/` commit after 2026-11-28 18:24; or a `health.py --stalled` that no longer names
+`measure-google`. Either one ends this row.

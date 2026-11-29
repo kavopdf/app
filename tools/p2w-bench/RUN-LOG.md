@@ -184,18 +184,12 @@
 | 29 Nov 03:05 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 29 Nov 03:13 | fixer | slot claimed - fixer running |
 | 29 Nov 03:46 | fixer | slot FORCED released - see INCIDENTS.md for why |
-<<<<<<< HEAD
-<<<<<<< HEAD
 | 29 Nov 04:19 | baseline | slot claimed - baseline running |
-=======
 | 29 Nov 04:00 | fixer | slot claimed - fixer running |
 | 29 Nov 04:51 | fixer | attempt 47_margins -> lead (0/? moved) |
 | 29 Nov 04:51 | fixer | attempt 18_displacement -> lead (0/? moved) |
->>>>>>> 79c5f229 (fixer 29nov: two attempts, both measured, neither landable - 84 regressions root-caused to two commits, mono face proven in Google (50->52) but the docx stamp needs a 15-document re-render)
 | 29 Nov 05:10 | fixer | attempt 47_margins -> lead (0/? moved) |
 | 29 Nov 05:13 | fixer | attempt 47_margins -> lead (0/? moved) |
 | 29 Nov 05:14 | fixer | slot FORCED released - see INCIDENTS.md for why |
-=======
 | 29 Nov 05:38 | fixer | attempt 18_displacement -> kept (1/? moved) |
->>>>>>> d32a14b (attempt: 18_displacement kept (1 moved))
 | 29 Nov 06:05 | fixer | slot claimed - fixer running |

@@ -371,14 +371,12 @@
 | 29 Nov 02:48 | fixer | attempt | 47_margins -> lead (0/? moved) |
 | 29 Nov 03:02 | ? | attempt | 18_displacement -> lead (1/? moved) |
 | 29 Nov 03:13 | fixer | claim | fixer claimed the slot |
-<<<<<<< HEAD
 | 29 Nov 04:00 | fixer | claim | fixer claimed the slot |
 | 29 Nov 04:19 | baseline | claim | baseline claimed the slot |
 | 29 Nov 04:51 | fixer | attempt | 47_margins -> lead (0/? moved) |
 | 29 Nov 04:51 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 29 Nov 05:10 | fixer | attempt | 47_margins -> lead (0/? moved) |
 | 29 Nov 05:13 | fixer | attempt | 47_margins -> lead (0/? moved) |
-=======
 | 29 Nov 04:31 | fixer | build-engine | started |
 | 29 Nov 04:32 | fixer | build-engine | engine built in 32s |
 | 29 Nov 04:32 | fixer | build-engine | started |
@@ -404,5 +402,4 @@
 | 29 Nov 05:26 | fixer | build-engine | started |
 | 29 Nov 05:26 | fixer | build-engine | engine unchanged, compile skipped |
 | 29 Nov 05:38 | fixer | attempt | 18_displacement -> kept (1/? moved) |
->>>>>>> d32a14b (attempt: 18_displacement kept (1 moved))
 | 29 Nov 06:05 | fixer | claim | fixer claimed the slot |
