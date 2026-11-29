@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**29 Nov 2026 · slot 12:44 → running IST · 3 min**
+**29 Nov 2026 · slot 12:44 → running IST · 6 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,7 +15,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - run window: RUN.json says this run began at 12:44 vs TIMELINE.jsonl records the claim at 12:17, so the window was reset and the duration is short |
+| **Self-check** | **3 disagreement(s)** - kept change: 2 code commit(s) in this window, first: FINDINGS: a name-matched embedded face is a no-o vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; run window: RUN.json says this run began at 12:44 vs TIMELINE.jsonl records the claim at 12:17, so the window was reset and the duration is short; subagents: 2 deployed vs no FINDINGS filename carries 60_tA-01, 47_mB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -26,7 +26,7 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (67 still open), not a new class |
+| Working on | `-` - taken from the pending list (68 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
@@ -82,48 +82,6 @@
 > away, and the check is now known not to be reachable from the name, the spacing or the embed as
 > constructed.
 
-### The run before this one said
-
-> Nothing moved because the two classes I took had their mechanism removed from under them by measurement,
-> and the third is a check whose own budget I could not reach from the engine side.
->
-> `18_displacement`: I took it first because it carries the highest leverage weight in the corpus (53.2) and
-> because a patch existed claiming two documents at 42/42 in Google. I did not re-derive its census - I ran
-> the patch's own prediction on a document it was not fitted on. `362_price_list_dense` is solo, unruled and
-> the most off-grid document in the class, and it came back 41/42 before and 41/42 after, with the residual
-> changing sign (−5.3 → +4.9 pt) and the worst run getting worse (7.6 → 13.3 pt). A construct that flips the
-> error instead of removing it cannot be shipped to the other 24 documents it would touch, so it was
-> reverted. That is a construct killed, not a class worked.
->
-> `47_margins`: `380_runbook_terminal_output` fails by ONE line - 3 unregistered runs against a budget of 2
-> on a 20-line page. Before writing any code I measured the thing the check names, independently of the
-> check: every one of the 20 lines and all 20 spans is 0.25 pt from the source, with two anchors and the
-> fonts preserved. There is no 3.8 pt left edge in that document. Changing a margin to satisfy the budget
-> would move 20 correct lines to buy back one, and the gate would refuse it somewhere else.
->
-> `60_text_column_right_edge`: this one I got furthest on, and it is a genuine mechanism rather than a dead
-> end. Three Google renders of the same document differing only in the font family named in the .docx
-> measured the lever: DejaVuSans (what the engine writes, and what the source embeds) fails the check with
-> body lines 59-70 pt short; Noto Sans clears it and breaks `53_embedded_faces`; Verdana is worse than
-> doing nothing. Google has no DejaVu Sans, so it substitutes a face 13 % narrower, and the engine writes no
-> font table and embeds no font. No name in Google's default set reproduces those advances, so no rename
-> lands. What is left is to embed the face, which is an engine change with a 17-second test in front of it,
-> and I ran out of slot before the test - not before the reasoning.
->
-> The one thing I will not dress up: four FINDINGS documents and zero documents moved is the shape of a run
-> that spent its time proving things rather than fixing them. It was the right order for these three classes
-> - every one of them had a plausible fix already written down, and two of the three plausible fixes were
-> wrong - but it is still zero.
->
->
->
->
->
->
-> Accounts share 4% of their significant words - a different account (the cut is 50%).
-
-Accounts share 20% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -137,15 +95,18 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `60_tA-01` | font embedding path + insertion points + subset metr | 12:49 | - | - |
+| `47_mB-01` | is the 3-unregistered-run failure a duplicate-key mi | 12:51 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 12:44 → running · 3 min |
+| Slot window | 12:44 → running · 6 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 6 |
+| Tool beats | 12 |
 | Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
@@ -154,8 +115,9 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| record - attempt, handoff, class rows | **0 min** | `####` |
-| report - the report and the chain | **2 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `########` |
+| record - attempt, handoff, class rows | **0 min** | `##` |
+| report - the report and the chain | **3 min** | `#############` |
 ## Best results this round
 
 | Document | Before | After | Change |

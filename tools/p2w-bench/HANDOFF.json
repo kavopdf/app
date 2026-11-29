@@ -84,6 +84,18 @@
   {
    "at": "12:44",
    "text": "attempt 22 on 60_text_column_right_edge -> lead"
+  },
+  {
+   "at": "12:49",
+   "text": "agent deployed: 60_text_column_right_edge / A - font embedding path + insertion points + subset metrics"
+  },
+  {
+   "at": "12:51",
+   "text": "agent deployed: 47_margins / B - is the 3-unregistered-run failure a duplicate-key mispair on 380"
+  },
+  {
+   "at": "12:51",
+   "text": "agent landed: 47_margins / B -> FINDINGS/47-MARGINS-380-IS-A-FACE-NOT-A-MISPAIR-29NOV-fixer.md"
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 38 item(s) you can close - run pending.py and take them in its order before the class below. ",
@@ -170,6 +182,29 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-11-29T10:46"
+  },
+  {
+   "id": "60_tA-01",
+   "class": "60_text_column_right_edge",
+   "angle": "A",
+   "question": "font embedding path + insertion points + subset metrics",
+   "expected": "13:05",
+   "deployed": "12:49",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-11-29T12:49"
+  },
+  {
+   "id": "47_mB-01",
+   "class": "47_margins",
+   "angle": "B",
+   "question": "is the 3-unregistered-run failure a duplicate-key mispair on 380",
+   "expected": "14:11",
+   "deployed": "12:51",
+   "status": "landed",
+   "finding": "FINDINGS/47-MARGINS-380-IS-A-FACE-NOT-A-MISPAIR-29NOV-fixer.md",
+   "deployed_at": "2026-11-29T12:51",
+   "landed_at": "2026-11-29T12:51"
   }
  ],
  "run": {
