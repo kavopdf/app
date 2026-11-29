@@ -1,9 +1,7 @@
 {
-  "fixer_doing": "re-splicing report on 77-measured store",
-  "fixer_doing_since": 1795920187.5227757,
   "fixer_engine_at_claim": "f6814b7a",
   "fixer_last_beat": 1795920187.5227768,
-  "fixer_started": 1795920200.35845,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-11-29 06:05",
