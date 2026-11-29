@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/305_vaccination_certificate.pdf",
-  "render": "/scratch/tmp/lo-one-or0wmeuk/305_vaccination_certificate.pdf",
+  "render": "/scratch/tmp/lo-one-39bf8v8_/305_vaccination_certificate.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
-    "17_matched_runs",
-    "59_shape_anchor"
+    "59_shape_anchor",
+    "60_text_column_right_edge"
   ],
-  "engine": "a05b20eb05fe0fc8",
+  "engine": "f4ce54f257d15f1c",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -47,8 +47,8 @@
     },
     "17_matched_runs": {
       "source": 85,
-      "render": 75,
-      "ok": false
+      "render": 82,
+      "ok": true
     },
     "18_displacement": {
       "source": 0,
@@ -59,7 +59,7 @@
         "worst_dy": 1.2,
         "med_dx": 0.1,
         "bad_pages": [],
-        "runs_matched": 75
+        "runs_matched": 82
       }
     },
     "23_line_pitch": {
@@ -99,7 +99,7 @@
     },
     "34a_span_size_match": {
       "source": 100,
-      "render": 96,
+      "render": 98,
       "ok": true
     },
     "34b_span_colour_match": {
@@ -109,7 +109,7 @@
     },
     "34c_span_weight_match": {
       "source": 100,
-      "render": 96,
+      "render": 99,
       "ok": true
     },
     "35_rotation": {
@@ -152,7 +152,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 95,
+      "render": 98,
       "ok": true
     },
     "44_header_footer": {
@@ -230,13 +230,13 @@
     },
     "59_shape_anchor": {
       "source": 74,
-      "render": 35,
+      "render": 33,
       "ok": false
     },
     "60_text_column_right_edge": {
-      "source": 0,
+      "source": 1,
       "render": 0,
-      "ok": true
+      "ok": false
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -279,5 +279,5 @@
   },
   "document": "305_vaccination_certificate",
   "source_file": "/scratch/work/p2w/corpus/305_vaccination_certificate.pdf",
-  "render_file": "/scratch/tmp/lo-one-or0wmeuk/305_vaccination_certificate.pdf"
+  "render_file": "/scratch/tmp/lo-one-39bf8v8_/305_vaccination_certificate.pdf"
 }

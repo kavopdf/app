@@ -1,14 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/04_stamp_180deg_upside_down.pdf",
-  "render": "/scratch/tmp/lo-one-543755wf/04_stamp_180deg_upside_down.pdf",
-  "passed": 39,
+  "render": "/scratch/tmp/lo-one-7r8e4ba9/04_stamp_180deg_upside_down.pdf",
+  "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
-    "35_rotation",
-    "59_shape_anchor"
+    "35_rotation"
   ],
-  "engine": "a05b20eb05fe0fc8",
+  "engine": "f4ce54f257d15f1c",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +55,7 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 2.7,
+        "med_dy": 0.0,
         "worst_dy": 10.9,
         "med_dx": 0.1,
         "bad_pages": [
@@ -122,7 +121,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 18,
+      "render": 0,
       "ok": true
     },
     "37_super_subscript": {
@@ -233,8 +232,8 @@
     },
     "59_shape_anchor": {
       "source": 32,
-      "render": 8,
-      "ok": false
+      "render": 32,
+      "ok": true
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -257,5 +256,5 @@
   },
   "document": "04_stamp_180deg_upside_down",
   "source_file": "/scratch/work/p2w/corpus/04_stamp_180deg_upside_down.pdf",
-  "render_file": "/scratch/tmp/lo-one-543755wf/04_stamp_180deg_upside_down.pdf"
+  "render_file": "/scratch/tmp/lo-one-7r8e4ba9/04_stamp_180deg_upside_down.pdf"
 }

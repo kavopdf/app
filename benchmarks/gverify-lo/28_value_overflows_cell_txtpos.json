@@ -1,15 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/28_value_overflows_cell_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-p3_ljvsq/28_value_overflows_cell_txtpos.pdf",
-  "passed": 38,
+  "render": "/scratch/tmp/lo-one-2vc8d5wo/28_value_overflows_cell_txtpos.pdf",
+  "passed": 39,
   "total": 42,
   "failed": [
     "43_within_10pt_x",
     "47_margins",
-    "59_shape_anchor",
-    "60_text_column_right_edge"
+    "59_shape_anchor"
   ],
-  "engine": "a05b20eb05fe0fc8",
+  "engine": "f4ce54f257d15f1c",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -236,9 +235,9 @@
       "ok": false
     },
     "60_text_column_right_edge": {
-      "source": 1,
+      "source": 0,
       "render": 0,
-      "ok": false
+      "ok": true
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -262,5 +261,5 @@
   },
   "document": "28_value_overflows_cell_txtpos",
   "source_file": "/scratch/work/p2w/corpus/28_value_overflows_cell_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-p3_ljvsq/28_value_overflows_cell_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-2vc8d5wo/28_value_overflows_cell_txtpos.pdf"
 }

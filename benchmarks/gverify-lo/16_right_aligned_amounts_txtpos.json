@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/16_right_aligned_amounts_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-8jchqsaa/16_right_aligned_amounts_txtpos.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-z5qufjv7/16_right_aligned_amounts_txtpos.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "a05b20eb05fe0fc8",
-  "ok": false,
+  "failed": [],
+  "engine": "f4ce54f257d15f1c",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,15 +49,13 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": 1.9,
-        "worst_dy": 3.7,
+        "med_dy": 0.0,
+        "worst_dy": 0.0,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 64
       }
     },
@@ -120,7 +116,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 55,
+      "render": 5,
       "ok": true
     },
     "37_super_subscript": {
@@ -255,5 +251,5 @@
   },
   "document": "16_right_aligned_amounts_txtpos",
   "source_file": "/scratch/work/p2w/corpus/16_right_aligned_amounts_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-8jchqsaa/16_right_aligned_amounts_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-z5qufjv7/16_right_aligned_amounts_txtpos.pdf"
 }
