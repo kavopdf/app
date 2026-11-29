@@ -1,27 +1,8 @@
 {
-  "baseline_started": 0,
-  "fixer_engine_at_claim": "99fefe2a",
-<<<<<<< HEAD
-  "fixer_last_beat": 1795909091.0905254,
   "fixer_started": 0,
-=======
-  "fixer_last_beat": 1795910750.1231883,
-  "fixer_started": 1795910887.8256176,
->>>>>>> d32a14b (attempt: 18_displacement kept (1 moved))
-  "history": [
-    {
-      "at": "2026-11-28 22:03",
-      "phase": "measure",
-      "round": 1
-    },
-    {
-      "at": "2026-11-28 22:03",
-      "phase": "classify",
-      "round": 1
-    }
-  ],
-  "phase": "fix",
+  "history": [],
+  "phase": "measure",
   "round": 1,
   "rounds_total": 3,
-  "started": 1795881300.2325008
+  "started": 1795911054.6268907
 }
