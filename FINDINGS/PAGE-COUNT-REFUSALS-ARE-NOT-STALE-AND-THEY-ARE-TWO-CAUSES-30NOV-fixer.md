@@ -1,4 +1,4 @@
-# The 8 `page_count_refused` documents are not stale — 7 of them still refuse on HEAD, and the refusals are two different causes
+# The 8 `page_count_refused` documents are not stale — 7 of them still refuse on HEAD, and the refusals are three different causes
 
 **30 Nov 2026, fixer slot 00:53 IST. Engine `f4ce54f257d15f1c` (docx) / `94a1bbbf417eb7d0` (txt).**
 
@@ -75,10 +75,19 @@ Measured with `pymupdf` on the Google exports — the lowest text bottom on page
 - **Cause B — genuine overflow of content.** On `350_question_paper` (1 word) and
   `itr-computation-with-slab-table` (6 words, 6 drawings) real content lands on page 2. A fit reserve
   will not move it; something is being laid out too tall.
-- **Cause C — unexplained, and it refutes the "content reaches the bottom" rule.**
-  `401_trifold_brochure` is landscape (842 × 596) with its lowest text at 254.6 — 341 pt of empty page
-  below it — and it still draws a second page carrying 21 images. Nothing about that page is full.
-  Whatever puts those 21 images on page 2 is not a margin problem and needs its own look.
+- **Cause C — the drawings leave the page the text is on.** `401_trifold_brochure` is landscape
+  (842 × 596) with its lowest text at 254.6 — 341 pt of empty page below it — and it still draws a
+  second page. Chased down this slot: page 1 carries all 342 characters and **zero placed images**;
+  page 2 carries **zero characters and 21 placed images**. The source PDF carries zero placed images
+  on its one page — it is a vector brochure. So the engine emitted vector strokes as *raster* images,
+  and Google put them on a page of their own while the text stayed behind. The bboxes say what they
+  are: `(280, 20, 281, 575)` and `(560, 20, 562, 575)` are 1 pt wide and 555 pt tall — the two trifold
+  fold lines, emitted as 1-pixel-wide bitmaps. That is the `32_stroke_lines` family (which fails on
+  five of the seven measured here), not a margin problem, and a fit reserve cannot touch it.
+
+  The whole body of that .docx is **one** paragraph holding **26** anchored shapes, so this is not
+  26 paragraphs each costing a line box — that hypothesis was formed and refuted in the same slot by
+  reading the XML.
 
 **A single "fit reserve" patch would fix Cause A (2 documents) and not Causes B or C.** Recording that
 now stops the next run spending its slot on the patch and then finding 5 of 7 unmoved.
@@ -122,7 +131,9 @@ $ python3 tools/p2w-bench/regress.py --check
 ## 8. What the next run should do, in order
 
 1. Probe `Account_Opening_Form_Fillable_filled` — it is the one row still on `a4d8fca4`, ~20 s.
-2. Look at `401_trifold_brochure` first, not the page-border family. It is the only one whose extra
-   page cannot be a margin problem, so it is the one that will teach something new, and 21 images on
-   a page with 341 pt of white below the text is a specific, checkable claim.
+2. Look at `401_trifold_brochure` first, not the page-border family. Its cause is now known and is
+   *not* the fit reserve's: vector strokes emitted as 1 pt-wide raster images, which Google parks on
+   a page of their own (page 1: 342 chars, 0 images; page 2: 0 chars, 21 images; source: 0 images).
+   That is `32_stroke_lines`, it fails on five of these seven, and it is the one item here whose fix
+   would move more than two documents.
 3. Only then the fit reserve — and expect it to move 2 documents, not 7.
