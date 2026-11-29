@@ -323,3 +323,5 @@
 {"at": "2026-11-29 11:53", "attempt": 21, "class": "60_text_column_right_edge", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-11-29 12:44", "attempt": 22, "class": "60_text_column_right_edge", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-11-29 12:51", "attempt": 23, "class": "60_text_column_right_edge", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-11-29 12:52", "attempt": 26, "class": "47_margins", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-11-29 12:52", "attempt": 24, "class": "60_text_column_right_edge", "outcome": "error", "requeues": 0, "round": 1, "status": "OPEN"}

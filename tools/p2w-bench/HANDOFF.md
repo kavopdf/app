@@ -37,8 +37,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `05:40` agent deployed: 18_displacement state of play: 19 documents fail 18 alone; realistic remaining yield 1-6, not 47 (ran inline, 5 min) /  - 
-- `06:23` agent deployed: t12_word_invention / A - root-cause the 5 failing .txt documents and propose the smallest change that cle
 - `06:23` agent deployed: t09_page_furniture / B - complete or falsify the open t09 LEAD and say which documents it would clean
 - `06:48` attempt 16 on t12_word_invention -> lead (0/4 moved)
 - `06:48` attempt 23 on t01_word_accuracy -> lead (0/1 moved)
@@ -62,6 +60,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:51` agent deployed: 47_margins / B - is the 3-unregistered-run failure a duplicate-key mispair on 380
 - `12:51` agent landed: 47_margins / B -> FINDINGS/47-MARGINS-380-IS-A-FACE-NOT-A-MISPAIR-29NOV-fixer.md
 - `12:51` attempt 23 on 60_text_column_right_edge -> lead
+- `12:52` attempt 26 on 47_margins -> lead
+- `12:52` attempt 24 on 60_text_column_right_edge -> error
 
 ## Where the rest of the state lives
 

@@ -1,5 +1,3 @@
-| 26 Nov 13:35 | fixer | attempt t12_word_invention -> reverted (0/212 moved) |
-| 26 Nov 15:12 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 26 Nov 15:13 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 26 Nov 15:24 | fixer | slot claimed - fixer running |
 | 26 Nov 15:46 | fixer | attempt 18_displacement -> lead (0/? moved) |
@@ -198,3 +196,5 @@
 | 29 Nov 12:17 | fixer | slot claimed - fixer running |
 | 29 Nov 12:44 | fixer | attempt 60_text_column_right_edge -> lead |
 | 29 Nov 12:51 | fixer | attempt 60_text_column_right_edge -> lead |
+| 29 Nov 12:52 | fixer | attempt 47_margins -> lead |
+| 29 Nov 12:52 | fixer | attempt 60_text_column_right_edge -> error |
