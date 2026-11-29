@@ -32,7 +32,7 @@
 
 ## The flat row, and what is behind it
 
-docx open has read 116 on 28 Nov and 29 Nov, and on the day before them, and txt failing has read 5 on 28 and 29. The fix stage is not idle - health reports 4 attempt(s) in 3 h - but no attempt today is recorded as kept, so the work is landing as leads and reverts rather than as documents.
+docx open has read 116 on three consecutive rows ending today, and txt failing has read 5 on the last two. The fix stage is not idle - health reports 4 attempt(s) in 3 h - but no attempt today is recorded as kept, so the work is landing as leads and reverts rather than as documents.
 
 ## The wall moved: it is the instrument now, not the commit gate
 
