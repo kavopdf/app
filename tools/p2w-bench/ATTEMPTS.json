@@ -2719,6 +2719,34 @@
   "requeues": 0,
   "status": "OPEN"
  },
+ "t06_encoding": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-11-29 14:00",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "the 127 U+FFFD in 041122-Account_Opening_Form and its fillable twin are written into the PDF's own /ToUnicode CMap (<0123>/<0124>/<0126> -> FFFD) and the embedded subset carries no cmap and no post ta",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "f6814b7a",
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "the 127 U+FFFD in 041122-Account_Opening_Form and its fillable twin are written into the PDF's own /ToUnicode CMap (<0123>/<0124>/<0126> -> FFFD) and the embedded subset carries no cmap and no post table, so no glyph->unicode fallback exists in the document. Measured; every in-engine repair is either a rule the project forbids or turns 'office' into 'oce'. Only glyph-outline matching remains.",
+  "reasons": [
+   "the 127 U+FFFD in 041122-Account_Opening_Form and its fillable twin are written into the PDF's own /ToUnicode CMap (<0123>/<0124>/<0126> -> FFFD) and the embedded subset carries no cmap and no post table, so no glyph->unicode fallback exists in the document. Measured; every in-engine repair is either a rule the project forbids or turns 'office' into 'oce'. Only glyph-outline matching remains."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "t08_line_order": {
   "attempts": 4,
   "first_seen": null,

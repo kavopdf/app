@@ -12760,3 +12760,10 @@
 {"t": 1795940966.7487586, "ist": "13:59:26", "ev": "beat", "d": "gate with a complete corpus"}
 {"t": 1795940995.3535001, "ist": "13:59:55", "ev": "beat", "d": "committing the changed-manifest finding"}
 {"t": 1795940999.0572577, "ist": "13:59:59", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795941003.6798692, "ist": "14:00:03", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1795941003.8280675, "ist": "14:00:03", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1795941003.941869, "ist": "14:00:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795941004.995702, "ist": "14:00:04", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1795941008.8055544, "ist": "14:00:08", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795941013.201586, "ist": "14:00:13", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1795941013.5052931, "ist": "14:00:13", "ev": "beat", "d": "attempt.py: recording an attempt"}
