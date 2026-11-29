@@ -4,12 +4,12 @@
   "47_mB-01"
  ],
  "attempts": 3,
+ "class": "60_text_column_right_edge",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
  "started": "12:44",
  "started_ts": 1795936481.6208365,
- "window_for_claim": 1795936481.6208365,
- "class": "60_text_column_right_edge"
+ "window_for_claim": 1795936481.6208365
 }

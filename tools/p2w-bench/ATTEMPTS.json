@@ -1231,16 +1231,9 @@
   "status": "OPEN"
  },
  "47_margins": {
-  "attempts": 25,
+  "attempts": 26,
   "first_seen": 1794518680.890611,
   "history": [
-   {
-    "at": "2026-11-20 14:35",
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "anchorBox/lineParagraph: anchor at Box.inkX and strip the leading ASCII spaces, so a space-led anchored line's indent is a position instead of n space-advances of the rendering face. Measured reach by",
-    "total": 26
-   },
    {
     "at": "2026-11-20 15:07",
     "moved": 0,
@@ -1403,6 +1396,17 @@
     "outcome": "lead",
     "reason": "380_runbook_terminal_output: Google probe 41/42, 47_margins source=0.2 render=3, 3 runs unregistered worst 3.8pt on a 20-line page (budget 2). Independent PyMuPDF diff of source vs exported Google PDF",
     "total": null
+   },
+   {
+    "at": "2026-11-29 12:52",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": null,
+    "outcome": "lead",
+    "reason": "380_runbook_terminal_output: the 3-unregistered-run failure is NOT a duplicate-key mispair - the pairing is one-to-one on both sides (verify_google.py:5790, :5835-5837, :5984-5992) and 20 source runs ",
+    "total": null
    }
   ],
   "last": 1794521923.5603442,
@@ -1434,9 +1438,10 @@
    "lead",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
-  "reason": "380_runbook_terminal_output: Google probe 41/42, 47_margins source=0.2 render=3, 3 runs unregistered worst 3.8pt on a 20-line page (budget 2). Independent PyMuPDF diff of source vs exported Google PDF: all 20 lines and all 20 spans are dx=-0.25pt; two anchors 28.00/34.00 vs 27.75/33.75. No left edge is 3.8pt out, so no margin or w:ind change can fix it. Next: print the 3 offending runs from verify_google's registration loop. Evidence: FINDINGS/47-MARGINS-380-LEFT-EDGES-ARE-0.25PT-SO-NOT-A-MARGIN-29NOV-fixer.md",
+  "reason": "380_runbook_terminal_output: the 3-unregistered-run failure is NOT a duplicate-key mispair - the pairing is one-to-one on both sides (verify_google.py:5790, :5835-5837, :5984-5992) and 20 source runs yield 20 pairs; the cause is Google substituting a proportional face for DejaVuSansMono, which today's 05:45 finding fixes for 42/42 but trades against 53",
   "reasons": [
    "The spaces a page wrote as indent were emitted as run text, so the indent was n x whichever face's space advance rendered it: 392's 20-space row landed at 64.2 instead of 107.5 pt under a substituted face. Stripping the leading spaces and emitting inkX-b.x as w:ind w:left drives the check's own counter to zero (392 2->0, 380 3->0, 383 7->0 under the substitution proxy) and moves nothing the wrong way anywhere: 9 class documents same or better on share@5px, line and page counts unchanged, p2w.py --validate GATE PASS. Not kept because flowFromBox is the emitter in only 3 of 13 documents - the space-led lines in 40, 77 and 78 are anchored, in a cell, or merged - and a Google-only mechanism is flat in a LibreOffice measurement by construction. Diff and numbers in FINDINGS/47_margins-MECHANISM-133500-f2.md.",
    "Pin the centred line's own extent [b.x, b.right] and drop w:jc, so a centred line stops delegating its left edge to the renderer's text width. Under the substitution proxy it fixes the check on 317_rti_response ((0.1,3)->(0.1,0)) but moves the whole width error onto the line's right end: screen over all 13 class documents gave 11 same, 0 better, 2 worse - 317 share@5px 0.65->2.54, 318 0.00->0.71. A patch that moves the number up and looks worse is not a fix. Diff in FINDINGS/47_margins-MECHANISM-133500-f2.md.",
@@ -1459,7 +1464,8 @@
    "DejaVuSansMono->Courier New in DocxWriter.faceName (BASE14). MEASURED IN GOOGLE via Drive round trip on the patched engine: 380_runbook_terminal_output 41/42 (47_margins) -> 42/42, 392_statistical_console_output 41/42 (47_margins) -> 42/42, control 362_price_list_dense 42/42 -> 42/42. 50->52 clean if landed. NOT COMMITTED: regress.py refuses any docx change until the full-corpus share5 table is re-measured on the new engine (engine_fingerprint hashes every .java), and gverify --collect does not write share5. Blast radius measured with pymupdf: 15 of 214 PDFs declare a DejaVu mono face, so only those 15 need a Google render. Patch reverted, store rows restored; FINDINGS/29NOV-MONO-FACE-TO-COURIER-MEASURED-IN-GOOGLE-2-CLEAN-0545-fixer.md",
    "FALSIFIED MY OWN PATCH, then fixed it. The two BASE14 entries (dejavusansmono, dejavu sans mono) do NOT cover the hyphen form: Prakashan_Print_Fidelity_Handbook carries IKCJUC+DejaVu-Sans-Mono on 75 runs and faceName's dash rule takes only the text before the FIRST hyphen (DejaVu), so the map was never reached and the .docx still declared DejaVu-Sans-Mono - a face Google substitutes. Added a dash-stripped whole-name lookup. MEASURED after: Prakashan 75 runs -> Courier New, 380 13 runs -> Courier New, 392 19 runs -> Courier New, page counts unchanged (10, 1, 1). So the blast radius is 3 documents proven, not the 15 the PDF font census suggested: 35_four_typefaces_one_page declares the face in the PDF but emits no mono run at all, so a PDF font census over-counts. Still not committed: docx stamp needs the full-corpus share5 re-measure. Patch reverted.",
    "Prakashan_Print_Fidelity_Handbook measured in Google with the dash-stripped lookup applied: gverify REFUSED it, 11 pages vs a 10-page source. NOT a regression from this patch - the committed store row on the unpatched engine a05b20eb05fe0fc8 already reads page_count_refused, pages 11, so it is one of the 8 pre-existing page-count documents. Scoreboard: 380 41/42->42/42, 392 41/42->42/42, control 362 42/42->42/42, Prakashan unchanged at page_count_refused. 50->52 clean. The dash-stripped lookup stays for correctness but wins nothing until Prakashan's extra page is fixed. Engine reverted, all store rows restored.",
-   "380_runbook_terminal_output: Google probe 41/42, 47_margins source=0.2 render=3, 3 runs unregistered worst 3.8pt on a 20-line page (budget 2). Independent PyMuPDF diff of source vs exported Google PDF: all 20 lines and all 20 spans are dx=-0.25pt; two anchors 28.00/34.00 vs 27.75/33.75. No left edge is 3.8pt out, so no margin or w:ind change can fix it. Next: print the 3 offending runs from verify_google's registration loop. Evidence: FINDINGS/47-MARGINS-380-LEFT-EDGES-ARE-0.25PT-SO-NOT-A-MARGIN-29NOV-fixer.md"
+   "380_runbook_terminal_output: Google probe 41/42, 47_margins source=0.2 render=3, 3 runs unregistered worst 3.8pt on a 20-line page (budget 2). Independent PyMuPDF diff of source vs exported Google PDF: all 20 lines and all 20 spans are dx=-0.25pt; two anchors 28.00/34.00 vs 27.75/33.75. No left edge is 3.8pt out, so no margin or w:ind change can fix it. Next: print the 3 offending runs from verify_google's registration loop. Evidence: FINDINGS/47-MARGINS-380-LEFT-EDGES-ARE-0.25PT-SO-NOT-A-MARGIN-29NOV-fixer.md",
+   "380_runbook_terminal_output: the 3-unregistered-run failure is NOT a duplicate-key mispair - the pairing is one-to-one on both sides (verify_google.py:5790, :5835-5837, :5984-5992) and 20 source runs yield 20 pairs; the cause is Google substituting a proportional face for DejaVuSansMono, which today's 05:45 finding fixes for 42/42 but trades against 53"
   ],
   "requeues": 0,
   "status": "OPEN"
