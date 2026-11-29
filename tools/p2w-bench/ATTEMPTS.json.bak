@@ -354,28 +354,10 @@
   "status": "OPEN"
  },
  "18_displacement": {
-<<<<<<< HEAD
   "attempts": 142,
   "first_seen": null,
   "history": [
    {
-=======
-  "attempts": 141,
-  "first_seen": null,
-  "history": [
-   {
-    "at": "2026-11-28 08:54",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a single-line cell is written at its row's height, because Google lays the cell"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "Google-side baseline measured for 35_four_typefaces_one_page (the gap the 05:54 run named): dy -1.96..-3.71, so Google does NOT preserve the cell baseline and the w:line patch's 'zero move' premise is",
-    "total": null
-   },
-   {
->>>>>>> d32a14b (attempt: 18_displacement kept (1 moved))
     "at": "2026-11-28 08:56",
     "changed": {
      "files": [],
@@ -583,7 +565,6 @@
     "outcome": "lead",
     "reason": "600: annotation /Contents paragraphs hoisted to the top of w:body charged the page ~102 pt before its first own line (PdfToWord.readPage 956-990, p.top=0, no w:spacing, inheriting heading w:before). F",
     "total": null
-<<<<<<< HEAD
    },
    {
     "at": "2026-11-29 04:51",
@@ -595,8 +576,6 @@
     "outcome": "lead",
     "reason": "ROOT CAUSE OF ALL 84 REGRESSIONS, two commits, no third mechanism. Cell w:before raised to fill the row (33863086, DocxWriter.java:7010-7014): fires on 74 docs, 58 regressed, 53 in the pure-A cluster,",
     "total": null
-=======
->>>>>>> d32a14b (attempt: 18_displacement kept (1 moved))
    }
   ],
   "last": null,
@@ -743,10 +722,7 @@
    "reverted",
    "lead",
    "lead",
-<<<<<<< HEAD
    "lead",
-=======
->>>>>>> d32a14b (attempt: 18_displacement kept (1 moved))
    "lead"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, lead, lead, lead, reverted, lead, lead, reverted, reverted, lead, lead, lead)",
@@ -754,11 +730,7 @@
   "pending_moved": 37,
   "ratchet_at": "27 Nov 07:44",
   "ratchet_docs": 213,
-<<<<<<< HEAD
   "reason": "ROOT CAUSE OF ALL 84 REGRESSIONS, two commits, no third mechanism. Cell w:before raised to fill the row (33863086, DocxWriter.java:7010-7014): fires on 74 docs, 58 regressed, 53 in the pure-A cluster, 29 of them back to clean if reverted. trHeight declared 10 tw under the pitch (8fb4f503, ROW_RUNG_UNDER_TW): fires on 62, 31 regressed, 26 pure-B, 6 back to clean. Neither mechanism fires on 96 docs and 0 of those regressed. FALSIFIED the isolated revert: it restores 53/53 to 15 Nov geometry with 0 page-count changes in 214 but moves 13 non-regression documents, so 'changes nothing else' is false. Combined revert restores 84/84 and touches 34 currently-passing documents; the direction of that trade is not stated by any data in the repo (no committed 15 Nov gverify baseline). Not landed: needs a Google re-measure of those 34 first. FINDINGS/29NOV-REGRESSIONS-ROOT-CAUSED-84-OF-84-TWO-COMMITS-0530-fixer.md",
-=======
-  "reason": "600: annotation /Contents paragraphs hoisted to the top of w:body charged the page ~102 pt before its first own line (PdfToWord.readPage 956-990, p.top=0, no w:spacing, inheriting heading w:before). Fixed by deferring them to the end of page.blocks as an overlay. Google both sides: 18_displacement med_dy 100.5->4.9, worst 124->28.2; share@5px 55.26%->9.37%, median 11.52->1.92. Patch at patches/29nov-600-annotation-overlay.patch, NOT committed: google-safe mark 210 vs true pre-change 212 refuses every engine commit (BLOCKERS.md 2026-11-29 02:20).",
->>>>>>> d32a14b (attempt: 18_displacement kept (1 moved))
   "reasons": [
    "table-spacer gap moved from w:line(exact) into w:before: MEASURED IN GOOGLE, reverted. Mechanism was named by two agents and looked right - the spacer paragraph writes the whole gap as w:line on a 1 pt mark, Google does not implement lineRule=exact and buys a fraction of it. Applied it (w:before=spacerTw, w:line=1) and measured bank-statement-5-pages through Drive: GOOGLE 40/47 -> 36/47, WORSE, and 27_text_off_page went 0 -> 12 as the extra space overflowed the page. LibreOffice unchanged at 47/47. The reason it cannot work: the spacer is NOT where the 57 pt comes from. Counted in the emitted docx, bank-statement-5-pages carries 9 spacers totalling 81.0 pt across 5 pages, max 16.2 pt - at most 16 pt per page against a measured uniform upward shift of 56.9-57.1 pt on pages 1-4. Forcing the full gap in therefore adds space the page never had and pushes rows off it.",
    "ROOT CAUSE PROVEN, no engine change landed. Controlled probe through Google: w:before on the first paragraph after a w:br w:type=page is DROPPED ENTIRELY by Google Docs (55.15 pt asked, rendered 0.33 pt - the paper's top edge), while LibreOffice places it at 56.80. The engine emits exactly that construct: bank-statement-5-pages carries w:before=1103 twips (55.15 pt) on the first paragraph of each page, and the measured Google dy on its pages 1-4 is -56.9/-57.1/-57.1/-57.1 pt. Same number. The probe also found the construct Google DOES honour at a page top: a 1x1 table row with w:trHeight hRule=exact, 55.83 pt of 55.15 asked, exact in LibreOffice. Ruled out with numbers: the table-spacer paragraph (at most 16.2 pt per page against a 57 pt shift, and moving its gap into w:before took Google 40/47 -> 36/47, LO unchanged - reverted), w:line exact (LO honours it, so it cannot split the two renderers), auto line boxes (face-dependent in both). Next run: emit the page-first gap as a trHeight-exact table row and set that paragraph's w:before to 0. FINDINGS/18_displacement-page-top-before-DROPPED-105000-f1x.md has the probe table.",
@@ -897,12 +869,8 @@
    "instrument fix, not a document fix: the charter at the top of FIXER-BRIEF.md said 6 clean of 192 scored in Google and 186 clean of 213 in txt; the stores said 49 of 206 and 209 of 214. charter.py now recomputes the block from the committed stores, report.py check 11 refuses drift, and it caught real drift on its first run (49 -> 50). 0 documents moved by design - FINDINGS/CHARTER-WAS-STALE-28NOV-relay.md",
    "cell w:before fallback branch (:6923-6933) takes 0 of 1711 cells on the 19 solo docs - rank 1 is inert there; the deficit rule (:7010-7013) overrides 758 of 1642 cells at median +3.15pt, and PATCHES/18-small-dy-cellbefore.patch reproduces engine f4ce54f257d15f1c, the engine Google measured 74 CLEAN on 27 Nov. Corpus pass reached 30/213 before the slot ended; engine reverted.",
    "re-verified the carried recommendations against HEAD: the 25 Nov 59-C item (extent-only _box_moved, worth 15.1 clean) is STALE - _box_moved at HEAD:2471-2505 is a size-class population test that already carries position; and the annotation /Contents instrument item has ALREADY LANDED at verify_txt.py:735-760 (FreeText+Stamp only)",
-<<<<<<< HEAD
    "600: annotation /Contents paragraphs hoisted to the top of w:body charged the page ~102 pt before its first own line (PdfToWord.readPage 956-990, p.top=0, no w:spacing, inheriting heading w:before). Fixed by deferring them to the end of page.blocks as an overlay. Google both sides: 18_displacement med_dy 100.5->4.9, worst 124->28.2; share@5px 55.26%->9.37%, median 11.52->1.92. Patch at patches/29nov-600-annotation-overlay.patch, NOT committed: google-safe mark 210 vs true pre-change 212 refuses every engine commit (BLOCKERS.md 2026-11-29 02:20).",
    "ROOT CAUSE OF ALL 84 REGRESSIONS, two commits, no third mechanism. Cell w:before raised to fill the row (33863086, DocxWriter.java:7010-7014): fires on 74 docs, 58 regressed, 53 in the pure-A cluster, 29 of them back to clean if reverted. trHeight declared 10 tw under the pitch (8fb4f503, ROW_RUNG_UNDER_TW): fires on 62, 31 regressed, 26 pure-B, 6 back to clean. Neither mechanism fires on 96 docs and 0 of those regressed. FALSIFIED the isolated revert: it restores 53/53 to 15 Nov geometry with 0 page-count changes in 214 but moves 13 non-regression documents, so 'changes nothing else' is false. Combined revert restores 84/84 and touches 34 currently-passing documents; the direction of that trade is not stated by any data in the repo (no committed 15 Nov gverify baseline). Not landed: needs a Google re-measure of those 34 first. FINDINGS/29NOV-REGRESSIONS-ROOT-CAUSED-84-OF-84-TWO-COMMITS-0530-fixer.md"
-=======
-   "600: annotation /Contents paragraphs hoisted to the top of w:body charged the page ~102 pt before its first own line (PdfToWord.readPage 956-990, p.top=0, no w:spacing, inheriting heading w:before). Fixed by deferring them to the end of page.blocks as an overlay. Google both sides: 18_displacement med_dy 100.5->4.9, worst 124->28.2; share@5px 55.26%->9.37%, median 11.52->1.92. Patch at patches/29nov-600-annotation-overlay.patch, NOT committed: google-safe mark 210 vs true pre-change 212 refuses every engine commit (BLOCKERS.md 2026-11-29 02:20)."
->>>>>>> d32a14b (attempt: 18_displacement kept (1 moved))
   ],
   "requeues": 0,
   "status": "PARKED"
@@ -1218,16 +1186,9 @@
   "status": "OPEN"
  },
  "47_margins": {
-  "attempts": 23,
+  "attempts": 24,
   "first_seen": 1794518680.890611,
   "history": [
-   {
-    "at": "2026-11-20 13:34",
-    "moved": 3,
-    "outcome": "partial",
-    "reason": "The spaces a page wrote as indent were emitted as run text, so the indent was n x whichever face's space advance rendered it: 392's 20-space row landed at 64.2 instead of 107.5 pt under a substituted ",
-    "total": 13
-   },
    {
     "at": "2026-11-20 13:34",
     "moved": 0,
@@ -1382,10 +1343,21 @@
     "outcome": "lead",
     "reason": "FALSIFIED MY OWN PATCH, then fixed it. The two BASE14 entries (dejavusansmono, dejavu sans mono) do NOT cover the hyphen form: Prakashan_Print_Fidelity_Handbook carries IKCJUC+DejaVu-Sans-Mono on 75 r",
     "total": null
+   },
+   {
+    "at": "2026-11-29 05:13",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "txt: hoist a paragraph the model parked at the end back to its own top"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "Prakashan_Print_Fidelity_Handbook measured in Google with the dash-stripped lookup applied: gverify REFUSED it, 11 pages vs a 10-page source. NOT a regression from this patch - the committed store row",
+    "total": null
    }
   ],
   "last": 1794521923.5603442,
-  "last_engine": "99fefe2a+1a68fd3d71",
+  "last_engine": "99fefe2a",
   "last_moved": 0,
   "last_total": 200,
   "outcomes": [
@@ -1411,9 +1383,10 @@
    "lead",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
-  "reason": "FALSIFIED MY OWN PATCH, then fixed it. The two BASE14 entries (dejavusansmono, dejavu sans mono) do NOT cover the hyphen form: Prakashan_Print_Fidelity_Handbook carries IKCJUC+DejaVu-Sans-Mono on 75 runs and faceName's dash rule takes only the text before the FIRST hyphen (DejaVu), so the map was never reached and the .docx still declared DejaVu-Sans-Mono - a face Google substitutes. Added a dash-stripped whole-name lookup. MEASURED after: Prakashan 75 runs -> Courier New, 380 13 runs -> Courier New, 392 19 runs -> Courier New, page counts unchanged (10, 1, 1). So the blast radius is 3 documents proven, not the 15 the PDF font census suggested: 35_four_typefaces_one_page declares the face in the PDF but emits no mono run at all, so a PDF font census over-counts. Still not committed: docx stamp needs the full-corpus share5 re-measure. Patch reverted.",
+  "reason": "Prakashan_Print_Fidelity_Handbook measured in Google with the dash-stripped lookup applied: gverify REFUSED it, 11 pages vs a 10-page source. NOT a regression from this patch - the committed store row on the unpatched engine a05b20eb05fe0fc8 already reads page_count_refused, pages 11, so it is one of the 8 pre-existing page-count documents. Scoreboard: 380 41/42->42/42, 392 41/42->42/42, control 362 42/42->42/42, Prakashan unchanged at page_count_refused. 50->52 clean. The dash-stripped lookup stays for correctness but wins nothing until Prakashan's extra page is fixed. Engine reverted, all store rows restored.",
   "reasons": [
    "The spaces a page wrote as indent were emitted as run text, so the indent was n x whichever face's space advance rendered it: 392's 20-space row landed at 64.2 instead of 107.5 pt under a substituted face. Stripping the leading spaces and emitting inkX-b.x as w:ind w:left drives the check's own counter to zero (392 2->0, 380 3->0, 383 7->0 under the substitution proxy) and moves nothing the wrong way anywhere: 9 class documents same or better on share@5px, line and page counts unchanged, p2w.py --validate GATE PASS. Not kept because flowFromBox is the emitter in only 3 of 13 documents - the space-led lines in 40, 77 and 78 are anchored, in a cell, or merged - and a Google-only mechanism is flat in a LibreOffice measurement by construction. Diff and numbers in FINDINGS/47_margins-MECHANISM-133500-f2.md.",
    "Pin the centred line's own extent [b.x, b.right] and drop w:jc, so a centred line stops delegating its left edge to the renderer's text width. Under the substitution proxy it fixes the check on 317_rti_response ((0.1,3)->(0.1,0)) but moves the whole width error onto the line's right end: screen over all 13 class documents gave 11 same, 0 better, 2 worse - 317 share@5px 0.65->2.54, 318 0.00->0.71. A patch that moves the number up and looks worse is not a fix. Diff in FINDINGS/47_margins-MECHANISM-133500-f2.md.",
@@ -1434,7 +1407,8 @@
    "field-pin tab stops emitted (21 w:tab on the target) but share5 unmoved on it (4.97->4.97) and 4 documents worse on 200 scored; patch reverted, FINDINGS/47-margins-TAB-FIELD-PINS-REFUTED-ON-CORPUS-28NOV-fixer.md",
    "agent 0K3CZA5V1E9A5AT051CEY213Z3 root-caused 47_margins: it is a left-edge horizontal test (verify_google.py:4305-4538, LM_TOL 3.0) over the source PDF and Google's export, and the engine writes no margin at all (pgMar once, DocxWriter.java:2454, all sides 0). 2 of the 3 sole-47 documents pass it in gverify-lo and fail only in Google; 392's mechanism is measured (Verdana substituted for DejaVuSansMono, 29-char mono run 34.1 pt short). No live construct; 20 prior attempts, 3 refuted",
    "DejaVuSansMono->Courier New in DocxWriter.faceName (BASE14). MEASURED IN GOOGLE via Drive round trip on the patched engine: 380_runbook_terminal_output 41/42 (47_margins) -> 42/42, 392_statistical_console_output 41/42 (47_margins) -> 42/42, control 362_price_list_dense 42/42 -> 42/42. 50->52 clean if landed. NOT COMMITTED: regress.py refuses any docx change until the full-corpus share5 table is re-measured on the new engine (engine_fingerprint hashes every .java), and gverify --collect does not write share5. Blast radius measured with pymupdf: 15 of 214 PDFs declare a DejaVu mono face, so only those 15 need a Google render. Patch reverted, store rows restored; FINDINGS/29NOV-MONO-FACE-TO-COURIER-MEASURED-IN-GOOGLE-2-CLEAN-0545-fixer.md",
-   "FALSIFIED MY OWN PATCH, then fixed it. The two BASE14 entries (dejavusansmono, dejavu sans mono) do NOT cover the hyphen form: Prakashan_Print_Fidelity_Handbook carries IKCJUC+DejaVu-Sans-Mono on 75 runs and faceName's dash rule takes only the text before the FIRST hyphen (DejaVu), so the map was never reached and the .docx still declared DejaVu-Sans-Mono - a face Google substitutes. Added a dash-stripped whole-name lookup. MEASURED after: Prakashan 75 runs -> Courier New, 380 13 runs -> Courier New, 392 19 runs -> Courier New, page counts unchanged (10, 1, 1). So the blast radius is 3 documents proven, not the 15 the PDF font census suggested: 35_four_typefaces_one_page declares the face in the PDF but emits no mono run at all, so a PDF font census over-counts. Still not committed: docx stamp needs the full-corpus share5 re-measure. Patch reverted."
+   "FALSIFIED MY OWN PATCH, then fixed it. The two BASE14 entries (dejavusansmono, dejavu sans mono) do NOT cover the hyphen form: Prakashan_Print_Fidelity_Handbook carries IKCJUC+DejaVu-Sans-Mono on 75 runs and faceName's dash rule takes only the text before the FIRST hyphen (DejaVu), so the map was never reached and the .docx still declared DejaVu-Sans-Mono - a face Google substitutes. Added a dash-stripped whole-name lookup. MEASURED after: Prakashan 75 runs -> Courier New, 380 13 runs -> Courier New, 392 19 runs -> Courier New, page counts unchanged (10, 1, 1). So the blast radius is 3 documents proven, not the 15 the PDF font census suggested: 35_four_typefaces_one_page declares the face in the PDF but emits no mono run at all, so a PDF font census over-counts. Still not committed: docx stamp needs the full-corpus share5 re-measure. Patch reverted.",
+   "Prakashan_Print_Fidelity_Handbook measured in Google with the dash-stripped lookup applied: gverify REFUSED it, 11 pages vs a 10-page source. NOT a regression from this patch - the committed store row on the unpatched engine a05b20eb05fe0fc8 already reads page_count_refused, pages 11, so it is one of the 8 pre-existing page-count documents. Scoreboard: 380 41/42->42/42, 392 41/42->42/42, control 362 42/42->42/42, Prakashan unchanged at page_count_refused. 50->52 clean. The dash-stripped lookup stays for correctness but wins nothing until Prakashan's extra page is fixed. Engine reverted, all store rows restored."
   ],
   "requeues": 0,
   "status": "OPEN"
@@ -2788,7 +2762,7 @@
   "status": "OPEN"
  },
  "t12_word_invention": {
-  "attempts": 15,
+  "attempts": 16,
   "first_seen": null,
   "history": [
    {
@@ -2943,12 +2917,23 @@
     "outcome": "reverted",
     "reason": "instrument fix: the .txt ratchet could not speak. RATCHET-TXT.json was stamped under check-set 9f988a43056f, live verify_txt.py is 6816a65da518, so txt_rank.py returned 3 (stale) for every document an",
     "total": 5
+   },
+   {
+    "at": "2026-11-29 06:48",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "built P6 (ZapfDingbats no-character) and P8 (empty /ToUnicode destination) in verify_txt.glyph_truth; measured inert on all four target docs - zero spans reach the new branches because base resolves '",
+    "total": 4
    }
   ],
   "last": null,
-  "last_engine": "99fefe2a",
+  "last_engine": "f6814b7a",
   "last_moved": 0,
-  "last_total": 5,
+  "last_total": 4,
   "outcomes": [
    "reverted",
    "reverted",
@@ -2964,9 +2949,10 @@
    "lead",
    "lead",
    "lead",
-   "reverted"
+   "reverted",
+   "lead"
   ],
-  "reason": "instrument fix: the .txt ratchet could not speak. RATCHET-TXT.json was stamped under check-set 9f988a43056f, live verify_txt.py is 6816a65da518, so txt_rank.py returned 3 (stale) for every document and txt_gate.py printed that as 'a document got worse'. Whole corpus re-scored: 214 documents, 209 clean, 0 worse, 0 better; marks reset with the reason in the file; ratchet now exits 0. FINDINGS/TXT-RATCHET-COULD-NOT-SPEAK-28NOV-relay.md",
+  "reason": "built P6 (ZapfDingbats no-character) and P8 (empty /ToUnicode destination) in verify_txt.glyph_truth; measured inert on all four target docs - zero spans reach the new branches because base resolves '' for every subset-prefixed span font; reverted, FINDINGS/29NOV-GLYPH-TRUTH-INERT.md",
   "reasons": [
    "claimed (second attempt, same slot). t12_word_invention, 12 documents, the biggest .txt class after t13 closed. Plan: read the check, census the invented tokens per document, group by mechanism (furniture duplication, hyphenation join, symbol decode, dropped glyph fallback) and attack the largest group. No engine change until the census names one.",
    "NO ENGINE CHANGE LANDED - a measured census, which is the result. t12_word_invention is NOT one construct: the twelve documents carry at least five different faults. 21 of the words on 600_reviewed_invoice_with_annotations are the six review ANNOTATIONS, which page.get_text() does not read and the engine does (measured: 'confirmed' absent from get_text(), present in the annotation stream). 12_stamp_across_page_break is duplication across the break - KUNIGAL is drawn once on page 1 and arrives twice - which is t09's question. 311_fir_police_form is cell welding: 60067 and Mobile are two drawn lines in one cell and arrive as '60067Mobile'. 77_arabic_rtl_document is RTL order, 05_round_company_seal_curved_text is single letters from a curve, 39_small_caps_letter_spacing is letter-spaced caps. And THREE OF THE TWELVE ARE THE INSTRUMENT'S OWN ARTIFACT: the PDF text layer carries U+0000 as a zero-width cell separator, _words splits on \\S+ so NUL is not whitespace and glues to the token beside it ('\\x00\\x00\\x00PHOTOGRAPH', 'DisagreeStrongly\\x00disagree', '0.8412,\\x00Adjusted'), and _strip_punct does not strip NUL - so the clean token the writer emitted is counted as invented. Replacing U+0000 with a space on the source side clears 391_survey_questionnaire_grid, 392_statistical_console_output and 406_passport_mrz_page and BREAKS NO DOCUMENT (0 of the 205 passing). Not edited into verify_txt.py: the verifier is the instrument. FINDINGS/t12-is-five-faults-and-three-are-the-instrument-1925.md.",
@@ -2982,7 +2968,8 @@
    "annotationRuns() lacks the FreeText guard annotationContentsOf() has; 600 t12 83->49 invented chars, 1 of 213 .txt changed, txt clean 205 before and after, gate PASSes on worse/Google-safe then REFUSES as an unmeasured engine. Clears no document, reverted; patch in FINDINGS/annotation-runs-freetext-guard-27NOV.patch",
    "t12 root-caused on all three documents: (A) 127 U+FFFD in the two Account_Opening_Form twins, one-to-one with 127 source symbol glyphs (H-circumflex 89, H-doubleacute 23, g-cedilla 13, h-bar 2) the writer cannot decode - the verifier has the Annex D table, the engine does not; (B) 600_reviewed_invoice hoists annotation /Contents (91 extra chars, 0 missing), a conflict between t12 and 50_annotation_text plus a drawnByAppearance defect on the stamp.",
    "both annotation guards together take 600_reviewed_invoice_with_annotations t12 from 83 invented chars to 0 (FAIL->PASS); each guard alone leaves 49/30 and was previously recorded as NO CLEAR; change is in PdfToWord.java so landing costs the full docx re-score, which the slot did not have. Patch + measurement in FINDINGS/ANNOTATION-TWO-DOORS-MUST-BE-CLOSED-TOGETHER-28NOV-fixer.md",
-   "instrument fix: the .txt ratchet could not speak. RATCHET-TXT.json was stamped under check-set 9f988a43056f, live verify_txt.py is 6816a65da518, so txt_rank.py returned 3 (stale) for every document and txt_gate.py printed that as 'a document got worse'. Whole corpus re-scored: 214 documents, 209 clean, 0 worse, 0 better; marks reset with the reason in the file; ratchet now exits 0. FINDINGS/TXT-RATCHET-COULD-NOT-SPEAK-28NOV-relay.md"
+   "instrument fix: the .txt ratchet could not speak. RATCHET-TXT.json was stamped under check-set 9f988a43056f, live verify_txt.py is 6816a65da518, so txt_rank.py returned 3 (stale) for every document and txt_gate.py printed that as 'a document got worse'. Whole corpus re-scored: 214 documents, 209 clean, 0 worse, 0 better; marks reset with the reason in the file; ratchet now exits 0. FINDINGS/TXT-RATCHET-COULD-NOT-SPEAK-28NOV-relay.md",
+   "built P6 (ZapfDingbats no-character) and P8 (empty /ToUnicode destination) in verify_txt.glyph_truth; measured inert on all four target docs - zero spans reach the new branches because base resolves '' for every subset-prefixed span font; reverted, FINDINGS/29NOV-GLYPH-TRUTH-INERT.md"
   ],
   "requeues": 0,
   "status": "OPEN"

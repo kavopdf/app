@@ -3,8 +3,8 @@
   "t12_A-01",
   "t09_B-01"
  ],
- "attempts": 2,
- "class": "t12_word_invention",
+ "attempts": 3,
+ "class": "t01_word_accuracy",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,

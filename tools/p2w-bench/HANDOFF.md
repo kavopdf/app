@@ -23,6 +23,8 @@ unfinished work, not as a result.
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
 | 18_d-01 | 18_displacement state of play: 19 documents fail 18 alone; realistic remaining yield 1-6, not 47 (ran inline, 5 min) |  |  | 05:40 |  | running |  |
+| t12_A-01 | t12_word_invention | A | root-cause the 5 failing .txt documents and propose the smallest chang | 06:23 | 07:20 | landed | FINDINGS/29NOV-TXT-FIVE-FAILURES-ROOT-CAUSE.md |
+| t09_B-01 | t09_page_furniture | B | complete or falsify the open t09 LEAD and say which documents it would | 06:23 | 07:20 | landed | FINDINGS/29NOV-PRAKASHAN-DUP-TABLE.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
@@ -30,6 +32,12 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 ## What happened, most recent last
 
 - `05:40` agent deployed: 18_displacement state of play: 19 documents fail 18 alone; realistic remaining yield 1-6, not 47 (ran inline, 5 min) /  - 
+- `06:23` agent deployed: t12_word_invention / A - root-cause the 5 failing .txt documents and propose the smallest change that cle
+- `06:23` agent deployed: t09_page_furniture / B - complete or falsify the open t09 LEAD and say which documents it would clean
+- `06:48` attempt 16 on t12_word_invention -> lead (0/4 moved)
+- `06:48` attempt 23 on t01_word_accuracy -> lead (0/1 moved)
+- `06:48` agent landed: t12_word_invention / A -> FINDINGS/29NOV-TXT-FIVE-FAILURES-ROOT-CAUSE.md
+- `06:48` agent landed: t09_page_furniture / B -> FINDINGS/29NOV-PRAKASHAN-DUP-TABLE.md
 
 ## Where the rest of the state lives
 

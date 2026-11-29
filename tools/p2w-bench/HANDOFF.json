@@ -16,9 +16,21 @@
   {
    "at": "06:48",
    "text": "attempt 16 on t12_word_invention -> lead (0/4 moved)"
+  },
+  {
+   "at": "06:48",
+   "text": "attempt 23 on t01_word_accuracy -> lead (0/1 moved)"
+  },
+  {
+   "at": "06:48",
+   "text": "agent landed: t12_word_invention / A -> FINDINGS/29NOV-TXT-FIVE-FAILURES-ROOT-CAUSE.md"
+  },
+  {
+   "at": "06:48",
+   "text": "agent landed: t09_page_furniture / B -> FINDINGS/29NOV-PRAKASHAN-DUP-TABLE.md"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 36 item(s) you can close - run pending.py and take them in its order before the class below. ",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below. ",
  "agents": [
   {
    "id": "18_d-01",
@@ -38,9 +50,10 @@
    "question": "root-cause the 5 failing .txt documents and propose the smallest change that clears each, measured with verify_txt",
    "expected": "07:20",
    "deployed": "06:23",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-11-29T06:23"
+   "status": "landed",
+   "finding": "FINDINGS/29NOV-TXT-FIVE-FAILURES-ROOT-CAUSE.md",
+   "deployed_at": "2026-11-29T06:23",
+   "landed_at": "2026-11-29T06:48"
   },
   {
    "id": "t09_B-01",
@@ -49,9 +62,10 @@
    "question": "complete or falsify the open t09 LEAD and say which documents it would clean",
    "expected": "07:20",
    "deployed": "06:23",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-11-29T06:23"
+   "status": "landed",
+   "finding": "FINDINGS/29NOV-PRAKASHAN-DUP-TABLE.md",
+   "deployed_at": "2026-11-29T06:23",
+   "landed_at": "2026-11-29T06:48"
   }
  ],
  "run": {
