@@ -1,10 +1,10 @@
 {
   "baseline_started": 0,
-  "fixer_doing": "corpus-slice: 30 of 33 converted",
+  "fixer_doing": "relay: cloned, about to read",
   "fixer_doing_since": 1795992948.3044484,
   "fixer_engine_at_claim": "f6814b7a",
   "fixer_last_beat": 1795992948.304449,
-  "fixer_started": 1795991237.460767,
+  "fixer_started": 1795995777.2435553,
   "history": [
     {
       "at": "2026-11-29 06:05",
