@@ -198,3 +198,4 @@
 | 29 Nov 18:12 | fixer | attempt 18_displacement -> partial (2/26 moved) |
 | 29 Nov 18:12 | fixer | attempt 60_text_column_right_edge -> error |
 | 29 Nov 19:02 | fixer | attempt 04_chars_missing -> lead (0/? moved) |
+| 29 Nov 19:10 | baseline | slot claimed - baseline running |

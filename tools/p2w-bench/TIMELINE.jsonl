@@ -13088,3 +13088,4 @@
 {"t": 1795959230.6352727, "ist": "19:03:50", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1795959235.223535, "ist": "19:03:55", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1795959253.8542125, "ist": "19:04:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1795959622.0488322, "ist": "19:10:22", "ev": "claim", "d": "baseline claimed the slot"}
