@@ -2,26 +2,6 @@
  "plan": "",
  "notes": [
   {
-   "at": "06:48",
-   "text": "agent landed: t09_page_furniture / B -> FINDINGS/29NOV-PRAKASHAN-DUP-TABLE.md"
-  },
-  {
-   "at": "06:49",
-   "text": "attempt 24 on t01_word_accuracy -> lead (0/1 moved)"
-  },
-  {
-   "at": "08:13",
-   "text": "attempt 12 on 00_page_count -> lead"
-  },
-  {
-   "at": "08:13",
-   "text": "attempt 13 on 00_page_count -> lead"
-  },
-  {
-   "at": "08:13",
-   "text": "agent deployed: 18_displacement / A - which single engine mechanism explains 18_displacement on the docs that fail it "
-  },
-  {
    "at": "08:13",
    "text": "agent deployed: 00_page_count / B - what makes each page_count_refused document draw the wrong page count, and which"
   },
@@ -240,33 +220,30 @@
   {
    "at": "03:47",
    "text": "agent deployed: 18_displacement / A - what condition makes Google lay a w:trHeight row a border pair taller, and does "
+  },
+  {
+   "at": "05:03",
+   "text": "attempt 155 on 18_displacement -> lead"
+  },
+  {
+   "at": "05:04",
+   "text": "agent deployed: 18_displacement / A - the corpus-wide condition under which the 15-twip row-pitch correction is owed -"
+  },
+  {
+   "at": "05:04",
+   "text": "agent deployed: 00_page_count / B - why 8 documents draw the wrong page count in Google - cause per document and the"
+  },
+  {
+   "at": "05:04",
+   "text": "agent landed: 18_displacement / A -> FINDINGS/ROW-PITCH-CONDITION-CENSUS-30NOV.md"
+  },
+  {
+   "at": "05:04",
+   "text": "agent landed: 00_page_count / B -> FINDINGS/PAGECOUNT-MISMATCH-30NOV.md"
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 25 item(s) you can close - run pending.py and take them in its order before the class below. ",
  "agents": [
-  {
-   "id": "18_d-01",
-   "class": "18_displacement state of play: 19 documents fail 18 alone; realistic remaining yield 1-6, not 47 (ran inline, 5 min)",
-   "angle": "",
-   "question": "",
-   "expected": "",
-   "deployed": "05:40",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-11-29T05:40"
-  },
-  {
-   "id": "t12_A-01",
-   "class": "t12_word_invention",
-   "angle": "A",
-   "question": "root-cause the 5 failing .txt documents and propose the smallest change that clears each, measured with verify_txt",
-   "expected": "07:20",
-   "deployed": "06:23",
-   "status": "landed",
-   "finding": "FINDINGS/29NOV-TXT-FIVE-FAILURES-ROOT-CAUSE.md",
-   "deployed_at": "2026-11-29T06:23",
-   "landed_at": "2026-11-29T06:48"
-  },
   {
    "id": "t09_B-01",
    "class": "t09_page_furniture",
@@ -485,9 +462,10 @@
    "question": "measure the .txt half of the 18_displacement class: is it one construct or several TxtWriter defects",
    "expected": "01:05",
    "deployed": "01:37",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-11-30T01:37"
+   "status": "landed",
+   "finding": "FINDINGS/ROW-PITCH-CONDITION-CENSUS-30NOV.md",
+   "deployed_at": "2026-11-30T01:37",
+   "landed_at": "2026-11-30T05:04"
   },
   {
    "id": "pendB-01",
@@ -521,6 +499,29 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-11-30T03:47"
+  },
+  {
+   "id": "18_dA-05",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "the corpus-wide condition under which the 15-twip row-pitch correction is owed - census of 295 tables, 111 of 206 documents failing 18_displacement",
+   "expected": "04:00",
+   "deployed": "05:04",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-11-30T05:04"
+  },
+  {
+   "id": "00_pB-02",
+   "class": "00_page_count",
+   "angle": "B",
+   "question": "why 8 documents draw the wrong page count in Google - cause per document and the one engine change that fixes the most",
+   "expected": "04:00",
+   "deployed": "05:04",
+   "status": "landed",
+   "finding": "FINDINGS/PAGECOUNT-MISMATCH-30NOV.md",
+   "deployed_at": "2026-11-30T05:04",
+   "landed_at": "2026-11-30T05:04"
   }
  ],
  "run": {

@@ -629,3 +629,10 @@
 {"_list": "notes", "_entry": {"at": "06:48", "text": "attempt 16 on t12_word_invention -> lead (0/4 moved)"}}
 {"_list": "notes", "_entry": {"at": "06:48", "text": "attempt 23 on t01_word_accuracy -> lead (0/1 moved)"}}
 {"_list": "notes", "_entry": {"at": "06:48", "text": "agent landed: t12_word_invention / A -> FINDINGS/29NOV-TXT-FIVE-FAILURES-ROOT-CAUSE.md"}}
+{"_list": "notes", "_entry": {"at": "06:48", "text": "agent landed: t09_page_furniture / B -> FINDINGS/29NOV-PRAKASHAN-DUP-TABLE.md"}}
+{"_list": "notes", "_entry": {"at": "06:49", "text": "attempt 24 on t01_word_accuracy -> lead (0/1 moved)"}}
+{"_list": "agents", "_entry": {"id": "18_d-01", "class": "18_displacement state of play: 19 documents fail 18 alone; realistic remaining yield 1-6, not 47 (ran inline, 5 min)", "angle": "", "question": "", "expected": "", "deployed": "05:40", "status": "running", "finding": "", "deployed_at": "2026-11-29T05:40"}}
+{"_list": "notes", "_entry": {"at": "08:13", "text": "attempt 12 on 00_page_count -> lead"}}
+{"_list": "agents", "_entry": {"id": "t12_A-01", "class": "t12_word_invention", "angle": "A", "question": "root-cause the 5 failing .txt documents and propose the smallest change that clears each, measured with verify_txt", "expected": "07:20", "deployed": "06:23", "status": "landed", "finding": "FINDINGS/29NOV-TXT-FIVE-FAILURES-ROOT-CAUSE.md", "deployed_at": "2026-11-29T06:23", "landed_at": "2026-11-29T06:48"}}
+{"_list": "notes", "_entry": {"at": "08:13", "text": "attempt 13 on 00_page_count -> lead"}}
+{"_list": "notes", "_entry": {"at": "08:13", "text": "agent deployed: 18_displacement / A - which single engine mechanism explains 18_displacement on the docs that fail it "}}

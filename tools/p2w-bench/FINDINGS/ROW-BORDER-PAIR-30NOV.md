@@ -71,3 +71,32 @@ above, commit.
    them is a candidate for the same 0.75 pt/row, and each is a whole document.
 4. `341_shipping_manifest` is NOT explained by this and is the honest counter-example: 25 rows,
    sz 3, and the pair correction does not clear it. Its displacement is something else.
+
+## 30 Nov, second run of the slot - four held-out Google probes
+
+The patch in `PATCHES/ROW-BORDER-PAIR-30NOV.patch` was applied to `app/`, built (35 s), and
+measured in Google Docs through `probe-docx.sh`, on documents chosen BEFORE the numbers were seen.
+Engine of the probe build: `b9b378edc03a1fb7`. Predictions were written first; this table is what
+came back.
+
+| document | before (store) | after (probe) | predicted | verdict |
+|---|---|---|---|---|
+| `303_discharge_summary` | 46/47, `18_displacement` | **47/47 CLEAN** | CLEAN (reproduces the 29 Nov claim) | holds |
+| `326_itr_computation` | 43/47, `18` + `59` + `60` + `63` | **44/47**, `18_displacement` GONE, same three others | `18` clears | holds - held-out, not used to fit |
+| `324_loan_amortisation_schedule` | 44/47, `18` + `27` + `59` | 44/47, the same three | neutral or worse | neutral - the off-rung tables are untouched in outcome |
+| `electricity-bill` | 47/47 CLEAN | **47/47 CLEAN** | CLEAN (the `borderPairTw <= 15` guard excludes its sz-4 pair) | holds - the guard is doing the work |
+
+So the bounded form is safe on four documents and cleans one. It is NOT landed: the commit gate
+refuses an engine change whose corpus table is not measured on the new tree, and the measurement
+that produces that table (`benchmarks/p2w.py`) stalled in its LibreOffice prerender at "measured 48
+of 261" and did not advance between two chunks. The engine was reverted to HEAD; the patch and this
+table are what the next run starts from.
+
+### What the next run should do with it
+
+The discriminator the corpus census suggests (`d mod 15 == 0`, i.e. the declaration already on the
+renderer's 15-twip rung) was NOT confirmed or refuted by these four - all four happen to sit on the
+same side of it. `324` was chosen as the off-rung test and came back neutral rather than worse,
+which neither confirms nor kills the condition. The honest state is: the patch is safe on 4/4
+probed documents, worth +1 clean and +1 check, and the population it can still reach is bounded by
+a measurement, not by an argument.

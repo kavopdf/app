@@ -1,9 +1,9 @@
-# Fixer report - 2026-11-30 03:07
+# Fixer report - 2026-11-30 03:57
 
 ```
 # P2W Fixer - Run Report
 
-**30 Nov 2026 · slot 03:07 → running IST · 40 min**
+**30 Nov 2026 · slot 03:57 → running IST · 1h 07m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; kept change: 1 code commit(s) in this window, first: finding: the ruled row is declared a border pair vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; subagents: 1 deployed vs no FINDINGS filename carries 18_dA-04 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; subagents: 2 deployed vs no FINDINGS filename carries 00_pB-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,16 +26,59 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (55 still open), not a new class |
+| Working on | `18_displacement` - taken from the pending list (56 still open), not a new class |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 03:46 | **lead** | 2/None | row declared a border pair too tall: 15 twips per ruled row. 303 and 325 go 46/47 -> 47/47 in Google on the patched build; electricity-bill stays 47/47 only after the correction is bounded to a pair o |
-| 03:46 | **lead** | 0/None | first build applied the full border pair to every ruled table and took electricity-bill 47/47 CLEAN -> 46/47 on 18_displacement. Refuted the unscoped form; bounded the correction to a pair that fits o |
+| 05:03 | **lead** | 0/None | row-border-pair patch built and probed in Google on 4 held-out documents (303 46/47->47/47 CLEAN, 326 43/47->44/47 with 18_displacement cleared, 324 unchanged 44/47, electricity-bill unchanged CLEAN 4 |
 
 ## Why nothing moved, in this run's own words
+
+> **One engine change was built, probed in Google on four documents, and reverted - not because the
+> fix failed, but because the gate that must certify it cannot be fed inside a 90-minute slot.**
+>
+> The change is the row-pitch correction: Google lays every `w:trHeight` row at its own horizontal
+> border pair above the declaration, so a ruled table's pitch is declared 15 twips short. Applied to
+> `app/`, built in 35 s, and measured in Google Docs through `probe-docx.sh` on four documents chosen
+> before the numbers were seen:
+>
+> | document | before | after | |
+> |:--|--:|--:|:--|
+> | `303_discharge_summary` | 46/47 | **47/47 CLEAN** | the class's own proof document |
+> | `326_itr_computation` | 43/47 | **44/47** | held-out; `18_displacement` cleared, no new failure |
+> | `324_loan_amortisation_schedule` | 44/47 | 44/47 | held-out off-rung test; unchanged, not worse |
+> | `electricity-bill` | 47/47 | **47/47** | the document the 29 Nov form broke; the guard holds |
+>
+> Nothing got worse on any of the four. That is the whole of the evidence, and it is in Google, the
+> renderer the user opens.
+>
+> **It was not landed because `regress.py --stamp --only docx` refuses, and it refuses correctly.**
+> The stamp requires `benchmarks/RANKING.csv` newer than the engine change, and `rank.py` will not
+> write that table without a per-document measurement pass (`benchmarks/p2w.py`). That pass stalled:
+> two consecutive chunks both printed `measured 48 of 261` while the LibreOffice prerender retried
+> documents that produced nothing, 9 s of budget left, nothing recorded against them. So the
+> measurement that certifies the engine cannot complete, and an uncertified engine change is exactly
+> what the gate exists to refuse. The engine was reverted to HEAD; `regress.py --check` passes there.
+>
+> **What the slot did buy.** The 214-document corpus was converted on the patched tree (4 slices,
+> 0 failed, stamp `b9b378edc03a1fb7`), so the conversion leg of the gate is no longer the wall - the
+> measurement leg is. And two agents went out: one produced a census of all 295 corpus tables (115 at
+> a 15-twip pair, 69 at 20, 80 unruled) plus the join that says **111 of 206 scored documents fail
+> `18_displacement`**; the other named all 8 page-count refusals with a cause each and a ranked fix
+> (`PAGE_ROUNDING_TW` to ~240 would fix 6 of 8, and risks the 16 documents measured within 400 twips
+> of the paper edge, 4 of them currently clean).
+>
+> **The 30.9-minute silence is the two agents.** Both were asked for `background=true` and both ran
+> inside the turn - 1,381 s and 455 s. That is the same process failure the previous run recorded, and
+> it cost this slot its second and third attempts. A run that waits is a run that cannot work in
+> parallel. It is recorded here rather than smoothed over.
+>
+> **The one self-check disagreement is the attempt counter**, and it is the claim: `RUN.json` reads 2
+> attempts where `ATTEMPTS.json` holds 1. The claim resets the counter; nothing was recorded twice.
+
+### The run before this one said
 
 > **The engine change is proven on two documents in Google and is parked in `PATCHES/` because the
 > corpus restamp did not fit the slot - not because the fix failed.**
@@ -82,9 +125,8 @@
 > than the history because the claim resets it; the "code commit with no kept record" is this run's
 > own `FINDINGS/` and `PATCHES/` commit, which is not an engine change and is recorded as a `lead`,
 > not as kept.
-
-### The run before this one said
-
+>
+>
 > Four attempts, all in `18_displacement`, all measured in Google Docs through `probe-docx.sh` — a
 > locally built `.docx` to Drive in **15-20 seconds, no `s3key`**. Nothing was landed, and the reason is
 > the last attempt, not the first three.
@@ -133,14 +175,16 @@
 > and it is what turned "46 documents" into the real 111 in the Google store), but a run that waits is a
 > run that cannot work its own third angle in parallel. Only one agent went out; the second angle was the
 > fixer's own.
+>
+> Accounts share 18% of their significant words - a different account (the cut is 50%).
 
-Accounts share 18% of their significant words - a different account (the cut is 50%).
+Accounts share 25% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **4.2 h ago** |
+| Measured | **5.5 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -151,17 +195,18 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-04` | what condition makes Google lay a w:trHeight row a b | 03:47 | - | - |
+| `18_dA-05` | the corpus-wide condition under which the 15-twip ro | 05:04 | - | - |
+| `00_pB-02` | why 8 documents draw the wrong page count in Google  | 05:04 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 03:07 → running · 40 min |
+| Slot window | 03:57 → running · 1h 07m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 56 |
-| Longest silence | **16.0 min** — from 03:12:58, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 6 |
+| Tool beats | 108 |
+| Longest silence | **30.9 min** — from 04:02:37, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 10 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -169,15 +214,17 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **8 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `##########` |
-| other - not attributed to a tool | **9 min** | `######` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `###` |
+| build - compiling the engine | **3 min** | `#` |
+| fix - diagnose and change the engine | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **34 min** | `###########` |
+| other - not attributed to a tool | **16 min** | `######` |
 
-The unattributed row is 6 distinct beat(s) that matched no phase. They said:
+The unattributed row is 9 distinct beat(s) that matched no phase. They said:
 
-- `picking class from leverage`
-- `probing 303 in Google to settle the row-height law`
-- `building patched engine`
+- `deploying agents done, preparing pod`
+- `applying row-pitch patch, building`
+- `corpus conversion slice 1 of ~4 on patched engine`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -190,7 +237,7 @@ The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 25 item(s) you can close - run pending.py and take them in its order before the class below.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 26 item(s) you can close - run pending.py and take them in its order before the class below.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
