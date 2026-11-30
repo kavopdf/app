@@ -14178,3 +14178,5 @@
 {"t": 1796009380.8918946, "ist": "08:59:40", "ev": "beat", "d": "corpus-slice: 40 of 53 converted"}
 {"t": 1796009395.1804078, "ist": "08:59:55", "ev": "beat", "d": "corpus-slice: 50 of 53 converted"}
 {"t": 1796009395.403151, "ist": "08:59:55", "ev": "beat", "d": "corpus-slice: 53 of 53 converted"}
+{"t": 1796009413.0492408, "ist": "09:00:13", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796009415.3050528, "ist": "09:00:15", "ev": "beat", "d": "attempt.py: recording an attempt"}
