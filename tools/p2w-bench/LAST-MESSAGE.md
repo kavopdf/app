@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**30 Nov 2026 · slot 14:17 → running IST · 1h 02m**
+**30 Nov 2026 · slot 15:23 → running IST · 0 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,8 +12,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 5 code commit(s) in this window, first: finding: the .txt tail is two PdfToWord appearan vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 6.6 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 6.6 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -23,15 +23,14 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (56 still open), not a new class |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 15:08 | **lead** | 8/None | per-table unruled snap: 9 of 214 change, 8 better 0 worse in the proxy, 4 at share@5 0.00; gate refused for unmeasured engine, full score pass is the next run's job |
+| Working on | `-` - taken from the pending list (57 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > # The .txt tail is two PdfToWord defects, and the docx restamp is 213-from-zero on a cold pod
 >
@@ -60,11 +59,11 @@
 > The two that are one check away from clean are both **appearance-stream text**:
 >
 > * **`601`** - the two missing characters are ZapfDingbats `3` (the tick glyph) at
->   `(48.9, 326.5)` and `(48.9, 346.5)`, drawn by two `Btn` widgets whose `/V` is `Yes`. `PdfToWord`
->   already says so in its own comment at line 2564: *"the two tick marks (ZapfDingbats "3", the check
->   glyph) still did not arrive at all"*. `widgetValue()` returns `null` for `Btn` by design and
->   nothing else reads the widget's `/AP /N`. So the page's ink is lost and the `.txt` is two
->   characters short.
+> `(48.9, 326.5)` and `(48.9, 346.5)`, drawn by two `Btn` widgets whose `/V` is `Yes`. `PdfToWord`
+> already says so in its own comment at line 2564: *"the two tick marks (ZapfDingbats "3", the check
+> glyph) still did not arrive at all"*. `widgetValue()` returns `null` for `Btn` by design and
+> nothing else reads the widget's `/AP /N`. So the page's ink is lost and the `.txt` is two
+> characters short.
 > * **`600`** - measured, patched and reverted this run (see §2).
 >
 > ## 2. The annotation double-draw, measured before and after
@@ -105,11 +104,11 @@
 > There are two ways to make `600` clean and they are not the same decision:
 >
 > 1. **Stop hoisting a `/Contents` that the annotation's own appearance does not draw.** `600` becomes
->    clean. The reviewer's note is gone from the `.txt` and from the `.docx`.
+> clean. The reviewer's note is gone from the `.txt` and from the `.docx`.
 > 2. **Teach `verify_txt._src_text()` to read `/Text` `/Contents`** so the reference side contains the
->    words the document actually carries. `600` becomes clean without losing content, but it changes
->    the instrument that grades 214 documents, and every `.txt` number would then need re-scoring
->    (`restamp_txt.py`, which works).
+> words the document actually carries. `600` becomes clean without losing content, but it changes
+> the instrument that grades 214 documents, and every `.txt` number would then need re-scoring
+> (`restamp_txt.py`, which works).
 >
 > This run did not choose. Deleting a reviewer's comment to satisfy a character count is a product
 > decision, not a bug fix, and the brief's rule is that a document matches **its original** - the
@@ -140,21 +139,20 @@
 > `DIST`, driven through `benchmarks/p2w.py` itself:
 >
 > * **neutrality, proven.** Patched and unpatched produce a **byte-identical** result file -
->   `md5 f4faae76c2b0e9a34ddccf03237146f6` both - `share5 0.0`, `n 68963`, 13 s each. The patch
->   changes no number for a document that renders.
+> `md5 f4faae76c2b0e9a34ddccf03237146f6` both - `share5 0.0`, `n 68963`, 13 s each. The patch
+> changes no number for a document that renders.
 > * **the rescue, not proven.** With a two-document corpus where one `.docx` is deliberately
->   unrenderable, a **60 s** budget measures **0 of 2 on the patched code** - `prerender()` now stops
->   at 65 % of the window, and the loop's own `end - 25` guard then refuses to start the one document
->   that did render. At 150 s the probe did not finish inside one call. So the patch's headline
->   number is **unmeasured**, and the 25 s start-guard, not the prerender share, is what binds on a
->   short window. Anyone who lands this patch expecting 204 -> 213 on a 150 s window should measure
->   that first.
+> unrenderable, a **60 s** budget measures **0 of 2 on the patched code** - `prerender()` now stops
+> at 65 % of the window, and the loop's own `end - 25` guard then refuses to start the one document
+> that did render. At 150 s the probe did not finish inside one call. So the patch's headline
+> number is **unmeasured**, and the 25 s start-guard, not the prerender share, is what binds on a
+> short window. Anyone who lands this patch expecting 204 -> 213 on a 150 s window should measure
+> that first.
 >
 > Nothing was deleted, no probe document was pushed to Drive, and the engine tree is back at
 > `94a1bbbf417eb7d0` with the gate PASSing.
-
-### The run before this one said
-
+>
+>
 > # Why this run's change is a lead and not a kept fix
 >
 > **Because the change works and the gate is right, and the two cannot both be satisfied in one slot.**
@@ -411,8 +409,8 @@
 > Accounts share 18% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 45% of their significant words - a different account (the cut is 50%).
-
-Accounts share 26% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 26% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -433,32 +431,13 @@ Accounts share 26% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 14:17 → running · 1h 02m |
+| Slot window | 15:23 → running · 0 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 44 |
-| Longest silence | **8.5 min** — from 15:11:04, after `lastmessage.py: running report.py for the numbers` |
-| Silences over 2 min | 8 |
+| Tool beats | 3 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 1 parked, with the evidence to re-open them |
 | Still a wall | the agent returned an empty list of usable numbers - 57 of 213 documents scored in 1495 s, nothing measurable; |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `##` |
-| build - compiling the engine | **4 min** | `#` |
-| fix - diagnose and change the engine | **6 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `###########` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **10 min** | `####` |
-| other - not attributed to a tool | **4 min** | `##` |
-
-The unattributed row is 7 distinct beat(s) that matched no phase. They said:
-
-- `relay: checking gates`
-- `relay: building per-table snap`
-- `relay: rebuild after removing the never-lengthen clamp`
 ## Best results this round
 
 | Document | Before | After | Change |
