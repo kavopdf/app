@@ -1,0 +1,51 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index b0e4800d..44967674 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -761,7 +761,7 @@ public final class DocxWriter {
+             put(zip, "docProps/core.xml", coreXml(result));
+             put(zip, "docProps/app.xml", appXml());
+             for (int i = 0; i < ctx.media.size(); i++) {
+-                zip.putNextEntry(new ZipEntry("word/media/image" + (i + 1) + ".png"));
++                zip.putNextEntry(entry("word/media/image" + (i + 1) + ".png"));
+                 zip.write(ctx.media.get(i));
+                 zip.closeEntry();
+             }
+@@ -769,8 +769,36 @@ public final class DocxWriter {
+         return stats;
+     }
+ 
++    /**
++     * The DOS timestamp every entry in the archive carries.
++     *
++     * <p>It is a CONSTANT, and that is the whole point. {@code new ZipEntry(name)} stamps each
++     * entry with the wall clock, so two conversions of the SAME pdf by the SAME engine produced
++     * .docx files that differed at byte 11 of the local file header and were otherwise identical
++     * - measured 30 Nov 2026 on 303_discharge_summary: 11 of 11 entries differed in zip time and
++     * 0 of 11 in payload, payload digests equal (bdde6b09a33263e1).
++     *
++     * <p>That made every byte-level instrument in tools/p2w-bench read noise. The changed-bytes
++     * shortcut that decides what an engine change must re-measure cannot tell a document the
++     * change moved from one it did not, so it reports the whole corpus as moved: the same guarded
++     * row-pitch correction is recorded as 34 documents (trHeight diff), 78 (the patch's own
++     * comment) and 129 (byte diff). It is also why every engine change forces a 213-document
++     * restamp, which is the ceiling that has blocked every landing.
++     *
++     * <p>1980-01-01T00:00:00Z is the earliest instant the DOS date field can hold, so no clamp is
++     * applied. The value is written in the local zone; the corpus is built on UTC pods, so the
++     * bytes are reproducible there and stable within any one pod.
++     */
++    private static final long ZIP_TIME = 315532800000L;
++
++    private static ZipEntry entry(String name) {
++        ZipEntry e = new ZipEntry(name);
++        e.setTime(ZIP_TIME);
++        return e;
++    }
++
+     private static void put(ZipOutputStream zip, String name, String body) throws IOException {
+-        zip.putNextEntry(new ZipEntry(name));
++        zip.putNextEntry(entry(name));
+         zip.write(body.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+         zip.closeEntry();
+     }
