@@ -448,10 +448,25 @@ not the tool, the benchmark, or this file.**
 
 ## STEP 1 - Build
 
-    bash tools/p2w-bench/build-engine.sh
+    bash tools/p2w-bench/corpus-fetch.sh     # ~20 s, cached after the first time
+    bash tools/p2w-bench/jdk-fetch.sh        # ~40 s, idempotent
+    bash tools/p2w-bench/build-engine.sh     # 42-46 s
 
 A build is 42-46 seconds. A measurement that used to spend ten minutes on the scipy ladder now
 takes seconds. An attempt is roughly seven minutes.
+
+**The corpus line is not optional, and it was missing here until 30 Nov.** `build-engine.sh` fetches
+its own JDK, so the build succeeds on a fresh pod and the run looks healthy. But the corpus PDFs are
+not in the repository - 208 of the 213 are four release assets - so on a fresh pod the pre-commit
+hook's `regress.py --check` refuses with `corpus : could not be built (1) - no corpus PDFs found -
+run corpus-fetch.sh first`, and the measured fix never lands. That is the shape of the runs before
+30 Nov: attempts recorded, nothing kept, each killed as "dead" while it was doing exactly this.
+
+Measured 30 Nov 06:15 IST on a fresh clone: with no prep, `regress.py --check` prints REFUSED. After
+`corpus-fetch.sh` (214 PDFs, 213 scored, 0 missing) it still refuses - `no java on PATH`. After
+`jdk-fetch.sh` and `build-engine.sh` it prints `PASS - nothing got worse in both formats, and the
+table matches this engine`, with `google-safe` listed under CHECKS THAT DID NOT RUN. The three
+scripts are the whole difference, and they take about six minutes.
 
 ## STEP 2 - Pick the class, or close the round
 
