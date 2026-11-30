@@ -13955,3 +13955,11 @@
 {"t": 1796000446.4652727, "ist": "06:30:46", "ev": "beat", "d": "guard tightened to seat the line; engine built; probing 303 and 314 in Google"}
 {"t": 1796000615.315848, "ist": "06:33:35", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796000621.596149, "ist": "06:33:41", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796000624.4388757, "ist": "06:33:44", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1796000624.6081455, "ist": "06:33:44", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796000624.7223647, "ist": "06:33:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796000626.0216186, "ist": "06:33:46", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796000636.7227826, "ist": "06:33:56", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796000638.4370468, "ist": "06:33:58", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796000643.3623421, "ist": "06:34:03", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796000646.1291516, "ist": "06:34:06", "ev": "beat", "d": "attempt.py: recording an attempt"}
