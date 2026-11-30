@@ -2,14 +2,6 @@
  "plan": "",
  "notes": [
   {
-   "at": "11:53",
-   "text": "attempt 21 on 60_text_column_right_edge -> lead"
-  },
-  {
-   "at": "12:44",
-   "text": "attempt 22 on 60_text_column_right_edge -> lead"
-  },
-  {
    "at": "12:49",
    "text": "agent deployed: 60_text_column_right_edge / A - font embedding path + insertion points + subset metrics"
   },
@@ -240,21 +232,18 @@
   {
    "at": "07:22",
    "text": "agent deployed: 18_displacement / Explore - independently falsify the 15-twip rung law against the corpus's own committed da"
+  },
+  {
+   "at": "09:00",
+   "text": "attempt 159 on 18_displacement -> lead (2/3 moved)"
+  },
+  {
+   "at": "09:01",
+   "text": "agent deployed: 18_displacement / Explore - root-cause the 59_shape_anchor break on 314 under the row-pitch guard and name a"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 29 item(s) you can close - run pending.py and take them in its order before the class below. ",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below. ",
  "agents": [
-  {
-   "id": "60 a-01",
-   "class": "60 and font-metric family: only 2 of 5 solo-60 documents are earned; 04/45/13/17 are not one construct; 14 refutations tabulated",
-   "angle": "",
-   "question": "",
-   "expected": "",
-   "deployed": "10:46",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-11-29T10:46"
-  },
   {
    "id": "60_tA-01",
    "class": "60_text_column_right_edge",
@@ -517,6 +506,17 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-11-30T07:22"
+  },
+  {
+   "id": "18_dExplore-02",
+   "class": "18_displacement",
+   "angle": "Explore",
+   "question": "root-cause the 59_shape_anchor break on 314 under the row-pitch guard and name a predicate a guard can test",
+   "expected": "09:05",
+   "deployed": "09:01",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-11-30T09:01"
   }
  ],
  "run": {
