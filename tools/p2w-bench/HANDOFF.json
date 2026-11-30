@@ -2,18 +2,6 @@
  "plan": "",
  "notes": [
   {
-   "at": "12:51",
-   "text": "attempt 23 on 60_text_column_right_edge -> lead"
-  },
-  {
-   "at": "12:52",
-   "text": "attempt 26 on 47_margins -> lead"
-  },
-  {
-   "at": "12:52",
-   "text": "attempt 24 on 60_text_column_right_edge -> error"
-  },
-  {
    "at": "12:53",
    "text": "agent landed: 60_text_column_right_edge / A -> FINDINGS/60-EMBED-IS-A-NO-OP-IN-GOOGLE-29NOV-fixer.md"
   },
@@ -240,32 +228,22 @@
   {
    "at": "09:14",
    "text": "agent deployed: 18_displacement / Explore - price every path to measuring a document Google reflows, and what the gate shoul"
+  },
+  {
+   "at": "11:16",
+   "text": "attempt 160 on 18_displacement -> lead"
+  },
+  {
+   "at": "11:17",
+   "text": "agent deployed: upload-ceiling / Research - is the 120KB upload ceiling real, and how do the 3 over-ceiling documents get me"
+  },
+  {
+   "at": "11:17",
+   "text": "agent deployed: row-pitch / Explore - measure what the guarded row-pitch patch buys and costs, document by document"
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 26 item(s) you can close - run pending.py and take them in its order before the class below. ",
  "agents": [
-  {
-   "id": "18_dcensus-01",
-   "class": "18_displacement",
-   "angle": "census",
-   "question": "for every document failing only 18_displacement, which mechanism and which code site - delivered 26 solo docs, row-height quantisation, DocxWriter.java:6601",
-   "expected": "a census with a ranked mechanism and the fix site, in FINDINGS/",
-   "deployed": "14:01",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-11-29T14:01"
-  },
-  {
-   "id": "gatethird leg-01",
-   "class": "gate",
-   "angle": "third leg",
-   "question": "what does regress.py --check's engine stamp need, and why is there no producer - delivered rank.py + ten refusals + STATE.json engine field was git stderr",
-   "expected": "a working producer with tests, in FINDINGS/",
-   "deployed": "14:01",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-11-29T14:01"
-  },
   {
    "id": "60_tcensus-01",
    "class": "60_text_column_right_edge",
@@ -515,6 +493,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-11-30T09:14"
+  },
+  {
+   "id": "uploResearch-01",
+   "class": "upload-ceiling",
+   "angle": "Research",
+   "question": "is the 120KB upload ceiling real, and how do the 3 over-ceiling documents get measured",
+   "expected": "a tested route for every document",
+   "deployed": "11:17",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-11-30T11:17"
+  },
+  {
+   "id": "row-Explore-01",
+   "class": "row-pitch",
+   "angle": "Explore",
+   "question": "measure what the guarded row-pitch patch buys and costs, document by document",
+   "expected": "the safe-to-land verdict",
+   "deployed": "11:17",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-11-30T11:17"
   }
  ],
  "run": {

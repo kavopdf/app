@@ -1,9 +1,9 @@
-# Fixer report - 2026-11-30 10:02
+# Fixer report - 2026-11-30 10:05
 
 ```
 # P2W Fixer - Run Report
 
-**30 Nov 2026 · slot 10:02 → running IST · 2 min**
+**30 Nov 2026 · slot 10:05 → running IST · 1h 12m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - run window: RUN.json says this run began at 10:02 vs TIMELINE.jsonl records the claim at 08:24, so the window was reset and the duration is short |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 1 code commit(s) in this window, first: finding: the .docx is not reproducible - every z vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; subagents: 2 deployed vs no FINDINGS filename carries uploResearch-01, row-Explore-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,8 +26,13 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (55 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - taken from the pending list (56 still open), not a new class |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 11:16 | **lead** | 0/0 | measured the byte-level instrument itself: the .docx is not reproducible (11/11 zip entries carry the wall clock, payload identical, digest bdde6b09a33263e1), so the changed-bytes shortcut reports 129 |
 
 ## Why nothing moved, in this run's own words
 
@@ -35,6 +40,8 @@
 
 ### The run before this one said
 
+>
+>
 > The run opened the lead the previous report left: a 29 Nov patch that took `16_right_aligned_amounts_txtpos`
 > and `22_invoice_four_columns_txtpos` from 41/42 to 42/42 in Google, blocked only by a table measured on an
 > older engine. The table was the excuse, so this run cleared it - a full 213-document score, five slices,
@@ -46,7 +53,7 @@
 
 | | |
 |:--|:--|
-| Measured | **1.3 h ago** |
+| Measured | **2.5 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -55,16 +62,20 @@
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `uploResearch-01` | is the 120KB upload ceiling real, and how do the 3 o | 11:17 | - | - |
+| `row-Explore-01` | measure what the guarded row-pitch patch buys and co | 11:17 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 10:02 → running · 2 min |
+| Slot window | 10:05 → running · 1h 12m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 2 |
-| Silences over 2 min | 0 |
+| Tool beats | 168 |
+| Longest silence | **22.1 min** — from 10:06:43, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 4 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -72,12 +83,17 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `############` |
-| other - not attributed to a tool | **1 min** | `##########` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **8 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **49 min** | `###############` |
+| report - the report and the chain | **1 min** | `#` |
+| other - not attributed to a tool | **11 min** | `####` |
 
-The unattributed row is 1 distinct beat(s) that matched no phase. They said:
+The unattributed row is 14 distinct beat(s) that matched no phase. They said:
 
-- `repairing the 19 committed conflict markers`
+- `advancing two stale phases (both gates READY)`
+- `building the deterministic-zip engine change`
+- `restamping the corpus on the deterministic-zip engine`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -90,7 +106,7 @@ The unattributed row is 1 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 26 item(s) you can close - run pending.py and take them in its order before the class below.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
