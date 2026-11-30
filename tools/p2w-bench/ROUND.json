@@ -1,10 +1,8 @@
 {
   "baseline_started": 1796028289.3313572,
-  "fixer_doing": "cloned, checking turn",
-  "fixer_doing_since": 1796034283.678407,
   "fixer_engine_at_claim": "f6814b7a",
   "fixer_last_beat": 1796031152.7693665,
-  "fixer_started": 1796034288.408628,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-11-30 10:06",
