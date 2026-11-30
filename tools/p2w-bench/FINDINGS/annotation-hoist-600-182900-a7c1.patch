@@ -1,0 +1,49 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+index ad56dac1..6bd82302 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
++++ b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+@@ -957,6 +957,12 @@ public final class PdfToWord {
+                 if (flat.contains(ar.text.replaceAll("\\s+", " ").toLowerCase(Locale.ROOT))) {
+                     continue;
+                 }
++                // The appearance already put these words where the reader saw them; hoisting
++                // /Contents as well printed the stamp twice. Measured on
++                // 600_reviewed_invoice_with_annotations: the stamp's /AP draws "APPROVED" and
++                // its /Contents says "Approved", so the case-sensitive test below missed it and
++                // the word landed on page 1 twice - once in place, once at the top.
++                if (drawnByAppearance(apDrawn, ar.text)) continue;
+                 Para p = new Para();
+                 p.runs.add(ar);
+                 p.top = 0;
+@@ -2356,11 +2362,14 @@ public final class PdfToWord {
+      */
+     private static boolean drawnByAppearance(List<String> drawn, String contents) {
+         if (drawn == null || drawn.isEmpty() || contents == null) return false;
+-        String want = contents.trim().replaceAll("\\s+", " ");
++        String want = contents.trim().replaceAll("\\s+", " ").toLowerCase(Locale.ROOT);
+         if (want.isEmpty()) return false;
+         for (String t : drawn) {
+             if (t == null) continue;
+-            if (t.replaceAll("\\s+", " ").contains(want)) return true;
++            // CASE IS NOT THE QUESTION. A stamp's /Contents says "Approved" and its /AP draws
++            // "APPROVED"; the two are the same words, and a case-sensitive test read them as
++            // two different ones.
++            if (t.replaceAll("\\s+", " ").toLowerCase(Locale.ROOT).contains(want)) return true;
+         }
+         return false;
+     }
+@@ -2460,6 +2469,14 @@ public final class PdfToWord {
+                 if (ann == null || ann.isHidden()) continue;
+                 if (ann instanceof com.tom_roush.pdfbox.pdmodel.interactive.annotation
+                         .PDAnnotationWidget) continue;      // its /V was already read
++                // A STICKY NOTE'S WORDS ARE A COMMENT, NOT TEXT ON THE PAGE. Its appearance is
++                // an icon; nothing a reader sees says "Rate for HSN 8536 confirmed with PO."
++                // until the note is opened, and hoisting it as a body paragraph put characters
++                // on page 1 that the page never drew. Measured on
++                // 600_reviewed_invoice_with_annotations - the only document in the corpus that
++                // carries annotation /Contents at all: t12_word_invention 83 surplus -> 49
++                // from this line alone, and the rest from the duplicate above.
++                if ("Text".equals(ann.getSubtype())) continue;
+                 String c = ann.getContents();
+                 if (c == null || c.trim().isEmpty()) continue;
+                 float[] style = appearanceStyle(ann);

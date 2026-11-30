@@ -15041,3 +15041,36 @@
 {"t": 1796037438.66709, "ist": "16:47:18", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796037439.3003361, "ist": "16:47:19", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796037442.4046774, "ist": "16:47:22", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796039408.9546652, "ist": "17:20:08", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 214 converted"}
+{"t": 1796039431.9300542, "ist": "17:20:31", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 214 converted"}
+{"t": 1796039434.3374684, "ist": "17:20:34", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 214 converted"}
+{"t": 1796039436.2429564, "ist": "17:20:36", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 214 converted"}
+{"t": 1796039539.1224236, "ist": "17:22:19", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 50 of 214 converted"}
+{"t": 1796039541.5229337, "ist": "17:22:21", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 60 of 214 converted"}
+{"t": 1796039544.2132716, "ist": "17:22:24", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 70 of 214 converted"}
+{"t": 1796039547.219663, "ist": "17:22:27", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 80 of 214 converted"}
+{"t": 1796039549.9203775, "ist": "17:22:29", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 90 of 214 converted"}
+{"t": 1796039552.6268013, "ist": "17:22:32", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 100 of 214 converted"}
+{"t": 1796039555.3331153, "ist": "17:22:35", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 110 of 214 converted"}
+{"t": 1796039557.8351421, "ist": "17:22:37", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 120 of 214 converted"}
+{"t": 1796039577.216299, "ist": "17:22:57", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 130 of 214 converted"}
+{"t": 1796039579.149157, "ist": "17:22:59", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 140 of 214 converted"}
+{"t": 1796039592.252219, "ist": "17:23:12", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796039592.465884, "ist": "17:23:12", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796039592.5616999, "ist": "17:23:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796039599.3548243, "ist": "17:23:19", "ev": "beat", "d": "relay: reading handoff and state"}
+{"t": 1796039599.8160896, "ist": "17:23:19", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796039623.078698, "ist": "17:23:43", "ev": "beat", "d": "relay: pod-prep in stages (corpus/jdk/engine)"}
+{"t": 1796039717.3268614, "ist": "17:25:17", "ev": "beat", "d": "corpus-slice: 10 of 57 converted"}
+{"t": 1796039719.2359211, "ist": "17:25:19", "ev": "beat", "d": "corpus-slice: 20 of 57 converted"}
+{"t": 1796039722.3116667, "ist": "17:25:22", "ev": "beat", "d": "corpus-slice: 30 of 57 converted"}
+{"t": 1796039723.6328495, "ist": "17:25:23", "ev": "beat", "d": "corpus-slice: 40 of 57 converted"}
+{"t": 1796039741.9775505, "ist": "17:25:41", "ev": "beat", "d": "corpus-slice: 50 of 57 converted"}
+{"t": 1796039742.205629, "ist": "17:25:42", "ev": "beat", "d": "corpus-slice: 57 of 57 converted"}
+{"t": 1796039748.6663325, "ist": "17:25:48", "ev": "beat", "d": "relay: pending list + classpick"}
+{"t": 1796039748.9084496, "ist": "17:25:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796039752.7453856, "ist": "17:25:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796039778.1371448, "ist": "17:26:18", "ev": "beat", "d": "relay: investigating txt t12_word_invention (5 docs failing)"}
+{"t": 1796039823.3936932, "ist": "17:27:03", "ev": "beat", "d": "relay: measuring annotation-hoist hypothesis (doc 600 vs 50_annotation_text)"}
+{"t": 1796039945.9371135, "ist": "17:29:05", "ev": "beat", "d": "relay: implementing annotation-hoist fix on doc 600 (measure txt before/after)"}
+{"t": 1796040017.8304667, "ist": "17:30:17", "ev": "beat", "d": "relay: 600 txt 7/8 FAIL -> 8/8 PASS; sweeping the other annotation/form docs"}
