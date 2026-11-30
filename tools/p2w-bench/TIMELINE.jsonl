@@ -14655,3 +14655,4 @@
 {"t": 1796022767.7485352, "ist": "12:42:47", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796022768.6044517, "ist": "12:42:48", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796022773.6287806, "ist": "12:42:53", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796024642.5165684, "ist": "13:14:02", "ev": "release", "d": "baseline released"}
