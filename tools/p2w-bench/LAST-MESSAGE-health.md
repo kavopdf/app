@@ -1,33 +1,55 @@
-# P2W Watchdog - Run Report
+## Verdict: nothing is stopped, and nothing has moved
 
-**30 Nov 2026 · 21:04 IST**
+The stage table is clean and the trend is flat. Only one of those two facts is good news.
 
-> **1 stage(s) stopped: classify**
-
-The fix stage was stopped on a dead claim, not on work: a fixer took the slot at 20:02 and then produced no beat, no attempt and no commit for the hour after it, past the window round.py frees a claim on. I force-released it and pushed the release, so the slot reads free and the next run can take it without waiting. The flat trend row is the docx leg, and the reason it is flat is the upload path in BLOCKERS.md, not a missing class. The classify row is a stale table the classifier has not refreshed. This watchdog has no cron tool, so nothing on the scheduler could be listed or moved.
-
-## Stages
-
+## The five stages
 
 | stage | state | progress | age |
-|:--|:--|--:|--:|
-| measure-google | done | 214 of 214 | 2.5 h |
-| matrix | done | 214 of 214 (213 on the engine in the tree) | 32.3 h |
-| classify | **stopped** |  | 19.4 h |
-| fix | moving | 3 attempt(s) in 3 h | 1.8 h |
-| txt | moving | 209 clean, 5 failing | 2.8 h |
+|---|---|---|---:|
+| measure-google | done | 214 of 214 | 5.5 h |
+| matrix | done | 214 of 214 | 35.3 h |
+| classify | superseded | - | 1.5 h |
+| fix | moving | 3 attempts in 3 h | 0.1 h |
+| txt | moving | 209 clean, 5 failing | 0.1 h |
 
-## Trend
+No stage is stopped; the stalled check exits clean. The corpus is 214 documents. Matrix carries a
+caveat worth keeping in view: only 213 of 214 results carry the engine in the tree, so one document is
+re-measured by gverify.py --lo-stale.
 
-| | 2026-11-29 | 2026-11-30 | |
-|:--|--:|--:|:--|
-| .docx open | 116 | **116** | no change |
-| .txt failing | 5 | **5** | no change |
-| Google measured | 206 | **206** | no change |
-| Google clean | 48 | **48** | no change |
+## The trend is the finding
 
-## What this pass did
+The row for 2026-11-30 reads docx open 116 of 213, txt failing 5 of 214, google 206 measured with 48
+clean. Against the previous row, all four numbers are identical. Today already had a row, so nothing
+was appended and there is nothing to commit for the trend.
 
-* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
-* **A stage is stopped** - see BLOCKERS.md.
+docx open has been 116 since the row where the corpus was re-measured on the engine the tree actually
+has. txt failing has been 5 since the row after it. google clean has fallen across the last rows
+rather than held.
 
+I checked the instrument before believing a flat line. The jump to 116 is not a regression: that table was
+re-measured across the whole corpus on the engine HEAD actually has, so 116 is the first honest
+baseline and the flat line after it is real.
+
+## The round
+
+Round 1 of 3, phase fix. Every document scored. Classes open: 117.
+
+## What is actually broken
+
+Nothing in the machinery. The fixer slot is free and the attempts are being recorded. What has stopped
+is the corpus: no engine change was committed yesterday, and a patch that is already measured to take
+two documents clean in Google is still sitting unapplied in PATCHES/.
+
+The approach is what fails, not the class and not the instrument. Each fixer run takes the class
+classpick.py names and spends its window on a new construct, while landing a patch that already has a
+Google measurement needs roughly fifty minutes of machine time that no run ever starts. I did not park
+the class: it is winnable, and the measurement says so. I did not touch the instrument: it is honest.
+
+The decision, its evidence and what would overturn it are in BLOCKERS.md.
+
+## The cron platform
+
+This watchdog has no cron tool. A paused or zombie cron cannot be moved by automation from this run,
+and this report does not claim any cron was listed, paused, resumed, deleted or recreated. The calls I
+would have made are in BLOCKERS.md. No cron was left paused, because none was touched. The dead-slot
+release was not needed either: the fixer slot is free.
