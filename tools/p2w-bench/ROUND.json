@@ -1,10 +1,8 @@
 {
   "baseline_started": 1796021108.4609199,
-  "fixer_doing": "relay: txt 041122 t06/t09/t12 - is the fix TxtWriter-only (landable) or PdfToWord (50-min restamp)?",
-  "fixer_doing_since": 1796022282.5066364,
   "fixer_engine_at_claim": "f6814b7a",
   "fixer_last_beat": 1796022282.506637,
-  "fixer_started": 1796022719.0368857,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-11-30 10:06",
