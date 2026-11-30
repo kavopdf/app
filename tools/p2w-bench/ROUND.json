@@ -1,9 +1,9 @@
 {
   "baseline_started": 1796075169.689481,
-  "fixer_doing": "corpus-slice: 160 of 214 converted",
-  "fixer_doing_since": 1796075093.2475708,
+  "fixer_doing": "p2w.py: scoring Account_Opening_Form_Fillabl (2 in this pass)",
+  "fixer_doing_since": 1796079562.48727,
   "fixer_engine_at_claim": "f6814b7a",
-  "fixer_last_beat": 1796075093.2475717,
+  "fixer_last_beat": 1796079562.4872708,
   "fixer_started": 1796075386.472845,
   "history": [
     {

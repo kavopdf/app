@@ -1,42 +1,22 @@
 {
- "ran_at": "2026-11-28T01:19:00",
- "engine": "fatal: not a git repository (or any parent up to mount point /)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).",
+ "ran_at": "2026-11-30T23:01:34",
+ "engine": "f6814b7a+051406e29d",
  "layers": {
   "ground_truth": {
-   "status": "pass",
-   "exit": 0,
-   "tail": [
-    "  warnings.warn("
-   ]
+   "status": "not-run",
+   "reason": "rank.py publishes a measurement; it does not re-validate the instrument (gate.py:241 runs p2w.py --validate). The measurement it publishes was made by p2w.py, whose ground truth is layer 1 of that run."
   },
   "measurement": {
    "status": "ok",
    "docs_with_result": 213,
-   "of": 213,
+   "of": 212,
    "complete": true
   },
   "txt_checks": {
-   "status": "available",
-   "exit": 0,
-   "note": "named semantic checks; advisory, not a size"
-  },
-  "census": {
-   "status": "ok",
-   "summary": [
-    "  images-mostly-missing    1",
-    "  rules-not-tables         1",
-    "  text-missing             12",
-    "  annotations-present      1",
-    "  none-identified          102",
-    "  warnings.warn("
-   ]
+   "status": "not-run",
+   "reason": "not a .txt measurement; see regress.py txt_regressions"
   }
  },
- "signatures": [
-  "[01:19:17]   content-loss    15 docs  median share@1px  44.4%",
-  "[01:19:17]   displacement    90 docs  median share@1px  27.1%",
-  "[01:19:17]   clean           97 docs  median share@1px   1.6%"
- ],
  "round": 1,
  "ratchet": {
   "status": "compared",
@@ -44,8 +24,15 @@
   "current_docs": 213,
   "regressions": [],
   "improvements": [],
+  "within_noise": [],
+  "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "OK: no regressions against baseline"
+ "verdict": "OK: no regressions against baseline",
+ "published_by": "tools/p2w-bench/rank.py",
+ "publish_notes": [
+  "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
+  "corpus stamp engine a05b20eb05fe0fc8 == tree a05b20eb05fe0fc8"
+ ]
 }
