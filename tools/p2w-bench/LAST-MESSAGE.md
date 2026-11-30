@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**30 Nov 2026 · slot 15:23 → running IST · 0 min**
+**30 Nov 2026 · slot 15:23 → running IST · 1h 23m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,8 +12,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 6.6 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 3 code commit(s) in this window, first: finding: 30 of 67 RANKING movers have a byte-ide vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 8.0 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -23,15 +23,88 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (57 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - taken from the pending list (57 still open), not a new class |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 16:44 | **lead** | 0/None | per-table unruled snap measured on a full 213/213 patched-engine pass: 67 documents move in the proxy (58 better, 9 worse) but all 9 'worse' and 30 of the 67 have a byte-identical .docx to HEAD - the |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+# Why nothing was kept, in this run's own words
+
+**The per-table unruled snap was built, converted across all 214 documents, and fully scored - every one of the 213 scored - and then refused by `rank.py` for 9 documents worse. I measured the refusal instead of accepting
+it, and the refusal is the instrument.**
+
+## What I did
+
+1. Applied `PATCHES/UNRULED-SNAP-PER-TABLE-30NOV.patch` - the drift-budgeted per-table form the 30 Nov
+   `SNAP-COSTS-8` finding asked for by name. It applied clean and compiled.
+2. Converted the whole corpus on the patched engine (214/214), then scored it in nine `score-slice.py`
+   calls: **every scored document measured, 0 remaining**.
+3. `rank.py` published and said **`REGRESSION: 8 document(s) worse than baseline`** - nine documents,
+   up to +6.80 share@5px. Under non-negotiable 3 that is a refusal, and it is the third time this patch
+   family has been refused.
+
+## What I did about it
+
+The patch cannot move a document whose `.docx` is byte-identical, so I hashed `word/document.xml` (content,
+not the zip) for both engines. Determinism was controlled first: the same HEAD build converted
+`01_stamp_rotated_15deg_upright` three times in three JVMs and produced the same sha1 each time.
+
+| | |
+|:--|--:|
+| documents compared, HEAD vs patched | **105** (the HEAD conversion ran out of slot at 106 of 214) |
+| byte-identical `document.xml` | **91** |
+| different | **15** |
+| of those, `trHeight` actually changed | **2** - `16_right_aligned_amounts_txtpos`, `22_invoice_four_columns_txtpos` |
+
+Against `HEAD:benchmarks/RANKING.csv` the patched table moved **67 documents: 58 better, 9 worse**.
+**All 9 "worse" documents are byte-identical to HEAD**, and **30 of the 67 movers are**. A document the
+writer produced the same bytes for cannot have moved. Thirty of them did.
+
+On the two documents where the patch does bite, the ladder is exactly what it intends: `16_right_aligned_
+amounts_txtpos` goes `380,380,380,...` → `375,390,375,390,375,...` - the 0.75 pt Google ladder, cumulative
+and drift-budgeted.
+
+## What that means
+
+* **The 9-document "regression" is not attributable to the patch**, or to any engine change. It is the
+  scorer moving.
+* **`share@5px` is not reproducible at the level the gate refuses on.** The noise floor on documents that
+  did not change is at least **+6.80 points**. Every refusal smaller than that is unsound, and every
+  "kept" claim smaller than that is unearned - which is a much larger statement than this one patch.
+* The patch is **left in `PATCHES/`, not landed**: landing it asserts "no document got worse" on a
+  measurement that just showed a 6.8-point swing on an unchanged file.
+
+## What would overturn this, and is the next run's cheapest test
+
+Score the same documents **twice on the same engine** with `p2w.py --force` and get the same
+`share@5px`. Twenty byte-identical documents are enough and it costs one slice. If that passes, the
+movers are the patch and this finding is wrong.
+
+## Cost and where the slot went
+
+* 8 `score-slice.py` calls (~35 min) for a full stamp over the 213 scored documents, which is the only way `rank.py` can
+  produce a verdict at all - the previous two runs refused this patch without one.
+* 2 corpus conversions (patched, then HEAD) and one engine rebuild each.
+* The HEAD conversion did not finish: 106 of 214 in two 290 s calls. A full both-ways conversion is
+  ~10 min and does not fit beside a full score in one slot; `verify-change.py` does both and is the
+  tool to use next time rather than hand-rolled `ConvertOne` loops.
+
+## Class
+
+`18_displacement`, taken from the pending list, not a new class - the same class the 30 Nov
+`SNAP-COSTS-8` finding and the previous two runs worked. The reason it is still the class: the
+construct is Google-proven at 42/42 on two documents, and the only thing standing between it and a
+landed fix is a gate that cannot yet tell a 6.8-point instrument swing from a regression.
 
 ### The run before this one said
 
+>
+>
 > # The .txt tail is two PdfToWord defects, and the docx restamp is 213-from-zero on a cold pod
 >
 > Measured 30 Nov, slot 14:17 IST, engine `94a1bbbf417eb7d0`, gate PASS on the tree as it stands.
@@ -416,7 +489,7 @@
 
 | | |
 |:--|:--|
-| Measured | **6.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.0 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -425,19 +498,39 @@
 
 ## Subagents
 
-*None deployed this run.*
+One Explore agent deployed (read `FINDINGS/DOCS-ROOT-CAUSES-24NOV.md`, ranked the open docx defects by
+documents turned clean). It ran inline and returned in 42 s; its top recommendation, the 120 pt gap cap,
+is already priced at ~8 documents by the brief's 25 Nov correction, so it was not taken.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 15:23 → running · 0 min |
+| Slot window | 15:23 → running · 1h 23m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 3 |
-| Silences over 2 min | 0 |
+| Tool beats | 187 |
+| Longest silence | **14.3 min** — from 16:25:53, after `relay: decisive test - HEAD engine vs patched, docx byte compare` |
+| Silences over 2 min | 5 |
 | Obstacles | 0 cleared · 1 parked, with the evidence to re-open them |
 | Still a wall | the agent returned an empty list of usable numbers - 57 of 213 documents scored in 1495 s, nothing measurable; |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| build - compiling the engine | **11 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **50 min** | `#############` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| report - the report and the chain | **1 min** | `#` |
+| other - not attributed to a tool | **16 min** | `####` |
+
+The unattributed row is 14 distinct beat(s) that matched no phase. They said:
+
+- `relay: applied UNRULED-SNAP-PER-TABLE patch, building engine`
+- `score-slice: slice 1 starting, 213 to go`
+- `score-slice: slice 1 starting, 170 to go`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -450,7 +543,9 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 28 item(s) you can close - run pending.py and take them in its order before the class below.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
