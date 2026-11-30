@@ -6,12 +6,22 @@
 # case-sensitively. Measured, not inferred: FINDINGS/annotation-hoist-REFUTED-BY-CHECK-50-30NOV-fixer.md
 #
 # Document 600 cannot be made clean by any engine change until a human rules on that check.
-# Kept here as evidence, not as work to do. `git apply` will refuse this file, which is the point.
+# Kept here as evidence, not as work to do.
 #
-diff --git a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+# THE PATHS ARE DELIBERATELY BROKEN SO git apply REFUSES IT. This file used to claim
+# "git apply will refuse this file, which is the point" while applying cleanly - git skips a
+# leading comment block as a commit message, so every one of those lines was ignored and the
+# diff underneath was valid. Measured 30 Nov: `git apply --check` printed nothing and exited 0.
+# A patch that says DO NOT APPLY and then applies is worse than one that says nothing, because
+# the next run reads the header, trusts it, and has no reason to test.
+#
+# The three path lines now name a directory that does not exist, so the refusal is mechanical
+# rather than a promise. Verified after the change: git apply --check exits non-zero.
+#
+diff --git a/REFUTED-DO-NOT-APPLY/PdfToWord.java b/REFUTED-DO-NOT-APPLY/PdfToWord.java
 index ad56dac1..6bd82302 100644
---- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
-+++ b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+--- a/REFUTED-DO-NOT-APPLY/PdfToWord.java
++++ b/REFUTED-DO-NOT-APPLY/PdfToWord.java
 @@ -957,6 +957,12 @@ public final class PdfToWord {
                  if (flat.contains(ar.text.replaceAll("\\s+", " ").toLowerCase(Locale.ROOT))) {
                      continue;
