@@ -651,3 +651,5 @@
 {"_list": "notes", "_entry": {"at": "11:53", "text": "attempt 21 on 60_text_column_right_edge -> lead"}}
 {"_list": "notes", "_entry": {"at": "12:44", "text": "attempt 22 on 60_text_column_right_edge -> lead"}}
 {"_list": "agents", "_entry": {"id": "60 a-01", "class": "60 and font-metric family: only 2 of 5 solo-60 documents are earned; 04/45/13/17 are not one construct; 14 refutations tabulated", "angle": "", "question": "", "expected": "", "deployed": "10:46", "status": "running", "finding": "", "deployed_at": "2026-11-29T10:46"}}
+{"_list": "notes", "_entry": {"at": "12:49", "text": "agent deployed: 60_text_column_right_edge / A - font embedding path + insertion points + subset metrics"}}
+{"_list": "agents", "_entry": {"id": "60_tA-01", "class": "60_text_column_right_edge", "angle": "A", "question": "font embedding path + insertion points + subset metrics", "expected": "13:05", "deployed": "12:49", "status": "landed", "finding": "FINDINGS/60-EMBED-IS-A-NO-OP-IN-GOOGLE-29NOV-fixer.md", "deployed_at": "2026-11-29T12:49", "landed_at": "2026-11-29T12:53"}}

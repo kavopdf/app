@@ -39,15 +39,21 @@ on its page** (`Ctx.tableFollows`). Corpus census: it fires on 5 of the 78 docum
 engages, and 4 of those 5 fail `18_displacement` today anyway, so it costs nothing the patch was buying.
 Full evidence: `FINDINGS/` of the explore agent, reproduced in this run's reasoning.
 
-## 3. Why it did not land: 129 documents, and 3 that cannot be uploaded
+## 3. Why it did not land: 126 documents, one unbatchable upload call each
 
 `corpus-changed.py --record` refuses (correctly) with **129 documents listed as changed and no verdict on
-the new engine**. Three of them — `041122-Account_Opening_Form` (154 KB),
-`Account_Opening_Form_Fillable_filled` (154 KB), `Prakashan_Print_Fidelity_Handbook` (4.3 MB) — are over
-the platform upload tool's ~120 KB ceiling and cannot be measured by this path at all. 126 were staged and
-ready; a 126-document Google restamp is one upload call per document, and this slot ran out before it could
-be spent. **The next run should start there**: 126 of 129 are already staged in `/scratch/output/gv/`, and
-`gverify.py --collect` is resumable.
+the new engine**. 126 were staged and ready; the restamp is one *unbatchable* platform `upload` call per
+document, and this slot ran out before it could be spent. **The next run should start there**: all 126 are
+staged in `/scratch/output/gv/` and `gverify.py --collect` is resumable.
+
+**Correction, from this run's second agent.** I first wrote that the other three
+(`041122-Account_Opening_Form`, `Account_Opening_Form_Fillable_filled`,
+`Prakashan_Print_Fidelity_Handbook`) cannot be measured because they exceed a ~120 KB upload ceiling. That
+is wrong twice over: the 120 KB figure is stale prose — the connected tool's own schema says 5 MB, and
+`BLOCKERS.md` records a 4.28 MB document uploaded and measured — and **all three already have Google results
+in `benchmarks/gverify/`**. They are excluded for **page count** (Google reflows them 9 → 11 pages), which is
+a recorded refusal, not a missing measurement. See
+`FINDINGS/18_dExplore-02-OVER-CEILING-DOCS-...md` for the pricing of every upload path.
 
 ## 4. What else this run found: a verdict can be credited to the engine that did not produce it
 

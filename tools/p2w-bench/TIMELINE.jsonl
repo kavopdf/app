@@ -14205,3 +14205,17 @@
 {"t": 1796009518.4394424, "ist": "09:01:58", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796009522.1471694, "ist": "09:02:02", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796009532.7622542, "ist": "09:02:12", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796010270.245786, "ist": "09:14:30", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796010270.761408, "ist": "09:14:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796010284.5592682, "ist": "09:14:44", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796010291.5564995, "ist": "09:14:51", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796010292.8168232, "ist": "09:14:52", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796010299.1387393, "ist": "09:14:59", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796010316.3413398, "ist": "09:15:16", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796010319.4825969, "ist": "09:15:19", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796010320.0203352, "ist": "09:15:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796010325.5205474, "ist": "09:15:25", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796010342.9817133, "ist": "09:15:42", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796010350.1157947, "ist": "09:15:50", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796010351.0171733, "ist": "09:15:51", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796010358.4315891, "ist": "09:15:58", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}

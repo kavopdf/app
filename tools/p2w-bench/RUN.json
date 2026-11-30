@@ -1,6 +1,7 @@
 {
  "agents": [
-  "18_dExplore-02"
+  "18_dExplore-02",
+  "18_dExplore-03"
  ],
  "attempts": 2,
  "class": "18_displacement",
