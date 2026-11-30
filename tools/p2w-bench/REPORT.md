@@ -1,9 +1,9 @@
-# Fixer report - 2026-11-30 17:23
+# Fixer report - 2026-11-30 18:14
 
 ```
 # P2W Fixer - Run Report
 
-**30 Nov 2026 · slot 17:23 → running IST · 37 min**
+**30 Nov 2026 · slot 18:14 → running IST · 4 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - kept change: 1 code commit(s) in this window, first: findings: the annotation hoist invents 83 chars  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 9.2 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - kept change: 3 code commit(s) in this window, first: findings: state the gate mechanism precisely ins vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; run window: RUN.json says this run began at 18:14 vs TIMELINE.jsonl records the claim at 18:01, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -29,12 +29,20 @@
 | Working on | `-` - taken from the pending list (56 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 18:14 | **lead** | 0/1 | the parked annotation-hoist patch fixes t12_word_invention on 600 (7/8 -> 8/8 txt) but breaks verify_google 50_annotation_text on the same build (3/3 -> 1/3 docx): measured both directions, patch mark |
+
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ### The run before this one said
 
+>
+>
 > **Not blocked. Out of slot.** The finding is complete and measured; the pass that would let it be
 > committed does not fit the 20 minutes this run had left after diagnosing.
 >
@@ -80,7 +88,7 @@
 
 | | |
 |:--|:--|
-| Measured | **9.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -95,11 +103,10 @@
 
 | | |
 |:--|:--|
-| Slot window | 17:23 → running · 37 min |
+| Slot window | 18:14 → running · 4 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 39 |
-| Longest silence | **20.4 min** — from 17:35:32, after `lastmessage.py: running report.py for the numbers` |
-| Silences over 2 min | 3 |
+| Tool beats | 7 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 1 parked, with the evidence to re-open them |
 | Still a wall | the agent returned an empty list of usable numbers - 57 of 213 documents scored in 1495 s, nothing measurable; |
 
@@ -108,17 +115,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| build - compiling the engine | **5 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **21 min** | `#############` |
-| report - the report and the chain | **5 min** | `###` |
-| other - not attributed to a tool | **2 min** | `##` |
-
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
-
-- `relay: pending list + classpick`
-- `relay: investigating txt t12_word_invention (5 docs failing)`
-- `relay: measuring annotation-hoist hypothesis (doc 600 vs 50_annotation_text)`
+| measure or build - a conversion, screen or compile writes no beacon | **1 min** | `##########` |
+| record - attempt, handoff, class rows | **1 min** | `########` |
+| report - the report and the chain | **0 min** | `####` |
 ## Best results this round
 
 | Document | Before | After | Change |
