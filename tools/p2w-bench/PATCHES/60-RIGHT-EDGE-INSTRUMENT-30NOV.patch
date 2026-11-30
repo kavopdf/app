@@ -1,0 +1,129 @@
+--- a/tools/p2w-bench/verify_google.py
++++ b/tools/p2w-bench/verify_google.py
+@@ -2775,9 +2775,13 @@
+         return (min(s["bbox"][0] for s in spans), min(s["bbox"][1] for s in spans),
+                 max(s["bbox"][2] for s in spans), max(s["bbox"][3] for s in spans))
+ 
+-    def columns(page):
++    def columns(page, lines=None):
+         """[(left edge, [line bboxes]), ...] - every column on the page.
+ 
++        `lines` is the page's ink runs, when the caller has already built them. 60 passes
++        the WITNESS-MERGED runs (`_witness_merge`), so a line the extractor split at a tab
++        is measured as the line the page draws rather than as its head alone.
++
+         The bands are dropped ALWAYS, not only when enough mid-page lines survive. A
+         fallback to "every line" re-admitted the masthead this check exists to ignore:
+         measured on 15_stamp_on_scanned_page, a page whose text layer is two lines and a
+@@ -2785,7 +2789,7 @@
+         A band line is kept when it starts at the left edge of a column that continues
+         outside the band - that is a body line the fraction cut off, not a masthead.
+         """
+-        ls = page_lines(page)
++        ls = page_lines(page) if lines is None else lines
+         if not ls:
+             return []
+         H = page.rect.height
+@@ -2859,6 +2863,70 @@
+     def _key(t):
+         return " ".join(t.translate(ZW).split())
+ 
++    def _witness_merge(ls, keys, tol=1.5, span=6):
++        """Re-join the runs the extractor split INSIDE one line, when the other document
++        draws that line as one run.
++
++        WHY. `page_lines_t` splits a line at every gap of GUTTER (2.0 pt) or more, and
++        `render_columns` then drops any run whose left edge is not within 10 pt of a
++        column's left edge. A right tab, a dot leader or a right-pinned figure therefore
++        leaves the tail of a body line as its own run, the tail is dropped, and the
++        column's right edge is read as the HEAD's right edge: the check charges
++        `width(last word) + gap` of underrun (or overrun, on the source side) on a page
++        whose column has not moved.
++
++        MEASURED, synthetic, this instrument, no Google (the pair is in the finding):
++        a source of ten lines justified to 380.00 pt and a render carrying the same ten
++        lines with the same left edges and the same right edge, but with each line's last
++        word behind a tab-sized gap, read `rs=380.00 rg=350.56` and FAILED with
++        under=1 - 29.44 pt of narrowing that does not exist. The mirror pair (source
++        pinned, render justified) read `over=1` on the same 0.00 pt difference. Both
++        pairs PASS after this function is applied and neither moves a line.
++
++        WHY TEXT AND NOT GEOMETRY. GUTTER was introduced because Google's export puts a
++        WHOLE TABLE ROW in one line object while the source draws each cell as its own
++        line (`341_shipping_manifest`, +66.36 pt of phantom overrun). Merging on geometry
++        would undo that fix. Merging on TEXT does not: the concatenation of a row's cells
++        is not a line the source draws, so a table row is never re-joined. A run is
++        re-joined only when the other document says, in its own text, that these runs are
++        one line - which is the same correspondence `render_columns` already relies on.
++
++        Bounded: at most `span` runs, only forward on the same baseline (within `tol` pt),
++        and only while the joined text is a line the other document has. A run that grows
++        the box without a witness stops the merge where it is.
++        """
++        out = []
++        i = 0
++        while i < len(ls):
++            b0 = ls[i][0]
++            j = i
++            while j + 1 < len(ls) and (j + 1 - i) < span:
++                b1 = ls[j + 1][0]
++                if abs(b1[1] - b0[1]) > tol:      # a different baseline: not one line
++                    break
++                if b1[0] < ls[j][0][2] - 1.0:     # overlapping or moving left: not a tail
++                    break
++                joined = _key(" ".join(ls[k][1] for k in range(i, j + 2)))
++                if joined not in keys:
++                    break
++                j += 1
++            if j > i:
++                bb = (min(b[0] for b, _ in ls[i:j + 1]), min(b[1] for b, _ in ls[i:j + 1]),
++                      max(b[2] for b, _ in ls[i:j + 1]), max(b[3] for b, _ in ls[i:j + 1]))
++                out.append((bb, " ".join(ls[k][1] for k in range(i, j + 1))))
++                i = j + 1
++            else:
++                out.append(ls[i])
++                i += 1
++        return out
++
++    def _witness_page(src_page, gd_page):
++        """Both pages' runs, each side re-joined against the other side's own lines."""
++        s_ls, g_ls = page_lines_t(src_page), page_lines_t(gd_page)
++        s_keys = {_key(t) for _b, t in s_ls if _key(t)}
++        g_keys = {_key(t) for _b, t in g_ls if _key(t)}
++        return _witness_merge(s_ls, g_keys), _witness_merge(g_ls, s_keys)
++
+     def _src_column(bbox, cols):
+         for j, (_a, ls) in enumerate(cols):
+             for b in ls:
+@@ -2936,14 +3004,18 @@
+ 
+     over = under = 0
+     for i in range(min(src.page_count, gd.page_count)):
+-        sc, gc = columns(src[i]), columns(gd[i])
++        # One run list per page, witness-merged, used by every statistic below: the
++        # columns, the edge comparison and the `far` net. Building it twice is how the
++        # two would drift apart.
++        s_ls, g_ls = _witness_page(src[i], gd[i])
++        sc, gc = columns(src[i], [b for b, _t in s_ls]),             columns(gd[i], [b for b, _t in g_ls])
+         if not sc or not gc:
+             continue
+         # The words are what a re-break moves, so they are read once per page rather
+         # than per column.
+         s_words = [w for w in src[i].get_text("words") if w[4].strip()]
+         g_words = [w for w in gd[i].get_text("words") if w[4].strip()]
+-        g_by_src = render_columns(page_lines_t(src[i]), sc, page_lines_t(gd[i]), gc)
++        g_by_src = render_columns(s_ls, sc, g_ls, gc)
+         for j, (a, s_col) in enumerate(sc):
+             g_col = g_by_src.get(j)
+             if not g_col:
+@@ -2967,8 +3039,8 @@
+         # cells, a caption set at its own left edge. 23 of 26 lines on 331_pid_diagram
+         # widened 30 % were invisible because no cluster of 3 lines held them. Two lines
+         # running far past the source's own widest line is not line breaking.
+-        s_max = max((b[2] for b in page_lines(src[i])), default=0)
+-        far = sum(1 for b in page_lines(gd[i]) if b[2] > s_max + 3 * RIGHT_OVERRUN)
++        s_max = max((b[2] for b, _t in s_ls), default=0)
++        far = sum(1 for b, _t in g_ls if b[2] > s_max + 3 * RIGHT_OVERRUN)
+         if far >= 2 and not over:
+             over += 1
+     # source = pages whose column overruns the source's, render = pages whose column is

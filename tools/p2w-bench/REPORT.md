@@ -1,9 +1,9 @@
-# Fixer report - 2026-11-30 18:56
+# Fixer report - 2026-11-30 20:02
 
 ```
 # P2W Fixer - Run Report
 
-**30 Nov 2026 · slot 18:56 → running IST · 20 min**
+**30 Nov 2026 · slot 20:02 → running IST · 1h 14m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 1 code commit(s) in this window, first: fixer 30 Nov: 18_displacement guarded patch buil vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - run window: RUN.json says this run began at 20:02 vs TIMELINE.jsonl records the claim at 18:56, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,15 +26,14 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (55 still open), not a new class |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 19:15 | **lead** | 0/None | applied ROW-BORDER-PAIR-GUARDED-30NOV.patch to HEAD, built 072b500a4f61de28 in 38s, converted all 214 (0 failed, ~9.5 min), corpus-changed --list = 129 - matching the 30NOV brief independently. regres |
+| Working on | `-` - taken from the pending list (56 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > **The one patch that would have moved documents was applied, built, converted and priced at the gate — and the
 > price was 214 Google restamps with 25 minutes left, so it was reverted clean.**
@@ -48,12 +47,12 @@
 > So this run priced that cost instead of guessing at it, and every number below is from this run's own build:
 >
 > - patch applies clean to HEAD `f4ce54f257d15f1c`; **build 38 s**; engine `072b500a4f61de28` — the same id the
->   30 Nov brief records, so the build is the one that was measured in Google.
+> 30 Nov brief records, so the build is the one that was measured in Google.
 > - corpus converted on it: **214 of 214, 0 failed, ~9.5 min** in three slices.
 > - `corpus-changed.py --list` → **129 documents**. The brief's 129 was derived in another session from another
->   build; this run derived it again and got the same number. The patch's footprint is known and stable.
+> build; this run derived it again and got the same number. The patch's footprint is known and stable.
 > - `regress.py --check` → **REFUSED**: *"table measured on f4ce54f257d15f1c, the tree is 072b500a4f61de28"*, and
->   the txt table moved too (`94a1bbbf…` → `f040162e…`) because `DocxWriter.java` is inside the txt fingerprint.
+> the txt table moved too (`94a1bbbf…` → `f040162e…`) because `DocxWriter.java` is inside the txt fingerprint.
 >
 > The decisive fact is that the gate holds **one** engine stamp for the whole docx table, so a partial restamp
 > does not count: 129 rows on the new engine and 85 on the old still reads as unmeasured. **Landing costs 214
@@ -83,7 +82,7 @@
 
 | | |
 |:--|:--|
-| Measured | **1.0 h ago** |
+| Measured | **3.0 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -98,11 +97,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 18:56 → running · 20 min |
+| Slot window | 20:02 → running · 1h 14m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 59 |
-| Longest silence | **3.0 min** — from 19:03:25, after `corpus-slice: 20 of 214 converted` |
-| Silences over 2 min | 3 |
+| Tool beats | 43 |
+| Longest silence | **8.1 min** — from 20:36:21, after `publishing 214 docx as a release for the Google restamp` |
+| Silences over 2 min | 7 |
 | Obstacles | 0 cleared · 1 parked, with the evidence to re-open them |
 | Still a wall | the agent returned an empty list of usable numbers - 57 of 213 documents scored in 1495 s, nothing measurable; |
 
@@ -111,17 +110,16 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `###` |
-| build - compiling the engine | **13 min** | `##############` |
-| measure or build - a conversion, screen or compile writes no beacon | **1 min** | `#` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **1 min** | `#` |
-| other - not attributed to a tool | **0 min** | `#` |
+| build - compiling the engine | **8 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **36 min** | `#################` |
+| report - the report and the chain | **0 min** | `#` |
+| other - not attributed to a tool | **1 min** | `#` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
-- `applying guarded row-pitch patch, build next`
-- `18_displacement -> lead`
+- `building patched engine 072b500a`
+- `publishing 214 docx as a release for the Google restamp`
+- `running the commit gate`
 ## Best results this round
 
 | Document | Before | After | Change |
