@@ -15794,3 +15794,19 @@
 {"t": 1796068227.8086789, "ist": "01:20:27", "ev": "beat", "d": "p2w.py: scoring one-page-rotated-180-degrees (8 in this pass)"}
 {"t": 1796068250.2777064, "ist": "01:20:50", "ev": "beat", "d": "p2w.py: scoring landscape-page-inside-portra (10 in this pass)"}
 {"t": 1796068277.7958508, "ist": "01:21:17", "ev": "beat", "d": "p2w.py: scoring very-long-single-column-tabl (12 in this pass)"}
+{"t": 1796068795.3264701, "ist": "01:29:55", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796068800.927258, "ist": "01:30:00", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796068801.8212755, "ist": "01:30:01", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796068807.6154957, "ist": "01:30:07", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796068824.809503, "ist": "01:30:24", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796068830.6078937, "ist": "01:30:30", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796068831.6932547, "ist": "01:30:31", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796068837.4279845, "ist": "01:30:37", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796068853.93137, "ist": "01:30:53", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796068859.498775, "ist": "01:30:59", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796068860.3824177, "ist": "01:31:00", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796068865.734566, "ist": "01:31:05", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796068880.7076879, "ist": "01:31:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796068883.1373222, "ist": "01:31:23", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796068883.5394027, "ist": "01:31:23", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796068886.0934036, "ist": "01:31:26", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}

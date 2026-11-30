@@ -679,3 +679,7 @@
 {"_list": "notes", "_entry": {"at": "18:13", "text": "attempt 25 on 60_text_column_right_edge -> error"}}
 {"_list": "notes", "_entry": {"at": "18:15", "text": "agent deployed: 18_displacement / A - consolidate one falsifiable engine change and prediction"}}
 {"_list": "notes", "_entry": {"at": "18:15", "text": "agent deployed: 60_text_column_right_edge / A - audit right-tab patch against current DocxWriter"}}
+{"_list": "notes", "_entry": {"at": "18:15", "text": "agent landed: 18_displacement / A -> 2 docs 46/47->47/47 in Google; landing blocked by soffice"}}
+{"_list": "agents", "_entry": {"id": "00_pA-01", "class": "00_page_count", "angle": "A", "question": "why does p2w.py --budget 250 score 0 of 213 on a fresh pod; trace the run() preconditions and the score rate", "expected": "19:35", "deployed": "20:30", "status": "running", "finding": "", "deployed_at": "2026-11-29T20:30"}}
+{"_list": "notes", "_entry": {"at": "18:15", "text": "agent landed: 60_text_column_right_edge / A -> right-tab refuted in Google"}}
+{"_list": "agents", "_entry": {"id": "googResearch-01", "class": "google-render-route", "angle": "Research", "question": "prove a local .docx can reach Google render + 42 checks without an s3key", "expected": "14:45", "deployed": "21:18", "status": "running", "finding": "", "deployed_at": "2026-11-29T21:18"}}

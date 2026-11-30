@@ -1,9 +1,9 @@
-# Fixer report - 2026-11-30 23:19
+# Fixer report - 2026-12-01 00:25
 
 ```
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 23:19 → running IST · 56 min**
+**01 Dec 2026 · slot 00:25 → running IST · 1h 05m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 1 vs ATTEMPTS.json history 2; kept change: 4 code commit(s) in this window, first: finding: the row-pitch correction has no structu vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - kept change: 2 code commit(s) in this window, first: relay 01 Dec: resolve the committed conflict mar vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,14 +26,8 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (55 still open), not a new class |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 00:14 | **lead** | 0/None | three structural narrowings of the guarded row-pitch guard built and measured by blast radius (content hash, 214 docs each): last-page-only 2 docs, nothing-flows-after 4 docs, nothing-flows-after igno |
-| 23:58 | **lead** | 0/213 | per-table snap patch: full 213-doc published-instrument measurement, 58 better 9 worse, regress.py --check refused; reverted, see FINDINGS/18-DISPLACEMENT-PER-TABLE-SNAP-MEASURED-58-9-NOT-LANDABLE-30N |
+| Working on | `-` - taken from the pending list (55 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
 
@@ -41,6 +35,57 @@
 
 ### The run before this one said
 
+> **I was told to land the patch and do nothing else. I did not, because landing it would breach rule 3, and
+> the reason is two measurements already in the repository.** The 20:02 run measured
+> `ROW-BORDER-PAIR-GUARDED-30NOV.patch` on all 209 Google-scored documents: clean 48 → 50, but failing
+> check-instances 515 → 545, with `01_page_count` and `55_orientation_mix` going 0 → 5 each. The 13:01 run
+> measured the same patch in LibreOffice: 15 of the 31 documents it changes get worse by more than the ±0.5 pt
+> noise floor. Five documents newly failing page count is five documents getting worse in the renderer the
+> user opens. The 22:18 run's arithmetic — that the *Google leg of the gate* is cheap, because `regress.py`
+> compares failure counts and never reads the engine field — is correct, and it is not the same question as
+> "is this patch safe to keep". Cheap to measure, unsafe to keep.
+>
+> **So I spent the slot finding out whether a narrower guard exists, which is the thing the 20:02 run named
+> as the only work between this patch and a commit.** I re-measured the blast radius independently — 31 of
+> 214 by a content hash of the zip entries, matching the 13:01 run's 31 from a different pod and a different
+> script, so **31 is confirmed** — and then built three structural narrowings of the guard, each with a full
+> corpus reconversion, because the blast radius is exact and costs 4 minutes rather than 43.
+>
+> | variant | guard | documents changed | keeps `303`? | keeps `342`? |
+> |:--|:--|--:|:--:|:--:|
+> | wide (on the shelf) | no **table** follows on the page | **31** | yes | yes |
+> | A | no flowing block follows, **and last page** | **2** | **no** | **no** |
+> | B | no flowing block follows on the page | **4** | **no** | **no** |
+> | C | as B, pinned/stamp paragraphs excluded | **4** | **no** | **no** |
+>
+> **Every guard that removes the flow change also removes 303 and 342**, the only two documents the patch is
+> Google-proven CLEAN on. In both, a *flowing* paragraph follows the corrected table. So the benefit and the
+> cost are produced by the same condition, and no test of *what* follows can separate them. That refutes the
+> narrowing the 13:01 finding proposed — variant A **is** that narrowing, and it lands nothing — before
+> anyone spent a run on it.
+>
+> **What the next run should do.** The separating variable is not structure but **magnitude**: the flow change
+> is `rowsCorrected × 15 twips`, and what makes it harmful is whether the page has room to absorb it. The
+> engine already measures both numbers (`ctx.flowTw` against `ctx.budgetTw`). Fire the correction only where
+> the page's flow plus the table's total height change still fits. Its prediction is sharp: it should keep 303
+> and 342 and drop `370_offer_letter` and `23_timetable_grid_txtpos`, the two documents the 13:01 run showed
+> have no following table and still lose 10+ points. **Before that, name the five `01_page_count` documents** —
+> nobody has, and page count is read off the exported PDF, so it is one Drive round trip over the 31, about
+> two minutes.
+>
+> **Two things I did not do, on the record.** No sub-agent: `delegate_task` blocks the turn on a scheduled run
+> (the 22:18 run lost 27 and 38.7 minutes to two), and this slot's critical path was four engine builds and
+> four corpus conversions. No Google measurement of my own: the Google evidence here is the two earlier
+> findings, and what this slot measured is the blast radius, which is local and exact. The engine is at HEAD,
+> all 214 documents are reconverted on it, and `regress.py --check` **PASSES**.
+>
+> **One defect I caused and repaired.** My `git stash` / `pull --rebase` / `push` sequence left conflict
+> markers in five generated files, including `RUN.json`, which made `attempt.py` record attempt 170 in
+> `ATTEMPTS.json` but not bump the run counter. All five were restored from `origin/main` and `RUN.json` was
+> rebuilt by hand; `grep` for markers across `tools/` and `benchmarks/` is clean. Worth writing down because
+> the fix for a shared slot is not a stash — it is a rebase with a clean tree.
+>
+>
 > The per-table snap patch was built, converted, and measured on all 213 documents on the published
 > instrument: 58 better, 9 worse. `regress.py --check` refused it on the 9, and rule 3 has no override,
 > so `app/` was reverted. The nine are the per-row attempt's own regression set at the same magnitudes,
@@ -166,7 +211,7 @@
 
 | | |
 |:--|:--|
-| Measured | **59 min ago** |
+| Measured | **2.3 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -175,38 +220,31 @@
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-02` | Name the five documents that newly fail 01_page_coun | 00:25 | - | - |
+| `18_dB-01` | Can the row-pitch correction be gated on magnitude - | 00:25 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 23:19 → running · 56 min |
+| Slot window | 00:25 → running · 1h 05m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 141 |
-| Longest silence | **7.4 min** — from 00:06:47, after `relay: reverting engine, rebuilding HEAD` |
-| Silences over 2 min | 6 |
-| Obstacles | 0 cleared · 1 parked, with the evidence to re-open them |
-| Still a wall | the agent returned an empty list of usable numbers - 57 of 213 documents scored in 1495 s, nothing measurable; |
+| Tool beats | 131 |
+| Longest silence | **8.6 min** — from 01:21:17, after `p2w.py: scoring very-long-single-column-tabl (12 in this pass)` |
+| Silences over 2 min | 7 |
+| Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `##` |
 | build - compiling the engine | **0 min** | `#` |
-| fix - diagnose and change the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `##############` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| report - the report and the chain | **5 min** | `##` |
-| other - not attributed to a tool | **9 min** | `####` |
-
-The unattributed row is 12 distinct beat(s) that matched no phase. They said:
-
-- `relay: fetching corpus (cold pod)`
-- `score-slice: slice 1 starting, 213 to go`
-- `relay: rebuilding patched engine`
+| measure or build - a conversion, screen or compile writes no beacon | **49 min** | `#################` |
+| report - the report and the chain | **10 min** | `###` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -219,7 +257,7 @@ The unattributed row is 12 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below. LAND THE GUARDED PATCH — it is Google-verified and nothing else is this close. 30 Nov 22:18 run measured PATCHES/ROW-BORDER-PAIR-GUARDED-30NOV.patch in Google on 4 documents (FINDINGS/18-DISPLACEMENT-GUARDED-PATCH-MEASURED-IN-GOOGLE-30NOV-fixer-2300.md): 303_discharge_summary 46/47 -> 47/47 CLEAN, 342_packing_list 46/47 -> 47/47 CLEAN, 314_tender_rfp_boq 44/47 -> 44/47 UNCHANGED (the regr-01 claim that it falls to 41/47 is refuted for this patch - it measured the unguarded one), boq-tender-bill-of-quantities unchanged. Do NOT spend the slot re-verifying it. The price is the local rescore and nothing else: apply patch, build 53 s, corpus-slice 214 (~9.5 min, 3 slices), then score-slice.py until DONE (~43 min) starting by minute 10, then rank.py, regress.py --stamp --only docx, regress.py --check, commit, push. The Google leg needs NO corpus pass: regress.py:213/255 compare per-document failure COUNTS between HEAD and the working tree and never read the engine field, so an unmeasured document is neutral. If the slot cannot hold the 43 min, do not start it - a rescore killed mid-flight leaves the tree unmeasured.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 25 item(s) you can close - run pending.py and take them in its order before the class below. LAND THE GUARDED PATCH — it is Google-verified and nothing else is this close. 30 Nov 22:18 run measured PATCHES/ROW-BORDER-PAIR-GUARDED-30NOV.patch in Google on 4 documents (FINDINGS/18-DISPLACEMENT-GUARDED-PATCH-MEASURED-IN-GOOGLE-30NOV-fixer-2300.md): 303_discharge_summary 46/47 -> 47/47 CLEAN, 342_packing_list 46/47 -> 47/47 CLEAN, 314_tender_rfp_boq 44/47 -> 44/47 UNCHANGED (the regr-01 claim that it falls to 41/47 is refuted for this patch - it measured the unguarded one), boq-tender-bill-of-quantities unchanged. Do NOT spend the slot re-verifying it. The price is the local rescore and nothing else: apply patch, build 53 s, corpus-slice 214 (~9.5 min, 3 slices), then score-slice.py until DONE (~43 min) starting by minute 10, then rank.py, regress.py --stamp --only docx, regress.py --check, commit, push. The Google leg needs NO corpus pass: regress.py:213/255 compare per-document failure COUNTS between HEAD and the working tree and never read the engine field, so an unmeasured document is neutral. If the slot cannot hold the 43 min, do not start it - a rescore killed mid-flight leaves the tree unmeasured.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
