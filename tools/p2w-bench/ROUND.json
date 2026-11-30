@@ -1,7 +1,9 @@
 {
-  "baseline_started": 0,
+  "baseline_started": 1796021108.4609199,
+  "fixer_doing": "report - writing the report and the chain",
+  "fixer_doing_since": 1796027668.027933,
   "fixer_engine_at_claim": "f6814b7a",
-  "fixer_last_beat": 1796022282.506637,
+  "fixer_last_beat": 1796027668.0279336,
   "fixer_started": 1796023871.0472171,
   "history": [
     {
