@@ -677,3 +677,4 @@
 {"_list": "notes", "_entry": {"at": "18:12", "text": "attempt 147 on 18_displacement -> partial (2/26 moved)"}}
 {"_list": "agents", "_entry": {"id": "60_tA-02", "class": "60_text_column_right_edge", "angle": "A", "question": "audit right-tab patch against current DocxWriter", "expected": "12:35", "deployed": "18:15", "status": "landed", "finding": "right-tab refuted in Google", "deployed_at": "2026-11-29T18:15", "landed_at": "2026-11-29T18:15"}}
 {"_list": "notes", "_entry": {"at": "18:13", "text": "attempt 25 on 60_text_column_right_edge -> error"}}
+{"_list": "notes", "_entry": {"at": "18:15", "text": "agent deployed: 18_displacement / A - consolidate one falsifiable engine change and prediction"}}

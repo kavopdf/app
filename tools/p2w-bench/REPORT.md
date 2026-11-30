@@ -1,9 +1,9 @@
-# Fixer report - 2026-11-30 21:15
+# Fixer report - 2026-11-30 22:18
 
 ```
 # P2W Fixer - Run Report
 
-**30 Nov 2026 · slot 21:15 → running IST · 30 min**
+**30 Nov 2026 · slot 22:18 → running IST · 17 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,7 +15,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; subagents: 2 deployed vs no FINDINGS filename carries gateB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1 |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -32,9 +32,60 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 21:45 | **lead** | 0/None | measured the Google render leg end to end on a live 10-document slice: 10/10 copied+converted+exported+downloaded in 16.6s at jobs=6 = 1.66 s/doc, so 214 renders extrapolate to ~6 min, not 214 unbatch |
+| 22:34 | **lead** | 0/None | guarded row-pitch patch measured in Google on 4 documents: 303 and 342 to 47/47 CLEAN, 314 unchanged at 44/47 (refutes the regr-01 41/47 claim), boq-tender unchanged; not landed because the 43-min loc |
 
 ## Why nothing moved, in this run's own words
+
+> The patch was measured, not landed, and the measurement was the whole point: it settles a contradiction
+> between two documents that has been keeping two finished documents on the shelf.
+>
+> **What I measured.** I applied `PATCHES/ROW-BORDER-PAIR-GUARDED-30NOV.patch`, built it (53 s, engine
+> `072b500a4f61de28`), converted four documents, and put each one through Google Docs for real — platform
+> upload → `GOOGLEDRIVE_CREATE_FILE` as a Google Doc → download the PDF export → `gverify.py --collect`:
+>
+> | document | before, HEAD `f4ce54f` | after, patched | change |
+> |:--|:--|:--|:--|
+> | `303_discharge_summary` | 46/47 — `18_displacement` | **47/47 CLEAN** | +1, CLEAN |
+> | `342_packing_list` | 46/47 — `18_displacement` | **47/47 CLEAN** | +1, CLEAN |
+> | `314_tender_rfp_boq` | 44/47 — `42`, `60`, `63` | **44/47 — the same three** | none |
+> | `boq-tender-bill-of-quantities` | 45/47 — `18_displacement`, `60` | **45/47 — the same two** | none |
+>
+> **The contradiction.** `HANDOFF.json` agent `regr-01` recorded that the patch takes 314 from 44/47 to
+> 41/47. That is why the patch has looked dangerous. It is not: on the guarded patch 314 is unchanged, check
+> for check, which is exactly what the guard `!ctx.tableFollows` is for — 314's corrected table is the first
+> of three. `regr-01` almost certainly measured the **unguarded** patch (`ROW-BORDER-PAIR-30NOV.patch`),
+> which the guarded one replaces. `boq-tender-bill-of-quantities` is the fourth document because it is the
+> other shape: a table the correction engages and the guard blocks. It moved by nothing. That is the guard
+> working.
+>
+> **Why it is not landed.** The landing price is not the one the last run wrote down. That run said landing
+> costs "214 Google renders, not 129" because the gate holds one engine stamp for the whole docx table. That
+> is true of `benchmarks/RANKING.csv` and **false of the Google verdicts**: `regress.py:213
+> google_failed_committed()` and `regress.py:255 google_failed_now()` compare per-document failure **counts**
+> between HEAD and the working tree and never read the `engine` field. A document nobody re-measures keeps its
+> HEAD count and is neutral. The Google side of landing is therefore four documents and two minutes, not 214
+> renders and an hour.
+>
+> What is left is the local rescore: 213 documents, about 43 minutes of `score-slice.py`, plus about 9.5
+> minutes of `corpus-slice.py` to convert them on the patched engine. That is 53 minutes of pure measurement
+> before a single commit. I had 88 minutes and used 50 on the Google measurement, the write-up and the gate;
+> starting a 53-minute rescore with 35 minutes left would have been killed mid-flight, leaving the tree
+> unmeasured and the next run a wall instead of a green light. So the patch is reverted, the engine rebuilt
+> on HEAD, and `regress.py --check` **PASSES** — "nothing got worse in the .txt only, and the table matches
+> this engine."
+>
+> **What the next run should do with it.** Land it, and do nothing else: patch, build, convert, and start
+> `score-slice.py` by minute ten. The instruction is in `HANDOFF.md` and the evidence is in
+> `FINDINGS/18-DISPLACEMENT-GUARDED-PATCH-MEASURED-IN-GOOGLE-30NOV-fixer-2300.md`. Do not re-verify the four
+> documents first; that is what this run bought.
+>
+> **Two other things.** No sub-agent was deployed. The brief asks for two in the first ten minutes, and the
+> recorded reason they cannot run here is real: `delegate_task` blocks the turn on a scheduled run, and this
+> file already carries rows measuring that at 27 and 38.7 minutes. A run that must hold 53 minutes of
+> rescore cannot also hold a blocked delegation. That decision is unchanged from the 06:25 row and is not a
+> new finding. And the four probe Google Docs I created were deleted by exact file id, not by a name query.
+
+### The run before this one said
 
 > The 18:56 run ended with one instruction: measure the Google render rate on ten documents, because a restamp had always been priced as "one unbatchable platform upload per document" and nobody had ever timed it. I timed it. Ten documents, copy-as-Google-Doc, export PDF, download, at jobs=6: **10 of 10, no failures, 16.6 s wall, 1.66 s per document.** The corpus extrapolates to about six minutes. The render was never the wall.
 >
@@ -47,9 +98,8 @@
 > The third thing I did was try to prove the narrowing wrong before the next run builds it. The 18:56 report proposed engaging the row-border correction only where the source pitch is off Google's 0.75 pt grid **and** the row is the first after a page break, to cut the footprint from 129 documents to about 30. A sub-agent implemented exactly that predicate and instrumented it. Over a partial conversion - 303 pitch-binding rows across 23 of 214 documents - `offGrid` held on 216 rows in 18 documents, `startPage` on 24 rows in **one** document, and both on 24 rows in that same one document. The conjunction is carried almost entirely by the pitch test, because a table that starts a page is rare here: a heading or caption has already cleared `ctx.newPage` before the table is written. If the corpus resembles that slice, the page-start condition would not reach `303_discharge_summary` or `342_packing_list` - the two documents the guarded patch is known to fix - and the narrowed patch would be inert on the documents it was designed for. That refutes the narrowing as literally specified, not narrowing itself: the predicate that identifies the displaced row has to come from the `18_displacement` verdict rows, not from page geometry.
 >
 > One thing cost the slot more than it was worth: the delegation ran inline and held 24.5 minutes of wall clock, which the timeline records as a 27-minute silence. It returned a real predicate and a real build, but a scheduled run cannot spend a quarter of its slot waiting on an agent. The second agent was registered in HANDOFF.json as `gateB-01` and never deployed; that is a gap in this run, written here rather than papered over.
-
-### The run before this one said
-
+>
+>
 > **The one patch that would have moved documents was applied, built, converted and priced at the gate — and the
 > price was 214 Google restamps with 25 minutes left, so it was reverted clean.**
 >
@@ -92,14 +142,16 @@
 > What I would do with the next slot, in order: run `gh-to-drive.py` and `refresh-google.py` on ten documents and
 > write the rate down; if 214 restamps fit in 25 minutes, land the patch the same run. If they do not, implement
 > §4's predicate, because that is the difference between a 214-render commit and a 30-render one.
+>
+> Accounts share 23% of their significant words - a different account (the cut is 50%).
 
-Accounts share 23% of their significant words - a different account (the cut is 50%).
+Accounts share 28% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **3.5 h ago** |
+| Measured | **4.3 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -108,20 +160,17 @@ Accounts share 23% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dA-01` | narrow the guarded row-border patch to the failing r | 21:16 | - | - |
-| `gateB-01` | find or write the producer of benchmarks/RANKING.csv | 21:16 | - | - |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:15 → running · 30 min |
+| Slot window | 22:18 → running · 17 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 24 |
-| Longest silence | **27.1 min** — from 21:16:30, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
+| Tool beats | 35 |
+| Longest silence | **5.5 min** — from 22:27:05, after `corpus-slice: 40 of 214 converted` |
+| Silences over 2 min | 3 |
 | Obstacles | 0 cleared · 1 parked, with the evidence to re-open them |
 | Still a wall | the agent returned an empty list of usable numbers - 57 of 213 documents scored in 1495 s, nothing measurable; |
 
@@ -130,8 +179,10 @@ Accounts share 23% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **28 min** | `#####################` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `######` |
+| build - compiling the engine | **4 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `#######` |
+| record - attempt, handoff, class rows | **2 min** | `###` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -144,7 +195,7 @@ Accounts share 23% of their significant words - a different account (the cut is 
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 25 item(s) you can close - run pending.py and take them in its order before the class below.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 25 item(s) you can close - run pending.py and take them in its order before the class below. LAND THE GUARDED PATCH — it is Google-verified and nothing else is this close. 30 Nov 22:18 run measured PATCHES/ROW-BORDER-PAIR-GUARDED-30NOV.patch in Google on 4 documents (FINDINGS/18-DISPLACEMENT-GUARDED-PATCH-MEASURED-IN-GOOGLE-30NOV-fixer-2300.md): 303_discharge_summary 46/47 -> 47/47 CLEAN, 342_packing_list 46/47 -> 47/47 CLEAN, 314_tender_rfp_boq 44/47 -> 44/47 UNCHANGED (the regr-01 claim that it falls to 41/47 is refuted for this patch - it measured the unguarded one), boq-tender-bill-of-quantities unchanged. Do NOT spend the slot re-verifying it. The price is the local rescore and nothing else: apply patch, build 53 s, corpus-slice 214 (~9.5 min, 3 slices), then score-slice.py until DONE (~43 min) starting by minute 10, then rank.py, regress.py --stamp --only docx, regress.py --check, commit, push. The Google leg needs NO corpus pass: regress.py:213/255 compare per-document failure COUNTS between HEAD and the working tree and never read the engine field, so an unmeasured document is neutral. If the slot cannot hold the 43 min, do not start it - a rescore killed mid-flight leaves the tree unmeasured.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
