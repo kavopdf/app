@@ -74,11 +74,52 @@ def _measured(name):
     return os.path.exists(os.path.join(GVERIFY, name + ".json"))
 
 
-def record(quiet=False):
+def _verdict_engine(name):
+    """Which engine the verdict on disk was measured with - None if there is no verdict.
+
+    'Has a verdict' is not 'has a verdict on THIS engine'. Every document in the corpus has had a
+    verdict since November, so a predicate that asks only whether the file exists is True for all
+    214 documents no matter what the engine in the tree is, and a guard built on it never fires.
+    """
+    try:
+        return json.load(open(os.path.join(GVERIFY, name + ".json"), encoding="utf-8")).get("engine")
+    except Exception:
+        return None
+
+
+def _current_engine():
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import regress
+        return regress.engine_fingerprint("docx")
+    except Exception:
+        return None
+
+
+def record(quiet=False, force=False):
     now = _now()
     if not now:
         print("  no .docx in %s - nothing to record" % CACHE)
         return 3
+    # REFUSE TO ROTATE PAST A CHANGED LIST NOBODY HAS MEASURED. --record diffs the build against
+    # the manifest and then rotates that manifest forward. If the changed list it just wrote has
+    # not been scored yet, a second --record compares the new bytes WITH THEMSELVES and reports
+    # "0 changed - the engine did not move a single document" for an engine that did move them.
+    # Measured 30 Nov: 51 documents reported changed, then 0 on the very next call, one command
+    # later. The consumer (p2w.py CHANGED_ONLY) reads CHANGED.json, so rotating it away before it
+    # is scored turns the shortcut into a way to publish old numbers under a new engine id.
+    prev_changed = _load(CHANGED)
+    cur = _current_engine()
+    pending = [n for n in (prev_changed.get("todo") or [])
+               if cur is None or _verdict_engine(n) != cur]
+    if pending and not force:
+        print("  REFUSED to record: %d document(s) are listed as changed and have no verdict on"
+              % len(pending))
+        print("  engine %s - their verdict, if any, is from an older engine." % cur)
+        print("  Recording now rotates the manifest past them; the next --record would compare the")
+        print("  new bytes with themselves and report '0 changed' for an engine that moved them.")
+        print("  Score them first (score-slice.py), then --record. --force records anyway.")
+        return 4
     before = _load(MANIFEST)
     prev = before.get("docx") or {}
     changed = [n for n, h in now.items() if prev.get(n) != h]
@@ -119,7 +160,7 @@ def status():
 
 def main(argv):
     if "--record" in argv:
-        return record("-q" in argv)
+        return record("-q" in argv, force="--force" in argv)
     if "--list" in argv:
         return listing()
     if "--status" in argv:

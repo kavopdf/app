@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**30 Nov 2026 · slot 05:51 → running IST · 43 min**
+**30 Nov 2026 · slot 07:02 → running IST · 0 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,8 +12,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; kept change: 1 code commit(s) in this window, first: gate: corpus-slice converts shards, not document vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 7.0 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 7.5 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -23,16 +23,14 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (57 still open), not a new class |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 06:33 | **lead** | 0/None | three guard variants of ROW-BORDER-PAIR built and probed in Google: A and C make 303 CLEAN but take 314 from 44/47 to 41/47 (gains 18_displacement and 25_invisible_text); B moves nothing. Not landed - |
-| 06:34 | **lead** | 0/None | INSTRUMENT, not a document: corpus-slice.py now converts shards through cc.convert_shard() instead of one JVM per document - 214 documents in ONE 265 s slice with the stamp written, against five slice |
+| Working on | `-` - taken from the pending list (59 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Two things were done and neither moved a document. The first was deliberate: the gate.
 >
@@ -48,9 +46,9 @@
 > The second was the attempt the gate was unblocked for, and it failed honestly. Three guard
 > variants of the row-pitch patch, each built and probed in Google Docs:
 >
->   A  type-only guard     303 47/47 CLEAN      314 44/47 -> 41/47   breaks a document
->   B  seat-the-line guard 303 46/47 unchanged  314 44/47 unchanged  moves nothing
->   C  single-line rows    303 47/47 CLEAN      314 44/47 -> 41/47   breaks a document
+> A  type-only guard     303 47/47 CLEAN      314 44/47 -> 41/47   breaks a document
+> B  seat-the-line guard 303 46/47 unchanged  314 44/47 unchanged  moves nothing
+> C  single-line rows    303 47/47 CLEAN      314 44/47 -> 41/47   breaks a document
 >
 > A and C make `303_discharge_summary` CLEAN - the class's own proof document, and the first time
 > that document has ever passed every check. But both take `314_tender_rfp_boq` from 44/47 to 41/47,
@@ -63,9 +61,8 @@
 > patch 314 reports `59_shape_anchor` source=68 render=14, and unpatched it does not report it at
 > all. A row-height change that moves anchored shapes is a document whose rows are not what sets its
 > geometry. That is where the next run starts, with the gate already green.
-
-### The run before this one said
-
+>
+>
 > **One engine change was built, probed in Google on four documents, and reverted - not because the
 > fix failed, but because the gate that must certify it cannot be fed inside a 90-minute slot.**
 >
@@ -208,14 +205,14 @@
 > Accounts share 18% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 25% of their significant words - a different account (the cut is 50%).
-
-Accounts share 16% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 16% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **7.0 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **7.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -224,39 +221,18 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `gate-01` | gate feasibility: measured pod-prep 73.5 s, found pe | 06:34 | - | - |
-| `regr-01` | regression probe: 14 docs unpatched vs patched in Go | 06:34 | - | - |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 05:51 → running · 43 min |
+| Slot window | 07:02 → running · 0 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 42 |
-| Longest silence | **28.2 min** — from 05:56:56, after `install-gate timed out, reading state` |
-| Silences over 2 min | 3 |
+| Tool beats | 3 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| build - compiling the engine | **3 min** | `##` |
-| fix - diagnose and change the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **34 min** | `##################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **0 min** | `#` |
-| other - not attributed to a tool | **0 min** | `#` |
-
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
-
-- `shard patch proven output-identical on 5 docs; running full corpus slice`
-- `guard tightened to seat the line; engine built; probing 303 and 314 in Google`
-- `18_displacement -> lead`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -269,7 +245,7 @@ The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 26 item(s) you can close - run pending.py and take them in its order before the class below.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 29 item(s) you can close - run pending.py and take them in its order before the class below.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
