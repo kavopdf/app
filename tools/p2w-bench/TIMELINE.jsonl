@@ -14485,3 +14485,21 @@
 {"t": 1796022282.5054934, "ist": "12:34:42", "ev": "beat", "d": "relay: txt 041122 t06/t09/t12 - is the fix TxtWriter-only (landable) or PdfToWord (50-min restamp)?"}
 {"t": 1796022346.0724967, "ist": "12:35:46", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796022358.634674, "ist": "12:35:58", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796020276.70797, "ist": "12:01:16", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796020297.9209003, "ist": "12:01:37", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796020300.3365097, "ist": "12:01:40", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796020302.912842, "ist": "12:01:42", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796020413.5477226, "ist": "12:03:33", "ev": "beat", "d": "corpus-slice: 50 of 214 converted"}
+{"t": 1796020538.5646663, "ist": "12:05:38", "ev": "beat", "d": "corpus-slice: 10 of 96 converted"}
+{"t": 1796020540.7074118, "ist": "12:05:40", "ev": "beat", "d": "corpus-slice: 20 of 96 converted"}
+{"t": 1796020543.5959003, "ist": "12:05:43", "ev": "beat", "d": "corpus-slice: 30 of 96 converted"}
+{"t": 1796020566.1139605, "ist": "12:06:06", "ev": "beat", "d": "corpus-slice: 40 of 96 converted"}
+{"t": 1796020568.6168299, "ist": "12:06:08", "ev": "beat", "d": "corpus-slice: 50 of 96 converted"}
+{"t": 1796020597.6321628, "ist": "12:06:37", "ev": "beat", "d": "corpus-slice: 60 of 96 converted"}
+{"t": 1796020599.7509496, "ist": "12:06:39", "ev": "beat", "d": "corpus-slice: 70 of 96 converted"}
+{"t": 1796020601.3213065, "ist": "12:06:41", "ev": "beat", "d": "corpus-slice: 80 of 96 converted"}
+{"t": 1796020611.868096, "ist": "12:06:51", "ev": "beat", "d": "corpus-slice: 90 of 96 converted"}
+{"t": 1796020612.0885015, "ist": "12:06:52", "ev": "beat", "d": "corpus-slice: 96 of 96 converted"}
+{"t": 1796020668.3785036, "ist": "12:07:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796020671.481177, "ist": "12:07:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796020679.809022, "ist": "12:07:59", "ev": "beat", "d": "gate unblocked: repaired 3 committed conflict markers in TIMELINE.jsonl + 1 concatenated line; committing"}
