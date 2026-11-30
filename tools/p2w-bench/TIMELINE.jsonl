@@ -16081,3 +16081,4 @@
 {"t": 1796079436.8397315, "ist": "04:27:16", "ev": "beat", "d": "p2w.py: scoring 324_loan_amortisation_schedu (8 in this pass)"}
 {"t": 1796079534.2475934, "ist": "04:28:54", "ev": "beat", "d": "score-slice: slice 1 starting, 3 to go"}
 {"t": 1796079562.4868083, "ist": "04:29:22", "ev": "beat", "d": "p2w.py: scoring Account_Opening_Form_Fillabl (2 in this pass)"}
+{"t": 1796079827.4204998, "ist": "04:33:47", "ev": "beat", "d": "attempt.py: recording an attempt"}
