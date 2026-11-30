@@ -1,11 +1,11 @@
-# Fixer report - 2026-12-01 03:19
+# Fixer report - 2026-12-01 05:11
 
 ```
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 03:19 → running IST · 1h 14m**
+**01 Dec 2026 · slot 05:11 → running IST · 17 min**
 
-> **9 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
+> No change was kept this run. The numbers below say what was tried.
 
 ## Progress
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2 |
-| Document-moves this run | **9** — 3 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 6.2 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 05:11 vs TIMELINE.jsonl records the claim at 03:19, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -27,68 +27,24 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (56 still open), not a new class |
+| Working on | `04_chars_missing` - taken from the pending list (56 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `04_chars_missing` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 03:44 | **lead** | 0/9 | f6814b7a falsified by a 9-of-9 paired measurement on one pod: the reverted engine reproduces the 28 Nov table to two decimals on every one of the 9 regressions, and 74_balance_sheet_indented_subitems |
-| 04:33 | **kept** | 9/None | reverted f6814b7a cell-before LINE_BASE scaling: first full corpus pass on f4ce measured 9 table documents worse (5.29->12.09, 2.15->8.69, 14.34->16.80, 38.49->40.51, 6.25->8.04, 2.45->4.04, 7.63->8.5 |
+| 05:29 | **lead** | 0/None | t12_word_invention is a duplicated container, not invented text: TxtWriter dedupes consecutive paragraph lines (TxtWriter.java:565-568) but never hands that ledger to appendTable, so a run the model p |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
->
->
-> **The last run asked for one thing and it was the right thing: name the five `01_page_count` documents.**
-> It said nobody had, and it said the answer was one Drive round trip over the 31. Two agents and a full
-> render later, the answer is that **there are no five**. Measured on all 31 documents the patch changes, in
-> Google, with a HEAD control on six of them: page count is identical to HEAD on every one, and the only two
-> documents that mismatch their source PDF mismatch it at HEAD too - they are the two the store already
-> carries as `page_count_refused`.
->
-> **That contradicts the 20:02 finding, and the contradiction is worth more than a fix.** That finding is what
-> has kept this patch on the shelf for four runs: 515 → 545 failing check-instances, `01_page_count` 0 → 5,
-> `55_orientation_mix` 0 → 5. I could not reproduce any of it. Against the store as baseline, the 29
-> comparable documents go **1261 → 1266 passing**, five checks stop failing, **none start failing**, and 24 of
-> the 29 reproduce their stored failing set exactly - which is what says my render and scoring path is the
-> store's instrument and not a lookalike. Two documents reach 47/47: `303_discharge_summary` and
-> `342_packing_list`, the two the earlier run also found.
->
-> **I did not land the patch, and the reason is the gate, not the evidence.** `regress.py --check` refuses an
-> unmeasured engine, and the corpus table is still stamped `cb087222b584f145` against a tree at
-> `f4ce54f257d15f1c`. I spent the middle of the slot finding out why that stamp could never be earned: a
-> `sys.path` insert in `benchmarks/p2w.py` pointed at `<root>/p2w-bench`, a directory that does not exist.
-> One line, and the stamp writes. The corpus pass then reached **206 documents measured, 7 short of the 213 the gate expects** before the slot ran out;
-> `rank.py` will not republish the table on a partial pass, so `measure_gate.py` still says NOT READY and
-> `regress.py --check` still refuses. **Those 7 documents are the whole of the work between this patch and a
-> commit**, and they are named as the first job below.
->
-> **Two refutations I got for free, before they cost a run.** The 30 Nov relay's next idea was to gate the
-> correction on `ctx.flowTw` against `ctx.budgetTw`. A sub-agent read the code: `budgetTw` is the paper's
-> height, not remaining space; a table is charged to `flowTw` at line 7206, after the row loop; and line 6606
-> sums `rowLineTw`/`rowTwHere` and never `rowHeightTw`, so the ledger cannot see the correction at all. The
-> gate as stated is a tautology for a shortening. Measured over all 31 documents, the correction also **never
-> makes a row taller** - every corrected row is 15 or 0 twips shorter, 31 of 31 documents net shorter - so a
-> page-count *increase* was never available to it. Both go into FINDINGS.
->
-> **What the next run should do.** (1) Finish the 7: `benchmarks/p2w.py --budget 200` until it prints
-> `remaining 0`, then `rank.py`, then `measure_gate.py`, then `regress.py --stamp --only docx`. (2) With the
-> stamp earned, commit `ROW-BORDER-PAIR-GUARDED-30NOV.patch` - the blast radius is exactly 31 documents,
-> 29 of them measured here with 0 regressions. (3) Before committing, settle the contradiction the cheap way:
-> re-render 5 of the 29 on the *store's* path (`gh-to-drive.py`, release asset + `UPLOAD_FROM_URL`) and see
-> whether page count moves. If it does, the difference is the render path and this run's number is the one to
-> trust; if it does not, the 20:02 table is wrong and every run that deferred to it lost a day.
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5.3 h ago** |
+| Measured | **6.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -103,11 +59,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 03:19 → running · 1h 14m |
+| Slot window | 05:11 → running · 17 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 263 |
-| Longest silence | **4.9 min** — from 03:42:56, after `score-slice: slice 1 starting, 5 to go` |
-| Silences over 2 min | 5 |
+| Tool beats | 35 |
+| Longest silence | **4.9 min** — from 05:19:19, after `gaps.py: reading the timeline` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -115,17 +71,15 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **7 min** | `##` |
-| fix - diagnose and change the engine | **4 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **39 min** | `############` |
-| other - not attributed to a tool | **20 min** | `######` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `##########` |
+| build - compiling the engine | **4 min** | `######` |
+| other - not attributed to a tool | **4 min** | `######` |
 
-The unattributed row is 13 distinct beat(s) that matched no phase. They said:
+The unattributed row is 7 distinct beat(s) that matched no phase. They said:
 
-- `score-slice: slice 1 starting, 213 to go`
-- `score-slice: slice 1 starting, 153 to go`
-- `score-slice: slice 1 starting, 93 to go`
+- `relay: post-timeout, checking git state`
+- `relay: txt leg inspection`
+- `relay: building engine to screen t12 patch`
 ## Best results this round
 
 | Document | Before | After | Change |

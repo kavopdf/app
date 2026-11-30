@@ -6,7 +6,6 @@
 | 21 Nov 07:16 | fixer | attempt | 47_margins -> partial (0/26 moved) |
 | 21 Nov 07:58 | fixer | claim | fixer claimed the slot |
 | 21 Nov 07:58 | fixer | stale-claim | fixer slot was stale (41 min) - the previous run ended without releasing it |
-| 26 Nov 13:06 | baseline | claim | baseline claimed the slot |
 | 26 Nov 13:11 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 26 Nov 13:35 | fixer | attempt | t12_word_invention -> reverted (0/212 moved) |
 | 26 Nov 14:18 | fixer | claim | fixer claimed the slot |
@@ -406,3 +405,4 @@
 | 01 Dec 01:31 | fixer | attempt | 18_displacement -> lead (0/31 moved) |
 | 01 Dec 03:19 | fixer | claim | fixer claimed the slot |
 | 01 Dec 04:33 | fixer | attempt | 18_displacement -> kept (9/? moved) |
+| 01 Dec 05:29 | fixer | attempt | 04_chars_missing -> lead (0/? moved) |

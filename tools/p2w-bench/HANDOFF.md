@@ -52,7 +52,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `09:14` agent deployed: 18_displacement / Explore - price every path to measuring a document Google reflows, and what the gate shoul
 - `11:16` attempt 160 on 18_displacement -> lead
 - `11:17` agent deployed: upload-ceiling / Research - is the 120KB upload ceiling real, and how do the 3 over-ceiling documents get me
 - `11:17` agent deployed: row-pitch / Explore - measure what the guarded row-pitch patch buys and costs, document by document
@@ -77,6 +76,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `03:44` attempt 172 on 18_displacement -> lead (0/9 moved)
 - `03:45` agent deployed: 18_displacement / R - 18_displacement root cause: definition, 111-document population, 3 ranked engine
 - `04:33` attempt 173 on 18_displacement -> kept
+- `05:29` attempt 15 on 04_chars_missing -> lead
 
 ## Where the rest of the state lives
 

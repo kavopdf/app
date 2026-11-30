@@ -688,3 +688,4 @@
 {"_list": "notes", "_entry": {"at": "20:30", "text": "agent deployed: 00_page_count / A - why does p2w.py --budget 250 score 0 of 213 on a fresh pod; trace the run() prec"}}
 {"_list": "agents", "_entry": {"id": "gateExplore-01", "class": "gate-producer-leg", "angle": "Explore", "question": "find why regress.py --check's third leg is starved and where rank.py must be called", "expected": "15:10", "deployed": "21:18", "status": "landed", "finding": "FINDINGS/GATE-PRODUCER-LEG-29NOV.md", "deployed_at": "2026-11-29T21:18", "landed_at": "2026-11-29T23:46"}}
 {"_list": "notes", "_entry": {"at": "21:18", "text": "agent deployed: google-render-route / Research - prove a local .docx can reach Google render + 42 checks without an s3key"}}
+{"_list": "notes", "_entry": {"at": "21:18", "text": "agent deployed: gate-producer-leg / Explore - find why regress.py --check's third leg is starved and where rank.py must be cal"}}

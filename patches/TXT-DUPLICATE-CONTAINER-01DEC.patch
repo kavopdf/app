@@ -1,0 +1,207 @@
+--- a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+@@ -91,11 +91,12 @@
+                 float pitch = pagePitch(page, docPitch);
+                 int[] snap = paraEndSnap(page, charW, endSnap);
+                 float lastY = -1f;
+-                LastLine lastLine = new LastLine();
+-                for (Object block : pageOrder(page)) {
++                List<Object> order = pageOrder(page);
++                LastLine lastLine = new LastLine(drawnLinesOf(order));
++                for (Object block : order) {
+                     if (block instanceof PdfToWord.Table) {
+                         if (sb.length() > 0 && sb.charAt(sb.length() - 1) != '\n') sb.append('\n');
+-                        appendTable(sb, (PdfToWord.Table) block, charW, endSnap);
++                        appendTable(sb, (PdfToWord.Table) block, charW, endSnap, lastLine);
+                     } else if (block instanceof Piece) {
+                         Piece pc = (Piece) block;
+                         lastY = appendPara(sb, pc.para, charW, pitch, lastY, pc.lines, snap, lastLine);
+@@ -153,6 +154,107 @@
+         String text;
+         float x = Float.NaN;
+         float y = Float.NaN;
++
++        /** Every line the page DRAWS, collected before the page is written - see
++         *  {@link #drawnLinesOf}. A block with no position is tested against this and
++         *  never against the written list, so the drawn copy is always the one kept. */
++        private final java.util.Set<String> drawn;
++        /** Every line this page has already written, and the place it was drawn at. */
++        private final List<String> seenText = new ArrayList<>();
++        private final List<float[]> seenPos = new ArrayList<>();
++
++        LastLine(java.util.Set<String> drawnLines) {
++            drawn = drawnLines == null ? java.util.Collections.<String>emptySet() : drawnLines;
++        }
++
++        /** True when this page has already written this text at this place, and the line
++         *  must not be written a second time.
++         *
++         * <p>THE ADJACENT TEST IS NOT ENOUGH, BECAUSE THE PAGE HANDS THE SAME DRAWN LINE TO
++         * THE WRITER THROUGH MORE THAN ONE CONTAINER. A table cell and a paragraph line on
++         * one baseline carry the same ink; a grid can be detected twice and arrive as two
++         * tables; a free-text box's /Contents is hoisted as a block of its own while its own
++         * /AP /N already draws the same sentence. Each container used to be written in
++         * full, so the .txt carried the line twice and its characters twice - measured on
++         * Prakashan_Print_Fidelity_Handbook page 10 (a label/value grid detected a second
++         * time as a 4-column table) and on 600_reviewed_invoice_with_annotations (53 of
++         * t12's 83 surplus characters).
++         *
++         * <p>KEYED ON THE TEXT AND THE PLACE, because the same words legitimately repeat: a
++         * figure repeated down a column shares its x and differs in y, a row of identical
++         * cells shares y and differs in x, and both survive.
++         *
++         * <p>A BLOCK WITH NO POSITION is a hoisted annotation or form value: its Para is
++         * built from runs and carries top = 0, so it has no baseline to compare. It is
++         * dropped only when the page DRAWS the same line, and only when that line is long
++         * enough to be a sentence rather than a value ("Yes", "Off", "89" are values the
++         * page may also print as a label, and dropping one would lose a word t01 charges).
++         * The drawn copy is always the one kept, so a hoist can never displace the position
++         * the page really used.
++         */
++        boolean alreadyAt(String t, float px, float py) {
++            if (Float.isNaN(px) || Float.isNaN(py)) return false;
++            String n = norm(t);
++            for (int i = 0; i < seenText.size(); i++) {
++                if (!seenText.get(i).equals(n)) continue;
++                float[] q = seenPos.get(i);
++                if (Math.abs(px - q[0]) <= 1.5f && Math.abs(py - q[1]) <= 1.5f) return true;
++            }
++            return false;
++        }
++
++        /** True when the page draws this line and it is long enough to be a sentence. Used
++         *  only for a block that carries no position at all. */
++        boolean alreadyDrawn(String t) {
++            String n = norm(t);
++            return n.length() >= 8 && drawn.contains(n);
++        }
++
++        void note(String t, float px, float py) {
++            seenText.add(norm(t));
++            seenPos.add(new float[]{px, py});
++        }
++
++        /** Whitespace is the one difference two containers are allowed to have: a cell welds
++         *  its lines with a newline, a paragraph line does not. */
++        private static String norm(String s) {
++            return s.trim().replaceAll("\\s+", " ");
++        }
++    }
++
++    /** Every line of text the page draws, as the model holds it - paragraph lines and table
++     *  cell lines alike. Built once per page, before anything is written, so that a hoisted
++     *  block can be tested against it whatever order the blocks arrive in. */
++    private static java.util.Set<String> drawnLinesOf(List<Object> order) {
++        java.util.Set<String> out = new java.util.HashSet<>();
++        if (order == null) return out;
++        for (Object block : order) {
++            PdfToWord.Para para = null;
++            if (block instanceof Piece) para = ((Piece) block).para;
++            else if (block instanceof PdfToWord.Para) para = (PdfToWord.Para) block;
++            if (para != null && para.lines != null) {
++                for (String ln : para.lines) {
++                    if (ln == null) continue;
++                    String t = LastLine.norm(ln);
++                    if (!t.isEmpty()) out.add(t);
++                }
++                continue;
++            }
++            if (!(block instanceof PdfToWord.Table)) continue;
++            PdfToWord.Table t = (PdfToWord.Table) block;
++            if (t.rows == null) continue;
++            for (List<String> row : t.rows) {
++                if (row == null) continue;
++                for (String cell : row) {
++                    if (cell == null) continue;
++                    for (String part : cell.split("\n")) {
++                        String s = LastLine.norm(part);
++                        if (!s.isEmpty()) out.add(s);
++                    }
++                }
++            }
++        }
++        return out;
+     }
+ 
+     private static final class Piece {
+@@ -545,7 +647,16 @@
+         if (only == null && para.text().trim().isEmpty()) return lastY;
+         if (para.lines == null || para.lines.isEmpty()) {
+             if (only != null) return lastY;
+-            sb.append(rtrim(para.text())).append('\n');
++            String flat = rtrim(para.text());
++            // A HOISTED ANNOTATION OR FORM VALUE IS NOT A SECOND COPY OF A DRAWN LINE.
++            // Measured on 600_reviewed_invoice_with_annotations: the FreeText box's
++            // /Contents is hoisted here while its own /AP /N already draws the same sentence
++            // as a paragraph line, and the .txt carried it twice - 53 of t12's 83 characters.
++            if (last != null && !flat.trim().isEmpty() && last.alreadyDrawn(flat)) {
++                return lastY;
++            }
++            sb.append(flat).append('\n');
++            if (last != null && !flat.trim().isEmpty()) last.note(flat, Float.NaN, Float.NaN);
+             return lastY;
+         }
+         for (int li = 0; li < para.lines.size(); li++) {
+@@ -561,9 +672,9 @@
+                 if (blanks > MAX_BLANK_LINES) blanks = MAX_BLANK_LINES;
+                 for (int b = 0; b < blanks; b++) sb.append('\n');
+             }
+-            // ONE LINE, NOT THREE. See LastLine: a doubled draw is one line to a reader.
+-            if (last != null && trimmed.equals(last.text)
+-                    && Math.abs(lx - last.x) <= 0.01f && Math.abs(ly - last.y) <= 0.01f) {
++            // ONE LINE, NOT THREE. See LastLine: a doubled draw is one line to a reader, and
++            // so is one draw that reached the writer through two containers.
++            if (last != null && last.alreadyAt(trimmed, lx, ly)) {
+                 continue;
+             }
+             int pad = column(lx, charW);
+@@ -589,6 +700,7 @@
+                 last.text = trimmed;
+                 last.x = lx;
+                 last.y = ly;
++                last.note(trimmed, lx, ly);
+             }
+             // A LINE WITH NO BASELINE DOES NOT SET THE FLOW'S Y. ly is 0 when the paragraph
+             // carries no lineY at all (the seal case), and letting that 0 become lastY tells
+@@ -606,7 +718,7 @@
+      * words on a line that appears nowhere in the file.
+      */
+     private static void appendTable(StringBuilder sb, PdfToWord.Table t, float charW,
+-                                    int[] endSnap) {
++                                    int[] endSnap, LastLine last) {
+         if (t.rows == null) return;
+         // ONE END COLUMN PER TABLE COLUMN, NOT ONE PER CELL.
+         //
+@@ -702,8 +814,17 @@
+                             if (startCol > col) col = startCol;
+                         }
+                     }
++                    // THE SAME DRAWN LINE IN A SECOND CONTAINER IS STILL ONE LINE. A cell
++                    // and a paragraph line on one baseline carry the same ink, and a grid
++                    // detected twice carries it twice over. The test uses the x and the
++                    // baseline the page drew, so a repeated row (same text, different y) and
++                    // a repeated cell (same text, different x) both survive.
++                    float px = cellPartX(t, ri, ci, pi, parts.length, cellLeft(t, ri, ci));
++                    float py = cellPartY(t, ri, ci, pi, parts.length);
++                    if (last != null && last.alreadyAt(c, px, py)) continue;
+                     for (int i = 0; i < col; i++) sb.append(' ');
+                     sb.append(c).append('\n');
++                    if (last != null) last.note(c, px, py);
+                 }
+             }
+         }
+@@ -774,6 +895,14 @@
+         return cp.right;
+     }
+ 
++    /** The baseline this line of the cell was drawn on, or NaN - the same reasoning as
++     *  {@link #cellPartX}. It is the only y the two containers share, so it is what lets a
++     *  cell be compared with a paragraph line. */
++    private static float cellPartY(PdfToWord.Table t, int ri, int ci, int pi, int nparts) {
++        PdfToWord.Table.CellPara cp = cellPart(t, ri, ci, pi, nparts);
++        return cp == null ? Float.NaN : cp.baseY;
++    }
++
+     private static PdfToWord.Table.CellPara cellPart(PdfToWord.Table t, int ri, int ci, int pi,
+                                                      int nparts) {
+         if (t.paras == null || ri >= t.paras.size()) return null;

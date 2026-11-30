@@ -16125,3 +16125,11 @@
 {"t": 1796083136.500265, "ist": "05:28:56", "ev": "beat", "d": "relay: recording t12 lead"}
 {"t": 1796083144.7717805, "ist": "05:29:04", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796083146.4729865, "ist": "05:29:06", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796083150.223148, "ist": "05:29:10", "ev": "attempt", "d": "04_chars_missing -> lead"}
+{"t": 1796083150.3174834, "ist": "05:29:10", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796083150.4067347, "ist": "05:29:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796083150.9900606, "ist": "05:29:10", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796083160.2608743, "ist": "05:29:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796083162.5096629, "ist": "05:29:22", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796083162.8985002, "ist": "05:29:22", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796083165.1758156, "ist": "05:29:25", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
