@@ -140,3 +140,31 @@ Re-verified in this slot, at HEAD:
 `041122`'s `t06` is a source-side limit, not a writer fault: 127 of its 47,477 glyphs cannot be
 named from the font dictionaries (`glyph_truth.unnameable = 127`, `from_glyphs = 0`). A writer cannot
 carry a character the page never named.
+
+## 7. The population is one document — measured over all 214 PDFs
+
+A census of every corpus PDF for the three annotation subtypes whose text can reach the writer:
+
+```
+pdfs scanned: 214 | docs with FreeText/Stamp/Text: 1
+by subtype: {'FreeText': 1, 'Stamp': 1, 'Text': 1}
+  600_reviewed_invoice_with_annotations ['FreeText', 'Stamp', 'Text']
+```
+
+**One document of 214.** `600_reviewed_invoice_with_annotations` is the only file in the corpus that
+carries a `/FreeText`, a `/Stamp` or a `/Text` annotation at all. So:
+
+* the `drawnByAppearance` one-liner can change nothing anywhere else, and
+* this patch on its own buys **1 document for a ~50-minute restamp** — a poor trade alone, and the
+  reason it should be bundled, not run.
+
+**The bundle the next slot should spend its restamp on, with the corpus warm:**
+
+| change | documents it makes CLEAN | state |
+|:--|--:|:--|
+| `PATCHES/ROW-BORDER-PAIR-GUARDED-30NOV.patch` | 2 (`303_discharge_summary`, `342_packing_list`) | measured in Google 30 Nov, 46/47 → 47/47 both |
+| this annotation patch | 1 (`600_reviewed_invoice_with_annotations`, `.txt`) | after-number measured here, 8/8 PASS |
+| `PATCHES/DETERMINISTIC-ZIP-TIME-30NOV.patch` | 0 | changes no document's bytes; makes the next restamp cheap |
+| `PATCHES/P2W-COMPLETE-213-30NOV.patch` | 0 | the gate's third leg has no producer without it |
+
+Three clean documents for one restamp, and the fourth makes every restamp after it cheaper.
