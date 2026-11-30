@@ -1,8 +1,8 @@
 {
-  "baseline_started": 0,
-  "fixer_doing": "state repaired; committing",
-  "fixer_doing_since": 1796013327.399149,
-  "fixer_last_beat": 1796013327.3991504,
+  "baseline_started": 1796017439.4201708,
+  "fixer_doing": "corpus-slice: 40 of 214 converted",
+  "fixer_doing_since": 1796017378.4668207,
+  "fixer_last_beat": 1796017378.4668214,
   "fixer_started": 1796013345.1856842,
   "history": [],
   "phase": "measure",
