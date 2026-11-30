@@ -1,9 +1,9 @@
-# Fixer report - 2026-11-30 22:57
+# Fixer report - 2026-11-30 23:19
 
 ```
 # P2W Fixer - Run Report
 
-**30 Nov 2026 · slot 22:57 → running IST · 1h 01m**
+**01 Dec 2026 · slot 23:19 → running IST · 56 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,7 +15,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1 |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 1 vs ATTEMPTS.json history 2; kept change: 4 code commit(s) in this window, first: finding: the row-pitch correction has no structu vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -26,15 +26,20 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (56 still open), not a new class |
+| Working on | `18_displacement` - taken from the pending list (55 still open), not a new class |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
+| 00:14 | **lead** | 0/None | three structural narrowings of the guarded row-pitch guard built and measured by blast radius (content hash, 214 docs each): last-page-only 2 docs, nothing-flows-after 4 docs, nothing-flows-after igno |
 | 23:58 | **lead** | 0/213 | per-table snap patch: full 213-doc published-instrument measurement, 58 better 9 worse, regress.py --check refused; reverted, see FINDINGS/18-DISPLACEMENT-PER-TABLE-SNAP-MEASURED-58-9-NOT-LANDABLE-30N |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > The per-table snap patch was built, converted, and measured on all 213 documents on the published
 > instrument: 58 better, 9 worse. `regress.py --check` refused it on the 9, and rule 3 has no override,
@@ -43,9 +48,8 @@
 > rather than the 9 that finding reported. Both numbers are in the FINDINGS file. The lever is the largest
 > measured on 18_displacement and the next run's first job is to find out whether the nine are the snap or
 > prerender noise, which is a minutes-long test.
-
-### The run before this one said
-
+>
+>
 > The patch was measured, not landed, and the measurement was the whole point: it settles a contradiction
 > between two documents that has been keeping two finished documents on the shelf.
 >
@@ -155,14 +159,14 @@
 > Accounts share 23% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 28% of their significant words - a different account (the cut is 50%).
-
-Accounts share 6% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 6% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **43 min ago** |
+| Measured | **59 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -177,11 +181,11 @@ Accounts share 6% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 22:57 → running · 1h 01m |
+| Slot window | 23:19 → running · 56 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 138 |
-| Longest silence | **9.1 min** — from 23:07:50, after `converting corpus (slice 1)` |
-| Silences over 2 min | 7 |
+| Tool beats | 141 |
+| Longest silence | **7.4 min** — from 00:06:47, after `relay: reverting engine, rebuilding HEAD` |
+| Silences over 2 min | 6 |
 | Obstacles | 0 cleared · 1 parked, with the evidence to re-open them |
 | Still a wall | the agent returned an empty list of usable numbers - 57 of 213 documents scored in 1495 s, nothing measurable; |
 
@@ -191,17 +195,18 @@ Accounts share 6% of their significant words - a different account (the cut is 5
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| build - compiling the engine | **0 min** | `#` |
 | fix - diagnose and change the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **37 min** | `#############` |
+| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `##############` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
-| report - the report and the chain | **0 min** | `#` |
-| other - not attributed to a tool | **19 min** | `#######` |
+| report - the report and the chain | **5 min** | `##` |
+| other - not attributed to a tool | **9 min** | `####` |
 
-The unattributed row is 11 distinct beat(s) that matched no phase. They said:
+The unattributed row is 12 distinct beat(s) that matched no phase. They said:
 
-- `fetching corpus (6min)`
-- `building engine (javac + libs)`
-- `per-table snap patch applied, building`
+- `relay: fetching corpus (cold pod)`
+- `score-slice: slice 1 starting, 213 to go`
+- `relay: rebuilding patched engine`
 ## Best results this round
 
 | Document | Before | After | Change |
