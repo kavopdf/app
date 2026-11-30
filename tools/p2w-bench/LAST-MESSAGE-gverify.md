@@ -4,7 +4,7 @@
 
 > 206 of 214 measured in Google, 8 refused on page count. Google passes every check on 48; LibreOffice on 112 of the same 206.
 
-This run found the measuring already finished and the capability table current: it was regenerated from the committed results and came out identical to the committed copy, and the LibreOffice half sits on the same engine as the tree for every scored document, so no pair was stale. Nothing was re-measured and nothing was committed. The stage stays classify because the classifier's own table is older than the results it summarises, which is the classifier cron's file to write, not this one's.
+This run found the measuring already finished and the capability table current: it was regenerated from the committed results and came out identical to the committed copy, and the LibreOffice half sits on the same engine as the tree for every scored document, so no pair was stale. Nothing was re-measured, and the table needed no change. The stage stays classify because the classifier's own table is older than the results it summarises, which is the classifier cron's file to write, not this one's.
 
 
 | checks applied | **42, 44, 47 (mixed - a document is clean only against its own set)** |
