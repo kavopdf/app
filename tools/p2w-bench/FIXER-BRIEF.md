@@ -823,6 +823,39 @@ So: `background=true`, always. Fire it, register it, and go back to your own wor
 in `FINDINGS/` and the NEXT run reads it - that is what the directory is for. A finding you collect
 tomorrow is worth more than a run you block today.
 
+**BUT ON A SCHEDULED RUN `background=true` DOES NOT MAKE IT NON-BLOCKING, AND THIS PAGE SPENT THREE DAYS
+PRETENDING IT DID.**
+
+**`delegate_task` answers a scheduled run with *"Ran inside this turn, not in the background (a scheduled run
+has no one to answer later)"* and blocks the turn anyway.** `BLOCKERS.md` has it recorded at 2026-11-30 06:25 and
+at 2026-11-28 12:15, with the cost measured every time:
+
+| run | agents | wall clock they held |
+|---|---:|---:|
+| 23 Nov 12:16 | 1 | **27 min** |
+| 26 Nov | 1 | **38.7 min** |
+| 30 Nov 03:57 | 2 | **1,381 s + 455 s = 30.6 min** |
+| 30 Nov 05:51 | 2 | **25 + 24 = 49 min** |
+
+**49 minutes of a 99-minute slot.** That is where the attempts went, and it is the single largest reason runs
+land nothing.
+
+**So on a scheduled run the choice is real and it is yours:**
+
+- **Deploy and budget for it.** A blocking agent is worth it only when its answer is on the critical path and
+  you have the minutes. Say the number in your report.
+- **Do not deploy, and say why with the measurement.** The next run needs to know the slot was spent on the
+  corpus, not on an agent that never came back.
+
+**What you must NOT do is believe the paragraph above and fire two agents at minute three.** The rule "two
+agents in the first ten minutes" was written when backgrounding worked. **It does not work here.** A run that
+spends 49 minutes of a 99-minute slot on agents has made one attempt and will land nothing, and that is exactly
+what the last three runs did.
+
+**`--release-fixer` accepts fewer than two agents when the report states the reason and the measured cost. If
+it refuses, that is a bug in the guard, not in your decision - record it in `BLOCKERS.md` and release with
+`--force` plus the reason.**
+
 Before you deploy, one line so the wait is announced if anything goes wrong:
 
     python3 tools/p2w-bench/round.py --heartbeat --doing "deployed 2 agents, working my own angle"
