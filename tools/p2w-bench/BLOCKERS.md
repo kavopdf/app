@@ -1,3 +1,7 @@
+| when | what I was doing | the obstacle | resolved |
+|:--|:--|:--|:--|
+| 2026-11-30 | the first delegated angle: the guarded row-pitch corpus cost | the agent returned an empty list of usable numbers - 57 of 213 documents scored in 1495 s, nothing measurable; a second agent in an unattended slot repeats that cost inside the turn, and this run's own measurement is what produced the verdict | no - the same question was worked directly and answered |
+
 # BLOCKERS — what stopped a run, and what it was doing when it happened
 
 One row per obstacle that a run could not clear. INCIDENTS.md records a *document* that was
