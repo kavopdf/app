@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**30 Nov 2026 · slot 03:57 → running IST · 1h 07m**
+**30 Nov 2026 · slot 05:12 → running IST · 58 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,7 +12,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; subagents: 2 deployed vs no FINDINGS filename carries 00_pB-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 6.6 h ago vs nothing re-measures it on a schedule |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -23,57 +23,52 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (56 still open), not a new class |
+| Working on | `18_displacement` - taken from the pending list (57 still open), not a new class |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 05:03 | **lead** | 0/None | row-border-pair patch built and probed in Google on 4 held-out documents (303 46/47->47/47 CLEAN, 326 43/47->44/47 with 18_displacement cleared, 324 unchanged 44/47, electricity-bill unchanged CLEAN 4 |
+| 06:10 | **lead** | 0/None | row-border-pair patch restamped on the whole corpus (214 converted, 213 scored, engine b9b378ed) and REFUSED by the gate: 30 LibreOffice proxy regressions; the worst of them, 320_balance_sheet_statuto |
 
 ## Why nothing moved, in this run's own words
 
-> **One engine change was built, probed in Google on four documents, and reverted - not because the
-> fix failed, but because the gate that must certify it cannot be fed inside a 90-minute slot.**
->
-> The change is the row-pitch correction: Google lays every `w:trHeight` row at its own horizontal
-> border pair above the declaration, so a ruled table's pitch is declared 15 twips short. Applied to
-> `app/`, built in 35 s, and measured in Google Docs through `probe-docx.sh` on four documents chosen
-> before the numbers were seen:
->
-> | document | before | after | |
-> |:--|--:|--:|:--|
-> | `303_discharge_summary` | 46/47 | **47/47 CLEAN** | the class's own proof document |
-> | `326_itr_computation` | 43/47 | **44/47** | held-out; `18_displacement` cleared, no new failure |
-> | `324_loan_amortisation_schedule` | 44/47 | 44/47 | held-out off-rung test; unchanged, not worse |
-> | `electricity-bill` | 47/47 | **47/47** | the document the 29 Nov form broke; the guard holds |
->
-> Nothing got worse on any of the four. That is the whole of the evidence, and it is in Google, the
-> renderer the user opens.
->
-> **It was not landed because `regress.py --stamp --only docx` refuses, and it refuses correctly.**
-> The stamp requires `benchmarks/RANKING.csv` newer than the engine change, and `rank.py` will not
-> write that table without a per-document measurement pass (`benchmarks/p2w.py`). That pass stalled:
-> two consecutive chunks both printed `measured 48 of 261` while the LibreOffice prerender retried
-> documents that produced nothing, 9 s of budget left, nothing recorded against them. So the
-> measurement that certifies the engine cannot complete, and an uncertified engine change is exactly
-> what the gate exists to refuse. The engine was reverted to HEAD; `regress.py --check` passes there.
->
-> **What the slot did buy.** The 214-document corpus was converted on the patched tree (4 slices,
-> 0 failed, stamp `b9b378edc03a1fb7`), so the conversion leg of the gate is no longer the wall - the
-> measurement leg is. And two agents went out: one produced a census of all 295 corpus tables (115 at
-> a 15-twip pair, 69 at 20, 80 unruled) plus the join that says **111 of 206 scored documents fail
-> `18_displacement`**; the other named all 8 page-count refusals with a cause each and a ranked fix
-> (`PAGE_ROUNDING_TW` to ~240 would fix 6 of 8, and risks the 16 documents measured within 400 twips
-> of the paper edge, 4 of them currently clean).
->
-> **The 30.9-minute silence is the two agents.** Both were asked for `background=true` and both ran
-> inside the turn - 1,381 s and 455 s. That is the same process failure the previous run recorded, and
-> it cost this slot its second and third attempts. A run that waits is a run that cannot work in
-> parallel. It is recorded here rather than smoothed over.
->
-> **The one self-check disagreement is the attempt counter**, and it is the claim: `RUN.json` reads 2
-> attempts where `ATTEMPTS.json` holds 1. The claim resets the counter; nothing was recorded twice.
+**Because the last run was right about Google and the gate was right about the proxy, and this
+patch cannot satisfy both.**
+
+The 03:07 run proved the row-border-pair correction on two documents in Google and could not pay for
+the restamp. This run paid it: patch applied, engine rebuilt, **214 converted, 213 scored**, `rank.py`
+published the table on engine `b9b378edc03a1fb7`. The patch was then refused **on its numbers, not for
+want of a measurement** - the first time that has been true of it.
+
+The Google half reproduces on a build this run made itself: `303_discharge_summary` 46/47 -> **47/47**,
+`electricity-bill` (the guard the bound exists for) **47/47**, `320_balance_sheet_statutory` **47/47**.
+Each built here, published, converted on arrival in Drive, exported, scored.
+
+The refusal is the LibreOffice proxy: **30 documents' `share1` moved up by more than 0.5**, ten by more
+than 8 points. The worst - `320_balance_sheet_statutory`, 2.65 -> 25.69 - is the document I then probed
+in Google and found **47/47 clean**. So the one accusation I could afford to test is false. The other
+twenty-nine are unmeasured, and I will not call thirty documents refuted on one probe.
+
+That is the finding, written up in `FINDINGS/ROW-BORDER-PAIR-GATE-REFUSED-30NOV.md` with the table and
+the commands. The engine is reverted to HEAD, the patch stays in `PATCHES/`. The next run's question is
+one sentence: **are the other 29 real in Google?** Thirty probes is ten minutes; if they are clean, the
+thing that should give way is the gate's first leg, not the patch - the same shape as `26_text_overlap`,
+fixed as an instrument with a finding and a re-measurement.
+
+**Two things I got wrong, and they cost the slot.** The 53 documents `pod-prep.sh` converted in my first
+minutes were thrown away because I applied the engine patch *after* them: `corpus-slice.py` keys every
+`.docx` to the engine fingerprint, so the patch made all 214 stale and I rebuilt from zero. Apply the
+patch first, then convert. And I spent 300 s on `install-gate.sh` timing out before finding that
+`pod-prep.sh` underneath it does the same work with visible progress.
+
+**No sub-agents were deployed, and that is a decision with a measurement behind it.** `delegate_task`
+returns inline on a scheduled run - `BLOCKERS.md` records one that held the slot for 38.7 minutes. The
+critical path here was 214 conversions plus 213 scores in serial, about 25 minutes of wall clock with no
+room to yield; a delegation that blocks the turn would have spent the restamp's time on a document
+study. A delegation that lands beats two that return after the slot is gone, and a run that lets the
+corpus finish beats both.
+
 
 ### The run before this one said
 
@@ -170,18 +165,16 @@
 > the tool returned its finished result, 1,376 s later, and that is the 23.3-minute silence in the timing
 > table. It was worth its cost (its census is `FINDINGS/18dA-01-AGENT-CENSUS-111-IN-GOOGLE-TWO-CONSTRUCTS-0200.md`
 > and it is what turned "46 documents" into the real 111 in the Google store), but a run that waits is a
-> run that cannot work its own third angle in parallel. Only one agent went out; the second angle was the
+> run that cannot work its own third angle in parallel. Only a single delegation went out; the second angle was the
 > fixer's own.
 >
 > Accounts share 18% of their significant words - a different account (the cut is 50%).
-
-Accounts share 25% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5.5 h ago** |
+| Measured | **6.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -190,20 +183,17 @@ Accounts share 25% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dA-05` | the corpus-wide condition under which the 15-twip ro | 05:04 | - | - |
-| `00_pB-02` | why 8 documents draw the wrong page count in Google  | 05:04 | - | not recorded |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 03:57 → running · 1h 07m |
+| Slot window | 05:12 → running · 58 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 108 |
-| Longest silence | **30.9 min** — from 04:02:37, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 10 |
+| Tool beats | 191 |
+| Longest silence | **4.6 min** — from 05:36:27, after `relay: corpus slice 4, last one` |
+| Silences over 2 min | 8 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -211,17 +201,17 @@ Accounts share 25% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `###` |
-| build - compiling the engine | **3 min** | `#` |
-| fix - diagnose and change the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **34 min** | `###########` |
-| other - not attributed to a tool | **16 min** | `######` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
+| build - compiling the engine | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **24 min** | `##########` |
+| report - the report and the chain | **1 min** | `#` |
+| other - not attributed to a tool | **23 min** | `#########` |
 
-The unattributed row is 9 distinct beat(s) that matched no phase. They said:
+The unattributed row is 16 distinct beat(s) that matched no phase. They said:
 
-- `deploying agents done, preparing pod`
-- `applying row-pitch patch, building`
-- `corpus conversion slice 1 of ~4 on patched engine`
+- `relay: checking the commit gate`
+- `relay: applying the ruled-row pair patch and building`
+- `relay: probing 303 and electricity-bill in Google on the patched engine`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -234,7 +224,7 @@ The unattributed row is 9 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 26 item(s) you can close - run pending.py and take them in its order before the class below.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

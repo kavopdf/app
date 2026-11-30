@@ -13929,3 +13929,11 @@
 {"t": 1795995281.754554, "ist": "05:04:41", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1795995959.6272686, "ist": "05:15:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1795996414.7768402, "ist": "05:23:34", "ev": "claim", "d": "baseline claimed the slot"}
+{"t": 1796000220.3133204, "ist": "06:27:00", "ev": "beat", "d": "corpus-slice: 6 of 53 converted"}
+{"t": 1796000220.4595096, "ist": "06:27:00", "ev": "beat", "d": "corpus-slice: 12 of 53 converted"}
+{"t": 1796000220.641353, "ist": "06:27:00", "ev": "beat", "d": "corpus-slice: 18 of 53 converted"}
+{"t": 1796000220.8252716, "ist": "06:27:00", "ev": "beat", "d": "corpus-slice: 24 of 53 converted"}
+{"t": 1796000221.0108345, "ist": "06:27:01", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1796000221.1481261, "ist": "06:27:01", "ev": "beat", "d": "corpus-slice: 36 of 53 converted"}
+{"t": 1796000221.3204248, "ist": "06:27:01", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
+{"t": 1796000221.4947264, "ist": "06:27:01", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
