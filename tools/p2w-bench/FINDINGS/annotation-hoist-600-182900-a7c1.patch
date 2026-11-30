@@ -1,3 +1,13 @@
+# DO NOT APPLY. REFUTED 30 Nov 2026, measured on both instruments.
+#
+# This patch fixes the .txt (t12_word_invention 83 -> 0, 7/8 -> 8/8 PASS) and BREAKS the .docx:
+# verify_google.py 50_annotation_text goes 3/3 PASS -> 1/3 FAIL on the same document and build,
+# because it skips subtype Text and case-folds drawnByAppearance() while the check compares
+# case-sensitively. Measured, not inferred: FINDINGS/annotation-hoist-REFUTED-BY-CHECK-50-30NOV-fixer.md
+#
+# Document 600 cannot be made clean by any engine change until a human rules on that check.
+# Kept here as evidence, not as work to do. `git apply` will refuse this file, which is the point.
+#
 diff --git a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
 index ad56dac1..6bd82302 100644
 --- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
