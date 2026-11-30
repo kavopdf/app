@@ -2788,3 +2788,103 @@ automation from this run.
 `verify_google.py`, `verify_txt.py`, `regress.py` and `progress.py` are unmodified; `stage.py --set` was
 not called; no past row of PROGRESS.md was edited and no row was appended, because today already has one;
 no Drive file was read or deleted; no cron was paused; no slot was force-released.
+
+## 2026-11-30 15:22 IST - watchdog pass: nothing is stopped, the fixer ended and released its own slot, the trend row is flat for a third day, and STEP 5 is re-decided on today's restamp measurement - the wall is the engine fingerprint's granularity
+
+**The picture at the open of the pass.** `health.py` and `health.py --stalled` both exit 0 and print
+"nothing is stopped". measure-google done, 214 of 214, 13.6 h. matrix done, 214 of 214, 26.4 h, with the
+standing note that 213 of 214 carry the engine in the tree. classify superseded, 13.5 h. fix moving, 4
+attempt(s) in 3 h, age 0.0 h. txt moving, 209 clean and 5 failing, 5.5 h. `round.py` prints round 1 of
+3, phase fix, 213 of 213 documents scored, 117 open classes.
+
+**STEP 4 D did not fire, and by the end of the pass it could not have.** When the pass opened `status.py`
+returned WORKING - beacon 5 min old, doing "relay: restoring HEAD engine and corpus", this run started
+14:17 and was 56 min in, 2 attempt(s), none kept. That is a live claim, not a dead one, so no force
+release was issued. By 15:20 `status.py` returned IDLE, "no fixer claim - the slot is free", and origin
+carries commit 34a596b1 "release: fixer frees the slot". **The run ended by releasing its own slot** -
+which, on the ledger below, is the outcome that had not happened in sixty runs. STEP 4 C did not fire:
+the phase is fix, not done, so `round.py --reopen` had nothing to reopen and was not run.
+
+**The 12:20 pass's watch condition came back negative.** That pass said: "If the next pass finds another
+run dead inside prep with zero attempts, the decision to take is about the prep, not about the class."
+This pass does not find that. The 14:17 run went through corpus prep, applied a patch, converted the
+corpus, measured, recorded 2 attempts, reverted to HEAD and released the slot. Prep did not consume this
+slot; the run reached its attempts and ended cleanly.
+
+**The trend row is flat for a third day and that is the signal.** `progress.py` appended nothing, because
+today already has a row, and printed no change on any column: docx open 116 -> 116, txt failing 5 -> 5,
+Google 206 -> 206, clean 48 -> 48. docx open has read 116 on four consecutive rows (27, 28, 29 and 30
+Nov) and txt failing has read 5 since 28 Nov. Beside that row, the fixer's count this pass: 4 attempt(s)
+in 3 h, none kept.
+
+**STEP 5 - the stall is past a day, and the decision changes on a measurement taken today.** The 09:10
+and 12:20 passes decided the wall was the landing gate and that the next slot should land the per-table
+snap patch by stamping the docx table. Today's finding
+`FINDINGS/txt-tail-appearance-stream-30NOV.md` §4 prices that stamp on this pod and the price is more
+than a slot. That overturns the plan, so it is re-decided here rather than repeated.
+
+The measurement: `regress.py:108 engine_fingerprint` is one sha256 over every `engine/*.java` minus
+`TxtWriter.java`, and `RANKING.csv` carries no per-row engine id. A one-line change to `PdfToWord.java`
+therefore invalidates **all 213** docx rows, not the 9 whose bytes actually move. And the per-document
+measurement state does not travel between pods - `/scratch/work/p2w/dist2` holds 0 of 214 measurement
+files on a cold pod - so a restamp is 214 conversions plus 213 measurements from zero, and the 29 Nov
+measurement of a full pass was **54 minutes** against a 50-minute slot.
+
+**So the class is not parked, and the approach that changes is not the patch.** The per-table snap is
+measured good and stays the lead: 9 documents differ by content hash, 8 better, 0 worse, worst table
+drift 0.30 pt, so no page count can move. `classpick.py --exhaust` was not run; parking a class with a
+measured zero-regression patch would be the wrong decision dressed as a tidy one.
+
+**What is wrong is the instrument, and this is the specific fault.** A global engine fingerprint is the
+right question asked at the wrong granularity: it charges a 9-document change the price of a 213-document
+restamp, and it charges it again on every cold pod because the measurement state is pod-local. The
+instrument is not lying about the tree; it is lying about what the change costs.
+
+**What I decided.** The restamp must accumulate across slots instead of restarting at zero. Concretely:
+the per-document measurement files that a stamp produces are published with the round rather than left in
+`/scratch/work/p2w/dist2`, so the next pod starts from the last slot's count and the stamp finishes in two
+or three slots instead of never. That is a change to how the fixer records what it measured, not to
+`regress.py` and not to the engine, so it needs no edit to a file this watchdog may not touch and no
+decision from a person. Until it exists, no change to `PdfToWord.java` can land, which is why both halves
+of the pipeline are walled at once: the .txt tail is also model-side, and the finding shows all five
+remaining .txt failures are defects in the `Para` model, so `TxtWriter.java` - the one file outside the
+docx fingerprint, the one cheap door - reaches none of them.
+
+**What would overturn this.** A restamp that completes inside one slot on a pod that already holds the
+measurement files, which would make the 54 minutes a cold-pod cost rather than a structural wall and
+would put the 09:10 plan back. Or a landing route that proves the 9-document blast radius to the gate
+without a full restamp, which would make the fingerprint's granularity irrelevant. Neither has been
+measured.
+
+**A second instrument fault, recorded because three passes have quoted it.** `RUN-HISTORY.json` still
+carries the 14:17 row as `ended_how` "killed - never released the slot", 0 attempts, 0 kept - while
+`status.py` read 2 attempts on that same run and origin shows it releasing the slot at 34a596b1. The
+ledger row and the live state disagree, and the ledger is the one the 12:20 and 09:10 passes quoted when
+they concluded that force release is what reaps runs (60 rows: 42 "killed - slot cleared by a force
+release", 18 "killed - never released the slot", none ended on its own terms). That conclusion is now
+known to be at least one row wrong. What would settle it: a `RUN-HISTORY` row written from `ROUND.json` at
+release time rather than at the next claim.
+
+**No cron tool in this pass.** This watchdog's declared tool list carries no cron operation, so STEP 3
+and STEP 4 A and B did not run: no cron was listed, inspected, paused, resumed, deleted or recreated,
+and no cron id is reported because none was read. The calls it would have made, exactly:
+
+cron(action="list")
+cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50, from the HEALTH-BRIEF table
+cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10, from the same table
+
+and then, only for a stale next_fire_at or a zombie run:
+
+cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6"); cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+This is a missing tool, not a decision waiting for a person. A paused or zombie cron cannot be moved by
+automation from this run. Both fixer crons were left alone: the pair sharing one slot through
+`round.py --claim-fixer` is what survives a wedged run, and deleting one of them would put the
+silent-dead failure back.
+
+**Touched nothing else.** Nothing under `app/src/main/java/com/kavopdf/app/engine/` was read or changed;
+`verify_google.py`, `verify_txt.py`, `regress.py` and `progress.py` are unmodified; `stage.py --set` was
+not called; no past row of PROGRESS.md was edited and no row was appended, because today already has one;
+no Drive file was read or deleted; no cron was paused; no slot was force-released. `classpick.py` was run
+to read the suggestion and the rotation it advanced was reverted with `git checkout -- ROTATION.json`, so
+the next fixer run picks its class from the state it had before this pass.

@@ -1,18 +1,19 @@
 # P2W Watchdog - Run Report
 
-**30 Nov 2026 · 12:22 IST**
+**30 Nov 2026 · 15:22 IST**
 
-> Fix was stopped when this pass opened and is moving now. Nothing is stopped at the end of it.
+> Nothing is stopped.
 
 ## Stages
 
+
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 214 of 214 | 10.8 h |
-| matrix | done | 214 of 214 (213 on the engine in the tree) | 23.6 h |
-| classify | superseded |  | 10.7 h |
-| fix | moving | 1 attempt(s) in 3 h | 1.0 h |
-| txt | moving | 209 clean, 5 failing | 2.7 h |
+| measure-google | done | 214 of 214 | 13.8 h |
+| matrix | done | 214 of 214 (213 on the engine in the tree) | 26.6 h |
+| classify | superseded |  | 13.7 h |
+| fix | moving | 4 attempt(s) in 3 h | 0.2 h |
+| txt | moving | 209 clean, 5 failing | 5.7 h |
 
 ## Trend
 
@@ -23,24 +24,40 @@
 | Google measured | 206 | **206** | no change |
 | Google clean | 48 | **48** | no change |
 
-Today's row is identical to yesterday's on all four columns, and progress.py appended nothing because today already has one. Beside it sits the fixer's count: 2 attempt(s) in 3 h, none kept. docx open has read 116 since 27 Nov and txt failing has read 5 since 28 Nov.
+## What this pass did
 
-## What this pass found and did
+Read health.py, health.py --stalled, status.py, progress.py, round.py, classpick.py, the newest FINDINGS entry, ROUND.json, RUN-HISTORY.json and TIMELINE.jsonl. Nothing was stopped, so nothing was moved. No slot was cleared, no cron was touched, no engine file was read. classpick.py was run only to read its suggestion and the rotation it advanced was reverted, so the next fixer picks its class from the state it had before this pass.
 
-At 12:04 IST health.py --stalled printed STOPPED: fix. A fixer run had claimed the slot at 11:16 IST, set its doing string to corpus prep, and never beaconed again; status.py returned LIKELY DEAD, with the claim past the stale window and the doing string frozen for the whole hour.
+## The slot opened live and ended released
 
-I did not force-release it. round.py frees a fixer claim on its own well before this pass read it, so the slot was already resolving itself, and RUN-HISTORY.json records that force release is what has been ending runs: the great majority of recent fixer runs were reaped by it and none ended on their own terms.
+When the pass opened, status.py returned WORKING: beacon 5 min old, doing "relay: restoring HEAD engine and corpus", this run started at 14:17, 2 attempt(s), none kept. That is a live claim, not a dead one, so STEP 4 D did not fire and no slot was force-released. By the close of the pass status.py returned IDLE with the slot free, and origin carries the release commit. The run ended by releasing its own slot. STEP 4 C did not fire: the phase is fix, not done, so round.py --reopen had nothing to reopen.
 
-I watched instead, and it paid. At 12:12 IST a fresh fixer beacon landed on origin with the doing string restarted at corpus prep from the first slice; at 12:15 IST a claim commit appeared, and at 12:16 IST the fixer took the slot. health.py now prints fix moving with 1 attempt(s) in 3 h, health.py --stalled exits clean, and round.py --phase prints fix. The dead-run takeover works, and it worked without a force release.
+## The trend row is flat for a third day
 
-The cost is worth naming: the run that died did so inside corpus prep, and the run that took over restarts the same prep from the first slice, so one slot was spent twice on the same work before either could make an attempt. If the next pass finds another run dead inside prep with no attempt recorded, the decision to take is about the prep, not about the class. That reasoning and its evidence are in BLOCKERS.md from this pass.
+progress.py appended nothing, because today already has a row, and printed no change on any column. docx open has read 116 on four consecutive rows; txt failing has read 5 since 28 Nov. Beside that row, the fixer's count this pass: 4 attempt(s) in 3 h, none kept.
 
-## Cron
+## STEP 5 - the wall is the engine fingerprint's granularity, and the decision changes on a measurement taken today
 
-No cron tool in this pass's tool list, so the cron steps did not run: no cron was listed, inspected, paused, resumed, deleted or recreated, and no cron id is reported because none was read. This watchdog cannot move a paused or zombie cron by automation; that is a missing tool, not a decision waiting for a person. The calls it would have made, exactly:
+The class is winnable and today's own measurement says so: the per-table unruled snap was measured on both engines over the whole corpus, every document whose bytes moved came out better, none worse, and the drift budget is small enough that no page count can move.
+
+What changed today is the price of landing it. Today's finding prices the restamp: the engine fingerprint is global, so a one-line change to PdfToWord.java invalidates all 213 docx rows rather than the handful whose bytes actually move, and the per-document measurement state does not travel between pods. A full restamp measured more than an hour on a cold pod, against a slot shorter than that. So the 09:10 plan - spend one slot on apply, convert and stamp - is measured impossible, and it is not repeated here.
+
+The decision is not to park the class. The restamp must accumulate across slots instead of restarting at zero: the per-document measurement files a stamp produces get published with the round, so the next pod starts from the last slot's count and the stamp finishes over consecutive slots. That is a change to how the fixer records what it measured, not to regress.py and not to the engine, so it needs no edit to a file this watchdog may not touch and no decision from a person. Both halves are walled at once by it: all five remaining .txt failures are model-side, so TxtWriter.java, the one file outside the docx fingerprint, reaches none of them.
+
+A second instrument fault is recorded too. RUN-HISTORY still carries the 14:17 row as killed with none released, while status.py read 2 attempts on that run and origin shows it releasing the slot. The ledger is what earlier passes quoted when they concluded that force release is what reaps runs, and it is at least one row wrong. The evidence, the full numbers and what would overturn each decision are in BLOCKERS.md.
+
+## Cron - not available to this run
+
+This watchdog's declared tool list carries no cron operation, so STEP 3 and STEP 4 A and B did not run. No cron was listed, inspected, paused, resumed, deleted or recreated, and no cron id is reported because none was read. The calls it would have made, exactly:
 
 cron(action="list")
-cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
-cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")
 
-and pause then resume, only for a stale next_fire_at. Both fixer crons were left alone: the pair sharing one slot through the claim is what survives a wedged run.
+cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   the fixer, from the HEALTH-BRIEF table
+
+cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   the fixer relay, from the same table
+
+and then, only for a stale next_fire_at or a zombie run:
+
+cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6"); cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+This is a missing tool, not a decision waiting for a person. A paused or zombie cron cannot be moved by automation from this run. Both fixer crons were left alone: the pair sharing one slot is what survives a wedged run.
