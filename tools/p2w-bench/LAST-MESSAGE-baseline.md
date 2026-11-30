@@ -1,10 +1,10 @@
 # P2W Baseline - Run Report
 
-**30 Nov 2026 · 10:50 IST**
+**30 Nov 2026 · 11:58 IST**
 
 > 127 of 214 documents are at or under 1% share@5px in LibreOffice. The corpus is -9.1% closer to the 15 Nov baseline than it started.
 
-This run converted the corpus from the four release zips and measured every document with the engine as it stands in the tree, and the measurement is complete. The commit gate then refused the publish: against the table already in the repository the engine moves several documents further from the baseline, and the gate does not let a table that records a regression become the new reference. So the fresh tables sit in this report and in the Drive copy rather than in the repository; nothing was fixed, reverted or re-classified here, because measuring is this run's whole job. The slot is released for the next run.
+This run built the corpus from the release zips, converted every PDF with the engine as it stands in the tree, and measured the whole corpus rather than a chunk of it - the census ran on the same run, because the source PDFs and the produced .docx files only exist while it is measuring. The measurement is complete, and the commit gate then refused to publish it: against the table already in the repository some documents read worse, and that gate has no override. So the fresh tables are here and in the Drive copy instead of the repository, and this run did not fix, revert or re-classify anything - measuring is its whole job.
 
 ## Corpus
 

@@ -406,3 +406,5 @@
 | 30 Nov 09:00 | fixer | attempt | 18_displacement -> lead (2/3 moved) |
 | 30 Nov 10:05 | fixer | claim | fixer claimed the slot |
 | 30 Nov 11:16 | fixer | attempt | 18_displacement -> lead (0/? moved) |
+| 30 Nov 10:12 | baseline | claim | baseline claimed the slot |
+| 30 Nov 11:14 | baseline | claim | baseline claimed the slot |
