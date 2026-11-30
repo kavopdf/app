@@ -159,7 +159,37 @@ def main(argv):
         n = 20
         if "--limit" in argv:
             n = int(argv[argv.index("--limit") + 1])
-        ds = ds[:n]
+        # ROTATE. `ds[:n]` SCORED THE SAME FIRST n DOCUMENTS ON EVERY RUN, FOR EVER.
+        #
+        # ds is sorted(os.listdir(CORPUS)), so the first 60 names are the first 60 names every time.
+        # gverify calls `txt_gate.py --score 60` hourly, so it re-scored documents 1-60 hourly and
+        # never reached 61-214. Measured 30 Nov: the .txt table read "17.3 h old" and the watchdog
+        # called the stage stopped, while the scoring itself was running perfectly - it was simply
+        # running on the same sixty documents.
+        #
+        # A cursor is the cheapest correct answer, because RANKING-TXT.csv carries no per-row
+        # timestamp to sort by. It advances by n each run and wraps, so every document is reached
+        # once per ceil(len/n) runs and no document is starved.
+        _cur = 0
+        try:
+            with open(os.path.join(HERE, "txt", ".cursor"), encoding="utf-8") as _ch:
+                _cur = int(_ch.read().strip() or 0)
+        except Exception:
+            _cur = 0
+        if not ds:
+            ds = []
+        else:
+            _cur = _cur % len(ds)
+            ds = (ds + ds)[_cur:_cur + n]
+            _cur = (_cur + n) % len(ds) if len(ds) else 0
+            try:
+                os.makedirs(os.path.join(HERE, "txt"), exist_ok=True)
+                with open(os.path.join(HERE, "txt", ".cursor"), "w", encoding="utf-8") as _ch:
+                    _ch.write(str(_cur))
+            except Exception:
+                pass
+            print("  rotating: scoring %d of %d starting at the cursor, so the rest are reached "
+                  "on the next runs" % (len(ds), _cur if _cur else 0))
     rows = []
     for i, d in enumerate(ds):
         r = score(d)
