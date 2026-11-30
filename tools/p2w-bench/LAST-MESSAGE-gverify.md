@@ -1,44 +1,35 @@
-## gverify — classify done, the stage has moved to fix
+# P2W Google Verify - Run Report
 
-`stage.py` now reads **fix**, and the table it was waiting for is committed.
+**30 Nov 2026 · 19:36 IST · stage classify**
 
-    corpus  : 214 documents
-    measured: 214 through Google (206 scored, 8 refused)
-    failing : 158 documents
+> 206 of 214 measured in Google, 8 refused on page count. Google passes every check on 48; LibreOffice on 112 of the same 206.
 
-`gverify.py --report`: 214 verified, 48 pass every check offered, 158 fail at least one, 8 refused on
-page count.
+This run found the measuring already finished and the capability table current: it was regenerated from the committed results and came out identical to the committed copy, and the LibreOffice half sits on the same engine as the tree for every scored document, so no pair was stale. Nothing was re-measured and nothing was committed. The stage stays classify because the classifier's own table is older than the results it summarises, which is the classifier cron's file to write, not this one's.
 
-### What this run did
 
-`classify_google.py` regenerated `benchmarks/DEFECT-CLASSES-GOOGLE.md` from `benchmarks/gverify/` and
-`benchmarks/gverify-lo/` and it is committed and pushed. The counts did not move; only the
-table's regeneration stamp was behind `benchmarks/gverify/`, which had moved when the relay refreshed one
-verdict. The old table was accurate, its clock was not, and that is exactly what `stage.py` reads.
+| checks applied | **42, 44, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **71 of 206** |
+## Measured
 
-The capability table in `benchmarks/GOOGLE-VS-LIBREOFFICE.md` still matches `gverify.py --matrix` line
-for line: LibreOffice 112 of 206 pass, Google 48 of 206, both halves on engine f4ce54f257d15f1c.
+| | |
+|:--|--:|
+| scored | **206** |
+| refused on page count | **8** |
+| clean in Google | **48** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **112** |
 
-### The gap, by check
+## Checks Google fails and LibreOffice does not
 
-| check | LibreOffice fails | Google fails |
-|---|---:|---:|
-| `18_displacement` | 51 | 111 |
-| `04_chars_missing` | 2 | 54 |
-| `59_shape_anchor` | 16 | 51 |
-| `60_text_column_right_edge` | 15 | 48 |
-| `45_char_accuracy` | 2 | 33 |
-| `13_text_colours` | 1 | 32 |
-| `47_margins` | 15 | 27 |
-| `17_matched_runs` | 2 | 26 |
-| `44_header_footer` | 0 | 19 |
-| `26_text_overlap` | 3 | 18 |
+| check | Google | LibreOffice |
+|:--|--:|--:|
+| `18\_displacement` | **111** | 51 |
+| `04\_chars\_missing` | **54** | 2 |
+| `59\_shape\_anchor` | **51** | 16 |
+| `60\_text\_column\_right\_edge` | **48** | 15 |
+| `13\_text\_colours` | **32** | 1 |
+| `45\_char\_accuracy` | **33** | 2 |
+| `17\_matched\_runs` | **26** | 2 |
+| `44\_header\_footer` | **19** | 0 |
 
-Constructs LibreOffice honours and Google does not, in full: `44_header_footer` 19 documents,
-`10_font_sizes` 6, `32_stroke_lines` 4, `23_line_pitch` 3, `46_text_crossing_rule` 3,
-`31_pages_lost_their_text` 1, `42_justification_edges` 1.
+The first row is the class to take: `18\_displacement`, 111 documents in Google against 51 in LibreOffice.
 
-### Next
-
-Fix one class at a time, 158 documents still failing. Not this cron's stage — nothing was measured
-here, no engine code was touched.
