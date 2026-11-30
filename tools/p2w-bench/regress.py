@@ -759,6 +759,57 @@ def main(argv):
             scope = {"both": {"docx", "txt"}}.get(a.only, {x.strip() for x in a.only.split(",") if x.strip()})
         return stamp(scope or {"docx", "txt"})
     if a.check:
+        # A COMMITTED CONFLICT MARKER IS A REGRESSION, AND THIS GATE DID NOT LOOK FOR ONE.
+        #
+        # Three separate failures came from a rebase that committed its markers instead of
+        # resolving them, and none of them was caught here:
+        #
+        #   - ROUND.json was rewritten out of a conflict resolution on 29 Nov: phase went
+        #     fix -> measure, history was wiped, round reset to 1, and the file still carried
+        #     `<<<<<<< HEAD`. The fixer then stood aside on a finished phase, every run,
+        #     indefinitely - "the phase that looks busy and is idle".
+        #   - CLASS-HISTORY.jsonl and HANDOFF-ARCHIVE.jsonl carried nine markers between them,
+        #     so 315 and 625 parseable rows sat beside 6 and 3 unparseable ones. Those two files
+        #     are how one run tells the next what it did.
+        #   - A run's attempt counter was lost the same way, and the release guard reads it.
+        #
+        # A marker is not a merge artefact to tidy later: it makes a .jsonl invalid, a .json
+        # unparseable and a .py unsyntaxable, and it ships silently because nothing reads those
+        # files until something depends on them. So the gate refuses on one.
+        _bad = []
+        try:
+            # RUN GIT AT THE REPO ROOT, NOT AT THIS FILE'S DIRECTORY.
+            # `git ls-files` with cwd=tools/p2w-bench lists only that subtree, and lists it
+            # relative to itself - so joining the result onto HERE/../.. looked for
+            # <root>/TIMELINE.jsonl instead of <root>/tools/p2w-bench/TIMELINE.jsonl and every
+            # path missed. Caught by putting a marker in TIMELINE.jsonl and watching this check
+            # pass anyway: a guard that cannot fire is worse than no guard, because it reads as
+            # one.
+            _root = os.path.normpath(os.path.join(HERE, "..", ".."))
+            _files = subprocess.run(["git", "ls-files"], capture_output=True, text=True,
+                                    timeout=60, cwd=_root).stdout.split()
+            for _f in _files:
+                _fp = os.path.join(_root, _f)
+                try:
+                    with open(_fp, encoding="utf-8", errors="ignore") as _fh:
+                        for _i, _ln in enumerate(_fh, 1):
+                            _t = _ln.rstrip("\n")
+                            if _t.startswith("<<<<<<< ") or _t.startswith(">>>>>>> ") or _t == "=======":
+                                _bad.append((_f, _i))
+                                break
+                except (OSError, UnicodeError):
+                    continue
+        except Exception:
+            _bad = []
+        if _bad:
+            print("  conflict markers: %d tracked file(s) carry a committed merge marker" % len(_bad))
+            for _f, _i in _bad[:10]:
+                print("    %-52s line %d" % (_f[:52], _i))
+            print("             A marker makes a .jsonl invalid and a .json unparseable, and the")
+            print("             state files it lands in are what every other tool reads.")
+            print("             Resolve the conflict and keep BOTH sides - never pick one.")
+            print("  REFUSED. A committed conflict marker is a regression.")
+            return 1
         only = None
         if a.only:
             only = ({"docx", "txt"} if a.only == "both"
