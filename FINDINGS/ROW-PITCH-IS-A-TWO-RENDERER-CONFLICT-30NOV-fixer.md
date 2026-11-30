@@ -97,10 +97,17 @@ pitch — which is already the source pitch, 300 for 303 — is what both render
 places; the rule must stop being dropped when its side stops being a border.
 
 **What would prove this wrong:** a document whose rules are drawn as shapes and which Google then renders with
-the rules missing, or with the rules displaced from the text. That risk is real and known — `32_stroke_lines`
-records floating `<w:drawing>` rules being dropped by Google on 4 documents. The next run must prove it on one
-document (303) before it builds for the class: nil the borders, add the five rule shapes at the source's rule y,
-render in Google, and check both the row pitch (expect 15.00) and that the rules survive.
+the rules missing, or with the rules displaced from the text.
+
+**And the store already answers that, on the document the patch's own comment names.**
+`314_tender_rfp_boq` is the case the guarded patch was written around, and its comment says its two lower
+tables have `w:tblBorders` nil — "their rules exist only as page-anchored shapes". Its committed Google verdict on
+this engine (`benchmarks/gverify/314_tender_rfp_boq.json`, engine `f4ce54f257d15f1c`) is **44 of 47, and it does
+not fail `32_stroke_lines`**; its three failures are `42_justification_edges`, `60_text_column_right_edge` and
+`63_table_rows`. So on that document Google drew the shape rules and drew them where the page had them. Only
+**4 of 158** documents with failures fail `32_stroke_lines` at all, so shape-drawn rules are not being dropped in
+general. The risk is real but it is not the common case, and the next run must still prove it on 303 before
+building for the class.
 
 ## 6. Disclosures
 
