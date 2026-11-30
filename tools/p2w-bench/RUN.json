@@ -1,13 +1,13 @@
 {
- "agents": [],
- "attempts": 1,
- "class": "",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1796010047.2110465,
+ "started": "09:10",
+ "window_for_claim": 1796010047.2110465,
  "ended_ts": null,
+ "ended": null,
+ "attempts": 1,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "08:04",
- "started_ts": 1796006089.6705863
+ "agents": [
+  "18_dblast-radius-01"
+ ],
+ "docs_improved": 0
 }

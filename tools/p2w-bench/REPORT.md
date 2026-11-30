@@ -1,9 +1,9 @@
-# Fixer report - 2026-11-30 07:02
+# Fixer report - 2026-11-30 09:10
 
 ```
 # P2W Fixer - Run Report
 
-**30 Nov 2026 · slot 07:02 → 07:24 IST · 21 min**
+**30 Nov 2026 · slot 09:10 → running IST · 4 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 4 code commit(s) in this window, first: p2w: 30 Nov fixer report - the changed-bytes sho vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 7.8 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - kept change: 1 code commit(s) in this window, first: p2w: the 15-twip unruled snap buys 2 Google docu vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 9.7 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 09:10 vs TIMELINE.jsonl records the claim at 08:04, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,15 +26,56 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (58 still open), not a new class |
+| Working on | `-` - taken from the pending list (58 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 07:22 | **lead** | 0/None | not a document attempt: the changed-bytes shortcut that decides what an engine change must re-measure was measured to rotate its manifest past 51 unmeasured documents (51 changed, then 0 on the next c |
+| 09:10 | **lead** | 0/None | 15-twip unruled row snap: 51 documents move, 8 worse in LibreOffice on the guarded variant, 5 still worse on the down-only variant - net negative, reverted, finding written |
 
 ## Why nothing moved, in this run's own words
+
+> The run opened the lead the previous report left: a 29 Nov patch that took `16_right_aligned_amounts_txtpos`
+> and `22_invoice_four_columns_txtpos` from 41/42 to 42/42 in Google, blocked only by a table measured on an
+> older engine. The table was the excuse, so this run cleared it - a full 213-document score, five slices,
+> 23 minutes - and then measured the patch properly instead of trusting the two documents it was proved on.
+>
+> | variant | documents whose bytes move | 16 | 22 | worse in LibreOffice |
+> |---|--:|:--:|:--:|--:|
+> | 29 Nov, unguarded | 51 | 42/42 | 42/42 | not measured |
+> | guarded, `snapTw >= typeFloorTw` | 45 | moves | **no longer moves** | **8** |
+> | down-only, never lengthen | fewer | moves | moves | 5 of the 8 remain |
+>
+> `rank.py` on the guarded engine returned `REGRESSION: 8 document(s) worse than baseline`:
+> `68_journal_wide_table_spanning` 5.29 to 12.09, `marksheet-subject-left-marks-right` 2.15 to 7.93,
+> `purchase-order` 14.34 to 16.80, `76_devanagari_table` 6.25 to 8.04, `itr-computation-with-slab-table`
+> 38.49 to 39.93, `salary-slip-corporate` 2.45 to 3.75, `370_offer_letter` 7.63 to 8.58,
+> `600_reviewed_invoice_with_annotations` 61.86 to 62.38.
+>
+> Two guards were built and both were refuted. The first, refusing the snap when it falls under the type's own
+> line, removes only 6 of the 51 documents and removes `22`, one of the two the patch was proved on. The
+> second, snapping only downward, restores `22` and reverts three of the eight regressions, and still leaves
+> five worse. The engine was reverted to HEAD, `regress.py --check` PASSes, and nothing was committed to
+> `app/`. The finding is `FINDINGS/18-DISPLACEMENT-UNRULED-SNAP-COSTS-8-IN-LIBREOFFICE-30NOV-fixer.md`, with
+> both diffs beside it as `.patch` files.
+>
+> **The construct is not in doubt.** A 15-twip grid for unruled rows was measured in Google on two documents
+> and moved both to clean. What is wrong is the SCOPE: it is applied to every unruled pitch-binding row of
+> every table, and 51 documents move for the 2 that are known to gain. A per-row decision has now been tried
+> three ways and costs more than it buys. The untried narrowing is per-TABLE - snap only when a table's pitch
+> is one repeated value off the grid and the drift returns to zero across it - and that is the next run's
+> first attempt, aimed at a measurement rather than a guess.
+>
+> **The instrument is the real cost, and it is worth more than this patch.** `p2w.py` will measure only the
+> documents whose bytes moved: `P2W_CHANGED_ONLY=1`, 45 documents, 3 minutes. `rank.py` then refuses to
+> publish it - *"measured 45 document(s), the corpus expects 212"* - so the shortcut that exists to make a
+> 90-minute slot afford an attempt cannot produce the table the commit gate wants, and the full 23-minute
+> pass still has to happen first. That gap is why the changed-only path has never landed a change, and it is
+> the one thing here that would pay for itself on every future run.
+
+### The run before this one said
 
 > Two agents were deployed first, on the class with the most leverage. The first root-caused
 > `18_displacement` and returned a law: a table row passes in Google when its pitch is a multiple of
@@ -70,9 +111,8 @@
 > and `22_invoice_four_columns_txtpos` (41/42 -> 42/42, `n_out` 24->0 and 41->0) is still unlanded.
 > Apply it, convert, `--record` (now trustworthy), score only what it lists, `rank.py`, `--stamp`.
 > That is the first attempt that fits in a slot.
-
-### The run before this one said
-
+>
+>
 >
 >
 >
@@ -252,14 +292,16 @@
 > Accounts share 25% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 16% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 16% of their significant words - a different account (the cut is 50%).
 
-Accounts share 16% of their significant words - a different account (the cut is 50%).
+Accounts share 15% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **7.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **9.7 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -270,18 +312,16 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dResearch-02` | root-cause 18_displacement and return one falsifiabl | 07:22 | - | - |
-| `18_dExplore-01` | independently falsify the 15-twip rung law against t | 07:22 | - | - |
+| `18_dblast-radius-01` | diff the emitted w:trHeight for all 214 documents un | 09:13 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 07:02 → 07:24 · 21 min |
+| Slot window | 09:10 → running · 4 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 35 |
-| Longest silence | **15.9 min** — from 07:05:11, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
+| Tool beats | 15 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -289,11 +329,9 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| build - compiling the engine | **0 min** | `#` |
-| fix - diagnose and change the engine | **15 min** | `################` |
-| record - attempt, handoff, class rows | **1 min** | `##` |
-| report - the report and the chain | **1 min** | `##` |
+| build - compiling the engine | **0 min** | `###` |
+| record - attempt, handoff, class rows | **1 min** | `########` |
+| report - the report and the chain | **2 min** | `###########` |
 ## Best results this round
 
 | Document | Before | After | Change |
