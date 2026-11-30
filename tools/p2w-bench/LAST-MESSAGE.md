@@ -93,7 +93,18 @@ old .txt files and reports nothing moved.
 
 ## Subagents
 
-*None deployed this run.*
+**Two, and both returned in-turn rather than in the background** (this is an unattended run, so there is
+nobody to answer a later result - the platform ran them inline).
+
+* **`class-shortlist` (Explore)** - read `DOCS-ROOT-CAUSES-24NOV.md`, the six newest `FINDINGS/`, `gaps.py`,
+  `classpick.py --leverage` and `pending.py`, and ranked the five open docx classes by open documents,
+  engine-vs-check locus and recorded mechanism. It confirmed `18_displacement` is the largest prize (111
+  open, leverage 53.2) and that its fix is written, applies clean and is already Google-measured - and it
+  flagged that `59_shape_anchor` has **zero** engine defects and that `60`'s two engine levers are measured
+  to buy nothing. That is why this run did not spend the slot on a new docx construct.
+* **`t12 invention diagnosis` (general-purpose)** - read `TxtWriter.java` and `PdfToWord.writeTxt()` and
+  named the duplicated-container mechanism and the patch this run then compiled and measured. Its patch was
+  **uncompiled and unmeasured when it arrived**; every number in the section above is this run's own.
 
 ## Timing
 
