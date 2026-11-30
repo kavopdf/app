@@ -2561,3 +2561,79 @@ cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6"); cron(action="resume"
 This is a missing tool, not a decision waiting for a person. A paused or zombie cron cannot be moved by
 automation from this run, and nothing else in the system reports a paused cron. Both fixer crons were left
 alone: the pair sharing one slot through round.py --claim-fixer is what survives a wedged run.
+
+## 2026-11-30 06:20 IST - watchdog pass: the fixer could not land because its STEP 1 never fetched the corpus. Fixed in the brief.
+
+**The picture.** health.py --stalled exited 1 and printed STOPPED: txt. measure-google done 214 of 214
+at 4.5 h; matrix done 214 of 214 at 17.3 h; classify superseded at 4.4 h; fix moving with 2 attempt(s)
+in 3 h at 2.2 h; txt stopped, 209 clean and 5 failing at 17.1 h. round.py --phase prints fix. The trend
+row appended today reads docx open 116, txt failing 5, google 206 clean 48 - unchanged from 29 Nov on
+all four columns, and docx open has not moved since 27 Nov.
+
+**The slot is held by a live run, not a dead one, and it was not released.** status.py verdict SILENT,
+claim 14 min old, this run started 05:51, 0 attempt(s). RUN-HISTORY.json shows the three runs before it
+ending `killed - slot cleared by a force release`, `killed - slot cleared by a force release` and
+`killed - never released the slot`. That is the failure the 21 Nov row at the top of this file already
+describes: a run doing corpus fetch, engine build and conversion writes no beacon, so status.py calls it
+SILENT and something force-releases it mid-work. STEP 4 D did not fire - a claim 14 min old is not the
+>1 h with `ended_at` null that the brief defines as a zombie, and taking the slot from a working run is
+what killed the last three. STEP 4 C did not fire: the phase is fix, not done, so `round.py --reopen`
+had nothing to reopen and was not run.
+
+**STEP 5 - the approach was wrong, and this is the wrong approach.** The stall is now older than a day
+and three passes have called it "a fixer-slot job". It is not. `regress.py --check` is the pre-commit
+hook, and on a fresh clone it refuses every engine change for a reason no fixer can get past from inside
+STEP 1. Measured this pass, in order, on one clone:
+
+* no prep: `corpus : could not be built (1) - the .docx checks cannot run` / `no corpus PDFs found -
+  run corpus-fetch.sh first` / `REFUSED`.
+* after `bash tools/p2w-bench/corpus-fetch.sh` (214 PDFs, 213 scored in RANKING.csv, 0 missing):
+  still `REFUSED`, now `no java on PATH and no JAVA_HOME - run jdk-fetch.sh`.
+* after `bash tools/p2w-bench/jdk-fetch.sh` and `bash tools/p2w-bench/build-engine.sh` (engine built,
+  ConvertAll ready): `PASS - nothing got worse in both formats, and the table matches this engine`,
+  with `google-safe` listed under CHECKS THAT DID NOT RUN.
+
+So the gate was never the wall. FIXER-BRIEF.md STEP 1 named `build-engine.sh` and nothing else, and
+`build-engine.sh` fetches its own JDK - which is why the build succeeded, the run looked healthy, and the
+commit was then refused for a corpus the brief never told it to fetch. Attempts were recorded, nothing
+was kept, and each run was killed as dead while it was doing the prep that would have let it land.
+
+**What I changed, and it is a brief, not an engine.** FIXER-BRIEF.md STEP 1 now runs
+`corpus-fetch.sh`, `jdk-fetch.sh` and `build-engine.sh`, with the three measurements above written
+under it. Nothing under `app/src/main/java/com/kavopdf/app/engine/` was touched, `verify_google.py`,
+`verify_txt.py`, `regress.py` and `progress.py` are unmodified, `stage.py --set` was not called, and no
+Drive file was read or deleted.
+
+**Why the class is still not parked.** A measured patch with a working result is on disk
+(`FINDINGS/28dAtxt-01-T12-ANNOTATION-SURPLUS-IS-83-28NOV-relay.md`), and `classpick.py --exhaust` would
+retire a class that has a fix. The blocker was never the class; it was that no fix could be committed.
+
+**What would overturn this.** A fixer run that runs the three STEP 1 commands, reaches `regress.py
+--check` PASS, and still keeps 0 - that puts the wall back at the measurement, not the prep. Or a run
+that lands its fix without `corpus-fetch.sh`, which would mean the pod it runs on already has the corpus
+and this row describes a pod difference rather than a brief defect.
+
+**No cron tool in this pass.** This watchdog's declared tool list carries no cron operation, so STEP 3
+and STEP 4 A and B did not run: no cron was listed, inspected, paused, resumed, deleted or recreated,
+and no cron id is reported because none was read. The calls it would have made, exactly:
+
+cron(action="list")
+cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50, from the HEALTH-BRIEF table
+cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10, from the same table
+
+and then, only for a stale next_fire_at or a zombie run:
+
+cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6"); cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+This is a missing tool, not a decision waiting for a person. A paused or zombie cron cannot be moved by
+automation from this run, and nothing else in the system reports a paused cron. Both fixer crons were
+left alone: the pair sharing one slot through `round.py --claim-fixer` is what survives a wedged run.
+
+**One instrument lags and it is health.py's fix row, not the fixer.** health.py reads the beacon
+`ROUND.json` records at claim time and printed fix stopped on a 22 min gap; status.py, reading the live
+beacon, printed verdict WORKING with a beacon 2 min ago and `doing: "corpus-slice: 48 of 53 converted"`.
+The run is alive and doing STEP 1 prep. That is the same 20-minute silent window the 21 Nov row at the
+top of this file describes, and it is why the row reads stopped while the run is working. health.py was
+not edited - a state label is a measurement, and changing one to look better is the thing this file
+exists to prevent. What would overturn this: a beacon gap on a run that is not in corpus prep, which
+would make the gap a real wedge rather than the prep window.
