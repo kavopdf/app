@@ -31,7 +31,7 @@ At 12:04 IST health.py --stalled printed STOPPED: fix. A fixer run had claimed t
 
 I did not force-release it. round.py frees a fixer claim on its own well before this pass read it, so the slot was already resolving itself, and RUN-HISTORY.json records that force release is what has been ending runs: the great majority of recent fixer runs were reaped by it and none ended on their own terms.
 
-I watched instead, and it paid. At 12:42 IST a fresh beacon landed on origin with corpus prep restarted from the first slice, and at 12:45 IST a new claim commit appeared. health.py now prints fix moving with 1 attempt(s) in 3 h, health.py --stalled exits clean, and round.py --phase prints fix. The dead-run takeover works and it worked without a force release.
+I watched instead, and it paid. At 12:12 IST a fresh fixer beacon landed on origin with the doing string restarted at corpus prep from the first slice; at 12:15 IST a claim commit appeared, and at 12:16 IST the fixer took the slot. health.py now prints fix moving with 1 attempt(s) in 3 h, health.py --stalled exits clean, and round.py --phase prints fix. The dead-run takeover works, and it worked without a force release.
 
 The cost is worth naming: the run that died did so inside corpus prep, and the run that took over restarts the same prep from the first slice, so one slot was spent twice on the same work before either could make an attempt. If the next pass finds another run dead inside prep with no attempt recorded, the decision to take is about the prep, not about the class. That reasoning and its evidence are in BLOCKERS.md from this pass.
 

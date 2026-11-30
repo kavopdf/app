@@ -2737,8 +2737,9 @@ about to free itself anyway.
 
 **What I did instead was watch, and the watch paid.** The :10 relay window opened and produced nothing
 for the first minutes - no commit, no claim, `ROUND.json` unchanged on origin - so I kept reading rather
-than concluding. At 12:42 IST a fresh beacon landed on origin with the doing string restarted at
-"corpus-slice: 40 of 214 converted", and at 12:45 IST a new claim commit appeared. A run had taken the
+than concluding. At 12:12 IST a fresh fixer beacon landed on origin with the doing string restarted at
+"corpus-slice: 40 of 214 converted"; at 12:15 IST a claim commit appeared, and at 12:16 IST the fixer
+took the slot (`aeb01e05`). A run had taken the
 slot and begun corpus prep from the first slice. `health.py` now prints fix moving, 1 attempt(s) in 3 h,
 age 1.0 h; `health.py --stalled` exits 0 and `round.py --phase` still prints fix. **The dead-run takeover
 works, and it works without a force release** - which is evidence for the brief's claim that the relay
