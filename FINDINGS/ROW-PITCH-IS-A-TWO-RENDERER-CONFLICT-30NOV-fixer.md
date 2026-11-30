@@ -129,3 +129,25 @@ Probe file ids, all trashed:
 `12fwtzYu2ERaOKADYxPollBXcOX293mGq`, `1hVdpUUhTtIjmfOhU_Sks9dAfcXliik-BTjCdJ6rVMgs`,
 `1fX36TQAH3yOAb5gqrwLxdG6a4NxHdKeA`, `1Ey2GDzGeMNz9aGJ_ySPa4d24dxBtd1O1A_rOUXJNaI8`,
 `1XRDmv7WPUse32cke7l9S9wDkvD1aD7VB`, `1ibeJqaJzmgCFME7skNSdHBTg_7Fo8ZhcCdAxpFH7QgQ`.
+
+## 5a. And it is already in production: `314_tender_rfp_boq`, measured in Google
+
+`314_tender_rfp_boq` carries three tables. Its first has real `w:tblBorders` (`sz=3`, declared 320); its second
+and third have **all six sides `nil`** with declared 300, and their rules exist only as page-anchored shapes. The
+last table's rows, read off the source PDF, a LibreOffice render of the same `.docx`, and a Google Doc made from
+it this run:
+
+| renderer | last-table row tops (pt) | pitch | document's last line |
+|:--|:--|--:|--:|
+| source PDF | 368.00, 383.00, 398.00, 413.00 | **15.00** | 776.57 |
+| LibreOffice | 368.10, 383.10, 398.10, 413.10 | **15.00** | 776.80 |
+| Google Docs | 366.56, 381.72, 396.72, 411.72 | **15.00** | 774.61 |
+
+Declared 300, laid 15.00 in Google — not 15.75. **The pair is zero where the borders are nil, and both renderers
+then lay the declared pitch.** The document's own store verdict is 44 of 47 with no `32_stroke_lines` failure, so
+the shape-drawn rules survived the Google import too. The fix form is not a proposal; it is what two tables of a
+scored document already do, and it is 2 pt from the source at the foot of the page where a bordered table pays
+0.75 pt a row.
+
+Probe ids from this measurement, both trashed by exact id: `133EEFTEPy0yDyurnDixKggf-CzipZk_W`,
+`1yqG6BSw_oiGzxdCmXtouRLtunS_SnDM2c0R7ae4FhfY`.
