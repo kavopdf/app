@@ -13996,3 +13996,14 @@
 {"t": 1796000221.3204248, "ist": "06:27:01", "ev": "beat", "d": "corpus-slice: 42 of 53 converted"}
 {"t": 1796000221.4947264, "ist": "06:27:01", "ev": "beat", "d": "corpus-slice: 48 of 53 converted"}
 {"t": 1796000756.0909765, "ist": "06:35:56", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796000759.4210427, "ist": "06:35:59", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1796000759.5337193, "ist": "06:35:59", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796000759.6353562, "ist": "06:35:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796000760.3119028, "ist": "06:36:00", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796000760.8473032, "ist": "06:36:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796000763.8957238, "ist": "06:36:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796000767.0323734, "ist": "06:36:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796000770.531739, "ist": "06:36:10", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1796000770.6547542, "ist": "06:36:10", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796000770.7748249, "ist": "06:36:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796000771.716843, "ist": "06:36:11", "ev": "killed", "d": "dead claim cleared by force release"}

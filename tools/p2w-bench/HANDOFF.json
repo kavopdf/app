@@ -2,10 +2,6 @@
  "plan": "",
  "notes": [
   {
-   "at": "10:46",
-   "text": "agent deployed: 60 and font-metric family: only 2 of 5 solo-60 documents are earned; 04/45/13/17 are not one construct; 14 refutations tabulated /  - "
-  },
-  {
    "at": "11:50",
    "text": "attempt 145 on 18_displacement -> reverted (0/42 moved)"
   },
@@ -240,9 +236,13 @@
   {
    "at": "06:34",
    "text": "agent deployed: regression probe: 14 docs unpatched vs patched in Google, found 314 at 44/47 -> 41/47, proved the 3 named regression classes byte-identical in trHeight /  - "
+  },
+  {
+   "at": "06:35",
+   "text": "attempt 157 on 18_displacement -> lead"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 26 item(s) you can close - run pending.py and take them in its order before the class below. ",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 28 item(s) you can close - run pending.py and take them in its order before the class below. ",
  "agents": [
   {
    "id": "00_pB-01",
@@ -523,8 +523,8 @@
  ],
  "run": {
   "started": "05:51",
-  "ended": null,
-  "ended_how": null
+  "ended": "06:36",
+  "ended_how": "forced"
  },
  "history": [
   {
@@ -564,6 +564,11 @@
   },
   {
    "at": "03:53",
+   "how": "forced",
+   "plan": ""
+  },
+  {
+   "at": "06:36",
    "how": "forced",
    "plan": ""
   }
