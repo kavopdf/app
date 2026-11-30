@@ -1,9 +1,9 @@
-# Fixer report - 2026-11-30 07:02
+# Fixer report - 2026-11-30 08:04
 
 ```
 # P2W Fixer - Run Report
 
-**30 Nov 2026 · slot 07:02 → 07:24 IST · 21 min**
+**30 Nov 2026 · slot 08:04 → running IST · 19 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 4 code commit(s) in this window, first: p2w: 30 Nov fixer report - the changed-bytes sho vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 7.8 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 8.8 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,15 +26,14 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (58 still open), not a new class |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 07:22 | **lead** | 0/None | not a document attempt: the changed-bytes shortcut that decides what an engine change must re-measure was measured to rotate its manifest past 51 unmeasured documents (51 changed, then 0 on the next c |
+| Working on | `-` - taken from the pending list (58 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Two agents were deployed first, on the class with the most leverage. The first root-caused
 > `18_displacement` and returned a law: a table row passes in Google when its pitch is a multiple of
@@ -70,9 +69,8 @@
 > and `22_invoice_four_columns_txtpos` (41/42 -> 42/42, `n_out` 24->0 and 41->0) is still unlanded.
 > Apply it, convert, `--record` (now trustworthy), score only what it lists, `rank.py`, `--stamp`.
 > That is the first attempt that fits in a slot.
-
-### The run before this one said
-
+>
+>
 >
 >
 >
@@ -252,14 +250,14 @@
 > Accounts share 25% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 16% of their significant words - a different account (the cut is 50%).
-
-Accounts share 16% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 16% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **7.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -268,20 +266,16 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dResearch-02` | root-cause 18_displacement and return one falsifiabl | 07:22 | - | - |
-| `18_dExplore-01` | independently falsify the 15-twip rung law against t | 07:22 | - | - |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 07:02 → 07:24 · 21 min |
+| Slot window | 08:04 → running · 19 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 35 |
-| Longest silence | **15.9 min** — from 07:05:11, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
+| Tool beats | 23 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -289,11 +283,8 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| build - compiling the engine | **0 min** | `#` |
-| fix - diagnose and change the engine | **15 min** | `################` |
-| record - attempt, handoff, class rows | **1 min** | `##` |
-| report - the report and the chain | **1 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `########` |
+| build - compiling the engine | **3 min** | `##############` |
 ## Best results this round
 
 | Document | Before | After | Change |

@@ -1,9 +1,9 @@
 {
   "baseline_started": 1796006547.3432982,
-  "fixer_doing": "relay: running diagnostics",
-  "fixer_doing_since": 1796007238.6153822,
+  "fixer_doing": "corpus-slice: 53 of 53 converted",
+  "fixer_doing_since": 1796009395.403609,
   "fixer_engine_at_claim": "f6814b7a",
-  "fixer_last_beat": 1796002484.9997349,
+  "fixer_last_beat": 1796009395.4036098,
   "fixer_started": 1796007256.720594,
   "history": [
     {
