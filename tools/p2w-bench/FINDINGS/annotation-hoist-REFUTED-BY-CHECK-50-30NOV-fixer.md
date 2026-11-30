@@ -11,8 +11,14 @@ The previous run's report ends with an instruction to the next run:
 
 **Do not do that.** The patch was measured against the `.txt` instrument only. Measured against the
 `.docx` instrument, on the same document and the same build, it turns a Google check that passes into
-a check that fails. Applied as written it would have been refused by `regress.py --check` - or worse,
-landed and taken a document that is currently 41/42 to 40/42.
+a check that fails.
+
+What the gate would have done with it, stated as mechanism rather than as a measurement I did not
+make: `PdfToWord.java` is in both engine fingerprints, so the patch changes the fingerprint and
+`regress.py --check` refuses a table measured on the old one - a full 54-minute pass is the price of
+even asking. And that pass would then have shown 600 losing `50_annotation_text`, because a document
+that fails a Google check is a document that got worse, and leg 3 refuses those too. **The patch could
+not have landed, and the 54 minutes spent earning the right to try it would have bought a regression.**
 
 ## The measurement
 
