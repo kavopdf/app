@@ -1,20 +1,16 @@
 {
-<<<<<<< Updated upstream
- "agents": [],
- "attempts": 2,
- "class": "18_displacement",
+ "agents": [
+  "18_dA-01",
+  "gateB-01"
+ ],
+ "attempts": 1,
+ "class": "",
  "docs_improved": 0,
- "ended": "21:04",
- "ended_ts": 1796052843.8225608,
-=======
- "started_ts": 1796049147.0346036,
- "started": "20:02",
- "window_for_claim": 1796049147.0346036,
- "ended_ts": null,
  "ended": null,
- "attempts": 0,
->>>>>>> Stashed changes
+ "ended_ts": null,
  "kept": 0,
- "agents": [],
- "docs_improved": 0
+ "needs_human": 0,
+ "obstacles_cleared": 0,
+ "started": "21:15",
+ "started_ts": 1796053558.8178525
 }

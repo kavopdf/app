@@ -2,10 +2,6 @@
  "plan": "",
  "notes": [
   {
-   "at": "18:12",
-   "text": "attempt 147 on 18_displacement -> partial (2/26 moved)"
-  },
-  {
    "at": "18:13",
    "text": "attempt 25 on 60_text_column_right_edge -> error"
   },
@@ -238,36 +234,16 @@
    "text": "attempt 166 on 18_displacement -> lead"
   },
   {
-   "at": "21:17",
-   "text": "attempt 167 on 18_displacement -> lead"
+   "at": "21:16",
+   "text": "agent deployed: 18_displacement / A - narrow the guarded row-border patch to the failing rows only"
+  },
+  {
+   "at": "21:16",
+   "text": "agent deployed: gate / B - find or write the producer of benchmarks/RANKING.csv"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below. ",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 25 item(s) you can close - run pending.py and take them in its order before the class below. ",
  "agents": [
-  {
-   "id": "18_dA-02",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "consolidate one falsifiable engine change and prediction",
-   "expected": "12:35",
-   "deployed": "18:15",
-   "status": "landed",
-   "finding": "2 docs 46/47->47/47 in Google; landing blocked by soffice",
-   "deployed_at": "2026-11-29T18:15",
-   "landed_at": "2026-11-29T18:15"
-  },
-  {
-   "id": "60_tA-02",
-   "class": "60_text_column_right_edge",
-   "angle": "A",
-   "question": "audit right-tab patch against current DocxWriter",
-   "expected": "12:35",
-   "deployed": "18:15",
-   "status": "landed",
-   "finding": "right-tab refuted in Google",
-   "deployed_at": "2026-11-29T18:15",
-   "landed_at": "2026-11-29T18:15"
-  },
   {
    "id": "00_pA-01",
    "class": "00_page_count",
@@ -513,12 +489,34 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-11-30T12:38"
+  },
+  {
+   "id": "18_dA-01",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "narrow the guarded row-border patch to the failing rows only",
+   "expected": "Read app/src/main/java + FINDINGS/18-DISPLACEMENT-GUARDED-PATCH-PRICED-AND-REVERTED-30NOV-fixer.md section 4. Produce an exact Java patch that engages only when the source pitch is off Google's 0.75pt grid AND the row is the first after a page break. State how many of the 214 corpus docs it would touch and why. Write to FINDINGS/.",
+   "deployed": "21:16",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-11-30T21:16"
+  },
+  {
+   "id": "gateB-01",
+   "class": "gate",
+   "angle": "B",
+   "question": "find or write the producer of benchmarks/RANKING.csv",
+   "expected": "The commit gate's third leg reads benchmarks/RANKING.csv and no script is known to write it. Find the producer in tools/ (grep for RANKING.csv), determine its exact command and inputs, and either run it or write the missing script. Report the exact command, its runtime, and whether regress.py --check then passes its third leg.",
+   "deployed": "21:16",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-11-30T21:16"
   }
  ],
  "run": {
-  "started": "18:56",
-  "ended": "21:04",
-  "ended_how": "forced"
+  "started": "21:15",
+  "ended": null,
+  "ended_how": null
  },
  "history": [
   {
