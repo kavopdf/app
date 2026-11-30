@@ -399,7 +399,52 @@ def download_source(result):
                      "nor downloaded_file_content.s3url (%s)" % detail)
 
 
+def _stamp_vs_tree():
+    """(stamp_engine, tree_fingerprint) - the two quantities a verdict's `engine` must reconcile.
+
+    MEASURED 30 NOV, AND IT IS A MISATTRIBUTION THE GATE CANNOT SEE.
+
+    `_engine_now()` reads /scratch/work/p2w/.stamp, and corpus-convert.py writes that file only when
+    a conversion run finishes its last slice. A run killed between slices leaves `out/` holding .docx
+    from two engines and `.stamp` describing the OLDER one. That happened today: pod-prep converted
+    164 of 214 documents on engine 072b500a4f61de28, was killed at its time limit, and `.stamp` still
+    read f4ce54f257d15f1c. Three documents were then collected and written as
+
+        "engine": "f4ce54f257d15f1c"     (what .stamp said)
+
+    on .docx that engine f4ce54f257d15f1c never produced. regress.py compares the TABLE's stamp with
+    the tree, so a verdict stamped with a stale build passes the gate describing an engine that no
+    longer exists - the one attribution error the gate is not built to catch, because it trusts this
+    field.
+
+    Both halves are the same quantity by construction: corpus-convert.py stamps with
+    engine_sources("docx") and regress.engine_fingerprint("docx") hashes the same files, which is why
+    they can be compared at all. A disagreement means the bytes in `out/` are not the tree's bytes, so
+    a verdict about them cannot be credited to the tree. Refuse; do not guess.
+    """
+    try:
+        stamp = (json.load(open("/scratch/work/p2w/.stamp", encoding="utf-8")).get("engine") or "")[:16]
+    except Exception:
+        stamp = ""
+    tree = ""
+    try:
+        import regress as _rg
+        tree = _rg.engine_fingerprint("docx") or ""
+    except Exception:
+        pass
+    return stamp, tree
+
+
 def collect(name, url):
+    # THE VERDICT IS ABOUT A .DOCX, SO THE ENGINE THAT BUILT IT IS PART OF THE RECORD.
+    # Checked before the work, not after: a refusal costs a second, a misattributed verdict costs
+    # the next run a re-measurement it does not know it owes. See _stamp_vs_tree().
+    _stamp, _tree = _stamp_vs_tree()
+    if _stamp and _tree and _stamp != _tree:
+        print("REFUSED: %s - out/ was built by engine %s, the tree is %s" % (name, _stamp, _tree))
+        print("          a verdict now would credit an engine that did not produce these bytes.")
+        print("          Rebuild the corpus (tools/p2w-bench/pod-prep.sh), then collect.")
+        return 5
     src = os.path.join(CORPUS, name + ".pdf")
     docx = os.path.join(OUT, name + ".docx")
     if not os.path.exists(src) or not os.path.exists(docx):

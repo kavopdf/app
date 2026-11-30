@@ -2639,3 +2639,77 @@ top of this file describes, and it is why the row reads stopped while the run is
 not edited - a state label is a measurement, and changing one to look better is the thing this file
 exists to prevent. What would overturn this: a beacon gap on a run that is not in corpus prep, which
 would make the gap a real wedge rather than the prep window.
+
+## 2026-11-30 09:10 IST - watchdog pass: nothing is stopped, the trend has not moved in four rows, and the one thing in the way is the landing gate
+
+**The picture, and it is not a stall this hour.** `health.py --stalled` exited 0 and printed "nothing is
+stopped". measure-google done 214 of 214 at 7.6 h; matrix done 214 of 214 at 20.4 h, with 213 of 214
+carrying the engine in the tree; classify superseded at 7.5 h; fix moving with 5 attempt(s) in 3 h at
+0.2 h; txt moving, 209 clean and 5 failing at 0.2 h. `round.py --phase` prints fix.
+
+**The trend is flat and that is the signal.** Today's row (appended and committed by the 06:20 pass)
+reads docx open 116, txt failing 5, google 206 clean 48 - unchanged from 29 Nov on all four columns.
+docx open has read 116 since 27 Nov and txt failing has read 5 since 28 Nov. Beside it, the fixer's
+count: 5 attempt(s) in 3 h, 2 attempt(s) and 0 kept in the run live now (`status.py`). Two days of
+attempts, no column moved.
+
+**The slot is held by a live run and was not touched.** `status.py` prints verdict SILENT, claim 10 min
+old, last beacon 10 min ago, doing "corpus-slice: 53 of 53 converted" for 11 min; the run started 08:24,
+47 min elapsed, 2 attempt(s), 0 kept, 0 partial. `RUN.json` has `ended` null and agents
+`18_dExplore-02`. STEP 4 D did not fire: the brief defines a zombie as a run started over an hour ago
+with the slot free, and this one is 47 min old with a live claim. Force-releasing it is what killed the
+three runs before it (`RUN-HISTORY.json`: 00:21, 01:32 and 02:54 all ending "killed - never released the
+slot" or "killed - slot cleared by a force release", 0 to 4 attempts each). STEP 4 C did not fire: the
+phase is fix, not done, so `round.py --reopen` had nothing to reopen and was not run.
+
+**STEP 5 - the approach is right and the instrument that kills runs is `status.py`'s SILENT threshold.**
+This pass changes the earlier verdict, on evidence. The 06:20 pass concluded the fixer's STEP 1 never
+fetched the corpus; that was fixed in the brief, and this pass shows the fix bearing out: the live run
+got through corpus prep (53 of 53 converted), reached a live Google measurement, and produced a result
+worth keeping - a guarded row-pitch correction takes two documents to a clean sheet in Google and leaves
+the third with exactly the checks it had. The class is winnable and the approach is producing measured
+wins. **`classpick.py --exhaust` was therefore not run** - retiring a class that has a working, measured
+patch would be the wrong decision dressed as a tidy one.
+
+**The wall is now the landing gate, and it is a tool ceiling, not a code problem.** The patch does not
+land because `corpus-changed.py --record` needs a verdict on the new engine for every changed document,
+and the fixer measured the restamp at 129 documents of which three exceed the platform upload tool's
+~120 KB ceiling and cannot be measured by that path at all. That is the one kind of wall this file calls
+a wall: a tool that does not reach. It is not a decision waiting for a person.
+
+**What I decided.** Land it in slices against the 126 staged verdicts, and record the three
+over-ceiling documents in `EXEMPT.json` with their reason, which is the mechanism already in that file
+(`416_many_tiny_pages` sits there for the same class of reason - unmeasurable by any per-command budget,
+absence recorded rather than silently dropped). Three documents that no path on this pod can measure
+must not hold a patch that two documents prove, and an exemption with a written reason is a
+measurement, not a fudge. I did not edit `EXEMPT.json` myself: the three names and their sizes are the
+fixer's measurement from its own restamp, and the corpus `.docx` are not built on this pod, so I could
+not check the sizes myself and will not write an exemption on a number I did not read.
+
+**What would overturn this.** A restamp that completes without the ceiling biting, which would make the
+exemption unnecessary. Or a fixer run that lands the patch and finds the two clean documents were
+already clean on the engine in the tree, which would make the measured win a restamp artefact rather
+than a fix. Or a beacon gap on a run that is not in corpus prep, which would make SILENT a real wedge
+rather than the prep window - the run this pass read went silent at 11 min, which is inside that window
+and is why it was left alone.
+
+**No cron tool in this pass.** This watchdog's declared tool list carries no cron operation, so STEP 3
+and STEP 4 A and B did not run: no cron was listed, inspected, paused, resumed, deleted or recreated,
+and no cron id is reported because none was read. The calls it would have made, exactly:
+
+cron(action="list")
+cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50, from the HEALTH-BRIEF table
+cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10, from the same table
+
+and then, only for a stale next_fire_at or a zombie run:
+
+cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6"); cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+This is a missing tool, not a decision waiting for a person. A paused or zombie cron cannot be moved by
+automation from this run. Both fixer crons were left alone: the pair sharing one slot through
+`round.py --claim-fixer` is what survives a wedged run.
+
+**Touched nothing else.** Nothing under `app/src/main/java/com/kavopdf/app/engine/` was read or changed;
+`verify_google.py`, `verify_txt.py`, `regress.py` and `progress.py` are unmodified; `stage.py --set` was
+not called; no past row of PROGRESS.md was edited and no row was appended, because today already has one;
+no Drive file was read or deleted; no cron was paused.

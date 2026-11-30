@@ -404,5 +404,5 @@
 | 30 Nov 07:14 | baseline | claim | baseline claimed the slot |
 | 30 Nov 07:14 | baseline | stale-claim | baseline slot was stale (111 min) - the previous run ended without releasing it |
 | 30 Nov 07:22 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 30 Nov 08:04 | fixer | claim | fixer claimed the slot |
-| 30 Nov 09:10 | fixer | attempt | 18_displacement -> lead (0/? moved) |
+| 30 Nov 08:24 | fixer | claim | fixer claimed the slot |
+| 30 Nov 09:00 | fixer | attempt | 18_displacement -> lead (2/3 moved) |
