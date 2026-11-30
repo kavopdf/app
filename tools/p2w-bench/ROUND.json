@@ -1,10 +1,8 @@
 {
   "baseline_started": 0,
-  "fixer_doing": "p2w.py: scoring very-long-single-column-tabl (12 in this pass)",
-  "fixer_doing_since": 1796068277.7963815,
   "fixer_engine_at_claim": "f6814b7a",
   "fixer_last_beat": 1796068277.7963822,
-  "fixer_started": 1796068917.0391996,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-11-30 10:06",
