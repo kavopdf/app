@@ -30,7 +30,7 @@ Read health.py, health.py --stalled, status.py, progress.py, round.py, classpick
 
 ## The slot opened live and ended released
 
-When the pass opened, status.py returned WORKING: beacon 5 min old, doing "relay: restoring HEAD engine and corpus", this run started at 14:17, 2 attempt(s), none kept. That is a live claim, not a dead one, so STEP 4 D did not fire and no slot was force-released. By the close of the pass status.py returned IDLE with the slot free, and origin carries the release commit. The run ended by releasing its own slot. STEP 4 C did not fire: the phase is fix, not done, so round.py --reopen had nothing to reopen.
+When the pass opened, status.py returned WORKING: beacon 5 min old, doing "relay: restoring HEAD engine and corpus", this run started at 14:17, 2 attempt(s), none kept. That is a live claim, not a dead one, so STEP 4 D did not fire and no slot was force-released. The 14:17 run ended by releasing its own slot, and origin carries the release commit. A fresh claim has since taken the slot: status.py now returns WORKING, beacon 2 min ago, so the slot is moving again rather than sitting idle. STEP 4 C did not fire: the phase is fix, not done, so round.py --reopen had nothing to reopen.
 
 ## The trend row is flat for a third day
 
