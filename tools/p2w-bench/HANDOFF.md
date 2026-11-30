@@ -9,7 +9,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 17:23 |
+| started | 18:01 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -52,7 +52,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `05:04` agent landed: 18_displacement / A -> FINDINGS/ROW-PITCH-CONDITION-CENSUS-30NOV.md
 - `05:04` agent landed: 00_page_count / B -> FINDINGS/PAGECOUNT-MISMATCH-30NOV.md
 - `06:33` attempt 155 on 18_displacement -> lead
 - `06:34` attempt 156 on 18_displacement -> lead
@@ -77,6 +76,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:41` attempt 163 on 18_displacement -> lead
 - `15:08` attempt 164 on 18_displacement -> lead
 - `16:44` attempt 165 on 18_displacement -> lead
+- `18:14` attempt 21 on content-missing-partly-replaced -> lead (0/1 moved)
 
 ## Where the rest of the state lives
 

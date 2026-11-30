@@ -3,10 +3,6 @@
  "notes": [
   {
    "at": "15:08",
-   "text": "agent deployed: 04_census-01 / 04_chars_missing - census"
-  },
-  {
-   "at": "15:08",
    "text": "agent deployed: 60_text_column_right_edge / census - Which docs fail only 60 and which engine site sets the right edge"
   },
   {
@@ -240,6 +236,10 @@
   {
    "at": "16:44",
    "text": "attempt 165 on 18_displacement -> lead"
+  },
+  {
+   "at": "18:14",
+   "text": "attempt 21 on content-missing-partly-replaced -> lead (0/1 moved)"
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below. ",

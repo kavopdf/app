@@ -15115,3 +15115,7 @@
 {"t": 1796042529.4381876, "ist": "18:12:09", "ev": "beat", "d": "patch falsified: 50_annotation_text PASS->FAIL"}
 {"t": 1796042651.1461325, "ist": "18:14:11", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
 {"t": 1796042664.0435445, "ist": "18:14:24", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796042667.0433502, "ist": "18:14:27", "ev": "attempt", "d": "content-missing-partly-replaced -> lead"}
+{"t": 1796042667.1771324, "ist": "18:14:27", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796042667.2989323, "ist": "18:14:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796042668.2145836, "ist": "18:14:28", "ev": "beat", "d": "classrow.py: refreshing the class file"}
