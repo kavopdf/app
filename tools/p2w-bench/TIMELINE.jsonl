@@ -15074,3 +15074,11 @@
 {"t": 1796039823.3936932, "ist": "17:27:03", "ev": "beat", "d": "relay: measuring annotation-hoist hypothesis (doc 600 vs 50_annotation_text)"}
 {"t": 1796039945.9371135, "ist": "17:29:05", "ev": "beat", "d": "relay: implementing annotation-hoist fix on doc 600 (measure txt before/after)"}
 {"t": 1796040017.8304667, "ist": "17:30:17", "ev": "beat", "d": "relay: 600 txt 7/8 FAIL -> 8/8 PASS; sweeping the other annotation/form docs"}
+{"t": 1796040308.186738, "ist": "17:35:08", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796040310.7315354, "ist": "17:35:10", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796040311.1504734, "ist": "17:35:11", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796040313.8861587, "ist": "17:35:13", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796040326.6195514, "ist": "17:35:26", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796040329.7234144, "ist": "17:35:29", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796040330.2186873, "ist": "17:35:30", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796040332.9205117, "ist": "17:35:32", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}

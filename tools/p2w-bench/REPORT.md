@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**30 Nov 2026 · slot 17:23 → running IST · 0 min**
+**30 Nov 2026 · slot 17:23 → running IST · 12 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,7 +15,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 8.6 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **2 disagreement(s)** - kept change: 1 code commit(s) in this window, first: findings: the annotation hoist invents 83 chars  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 8.8 h ago vs nothing re-measures it on a schedule |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -44,7 +44,7 @@
 
 | | |
 |:--|:--|
-| Measured | **8.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -59,13 +59,30 @@
 
 | | |
 |:--|:--|
-| Slot window | 17:23 → running · 0 min |
+| Slot window | 17:23 → running · 12 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 5 |
-| Silences over 2 min | 0 |
+| Tool beats | 19 |
+| Longest silence | **4.8 min** — from 17:30:17, after `relay: 600 txt 7/8 FAIL -> 8/8 PASS; sweeping the other annotation/for` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 1 parked, with the evidence to re-open them |
 | Still a wall | the agent returned an empty list of usable numbers - 57 of 213 documents scored in 1495 s, nothing measurable; |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **2 min** | `#####` |
+| build - compiling the engine | **0 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **1 min** | `##` |
+| report - the report and the chain | **5 min** | `#########` |
+| other - not attributed to a tool | **2 min** | `#####` |
+
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+
+- `relay: pending list + classpick`
+- `relay: investigating txt t12_word_invention (5 docs failing)`
+- `relay: measuring annotation-hoist hypothesis (doc 600 vs 50_annotation_text)`
 ## Best results this round
 
 | Document | Before | After | Change |
