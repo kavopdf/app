@@ -1,0 +1,21 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+index ad56dac1..75c49e8d 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
++++ b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+@@ -957,6 +957,16 @@ public final class PdfToWord {
+                 if (flat.contains(ar.text.replaceAll("\\s+", " ").toLowerCase(Locale.ROOT))) {
+                     continue;
+                 }
++                // THE SAME GUARD THE LOOP ABOVE ALREADY HAS. annotationRuns() reports what an
++                // annotation's /Contents says, and readAnnotationAppearances() has already put
++                // the string its /AP /N draws on the page. On a /FreeText box those are the same
++                // sentence, so without this the box's words arrive twice - measured on
++                // 600_reviewed_invoice_with_annotations, whose .txt carries 83 characters the
++                // page never draws (t12_word_invention) and whose .docx carries the sentence a
++                // second time. Form values are guarded here already; annotation runs were not.
++                if (drawnByAppearance(apDrawn, ar.text)) {
++                    continue;
++                }
+                 Para p = new Para();
+                 p.runs.add(ar);
+                 p.top = 0;
