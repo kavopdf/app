@@ -2888,3 +2888,57 @@ not called; no past row of PROGRESS.md was edited and no row was appended, becau
 no Drive file was read or deleted; no cron was paused; no slot was force-released. `classpick.py` was run
 to read the suggestion and the rotation it advanced was reverted with `git checkout -- ROTATION.json`, so
 the next fixer run picks its class from the state it had before this pass.
+
+## 2026-11-30 18:05 — watchdog: the row has not moved, and the instrument is not the reason
+
+**Nothing is stopped.** health.py --stalled exits 0. measure-google done 214 of 214, matrix done 214 of
+214 (213 of them on the engine in the tree), classify superseded, fix moving at 1.4 h, txt moving at 8.5 h
+against a 12 h threshold.
+
+**The trend row is flat, and that is what this run is for.** progress.py compared today against the
+previous row: docx open 116 -> 116, txt failing 5 -> 5, google 206 -> 206, google clean 48 -> 48. No
+change on any of the four. Beside it, health.py reads fix at 2 attempt(s) in 3 h. So the fixer is working
+and the corpus is not moving: the attempts in the window were measured and none was kept. The previous
+run's own account is why-nothing-moved.md — four attempts in 18_displacement, two refuted by measurement
+(the w:line split doubled the gradient to 0.606 pt/row; the 15-twip row reserve makes 303 and 342 clean and
+takes 341 from +21.4 pt to +239.1 pt), and one measured constant waiting on a condition that three
+documents cannot supply.
+
+**I reopened, released and parked nothing, and each has a reason.** round.py --phase reads fix, not done,
+so --reopen does not apply. The fixer slot is claimed and live — ROUND.json fixer_started is 1.4 h old and
+TIMELINE.jsonl carries pending.py beats at 18:09 — so the slot is not held by a dead run and
+--release-fixer --force was not called. 18_displacement already carries an exhaust mark with an explicit
+overturn condition ("one measured attempt that moves a document under this class on the current engine");
+today's attempts moved none, so the mark stays and a second --exhaust call would only rewrite the same row.
+
+**The instrument was read, not trusted.** The 20 Nov unit defect in health.py — thresholds written in
+seconds while every age in the file is in hours, which made stopped unreachable for four of the five rows —
+is repaired in the tree: THRESHOLD is 4, 4, 6, 3 and 12 hours, and health.py refuses at runtime if a
+threshold is out of unit. So "nothing is stopped" is a reading from a check that can fail, not a silence.
+
+**No cron tool in this run.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. Nothing was listed, inspected, paused, resumed, deleted or recreated, and no cron id is reported
+because none was read. The calls it would have made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50, from the HEALTH-BRIEF table
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10, from the same table
+
+and then, only for a stale next_fire_at or a zombie run:
+
+    cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6"); cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+This is a missing tool, not a decision waiting for a person. Both fixer crons were left alone: the pair
+sharing one slot through round.py --claim-fixer is what survives a wedged run.
+
+**What would overturn this pass.** One kept attempt that moves docx open below 116, or a health.py row
+reading stopped on the next pass. If the row is still 116 / 5 on the next watchdog pass while fix still
+reads moving, the attempts are being spent on a class the engine cannot emit and the class needs an exhaust
+decision on its own measurement, not another lead.
+
+**Touched nothing else.** Nothing under app/src/main/java/com/kavopdf/app/engine/ was read or changed;
+verify_google.py, verify_txt.py, regress.py and progress.py are unmodified; stage.py --set was not called;
+no past row of PROGRESS.md was edited and no row was appended, because today already has one; no Drive file
+was read or deleted; no cron was paused; no slot was force-released. classpick.py was run to read the
+suggestion and the rotation it advanced was reverted with git checkout -- ROTATION.json. TIMELINE.jsonl is
+left dirty on purpose: its new beats are the live fixer run's, not this pass's.
