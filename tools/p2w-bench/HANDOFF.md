@@ -9,21 +9,19 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 10:05 |
+| started | 12:16 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 26 item(s) you can close - run pending.py and take them in its order before the class below. 
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 25 item(s) you can close - run pending.py and take them in its order before the class below. 
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 60_tcensus-01 | 60_text_column_right_edge | census | Which docs fail only 60 and which engine site sets the right edge | 15:08 | a census with the mechanism and the site, in FINDINGS/ | landed | FINDINGS/60_text_column_right_edge-census-144329-cc9f.md - 5 docs fail it alone; face rename fixes 60 but breaks 53 (exemption, not a fix) |
-| 04_ccensus-01 | 04_chars_missing | census | Which docs lose characters and is the wps:txbx anchor rule the cause | 15:08 | a census with the mechanism and the site, in FINDINGS/ | landed | FINDINGS/04_chars_missing-census-144928-e7c1.md - 42 of 54 carry wps:txbx, 0 of 152 passes; zganchor=false removes 58.7% of boxed chars |
 | 18_dA-02 | 18_displacement | A | consolidate one falsifiable engine change and prediction | 18:15 | 12:35 | landed | 2 docs 46/47->47/47 in Google; landing blocked by soffice |
 | 60_tA-02 | 60_text_column_right_edge | A | audit right-tab patch against current DocxWriter | 18:15 | 12:35 | landed | right-tab refuted in Google |
 | 00_pA-01 | 00_page_count | A | why does p2w.py --budget 250 score 0 of 213 on a fresh pod; trace the  | 20:30 | 19:35 | running |  |
@@ -46,15 +44,14 @@ unfinished work, not as a result.
 | 18_dExplore-03 | 18_displacement | Explore | price every path to measuring a document Google reflows, and what the  | 09:14 | 10:15 | running |  |
 | uploResearch-01 | upload-ceiling | Research | is the 120KB upload ceiling real, and how do the 3 over-ceiling docume | 11:17 | a tested route for every document | running |  |
 | row-Explore-01 | row-pitch | Explore | measure what the guarded row-pitch patch buys and costs, document by d | 11:17 | the safe-to-land verdict | running |  |
+| 18_dExplore-04 | 18_displacement | Explore | what 18_displacement measures, the measured gap law, the engine sites  | 12:38 | 12:22 | running |  |
+| p2w Explore-01 | p2w 204 | Explore | why benchmarks/p2w.py stops at 204 of 213 and the minimal diff that re | 12:38 | 12:31 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `02:43` attempt 152 on 18_displacement -> lead
-- `03:46` attempt 153 on 18_displacement -> lead
-- `03:46` attempt 154 on 18_displacement -> lead
 - `03:47` agent deployed: 18_displacement / A - what condition makes Google lay a w:trHeight row a border pair taller, and does 
 - `05:03` attempt 155 on 18_displacement -> lead
 - `05:04` agent deployed: 18_displacement / A - the corpus-wide condition under which the 15-twip row-pitch correction is owed -
@@ -77,6 +74,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `11:16` attempt 160 on 18_displacement -> lead
 - `11:17` agent deployed: upload-ceiling / Research - is the 120KB upload ceiling real, and how do the 3 over-ceiling documents get me
 - `11:17` agent deployed: row-pitch / Explore - measure what the guarded row-pitch patch buys and costs, document by document
+- `12:36` attempt 161 on 18_displacement -> lead
+- `12:38` agent deployed: 18_displacement / Explore - what 18_displacement measures, the measured gap law, the engine sites and the sm
+- `12:38` agent deployed: p2w 204 / Explore - why benchmarks/p2w.py stops at 204 of 213 and the minimal diff that records a fa
 
 ## Where the rest of the state lives
 
