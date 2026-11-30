@@ -14404,4 +14404,8 @@
 {"t": 1796017513.567232, "ist": "11:15:13", "ev": "beat", "d": "corpus-slice: 110 of 214 converted"}
 {"t": 1796017517.0631666, "ist": "11:15:17", "ev": "beat", "d": "corpus-slice: 120 of 214 converted"}
 {"t": 1796017542.5670803, "ist": "11:15:42", "ev": "beat", "d": "corpus-slice: 130 of 214 converted"}
+>>>>>>> 65c971b7 (attempt: 18_displacement -> lead (0 of 0))
+
 {"t": 1796017545.7560134, "ist": "11:15:45", "ev": "beat", "d": "corpus-slice: 140 of 214 converted"}
+{"t": 1796017572.964253, "ist": "11:16:12", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796017575.2403085, "ist": "11:16:15", "ev": "beat", "d": "attempt.py: recording an attempt"}

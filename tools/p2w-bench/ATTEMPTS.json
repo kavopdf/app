@@ -473,31 +473,9 @@
   "status": "OPEN"
  },
  "18_displacement": {
-  "attempts": 159,
+  "attempts": 160,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-29 02:41",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "txt: hoist a paragraph the model parked at the end back to its own top"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "re-verified the carried recommendations against HEAD: the 25 Nov 59-C item (extent-only _box_moved, worth 15.1 clean) is STALE - _box_moved at HEAD:2471-2505 is a size-class population test that alrea",
-    "total": null
-   },
-   {
-    "at": "2026-11-29 03:02",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "txt: hoist a paragraph the model parked at the end back to its own top"
-    },
-    "moved": 1,
-    "outcome": "lead",
-    "reason": "600: annotation /Contents paragraphs hoisted to the top of w:body charged the page ~102 pt before its first own line (PdfToWord.readPage 956-990, p.top=0, no w:spacing, inheriting heading w:before). F",
-    "total": null
-   },
    {
     "at": "2026-11-29 04:51",
     "changed": {
@@ -706,6 +684,17 @@
     "outcome": "lead",
     "reason": "15-twip unruled row snap: 51 documents move, 8 worse in LibreOffice on the guarded variant, 5 still worse on the down-only variant - net negative, reverted, finding written",
     "total": null
+   },
+   {
+    "at": "2026-11-30 11:16",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "measured the byte-level instrument itself: the .docx is not reproducible (11/11 zip entries carry the wall clock, payload identical, digest bdde6b09a33263e1), so the changed-bytes shortcut reports 129",
+    "total": 0
    }
   ],
   "last": null,
@@ -870,6 +859,7 @@
    "lead",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, lead, lead, lead, reverted, lead, lead, reverted, reverted, lead, lead, lead)",
@@ -877,7 +867,7 @@
   "pending_moved": 37,
   "ratchet_at": "27 Nov 07:44",
   "ratchet_docs": 213,
-  "reason": "[15-twip unruled row snap: 51 documents move, 8 worse in LibreOffice on the guarded variant, 5 still worse on the down-only variant - net negative, reverted, finding written] [guarded row-pitch correction measured in Google: 303 46/47->47/47, 342 46/47->47/47, 314 44/47 unchanged (same three checks). Unlanded: the patch moves 129 docx and 3 of them exceed the 120KB upload ceiling, so the restamp does not fit the slot. app/ reverted; patch preserved at PATCHES/ROW-BORDER-PAIR-GUARDED-30NOV.patch]",
+  "reason": "measured the byte-level instrument itself: the .docx is not reproducible (11/11 zip entries carry the wall clock, payload identical, digest bdde6b09a33263e1), so the changed-bytes shortcut reports 129 moved where the trHeight diff says 34. Fix written, built, proven BYTES_IDENTICAL, reverted: it cannot be stamped because benchmarks/p2w.py stops at 204 of 213 (nine documents named) and rank.py cannot write RANKING.csv without them",
   "reasons": [
    "table-spacer gap moved from w:line(exact) into w:before: MEASURED IN GOOGLE, reverted. Mechanism was named by two agents and looked right - the spacer paragraph writes the whole gap as w:line on a 1 pt mark, Google does not implement lineRule=exact and buys a fraction of it. Applied it (w:before=spacerTw, w:line=1) and measured bank-statement-5-pages through Drive: GOOGLE 40/47 -> 36/47, WORSE, and 27_text_off_page went 0 -> 12 as the extra space overflowed the page. LibreOffice unchanged at 47/47. The reason it cannot work: the spacer is NOT where the 57 pt comes from. Counted in the emitted docx, bank-statement-5-pages carries 9 spacers totalling 81.0 pt across 5 pages, max 16.2 pt - at most 16 pt per page against a measured uniform upward shift of 56.9-57.1 pt on pages 1-4. Forcing the full gap in therefore adds space the page never had and pushes rows off it.",
    "ROOT CAUSE PROVEN, no engine change landed. Controlled probe through Google: w:before on the first paragraph after a w:br w:type=page is DROPPED ENTIRELY by Google Docs (55.15 pt asked, rendered 0.33 pt - the paper's top edge), while LibreOffice places it at 56.80. The engine emits exactly that construct: bank-statement-5-pages carries w:before=1103 twips (55.15 pt) on the first paragraph of each page, and the measured Google dy on its pages 1-4 is -56.9/-57.1/-57.1/-57.1 pt. Same number. The probe also found the construct Google DOES honour at a page top: a 1x1 table row with w:trHeight hRule=exact, 55.83 pt of 55.15 asked, exact in LibreOffice. Ruled out with numbers: the table-spacer paragraph (at most 16.2 pt per page against a 57 pt shift, and moving its gap into w:before took Google 40/47 -> 36/47, LO unchanged - reverted), w:line exact (LO honours it, so it cannot split the two renderers), auto line boxes (face-dependent in both). Next run: emit the page-first gap as a trHeight-exact table row and set that paragraph's w:before to 0. FINDINGS/18_displacement-page-top-before-DROPPED-105000-f1x.md has the probe table.",
@@ -1035,7 +1025,8 @@
    "guard B (seat the line: declTw - pair >= rowLineTw, no clamp) of ROW-BORDER-PAIR built and probed in Google: 303_discharge_summary 46/47 unchanged, 314_tender_rfp_boq 44/47 unchanged - the correction never fires because rowLineTw is as large as the row itself. Moves nothing; superseded by guard C.",
    "not a document attempt: the changed-bytes shortcut that decides what an engine change must re-measure was measured to rotate its manifest past 51 unmeasured documents (51 changed, then 0 on the next call). corpus-changed.py now refuses unless every listed document has a verdict on the engine in the tree. 0 documents moved; regress.py --check PASSes on all three legs.",
    "15-twip unruled row snap: 51 documents move, 8 worse in LibreOffice on the guarded variant, 5 still worse on the down-only variant - net negative, reverted, finding written",
-   "guarded row-pitch correction measured in Google: 303 46/47->47/47, 342 46/47->47/47, 314 44/47 unchanged (same three checks). Unlanded: the patch moves 129 docx and 3 of them exceed the 120KB upload ceiling, so the restamp does not fit the slot. app/ reverted; patch preserved at PATCHES/ROW-BORDER-PAIR-GUARDED-30NOV.patch"
+   "guarded row-pitch correction measured in Google: 303 46/47->47/47, 342 46/47->47/47, 314 44/47 unchanged (same three checks). Unlanded: the patch moves 129 docx and 3 of them exceed the 120KB upload ceiling, so the restamp does not fit the slot. app/ reverted; patch preserved at PATCHES/ROW-BORDER-PAIR-GUARDED-30NOV.patch",
+   "measured the byte-level instrument itself: the .docx is not reproducible (11/11 zip entries carry the wall clock, payload identical, digest bdde6b09a33263e1), so the changed-bytes shortcut reports 129 moved where the trHeight diff says 34. Fix written, built, proven BYTES_IDENTICAL, reverted: it cannot be stamped because benchmarks/p2w.py stops at 204 of 213 (nine documents named) and rank.py cannot write RANKING.csv without them"
   ],
   "requeues": 0,
   "status": "PARKED"
