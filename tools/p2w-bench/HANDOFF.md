@@ -52,7 +52,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `09:00` attempt 159 on 18_displacement -> lead (2/3 moved)
 - `09:01` agent deployed: 18_displacement / Explore - root-cause the 59_shape_anchor break on 314 under the row-pitch guard and name a
 - `09:10` attempt 159 on 18_displacement -> lead
 - `09:13` agent deployed: 18_displacement / blast-radius - diff the emitted w:trHeight for all 214 documents under both engines; 51 documen
@@ -77,6 +76,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `23:58` attempt 169 on 18_displacement -> lead (0/213 moved)
 - `00:25` agent deployed: 18_displacement / A - Name the five documents that newly fail 01_page_count under ROW-BORDER-PAIR-GUAR
 - `00:25` agent deployed: 18_displacement / B - Can the row-pitch correction be gated on magnitude - fire only where ctx.flowTw 
+- `01:31` attempt 171 on 18_displacement -> lead (0/31 moved)
 
 ## Where the rest of the state lives
 

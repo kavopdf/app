@@ -683,3 +683,4 @@
 {"_list": "agents", "_entry": {"id": "00_pA-01", "class": "00_page_count", "angle": "A", "question": "why does p2w.py --budget 250 score 0 of 213 on a fresh pod; trace the run() preconditions and the score rate", "expected": "19:35", "deployed": "20:30", "status": "running", "finding": "", "deployed_at": "2026-11-29T20:30"}}
 {"_list": "notes", "_entry": {"at": "18:15", "text": "agent landed: 60_text_column_right_edge / A -> right-tab refuted in Google"}}
 {"_list": "agents", "_entry": {"id": "googResearch-01", "class": "google-render-route", "angle": "Research", "question": "prove a local .docx can reach Google render + 42 checks without an s3key", "expected": "14:45", "deployed": "21:18", "status": "running", "finding": "", "deployed_at": "2026-11-29T21:18"}}
+{"_list": "notes", "_entry": {"at": "19:02", "text": "attempt 14 on 04_chars_missing -> lead"}}
