@@ -1,7 +1,9 @@
 {
   "baseline_started": 0,
+  "fixer_doing": "relay: recording the attempt and closing the stale blocker",
+  "fixer_doing_since": 1796043876.4954777,
   "fixer_engine_at_claim": "f6814b7a",
-  "fixer_last_beat": 1796042865.0441735,
+  "fixer_last_beat": 1796043876.4954786,
   "fixer_started": 1796043030.0132613,
   "history": [
     {

@@ -15133,3 +15133,36 @@
 {"t": 1796042925.0549767, "ist": "18:18:45", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796042925.6480916, "ist": "18:18:45", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796042928.1865861, "ist": "18:18:48", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796043175.215233, "ist": "18:22:55", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796043199.7087111, "ist": "18:23:19", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796043201.5568159, "ist": "18:23:21", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796043203.883956, "ist": "18:23:23", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796043324.2282398, "ist": "18:25:24", "ev": "beat", "d": "corpus-slice: 50 of 214 converted"}
+{"t": 1796043326.5108306, "ist": "18:25:26", "ev": "beat", "d": "corpus-slice: 60 of 214 converted"}
+{"t": 1796043328.7963197, "ist": "18:25:28", "ev": "beat", "d": "corpus-slice: 70 of 214 converted"}
+{"t": 1796043331.4515405, "ist": "18:25:31", "ev": "beat", "d": "corpus-slice: 80 of 214 converted"}
+{"t": 1796043334.4565709, "ist": "18:25:34", "ev": "beat", "d": "corpus-slice: 90 of 214 converted"}
+{"t": 1796043338.8805263, "ist": "18:25:38", "ev": "beat", "d": "relay: setup, gate install timed out"}
+{"t": 1796043345.7372706, "ist": "18:25:45", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796043364.39819, "ist": "18:26:04", "ev": "beat", "d": "relay: reading status and leverage"}
+{"t": 1796043371.331264, "ist": "18:26:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796043373.8294075, "ist": "18:26:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796043381.3888574, "ist": "18:26:21", "ev": "beat", "d": "relay: testing an upload path for a local .docx"}
+{"t": 1796043390.6275563, "ist": "18:26:30", "ev": "beat", "d": "relay: reading the gate legs"}
+{"t": 1796043395.0744636, "ist": "18:26:35", "ev": "beat", "d": "relay: running the commit gate to see what refuses"}
+{"t": 1796043503.413269, "ist": "18:28:23", "ev": "beat", "d": "corpus-slice: 10 of 89 converted"}
+{"t": 1796043505.8938644, "ist": "18:28:25", "ev": "beat", "d": "corpus-slice: 20 of 89 converted"}
+{"t": 1796043508.3688877, "ist": "18:28:28", "ev": "beat", "d": "corpus-slice: 30 of 89 converted"}
+{"t": 1796043510.8684707, "ist": "18:28:30", "ev": "beat", "d": "corpus-slice: 40 of 89 converted"}
+{"t": 1796043535.2017875, "ist": "18:28:55", "ev": "beat", "d": "corpus-slice: 50 of 89 converted"}
+{"t": 1796043564.9588041, "ist": "18:29:24", "ev": "beat", "d": "corpus-slice: 60 of 89 converted"}
+{"t": 1796043565.1389127, "ist": "18:29:25", "ev": "beat", "d": "corpus-slice: 70 of 89 converted"}
+{"t": 1796043565.304735, "ist": "18:29:25", "ev": "beat", "d": "corpus-slice: 80 of 89 converted"}
+{"t": 1796043565.487748, "ist": "18:29:25", "ev": "beat", "d": "corpus-slice: 89 of 89 converted"}
+{"t": 1796043597.237731, "ist": "18:29:57", "ev": "beat", "d": "relay: testing the Google loop on one document"}
+{"t": 1796043619.9738116, "ist": "18:30:19", "ev": "beat", "d": "relay: collecting the Google render of 302"}
+{"t": 1796043677.0390997, "ist": "18:31:17", "ev": "beat", "d": "relay: counting DejaVu font names across the corpus docx"}
+{"t": 1796043839.180943, "ist": "18:33:59", "ev": "beat", "d": "relay: verifying the class across its members"}
+{"t": 1796043844.37695, "ist": "18:34:04", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796043876.4949255, "ist": "18:34:36", "ev": "beat", "d": "relay: recording the attempt and closing the stale blocker"}
+{"t": 1796043876.7681477, "ist": "18:34:36", "ev": "beat", "d": "attempt.py: recording an attempt"}
