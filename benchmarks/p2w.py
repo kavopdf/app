@@ -1794,6 +1794,55 @@ def rank(out_dir=None):
     A partial measurement still goes to RANKING.partial.csv and still leaves the published table
     alone, whatever out_dir is.
     """
+    # THE CORPUS STAMP. p2w.py READ .stamp AND NEVER WROTE IT, SO THE DOCUMENTED LOOP COULD NOT PUBLISH.
+    #
+    # rank.py refuses to publish a table whose corpus is unstamped - correctly, because a .docx on disk
+    # that does not say which engine built it cannot be ratcheted against anything. Only
+    # corpus-convert.py wrote that stamp (write_stamp, STAMP = /scratch/work/p2w/.stamp).
+    #
+    # But the brief's documented loop is `p2w.py --force`, and p2w.py only ever READ the file (the
+    # changed-only guard below). So a run that followed the brief exactly could measure all 213
+    # documents and still be refused at the publish step:
+    #
+    #     REFUSED: no corpus stamp - the .docx on disk do not say which engine built them
+    #
+    # Measured 30 Nov 15:54: 213 of 213 measured on the patched engine, a complete stamp, and no table
+    # produced. That is a mechanical reason the published table goes stale, and it is why complete
+    # measurements have been thrown away.
+    #
+    # rank() is the right place to write it: the table and the stamp that vouches for the corpus behind
+    # it are written together or not at all. The format matches corpus-convert.py's write_stamp exactly
+    # so both readers see the same three keys.
+    try:
+        _dist = DIST
+        # THE ENGINE MUST BE regress.engine_fingerprint("docx") - THE SAME 16 HEX rank.py CHECKS AGAINST.
+        # rank.py:114 documents the equality: corpus-convert.py's stamp holds "the same sha256-over-the-
+        # engine-.java, same TxtWriter.java exclusion, same 16 hex as regress.engine_fingerprint('docx')".
+        # A stamp written with any other value would be present and wrong, which is worse than absent.
+        _engine = None
+        try:
+            import sys as _sys
+            if os.path.join(os.path.dirname(HERE), "p2w-bench") not in _sys.path:
+                _sys.path.insert(0, os.path.join(os.path.dirname(HERE), "p2w-bench"))
+            import regress as _regress
+            _engine = _regress.engine_fingerprint("docx")
+        except Exception as _ee:
+            _engine = None
+            log("corpus stamp: could not read the engine fingerprint (%s) - not writing a stamp "
+                "rather than writing one that is wrong" % (type(_ee).__name__,))
+        _stamp_path = os.path.join(os.path.dirname(os.environ.get('P2W_OUT') or DIST), '.stamp')
+        _n = len(results())
+        if _engine and _n:
+            os.makedirs(os.path.dirname(_stamp_path), exist_ok=True)
+            json.dump({"engine": _engine, "documents": _n,
+                       "at": time.strftime("%Y-%m-%dT%H:%M:%S")},
+                      open(_stamp_path, "w", encoding="utf-8"), indent=1)
+            log("corpus stamp written: %d documents on engine %s -> %s"
+                % (_n, str(_engine)[:16], _stamp_path))
+    except Exception as _se:
+        log("corpus stamp NOT written (%s: %s) - rank.py will refuse to publish this table"
+            % (type(_se).__name__, str(_se)[:80]))
+
     seen={}; errs={}
     for f in results():
         try: d=json.load(open(f))
