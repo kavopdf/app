@@ -672,3 +672,4 @@
 {"_list": "notes", "_entry": {"at": "15:08", "text": "agent deployed: 60_census-01 / 60_text_column_right_edge - census"}}
 {"_list": "notes", "_entry": {"at": "15:08", "text": "agent deployed: 04_census-01 / 04_chars_missing - census"}}
 {"_list": "notes", "_entry": {"at": "15:08", "text": "agent deployed: 60_text_column_right_edge / census - Which docs fail only 60 and which engine site sets the right edge"}}
+{"_list": "notes", "_entry": {"at": "15:08", "text": "agent deployed: 04_chars_missing / census - Which docs lose characters and is the wps:txbx anchor rule the cause"}}

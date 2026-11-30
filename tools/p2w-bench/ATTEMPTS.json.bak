@@ -1659,20 +1659,9 @@
   "status": "OPEN"
  },
  "60_text_column_right_edge": {
-  "attempts": 25,
+  "attempts": 26,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-26 00:51",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "fixer: foot-band four-site patch - anchored running foot becomes flowed text"
-    },
-    "moved": null,
-    "outcome": "reverted",
-    "reason": "right-edge pin (w:jc=distribute + w:ind w:right) on 302: Google 41/42 -> 39/42, 60 unchanged (0,1,False), 17 33->21, 26 wrap 2->28; LO identical 42/42 both arms. Reverted; FINDINGS/RIGHT-PIN-WRAPS-IN-",
-    "total": null
-   },
    {
     "at": "2026-11-27 08:04",
     "changed": {
@@ -1881,10 +1870,21 @@
     "outcome": "error",
     "reason": "Right-tab pin (w:tab w:val=right at source edge) REFUTED in Google on 302_radiology_report: 41/42->39/42, body-col edge 478.1->440.4 pt (wrong way), 17 U+200B spans, last word wraps; 17_matched_runs 3",
     "total": null
+   },
+   {
+    "at": "2026-11-30 18:34",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "six Google renders of 302 split the check's 13 documents into 10 whose source face DejaVu is absent from Google (no available face within 13% of its width; embedded odttf and w:spacing both measured a",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "b775a4c",
+  "last_engine": "f6814b7a",
   "last_moved": 0,
   "last_total": 5,
   "outcomes": [
@@ -1912,9 +1912,10 @@
    "lead",
    "lead",
    "error",
-   "error"
+   "error",
+   "lead"
   ],
-  "reason": "Right-tab pin (w:tab w:val=right at source edge) REFUTED in Google on 302_radiology_report: 41/42->39/42, body-col edge 478.1->440.4 pt (wrong way), 17 U+200B spans, last word wraps; 17_matched_runs 33->18, 26_text_overlap 0->24. Google does not honour the right tab as a position. Patch reverted.",
+  "reason": "six Google renders of 302 split the check's 13 documents into 10 whose source face DejaVu is absent from Google (no available face within 13% of its width; embedded odttf and w:spacing both measured and both ignored on import) and 3 whose Liberation faces ARE metric-exact and so remain a real defect - the 17.1 of leverage is in those 3, not in the 10. FINDINGS/60-RIGHT-EDGE-SPLITS-10-RENDERER-3-METRIC-EXACT-30NOV-relay.md",
   "reasons": [
    "stale-engine hypothesis for the 24 one-check documents refuted on the 4 that share 60_text_column_right_edge: re-measured 302/313/316/321 on the current engine, all four still 41,46,41,41 with 60_text_column_right_edge and render=1 vs source=0. The table was accurate. Records re-stamped to b7699196 so the class is now a current-engine class, not a stale one.",
    "the check fires UNDER not over: all four report source=0 render=1 and the render's column is 58-66 pt NARROWER. Cause measured: docx declares DejaVuSerif/DejaVuSans, Google substitutes Arial, median line width drops 10-15%. Margins are zero and the page is A4, so it is a font-substitution defect, not a column defect.",
@@ -1940,7 +1941,8 @@
    "three Google arms on 302 (baseline / rename to 'DejaVu Sans' / name-matched embedded fontTable+odttf): all 41/42, 60 FAIL, body right edge 400.0 pt in every arm - the embed is a no-op in Google; letter-spacing and w:w are on google_safe's ignore list, and any other rename breaks 53",
    "three Google arms on 302 (baseline / rename to 'DejaVu Sans' / name-matched embedded fontTable+odttf): all 41/42, 60 FAIL, body right edge 400.0 pt in every arm - the embed is a no-op in Google; letter-spacing and w:w are on google_safe's ignore list, and any other rename breaks 53",
    "could not produce a known-good embedded-font .docx to settle whether Google honours embeds at all: LibreOffice with EmbedFonts+EmbedOnlyUsedFonts in a private profile wrote fontTable.xml with zero odttf parts and dropped the setting on the next launch; no UNO, no embedded-font fixture in the repo",
-   "Right-tab pin (w:tab w:val=right at source edge) REFUTED in Google on 302_radiology_report: 41/42->39/42, body-col edge 478.1->440.4 pt (wrong way), 17 U+200B spans, last word wraps; 17_matched_runs 33->18, 26_text_overlap 0->24. Google does not honour the right tab as a position. Patch reverted."
+   "Right-tab pin (w:tab w:val=right at source edge) REFUTED in Google on 302_radiology_report: 41/42->39/42, body-col edge 478.1->440.4 pt (wrong way), 17 U+200B spans, last word wraps; 17_matched_runs 33->18, 26_text_overlap 0->24. Google does not honour the right tab as a position. Patch reverted.",
+   "six Google renders of 302 split the check's 13 documents into 10 whose source face DejaVu is absent from Google (no available face within 13% of its width; embedded odttf and w:spacing both measured and both ignored on import) and 3 whose Liberation faces ARE metric-exact and so remain a real defect - the 17.1 of leverage is in those 3, not in the 10. FINDINGS/60-RIGHT-EDGE-SPLITS-10-RENDERER-3-METRIC-EXACT-30NOV-relay.md"
   ],
   "requeues": 0,
   "status": "OPEN"
