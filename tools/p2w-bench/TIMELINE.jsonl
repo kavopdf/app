@@ -14232,8 +14232,6 @@
 {"t": 1796013280.3412466, "ist": "10:04:40", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 214 converted"}
 {"t": 1796013282.4329839, "ist": "10:04:42", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 214 converted"}
 {"t": 1796013327.3982713, "ist": "10:05:27", "ev": "beat", "d": "state repaired; committing"}
->>>>>>> 2001e5b4 (finding: the .docx is not reproducible - every zip entry carries the wall clock)
-
 {"t": 1796013392.6440318, "ist": "10:06:32", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 50 of 214 converted"}
 {"t": 1796013395.0724301, "ist": "10:06:35", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 60 of 214 converted"}
 {"t": 1796013397.4574919, "ist": "10:06:37", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 70 of 214 converted"}
@@ -14406,7 +14404,6 @@
 {"t": 1796017542.5670803, "ist": "11:15:42", "ev": "beat", "d": "corpus-slice: 130 of 214 converted"}
 {"t": 1796017545.7560134, "ist": "11:15:45", "ev": "beat", "d": "corpus-slice: 140 of 214 converted"}
 {"t": 1796017572.964253, "ist": "11:16:12", "ev": "beat", "d": "attempt.py: recording an attempt"}
->>>>>>> cd991703 (30 Nov fixer report: the state could not be committed, and the instrument was reading a timestamp)
 {"t": 1796017575.2403085, "ist": "11:16:15", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796017578.9525342, "ist": "11:16:18", "ev": "attempt", "d": "18_displacement -> lead"}
 {"t": 1796017579.081661, "ist": "11:16:19", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
@@ -14440,7 +14437,6 @@
 {"t": 1796017696.2517855, "ist": "11:18:16", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796017696.6845033, "ist": "11:18:16", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796017699.0844057, "ist": "11:18:19", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
-=======
 {"t": 1796017344.0352435, "ist": "11:12:24", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
 {"t": 1796017372.9266236, "ist": "11:12:52", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
 {"t": 1796017376.0317345, "ist": "11:12:56", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
@@ -14454,4 +14450,8 @@
 {"t": 1796020124.000324, "ist": "11:58:44", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796020124.21905, "ist": "11:58:44", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796020124.5012002, "ist": "11:58:44", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
->>>>>>> c3018445 (baseline report: 30 Nov - the full corpus measured, the table refused by the gate)
+{"t": 1796020192.4859228, "ist": "11:59:52", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796020192.9112191, "ist": "11:59:52", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796020193.1826894, "ist": "11:59:53", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796020193.58194, "ist": "11:59:53", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796020274.2510939, "ist": "12:01:14", "ev": "release", "d": "baseline released"}
