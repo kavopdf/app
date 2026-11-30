@@ -1,4 +1,9 @@
 
+
+| when | what I was doing | the obstacle | resolved |
+|:--|:--|:--|:--|
+| 2026-11-30 | first delegated angle: the guarded row-pitch corpus cost | the agent's returned measurement was an empty list - 57 of 213 documents scored, no number usable, 1495 s spent. Deploying a second agent in an unattended slot repeats that cost and the run cannot afford it | no - worked the same question directly instead, and got a verdict |
+
 ## 30 Nov - the two-agent rule and the 90-minute slot are in conflict, and it was measured
 
 `round.py --release-fixer` refused this run because it deployed one agent, not two. The reason the
