@@ -14240,3 +14240,8 @@
 {"t": 1796013405.262229, "ist": "10:06:45", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 100 of 214 converted"}
 {"t": 1796013407.9395263, "ist": "10:06:47", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 110 of 214 converted"}
 {"t": 1796013415.634777, "ist": "10:06:55", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 120 of 214 converted"}
+{"t": 1796013725.2309072, "ist": "10:12:05", "ev": "claim", "d": "baseline claimed the slot"}
+{"t": 1796016006.5211716, "ist": "10:50:06", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796016006.8713021, "ist": "10:50:06", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796016007.0828915, "ist": "10:50:07", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796016007.5272436, "ist": "10:50:07", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}

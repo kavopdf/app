@@ -1,18 +1,18 @@
 # P2W Baseline - Run Report
 
-**30 Nov 2026 · 08:39 IST**
+**30 Nov 2026 · 10:50 IST**
 
-> 98 of 214 documents are at or under 1% share@5px in LibreOffice. The corpus is -24.3% closer to the 15 Nov baseline than it started.
+> 127 of 214 documents are at or under 1% share@5px in LibreOffice. The corpus is -9.1% closer to the 15 Nov baseline than it started.
 
-This run found the phase in `fix`, so it claimed the baseline slot only to keep the `.txt` table current: it rebuilt the corpus and the engine from scratch, converted every document, and re-scored the `.txt` half against the verifier as it stands. The table reproduced unchanged, so the failures it shows are real defects waiting for the fixer, not a stale instrument.
+This run converted the corpus from the four release zips and measured every document with the engine as it stands in the tree, and the measurement is complete. The commit gate then refused the publish: against the table already in the repository the engine moves several documents further from the baseline, and the gate does not let a table that records a regression become the new reference. So the fresh tables sit in this report and in the Drive copy rather than in the repository; nothing was fixed, reverted or re-classified here, because measuring is this run's whole job. The slot is released for the next run.
 
 ## Corpus
 
 | | |
 |:--|--:|
 | Documents | **214** |
-| .docx at or under 1% share@5px (LibreOffice) | **98** |
-| .docx still open | **116** |
+| .docx at or under 1% share@5px (LibreOffice) | **127** |
+| .docx still open | **87** |
 | .txt clean | **209** |
 | .txt failing | **5** |
 | Google measured | **206** of 214 |
@@ -22,20 +22,20 @@ This run found the phase in `fix`, so it claimed the baseline slot only to keep 
 
 | | baseline | now | |
 |:--|--:|--:|:--|
-| mean share@5 | 6.15 | **7.64** | +24.29% |
-| documents improved at all (any fall) | | **47** | |
-| regressions | | **84** | LOOK |
+| mean share@5 | 6.15 | **6.71** | +9.12% |
+| documents improved at all (any fall) | | **46** | |
+| regressions | | **31** | LOOK |
 
 Regressions are a defect, not a result:
 
-* `360_restaurant_menu` 34.43 -> 50.18
 * `table-with-no-header-row` 0.61 -> 47.48
 * `boq-tender-bill-of-quantities` 7.10 -> 41.95
 * `very-long-single-column-table` 6.87 -> 41.14
 * `electricity-bill` 16.24 -> 36.78
 * `balance-sheet-and-profit-loss` 6.20 -> 36.69
 * `salary-slip-factory-wages` 18.09 -> 35.15
-* `03_stamp_vertical_90deg` 16.98 -> 34.38
 * `table-across-page-break-repeated-header` 9.41 -> 33.52
 * `mobile-bill` 18.48 -> 30.09
+* `mutual-fund-statement` 12.05 -> 27.80
+* `property-tax-receipt` 10.78 -> 27.45
 
