@@ -1822,8 +1822,9 @@ def rank(out_dir=None):
         _engine = None
         try:
             import sys as _sys
-            if os.path.join(os.path.dirname(HERE), "p2w-bench") not in _sys.path:
-                _sys.path.insert(0, os.path.join(os.path.dirname(HERE), "p2w-bench"))
+            _benchdir = os.path.join(os.path.dirname(HERE), "tools", "p2w-bench")
+            if _benchdir not in _sys.path:
+                _sys.path.insert(0, _benchdir)
             import regress as _regress
             _engine = _regress.engine_fingerprint("docx")
         except Exception as _ee:
