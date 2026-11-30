@@ -230,20 +230,20 @@
    "text": "agent deployed: 18_displacement / Explore - independently falsify the 15-twip rung law against the corpus's own committed da"
   },
   {
-<<<<<<< HEAD
-   "at": "09:10",
-   "text": "attempt 159 on 18_displacement -> lead"
-  },
-  {
-   "at": "09:13",
-   "text": "agent deployed: 18_displacement / blast-radius - diff the emitted w:trHeight for all 214 documents under both engines; 51 documen"
-=======
    "at": "09:00",
    "text": "attempt 159 on 18_displacement -> lead (2/3 moved)"
   },
   {
    "at": "09:01",
    "text": "agent deployed: 18_displacement / Explore - root-cause the 59_shape_anchor break on 314 under the row-pitch guard and name a"
+  },
+  {
+   "at": "09:10",
+   "text": "attempt 159 on 18_displacement -> lead"
+  },
+  {
+   "at": "09:13",
+   "text": "agent deployed: 18_displacement / blast-radius - diff the emitted w:trHeight for all 214 documents under both engines; 51 documen"
   },
   {
    "at": "09:14",
@@ -504,21 +504,6 @@
    "deployed_at": "2026-11-30T07:22"
   },
   {
-<<<<<<< HEAD
-   "id": "18_dblast-radius-01",
-   "class": "18_displacement",
-   "angle": "blast-radius",
-   "question": "diff the emitted w:trHeight for all 214 documents under both engines; 51 documents move, 528 of 690 rows, 9 with >15 twip moves",
-   "expected": "09:00",
-   "deployed": "09:13",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-11-30T09:13"
-  }
- ],
- "run": {
-  "started": "08:04",
-=======
    "id": "18_dExplore-02",
    "class": "18_displacement",
    "angle": "Explore",
@@ -528,6 +513,17 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-11-30T09:01"
+  },
+  {
+   "id": "18_dblast-radius-01",
+   "class": "18_displacement",
+   "angle": "blast-radius",
+   "question": "diff the emitted w:trHeight for all 214 documents under both engines; 51 documents move, 528 of 690 rows, 9 with >15 twip moves",
+   "expected": "09:00",
+   "deployed": "09:13",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-11-30T09:13"
   },
   {
    "id": "18_dExplore-03",
@@ -543,7 +539,7 @@
  ],
  "run": {
   "started": "08:24",
->>>>>>> 405c649a65dd43788215dda01a634bbe88ee1d49
+  "started_prev": "08:04",
   "ended": null,
   "ended_how": null
  },

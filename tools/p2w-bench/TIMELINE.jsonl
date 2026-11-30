@@ -14219,3 +14219,12 @@
 {"t": 1796010350.1157947, "ist": "09:15:50", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796010351.0171733, "ist": "09:15:51", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796010358.4315891, "ist": "09:15:58", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796013107.3435748, "ist": "10:01:47", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 60 converted"}
+{"t": 1796013110.452989, "ist": "10:01:50", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 60 converted"}
+{"t": 1796013113.0224855, "ist": "10:01:53", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 60 converted"}
+{"t": 1796013119.1673195, "ist": "10:01:59", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 60 converted"}
+{"t": 1796013139.2822003, "ist": "10:02:19", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 50 of 60 converted"}
+{"t": 1796013139.4901693, "ist": "10:02:19", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 60 of 60 converted"}
+{"t": 1796013188.504871, "ist": "10:03:08", "ev": "beat", "d": "found committed conflict markers blocking every commit; inspecting"}
+{"t": 1796013260.422629, "ist": "10:04:20", "ev": "beat", "d": "repairing the 19 committed conflict markers"}
+{"t": 1796013327.3982713, "ist": "10:05:27", "ev": "beat", "d": "state repaired; committing"}

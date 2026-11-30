@@ -1,5 +1,8 @@
 {
-  "fixer_started": 0,
+  "fixer_doing": "state repaired; committing",
+  "fixer_doing_since": 1796013327.399149,
+  "fixer_last_beat": 1796013327.3991504,
+  "fixer_started": 1796013157.6758282,
   "history": [],
   "phase": "measure",
   "round": 1,
