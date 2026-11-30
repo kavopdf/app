@@ -9,7 +9,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 03:57 |
+| started | 05:51 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -22,8 +22,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| t09_B-01 | t09_page_furniture | B | complete or falsify the open t09 LEAD and say which documents it would | 06:23 | 07:20 | landed | FINDINGS/29NOV-PRAKASHAN-DUP-TABLE.md |
-| 18_dA-01 | 18_displacement | A | which single engine mechanism explains 18_displacement on the docs tha | 07:26 | 08:20 | landed | FINDINGS/29NOV-18DISPLACEMENT-AGENT-A.md |
 | 00_pB-01 | 00_page_count | B | what makes each page_count_refused document draw the wrong page count, | 07:26 | 08:20 | landed | FINDINGS/29NOV-PAGECOUNT-REFUSED-AGENT-B.md |
 | 18_d-02 | 18_displacement census: 111 failers, 9 mechanisms, only the unruled row has a Google-honoured engine fix |  |  | 10:46 |  | running |  |
 | 60 a-01 | 60 and font-metric family: only 2 of 5 solo-60 documents are earned; 04/45/13/17 are not one construct; 14 refutations tabulated |  |  | 10:46 |  | running |  |
@@ -46,16 +44,14 @@ unfinished work, not as a result.
 | 18_dA-04 | 18_displacement | A | what condition makes Google lay a w:trHeight row a border pair taller, | 03:47 | 03:45 | running |  |
 | 18_dA-05 | 18_displacement | A | the corpus-wide condition under which the 15-twip row-pitch correction | 05:04 | 04:00 | running |  |
 | 00_pB-02 | 00_page_count | B | why 8 documents draw the wrong page count in Google - cause per docume | 05:04 | 04:00 | landed | FINDINGS/PAGECOUNT-MISMATCH-30NOV.md |
+| gate-01 | gate feasibility: measured pod-prep 73.5 s, found per_doc=4.5 under-estimate and one-JVM-per-document cost |  |  | 06:34 |  | running |  |
+| regr-01 | regression probe: 14 docs unpatched vs patched in Google, found 314 at 44/47 -> 41/47, proved the 3 named regression classes byte-identical in trHeight |  |  | 06:34 |  | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `20:30` agent deployed: 00_page_count / A - why does p2w.py --budget 250 score 0 of 213 on a fresh pod; trace the run() prec
-- `21:18` agent deployed: google-render-route / Research - prove a local .docx can reach Google render + 42 checks without an s3key
-- `21:18` agent deployed: gate-producer-leg / Explore - find why regress.py --check's third leg is starved and where rank.py must be cal
-- `22:48` attempt 16 on 00_page_count -> lead
 - `22:54` attempt 17 on 00_page_count -> lead
 - `23:46` agent deployed: 18_displacement / Research - prove a local .docx reaches Google render without an s3key
 - `23:46` agent deployed: gate-producer-leg / Explore - find why regress.py --check's third leg is starved and where rank.py is called
@@ -77,6 +73,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `05:04` agent deployed: 00_page_count / B - why 8 documents draw the wrong page count in Google - cause per document and the
 - `05:04` agent landed: 18_displacement / A -> FINDINGS/ROW-PITCH-CONDITION-CENSUS-30NOV.md
 - `05:04` agent landed: 00_page_count / B -> FINDINGS/PAGECOUNT-MISMATCH-30NOV.md
+- `06:33` attempt 155 on 18_displacement -> lead
+- `06:34` attempt 156 on 18_displacement -> lead
+- `06:34` agent deployed: gate feasibility: measured pod-prep 73.5 s, found per_doc=4.5 under-estimate and one-JVM-per-document cost /  - 
+- `06:34` agent deployed: regression probe: 14 docs unpatched vs patched in Google, found 314 at 44/47 -> 41/47, proved the 3 named regression classes byte-identical in trHeight /  - 
 
 ## Where the rest of the state lives
 

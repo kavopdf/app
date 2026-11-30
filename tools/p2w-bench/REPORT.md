@@ -1,9 +1,9 @@
-# Fixer report - 2026-11-30 03:57
+# Fixer report - 2026-11-30 05:51
 
 ```
 # P2W Fixer - Run Report
 
-**30 Nov 2026 · slot 03:57 → running IST · 1h 07m**
+**30 Nov 2026 · slot 05:51 → running IST · 43 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; subagents: 2 deployed vs no FINDINGS filename carries 00_pB-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; kept change: 1 code commit(s) in this window, first: gate: corpus-slice converts shards, not document vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 7.0 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,15 +26,48 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (56 still open), not a new class |
+| Working on | `18_displacement` - taken from the pending list (57 still open), not a new class |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 05:03 | **lead** | 0/None | row-border-pair patch built and probed in Google on 4 held-out documents (303 46/47->47/47 CLEAN, 326 43/47->44/47 with 18_displacement cleared, 324 unchanged 44/47, electricity-bill unchanged CLEAN 4 |
+| 06:33 | **lead** | 0/None | three guard variants of ROW-BORDER-PAIR built and probed in Google: A and C make 303 CLEAN but take 314 from 44/47 to 41/47 (gains 18_displacement and 25_invisible_text); B moves nothing. Not landed - |
+| 06:34 | **lead** | 0/None | INSTRUMENT, not a document: corpus-slice.py now converts shards through cc.convert_shard() instead of one JVM per document - 214 documents in ONE 265 s slice with the stamp written, against five slice |
 
 ## Why nothing moved, in this run's own words
+
+> Two things were done and neither moved a document. The first was deliberate: the gate.
+>
+> Last run built the row-pitch fix, probed it in Google on four documents, and reverted it because
+> the commit gate needed a full converted corpus and the corpus took five 240-second slices. So this
+> run's first attempt was not a document, it was the gate. `corpus-slice.py` gave every document its
+> own JVM (3.8 s/doc at 4 workers); `ConvertAll` converts a whole directory in one JVM and
+> `corpus-convert.build()` already used it that way. Sharding the slice through `cc.convert_shard()`
+> took the corpus from five slices and ~888 s to ONE 265 s slice with the stamp written. It was
+> proven output-neutral before it was believed - five documents converted both ways, .txt
+> byte-identical, every .docx zip entry sha256 identical - and `regress.py --check` PASSes.
+>
+> The second was the attempt the gate was unblocked for, and it failed honestly. Three guard
+> variants of the row-pitch patch, each built and probed in Google Docs:
+>
+>   A  type-only guard     303 47/47 CLEAN      314 44/47 -> 41/47   breaks a document
+>   B  seat-the-line guard 303 46/47 unchanged  314 44/47 unchanged  moves nothing
+>   C  single-line rows    303 47/47 CLEAN      314 44/47 -> 41/47   breaks a document
+>
+> A and C make `303_discharge_summary` CLEAN - the class's own proof document, and the first time
+> that document has ever passed every check. But both take `314_tender_rfp_boq` from 44/47 to 41/47,
+> gaining `18_displacement` and `25_invisible_text`. No document gets worse, so neither landed; app/
+> is reverted and the engine is at HEAD.
+>
+> The useful part is what C falsified. C was written on the hypothesis that A broke 314 by pushing
+> overflow out of a wrapped cell - so C fires only on single-line rows. 314 passes that test and
+> breaks anyway. The discriminator is not the row's line count. What C exposed instead: under the
+> patch 314 reports `59_shape_anchor` source=68 render=14, and unpatched it does not report it at
+> all. A row-height change that moves anchored shapes is a document whose rows are not what sets its
+> geometry. That is where the next run starts, with the gate already green.
+
+### The run before this one said
 
 > **One engine change was built, probed in Google on four documents, and reverted - not because the
 > fix failed, but because the gate that must certify it cannot be fed inside a 90-minute slot.**
@@ -77,9 +110,8 @@
 >
 > **The one self-check disagreement is the attempt counter**, and it is the claim: `RUN.json` reads 2
 > attempts where `ATTEMPTS.json` holds 1. The claim resets the counter; nothing was recorded twice.
-
-### The run before this one said
-
+>
+>
 > **The engine change is proven on two documents in Google and is parked in `PATCHES/` because the
 > corpus restamp did not fit the slot - not because the fix failed.**
 >
@@ -177,14 +209,16 @@
 > fixer's own.
 >
 > Accounts share 18% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 25% of their significant words - a different account (the cut is 50%).
 
-Accounts share 25% of their significant words - a different account (the cut is 50%).
+Accounts share 16% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5.5 h ago** |
+| Measured | **7.0 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -195,18 +229,18 @@ Accounts share 25% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-05` | the corpus-wide condition under which the 15-twip ro | 05:04 | - | - |
-| `00_pB-02` | why 8 documents draw the wrong page count in Google  | 05:04 | - | not recorded |
+| `gate-01` | gate feasibility: measured pod-prep 73.5 s, found pe | 06:34 | - | - |
+| `regr-01` | regression probe: 14 docs unpatched vs patched in Go | 06:34 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 03:57 → running · 1h 07m |
+| Slot window | 05:51 → running · 43 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 108 |
-| Longest silence | **30.9 min** — from 04:02:37, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 10 |
+| Tool beats | 42 |
+| Longest silence | **28.2 min** — from 05:56:56, after `install-gate timed out, reading state` |
+| Silences over 2 min | 3 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -214,17 +248,18 @@ Accounts share 25% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `###` |
-| build - compiling the engine | **3 min** | `#` |
+| build - compiling the engine | **3 min** | `##` |
 | fix - diagnose and change the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **34 min** | `###########` |
-| other - not attributed to a tool | **16 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **34 min** | `##################` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| report - the report and the chain | **0 min** | `#` |
+| other - not attributed to a tool | **0 min** | `#` |
 
-The unattributed row is 9 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
-- `deploying agents done, preparing pod`
-- `applying row-pitch patch, building`
-- `corpus conversion slice 1 of ~4 on patched engine`
+- `shard patch proven output-identical on 5 docs; running full corpus slice`
+- `guard tightened to seat the line; engine built; probing 303 and 314 in Google`
+- `18_displacement -> lead`
 ## Best results this round
 
 | Document | Before | After | Change |

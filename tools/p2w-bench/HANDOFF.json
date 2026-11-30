@@ -2,18 +2,6 @@
  "plan": "",
  "notes": [
   {
-   "at": "09:05",
-   "text": "attempt 14 on 00_page_count -> lead (0/1 moved)"
-  },
-  {
-   "at": "10:45",
-   "text": "attempt 144 on 18_displacement -> lead"
-  },
-  {
-   "at": "10:46",
-   "text": "agent deployed: 18_displacement census: 111 failers, 9 mechanisms, only the unruled row has a Google-honoured engine fix /  - "
-  },
-  {
    "at": "10:46",
    "text": "agent deployed: 60 and font-metric family: only 2 of 5 solo-60 documents are earned; 04/45/13/17 are not one construct; 14 refutations tabulated /  - "
   },
@@ -240,35 +228,22 @@
   {
    "at": "06:33",
    "text": "attempt 155 on 18_displacement -> lead"
+  },
+  {
+   "at": "06:34",
+   "text": "attempt 156 on 18_displacement -> lead"
+  },
+  {
+   "at": "06:34",
+   "text": "agent deployed: gate feasibility: measured pod-prep 73.5 s, found per_doc=4.5 under-estimate and one-JVM-per-document cost /  - "
+  },
+  {
+   "at": "06:34",
+   "text": "agent deployed: regression probe: 14 docs unpatched vs patched in Google, found 314 at 44/47 -> 41/47, proved the 3 named regression classes byte-identical in trHeight /  - "
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 26 item(s) you can close - run pending.py and take them in its order before the class below. ",
  "agents": [
-  {
-   "id": "t09_B-01",
-   "class": "t09_page_furniture",
-   "angle": "B",
-   "question": "complete or falsify the open t09 LEAD and say which documents it would clean",
-   "expected": "07:20",
-   "deployed": "06:23",
-   "status": "landed",
-   "finding": "FINDINGS/29NOV-PRAKASHAN-DUP-TABLE.md",
-   "deployed_at": "2026-11-29T06:23",
-   "landed_at": "2026-11-29T06:48"
-  },
-  {
-   "id": "18_dA-01",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "which single engine mechanism explains 18_displacement on the docs that fail it alone, and what patch moves them",
-   "expected": "08:20",
-   "deployed": "07:26",
-   "status": "landed",
-   "finding": "FINDINGS/29NOV-18DISPLACEMENT-AGENT-A.md",
-   "deployed_at": "2026-11-29T07:26",
-   "landed": "08:05",
-   "landed_at": "2026-11-29T08:05"
-  },
   {
    "id": "00_pB-01",
    "class": "00_page_count",
@@ -522,6 +497,28 @@
    "finding": "FINDINGS/PAGECOUNT-MISMATCH-30NOV.md",
    "deployed_at": "2026-11-30T05:04",
    "landed_at": "2026-11-30T05:04"
+  },
+  {
+   "id": "gate-01",
+   "class": "gate feasibility: measured pod-prep 73.5 s, found per_doc=4.5 under-estimate and one-JVM-per-document cost",
+   "angle": "",
+   "question": "",
+   "expected": "",
+   "deployed": "06:34",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-11-30T06:34"
+  },
+  {
+   "id": "regr-01",
+   "class": "regression probe: 14 docs unpatched vs patched in Google, found 314 at 44/47 -> 41/47, proved the 3 named regression classes byte-identical in trHeight",
+   "angle": "",
+   "question": "",
+   "expected": "",
+   "deployed": "06:34",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-11-30T06:34"
   }
  ],
  "run": {
