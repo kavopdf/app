@@ -16094,3 +16094,34 @@
 {"t": 1796079860.911856, "ist": "04:34:20", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796079861.2722087, "ist": "04:34:21", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796079863.9383569, "ist": "04:34:23", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796082227.3746715, "ist": "05:13:47", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796082246.773344, "ist": "05:14:06", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796082249.3698866, "ist": "05:14:09", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796082251.8675826, "ist": "05:14:11", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796082353.6662462, "ist": "05:15:53", "ev": "beat", "d": "corpus-slice: 50 of 214 converted"}
+{"t": 1796082356.257077, "ist": "05:15:56", "ev": "beat", "d": "corpus-slice: 60 of 214 converted"}
+{"t": 1796082359.385629, "ist": "05:15:59", "ev": "beat", "d": "corpus-slice: 70 of 214 converted"}
+{"t": 1796082362.0709207, "ist": "05:16:02", "ev": "beat", "d": "corpus-slice: 80 of 214 converted"}
+{"t": 1796082364.9718947, "ist": "05:16:04", "ev": "beat", "d": "corpus-slice: 90 of 214 converted"}
+{"t": 1796082367.7668993, "ist": "05:16:07", "ev": "beat", "d": "corpus-slice: 100 of 214 converted"}
+{"t": 1796082370.0755653, "ist": "05:16:10", "ev": "beat", "d": "corpus-slice: 110 of 214 converted"}
+{"t": 1796082373.658266, "ist": "05:16:13", "ev": "beat", "d": "corpus-slice: 120 of 214 converted"}
+{"t": 1796082392.661775, "ist": "05:16:32", "ev": "beat", "d": "corpus-slice: 130 of 214 converted"}
+{"t": 1796082395.1654043, "ist": "05:16:35", "ev": "beat", "d": "corpus-slice: 140 of 214 converted"}
+{"t": 1796082410.8631763, "ist": "05:16:50", "ev": "beat", "d": "corpus-slice: 150 of 214 converted"}
+{"t": 1796082413.0984182, "ist": "05:16:53", "ev": "beat", "d": "relay: post-timeout, checking git state"}
+{"t": 1796082421.9598472, "ist": "05:17:01", "ev": "beat", "d": "relay: reading state"}
+{"t": 1796082557.7879148, "ist": "05:19:17", "ev": "beat", "d": "relay: txt leg inspection"}
+{"t": 1796082559.2827356, "ist": "05:19:19", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796082856.1347773, "ist": "05:24:16", "ev": "beat", "d": "relay: building engine to screen t12 patch"}
+{"t": 1796082943.5737927, "ist": "05:25:43", "ev": "beat", "d": "corpus-slice: 10 of 49 converted"}
+{"t": 1796082944.2783566, "ist": "05:25:44", "ev": "beat", "d": "corpus-slice: 20 of 49 converted"}
+{"t": 1796082945.2582874, "ist": "05:25:45", "ev": "beat", "d": "corpus-slice: 30 of 49 converted"}
+{"t": 1796082959.692831, "ist": "05:25:59", "ev": "beat", "d": "corpus-slice: 40 of 49 converted"}
+{"t": 1796082959.857562, "ist": "05:25:59", "ev": "beat", "d": "corpus-slice: 49 of 49 converted"}
+{"t": 1796082963.9842308, "ist": "05:26:03", "ev": "beat", "d": "relay: verifying t12 on 5 docs"}
+{"t": 1796082996.564229, "ist": "05:26:36", "ev": "beat", "d": "relay: compiling t12 dedupe patch"}
+{"t": 1796083033.3615785, "ist": "05:27:13", "ev": "beat", "d": "relay: javac engine with t12 patch"}
+{"t": 1796083136.500265, "ist": "05:28:56", "ev": "beat", "d": "relay: recording t12 lead"}
+{"t": 1796083144.7717805, "ist": "05:29:04", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796083146.4729865, "ist": "05:29:06", "ev": "beat", "d": "attempt.py: recording an attempt"}
