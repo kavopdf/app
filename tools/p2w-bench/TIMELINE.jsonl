@@ -14098,3 +14098,4 @@
 {"t": 1796003715.7194471, "ist": "07:25:15", "ev": "release", "d": "fixer released (forced)"}
 {"t": 1796003715.949351, "ist": "07:25:15", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796003716.1005297, "ist": "07:25:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796006552.1296127, "ist": "08:12:32", "ev": "claim", "d": "baseline claimed the slot"}
