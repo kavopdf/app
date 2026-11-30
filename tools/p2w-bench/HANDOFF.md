@@ -16,7 +16,7 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 25 item(s) you can close - run pending.py and take them in its order before the class below. 
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 26 item(s) you can close - run pending.py and take them in its order before the class below. 
 
 ## Agents deployed and not yet accounted for
 
@@ -52,8 +52,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `03:47` agent deployed: 18_displacement / A - what condition makes Google lay a w:trHeight row a border pair taller, and does 
-- `05:03` attempt 155 on 18_displacement -> lead
 - `05:04` agent deployed: 18_displacement / A - the corpus-wide condition under which the 15-twip row-pitch correction is owed -
 - `05:04` agent deployed: 00_page_count / B - why 8 documents draw the wrong page count in Google - cause per document and the
 - `05:04` agent landed: 18_displacement / A -> FINDINGS/ROW-PITCH-CONDITION-CENSUS-30NOV.md
@@ -77,6 +75,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:36` attempt 161 on 18_displacement -> lead
 - `12:38` agent deployed: 18_displacement / Explore - what 18_displacement measures, the measured gap law, the engine sites and the sm
 - `12:38` agent deployed: p2w 204 / Explore - why benchmarks/p2w.py stops at 204 of 213 and the minimal diff that records a fa
+- `12:41` attempt 162 on 18_displacement -> lead
+- `12:41` attempt 163 on 18_displacement -> lead
 
 ## Where the rest of the state lives
 

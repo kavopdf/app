@@ -168,3 +168,32 @@ carries a `/FreeText`, a `/Stamp` or a `/Text` annotation at all. So:
 | `PATCHES/P2W-COMPLETE-213-30NOV.patch` | 0 | the gate's third leg has no producer without it |
 
 Three clean documents for one restamp, and the fourth makes every restamp after it cheaper.
+
+## 8. Two after-numbers measured, and one obvious repair refuted
+
+Both were run in this slot, against the `.txt` as it stands, by editing the file and re-verifying —
+the same method as §4, so the number is what a writer change would produce, not a guess.
+
+**(a) The `drawnByAppearance` one-liner alone, simulated.** Delete only the duplicated `Checked
+against PO 4471…` sentence, keep the sticky note and the stamp:
+
+```
+600-oneliner.txt   8/12 applicable, 7 passed, 4 abstained  FAIL
+    t12_word_invention         source=785        txt=30
+```
+
+30, exactly `83 − 53`. It confirms the decomposition and it confirms the one-liner is worth **0
+documents** by itself. Correct change, wrong half of the prize.
+
+**(b) `601_fillable_admission_form`, the obvious repair, refuted.** The page draws `General` / `3` /
+`3`; the `.txt` carries `General` and neither `3`, so `t01_word_accuracy` reads 97.6 against a 99 %
+gate. Appending the two `3`s at the end of the `.txt`:
+
+```
+601-with3.txt   7/12 applicable, 6 passed, 5 abstained  FAIL
+    t02_position               source=23         txt=87
+```
+
+`t01` clears and `t02_position` breaks. **The digits have to arrive at the point the page draws them,
+not at the tail** — so 601 is not one append away, and the work it needs is the widget-appearance
+text placed at its own page point, which is the same walk `pending.py` item 4 names.
