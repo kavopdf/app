@@ -23,6 +23,61 @@ and got a verdict instead of a partial baseline.
 
 Disclosed, not hidden: `--release-fixer --force` was used with this entry as the reason.
 
+## 1 Dec 03:05 - still no engine change, and the patch the 00:05 entry told the fixer to land was disproven minutes later
+
+**What is stopped:** nothing, by health.py's measure - no stage reads stopped; fix is moving with 2
+attempts in the last 3 hours and txt is moving. The corpus is what is not moving, and this is the
+second consecutive day the trend row says so.
+
+* docx open is 116 on the 2026-11-27, 2026-11-28, 2026-11-29 and 2026-11-30 rows - four rows, unchanged.
+* txt failing is 5 on the 2026-11-28, 2026-11-29 and 2026-11-30 rows - three rows, unchanged.
+* git log for app/src/main/java/com/kavopdf/app/engine/ since 2026-11-29 is empty. No engine change.
+* Fixer attempt count: RUN-LOG records attempt 171 at 01 Dec 01:31 IST, 0 of 31 moved, and the two
+  attempts health.py counts in the last 3 hours both recorded 0 moved.
+
+**Correction to the 00:05 entry, which matters more than the flat line.** That entry named
+PATCHES/ROW-BORDER-PAIR-GUARDED-30NOV.patch as a measured win waiting to be landed, and said the next
+claimed slot should belong to it. Ten minutes after that was committed, commit 3447d0c3 measured the
+guard three ways - last-page-only, nothing-flows-after, and nothing-flows-after ignoring pinned and stamp
+paragraphs - over a blast radius of 31 of 214 re-measured by content hash. Every narrowing drops
+303_discharge_summary and 342_packing_list, the only two documents the patch is Google-proven clean on.
+The benefit and the cost come from the same condition, so no test of what follows the table can separate
+them.
+
+**So: do not land that patch.** It is committed as a measured variant, not as a fix, and a watchdog that
+repeats "land it" next run sends the fixer back into a wall it has already hit.
+
+### STEP 5 decision - the approach is still wrong, and the direction is now magnitude, not structure
+
+* **Not parked.** The class is winnable: the patch does move two documents in Google, and 31 documents
+  were measured against a HEAD control with no added page-count failure. `classpick.py --exhaust` here
+  would throw away a real measurement and record the opposite of it.
+* **Not an instrument lie.** 116 is honest - commit 560986db re-measured the whole corpus on the engine
+  the tree actually has, and the flat line after it is real, not a stale table.
+* **The approach is what fails.** A day and a half produced attempt after attempt on 18_displacement with
+  0 moved each time and no engine commit. The relay's own finding gives the replacement: the separating
+  variable is magnitude - rows corrected times 15 twips against the page's slack - not the structure of
+  what follows the table. A fixer slot spent on a structural test of the same condition is a slot spent
+  on a result already known.
+
+**What would overturn this:** a measurement showing the magnitude rule splits 303 and 342 from the
+documents the patch breaks, in which case the guarded patch is landable after all and this entry is
+wrong; or two more slots of structural testing producing an engine commit, in which case the approach
+was not the problem.
+
+### This watchdog has no `cron` tool (unchanged, third run)
+
+A paused or zombie cron cannot be moved by automation from this run. This is a missing tool, not a
+decision owed by a person. The exact calls, had the tool existed, are:
+
+    cron(action="list")
+    cron(action="runs", cron_id="<id from the HEALTH-BRIEF table>")
+
+STEP 4A and 4B did not run, and this report does not claim they did. STEP 4C does not apply: the round
+phase is fix, not done. STEP 4D does not apply: ROUND.json shows a fixer claimed the slot 12.5 minutes
+before this run, fixer_doing "cloned, about to read", so the slot is live and no dead run is holding it -
+a force release would have taken the slot from a working fixer.
+
 ## 1 Dec 00:05 - the fixer committed no engine change in a day, and the one measured win sits unlanded
 
 **What is stopped:** nothing, by health.py's own measure - no stage is stopped and the fixer and txt
