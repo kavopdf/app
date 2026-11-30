@@ -1,9 +1,9 @@
-# Fixer report - 2026-11-30 20:02
+# Fixer report - 2026-11-30 21:15
 
 ```
 # P2W Fixer - Run Report
 
-**30 Nov 2026 · slot 20:02 → running IST · 1h 14m**
+**30 Nov 2026 · slot 21:15 → running IST · 30 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - run window: RUN.json says this run began at 20:02 vs TIMELINE.jsonl records the claim at 18:56, so the window was reset and the duration is short |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; subagents: 2 deployed vs no FINDINGS filename carries gateB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,12 +26,27 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (56 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - taken from the pending list (55 still open), not a new class |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 21:45 | **lead** | 0/None | measured the Google render leg end to end on a live 10-document slice: 10/10 copied+converted+exported+downloaded in 16.6s at jobs=6 = 1.66 s/doc, so 214 renders extrapolate to ~6 min, not 214 unbatch |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The 18:56 run ended with one instruction: measure the Google render rate on ten documents, because a restamp had always been priced as "one unbatchable platform upload per document" and nobody had ever timed it. I timed it. Ten documents, copy-as-Google-Doc, export PDF, download, at jobs=6: **10 of 10, no failures, 16.6 s wall, 1.66 s per document.** The corpus extrapolates to about six minutes. The render was never the wall.
+>
+> What the same measurement found beside it is worth more than the rate. The corpus folder holds **458 `.docx` for 213 corpus names** - 213 names carry two or three copies each, one corpus document is missing entirely, and four names are probes from earlier runs. I checked whether `files[0]`, which `refresh-google.py` copies without ordering, could pick stale bytes: on ten multi-copy names every copy carries the same `createdTime` to the second and `files[0]` was the newest in ten of ten. So the duplicates are a parallel run uploading each document three times in one second, not an old engine's bytes. Folder hygiene, not a correctness defect - but it means the choice of copy is arbitrary, and nothing prevents the stale case tomorrow.
+>
+> Then the arithmetic that decides the next slot, and it is not the arithmetic anyone has been using. Landing the already-proved guarded patch costs: build 38 s, convert 214 in about 9.5 minutes, **`score-slice.py` until DONE at about 43 minutes**, `rank.py`, the upload of the 129 changed `.docx`, the restamp at about six minutes, `regress.py --check`. That is **60 to 65 minutes of pure measurement before a single attempt at a fix**. The dominant term is the local rescore, and it cannot be scoped down: `benchmarks/p2w.py` has no `--only`, its staleness test is "the document is older than the engine", and reconverting the corpus makes all 214 documents newer than the engine. A patch that changes 129 documents' bytes still buys a 214-document score. That is why 218 attempts have produced 48 clean documents: the slot is spent earning the right to commit, not on the fix.
+>
+> I did not start that 60 minutes with 25 minutes left. What I did instead was remove the two premises that have been keeping the patch on the shelf. The render is six minutes, not a slot. And pending item 2's "the gate's third leg has no producer" is false: `rank.py` is committed, `RANKING.csv` is committed and dated today, and `pod-prep.sh` now prints the producer and the twelve-step sequence in its own output. What is missing is not the producer; it is the 43 minutes to run it.
+>
+> The third thing I did was try to prove the narrowing wrong before the next run builds it. The 18:56 report proposed engaging the row-border correction only where the source pitch is off Google's 0.75 pt grid **and** the row is the first after a page break, to cut the footprint from 129 documents to about 30. A sub-agent implemented exactly that predicate and instrumented it. Over a partial conversion - 303 pitch-binding rows across 23 of 214 documents - `offGrid` held on 216 rows in 18 documents, `startPage` on 24 rows in **one** document, and both on 24 rows in that same one document. The conjunction is carried almost entirely by the pitch test, because a table that starts a page is rare here: a heading or caption has already cleared `ctx.newPage` before the table is written. If the corpus resembles that slice, the page-start condition would not reach `303_discharge_summary` or `342_packing_list` - the two documents the guarded patch is known to fix - and the narrowed patch would be inert on the documents it was designed for. That refutes the narrowing as literally specified, not narrowing itself: the predicate that identifies the displaced row has to come from the `18_displacement` verdict rows, not from page geometry.
+>
+> One thing cost the slot more than it was worth: the delegation ran inline and held 24.5 minutes of wall clock, which the timeline records as a 27-minute silence. It returned a real predicate and a real build, but a scheduled run cannot spend a quarter of its slot waiting on an agent. The second agent was registered in HANDOFF.json as `gateB-01` and never deployed; that is a gap in this run, written here rather than papered over.
 
 ### The run before this one said
 
@@ -78,11 +93,13 @@
 > write the rate down; if 214 restamps fit in 25 minutes, land the patch the same run. If they do not, implement
 > §4's predicate, because that is the difference between a 214-render commit and a 30-render one.
 
+Accounts share 23% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **3.0 h ago** |
+| Measured | **3.5 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -91,17 +108,20 @@
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-01` | narrow the guarded row-border patch to the failing r | 21:16 | - | - |
+| `gateB-01` | find or write the producer of benchmarks/RANKING.csv | 21:16 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 20:02 → running · 1h 14m |
+| Slot window | 21:15 → running · 30 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 43 |
-| Longest silence | **8.1 min** — from 20:36:21, after `publishing 214 docx as a release for the Google restamp` |
-| Silences over 2 min | 7 |
+| Tool beats | 24 |
+| Longest silence | **27.1 min** — from 21:16:30, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 1 parked, with the evidence to re-open them |
 | Still a wall | the agent returned an empty list of usable numbers - 57 of 213 documents scored in 1495 s, nothing measurable; |
 
@@ -110,16 +130,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **8 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **36 min** | `#################` |
-| report - the report and the chain | **0 min** | `#` |
-| other - not attributed to a tool | **1 min** | `#` |
-
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
-
-- `building patched engine 072b500a`
-- `publishing 214 docx as a release for the Google restamp`
-- `running the commit gate`
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **28 min** | `#####################` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -132,7 +144,7 @@ The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 26 item(s) you can close - run pending.py and take them in its order before the class below.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 25 item(s) you can close - run pending.py and take them in its order before the class below.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

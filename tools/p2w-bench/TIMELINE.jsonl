@@ -15401,3 +15401,15 @@
 {"t": 1796055246.0064175, "ist": "21:44:06", "ev": "beat", "d": "relay: gate installed+PASS on HEAD; about to measure the Google loop rate on a 10-doc slice"}
 {"t": 1796055315.9084687, "ist": "21:45:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796055334.9882228, "ist": "21:45:34", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796055338.279687, "ist": "21:45:38", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1796055338.4562824, "ist": "21:45:38", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796055338.5917912, "ist": "21:45:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796055339.2338324, "ist": "21:45:39", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796055363.565237, "ist": "21:46:03", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796055366.2785568, "ist": "21:46:06", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796055366.8398838, "ist": "21:46:06", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796055369.4534245, "ist": "21:46:09", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796055373.7570848, "ist": "21:46:13", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796055377.2661233, "ist": "21:46:17", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796055377.831064, "ist": "21:46:17", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796055380.8269515, "ist": "21:46:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}

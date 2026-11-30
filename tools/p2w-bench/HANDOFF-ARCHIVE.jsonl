@@ -597,7 +597,6 @@
 {"_list": "notes", "_entry": {"at": "16:45", "text": "agent deployed: txt / form-feed lead - is _txt_lines dropping page separators, and how many documents does it clear"}}
 {"_list": "notes", "_entry": {"at": "16:50", "text": "attempt 110 on 18_displacement -> kept"}}
 {"_list": "notes", "_entry": {"at": "17:27", "text": "attempt 111 on 18_displacement -> kept"}}
-{"_list": "notes", "_entry": {"at": "17:27", "text": "attempt 111 on 18_displacement -> kept"}}
 {"_list": "notes", "_entry": {"at": "18:58", "text": "attempt 112 on 18_displacement -> lead"}}
 {"_list": "notes", "_entry": {"at": "19:56", "text": "attempt 22 on t01_word_accuracy -> kept (3/6 moved)"}}
 {"_list": "agents", "_entry": {"id": "txtform-feed lead-01", "class": "txt", "angle": "form-feed lead", "question": "is _txt_lines dropping page separators, and how many documents does it clear", "expected": "a fixture proving the bug and a count of verdicts moved", "deployed": "16:45", "status": "running", "finding": "", "deployed_at": "2026-11-27T16:45"}}
@@ -674,3 +673,7 @@
 {"_list": "notes", "_entry": {"at": "15:08", "text": "agent deployed: 60_text_column_right_edge / census - Which docs fail only 60 and which engine site sets the right edge"}}
 {"_list": "notes", "_entry": {"at": "15:08", "text": "agent deployed: 04_chars_missing / census - Which docs lose characters and is the wps:txbx anchor rule the cause"}}
 {"_list": "notes", "_entry": {"at": "15:13", "text": "attempt 13 on 04_chars_missing -> lead"}}
+{"_list": "agents", "_entry": {"id": "18_dA-02", "class": "18_displacement", "angle": "A", "question": "consolidate one falsifiable engine change and prediction", "expected": "12:35", "deployed": "18:15", "status": "landed", "finding": "2 docs 46/47->47/47 in Google; landing blocked by soffice", "deployed_at": "2026-11-29T18:15", "landed_at": "2026-11-29T18:15"}}
+{"_list": "notes", "_entry": {"at": "18:12", "text": "attempt 147 on 18_displacement -> partial (2/26 moved)"}}
+{"_list": "agents", "_entry": {"id": "60_tA-02", "class": "60_text_column_right_edge", "angle": "A", "question": "audit right-tab patch against current DocxWriter", "expected": "12:35", "deployed": "18:15", "status": "landed", "finding": "right-tab refuted in Google", "deployed_at": "2026-11-29T18:15", "landed_at": "2026-11-29T18:15"}}
+{"_list": "notes", "_entry": {"at": "18:13", "text": "attempt 25 on 60_text_column_right_edge -> error"}}
