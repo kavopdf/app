@@ -2713,3 +2713,73 @@ automation from this run. Both fixer crons were left alone: the pair sharing one
 `verify_google.py`, `verify_txt.py`, `regress.py` and `progress.py` are unmodified; `stage.py --set` was
 not called; no past row of PROGRESS.md was edited and no row was appended, because today already has one;
 no Drive file was read or deleted; no cron was paused.
+
+## 2026-11-30 12:20 IST - watchdog pass: fix was stopped when the pass opened, the claim expired on its own and the work resumed without a force release; the trend row is flat for a second day
+
+**The picture at the open of the pass.** `health.py --stalled` exited 1 and printed STOPPED: fix. The row
+read "2 attempt(s) in 3 h", age 0.7 h, with the note that a run was still marked running and had not
+beaconed for 47 min. `status.py` returned verdict LIKELY DEAD: claim 48 min old, last beacon 48 min ago,
+doing "corpus-slice: 140 of 214 converted" for 49 min, the run started 10:05 and 119 min elapsed,
+2 attempt(s), 0 kept, 0 partial. `ROUND.json` showed `fixer_started` and `fixer_last_beat` 33 s apart at
+11:15-11:16 IST, so the run set its doing string and then never beat again - and `FIXER-BRIEF` records
+that `corpus-slice.py` beacons every few documents, so a frozen doing string is not a quiet stretch of
+prep, it is a dead run.
+
+**STEP 4 D did not fire, and this is the decision of the pass.** The slot was not force-released.
+Two things decided it. First, `round.py`'s own rule frees a fixer claim 45 minutes after it is taken, and
+this claim was already 48 min old, so the next fixer run could take the slot with no help from me - the
+condition "a slot held by a dead run" was already resolving itself. Second, `round.py`'s comment above
+`CLAIM_STALE_MIN` and `RUN-HISTORY.json` both record that force release is what has been reaping runs:
+of the last 60 fixer runs, 42 ended "killed - slot cleared by a force release" and 18 "killed - never
+released the slot", and not one ended on its own terms. A force release aimed at a run that might still
+be alive is the mechanism that has been losing work, so it is not the tool to reach for when the slot is
+about to free itself anyway.
+
+**What I did instead was watch, and the watch paid.** The :10 relay window opened and produced nothing
+for the first minutes - no commit, no claim, `ROUND.json` unchanged on origin - so I kept reading rather
+than concluding. At 12:42 IST a fresh beacon landed on origin with the doing string restarted at
+"corpus-slice: 40 of 214 converted", and at 12:45 IST a new claim commit appeared. A run had taken the
+slot and begun corpus prep from the first slice. `health.py` now prints fix moving, 1 attempt(s) in 3 h,
+age 1.0 h; `health.py --stalled` exits 0 and `round.py --phase` still prints fix. **The dead-run takeover
+works, and it works without a force release** - which is evidence for the brief's claim that the relay
+pair covers a dead :50 run and against the force-release habit the ledger records.
+
+**The trend is flat for a second day and that is the signal.** `progress.py` appended nothing (today
+already has a row) and printed no change on any column: docx open 116 -> 116, txt failing 5 -> 5,
+Google 206 -> 206, clean 48 -> 48. docx open has read 116 since 27 Nov and txt failing 5 since 28 Nov.
+Beside that row, the fixer's count: 2 attempt(s) in 3 h, none kept. Two days of attempts, no column moved.
+
+**What the dead run cost, and the thing to watch next pass.** The run died inside corpus prep at 140 of
+214 converted and left the slot held; the run that took over then restarted the same prep from the first
+slice. So the slot was spent twice on the same work, and the second run has to reach 214 of 214 again
+before it can make an attempt. That is the shape of every entry in `RUN-HISTORY.json` - a run that never
+reaches an attempt because prep consumes it - and it is the one thing that would overturn the 09:10
+verdict that the class is winnable: not that the patch is wrong, but that the slot keeps being spent
+before the patch can be tried. If the next pass finds another run dead inside prep with zero attempts,
+the decision to take is about the prep, not about the class.
+
+**STEP 4 C did not fire.** The phase is fix, not done, so `round.py --reopen` had nothing to reopen and
+was not run. STEP 5 was not re-decided: the 09:10 pass decided it on evidence (the class is winnable, the
+landing gate is the wall, land in slices against the staged verdicts) and this pass adds no measurement
+that contradicts it - the only new evidence is about where runs die, which is recorded above as the thing
+to watch, not as a reversal.
+
+**No cron tool in this pass.** This watchdog's declared tool list carries no cron operation, so STEP 3
+and STEP 4 A and B did not run: no cron was listed, inspected, paused, resumed, deleted or recreated,
+and no cron id is reported because none was read. The calls it would have made, exactly:
+
+cron(action="list")
+cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50, from the HEALTH-BRIEF table
+cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10, from the same table
+
+and then, only for a stale next_fire_at or a zombie run:
+
+cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6"); cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+This is a missing tool, not a decision waiting for a person. A paused or zombie cron cannot be moved by
+automation from this run.
+
+**Touched nothing else.** Nothing under `app/src/main/java/com/kavopdf/app/engine/` was read or changed;
+`verify_google.py`, `verify_txt.py`, `regress.py` and `progress.py` are unmodified; `stage.py --set` was
+not called; no past row of PROGRESS.md was edited and no row was appended, because today already has one;
+no Drive file was read or deleted; no cron was paused; no slot was force-released.
