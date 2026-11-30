@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**30 Nov 2026 · slot 14:17 → running IST · 53 min**
+**30 Nov 2026 · slot 14:17 → running IST · 1h 02m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,7 +15,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 3 code commit(s) in this window, first: 30 Nov fixer report: the per-table unruled snap  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 6.4 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 5 code commit(s) in this window, first: finding: the .txt tail is two PdfToWord appearan vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 6.6 h ago vs nothing re-measures it on a schedule |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -36,6 +36,128 @@
 
 ## Why nothing moved, in this run's own words
 
+> # The .txt tail is two PdfToWord defects, and the docx restamp is 213-from-zero on a cold pod
+>
+> Measured 30 Nov, slot 14:17 IST, engine `94a1bbbf417eb7d0`, gate PASS on the tree as it stands.
+> Nothing was landed. What follows is the measurement, so the next run starts from a number and not
+> from a guess.
+>
+> ## 1. The five .txt failures are all model-side, so no TxtWriter change can clear one
+>
+> `tools/p2w-bench/txt/RANKING-TXT.csv`, 209 of 214 clean, read here and re-derived with
+> `verify_txt.compare()` on the converted corpus:
+>
+> | document | failing checks | what the characters are |
+> |:--|:--|:--|
+> | `041122-Account_Opening_Form` | t06_encoding, t09_page_furniture, t12_word_invention | t12: 14 chars |
+> | `Account_Opening_Form_Fillable_filled` | t06_encoding, t09_page_furniture, t12_word_invention | t12: 14 chars, the same 14 |
+> | `600_reviewed_invoice_with_annotations` | t12_word_invention | t12: 83 chars |
+> | `601_fillable_admission_form` | t01_word_accuracy | t01 97.6 %, the word `3` missing **twice** |
+> | `Prakashan_Print_Fidelity_Handbook` | t01, t03_symbols, t07_symbol_counts, t12 | t12: many |
+>
+> Every one of these is a defect in the `Para` model that `PdfToWord.convert()` builds, not in the
+> writer that prints it. `TxtWriter.java` is the one file excluded from the docx fingerprint
+> (`regress.py:105 DOCX_EXCLUDES = ("TxtWriter.java",)`), so it is the only cheap door left - and it
+> does not reach any of these five.
+>
+> The two that are one check away from clean are both **appearance-stream text**:
+>
+> * **`601`** - the two missing characters are ZapfDingbats `3` (the tick glyph) at
+>   `(48.9, 326.5)` and `(48.9, 346.5)`, drawn by two `Btn` widgets whose `/V` is `Yes`. `PdfToWord`
+>   already says so in its own comment at line 2564: *"the two tick marks (ZapfDingbats "3", the check
+>   glyph) still did not arrive at all"*. `widgetValue()` returns `null` for `Btn` by design and
+>   nothing else reads the widget's `/AP /N`. So the page's ink is lost and the `.txt` is two
+>   characters short.
+> * **`600`** - measured, patched and reverted this run (see §2).
+>
+> ## 2. The annotation double-draw, measured before and after
+>
+> `PdfToWord.java:956` walks `annotationRuns(pdPage)` and guards only against the string already
+> being in the page's own text layer. The loop two lines above it - the form-value loop - also calls
+> `drawnByAppearance(apDrawn, v)`, because `readAnnotationAppearances()` has already put what the
+> annotation's `/AP /N` draws onto the page. The annotation-run loop is missing that guard, so a
+> `/FreeText` box arrives twice.
+>
+> Patch: `PATCHES/ANNOTATION-AP-GUARD-30NOV.patch` (21 lines, one guard plus its note). Built in 36 s,
+> converted through `ConvertOne`, scored with the committed `verify_txt.compare()`:
+>
+> | | t12 invented chars | .txt md5 |
+> |:--|:--|:--|
+> | before | **83** | `d393e04c85c11c030c049ca68014fb61` |
+> | after | **30** | `31feedd9659154a1e7d1528f9677a8b1` |
+>
+> The 53 characters removed are exactly the sentence `Checked against PO 4471. Quantity on line 3
+> raised from 20 to 25.`, which the page draws once through the `/AP /N` and which the annotation loop
+> appended a second time. **The patch is correct and it is not sufficient**: `600` stays open at 30
+> characters, and those 30 are a different thing - see §3.
+>
+> ## 3. What the last 30 characters are, and why they need a ruling, not a patch
+>
+> After the guard, the `.txt` still carries, at lines 1-2 of the page:
+>
+> ```
+> Rate for HSN 8536 confirmed with PO.
+> Approved
+> ```
+>
+> `Rate for HSN 8536 confirmed with PO.` is the `/Contents` of a `/Text` (sticky-note) annotation. Its
+> appearance stream draws an **icon**, not words. The writer hoists the `/Contents` to the top of the
+> page as a body paragraph, so the `.txt` contains a sentence the page never drew, and `t12` counts
+> every character of it.
+>
+> There are two ways to make `600` clean and they are not the same decision:
+>
+> 1. **Stop hoisting a `/Contents` that the annotation's own appearance does not draw.** `600` becomes
+>    clean. The reviewer's note is gone from the `.txt` and from the `.docx`.
+> 2. **Teach `verify_txt._src_text()` to read `/Text` `/Contents`** so the reference side contains the
+>    words the document actually carries. `600` becomes clean without losing content, but it changes
+>    the instrument that grades 214 documents, and every `.txt` number would then need re-scoring
+>    (`restamp_txt.py`, which works).
+>
+> This run did not choose. Deleting a reviewer's comment to satisfy a character count is a product
+> decision, not a bug fix, and the brief's rule is that a document matches **its original** - the
+> original does hold that sentence, in the annotation. Recorded for the classifier: `600` needs
+> ruling (1) or (2), and whichever is chosen, the guard in §2 is a prerequisite for both.
+>
+> ## 4. The docx wall, quantified on a cold pod
+>
+> The gate's second leg is a **global** engine fingerprint (`regress.py:108 engine_fingerprint`, one
+> sha256 over every `engine/*.java` minus `TxtWriter.java` for the docx table), and `RANKING.csv`
+> carries no per-row engine id (`engine` column absent; 213 rows, 0 blank). So a change to
+> `PdfToWord.java` invalidates **all 213** rows, not the ones whose bytes moved.
+>
+> On this pod, `/scratch/work/p2w/dist2` holds **0 of 214** per-document measurement files: the
+> measurement state does not travel between pods, only the published table does. A restamp is
+> therefore 214 conversions (~10 min, `corpus-slice.py`) plus 213 measurements from zero, and the
+> 29 Nov measurement of a full pass was **54 minutes**. That is more than the slot has left after the
+> diagnosis, so `PATCHES/ANNOTATION-AP-GUARD-30NOV.patch` stays a lead: measured on its document,
+> priced at one restamp.
+>
+> ## 5. `P2W-COMPLETE-213-30NOV.patch` does not rescue a short window - measured
+>
+> The patch exists (written by an agent, never applied) and it applies cleanly and compiles. Its
+> stated claim is that a chunk whose `prerender()` spends the whole window then measures nothing, so
+> a document soffice will not render keeps the corpus at 204 of 213 for ever.
+>
+> A/B on the real `run()` loop, one document (`01_stamp_rotated_15deg_upright`), fresh `PRE` and
+> `DIST`, driven through `benchmarks/p2w.py` itself:
+>
+> * **neutrality, proven.** Patched and unpatched produce a **byte-identical** result file -
+>   `md5 f4faae76c2b0e9a34ddccf03237146f6` both - `share5 0.0`, `n 68963`, 13 s each. The patch
+>   changes no number for a document that renders.
+> * **the rescue, not proven.** With a two-document corpus where one `.docx` is deliberately
+>   unrenderable, a **60 s** budget measures **0 of 2 on the patched code** - `prerender()` now stops
+>   at 65 % of the window, and the loop's own `end - 25` guard then refuses to start the one document
+>   that did render. At 150 s the probe did not finish inside one call. So the patch's headline
+>   number is **unmeasured**, and the 25 s start-guard, not the prerender share, is what binds on a
+>   short window. Anyone who lands this patch expecting 204 -> 213 on a 150 s window should measure
+>   that first.
+>
+> Nothing was deleted, no probe document was pushed to Drive, and the engine tree is back at
+> `94a1bbbf417eb7d0` with the gate PASSing.
+
+### The run before this one said
+
 > # Why this run's change is a lead and not a kept fix
 >
 > **Because the change works and the gate is right, and the two cannot both be satisfied in one slot.**
@@ -48,14 +170,14 @@
 > Three variants were built and converted this slot, and the corpus told me each time:
 >
 > * **never-lengthen clamp** - one row per table moved 0.25 pt and the accumulation the snap exists to
->   remove was untouched. The clamp freezes the drift at +5 after the first row, so the ladder never
->   pays it back. Refuted by reading the emitted `w:trHeight`, before any render.
+> remove was untouched. The clamp freezes the drift at +5 after the first row, so the ladder never
+> pays it back. Refuted by reading the emitted `w:trHeight`, before any render.
 > * **unclamped cumulative snap** - 10 documents change, and 8 of them GROW, up to +9.5 pt on
->   `390_wide_data_appendix`. The type-floor clamp rounds a row UP past the ladder and the deficit then
->   compounds. This is the same failure the 30 Nov finding recorded for the other guard.
+> `390_wide_data_appendix`. The type-floor clamp rounds a row UP past the ladder and the deficit then
+> compounds. This is the same failure the 30 Nov finding recorded for the other guard.
 > * **drift-budgeted snap** - the carried error is refused if it would leave +/-7 twips, and a refused
->   row keeps the page's own height. 9 of 214 documents change, worst table-total drift is 6 twips
->   (0.30 pt), and `390_wide_data_appendix` does not change at all.
+> row keeps the page's own height. 9 of 214 documents change, worst table-total drift is 6 twips
+> (0.30 pt), and `390_wide_data_appendix` does not change at all.
 >
 > Then the measurement: `verify-change.py` on the nine changed documents, both ways, gives
 > **better 8, worse 0, same 1** - and four of them at `share@5 = 0.00`:
@@ -92,9 +214,8 @@
 > later turn for an agent to answer in, and the measured cost of the agent rule on an unattended slot is 25 of its 90 minutes (`afefd28a`). This slot spent those minutes on three engine builds and three
 > 214-document conversions instead, and got a measured 8-better-0-worse result out of them. The slot is
 > released with `--force` for that reason and not because the work stopped early.
-
-### The run before this one said
-
+>
+>
 > # Why this run's change is a lead and not a kept fix
 >
 > **Because the change works and the gate is right, and the two cannot both be satisfied in one slot.**
@@ -291,14 +412,16 @@
 > Accounts share 17% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 18% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 45% of their significant words - a different account (the cut is 50%).
 
-Accounts share 45% of their significant words - a different account (the cut is 50%).
+Accounts share 26% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **6.4 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **6.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -313,11 +436,11 @@ Accounts share 45% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 14:17 → running · 53 min |
+| Slot window | 14:17 → running · 1h 02m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 44 |
-| Longest silence | **6.3 min** — from 15:02:32, after `relay: restoring HEAD engine and corpus` |
-| Silences over 2 min | 7 |
+| Longest silence | **8.5 min** — from 15:11:04, after `lastmessage.py: running report.py for the numbers` |
+| Silences over 2 min | 8 |
 | Obstacles | 0 cleared · 1 parked, with the evidence to re-open them |
 | Still a wall | the agent returned an empty list of usable numbers - 57 of 213 documents scored in 1495 s, nothing measurable; |
 
@@ -327,11 +450,11 @@ Accounts share 45% of their significant words - a different account (the cut is 
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **5 min** | `##` |
-| build - compiling the engine | **4 min** | `##` |
-| fix - diagnose and change the engine | **6 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `#############` |
+| build - compiling the engine | **4 min** | `#` |
+| fix - diagnose and change the engine | **6 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `###########` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **1 min** | `#` |
+| report - the report and the chain | **10 min** | `####` |
 | other - not attributed to a tool | **4 min** | `##` |
 
 The unattributed row is 7 distinct beat(s) that matched no phase. They said:
