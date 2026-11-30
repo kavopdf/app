@@ -1,0 +1,61 @@
+--- a/benchmarks/p2w.py
++++ b/benchmarks/p2w.py
+@@ -736,6 +736,17 @@
+         pass
+ 
+ 
++def _soffice_charges(b):
++    """How many times soffice has been charged with giving no render for this .docx.
++
++    Read under the same key prerender() charges under - the basename plus the .docx's own stamp -
++    so a rebuilt .docx starts again at zero and this can never retire a document on the record of a
++    file that no longer exists. The ledger is the evidence; this is how the measurement loop reads
++    it. See prerender()'s note on SOFFICE_FAIL_LIMIT.
++    """
++    return _fails_load().get(b + "@" + _stamp(DOCX + "/" + b + ".docx"), 0)
++
++
+ def prerender(names,end):
+     os.makedirs(PRE,exist_ok=True); n=0
+     fails=_fails_load()
+@@ -1719,7 +1730,16 @@
+     for i in range(0,len(todo),CHUNK):
+         if time.time()>=end: break
+         grp=todo[i:i+CHUNK]
+-        got=prerender(grp,end)
++        # THE RENDER MAY NOT HAVE THE WHOLE WINDOW.
++        #
++        # prerender() retries a document that produced nothing ONE AT A TIME at PER_DOC seconds
++        # each, so a chunk holding one document soffice will not convert spends the entire budget
++        # there; the loop below then breaks on its own `end - 25` guard having measured NOTHING,
++        # and the next call does exactly the same thing. That is the shape measured 30 Nov: six
++        # calls took the corpus to 204 of 213 and the seventh spent a whole 170 s window without
++        # measuring one more document. Rendering gets a share of the window and measurement the
++        # rest, which is the same rule main() already applies to conversion and measurement.
++        got=prerender(grp, time.time() + max(0.0, end - time.time()) * 0.65)
+         if got: log(f"prerender {got} docx in soffice batches of {CHUNK}")
+         _seen = 0
+         for b in grp:
+@@ -1737,6 +1757,22 @@
+             if os.path.exists(jf): continue
+             p=f"{CORPUS}/{b}.pdf"; d=f"{DOCX}/{b}.docx"
+             if not (os.path.exists(p) and os.path.exists(d)): continue
++            # A DOCUMENT SOFFICE WILL NOT RENDER IS A RESULT, NOT A QUEUE ITEM FOR EVER.
++            #
++            # prerender() charges a document that gives no render in PER_DOC seconds to
++            # PRE/.soffice-fail, and from SOFFICE_FAIL_LIMIT charges on it SKIPS that document by
++            # name on every later call - but nothing was ever written to DIST, so it stayed in
++            # `todo` for ever, every pass reported the same total, and rank() could never write
++            # RANKING.csv. The charge IS the evidence that this document cannot be rendered here:
++            # record it with the reason, and stop retrying it.
++            if _soffice_charges(b) >= SOFFICE_FAIL_LIMIT and not _cached_render(d):
++                json.dump(dict(doc=os.path.basename(d),
++                               error="no render: soffice wrote no PDF for this .docx in %d "
++                                     "attempts of %ds (PRE/.soffice-fail)"
++                                     % (SOFFICE_FAIL_LIMIT, PER_DOC)), open(jf, "w"))
++                log(f"{b}: soffice gave no render in {SOFFICE_FAIL_LIMIT} attempts - recorded as "
++                    f"MEASURE-ERROR, not retried")
++                continue
+             # A 300-page document cannot be measured inside one command. measure_doc_chunked
+             # walks it in page windows and merges them exactly; if it still runs out of time the
+             # result is NOT cached, so the next run resumes rather than recording a half-measured
