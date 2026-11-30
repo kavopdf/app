@@ -1,4 +1,3 @@
-| 28 Nov 02:13 | fixer | attempt 18_displacement -> lead |
 | 28 Nov 02:24 | fixer | slot claimed - fixer running |
 | 28 Nov 02:43 | fixer | attempt 63_table_rows -> lead |
 | 28 Nov 03:07 | fixer | slot claimed - fixer running |
@@ -199,3 +198,4 @@
 | 01 Dec 00:25 | fixer | slot claimed - fixer running |
 | 01 Dec 01:31 | fixer | attempt 18_displacement -> lead (0/31 moved) |
 | 01 Dec 03:16 | baseline | slot claimed - baseline running |
+| 01 Dec 03:44 | fixer | attempt 18_displacement -> lead (0/9 moved) |

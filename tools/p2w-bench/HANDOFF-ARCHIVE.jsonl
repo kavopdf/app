@@ -684,3 +684,6 @@
 {"_list": "notes", "_entry": {"at": "18:15", "text": "agent landed: 60_text_column_right_edge / A -> right-tab refuted in Google"}}
 {"_list": "agents", "_entry": {"id": "googResearch-01", "class": "google-render-route", "angle": "Research", "question": "prove a local .docx can reach Google render + 42 checks without an s3key", "expected": "14:45", "deployed": "21:18", "status": "running", "finding": "", "deployed_at": "2026-11-29T21:18"}}
 {"_list": "notes", "_entry": {"at": "19:02", "text": "attempt 14 on 04_chars_missing -> lead"}}
+{"_list": "notes", "_entry": {"at": "20:29", "text": "attempt 15 on 00_page_count -> lead (0/203 moved)"}}
+{"_list": "notes", "_entry": {"at": "20:30", "text": "agent deployed: 00_page_count / A - why does p2w.py --budget 250 score 0 of 213 on a fresh pod; trace the run() prec"}}
+{"_list": "agents", "_entry": {"id": "gateExplore-01", "class": "gate-producer-leg", "angle": "Explore", "question": "find why regress.py --check's third leg is starved and where rank.py must be called", "expected": "15:10", "deployed": "21:18", "status": "landed", "finding": "FINDINGS/GATE-PRODUCER-LEG-29NOV.md", "deployed_at": "2026-11-29T21:18", "landed_at": "2026-11-29T23:46"}}

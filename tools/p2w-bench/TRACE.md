@@ -11,6 +11,7 @@
 | 26 Nov 13:35 | fixer | attempt | t12_word_invention -> reverted (0/212 moved) |
 | 26 Nov 14:18 | fixer | claim | fixer claimed the slot |
 | 26 Nov 14:59 | fixer | attempt | 18_displacement -> lead (0/? moved) |
+>>>>>>> bb21d595 (fixer 01dec: f6814b7a falsified 9-of-9; corpus built and scored 213/213 on a cold pod for the first time since 28 Nov; attempt 172 recorded as lead)
 | 26 Nov 15:12 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 26 Nov 15:24 | fixer | claim | fixer claimed the slot |
 | 26 Nov 15:28 | fixer | attempt | 18_displacement -> lead (0/? moved) |
@@ -404,5 +405,14 @@
 | 01 Dec 00:46 | fixer | build-engine | started |
 | 01 Dec 00:47 | fixer | build-engine | engine built in 34s |
 | 01 Dec 01:31 | fixer | attempt | 18_displacement -> lead (0/31 moved) |
+<<<<<<< HEAD
 | 01 Dec 03:16 | baseline | claim | baseline claimed the slot |
 | 01 Dec 03:16 | baseline | stale-claim | baseline slot was stale (69 min) - the previous run ended without releasing it |
+=======
+| 01 Dec 03:37 | fixer | build-engine | started |
+| 01 Dec 03:37 | fixer | build-engine | engine built in 34s |
+| 01 Dec 03:38 | fixer | build-engine | started |
+| 01 Dec 03:39 | fixer | build-engine | engine built in 36s |
+| 01 Dec 03:43 | fixer | build-engine | started |
+| 01 Dec 03:43 | fixer | build-engine | engine built in 34s |
+| 01 Dec 03:44 | fixer | attempt | 18_displacement -> lead (0/9 moved) |
