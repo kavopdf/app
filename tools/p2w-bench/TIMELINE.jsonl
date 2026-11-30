@@ -15416,3 +15416,29 @@
 {"t": 1796057296.0242915, "ist": "22:18:16", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1796057296.169608, "ist": "22:18:16", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796057296.2631216, "ist": "22:18:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796057313.7950132, "ist": "22:18:33", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796057321.3754358, "ist": "22:18:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796057324.1928847, "ist": "22:18:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796057324.869183, "ist": "22:18:44", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796057329.8661103, "ist": "22:18:49", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796057339.853562, "ist": "22:18:59", "ev": "beat", "d": "relay: reading findings, about to build engine"}
+{"t": 1796057544.2698855, "ist": "22:22:24", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796057548.9411948, "ist": "22:22:28", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796057554.1225414, "ist": "22:22:34", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796057560.9181964, "ist": "22:22:40", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796057646.1856833, "ist": "22:24:06", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796057778.347479, "ist": "22:26:18", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796057817.7684145, "ist": "22:26:57", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796057820.9498856, "ist": "22:27:00", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796057825.372706, "ist": "22:27:05", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796058157.8397868, "ist": "22:32:37", "ev": "beat", "d": "corpus-slice: 10 of 93 converted"}
+{"t": 1796058160.971685, "ist": "22:32:40", "ev": "beat", "d": "corpus-slice: 20 of 93 converted"}
+{"t": 1796058164.6631353, "ist": "22:32:44", "ev": "beat", "d": "corpus-slice: 30 of 93 converted"}
+{"t": 1796058168.4047925, "ist": "22:32:48", "ev": "beat", "d": "corpus-slice: 40 of 93 converted"}
+{"t": 1796058175.9543579, "ist": "22:32:55", "ev": "beat", "d": "corpus-slice: 50 of 93 converted"}
+{"t": 1796058253.6829996, "ist": "22:34:13", "ev": "beat", "d": "corpus-slice: 60 of 93 converted"}
+{"t": 1796058254.493712, "ist": "22:34:14", "ev": "beat", "d": "corpus-slice: 70 of 93 converted"}
+{"t": 1796058254.9461842, "ist": "22:34:14", "ev": "beat", "d": "corpus-slice: 80 of 93 converted"}
+{"t": 1796058255.2373958, "ist": "22:34:15", "ev": "beat", "d": "corpus-slice: 90 of 93 converted"}
+{"t": 1796058255.546471, "ist": "22:34:15", "ev": "beat", "d": "corpus-slice: 93 of 93 converted"}
+{"t": 1796058276.7446802, "ist": "22:34:36", "ev": "beat", "d": "attempt.py: recording an attempt"}
