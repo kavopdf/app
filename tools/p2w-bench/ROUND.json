@@ -1,8 +1,15 @@
 {
   "baseline_started": 0,
+  "fixer_doing": "corpus-slice: 160 of 214 converted",
+  "fixer_doing_since": 1796053468.9623678,
   "fixer_engine_at_claim": "f6814b7a",
+<<<<<<< Updated upstream
   "fixer_last_beat": 1796046327.978371,
   "fixer_started": 1796053554.7233615,
+=======
+  "fixer_last_beat": 1796053468.9623692,
+  "fixer_started": 1796049147.0346036,
+>>>>>>> Stashed changes
   "history": [
     {
       "at": "2026-11-30 10:06",
