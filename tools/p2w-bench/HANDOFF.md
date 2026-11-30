@@ -52,7 +52,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `05:04` agent deployed: 18_displacement / A - the corpus-wide condition under which the 15-twip row-pitch correction is owed -
 - `05:04` agent deployed: 00_page_count / B - why 8 documents draw the wrong page count in Google - cause per document and the
 - `05:04` agent landed: 18_displacement / A -> FINDINGS/ROW-PITCH-CONDITION-CENSUS-30NOV.md
 - `05:04` agent landed: 00_page_count / B -> FINDINGS/PAGECOUNT-MISMATCH-30NOV.md
@@ -77,6 +76,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:38` agent deployed: p2w 204 / Explore - why benchmarks/p2w.py stops at 204 of 213 and the minimal diff that records a fa
 - `12:41` attempt 162 on 18_displacement -> lead
 - `12:41` attempt 163 on 18_displacement -> lead
+- `15:08` attempt 164 on 18_displacement -> lead
 
 ## Where the rest of the state lives
 

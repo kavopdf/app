@@ -668,3 +668,4 @@
 {"_list": "agents", "_entry": {"id": "04_ccensus-01", "class": "04_chars_missing", "angle": "census", "question": "Which docs lose characters and is the wps:txbx anchor rule the cause", "expected": "a census with the mechanism and the site, in FINDINGS/", "deployed": "15:08", "status": "landed", "finding": "FINDINGS/04_chars_missing-census-144928-e7c1.md - 42 of 54 carry wps:txbx, 0 of 152 passes; zganchor=false removes 58.7% of boxed chars", "deployed_at": "2026-11-29T15:08", "landed": "15:10"}}
 {"_list": "notes", "_entry": {"at": "14:00", "text": "attempt 2 on none -> lead"}}
 {"_list": "notes", "_entry": {"at": "14:01", "text": "agent deployed: 18_displacement / census - for every document failing only 18_displacement, which mechanism and which code "}}
+{"_list": "notes", "_entry": {"at": "14:01", "text": "agent deployed: gate / third leg - what does regress.py --check's engine stamp need, and why is there no producer -"}}

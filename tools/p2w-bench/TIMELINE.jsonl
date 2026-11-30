@@ -14810,3 +14810,11 @@
 {"t": 1796031089.8199441, "ist": "15:01:29", "ev": "beat", "d": "relay: measuring the 9 changed documents both ways"}
 {"t": 1796031152.7689319, "ist": "15:02:32", "ev": "beat", "d": "relay: restoring HEAD engine and corpus"}
 {"t": 1796031532.582063, "ist": "15:08:52", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796031536.3596494, "ist": "15:08:56", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1796031536.5302382, "ist": "15:08:56", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796031536.646727, "ist": "15:08:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796031537.5201428, "ist": "15:08:57", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796031568.6707184, "ist": "15:09:28", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796031572.857097, "ist": "15:09:32", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796031573.4463947, "ist": "15:09:33", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796031578.5312026, "ist": "15:09:38", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
