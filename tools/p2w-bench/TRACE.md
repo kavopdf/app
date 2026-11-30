@@ -6,18 +6,6 @@
 | 21 Nov 07:16 | fixer | attempt | 47_margins -> partial (0/26 moved) |
 | 21 Nov 07:58 | fixer | claim | fixer claimed the slot |
 | 21 Nov 07:58 | fixer | stale-claim | fixer slot was stale (41 min) - the previous run ended without releasing it |
-| 26 Nov 13:06 | baseline | claim | baseline claimed the slot |
-| 26 Nov 13:11 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 26 Nov 13:35 | fixer | attempt | t12_word_invention -> reverted (0/212 moved) |
-| 26 Nov 14:18 | fixer | claim | fixer claimed the slot |
-| 26 Nov 14:59 | fixer | attempt | 18_displacement -> lead (0/? moved) |
->>>>>>> bb21d595 (fixer 01dec: f6814b7a falsified 9-of-9; corpus built and scored 213/213 on a cold pod for the first time since 28 Nov; attempt 172 recorded as lead)
-| 26 Nov 15:12 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 26 Nov 15:24 | fixer | claim | fixer claimed the slot |
-| 26 Nov 15:28 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 26 Nov 15:34 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 26 Nov 15:46 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 26 Nov 15:48 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 26 Nov 17:12 | fixer | claim | fixer claimed the slot |
 | 26 Nov 17:39 | fixer | attempt | 44_header_footer -> lead (0/? moved) |
 | 26 Nov 19:14 | fixer | build-engine | started |
@@ -405,10 +393,8 @@
 | 01 Dec 00:46 | fixer | build-engine | started |
 | 01 Dec 00:47 | fixer | build-engine | engine built in 34s |
 | 01 Dec 01:31 | fixer | attempt | 18_displacement -> lead (0/31 moved) |
-<<<<<<< HEAD
 | 01 Dec 03:16 | baseline | claim | baseline claimed the slot |
 | 01 Dec 03:16 | baseline | stale-claim | baseline slot was stale (69 min) - the previous run ended without releasing it |
-=======
 | 01 Dec 03:37 | fixer | build-engine | started |
 | 01 Dec 03:37 | fixer | build-engine | engine built in 34s |
 | 01 Dec 03:38 | fixer | build-engine | started |
@@ -416,3 +402,5 @@
 | 01 Dec 03:43 | fixer | build-engine | started |
 | 01 Dec 03:43 | fixer | build-engine | engine built in 34s |
 | 01 Dec 03:44 | fixer | attempt | 18_displacement -> lead (0/9 moved) |
+| 01 Dec 04:14 | baseline | claim | baseline claimed the slot |
+| 01 Dec 04:14 | baseline | stale-claim | baseline slot was stale (58 min) - the previous run ended without releasing it |
