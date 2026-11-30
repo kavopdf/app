@@ -1,0 +1,64 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index b0e4800d..9d7e62a6 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -6441,6 +6441,8 @@ public final class DocxWriter {
+         // The height this table is really written at: the sum of the row heights below. It is
+         // what the page budget must read (see the flow charge after the loop).
+         int writtenRowsTw = 0;
++        // Google's UNRULED row grid: laid = 15*round(d/15) twips (0.75 pt). See the row loop.
++        int gridDriftTw = 0;
+         // WHAT THE LAST ROW LEAVES UNDER ITS OWN TEXT - see the flow anchor after the table.
+         // Only the last row can be seen by the flow, because it is the only one the next
+         // paragraph is spaced from.
+@@ -6598,7 +6600,49 @@ public final class DocxWriter {
+                                - FOOT_ROOM_MIN_TW / (float) TWIPS_PER_PT;
+                 }
+             }
+-            if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW) rowHeightTw -= ROW_RUNG_UNDER_TW;
++            // AN UNRULED ROW IS SNAPPED TO GOOGLE'S 15-TWIP GRID AGAINST THE DRIFT.
++            //
++            // Google lays an unruled row at 15*round(d/15) twips, i.e. on a 0.75 pt ladder, so a
++            // page pitch that is not on it - 19.00 pt (380 tw) on 16_right_aligned_amounts_txtpos
++            // - is laid 18.75 and the error ACCUMULATES down the table: measured in Google, dy
++            // runs +0.13 at the header to -4.64 by row 17, -0.25 pt a row.
++            //
++            // The constant rung below cannot fix that (it is one value for every row), and the
++            // dither that cancels the accumulation was measured and REFUTED on 320 - but 320 is a
++            // RULED table, where a shorter row leaves its rule behind and 46_text_crossing_rule
++            // and 59_shape_anchor charge the shrink. An unruled table has no rules to cross, and
++            // the row it must give up here is 5 tw (0.25 pt), not 20. So the choice is made
++            // against the ACCUMULATED error, and only for rows with no rule to strand:
++            // 375, 390, 375 lays 18.75, 19.50, 18.75 - 380 tw a row on average, and no drift.
++            if (!ruledTable && pitchBinds && exactRows && rowHeightTw > 0) {
++                int desiredTw = rowHeightTw + gridDriftTw;
++                if (desiredTw < 1) desiredTw = 1;
++                int snapTw = Math.round(desiredTw / 15f) * 15;
++                // A ROW WHOSE TEXT FILLS ITS PITCH IS NOT ON THE GRID AT ALL, SO IT IS LEFT ALONE.
++                //
++                // When the nearest grid point sits under the type's own line the row is laid by
++                // its CONTENT, not by the declaration - the pitch has no spare height to move -
++                // and rounding it UP to the next rung makes the table taller by the remainder of
++                // the division, once per row: 380 tw -> 390 is +0.5 pt a row, +9.5 pt over the 19
++                // rows of 390_wide_data_appendix, and 15 documents in the corpus grow by more than
++                // 50 twips that way. Measured on a corpus-wide diff of the emitted w:trHeight
++                // (214 documents, both engines): 49 of the 51 documents the snap touches are that
++                // case, and the growth is the accumulation the snap set out to remove, in the
++                // opposite direction.
++                //
++                // So the snap is taken only when it fits under the type floor. When it does not,
++                // the row keeps exactly the height the page drew it at and falls through to the
++                // one-rung rule HEAD already applied - the row is no worse than before this
++                // change, and the drift carries so the NEXT row still cancels.
++                if (snapTw > 0 && snapTw >= typeFloorTw) {
++                    gridDriftTw += rowHeightTw - snapTw;
++                    rowHeightTw = snapTw;
++                } else if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW) {
++                    rowHeightTw -= ROW_RUNG_UNDER_TW;
++                }
++            } else if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW) {
++                rowHeightTw -= ROW_RUNG_UNDER_TW;
++            }
+             // The budget is charged what the renderer will LAY OUT, which is the content plus
+             // the rule - not the content alone. Charging the content alone under-measures every
+             // ruled table by one rule a row, and this is the number the flow after the table is

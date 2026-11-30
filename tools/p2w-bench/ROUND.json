@@ -1,10 +1,19 @@
 {
+<<<<<<< HEAD
+  "baseline_started": 0,
+  "fixer_doing": "corpus-slice: 33 of 33 converted",
+  "fixer_doing_since": 1796010138.6496673,
+  "fixer_engine_at_claim": "f6814b7a",
+  "fixer_last_beat": 1796010138.649668,
+  "fixer_started": 1796010047.2110465,
+=======
   "baseline_started": 1796010032.6304274,
   "fixer_doing": "corpus-slice: 40 of 214 converted",
   "fixer_doing_since": 1796009903.6766562,
   "fixer_engine_at_claim": "f6814b7a",
   "fixer_last_beat": 1796009903.6766574,
   "fixer_started": 1796009418.235746,
+>>>>>>> 405c649a65dd43788215dda01a634bbe88ee1d49
   "history": [
     {
       "at": "2026-11-29 06:05",

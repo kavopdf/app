@@ -9,7 +9,11 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
+<<<<<<< HEAD
+| started | 08:04 |
+=======
 | started | 08:24 |
+>>>>>>> 405c649a65dd43788215dda01a634bbe88ee1d49
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -44,6 +48,9 @@ unfinished work, not as a result.
 | regr-01 | regression probe: 14 docs unpatched vs patched in Google, found 314 at 44/47 -> 41/47, proved the 3 named regression classes byte-identical in trHeight |  |  | 06:34 |  | running |  |
 | 18_dResearch-02 | 18_displacement | Research | root-cause 18_displacement and return one falsifiable engine change wi | 07:22 | 07:11 | running |  |
 | 18_dExplore-01 | 18_displacement | Explore | independently falsify the 15-twip rung law against the corpus's own co | 07:22 | 07:28 | running |  |
+<<<<<<< HEAD
+| 18_dblast-radius-01 | 18_displacement | blast-radius | diff the emitted w:trHeight for all 214 documents under both engines;  | 09:13 | 09:00 | running |  |
+=======
 | 18_dExplore-02 | 18_displacement | Explore | root-cause the 59_shape_anchor break on 314 under the row-pitch guard  | 09:01 | 09:05 | running |  |
 | 18_dExplore-03 | 18_displacement | Explore | price every path to measuring a document Google reflows, and what the  | 09:14 | 10:15 | running |  |
 
@@ -74,6 +81,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `07:22` attempt 158 on 18_displacement -> lead
 - `07:22` agent deployed: 18_displacement / Research - root-cause 18_displacement and return one falsifiable engine change with a falsi
 - `07:22` agent deployed: 18_displacement / Explore - independently falsify the 15-twip rung law against the corpus's own committed da
+<<<<<<< HEAD
+- `09:10` attempt 159 on 18_displacement -> lead
+- `09:13` agent deployed: 18_displacement / blast-radius - diff the emitted w:trHeight for all 214 documents under both engines; 51 documen
+=======
 - `09:00` attempt 159 on 18_displacement -> lead (2/3 moved)
 - `09:01` agent deployed: 18_displacement / Explore - root-cause the 59_shape_anchor break on 314 under the row-pitch guard and name a
 - `09:14` agent deployed: 18_displacement / Explore - price every path to measuring a document Google reflows, and what the gate shoul
