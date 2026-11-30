@@ -15360,3 +15360,15 @@
 {"t": 1796053621.5993173, "ist": "21:17:01", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796053621.7108195, "ist": "21:17:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796053622.5246038, "ist": "21:17:02", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796054507.8970597, "ist": "21:31:47", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 214 converted"}
+{"t": 1796054530.3226366, "ist": "21:32:10", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 214 converted"}
+{"t": 1796054532.0707853, "ist": "21:32:12", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 214 converted"}
+{"t": 1796054534.2598822, "ist": "21:32:14", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 214 converted"}
+{"t": 1796054759.2503612, "ist": "21:35:59", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796054762.6088874, "ist": "21:36:02", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796054763.581555, "ist": "21:36:03", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796054764.7425296, "ist": "21:36:04", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796054765.745983, "ist": "21:36:05", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796054769.3601072, "ist": "21:36:09", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796054770.626264, "ist": "21:36:10", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796054772.0419464, "ist": "21:36:12", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}

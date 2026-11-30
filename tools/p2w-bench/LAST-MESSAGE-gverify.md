@@ -1,44 +1,26 @@
-# P2W Google Verify - Run Report
+**gverify — stage `classify`, the capability table is current**
 
-**30 Nov 2026 · 20:28 IST · stage classify**
-
-> Every one of the 214 documents carries a Google result taken on the engine in the tree: 206 scored, 8 refused on page count. The capability table regenerated from those results is byte-identical to the committed copy, and the LibreOffice half sits on the same engine for every scored pair, so this run had nothing left to measure and changed no number.
-
-## Measured
+The evidence on disk says `classify`, so this run's only job was the table. I regenerated it and it is byte-identical to the committed copy: nothing to commit, and the measuring work stays finished.
 
 | | |
-|:--|--:|
-| corpus | **214** |
-| Google results on the engine in the tree | **214** |
-| scored | **206** |
-| refused on page count | **8** |
-| clean in Google | **48** |
-| clean in LibreOffice, same documents | **112** |
-| still failing at least one check in Google | **158** |
+|---|---:|
+| corpus | 214 |
+| measured through Google | 214 |
+| scored | 206 |
+| refused (page count) | 8 |
+| fail at least one check | 158 |
+| pass every check offered | 48 |
 
-## Where the two renderers disagree
+Both halves are on the engine in the tree (f4ce54f257d15f1c): Google 206 of 206 pairs, LibreOffice 206 of 206 pairs, and `--lo-stale` found 0 of 0 stale. Of the 206 documents both renderers can score, LibreOffice passes every check on 112 and Google on 48.
 
-| check | Google fails | LibreOffice fails |
-|:--|--:|--:|
-| `18\_displacement` | **111** | 51 |
-| `04\_chars\_missing` | **54** | 2 |
-| `59\_shape\_anchor` | **51** | 16 |
-| `60\_text\_column\_right\_edge` | **48** | 15 |
-| `45\_char\_accuracy` | **33** | 2 |
-| `13\_text\_colours` | **32** | 1 |
-| `47\_margins` | **27** | 15 |
-| `17\_matched\_runs` | **26** | 2 |
-| `44\_header\_footer` | **19** | 0 |
-| `26\_text\_overlap` | **18** | 3 |
-| `27\_text\_off\_page` | **17** | 2 |
-| `43\_within\_10pt\_x` | **13** | 7 |
+Top failing checks, Google side:
 
-The first row is the class worth the most documents: `18\_displacement`, 111 in Google against 51 in LibreOffice. The pair is what names the construct - a check LibreOffice passes and Google fails is a construct Google drops, and it appears in no LibreOffice-only table.
+| check | LibreOffice fails | Google fails |
+|---|---:|---:|
+| `18_displacement` | 51 | 111 |
+| `04_chars_missing` | 2 | 54 |
+| `59_shape_anchor` | 16 | 51 |
+| `60_text_column_right_edge` | 15 | 48 |
+| `45_char_accuracy` | 2 | 33 |
 
-## Constructs LibreOffice honours and Google drops
-
-`44\_header\_footer` 19 documents, `10\_font\_sizes` 6, `32\_stroke\_lines` 4, `23\_line\_pitch` 3, `46\_text\_crossing\_rule` 3, `31\_pages\_lost\_their\_text` 1, `42\_justification\_edges` 1.
-
-## What is next
-
-stage.py reads classify: 158 documents still fail a check, and the class table is older than the results it summarises. That table is written by classify_google.py on the classifier cron, not by this one. This cron's own product, the pair table, is current - the next measurement it owes is the re-measure that follows the next engine change.
+Next is the classifier cron: 158 failing documents still need a class row, and `stage.py` keeps reading `classify` until `DEFECT-CLASSES-GOOGLE.md` is newer than the results. No engine code touched, no Drive writes.
