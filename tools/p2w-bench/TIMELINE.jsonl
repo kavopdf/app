@@ -14770,3 +14770,42 @@
 {"t": 1796028231.89467, "ist": "14:13:51", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 70 of 214 converted"}
 {"t": 1796028234.793298, "ist": "14:13:54", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 80 of 214 converted"}
 {"t": 1796028292.8572853, "ist": "14:14:52", "ev": "claim", "d": "baseline claimed the slot"}
+{"t": 1796028464.4272056, "ist": "14:17:44", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796028465.1933062, "ist": "14:17:45", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796028465.4381375, "ist": "14:17:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796028472.9483306, "ist": "14:17:52", "ev": "beat", "d": "relay: running pod-prep"}
+{"t": 1796028566.1227617, "ist": "14:19:26", "ev": "beat", "d": "corpus-slice: 10 of 151 converted"}
+{"t": 1796028569.4381042, "ist": "14:19:29", "ev": "beat", "d": "corpus-slice: 20 of 151 converted"}
+{"t": 1796028637.793129, "ist": "14:20:37", "ev": "beat", "d": "corpus-slice: 30 of 151 converted"}
+{"t": 1796028717.0834343, "ist": "14:21:57", "ev": "beat", "d": "corpus-slice: 40 of 151 converted"}
+{"t": 1796028720.6039357, "ist": "14:22:00", "ev": "beat", "d": "corpus-slice: 50 of 151 converted"}
+{"t": 1796028762.5998516, "ist": "14:22:42", "ev": "beat", "d": "relay: pod-prep corpus pass 2"}
+{"t": 1796028867.3731499, "ist": "14:24:27", "ev": "beat", "d": "corpus-slice: 10 of 58 converted"}
+{"t": 1796028869.8627005, "ist": "14:24:29", "ev": "beat", "d": "corpus-slice: 20 of 58 converted"}
+{"t": 1796028872.1373513, "ist": "14:24:32", "ev": "beat", "d": "corpus-slice: 30 of 58 converted"}
+{"t": 1796028895.5433862, "ist": "14:24:55", "ev": "beat", "d": "corpus-slice: 40 of 58 converted"}
+{"t": 1796028902.115368, "ist": "14:25:02", "ev": "beat", "d": "corpus-slice: 50 of 58 converted"}
+{"t": 1796028906.5063968, "ist": "14:25:06", "ev": "beat", "d": "corpus-slice: 58 of 58 converted"}
+{"t": 1796028925.1042156, "ist": "14:25:25", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796028927.8862548, "ist": "14:25:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796028932.8560734, "ist": "14:25:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796028947.883657, "ist": "14:25:47", "ev": "beat", "d": "relay: checking gates"}
+{"t": 1796028989.8851478, "ist": "14:26:29", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796028991.5302074, "ist": "14:26:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796028994.1995912, "ist": "14:26:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796028996.7476604, "ist": "14:26:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796028998.8573525, "ist": "14:26:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796029000.8852766, "ist": "14:26:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796029095.1958683, "ist": "14:28:15", "ev": "beat", "d": "relay: building per-table snap"}
+{"t": 1796029183.9291456, "ist": "14:29:43", "ev": "beat", "d": "relay: converting corpus on patched engine"}
+{"t": 1796029190.6770027, "ist": "14:29:50", "ev": "beat", "d": "relay: corpus-convert --ensure slice 1"}
+{"t": 1796029479.174317, "ist": "14:34:39", "ev": "beat", "d": "relay: corpus-convert --ensure slice 2"}
+{"t": 1796029768.5066981, "ist": "14:39:28", "ev": "beat", "d": "relay: corpus-convert --ensure slice 3"}
+{"t": 1796029972.5363219, "ist": "14:42:52", "ev": "beat", "d": "relay: rebuild after removing the never-lengthen clamp"}
+{"t": 1796030035.5007396, "ist": "14:43:55", "ev": "beat", "d": "relay: reconverting corpus on final engine"}
+{"t": 1796030323.5528061, "ist": "14:48:43", "ev": "beat", "d": "relay: reconverting corpus slice 2"}
+{"t": 1796030610.5725443, "ist": "14:53:30", "ev": "beat", "d": "relay: reconverting corpus slice 3"}
+{"t": 1796030686.1186857, "ist": "14:54:46", "ev": "beat", "d": "relay: rebuild with the drift budget"}
+{"t": 1796030995.6257284, "ist": "14:59:55", "ev": "beat", "d": "relay: converting on drift-budget engine"}
+{"t": 1796031089.8199441, "ist": "15:01:29", "ev": "beat", "d": "relay: measuring the 9 changed documents both ways"}
+{"t": 1796031152.7689319, "ist": "15:02:32", "ev": "beat", "d": "relay: restoring HEAD engine and corpus"}

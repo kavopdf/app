@@ -1,0 +1,90 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index b0e4800d..5ac791ae 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -6451,6 +6451,42 @@ public final class DocxWriter {
+         // are stacked from the table's own top, so row 2 starts one WRITTEN row below row 1.
+         float recutTopPt = Float.NaN;
+         float rowTopPagePtHere = Float.NaN;
++        // A PER-TABLE DECISION, NOT A PER-ROW ONE.
++        //
++        // Google lays an UNRULED row at 15*round(d/15) twips - a 0.75 pt ladder - so a page
++        // pitch that is not on it (19.00 pt = 380 tw on 16_right_aligned_amounts_txtpos) is laid
++        // 18.75 and the error ACCUMULATES down the table: measured in Google, dy runs +0.13 at
++        // the header to -4.64 by row 17.
++        //
++        // Snapping every unruled pitch-binding row was built and measured twice (29 and 30 Nov)
++        // and refused both times: 51 documents' w:trHeight move and 8 documents get worse in the
++        // proxy. The construct is proved - 16 and 22 are both 42/42 in Google - and the SCOPE is
++        // what is wrong. The two it helps are tables whose rows all sit on ONE pitch that is off
++        // the grid by a small amount, where a cumulative snap leaves the table's total height
++        // where the page put it and the carried drift returns towards zero at the last row.
++        //
++        // So the decision is taken once per table, and only for a table whose rows are evenly
++        // spaced on a single off-grid pitch. Every other table keeps the -10 twip rung it had.
++        boolean snapTable = false;
++        if (!ruledTable && exactRows && rowEdge != null && keepRows >= 8) {
++            float p0 = rowEdge[1] - rowEdge[0];
++            if (p0 > 0.5f && p0 < 2000f) {
++                boolean even = true;
++                for (int r = 1; r < keepRows && even; r++) {
++                    if (Math.abs((rowEdge[r + 1] - rowEdge[r]) - p0) > 0.05f) even = false;
++                }
++                if (even) {
++                    int pTw = (int) Math.round(p0 * TWIPS_PER_PT);
++                    int off = pTw > 0 ? pTw % 15 : 0;
++                    // Off the grid by a SMALL amount: no row gives up more than a third of a
++                    // rung, so the ladder never has to move a row by more than 5 tw (0.25 pt).
++                    if (pTw > 0 && off != 0 && (off <= 5 || off >= 10)) snapTable = true;
++                }
++            }
++        }
++        // The error the snap has left to pay on the next row. Cumulative, so a per-row rounding
++        // cannot accumulate into the drift the snap exists to remove.
++        int gridDriftTw = 0;
+         for (int r = 0; r < keepRows; r++) {
+             List<String> row = t.rows.get(r);
+             // This row's own pitch. A ruled table's rule lies inside the row's box, so it comes
+@@ -6598,7 +6634,41 @@ public final class DocxWriter {
+                                - FOOT_ROOM_MIN_TW / (float) TWIPS_PER_PT;
+                 }
+             }
+-            if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW) rowHeightTw -= ROW_RUNG_UNDER_TW;
++            if (snapTable && pitchBinds && rowHeightTw > 0 && rowCapTw < 0) {
++                // The row is placed where the ladder puts the RUNNING TOTAL, not where it puts
++                // this row alone. 375, 390, 375 lays 18.75, 19.50, 18.75 - 380 tw a row on
++                // average, which is the page's own pitch, and no drift.
++                int desiredTw = rowHeightTw + gridDriftTw;
++                if (desiredTw < 1) desiredTw = 1;
++                int snapTw = (int) (Math.round(desiredTw / 15f) * 15);
++                // Never below the type it holds: a row that shrinks past its own text clips it.
++                if (snapTw < typeFloorTw) snapTw = (int) (Math.ceil(typeFloorTw / 15f) * 15);
++                // A SNAP THAT LEAVES THE DRIFT OUT OF HAND IS REFUSED, and the row is left where
++                // the page put it.
++                //
++                // Two failure modes are measured on this corpus, and both are the drift running
++                // away rather than the ladder being wrong:
++                //   - a row whose text fills its pitch (390_wide_data_appendix, pitch 260 tw,
++                //     type floor 260) can only be laid at 270, which is +10 a row and +9.5 pt
++                //     over the table - the clamp rounds UP and the drift never comes back;
++                //   - the row is then asked for 250 on the next row, cannot go there either, and
++                //     the deficit compounds.
++                // Half a rung is the whole budget: if the carried error would leave +/-7 twips,
++                // this row takes the page's own height instead. The table's total then cannot
++                // drift from the page's own total by more than 7 twips (0.35 pt), whatever the
++                // rows do, and the dither on a table that CAN pay it is untouched.
++                int newDrift = gridDriftTw + rowHeightTw - snapTw;
++                if (newDrift > 7 || newDrift < -7) {
++                    snapTw = rowHeightTw;
++                    newDrift = gridDriftTw;
++                }
++                if (snapTw > 0) {
++                    gridDriftTw = newDrift;
++                    rowHeightTw = snapTw;
++                }
++            } else if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW) {
++                rowHeightTw -= ROW_RUNG_UNDER_TW;
++            }
+             // The budget is charged what the renderer will LAY OUT, which is the content plus
+             // the rule - not the content alone. Charging the content alone under-measures every
+             // ruled table by one rule a row, and this is the number the flow after the table is

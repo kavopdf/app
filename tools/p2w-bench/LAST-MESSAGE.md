@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**30 Nov 2026 · slot 13:01 → running IST · 1h 03m**
+**30 Nov 2026 · slot 14:17 → running IST · 7 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,7 +12,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - kept change: 1 code commit(s) in this window, first: finding: the guarded row-pitch patch costs 15 of vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
+| Self-check | **every field agrees with its second source** |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -23,10 +23,14 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (58 still open), not a new class |
+| Working on | `-` - taken from the pending list (57 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > # Why nothing moved
 >
@@ -38,9 +42,9 @@
 > end, on engine `072b500a4f61de28` against the committed table on `f4ce54f257d15f1c`:
 >
 > * the population is **31 of 214** documents, settled by hashing zip **entries** - not the 34 of the
->   census, not the 78 engaged, not the 129 the byte-hash reported (that was the zip wall clock);
+> census, not the 78 engaged, not the 129 the byte-hash reported (that was the zip wall clock);
 > * **15 of those 31 get worse** in the LibreOffice proxy by more than the noise floor, up to
->   **+12.63 pt** on `370_offer_letter` and +10.38 on `23_timetable_grid_txtpos`;
+> **+12.63 pt** on `370_offer_letter` and +10.38 on `23_timetable_grid_txtpos`;
 > * one gets better (`333_datasheet_spec_tables`, 1.23 -> 0.32).
 >
 > Rule 3 is "no document gets worse" and the gate's second leg reads `share@5px` going up. It goes up
@@ -66,9 +70,8 @@
 > (last block of the last page) rather than on "no table follows" - `370_offer_letter` and
 > `23_timetable_grid_txtpos` have no following table and still lose 10+ points. With the new hash that
 > measurement costs 9 minutes, not a slot.
-
-### The run before this one said
-
+>
+>
 > # Why nothing moved
 >
 > Because every change that would move a document requires a full 214-document restamp, and this slot
@@ -167,14 +170,14 @@
 > 23 minutes - and then measured the patch properly instead of trusting the two documents it was proved on.
 > =======
 > | 09:00 | **lead** | 2/3 | guarded row-pitch correction measured in Google: 303 46/47->47/47, 342 46/47->47/47, 314 44/47 unchanged (same three checks). Unlanded: the patch moves 129 docx and 3 of them exceed the 120KB upload c |
-
-Accounts share 17% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 17% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5.3 h ago** |
+| Measured | **5.7 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -189,29 +192,20 @@ Accounts share 17% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 13:01 → running · 1h 03m |
+| Slot window | 14:17 → running · 7 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 74 |
-| Longest silence | **26.2 min** — from 13:01:14, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 6 |
-| Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
+| Tool beats | 16 |
+| Silences over 2 min | 0 |
+| Obstacles | 0 cleared · 1 parked, with the evidence to re-open them |
+| Still a wall | the agent returned an empty list of usable numbers - 57 of 213 documents scored in 1495 s, nothing measurable; |
 
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| build - compiling the engine | **12 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **37 min** | `#############` |
-| report - the report and the chain | **1 min** | `#` |
-| other - not attributed to a tool | **10 min** | `####` |
-
-The unattributed row is 5 distinct beat(s) that matched no phase. They said:
-
-- `row-pitch applied; rebuilding engine`
-- `score-slice: slice 1 starting, 213 to go`
-- `score-slice: slice 1 starting, 189 to go`
+| setup - claim, housekeeping, reading the gate | **3 min** | `##########` |
+| build - compiling the engine | **4 min** | `############` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -228,5 +222,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
