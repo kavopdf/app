@@ -31,7 +31,43 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Nothing moved because the engine change at HEAD is a genuine trade, not a win, and the trade
+> was invisible until this run built the corpus.
+>
+> The corpus is not in the repository. Every run for the last three days started on a pod with no
+> PDFs, so `regress.py --check` printed `corpus: could not be built (1)` and `docx: no document got
+> worse` in the same breath - a pass it had not earned. `corpus-fetch.sh` writes the six minutes
+> down and it worked: 214 PDFs, 213 scored, 0 missing. Converted 214/214 in two slices (163 already
+> done by `install-gate.sh`, 51 in 92 s), scored 213/213 in five `benchmarks/p2w.py` slices,
+> `rank.py` published, `measure_gate.py` stopped refusing. All of that is roughly 40 minutes and it
+> is the difference between a run that can measure an engine change and one that cannot.
+>
+> The first thing the earned measurement said was that the tree at HEAD is in violation: 9 docx
+> regressions against the 28 Nov table. The commit that put it there, f6814b7a, says "corpus
+> measured, no regression" in its own message - and it could not have been right, because
+> RANKING.csv was last published 28 Nov 01:22, seven hours before that commit.
+>
+> So the question was cross-pod drift or the commit. I answered it the expensive way, because the
+> cheap way would have been a guess: converted the nine documents twice on this one pod, once on the
+> tree as committed and once with the single line reverted, and scored both against the same source
+> PDF with `measure_doc`. All nine reverted values reproduce the 28 Nov table to two decimals
+> (2.15, 1.12, 14.34, 7.63, 38.49, 6.25, 5.29, 61.86, 2.45) and all nine committed values reproduce
+> today's. That is a paired experiment with a perfect match on both arms - the instrument is stable
+> across pods, and the commit is the cause.
+>
+> It is not a pure loss. `74_balance_sheet_indented_subitems` goes 4.80 -> 0.03, which is why the
+> commit exists and why its author believed it. The trade is one document near-clean against nine
+> documents worse by 0.30 to 6.80. The rule "no document gets worse" refuses that trade, correctly.
+>
+> I did not land it, and I did not land a revert either. A revert throws away the one real win, and
+> the right answer is a discriminator, not a coin. The branch fires on `deficitTw > 0 &&
+> deficitTw*4 <= rowHeightTw`; the discriminator that separates 74_balance_sheet from the nine is
+> not yet measured, and guessing it would have been the padding this slot is not for.
+>
+> One thing I found that nobody was looking for: with the stamp earned and RANKING.csv restored to
+> its committed content, `regress.py --check` prints PASS on an engine that regresses nine
+> documents. The stamp certifies that the corpus was measured, not that the table carries the
+> measurement. That is a way to a green gate on a red engine, and the next run should close it.
 
 ### The run before this one said
 

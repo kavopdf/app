@@ -2,14 +2,6 @@
  "plan": "",
  "notes": [
   {
-   "at": "20:29",
-   "text": "attempt 15 on 00_page_count -> lead (0/203 moved)"
-  },
-  {
-   "at": "20:30",
-   "text": "agent deployed: 00_page_count / A - why does p2w.py --budget 250 score 0 of 213 on a fresh pod; trace the run() prec"
-  },
-  {
    "at": "21:18",
    "text": "agent deployed: google-render-route / Research - prove a local .docx can reach Google render + 42 checks without an s3key"
   },
@@ -240,22 +232,18 @@
   {
    "at": "01:31",
    "text": "attempt 171 on 18_displacement -> lead (0/31 moved)"
+  },
+  {
+   "at": "03:44",
+   "text": "attempt 172 on 18_displacement -> lead (0/9 moved)"
+  },
+  {
+   "at": "03:45",
+   "text": "agent deployed: 18_displacement / R - 18_displacement root cause: definition, 111-document population, 3 ranked engine"
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 26 item(s) you can close - run pending.py and take them in its order before the class below. LAND THE GUARDED PATCH \u2014 it is Google-verified and nothing else is this close. 30 Nov 22:18 run measured PATCHES/ROW-BORDER-PAIR-GUARDED-30NOV.patch in Google on 4 documents (FINDINGS/18-DISPLACEMENT-GUARDED-PATCH-MEASURED-IN-GOOGLE-30NOV-fixer-2300.md): 303_discharge_summary 46/47 -> 47/47 CLEAN, 342_packing_list 46/47 -> 47/47 CLEAN, 314_tender_rfp_boq 44/47 -> 44/47 UNCHANGED (the regr-01 claim that it falls to 41/47 is refuted for this patch - it measured the unguarded one), boq-tender-bill-of-quantities unchanged. Do NOT spend the slot re-verifying it. The price is the local rescore and nothing else: apply patch, build 53 s, corpus-slice 214 (~9.5 min, 3 slices), then score-slice.py until DONE (~43 min) starting by minute 10, then rank.py, regress.py --stamp --only docx, regress.py --check, commit, push. The Google leg needs NO corpus pass: regress.py:213/255 compare per-document failure COUNTS between HEAD and the working tree and never read the engine field, so an unmeasured document is neutral. If the slot cannot hold the 43 min, do not start it - a rescore killed mid-flight leaves the tree unmeasured.",
  "agents": [
-  {
-   "id": "gateExplore-01",
-   "class": "gate-producer-leg",
-   "angle": "Explore",
-   "question": "find why regress.py --check's third leg is starved and where rank.py must be called",
-   "expected": "15:10",
-   "deployed": "21:18",
-   "status": "landed",
-   "finding": "FINDINGS/GATE-PRODUCER-LEG-29NOV.md",
-   "deployed_at": "2026-11-29T21:18",
-   "landed_at": "2026-11-29T23:46"
-  },
   {
    "id": "18_dResearch-01",
    "class": "18_displacement",
@@ -511,6 +499,17 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-01T00:25"
+  },
+  {
+   "id": "18_dR-01",
+   "class": "18_displacement",
+   "angle": "R",
+   "question": "18_displacement root cause: definition, 111-document population, 3 ranked engine causes with file:line, one isolating document each",
+   "expected": "03:20",
+   "deployed": "03:45",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-01T03:45"
   }
  ],
  "run": {

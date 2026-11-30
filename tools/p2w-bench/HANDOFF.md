@@ -22,7 +22,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| gateExplore-01 | gate-producer-leg | Explore | find why regress.py --check's third leg is starved and where rank.py m | 21:18 | 15:10 | landed | FINDINGS/GATE-PRODUCER-LEG-29NOV.md |
 | 18_dResearch-01 | 18_displacement | Research | prove a local .docx reaches Google render without an s3key | 23:46 | 23:30 | landed | FINDINGS/GOOGLE-RENDER-ROUTE-29NOV.md |
 | gateExplore-02 | gate-producer-leg | Explore | find why regress.py --check's third leg is starved and where rank.py i | 23:46 | 23:32 | running |  |
 | 18_dA-03 | 18_displacement | A | measure the .txt half of the 18_displacement class: is it one construc | 01:37 | 01:05 | landed | FINDINGS/ROW-PITCH-CONDITION-CENSUS-30NOV.md |
@@ -46,14 +45,13 @@ unfinished work, not as a result.
 | gateB-01 | gate | B | find or write the producer of benchmarks/RANKING.csv | 21:16 | The commit gate's third leg reads benchmarks/RANKING.csv and no script is known to write it. Find the producer in tools/ (grep for RANKING.csv), determine its exact command and inputs, and either run it or write the missing script. Report the exact command, its runtime, and whether regress.py --check then passes its third leg. | running |  |
 | 18_dA-02 | 18_displacement | A | Name the five documents that newly fail 01_page_count under ROW-BORDER | 00:25 | expected by 01:20 | running |  |
 | 18_dB-01 | 18_displacement | B | Can the row-pitch correction be gated on magnitude - fire only where c | 00:25 | expected by 01:20 | running |  |
+| 18_dR-01 | 18_displacement | R | 18_displacement root cause: definition, 111-document population, 3 ran | 03:45 | 03:20 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `09:01` agent deployed: 18_displacement / Explore - root-cause the 59_shape_anchor break on 314 under the row-pitch guard and name a
-- `09:10` attempt 159 on 18_displacement -> lead
 - `09:13` agent deployed: 18_displacement / blast-radius - diff the emitted w:trHeight for all 214 documents under both engines; 51 documen
 - `09:14` agent deployed: 18_displacement / Explore - price every path to measuring a document Google reflows, and what the gate shoul
 - `11:16` attempt 160 on 18_displacement -> lead
@@ -77,6 +75,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `00:25` agent deployed: 18_displacement / A - Name the five documents that newly fail 01_page_count under ROW-BORDER-PAIR-GUAR
 - `00:25` agent deployed: 18_displacement / B - Can the row-pitch correction be gated on magnitude - fire only where ctx.flowTw 
 - `01:31` attempt 171 on 18_displacement -> lead (0/31 moved)
+- `03:44` attempt 172 on 18_displacement -> lead (0/9 moved)
+- `03:45` agent deployed: 18_displacement / R - 18_displacement root cause: definition, 111-document population, 3 ranked engine
 
 ## Where the rest of the state lives
 
