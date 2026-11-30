@@ -1,21 +1,5 @@
 [
  {
-  "agents": [
-   "60_tfont-map-01",
-   "60_tedge-probe-01"
-  ],
-  "attempts": 5,
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": null,
-  "kept": 0,
-  "started": "12:36",
-  "started_ts": 1795849576.8571618,
-  "window_for_claim": 1795849576.8571618,
-  "class": "60_text_column_right_edge",
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "started": "12:30",
   "started_ts": 1795849218.3360972,
   "ended": "(never)",
@@ -848,5 +832,19 @@
   "docs_improved": 0,
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat"
+ },
+ {
+  "agents": [],
+  "attempts": 2,
+  "class": "18_displacement",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": null,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "18:56",
+  "started_ts": 1796045206.1050835,
+  "ended_how": "killed - slot cleared by a force release"
  }
 ]

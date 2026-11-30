@@ -2943,3 +2943,69 @@ no past row of PROGRESS.md was edited and no row was appended, because today alr
 was read or deleted; no cron was paused; no slot was force-released. classpick.py was run to read the
 suggestion and the rotation it advanced was reverted with git checkout -- ROTATION.json. TIMELINE.jsonl is
 left dirty on purpose: its new beats are the live fixer run's, not this pass's.
+
+## 2026-11-30 21:00 — watchdog: the fixer slot was held by a run that had stopped moving
+
+**What was stopped.** health.py --stalled exits 1 and names two rows. `classify` stopped at 19.4 h;
+`fix` stopped with 3 attempt(s) in 3 h and an age of 1.8 h, carrying health.py's own line that a run is
+still marked running and has not beaconed past the 45-minute window. measure-google is done 214 of 214
+at 2.4 h, matrix done 214 of 214 at 32.3 h, txt moving at 209 clean and 5 failing, 2.7 h old.
+
+**What the evidence said, read rather than trusted.** ROUND.json carried fixer_started at 20:02 IST, and
+TIMELINE.jsonl carries no beat of any kind between 19:17 and the gverify run that begins at 20:38. So the
+claim taken at 20:02 produced no beacon, no attempt and no commit for 61 minutes. status.py agreed:
+verdict LIKELY DEAD, claim 61 min old, last beacon 61 min ago, doing not reported. That is past the
+45-minute stale window round.py frees a fixer claim on.
+
+**What I did about it.** round.py --release-fixer --force, printed "fixer: releasing after 61 minute(s)
+with 1 attempt(s), FORCED past 55 pending item(s)". status.py now reads IDLE, no fixer claim, slot free.
+The forced release is committed and pushed, so the next run sees a free slot rather than a live claim it
+must wait out. The 55 pending items are unchanged by the release: pending.py reads 8 a fixer can close and
+47 that need a decision. Nothing under the engine directory was touched, and no class was picked.
+
+**The trend row has not moved, and the fixer's attempt count is beside it.** progress.py found today's row
+already present and appended nothing. Against 2026-11-29: docx open 116 -> 116, txt failing 5 -> 5,
+google 206 -> 206, google clean 48 -> 48. Beside that, health.py reads 3 attempt(s) in 3 h and
+status.py reads 2 attempt(s) - 0 kept, 0 partial, a rate of 0.9 attempts/hour against the roughly seven
+minutes an attempt costs. docx open has read 116 on every row since 2026-11-27. This is the fourth row in
+a row with the same docx number and the third with the same txt number.
+
+**STEP 5 decision — the docx leg is not stalled on a class, it is stalled on a measurement path.**
+This is now past a day of a flat docx row and it is not a coordination problem, so it gets a decision
+rather than another lead. The blocker is the first row of pending.py, open since 2026-11-28 12:15:
+rendering a patched .docx in Google to get an after number cannot be done because the upload call needs an
+s3key the run does not have. Every docx attempt is therefore measured on LibreOffice or not at all, and
+LibreOffice is the renderer COORDINATION.md records as hiding the faults the phone shows. A class the fixer
+cannot measure in the renderer that counts is not exhausted, it is unmeasurable - so 18_displacement keeps
+the exhaust mark and the overturn condition the 18:05 pass gave it, and I did not call classpick.py
+--exhaust a second time to rewrite the same row.
+**What would overturn this:** an upload path that takes a local file without an s3key, or a documented
+probe branch a run may push to, so that one docx change can be rendered in Google inside the slot that
+built it. Until one exists, the fixer slots that go to docx classes are spent on after-numbers that cannot
+be read, and the leg that can be measured locally is the .txt one at 5 failing.
+
+**classify is stopped because its table is older than the results, and the classifier is not producing.**
+DEFECT-CLASSES-GOOGLE.md was last committed 2026-11-29 20:04 UTC; new results landed 2026-11-30 13:06 UTC.
+The classifier cron at :40 has committed nothing since, so classpick.py ranks the fixer's classes from a
+table older than the measurements it is supposed to summarise. That is 19.4 h, under the 24-hour line, so
+it is recorded here rather than decided. Nothing in this run regenerated it: classifying is the
+classifier's work, not the watchdog's.
+
+**No cron tool in this run.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. Nothing was listed, inspected, paused, resumed, deleted or recreated, and no cron id is
+reported because none was read. The calls it would have made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50, from the HEALTH-BRIEF table
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10, from the same table
+    cron(action="runs", cron_id="01M733RFR3D71C2E0T2TQ9PW0R")   # classifier :40, stopped at 19.4 h
+
+and then, for a stale next_fire_at, pause then resume in the same run; for a run still listed running past
+an hour with ended_at null, delete and recreate. This is a missing tool, not a decision waiting for a
+person. Both fixer crons were left alone: the pair sharing one slot through round.py --claim-fixer is what
+survives a wedged run, and deleting one puts the silent-dead failure back.
+
+**What would overturn this pass.** A fixer claim after 21:10 that produces a beat within the hour, or a
+health.py row reading stopped on the next pass while the slot is free. If docx open still reads 116 on the
+next watchdog pass with attempts being recorded, the docx leg is confirmed unmeasurable rather than
+untried, and the next decision is where the slots go, not which class.
