@@ -14455,3 +14455,33 @@
 {"t": 1796020193.1826894, "ist": "11:59:53", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796020193.58194, "ist": "11:59:53", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796020274.2510939, "ist": "12:01:14", "ev": "release", "d": "baseline released"}
+{"t": 1796021164.036049, "ist": "12:16:04", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796021182.566366, "ist": "12:16:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796021187.0415988, "ist": "12:16:27", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1796021187.16111, "ist": "12:16:27", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796021187.2510445, "ist": "12:16:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796021187.7837179, "ist": "12:16:27", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1796021193.9476576, "ist": "12:16:33", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796021194.2154076, "ist": "12:16:34", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796021194.413619, "ist": "12:16:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796021205.2918267, "ist": "12:16:45", "ev": "beat", "d": "relay: reading state, gates"}
+{"t": 1796021210.4872735, "ist": "12:16:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796021211.151074, "ist": "12:16:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796021211.7600183, "ist": "12:16:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796021212.3795466, "ist": "12:16:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796021216.9772859, "ist": "12:16:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796021221.57984, "ist": "12:17:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796021888.6577868, "ist": "12:28:08", "ev": "beat", "d": "relay: two agents landed; running regress gate"}
+{"t": 1796021989.340979, "ist": "12:29:49", "ev": "beat", "d": "corpus-slice: 10 of 82 converted"}
+{"t": 1796021991.8893404, "ist": "12:29:51", "ev": "beat", "d": "corpus-slice: 20 of 82 converted"}
+{"t": 1796021994.5577471, "ist": "12:29:54", "ev": "beat", "d": "corpus-slice: 30 of 82 converted"}
+{"t": 1796021997.264789, "ist": "12:29:57", "ev": "beat", "d": "corpus-slice: 40 of 82 converted"}
+{"t": 1796022015.9184694, "ist": "12:30:15", "ev": "beat", "d": "corpus-slice: 50 of 82 converted"}
+{"t": 1796022019.0963116, "ist": "12:30:19", "ev": "beat", "d": "corpus-slice: 60 of 82 converted"}
+{"t": 1796022025.7669747, "ist": "12:30:25", "ev": "beat", "d": "corpus-slice: 70 of 82 converted"}
+{"t": 1796022045.4134135, "ist": "12:30:45", "ev": "beat", "d": "corpus-slice: 80 of 82 converted"}
+{"t": 1796022045.7398329, "ist": "12:30:45", "ev": "beat", "d": "corpus-slice: 82 of 82 converted"}
+{"t": 1796022104.1704307, "ist": "12:31:44", "ev": "beat", "d": "relay: txt half - t12_word_invention on 4 documents, engine-excluded so it can land"}
+{"t": 1796022282.5054934, "ist": "12:34:42", "ev": "beat", "d": "relay: txt 041122 t06/t09/t12 - is the fix TxtWriter-only (landable) or PdfToWord (50-min restamp)?"}
+{"t": 1796022346.0724967, "ist": "12:35:46", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796022358.634674, "ist": "12:35:58", "ev": "beat", "d": "attempt.py: recording an attempt"}

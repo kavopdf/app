@@ -1,16 +1,13 @@
 {
- "agents": [
-  "uploResearch-01",
-  "row-Explore-01"
- ],
- "attempts": 2,
- "class": "18_displacement",
+ "agents": [],
+ "attempts": 1,
+ "class": "",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "10:05",
- "started_ts": 1796013357.4937916
+ "started": "12:16",
+ "started_ts": 1796021195.2451458
 }

@@ -473,20 +473,9 @@
   "status": "OPEN"
  },
  "18_displacement": {
-  "attempts": 160,
+  "attempts": 161,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-29 04:51",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "txt: hoist a paragraph the model parked at the end back to its own top"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "ROOT CAUSE OF ALL 84 REGRESSIONS, two commits, no third mechanism. Cell w:before raised to fill the row (33863086, DocxWriter.java:7010-7014): fires on 74 docs, 58 regressed, 53 in the pure-A cluster,",
-    "total": null
-   },
    {
     "at": "2026-11-29 07:43",
     "changed": {
@@ -695,6 +684,17 @@
     "outcome": "lead",
     "reason": "measured the byte-level instrument itself: the .docx is not reproducible (11/11 zip entries carry the wall clock, payload identical, digest bdde6b09a33263e1), so the changed-bytes shortcut reports 129",
     "total": 0
+   },
+   {
+    "at": "2026-11-30 12:35",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "measured the .txt annotation door exactly: 600_reviewed_invoice_with_annotations carries 83 invented characters, not the 30 the 29 Nov finding recorded - 30 are the /Text sticky note's /Contents (draw",
+    "total": null
    }
   ],
   "last": null,
@@ -860,6 +860,7 @@
    "lead",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, lead, lead, lead, reverted, lead, lead, reverted, reverted, lead, lead, lead)",
@@ -867,7 +868,7 @@
   "pending_moved": 37,
   "ratchet_at": "27 Nov 07:44",
   "ratchet_docs": 213,
-  "reason": "measured the byte-level instrument itself: the .docx is not reproducible (11/11 zip entries carry the wall clock, payload identical, digest bdde6b09a33263e1), so the changed-bytes shortcut reports 129 moved where the trHeight diff says 34. Fix written, built, proven BYTES_IDENTICAL, reverted: it cannot be stamped because benchmarks/p2w.py stops at 204 of 213 (nine documents named) and rank.py cannot write RANKING.csv without them",
+  "reason": "measured the .txt annotation door exactly: 600_reviewed_invoice_with_annotations carries 83 invented characters, not the 30 the 29 Nov finding recorded - 30 are the /Text sticky note's /Contents (draws no text) and 53 are a sentence the page already draws through a FreeText /AP that PdfToWord.java:956 appends a second time, because that loop lacks the drawnByAppearance guard the form-value loop two lines above it has. Expected-after measured, not assumed: deleting the three annotation paragraphs from the .txt re-verifies 8/8 applicable PASS, so 600 becomes CLEAN and the .txt table goes 209 -> 210 of 214. Not landed because the marker needs a field on Para in PdfToWord.java, which corpus-convert.py DOCX_EXCLUDES does not cover, so it moves the docx fingerprint and forces the full 214-document restamp (~440 s convert + p2w.py + the Google score pass = ~50 min) that this slot had 60 min for at the point the diagnosis closed. Finding: FINDINGS/18-ANNOTATION-DOUBLE-COUNT-30NOV.md",
   "reasons": [
    "table-spacer gap moved from w:line(exact) into w:before: MEASURED IN GOOGLE, reverted. Mechanism was named by two agents and looked right - the spacer paragraph writes the whole gap as w:line on a 1 pt mark, Google does not implement lineRule=exact and buys a fraction of it. Applied it (w:before=spacerTw, w:line=1) and measured bank-statement-5-pages through Drive: GOOGLE 40/47 -> 36/47, WORSE, and 27_text_off_page went 0 -> 12 as the extra space overflowed the page. LibreOffice unchanged at 47/47. The reason it cannot work: the spacer is NOT where the 57 pt comes from. Counted in the emitted docx, bank-statement-5-pages carries 9 spacers totalling 81.0 pt across 5 pages, max 16.2 pt - at most 16 pt per page against a measured uniform upward shift of 56.9-57.1 pt on pages 1-4. Forcing the full gap in therefore adds space the page never had and pushes rows off it.",
    "ROOT CAUSE PROVEN, no engine change landed. Controlled probe through Google: w:before on the first paragraph after a w:br w:type=page is DROPPED ENTIRELY by Google Docs (55.15 pt asked, rendered 0.33 pt - the paper's top edge), while LibreOffice places it at 56.80. The engine emits exactly that construct: bank-statement-5-pages carries w:before=1103 twips (55.15 pt) on the first paragraph of each page, and the measured Google dy on its pages 1-4 is -56.9/-57.1/-57.1/-57.1 pt. Same number. The probe also found the construct Google DOES honour at a page top: a 1x1 table row with w:trHeight hRule=exact, 55.83 pt of 55.15 asked, exact in LibreOffice. Ruled out with numbers: the table-spacer paragraph (at most 16.2 pt per page against a 57 pt shift, and moving its gap into w:before took Google 40/47 -> 36/47, LO unchanged - reverted), w:line exact (LO honours it, so it cannot split the two renderers), auto line boxes (face-dependent in both). Next run: emit the page-first gap as a trHeight-exact table row and set that paragraph's w:before to 0. FINDINGS/18_displacement-page-top-before-DROPPED-105000-f1x.md has the probe table.",
@@ -1026,7 +1027,8 @@
    "not a document attempt: the changed-bytes shortcut that decides what an engine change must re-measure was measured to rotate its manifest past 51 unmeasured documents (51 changed, then 0 on the next call). corpus-changed.py now refuses unless every listed document has a verdict on the engine in the tree. 0 documents moved; regress.py --check PASSes on all three legs.",
    "15-twip unruled row snap: 51 documents move, 8 worse in LibreOffice on the guarded variant, 5 still worse on the down-only variant - net negative, reverted, finding written",
    "guarded row-pitch correction measured in Google: 303 46/47->47/47, 342 46/47->47/47, 314 44/47 unchanged (same three checks). Unlanded: the patch moves 129 docx and 3 of them exceed the 120KB upload ceiling, so the restamp does not fit the slot. app/ reverted; patch preserved at PATCHES/ROW-BORDER-PAIR-GUARDED-30NOV.patch",
-   "measured the byte-level instrument itself: the .docx is not reproducible (11/11 zip entries carry the wall clock, payload identical, digest bdde6b09a33263e1), so the changed-bytes shortcut reports 129 moved where the trHeight diff says 34. Fix written, built, proven BYTES_IDENTICAL, reverted: it cannot be stamped because benchmarks/p2w.py stops at 204 of 213 (nine documents named) and rank.py cannot write RANKING.csv without them"
+   "measured the byte-level instrument itself: the .docx is not reproducible (11/11 zip entries carry the wall clock, payload identical, digest bdde6b09a33263e1), so the changed-bytes shortcut reports 129 moved where the trHeight diff says 34. Fix written, built, proven BYTES_IDENTICAL, reverted: it cannot be stamped because benchmarks/p2w.py stops at 204 of 213 (nine documents named) and rank.py cannot write RANKING.csv without them",
+   "measured the .txt annotation door exactly: 600_reviewed_invoice_with_annotations carries 83 invented characters, not the 30 the 29 Nov finding recorded - 30 are the /Text sticky note's /Contents (draws no text) and 53 are a sentence the page already draws through a FreeText /AP that PdfToWord.java:956 appends a second time, because that loop lacks the drawnByAppearance guard the form-value loop two lines above it has. Expected-after measured, not assumed: deleting the three annotation paragraphs from the .txt re-verifies 8/8 applicable PASS, so 600 becomes CLEAN and the .txt table goes 209 -> 210 of 214. Not landed because the marker needs a field on Para in PdfToWord.java, which corpus-convert.py DOCX_EXCLUDES does not cover, so it moves the docx fingerprint and forces the full 214-document restamp (~440 s convert + p2w.py + the Google score pass = ~50 min) that this slot had 60 min for at the point the diagnosis closed. Finding: FINDINGS/18-ANNOTATION-DOUBLE-COUNT-30NOV.md"
   ],
   "requeues": 0,
   "status": "PARKED"
