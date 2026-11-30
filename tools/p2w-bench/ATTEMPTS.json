@@ -695,6 +695,226 @@
     "outcome": "lead",
     "reason": "guarded row-pitch patch measured in Google on 4 documents: 303 and 342 to 47/47 CLEAN, 314 unchanged at 44/47 (refutes the regr-01 41/47 claim), boq-tender unchanged; not landed because the 43-min loc",
     "total": null
+   },
+   {
+    "at": "2026-11-30 02:25",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "drop-cap line reserve is where 70_magazine_drop_cap_photo_caption's +3pt comes from: measured in Google, 41/42 -> 42/42 with the next paragraph's w:before reduced by 34 twips; general rule needs a sec",
+    "total": null
+   },
+   {
+    "at": "2026-11-30 02:38",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "attempt 2: brochure-3col-with-sidebar-box is NOT the drop cap - it is a +0.306pt/row gradient in a bottom-anchored sidebar; the w:line->w:before correction was measured and DOUBLED the gradient to 0.6",
+    "total": null
+   },
+   {
+    "at": "2026-11-30 02:43",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "attempt 3+4: Google draws every w:trHeight atLeast row 15 twips LONGER than declared (hRule=exact changes nothing - check numbers byte-identical). val 300->285 makes 303_discharge_summary 46/47->47/47",
+    "total": null
+   },
+   {
+    "at": "2026-11-30 03:46",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 2,
+    "outcome": "lead",
+    "reason": "row declared a border pair too tall: 15 twips per ruled row. 303 and 325 go 46/47 -> 47/47 in Google on the patched build; electricity-bill stays 47/47 only after the correction is bounded to a pair o",
+    "total": null
+   },
+   {
+    "at": "2026-11-30 03:46",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "first build applied the full border pair to every ruled table and took electricity-bill 47/47 CLEAN -> 46/47 on 18_displacement. Refuted the unscoped form; bounded the correction to a pair that fits o",
+    "total": null
+   },
+   {
+    "at": "2026-11-30 06:33",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "three guard variants of ROW-BORDER-PAIR built and probed in Google: A and C make 303 CLEAN but take 314 from 44/47 to 41/47 (gains 18_displacement and 25_invisible_text); B moves nothing. Not landed -",
+    "total": null
+   },
+   {
+    "at": "2026-11-30 06:34",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "INSTRUMENT, not a document: corpus-slice.py now converts shards through cc.convert_shard() instead of one JVM per document - 214 documents in ONE 265 s slice with the stamp written, against five slice",
+    "total": null
+   },
+   {
+    "at": "2026-11-30 06:35",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "guard B (seat the line: declTw - pair >= rowLineTw, no clamp) of ROW-BORDER-PAIR built and probed in Google: 303_discharge_summary 46/47 unchanged, 314_tender_rfp_boq 44/47 unchanged - the correction ",
+    "total": null
+   },
+   {
+    "at": "2026-11-30 07:22",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "not a document attempt: the changed-bytes shortcut that decides what an engine change must re-measure was measured to rotate its manifest past 51 unmeasured documents (51 changed, then 0 on the next c",
+    "total": null
+   },
+   {
+    "at": "2026-11-30 09:00",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 2,
+    "outcome": "lead",
+    "reason": "guarded row-pitch correction measured in Google: 303 46/47->47/47, 342 46/47->47/47, 314 44/47 unchanged (same three checks). Unlanded: the patch moves 129 docx and 3 of them exceed the 120KB upload c",
+    "total": 3
+   },
+   {
+    "at": "2026-11-30 09:10",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "15-twip unruled row snap: 51 documents move, 8 worse in LibreOffice on the guarded variant, 5 still worse on the down-only variant - net negative, reverted, finding written",
+    "total": null
+   },
+   {
+    "at": "2026-11-30 11:16",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "measured the byte-level instrument itself: the .docx is not reproducible (11/11 zip entries carry the wall clock, payload identical, digest bdde6b09a33263e1), so the changed-bytes shortcut reports 129",
+    "total": 0
+   },
+   {
+    "at": "2026-11-30 12:35",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "measured the .txt annotation door exactly: 600_reviewed_invoice_with_annotations carries 83 invented characters, not the 30 the 29 Nov finding recorded - 30 are the /Text sticky note's /Contents (draw",
+    "total": null
+   },
+   {
+    "at": "2026-11-30 12:41",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "refuted the drawnByAppearance one-liner as a fix on its own, measured not argued: deleting only the duplicated FreeText sentence from 600's .txt leaves t12 at exactly 30 surplus characters (83 - 53 = ",
+    "total": null
+   },
+   {
+    "at": "2026-11-30 12:41",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "measured 601_fillable_admission_form's after-number and refuted the obvious repair: the page draws 'General / 3 / 3' and the .txt carries only 'General', so t01_word_accuracy reads 97.6 against a 99% ",
+    "total": null
+   },
+   {
+    "at": "2026-11-30 15:08",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 8,
+    "outcome": "lead",
+    "reason": "per-table unruled snap: 9 of 214 change, 8 better 0 worse in the proxy, 4 at share@5 0.00; gate refused for unmeasured engine, full score pass is the next run's job",
+    "total": null
+   },
+   {
+    "at": "2026-11-30 16:44",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "per-table unruled snap measured on a full 213/213 patched-engine pass: 67 documents move in the proxy (58 better, 9 worse) but all 9 'worse' and 30 of the 67 have a byte-identical .docx to HEAD - the ",
+    "total": null
+   },
+   {
+    "at": "2026-11-30 19:15",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "applied ROW-BORDER-PAIR-GUARDED-30NOV.patch to HEAD, built 072b500a4f61de28 in 38s, converted all 214 (0 failed, ~9.5 min), corpus-changed --list = 129 - matching the 30NOV brief independently. regres",
+    "total": null
+   },
+   {
+    "at": "2026-11-30 21:45",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "relay: pod-prep corpus-slice beacons"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "measured the Google render leg end to end on a live 10-document slice: 10/10 copied+converted+exported+downloaded in 16.6s at jobs=6 = 1.66 s/doc, so 214 renders extrapolate to ~6 min, not 214 unbatch",
+    "total": null
+   },
+   {
+    "at": "2026-11-30 22:34",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "claim: baseline takes the slot"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "guarded row-pitch patch measured in Google on 4 documents: 303 and 342 to 47/47 CLEAN, 314 unchanged at 44/47 (refutes the regr-01 41/47 claim), boq-tender unchanged; not landed because the 43-min loc",
+    "total": null
    }
   ],
   "last": null,
