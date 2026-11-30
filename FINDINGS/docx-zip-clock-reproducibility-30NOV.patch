@@ -1,0 +1,46 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index b0e4800d..cccf42e0 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -761,7 +761,7 @@ public final class DocxWriter {
+             put(zip, "docProps/core.xml", coreXml(result));
+             put(zip, "docProps/app.xml", appXml());
+             for (int i = 0; i < ctx.media.size(); i++) {
+-                zip.putNextEntry(new ZipEntry("word/media/image" + (i + 1) + ".png"));
++                zip.putNextEntry(entry("word/media/image" + (i + 1) + ".png"));
+                 zip.write(ctx.media.get(i));
+                 zip.closeEntry();
+             }
+@@ -769,8 +769,31 @@ public final class DocxWriter {
+         return stats;
+     }
+ 
++    /**
++     * One fixed wall clock for every zip entry, 1980-01-01T00:00:00Z, which is the earliest time a
++     * zip DOS field can hold.
++     *
++     * WHY A CONSTANT AND NOT the entry's real time. A .docx that carries the moment it was written
++     * cannot be compared to itself: measured 30 Nov, the same PDF converted twice two seconds apart
++     * gave sha256 adff1f74... and e61430cc... over byte-identical payloads (the .txt digest was the
++     * same both times, 0c1ba36a...). Every instrument that asks "did this document change?" - the
++     * changed-bytes shortcut in the bench, a probe re-run, a diff of one document before and after a
++     * patch - was therefore answering "changed" for all 214 documents whether or not anything moved.
++     * A timestamp is not a construct: Google does not read it, LibreOffice does not read it, and
++     * nothing in the document's layout depends on it, so freezing it costs no fidelity and buys a
++     * document that is a function of its input.
++     */
++    private static final long FIXED_ZIP_TIME = 315532800000L; // 1980-01-01T00:00:00Z
++
++    /** A zip entry with the wall clock removed, so two runs of one PDF agree byte for byte. */
++    private static ZipEntry entry(String name) {
++        ZipEntry e = new ZipEntry(name);
++        e.setTime(FIXED_ZIP_TIME);
++        return e;
++    }
++
+     private static void put(ZipOutputStream zip, String name, String body) throws IOException {
+-        zip.putNextEntry(new ZipEntry(name));
++        zip.putNextEntry(entry(name));
+         zip.write(body.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+         zip.closeEntry();
+     }
