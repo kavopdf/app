@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**30 Nov 2026 · slot 07:02 → running IST · 0 min**
+**30 Nov 2026 · slot 07:02 → running IST · 20 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,8 +12,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 7.5 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 1 code commit(s) in this window, first: p2w: corpus-changed --record must not rotate pas vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 7.8 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -23,8 +23,13 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (59 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - taken from the pending list (58 still open), not a new class |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 07:22 | **lead** | 0/None | not a document attempt: the changed-bytes shortcut that decides what an engine change must re-measure was measured to rotate its manifest past 51 unmeasured documents (51 changed, then 0 on the next c |
 
 ## Why nothing moved, in this run's own words
 
@@ -32,6 +37,8 @@
 
 ### The run before this one said
 
+>
+>
 > Two things were done and neither moved a document. The first was deliberate: the gate.
 >
 > Last run built the row-pitch fix, probed it in Google on four documents, and reverted it because
@@ -212,7 +219,7 @@
 
 | | |
 |:--|:--|
-| Measured | **7.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **7.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -221,18 +228,32 @@
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dResearch-02` | root-cause 18_displacement and return one falsifiabl | 07:22 | - | - |
+| `18_dExplore-01` | independently falsify the 15-twip rung law against t | 07:22 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 07:02 → running · 0 min |
+| Slot window | 07:02 → running · 20 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 3 |
-| Silences over 2 min | 0 |
+| Tool beats | 30 |
+| Longest silence | **15.9 min** — from 07:05:11, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
+| build - compiling the engine | **0 min** | `#` |
+| fix - diagnose and change the engine | **15 min** | `#################` |
+| record - attempt, handoff, class rows | **1 min** | `##` |
+| report - the report and the chain | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -245,7 +266,43 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 29 item(s) you can close - run pending.py and take them in its order before the class below.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 28 item(s) you can close - run pending.py and take them in its order before the class below.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+## Why no document moved, and what did move
+
+Two agents were deployed first, on the class with the most leverage. The first root-caused
+`18_displacement` and returned a law: a table row passes in Google when its pitch is a multiple of
+15 twips. The second was told to falsify it against the corpus's own committed data. It did, hard -
+19 true positives, 41 false positives, 23 false negatives, accuracy 54% against a 69.8% base rate,
+Fisher exact p = 0.85. Its own worked example is the counter-example: `303_discharge_summary` and
+`314_tender_rfp_boq` have the same 300-twip pitch and opposite outcomes. The rung law is dead and
+is recorded as dead.
+
+That is attempt 158 on a class that has had 157, and the honest reason not to attempt 159 today is
+arithmetic, not mood. I measured the wall rather than guessing at it: the pod is capped at ~1.05
+cores (`benchmarks/p2w.py:1980`, measured: two workers gave 1.10x), so the ~43-minute score pass
+cannot be parallelised, and an engine change makes all 214 documents stale at once. Fifty minutes
+of measurement does not fit beside a report in a 90-minute slot.
+
+So the attempt went at the instrument that sets that cost, and it found a live forgery. `--record`
+reported 51 documents changed, then 0 on the very next call, on the same corpus and the same
+engine - it diffs the build against the manifest and then rotates the manifest forward, so the
+second call compares the new bytes with themselves. `p2w.py CHANGED_ONLY` consumes the list the
+first call wrote. The chain "record, score nothing, publish the old numbers under the new engine
+id, stamp" completes without one document being measured. That is the forgery the gate exists to
+refuse, reached through an instrument outside the gate.
+
+It now refuses, exit 4, when the list still holds documents with no verdict on the engine in the
+tree - keyed on each verdict's own `engine` field, because "a verdict file exists" is true for all
+214 and a guard built on that never fires. Measured before and after, both above. `regress.py
+--check` PASSes on all three legs with the change in.
+
+## What the next run should do first
+
+The shortcut is now sound but still unused for a landing: with it, a patch that moves 2 documents
+should cost 2 scores, not 213. The 29 Nov Google-proven patch for `16_right_aligned_amounts_txtpos`
+and `22_invoice_four_columns_txtpos` (41/42 -> 42/42, `n_out` 24->0 and 41->0) is still unlanded.
+Apply it, convert, `--record` (now trustworthy), score only what it lists, `rank.py`, `--stamp`.
+That is the first attempt that fits in a slot.

@@ -16,14 +16,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 29 item(s) you can close - run pending.py and take them in its order before the class below. 
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 28 item(s) you can close - run pending.py and take them in its order before the class below. 
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 00_pB-01 | 00_page_count | B | what makes each page_count_refused document draw the wrong page count, | 07:26 | 08:20 | landed | FINDINGS/29NOV-PAGECOUNT-REFUSED-AGENT-B.md |
-| 18_d-02 | 18_displacement census: 111 failers, 9 mechanisms, only the unruled row has a Google-honoured engine fix |  |  | 10:46 |  | running |  |
 | 60 a-01 | 60 and font-metric family: only 2 of 5 solo-60 documents are earned; 04/45/13/17 are not one construct; 14 refutations tabulated |  |  | 10:46 |  | running |  |
 | 60_tA-01 | 60_text_column_right_edge | A | font embedding path + insertion points + subset metrics | 12:49 | 13:05 | landed | FINDINGS/60-EMBED-IS-A-NO-OP-IN-GOOGLE-29NOV-fixer.md |
 | 47_mB-01 | 47_margins | B | is the 3-unregistered-run failure a duplicate-key mispair on 380 | 12:51 | 14:11 | landed | FINDINGS/47-MARGINS-380-IS-A-FACE-NOT-A-MISPAIR-29NOV-fixer.md |
@@ -46,15 +44,14 @@ unfinished work, not as a result.
 | 00_pB-02 | 00_page_count | B | why 8 documents draw the wrong page count in Google - cause per docume | 05:04 | 04:00 | landed | FINDINGS/PAGECOUNT-MISMATCH-30NOV.md |
 | gate-01 | gate feasibility: measured pod-prep 73.5 s, found per_doc=4.5 under-estimate and one-JVM-per-document cost |  |  | 06:34 |  | running |  |
 | regr-01 | regression probe: 14 docs unpatched vs patched in Google, found 314 at 44/47 -> 41/47, proved the 3 named regression classes byte-identical in trHeight |  |  | 06:34 |  | running |  |
+| 18_dResearch-02 | 18_displacement | Research | root-cause 18_displacement and return one falsifiable engine change wi | 07:22 | 07:11 | running |  |
+| 18_dExplore-01 | 18_displacement | Explore | independently falsify the 15-twip rung law against the corpus's own co | 07:22 | 07:28 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `23:46` agent deployed: 18_displacement / Research - prove a local .docx reaches Google render without an s3key
-- `23:46` agent deployed: gate-producer-leg / Explore - find why regress.py --check's third leg is starved and where rank.py is called
-- `23:46` agent landed: 18_displacement / Research -> FINDINGS/GOOGLE-RENDER-ROUTE-29NOV.md
 - `23:46` agent landed: gate-producer-leg / Explore -> FINDINGS/GATE-PRODUCER-LEG-29NOV.md
 - `23:47` attempt 25 on content-present-partly-displaced -> lead
 - `00:27` attempt 148 on 18_displacement -> lead
@@ -77,6 +74,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `06:34` agent deployed: gate feasibility: measured pod-prep 73.5 s, found per_doc=4.5 under-estimate and one-JVM-per-document cost /  - 
 - `06:34` agent deployed: regression probe: 14 docs unpatched vs patched in Google, found 314 at 44/47 -> 41/47, proved the 3 named regression classes byte-identical in trHeight /  - 
 - `06:35` attempt 157 on 18_displacement -> lead
+- `07:22` attempt 158 on 18_displacement -> lead
+- `07:22` agent deployed: 18_displacement / Research - root-cause 18_displacement and return one falsifiable engine change with a falsi
+- `07:22` agent deployed: 18_displacement / Explore - independently falsify the 15-twip rung law against the corpus's own committed da
 
 ## Where the rest of the state lives
 
