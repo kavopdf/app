@@ -1,6 +1,75 @@
+# P2W Fixer — Run Report
+
+**30 Nov 2026 · slot 22:57 → running IST · 1h 01m** · 1 attempt, measured on all 213, not landed
+
+> The per-table snap is the largest lever anyone has measured on `18_displacement`: **58 documents better,
+> 9 worse** on the published instrument. The gate refused it on the 9, and the refusal is right — but the
+> run's real finding is that the narrowing everyone believed in does not narrow. Eight of those nine are
+> the per-row attempt's own regressions, at the same magnitudes.
+
+## What this run did that no run before it could
+
+The pod ships no `java`, so every fixer run for a week could read the engine and never build it. A JDK 17
+was fetched from `api.adoptium.net` (allowlisted), the engine built and the 39-test suite passed. Then the
+full loop: 214 documents converted in 2.3 min, **213/213 scored** on the published instrument, `rank.py`,
+`regress.py --stamp`, `regress.py --check`. That is the measurement three runs wrote down as "the price"
+and never paid.
+
+## The measurement
+
+| | documents |
+|:--|--:|
+| better than HEAD | **58** |
+| worse than HEAD | **9** |
+| unchanged | 146 |
+
+`regress.py --check`: **REFUSED — 9 REGRESSION(S)**. Largest gains: `price-list-2col-dense-right-aligned`
+27.89 → 2.69, `75_merged_header_cell_three_columns` 26.77 → 7.56, `bus-timetable-station-left-times-right`
+11.40 → 0.27, three documents at exactly **0.00**.
+
+## The finding that matters more than the patch
+
+The 14:17 relay finding reported the per-table patch's blast radius as 9 documents by content hash, 0 worse,
+and said the eight known regressions "are not in the changed set at all". **They are the changed set.**
+
+```
+68_journal_wide_table_spanning   5.29 -> 12.09     purchase-order        14.34 -> 16.80
+marksheet-subject-left-marks-right 2.15 -> 8.69    76_devanagari_table    6.25 ->  8.04
+itr-computation-with-slab-table 38.49 -> 40.51     salary-slip-corporate  2.45 ->  4.04
+370_offer_letter                 7.63 ->  8.58     600_reviewed_invoice  61.86 -> 62.40
+gst-invoice-3line-items          1.12 ->  1.42
+```
+
+Eight of the nine are `SNAP-COSTS-8`'s per-row list at identical magnitudes. A per-table guard that
+"excludes them before a single row is touched" does not. And 58 documents moved, not 9 — the patch replaces
+the -10 twip rung for every unruled, even-pitch table of 8+ rows, which is a large family, not two.
+
+## Why nothing was landed
+
+`regress.py --check` refuses, rule 3 says no document gets worse, and there is no override. `app/`,
+`benchmarks/RANKING.csv` and `benchmarks/STATE.json` were reverted to HEAD; nothing unmeasured is in the
+tree. The `.txt` half was unaffected (`txt : no document worse than baseline`).
+
+## The two questions the next run should answer first
+
+1. **Are the 9 the snap, or the instrument?** The patch changes only `w:trHeight`, yet
+   `600_reviewed_invoice_with_annotations` moved 61.86 → 62.40. Re-score two of the nine on the same engine;
+   if a byte-identical `.docx` scores differently twice, the gate is charging the patch for prerender noise.
+   That is minutes, not a slot, and it decides whether rule 3 is protecting the corpus or blocking the
+   biggest lever in `18_displacement`.
+2. **If it is the snap: gate on the table's own drift, not its pitch.** Snap only a table whose residual
+   under the cumulative snap is smaller than the drift the unsnapped table already carries. Every table in
+   the nine regresses because the snap moves rows it cannot pay back; a table that can pay back is exactly
+   the one whose residual returns to zero — which is what 16 and 22 do.
+
+Patch: `PATCHES/UNRULED-SNAP-PER-TABLE-30NOV.patch`, applies clean to `f4ce54f257d15f1c`.
+Full numbers: `FINDINGS/18-DISPLACEMENT-PER-TABLE-SNAP-MEASURED-58-9-NOT-LANDABLE-30NOV-fixer.md`.
+
+## The numbers, as the tools report them
+
 # P2W Fixer - Run Report
 
-**30 Nov 2026 · slot 22:18 → running IST · 17 min**
+**30 Nov 2026 · slot 22:57 → running IST · 1h 01m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -23,15 +92,25 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (55 still open), not a new class |
+| Working on | `18_displacement` - taken from the pending list (56 still open), not a new class |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 22:34 | **lead** | 0/None | guarded row-pitch patch measured in Google on 4 documents: 303 and 342 to 47/47 CLEAN, 314 unchanged at 44/47 (refutes the regr-01 41/47 claim), boq-tender unchanged; not landed because the 43-min loc |
+| 23:58 | **lead** | 0/213 | per-table snap patch: full 213-doc published-instrument measurement, 58 better 9 worse, regress.py --check refused; reverted, see FINDINGS/18-DISPLACEMENT-PER-TABLE-SNAP-MEASURED-58-9-NOT-LANDABLE-30N |
 
 ## Why nothing moved, in this run's own words
+
+> The per-table snap patch was built, converted, and measured on all 213 documents on the published
+> instrument: 58 better, 9 worse. `regress.py --check` refused it on the 9, and rule 3 has no override,
+> so `app/` was reverted. The nine are the per-row attempt's own regression set at the same magnitudes,
+> which refutes the 14:17 finding's claim that the per-table guard excludes them, and 58 documents moved
+> rather than the 9 that finding reported. Both numbers are in the FINDINGS file. The lever is the largest
+> measured on 18_displacement and the next run's first job is to find out whether the nine are the snap or
+> prerender noise, which is a minutes-long test.
+
+### The run before this one said
 
 > The patch was measured, not landed, and the measurement was the whole point: it settles a contradiction
 > between two documents that has been keeping two finished documents on the shelf.
@@ -81,9 +160,8 @@
 > file already carries rows measuring that at 27 and 38.7 minutes. A run that must hold 53 minutes of
 > rescore cannot also hold a blocked delegation. That decision is unchanged from the 06:25 row and is not a
 > new finding. And the four probe Google Docs I created were deleted by exact file id, not by a name query.
-
-### The run before this one said
-
+>
+>
 > The 18:56 run ended with one instruction: measure the Google render rate on ten documents, because a restamp had always been priced as "one unbatchable platform upload per document" and nobody had ever timed it. I timed it. Ten documents, copy-as-Google-Doc, export PDF, download, at jobs=6: **10 of 10, no failures, 16.6 s wall, 1.66 s per document.** The corpus extrapolates to about six minutes. The render was never the wall.
 >
 > What the same measurement found beside it is worth more than the rate. The corpus folder holds **458 `.docx` for 213 corpus names** - 213 names carry two or three copies each, one corpus document is missing entirely, and four names are probes from earlier runs. I checked whether `files[0]`, which `refresh-google.py` copies without ordering, could pick stale bytes: on ten multi-copy names every copy carries the same `createdTime` to the second and `files[0]` was the newest in ten of ten. So the duplicates are a parallel run uploading each document three times in one second, not an old engine's bytes. Folder hygiene, not a correctness defect - but it means the choice of copy is arbitrary, and nothing prevents the stale case tomorrow.
@@ -141,14 +219,16 @@
 > §4's predicate, because that is the difference between a 214-render commit and a 30-render one.
 >
 > Accounts share 23% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 28% of their significant words - a different account (the cut is 50%).
 
-Accounts share 28% of their significant words - a different account (the cut is 50%).
+Accounts share 6% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **4.3 h ago** |
+| Measured | **43 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -163,11 +243,11 @@ Accounts share 28% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 22:18 → running · 17 min |
+| Slot window | 22:57 → running · 1h 01m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 35 |
-| Longest silence | **5.5 min** — from 22:27:05, after `corpus-slice: 40 of 214 converted` |
-| Silences over 2 min | 3 |
+| Tool beats | 138 |
+| Longest silence | **9.1 min** — from 23:07:50, after `converting corpus (slice 1)` |
+| Silences over 2 min | 7 |
 | Obstacles | 0 cleared · 1 parked, with the evidence to re-open them |
 | Still a wall | the agent returned an empty list of usable numbers - 57 of 213 documents scored in 1495 s, nothing measurable; |
 
@@ -176,10 +256,18 @@ Accounts share 28% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `######` |
-| build - compiling the engine | **4 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `#######` |
-| record - attempt, handoff, class rows | **2 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| fix - diagnose and change the engine | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **37 min** | `#############` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| report - the report and the chain | **0 min** | `#` |
+| other - not attributed to a tool | **19 min** | `#######` |
+
+The unattributed row is 11 distinct beat(s) that matched no phase. They said:
+
+- `fetching corpus (6min)`
+- `building engine (javac + libs)`
+- `per-table snap patch applied, building`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -192,7 +280,9 @@ Accounts share 28% of their significant words - a different account (the cut is 
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 25 item(s) you can close - run pending.py and take them in its order before the class below. LAND THE GUARDED PATCH — it is Google-verified and nothing else is this close. 30 Nov 22:18 run measured PATCHES/ROW-BORDER-PAIR-GUARDED-30NOV.patch in Google on 4 documents (FINDINGS/18-DISPLACEMENT-GUARDED-PATCH-MEASURED-IN-GOOGLE-30NOV-fixer-2300.md): 303_discharge_summary 46/47 -> 47/47 CLEAN, 342_packing_list 46/47 -> 47/47 CLEAN, 314_tender_rfp_boq 44/47 -> 44/47 UNCHANGED (the regr-01 claim that it falls to 41/47 is refuted for this patch - it measured the unguarded one), boq-tender-bill-of-quantities unchanged. Do NOT spend the slot re-verifying it. The price is the local rescore and nothing else: apply patch, build 53 s, corpus-slice 214 (~9.5 min, 3 slices), then score-slice.py until DONE (~43 min) starting by minute 10, then rank.py, regress.py --stamp --only docx, regress.py --check, commit, push. The Google leg needs NO corpus pass: regress.py:213/255 compare per-document failure COUNTS between HEAD and the working tree and never read the engine field, so an unmeasured document is neutral. If the slot cannot hold the 43 min, do not start it - a rescore killed mid-flight leaves the tree unmeasured.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below. LAND THE GUARDED PATCH — it is Google-verified and nothing else is this close. 30 Nov 22:18 run measured PATCHES/ROW-BORDER-PAIR-GUARDED-30NOV.patch in Google on 4 documents (FINDINGS/18-DISPLACEMENT-GUARDED-PATCH-MEASURED-IN-GOOGLE-30NOV-fixer-2300.md): 303_discharge_summary 46/47 -> 47/47 CLEAN, 342_packing_list 46/47 -> 47/47 CLEAN, 314_tender_rfp_boq 44/47 -> 44/47 UNCHANGED (the regr-01 claim that it falls to 41/47 is refuted for this patch - it measured the unguarded one), boq-tender-bill-of-quantities unchanged. Do NOT spend the slot re-verifying it. The price is the local rescore and nothing else: apply patch, build 53 s, corpus-slice 214 (~9.5 min, 3 slices), then score-slice.py until DONE (~43 min) starting by minute 10, then rank.py, regress.py --stamp --only docx, regress.py --check, commit, push. The Google leg needs NO corpus pass: regress.py:213/255 compare per-document failure COUNTS between HEAD and the working tree and never read the engine field, so an unmeasured document is neutral. If the slot cannot hold the 43 min, do not start it - a rescore killed mid-flight leaves the tree unmeasured.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
