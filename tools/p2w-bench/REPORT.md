@@ -3,74 +3,47 @@
 ```
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 03:19 → running IST · 0 min**
+**01 Dec 2026 · slot 03:19 → running IST · 1h 14m**
 
-> No change was kept this run. The numbers below say what was tried.
+> **9 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Progress
 
-| Check-instances passing | **8496** of 9011 (94.3%) on 213 documents |
-| Check-instances still failing | **515** |
+| Check-instances passing | **0** of 0 (0.0%) on 0 documents |
+| Check-instances still failing | **0** |
 | Kept attempts vs documents clean | **18** classes with a kept attempt, **56** documents clean - a kept attempt is progress inside a class, not a finished document |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2 |
+| Document-moves this run | **9** — 3 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **0** — none |
-| **Fixed - Google, every applicable check** | **48** of the **206** re-measured on this engine - **0** of the 206 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **0** of the **206** scored re-measured on this engine (a05b20eb05fe0fc8) - every row was measured on `f4ce54f257d15f1c` (206 of 206), newest 2026-11-30T13:00:22. **48** of the 206 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **4** run(s) for the 206 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 212 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (56 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - taken from the pending list (56 still open), not a new class |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 03:44 | **lead** | 0/9 | f6814b7a falsified by a 9-of-9 paired measurement on one pod: the reverted engine reproduces the 28 Nov table to two decimals on every one of the 9 regressions, and 74_balance_sheet_indented_subitems |
+| 04:33 | **kept** | 9/None | reverted f6814b7a cell-before LINE_BASE scaling: first full corpus pass on f4ce measured 9 table documents worse (5.29->12.09, 2.15->8.69, 14.34->16.80, 38.49->40.51, 6.25->8.04, 2.45->4.04, 7.63->8.5 |
 
 ## Why nothing moved, in this run's own words
 
-> Nothing moved because the engine change at HEAD is a genuine trade, not a win, and the trade
-> was invisible until this run built the corpus.
->
-> The corpus is not in the repository. Every run for the last three days started on a pod with no
-> PDFs, so `regress.py --check` printed `corpus: could not be built (1)` and `docx: no document got
-> worse` in the same breath - a pass it had not earned. `corpus-fetch.sh` writes the six minutes
-> down and it worked: 214 PDFs, 213 scored, 0 missing. Converted 214/214 in two slices (163 already
-> done by `install-gate.sh`, 51 in 92 s), scored 213/213 in five `benchmarks/p2w.py` slices,
-> `rank.py` published, `measure_gate.py` stopped refusing. All of that is roughly 40 minutes and it
-> is the difference between a run that can measure an engine change and one that cannot.
->
-> The first thing the earned measurement said was that the tree at HEAD is in violation: 9 docx
-> regressions against the 28 Nov table. The commit that put it there, f6814b7a, says "corpus
-> measured, no regression" in its own message - and it could not have been right, because
-> RANKING.csv was last published 28 Nov 01:22, seven hours before that commit.
->
-> So the question was cross-pod drift or the commit. I answered it the expensive way, because the
-> cheap way would have been a guess: converted the nine documents twice on this one pod, once on the
-> tree as committed and once with the single line reverted, and scored both against the same source
-> PDF with `measure_doc`. All nine reverted values reproduce the 28 Nov table to two decimals
-> (2.15, 1.12, 14.34, 7.63, 38.49, 6.25, 5.29, 61.86, 2.45) and all nine committed values reproduce
-> today's. That is a paired experiment with a perfect match on both arms - the instrument is stable
-> across pods, and the commit is the cause.
->
-> It is not a pure loss. `74_balance_sheet_indented_subitems` goes 4.80 -> 0.03, which is why the
-> commit exists and why its author believed it. The trade is one document near-clean against nine
-> documents worse by 0.30 to 6.80. The rule "no document gets worse" refuses that trade, correctly.
->
-> I did not land it, and I did not land a revert either. A revert throws away the one real win, and
-> the right answer is a discriminator, not a coin. The branch fires on `deficitTw > 0 &&
-> deficitTw*4 <= rowHeightTw`; the discriminator that separates 74_balance_sheet from the nine is
-> not yet measured, and guessing it would have been the padding this slot is not for.
->
-> One thing I found that nobody was looking for: with the stamp earned and RANKING.csv restored to
-> its committed content, `regress.py --check` prints PASS on an engine that regresses nine
-> documents. The stamp certifies that the corpus was measured, not that the table carries the
-> measurement. That is a way to a green gate on a red engine, and the next run should close it.
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ### The run before this one said
 
+>
+>
 > **The last run asked for one thing and it was the right thing: name the five `01_page_count` documents.**
 > It said nobody had, and it said the answer was one Drive round trip over the 31. Two agents and a full
 > render later, the answer is that **there are no five**. Measured on all 31 documents the patch changes, in
@@ -115,7 +88,7 @@
 
 | | |
 |:--|:--|
-| Measured | **4.1 h ago** |
+| Measured | **5.3 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -130,12 +103,29 @@
 
 | | |
 |:--|:--|
-| Slot window | 03:19 → running · 0 min |
+| Slot window | 03:19 → running · 1h 14m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 4 |
-| Silences over 2 min | 0 |
+| Tool beats | 263 |
+| Longest silence | **4.9 min** — from 03:42:56, after `score-slice: slice 1 starting, 5 to go` |
+| Silences over 2 min | 5 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **7 min** | `##` |
+| fix - diagnose and change the engine | **4 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **39 min** | `############` |
+| other - not attributed to a tool | **20 min** | `######` |
+
+The unattributed row is 13 distinct beat(s) that matched no phase. They said:
+
+- `score-slice: slice 1 starting, 213 to go`
+- `score-slice: slice 1 starting, 153 to go`
+- `score-slice: slice 1 starting, 93 to go`
 ## Best results this round
 
 | Document | Before | After | Change |

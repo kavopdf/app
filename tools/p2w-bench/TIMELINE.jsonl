@@ -16082,3 +16082,15 @@
 {"t": 1796079534.2475934, "ist": "04:28:54", "ev": "beat", "d": "score-slice: slice 1 starting, 3 to go"}
 {"t": 1796079562.4868083, "ist": "04:29:22", "ev": "beat", "d": "p2w.py: scoring Account_Opening_Form_Fillabl (2 in this pass)"}
 {"t": 1796079827.4204998, "ist": "04:33:47", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796079830.8806775, "ist": "04:33:50", "ev": "attempt", "d": "18_displacement -> kept"}
+{"t": 1796079830.9666183, "ist": "04:33:50", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796079831.0572252, "ist": "04:33:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796079831.6456397, "ist": "04:33:51", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796079845.7611032, "ist": "04:34:05", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796079848.1215456, "ist": "04:34:08", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796079848.54864, "ist": "04:34:08", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796079851.0362399, "ist": "04:34:11", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796079858.6609287, "ist": "04:34:18", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796079860.911856, "ist": "04:34:20", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796079861.2722087, "ist": "04:34:21", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796079863.9383569, "ist": "04:34:23", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
