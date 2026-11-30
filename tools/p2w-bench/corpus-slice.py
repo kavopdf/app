@@ -211,32 +211,41 @@ def main(argv):
         return 1
     os.makedirs(cc.CACHE, exist_ok=True)
 
-    # MEASURED 24 Nov: 68 documents in 300 s with 6 workers = 4.4 s/document of WALL time on this
-    # pod. The first version divided the 11 s/document SINGLE-DOCUMENT cost by the worker count and
-    # asked for 109 documents in a 200 s budget; the call was killed at 300 s having done 68. The
-    # cost that matters is wall time per document at this worker count, and it is not linear.
-    per_doc = 4.5
+    # MEASURED 30 Nov: convert_one() gives every document its own JVM. At 4 workers that is 3.8 s of
+    # WALL time per document, so a 240 s slice carried ~53 documents and a cold corpus needed five
+    # slices (53+53+53+53+2) before the stamp could be written - which is why the gate could not be
+    # fed inside a slot. ConvertAll converts every PDF in a directory in ONE JVM and
+    # corpus-convert.build() already uses it that way; the same 52 documents took 58 s sharded
+    # (1.1 s/doc) and the whole 214 took 162 s. The unit of work here is therefore a shard of
+    # SHARD documents, converted by cc.convert_shard(), which writes the same per-document key and
+    # validates each .docx with the same _docx_ok() - the output is unchanged, only the JVM count is.
+    per_doc = 1.05
+    SHARD = 10
     n = max(1, int(a.budget / per_doc))
     batch = todo[:n]
-    print("  %d to go, converting %d this slice (%d workers, %d s budget)"
-          % (len(todo), len(batch), a.jobs, a.budget))
+    print("  %d to go, converting %d this slice (%d workers, %d s budget, %d per shard)"
+          % (len(todo), len(batch), a.jobs, a.budget, SHARD))
 
     t0 = time.time()
-    work = [(p, cc.CACHE, cc.DEFAULT_CP, java) for p in batch]
+    shards = [[] for _ in range(max(1, min(a.jobs, len(batch))))]
+    for i, p in enumerate(batch):
+        shards[i % len(shards)].append(p)
+    work = [(sh[i:i + SHARD], cc.CACHE, cc.DEFAULT_CP, java)
+            for sh in shards for i in range(0, len(sh), SHARD)]
     import concurrent.futures as cf
     ok = bad = 0
     failures = []
-    with cf.ProcessPoolExecutor(max_workers=a.jobs) as ex:
-        for name, good, secs, msg in ex.map(cc.convert_one, work,
-                                            chunksize=max(1, len(batch) // a.jobs)):
-            _done = ok + bad + 1
-            if _done % 6 == 0:
-                beat("corpus-slice: %d of %d converted" % (_done, len(batch)))
-            if good:
-                ok += 1
-            else:
-                bad += 1
-                failures.append((name, msg))
+    with cf.ProcessPoolExecutor(max_workers=max(1, min(a.jobs, len(batch)))) as ex:
+        for res in ex.map(cc.convert_shard, work, chunksize=1):
+            for name, good, secs, msg in res:
+                _done = ok + bad + 1
+                if _done % 10 == 0 or _done == len(batch):
+                    beat("corpus-slice: %d of %d converted" % (_done, len(batch)))
+                if good:
+                    ok += 1
+                else:
+                    bad += 1
+                    failures.append((name, msg))
     took = time.time() - t0
     print("  %d converted, %d failed in %.0f s" % (ok, bad, took))
     for name, msg in failures[:5]:
