@@ -6,8 +6,8 @@
  "attempts": 3,
  "class": "t12_word_invention",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "08:50",
+ "ended_ts": 1796095248.2189443,
  "kept": 0,
  "started": "08:05",
  "started_ts": 1796092540.0791268
