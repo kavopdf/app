@@ -3245,3 +3245,54 @@ verify_google.py, verify_txt.py, regress.py and progress.py are unmodified; stag
 past row of PROGRESS.md was edited; no Drive file was read or deleted; no cron was paused; no slot was
 force-released.
 | 2026-12-01 | subagent deployed with no repository in its sandbox - `delegate_task` gives a sub-agent an empty `/scratch`, so the first agent this run sent to read `tools/p2w-bench/verify_google.py` returned **no findings**: it could not reach the repo, the corpus, or `FINDINGS/`, and said so rather than inventing them. Open for that agent; the second was given a question that needs no files and landed the Libre Baskerville measurement. `delegate_task` also still returns synchronously on a scheduled run, so both agents blocked the turn for 2.1 and 7.8 minutes. Needed: a brief that says a scheduled run should pass the files each agent needs, or a background-capable delegation. |
+
+**2026-12-01 18:33 UTC pass - nothing stopped, and the no-cron statement stands again.**
+health.py reads every stage done or moving: measure-google done 214 of 214 at 2.7 h, matrix done 214 of 214
+at 10.1 h with 212 of 214 results carrying the engine in the tree, classify superseded at 1.4 h, fix moving
+with 4 attempt(s) in 3 h and a 0.1 h age, txt moving at 211 clean and 3 failing with a 0.1 h age.
+health.py --stalled exits 0 and its blockers list is empty. round.py --phase prints fix, round 1 of 3, with
+213 of 213 documents scored and 158 open classes, so round.py --reopen was not called: the phase is fix, not
+done, and there is nothing for it to reopen.
+
+**The slot is not held by a dead run, so nothing was force-released.** ROUND.json carries fixer_started 0 and
+fixer_last_beat at 18:19 UTC, which is 0.23 h before this pass - a fixer beat fourteen minutes ago and the
+slot is free, not wedged. round.py --release-fixer --force was not called.
+
+**The trend row did not move on docx open, and the attempt count beside it is 4.** progress.py appended
+nothing because today already has a row; it prints today as docx open 116/213, txt failing 3/214, google 206
+with clean 52, and the delta against 2026-11-30 as docx open 116 -> 116, txt failing 5 -> 5, google 206 ->
+206, google clean 48 -> 52. benchmarks/PROGRESS.md now carries 116 on the 27, 28, 29 and 30 November rows and
+on today's, so docx open has read 116 for five consecutive rows. The fixer attempt count beside it is 4
+attempt(s) in 3 h from health.py. The stored row still carries txt failing 5 while the live read is 3,
+because the row was written before the last two documents cleared and progress.py does not rewrite a row it
+already has; I did not edit it, and tomorrow's row will carry the live number.
+
+**STEP 5 - the docx stall is older than a day and today's evidence still supports keeping the redirect.**
+The docx leg has read 116 for five rows while the txt leg moves: 211 clean against the 5 in the stored row,
+and google clean 48 -> 52 on the same day. That is the redirect paying, not a wall. Parking the class with
+classpick.py --exhaust would assert that docx is unwinnable with what the engine can emit, and the 158 open
+classes and the still-moving google clean count do not show that. Decision: keep working the leg, do not
+exhaust the class.
+
+**What would overturn it.** A docx row that moves below 116 - the leg is being worked and the redirect is too
+narrow. A fixer attempt whose measurement stops reproducing the stored verdict - the blocker is back. A txt
+row that stops moving while the attempt count climbs - the redirect has stopped paying and the approach
+needs replacing rather than continuing.
+
+**No cron tool in this run.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. Nothing was listed, inspected, paused, resumed, deleted or recreated, and no cron id is reported
+because none was read. The calls it would have made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50, from the HEALTH-BRIEF table
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10, from the same table
+
+and then, for a stale next_fire_at, pause then resume in the same run; for a run still listed running past an
+hour with ended_at null, delete and recreate. This is a missing tool, not a decision waiting for a person.
+Both fixer crons were left alone: the pair sharing one slot through round.py --claim-fixer is what survives a
+wedged run, and deleting one puts the silent-dead failure back.
+
+**Touched nothing else.** Nothing under app/src/main/java/com/kavopdf/app/engine/ was read or changed;
+verify_google.py, verify_txt.py, regress.py and progress.py are unmodified; stage.py --set was not called; no
+past row of PROGRESS.md was edited; no Drive file was read or deleted; no cron was paused; no slot was
+force-released.
