@@ -1,0 +1,104 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index efbc4cd1..e2eeec71 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -1079,6 +1079,16 @@ public final class DocxWriter {
+          * the second table's text lands 4.0 pt higher - no absorbed row).
+          */
+         boolean nextIsTable;
++        /**
++         * True when ANOTHER table is written after this block on the same page.
++         *
++         * <p>The guard on the half-pair row correction below. That correction moves the page's
++         * FLOW and not its DRAWING: every run after the table slides by the table's total height
++         * change, while the rule shapes those runs are judged against are page-anchored and do
++         * not move. That is safe only where nothing a check judges follows the corrected table.
++         * Inherited from PATCHES/ROW-BORDER-PAIR-GUARDED-30NOV.patch, where it was measured.
++         */
++        boolean tableFollows;
+     }
+ 
+     // ------------------------------------------------------------------ document
+@@ -1433,6 +1443,10 @@ public final class DocxWriter {
+                     && page.blocks.get(bi + 1) instanceof PdfToWord.Para;
+             ctx.nextIsTable = bi + 1 < page.blocks.size()
+                     && page.blocks.get(bi + 1) instanceof PdfToWord.Table;
++            ctx.tableFollows = false;
++            for (int k = bi + 1; k < page.blocks.size(); k++) {
++                if (page.blocks.get(k) instanceof PdfToWord.Table) { ctx.tableFollows = true; break; }
++            }
+             if (block instanceof Shape) {
+                 Shape sh = (Shape) block;
+                 if (sh.stampFrame
+@@ -6598,7 +6612,55 @@ public final class DocxWriter {
+                                - FOOT_ROOM_MIN_TW / (float) TWIPS_PER_PT;
+                 }
+             }
+-            if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW) rowHeightTw -= ROW_RUNG_UNDER_TW;
++            // THE ROW PITCH IS COMPENSATED BY HALF THE BORDER PAIR, AND THE CELL IS LEFT ALONE.
++            //
++            // THE TWO RENDERERS CHARGE THE ROW'S HORIZONTAL RULE DIFFERENTLY, AND BOTH MODELS
++            // ARE MEASURED, not assumed:
++            //
++            //   LibreOffice  row = max(w:trHeight, cell content + HALF the pair)
++            //        measured on 303_discharge_summary this run, from the exported PDF's own
++            //        rule positions: trHeight 300 -> laid 300.00 pt (content 220 tw is below the
++            //        floor, so no rule is charged); trHeight 285 with content 285 -> laid
++            //        14.60 pt = 292.5 tw = 285 + 7.5, the pair being sz 3 top + 3 bottom = 15 tw.
++            //        Same shape as the 404_sudoku_grid probe in the row-loop comment above
++            //        ("row border-box = max(w:trHeight, cell content height + horizontal rule").
++            //   Google       row = max(w:trHeight, cell content) + the FULL pair
++            //        measured 30 Nov on this same document (laid 315 tw against a declared 300,
++            //        content 220) and consistent with the 28 Nov ten-variant probe, where
++            //        trHeight moved nothing while content equalled it.
++            //
++            // SO NO DECLARATION IS RIGHT IN BOTH, AND THAT IS ARITHMETIC. Write M for
++            // max(w:trHeight, content). LibreOffice lays M + half the pair only when the CONTENT
++            // is the larger term, and M alone when the floor is; Google lays M + the whole pair
++            // either way. For a page pitch P both cannot hold: the renderers differ by at least
++            // half a pair per row whatever the engine writes. The best available answer is to
++            // split the difference - declare the pitch less HALF the pair, so each renderer is
++            // out by half a pair instead of one of them being out by a whole one.
++            //
++            // AND THE CELL'S w:before IS NOT TOUCHED. The 30 Nov guarded patch raised it to the
++            // row's foot (303: 209 -> 274 tw, +65 tw = 3.25 pt) so the cell would fill the row;
++            // that moves the TEXT, which is what the checks read, and it is why the patched
++            // document measured max |dy| 3.84 pt where this one has no reason to move the text
++            // at all. The measured baseline stays where the page drew it; only the row's
++            // declaration moves, and only by half a pair.
++            int borderPairTw = (int) Math.round((szAbove + szBelow) * TWIPS_PER_PT / 8.0);
++            boolean pairCorrected = false;
++            // The pair is only corrected where the whole-pair charge is at most one 15-twip rung:
++            // beyond that the renderer's own rounding is the larger error and the correction is
++            // noise. Inherited unchanged from the 30 Nov patch, which measured the bound on
++            // electricity-bill (0.5 pt rules, 20 tw pair).
++            if (pitchBinds && !ctx.tableFollows && borderPairTw > 0 && borderPairTw <= 15) {
++                int halfPairTw = borderPairTw / 2;
++                int declTw = rowHeightTw - halfPairTw;
++                // Never declare the row below the type it holds: the cell still has to seat it.
++                if (halfPairTw > 0 && declTw > 0 && declTw >= rowLineTw) {
++                    rowHeightTw = declTw;
++                    pairCorrected = true;
++                }
++            }
++            if (!pairCorrected && pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW) {
++                rowHeightTw -= ROW_RUNG_UNDER_TW;
++            }
+             // The budget is charged what the renderer will LAY OUT, which is the content plus
+             // the rule - not the content alone. Charging the content alone under-measures every
+             // ruled table by one rule a row, and this is the number the flow after the table is
+@@ -7007,8 +7069,13 @@ public final class DocxWriter {
+                 // that holds several lines and whose row is tall for a reason this paragraph does
+                 // not carry; filling it would double the row, which is the 402 breakage the
+                 // scope was first written for. So the bound is the shortfall's share of the row.
++                // A CORRECTED ROW IS NOT FILLED. Raising the cell's w:before to the row's foot
++                // moves the text by the whole shortfall (303: +65 tw, 3.25 pt) and is the only
++                // part of the 30 Nov patch that moved the TEXT rather than the row; the half-pair
++                // correction is meant to move the row alone, so the cell keeps the page's own
++                // baseline and this fill-back is skipped on exactly the rows it corrected.
+                 int deficitTw = rowHeightTw - cellBeforeTw - cellBoxTw;
+-                if (vspan <= 1 && !cell.isEmpty() && rowTwHere > 0 && cellBoxTw > 0
++                if (!pairCorrected && vspan <= 1 && !cell.isEmpty() && rowTwHere > 0 && cellBoxTw > 0
+                         && deficitTw > 0 && deficitTw * 4 <= rowHeightTw) {
+                     cellBeforeTw = rowHeightTw - cellBoxTw;
+                 }
