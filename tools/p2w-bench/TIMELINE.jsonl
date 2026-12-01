@@ -16605,3 +16605,21 @@
 {"t": 1796107460.117592, "ist": "12:14:20", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796107460.5558195, "ist": "12:14:20", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796107545.8758612, "ist": "12:15:45", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796111130.8217723, "ist": "13:15:30", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796111150.417739, "ist": "13:15:50", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796111153.323435, "ist": "13:15:53", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796111156.126151, "ist": "13:15:56", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796111265.7954636, "ist": "13:17:45", "ev": "beat", "d": "corpus-slice: 10 of 166 converted"}
+{"t": 1796111274.8949761, "ist": "13:17:54", "ev": "beat", "d": "corpus-slice: 20 of 166 converted"}
+{"t": 1796111343.4064682, "ist": "13:19:03", "ev": "beat", "d": "corpus-slice: 30 of 166 converted"}
+{"t": 1796111345.7691886, "ist": "13:19:05", "ev": "beat", "d": "corpus-slice: 40 of 166 converted"}
+{"t": 1796111389.0485332, "ist": "13:19:49", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796111389.378433, "ist": "13:19:49", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796111389.6266162, "ist": "13:19:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796111397.0584652, "ist": "13:19:57", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796111404.827129, "ist": "13:20:04", "ev": "beat", "d": "relay: reading class evidence"}
+{"t": 1796111405.2633183, "ist": "13:20:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796111702.575349, "ist": "13:25:02", "ev": "beat", "d": "relay: building atLeast->exact probe"}
+{"t": 1796111914.7829473, "ist": "13:28:34", "ev": "beat", "d": "relay: trHeight probe 250 on 341"}
+{"t": 1796111956.2144787, "ist": "13:29:16", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796111995.0096655, "ist": "13:29:55", "ev": "beat", "d": "attempt.py: recording an attempt"}
