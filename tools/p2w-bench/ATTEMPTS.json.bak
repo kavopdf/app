@@ -486,31 +486,9 @@
   "status": "OPEN"
  },
  "18_displacement": {
-  "attempts": 177,
+  "attempts": 179,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-30 09:00",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
-    },
-    "moved": 2,
-    "outcome": "lead",
-    "reason": "guarded row-pitch correction measured in Google: 303 46/47->47/47, 342 46/47->47/47, 314 44/47 unchanged (same three checks). Unlanded: the patch moves 129 docx and 3 of them exceed the 120KB upload c",
-    "total": 3
-   },
-   {
-    "at": "2026-11-30 09:10",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "15-twip unruled row snap: 51 documents move, 8 worse in LibreOffice on the guarded variant, 5 still worse on the down-only variant - net negative, reverted, finding written",
-    "total": null
-   },
    {
     "at": "2026-11-30 11:16",
     "changed": {
@@ -708,6 +686,28 @@
     "outcome": "lead",
     "reason": "room-floored spacer spend (max(0.70, roomTw/wantTw)) built and exported to Google on the 14 solo-18 documents; same-engine HEAD vs PATCHED identical on all 4 documents measured both ways (72_bank 41/4",
     "total": null
+   },
+   {
+    "at": "2026-12-01 13:29",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: an annotation's words are page text only when a reader paints them"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "row pitch is a 0.75pt step: hRule inert (3 docs), cell before inert (2 probes), trHeight live but off-grid for 13.00/14.00; dither pattern is the lever, falsifier named",
+    "total": null
+   },
+   {
+    "at": "2026-12-01 13:32",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: an annotation's words are page text only when a reader paints them"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "dither of trHeight (240,240,260) built and measured: dy span 26.50->3.74pt, slope 0.036->0.0003, but a pre-existing constant -4pt offset puts every run out (46/47->41/42); offset and slope must land t",
+    "total": null
    }
   ],
   "last": null,
@@ -890,6 +890,8 @@
    "lead",
    "lead",
    "lead",
+   "lead",
+   "lead",
    "lead"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, lead, lead, lead, reverted, lead, lead, reverted, reverted, lead, lead, lead)",
@@ -897,7 +899,7 @@
   "pending_moved": 37,
   "ratchet_at": "27 Nov 07:44",
   "ratchet_docs": 213,
-  "reason": "room-floored spacer spend (max(0.70, roomTw/wantTw)) built and exported to Google on the 14 solo-18 documents; same-engine HEAD vs PATCHED identical on all 4 documents measured both ways (72_bank 41/42, 36_embedded 40/42, 68_journal 40/42, balance-sheet 40/42), so the four apparent 42/42 wins have no same-engine HEAD to beat and the rule is unproven; reverted, patch + falsifier in FINDINGS/18-DISPLACEMENT-ROOM-FLOOR-MEASURED-NOT-LANDED-01DEC-fixer.md",
+  "reason": "dither of trHeight (240,240,260) built and measured: dy span 26.50->3.74pt, slope 0.036->0.0003, but a pre-existing constant -4pt offset puts every run out (46/47->41/42); offset and slope must land together",
   "reasons": [
    "table-spacer gap moved from w:line(exact) into w:before: MEASURED IN GOOGLE, reverted. Mechanism was named by two agents and looked right - the spacer paragraph writes the whole gap as w:line on a 1 pt mark, Google does not implement lineRule=exact and buys a fraction of it. Applied it (w:before=spacerTw, w:line=1) and measured bank-statement-5-pages through Drive: GOOGLE 40/47 -> 36/47, WORSE, and 27_text_off_page went 0 -> 12 as the extra space overflowed the page. LibreOffice unchanged at 47/47. The reason it cannot work: the spacer is NOT where the 57 pt comes from. Counted in the emitted docx, bank-statement-5-pages carries 9 spacers totalling 81.0 pt across 5 pages, max 16.2 pt - at most 16 pt per page against a measured uniform upward shift of 56.9-57.1 pt on pages 1-4. Forcing the full gap in therefore adds space the page never had and pushes rows off it.",
    "ROOT CAUSE PROVEN, no engine change landed. Controlled probe through Google: w:before on the first paragraph after a w:br w:type=page is DROPPED ENTIRELY by Google Docs (55.15 pt asked, rendered 0.33 pt - the paper's top edge), while LibreOffice places it at 56.80. The engine emits exactly that construct: bank-statement-5-pages carries w:before=1103 twips (55.15 pt) on the first paragraph of each page, and the measured Google dy on its pages 1-4 is -56.9/-57.1/-57.1/-57.1 pt. Same number. The probe also found the construct Google DOES honour at a page top: a 1x1 table row with w:trHeight hRule=exact, 55.83 pt of 55.15 asked, exact in LibreOffice. Ruled out with numbers: the table-spacer paragraph (at most 16.2 pt per page against a 57 pt shift, and moving its gap into w:before took Google 40/47 -> 36/47, LO unchanged - reverted), w:line exact (LO honours it, so it cannot split the two renderers), auto line boxes (face-dependent in both). Next run: emit the page-first gap as a trHeight-exact table row and set that paragraph's w:before to 0. FINDINGS/18_displacement-page-top-before-DROPPED-105000-f1x.md has the probe table.",
@@ -1073,7 +1075,9 @@
    "guarded 30NOV patch re-measured: 5 of 6 solo-18 docs worse in LibreOffice (303 0.00->0.62, 341 0.00->7.55), 0 better. HALFPAIR variant built and refuted: 3 worse, 0 better (324 0.00->4.81, 341 0.00->6.92). Mechanism: LO charges half the border pair only when cell content binds, Google charges the full pair always - no w:trHeight declaration can satisfy both. Line closed; lead is borderless row + drawn rule, untested. See FINDINGS/18D-ROW-PITCH-NO-DECLARATION-SATISFIES-BOTH-RENDERERS-01DEC.md",
    "cellPlaced capTw hypothesis REFUTED in Google on all 6 unruled solo-18 documents: 41/42 -> 41/42, displacement identical to 0.1pt across 663 matched runs (72: med_dy -1.0 worst_dy 3.5 both sides). Patch reverted, regress --check passes. Census: 21 solo-18 docs = 14 ruled + 6 unruled + 1 no-table; classpick leverage 48.8 is a weight not a count (ceiling ~21). FINDINGS/18-DISPLACEMENT-IS-TWO-CONSTRUCTS-AND-THE-UNRULED-CAP-IS-REFUTED-01DEC-fixer.md",
    "code reading + local measurement: the emitted ask already sits on the PDF baseline to 0.02 pt (71 matched runs, 3 solo-18 docs), so no local instrument can price a page-top fix; the displacement these documents carry is inside the rows (+4.28 header, +1.70/row on 72's 17pt grid, +5.10 on 403). Named the two construct sites in DocxWriter (6186-6199 exact line box on an empty spacer; 4521-4533/3638-3646/4187-4195 w:before on a sheet's first paragraph) and the one rule that would fix them; no patch compiled in the time box",
-   "room-floored spacer spend (max(0.70, roomTw/wantTw)) built and exported to Google on the 14 solo-18 documents; same-engine HEAD vs PATCHED identical on all 4 documents measured both ways (72_bank 41/42, 36_embedded 40/42, 68_journal 40/42, balance-sheet 40/42), so the four apparent 42/42 wins have no same-engine HEAD to beat and the rule is unproven; reverted, patch + falsifier in FINDINGS/18-DISPLACEMENT-ROOM-FLOOR-MEASURED-NOT-LANDED-01DEC-fixer.md"
+   "room-floored spacer spend (max(0.70, roomTw/wantTw)) built and exported to Google on the 14 solo-18 documents; same-engine HEAD vs PATCHED identical on all 4 documents measured both ways (72_bank 41/42, 36_embedded 40/42, 68_journal 40/42, balance-sheet 40/42), so the four apparent 42/42 wins have no same-engine HEAD to beat and the rule is unproven; reverted, patch + falsifier in FINDINGS/18-DISPLACEMENT-ROOM-FLOOR-MEASURED-NOT-LANDED-01DEC-fixer.md",
+   "row pitch is a 0.75pt step: hRule inert (3 docs), cell before inert (2 probes), trHeight live but off-grid for 13.00/14.00; dither pattern is the lever, falsifier named",
+   "dither of trHeight (240,240,260) built and measured: dy span 26.50->3.74pt, slope 0.036->0.0003, but a pre-existing constant -4pt offset puts every run out (46/47->41/42); offset and slope must land together"
   ],
   "requeues": 0,
   "status": "PARKED"
@@ -3094,16 +3098,9 @@
   "status": "OPEN"
  },
  "t12_word_invention": {
-  "attempts": 22,
+  "attempts": 23,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-24 01:42",
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "t12's 21 invented words on 600 split into 3 faults; source reader now sees printing annotations (21->20, blast radius 1 doc, no verdict moved); remaining 20 are the converter duplicating FreeText text",
-    "total": 213
-   },
    {
     "at": "2026-11-25 00:13",
     "changed": {
@@ -3312,6 +3309,17 @@
     "outcome": "kept",
     "reason": "annotationRuns narrowed to FreeText/Stamp + drawnByAppearance dedupe; full 213-doc pass, 0 worse either format, 600 t12 83->0",
     "total": null
+   },
+   {
+    "at": "2026-12-01 13:29",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: an annotation's words are page text only when a reader paints them"
+    },
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "restamp of all 214 with the abstention column the producer never recorded; 600_reviewed_invoice_with_annotations t12_word_invention 1 -> 0, corpus .txt 209 -> 210 clean, 0 worse",
+    "total": null
    }
   ],
   "last": null,
@@ -3340,11 +3348,12 @@
    "lead",
    "lead",
    "lead",
+   "kept",
    "kept"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, lead, lead, reverted, lead, lead, lead, reverted, lead, lead, lead, lead)",
   "parked_at": "01 Dec 09:29",
-  "reason": "annotationRuns narrowed to FreeText/Stamp + drawnByAppearance dedupe; full 213-doc pass, 0 worse either format, 600 t12 83->0",
+  "reason": "restamp of all 214 with the abstention column the producer never recorded; 600_reviewed_invoice_with_annotations t12_word_invention 1 -> 0, corpus .txt 209 -> 210 clean, 0 worse",
   "reasons": [
    "claimed (second attempt, same slot). t12_word_invention, 12 documents, the biggest .txt class after t13 closed. Plan: read the check, census the invented tokens per document, group by mechanism (furniture duplication, hyphenation join, symbol decode, dropped glyph fallback) and attack the largest group. No engine change until the census names one.",
    "NO ENGINE CHANGE LANDED - a measured census, which is the result. t12_word_invention is NOT one construct: the twelve documents carry at least five different faults. 21 of the words on 600_reviewed_invoice_with_annotations are the six review ANNOTATIONS, which page.get_text() does not read and the engine does (measured: 'confirmed' absent from get_text(), present in the annotation stream). 12_stamp_across_page_break is duplication across the break - KUNIGAL is drawn once on page 1 and arrives twice - which is t09's question. 311_fir_police_form is cell welding: 60067 and Mobile are two drawn lines in one cell and arrive as '60067Mobile'. 77_arabic_rtl_document is RTL order, 05_round_company_seal_curved_text is single letters from a curve, 39_small_caps_letter_spacing is letter-spaced caps. And THREE OF THE TWELVE ARE THE INSTRUMENT'S OWN ARTIFACT: the PDF text layer carries U+0000 as a zero-width cell separator, _words splits on \\S+ so NUL is not whitespace and glues to the token beside it ('\\x00\\x00\\x00PHOTOGRAPH', 'DisagreeStrongly\\x00disagree', '0.8412,\\x00Adjusted'), and _strip_punct does not strip NUL - so the clean token the writer emitted is counted as invented. Replacing U+0000 with a space on the source side clears 391_survey_questionnaire_grid, 392_statistical_console_output and 406_passport_mrz_page and BREAKS NO DOCUMENT (0 of the 205 passing). Not edited into verify_txt.py: the verifier is the instrument. FINDINGS/t12-is-five-faults-and-three-are-the-instrument-1925.md.",
@@ -3367,7 +3376,8 @@
    "annotationRuns: FreeText/Stamp allow-list + drawnByAppearance dedupe. 600 .txt 7/8->8/8 (t12 83->0), all 214 converted+scored: 210 clean, 0 worse. Engine refused by regress.py --check (docx table on old engine, Google leg BLIND, blocker 9); patch kept in PATCHES/ with FINDINGS/.",
    "annotationRuns narrowed to FreeText/Stamp allow-list + drawnByAppearance dedupe on FreeText; measured .txt 209->210 clean of 214, 600 t12 83->0, 0 worse, google_safe clean; NOT committed - PdfToWord is inside the docx fingerprint so landing it needs the full docx pass; patch preserved in FINDINGS/annotation-narrowed-01DEC.patch",
    "independent verification, different instrument: verify_txt.py run directly on the two files the agent returned for 600 - unpatched 8/12 applicable, 7 passed, FAIL, t12 source=785 txt=83; patched 8/12 applicable, 8 passed, PASS. The agent's harness is not the instrument that confirmed it. Still a lead: PdfToWord is inside the docx fingerprint, so landing it needs the docx pass",
-   "annotationRuns narrowed to FreeText/Stamp + drawnByAppearance dedupe; full 213-doc pass, 0 worse either format, 600 t12 83->0"
+   "annotationRuns narrowed to FreeText/Stamp + drawnByAppearance dedupe; full 213-doc pass, 0 worse either format, 600 t12 83->0",
+   "restamp of all 214 with the abstention column the producer never recorded; 600_reviewed_invoice_with_annotations t12_word_invention 1 -> 0, corpus .txt 209 -> 210 clean, 0 worse"
   ],
   "requeues": 0,
   "status": "PARKED"

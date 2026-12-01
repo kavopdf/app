@@ -3,9 +3,17 @@
 **01 Dec 2026, fixer slot 13:19 IST. Engine HEAD `2d7332b40254490c`. Eleven Google round-trips. No engine change.**
 Measurement: upload -> Google Doc -> export PDF -> PyMuPDF baselines and `verify_google.py` / `dy.py`.
 
-This file supersedes nothing. It adds the numbers the class has never had: **what pitch Google lays, per
-row, and which `.docx` attribute moves it.** The answer to the second is: of the three attributes the
-engine controls, only one does anything, and it does it in steps too coarse to hit the target.
+**CORRECTED 13:52, after this run's own agent audited it. Two of the three "new" results below were
+already law in this repo, and the lever it proposed was already refuted four times. The corrections are
+inline and the honest verdict is in section 6. What survives is one explanation, not one fix.**
+
+This file supersedes nothing. Two of its three probe results reproduce findings that already exist:
+`18-DISPLACEMENT-LEVERAGE-48-...-29NOV.md:43` already gives `laid = 0.75 * round(d / 0.75) + 0.75` for a
+ruled row, which predicts today's 260/250 -> 13.50 and 240 -> 12.75 exactly, and
+`18-displacement-RULED-ROW-PITCH-IS-GOOGLE-ONLY-27NOV-fixer.md:68` already says "**`hRule` is
+irrelevant.** `exact` behaves exactly like `atLeast` in Google". The one thing here that is not already in
+the repo is **why the dither moves 0 of 13 documents** (section 4b), and that is a post-mortem of a
+refuted idea, not a fix.
 
 ## 1. The four documents, re-measured in Google on this engine (the before-state)
 
@@ -45,7 +53,7 @@ not 100 documents with 100 bugs; on these it is **one arithmetic error repeated 
 Every probe below changes ONE attribute of `341_shipping_manifest`'s 25 identical rows (or of all four
 documents, for the engine build) and is measured the same way.
 
-### 3a. `w:hRule` - INERT here. `atLeast` and `exact` lay the identical row.
+### 3a. `w:hRule` - INERT here, and already known to be. `atLeast` and `exact` lay the identical row.
 
 A patched engine (`DocxWriter.java:6688`, `atLeast` -> `exact`) was built, and 4 documents converted with
 it. `diff -rq` on the unzipped packages: **`word/document.xml` only**, and inside it only the 21/25
@@ -57,7 +65,10 @@ it. `diff -rq` on the unzipped packages: **`word/document.xml` only**, and insid
 | 341_shipping_manifest | 13.50 | 13.50 | identical |
 | 403_crossword_puzzle | 22.01 / 11.25 | 22.01 / 11.25 | identical |
 
-All three render PDFs are byte-different and line-for-line identical. **This contradicts
+All three render PDFs are byte-different and line-for-line identical. **This is a reproduction of
+`18-displacement-RULED-ROW-PITCH-IS-GOOGLE-ONLY-27NOV-fixer.md:68` ("`hRule` is irrelevant. `exact`
+behaves exactly like `atLeast` in Google") and of `18_displacement-ATLEAST-ROW-DRAWS-15-TWIPS-...-0230-fixer.md:23`
+("changed **nothing at all**"), on three different documents. It is confirmation, not news. It contradicts
 `18-DISPLACEMENT-TRHEIGHT-ATLEAST-IS-CONTENT-28NOV-fixer.md`, which measured 18.75 -> 19.14 on
 `35_four_typefaces_one_page`.** Both measurements stand: that document's cells carry `before=368 line=12`
 under a 12 pt face, these carry `before=165..187 line=9..10` under a 6-7.5 pt face. The construct is
@@ -92,8 +103,11 @@ least 0.75 pt, and 0.75 pt is exactly 1 px at 96 dpi** - the same 0.75 pt grid t
 
 **The targets are off the grid.** 341 needs 13.00 (=17.33 px) and 320 needs 14.00 (=18.67 px). Neither is
 a whole number of pixels, so no value of `w:trHeight` expresses it, and the nearest reachable rows are
-0.50 and 1.00 pt out. That is why the class has survived 57 attempts: the engine asks for the right number
-and the renderer rounds it up, every row, forever.
+0.50 and 1.00 pt out.
+
+**This is not new either.** `18-DISPLACEMENT-LEVERAGE-48-...-29NOV.md:43` states the grid law and
+`18-DISPLACEMENT-CENSUS-26-SOLO-ROW-HEIGHT-29NOV-agent.md:226` titles it M1: "Google re-quantises a
+declared row height onto its 15-twip grid". Today's three points land on that law; they do not extend it.
 
 ## 4. The lever this opens, and the falsifier that settles it
 
@@ -128,8 +142,17 @@ Two more builds of `341_shipping_manifest`, both changing only the 25 `w:trHeigh
 
 **The slope is gone.** 0.03597 -> 0.00042 on D1 and -0.00029 on D2, with rms residual 2.00 -> 0.30 pt
 and the dy span 26.50 -> 3.74 pt. Rows alternate between the two grid values exactly as asked, and the
-running mean is the page's own 13.00 pt. This is the first build in the class's history that stops the
-drift instead of trading one sign of it for the other.
+running mean is the page's own 13.00 pt.
+
+**IT IS NOT THE FIRST TIME. THE DITHER IS ALREADY REFUTED AND THIS RUN REDISCOVERED IT.** Eight files
+under `FINDINGS/` carry the word dither, and `18-60-59-THREE-CLASSES-ROOT-CAUSED-AND-THE-LEVER-THAT-CANNOT-
+REACH-1900-fixer.md:68` records the verdict: "`w:trHeight hRule="exact"` / 0.75 pt dither | **refuted /
+inert**: Google normalises `exact` -> `atLeast`; the dither rewrote rows on 11 of 13 solo documents and
+moved **0 of 13**". `18_displacement-DITHER-REFUTED-AND-THE-GUARD-THAT-REPLACES-IT-0030-fixer.md` says
+"the dither must not be built", `18_displacement-WAIVER-EXISTS-DITHER-DOES-NOT-GENERALISE-174500-relay.md`
+says it does not generalise, and a patch sits in `patches/18-displacement-SPACER-BEFORE-plus-ROW-PITCH-
+DITHER.patch`. **The run did not search FINDINGS/ for the idea before building it, which is the mistake
+`hypothesis.py` exists to prevent.**
 
 **What it does NOT fix is a constant offset, and that offset was already there.** `dy.py` reports
 `top-of-page dy -3.28` for HEAD **and** for both dithered builds - the same number - so the table sits
@@ -143,9 +166,29 @@ So the class decomposes into **two independent defects on this document**:
 1. a constant offset of about -4 pt, present in HEAD, untouched by anything in the row-height axis;
 2. a per-row pitch error that accumulates to +12 pt down the page, killed by the dither.
 
-Fix (1) and the document is clean: probe 3b proved a cell's `w:before` moves 1:1, so ~4 pt of `before`
-above the table is expressible. Fix (2) alone moves the document from 46/47 to 41/42 - a regression -
-which is why the two must land together, and why "the dither works" is not by itself a reason to ship it.
+**This is the one result worth keeping, because it explains the "0 of 13".** The dither was refuted by a
+count, never by a mechanism. The mechanism is here: the dither removes term (2) and leaves term (1), and
+term (1) is large enough on its own to fail the check - on this document it turns 46/47 into 41/42. A
+construct that fixes the smaller term while the larger one is untouched moves no document, which is
+exactly the "11 of 13 rewritten, 0 of 13 moved" the census recorded. **The class is offset-dominated, not
+drift-dominated, and every dither attempt has been aimed at the drift.**
+
+Probe 3b does NOT establish the offset lever: `18-displacement-GOOGLE-CELL-BEFORE-RESPONSE-AND-PATCH-C-
+REFUTED-2200-relay.md:66` measured that Google honours `w:before` 1:1 inside a cell "but because the row is
+`hRule="atLeast"` the row **grows**", and today's 3b measured the same thing from the other side - the cell
+`before` moved the body gap 1:1 and the row not at all. So the offset is not reachable through the cell.
+
+## 6. The honest verdict, written after the audit
+
+Of the three probes, 3a and 3c reproduce existing law and 3b reproduces an existing contradiction. The
+proposed lever was refuted before this run started. **Nothing in this file changes what the next run
+should do about row heights: stop.**
+
+What it does contribute is a mechanistic post-mortem of the dither (4b) - the construct fixes the
+accumulating term and leaves a constant offset that is larger, which is why it moves 0 of 13 - and a
+measured decomposition of one document's `18_displacement` into a -4 pt constant plus a +0.5 pt/row slope.
+The next attempt on this class should attack the constant offset, and should read
+`hypothesis.py` before it builds anything.
 
 ## 5. What was NOT claimed
 

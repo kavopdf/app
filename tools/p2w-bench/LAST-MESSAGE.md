@@ -1,8 +1,6 @@
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 13:32 → running IST · 6 min**
+**01 Dec 2026 · slot 13:32 → running IST · 9 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -14,8 +12,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - run window: RUN.json says this run began at 13:32 vs TIMELINE.jsonl records the claim at 13:19, so the window was reset and the duration is short |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; run window: RUN.json says this run began at 13:32 vs TIMELINE.jsonl records the claim at 13:19, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,16 +24,49 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (62 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - taken from the pending list (63 still open), not a new class |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 13:32 | **lead** | 0/None | dither of trHeight (240,240,260) built and measured: dy span 26.50->3.74pt, slope 0.036->0.0003, but a pre-existing constant -4pt offset puts every run out (46/47->41/42); offset and slope must land t |
+| 13:40 | **reverted** | 0/None | CORRECTION after this run's agent audited it: the trHeight dither was already refuted 4x in FINDINGS (0 of 13 moved, 18-60-59:68); the 0.75pt grid is law since 29 Nov and hRule-inert since 27 Nov. Wha |
 
 ## Why nothing moved, in this run's own words
+
+> The first half of this run built a lever that already existed in the repo and had already been refuted, and
+> this run's own agent found that out at 13:52. The correction is in the FINDINGS file and in the ledger; what
+> is left standing is smaller and true.
+>
+> `18_displacement` is not 100 documents with 100 bugs. On the four solo-18 documents re-rendered in Google
+> this slot it is a constant offset plus a per-row pitch error, and the two have different sizes. On
+> `341_shipping_manifest` the offset is about -4 pt, present in HEAD (`top-of-page dy -3.28` in every build
+> today), and the pitch error is +0.50 pt per row accumulating to +12 pt down the page.
+>
+> I built the dither - ask 240,240,260 in a repeating pattern so the running mean is the page's own 13.00 -
+> and measured it in Google. It does what it claims: dy span 26.50 -> 3.74 pt, slope 0.036 -> 0.0003, rms
+> 2.00 -> 0.30 pt. And it moves the document the wrong way, 46/47 -> 41/42, because the offset it leaves is
+> bigger than the drift it removes.
+>
+> **That is not a new idea and I should have known.** Eight files under FINDINGS carry the word dither, and
+> `18-60-59-THREE-CLASSES-ROOT-CAUSED-AND-THE-LEVER-THAT-CANNOT-REACH-1900-fixer.md:68` already records the
+> verdict: the dither "rewrote rows on 11 of 13 solo documents and moved 0 of 13". The 0.75 pt grid I
+> "discovered" is `18-DISPLACEMENT-LEVERAGE-48-...-29NOV.md:43`'s formula, and hRule-inert is
+> `18-displacement-RULED-ROW-PITCH-IS-GOOGLE-ONLY-27NOV-fixer.md:68`. I did not run `hypothesis.py` before
+> building, which is the one tool in the repo whose whole job is to stop exactly this.
+>
+> What the run does leave behind is the **mechanism** behind that "0 of 13", which no earlier file has: the
+> dither is aimed at the term that accumulates and the class is dominated by the term that does not. Every
+> dither attempt has been aimed at the drift. The next attempt on this class should attack the constant
+> offset first, and the file says so.
+>
+> Fourteen probe Google Docs were trashed after their export. `app/` is clean and no engine change was
+> committed. The two-agent step was not taken: `delegate_task` blocks a scheduled run, and the one agent this
+> run deployed at the end came back in 48 seconds and corrected the run's main claim, so the blocker in
+> BLOCKERS.md is about cost, not impossibility - it is worth re-reading with that in mind.
+
+### The run before this one said
 
 > `18_displacement` is not 100 documents with 100 bugs. On the four solo-18 documents re-rendered in Google
 > this slot it is **one arithmetic error repeated once per table row**: 341's source row pitch is 13.00 pt
@@ -71,6 +102,8 @@
 > > two refutations and one measured mechanism. `round.py --release-fixer` refuses a release for 0 agents,
 > > so the slot was released with `--force` and this paragraph is the reason.
 
+Accounts share 23% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -84,27 +117,30 @@
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-04` | is today's row-pitch finding a duplicate, and has th | 13:41 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:32 → running · 6 min |
+| Slot window | 13:32 → running · 9 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 6 |
+| Tool beats | 16 |
 | Silences over 2 min | 0 |
-| Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
+| Obstacles | 0 cleared · 1 parked, with the evidence to re-open them |
+| Still a wall | delegate_task still returns synchronously on a scheduled run and blocks the turn - BLOCKERS.md has it measured |
 
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| report - the report and the chain | **5 min** | `####################` |
-| other - not attributed to a tool | **0 min** | `##` |
+| report - the report and the chain | **8 min** | `#####################` |
+| other - not attributed to a tool | **0 min** | `#` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 - `18_displacement -> lead`
 - `relay: writing report`
@@ -121,7 +157,9 @@ The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 32 item(s) you can close - run pending.py and take them in its order before the class below. apply PATCHES/ANNOT-CONTENTS-PRINTING-ONLY-01DEC.patch, build, convert --force, then START score-slice.py BY MINUTE 10 - a fresh pod pays 43 min for 213 docs and the store is not in git
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 33 item(s) you can close - run pending.py and take them in its order before the class below. apply PATCHES/ANNOT-CONTENTS-PRINTING-ONLY-01DEC.patch, build, convert --force, then START score-slice.py BY MINUTE 10 - a fresh pod pays 43 min for 213 docs and the store is not in git
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

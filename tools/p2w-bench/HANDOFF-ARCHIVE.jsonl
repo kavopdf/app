@@ -716,3 +716,6 @@
 {"_list": "notes", "_entry": {"at": "03:47", "text": "agent deployed: 18_displacement / A - what condition makes Google lay a w:trHeight row a border pair taller, and does "}}
 {"_list": "notes", "_entry": {"at": "05:03", "text": "attempt 155 on 18_displacement -> lead"}}
 {"_list": "notes", "_entry": {"at": "05:04", "text": "agent deployed: 18_displacement / A - the corpus-wide condition under which the 15-twip row-pitch correction is owed -"}}
+{"_list": "notes", "_entry": {"at": "05:04", "text": "agent landed: 18_displacement / A -> FINDINGS/ROW-PITCH-CONDITION-CENSUS-30NOV.md"}}
+{"_list": "notes", "_entry": {"at": "05:04", "text": "agent landed: 00_page_count / B -> FINDINGS/PAGECOUNT-MISMATCH-30NOV.md"}}
+{"_list": "agents", "_entry": {"id": "18_dResearch-02", "class": "18_displacement", "angle": "Research", "question": "root-cause 18_displacement and return one falsifiable engine change with a falsification test", "expected": "07:11", "deployed": "07:22", "status": "running", "finding": "", "deployed_at": "2026-11-30T07:22"}}
