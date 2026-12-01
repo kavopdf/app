@@ -148,3 +148,83 @@ table by `0.2 x pitch`.
 
 Reach, for the record: **87** corpus documents build a whitespace-pass table, **63** actually write
 one. That is the blast radius if anyone tries this again.
+
+---
+
+# THREE PROBES IN GOOGLE, 01 Dec 2026 14:50-15:15 — the step is NOT w:trHeight and NOT the cell's w:before/w:line
+
+All three were measured with `probe-docx.sh`, i.e. published to the `probe-docx` branch, fetched by
+Drive, converted on arrival, exported to PDF, and scored by `verify_google.py` and `dy.py`. Base is
+HEAD's own build of `341_shipping_manifest`. Nothing here is a LibreOffice number.
+
+| probe | what changed | span | med_dy | min | max | fit | verdict |
+|:--|:--|--:|--:|--:|--:|:--|:--|
+| **base** | nothing (HEAD) | 26.50 | +1.03 | -6.47 | **+20.03** | `+4.38 + 0.0360*y` | fails 46/47 |
+| **A** | engine: `FOOT_ROOM_MIN_TW` 100 -> 60, so the rung applies | 26.50 | +1.03 | -6.47 | **+20.03** | `+4.40 + 0.0361*y` | fails 46/47 — **no change** |
+| **B** | docx: cell `w:before` 165 -> 0, `w:line` 9 -> 252 exact | 27.74 | -1.55 | **-20.05** | +7.69 | `+1.86 + 0.0362*y` | fails 46/47 — moved, not better |
+| **C** | docx: every `tblBorders` entry `single sz=3` -> `nil` | 298.25 | -7.72 | -279.47 | +18.78 | `-13.26 - 0.0492*y` | fails 45/47, and `59_shape_anchor` 302 -> 50: the table's geometry collapses |
+
+## Probe A is the one that matters, and it refutes the rung
+
+`341`'s rows are `pitchBinds == true`, `footRoom == false` by **0.6 pt** — instrumented, per row:
+
+```
+P2WTBL r=0 pitchBinds=true footRoom=false rowH=260 rowTw=260 rowLine=252 exact=true
+P2WFOOT r=0 drop=8.599976 room=8.0
+```
+
+`drop` is the distance from the row's top to its lowest baseline; `room` is what the guard demands.
+The table misses by 0.6 pt, so no row ever receives `ROW_RUNG_UNDER_TW`. Lowering `FOOT_ROOM_MIN_TW`
+to 60 admits all 25 rows — **and the emitted `w:trHeight` goes 260 -> 250 for all 25** — and Google
+lays the page **identically**: same span (26.50), same median (+1.03), same worst run (+20.03), and
+the fit is the same line to within 0.02 pt. The bottom-of-page dy moves +7.69 -> +8.19, i.e. 0.5 pt
+*worse*, not better.
+
+**A 10-twip reduction in `w:trHeight` across every row of the table changed nothing in the render.**
+The rung is aimed at a number that is not binding.
+
+## Why: `hRule="atLeast"`
+
+The declaration is `<w:trHeight w:val="260" w:hRule="atLeast"/>` — a **floor**, not a height. Google
+lays the row at `max(declared, its own content height)`, and for this table Google's content height is
+13.5 pt against a 13.0 pt floor. Lowering the floor to 12.5 cannot lower a row that is already taller
+than either number.
+
+This is the mechanism behind the engine's own 27 Nov note ("a row whose height is set by w:trHeight
+renders at that height with or without its borders — trHeight=260 -> 13.0 pt either way"). That
+measurement is true of a row whose content is *under* the declaration. `341`'s rows are not.
+
+**The consequence for the class is large.** Every `pitchBinds` row that Google lays from its content
+rather than from the floor is unreachable by the rung, and the rung is the only row-height lever the
+engine has. That is not one document's problem.
+
+## Probe B: the content height is not `w:before` + `w:line` either
+
+Setting `w:before` to 0 and `w:line` to 252 twips (12.6 pt) exact — a cell whose declared content is
+12.6 pt, under the 13.0 pt floor — should have let the floor bind and closed the step. It did not:
+the slope is unchanged at `+0.0362*y`. The whole distribution shifted (median +1.03 -> -1.55, the
+`+20.03` cluster became `-20.05`), so the edit reached the render — it simply did not change the row
+pitch.
+
+**So the row pitch Google uses is set by neither the floor nor the paragraph's declared before+line.**
+The remaining candidates, in the order a next run should take them:
+
+1. **The row's own rule.** `tblBorders` is `sz="3"` = 0.375 pt on all six sides, `insideH` included.
+   Probe C removed them and the table's geometry collapsed (`59_shape_anchor` 302 -> 50), so it is
+   not a clean test of the border — the border carries layout here. The clean test is to keep the
+   strokes and change only their **width** (`sz="3"` -> `sz="1"`, or `sz="3"` -> `sz="6"`): if the
+   step scales with `sz`, the rule is the term and the correction belongs in the row's declaration,
+   not in `w:trHeight`.
+2. **A Google table row's own minimum.** If a row's pitch is invariant to every number the `.docx`
+   states, the next question is whether it moves at all — `sz` is the cheapest thing left that can
+   move it.
+
+## What this slot leaves behind
+
+- The `0.8f` lead is **refuted byte-identically** (see above). Do not reopen it.
+- The rung is **refuted on this document by measurement in Google**, with the instrument that
+  produced the 27 Nov ruling, on the one row shape that ruling did not cover.
+- `probe-docx.sh` scores a locally built `.docx` in Google in **25-36 s**. A row-height hypothesis
+  is now cheaper to test than to write down. Three were tested here in under 25 minutes.
+- The engine tree is **clean**: the `FOOT_ROOM_MIN_TW` change was reverted before this file was
+  written, so nothing in `app/` is uncommitted and no document is at risk.
