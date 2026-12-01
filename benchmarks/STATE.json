@@ -1,5 +1,5 @@
 {
- "ran_at": "2026-12-01T05:31:05",
+ "ran_at": "2026-12-01T09:18:48",
  "engine": "4fb03904",
  "layers": {
   "ground_truth": {
@@ -23,14 +23,7 @@
   "baseline_docs": 213,
   "current_docs": 213,
   "regressions": [],
-  "improvements": [
-   {
-    "document": "600_reviewed_invoice_with_annotations",
-    "was": 61.86,
-    "now": 51.25,
-    "delta": -10.61
-   }
-  ],
+  "improvements": [],
   "within_noise": [],
   "noise_floor": 6.8,
   "new_documents": [],

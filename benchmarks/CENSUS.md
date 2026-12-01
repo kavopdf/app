@@ -14,7 +14,7 @@ that cannot work.
 | images-mostly-missing | 1 | 98.2% | Prakashan_Print_Fidelity_Handbook 98.2%@5 p9 |
 | rules-not-tables | 1 | 0.1% | 391_survey_questionnaire_grid 0.1%@5 p1 |
 | text-missing | 12 | 45.4% | table-with-rotated-header 9.6%@5 p1 |
-| annotations-present | 1 | 61.9% | 600_reviewed_invoice_with_annotati 61.9%@5 p1 |
+| annotations-present | 1 | 51.2% | 600_reviewed_invoice_with_annotati 51.2%@5 p1 |
 | none-identified | 102 | 1413.1% | 041122-Account_Opening_Form 98.7%@5 p9 |
 
 ## Where the ink went, in points
@@ -29,8 +29,8 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | Prakashan_Print_Fidelity_Handbook | 98.19 | -0.1 | 11.5 | 0.0 | 27.0% |
 | Account_Opening_Form_Fillable_fill | 97.62 | 3.1 | -17.8 | 2.0 | 66.0% |
 | one-page-rotated-180-degrees | 81.64 | 0.0 | 0.0 | 0.0 | 23.0% |
-| 600_reviewed_invoice_with_annotati | 61.86 | 0.0 | 36.5 | 14.0 | 0.0% |
 | 601_fillable_admission_form | 52.39 | 0.0 | 26.9 | 15.0 | 8.0% |
+| 600_reviewed_invoice_with_annotati | 51.25 | 0.0 | 36.5 | 14.0 | 0.0% |
 | 360_restaurant_menu | 50.18 | 0.0 | 0.0 | 0.0 | 16.0% |
 | table-with-no-header-row | 47.48 | 0.0 | 0.0 | 0.0 | 0.0% |
 | boq-tender-bill-of-quantities | 41.95 | 0.5 | 0.0 | 1.0 | 0.0% |
@@ -90,7 +90,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
-| 600_reviewed_invoice_with_annotati | 61.86 | 1 | 0 | 0 | 776 | 730 | 23 | 50 |
+| 600_reviewed_invoice_with_annotati | 51.25 | 1 | 0 | 0 | 776 | 730 | 23 | 50 |
 
 ## none-identified (102 documents)
 

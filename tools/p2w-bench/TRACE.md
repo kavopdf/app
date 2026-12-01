@@ -6,7 +6,6 @@
 | 26 Nov 19:24 | fixer | build-engine | engine built in 40s |
 | 26 Nov 19:31 | fixer | build-engine | started |
 | 26 Nov 19:31 | fixer | build-engine | engine built in 46s |
-| 26 Nov 20:10 | baseline | claim | baseline claimed the slot |
 | 26 Nov 20:35 | fixer | attempt | t09_page_furniture -> lead (0/? moved) |
 | 26 Nov 21:41 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 26 Nov 22:20 | fixer | claim | fixer claimed the slot |
@@ -406,3 +405,4 @@
 | 01 Dec 12:56 | fixer | claim | fixer claimed the slot |
 | 01 Dec 13:29 | fixer | attempt | t12_word_invention -> kept (1/? moved) |
 | 01 Dec 13:40 | fixer | attempt | 18_displacement -> reverted (0/? moved) |
+| 01 Dec 14:09 | baseline | claim | baseline claimed the slot |

@@ -1,10 +1,10 @@
 # P2W Baseline - Run Report
 
-**01 Dec 2026 · 03:43 IST**
+**01 Dec 2026 · 14:51 IST**
 
-> 98 of 214 documents are at or under 1% share@5px in LibreOffice. The corpus is -24.3% closer to the 15 Nov baseline than it started.
+> 98 of 214 documents are at or under 1% share@5px in LibreOffice. The corpus is -23.5% closer to the 15 Nov baseline than it started.
 
-This run was outside the measure phase, so it did not claim the round or touch the engine. It rebuilt the corpus from nothing, re-measured every document, then re-scored the whole .txt half with the verifier as it stands: no document changed its verdict, and the published .txt table was rewritten into the format the baseline file already used. The commit could not pass the full gate, because the docx stamp still names a candidate engine that was reverted out of the tree; the .txt leg was checked on its own, as BLOCKERS.md directs for a change that cannot reach a docx byte.
+This run started from an empty pod: it rebuilt the corpus and the engine from origin, converted every source PDF, then measured the whole corpus on the current engine and republished the tables. The gate self-test passed before any number was taken, and the census was rebuilt from this run's sources. Nothing in the engine was touched - measuring only.
 
 ## Corpus
 
@@ -13,16 +13,16 @@ This run was outside the measure phase, so it did not claim the round or touch t
 | Documents | **214** |
 | .docx at or under 1% share@5px (LibreOffice) | **98** |
 | .docx still open | **116** |
-| .txt clean | **209** |
-| .txt failing | **5** |
-| Google measured | **206** of 214 |
-| Google clean | **48** |
+| .txt clean | **210** |
+| .txt failing | **4** |
+| Google measured | **140** of 214 |
+| Google clean | **41** |
 
 ## Against the 15 Nov baseline
 
 | | baseline | now | |
 |:--|--:|--:|:--|
-| mean share@5 | 6.15 | **7.64** | +24.29% |
+| mean share@5 | 6.15 | **7.59** | +23.48% |
 | documents improved at all (any fall) | | **47** | |
 | regressions | | **84** | LOOK |
 

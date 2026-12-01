@@ -3,8 +3,8 @@ document,problem,share5,max_pt,worst_page,pages,src_chars,docx_chars,src_images,
 Prakashan_Print_Fidelity_Handbook,content-missing-nothing-in-its-place,98.19,731.52,9,10,23231,10995,300,33,1280,13,316,0,300,images-mostly-missing,-0.1,11.5,0.0,27.0
 Account_Opening_Form_Fillable_filled,content-missing-partly-replaced,97.62,358.08,7,9,48936,48702,1,1,2534,26,659,0,1,none-identified,3.1,-17.8,2.0,66.0
 one-page-rotated-180-degrees,content-missing-partly-replaced,81.64,177.6,2,2,1951,1923,0,0,42,2,59,0,0,none-identified,0.0,0.0,0.0,23.0
-600_reviewed_invoice_with_annotations,content-missing-partly-replaced,61.86,63.84,1,1,776,730,0,0,23,2,50,6,0,annotations-present,0.0,36.5,14.0,0.0
 601_fillable_admission_form,content-missing-partly-replaced,52.39,27.84,1,1,562,539,0,0,13,0,0,0,0,none-identified,0.0,26.9,15.0,8.0
+600_reviewed_invoice_with_annotations,content-partly-lost-and-displaced,51.25,36.96,1,1,776,730,0,0,23,2,50,6,0,annotations-present,0.0,36.5,14.0,0.0
 360_restaurant_menu,content-missing-partly-replaced,50.18,46.08,1,1,1778,2116,0,0,45,2,82,0,0,none-identified,0.0,0.0,0.0,16.0
 table-with-no-header-row,content-present-wholly-displaced,47.48,15.84,1,1,1731,1520,0,0,38,1,208,0,0,none-identified,0.0,0.0,0.0,0.0
 boq-tender-bill-of-quantities,content-partly-lost-and-displaced,41.95,15.84,1,1,2794,2643,0,0,38,1,156,0,0,none-identified,0.5,0.0,1.0,0.0
