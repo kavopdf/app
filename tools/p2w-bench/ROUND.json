@@ -1,10 +1,10 @@
 {
   "baseline_started": 1796107937.3167567,
-  "fixer_doing": "relay: collecting 14 Google results for the room-floor patch",
+  "fixer_doing": "corpus-slice: 140 of 214 converted",
   "fixer_doing_since": 1796104976.3730834,
   "fixer_engine_at_claim": "4fb03904",
   "fixer_last_beat": 1796104976.3730843,
-  "fixer_started": 1796105361.6776,
+  "fixer_started": 1796109958.4259794,
   "history": [
     {
       "at": "2026-11-30 10:06",
