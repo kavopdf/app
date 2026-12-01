@@ -4,7 +4,7 @@
 
 > 214 of 214 measured in Google (206 scored, 8 refused on page count). Google passes every check on 52 of the 206 scored; LibreOffice on 88 of the 206 pairs measured on the same engine.
 
-This run found the Google side already complete on the current engine and the LibreOffice half with no stale document left, so the capability table was regenerated rather than extended. It came out identical to the committed copy: the measurement behind the table has not moved. The table was written and committed, and this cron stops here - grouping the failures into classes belongs to the classifier cron, and the fixer acts after that.
+This run found the Google side already complete on the current engine and the LibreOffice half with no stale document left, so the capability table was regenerated rather than extended. It came out identical to the committed copy: the measurement behind the table has not moved. The table was written and committed, and this cron stops here - grouping the failures into classes belongs to the classifier cron, and the fixer acts after that. One tool change went in with it: the report's corpus denominator now takes the largest of the local build, the corpus and the committed ranking, because a fresh pod holds only part of the build and the line above read a denominator smaller than its own numerator.
 
 
 | checks applied | **42, 44, 47 (mixed - a document is clean only against its own set)** |
