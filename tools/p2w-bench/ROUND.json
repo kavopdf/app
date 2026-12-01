@@ -1,11 +1,9 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
-  "fixer_doing": "relay: full 214-doc txt re-score (cursor fixed, one pass)",
-  "fixer_doing_since": 1796149161.3295145,
   "fixer_engine_at_claim": "ebabc4e",
   "fixer_last_beat": 1796149161.3295152,
-  "fixer_started": 1796149535.9030032,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-01 15:58",
