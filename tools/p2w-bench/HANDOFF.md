@@ -22,8 +22,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dResearch-01 | 18_displacement | Research | prove a local .docx reaches Google render without an s3key | 23:46 | 23:30 | landed | FINDINGS/GOOGLE-RENDER-ROUTE-29NOV.md |
-| gateExplore-02 | gate-producer-leg | Explore | find why regress.py --check's third leg is starved and where rank.py i | 23:46 | 23:32 | running |  |
 | 18_dA-03 | 18_displacement | A | measure the .txt half of the 18_displacement class: is it one construc | 01:37 | 01:05 | landed | FINDINGS/ROW-PITCH-CONDITION-CENSUS-30NOV.md |
 | pendB-01 | pending | B | triage the 38 closeable items in pending.py against HEAD and say which | 01:37 | 01:07 | running |  |
 | 18dA-01 | 18_displacement | A | root-cause 18_displacement across the whole class: which construct cos | 01:56 | 02:20 | landed | FINDINGS/18dA-01-AGENT-CENSUS-111-IN-GOOGLE-TWO-CONSTRUCTS-0200.md |
@@ -46,6 +44,8 @@ unfinished work, not as a result.
 | 18_dA-02 | 18_displacement | A | Name the five documents that newly fail 01_page_count under ROW-BORDER | 00:25 | expected by 01:20 | running |  |
 | 18_dB-01 | 18_displacement | B | Can the row-pitch correction be gated on magnitude - fire only where c | 00:25 | expected by 01:20 | running |  |
 | 18_dR-01 | 18_displacement | R | 18_displacement root cause: definition, 111-document population, 3 ran | 03:45 | 03:20 | running |  |
+| 18_dStatus-01 | 18_displacement | Explore | Determine the exact status of the guarded 30NOV row-pitch patch at HEA | 00:30 | a decision-ready apply/do-not-apply verdict | landed | FINDINGS/18D-ROW-PITCH-NO-DECLARATION-SATISFIES-BOTH-RENDERERS-01DEC.md |
+| 18_dHalfpair-02 | 18_displacement | general-purpose | Build and measure a half-pair, no-fill-back variant of the row-pitch p | 00:31 | a variant that satisfies both renderers, or the measurement proving none can | landed | PATCHES/ROW-BORDER-PAIR-HALFPAIR-01DEC.patch (built, refuted, not applied) - see FINDINGS/18D-ROW-PITCH-NO-DECLARATION-SATISFIES-BOTH-RENDERERS-01DEC.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.

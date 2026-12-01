@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 06:52 → running IST · 2 min**
+**01 Dec 2026 · slot 06:52 → running IST · 3 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -52,14 +52,6 @@
 >
 > **What I did not do.** I did not commit an engine change, so no document moved and no attempt is recorded as kept. The half-pair patch is on disk as evidence and not applied, because applying it would fail the gate. And I could not measure Google directly - neither agent had a Drive round trip - so every Google number above is quoted from committed findings rather than re-derived. The one worth re-taking: whether 303 and 342 are still clean in Google on the current engine `a05b20eb`. The only Google evidence is on the deleted engine `072b500a4f61de28`, and HEAD's `b78ac1bf` reverted the `cellBeforeTw` line the patch fed, so the recorded result describes a `.docx` HEAD can no longer produce. That is a one-document measurement and it should be first, because if it fails, the +2 that justified the whole patch was never real.
 
-### The run before this one said
-
->
->
->
-
-Accounts share 3% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -79,9 +71,9 @@ Accounts share 3% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 06:52 → running · 2 min |
+| Slot window | 06:52 → running · 3 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 9 |
+| Tool beats | 12 |
 | Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
@@ -90,8 +82,8 @@ Accounts share 3% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `##############` |
-| report - the report and the chain | **0 min** | `########` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `############` |
+| report - the report and the chain | **1 min** | `##########` |
 ## Best results this round
 
 | Document | Before | After | Change |

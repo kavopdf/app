@@ -245,29 +245,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: run pending.py and take its order before the class below. *** DO NOT LAND THE GUARDED PATCH. THIS SUPERSEDES THE 30 NOV INSTRUCTION. *** 01 Dec measured PATCHES/ROW-BORDER-PAIR-GUARDED-30NOV.patch with the gate's own scorer (benchmarks/p2w.py::measure_doc, harness validated - HEAD reproduces RANKING.csv for 303 exactly at 1.31/0.0/1.92) on the 6 documents that fail 18_displacement alone on engine a05b20eb05fe0fc8: share@5px went UP on 5 of 6 and down on none - 303 0.00->0.62, 320 0.00->0.47, 342 0.00->2.08 (leaves the clean band), 341 0.00->7.55 (max_pt 2.40->23.52), 306 1.11->1.64, 325 0.00->0.00. regress.py refuses \"share@5px went UP for any document\", so the 43-minute rescore the 30 Nov note budgeted for will end in REFUSED, not in a commit. The +2 Google cleans (303, 342) are real but they are bought with 5 LibreOffice regressions, which is 0 documents clean at the gate. The 30 Nov note's price was wrong: the rescore is not the only cost, it is the cost that finds the regression. A HALF-PAIR, NO-FILL-BACK variant was built and also refuted: PATCHES/ROW-BORDER-PAIR-HALFPAIR-01DEC.patch (104 lines, applies clean to HEAD) gives 3 worse, 0 better, 3 unchanged over the same 6 (324 0.00->4.81, 341 0.00->6.92, 306 1.11->1.74). Its one-document result on 303 is 3x better than the 30NOV patch and no better than HEAD (share1 1.31->2.10, share5 0.0, max_pt 1.92). THE LINE IS CLOSED, and here is why, so nobody reopens it: LibreOffice charges half the border pair only when the cell CONTENT is the binding term and nothing when the w:trHeight floor binds; Google charges the full pair always. With M = max(trHeight, content) the two renderers differ by at least half a pair per row whatever the engine writes, so no w:trHeight value satisfies both. HEAD's floor binds on 303, which is why HEAD is already exact in LibreOffice (pitch 15.00 pt = the source's own) and any subtraction is a pure loss there. Full measurement: FINDINGS/18D-ROW-PITCH-NO-DECLARATION-SATISFIES-BOTH-RENDERERS-01DEC.md. THE OPEN LEAD is a different construct, not a different constant: remove the border pair from the row's border-box entirely - a borderless row plus a drawn rule - so there is no pair for either renderer to charge. Nobody has tested it. Ask before you start: if it works, which documents become clean? Also unmeasured and worth one document: whether 303 and 342 are still clean in Google on the CURRENT engine. The only Google evidence is on the deleted engine 072b500a4f61de28, and HEAD's b78ac1bf reverted the cellBeforeTw line the 30NOV patch fed (303's cell w:before is 274 tw at HEAD+patch against 219 tw on that old base), so the recorded Google result describes a .docx HEAD can no longer produce.",
  "agents": [
   {
-   "id": "18_dResearch-01",
-   "class": "18_displacement",
-   "angle": "Research",
-   "question": "prove a local .docx reaches Google render without an s3key",
-   "expected": "23:30",
-   "deployed": "23:46",
-   "status": "landed",
-   "finding": "FINDINGS/GOOGLE-RENDER-ROUTE-29NOV.md",
-   "deployed_at": "2026-11-29T23:46",
-   "landed_at": "2026-11-29T23:46"
-  },
-  {
-   "id": "gateExplore-02",
-   "class": "gate-producer-leg",
-   "angle": "Explore",
-   "question": "find why regress.py --check's third leg is starved and where rank.py is called",
-   "expected": "23:32",
-   "deployed": "23:46",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-11-29T23:46"
-  },
-  {
    "id": "18_dA-03",
    "class": "18_displacement",
    "angle": "A",
@@ -510,6 +487,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-01T03:45"
+  },
+  {
+   "id": "18_dStatus-01",
+   "class": "18_displacement",
+   "angle": "Explore",
+   "question": "Determine the exact status of the guarded 30NOV row-pitch patch at HEAD: was it landed, why was it reverted, does that reason still hold, and how many solo-18 documents does it make clean?",
+   "expected": "a decision-ready apply/do-not-apply verdict",
+   "deployed": "00:30",
+   "status": "landed",
+   "finding": "FINDINGS/18D-ROW-PITCH-NO-DECLARATION-SATISFIES-BOTH-RENDERERS-01DEC.md",
+   "deployed_at": "2026-12-01T00:30"
+  },
+  {
+   "id": "18_dHalfpair-02",
+   "class": "18_displacement",
+   "angle": "general-purpose",
+   "question": "Build and measure a half-pair, no-fill-back variant of the row-pitch patch that is correct in BOTH Google and LibreOffice, and report whether regress.py --check passes it.",
+   "expected": "a variant that satisfies both renderers, or the measurement proving none can",
+   "deployed": "00:31",
+   "status": "landed",
+   "finding": "PATCHES/ROW-BORDER-PAIR-HALFPAIR-01DEC.patch (built, refuted, not applied) - see FINDINGS/18D-ROW-PITCH-NO-DECLARATION-SATISFIES-BOTH-RENDERERS-01DEC.md",
+   "deployed_at": "2026-12-01T00:31"
   }
  ],
  "run": {
