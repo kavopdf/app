@@ -1,18 +1,18 @@
 # P2W Watchdog - Run Report
 
-**01 Dec 2026 · 09:15 IST**
+**01 Dec 2026 · 09:20 IST**
 
-> **1 stage(s) stopped: fix**
+> Nothing is stopped.
 
 ## Stages
 
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | moving | 210 of 214 | 1.4 h |
+| measure-google | moving | 210 of 214 | 1.5 h |
 | matrix | done | 214 of 214 | 0.4 h |
-| classify | waiting |  | 10.7 h |
-| fix | **stopped** | 5 attempt(s) in 3 h | 0.4 h |
+| classify | waiting |  | 10.8 h |
+| fix | moving | 5 attempt(s) in 3 h | 0.5 h |
 | txt | moving | 209 clean, 5 failing | 0.4 h |
 
 ## Trend
@@ -27,21 +27,26 @@
 ## What this pass did
 
 * Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
-* **A stage is stopped** - see BLOCKERS.md.
+* Nothing needed moving.
 
 
 ## What I decided
 
-The fix row is stopped because a run claimed the fixer slot and then went quiet. I did not force-release
-it. The claim is still inside the stale window round.py enforces, the run's last commit landed after its
-last beacon, and no fixer fire falls before the claim frees itself - so a release now would be exercised
-by no run at all, and would risk a second run on one tree. The trigger for the next pass is written in
-BLOCKERS.md: if the claim is still held past that window with no new commit, release it.
+The fix row read stopped when this pass started and reads moving now: the run that holds the fixer slot
+beaconed again while this pass was running, and it is mid-corpus-slice. I did not force-release its slot,
+and that is the decision this pass records. The claim was inside the stale window round.py enforces, the
+run's last commit landed after its last beacon, and no fixer fire fell before the claim frees itself - so
+a release would have been exercised by no run and would have risked a second run on one tree. The
+evidence now says the run was working the whole time.
 
-Round 1 of 3 is in phase fix, every document is scored, and the class table still carries open
-classes. No cron was recreated, paused or resumed: this run has no cron tool, so a paused or zombie cron cannot be moved by automation from here.
-That is a missing tool, not a decision owed by a person, and BLOCKERS.md carries the calls I would have
-made.
+Round 1 of 3 is in phase fix, every document is scored, and the class table still carries open classes.
+No cron was recreated, paused or resumed: this run has no cron tool, so a paused or zombie cron cannot be
+moved by automation from here. That is a missing tool, not a decision owed by a person, and BLOCKERS.md
+carries the calls I would have made.
+
+One instrument was fixed rather than reported around. status.py read the claim's age from its start alone
+and called the run dead while round.py would have refused every newcomer the slot; it now reads the same
+evidence claim() gates on. BLOCKERS.md has the measurement and what would overturn it.
 
 The trend is the thing to watch, not the stage table. docx open is 116 and unchanged, txt failing is 5 and
 unchanged, and the fixer recorded 5 attempts in the last 3 hours without moving either. Google clean is

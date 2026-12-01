@@ -27,6 +27,12 @@ failing is 5 on the 28, 29 and 30 Nov rows and today's - four rows unchanged.
   release would take the slot from a run that wrote to the tree 21 minutes ago - the two-runs-one-tree
   fault round.py documents at length, and the one it says silently reverted a 218-line engine fix.
 
+**Resolved at 09:20, without intervention.** The run beaconed at 09:05:26 IST with "corpus-slice: 40 of
+214 converted" and is still going, so the 25-minute silence was one long unannounced step, not a death.
+health.py reads fix moving and nothing is stopped. That is the evidence for the decision above: a force
+release at 09:16 would have taken the slot from a working run, which is the fault round.py's own comments
+record three times over.
+
 **The trigger for the next run.** If the claim is still held, with no beat and no new commit, past
 09:25 IST, then `round.py --release-fixer --force` is the right call and this entry is the reason for
 it. Do not release it before that clock runs out. If the 09:50 fire also leaves no beacon, the relay
