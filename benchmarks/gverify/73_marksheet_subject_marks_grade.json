@@ -1,22 +1,18 @@
 {
  "name": "73_marksheet_subject_marks_grade",
  "status": "ok",
- "rc": 1,
- "at": "2026-11-29T04:18:18",
- "passed": 41,
+ "rc": 0,
+ "at": "2026-12-01T02:09:17",
+ "passed": 42,
  "total": 42,
- "failed": [
-  "18_displacement"
- ],
+ "failed": [],
  "displacement": {
-  "med_dy": -4.1,
-  "worst_dy": 5.4,
+  "med_dy": 0.4,
+  "worst_dy": 3.2,
   "med_dx": -0.1,
-  "bad_pages": [
-   0
-  ],
+  "bad_pages": [],
   "runs_matched": 64
  },
- "engine": "f4ce54f257d15f1c",
- "checks": "390200-1795924727"
+ "engine": "a05b20eb05fe0fc8",
+ "checks": "390200-1796090075"
 }

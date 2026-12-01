@@ -2,7 +2,7 @@
  "name": "salary-slip-corporate",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-29T05:09:45",
+ "at": "2026-12-01T02:12:33",
  "passed": 45,
  "total": 47,
  "failed": [
@@ -10,14 +10,14 @@
   "53_embedded_faces"
  ],
  "displacement": {
-  "med_dy": 0.3,
-  "worst_dy": 4.8,
+  "med_dy": 0.5,
+  "worst_dy": 5.0,
   "med_dx": -0.5,
   "bad_pages": [
    0
   ],
   "runs_matched": 155
  },
- "engine": "f4ce54f257d15f1c",
- "checks": "390200-1795928167"
+ "engine": "a05b20eb05fe0fc8",
+ "checks": "390200-1796090075"
 }

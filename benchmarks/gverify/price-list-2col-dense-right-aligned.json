@@ -2,21 +2,21 @@
  "name": "price-list-2col-dense-right-aligned",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-29T05:09:26",
+ "at": "2026-12-01T02:11:59",
  "passed": 41,
  "total": 42,
  "failed": [
   "18_displacement"
  ],
  "displacement": {
-  "med_dy": 2.9,
-  "worst_dy": 5.9,
+  "med_dy": 5.8,
+  "worst_dy": 8.8,
   "med_dx": -0.3,
   "bad_pages": [
    0
   ],
   "runs_matched": 253
  },
- "engine": "f4ce54f257d15f1c",
- "checks": "390200-1795928167"
+ "engine": "a05b20eb05fe0fc8",
+ "checks": "390200-1796090075"
 }

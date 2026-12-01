@@ -2,13 +2,12 @@
  "name": "admit-card",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-29T04:19:01",
- "passed": 42,
+ "at": "2026-12-01T02:09:32",
+ "passed": 43,
  "total": 47,
  "failed": [
   "04_chars_missing",
   "13_text_colours",
-  "14_filled_shapes",
   "18_displacement",
   "45_char_accuracy"
  ],
@@ -21,6 +20,6 @@
   ],
   "runs_matched": 70
  },
- "engine": "f4ce54f257d15f1c",
- "checks": "390200-1795924727"
+ "engine": "a05b20eb05fe0fc8",
+ "checks": "390200-1796090075"
 }

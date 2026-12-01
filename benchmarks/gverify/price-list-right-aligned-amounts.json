@@ -2,7 +2,7 @@
  "name": "price-list-right-aligned-amounts",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-29T05:09:29",
+ "at": "2026-12-01T02:12:08",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -10,14 +10,14 @@
   "53_embedded_faces"
  ],
  "displacement": {
-  "med_dy": 1.9,
-  "worst_dy": 5.9,
+  "med_dy": 4.3,
+  "worst_dy": 8.1,
   "med_dx": -0.2,
   "bad_pages": [
    0
   ],
   "runs_matched": 201
  },
- "engine": "f4ce54f257d15f1c",
- "checks": "390200-1795928167"
+ "engine": "a05b20eb05fe0fc8",
+ "checks": "390200-1796090075"
 }
