@@ -1,10 +1,8 @@
 {
   "baseline_started": 0,
-  "fixer_doing": "relay: report final",
-  "fixer_doing_since": 1796112213.2813375,
   "fixer_engine_at_claim": "4fb03904",
   "fixer_last_beat": 1796112213.2813387,
-  "fixer_started": 1796112656.814381,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-11-30 10:06",
