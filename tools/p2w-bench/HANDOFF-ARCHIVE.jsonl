@@ -728,3 +728,4 @@
 {"_list": "notes", "_entry": {"at": "09:00", "text": "attempt 159 on 18_displacement -> lead (2/3 moved)"}}
 {"_list": "agents", "_entry": {"id": "18_dblast-radius-01", "class": "18_displacement", "angle": "blast-radius", "question": "diff the emitted w:trHeight for all 214 documents under both engines; 51 documents move, 528 of 690 rows, 9 with >15 twip moves", "expected": "09:00", "deployed": "09:13", "status": "running", "finding": "", "deployed_at": "2026-11-30T09:13"}}
 {"_list": "notes", "_entry": {"at": "09:01", "text": "agent deployed: 18_displacement / Explore - root-cause the 59_shape_anchor break on 314 under the row-pitch guard and name a"}}
+{"_list": "notes", "_entry": {"at": "09:10", "text": "attempt 159 on 18_displacement -> lead"}}

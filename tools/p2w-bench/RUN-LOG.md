@@ -1,5 +1,3 @@
-| 28 Nov 11:00 | fixer | slot claimed - fixer running |
-| 28 Nov 11:29 | fixer | attempt t08_line_order -> kept (1/? moved) |
 | 28 Nov 11:30 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 28 Nov 11:59 | fixer | slot claimed - fixer running |
 | 28 Nov 12:34 | fixer | attempt 60_text_column_right_edge -> lead (0/? moved) |
@@ -199,3 +197,4 @@
 | 01 Dec 15:49 | fixer | attempt 60_text_column_right_edge -> lead (0/? moved) |
 | 01 Dec 16:52 | classifier | slot claimed - classifier running |
 | 01 Dec 16:59 | fixer | slot claimed - fixer running |
+| 01 Dec 17:33 | fixer | attempt 60_text_column_right_edge -> lead (0/? moved) |

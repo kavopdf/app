@@ -3,31 +3,38 @@
 ```
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 16:59 → running IST · 3 min**
+**01 Dec 2026 · slot 16:59 → running IST · 33 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
 ## Progress
 
-| Check-instances passing | **8495** of 9011 (94.3%) on 206 documents |
-| Check-instances still failing | **516** |
+| Check-instances passing | **8454** of 8969 (94.3%) on 205 documents |
+| Check-instances still failing | **515** |
 | Kept attempts vs documents clean | **18** classes with a kept attempt, **60** documents clean - a kept attempt is progress inside a class, not a finished document |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 2 code commit(s) in this window, first: attempt: 60_text_column_right_edge -> lead (0 of vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **0** — none |
-| **Fixed - Google, every applicable check** | **52** of the **206** re-measured on this engine - **0** of the 206 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **52** of the **205** re-measured on this engine - **1** of the 206 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 212 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (57 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `60_text_column_right_edge` - taken from the pending list (57 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `60_text_column_right_edge` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 17:33 | **lead** | 0/None | engine writes DejaVuSerif, a face Google Docs does not have; Google substitutes Arial, 14-15% narrower. Measured on 302_radiology_report in Google: page draws the widest body line to 543.74 pt, engine |
 
 ## Why nothing moved, in this run's own words
 
@@ -35,6 +42,8 @@
 
 ### The run before this one said
 
+>
+>
 > No engine change was made, and that was the decision, not an accident.
 >
 > The two candidates on the table were both engine changes whose only judge is a Google render, and the
@@ -66,7 +75,7 @@
 
 | | |
 |:--|:--|
-| Measured | **5.6 h ago** |
+| Measured | **11 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **210** (98.1%) |
 | Failing at least one check | **4** |
@@ -81,10 +90,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 16:59 → running · 3 min |
+| Slot window | 16:59 → running · 33 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 14 |
-| Silences over 2 min | 0 |
+| Tool beats | 72 |
+| Longest silence | **6.8 min** — from 17:18:07, after `corpus-slice: 53 of 53 converted` |
+| Silences over 2 min | 3 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -92,8 +102,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#############` |
-| build - compiling the engine | **1 min** | `#########` |
+| setup - claim, housekeeping, reading the gate | **10 min** | `#######` |
+| build - compiling the engine | **10 min** | `#######` |
+| measure or build - a conversion, screen or compile writes no beacon | **12 min** | `########` |
 ## Best results this round
 
 | Document | Before | After | Change |
