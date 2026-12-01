@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 16:59 → running IST · 38 min**
+**01 Dec 2026 · slot 16:59 → 17:39 IST · 40 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -38,10 +38,66 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> No document became clean this run, and the reason is a measurement, not a shortage of time.
+>
+> `60_text_column_right_edge` was the largest class no finding had root-caused - 48 of 206 scored
+> documents, five of them failing it and nothing else. I took it because a fix there was worth five
+> clean documents with a straight road to the other 43.
+>
+> The page, the engine and the renderer, read on `302_radiology_report`:
+>
+> * the page draws its widest body line to **543.74 pt** at 8.5 pt in **DejaVuSerif**;
+> * the engine writes `w:rFonts w:ascii="DejaVuSerif"`; `faceName()`'s `BASE14` table maps Liberation,
+>   Arial, Times and Courier onto faces a reader has, and **DejaVu is not in it**;
+> * Google Docs has no DejaVu and substitutes **Arial**, a sans face 14-15 % narrower. The same line
+>   rendered to **475.60 pt**, 68.1 pt short, and the check fired `under`.
+>
+> So I tested the obvious fix by measurement rather than by argument - the same .docx, only the family
+> name changed, through the real Drive round trip: Georgia 472.94 pt (still fails), **Noto Serif
+> 510.55 pt, inside the check's 32.68 pt one-word slack, 42/42**.
+>
+> That looked like a kept fix. It was not, and finding out why is the run.
+>
+> The engine was changed to name `Noto Serif`, built, the corpus converted, and the gate passed on both
+> legs (docx no document worse, txt 210/214 unchanged, google-safe clean). Then the **engine's own
+> output** was measured in Google: **41/42, `60` passing, `53_embedded_faces` newly failing**. The fix
+> had moved the failure, not removed it.
+>
+> A second agent was sent to find out what `53` actually wants. It reads **only** `word/document.xml`
+> and `word/styles.xml` (verify_google.py:4773-4834) - never `word/fontTable.xml`, so no package change
+> can satisfy it - and it requires that for every family the **source PDF drew with**, the .docx carries
+> at least 25 % of that family's characters under the **same normalised name**. `SAME_FACE` forgives six
+> renames and deliberately excludes DejaVu.
+>
+> That closes it: for a DejaVu-drawn document the two checks ask for opposite things.
+>
+> * keep `DejaVuSerif` -> `53` passes, Google renders 15 % narrow, `60` fails.
+> * name a face Google has -> `60` passes, the name no longer matches the source, `53` fails.
+>
+> **No engine byte can satisfy both.** `60` is measuring the consequence of `53`'s requirement, so the
+> defect is in the instrument, not the engine - and the fix is the one the file already made for
+> Liberation: admit `dejavuserif -> notoserif` to `SAME_FACE` with the width measurement as the reason,
+> then re-measure the five solo-60 documents. That is a before/after on the same renders that this slot
+> did not have time to run, so it is written up rather than landed.
+>
+> Two corrections this run owes the next one:
+>
+> 1. The `Noto Serif` variant first scored **42/42**. That score was taken **without `--docx`**, and
+>    line 2164 makes `53` pass vacuously when `--docx` is absent. It was an unmeasured check, not a
+>    clean document. Any "a font rename made it clean" claim must be scored through `gverify.py
+>    --collect`, which always passes `--docx`.
+> 2. The engine change is **reverted in the tree**. It makes no document clean, and `53` newly firing is
+>    unmeasured on the other 213, so leaving it in would be an unmeasured Google risk. The measurement
+>    is the deliverable; the byte is not.
+>
+> What did move: the class that nobody had root-caused now has a mechanism, a number on the page, and a
+> proof that the next move is an instrument change with a named tolerance rather than another engine
+> patch. That is the whole of `FINDINGS/60-vs-53-DEJAVU-SERIF-IS-UNSATISFIABLE-01DEC-fixer.md`.
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -75,11 +131,13 @@
 > What did not move: no document, because no engine byte changed. What did move: the gate that stands
 > between an engine change and a commit.
 
+Accounts share 14% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2 min ago** |
+| Measured | **4 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **210** (98.1%) |
 | Failing at least one check | **4** |
@@ -97,9 +155,9 @@
 
 | | |
 |:--|:--|
-| Slot window | 16:59 → running · 38 min |
+| Slot window | 16:59 → 17:39 · 40 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 85 |
+| Tool beats | 92 |
 | Longest silence | **6.8 min** — from 17:18:07, after `corpus-slice: 53 of 53 converted` |
 | Silences over 2 min | 4 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
@@ -114,7 +172,7 @@
 | fix - diagnose and change the engine | **3 min** | `##` |
 | measure or build - a conversion, screen or compile writes no beacon | **12 min** | `#######` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **1 min** | `#` |
+| report - the report and the chain | **2 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change |
