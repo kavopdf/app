@@ -6,7 +6,7 @@ cost, not a shortage of attempts.
 
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 17:55 → running IST · 19 min**
+**01 Dec 2026 · slot 18:13 → running IST · 4 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -29,7 +29,8 @@ cost, not a shortage of attempts.
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (56 still open), not a new class |
+| Working on | `-` - taken from the pending list (56 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
@@ -73,109 +74,11 @@ cost, not a shortage of attempts.
 > "counter 2 vs history 1" and the report printed a self-check disagreement. The counter is now derived from
 > the history, which is 1, and the self-check clears.
 
-### The run before this one said
-
-> No document became clean this run, and the reason is a measurement, not a shortage of time.
->
-> `60_text_column_right_edge` was the largest class no finding had root-caused - 48 of 206 scored
-> documents, five of them failing it and nothing else. I took it because a fix there was worth five
-> clean documents with a straight road to the other 43.
->
-> The page, the engine and the renderer, read on `302_radiology_report`:
->
-> * the page draws its widest body line to **543.74 pt** at 8.5 pt in **DejaVuSerif**;
-> * the engine writes `w:rFonts w:ascii="DejaVuSerif"`; `faceName()`'s `BASE14` table maps Liberation,
-> Arial, Times and Courier onto faces a reader has, and **DejaVu is not in it**;
-> * Google Docs has no DejaVu and substitutes **Arial**, a sans face 14-15 % narrower. The same line
-> rendered to **475.60 pt**, 68.1 pt short, and the check fired `under`.
->
-> So I tested the obvious fix by measurement rather than by argument - the same .docx, only the family
-> name changed, through the real Drive round trip: Georgia 472.94 pt (still fails), **Noto Serif
-> 510.55 pt, inside the check's 32.68 pt one-word slack, 42/42**.
->
-> That looked like a kept fix. It was not, and finding out why is the run.
->
-> The engine was changed to name `Noto Serif`, built, the corpus converted, and the gate passed on both
-> legs (docx no document worse, txt 210/214 unchanged, google-safe clean). Then the **engine's own
-> output** was measured in Google: **41/42, `60` passing, `53_embedded_faces` newly failing**. The fix
-> had moved the failure, not removed it.
->
-> A second agent was sent to find out what `53` actually wants. It reads **only** `word/document.xml`
-> and `word/styles.xml` (verify_google.py:4773-4834) - never `word/fontTable.xml`, so no package change
-> can satisfy it - and it requires that for every family the **source PDF drew with**, the .docx carries
-> at least 25 % of that family's characters under the **same normalised name**. `SAME_FACE` forgives six
-> renames and deliberately excludes DejaVu.
->
-> That closes it: for a DejaVu-drawn document the two checks ask for opposite things.
->
-> * keep `DejaVuSerif` -> `53` passes, Google renders 15 % narrow, `60` fails.
-> * name a face Google has -> `60` passes, the name no longer matches the source, `53` fails.
->
-> **No engine byte can satisfy both.** `60` is measuring the consequence of `53`'s requirement, so the
-> defect is in the instrument, not the engine - and the fix is the one the file already made for
-> Liberation: admit `dejavuserif -> notoserif` to `SAME_FACE` with the width measurement as the reason,
-> then re-measure the five solo-60 documents. That is a before/after on the same renders that this slot
-> did not have time to run, so it is written up rather than landed.
->
-> Two corrections this run owes the next one:
->
-> 1. The `Noto Serif` variant first scored **42/42**. That score was taken **without `--docx`**, and
-> line 2164 makes `53` pass vacuously when `--docx` is absent. It was an unmeasured check, not a
-> clean document. Any "a font rename made it clean" claim must be scored through `gverify.py
-> --collect`, which always passes `--docx`.
-> 2. The engine change is **reverted in the tree**. It makes no document clean, and `53` newly firing is
-> unmeasured on the other 213, so leaving it in would be an unmeasured Google risk. The measurement
-> is the deliverable; the byte is not.
->
-> What did move: the class that nobody had root-caused now has a mechanism, a number on the page, and a
-> proof that the next move is an instrument change with a named tolerance rather than another engine
-> patch. That is the whole of `FINDINGS/60-vs-53-DEJAVU-SERIF-IS-UNSATISFIABLE-01DEC-fixer.md`.
->
->
->
->
->
->
->
->
->
->
-> No engine change was made, and that was the decision, not an accident.
->
-> The two candidates on the table were both engine changes whose only judge is a Google render, and the
-> slot's 90 minutes hold exactly one 43-minute corpus pass. Spending it on a change I could not verify
-> in Google would have ended the run with an unmeasured engine change and a gate it cannot pass.
->
-> So the run took the pipeline's own blocker first, because it is the thing every future engine change
-> waits behind:
->
-> 1. The instrument could not close the corpus. `p2w.py` counted only real measurements as progress, so
-> a document that fails deterministically stayed "remaining" for ever and `score-slice.py` could
-> never print DONE. Measured before/after on 12 real documents: remaining 3 -> remaining 0 with the
-> 3 failures named. Committed 7059f34c.
-> 2. With that fixed, the full corpus ran on this pod: 213/213, 0 remaining, 0 failures; rank.py
-> published 213 rows; regress.py --check PASS in both formats and google-safe clean. Four pending
-> ratchet items are closed by it - the whole corpus has now been re-measured on the engine that
-> carries their kept fixes, and no document got worse.
-> 3. The 18_displacement dither lead, which the last two runs carried, was measured and stopped: it
-> cannot fire. For a single-line row `rowLineTw` is `cellLineHere`, the table's average pitch
-> (DocxWriter.java:6525/6531), so `rowHeightTw = max(pitch, pitch)` (6571) and the only lever is the
-> flat 0.5 pt rung at 6601. Declaring below the pitch - what a dither needs - requires lowering the
-> one-line cell's line height, which 6347-6349 records as moving 42 documents' cell text. That is
-> the finding, with before-numbers on the five documents the 25 Nov dither finding names.
->
-> What did not move: no document, because no engine byte changed. What did move: the gate that stands
-> between an engine change and a commit.
->
-> Accounts share 14% of their significant words - a different account (the cut is 50%).
-
-Accounts share 18% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **11 min ago** |
+| Measured | **14 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **210** (98.1%) |
 | Failing at least one check | **4** |
@@ -190,11 +93,10 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 17:55 → running · 19 min |
+| Slot window | 18:13 → running · 4 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 41 |
-| Longest silence | **3.8 min** — from 18:09:32, after `probe A: trHeight-5tw on 72 in Google` |
-| Silences over 2 min | 1 |
+| Tool beats | 5 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -202,17 +104,14 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `####` |
-| build - compiling the engine | **6 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **1 min** | `##` |
-| record - attempt, handoff, class rows | **1 min** | `##` |
-| other - not attributed to a tool | **4 min** | `######` |
+| record - attempt, handoff, class rows | **1 min** | `#######` |
+| report - the report and the chain | **1 min** | `#######` |
+| other - not attributed to a tool | **1 min** | `########` |
 
-The unattributed row is 5 distinct beat(s) that matched no phase. They said:
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
-- `18 B: dumping beforeTw/capTw/baseline on 72`
-- `Google loop on 72 to read Google's row pitch`
-- `probe A: trHeight-5tw on 72 in Google`
+- `18_displacement -> lead`
+- `header probes: trHeight +1/-1`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -229,8 +128,6 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
 
 ## What this run decided, and why
 
@@ -273,13 +170,15 @@ blocked this report too. Recorded `--outcome lead` with the measured reason.
 **The bigger half, for the next run.** On 72 the header row is laid 3.75 pt short of its declaration, and that
 one defect is 3.42 of the 3.42 pt the document fails on — worth more than the ladder fix. It is content-driven:
 either `trHeight` 360 to 435 or `w:before` 348 to 423 moves it by exactly 3.75 pt and lands it on the source's
-18.00. I could not find the term that produces 75 twips, and I did not write a minus-75 constant into the engine
-on one document's evidence. Three probes on one document, two minutes each, is the next run's first job.
+18.00. Four more probes narrowed it and then excluded the obvious cause: ±1 twip on `trHeight` does nothing, and
+setting the header's `w:before` and `w:line` to exactly a data row's (0 and 170) does not move it either, so the
+75 twips are not in the spacing. What is left is bold, or row 0. I did not write a minus-75 constant into the
+engine on one document's evidence.
 
 **No parallel worker was deployed, and that is a recorded blocker, not an omission.** Pending items #3 and #8
 both carry the measurement: `delegate_task` returns synchronously on a scheduled run and blocks the turn, so
 the brief's rule about deploying help in the first ten minutes cannot be met here. The pending item's own
-advice — spend the slot on measurements instead — is what this run did, and it produced seven Google-rendered
+advice — spend the slot on measurements instead — is what this run did, and it produced eleven Google-rendered
 probes.
 
 **One bookkeeping fix.** The claim commit carried `RUN.json` `attempts: 1` for a run with no attempt records in
@@ -289,5 +188,5 @@ prints a disagreement on every run that makes an attempt is a self-check runs le
 
 **Pending item #1 is stale and should be closed:** "cannot reach drive for a NEW engine output — the upload call
 needs an s3key". The loop works: stage, copy to `/scratch/output`, platform `upload`, `GOOGLEDRIVE_CREATE_FILE`,
-export, read with PyMuPDF. Seven probes ran through it in this slot at ~40 s each. The nine probe Docs created
+export, read with PyMuPDF. Eleven probes ran through it in this slot at ~40 s each. The nine probe Docs created
 here were deleted; nothing else in Drive was touched.

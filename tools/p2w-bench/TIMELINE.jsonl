@@ -17250,3 +17250,16 @@
 {"t": 1796129144.2665665, "ist": "18:15:44", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796129144.7344582, "ist": "18:15:44", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796129147.8198535, "ist": "18:15:47", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796129179.3112068, "ist": "18:16:19", "ev": "beat", "d": "header probes: trHeight +1/-1"}
+{"t": 1796129275.215257, "ist": "18:17:55", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796129277.8193693, "ist": "18:17:57", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796129278.2547383, "ist": "18:17:58", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796129281.002997, "ist": "18:18:01", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796129289.9471238, "ist": "18:18:09", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796129292.432211, "ist": "18:18:12", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796129292.8341496, "ist": "18:18:12", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796129295.5121639, "ist": "18:18:15", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796129301.352, "ist": "18:18:21", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796129303.8539975, "ist": "18:18:23", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796129304.3161654, "ist": "18:18:24", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796129306.6637983, "ist": "18:18:26", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}

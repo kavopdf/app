@@ -2,7 +2,7 @@
 
 **Measured 01 Dec 2026, fixer run 17:55 IST. Engine `2d7332b40254490c` (tree unmodified, nothing under
 `app/` changed, nothing committed for the engine). One document: `72_bank_statement_no_rules_right_amounts`.
-Seven probe `.docx` files, each a byte-level edit of the engine's own output, each rendered by Google Docs
+Eleven probe `.docx` files, each a byte-level edit of the engine's own output, each rendered by Google Docs
 (create Doc → export PDF) and read back with PyMuPDF. No LibreOffice number is used anywhere below.**
 
 ## 0. The answer in one paragraph
@@ -65,22 +65,40 @@ Per-row dy on probe F is a sawtooth that never grows: `-0.33, -0.58, -0.83, -0.3
 out. Probe E (1:1 alternation, mean 16.875) was the refutation arm and moved the wrong way — `max|dy|` 5.42 —
 which is the model predicting itself: −0.125/row × 17 rows on top of the header's −3.42.
 
-## 4. The header row is a second, separate defect — content-driven, not `trHeight`-driven
+## 4. The header row is a second, separate defect — a flat 75-twip deficit, and `before`/`line` are not the cause
 
 On 72 the header row is declared `trHeight` 360 (18.00 pt) with `w:before="348"` and `w:line="12"
-w:lineRule="exact"`, and Google lays it **14.25 pt** — 3.75 pt short, which is what puts the first data row
-3.42 pt high before any accumulation begins.
+`w:lineRule="exact"`, and Google lays it **14.25 pt** — 3.75 pt (75 twips) short, which is what puts the first
+data row 3.42 pt high before any accumulation begins. Six probes, one field each:
 
-| probe | change | header row as laid |
+| probe | change to the header row | row as laid |
 |:--|:--|--:|
 | base | — | 14.25 pt |
-| D | header `trHeight` 360 → 435 (+3.75 pt) | **18.00 pt** |
-| G | header `w:before` 348 → 423 (+3.75 pt) | **18.00 pt** |
+| D | `trHeight` 360 → 435 (+75) | **18.00 pt** |
+| G | `w:before` 348 → 423 (+75) | **18.00 pt** |
+| I | `trHeight` 360 → 361 (+1) | 14.25 pt |
+| J | `trHeight` 360 → 359 (−1) | 14.25 pt |
+| M | `w:before` 348 → 273 (−75) | 14.25 pt |
+| K | `w:before` 348 → 0 **and** `w:line` 12 → 170 | 14.25 pt |
 
-Both levers move it by exactly 3.75 and both land it on the source's 18.00, so the header row is driven by
-`max(trHeight, content)` with a **−75 twip deficit** on this paragraph. I did not find the term that produces
-75 twips, and I am not writing a −75 constant into the engine on one document's evidence. **This is the lead
-for the next run** — it is worth 3.4 pt of the 3.42 on this document, i.e. more than the ladder fix.
+All six fit one rule — `row = quantise_0.75(max(trHeight, before+line)) − 75 tw` — and every one of them
+refutes a cheaper explanation:
+
+* I and J: it is not a rounding of `trHeight`; ±1 twip is invisible, so the +75 in D is a threshold, not a slope.
+* M: it is not proportional; −75 in `before` does nothing, so 14.25 pt is a **floor**, not a subtraction that
+  scales.
+* **K is the one that matters: setting the header's `w:before` and `w:line` to exactly a data row's (0 and 170)
+  does not move it.** So the 75 twips are **not** in `before` or `line`, which was the obvious guess and is now
+  excluded. What is left in the header cell that a data cell does not have is `w:b` (bold), `w:sz 17` at bold
+  metrics, and the fact that it is row 0.
+
+That is the next run's first measurement and it is cheap: three probes, about two minutes each. It is worth
+more than the ladder fix — it is 3.42 of the 3.42 pt that 72 fails on.
+
+**What is NOT established:** whether the −75 tw is a property of every header row or of this one. `pD` shows
+that declaring `trHeight` 75 twips above the intended height corrects this row, but one document cannot tell a
+law from a coincidence, and a −75 constant written into the engine on this evidence would be exactly the kind
+of unmeasured guess this file exists to prevent.
 
 ## 5. What this is worth, and why it cannot land in this slot
 
@@ -111,7 +129,7 @@ a measured cost, not a shrug.
 `GOOGLEDRIVE_CREATE_FILE(name, mimeType="application/vnd.google-apps.document",
 file_to_upload={name, mimetype, s3key}, parent_folder_id="1OoSHtsv-qEUwk8CnNa9d5hsCKu8PFeij")` →
 `GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE(fileId, mimeType="application/pdf")`. The export lands at
-`/scratch/downloads/composio/<name>.pdf` and is read with PyMuPDF. Seven probes ran in this loop inside this
+`/scratch/downloads/composio/<name>.pdf` and is read with PyMuPDF. Eleven probes ran in this loop inside this
 run, each about 40 s end to end. **The `.docx` side is measurable in Google in a slot** — pending item #1
 ("cannot reach drive for a NEW engine output") is stale as of 26 Nov and is closed by this run's evidence.
 The probe Google Docs created here are deleted; nothing else in Drive was touched.
