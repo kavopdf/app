@@ -1,24 +1,13 @@
 {
- "agents": [
-  "18_dA-03",
-  "60_tA-01",
-  "18-PAGE1-DROP-01",
-  "60-TEXT-COLUMN-RIGHT-EDGE-01"
- ],
- "attempts": 2,
- "class": "t12_word_invention",
- "docs_improved": 1,
- "ended": "11:05",
- "ended_ts": 1796103310.03128,
- "kept": 1,
+ "agents": [],
+ "attempts": 1,
+ "class": "",
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "09:54",
- "started_ts": 1796099098.973223,
- "counted": [
-  [
-   "t12_word_invention",
-   1
-  ]
- ]
+ "started": "11:21",
+ "started_ts": 1796104298.1427357
 }
