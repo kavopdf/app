@@ -198,3 +198,4 @@
 | 01 Dec 23:24 | fixer | slot claimed - fixer running |
 | 01 Dec 23:54 | fixer | attempt t01_word_accuracy -> kept (1/214 moved) |
 | 01 Dec 23:55 | fixer | attempt t12_word_invention -> lead (0/214 moved) |
+| 02 Dec 00:16 | baseline | slot claimed - baseline running |

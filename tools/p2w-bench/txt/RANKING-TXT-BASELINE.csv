@@ -135,7 +135,7 @@ document,applicable,passed,failed,abstained,failed_ids
 58_header_rule_footer_rule,10,10,0,2,-
 59_landscape_mixed_portrait,10,10,0,2,-
 600_reviewed_invoice_with_annotations,8,8,0,4,-
-601_fillable_admission_form,7,6,1,5,t01_word_accuracy
+601_fillable_admission_form,7,7,0,5,-
 602_bookmarked_annual_report,9,9,0,3,-
 60_page_border,9,9,0,3,-
 61_two_col_abstract_spanning,9,9,0,3,-

@@ -17730,3 +17730,4 @@
 {"t": 1796149718.2744923, "ist": "23:58:38", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796149735.5799148, "ist": "23:58:55", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796149735.7230186, "ist": "23:58:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796150762.058038, "ist": "00:16:02", "ev": "claim", "d": "baseline claimed the slot"}
