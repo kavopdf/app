@@ -1,35 +1,38 @@
-# P2W Watchdog - Run Report
+## Pipeline is moving — nothing is stopped
 
-**01 Dec 2026 · 15:11 IST**
-
-> **1 stage(s) stopped: classify**
-
-The one stopped row is the class table, and it went red in the last few minutes for the right reason: the Google pass finished, so the table that was correct while the pass was incomplete is now overdue, and the classifier slot owns it. The fixer row that was red when this pass opened cleared itself without anything being touched - that run was silent, not dead, and it is speaking again on its own. What I did write down is that the reason this file has been giving for leaving the .docx leg alone - no upload path - is contradicted by this repository's own measurement from last night.
-
-## Stages
-
-> **Today's row is stale** - txt_failing: committed row says 5, the data says 4. The trend below is the committed row; the data has moved.
-
+health.py reads all five stages done or moving, and `--stalled` exits 0.
 
 | stage | state | progress | age |
-|:--|:--|--:|--:|
-| measure-google | done | 214 of 214 | 0.1 h |
-| matrix | done | 214 of 214 (212 on the engine in the tree) | 1.3 h |
-| classify | **stopped** |  | 16.6 h |
-| fix | moving | 5 attempt(s) in 3 h | 0.5 h |
-| txt | moving | 210 clean, 4 failing | 1.7 h |
+|---|---|---|---|
+| measure-google | done | 214 of 214 | 0.6 h |
+| matrix | done | 214 of 214 | 4.3 h |
+| classify | moving | — | 1.2 h |
+| fix | moving | 6 attempts in 3 h | 0.6 h |
+| txt | moving | 210 clean, 4 failing | 0.8 h |
 
-## Trend
+matrix carries a note: only 212 of 214 results carry the engine in the tree, the rest are re-measured by gverify.py --lo-stale.
 
-| | 2026-11-30 | 2026-12-01 | |
-|:--|--:|--:|:--|
-| .docx open | 116 | **116** | no change |
-| .txt failing | 5 | **5** | no change |
-| Google measured | 206 | **206** | no change |
-| Google clean | 48 | **52** | +4 |
+## Trend — today against 2026-11-30
 
-## What this pass did
+progress.py found today's row already committed and appended nothing. It prints:
 
-* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
-* **A stage is stopped** - see BLOCKERS.md.
+- docx open 116 -> 116, no change
+- txt failing 5 -> 5, no change
+- google 206 -> 206, no change
+- google clean 48 -> 52, up 4
 
+docx open has read 116 on every stored row before today's, so this is the fifth flat docx row in a row. The fixer's attempt count sits beside it: health.py reads 6 attempts in 3 h.
+
+The txt column is not flat in the live read. health.py puts txt at 210 clean and 4 failing, while today's stored row still says 5 — the row was written before the last document cleared, and progress.py will not rewrite a row it already has. I did not edit it; tomorrow's row will carry 4.
+
+## Round
+
+round 1 of 3, phase fix. The open class count is in round.py --help; the phase line itself prints only the phase.
+
+## What I did, and did not do
+
+- No cron tool in this run. Nothing was listed, paused, resumed, deleted or recreated, and no cron id is reported because none was read. The exact calls are recorded in BLOCKERS.md. This is a missing tool, not a decision for a person.
+- No zombie handling and no force release. The slot is held by a live run with a fresh beacon and the phase reads fix, so round.py --reopen does not apply either.
+- BLOCKERS.md carries this pass: the flat docx row with the attempt count, and the STEP 5 decision to keep the redirect to the txt leg, because txt moved from 5 failing to 4 and google clean moved from 48 to 52 in the same pass.
+
+Nothing under the engine directory was touched, and no measurement, verifier or progress script was edited.

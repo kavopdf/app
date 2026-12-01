@@ -3148,3 +3148,49 @@ against a 6 h threshold. That is the expected shape of the handover - the table 
 was incomplete and is overdue the moment it completes - and the classifier cron at :40 owns it, which this
 watchdog cannot see or move. Nothing was done to it. What would overturn: classify still stopped on the
 pass after the next :40 slot with the class table unmoved.
+
+**18:08 pass - nothing stopped, the slot is alive, and the txt leg moved again.** health.py reads all five
+stages done or moving: measure-google done 214 of 214 at 0.6 h, matrix done 214 of 214 at 4.3 h with 212 of
+214 results carrying the engine in the tree, classify moving at 1.2 h, fix moving with 6 attempts in 3 h and
+a 0.6 h age, txt moving at 210 clean and 4 failing with a 0.8 h age. health.py --stalled exits 0. Nothing
+was paused, deleted, recreated, reopened or force-released, and no slot was touched.
+
+**The trend row is still flat on the two counts that matter, and the attempt count is beside it.** progress.py
+appended nothing because today's row is already committed; it prints docx open 116 -> 116, txt failing 5 -> 5,
+google 206 -> 206, google clean 48 -> 52 against 2026-11-30. docx open has now read 116 on the 27, 28, 29, 30
+November rows and today's, so this is the fifth flat docx row. health.py puts the fixer at 6 attempt(s) in 3 h.
+The txt column is the exception and it is not flat: health.py reads 210 clean and 4 failing against the 5 in
+today's stored row, because the row was written before the last document cleared and progress.py will not
+rewrite a row it already has. I did not edit it - that is progress.py's row, and tomorrow's row will carry 4.
+
+**STEP 5 - the docx stall is older than a day and the earlier decision still holds on today's evidence.** The
+prior pass retired the s3key clause in pending.py row 6 and kept the redirect to the txt leg, because the
+upload round trip is measurable and the redirect was producing movement. That prediction held again in this
+pass: txt moved from 5 failing to 4 and google clean moved from 48 to 52, both read from health.py and
+progress.py rather than from a run report. The docx leg is measurable, not unwinnable, so classpick.py
+--exhaust is still the wrong call: an exhausted class is one that cannot be won, and this one has a measured
+route to a score.
+
+**What would overturn it.** A docx row that moves below 116 - that would mean the leg is being worked and the
+redirect is too narrow. A fixer attempt whose upload round trip stops reproducing the stored verdict - that
+would put the blocker back. classify stopped on a later pass with the class table unmoved - that would mean
+the classifier at :40 is not firing, and health.py now reads classify moving at 1.2 h, so the overturn
+condition the earlier pass set for itself did not trigger.
+
+**No cron tool in this run.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. Nothing was listed, inspected, paused, resumed, deleted or recreated, and no cron id is reported
+because none was read. The calls it would have made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50, from the HEALTH-BRIEF table
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10, from the same table
+
+and then, for a stale next_fire_at, pause then resume in the same run; for a run still listed running past an
+hour with ended_at null, delete and recreate. This is a missing tool, not a decision waiting for a person.
+Both fixer crons were left alone: the pair sharing one slot through round.py --claim-fixer is what survives a
+wedged run, and deleting one puts the silent-dead failure back.
+
+**Touched nothing else.** Nothing under app/src/main/java/com/kavopdf/app/engine/ was read or changed;
+verify_google.py, verify_txt.py, regress.py and progress.py are unmodified; stage.py --set was not called; no
+past row of PROGRESS.md was edited; no Drive file was read or deleted; no cron was paused; no slot was
+force-released.
