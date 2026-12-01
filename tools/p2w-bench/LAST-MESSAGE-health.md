@@ -10,7 +10,7 @@ All five stages read done or moving on the 214-document corpus. health.py --stal
 
 ## Trend, and it is flat where it matters
 
-progress.py appended nothing today because the row already exists. Today's row: docx open 116, txt failing 4, google 206 with clean 52, google 206 with clean 52. Against the 30 November row: docx open 116 to 116, txt failing 5 to 5, google 206 to 206, google clean 48 to 52.
+progress.py appended nothing today because the row already exists. Today's row: docx open 116, txt failing 4, google 206 with clean 52. Against the 30 November row: docx open 116 to 116, txt failing 5 to 5, google 206 to 206, google clean 48 to 52.
 
 The docx column has read 116 on five consecutive rows, so it has not moved since the first of them. The fixer attempt count beside it is 2 attempt(s) in 3 h. The one column that moved is the txt leg and google clean, which is what the redirect was supposed to buy.
 
