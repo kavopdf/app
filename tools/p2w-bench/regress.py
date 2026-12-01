@@ -330,6 +330,40 @@ def docx_regressions():
     # draws, so this class is always a LibreOffice regression - see google_failed_committed.
     g_before = google_failed_committed()
     g_after = google_failed_now()
+
+    # A GOOGLE LEG THAT CANNOT SEE THE CHANGE MUST SAY SO, NOT PASS.
+    #
+    # Measured 30 Nov 20:02: the guarded row-border patch was built, converted 214/214, and measured on
+    # 209 documents in Google. `regress.py --check` PASSED - "no document got worse" - while the Google
+    # store showed 30 new failing check-instances (01_page_count 0 -> 5, 55_orientation_mix 0 -> 5,
+    # 32_stroke_lines 4 -> 9). Two documents went clean and thirty failures arrived.
+    #
+    # The mechanism was not broken. g_before reads HEAD and g_after reads the working tree, and both were
+    # right. What was wrong was the order: the fresh results had not been written into
+    # benchmarks/gverify/ when --check ran, so g_after still described the engine before the change and
+    # the comparison was between a thing and itself. Zero regressions is the correct answer to that
+    # question, and a useless one.
+    #
+    # The gate cannot force the order. It can refuse to be silent about it: if no Google result in the
+    # working tree is newer than the newest engine source, the Google leg has not seen this change, and
+    # a PASS from it covers the LibreOffice leg only.
+    try:
+        _gvdir = os.path.join(ROOT, "benchmarks", "gverify")
+        _newest_gv = max((os.path.getmtime(os.path.join(_gvdir, f))
+                          for f in os.listdir(_gvdir) if f.endswith(".json")), default=0)
+        _newest_engine = 0
+        for _dp, _dn, _fn in os.walk(os.path.join(ROOT, "app", "src", "main", "java")):
+            for _f in _fn:
+                if _f.endswith(".java"):
+                    _newest_engine = max(_newest_engine, os.path.getmtime(os.path.join(_dp, _f)))
+        if _newest_gv and _newest_engine and _newest_gv < _newest_engine:
+            print("  google-leg : BLIND - no Google result is newer than the engine source")
+            print("               (newest result %.1f h older than the newest .java)"
+                  % ((_newest_engine - _newest_gv) / 3600.0))
+            print("               A PASS here covers the LibreOffice leg only. Collect the Google")
+            print("               results into benchmarks/gverify/ and re-run before believing it.")
+    except Exception:
+        pass
     _kept, _allowed = [], []
     for _it in worse:
         _d, _b, _c = _it[0], _it[1], _it[2]
