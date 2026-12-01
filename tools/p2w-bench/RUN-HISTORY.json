@@ -1,19 +1,5 @@
 [
  {
-  "started_ts": 1795902208.1440983,
-  "started": "03:13",
-  "ended_ts": null,
-  "ended": "(never)",
-  "class": "",
-  "attempts": 0,
-  "kept": 0,
-  "docs_improved": 0,
-  "agents": [],
-  "obstacles_cleared": 0,
-  "needs_human": 0,
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "started": "03:57",
   "started_ts": 1795904842.2624826,
   "ended": "(never)",
@@ -814,5 +800,38 @@
   "docs_improved": 0,
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat"
+ },
+ {
+  "started_ts": 1796135015.4351342,
+  "started": "19:53",
+  "window_for_claim": 1796135015.4351342,
+  "ended_ts": null,
+  "ended": "(never)",
+  "attempts": 1,
+  "kept": 0,
+  "agents": [
+   {
+    "name": "page-count-refused-8",
+    "delegation_id": "2DAY8PR6G095VSWY5VTKRRDPE1",
+    "deployed": "2026-12-01 19:57",
+    "status": "partial",
+    "ran": "in-turn",
+    "duration_s": 1428,
+    "goal": "root-cause the 8 page_count_refused documents",
+    "result": "FINDINGS/PAGECOUNT-8-FOUR-MECHANISMS-01DEC-agent.md - four mechanisms; Google implements neither exact line rule nor exact row height"
+   },
+   {
+    "name": "furniture-one-paragraph",
+    "delegation_id": "5R6NY6H3N28409M26K2TBNZ456",
+    "deployed": "2026-12-01 20:22",
+    "status": "partial",
+    "ran": "in-turn",
+    "duration_s": 1505,
+    "goal": "coalesce the hairline furniture paragraphs and measure the Google page count",
+    "result": "FINDINGS/PAGECOUNT-M2-FURNITURE-COALESCED-MEASURED-01DEC-agent.md - 63/47 paragraphs -> one carrier each, 1288 paragraphs removed corpus-wide, 2 pages -> 1 under Google's rewrite; patch in PATCHES/"
+   }
+  ],
+  "docs_improved": 0,
+  "ended_how": "killed - slot cleared by a force release"
  }
 ]

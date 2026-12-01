@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-01 18:59
+# Fixer report - 2026-12-01 19:53
 
 ```
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 18:59 → running IST · 56 min**
+**01 Dec 2026 · slot 19:53 → 20:47 IST · 53 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,7 +15,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 4 deployed vs no FINDINGS filename carries 00_pA-01, 00_pB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
@@ -26,7 +26,8 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (56 still open), not a new class |
+| Working on | `-` - taken from the pending list (56 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
@@ -73,51 +74,11 @@
 > on this pod, so a full 213-document re-score is about 20 minutes, not the 43 the brief quotes. A built
 > engine change is landable inside one slot. What this run did not have was a change worth landing.
 
-### The run before this one said
-
->
->
-> Nothing moved because the class I took cannot be moved by a declaration change alone, and I proved that in
-> Google rather than asserting it.
->
-> `18_displacement` was taken because the previous fixer run left a named next measurement and this run made it.
-> That measurement changed what the class *is*. The engine asks Google for the correct y — a `p2w.debugCell`
-> dump of the placement branch shows `dBase = 0.0` on all 17 rows of `72_bank_statement` — so every hypothesis
-> that the request, the cap or the clamp is wrong is dead. What is wrong is Google's side of the contract:
-> Google lays a table row at the **nearest multiple of 0.75 pt** to the declared `w:trHeight`, on five probe
-> points, and 355 tw separates "nearest" from "floor" cleanly (predicts 17.25, measured 18.00).
->
-> That is a real law, and it has a real fix: a 17.00 pt pitch is off that ladder, so 340 tw rounds up on every
-> single row and the +0.25 pt accumulates to +4.25 pt by the foot of the table. Alternating the ladder points
-> 2:1 around 17.00 makes the error a sawtooth that never grows. Built as a probe and measured in Google Docs on
-> the same document: `max|dy|` 3.42 -> 0.83 pt, **41/42 -> 42/42 PASS**.
->
-> So why is it a lead and not a kept change? Because the change is corpus-wide and the gate is priced above the
-> slot. 2059 of 2394 corpus rows (128 of the 144 documents that carry a table, 86 % of rows) have an off-ladder
-> `w:trHeight`, so this is not a narrow edit; the commit gate needs the whole corpus re-measured on the new
-> engine, and `score-slice.py` alone is ~43 minutes before `rank.py` and `regress.py --check` can run. Starting
-> that at minute 25 of a 90-minute slot would have left the corpus half-measured at the end — and a half-measured
-> corpus fails `regress.py --check`, which is the pre-commit hook, which would have blocked this report as well.
->
-> The second half of the class is a lead worth more than the half I fixed: the header row on 72 is laid 3.75 pt
-> short of its declaration, and that single defect is 3.42 of the 3.42 pt the document fails on. It is
-> content-driven, not `trHeight`-driven — either `trHeight` 360 -> 435 or `w:before` 348 -> 423 moves it by
-> exactly 3.75 pt and lands it on the source's 18.00 — and I could not find the term that produces 75 twips. I
-> did not write a -75 constant into the engine on one document's evidence. That is the next run's first
-> measurement, and it is cheap: three probes on one document, about two minutes each.
->
-> One bookkeeping fix, recorded because it makes every run distrust its own report: the claim commit carried
-> `RUN.json` `attempts: 1` for a run with no attempt records in its window, so the first real attempt read
-> "counter 2 vs history 1" and the report printed a self-check disagreement. The counter is now derived from
-> the history, which is 1, and the self-check clears.
-
-Accounts share 26% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **34 min ago** |
+| Measured | **1.5 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **210** (98.1%) |
 | Failing at least one check | **4** |
@@ -126,37 +87,31 @@ Accounts share 26% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `00_pA-01` | root-cause the 8 page_count_refused documents: four  | 20:48 | - | - |
+| `00_pB-01` | coalesce the hairline furniture paragraphs onto the  | 20:48 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 18:59 → running · 56 min |
+| Slot window | 19:53 → 20:47 · 53 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 45 |
-| Longest silence | **15.3 min** — from 19:37:53, after `declaration-only dither built, converting` |
-| Silences over 2 min | 6 |
-| Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
+| Tool beats | 11 |
+| Longest silence | **26.6 min** — from 20:20:19, after `agent returned, recording its finding` |
+| Silences over 2 min | 2 |
+| Obstacles | 0 cleared · 1 parked, with the evidence to re-open them |
+| Still a wall | `delegate_task` with `background=true` does not run in the background on a scheduled run: it executed INSIDE t |
 
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| build - compiling the engine | **0 min** | `#` |
-| fix - diagnose and change the engine | **7 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **36 min** | `##############` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **51 min** | `#####################` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 | report - the report and the chain | **1 min** | `#` |
-| other - not attributed to a tool | **7 min** | `###` |
-
-The unattributed row is 5 distinct beat(s) that matched no phase. They said:
-
-- `ladder quantisation written, building`
-- `score-slice: slice 1 starting, 213 to go`
-- `findings written, running the gate`
 ## Best results this round
 
 | Document | Before | After | Change |

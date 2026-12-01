@@ -744,3 +744,7 @@
 {"_list": "notes", "_entry": {"at": "12:41", "text": "attempt 162 on 18_displacement -> lead"}}
 {"_list": "notes", "_entry": {"at": "12:41", "text": "attempt 163 on 18_displacement -> lead"}}
 {"_list": "notes", "_entry": {"at": "15:08", "text": "attempt 164 on 18_displacement -> lead"}}
+{"_list": "notes", "_entry": {"at": "16:44", "text": "attempt 165 on 18_displacement -> lead"}}
+{"_list": "agents", "_entry": {"id": "p2w Explore-01", "class": "p2w 204", "angle": "Explore", "question": "why benchmarks/p2w.py stops at 204 of 213 and the minimal diff that records a failure instead of retrying", "expected": "12:31", "deployed": "12:38", "status": "running", "finding": "", "deployed_at": "2026-11-30T12:38"}}
+{"_list": "notes", "_entry": {"at": "18:14", "text": "attempt 21 on content-missing-partly-replaced -> lead (0/1 moved)"}}
+{"_list": "agents", "_entry": {"id": "18_dA-01", "class": "18_displacement", "angle": "A", "question": "narrow the guarded row-border patch to the failing rows only", "expected": "Read app/src/main/java + FINDINGS/18-DISPLACEMENT-GUARDED-PATCH-PRICED-AND-REVERTED-30NOV-fixer.md section 4. Produce an exact Java patch that engages only when the source pitch is off Google's 0.75pt grid AND the row is the first after a page break. State how many of the 214 corpus docs it would touch and why. Write to FINDINGS/.", "deployed": "21:16", "status": "landed", "finding": "FINDINGS/18-LADDER-QUANTISATION-01DEC-fixer.md", "deployed_at": "2026-11-30T21:16", "landed_at": "2026-12-01T18:25"}}
