@@ -1,10 +1,8 @@
 {
   "baseline_started": 1796093449.3561726,
-  "fixer_doing": "relay: cloned, phase=fix, claiming",
-  "fixer_doing_since": 1796092517.7797818,
   "fixer_engine_at_claim": "892433e",
   "fixer_last_beat": 1796090354.202632,
-  "fixer_started": 1796095230.693057,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-11-30 10:06",
