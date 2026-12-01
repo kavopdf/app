@@ -1,0 +1,65 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+index ad56dac1..270065c1 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
++++ b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+@@ -952,8 +952,10 @@ public final class PdfToWord {
+                 report.paragraphs++;
+             }
+             // An annotation's words are not a body paragraph: the appearance knows the size
+-            // and colour they are drawn at, and 11 pt black is neither.
+-            for (Run ar : annotationRuns(pdPage)) {
++            // and colour they are drawn at, and 11 pt black is neither. The appearance list
++            // goes in so the loop can ask the same question the form-value loop above asks -
++            // did this annotation's own /AP /N already draw these words.
++            for (Run ar : annotationRuns(pdPage, apDrawn)) {
+                 if (flat.contains(ar.text.replaceAll("\\s+", " ").toLowerCase(Locale.ROOT))) {
+                     continue;
+                 }
+@@ -2452,16 +2454,45 @@ public final class PdfToWord {
+         }
+     }
+ 
+-    /** The annotations' own words, each as a run carrying the colour and size it is drawn at. */
+-    private static List<Run> annotationRuns(PDPage page) {
++    /**
++     * The annotations' own words, each as a run carrying the colour and size it is drawn at.
++     *
++     * <p>Only what the PAGE PRINTS, and only once. Two rules, both measured on
++     * 600_reviewed_invoice_with_annotations, whose .txt carried 83 characters the page never drew:
++     *
++     * <p>1. AN ANNOTATION HAS WORDS OF ITS OWN ONLY WHEN A READER PAINTS THEM. A free-text box's
++     * /Contents is the text of the box and a stamp's is the caption of the graphic it prints; both
++     * are drawn through /AP /N, so both are page text. Every other subtype - /Text (a sticky note),
++     * /Popup and the markup types (Highlight, Underline, StrikeOut) - keeps /Contents as a comment
++     * body: the reader shows it in a side panel and paints nothing of it. Hoisting those put 600's
++     * sticky note into the body as an 11 pt paragraph, 30 characters no page shows. This is the
++     * same allow-list verify_txt.py reads its source truth with (glyph_truth: types 2 and 13), so
++     * the writer and the instrument agree on what an annotation prints.
++     *
++     * <p>2. NOT AGAIN WHAT ITS OWN APPEARANCE ALREADY DREW. The page's line model is built from the
++     * content stream AND from every annotation's /AP /N (readAnnotationAppearances), so a free-text
++     * box whose appearance reproduces its /Contents is already on the page where a reader sees it.
++     * Hoisting its /Contents again put 600's "Checked against PO 4471. Quantity on line 3 raised
++     * from 20 to 25." on the page twice - once where the box sits, once at the top - 53 characters.
++     * The test is drawnByAppearance, the same one the form-value loop has used since 21 Nov.
++     *
++     * <p>A STAMP IS NOT TESTED THIS WAY, deliberately: its /Contents is a caption and the word its
++     * appearance draws may differ from it in case ("Approved" beside the page's "APPROVED"), and
++     * the .docx must keep the /Contents string - 50_annotation_text asks for it exactly. A
++     * caption that the appearance does not draw is still text a reader sees, so it stays.
++     */
++    private static List<Run> annotationRuns(PDPage page, List<String> apDrawn) {
+         List<Run> out = new ArrayList<>();
+         try {
+             for (PDAnnotation ann : page.getAnnotations()) {
+                 if (ann == null || ann.isHidden()) continue;
+                 if (ann instanceof com.tom_roush.pdfbox.pdmodel.interactive.annotation
+                         .PDAnnotationWidget) continue;      // its /V was already read
++                boolean freeText = "FreeText".equals(ann.getSubtype());
++                if (!freeText && !"Stamp".equals(ann.getSubtype())) continue;   // not printed
+                 String c = ann.getContents();
+                 if (c == null || c.trim().isEmpty()) continue;
++                if (freeText && drawnByAppearance(apDrawn, c)) continue;   // already drawn
+                 float[] style = appearanceStyle(ann);
+                 float size = Float.isNaN(style[1]) || style[1] <= 0f ? 11f : style[1];
+                 out.add(new Run(c.trim(), false, false, size, null, (int) style[0]));
