@@ -1,9 +1,9 @@
 {
-  "baseline_started": 0,
-  "fixer_doing": "gverify: closing the LibreOffice stale backlog",
-  "fixer_doing_since": 1796094613.218753,
+  "baseline_started": 1796096398.5312896,
+  "fixer_doing": "corpus-slice: 40 of 214 converted",
+  "fixer_doing_since": 1796096126.1973765,
   "fixer_engine_at_claim": "892433e",
-  "fixer_last_beat": 1796094613.2187538,
+  "fixer_last_beat": 1796096126.1973777,
   "fixer_started": 1796093282.4841943,
   "history": [
     {
