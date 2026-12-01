@@ -1,62 +1,55 @@
-# share@5px is inverted in both the report and the gate. The "84 regressions" were 84 improvements.
+# REFUTED BY ITS OWN AUTHOR: share@5px is NOT inverted. LOW is good.
 
-Found 1 Dec while chasing a regression the user reported. **There was no regression.** The report and the
-gate both read the metric backwards.
+This file replaced an earlier one that claimed the report and the gate read share@5px backwards, and that
+the "84 regressions" were 84 improvements. **That claim was wrong, and this is the record of how it was
+wrong, because the reasoning that produced it is the reasoning that will produce it again.**
 
-## The proof, from RANKING.csv itself
+## What the wrong version argued
 
-| rank band | mean share5 |
-|---|---:|
-| 1-50 (best) | **28.42** |
-| 164-213 (worst) | **0.00** |
+`RANKING.csv` puts `041122-Account_Opening_Form` at **rank 1** on **share5 98.65** and
+`412_page_labels_roman` at **rank 213** on **0.0**. The highest number sits at the best rank, so high must
+be good. Both tools compared `v > base` as worse, so both were inverted.
 
-`041122-Account_Opening_Form` is rank **1** on **98.65**. `412_page_labels_roman` is rank **213** on **0.0**.
-`read_rank()` returns the column unchanged. **The best document carries the highest number.**
+That reads like proof. It is not, because it assumes the rank column means what its name says.
 
-`share@5px` is the share of ink that lands within 5 px of where it belongs. 100 % means all of it is in the
-right place. **So a RISE is an improvement and a DROP is a regression.**
+## What refutes it
 
-## What both tools did instead
+**`p2w.py:1053`, in the function that turns a score into a problem name:**
 
 ```python
-# cronreport.py:364-365, before
-improved = ... if v < base[k] - 0.005     # a DROP counted as improved
-worse    = ... if v > base[k] + 0.005     # a RISE counted as worse
+if share5 <= 1.0:          return "none"   # 99 %: at most 1 % of ink over 5 px away
 ```
 
-```python
-# regress.py:324,326 - still there
-if pv is not None and c > pv + 1e-9:      # a RISE flagged as a regression
-elif b is not None and c > b + 1e-9 ...   # same
-```
+`share5 <= 1.0` is **no problem at all**. So `share@5px` is the share of ink that is **more than 5 px from
+where it belongs**, and low is good.
 
-**Consequence in the report:** 84 documents that improved were printed under LOOK as *"Regressions are a
-defect, not a result"*, headed by `table-with-no-header-row 0.61 -> 47.48` - which is a document going from
-0.6 % of its ink in the right place to 47 % of it. The headline said `-23.5% closer` because `gain` was
-computed `(base - now)`, negative when the corpus improves.
+**`median_pt` agrees, independently, on the same two documents:**
 
-**Consequence in the gate, and this is the serious one:** the ratchet cannot see a real regression. A
-document whose share5 **falls** passes, because the comparison asks whether it rose. Proven on a copy of the
-tree: `041122-Account_Opening_Form` set from 98.65 to 2.00 - the worst possible change - and
-`regress.py --check` printed PASS with `docx_regressions()` returning `[]` while `cur=2.0`, `base=98.65`,
-`prev=98.65` were all correctly in hand.
+| document | rank | share5 | median_pt |
+|---|---:|---:|---:|
+| `041122-Account_Opening_Form` | 1 | 98.65 | **477.6 pt** |
+| `412_page_labels_roman` | 213 | 0.0 | **0.0 pt** |
 
-## What was fixed here, and what was not
+Rank 1 carries a 477-point median displacement and rank 213 carries none. **Rank 1 is the worst document,
+not the best.**
 
-**Fixed: `cronreport.py`.** Direction corrected in both comparisons, `gain` corrected to `(now - base)`, the
-table's sign corrected with it, and the row label changed from "any fall" to "share@5 rose". The live render
-now reads `The corpus is 23.5% closer` against a table that says `+23.48%`, with **84 improved and 47
-regressed** instead of the other way round.
+**And that is a real, separate bug: `p2w.py:2033` sorts `key=lambda x: (-x['share5'], -x['max_pt'])`, so the
+rank column is published worst-first.** A column called `rank` whose 1 is the worst is what made a wrong
+reading of the metric look airtight.
 
-**NOT fixed: `regress.py`.** Flipping its ratchet changes which documents the gate considers debt, which
-changes whether the tree passes, which is exactly the kind of change that must not land without the
-full-corpus check. **It is left for a run that can pay for that measurement.** Until then the gate cannot
-refuse a share5 regression.
+## What this means
 
-## What this means for the work in front of the fixer
+- **The original comparisons were right.** `improved = v < base` and `worse = v > base`. They are restored,
+  with the proof written above them so the next reader does not have to re-derive it.
+- **`382db53` was right.** `gain` is `(base - now)`, negative when the corpus moves away, and the sentence
+  must say **FURTHER** on a negative. The original `-23.4% closer` was the only real bug there.
+- **The 84 regressions are regressions.** The user's reading was correct and this agent's was not, twice:
+  first chasing a spacer that moved nothing, then inverting the whole metric.
+- **The gate is not blind.** It refuses a rise, which is what a regression is.
 
-**The 84-document "regression" in HANDOFF.json is not a regression.** `table-with-no-header-row` at 0.61
-means 0.6 % of its ink was in the right place; at 47.48 it means 47 %. **There is nothing to undo.**
+## The lesson, stated so it can be tested against
 
-**The real question is the 47 documents whose share5 fell**, and the gate has been letting those through for
-as long as the comparison has been inverted.
+**A field called `rank` is not evidence about a direction. A number's sign is not evidence about a
+direction. The only evidence is the code that assigns the meaning** - here `share5 <= 1.0 -> "none"` - **and a
+second metric that must agree with it** - here `median_pt`. Both were available in the repository the whole
+time. Neither was consulted before two commits were made.

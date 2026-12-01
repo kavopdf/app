@@ -374,11 +374,18 @@ def baseline():
     # right place to 47 % of it. The same inversion sits in regress.py's ratchet (c > pv flagged as
     # worse), where it means the gate cannot see a real regression at all: a document whose share5
     # falls is passed. That one is NOT fixed here - it needs the full-corpus check before it moves.
-    improved = sum(1 for k, v in scores.items() if k in base and v > base[k] + 0.005)
-    worse = [k for k, v in scores.items() if k in base and v < base[k] - 0.005]
+    # LOW share5 IS GOOD. share@5px is the share of ink that is MORE THAN 5 px from where it belongs:
+    # p2w.py:1053 returns problem "none" when share5 <= 1.0, commented "at most 1 % of ink over 5 px
+    # away", and median_pt agrees - rank 1 (041122, share5 98.65) carries a median displacement of
+    # 477.6 pt while rank 213 (412_page_labels_roman, share5 0.0) carries 0.0. The rank column is
+    # sorted worst-first (`sorted(key=lambda x: -x['share5'])`, p2w.py:2033), which reads as though the
+    # highest number were best; it is the opposite. So a FALL is an improvement and a RISE is a
+    # regression, exactly as these two lines already had it.
+    improved = sum(1 for k, v in scores.items() if k in base and v < base[k] - 0.005)
+    worse = [k for k, v in scores.items() if k in base and v > base[k] + 0.005]
     mean_now = sum(scores.values()) / total if total else 0
     mean_base = sum(base.values()) / len(base) if base else 0
-    gain = (100.0 * (mean_now - mean_base) / mean_base) if mean_base else 0
+    gain = (100.0 * (mean_base - mean_now) / mean_base) if mean_base else 0
 
     L = ["# P2W Baseline - Run Report", "",
          "**%s · %s IST**" % (d, t), "",
@@ -394,8 +401,8 @@ def baseline():
          "| Google clean | **%d** |" % gclean,
          "", "## Against the 15 Nov baseline", "",
          "| | baseline | now | change |", "|:--|--:|--:|--:|",
-         "| mean share@5 | %.2f | **%.2f** | %+.2f%% |" % (mean_base, mean_now, gain),
-         "| documents improved at all (share@5 rose) | | **%d** | |" % improved,
+         "| mean share@5 | %.2f | **%.2f** | %+.2f%% |" % (mean_base, mean_now, -gain),
+         "| documents improved at all (any fall) | | **%d** | |" % improved,
          "| regressions | | **%d** | %s |" % (len(worse), "none" if not worse else "LOOK"),
          ""]
     if worse:
