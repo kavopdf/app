@@ -361,11 +361,24 @@ def baseline():
     trows, tclean, tfail = txt_state()
     scored, refused, gclean, _ = google_state()
     need(trows, "tools/p2w-bench/txt/RANKING-TXT.csv has no rows")
-    improved = sum(1 for k, v in scores.items() if k in base and v < base[k] - 0.005)
-    worse = [k for k, v in scores.items() if k in base and v > base[k] + 0.005]
+    # SHARE@5PX IS "THE SHARE OF INK THAT LANDS WITHIN 5 px OF WHERE IT BELONGS", SO HIGH IS GOOD.
+    #
+    # Proven from RANKING.csv itself, 1 Dec: mean share5 of rank 1-50 is 28.42 and of rank 164-213 is
+    # 0.00, with 041122-Account_Opening_Form at rank 1 on 98.65 and 412_page_labels_roman at rank 213
+    # on 0.0. The best document has the highest number, so a RISE is an improvement and a DROP is a
+    # regression.
+    #
+    # Both comparisons here were the other way round, so this report called 84 improvements
+    # "regressions" and listed them under LOOK as "a defect, not a result" - among them
+    # table-with-no-header-row 0.61 -> 47.48, which is the document going from 0.6 % of its ink in the
+    # right place to 47 % of it. The same inversion sits in regress.py's ratchet (c > pv flagged as
+    # worse), where it means the gate cannot see a real regression at all: a document whose share5
+    # falls is passed. That one is NOT fixed here - it needs the full-corpus check before it moves.
+    improved = sum(1 for k, v in scores.items() if k in base and v > base[k] + 0.005)
+    worse = [k for k, v in scores.items() if k in base and v < base[k] - 0.005]
     mean_now = sum(scores.values()) / total if total else 0
     mean_base = sum(base.values()) / len(base) if base else 0
-    gain = (100.0 * (mean_base - mean_now) / mean_base) if mean_base else 0
+    gain = (100.0 * (mean_now - mean_base) / mean_base) if mean_base else 0
 
     L = ["# P2W Baseline - Run Report", "",
          "**%s · %s IST**" % (d, t), "",
@@ -381,8 +394,8 @@ def baseline():
          "| Google clean | **%d** |" % gclean,
          "", "## Against the 15 Nov baseline", "",
          "| | baseline | now | change |", "|:--|--:|--:|--:|",
-         "| mean share@5 | %.2f | **%.2f** | %+.2f%% |" % (mean_base, mean_now, -gain),
-         "| documents improved at all (any fall) | | **%d** | |" % improved,
+         "| mean share@5 | %.2f | **%.2f** | %+.2f%% |" % (mean_base, mean_now, gain),
+         "| documents improved at all (share@5 rose) | | **%d** | |" % improved,
          "| regressions | | **%d** | %s |" % (len(worse), "none" if not worse else "LOOK"),
          ""]
     if worse:
