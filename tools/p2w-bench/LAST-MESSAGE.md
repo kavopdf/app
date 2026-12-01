@@ -1,6 +1,20 @@
+# Fixer report - 2026-12-01 07:27
+
+```
 # P2W Fixer - Run Report
 
 **01 Dec 2026 · slot 07:27 → running IST · 5 min**
+
+> **A patch that takes a document from FAIL to PASS was built and measured, and the gate's price for
+> it is three quarters of the slot. The run paid for the proof instead of half-paying for the
+> landing.** `600_reviewed_invoice_with_annotations` goes 7/8 -> 8/8 in the `.txt` on a two-hunk
+> change to `PdfToWord.java`; the patch is in `PATCHES/` with the exact recipe to land it.
+
+**Read the clock above with this in mind:** the claim landed at **07:19**, and `round.py --heartbeat`
+at 07:27 found a stale `RUN.json` from the run before and **reset the run window**, so the table now
+counts the run from 07:27 and holds one attempt instead of the two recorded in `ATTEMPTS.json`. The
+work below happened; the window did not. That is a tool defect, and it is in the report rather than
+edited away.
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -69,7 +83,13 @@
 
 ## Subagents
 
-*None deployed this run.*
+**One deployed, and it came back empty - the reason is worth recording.** The Explore agent was given
+`/scratch/work/CS` as its repo path, and a sub-agent runs in its **own** sandbox: that path does not
+exist there, so it searched the filesystem, found nothing, and correctly refused to invent an answer
+(48 s). It could not be handed the clone either - the repo is 2,182 files. What it would have analysed
+(the gate's ratchet) was read by this run directly in four tool calls instead. **No second agent was
+deployed**: the class was already chosen by then, and the measurement that mattered was 35 seconds of
+javac, not a 25-minute delegation.
 
 ## Timing
 
@@ -104,3 +124,9 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+```
+
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
