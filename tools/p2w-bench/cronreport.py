@@ -465,13 +465,21 @@ def corpus_total():
     row short of it on 1 Dec 2026 (213 against 214), and a report that quotes a different denominator
     from the tool the next cron reads is a report two runs will disagree about.
     """
-    try:
-        n = len([f for f in os.listdir("/scratch/work/p2w/out") if f.endswith(".docx")])
-        if n:
-            return n
-    except Exception:
-        pass
-    return len(rank_scores(RANK)) or 0
+    # THE LARGEST COUNT IS THE CORPUS, NOT THE FIRST ONE. A fresh pod builds only the .docx a run
+    # actually needs, so /scratch/work/p2w/out can be a partial build - measured 1 Dec 2026 at 128
+    # .docx against 214 .pdf in the corpus, and the report printed "214 of 128 measured in Google".
+    # stage.py already takes the corpus pdfs as the corpus; this now agrees with it instead of
+    # printing a denominator smaller than its own numerator.
+    cands = []
+    for d, ext in (("/scratch/work/p2w/out", ".docx"), ("/scratch/work/p2w/corpus", ".pdf")):
+        try:
+            n = len([f for f in os.listdir(d) if f.endswith(ext)])
+            if n:
+                cands.append(n)
+        except Exception:
+            pass
+    cands.append(len(rank_scores(RANK)) or 0)
+    return max(cands)
 
 
 def gverify():
