@@ -3151,14 +3151,14 @@ pass after the next :40 slot with the class table unmoved.
 
 **18:08 pass - nothing stopped, the slot is alive, and the txt leg moved again.** health.py reads all five
 stages done or moving: measure-google done 214 of 214 at 0.6 h, matrix done 214 of 214 at 4.3 h with 212 of
-214 results carrying the engine in the tree, classify moving at 1.2 h, fix moving with 6 attempts in 3 h and
-a 0.6 h age, txt moving at 210 clean and 4 failing with a 0.8 h age. health.py --stalled exits 0. Nothing
+214 results carrying the engine in the tree, classify moving at 1.2 h, fix moving with an attempt count that climbed from 6 to 7 through
+the pass and a 0.1 h age, txt moving at 210 clean and 4 failing with a 0.8 h age. health.py --stalled exits 0. Nothing
 was paused, deleted, recreated, reopened or force-released, and no slot was touched.
 
 **The trend row is still flat on the two counts that matter, and the attempt count is beside it.** progress.py
 appended nothing because today's row is already committed; it prints docx open 116 -> 116, txt failing 5 -> 5,
 google 206 -> 206, google clean 48 -> 52 against 2026-11-30. docx open has now read 116 on the 27, 28, 29, 30
-November rows and today's, so this is the fifth flat docx row. health.py puts the fixer at 6 attempt(s) in 3 h.
+November rows and today's, so this is the fifth flat docx row. health.py put the fixer at 6 attempt(s) in 3 h on the first read and 7 on the second.
 The txt column is the exception and it is not flat: health.py reads 210 clean and 4 failing against the 5 in
 today's stored row, because the row was written before the last document cleared and progress.py will not
 rewrite a row it already has. I did not edit it - that is progress.py's row, and tomorrow's row will carry 4.
