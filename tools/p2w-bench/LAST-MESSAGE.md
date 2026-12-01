@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-01 06:52
+# Fixer report - 2026-12-01 05:29
 
 ```
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 06:52 → running IST · 3 min**
+**01 Dec 2026 · slot 05:29 → running IST · 1h 27m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 7.7 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 06:52 vs TIMELINE.jsonl records the claim at 03:19, so the window was reset and the duration is short |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 1 vs ATTEMPTS.json history 2; .txt age: measured 7.7 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 05:29 vs TIMELINE.jsonl records the claim at 03:19, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -34,6 +34,7 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
+| 05:29 | **lead** | 0/None | t12_word_invention is a duplicated container, not invented text: TxtWriter dedupes consecutive paragraph lines (TxtWriter.java:565-568) but never hands that ledger to appendTable, so a run the model p |
 | 06:52 | **lead** | 0/None | guarded 30NOV patch re-measured: 5 of 6 solo-18 docs worse in LibreOffice (303 0.00->0.62, 341 0.00->7.55), 0 better. HALFPAIR variant built and refuted: 3 worse, 0 better (324 0.00->4.81, 341 0.00->6 |
 
 ## Why nothing moved, in this run's own words
@@ -69,11 +70,6 @@ Measured, not asserted: self-check disagreements **4 -> 3** from that fix alone,
 rewriting the stale charter (`charter.py --write` - the charter claimed 48 clean where the store says 51).
 Negative control, run outside the edited file: a genuinely missing path is still reported.
 
-Note on the Subagents table: the two explorations this run are recorded in `HANDOFF.json` as
-`18_dStatus-01` and `18_dHalfpair-02`. They fall outside the window the table counts because the pod
-restarted mid-run and `round.py --heartbeat` reset the run window to 06:52 after they had already run.
-The self-check records the same reset as a disagreement. Nothing is missing from the ledger; the window moved.
-
 ## The open lead, stated so the next run can take it
 
 Take the border pair out of the row's border-box entirely - a borderless row plus a drawn rule - so there
@@ -99,16 +95,20 @@ never real.
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dStatus-01` | Determine the exact status of the guarded 30NOV row- | 00:30 | - | - |
+| `18_dHalfpair-02` | Build and measure a half-pair, no-fill-back variant  | 00:31 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 06:52 → running · 3 min |
+| Slot window | 05:29 → running · 1h 27m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 12 |
-| Silences over 2 min | 0 |
+| Tool beats | 45 |
+| Longest silence | **49.1 min** — from 06:03:51, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -116,8 +116,11 @@ never real.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `############` |
-| report - the report and the chain | **1 min** | `##########` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **5 min** | `#` |
+| fix - diagnose and change the engine | **49 min** | `############` |
+| measure or build - a conversion, screen or compile writes no beacon | **28 min** | `#######` |
+| report - the report and the chain | **2 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change |
