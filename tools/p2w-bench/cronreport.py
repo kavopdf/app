@@ -88,13 +88,43 @@ def txt_state():
     return len(rows), clean, len(rows) - clean
 
 
+def _current_engine():
+    """The engine id the corpus in the tree was built by, or "" when this pod has no corpus."""
+    try:
+        return (json.load(open("/scratch/work/p2w/.stamp", encoding="utf-8")).get("engine") or "")[:16]
+    except Exception:
+        return ""
+
+
+def _is_current(j, now):
+    """A FILE ON DISK IS NOT A MEASUREMENT - the same rule gverify.py:_done() has applied since 21 Nov.
+
+    Measured 1 Dec 2026: this counted every .json in benchmarks/gverify with no engine filter and
+    printed "206 of 214 measured in Google" over a directory in which 146 verdicts described an older
+    engine, while gverify.py --report and stage.py both read 68 on the engine in the tree. The report
+    would have told the next cron that the measurement was nearly finished and the matrix was due.
+    A verdict is counted only when it carries the engine now in the tree. A result with no stamp is
+    not counted: nobody can say which engine it measured. No stamp on this pod (no corpus built yet)
+    means nothing can be checked, so the legacy count is kept rather than printing a false zero.
+    """
+    if j.get("status") == "page_count_refused":
+        return True          # a recorded outcome, not a measurement of an engine - gverify.py:_done()
+    if not now:
+        return True
+    e = j.get("engine") or ""
+    return bool(e) and (e == now or now.startswith(e) or e.startswith(now))
+
+
 def google_state():
     scored, refused, clean = 0, 0, 0
     failed_by = {}
+    now = _current_engine()
     for f in sorted(glob.glob(GV + "/*.json")):
         try:
             j = json.load(open(f, encoding="utf-8"))
         except Exception:
+            continue
+        if not _is_current(j, now):
             continue
         if j.get("status") == "page_count_refused":
             refused += 1
@@ -126,7 +156,9 @@ def _checks_applied():
     report kept saying "passes all 42" over documents that had never been asked the other five questions.
     A mixed set is stated as mixed, because one number cannot describe two standards.
     """
-    totals = sorted({v.get("total") for v in _gv_results().values() if v.get("total")})
+    now = _current_engine()
+    res = {k: v for k, v in _gv_results().items() if _is_current(v, now)}
+    totals = sorted({v.get("total") for v in res.values() if v.get("total")})
     if not totals:
         return "unknown"
     if len(totals) == 1:
@@ -135,8 +167,14 @@ def _checks_applied():
 
 
 def _on_current():
-    """How many scored documents carry the current (largest) check count."""
+    """How many scored documents carry the current (largest) check count.
+
+    Over the same documents the Google column is over: a verdict from an older engine is not part of
+    this report at all, so it cannot be part of a row that describes this report's own denominators.
+    """
     res = _gv_results()
+    now = _current_engine()
+    res = {k: v for k, v in res.items() if _is_current(v, now)}
     totals = [v.get("total") for v in res.values() if v.get("total")]
     if not totals:
         return 0
@@ -156,10 +194,13 @@ def scored_names():
     always used this denominator; the report now does too.
     """
     names = set()
+    now = _current_engine()
     for f in sorted(glob.glob(GV + "/*.json")):
         try:
             j = json.load(open(f, encoding="utf-8"))
         except Exception:
+            continue
+        if not _is_current(j, now):
             continue
         if j.get("status") == "page_count_refused":
             continue
@@ -169,6 +210,7 @@ def scored_names():
 
 def lo_failed_by(names=None):
     out = {}
+    now = _current_engine()
     for f in sorted(glob.glob(GLO + "/*.json")):
         if names is not None and os.path.basename(f)[:-5] not in names:
             continue
@@ -176,6 +218,8 @@ def lo_failed_by(names=None):
             j = json.load(open(f, encoding="utf-8"))
         except Exception:
             continue
+        if not _is_current(j, now):
+            continue          # an older engine's .docx - see gverify.py --matrix, "Which engine each half"
         for k, v in (j.get("checks") or {}).items():
             if v.get("ok") is False:
                 out[k] = out.get(k, 0) + 1
@@ -366,6 +410,23 @@ def classifier():
     return "\n".join(L)
 
 
+def corpus_total():
+    """The number of documents in the corpus.
+
+    gverify.py counts the .docx the corpus build wrote (its `_names()`), and that is the count its
+    --plan prints against, so it is the one this report must print against too. RANKING.csv is one
+    row short of it on 1 Dec 2026 (213 against 214), and a report that quotes a different denominator
+    from the tool the next cron reads is a report two runs will disagree about.
+    """
+    try:
+        n = len([f for f in os.listdir("/scratch/work/p2w/out") if f.endswith(".docx")])
+        if n:
+            return n
+    except Exception:
+        pass
+    return len(rank_scores(RANK)) or 0
+
+
 def gverify():
     d, t = stamp()
     scored, refused, gclean, gf = google_state()
@@ -373,6 +434,8 @@ def gverify():
     names = scored_names()
     lf = lo_failed_by(names)
     lclean = 0
+    lpairs = 0
+    _now = _current_engine()
     for f in sorted(glob.glob(GLO + "/*.json")):
         if os.path.basename(f)[:-5] not in names:
             continue
@@ -380,6 +443,9 @@ def gverify():
             j = json.load(open(f, encoding="utf-8"))
         except Exception:
             continue
+        if not _is_current(j, _now):
+            continue
+        lpairs += 1
         if not any(v.get("ok") is False for v in (j.get("checks") or {}).values()):
             lclean += 1
     gaps = sorted(((c, n, lf.get(c, 0)) for c, n in gf.items()), key=lambda x: -(x[1] - x[2]))
@@ -392,8 +458,16 @@ def gverify():
         pass
     L = ["# P2W Google Verify - Run Report", "",
          "**%s · %s IST%s**" % (d, t, (" · stage " + stage) if stage else ""), "",
-         "> %d of %d measured in Google, %d refused on page count. Google passes every check on %d;"
-         " LibreOffice on %d of the same %d." % (scored, scored + refused, refused, gclean, lclean, scored), "",
+         # THE DENOMINATOR IS THE CORPUS, NOT WHAT HAS BEEN MEASURED. `scored + refused` printed
+         # "60 of 60" on 1 Dec 2026 with 146 documents never measured at all - a report that reads as
+         # finished on the one number a reader checks first. The corpus size comes from RANKING.csv,
+         # which is where the rest of this generator gets it.
+         # MEASURED IS SCORED PLUS REFUSED - a refusal is a recorded outcome and gverify.py --plan
+         # counts it as done, so a headline quoting only `scored` reads lower than the tool the next
+         # cron plans against ("60 of 214" against --plan's "68 of 214").
+         "> %d of %d measured in Google (%d scored, %d refused on page count). Google passes every"
+         " check on %d of the %d scored; LibreOffice on %d of the %d pairs measured on the same engine."
+         % (scored + refused, corpus_total(), scored, refused, gclean, scored, lclean, lpairs), "",
          # THE CHECK SET HAS GROWN AND NOT EVERY DOCUMENT HAS CAUGHT UP. "passes all 42" was a
          # hard-coded 42 that stopped being the standard when the set reached 47. Measured 24 Nov:
          # all 35 clean documents were scored against 42 checks, and all 62 documents scored against
@@ -411,7 +485,8 @@ def gverify():
          # so calling its column "clean" reports a state the user never sees - 89 documents
          # are called clean here that fail in the renderer they actually open. The number is
          # useful as a proxy that names a defect; it is not a verdict.
-         "| passes in LibreOffice (proxy, not the renderer the user opens) | **%d** |" % lclean,
+         "| passes in LibreOffice (proxy, not the renderer the user opens) | **%d** of %d |"
+         % (lclean, lpairs),
          ""]
     if gaps:
         L += ["## Checks Google fails and LibreOffice does not", "",
