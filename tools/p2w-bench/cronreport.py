@@ -166,6 +166,34 @@ def _checks_applied():
     return ", ".join(str(x) for x in totals) + " (mixed - a document is clean only against its own set)"
 
 
+def _clean_on_current():
+    """How many of the clean documents are clean against the FULL current check set.
+
+    "Clean in Google" counts a document that passed every check it was given. That is not the same
+    number for every document, because the check set has grown from 42 to 47 and a verdict taken at 42
+    never ran the five that arrived later.
+
+    Measured 1 Dec: of 51 clean documents, 44 were scored against 42 checks and 7 against 47. So 44 of
+    the 51 have never been asked the current question, and printing one "clean" figure lets a reader
+    take 51 as documents that pass everything the tool now checks. They are the best case of an older
+    standard, which is exactly what this file's own comment at "checks applied" warns about - and then
+    the number below it did not say so.
+
+    This returns the honest half: the documents that passed every check in the current set.
+    """
+    res = _gv_results()
+    now = _current_engine()
+    res = {k: v for k, v in res.items() if _is_current(v, now)}
+    totals = [v.get("total") for v in res.values() if v.get("total")]
+    if not totals:
+        return 0
+    cur = max(totals)
+    return sum(1 for v in res.values()
+               if v.get("status") != "page_count_refused"
+               and v.get("total") == cur
+               and not v.get("failed"))
+
+
 def _on_current():
     """How many scored documents carry the current (largest) check count.
 
@@ -481,6 +509,8 @@ def gverify():
          "| scored | **%d** |" % scored,
          "| refused on page count | **%d** |" % refused,
          "| clean in Google | **%d** |" % gclean,
+         # AND HOW MANY OF THOSE WERE ACTUALLY ASKED TODAY'S QUESTION.
+         "| of those, clean against the full current set | **%d** |" % _clean_on_current(),
          # LIBREOFFICE IS NOT A CLEAN DOCUMENT. It passes 125 of 190 where Google passes 36,
          # so calling its column "clean" reports a state the user never sees - 89 documents
          # are called clean here that fail in the renderer they actually open. The number is
