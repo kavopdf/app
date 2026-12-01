@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 18:13 → running IST · 5 min**
+**01 Dec 2026 · slot 18:13 → running IST · 12 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,7 +15,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dB-04 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
@@ -75,7 +75,7 @@
 
 | | |
 |:--|:--|
-| Measured | **15 min ago** |
+| Measured | **22 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **210** (98.1%) |
 | Failing at least one check | **4** |
@@ -84,16 +84,20 @@
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-05` | what in the header row's XML (vs a data row) could c | 18:25 | - | - |
+| `18_dB-04` | public OOXML/Docs rules that could make only a table | 18:25 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 18:13 → running · 5 min |
+| Slot window | 18:13 → running · 12 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 5 |
-| Silences over 2 min | 0 |
+| Tool beats | 15 |
+| Longest silence | **6.2 min** — from 18:19:36, after `lastmessage.py: running report.py for the numbers` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -101,9 +105,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| record - attempt, handoff, class rows | **1 min** | `######` |
-| report - the report and the chain | **2 min** | `##########` |
-| other - not attributed to a tool | **1 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `###########` |
+| record - attempt, handoff, class rows | **1 min** | `###` |
+| report - the report and the chain | **2 min** | `#####` |
+| other - not attributed to a tool | **1 min** | `###` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 

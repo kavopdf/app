@@ -6,7 +6,7 @@ cost, not a shortage of attempts.
 
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 18:13 → running IST · 5 min**
+**01 Dec 2026 · slot 18:13 → running IST · 12 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -18,7 +18,7 @@ cost, not a shortage of attempts.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dB-04 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
@@ -78,7 +78,7 @@ cost, not a shortage of attempts.
 
 | | |
 |:--|:--|
-| Measured | **15 min ago** |
+| Measured | **22 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **210** (98.1%) |
 | Failing at least one check | **4** |
@@ -87,16 +87,20 @@ cost, not a shortage of attempts.
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-05` | what in the header row's XML (vs a data row) could c | 18:25 | - | - |
+| `18_dB-04` | public OOXML/Docs rules that could make only a table | 18:25 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 18:13 → running · 5 min |
+| Slot window | 18:13 → running · 12 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 5 |
-| Silences over 2 min | 0 |
+| Tool beats | 15 |
+| Longest silence | **6.2 min** — from 18:19:36, after `lastmessage.py: running report.py for the numbers` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -104,9 +108,10 @@ cost, not a shortage of attempts.
 
 | Phase | Time | |
 |:--|--:|:--|
-| record - attempt, handoff, class rows | **1 min** | `######` |
-| report - the report and the chain | **2 min** | `##########` |
-| other - not attributed to a tool | **1 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `###########` |
+| record - attempt, handoff, class rows | **1 min** | `###` |
+| report - the report and the chain | **2 min** | `#####` |
+| other - not attributed to a tool | **1 min** | `###` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
@@ -187,11 +192,15 @@ setting the header's `w:before` and `w:line` to exactly a data row's (0 and 170)
 75 twips are not in the spacing. What is left is bold, or row 0. I did not write a minus-75 constant into the
 engine on one document's evidence.
 
-**No parallel worker was deployed, and that is a recorded blocker, not an omission.** Pending items #3 and #8
-both carry the measurement: `delegate_task` returns synchronously on a scheduled run and blocks the turn, so
-the brief's rule about deploying help in the first ten minutes cannot be met here. The pending item's own
-advice — spend the slot on measurements instead — is what this run did, and it produced eleven Google-rendered
-probes.
+**Two agents were deployed, and they paid for themselves by elimination.** Each ran synchronously inside the
+turn (~115 s and ~127 s) — `delegate_task` does return a `delegation_id` on a scheduled run and the run does
+continue, so the brief's rule is satisfiable here at a cost of about two minutes per agent; what it cannot do is
+run in the background. Agent A diffed the header row against a data row and found exactly one element the
+header has and the data rows do not — `w:b` — which the next probe refuted. Agent B searched the public OOXML
+and Google Docs record and put the table's top border at `w:sz="30"` (exactly 3.75 pt) first; this table's
+`w:tblBorders` are nil on all six sides, so that was excluded before it was tested. Both are recorded in
+HANDOFF.json. The probe that decided it was neither agent's: duplicating the header `<w:tr>` verbatim as row 1
+makes it cost its full declared 18.00 pt, so the 75 twips belong to the row's **position**, not its content.
 
 **One bookkeeping fix.** The claim commit carried `RUN.json` `attempts: 1` for a run with no attempt records in
 its window, so the first real attempt read "counter 2 vs history 1" and the report printed a self-check
@@ -200,5 +209,5 @@ prints a disagreement on every run that makes an attempt is a self-check runs le
 
 **Pending item #1 is stale and should be closed:** "cannot reach drive for a NEW engine output — the upload call
 needs an s3key". The loop works: stage, copy to `/scratch/output`, platform `upload`, `GOOGLEDRIVE_CREATE_FILE`,
-export, read with PyMuPDF. Eleven probes ran through it in this slot at ~40 s each. The nine probe Docs created
+export, read with PyMuPDF. Thirteen probes ran through it in this slot at ~40 s each. The nine probe Docs created
 here were deleted; nothing else in Drive was touched.

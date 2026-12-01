@@ -22,10 +22,8 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| row-Explore-01 | row-pitch | Explore | measure what the guarded row-pitch patch buys and costs, document by d | 11:17 | the safe-to-land verdict | running |  |
-| 18_dExplore-04 | 18_displacement | Explore | what 18_displacement measures, the measured gap law, the engine sites  | 12:38 | 12:22 | running |  |
 | p2w Explore-01 | p2w 204 | Explore | why benchmarks/p2w.py stops at 204 of 213 and the minimal diff that re | 12:38 | 12:31 | running |  |
-| 18_dA-01 | 18_displacement | A | narrow the guarded row-border patch to the failing rows only | 21:16 | Read app/src/main/java + FINDINGS/18-DISPLACEMENT-GUARDED-PATCH-PRICED-AND-REVERTED-30NOV-fixer.md section 4. Produce an exact Java patch that engages only when the source pitch is off Google's 0.75pt grid AND the row is the first after a page break. State how many of the 214 corpus docs it would touch and why. Write to FINDINGS/. | running |  |
+| 18_dA-01 | 18_displacement | A | narrow the guarded row-border patch to the failing rows only | 21:16 | Read app/src/main/java + FINDINGS/18-DISPLACEMENT-GUARDED-PATCH-PRICED-AND-REVERTED-30NOV-fixer.md section 4. Produce an exact Java patch that engages only when the source pitch is off Google's 0.75pt grid AND the row is the first after a page break. State how many of the 214 corpus docs it would touch and why. Write to FINDINGS/. | landed | FINDINGS/18-LADDER-QUANTISATION-01DEC-fixer.md |
 | gateB-01 | gate | B | find or write the producer of benchmarks/RANKING.csv | 21:16 | The commit gate's third leg reads benchmarks/RANKING.csv and no script is known to write it. Find the producer in tools/ (grep for RANKING.csv), determine its exact command and inputs, and either run it or write the missing script. Report the exact command, its runtime, and whether regress.py --check then passes its third leg. | running |  |
 | 18_dA-02 | 18_displacement | A | Name the five documents that newly fail 01_page_count under ROW-BORDER | 00:25 | expected by 01:20 | running |  |
 | 18_dB-01 | 18_displacement | B | Can the row-pitch correction be gated on magnitude - fire only where c | 00:25 | expected by 01:20 | landed | FINDINGS/18-displacement-STEP-IS-0.50PT-PER-ROW-EXACT-01DEC-fixer.md |
@@ -41,21 +39,19 @@ unfinished work, not as a result.
 | 18_dA-03 | 18_displacement | A | measure Google's page-1 top drop on two solo-18 documents by Drive ren | 11:02 | 10:05 | running |  |
 | 60_tA-01 | 60_text_column_right_edge | A | root-cause the largest class with no verdict | 11:02 | 10:05 | landed | FINDINGS/60-vs-53-DEJAVU-SERIF-IS-UNSATISFIABLE-01DEC-fixer.md |
 | 18_dA-04 | 18_displacement | A | is today's row-pitch finding a duplicate, and has the dither already b | 13:41 | 13:52 | running |  |
-| 18_dB-02 | 18_displacement | B | where in DocxWriter/PdfToWord is a table first row's y decided, and wh | 13:44 | 13:47 | running |  |
+| 18_dB-02 | 18_displacement | B | where in DocxWriter/PdfToWord is a table first row's y decided, and wh | 13:44 | 13:47 | landed | FINDINGS/18-LADDER-QUANTISATION-01DEC-fixer.md |
 | 18_dB-03 | 18_displacement | B | is the 0.8f rowTopPt lead real, which pass builds 341's table, before/ | 14:40 | 14:03 | running |  |
 | p2w general-purpose-01 | p2w 204 | general-purpose | why benchmarks/p2w.py stops at 204 of 213 and the minimal diff that re | 15:52 | 12:34 | landed | FINDINGS/INSTRUMENT-FAILURE-RETIREMENT-01DEC-fixer.md |
 | 60_tA-02 | 60_text_column_right_edge | A | what DocxWriter does with a DejaVu face name and what Google substitut | 17:38 | 17:33 | running |  |
 | 60_tB-01 | 60_text_column_right_edge | B | whether word/fontTable.xml can satisfy 53_embedded_faces and what the  | 17:38 | 19:02 | landed | FINDINGS/60-vs-53-DEJAVU-SERIF-IS-UNSATISFIABLE-01DEC-fixer.md |
+| 18_dA-05 | 18_displacement | A | what in the header row's XML (vs a data row) could cost 75 twips - exh | 18:25 | 18:47 | running |  |
+| 18_dB-04 | 18_displacement | B | public OOXML/Docs rules that could make only a table's first row lose  | 18:25 | 18:50 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `11:02` agent deployed: 18_displacement / A - measure Google's page-1 top drop on two solo-18 documents by Drive render
-- `11:02` agent deployed: 60_text_column_right_edge / A - root-cause the largest class with no verdict
-- `11:04` attempt 22 on t12_word_invention -> kept
-- `11:39` attempt 177 on 18_displacement -> lead
 - `13:30` attempt 178 on 18_displacement -> lead
 - `13:32` attempt 179 on 18_displacement -> lead
 - `13:40` attempt 180 on 18_displacement -> reverted
@@ -77,6 +73,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:38` agent landed: 60_text_column_right_edge / A -> FINDINGS/60-vs-53-DEJAVU-SERIF-IS-UNSATISFIABLE-01DEC-fixer.md
 - `17:38` agent landed: 60_text_column_right_edge / B -> FINDINGS/60-vs-53-DEJAVU-SERIF-IS-UNSATISFIABLE-01DEC-fixer.md
 - `18:13` attempt 182 on 18_displacement -> lead
+- `18:25` agent deployed: 18_displacement / A - what in the header row's XML (vs a data row) could cost 75 twips - exhaustive di
+- `18:25` agent deployed: 18_displacement / B - public OOXML/Docs rules that could make only a table's first row lose 75 twips
+- `18:25` agent landed: 18_displacement / A -> FINDINGS/18-LADDER-QUANTISATION-01DEC-fixer.md
+- `18:25` agent landed: 18_displacement / B -> FINDINGS/18-LADDER-QUANTISATION-01DEC-fixer.md
 
 ## Where the rest of the state lives
 

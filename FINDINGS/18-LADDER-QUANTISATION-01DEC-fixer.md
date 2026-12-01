@@ -2,7 +2,7 @@
 
 **Measured 01 Dec 2026, fixer run 17:55 IST. Engine `2d7332b40254490c` (tree unmodified, nothing under
 `app/` changed, nothing committed for the engine). One document: `72_bank_statement_no_rules_right_amounts`.
-Eleven probe `.docx` files, each a byte-level edit of the engine's own output, each rendered by Google Docs
+Thirteen probe `.docx` files, each a byte-level edit of the engine's own output, each rendered by Google Docs
 (create Doc → export PDF) and read back with PyMuPDF. No LibreOffice number is used anywhere below.**
 
 ## 0. The answer in one paragraph
@@ -95,6 +95,35 @@ refutes a cheaper explanation:
 That is the next run's first measurement and it is cheap: three probes, about two minutes each. It is worth
 more than the ladder fix — it is 3.42 of the 3.42 pt that 72 fails on.
 
+### 4b. Two more probes, and two agents: the deficit belongs to the row's POSITION
+
+| probe | change | result |
+|:--|:--|:--|
+| N | `<w:b/>` deleted from the header row's five runs, nothing else | **14.25 pt — bold REFUTED** |
+| O | the header `<w:tr>` block duplicated verbatim and inserted as row 1 | the first data row moves down by **exactly 18.00 pt** |
+
+O is the decisive one. The copy carries the same `w:trPr`, the same `w:before="348"`, the same `w:line="12"`,
+the same bold, the same cells — and it costs its full declared 18.00 pt, while the original costs 14.25. So the
+75 twips are a property of being **the first row of the table**, not of the row's content, its spacing or its
+weight. That also kills the "content-driven" reading I had written here before O was run.
+
+Two agents were deployed on this and both top candidates are now excluded by facts already in hand:
+
+* **Agent A** (XML diff, `FINDINGS/…` and `/scratch/output/header-row-diff.md`): exactly one element is present
+  in the header and absent from all 17 data rows — `w:b` — and probe N refutes it. Its second finding stands and
+  matters: both rows are *exactly saturated* (`348+12 = 360 = trHeight`; `170+170 = 340 = trHeight`), so no
+  function of `(trHeight, before, line)` can produce a row-local −75.
+* **Agent B** (public OOXML/Docs record): first candidate was `w:tblBorders/w:top` at `w:sz="30"` = 3.75 pt
+  booked inside row 1. **This table's `w:tblBorders` are `w:val="nil"` on all six sides**, so that is excluded
+  before it is tested. Its second candidate — Google's importer treating row 1 as a header and never writing a
+  `minRowHeight` for it — is the live one, and its third (a shifted top edge rather than a shorter row) is
+  excluded by probe O, which compares two rows with identical within-row spacing.
+
+**Next probe, with its prediction written first:** set `w:trPr/w:tblHeader` on row 1 (a one-field change; it is
+absent today). If the header role is what suppresses the floor, the row goes to **18.00 pt** and the first data
+row moves down **+3.75 pt** with every pitch unchanged. If it stays 14.25, the role is not it and the remaining
+difference is the position itself, which no XML field names.
+
 **What is NOT established:** whether the −75 tw is a property of every header row or of this one. `pD` shows
 that declaring `trHeight` 75 twips above the intended height corrects this row, but one document cannot tell a
 law from a coincidence, and a −75 constant written into the engine on this evidence would be exactly the kind
@@ -129,7 +158,7 @@ a measured cost, not a shrug.
 `GOOGLEDRIVE_CREATE_FILE(name, mimeType="application/vnd.google-apps.document",
 file_to_upload={name, mimetype, s3key}, parent_folder_id="1OoSHtsv-qEUwk8CnNa9d5hsCKu8PFeij")` →
 `GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE(fileId, mimeType="application/pdf")`. The export lands at
-`/scratch/downloads/composio/<name>.pdf` and is read with PyMuPDF. Eleven probes ran in this loop inside this
+`/scratch/downloads/composio/<name>.pdf` and is read with PyMuPDF. Thirteen probes ran in this loop inside this
 run, each about 40 s end to end. **The `.docx` side is measurable in Google in a slot** — pending item #1
 ("cannot reach drive for a NEW engine output") is stale as of 26 Nov and is closed by this run's evidence.
 The probe Google Docs created here are deleted; nothing else in Drive was touched.
