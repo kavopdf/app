@@ -1,22 +1,5 @@
 [
  {
-  "agents": [
-   "72WHVVHM1G8J9A44JC9K8F8VZX",
-   "0K3CZA5V1E9A5AT051CEY213Z3"
-  ],
-  "attempts": 4,
-  "class": "47_margins",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": null,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "02:22",
-  "started_ts": 1795899128.6086183,
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "started": "03:13",
   "started_ts": 1795902204.1975274,
   "ended": "(never)",
@@ -815,6 +798,21 @@
   "obstacles_cleared": 0,
   "started": "16:59",
   "started_ts": 1796124593.8578336,
+  "ended_how": "killed - slot cleared by a force release"
+ },
+ {
+  "started_ts": 1796129031.0750945,
+  "started": "18:13",
+  "window_for_claim": 1796129031.0750945,
+  "ended_ts": null,
+  "ended": "(never)",
+  "attempts": 1,
+  "kept": 0,
+  "agents": [
+   "18_dA-05",
+   "18_dB-04"
+  ],
+  "docs_improved": 0,
   "ended_how": "killed - slot cleared by a force release"
  }
 ]

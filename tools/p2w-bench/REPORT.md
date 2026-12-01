@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 18:13 → running IST · 13 min**
+**01 Dec 2026 · slot 18:13 → 18:28 IST · 14 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,7 +15,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dB-04 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
@@ -26,8 +26,7 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (56 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - taken from the pending list (56 still open), not a new class |
 
 ## What was tried
 
@@ -75,7 +74,7 @@
 
 | | |
 |:--|:--|
-| Measured | **23 min ago** |
+| Measured | **24 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **210** (98.1%) |
 | Failing at least one check | **4** |
@@ -93,9 +92,9 @@
 
 | | |
 |:--|:--|
-| Slot window | 18:13 → running · 13 min |
+| Slot window | 18:13 → 18:28 · 14 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 15 |
+| Tool beats | 20 |
 | Longest silence | **6.2 min** — from 18:19:36, after `lastmessage.py: running report.py for the numbers` |
 | Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
@@ -105,15 +104,17 @@
 
 | Phase | Time | |
 |:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
 | measure or build - a conversion, screen or compile writes no beacon | **6 min** | `##########` |
 | record - attempt, handoff, class rows | **1 min** | `##` |
 | report - the report and the chain | **4 min** | `#######` |
-| other - not attributed to a tool | **1 min** | `###` |
+| other - not attributed to a tool | **1 min** | `##` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 - `18_displacement -> lead`
 - `header probes: trHeight +1/-1`
+- `fixer released (forced)`
 ## Best results this round
 
 | Document | Before | After | Change |
