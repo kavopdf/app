@@ -2,12 +2,12 @@
  "started_ts": 1796117700,
  "started": "15:05",
  "window_for_claim": 1796117700,
- "ended_ts": null,
- "ended": null,
+ "ended_ts": 1796120590.3548198,
+ "ended": "15:53",
  "attempts": 4,
  "kept": 0,
  "agents": [
-  "p2w general-purpose-01"
+  "p2wA-01"
  ],
  "docs_improved": 0
 }
