@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-01T10:26:30",
- "engine": "4fb03904",
+ "ran_at": "2026-12-01T20:23:49",
+ "engine": "00851c15+d2530663bb",
  "layers": {
   "ground_truth": {
    "status": "not-run",
@@ -33,6 +33,6 @@
  "published_by": "tools/p2w-bench/rank.py",
  "publish_notes": [
   "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
-  "corpus stamp engine 2d7332b40254490c == tree 2d7332b40254490c"
+  "corpus stamp engine 6379559daf7bdc6b == tree 6379559daf7bdc6b"
  ]
 }

@@ -7615,6 +7615,30 @@ public final class DocxWriter {
         BASE14.put("liberation serif", "Times New Roman");
         BASE14.put("liberationmono", "Courier New");
         BASE14.put("liberation mono", "Courier New");
+        // DEJAVU, 01 Dec. Google Docs has no DejaVu face, so a run named
+        // "DejaVuSerif" is substituted by Arial - a SANS face 14.13 % narrower over
+        // real prose - and every line the PDF drew to the column's right edge stops
+        // short of it. That is what 60_text_column_right_edge charges, and it is why
+        // 48 of 206 documents fail it while their .docx names the page's own face.
+        // Renaming to a face Google HAS is the only lever, because the width is
+        // decided by the renderer's face, not by anything else in the .docx.
+        //
+        // Which face: measured with fontTools over printable ASCII at 1 em, and then
+        // re-weighted by the letter frequency of three real prose samples (business,
+        // legal, technical), because ASCII-weighting overstates the shortfall on a
+        // face whose uppercase and rare glyphs are wide - DejaVu is exactly that.
+        //   DejaVu Serif 58.8145 ASCII / prose baseline
+        //   Libre Baskerville 57.0950 = -2.92 % ASCII, +0.00 % prose, worst sample
+        //     +0.46 %, x-height 0.530 against DejaVu's 0.536
+        //   Noto Serif 51.9920 = -11.60 % ASCII, -6.62 % prose
+        //   Arial (what Google substitutes today) = -13.06 % prose
+        // Libre Baskerville is the only face in Google Fonts' serif catalogue that
+        // lands the right edge where the page put it, and it is in Docs' font menu.
+        // The Georgia clone (Gelasio) and the Times clone (Tinos) are metric
+        // compatible with Georgia and Times, which is irrelevant here: DejaVu Serif is
+        // far wider than both, and they measure -14.16 % and -22.26 % on prose.
+        BASE14.put("dejavuserif", "Libre Baskerville");
+        BASE14.put("dejavu serif", "Libre Baskerville");
     }
 
     /** Points to whole twips, the unit every w:* length uses. */

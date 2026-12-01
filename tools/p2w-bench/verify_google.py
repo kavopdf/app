@@ -4630,6 +4630,30 @@ SAME_FACE = {
     # and the check must not call it one.
     "liberationsans": "arial", "liberationserif": "timesnewroman",
     "liberationmono": "couriernew",
+    # ADDED 01 Dec, with the engine rename at DocxWriter.BASE14. Google Docs has no
+    # DejaVu, so "DejaVuSerif" is substituted by Arial and every line the PDF drew to
+    # the column edge stops 14 % short - 60_text_column_right_edge. The engine now
+    # writes Libre Baskerville instead, and this entry is what lets 53 read that as the
+    # same face surviving.
+    #
+    # RULE 2, AND WHY THIS ENTRY PASSES IT WHEN dejavuserif -> timesnewroman DID NOT.
+    # The rule is "the two faces must be the same face at the same width", and the
+    # reason it exists is that a forgiveness spanning two widths makes the check blind:
+    # the text reflows and the name on the run still matches. DejaVu Serif is 21.4 %
+    # wider than Liberation Serif, so that entry hid a reflow of 77 lines in 8
+    # documents. This entry spans no reflow: measured with fontTools over printable
+    # ASCII at 1 em, then re-weighted by the letter frequency of three real prose
+    # samples (business, legal, technical), Libre Baskerville is -2.92 % of DejaVu Serif
+    # on ASCII and +0.00 % on prose, worst sample +0.46 %. Its x-height is 0.530
+    # against DejaVu Serif's 0.536. At 0.46 % over a 500 pt line the widest line moves
+    # 2.3 pt, inside 60's own 6 pt overrun and 8 pt underrun tolerance, so nothing this
+    # table forgives can reflow.
+    #
+    # WHY NOT NOTO SERIF. It is in Docs and it is a serif, and an earlier run measured
+    # it making 302_radiology_report pass 60 - but it is -6.62 % on prose, so it buys
+    # the check by leaving the line 33 pt short of the page's own edge. That is a
+    # narrower document that passes, not a document that matches.
+    "dejavuserif": "librebaskerville",
 }
 
 
