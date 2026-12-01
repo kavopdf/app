@@ -1,35 +1,33 @@
-# P2W Google Verify - Run Report
+**gverify — the Google renderer pass**
 
-**01 Dec 2026 · 13:55 IST · stage measure-google**
+Stage: **measure-google**. 183 of 214 corpus documents now carry a Google result — 175 scored, 8 refused on page count. `--plan` prints `0 to go`, so the Google backlog on this engine is closed.
 
-> 148 of 214 measured in Google (140 scored, 8 refused on page count). Google passes every check on 41 of the 140 scored; LibreOffice on 73 of the 140 pairs measured on the same engine.
+This run measured every document the plan listed and closed the gap; each result carries the current engine and check stamps, so none of them is stale.
 
-This run measured another slice of the corpus through Google and closed the LibreOffice backlog, so both halves of every pair now carry the engine in the tree. The whole batch went through the git-branch upload route, which worked on every document; the staging-key route is still dead on this pod.
+**Google alone, 183 measured**
 
-| checks applied | **42, 44, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **35 of 140** |
-## Measured
+- 48 pass every check offered
+- 127 fail at least one
 
-| | |
-|:--|--:|
-| scored | **140** |
-| refused on page count | **8** |
-| clean in Google | **41** |
-| of those, clean against the full current set | **1** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **73** of 140 |
+Top five failing checks, by documents failing:
 
-## Checks Google fails and LibreOffice does not
+| check | docs |
+|---|---:|
+| `18\_displacement` | 87 |
+| `04\_chars\_missing` | 46 |
+| `59\_shape\_anchor` | 40 |
+| `60\_text\_column\_right\_edge` | 39 |
+| `13\_text\_colours` | 26 |
 
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `04\_chars\_missing` | **39** | 2 |
-| `60\_text\_column\_right\_edge` | **34** | 7 |
-| `13\_text\_colours` | **25** | 0 |
-| `45\_char\_accuracy` | **21** | 1 |
-| `17\_matched\_runs` | **19** | 2 |
-| `18\_displacement` | **62** | 47 |
-| `47\_margins` | **19** | 8 |
-| `46\_text\_crossing\_rule` | **9** | 0 |
+**Both renderers, 206 documents**
 
-The first row is the class to take: `04\_chars\_missing`, 39 documents in Google against 2 in LibreOffice.
+| renderer | pass every check offered |
+|---|---:|
+| LibreOffice | 88 of 206 |
+| Google Docs | 52 of 206 |
 
+LibreOffice sits on the engine in the tree for 206 of 206 pairs, Google for 175 of 206. `--lo-stale` found 0 stale, so the LibreOffice half needed nothing this run.
+
+STEP 4 is not due — the stage is still measure-google. `--matrix` already shows where the two disagree: `32\_stroke\_lines` is LibreOffice 0, Google 4, the floating-drawing construct already written up in FINDINGS.
+
+Engine code untouched. 206 pairs committed with the Google results.

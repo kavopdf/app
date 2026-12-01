@@ -2,7 +2,7 @@
  "name": "table-with-merged-cells",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-01T02:21:45",
+ "at": "2026-12-01T09:10:40",
  "passed": 47,
  "total": 47,
  "failed": [],
@@ -13,6 +13,6 @@
   "bad_pages": [],
   "runs_matched": 87
  },
- "engine": "a05b20eb05fe0fc8",
- "checks": "390200-1796090075"
+ "engine": "2d7332b40254490c",
+ "checks": "390200-1796115477"
 }
