@@ -3136,3 +3136,15 @@ a wedged run, and deleting one puts the silent-dead failure back.
 verify_google.py, verify_txt.py, regress.py and progress.py are unmodified; stage.py --set was not called;
 no past row of PROGRESS.md was edited; no Drive file was read or deleted; no cron was paused; no slot was
 force-released.
+
+**15:10 addendum to this pass - the picture moved inside it, and it moved the right way.** Between the
+health.py read at 15:01 and the one at 15:10 the Google measurement finished: measure-google went from 183
+of 214 to 214 of 214. Two consequences, both read rather than assumed. First, `fix` stopped being the red
+row without anything being touched - status.py now reads WORKING with a beacon 6 minutes old on the same run
+that started 14:39, so that run was silent, not dead, and the decision above not to force-release it is
+confirmed by the run's own beacon. Second, `classify` became the stopped row: stage.py now reads "classify
+154 failing documents - the table is older than the results", and health.py puts the class table at 16.6 h
+against a 6 h threshold. That is the expected shape of the handover - the table was correct while the pass
+was incomplete and is overdue the moment it completes - and the classifier cron at :40 owns it, which this
+watchdog cannot see or move. Nothing was done to it. What would overturn: classify still stopped on the
+pass after the next :40 slot with the class table unmoved.
