@@ -406,3 +406,5 @@
 | 01 Dec 07:27 | fixer | attempt | t12_word_invention -> lead (0/? moved) |
 | 01 Dec 08:06 | fixer | claim | fixer claimed the slot |
 | 01 Dec 08:50 | fixer | attempt | 18_displacement -> lead (0/? moved) |
+| 01 Dec 08:21 | baseline | claim | baseline claimed the slot |
+| 01 Dec 08:21 | baseline | stale-claim | baseline slot was stale (305 min) - the previous run ended without releasing it |

@@ -16393,6 +16393,7 @@
 {"t": 1796092515.0551748, "ist": "08:05:15", "ev": "beat", "d": "corpus-slice: 40 of 48 converted"}
 {"t": 1796092515.2216983, "ist": "08:05:15", "ev": "beat", "d": "corpus-slice: 48 of 48 converted"}
 {"t": 1796092517.779008, "ist": "08:05:17", "ev": "beat", "d": "pod-prep warm check + install gate"}
+{"t": 1796093462.3059285, "ist": "08:21:02", "ev": "claim", "d": "baseline claimed the slot"}
 {"t": 1796094010.1851578, "ist": "08:30:10", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
 {"t": 1796094032.247759, "ist": "08:30:32", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
 {"t": 1796094034.274054, "ist": "08:30:34", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
