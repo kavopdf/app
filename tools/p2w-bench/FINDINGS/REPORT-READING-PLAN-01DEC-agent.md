@@ -65,3 +65,35 @@ worth reading *instead of* the work in HANDOFF.
 spacer as the cause of the 84-document regression (measured 47.48 -> 47.48), and share@5px being
 inverted (refuted by `p2w.py:1053`, which returns "none" when share5 <= 1.0). **Both looked airtight
 from a distance and neither survived contact with the code.**
+
+
+## Read so far, oldest first
+
+**18-21 Nov, 8 reports.** Every one of them opens the same way: *"No change was kept this run."* The
+reasons they give are worth knowing because they are the reasons a run still gives today:
+
+| date | slot | the run's own reason |
+|---|---|---|
+| 20 Nov 04:59 | 19 min | "the thing three runs could not get past is now solved" |
+| 20 Nov 05:51 | 44 min | "found out why four runs could not keep one. The rule cla[imed]..." |
+| 20 Nov 08:52 | 32 min | "the reason is worth more than the change would have been" |
+| 20 Nov 09:58 | 45 min | "The numbers below say what was tried" |
+| 21 Nov 02:52 | 44 min | "the mechanism is proved in Google, the patch is writte[n]" |
+| 21 Nov 03:57 | 39 min | "the blast radius is proved over[n]..." |
+
+**The shape has not changed in eleven days.** A mechanism is proved, a patch is written, the blast radius
+is measured, and nothing is kept. **That is why the 01 Dec reports say the same thing as the 18 Nov ones,
+and it is the strongest argument that the problem is not any individual patch but the cost of landing one**
+- which is what `score-slice.py --changed-only` and `gvbatch.py --from-changed` now cut from ~77 minutes to
+~16.
+
+**13 reports contain a claim of the form "X is fixed/clean/passes".** None of them names a document that can
+be checked against today's `RANKING.csv` without first knowing which engine it was measured on, so none has
+been verified here. **A run that reads them must check the engine stamp before treating any of them as
+current** - that is exactly the trap `9d9ebe9` found in the "clean in Google" count, where 44 of 51 documents
+were scored against an older check set.
+
+## What is still unread
+
+**109 dated reports (21 Nov -> 01 Dec) and 45 undated files.** They are listed in `REPORT-INDEX.txt` in
+order. **Read oldest first.**
