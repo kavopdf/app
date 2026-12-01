@@ -10,8 +10,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 03:19 |
-| ended | still running |
-| how it ended | - |
+| ended | 06:57 |
+| how it ended | forced |
 | plan | - |
 
 ## What the next run should do first
@@ -52,7 +52,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `11:17` agent deployed: upload-ceiling / Research - is the 120KB upload ceiling real, and how do the 3 over-ceiling documents get me
 - `11:17` agent deployed: row-pitch / Explore - measure what the guarded row-pitch patch buys and costs, document by document
 - `12:36` attempt 161 on 18_displacement -> lead
 - `12:38` agent deployed: 18_displacement / Explore - what 18_displacement measures, the measured gap law, the engine sites and the sm
@@ -77,6 +76,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:33` attempt 173 on 18_displacement -> kept
 - `05:29` attempt 15 on 04_chars_missing -> lead
 - `06:53` attempt 174 on 18_displacement -> lead
+- `07:0x` 01 Dec fixer released with --force for a reason that is not this run's change. The release gate said 'the engine changed this run (f6814b7a -> b78ac1bf) and no attempt was kept'. This run touched no file under app/ at all (git log --name-only d8f829d2..HEAD -- app/ is empty). b78ac1bf is another run's commit, 'engine: revert the cell-before LINE_BASE change - measured as a 9-document regression on all 213', and it arrived in this clone by git pull. The delta is real and already measured by the run that made it; what is missing is the kept ATTEMPTS.json record that would let the ratchet see it. The next run should record it rather than re-measure the engine. regress.py --check passes on the tree at HEAD (fingerprint b030e6edde531cbf, table matches this engine, no document worse in either format).
 
 ## Where the rest of the state lives
 

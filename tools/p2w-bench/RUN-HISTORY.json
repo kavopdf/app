@@ -1,16 +1,5 @@
 [
  {
-  "started": "17:02",
-  "started_ts": 1795865562.4287133,
-  "ended": "(never)",
-  "ended_ts": null,
-  "attempts": 0,
-  "kept": 0,
-  "agents": [],
-  "docs_improved": 0,
-  "ended_how": "killed - never released the slot"
- },
- {
   "agents": [
    "18_dA-03",
    "60_tB-01"
@@ -829,5 +818,30 @@
   "docs_improved": 0,
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat"
+ },
+ {
+  "started_ts": 1796083150.2235682,
+  "started": "05:29",
+  "window_for_claim": 1796083150.2235682,
+  "ended_ts": null,
+  "ended": "(never)",
+  "attempts": 1,
+  "kept": 0,
+  "agents": [
+   {
+    "id": "18_dStatus-01",
+    "class": "18_displacement",
+    "angle": "Explore",
+    "status": "landed"
+   },
+   {
+    "id": "18_dHalfpair-02",
+    "class": "18_displacement",
+    "angle": "general-purpose",
+    "status": "landed"
+   }
+  ],
+  "docs_improved": 0,
+  "ended_how": "killed - slot cleared by a force release"
  }
 ]
