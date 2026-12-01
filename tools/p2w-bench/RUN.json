@@ -6,6 +6,17 @@
  "ended": null,
  "attempts": 1,
  "kept": 0,
- "agents": [],
+ "agents": [
+  {
+   "name": "page-count-refused-8",
+   "delegation_id": "2DAY8PR6G095VSWY5VTKRRDPE1",
+   "deployed": "2026-12-01 19:57",
+   "status": "partial",
+   "ran": "in-turn",
+   "duration_s": 1428,
+   "goal": "root-cause the 8 page_count_refused documents",
+   "result": "FINDINGS/PAGECOUNT-8-FOUR-MECHANISMS-01DEC-agent.md"
+  }
+ ],
  "docs_improved": 0
 }
