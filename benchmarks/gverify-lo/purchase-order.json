@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/purchase-order.pdf",
-  "render": "/scratch/tmp/lo-one-xqpicpnv/purchase-order.pdf",
+  "render": "/scratch/tmp/lo-one-_ulf5sjz/purchase-order.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "f4ce54f257d15f1c",
+  "engine": "a05b20eb05fe0fc8",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": -1.5,
-        "worst_dy": 5.5,
+        "worst_dy": 4.5,
         "med_dx": 0.6,
         "bad_pages": [
           0
@@ -280,5 +280,5 @@
   },
   "document": "purchase-order",
   "source_file": "/scratch/work/p2w/corpus/purchase-order.pdf",
-  "render_file": "/scratch/tmp/lo-one-xqpicpnv/purchase-order.pdf"
+  "render_file": "/scratch/tmp/lo-one-_ulf5sjz/purchase-order.pdf"
 }
