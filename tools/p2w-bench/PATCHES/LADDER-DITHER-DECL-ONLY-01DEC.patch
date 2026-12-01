@@ -1,0 +1,91 @@
+PATCH: the same ladder quantisation, DECLARATION ONLY - w:trHeight carries the rung,
+rowHeightTw is left alone so the cell placement and the flow charge do not move.
+MEASURED 01 Dec 2026, engine 9b513c173d621e60, Google, two documents.
+REFUTED - NOT APPLIED. It changes nothing that the first form did not:
+  72_bank_statement med_dy -1.0 -> -3.5 (identical to the full patch), worst 3.5 -> 4.3
+  74_balance_sheet med_dy 1.5 -> 0.8, worst 4.6 -> 3.9 (still fails).
+The 2.5 pt shift on 72 is therefore NOT the cell placement following the declaration.
+Apply with: git apply tools/p2w-bench/PATCHES/LADDER-DITHER-DECL-ONLY-01DEC.patch
+
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/scratch/work/DocxWriter.decl.java
+index efbc4cd1..e74b0d2d 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/scratch/work/DocxWriter.decl.java
+@@ -54,6 +54,11 @@ public final class DocxWriter {
+     private static final int ROW_RUNG_UNDER_TW = 10;
+     /** A row gives up a rung only when its own text leaves at least this much below it. */
+     private static final int FOOT_ROOM_MIN_TW = 100;
++    /**
++     * The rung Google lays a declared w:trHeight on: the nearest multiple of this many twips
++     * (0.75 pt). Measured, not assumed - see the quantisation block in the row loop.
++     */
++    private static final int ROW_LADDER_TW = 15;
+     /** The share of a table gap moved from w:line (Google draws 21.6 %) into w:before (1:1). */
+     private static final float SPACER_SPEND_FRAC = 0.70f;
+ 
+@@ -6441,6 +6446,10 @@ public final class DocxWriter {
+         // The height this table is really written at: the sum of the row heights below. It is
+         // what the page budget must read (see the flow charge after the loop).
+         int writtenRowsTw = 0;
++        // THE ROUNDING ERROR THE LADDER QUANTISATION HAS CARRIED SO FAR, in twips. Positive when
++        // the rows declared above have together been laid taller than the page drew them. See
++        // the quantisation block in the row loop for why it is carried rather than dropped.
++        int ladderResidualTw = 0;
+         // WHAT THE LAST ROW LEAVES UNDER ITS OWN TEXT - see the flow anchor after the table.
+         // Only the last row can be seen by the flow, because it is the only one the next
+         // paragraph is spaced from.
+@@ -6644,6 +6653,45 @@ public final class DocxWriter {
+                 // (see the note above on 404_sudoku_grid).
+                 rowHeightTw = Math.max(rowHeightTw, paraContentTw + ruleTwHere);
+             }
++            // THE DECLARATION IS QUANTISED TO THE RUNG GOOGLE LAYS, AND THE ERROR IS CARRIED.
++            //
++            // Google does not lay a row at the w:trHeight the file declares. It lays it at the
++            // nearest multiple of 15 twips (0.75 pt). Five declarations on one document, each
++            // exported through Drive and read back (72_bank_statement, 01 Dec): 335 -> 16.50,
++            // 340 -> 17.25, 345 -> 17.25, 350 -> 17.25, 355 -> 18.00. The fifth separates
++            // "nearest" from "floor": floor predicts 17.25 and Google lays 18.00.
++            //
++            // A page whose pitch is ON the rung is laid exactly and this block does nothing. A
++            // page whose pitch is off it is laid on the SAME side on every row, so the error is
++            // constant and ACCUMULATES down the table until the tail leaves 18_displacement's
++            // clamp(0.35*size, 1.5, 4.5) pt. 72 has a 17.00 pt pitch: 340 tw is not a multiple
++            // of 15, Google rounds every row up to 17.25, and seventeen rows is +4.25 pt.
++            //
++            // The cure is not a smaller declaration - 17.00 pt is not on the rung, so no single
++            // value lays it (335 gives 16.50, 340 gives 17.25, and nothing gives 17.00) - it is
++            // to alternate the two rung points that bracket the pitch and carry the rounding
++            // error forward, so the row tops stay within half a rung of the page instead of
++            // drifting away from it. Measured on 72: max|dy| 3.42 -> 0.83 pt, 41/42 -> 42/42.
++            //
++            // ONLY WHERE THE DECLARATION ALONE CARRIES THE ROW. Two guards, both of them
++            // measured rather than assumed:
++            //   - a ruled row is laid at declaration + its border pair, so the rung law above is
++            //     measured for the unruled row and is not claimed for the ruled one;
++            //   - a row whose text fills its pitch has no room to declare below it. On 72 the
++            //     cells wrap, so rowLineTw is 215 tw against a 340 tw pitch and 330 is free. On
++            //     a one-line row rowLineTw IS the pitch and there is nothing to give.
++            int declTw = rowHeightTw;
++            if (pitchBinds && !t.ruled && !t.recut && rowTwHere > 0 && rowHeightTw > 0) {
++                int lo = (rowHeightTw / ROW_LADDER_TW) * ROW_LADDER_TW;
++                if (rowHeightTw - lo != 0 && lo >= rowLineTw) {
++                    int hi = lo + ROW_LADDER_TW;
++                    int eLo = Math.abs(ladderResidualTw + (lo - rowHeightTw));
++                    int eHi = Math.abs(ladderResidualTw + (hi - rowHeightTw));
++                    int decl = eHi < eLo ? hi : lo;
++                    ladderResidualTw += decl - rowHeightTw;
++                    declTw = decl;
++                }
++            }
+             // WHERE THIS ROW REALLY STARTS. A re-cut table's rows are stacked from its own top
+             // edge, so the second row starts one WRITTEN row below the first - not at the rule
+             // the page drew, which is 44 pt down on 64_newspaper_uneven_columns_ad_boxes while
+@@ -6684,7 +6732,7 @@ public final class DocxWriter {
+             }
+             inner.append("<w:tr>");
+             if (rowTwHere > 0) {
+-                inner.append("<w:trPr><w:trHeight w:val=\"").append(rowHeightTw)
++                inner.append("<w:trPr><w:trHeight w:val=\"").append(declTw)
+                      .append("\" w:hRule=\"atLeast\"/><w:cantSplit/></w:trPr>");
+             }
+             int c = 0;

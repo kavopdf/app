@@ -17367,3 +17367,5 @@
 {"t": 1796133838.91565, "ist": "19:33:58", "ev": "beat", "d": "p2w.py: scoring 305_vaccination_certificate (10 in this pass)"}
 {"t": 1796133845.3069034, "ist": "19:34:05", "ev": "beat", "d": "p2w.py: scoring 30_mixed_font_sizes_one_base (12 in this pass)"}
 {"t": 1796133956.5265372, "ist": "19:35:56", "ev": "beat", "d": "findings written, running the gate"}
+{"t": 1796134073.2429543, "ist": "19:37:53", "ev": "beat", "d": "declaration-only dither built, converting"}
+{"t": 1796134988.3630269, "ist": "19:53:08", "ev": "beat", "d": "engine reverted, gate then report"}

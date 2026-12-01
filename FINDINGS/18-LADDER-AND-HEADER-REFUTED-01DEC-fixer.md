@@ -83,6 +83,25 @@ of the page by ~3.66 pt and of its own declaration by 3.75, and both readings ar
 "the first row of a table is laid short", which is a **renderer** property and therefore a finding,
 not a fix.
 
+## 2b. Second form: the declaration alone, placement untouched — same answer
+
+The first form changed `rowHeightTw`, which the cell placement and the flow charge also read, so
+"the placement followed the declaration" was the obvious explanation for the 2.5 pt shift. It was
+built and measured on its own engine (`9b513c173d621e60`, `PATCHES/LADDER-DITHER-DECL-ONLY-01DEC.patch`):
+the rung is written to `w:trHeight` and `rowHeightTw` is left exactly as the tree computes it.
+
+| document | before | declaration-only | full patch (for comparison) |
+|:--|--:|--:|--:|
+| 72_bank_statement | med −1.0, worst 3.5 | **med −3.5, worst 4.3** | med −3.5, worst 3.8 |
+| 74_balance_sheet_indented | med 1.5, worst 4.6 | **med 0.8, worst 3.9** | med 0.6, worst 3.6 |
+
+**72 moves by the same −2.5 pt in both forms.** So the shift is not the cell placement following the
+declaration, and it is not the flow charge either — it is produced by the declaration alone, on a
+document whose row pitch (17.00 pt) is not on the rung. The measured cycle the engine wrote was
+`345,330,345,345,330,…` — eleven rungs of 17.25 and six of 16.50 over seventeen rows, a mean of
+16.985 pt against the page's 17.00 — which is 0.25 pt over the whole table, not 2.5. **The render
+moves five times more than the declarations say it should, and that gap is the thing to measure next.**
+
 ## 3b. The accumulation on 72 is real, and that is what makes the refutation sharp
 
 `dy.py` on 72's committed Google export against the source, per matched run (80 runs, 1 page):
@@ -105,8 +124,9 @@ to diff probe F's `.docx` against the engine's own output field by field, not to
 
 ## 4. What the next run should take from this
 
-* **Do not build either of these again.** The dither patch is `PATCHES/LADDER-DITHER-01DEC.patch`,
-  kept as a record; the header constant is refuted above and has no patch.
+* **Do not build either of these again.** Both patches are in `PATCHES/` and both are refuted:
+  `LADDER-DITHER-01DEC.patch` (declaration + placement) and `LADDER-DITHER-DECL-ONLY-01DEC.patch`
+  (declaration only). The header constant is refuted in §3 and has no patch.
 * **Probe F's 42/42 does not reproduce.** That configuration was the header at 435 **and** the dither
   together. Each half on its own is worse than the base on 72 (3.8 and 4.3 against 3.5). A result
   that only appears when two changes are made together, on one document, is not a law; the next run
@@ -139,3 +159,5 @@ touched, and no file, row, branch or release asset was deleted.
     1Sg98nn9thdBjyxxS626JnoMq7M9lErNXRyqoZILv76U   ladder-01dec-price-list-2col-dense
     1zYBo58qWiGFhb5DGQWU3hiJeX2bZ8cqiuy-s8dMIfAg   hdr75-01dec-72_bank_statement
     1o9ZmpAilCGxlm60sqQbipV55gVz1fUU5EHC1k1i8Zx4   hdr75-01dec-74_balance_sheet_indented
+    1oM9x9Oc5kOkdVOk87VgLFwDiOEKzHWTcOEc_88F3p2A   decl-01dec-72_bank_statement
+    14S1JwvH0vRkQqtzMHkHs943mc_y5TnsNKg-GWTHFzik   decl-01dec-74_balance_sheet_indented
