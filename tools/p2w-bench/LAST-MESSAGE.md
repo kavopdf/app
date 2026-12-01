@@ -130,3 +130,25 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 Written by report.py from committed files only. Every number above is read from
 ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
 and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
+
+## Independent review of the patch - and it found the hole
+
+A second agent reviewed the two hunks against the source and returned **"not safe to land as titled"**,
+with file and line for each objection. It does not overturn the measurement (600 passes, and the
+annotation census says no other document can move), but it does say the patch is **not yet the right
+fix**:
+
+- **`drawnByAppearance` is a flat, case-sensitive substring test** over one per-page list, not keyed to
+  the annotation it is asked about. It over-matches (a FreeText box saying `Approved` is suppressed
+  because a stamp drew `Approved by Finance`) and under-matches (a wrapped box's appearance has no
+  separators at line breaks, so it never matches its own `/Contents`).
+- **Skipping only `"Text"` is under-inclusive.** A `/Popup` sibling - which Acrobat writes with every
+  note - still carries the note body, so the same fault survives one level down. The right
+  discriminator is **`/F` bit 3 (`isPrinted()`)**, which this file never reads.
+- **One zero-copy path exists**: when the appearance read throws or draws an image, the words live only
+  in `/Contents`, and change 1 would now drop them.
+
+**So the patch to land is a narrowed one**: `isPrinted()` instead of the subtype test, and the
+appearance guard keyed to the annotation's own appearance rather than the page's flat list. The
+measurement recipe is unchanged. The full review is
+`FINDINGS/t12-annotation-patch-INDEPENDENT-REVIEW-01DEC-agentB.md`.
