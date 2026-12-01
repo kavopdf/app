@@ -746,13 +746,20 @@ def _instrument_key():
 
 
 def _reuse_key(b):
-    """{docx, pdf, instrument} for one document, or None when any part cannot be read."""
+    """{docx, pdf, instrument} for one document, or None when a part cannot be read.
+
+    `docx` IS ALLOWED TO BE None, and that is what lets a document with no .docx be recorded at
+    all: the source PDF and the instrument are still facts about it, so a failure can be keyed on
+    them and is re-opened the moment a .docx appears. _reusable() still refuses such a key - a
+    measurement without a .docx is not a measurement.
+    """
     dx = f"{DOCX}/{b}.docx"
     p = f"{CORPUS}/{b}.pdf"
-    if not (os.path.exists(dx) and os.path.exists(p)):
+    if not os.path.exists(p):
         return None
-    k = {"docx": _docx_key(dx), "pdf": _pdf_key(p), "instrument": _instrument_key()}
-    if not all(k.values()):
+    k = {"docx": _docx_key(dx) if os.path.exists(dx) else None,
+         "pdf": _pdf_key(p), "instrument": _instrument_key()}
+    if not (k["pdf"] and k["instrument"]):
         return None
     return k
 
@@ -767,6 +774,8 @@ def _reusable(b, key=None):
         key = _reuse_key(b)
     if key is None:
         return False
+    if not key.get("docx"):
+        return False          # no .docx, so nothing was measured; see _failed()
     try:
         d = json.load(open(f"{DIST}/{b}.json", encoding="utf-8"))
     except Exception:
@@ -774,6 +783,38 @@ def _reusable(b, key=None):
     if d.get("error"):
         return False
     return d.get("key") == key
+
+
+def _failed(b, key=None):
+    """True when DIST/<b>.json records a FAILURE for exactly these bytes and this instrument.
+
+    A FAILURE WAS INVISIBLE IN TWO PLACES AT ONCE, AND BETWEEN THEM THE CORPUS COULD NEVER CLOSE.
+
+    run() re-queued it on every pass, because _reusable() answers "is this a measurement" and a
+    failure is not one, so the same nine documents were re-measured at the head of every pass and
+    never got anywhere. status() counted only _reusable() results, so its line could never reach
+    `want` and score-slice.py could never print DONE. Measured 1 Dec on a 213-document corpus with
+    nine permanent failures: "measured 204/213 remaining 9" for ever, with 213 result files on
+    disk and nine of them carrying "error".
+
+    rank() meanwhile already read the very same files as recorded - `have = len(seen) + len(errs)`
+    and one MEASURE-ERROR row per failure - so the published table and the status line disagreed
+    about the same nine documents. This function is the missing half of that agreement: a failure
+    is a recorded outcome, and `remaining` counts only documents with no outcome at all.
+
+    It is keyed exactly like a measurement: same .docx, same source PDF, same instrument. A rebuilt
+    .docx or a new instrument gives a new key and the document is measured again - which is the
+    only reason to retry one at all.
+    """
+    if key is None:
+        key = _reuse_key(b)
+    if key is None:
+        return False
+    try:
+        d = json.load(open(f"{DIST}/{b}.json", encoding="utf-8"))
+    except Exception:
+        return False
+    return bool(d.get("error")) and d.get("key") == key and int(d.get("tries", 1)) >= 2
 
 def conv(dx,od):
     b=os.path.splitext(os.path.basename(dx))[0]; t=os.path.join(od,b+".pdf")
@@ -1795,8 +1836,14 @@ def run(end):
     # A STORED RESULT IS NOT THE SAME THING AS A CURRENT ONE. This list was "no DIST json", so a
     # document whose .docx the engine just rewrote was excluded BECAUSE it had a result - the exact
     # opposite of what an incremental pass needs. _reusable() asks the question that matters.
+    # A DOCUMENT WITH A RECORDED FAILURE IS NOT OWED ANOTHER ATTEMPT ON THESE BYTES. Without the
+    # second clause the nine documents that fail every time are the head of every queue - shortest
+    # first puts them last once, and then they are all that is left - so every pass spends itself
+    # on them and the run reports the same 204 of 213 for ever. _failed() is keyed like _reusable(),
+    # so a rebuilt .docx or a new instrument puts the document back in the queue.
     todo=[os.path.basename(p)[:-4] for p in sorted(glob.glob(CORPUS+"/*.pdf"))
           if not _reusable(os.path.basename(p)[:-4])
+          and not _failed(os.path.basename(p)[:-4])
           and os.path.basename(p)[:-4] not in _exempt_docx]
     todo.sort(key=_pages)
     # MEASURE ONLY WHAT THE ENGINE ACTUALLY CHANGED. A restamp of all 213 is 54 minutes, which is
@@ -1843,7 +1890,18 @@ def run(end):
             _k=_reuse_key(b)
             if _reusable(b, _k): continue
             p=f"{CORPUS}/{b}.pdf"; d=f"{DOCX}/{b}.docx"
-            if not (os.path.exists(p) and os.path.exists(d)): continue
+            if not (os.path.exists(p) and os.path.exists(d)):
+                # A DOCUMENT WITH NO .docx WAS SKIPPED WITH NO RECORD, ON EVERY PASS FOR EVER.
+                # It cannot become reusable - _reusable() needs both files - so it is in `todo` on
+                # every run and leaves nothing behind: not a result, not a log line, not a count.
+                # Record the failure so it is a named row (rank() writes it MEASURE-ERROR) and so
+                # _failed() retires it until the .docx or the source actually changes.
+                try:
+                    json.dump(dict(doc=b+".docx", key=_k,
+                                   error="no .docx" if not os.path.exists(d) else "no source pdf"),
+                              open(jf,"w"))
+                except Exception: pass
+                continue
             # A 300-page document cannot be measured inside one command. measure_doc_chunked
             # walks it in page windows and merges them exactly; if it still runs out of time the
             # result is NOT cached, so the next run resumes rather than recording a half-measured
@@ -1875,8 +1933,19 @@ def run(end):
             else:
                 try: r=measure_doc(p,d)
                 except Exception as e: r=dict(doc=os.path.basename(d),error=str(e)[:100])
-            if isinstance(r,dict) and "error" not in r:
+            # THE KEY GOES ON A FAILURE TOO, or nothing can ever say which bytes failed. A
+            # keyless failure is retried on every pass (see _failed()) and is invisible to
+            # status(), which is exactly the 204-of-213 stall.
+            if isinstance(r,dict):
                 r["key"]=_k
+                if r.get("error"):
+                    # ONE RETRY BEFORE A FAILURE IS FINAL. A transient - soffice hanging in the
+                    # prerender, a 300 s kill - is not a property of these bytes, so the first
+                    # failure is recorded and retried once; the second identical one retires the
+                    # document (see _failed()) and is published as a MEASURE-ERROR row.
+                    try: prev=int(json.load(open(jf)).get("tries",0))
+                    except Exception: prev=0
+                    r["tries"]=prev+1
             json.dump(r,open(jf,"w"))
         done=len(results())
         log(f"chunk {i//CHUNK+1}: measured {done} of {len(todo)+done}")
@@ -2018,6 +2087,11 @@ def status():
     # describe the previous engine - and score-slice.py reads exactly this line to decide
     # DONE (score-slice.py:88-92). Count what is reusable for the bytes on disk.
     m=len([_f for _f in results() if _reusable(os.path.basename(_f)[:-5])])
+    # A RECORDED FAILURE HAS AN OUTCOME, AND `remaining` COUNTS DOCUMENTS WITH NONE. Counting only
+    # measurements made this line unable to reach `want` whenever a document failed deterministically,
+    # so score-slice.py - which reads exactly this line to decide DONE - could never finish the
+    # corpus. The failures are still named, on this line and as MEASURE-ERROR rows in RANKING.csv.
+    x=len([_f for _f in results() if _failed(os.path.basename(_f)[:-5])])
     # The corpus is 211 synthetic + the real documents, so the denominator is counted,
     # never assumed. A hard-coded 211 made a 213-document corpus look permanently short.
     want = p or (CORPUS_SYNTHETIC + _realworld_count()[0])
@@ -2026,7 +2100,7 @@ def status():
     want_measured = len([_f for _f in glob.glob(CORPUS+"/*.pdf")
                          if os.path.basename(_f)[:-4] not in _exempt_docx_set()])
     log(f"corpus {p}/{want}  docx {d}/{want}  measured {m}/{want_measured}  "
-        f"remaining {max(0,want_measured-m)}")
+        f"remaining {max(0,want_measured-m-x)}" + (f"  failed {x}" if x else ""))
 
 def diagnose(n):
     os.makedirs(IMG,exist_ok=True)
