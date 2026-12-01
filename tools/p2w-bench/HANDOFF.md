@@ -9,9 +9,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 18:59 |
-| ended | 20:47 |
-| how it ended | forced |
+| started | 20:54 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## What the next run should do first
@@ -22,7 +22,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| gateB-01 | gate | B | find or write the producer of benchmarks/RANKING.csv | 21:16 | The commit gate's third leg reads benchmarks/RANKING.csv and no script is known to write it. Find the producer in tools/ (grep for RANKING.csv), determine its exact command and inputs, and either run it or write the missing script. Report the exact command, its runtime, and whether regress.py --check then passes its third leg. | running |  |
 | 18_dA-02 | 18_displacement | A | Name the five documents that newly fail 01_page_count under ROW-BORDER | 00:25 | expected by 01:20 | running |  |
 | 18_dB-01 | 18_displacement | B | Can the row-pitch correction be gated on magnitude - fire only where c | 00:25 | expected by 01:20 | landed | FINDINGS/18-displacement-STEP-IS-0.50PT-PER-ROW-EXACT-01DEC-fixer.md |
 | 18_dR-01 | 18_displacement | R | 18_displacement root cause: definition, 111-document population, 3 ran | 03:45 | 03:20 | running |  |
@@ -46,15 +45,13 @@ unfinished work, not as a result.
 | 18_dB-04 | 18_displacement | B | public OOXML/Docs rules that could make only a table's first row lose  | 18:25 | 18:50 | running |  |
 | 00_pA-01 | 00_page_count | A | root-cause the 8 page_count_refused documents: four mechanisms, Google | 20:48 | 19:57 | running |  |
 | 00_pB-01 | 00_page_count | B | coalesce the hairline furniture paragraphs onto the page carrier: 63/4 | 20:48 | 20:22 | running |  |
+| 53_eA-01 | 53_embedded_faces | A | does 53 pass on the engine in the tree, and is there a change that mak | 21:17 | 21:11 | landed | FINDINGS/53-EMBEDDED-FACES-VERDICT-01DEC-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `13:41` agent deployed: 18_displacement / A - is today's row-pitch finding a duplicate, and has the dither already been refute
-- `13:44` agent deployed: 18_displacement / B - where in DocxWriter/PdfToWord is a table first row's y decided, and what carries
-- `14:39` attempt 181 on 18_displacement -> lead
 - `14:40` agent deployed: 18_displacement / B - is the 0.8f rowTopPt lead real, which pass builds 341's table, before/after in G
 - `14:40` agent landed: 18_displacement / B -> FINDINGS/18-displacement-STEP-IS-0.50PT-PER-ROW-EXACT-01DEC-fixer.md
 - `15:49` attempt 2 on 17_matched_runs -> lead
@@ -77,6 +74,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `19:53` attempt 183 on 18_displacement -> lead
 - `20:48` agent deployed: 00_page_count / A - root-cause the 8 page_count_refused documents: four mechanisms, Google implement
 - `20:48` agent deployed: 00_page_count / B - coalesce the hairline furniture paragraphs onto the page carrier: 63/47 -> one, 
+- `21:15` attempt 2 on 53_embedded_faces -> lead
+- `21:17` agent deployed: 53_embedded_faces / A - does 53 pass on the engine in the tree, and is there a change that makes 53 and 
+- `21:17` agent landed: 53_embedded_faces / A -> FINDINGS/53-EMBEDDED-FACES-VERDICT-01DEC-agent.md
 
 ## Where the rest of the state lives
 

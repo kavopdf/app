@@ -1,7 +1,9 @@
 {
- "agents": [],
+ "agents": [
+  "53_eA-01"
+ ],
  "attempts": 1,
- "class": "",
+ "class": "53_embedded_faces",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
