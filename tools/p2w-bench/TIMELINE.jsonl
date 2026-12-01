@@ -16623,3 +16623,8 @@
 {"t": 1796111914.7829473, "ist": "13:28:34", "ev": "beat", "d": "relay: trHeight probe 250 on 341"}
 {"t": 1796111956.2144787, "ist": "13:29:16", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796111995.0096655, "ist": "13:29:55", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796111999.9469993, "ist": "13:29:59", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1796112000.1104152, "ist": "13:30:00", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796112000.2842457, "ist": "13:30:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796112001.3321192, "ist": "13:30:01", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796112135.7267795, "ist": "13:32:15", "ev": "beat", "d": "attempt.py: recording an attempt"}
