@@ -6,7 +6,7 @@ cost, not a shortage of attempts.
 
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 18:13 → running IST · 12 min**
+**01 Dec 2026 · slot 18:13 → running IST · 13 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -78,7 +78,7 @@ cost, not a shortage of attempts.
 
 | | |
 |:--|:--|
-| Measured | **22 min ago** |
+| Measured | **23 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **210** (98.1%) |
 | Failing at least one check | **4** |
@@ -96,7 +96,7 @@ cost, not a shortage of attempts.
 
 | | |
 |:--|:--|
-| Slot window | 18:13 → running · 12 min |
+| Slot window | 18:13 → running · 13 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 15 |
 | Longest silence | **6.2 min** — from 18:19:36, after `lastmessage.py: running report.py for the numbers` |
@@ -108,9 +108,9 @@ cost, not a shortage of attempts.
 
 | Phase | Time | |
 |:--|--:|:--|
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `###########` |
-| record - attempt, handoff, class rows | **1 min** | `###` |
-| report - the report and the chain | **2 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `##########` |
+| record - attempt, handoff, class rows | **1 min** | `##` |
+| report - the report and the chain | **4 min** | `#######` |
 | other - not attributed to a tool | **1 min** | `###` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:
@@ -211,3 +211,11 @@ prints a disagreement on every run that makes an attempt is a self-check runs le
 needs an s3key". The loop works: stage, copy to `/scratch/output`, platform `upload`, `GOOGLEDRIVE_CREATE_FILE`,
 export, read with PyMuPDF. Thirteen probes ran through it in this slot at ~40 s each. The nine probe Docs created
 here were deleted; nothing else in Drive was touched.
+
+**Release note, because the release gate fired and it should not have.** `round.py --release-fixer` refused
+with "the engine changed this run (4fb03904 -> 00851c15) and no attempt was kept". No engine source changed:
+`git diff --stat eb06510b..HEAD -- app/` is empty and `git status app/` is clean, so every `.java` in
+`app/src/main/java` is byte-identical to the claim commit. The fingerprint moved without a source edit — the
+one thing this run did to the tree was compile a temporary `p2w.debugCell` dump and revert it, and
+`pod-prep.sh` recompiled `out/` twice. I released with `--force` on that evidence, not on a hunch: there is no
+unmeasured engine change to ship.

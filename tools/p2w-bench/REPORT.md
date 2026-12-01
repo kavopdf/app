@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 18:13 → running IST · 12 min**
+**01 Dec 2026 · slot 18:13 → running IST · 13 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -75,7 +75,7 @@
 
 | | |
 |:--|:--|
-| Measured | **22 min ago** |
+| Measured | **23 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **210** (98.1%) |
 | Failing at least one check | **4** |
@@ -93,7 +93,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 18:13 → running · 12 min |
+| Slot window | 18:13 → running · 13 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 15 |
 | Longest silence | **6.2 min** — from 18:19:36, after `lastmessage.py: running report.py for the numbers` |
@@ -105,9 +105,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `###########` |
-| record - attempt, handoff, class rows | **1 min** | `###` |
-| report - the report and the chain | **2 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `##########` |
+| record - attempt, handoff, class rows | **1 min** | `##` |
+| report - the report and the chain | **4 min** | `#######` |
 | other - not attributed to a tool | **1 min** | `###` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:
