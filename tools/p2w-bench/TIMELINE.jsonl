@@ -16370,3 +16370,26 @@
 {"t": 1796090790.1139736, "ist": "07:36:30", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796090790.2051573, "ist": "07:36:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796090790.7140508, "ist": "07:36:30", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1796092188.2551963, "ist": "07:59:48", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 214 converted"}
+{"t": 1796092205.356464, "ist": "08:00:05", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 214 converted"}
+{"t": 1796092207.647687, "ist": "08:00:07", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 214 converted"}
+{"t": 1796092210.0592968, "ist": "08:00:10", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 214 converted"}
+{"t": 1796092311.7708385, "ist": "08:01:51", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 50 of 214 converted"}
+{"t": 1796092314.2615397, "ist": "08:01:54", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 60 of 214 converted"}
+{"t": 1796092316.8789842, "ist": "08:01:56", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 70 of 214 converted"}
+{"t": 1796092319.6964235, "ist": "08:01:59", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 80 of 214 converted"}
+{"t": 1796092322.5833302, "ist": "08:02:02", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 90 of 214 converted"}
+{"t": 1796092325.8645406, "ist": "08:02:05", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 100 of 214 converted"}
+{"t": 1796092328.7804267, "ist": "08:02:08", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 110 of 214 converted"}
+{"t": 1796092332.7864056, "ist": "08:02:12", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 120 of 214 converted"}
+{"t": 1796092353.8518026, "ist": "08:02:33", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 130 of 214 converted"}
+{"t": 1796092356.0573697, "ist": "08:02:36", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 140 of 214 converted"}
+{"t": 1796092368.46667, "ist": "08:02:48", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 150 of 214 converted"}
+{"t": 1796092371.2742305, "ist": "08:02:51", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 160 of 214 converted"}
+{"t": 1796092422.303772, "ist": "08:03:42", "ev": "beat", "d": "finishing pod-prep: corpus slice 167/214"}
+{"t": 1796092506.1623907, "ist": "08:05:06", "ev": "beat", "d": "corpus-slice: 10 of 48 converted"}
+{"t": 1796092507.7830703, "ist": "08:05:07", "ev": "beat", "d": "corpus-slice: 20 of 48 converted"}
+{"t": 1796092514.8782325, "ist": "08:05:14", "ev": "beat", "d": "corpus-slice: 30 of 48 converted"}
+{"t": 1796092515.0551748, "ist": "08:05:15", "ev": "beat", "d": "corpus-slice: 40 of 48 converted"}
+{"t": 1796092515.2216983, "ist": "08:05:15", "ev": "beat", "d": "corpus-slice: 48 of 48 converted"}
+{"t": 1796092517.779008, "ist": "08:05:17", "ev": "beat", "d": "pod-prep warm check + install gate"}
