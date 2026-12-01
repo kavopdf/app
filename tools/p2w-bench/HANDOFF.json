@@ -2,26 +2,6 @@
  "plan": "",
  "notes": [
   {
-   "at": "01:36",
-   "text": "attempt 149 on 18_displacement -> lead"
-  },
-  {
-   "at": "01:37",
-   "text": "agent deployed: 18_displacement / A - measure the .txt half of the 18_displacement class: is it one construct or sever"
-  },
-  {
-   "at": "01:37",
-   "text": "agent deployed: pending / B - triage the 38 closeable items in pending.py against HEAD and say which are stale"
-  },
-  {
-   "at": "02:25",
-   "text": "attempt 150 on 18_displacement -> lead"
-  },
-  {
-   "at": "02:39",
-   "text": "attempt 151 on 18_displacement -> lead"
-  },
-  {
    "at": "02:43",
    "text": "attempt 152 on 18_displacement -> lead"
   },
@@ -240,33 +220,30 @@
   {
    "at": "09:30",
    "text": "attempt 20 on t12_word_invention -> lead (1/214 moved)"
+  },
+  {
+   "at": "09:39",
+   "text": "attempt 176 on 18_displacement -> lead (0/214 moved)"
+  },
+  {
+   "at": "09:40",
+   "text": "agent deployed: T12-ANNOTATION-NARROWED-01DEC: rebuilt the annotationRuns patch, measured txt 209->210, one doc clean /  - "
+  },
+  {
+   "at": "09:40",
+   "text": "agent deployed: 18-DISPATCH-01DEC: 18_displacement code reading + 3-doc local measurement, ask already on baseline to 0.02pt /  - "
+  },
+  {
+   "at": "09:40",
+   "text": "agent landed: T12--01 /  -> FINDINGS/T12-ANNOTATION-NARROWED-MEASURED-01DEC.md"
+  },
+  {
+   "at": "09:40",
+   "text": "agent landed: 18-D-01 /  -> FINDINGS/18-DISPATCH-01DEC.md"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 35 item(s) you can close - run pending.py and take them in its order before the class below. apply PATCHES/ANNOT-CONTENTS-PRINTING-ONLY-01DEC.patch, build, convert --force, then START score-slice.py BY MINUTE 10 - a fresh pod pays 43 min for 213 docs and the store is not in git",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 34 item(s) you can close - run pending.py and take them in its order before the class below. apply PATCHES/ANNOT-CONTENTS-PRINTING-ONLY-01DEC.patch, build, convert --force, then START score-slice.py BY MINUTE 10 - a fresh pod pays 43 min for 213 docs and the store is not in git",
  "agents": [
-  {
-   "id": "18_dA-05",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "the corpus-wide condition under which the 15-twip row-pitch correction is owed - census of 295 tables, 111 of 206 documents failing 18_displacement",
-   "expected": "04:00",
-   "deployed": "05:04",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-11-30T05:04"
-  },
-  {
-   "id": "00_pB-02",
-   "class": "00_page_count",
-   "angle": "B",
-   "question": "why 8 documents draw the wrong page count in Google - cause per document and the one engine change that fixes the most",
-   "expected": "04:00",
-   "deployed": "05:04",
-   "status": "landed",
-   "finding": "FINDINGS/PAGECOUNT-MISMATCH-30NOV.md",
-   "deployed_at": "2026-11-30T05:04",
-   "landed_at": "2026-11-30T05:04"
-  },
   {
    "id": "gate-01",
    "class": "gate feasibility: measured pod-prep 73.5 s, found per_doc=4.5 under-estimate and one-JVM-per-document cost",
@@ -508,6 +485,30 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-01T08:50"
+  },
+  {
+   "id": "T12--01",
+   "class": "T12-ANNOTATION-NARROWED-01DEC: rebuilt the annotationRuns patch, measured txt 209->210, one doc clean",
+   "angle": "",
+   "question": "",
+   "expected": "",
+   "deployed": "09:40",
+   "status": "landed",
+   "finding": "FINDINGS/T12-ANNOTATION-NARROWED-MEASURED-01DEC.md",
+   "deployed_at": "2026-12-01T09:40",
+   "landed_at": "2026-12-01T09:40"
+  },
+  {
+   "id": "18-D-01",
+   "class": "18-DISPATCH-01DEC: 18_displacement code reading + 3-doc local measurement, ask already on baseline to 0.02pt",
+   "angle": "",
+   "question": "",
+   "expected": "",
+   "deployed": "09:40",
+   "status": "landed",
+   "finding": "FINDINGS/18-DISPATCH-01DEC.md",
+   "deployed_at": "2026-12-01T09:40",
+   "landed_at": "2026-12-01T09:40"
   }
  ],
  "run": {
