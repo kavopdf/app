@@ -17680,3 +17680,26 @@
 {"t": 1796147100.3512568, "ist": "23:15:00", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796147100.4580483, "ist": "23:15:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796147101.1087708, "ist": "23:15:01", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1796147354.5610607, "ist": "23:19:14", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 214 converted"}
+{"t": 1796147373.5130847, "ist": "23:19:33", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 214 converted"}
+{"t": 1796147375.7706242, "ist": "23:19:35", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 214 converted"}
+{"t": 1796147378.2272325, "ist": "23:19:38", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 214 converted"}
+{"t": 1796147490.5324872, "ist": "23:21:30", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 50 of 214 converted"}
+{"t": 1796147604.4495645, "ist": "23:23:24", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 89 converted"}
+{"t": 1796147606.941977, "ist": "23:23:26", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 89 converted"}
+{"t": 1796147609.268581, "ist": "23:23:29", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 89 converted"}
+{"t": 1796147611.1499348, "ist": "23:23:31", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 89 converted"}
+{"t": 1796147613.1455882, "ist": "23:23:33", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 50 of 89 converted"}
+{"t": 1796147665.1194777, "ist": "23:24:25", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 60 of 89 converted"}
+{"t": 1796147665.6334126, "ist": "23:24:25", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 70 of 89 converted"}
+{"t": 1796147666.0924451, "ist": "23:24:26", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 80 of 89 converted"}
+{"t": 1796147666.455621, "ist": "23:24:26", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 89 of 89 converted"}
+{"t": 1796147692.4498863, "ist": "23:24:52", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796147692.6422703, "ist": "23:24:52", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796147692.7586417, "ist": "23:24:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796147698.664815, "ist": "23:24:58", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796148649.8131218, "ist": "23:40:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796148881.6268244, "ist": "23:44:41", "ev": "beat", "d": "relay: full 214-doc txt re-score after the dingbat-appearance change (instrument)"}
+{"t": 1796149161.3291302, "ist": "23:49:21", "ev": "beat", "d": "relay: full 214-doc txt re-score (cursor fixed, one pass)"}
+{"t": 1796149435.044068, "ist": "23:53:55", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796149438.427043, "ist": "23:53:58", "ev": "beat", "d": "attempt.py: recording an attempt"}
