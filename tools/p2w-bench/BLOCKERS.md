@@ -3009,3 +3009,69 @@ survives a wedged run, and deleting one puts the silent-dead failure back.
 health.py row reading stopped on the next pass while the slot is free. If docx open still reads 116 on the
 next watchdog pass with attempts being recorded, the docx leg is confirmed unmeasurable rather than
 untried, and the next decision is where the slots go, not which class.
+
+## 2026-12-01 06:03 IST — watchdog: fix is the one red row, the wedged run had already landed its work, and the docx row is flat for a fifth time
+
+**What is stopped.** health.py names one row stopped: `fix`, with 3 attempt(s) in 3 h and an age of
+0.6 h. measure-google is moving at 88 of 214 and 0.1 h old; matrix done at 214 of 214; classify waiting at
+7.5 h, which is correct while the Google pass is still incomplete; txt moving at 209 clean and 5 failing,
+1.5 h old. round.py --phase reads `fix`, so the reopen in STEP 4 C does not apply - there is nothing to
+reopen while the phase is still fix.
+
+**What the evidence said, read rather than trusted.** ROUND.json carries fixer_doing "relay: recording t12
+lead" and fixer_started at 05:29:10 IST. TIMELINE.jsonl shows that run working normally up to that point -
+built the engine, converted the corpus slice, compiled the t12 dedupe patch, recorded
+04_chars_missing -> lead at 05:29:10 - and then eight consecutive lastmessage.py beats between 05:29:20 and
+05:29:44, and nothing at all after. status.py agrees: verdict SILENT, claim 34 minutes old, last beacon 34
+minutes ago, doing not reported since. So this run did its work and then stopped beaconing inside its own
+report step. The t12 lead and the run report are both committed (c25e946b, 1e992ff3), so the slot is not
+sitting on unlanded work.
+
+**What I decided about the slot, and why I did not force-release it.** The claim is 34 minutes old and
+round.py frees a fixer claim only after its own stale window, so this is inside the window the mechanism
+is built on. The 21:00 pass force-released at 61 minutes, past that window; the 12:20 pass watched a claim
+expire on its own and the work resumed. This one is the second kind. Force-releasing now would put a second
+run into the engine while the first may still be alive, and the gain would be at most the :10 relay slot -
+the :50 fixer fires on a different cron, is not blocked by this run, and finds the slot free after the
+window has passed. So the work resumes at :50 without anything being touched. Nothing was paused, deleted
+or recreated.
+
+**The trend row has not moved, and the fixer's attempt count is beside it.** progress.py appended
+2026-12-01 and prints docx open 116 -> 116, txt failing 5 -> 5, google 206 -> 206, google clean 48 -> 51.
+health.py reads 3 attempt(s) in 3 h. docx open has now read 116 on every row since 2026-11-27 - five rows -
+and txt failing has read 5 since 2026-11-28. This is the fifth flat docx row.
+
+**STEP 5 - the decision taken at 18:05 and 21:00 stands, and today's numbers do not overturn it.**
+The 21:00 pass decided the docx leg is stalled on a measurement path rather than on a class: rendering a
+patched .docx in Google to get an after number cannot be done, because the upload call needs an s3key the
+run does not have (pending.py row 1, open since 2026-11-28 12:15). That is unchanged this pass - pending.py
+still lists 61 items, 14 a fixer can close and 47 needing a decision, with that blocker first. What today
+adds is evidence for the other half of that decision: google clean moved 48 -> 51, so the instrument is not
+lying, and the run that wedged this hour spent its slot on the .txt leg - the t12 duplicated-container lead,
+TxtWriter dedupe measured 83 -> 30 on 600 - which is exactly the locally measurable leg the 21:00 decision
+redirected the slots to. The redirect is being executed. I did not call classpick.py --exhaust to rewrite a
+row that already carries its exhaust mark.
+
+**What would overturn this.** An upload path that takes a local file without an s3key, or a documented probe
+branch a run may push to - then a docx change could be measured in Google inside the slot that built it and
+the docx leg stops being unmeasurable. On the trend: a docx row that moves below 116. On the slot: a
+health.py row still reading stopped on the next pass while the slot is free, which would mean the :50 fixer
+is not firing and the problem is the platform, not the claim.
+
+**No cron tool in this run.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. Nothing was listed, inspected, paused, resumed, deleted or recreated, and no cron id is reported
+because none was read. The calls it would have made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50, from the HEALTH-BRIEF table
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10, from the same table
+
+and then, for a stale next_fire_at, pause then resume in the same run; for a run still listed running past
+an hour with ended_at null, delete and recreate. This is a missing tool, not a decision waiting for a person.
+Both fixer crons were left alone: the pair sharing one slot through round.py --claim-fixer is what survives
+a wedged run, and deleting one puts the silent-dead failure back.
+
+**Touched nothing else.** Nothing under app/src/main/java/com/kavopdf/app/engine/ was read or changed;
+verify_google.py, verify_txt.py, regress.py and progress.py are unmodified; stage.py --set was not called;
+no past row of PROGRESS.md was edited; no Drive file was read or deleted; no cron was paused; no slot was
+force-released.
