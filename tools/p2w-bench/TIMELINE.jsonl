@@ -17126,3 +17126,27 @@
 {"t": 1796125669.0744874, "ist": "17:17:49", "ev": "beat", "d": "corpus-slice: 40 of 53 converted"}
 {"t": 1796125686.9565122, "ist": "17:18:06", "ev": "beat", "d": "corpus-slice: 50 of 53 converted"}
 {"t": 1796125687.1842656, "ist": "17:18:07", "ev": "beat", "d": "corpus-slice: 53 of 53 converted"}
+{"t": 1796126096.1605356, "ist": "17:24:56", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796126119.0765004, "ist": "17:25:19", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796126121.5100493, "ist": "17:25:21", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796126123.9290664, "ist": "17:25:23", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796126238.9802518, "ist": "17:27:18", "ev": "beat", "d": "corpus-slice: 50 of 214 converted"}
+{"t": 1796126241.0698256, "ist": "17:27:21", "ev": "beat", "d": "corpus-slice: 60 of 214 converted"}
+{"t": 1796126244.0904348, "ist": "17:27:24", "ev": "beat", "d": "corpus-slice: 70 of 214 converted"}
+{"t": 1796126246.8962946, "ist": "17:27:26", "ev": "beat", "d": "corpus-slice: 80 of 214 converted"}
+{"t": 1796126249.4248736, "ist": "17:27:29", "ev": "beat", "d": "corpus-slice: 90 of 214 converted"}
+{"t": 1796126252.0810304, "ist": "17:27:32", "ev": "beat", "d": "corpus-slice: 100 of 214 converted"}
+{"t": 1796126254.9901059, "ist": "17:27:34", "ev": "beat", "d": "corpus-slice: 110 of 214 converted"}
+{"t": 1796126262.671723, "ist": "17:27:42", "ev": "beat", "d": "corpus-slice: 120 of 214 converted"}
+{"t": 1796126284.9804487, "ist": "17:28:04", "ev": "beat", "d": "corpus-slice: 130 of 214 converted"}
+{"t": 1796126287.3824825, "ist": "17:28:07", "ev": "beat", "d": "corpus-slice: 140 of 214 converted"}
+{"t": 1796126297.3867505, "ist": "17:28:17", "ev": "beat", "d": "corpus-slice: 150 of 214 converted"}
+{"t": 1796126300.7512786, "ist": "17:28:20", "ev": "beat", "d": "corpus-slice: 160 of 214 converted"}
+{"t": 1796126346.794937, "ist": "17:29:06", "ev": "beat", "d": "revert: reconverting corpus for the gate"}
+{"t": 1796126451.493849, "ist": "17:30:51", "ev": "beat", "d": "corpus-slice: 10 of 33 converted"}
+{"t": 1796126451.8287055, "ist": "17:30:51", "ev": "beat", "d": "corpus-slice: 20 of 33 converted"}
+{"t": 1796126452.086105, "ist": "17:30:52", "ev": "beat", "d": "corpus-slice: 30 of 33 converted"}
+{"t": 1796126452.301603, "ist": "17:30:52", "ev": "beat", "d": "corpus-slice: 33 of 33 converted"}
+{"t": 1796126520.720199, "ist": "17:32:00", "ev": "beat", "d": "rebuild HEAD engine + reconvert so out/ matches HEAD"}
+{"t": 1796126585.3965294, "ist": "17:33:05", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796126588.7724867, "ist": "17:33:08", "ev": "beat", "d": "attempt.py: recording an attempt"}

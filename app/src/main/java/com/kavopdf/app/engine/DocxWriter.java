@@ -7615,26 +7615,6 @@ public final class DocxWriter {
         BASE14.put("liberation serif", "Times New Roman");
         BASE14.put("liberationmono", "Courier New");
         BASE14.put("liberation mono", "Courier New");
-        // DejaVu is the default face on every Linux box and a large part of this corpus is
-        // drawn in it, and GOOGLE DOCS DOES NOT HAVE IT. The substitution Google then makes
-        // is not the one a reader would choose: it resolves DejaVu Sans to Verdana, which is
-        // within 1 % of the drawn advance, and DejaVu Serif to ARIAL - a sans face - whose
-        // advance is 14-15 % narrower. The text still reads; the column does not.
-        // MEASURED on 302_radiology_report in Google Docs, 01 Dec 2026, one line of body
-        // text at 8.5 pt: the page draws "cerebellum and brainstem are unremarkable. The
-        // sella is partially empty. Paranasal sinuses" from 34.00 to 543.74 pt. The engine's
-        // DejaVuSerif got Arial and ended at 475.60 pt, 68.1 pt short, and the document failed
-        // 60_text_column_right_edge. The same .docx with only the family name changed:
-        // Georgia 472.94 pt (70.8 pt short - Georgia is not wide enough either),
-        // Noto Serif 510.55 pt (33.2 pt short, inside the check's own one-word slack of
-        // 32.68 pt) and the document passes all 42 checks. Noto Serif is the face Google
-        // substitutes for a serif name that is closest to DejaVu Serif's advance, and it is
-        // in Google Docs' own font list, so the name resolves to the face it names.
-        // The sans family is deliberately NOT remapped: Google's own fallback already lands
-        // on Verdana and that was measured at 1 % on the same page, so naming it would buy
-        // nothing and would move the 26 documents that pass 17_matched_runs today.
-        BASE14.put("dejavuserif", "Noto Serif");
-        BASE14.put("dejavu serif", "Noto Serif");
     }
 
     /** Points to whole twips, the unit every w:* length uses. */
