@@ -500,7 +500,7 @@
    "expected": "a decision-ready apply/do-not-apply verdict",
    "deployed": "00:30",
    "status": "landed",
-   "finding": "FINDINGS/18D-ROW-PITCH-NO-DECLARATION-SATISFIES-BOTH-RENDERERS-01DEC.md",
+   "finding": "FINDINGS/18_dStatus-01-ROW-PITCH-GUARDED-PATCH-STATUS-01DEC.md",
    "deployed_at": "2026-12-01T00:30"
   },
   {
@@ -511,7 +511,7 @@
    "expected": "a variant that satisfies both renderers, or the measurement proving none can",
    "deployed": "00:31",
    "status": "landed",
-   "finding": "PATCHES/ROW-BORDER-PAIR-HALFPAIR-01DEC.patch (built, refuted, not applied) - see FINDINGS/18D-ROW-PITCH-NO-DECLARATION-SATISFIES-BOTH-RENDERERS-01DEC.md",
+   "finding": "FINDINGS/18_dHalfpair-02-HALFPAIR-VARIANT-REFUTED-01DEC.md",
    "deployed_at": "2026-12-01T00:31"
   }
  ],

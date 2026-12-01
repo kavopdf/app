@@ -472,8 +472,16 @@ def self_check():
         _r = this_run()
         _claimed = _r.get("agents") or []
         if _claimed:
-            _fd = os.path.join(HERE, "FINDINGS")
-            _have = set(os.listdir(_fd)) if os.path.isdir(_fd) else set()
+            # FINDINGS/ lives at the REPO ROOT since 27 Nov (152 tracked files); tools/p2w-bench/FINDINGS/
+            # is the older archive (604 files, up to 26 Nov). Looking only under HERE reported "no
+            # filename carries this id" for agents whose finding WAS committed at the root - the same
+            # false-zero as the next-run evidence check, and the same cost: a self-check that cries
+            # wolf is one runs learn to skip. Read both.
+            _have = set()
+            for _fd in (os.path.join(os.path.dirname(os.path.dirname(HERE)), "FINDINGS"),
+                        os.path.join(HERE, "FINDINGS")):
+                if os.path.isdir(_fd):
+                    _have |= set(os.listdir(_fd))
             _missing = []
             for _a in _claimed:
                 # `agents` HOLDS STRINGS, NOT DICTS. RUN.json writes ["60_tB-02", "04_cA-01"], so
