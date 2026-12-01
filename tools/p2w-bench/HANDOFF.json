@@ -3,10 +3,6 @@
  "notes": [
   {
    "at": "05:04",
-   "text": "agent deployed: 18_displacement / A - the corpus-wide condition under which the 15-twip row-pitch correction is owed -"
-  },
-  {
-   "at": "05:04",
    "text": "agent deployed: 00_page_count / B - why 8 documents draw the wrong page count in Google - cause per document and the"
   },
   {
@@ -240,6 +236,10 @@
   {
    "at": "11:39",
    "text": "attempt 177 on 18_displacement -> lead"
+  },
+  {
+   "at": "13:30",
+   "text": "attempt 178 on 18_displacement -> lead"
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 33 item(s) you can close - run pending.py and take them in its order before the class below. apply PATCHES/ANNOT-CONTENTS-PRINTING-ONLY-01DEC.patch, build, convert --force, then START score-slice.py BY MINUTE 10 - a fresh pod pays 43 min for 213 docs and the store is not in git",
