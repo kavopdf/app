@@ -334,7 +334,14 @@ def self_check():
                 if _rel in _seen:
                     continue
                 _seen.append(_rel)
-                if not os.path.exists(os.path.join(HERE, _rel)):
+                # FINDINGS/ lives at the REPO ROOT (152 tracked files, 27-30 Nov); tools/p2w-bench/FINDINGS/
+                # is the older archive (604 files, up to 26 Nov). Resolving every path against HERE therefore
+                # reported a false positive on every FINDINGS/ reference the block made - including the one
+                # that WAS in the repo - which trains a run to ignore the self-check. Try the repo root
+                # first, then HERE, and only report when neither has it.
+                _root = os.path.dirname(os.path.dirname(HERE))
+                if not (os.path.exists(os.path.join(_root, _rel))
+                        or os.path.exists(os.path.join(HERE, _rel))):
                     out.append(("next-run evidence",
                                 "the Next-run block names %s" % _rel,
                                 "that file is not in the repository - the block tells the next run to "
