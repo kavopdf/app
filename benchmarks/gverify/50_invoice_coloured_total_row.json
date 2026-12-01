@@ -1,20 +1,18 @@
 {
  "name": "50_invoice_coloured_total_row",
  "status": "ok",
- "rc": 1,
- "at": "2026-11-29T03:19:42",
- "passed": 41,
+ "rc": 0,
+ "at": "2026-12-01T01:09:19",
+ "passed": 42,
  "total": 42,
- "failed": [
-  "59_shape_anchor"
- ],
+ "failed": [],
  "displacement": {
-  "med_dy": -1.9,
-  "worst_dy": 2.9,
+  "med_dy": 0.4,
+  "worst_dy": 2.7,
   "med_dx": -0.8,
   "bad_pages": [],
   "runs_matched": 53
  },
- "engine": "f4ce54f257d15f1c",
- "checks": "390200-1795920687"
+ "engine": "a05b20eb05fe0fc8",
+ "checks": "390200-1796086640"
 }

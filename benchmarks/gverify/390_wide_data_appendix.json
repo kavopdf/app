@@ -2,24 +2,21 @@
  "name": "390_wide_data_appendix",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-29T03:16:49",
- "passed": 43,
+ "at": "2026-12-01T01:08:29",
+ "passed": 44,
  "total": 47,
  "failed": [
-  "18_displacement",
   "47_margins",
   "59_shape_anchor",
   "66_table_cell_width"
  ],
  "displacement": {
-  "med_dy": -5.7,
-  "worst_dy": 8.2,
+  "med_dy": -0.8,
+  "worst_dy": 3.1,
   "med_dx": -2.1,
-  "bad_pages": [
-   0
-  ],
+  "bad_pages": [],
   "runs_matched": 403
  },
- "engine": "f4ce54f257d15f1c",
- "checks": "390200-1795920687"
+ "engine": "a05b20eb05fe0fc8",
+ "checks": "390200-1796086640"
 }

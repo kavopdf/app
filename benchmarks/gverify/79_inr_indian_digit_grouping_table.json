@@ -2,21 +2,19 @@
  "name": "79_inr_indian_digit_grouping_table",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-29T04:18:40",
+ "at": "2026-12-01T01:10:14",
  "passed": 41,
  "total": 42,
  "failed": [
-  "18_displacement"
+  "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": -2.1,
-  "worst_dy": 3.7,
+  "med_dy": 1.3,
+  "worst_dy": 2.8,
   "med_dx": -0.2,
-  "bad_pages": [
-   0
-  ],
+  "bad_pages": [],
   "runs_matched": 48
  },
- "engine": "f4ce54f257d15f1c",
- "checks": "390200-1795924727"
+ "engine": "a05b20eb05fe0fc8",
+ "checks": "390200-1796086640"
 }

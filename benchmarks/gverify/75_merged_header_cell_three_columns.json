@@ -2,7 +2,7 @@
  "name": "75_merged_header_cell_three_columns",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-29T04:18:25",
+ "at": "2026-12-01T01:10:10",
  "passed": 43,
  "total": 47,
  "failed": [
@@ -12,14 +12,14 @@
   "65_table_span_down"
  ],
  "displacement": {
-  "med_dy": 0.9,
-  "worst_dy": 5.6,
+  "med_dy": 4.2,
+  "worst_dy": 7.2,
   "med_dx": 0.9,
   "bad_pages": [
    0
   ],
   "runs_matched": 51
  },
- "engine": "f4ce54f257d15f1c",
- "checks": "390200-1795924727"
+ "engine": "a05b20eb05fe0fc8",
+ "checks": "390200-1796086640"
 }
