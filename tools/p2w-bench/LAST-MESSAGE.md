@@ -6,7 +6,7 @@ cost, not a shortage of attempts.
 
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 18:13 → running IST · 4 min**
+**01 Dec 2026 · slot 18:13 → running IST · 5 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -78,7 +78,7 @@ cost, not a shortage of attempts.
 
 | | |
 |:--|:--|
-| Measured | **14 min ago** |
+| Measured | **15 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **210** (98.1%) |
 | Failing at least one check | **4** |
@@ -93,7 +93,7 @@ cost, not a shortage of attempts.
 
 | | |
 |:--|:--|
-| Slot window | 18:13 → running · 4 min |
+| Slot window | 18:13 → running · 5 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 5 |
 | Silences over 2 min | 0 |
@@ -104,9 +104,9 @@ cost, not a shortage of attempts.
 
 | Phase | Time | |
 |:--|--:|:--|
-| record - attempt, handoff, class rows | **1 min** | `#######` |
-| report - the report and the chain | **1 min** | `#######` |
-| other - not attributed to a tool | **1 min** | `########` |
+| record - attempt, handoff, class rows | **1 min** | `######` |
+| report - the report and the chain | **2 min** | `##########` |
+| other - not attributed to a tool | **1 min** | `######` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
@@ -122,11 +122,23 @@ The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 | `report-2col-table-spanning-both-columns` | 22.58 | 1.18 | -21.40 |
 | `600_reviewed_invoice_with_annotations` | 63.08 | 51.25 | -11.83 |
 
-## Next run
+## Next run — what report.py hands over, condensed
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 26 item(s) you can close - run pending.py and take them in its order before the class below. READ THIS BEFORE THE REGRESSION WORK BELOW - THE 84-DOCUMENT REGRESSION IS REAL, AND TWO EARLIER AGENT NOTES ABOUT IT WERE WRONG. 1. share@5px: LOW IS GOOD. It is the share of ink MORE THAN 5 px from where it belongs - p2w.py:1053 returns problem 'none' when share5 <= 1.0, commented 'at most 1 % of ink over 5 px away', and median_pt agrees: rank 1 (041122, share5 98.65) has a 477.6 pt median displacement, rank 213 (412_page_labels_roman, share5 0.0) has 0.0. So a FALL is an improvement and a RISE is a regression. The rank column is sorted worst-first (p2w.py:2033, key=lambda x: -x['share5']), which makes the highest number look best; it is not. cronreport.py and regress.py both had this right and an agent commit briefly inverted them - reverted in 91aedeb. Do not invert them again on the strength of the rank column. 2. THE SPACER IS NOT THE CAUSE of the 84. That is commit 8fb4f503 (27 Nov 02:13), which replaced min(wantTw, roomTw) with 0.70 * wantTw at DocxWriter.java:6171. min(fraction, room) was built, converted and measured on table-with-no-header-row: 47.48 -> 47.48. The files differ, the score does not move by a hundredth. That candidate is spent. 3. THE WINDOW, so nothing has to be re-derived. share5 for table-with-no-header-row was 0.61 at 6582e6a7 (26 Nov 20:47) and 47.48 at 560986db (27 Nov 20:43). Two engine commits sit between them and both are still in the tree, neither reverted: 8fb4f503 and 33863086. Of the 84 documents that got worse, 40 are table-shaped at a mean delta of +9.9 against +3.4 for everything else - that ratio is the evidence for one construct rather than 84 faults, and it is what makes 33863086 worth a slot while the other 44 are not. 3b. WHAT IS STILL UNTESTED: 33863086, 'a single-line cell is written at its row's height', against a document with 78 w:tr rows. Test it the only way that counts - revert that one commit on a built engine, convert, measure share5, and require the number to move before believing anything. 4. THE GATE IS NOT BLIND and does not need fixing for this: it refuses a RISE, which is what a regression is. It did its job on 27 Nov - it refused every commit for nine hours after 33863086 landed because the table was measured on d28ca751 while the tree was a05b20eb. What followed was a MEASUREMENT commit (560986db) that republished the table with the damage in it. 5. THE HOLE THAT IS REAL AND STILL OPEN: a measurement commit is checked only for engine-vs-table agreement, not for table-vs-table. 560986db moved table-with-no-header-row 0.61 -> 47.48 and landed. Whatever a run does about the engine, the measurement commit needs the same ratchet as an engine change. 6. TWO MISTAKES THAT COST TIME, SO THEY ARE NOT REPEATED: ConvertOne takes <in.pdf> <outDir>, not a file path - a file name makes every 'docx' a directory and measure_doc then retries soffice against it for nine minutes. And a mechanism whose arithmetic matches a symptom is not evidence: 160 tw = 8 pt next to a median_pt of 4.8 read like proof and was not. AFTER THAT, the order is unchanged: run corpus-changed.py --record straight after the conversion (the manifest is what lets score-slice.py score only the documents a patch moved - ~30 s instead of ~43 min), then score-slice.py, then rank.py and regress.py --check. READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 26 item(s) you can close - run pending.py and take them in its order before the class below. apply PATCHES/ANNOT-CONTENTS-PRINTING-ONLY-01DEC.patch, build, convert --force, then START score-slice.py BY MINUTE 10 - a fresh pod pays 43 min for 213 docs and the store is not in git
+`report.py` prints a long standing block here; the parts that bear on this class are:
 
----
+- **Pending first: run `pending.py` and take its order before a new class.** 26 items it says a run can close,
+  and #1 (the Drive upload needs an s3key) is closed by this run's evidence.
+- **`score-slice.py` must start by minute 10** — a fresh pod pays ~43 min for 213 documents, and the store is
+  not in git. This is the cost that decided this run's outcome.
+- **`share@5px` is LOW-IS-GOOD** — it is the share of ink more than 5 px from where it belongs. A fall is an
+  improvement, a rise is a regression, and the rank column is sorted worst-first so the highest number is the
+  worst document. Do not invert that.
+- **33863086 ("a single-line cell is written at its row's height") is still untested** against a document with
+  many `w:tr` rows. `72_bank_statement` has 18, and this run's probes show exactly how to test it: revert the
+  commit, convert, render in Google, read the row pitch. The ladder law in
+  `FINDINGS/18-LADDER-QUANTISATION-01DEC-fixer.md` says what pitch to expect.
+- **`ConvertOne` takes `<in.pdf> <outDir>`**, not a file path — a file name makes every "docx" a directory.
+
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
 ## What this run decided, and why
