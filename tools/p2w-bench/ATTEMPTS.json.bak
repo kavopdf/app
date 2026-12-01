@@ -1742,20 +1742,9 @@
   "status": "OPEN"
  },
  "60_text_column_right_edge": {
-  "attempts": 27,
+  "attempts": 28,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-27 09:27",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "p2w fixer 27nov: table gap spent as w:before (70%), pitch-bound rows declared 10 twips und"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "right tab stop in flowFromBox: Google delivers the trailing word at 309.00 asked / 309.00 and 538.50 asked / 538.61, so the edge IS placeable to 0.11 pt; but page_lines() takes one bbox per PyMuPDF li",
-    "total": null
-   },
    {
     "at": "2026-11-28 05:39",
     "changed": {
@@ -1964,10 +1953,23 @@
     "outcome": "lead",
     "reason": "corpus-wide ratchet: all 213 documents re-measured on the engine that carries this class's kept fix; regress.py --check PASS in both formats (no document worse, google-safe clean). 0 moved this run - ",
     "total": null
+   },
+   {
+    "at": "2026-12-01 17:33",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "engine: name DejaVu Serif as Noto Serif - Google has no DejaVu and substituted Arial"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "engine writes DejaVuSerif, a face Google Docs does not have; Google substitutes Arial, 14-15% narrower. Measured on 302_radiology_report in Google: page draws the widest body line to 543.74 pt, engine",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "4fb03904",
+  "last_engine": "5869af4e+81ca680e95",
   "last_moved": 0,
   "last_total": 5,
   "outcomes": [
@@ -1997,11 +1999,12 @@
    "error",
    "error",
    "lead",
+   "lead",
    "lead"
   ],
   "ratchet_at": "01 Dec 15:49",
   "ratchet_docs": 213,
-  "reason": "corpus-wide ratchet: all 213 documents re-measured on the engine that carries this class's kept fix; regress.py --check PASS in both formats (no document worse, google-safe clean). 0 moved this run - no engine change was made, so the fix is unchanged and unregressed.",
+  "reason": "engine writes DejaVuSerif, a face Google Docs does not have; Google substitutes Arial, 14-15% narrower. Measured on 302_radiology_report in Google: page draws the widest body line to 543.74 pt, engine output ended at 475.60 pt (68.1 pt short) and failed 60_text_column_right_edge 41/42. Same .docx with only the family name changed: Georgia 472.94 (fail), Noto Serif 510.55 (inside the 32.68 pt one-word slack) -> 42/42 PASS. Implemented as a BASE14 entry dejavuserif -> Noto Serif, committed 5869af4e, gate PASS both legs. Then measured the ENGINE'S OWN output in Google: 41/42, 60 now passes but 53_embedded_faces fires - the .docx names a face it never declares in word/fontTable.xml. Net zero on that document and unmeasured on the other 213, so the change is reverted in the tree and left as the lead: complete it by writing a w:font entry for every named face, then re-measure 302 and the four other solo-60 documents.",
   "reasons": [
    "stale-engine hypothesis for the 24 one-check documents refuted on the 4 that share 60_text_column_right_edge: re-measured 302/313/316/321 on the current engine, all four still 41,46,41,41 with 60_text_column_right_edge and render=1 vs source=0. The table was accurate. Records re-stamped to b7699196 so the class is now a current-engine class, not a stale one.",
    "the check fires UNDER not over: all four report source=0 render=1 and the render's column is 58-66 pt NARROWER. Cause measured: docx declares DejaVuSerif/DejaVuSans, Google substitutes Arial, median line width drops 10-15%. Margins are zero and the page is A4, so it is a font-substitution defect, not a column defect.",
@@ -2029,7 +2032,8 @@
    "could not produce a known-good embedded-font .docx to settle whether Google honours embeds at all: LibreOffice with EmbedFonts+EmbedOnlyUsedFonts in a private profile wrote fontTable.xml with zero odttf parts and dropped the setting on the next launch; no UNO, no embedded-font fixture in the repo",
    "Right-tab pin (w:tab w:val=right at source edge) REFUTED in Google on 302_radiology_report: 41/42->39/42, body-col edge 478.1->440.4 pt (wrong way), 17 U+200B spans, last word wraps; 17_matched_runs 33->18, 26_text_overlap 0->24. Google does not honour the right tab as a position. Patch reverted.",
    "six Google renders of 302 split the check's 13 documents into 10 whose source face DejaVu is absent from Google (no available face within 13% of its width; embedded odttf and w:spacing both measured and both ignored on import) and 3 whose Liberation faces ARE metric-exact and so remain a real defect - the 17.1 of leverage is in those 3, not in the 10. FINDINGS/60-RIGHT-EDGE-SPLITS-10-RENDERER-3-METRIC-EXACT-30NOV-relay.md",
-   "corpus-wide ratchet: all 213 documents re-measured on the engine that carries this class's kept fix; regress.py --check PASS in both formats (no document worse, google-safe clean). 0 moved this run - no engine change was made, so the fix is unchanged and unregressed."
+   "corpus-wide ratchet: all 213 documents re-measured on the engine that carries this class's kept fix; regress.py --check PASS in both formats (no document worse, google-safe clean). 0 moved this run - no engine change was made, so the fix is unchanged and unregressed.",
+   "engine writes DejaVuSerif, a face Google Docs does not have; Google substitutes Arial, 14-15% narrower. Measured on 302_radiology_report in Google: page draws the widest body line to 543.74 pt, engine output ended at 475.60 pt (68.1 pt short) and failed 60_text_column_right_edge 41/42. Same .docx with only the family name changed: Georgia 472.94 (fail), Noto Serif 510.55 (inside the 32.68 pt one-word slack) -> 42/42 PASS. Implemented as a BASE14 entry dejavuserif -> Noto Serif, committed 5869af4e, gate PASS both legs. Then measured the ENGINE'S OWN output in Google: 41/42, 60 now passes but 53_embedded_faces fires - the .docx names a face it never declares in word/fontTable.xml. Net zero on that document and unmeasured on the other 213, so the change is reverted in the tree and left as the lead: complete it by writing a w:font entry for every named face, then re-measure 302 and the four other solo-60 documents."
   ],
   "requeues": 0,
   "status": "OPEN"
