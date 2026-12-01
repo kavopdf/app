@@ -1,0 +1,179 @@
+P2W REPORT INDEX - 166 distinct reports in /scratch/input
+==============================================================================
+
+Built 01 Dec 2026 by the agent. Every PDF in /scratch/input was opened, its run-report body
+extracted and hashed. Duplicates - the same report sent twice, and the cron prompt wrapper that
+repeats in every file - collapse to one row each.
+
+READ OLDEST FIRST. Standing instruction: judge by date and time, and verify every claim
+against the repository before changing anything.
+
+121 of 166 carry a readable timestamp; the rest have no date in the body and are listed last.
+
+  date time            kind      chars  file
+  (untimed)            fixer     20784  P2W_3_3_fixer_-_hourly_50,_the_only_fixer-2.pdf
+  (untimed)            fixer     20004  P2W_3_3_fixer_-_hourly_50,_the_only_fixer_1.pdf
+  (untimed)            fixer     20777  P2W_3_3_fixer_-_hourly_50,_the_only_fixer_2-2.pdf
+  (untimed)            fixer     10140  P2W_3_3_fixer_-_hourly_50,_the_only_fixer_2.pdf
+  (untimed)            fixer     19319  P2W_3_3_fixer_-_hourly_50,_the_only_fixer_4.pdf
+  (untimed)            fixer     7826   P2W_3_3_fixer_-_hourly_50_with_the_10_relay-10.pdf
+  (untimed)            fixer     12666  P2W_3_3_fixer_-_hourly_50_with_the_10_relay-20.pdf
+  (untimed)            fixer     9622   P2W_3_3_fixer_-_hourly_50_with_the_10_relay-21.pdf
+  (untimed)            fixer     11649  P2W_3_3_fixer_-_hourly_50_with_the_10_relay-22.pdf
+  (untimed)            fixer     8920   P2W_3_3_fixer_-_hourly_50_with_the_10_relay-24.pdf
+  (untimed)            fixer     8801   P2W_3_3_fixer_-_hourly_50_with_the_10_relay-8.pdf
+  (untimed)            fixer     8578   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_1-10.pdf
+  (untimed)            fixer     11970  P2W_3_3_fixer_-_hourly_50_with_the_10_relay_1-13.pdf
+  (untimed)            fixer     11868  P2W_3_3_fixer_-_hourly_50_with_the_10_relay_1-15.pdf
+  (untimed)            fixer     7129   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_1-9.pdf
+  (untimed)            fixer     5588   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_1.pdf
+  (untimed)            fixer     6946   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_2-9.pdf
+  (untimed)            fixer     8431   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_3-2.pdf
+  (untimed)            fixer     7310   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_3.pdf
+  (untimed)            fixer     6962   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_4.pdf
+  (untimed)            fixer     8396   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_7-2.pdf
+  (untimed)            fixer     4784   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead.pdf
+  (untimed)            fixer     5082   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_1.pd
+  (untimed)            fixer     8451   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_3-2.
+  (untimed)            fixer     8777   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_3.pd
+  (untimed)            gverify   4287   P2W_Google_verify_-_hourly_20,_measures_20_docs_per_
+  (untimed)            gverify   4516   P2W_Google_verify_-_hourly_20,_measures_20_docs_per_
+  (untimed)            gverify   3890   P2W_Google_verify_-_hourly_20,_measures_20_docs_per_
+  (untimed)            gverify   6298   P2W_Google_verify_-_hourly_20,_up_to_60_docs_per_run
+  (untimed)            gverify   2161   P2W_Google_verify_-_hourly_20,_up_to_60_docs_per_run
+  (untimed)            gverify   8052   P2W_Google_verify_-_hourly_20,_up_to_60_docs_per_run
+  (untimed)            gverify   7127   P2W_Google_verify_-_hourly_20,_up_to_60_docs_per_run
+  (untimed)            gverify   7589   P2W_Google_verify_-_hourly_20,_up_to_60_docs_per_run
+  (untimed)            gverify   17336  P2W_Google_verify_-_hourly_20,_up_to_60_docs_per_run
+  (untimed)            gverify   7721   P2W_Google_verify_-_hourly_20,_up_to_60_docs_per_run
+  (untimed)            watchdog  9164   P2W_watchdog_-_every_3_hours,_finds_any_stage_that_h
+  (untimed)            watchdog  9808   P2W_watchdog_-_every_3_hours,_finds_any_stage_that_h
+  (untimed)            watchdog  8844   P2W_watchdog_-_every_3_hours,_finds_any_stage_that_h
+  (untimed)            watchdog  7577   P2W_watchdog_-_every_3_hours,_finds_any_stage_that_h
+  (untimed)            watchdog  10360  P2W_watchdog_-_every_3_hours,_finds_any_stage_that_h
+  (untimed)            watchdog  8355   P2W_watchdog_-_every_3_hours,_finds_any_stage_that_h
+  (untimed)            watchdog  7444   P2W_watchdog_-_every_3_hours,_finds_any_stage_that_h
+  (untimed)            watchdog  9174   P2W_watchdog_-_every_3_hours,_finds_any_stage_that_h
+  (untimed)            watchdog  8665   P2W_watchdog_-_every_3_hours,_finds_any_stage_that_h
+  (untimed)            watchdog  9241   P2W_watchdog_-_every_3_hours,_finds_any_stage_that_h
+  18 Nov 2026 15:58    fixer     11965  P2W_3_3_fixer_-_hourly_50,_the_only_fixer.pdf
+  18 Nov 2026 22:51    fixer     20756  P2W_3_3_fixer_-_hourly_50,_the_only_fixer_3.pdf
+  2026-11-20 03:07     watchdog  7074   P2W_watchdog_-_every_3_hours,_finds_any_stage_that_h
+  20 Nov 2026 04:59    fixer     8001   P2W_3_3_fixer_-_hourly_50,_the_only_fixer-3.pdf
+  20 Nov 2026 05:51    fixer     6696   P2W_3_3_fixer_-_hourly_50,_the_only_fixer_1-2.pdf
+  2026-11-20 06:06     watchdog  6528   P2W_watchdog_-_every_3_hours,_finds_any_stage_that_h
+  20 Nov 2026 08:52    fixer     7883   P2W_3_3_fixer_-_hourly_50,_the_only_fixer-4.pdf
+  20 Nov 2026 09:58    fixer     6705   P2W_3_3_fixer_-_hourly_50,_the_only_fixer-5.pdf
+  21 Nov 2026 02:52    fixer     9321   P2W_3_3_fixer_-_hourly_50,_the_only_fixer_1-3.pdf
+  21 Nov 2026 03:57    fixer     7448   P2W_3_3_fixer_-_hourly_50,_the_only_fixer_2-3.pdf
+  21 Nov 2026 07:14    fixer     6379   P2W_3_3_fixer_-_hourly_50,_the_only_fixer_3-2.pdf
+  21 Nov 2026 13:54    fixer     5626   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_1-3.pdf
+  21 Nov 2026 13:54    fixer     4974   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_2-3.
+  21 Nov 2026 15:17    fixer     5042   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_1-3.
+  21 Nov 2026 15:58    fixer     8771   P2W_3_3_fixer_-_hourly_50_with_the_10_relay-3.pdf
+  21 Nov 2026 15:58    fixer     7037   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead-3.pd
+  22 Nov 2026 05:56    fixer     12216  P2W_3_3_fixer_-_hourly_50_with_the_10_relay-5.pdf
+  22 Nov 2026 06:54    fixer     6753   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_1-5.pdf
+  22 Nov 2026 21:00    fixer     11716  P2W_3_3_fixer_-_hourly_50_with_the_10_relay_2.pdf
+  22 Nov 2026 22:58    fixer     10489  P2W_3_3_fixer_-_hourly_50_with_the_10_relay.pdf
+  23 Nov 2026 05:58    fixer     11174  P2W_3_3_fixer_-_hourly_50_with_the_10_relay-2.pdf
+  23 Nov 2026 05:58    fixer     6200   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead-2.pd
+  23 Nov 2026 06:55    fixer     14924  P2W_3_3_fixer_-_hourly_50_with_the_10_relay_1-2.pdf
+  23 Nov 2026 08:31    gverify   1088   P2W_Google_verify_-_hourly_20,_up_to_60_docs_per_run
+  23 Nov 2026 08:55    fixer     8873   P2W_3_3_fixer_-_hourly_50_with_the_10_relay-6.pdf
+  23 Nov 2026 08:55    fixer     5957   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_1-6.pdf
+  23 Nov 2026 09:05    watchdog  2728   P2W_watchdog_-_every_3_hours,_finds_any_stage_that_h
+  23 Nov 2026 10:17    fixer     6568   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead-5.pd
+  23 Nov 2026 11:25    fixer     11454  P2W_3_3_fixer_-_hourly_50_with_the_10_relay_2-2.pdf
+  23 Nov 2026 12:14    fixer     7505   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_1-2.
+  23 Nov 2026 13:20    fixer     5282   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_2.pd
+  23 Nov 2026 15:02    fixer     10528  P2W_3_3_fixer_-_hourly_50_with_the_10_relay_5.pdf
+  23 Nov 2026 15:16    fixer     5859   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_4.pd
+  23 Nov 2026 15:26    gverify   9272   P2W_Google_verify_-_hourly_20,_up_to_60_docs_per_run
+  23 Nov 2026 16:11    fixer     10769  P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_5.pd
+  23 Nov 2026 17:00    fixer     7272   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_6-2.pdf
+  23 Nov 2026 17:58    fixer     7798   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_7.pdf
+  23 Nov 2026 18:15    watchdog  1858   P2W_watchdog_-_every_3_hours,_finds_any_stage_that_h
+  23 Nov 2026 18:23    gverify   1073   P2W_Google_verify_-_hourly_20,_up_to_60_docs_per_run
+  23 Nov 2026 18:58    fixer     7704   P2W_3_3_fixer_-_hourly_50_with_the_10_relay-11.pdf
+  23 Nov 2026 19:57    fixer     5558   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_1-7.pdf
+  23 Nov 2026 20:54    fixer     13476  P2W_3_3_fixer_-_hourly_50_with_the_10_relay_2-3.pdf
+  23 Nov 2026 22:51    fixer     5493   P2W_3_3_fixer_-_hourly_50_with_the_10_relay-15.pdf
+  24 Nov 2026 03:30    fixer     9123   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_1-8.pdf
+  24 Nov 2026 04:20    fixer     12257  P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead-6.pd
+  24 Nov 2026 04:52    fixer     14859  P2W_3_3_fixer_-_hourly_50_with_the_10_relay-16.pdf
+  24 Nov 2026 05:59    fixer     8622   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_2-4.pdf
+  24 Nov 2026 07:00    fixer     9625   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_3-3.pdf
+  24 Nov 2026 08:18    fixer     6356   P2W_3_3_fixer_-_hourly_50_with_the_10_relay-17.pdf
+  2026-11-24 08:57     fixer     9166   P2W_3_3_fixer_-_hourly_50_with_the_10_relay-7.pdf
+  24 Nov 2026 09:27    gverify   886    P2W_Google_verify_-_hourly_20,_up_to_60_docs_per_run
+  24 Nov 2026 10:28    gverify   1116   P2W_Google_verify_-_hourly_20,_up_to_60_docs_per_run
+  24 Nov 2026 11:15    fixer     4261   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead-7.pd
+  24 Nov 2026 11:54    fixer     10178  P2W_3_3_fixer_-_hourly_50_with_the_10_relay-9.pdf
+  24 Nov 2026 13:12    fixer     9865   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead-8.pd
+  24 Nov 2026 13:30    gverify   2722   P2W_Google_verify_-_hourly_20,_up_to_60_docs_per_run
+  24 Nov 2026 14:17    fixer     3641   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead-9.pd
+  24 Nov 2026 14:28    gverify   1044   P2W_Google_verify_-_hourly_20,_up_to_60_docs_per_run
+  24 Nov 2026 15:08    watchdog  2915   P2W_watchdog_-_every_3_hours,_finds_any_stage_that_h
+  24 Nov 2026 18:28    fixer     7890   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_2-5.pdf
+  24 Nov 2026 18:59    fixer     3182   P2W_3_3_fixer_-_hourly_50_with_the_10_relay-12.pdf
+  24 Nov 2026 19:32    gverify   1176   P2W_Google_verify_-_hourly_20,_up_to_60_docs_per_run
+  24 Nov 2026 19:59    fixer     11855  P2W_3_3_fixer_-_hourly_50_with_the_10_relay_1-11.pdf
+  24 Nov 2026 20:25    fixer     4212   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead-10.p
+  24 Nov 2026 22:20    fixer     8626   P2W_3_3_fixer_-_hourly_50_with_the_10_relay-13.pdf
+  24 Nov 2026 23:58    fixer     5039   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_2-7.pdf
+  25 Nov 2026 01:00    fixer     8049   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_1-12.pdf
+  25 Nov 2026 02:20    fixer     4098   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead-11.p
+  25 Nov 2026 04:23    fixer     4373   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_3-4.pdf
+  2026-11-25 04:56     fixer     8197   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_4-2.pdf
+  25 Nov 2026 06:06    watchdog  2719   P2W_watchdog_-_every_3_hours,_finds_any_stage_that_h
+  25 Nov 2026 06:07    fixer     4556   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_5-2.pdf
+  25 Nov 2026 06:14    fixer     9690   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_1-5.
+  25 Nov 2026 07:02    fixer     4136   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_6-3.pdf
+  25 Nov 2026 08:14    fixer     5791   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_2-2.
+  25 Nov 2026 09:13    fixer     9569   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_3-3.
+  25 Nov 2026 09:59    fixer     9383   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_8.pdf
+  25 Nov 2026 10:10    fixer     8463   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_4-2.
+  25 Nov 2026 10:56    fixer     12201  P2W_3_3_fixer_-_hourly_50_with_the_10_relay_9.pdf
+  25 Nov 2026 11:24    fixer     7947   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_5-2.
+  25 Nov 2026 12:13    fixer     8396   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead-12.p
+  25 Nov 2026 12:52    baseline  1105   P2W_1_3_baseline_-_measures_ALL_213_in_ONE_run_with_
+  25 Nov 2026 13:00    fixer     11512  P2W_3_3_fixer_-_hourly_50_with_the_10_relay-14.pdf
+  25 Nov 2026 17:16    fixer     6417   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead-13.p
+  25 Nov 2026 18:03    fixer     9408   P2W_3_3_fixer_-_hourly_50_with_the_10_relay-18.pdf
+  26 Nov 2026 07:11    fixer     11296  P2W_3_3_fixer_-_hourly_50_with_the_10_relay-19.pdf
+  26 Nov 2026 08:27    fixer     17039  P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_1-6.
+  26 Nov 2026 08:27    fixer     9652   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_2-5.
+  26 Nov 2026 10:54    fixer     12349  P2W_3_3_fixer_-_hourly_50_with_the_10_relay_2-8.pdf
+  26 Nov 2026 11:20    fixer     5699   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_3-4.
+  26 Nov 2026 12:03    fixer     8351   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_3-5.pdf
+  26 Nov 2026 12:16    fixer     11632  P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_1-7.
+  26 Nov 2026 12:16    fixer     14034  P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_4-3.
+  26 Nov 2026 15:46    fixer     5754   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_2-6.
+  28 Nov 2026 05:54    fixer     5667   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_3-6.pdf
+  28 Nov 2026 07:32    gverify   1232   P2W_Google_verify_-_hourly_20,_up_to_60_docs_per_run
+  28 Nov 2026 08:06    other     1097   P2W_2_3_classifier_-_one_table,_one_row_per_document
+  28 Nov 2026 08:24    fixer     6871   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_1-8.
+  28 Nov 2026 09:16    fixer     8363   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead-14.p
+  28 Nov 2026 09:28    fixer     10009  P2W_3_3_fixer_-_hourly_50_with_the_10_relay_1-14.pdf
+  28 Nov 2026 15:08    fixer     8862   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_2-8.
+  28 Nov 2026 16:47    fixer     6795   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead-15.p
+  29 Nov 2026 04:00    fixer     4593   P2W_3_3_fixer_-_hourly_50_with_the_10_relay-23.pdf
+  29 Nov 2026 04:23    fixer     8705   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead-16.p
+  29 Nov 2026 06:11    watchdog  1229   P2W_watchdog_-_every_3_hours,_finds_any_stage_that_h
+  29 Nov 2026 06:13    fixer     10173  P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_1-9.
+  29 Nov 2026 07:03    gverify   7923   P2W_Google_verify_-_hourly_20,_up_to_60_docs_per_run
+  30 Nov 2026 03:57    fixer     8984   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_2-10.pdf
+  30 Nov 2026 05:12    fixer     10062  P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead-17.p
+  30 Nov 2026 06:13    watchdog  1343   P2W_watchdog_-_every_3_hours,_finds_any_stage_that_h
+  30 Nov 2026 15:23    fixer     8814   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead-18.p
+  30 Nov 2026 15:54    fixer     4249   P2W_3_3_fixer_-_hourly_50_with_the_10_relay-25.pdf
+  30 Nov 2026 17:23    fixer     3199   P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_1-10
+  30 Nov 2026 18:14    fixer     11501  P2W_3_3_fixer_-_hourly_50_with_the_10_relay_1-16.pdf
+  30 Nov 2026 18:34    fixer     12652  P2W_3_3_fixer_RELAY_-_10,_works_when_50_is_dead_2-9.
+  30 Nov 2026 18:56    fixer     8788   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_2-11.pdf
+  30 Nov 2026 19:36    gverify   1347   P2W_Google_verify_-_hourly_20,_up_to_60_docs_per_run
+  30 Nov 2026 20:02    fixer     5747   P2W_3_3_fixer_-_hourly_50_with_the_10_relay_3-7.pdf
+  30 Nov 2026 20:28    gverify   1857   P2W_Google_verify_-_hourly_20,_up_to_60_docs_per_run
+  30 Nov 2026 21:04    watchdog  1190   P2W_watchdog_-_every_3_hours,_finds_any_stage_that_h
+  01 Dec 2026 14:52    baseline  1518   P2W_1_3_baseline_-_measures_ALL_213_in_ONE_run_with_
