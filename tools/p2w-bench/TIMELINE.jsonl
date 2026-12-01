@@ -16543,3 +16543,7 @@
 {"t": 1796101573.4223547, "ist": "10:36:13", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796101573.985137, "ist": "10:36:13", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796103246.0260608, "ist": "11:04:06", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796103249.981442, "ist": "11:04:09", "ev": "attempt", "d": "t12_word_invention -> kept"}
+{"t": 1796103250.112415, "ist": "11:04:10", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796103250.22267, "ist": "11:04:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796103250.943058, "ist": "11:04:10", "ev": "beat", "d": "classrow.py: refreshing the class file"}

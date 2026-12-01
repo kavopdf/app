@@ -398,3 +398,4 @@
 | 01 Dec 09:39 | fixer | attempt | 18_displacement -> lead (0/214 moved) |
 | 01 Dec 09:41 | fixer | attempt | t12_word_invention -> lead (1/214 moved) |
 | 01 Dec 09:10 | baseline | claim | baseline claimed the slot |
+| 01 Dec 11:04 | ? | attempt | t12_word_invention -> kept (1/? moved) |

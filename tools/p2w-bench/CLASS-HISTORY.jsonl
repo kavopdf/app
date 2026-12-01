@@ -374,3 +374,4 @@
 {"at": "2026-12-01 09:29", "attempt": 20, "class": "t12_word_invention", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-01 09:39", "attempt": 176, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-01 09:41", "attempt": 21, "class": "t12_word_invention", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
+{"at": "2026-12-01 11:04", "attempt": 22, "class": "t12_word_invention", "outcome": "kept", "requeues": 0, "round": 1, "status": "PARKED"}

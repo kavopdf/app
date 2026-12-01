@@ -52,7 +52,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `22:34` attempt 168 on 18_displacement -> lead
 - `23:58` attempt 169 on 18_displacement -> lead (0/213 moved)
 - `00:25` agent deployed: 18_displacement / A - Name the five documents that newly fail 01_page_count under ROW-BORDER-PAIR-GUAR
 - `00:25` agent deployed: 18_displacement / B - Can the row-pitch correction be gated on magnitude - fire only where ctx.flowTw 
@@ -77,6 +76,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `09:41` attempt 21 on t12_word_invention -> lead (1/214 moved)
 - `11:02` agent deployed: 18_displacement / A - measure Google's page-1 top drop on two solo-18 documents by Drive render
 - `11:02` agent deployed: 60_text_column_right_edge / A - root-cause the largest class with no verdict
+- `11:04` attempt 22 on t12_word_invention -> kept
 
 ## Where the rest of the state lives
 
