@@ -1,15 +1,11 @@
 {
- "agents": [
-  "18_dA-04",
-  "18_dB-02"
- ],
- "attempts": 3,
+ "agents": [],
+ "attempts": 1,
  "docs_improved": 0,
- "ended": "13:45",
- "ended_ts": 1796112928.9855258,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
- "started": "13:32",
- "started_ts": 1796112140.851702,
- "window_for_claim": 1796112140.851702,
- "class": "18_displacement"
+ "started": "14:30",
+ "started_ts": 1796115648.3852692,
+ "window_for_claim": 1796115648.3852692
 }
