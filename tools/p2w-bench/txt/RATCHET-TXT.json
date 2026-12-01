@@ -2,7 +2,7 @@
  "instrument": {
   "checks": 12,
   "error": "",
-  "sha": "6816a65da518",
+  "sha": "6e5ba198cf36",
   "tool": "verify_txt.py"
  },
  "marks": {
@@ -551,8 +551,8 @@
    "best_ids": "-"
   },
   "601_fillable_admission_form": {
-   "best_failed": 1,
-   "best_ids": "t01_word_accuracy"
+   "best_failed": 0,
+   "best_ids": "-"
   },
   "602_bookmarked_annual_report": {
    "best_failed": 0,

@@ -179,9 +179,18 @@ def main(argv):
         if not ds:
             ds = []
         else:
-            _cur = _cur % len(ds)
+            # THE MODULUS IS THE CORPUS LENGTH, NOT THE SLICE LENGTH.
+            #
+            # `_cur = (_cur + n) % len(ds)` ran AFTER ds had been replaced by the n-document
+            # slice, so len(ds) was n and the cursor was always 0: every run scored the same
+            # n documents, for ever - the exact starvation the cursor was added to stop.
+            # Measured 01 Dec: twelve consecutive --rescore passes each reported "scoring 20
+            # of 0" and the .txt table still held the same four failures. Nothing about a
+            # check changed; only which documents are reached.
+            _n_all = len(ds)
+            _cur = _cur % _n_all
             ds = (ds + ds)[_cur:_cur + n]
-            _cur = (_cur + n) % len(ds) if len(ds) else 0
+            _cur = (_cur + n) % _n_all
             try:
                 os.makedirs(os.path.join(HERE, "txt"), exist_ok=True)
                 with open(os.path.join(HERE, "txt", ".cursor"), "w", encoding="utf-8") as _ch:

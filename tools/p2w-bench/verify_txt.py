@@ -442,6 +442,99 @@ def _font_facts(doc, xref):
     return get("BaseFont"), get("Encoding")
 
 
+def _ap_selected_xref(doc, widget_xref):
+    """The xref of the appearance stream a widget actually SHOWS.
+
+    /AP /N is either a stream or a sub-dictionary keyed by state (/Off, /Yes), and the
+    state the reader paints is named by /AS. Reading only the "N N 0 R" form found
+    nothing on any checkbox in the corpus, which is why a checkbox's tick never reached
+    the source side at all.
+    """
+    try:
+        kind, ap = doc.xref_get_key(widget_xref, "AP")
+    except Exception:
+        return None
+    if kind != "dict":
+        return None
+    ap = ap or ""
+    m = re.search(r"/N\s+(\d+)\s+0\s+R", ap)
+    if m:
+        return int(m.group(1))
+    sub = re.search(r"/N\s*<<(.*?)>>", ap, re.S)
+    if not sub:
+        return None
+    body = sub.group(1)
+    state = ""
+    try:
+        k, v = doc.xref_get_key(widget_xref, "AS")
+        if k == "name":
+            state = (v or "").lstrip("/")
+    except Exception:
+        state = ""
+    for want in ([state] if state else []) + ["Yes", "On", "Off"]:
+        mm = re.search(r"/%s\s+(\d+)\s+0\s+R" % re.escape(want), body)
+        if mm:
+            return int(mm.group(1))
+    return None
+
+
+def _appearance_dingbat_chars(doc, xref, depth=0, seen=None):
+    """Characters an appearance stream draws through a face with NO Annex D table.
+
+    ZapfDingbats names its glyphs a1..a191, those names are not in the Adobe Glyph List,
+    and the corpus's two users of the face carry no /ToUnicode, so the only thing left is
+    the declaration - and the declaration is a WinAnsi reading of a symbol code. Code
+    0x33 therefore arrives as the digit "3" for a glyph the page draws as a tick. That is
+    a character the page never drew, and a .txt cannot be required to carry it.
+
+    Recurses into the /XObject a stream invokes, because a checkbox's tick lives one level
+    down: the widget's /AP stream draws nothing itself, it runs a 9x9 Form that does.
+    """
+    from collections import Counter
+    if depth > 3:
+        return Counter()
+    seen = seen if seen is not None else set()
+    if xref in seen:
+        return Counter()
+    seen.add(xref)
+    try:
+        obj = doc.xref_object(xref)
+        raw = doc.xref_stream(xref)
+    except Exception:
+        return Counter()
+    if not raw:
+        return Counter()
+    body = raw.decode("latin-1")
+    out = Counter()
+    fonts = {}
+    fm = re.search(r"/Font\s*<<(.*?)>>", obj or "", re.S)
+    if fm:
+        for name, num in re.findall(r"/([A-Za-z0-9]+)\s+(\d+)\s+0\s+R", fm.group(1)):
+            fonts[name] = _font_facts(doc, int(num))
+    cur = None
+    for part in re.split(r"(?=/[A-Za-z0-9]+\s+[\d.]+\s+Tf)", body):
+        m = re.match(r"/([A-Za-z0-9]+)\s+[\d.]+\s+Tf", part)
+        if m:
+            cur = fonts.get(m.group(1))
+        if cur is None:
+            continue
+        base = (cur[0] or "").lstrip("/")
+        face = re.sub(r"^[A-Z]{6}\+", "", base)
+        if not re.search(r"dingbat", face, re.I):
+            continue
+        for lit in re.findall(r"\((?:\\.|[^\\()])*\)", part):
+            for ch in _pdf_string_unescape(lit[1:-1]):
+                out[ch] += 1
+    xo = re.search(r"/XObject\s*<<(.*?)>>", obj or "", re.S)
+    if xo:
+        names = dict(re.findall(r"/([A-Za-z0-9]+)\s+(\d+)\s+0\s+R", xo.group(1)))
+        for name in set(re.findall(r"/([A-Za-z0-9]+)\s+Do", body)):
+            if name in names:
+                out.update(_appearance_dingbat_chars(doc, int(names[name]),
+                                                    depth + 1, seen))
+    return out
+
+
 def _ap_stream_text(doc, widget_xref):
     """The text a widget's selected appearance stream draws.
 
@@ -605,6 +698,26 @@ def glyph_truth(path):
             # where it was. Applied only when the page's own glyph walk found exactly as
             # many drawn glyphs carrying that code as the text holds that character - a
             # count that disagrees leaves the page alone rather than guessing.
+            # A SYMBOL APPEARANCE DRAWS A CHARACTER THE DECLARATION CANNOT NAME.
+            #
+            # get_text() paints every annotation's appearance into the page text, so a
+            # checkbox tick arrives as the WinAnsi reading of its ZapfDingbats code. The
+            # glyph walk never sees it (it is not page content), so the only honest thing
+            # the source side can do is contribute nothing for it - the same rule the
+            # glyph walk applies to a dingbat span.
+            try:
+                from collections import Counter as _Cnt
+                _db = _Cnt()
+                for _w in pg.widgets():
+                    _x = _ap_selected_xref(d, _w.xref)
+                    if _x is not None:
+                        _db.update(_appearance_dingbat_chars(d, _x))
+                for _ch, _n in _db.items():
+                    if _ch and declared_page.count(_ch) >= _n:
+                        declared_page = declared_page.replace(_ch, "", _n)
+                        stats["dropped_symbol"] = stats.get("dropped_symbol", 0) + _n
+            except Exception:
+                pass
             if unnamed_by:
                 unnameable = set()
                 for s in unnamed_by.values():
@@ -652,9 +765,23 @@ def glyph_truth(path):
                 base, enc = facts.get((span.get("font") or "").lstrip("/"), ("", ""))
                 unnamed = unnamed_by.get((span.get("font") or "").lstrip("/"), ())
                 table = _annex_d(base)
+                # A DINGBAT CODE NAMES NOTHING. ZapfDingbats' glyph names are a1..a191,
+                # they are not in the Adobe Glyph List, and the face carries no /ToUnicode
+                # in the corpus's two users of it, so the declaration is the only thing
+                # left and the declaration is a WinAnsi reading of a symbol code: code
+                # 0x33 becomes the digit "3" for a glyph the page draws as a tick.
+                # Falling back to chr(code) then makes the SOURCE claim a character the
+                # page never drew, and charges the writer for every .txt that does not
+                # carry it. Measured on 601_fillable_admission_form: the document's only
+                # two "3" characters are two ticks, and no correct .txt can hold them -
+                # see FINDINGS/29NOV-TXT-FIVE-FAILURES-ROOT-CAUSE.md section 3.
+                # The rule is written on the FACE, not on a document: a span of a face
+                # with no Annex D table contributes no character, whatever the code.
+                dingbat = False
                 if table is None and base:
                     face = re.sub(r"^[A-Z]{6}\+", "", base)
                     if re.search(r"dingbat", face, re.I):
+                        dingbat = True
                         if face not in stats["undeclared_face"]:
                             stats["undeclared_face"].append(face)
                 chars = span.get("chars", ())
@@ -689,6 +816,11 @@ def glyph_truth(path):
                 for ch in chars:
                     ucs = ch[0]
                     d_ch = chr(ucs) if ucs else ""
+                    if dingbat:
+                        # No Annex D entry for this face: the code names nothing, so the
+                        # source contributes nothing rather than the declaration's guess.
+                        stats["dropped_symbol"] = stats.get("dropped_symbol", 0) + 1
+                        continue
                     got = d_ch
                     if table is not None:
                         code = _single_byte_code(d_ch, enc)
