@@ -2740,6 +2740,34 @@ leaves 36, and a run must also claim, read, deploy its two agents, prove on one 
 release. **Start the re-measurement by minute 25, not 30.** Every landing needs one, because nothing is committed without a
 measurement before and after.
 
+### The 43-minute rescore is avoidable, and the step that avoids it is one line you are not running
+
+**`p2w.py` has had a `P2W_CHANGED_ONLY` path for a long time: it reads `benchmarks/DOCX-CHANGED.json` and
+scores only the documents whose `.docx` actually moved. `score-slice.py` now sets it — but only when the
+manifest is NEWER than the corpus stamp, because a manifest that predates the build describes bytes that no
+longer exist and `p2w.py` refuses rather than measuring nothing.**
+
+**So the manifest has to be recorded after the conversion, and the order is not optional:**
+
+```
+1. apply the patch
+2. corpus-slice.py                    # convert, writes the stamp
+3. corpus-changed.py --record         # <-- THIS LINE. Records which .docx the patch moved.
+4. score-slice.py                     # now scores only those, not all 213
+5. rank.py, regress.py --check, commit, push
+```
+
+**What it is worth, measured 1 Dec: the guarded row-pitch patch changes `w:trHeight` on 2 documents of 214.
+Without step 3, step 4 scores 213 and costs ~43 minutes. With it, step 4 scores 2 and costs about thirty
+seconds. The slot that measured that patch spent 43 minutes on the other 211.**
+
+**If step 3 is skipped, `score-slice.py` says so in one line — "full score: the manifest is older than the
+corpus" — and does the full pass. It will not silently score nothing, and the gate will not pass on an
+unmeasured corpus. Skipping step 3 costs you the 43 minutes, nothing else.**
+
+**The manifest is 2 days stale as this is written, so the first run to use this must run step 3 or it gets the
+full pass. `corpus-changed.py --record` is cheap; it hashes `.docx`, it does not render them.**
+
 **So a run that does not START the re-measurement before minute 30 cannot land anything, however good its
 finding is.** The slot is 90 minutes; 46 of them are this one step.
 
