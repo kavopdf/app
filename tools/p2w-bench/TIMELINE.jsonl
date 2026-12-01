@@ -17858,3 +17858,17 @@
 {"t": 1796154128.2435122, "ist": "01:12:08", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796154128.718925, "ist": "01:12:08", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796154131.6337278, "ist": "01:12:11", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796156929.9913406, "ist": "01:58:49", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 214 converted"}
+{"t": 1796156947.4797091, "ist": "01:59:07", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 214 converted"}
+{"t": 1796156949.9877946, "ist": "01:59:09", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 214 converted"}
+{"t": 1796156952.58749, "ist": "01:59:12", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 214 converted"}
+{"t": 1796157051.7003756, "ist": "02:00:51", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 50 of 214 converted"}
+{"t": 1796157054.2674787, "ist": "02:00:54", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 60 of 214 converted"}
+{"t": 1796157056.8779092, "ist": "02:00:56", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 70 of 214 converted"}
+{"t": 1796157059.9683962, "ist": "02:00:59", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 80 of 214 converted"}
+{"t": 1796157062.769709, "ist": "02:01:02", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 90 of 214 converted"}
+{"t": 1796157065.7715547, "ist": "02:01:05", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 100 of 214 converted"}
+{"t": 1796157067.9904346, "ist": "02:01:07", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 110 of 214 converted"}
+{"t": 1796157070.7787592, "ist": "02:01:10", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 120 of 214 converted"}
+{"t": 1796157101.2456064, "ist": "02:01:41", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796157103.39216, "ist": "02:01:43", "ev": "beat", "d": "attempt.py: recording an attempt"}
