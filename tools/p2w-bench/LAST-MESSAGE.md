@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**02 Dec 2026 · slot 00:14 → running IST · 1h 47m**
+**02 Dec 2026 · slot 03:24 → running IST · 7 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,8 +12,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; kept change: 4 code commit(s) in this window, first: Revert "engine: rename DejaVu Serif to Libre Bas vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 6.7 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 8.2 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -23,32 +23,66 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `60_text_column_right_edge` - taken from the pending list (58 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `60_text_column_right_edge` by hand instead |
+| Working on | `-` - taken from the pending list (57 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 01:11 | **lead** | 0/None | single-line cell that fills its row is written before=whole-row line=0.6pt; Google floors the line box and places the baseline from it, so the text lands at the foot of the row. Patch built and measur |
-| 02:01 | **lead** | 0/None | the 01 Dec Libre Baskerville fix (5 docs Google-proven clean) applied and the corpus re-converted 214/214 and re-scored 213/213, but the build compiles from the COMMITTED tree: the output carries Deja |
+| 03:24 | **lead** | 0/213 | Libre Baskerville rename applied, converted 214/214, proven to reach every .docx (302 DejaVuSerif->Libre Baskerville, 37 renamed, 0 DejaVuSerif left); scoring stopped at 196/213 because soffice exits |
 
 ## Why nothing moved, in this run's own words
 
-**The one change worth landing this run is already measured in Google and I could not land it — and the
-reason is a pipeline defect, not a hard problem.** The `dejavuserif → Libre Baskerville` rename is five
-documents clean in Google (measured 01 Dec: 302, 313, 316, 321, 370 all 41/42→42/42 and 46/47→47/47). I
-applied both patches, converted 214/214 and scored 213/213 — and then found **0 of 214** outputs name Libre
-Baskerville while all 214 still name `DejaVuSerif`. `corpus-convert.py` builds its engine from a copy
-refreshed from **committed** HEAD; `regress.py` fingerprints the **working tree**. So an uncommitted engine
-change converts the OLD engine and is stamped with the NEW engine's id, and `--check` passed both legs on a
-corpus that did not contain the change. I reverted the commit rather than land a false green. The exact
-order that lands it in ~45 minutes is in
-`FINDINGS/CORPUS-BUILDS-FROM-COMMITTED-TREE-NOT-WORKING-TREE-02DEC-fixer.md` — commit the patch first, then
-convert, and grep one output for `Libre Baskerville` before spending a score on it.
+> **The change was applied, converted, and proven to reach every document — and then the corpus could not be
+> measured, because the renderer starves the last 18 documents.** Libre Baskerville is the strongest lead in
+> the store: five documents measured clean in Google Docs on 01 Dec (41/42 → 42/42, 46/47 → 47/47). This run
+> applied both patches, recompiled, converted 214/214 on engine `6379559daf7bdc6b` and checked the result
+> independently of the tool that produced it: `302_radiology_report.docx` went from naming `DejaVuSerif` to
+> naming `Libre Baskerville`, 37 of 214 documents now name it, and **zero** still name DejaVuSerif. The five
+> Google-proven documents are all in that 37.
+>
+> **That refutes the previous run's diagnosis.** The 00:56 run concluded `corpus-convert.py` builds from the
+> committed tree, so an uncommitted engine change cannot reach a `.docx`. It does. There is no `git` call in
+> `corpus-convert.py` or `corpus-slice.py`; the compile is `javac` over the working tree. The likelier cause of
+> its `0 of 214` is `pod-prep.sh` skipping `javac` when no source is newer than `out/.engine-ok` — a patch
+> applied with a preserved mtime is invisible to that test.
+>
+> **Scoring reached 196 of 213 and would not go further** across five calls (budgets 250, 210, 180, 200, 1200,
+> and a direct `p2w.py --budget 280`). The 18 documents left out are exactly the expensive ones — landscape
+> pages, 5-page bank statements, very long tables. `p2w.log` shows the same line 43 times in one call:
+> `soffice gave no render in 5s for: landscape-page-inside-portrait-document.docx`. The identical command by
+> hand, cold profile, writes an 88,965-byte PDF in **6.1 s**. A 5 s window against a 6.1 s document is the
+> whole defect; `PER_DOC` is 90 s, so the window the retry actually got was the budget's remainder, not
+> `PER_DOC`. Two orphans from earlier killed calls were still converting when the last attempt ran; killing
+> them changed nothing.
+>
+> **Nothing could be committed.** `rank.py` refuses below 212 measured, so the tables were never published and
+> the engine patch could not pass leg 3. The patches are reverted in the tree and unchanged in
+> `FINDINGS/PATCHES/`; the whole measurement is written up in
+> `FINDINGS/LIBRE-BASKERVILLE-REACHES-THE-DOCX-AND-THE-LAST-17-CANNOT-BE-RENDERED-0330-fixer.md`.
+>
+> **Next run, in this order:** read `CONV_EVIDENCE` for one of the 18 (`granted` and `ran` are recorded per
+> path) and find out why `soffice_pdf()` returns in 5 s when the same command writes a PDF in 6.1 s — the
+> profile sweep killing its own launch, or `_settled()` accepting a still-growing file. Fix that, score 212,
+> then `rank.py` → `regress.py --stamp --only docx` → `--check` → commit engine + instrument + tables in one
+> commit. That is a 30-minute run, and it lands five Google-proven documents.
 
 ### The run before this one said
 
+> **The one change worth landing this run is already measured in Google and I could not land it — and the
+> reason is a pipeline defect, not a hard problem.** The `dejavuserif → Libre Baskerville` rename is five
+> documents clean in Google (measured 01 Dec: 302, 313, 316, 321, 370 all 41/42→42/42 and 46/47→47/47). I
+> applied both patches, converted 214/214 and scored 213/213 — and then found **0 of 214** outputs name Libre
+> Baskerville while all 214 still name `DejaVuSerif`. `corpus-convert.py` builds its engine from a copy
+> refreshed from **committed** HEAD; `regress.py` fingerprints the **working tree**. So an uncommitted engine
+> change converts the OLD engine and is stamped with the NEW engine's id, and `--check` passed both legs on a
+> corpus that did not contain the change. I reverted the commit rather than land a false green. The exact
+> order that lands it in ~45 minutes is in
+> `FINDINGS/CORPUS-BUILDS-FROM-COMMITTED-TREE-NOT-WORKING-TREE-02DEC-fixer.md` — commit the patch first, then
+> convert, and grep one output for `Libre Baskerville` before spending a score on it.
+>
+>
 >
 >
 >
@@ -82,11 +116,13 @@ convert, and grep one output for `Libre Baskerville` before spending a score on 
 > each printed `scoring 20 of 0` and the table still held the same four failures — the exact starvation the
 > cursor was added on 30 Nov to stop. Fixed; the next pass reported `scoring 20 of 20`.
 
+Accounts share 18% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **6.7 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -101,11 +137,11 @@ convert, and grep one output for `Libre Baskerville` before spending a score on 
 
 | | |
 |:--|:--|
-| Slot window | 00:14 → running · 1h 47m |
+| Slot window | 03:24 → running · 7 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 134 |
-| Longest silence | **46.6 min** — from 01:12:11, after `lastmessage.py: running report.py for the numbers` |
-| Silences over 2 min | 6 |
+| Tool beats | 26 |
+| Longest silence | **2.1 min** — from 03:26:22, after `corpus-slice: 40 of 214 converted` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -113,11 +149,9 @@ convert, and grep one output for `Libre Baskerville` before spending a score on 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `#` |
-| build - compiling the engine | **41 min** | `#########` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 00m** | `############` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **1 min** | `#` |
+| build - compiling the engine | **5 min** | `################` |
+| measure or build - a conversion, screen or compile writes no beacon | **1 min** | `###` |
+| record - attempt, handoff, class rows | **1 min** | `###` |
 ## Best results this round
 
 | Document | Before | After | Change |

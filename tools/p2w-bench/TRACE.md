@@ -6,7 +6,6 @@
 | 26 Nov 19:24 | fixer | build-engine | engine built in 40s |
 | 26 Nov 19:31 | fixer | build-engine | started |
 | 26 Nov 19:31 | fixer | build-engine | engine built in 46s |
-3a97c7b (report: relay slot 00:14 - 18_displacement foot-box lead, measured in Google, not landed (gate refuses an unmeasured engine))
 | 27 Nov 02:26 | fixer | attempt | 18_displacement -> lead |
 | 27 Nov 03:01 | fixer | claim | fixer claimed the slot |
 | 27 Nov 03:28 | fixer | attempt | 18_displacement -> lead (0/? moved) |
@@ -406,3 +405,4 @@
 | 01 Dec 23:54 | fixer | attempt | t01_word_accuracy -> kept (1/214 moved) |
 | 01 Dec 23:55 | fixer | attempt | t12_word_invention -> lead (0/214 moved) |
 | 02 Dec 02:01 | ? | attempt | 60_text_column_right_edge -> lead (0/? moved) |
+| 02 Dec 03:24 | fixer | attempt | 60_text_column_right_edge -> lead (0/213 moved) |
