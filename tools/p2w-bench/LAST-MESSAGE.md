@@ -4,7 +4,7 @@
 
 > 98 of 214 documents are at or under 1% share@5px in LibreOffice. The corpus is 23.5% FURTHER from the 15 Nov baseline than it started.
 
-Nothing needed fixing and nothing moved. This run rebuilt the corpus on the engine in the tree, measured every document the corpus allows, and re-scored the whole `.txt` half against the verifier as it stands. The published table was stale by commit epoch rather than by content - the same documents fail the same checks - so what changed here is the evidence behind the table, not the table's verdict. The restamp writer now emits CRLF, which is why the whole file re-lands with identical values.
+Nothing needed fixing and nothing moved. This run rebuilt the corpus on the engine in the tree, measured every document the corpus allows, and re-scored the whole `.txt` half against the verifier as it stands. The published table was stale by commit epoch rather than by content - the same documents fail the same checks - so what changed here is the evidence behind the table, not the table's verdict. The regressions above are debt carried from the baseline and frozen at HEAD by the commit gate, not anything this run introduced. The restamp writer now emits CRLF, which is why the whole file re-lands with identical values.
 
 ## Corpus
 
