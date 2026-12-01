@@ -1,9 +1,9 @@
 {
   "baseline_started": 1796096398.5312896,
-  "fixer_doing": "corpus-slice: 100 of 100 converted",
-  "fixer_doing_since": 1796096126.1973765,
+  "fixer_doing": "txt_rank: re-scoring txt corpus on patched engine",
+  "fixer_doing_since": 1796099998.1536672,
   "fixer_engine_at_claim": "892433e",
-  "fixer_last_beat": 1796096126.1973777,
+  "fixer_last_beat": 1796099998.1536682,
   "fixer_started": 1796097044.2699077,
   "history": [
     {

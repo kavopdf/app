@@ -3090,16 +3090,9 @@
   "status": "OPEN"
  },
  "t12_word_invention": {
-  "attempts": 19,
+  "attempts": 20,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-20 19:27",
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "claimed (second attempt, same slot). t12_word_invention, 12 documents, the biggest .txt class after t13 closed. Plan: read the check, census the invented tokens per document, group by mechanism (furni",
-    "total": 12
-   },
    {
     "at": "2026-11-20 19:29",
     "moved": 0,
@@ -3289,10 +3282,31 @@
     "outcome": "lead",
     "reason": "annotationRuns: FreeText/Stamp allow-list + drawnByAppearance dedupe. 600 .txt 7/8->8/8 (t12 83->0), all 214 converted+scored: 210 clean, 0 worse. Engine refused by regress.py --check (docx table on o",
     "total": null
+   },
+   {
+    "at": "01 Dec 10:11",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 1,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": null
+   },
+   {
+    "at": "2026-12-01 10:11",
+    "changed": {
+     "files": [
+      "PdfToWord.java"
+     ],
+     "last_engine_commit": "engine: revert the cell-before LINE_BASE change - measured as a 9-document regression on a"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "ANNOT-CONTENTS-PRINTING-ONLY applied and built (engine ff42f6bac043a2ad), corpus converted 214/214. 600 .txt 7/8 -> 8/8 PASS; corpus txt 209 -> 210 clean (98.1%); txt ratchet: no document worse. .docx",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "f266560",
+  "last_engine": "b78ac1bf+87f2839606",
   "last_moved": 0,
   "last_total": 4,
   "outcomes": [
@@ -3314,9 +3328,13 @@
    "lead",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
-  "reason": "annotationRuns: FreeText/Stamp allow-list + drawnByAppearance dedupe. 600 .txt 7/8->8/8 (t12 83->0), all 214 converted+scored: 210 clean, 0 worse. Engine refused by regress.py --check (docx table on old engine, Google leg BLIND, blocker 9); patch kept in PATCHES/ with FINDINGS/.",
+  "park_reason": "no progress in the last 12 attempts (lead, lead, lead, reverted, lead, lead, lead, reverted, lead, lead, lead, lead)",
+  "parked_at": "01 Dec 10:11",
+  "pending_moved": 1,
+  "reason": "ANNOT-CONTENTS-PRINTING-ONLY applied and built (engine ff42f6bac043a2ad), corpus converted 214/214. 600 .txt 7/8 -> 8/8 PASS; corpus txt 209 -> 210 clean (98.1%); txt ratchet: no document worse. .docx leg UNMEASURED: soffice renders only 202 of 213 on this pod, rank.py refuses at 212, so leg 3 cannot be stamped and the engine change stays uncommitted by design.",
   "reasons": [
    "claimed (second attempt, same slot). t12_word_invention, 12 documents, the biggest .txt class after t13 closed. Plan: read the check, census the invented tokens per document, group by mechanism (furniture duplication, hyphenation join, symbol decode, dropped glyph fallback) and attack the largest group. No engine change until the census names one.",
    "NO ENGINE CHANGE LANDED - a measured census, which is the result. t12_word_invention is NOT one construct: the twelve documents carry at least five different faults. 21 of the words on 600_reviewed_invoice_with_annotations are the six review ANNOTATIONS, which page.get_text() does not read and the engine does (measured: 'confirmed' absent from get_text(), present in the annotation stream). 12_stamp_across_page_break is duplication across the break - KUNIGAL is drawn once on page 1 and arrives twice - which is t09's question. 311_fir_police_form is cell welding: 60067 and Mobile are two drawn lines in one cell and arrive as '60067Mobile'. 77_arabic_rtl_document is RTL order, 05_round_company_seal_curved_text is single letters from a curve, 39_small_caps_letter_spacing is letter-spaced caps. And THREE OF THE TWELVE ARE THE INSTRUMENT'S OWN ARTIFACT: the PDF text layer carries U+0000 as a zero-width cell separator, _words splits on \\S+ so NUL is not whitespace and glues to the token beside it ('\\x00\\x00\\x00PHOTOGRAPH', 'DisagreeStrongly\\x00disagree', '0.8412,\\x00Adjusted'), and _strip_punct does not strip NUL - so the clean token the writer emitted is counted as invented. Replacing U+0000 with a space on the source side clears 391_survey_questionnaire_grid, 392_statistical_console_output and 406_passport_mrz_page and BREAKS NO DOCUMENT (0 of the 205 passing). Not edited into verify_txt.py: the verifier is the instrument. FINDINGS/t12-is-five-faults-and-three-are-the-instrument-1925.md.",
@@ -3336,10 +3354,11 @@
    "built P6 (ZapfDingbats no-character) and P8 (empty /ToUnicode destination) in verify_txt.glyph_truth; measured inert on all four target docs - zero spans reach the new branches because base resolves '' for every subset-prefixed span font; reverted, FINDINGS/29NOV-GLYPH-TRUTH-INERT.md",
    "PdfToWord annotation hoist: added the drawnByAppearance guard the form-value loop already had, and stopped hoisting a /Text note's /Contents. Proven on 600: verify_txt 7/8 FAIL -> 8/8 PASS, .docx 67->65 paragraphs, .txt 150->130 words. Blast radius 1 of 214 (annotation census). Not landed: PdfToWord moves both formats, a fresh pod's store is empty so the docx table needs a 43-min rescore + 7-min convert; patch saved in PATCHES/ANNOT-CONTENTS-PRINTING-ONLY-01DEC.patch",
    "annotationRuns: FreeText/Stamp only + drawnByAppearance dedupe. 600 .txt 7/8->8/8 (t12 83->0), corpus .txt 209->210 of 214, 0 worse. Engine commit refused by regress.py --check: .docx table on old engine, Google leg BLIND (blocker 9).",
-   "annotationRuns: FreeText/Stamp allow-list + drawnByAppearance dedupe. 600 .txt 7/8->8/8 (t12 83->0), all 214 converted+scored: 210 clean, 0 worse. Engine refused by regress.py --check (docx table on old engine, Google leg BLIND, blocker 9); patch kept in PATCHES/ with FINDINGS/."
+   "annotationRuns: FreeText/Stamp allow-list + drawnByAppearance dedupe. 600 .txt 7/8->8/8 (t12 83->0), all 214 converted+scored: 210 clean, 0 worse. Engine refused by regress.py --check (docx table on old engine, Google leg BLIND, blocker 9); patch kept in PATCHES/ with FINDINGS/.",
+   "ANNOT-CONTENTS-PRINTING-ONLY applied and built (engine ff42f6bac043a2ad), corpus converted 214/214. 600 .txt 7/8 -> 8/8 PASS; corpus txt 209 -> 210 clean (98.1%); txt ratchet: no document worse. .docx leg UNMEASURED: soffice renders only 202 of 213 on this pod, rank.py refuses at 212, so leg 3 cannot be stamped and the engine change stays uncommitted by design."
   ],
   "requeues": 0,
-  "status": "OPEN"
+  "status": "PARKED"
  },
  "t13_amount_columns": {
   "attempts": 8,
