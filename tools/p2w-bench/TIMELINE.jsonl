@@ -17001,3 +17001,8 @@
 {"t": 1796120323.4164245, "ist": "15:48:43", "ev": "beat", "d": "corpus closed 213/213, publishing rank"}
 {"t": 1796120349.0268424, "ist": "15:49:09", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796120354.844102, "ist": "15:49:14", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796120358.2654562, "ist": "15:49:18", "ev": "attempt", "d": "17_matched_runs -> lead"}
+{"t": 1796120358.406084, "ist": "15:49:18", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796120358.5307224, "ist": "15:49:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796120359.1936424, "ist": "15:49:19", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796120359.4065497, "ist": "15:49:19", "ev": "beat", "d": "attempt.py: recording an attempt"}
