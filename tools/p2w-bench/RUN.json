@@ -1,24 +1,13 @@
 {
- "started_ts": 1796083150.2235682,
- "started": "05:29",
- "window_for_claim": 1796083150.2235682,
- "ended_ts": 1796088453.1875901,
- "ended": "06:57",
- "attempts": 2,
+ "agents": [],
+ "attempts": 1,
+ "class": "",
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
- "agents": [
-  {
-   "id": "18_dStatus-01",
-   "class": "18_displacement",
-   "angle": "Explore",
-   "status": "landed"
-  },
-  {
-   "id": "18_dHalfpair-02",
-   "class": "18_displacement",
-   "angle": "general-purpose",
-   "status": "landed"
-  }
- ],
- "docs_improved": 0
+ "needs_human": 0,
+ "obstacles_cleared": 0,
+ "started": "07:19",
+ "started_ts": 1796089769.4269135
 }

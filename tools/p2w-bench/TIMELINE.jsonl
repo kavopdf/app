@@ -16228,3 +16228,47 @@
 {"t": 1796088535.8228784, "ist": "06:58:55", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796088537.0873914, "ist": "06:58:57", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796088540.3226032, "ist": "06:59:00", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796089577.0484364, "ist": "07:16:17", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 214 converted"}
+{"t": 1796089596.6502604, "ist": "07:16:36", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 214 converted"}
+{"t": 1796089599.1582787, "ist": "07:16:39", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 214 converted"}
+{"t": 1796089601.6131907, "ist": "07:16:41", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 214 converted"}
+{"t": 1796089704.1716838, "ist": "07:18:24", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 50 of 214 converted"}
+{"t": 1796089706.7481542, "ist": "07:18:26", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 60 of 214 converted"}
+{"t": 1796089709.427955, "ist": "07:18:29", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 70 of 214 converted"}
+{"t": 1796089711.2655308, "ist": "07:18:31", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 80 of 214 converted"}
+{"t": 1796089713.7670233, "ist": "07:18:33", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 90 of 214 converted"}
+{"t": 1796089716.466878, "ist": "07:18:36", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 100 of 214 converted"}
+{"t": 1796089719.7489207, "ist": "07:18:39", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 110 of 214 converted"}
+{"t": 1796089724.8708153, "ist": "07:18:44", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 120 of 214 converted"}
+{"t": 1796089743.2635512, "ist": "07:19:03", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 130 of 214 converted"}
+{"t": 1796089745.246926, "ist": "07:19:05", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 140 of 214 converted"}
+{"t": 1796089768.5169382, "ist": "07:19:28", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796089768.7019691, "ist": "07:19:28", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796089768.8062654, "ist": "07:19:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796089777.0019953, "ist": "07:19:37", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796089782.8731434, "ist": "07:19:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796089783.6633182, "ist": "07:19:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796089784.519083, "ist": "07:19:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796089785.2466283, "ist": "07:19:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796089841.9077356, "ist": "07:20:41", "ev": "beat", "d": "relay: fetching corpus (long, chunked)"}
+{"t": 1796089852.1131816, "ist": "07:20:52", "ev": "beat", "d": "relay: pod-prep (jdk/libs/engine)"}
+{"t": 1796089943.9482448, "ist": "07:22:23", "ev": "beat", "d": "corpus-slice: 10 of 52 converted"}
+{"t": 1796089945.9562552, "ist": "07:22:25", "ev": "beat", "d": "corpus-slice: 20 of 52 converted"}
+{"t": 1796089958.4643595, "ist": "07:22:38", "ev": "beat", "d": "corpus-slice: 30 of 52 converted"}
+{"t": 1796089958.6100845, "ist": "07:22:38", "ev": "beat", "d": "corpus-slice: 40 of 52 converted"}
+{"t": 1796089958.7771747, "ist": "07:22:38", "ev": "beat", "d": "corpus-slice: 50 of 52 converted"}
+{"t": 1796089958.9694629, "ist": "07:22:38", "ev": "beat", "d": "corpus-slice: 52 of 52 converted"}
+{"t": 1796089962.0584807, "ist": "07:22:42", "ev": "beat", "d": "relay: gate check"}
+{"t": 1796089969.9050171, "ist": "07:22:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796089972.2581258, "ist": "07:22:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796090087.179099, "ist": "07:24:47", "ev": "beat", "d": "relay: building patched engine (PdfToWord annotation guard)"}
+{"t": 1796090148.0494974, "ist": "07:25:48", "ev": "beat", "d": "relay: patch proven on 600, saving and reverting engine"}
+{"t": 1796090186.180841, "ist": "07:26:26", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796090258.1593318, "ist": "07:27:38", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796090258.2557833, "ist": "07:27:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796090258.8700716, "ist": "07:27:38", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796090258.963574, "ist": "07:27:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796090259.588959, "ist": "07:27:39", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796090259.677275, "ist": "07:27:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796090263.4235277, "ist": "07:27:43", "ev": "beat", "d": "relay: recording lead, running gate"}
+{"t": 1796090271.5754836, "ist": "07:27:51", "ev": "beat", "d": "attempt.py: recording an attempt"}
