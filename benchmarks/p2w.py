@@ -56,7 +56,7 @@ block. Every run begins here.
     p2w.py --status
     p2w.py --diagnose 20
 """
-import sys, os, json, subprocess, time, argparse, glob, csv, re, shutil, uuid
+import sys, os, json, subprocess, time, argparse, glob, csv, re, shutil, uuid, hashlib
 import numpy as np
 try:
     import fitz
@@ -666,6 +666,114 @@ def _stamp_render(dx, pdf):
             fh.write(_stamp(dx))
     except OSError:
         pass
+
+# THE REUSE KEY: WHAT A STORED SCORE IS A SCORE *OF*.
+#
+# DIST/<doc>.json was keyed on the document NAME alone (`if os.path.exists(jf): continue`), and
+# _invalidate_if_engine_changed() deleted the whole store whenever the engine commit moved. Between
+# them, an engine change could never reuse a single result and could never prove one stale either:
+# the only two states were "all 214 deleted" and "all 214 trusted". Both are wrong for a one-line
+# patch that moves one document's bytes.
+#
+# A score is a function of exactly three inputs, so all three are in the key:
+#   * the .docx - hashed over its zip ENTRIES, not its file bytes, because a rebuild changes the
+#     zip wall clock on every entry while every part inside is byte-identical
+#     (FINDINGS/DOCX-NOT-REPRODUCIBLE-30NOV.md, corpus-changed.py:36-52).
+#   * the source PDF - content, not mtime, because corpus-fetch.sh re-unpacks with `unzip -o`.
+#   * the INSTRUMENT - this file's own bytes plus the exact-EDT/ladder mode, because a change to
+#     position()/content()/invention() or to COLOUR_TOL is a different measurement of the same bytes.
+#     This is the half that a hash of the .docx alone cannot give: an instrument change must
+#     invalidate the store exactly the way an engine change does.
+def _sha16(h):
+    return h.hexdigest()[:16] if h is not None else None
+
+
+def _docx_key(dx):
+    """sha256 over (entry name + entry bytes) of every part, sorted. None if unreadable."""
+    try:
+        import zipfile
+        h = hashlib.sha256()
+        with zipfile.ZipFile(dx) as z:
+            for n in sorted(z.namelist()):
+                h.update(n.encode())
+                h.update(z.read(n))
+        return _sha16(h)
+    except Exception:
+        return None
+
+
+def _pdf_key(p):
+    try:
+        h = hashlib.sha256()
+        with open(p, "rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(chunk)
+        return _sha16(h)
+    except Exception:
+        return None
+
+
+_INSTRUMENT_KEY = None
+
+
+def _soffice_stamp():
+    """The renderer, identified by its size and mtime - the same fingerprint gverify.py:81-91 uses
+    for the check code, and for the same reason: the .docx is not the only input to the number.
+    Every page is scored against a PDF that SOFFICE_BIN made from the .docx, so a different
+    LibreOffice is a different instrument even when the .docx bytes are identical.
+    """
+    try:
+        st = os.stat(SOFFICE_BIN)
+        return "%d-%d" % (st.st_size, int(st.st_mtime))
+    except Exception:
+        return "unknown"
+
+
+def _instrument_key():
+    """This file's bytes, the renderer, and the mode the numbers were produced in."""
+    global _INSTRUMENT_KEY
+    if _INSTRUMENT_KEY is None:
+        try:
+            h = hashlib.sha256()
+            with open(os.path.abspath(__file__), "rb") as fh:
+                h.update(fh.read())
+            h.update((INSTRUMENT_MODE or "?").encode())
+            h.update(_soffice_stamp().encode())
+            _INSTRUMENT_KEY = _sha16(h)
+        except Exception:
+            return None
+    return _INSTRUMENT_KEY
+
+
+def _reuse_key(b):
+    """{docx, pdf, instrument} for one document, or None when any part cannot be read."""
+    dx = f"{DOCX}/{b}.docx"
+    p = f"{CORPUS}/{b}.pdf"
+    if not (os.path.exists(dx) and os.path.exists(p)):
+        return None
+    k = {"docx": _docx_key(dx), "pdf": _pdf_key(p), "instrument": _instrument_key()}
+    if not all(k.values()):
+        return None
+    return k
+
+
+def _reusable(b, key=None):
+    """True when DIST/<b>.json is a measurement of exactly these bytes by exactly this instrument.
+
+    A stored result with no `key` (every result written before this change) is NOT reusable: nobody
+    can say what it measured. That is the honest answer and it costs one full pass, once.
+    """
+    if key is None:
+        key = _reuse_key(b)
+    if key is None:
+        return False
+    try:
+        d = json.load(open(f"{DIST}/{b}.json", encoding="utf-8"))
+    except Exception:
+        return False
+    if d.get("error"):
+        return False
+    return d.get("key") == key
 
 def conv(dx,od):
     b=os.path.splitext(os.path.basename(dx))[0]; t=os.path.join(od,b+".pdf")
@@ -1596,10 +1704,16 @@ def _invalidate_if_engine_changed():
     # left to rebuild them. A stamp we could not read says nothing about which engine the cache
     # came from; it must not be treated as a different one.
     if was and was != "unknown" and now != "unknown" and was != now:
-        log(f"engine changed {was} -> {now} - discarding docx and measurements built on {was}")
-        for d in (DOCX, DIST, PRE):
-            sh(f"rm -rf {d}", 120)
-        os.makedirs(DOCX, exist_ok=True)
+        # DO NOT DELETE THE STORE. The old branch was `rm -rf DOCX DIST PRE`, which threw away every
+        # result on exactly the event the incremental path exists for, so the cheapest possible
+        # engine patch still cost a full 214-document pass. Nothing has to be deleted now:
+        #   * DIST entries are keyed per document by _reusable(), so a stale one is simply not reused;
+        #   * PRE renders are keyed by the docx's size:mtime (see _cached_render), so a rebuilt .docx
+        #     drops its render without anyone removing it;
+        #   * DOCX is rebuilt per document by corpus-convert.py's own keys, and docx() below.
+        # What is left is a log line: the commit moved, so the next pass re-keys the corpus.
+        log(f"engine changed {was} -> {now} - stored results will be reused only where the "
+            f".docx, the PDF and the instrument are unchanged")
     try:
         os.makedirs(ROOT, exist_ok=True)
         open(stamp_path, "w", encoding="utf-8").write(now)
@@ -1678,8 +1792,11 @@ def run(end):
             _d=fitz.open(CORPUS+"/"+nm+".pdf"); n=len(_d); _d.close(); return n
         except Exception:
             return 9999
+    # A STORED RESULT IS NOT THE SAME THING AS A CURRENT ONE. This list was "no DIST json", so a
+    # document whose .docx the engine just rewrote was excluded BECAUSE it had a result - the exact
+    # opposite of what an incremental pass needs. _reusable() asks the question that matters.
     todo=[os.path.basename(p)[:-4] for p in sorted(glob.glob(CORPUS+"/*.pdf"))
-          if not os.path.exists(DIST+"/"+os.path.basename(p)[:-4]+".json")
+          if not _reusable(os.path.basename(p)[:-4])
           and os.path.basename(p)[:-4] not in _exempt_docx]
     todo.sort(key=_pages)
     # MEASURE ONLY WHAT THE ENGINE ACTUALLY CHANGED. A restamp of all 213 is 54 minutes, which is
@@ -1690,30 +1807,19 @@ def run(end):
     # ABSENT OR UNREADABLE IS A REFUSAL, NOT AN EMPTY LIST. Filtering to nothing would report a
     # complete measurement having measured none, which is the fault this whole pipeline was built to
     # stop. Without the flag the behaviour is unchanged.
+    # P2W_CHANGED_ONLY IS NOW ADVISORY, AND THE MANIFEST IS NO LONGER AN INPUT.
+    #
+    # The old block narrowed `todo` to the list in benchmarks/DOCX-CHANGED.json, which was a second
+    # opinion about which bytes moved - produced by a different tool, hashing a different quantity
+    # (corpus-changed.py hashes word/document.xml ONLY, while DocxWriter.java also writes
+    # word/styles.xml, word/settings.xml, word/theme/theme1.xml, docProps/core.xml and
+    # docProps/app.xml - DocxWriter.java:754-762 - so a change to any of those moved the .docx and
+    # the render and was reported "unchanged"). A filter that can only remove work is a filter that
+    # can skip a document that really moved, which publishes an old number under a new engine id.
+    # The key in _reusable() is the same fact measured on the file itself, so it is the only one used.
     if os.environ.get('P2W_CHANGED_ONLY'):
-        _ch = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                           'benchmarks', 'DOCX-CHANGED.json')
-        # A STALE LIST IS WORSE THAN NO LIST. If the corpus was rebuilt after the last --record, the
-        # list describes bytes that no longer exist and the filter would skip documents that did move.
-        # The manifest's own timestamp is the test: it must be newer than the corpus stamp.
-        _stamp = os.path.join(os.path.dirname(os.environ.get('P2W_OUT')
-                                   or '/scratch/work/p2w/out'), '.stamp')
-        try:
-            if os.path.exists(_stamp) and os.path.getmtime(_stamp) > os.path.getmtime(_ch):
-                log('changed-only: the corpus is newer than the changed list - refusing; '
-                    'run corpus-changed.py --record after the build')
-                return
-        except OSError:
-            pass
-        try:
-            _want = set(json.load(open(_ch, encoding='utf-8')).get('todo') or [])
-        except Exception as _e:
-            log('changed-only: cannot read %s (%s) - refusing rather than measuring nothing'
-                % (_ch, type(_e).__name__))
-            return
-        _before = len(todo)
-        todo = [d for d in todo if d in _want]
-        log('changed-only: %d of %d documents moved since the last record' % (len(todo), _before))
+        log('changed-only: reuse is decided by the per-document key (docx+pdf+instrument); '
+            'DOCX-CHANGED.json is not consulted')
     if not todo:
         return
     for i in range(0,len(todo),CHUNK):
@@ -1734,7 +1840,8 @@ def run(end):
             if _seen % 2 == 0:
                 beat("p2w.py: scoring %s (%d in this pass)" % (b[:28], _seen))
             jf=f"{DIST}/{b}.json"
-            if os.path.exists(jf): continue
+            _k=_reuse_key(b)
+            if _reusable(b, _k): continue
             p=f"{CORPUS}/{b}.pdf"; d=f"{DOCX}/{b}.docx"
             if not (os.path.exists(p) and os.path.exists(d)): continue
             # A 300-page document cannot be measured inside one command. measure_doc_chunked
@@ -1768,6 +1875,8 @@ def run(end):
             else:
                 try: r=measure_doc(p,d)
                 except Exception as e: r=dict(doc=os.path.basename(d),error=str(e)[:100])
+            if isinstance(r,dict) and "error" not in r:
+                r["key"]=_k
             json.dump(r,open(jf,"w"))
         done=len(results())
         log(f"chunk {i//CHUNK+1}: measured {done} of {len(todo)+done}")
@@ -1903,7 +2012,12 @@ def rank(out_dir=None):
     if errs: log(f"  {len(errs)} MEASURE-ERROR rows written (never dropped)")
     return r
 def status():
-    p=len(glob.glob(CORPUS+"/*.pdf")); d=len(glob.glob(DOCX+"/*.docx")); m=len(results())
+    p=len(glob.glob(CORPUS+"/*.pdf")); d=len(glob.glob(DOCX+"/*.docx"))
+    # A STALE RESULT IS NOT A MEASUREMENT. `m` counted every DIST json, so after an engine
+    # change this line said "measured 213/213, remaining 0" for a corpus whose 213 results
+    # describe the previous engine - and score-slice.py reads exactly this line to decide
+    # DONE (score-slice.py:88-92). Count what is reusable for the bytes on disk.
+    m=len([_f for _f in results() if _reusable(os.path.basename(_f)[:-5])])
     # The corpus is 211 synthetic + the real documents, so the denominator is counted,
     # never assumed. A hard-coded 211 made a 213-document corpus look permanently short.
     want = p or (CORPUS_SYNTHETIC + _realworld_count()[0])
