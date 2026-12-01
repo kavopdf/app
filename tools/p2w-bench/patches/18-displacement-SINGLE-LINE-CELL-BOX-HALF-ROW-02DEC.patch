@@ -1,0 +1,30 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index efbc4cd..131c7f8 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -7010,6 +7010,25 @@ public final class DocxWriter {
+                 int deficitTw = rowHeightTw - cellBeforeTw - cellBoxTw;
+                 if (vspan <= 1 && !cell.isEmpty() && rowTwHere > 0 && cellBoxTw > 0
+                         && deficitTw > 0 && deficitTw * 4 <= rowHeightTw) {
++                    // A SINGLE-LINE CELL THAT MUST FILL ITS ROW GETS HALF THE ROW AS ITS BOX,
++                    // NOT A HAIRLINE. The raise below fills the cell to the row's height, and
++                    // with the hairline box it does that by writing the WHOLE row into `w:before`
++                    // and 0.6 pt into `w:line`. LibreOffice charges `before` and draws the
++                    // baseline the page drew; GOOGLE FLOORS A LINE BOX AT 0.069 em AND PLACES THE
++                    // BASELINE FROM THE BOX, so the same bytes land the text at the FOOT of the
++                    // row. The multi-line cells of the SAME page already write half the row as
++                    // the box (before=170 line=170 of a 340 twip row) and do not move.
++                    //
++                    // MEASURED, 74_balance_sheet_indented_subitems, one page, two tables of
++                    // identical 17.00 pt rows and 8.5 pt text: table A (multi-line, 170/170)
++                    // renders at dy +0.20..+0.95 in Google; table B (single-line, 328/12) at
++                    // +3.64..+4.64, over a 3.05 pt tolerance. Re-writing table B's ten cells as
++                    // 170/170 - nothing else changed - gives med_dy 1.0 / worst 2.5, no bad page,
++                    // 41/42 -> 42/42 PASS in Google, and the same bytes pass LibreOffice.
++                    if (rowParts <= 1 && rowTwHere > 1 && cellBoxTw * 2 < rowTwHere) {
++                        cellBoxTw = Math.max(1, Math.min(
++                                (int) Math.round(rowTwHere / 2.0), rowHeightTw - 1));
++                    }
+                     cellBeforeTw = rowHeightTw - cellBoxTw;
+                 }
+                 if (cell.isEmpty() && rowTwHere > 0) {
