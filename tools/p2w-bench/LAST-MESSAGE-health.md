@@ -4,8 +4,8 @@ health.py reads all five stages done or moving, and health.py --stalled exits 0.
 
 | stage | state | progress | age |
 |---|---|---|---|
-| measure-google | done | 214 of 214 | 0.8 h |
-| matrix | done | 214 of 214 | 4.5 h |
+| measure-google | done | 214 of 214 | 0.9 h |
+| matrix | done | 214 of 214 | 4.6 h |
 | classify | moving | — | 1.5 h |
 | fix | moving | 7 attempts in 3 h | 0.2 h |
 | txt | moving | 210 clean, 4 failing | 1.1 h |
@@ -29,6 +29,6 @@ The fixer committed a measured result on the displacement class: the Google faul
 ## What I did, and did not do
 
 - No cron tool in this run. Nothing was listed, paused, resumed, deleted or recreated, and no cron id is reported because none was read. The exact calls are recorded in BLOCKERS.md. This is a missing tool, not a decision for a person.
-- No zombie handling and no force release. The slot is held by a live run with a recent beacon and the phase reads fix, so round.py --reopen does not apply either.
+- No zombie handling and no force release. During the read the slot was held by a live run with a recent beacon; status.py read IDLE with the slot free before the pass ended, which is the normal handover between the fixer and its relay, not a stall. The phase reads fix, so round.py --reopen does not apply either.
 - BLOCKERS.md carries this pass: the flat docx row with the attempt count beside it, and the decision to keep the redirect to the txt leg, because txt moved and google clean moved in the same pass.
 - Nothing under the engine directory was touched, and no measurement, verifier or progress script was edited.
