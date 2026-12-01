@@ -1,13 +1,11 @@
 {
- "started_ts": 1796095613.0,
- "started": "08:56",
- "window_for_claim": 1796095613.0,
- "ended_ts": null,
- "ended": null,
+ "agents": [],
  "attempts": 1,
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
- "agents": [
-  "T12-ANNOTATION-NARROWED-01DEC"
- ],
- "docs_improved": 0
+ "started": "09:30",
+ "started_ts": 1796097602.9658818,
+ "window_for_claim": 1796097602.9658818
 }
