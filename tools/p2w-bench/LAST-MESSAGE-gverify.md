@@ -1,15 +1,25 @@
-**gverify — the Google side is complete**
+# gverify — measurement pass complete, nothing left to measure
 
-Stage: **classify** (changed from measure-google). 214 of 214 corpus documents now carry a Google result — 206 scored, 8 refused on page count. `--plan` prints `0 to go`. The measurement pass is finished; this cron's last deliverable is the capability table, and it is written.
+| | |
+|:--|--:|
+| Measured through Google | 214 |
+| Scored | 206 |
+| Refused, page count did not match | 8 |
+| Pass every check offered | 52 |
+| Fail at least one check | 154 |
 
-**Google alone, 214 measured**
+`--plan` prints 0 to go, and `--lo-stale` re-measured 0 of 0 stale. Both halves sit on the engine in the tree (`2d7332b40254490c`): Google 206 of 206 pairs, LibreOffice 206 of 206 pairs. The LibreOffice backlog the brief warns about is empty.
 
-- 52 pass every check offered
-- 154 fail at least one
+## The capability table
 
-Top five failing checks, by documents failing:
+`benchmarks/GOOGLE-VS-LIBREOFFICE.md` was regenerated from `gverify.py --matrix` and is byte-identical to the committed copy, so this slot had nothing to commit. It reads:
 
-| check | docs |
+    LibreOffice : 88 of 206 pass every check offered
+    Google Docs : 52 of 206 pass every check offered
+
+Top five checks Google fails, from `--report`:
+
+| check | documents |
 |---|---:|
 | `18\_displacement` | 107 |
 | `04\_chars\_missing` | 54 |
@@ -17,26 +27,6 @@ Top five failing checks, by documents failing:
 | `60\_text\_column\_right\_edge` | 48 |
 | `13\_text\_colours` | 32 |
 
-**Both renderers, 206 documents**
+## Stage
 
-| renderer | pass every check offered |
-|---|---:|
-| LibreOffice | 88 of 206 |
-| Google Docs | 52 of 206 |
-
-Both halves are on the engine in the tree for 206 of 206 pairs, so every pair is a same-engine comparison and the table is safe to act on.
-
-**The capability table** is committed at `benchmarks/GOOGLE-VS-LIBREOFFICE.md`. Where Google is strictly worse, the construct that carries it:
-
-| check | LibreOffice | Google |
-|---|---:|---:|
-| `04\_chars\_missing` | 2 | 54 |
-| `60\_text\_column\_right\_edge` | 15 | 48 |
-| `13\_text\_colours` | 1 | 32 |
-| `45\_char\_accuracy` | 1 | 32 |
-| `44\_header\_footer` | 0 | 19 |
-| `46\_text\_crossing\_rule` | 0 | 11 |
-
-`14\_filled\_shapes` is the one check that runs the other way — LibreOffice fails it on 3 documents, Google on 0.
-
-This is my last act on this pass: classify and fix belong to the other crons. Engine code untouched.
+`stage.py` says **classify**, on 154 failing documents. That row is the class table, `benchmarks/DEFECT-CLASSES-GOOGLE.md`, which was last regenerated on an earlier engine than the one in the tree — the classifier cron's work, not this one. Per the brief this cron stops after publishing the matrix; nothing was measured, classified or fixed here, and no engine code was touched.
