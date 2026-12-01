@@ -12,7 +12,7 @@
 
 ## The capability table
 
-`benchmarks/GOOGLE-VS-LIBREOFFICE.md` was regenerated from `gverify.py --matrix` and is byte-identical to the committed copy, so this slot had nothing to commit. It reads:
+`benchmarks/GOOGLE-VS-LIBREOFFICE.md` was regenerated from `gverify.py --matrix` and is byte-identical to the committed copy, so this slot had no table change to commit. It reads:
 
     LibreOffice : 88 of 206 pass every check offered
     Google Docs : 52 of 206 pass every check offered
