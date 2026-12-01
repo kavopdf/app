@@ -1,6 +1,3 @@
-| 28 Nov 16:39 | fixer | slot claimed - fixer running |
-| 28 Nov 16:44 | fixer | attempt 18_displacement -> lead |
-| 28 Nov 16:47 | fixer | attempt 18_displacement -> lead |
 | 28 Nov 17:01 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 28 Nov 17:02 | fixer | slot claimed - fixer running |
 | 28 Nov 17:16 | baseline | slot claimed - baseline running |
@@ -200,3 +197,4 @@
 | 02 Dec 01:11 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 02 Dec 00:16 | baseline | slot claimed - baseline running |
 3a97c7b (report: relay slot 00:14 - 18_displacement foot-box lead, measured in Google, not landed (gate refuses an unmeasured engine))
+| 02 Dec 02:01 | fixer | attempt 60_text_column_right_edge -> lead (0/? moved) |
