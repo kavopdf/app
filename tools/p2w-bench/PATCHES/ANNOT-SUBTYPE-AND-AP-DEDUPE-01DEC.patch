@@ -1,0 +1,64 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+index ad56dac..e81ff29 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
++++ b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+@@ -953,10 +953,7 @@ public final class PdfToWord {
+             }
+             // An annotation's words are not a body paragraph: the appearance knows the size
+             // and colour they are drawn at, and 11 pt black is neither.
+-            for (Run ar : annotationRuns(pdPage)) {
+-                if (flat.contains(ar.text.replaceAll("\\s+", " ").toLowerCase(Locale.ROOT))) {
+-                    continue;
+-                }
++            for (Run ar : annotationRuns(pdPage, apDrawn)) {
+                 Para p = new Para();
+                 p.runs.add(ar);
+                 p.top = 0;
+@@ -2452,16 +2449,45 @@ public final class PdfToWord {
+         }
+     }
+ 
+-    /** The annotations' own words, each as a run carrying the colour and size it is drawn at. */
+-    private static List<Run> annotationRuns(PDPage page) {
++    /**
++     * The annotations' own words that the page does not already carry, each as a run carrying
++     * the colour and size it is drawn at.
++     *
++     * <p>Two rules, both measured on 600_reviewed_invoice_with_annotations, whose .txt carried 83
++     * characters the page never drew:
++     *
++     * <p>1. ONLY A SUBTYPE THAT DRAWS ITS /CONTENTS IS READ. A free-text box's /Contents is the
++     * text of the box and a stamp's is the caption of the graphic it prints. Every other subtype
++     * keeps /Contents as a comment body - /Text (a sticky note), /Popup and the markup types -
++     * which a reader shows in a side panel and never paints on the page. 600's sticky note put
++     * "Rate for HSN 8536 confirmed with PO." into the body as an 11 pt paragraph. The allow-list
++     * is the one verify_txt.py already uses for its source truth.
++     *
++     * <p>2. NOT AGAIN WHAT ITS OWN APPEARANCE ALREADY DRAWS. The page's line model is built from
++     * the content stream AND from every annotation's /AP /N (readAnnotationAppearances), so a
++     * free-text box whose appearance reproduces its /Contents is already on the page at the
++     * place a reader sees it. Hoisting its /Contents again put 600's "Checked against PO 4471.
++     * Quantity on line 3 raised from 20 to 25." on the page twice, once at the top. The test is
++     * drawnByAppearance, the same one the form-value loop has used since 21 Nov.
++     *
++     * <p>A STAMP IS NOT TESTED THIS WAY, deliberately. Its /Contents is a caption and routinely
++     * differs in case from the word its appearance draws ("Approved" beside the page's
++     * "APPROVED"); drawnByAppearance is case-insensitive, so it would suppress the caption and
++     * 50_annotation_text would lose the only copy of the string it asks for.
++     */
++    private static List<Run> annotationRuns(PDPage page, List<String> apDrawn) {
+         List<Run> out = new ArrayList<>();
+         try {
+             for (PDAnnotation ann : page.getAnnotations()) {
+                 if (ann == null || ann.isHidden()) continue;
+                 if (ann instanceof com.tom_roush.pdfbox.pdmodel.interactive.annotation
+                         .PDAnnotationWidget) continue;      // its /V was already read
++                String subtype = ann.getSubtype();
++                boolean freeText = "FreeText".equals(subtype);
++                if (!freeText && !"Stamp".equals(subtype)) continue;
+                 String c = ann.getContents();
+                 if (c == null || c.trim().isEmpty()) continue;
++                if (freeText && drawnByAppearance(apDrawn, c)) continue;
+                 float[] style = appearanceStyle(ann);
+                 float size = Float.isNaN(style[1]) || style[1] <= 0f ? 11f : style[1];
+                 out.add(new Run(c.trim(), false, false, size, null, (int) style[0]));

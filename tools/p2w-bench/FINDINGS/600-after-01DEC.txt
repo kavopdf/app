@@ -1,0 +1,73 @@
+Approved
+          TAX INVOICE
+                                                                                   Invoice No.
+                                                                                   SGT/2026-27/0418
+          Shree Ganesh Traders
+                                                                                   Invoice Date
+          14, Laxmi Industrial Estate, Andheri East, Mumbai 400093
+                                                                                   12 November 2026
+          GSTIN 27AABCS1429P1ZV     State Code 27
+           #
+                Description of Goods
+                                                               HSN
+                                                                         Qty
+                                                                                     Rate
+                                                                                                Amount
+           1
+                Copper wire 2.5 sq mm, 90 m coil
+                                                               8544
+                                                                         12
+                                                                                     1,850.00
+                                                                                                22,200.00
+           2
+                PVC conduit 25 mm, ISI marked
+                                                               3917
+                                                                         40
+                                                                                        96.50
+                                                                                                 3,860.00
+           3
+                Modular switch 6 A, white
+                                                               8536
+                                                                         25
+                                                                                       142.00
+                                                                                                 3,550.00
+           4
+                Distribution board 8 way
+                                                               8537
+                                                                          2
+                                                                                     2,340.00
+                                                                                                 4,680.00
+           5
+                Earthing electrode, 1 m
+                                                               8538
+                                                                          6
+                                                                                       780.00
+                                                                                                 4,680.00
+
+                                                                         Taxable Value
+                                                                                                39,000.00
+                                                                         CGST 9%
+                                                                                                 3,510.00
+                                                                         SGST 9%
+                                                                                                 3,510.00
+                                                                         Total
+                                                                                                46,020.00
+
+
+
+
+
+
+
+
+
+
+
+          Amount in words: Forty six thousand twenty rupees only
+
+          Bank: HDFC Bank, Andheri East   A/c 50200014567890   IFSC HDFC0000123
+
+
+          Checked against PO 4471. Quantity on line 3 raised from 20 to 25.
+
+                                                                                APPROVED
