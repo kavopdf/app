@@ -400,3 +400,7 @@
 | 01 Dec 09:10 | baseline | claim | baseline claimed the slot |
 | 01 Dec 09:54 | fixer | claim | fixer claimed the slot |
 | 01 Dec 11:04 | ? | attempt | t12_word_invention -> kept (1/? moved) |
+| 01 Dec 11:21 | fixer | claim | fixer claimed the slot |
+| 01 Dec 11:30 | fixer | build-engine | started |
+| 01 Dec 11:31 | fixer | build-engine | engine built in 36s |
+| 01 Dec 11:39 | fixer | attempt | 18_displacement -> lead (0/? moved) |

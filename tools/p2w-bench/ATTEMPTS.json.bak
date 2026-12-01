@@ -3092,16 +3092,9 @@
   "status": "OPEN"
  },
  "t12_word_invention": {
-  "attempts": 21,
+  "attempts": 22,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-20 19:29",
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "NO ENGINE CHANGE LANDED - a measured census, which is the result. t12_word_invention is NOT one construct: the twelve documents carry at least five different faults. 21 of the words on 600_reviewed_in",
-    "total": 12
-   },
    {
     "at": "2026-11-24 01:42",
     "moved": 0,
@@ -3306,10 +3299,21 @@
     "outcome": "lead",
     "reason": "independent verification, different instrument: verify_txt.py run directly on the two files the agent returned for 600 - unpatched 8/12 applicable, 7 passed, FAIL, t12 source=785 txt=83; patched 8/12 ",
     "total": 214
+   },
+   {
+    "at": "2026-12-01 11:04",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: an annotation's words are page text only when a reader paints them"
+    },
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "annotationRuns narrowed to FreeText/Stamp + drawnByAppearance dedupe; full 213-doc pass, 0 worse either format, 600 t12 83->0",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "b78ac1bf",
+  "last_engine": "4fb03904",
   "last_moved": 1,
   "last_total": 214,
   "outcomes": [
@@ -3333,11 +3337,12 @@
    "lead",
    "lead",
    "lead",
-   "lead"
+   "lead",
+   "kept"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, lead, lead, reverted, lead, lead, lead, reverted, lead, lead, lead, lead)",
   "parked_at": "01 Dec 09:29",
-  "reason": "independent verification, different instrument: verify_txt.py run directly on the two files the agent returned for 600 - unpatched 8/12 applicable, 7 passed, FAIL, t12 source=785 txt=83; patched 8/12 applicable, 8 passed, PASS. The agent's harness is not the instrument that confirmed it. Still a lead: PdfToWord is inside the docx fingerprint, so landing it needs the docx pass",
+  "reason": "annotationRuns narrowed to FreeText/Stamp + drawnByAppearance dedupe; full 213-doc pass, 0 worse either format, 600 t12 83->0",
   "reasons": [
    "claimed (second attempt, same slot). t12_word_invention, 12 documents, the biggest .txt class after t13 closed. Plan: read the check, census the invented tokens per document, group by mechanism (furniture duplication, hyphenation join, symbol decode, dropped glyph fallback) and attack the largest group. No engine change until the census names one.",
    "NO ENGINE CHANGE LANDED - a measured census, which is the result. t12_word_invention is NOT one construct: the twelve documents carry at least five different faults. 21 of the words on 600_reviewed_invoice_with_annotations are the six review ANNOTATIONS, which page.get_text() does not read and the engine does (measured: 'confirmed' absent from get_text(), present in the annotation stream). 12_stamp_across_page_break is duplication across the break - KUNIGAL is drawn once on page 1 and arrives twice - which is t09's question. 311_fir_police_form is cell welding: 60067 and Mobile are two drawn lines in one cell and arrive as '60067Mobile'. 77_arabic_rtl_document is RTL order, 05_round_company_seal_curved_text is single letters from a curve, 39_small_caps_letter_spacing is letter-spaced caps. And THREE OF THE TWELVE ARE THE INSTRUMENT'S OWN ARTIFACT: the PDF text layer carries U+0000 as a zero-width cell separator, _words splits on \\S+ so NUL is not whitespace and glues to the token beside it ('\\x00\\x00\\x00PHOTOGRAPH', 'DisagreeStrongly\\x00disagree', '0.8412,\\x00Adjusted'), and _strip_punct does not strip NUL - so the clean token the writer emitted is counted as invented. Replacing U+0000 with a space on the source side clears 391_survey_questionnaire_grid, 392_statistical_console_output and 406_passport_mrz_page and BREAKS NO DOCUMENT (0 of the 205 passing). Not edited into verify_txt.py: the verifier is the instrument. FINDINGS/t12-is-five-faults-and-three-are-the-instrument-1925.md.",
@@ -3359,7 +3364,8 @@
    "annotationRuns: FreeText/Stamp only + drawnByAppearance dedupe. 600 .txt 7/8->8/8 (t12 83->0), corpus .txt 209->210 of 214, 0 worse. Engine commit refused by regress.py --check: .docx table on old engine, Google leg BLIND (blocker 9).",
    "annotationRuns: FreeText/Stamp allow-list + drawnByAppearance dedupe. 600 .txt 7/8->8/8 (t12 83->0), all 214 converted+scored: 210 clean, 0 worse. Engine refused by regress.py --check (docx table on old engine, Google leg BLIND, blocker 9); patch kept in PATCHES/ with FINDINGS/.",
    "annotationRuns narrowed to FreeText/Stamp allow-list + drawnByAppearance dedupe on FreeText; measured .txt 209->210 clean of 214, 600 t12 83->0, 0 worse, google_safe clean; NOT committed - PdfToWord is inside the docx fingerprint so landing it needs the full docx pass; patch preserved in FINDINGS/annotation-narrowed-01DEC.patch",
-   "independent verification, different instrument: verify_txt.py run directly on the two files the agent returned for 600 - unpatched 8/12 applicable, 7 passed, FAIL, t12 source=785 txt=83; patched 8/12 applicable, 8 passed, PASS. The agent's harness is not the instrument that confirmed it. Still a lead: PdfToWord is inside the docx fingerprint, so landing it needs the docx pass"
+   "independent verification, different instrument: verify_txt.py run directly on the two files the agent returned for 600 - unpatched 8/12 applicable, 7 passed, FAIL, t12 source=785 txt=83; patched 8/12 applicable, 8 passed, PASS. The agent's harness is not the instrument that confirmed it. Still a lead: PdfToWord is inside the docx fingerprint, so landing it needs the docx pass",
+   "annotationRuns narrowed to FreeText/Stamp + drawnByAppearance dedupe; full 213-doc pass, 0 worse either format, 600 t12 83->0"
   ],
   "requeues": 0,
   "status": "PARKED"

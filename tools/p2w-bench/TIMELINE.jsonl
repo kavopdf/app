@@ -16577,3 +16577,19 @@
 {"t": 1796104976.372732, "ist": "11:32:56", "ev": "beat", "d": "relay: collecting 14 Google results for the room-floor patch"}
 {"t": 1796105353.1346169, "ist": "11:39:13", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796105356.9375916, "ist": "11:39:16", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796105361.677176, "ist": "11:39:21", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1796105361.7680848, "ist": "11:39:21", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796105361.8838823, "ist": "11:39:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796105362.7413495, "ist": "11:39:22", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796105380.351148, "ist": "11:39:40", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796105383.0295641, "ist": "11:39:43", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796105383.4621055, "ist": "11:39:43", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796105386.4395766, "ist": "11:39:46", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796105399.8268273, "ist": "11:39:59", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796105403.3551795, "ist": "11:40:03", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796105403.838674, "ist": "11:40:03", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796105407.4155605, "ist": "11:40:07", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796105417.2590368, "ist": "11:40:17", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796105422.0822945, "ist": "11:40:22", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796105423.1950526, "ist": "11:40:23", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796105427.7825968, "ist": "11:40:27", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
