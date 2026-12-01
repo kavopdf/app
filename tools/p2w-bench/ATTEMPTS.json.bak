@@ -195,7 +195,7 @@
   "status": "OPEN"
  },
  "04_chars_missing": {
-  "attempts": 14,
+  "attempts": 15,
   "first_seen": null,
   "history": [
    {
@@ -335,13 +335,25 @@
     "outcome": "lead",
     "reason": "zgtrace measured the anchored err per document on 6 carriers: policy-2col latches at 13.5 pt into 124 boxes, academic-ieee 34.6 -> 102, 69_two_col 15.5 -> 72, magazine has 74 boxes and NO zero-gap anc",
     "total": null
+   },
+   {
+    "at": "2026-12-01 05:29",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: revert the cell-before LINE_BASE change - measured as a 9-document regression on a"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "t12_word_invention is a duplicated container, not invented text: TxtWriter dedupes consecutive paragraph lines (TxtWriter.java:565-568) but never hands that ledger to appendTable, so a run the model p",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "f6814b7a",
+  "last_engine": "b78ac1bf",
   "last_moved": 8,
   "last_total": 213,
   "outcomes": [
+   "lead",
    "lead",
    "lead",
    "lead",
@@ -359,7 +371,7 @@
   ],
   "park_reason": "no progress in the last 12 attempts (lead, lead, lead, lead, lead, lead, lead, lead, lead, lead, lead, lead)",
   "parked_at": "29 Nov 15:13",
-  "reason": "zgtrace measured the anchored err per document on 6 carriers: policy-2col latches at 13.5 pt into 124 boxes, academic-ieee 34.6 -> 102, 69_two_col 15.5 -> 72, magazine has 74 boxes and NO zero-gap anchor. zglatch=24 removes only 4 of policy-2col's 124, so its boxes come from the wide-gap latch and the 29 Nov floor-sweep prediction (108-139 pt) is refuted. Also measured: the 18_displacement ruled patch converts 214/214 with 0 failures; the gate still cannot commit because p2w.py scored 0/213 in its first 250 s slice and rank.py is never called by pod-prep.sh or regress.py.",
+  "reason": "t12_word_invention is a duplicated container, not invented text: TxtWriter dedupes consecutive paragraph lines (TxtWriter.java:565-568) but never hands that ledger to appendTable, so a run the model puts in both a cell and a paragraph line is written twice. Patched TxtWriter-only (patches/TXT-DUPLICATE-CONTAINER-01DEC.patch): 600_reviewed_invoice_with_annotations t12 surplus 83 -> 30, 4 other documents unchanged, gate PASS. Not kept: the remaining 30 are an undrawn sticky-note /Contents and need a policy decision, and the full txt restamp did not fit the slot.",
   "reasons": [
    "txbxContent 4->0 on 4 of 5 (27,61,55,67; 66 stays 16), read from word/document.xml; LO share5 unchanged 27 1.62->1.62 55 0.00->0.00 because LibreOffice renders the anchored box and Google does not - the proxy is blind to this class in both directions; patch saved to patches/foot-band-spend-the-gap.patch, Google render is the next run's measurement",
    "anchored-text-box census: the 120 pt cap is 16% of the box text and the pagepos cascade 17%; spending every gap removes 15.9% but displaces 3 documents worse, and no document has 04/45 as its only failure, so emptying boxes would clean ZERO documents today. Recorded in FINDINGS/ANCHORED-BOX-CENSUS-CAP-IS-16PCT-24NOV.md",
@@ -374,7 +386,8 @@
    "p2w.pagepos=0 alone - 8 of 213 document.xml changed, boxed chars 27501 -> 22476 (-5025), total chars +37; NOT kept, the flag's own comment records 21 overlaps and median |dy| 105.7pt when both positioners live and this run had no Google path",
    "zganchor=false measured in Google on 3 docs: policy-2col 34/42->41/42 (recall 8.52->100), academic-paper-ieee 39/47->43/47 (29.87->100), 69_two_col 34/42->34/42 recall 32.46->88.13 but share 24.66->43.31 (position cost). 48 of 206 docx carry wps:txbx = blast radius. Not landed: global flip trades 18_displacement (53.2 docs).",
    "zganchor=false measured in Google on 3 docs: policy-2col 34/42->41/42 (recall 8.52->100), academic-paper-ieee 39/47->43/47 (29.87->100), 69_two_col 34/42->34/42 recall 32.46->88.13 share 24.66->43.31. 48 carriers of wps:txbx. Not landed: global flip trades 18_displacement.",
-   "zgtrace measured the anchored err per document on 6 carriers: policy-2col latches at 13.5 pt into 124 boxes, academic-ieee 34.6 -> 102, 69_two_col 15.5 -> 72, magazine has 74 boxes and NO zero-gap anchor. zglatch=24 removes only 4 of policy-2col's 124, so its boxes come from the wide-gap latch and the 29 Nov floor-sweep prediction (108-139 pt) is refuted. Also measured: the 18_displacement ruled patch converts 214/214 with 0 failures; the gate still cannot commit because p2w.py scored 0/213 in its first 250 s slice and rank.py is never called by pod-prep.sh or regress.py."
+   "zgtrace measured the anchored err per document on 6 carriers: policy-2col latches at 13.5 pt into 124 boxes, academic-ieee 34.6 -> 102, 69_two_col 15.5 -> 72, magazine has 74 boxes and NO zero-gap anchor. zglatch=24 removes only 4 of policy-2col's 124, so its boxes come from the wide-gap latch and the 29 Nov floor-sweep prediction (108-139 pt) is refuted. Also measured: the 18_displacement ruled patch converts 214/214 with 0 failures; the gate still cannot commit because p2w.py scored 0/213 in its first 250 s slice and rank.py is never called by pod-prep.sh or regress.py.",
+   "t12_word_invention is a duplicated container, not invented text: TxtWriter dedupes consecutive paragraph lines (TxtWriter.java:565-568) but never hands that ledger to appendTable, so a run the model puts in both a cell and a paragraph line is written twice. Patched TxtWriter-only (patches/TXT-DUPLICATE-CONTAINER-01DEC.patch): 600_reviewed_invoice_with_annotations t12 surplus 83 -> 30, 4 other documents unchanged, gate PASS. Not kept: the remaining 30 are an undrawn sticky-note /Contents and need a policy decision, and the full txt restamp did not fit the slot."
   ],
   "requeues": 0,
   "status": "PARKED"
