@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-02 04:00
+# Fixer report - 2026-12-02 05:01
 
 ```
 # P2W Fixer - Run Report
 
-**02 Dec 2026 · slot 04:00 → running IST · 1h 01m**
+**02 Dec 2026 · slot 05:01 → running IST · 13 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 9.7 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 9.9 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 05:01 vs TIMELINE.jsonl records the claim at 04:00, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,7 +26,8 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (57 still open), not a new class |
+| Working on | `-` - taken from the pending list (58 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
@@ -59,100 +60,11 @@
 > that order — and the two displacement patches are already sitting in `tools/p2w-bench/patches/`
 > with their proof attached.
 
-### The run before this one said
-
-> **Because the slot spent its first 25 minutes on pod-prep and two patch hunts, and the score is 21 minutes
-> on its own. The engine change itself worked and is proven in the bytes.**
->
-> The class was `18_displacement` — 107 of 206 documents fail it and **32 documents fail exactly one check**,
-> 12 of those on this one, so a correct fix is 12 documents clean. I did not pick it because the table says
-> so: I picked it because two patches for it already existed in the repo with **Google proofs attached**
-> (412 40/42→42/42, 416 40/42→42/42, 74 41/42→42/42), both `git apply --check` clean at HEAD, and both
-> blocked only on the full-corpus re-measure. A measured lead outranks a new hypothesis.
->
-> What happened, in order, with the clock on it:
->
-> - **0–15 min**: `install-gate.sh` ran `pod-prep.sh` and was killed at 300 s mid-corpus-fetch. The hook was
-> therefore never installed. I installed it by hand and `regress.py --check` PASSED — the pod was already
-> warm (214 PDFs, JDK, libs, `ConvertAll.class`), so the 15 minutes bought nothing. **`pod-prep.sh` needs to
-> be resumable in <300 s slices, or the gate install must not depend on it.**
-> - **15–35 min**: two Explore agents (both returned inside the turn). They found the two patches above, and
-> they refuted two numbers the brief still carries: `59-C`'s "2/45 → 44/45" was measured against a
-> `_box_moved` that no longer exists in that form, and the `shift = 0.961 × gap − 0.58 pt` law is refuted at
-> this engine (`18-DISPLACEMENT-SPACER-MODEL-REFUTED-DRIFT-IS-THE-LEAD-28NOV-fixer.md` — an exact `w:line`
-> on an empty spacer delivers 0.2288 of the ask, r=1.0000).
-> - **35–45 min**: applied both patches, built the working tree (34 s), converted 214/214 (63 s), and **proved
-> the patch reached the output before spending a score on it** — the step whose absence cost the last run a
-> whole slot: **208 of 214** `.docx` now carry a non-zero `w:pgMar w:top` (412 = 1227, 416 = 1790, 74 = 1190
-> twips). The 02 Dec finding that the build cannot see the working tree **did not reproduce**; that finding
-> describes `p2w.py`'s copy, not `corpus-convert.py`, whose classpath is `tools/engine-verify/out` — the
-> same directory `build-engine.sh` writes from the working tree.
-> - **45–81 min**: four `score-slice.py` passes, **199 of 213 scored**. `rank.py` refused: *"measured 199
-> document(s), the corpus expects 212"*. No stamp, therefore no commit — an engine change whose table was not
-> earned on it is exactly the false green 01 Dec paid for. **Reverted**; `git diff` on `app/` is empty.
->
-> So: the change is not a failure and not a kept attempt. It is a **lead with the expensive half measured** —
-> the build, the conversion and the proof are all done and written down in
-> `FINDINGS/18-DISPLACEMENT-TWO-PATCHES-CONVERT-PROVEN-SCORE-INCOMPLETE-02DEC-fixer.md`, with the exact cost
-> of finishing: build 34 s, convert 63 s, **score ~21 min**, then `rank.py` → `txt_rank.py` →
-> `regress.py --stamp` → commit. **A run that applies these two patches by minute 20 finishes.**
->
->
-> **The one change worth landing this run is already measured in Google and I could not land it — and the
-> reason is a pipeline defect, not a hard problem.** The `dejavuserif → Libre Baskerville` rename is five
-> documents clean in Google (measured 01 Dec: 302, 313, 316, 321, 370 all 41/42→42/42 and 46/47→47/47). I
-> applied both patches, converted 214/214 and scored 213/213 — and then found **0 of 214** outputs name Libre
-> Baskerville while all 214 still name `DejaVuSerif`. `corpus-convert.py` builds its engine from a copy
-> refreshed from **committed** HEAD; `regress.py` fingerprints the **working tree**. So an uncommitted engine
-> change converts the OLD engine and is stamped with the NEW engine's id, and `--check` passed both legs on a
-> corpus that did not contain the change. I reverted the commit rather than land a false green. The exact
-> order that lands it in ~45 minutes is in
-> `FINDINGS/CORPUS-BUILDS-FROM-COMMITTED-TREE-NOT-WORKING-TREE-02DEC-fixer.md` — commit the patch first, then
-> convert, and grep one output for `Libre Baskerville` before spending a score on it.
->
->
->
->
->
->
-> Two attempts, one kept and one refuted, both on the `.txt` instrument — the side where a change can be
-> measured end to end in one slot without Google.
->
-> **Kept.** The four remaining `.txt` failures were root-caused on 29 Nov and their fixes written down but
-> never landed. The cheapest, P6, is "a span whose face is ZapfDingbats contributes no character".
-> Implemented exactly that way it changed nothing: the two ticks in `601_fillable_admission_form` are not
-> page content. The page's own `/Resources /Font` holds only Helvetica; the ZapfDingbats face is reached
-> only from a checkbox widget's appearance, whose `/AP /N` is a **state dictionary** and whose tick is
-> drawn by a 9x9 Form that the appearance invokes. `get_text()` paints annotation appearances into the page
-> text, so the source carried two `3` characters the glyph walk never saw, and `_ap_stream_text` returned
-> `""` for every checkbox in the corpus because it only understood `/N N 0 R`. With `/AS` selection and one
-> level of `/XObject` recursion, `601` goes from `t01` 97.6 FAIL to **7/7 PASS**, and the full 214-document
-> re-score moves **210 → 211 clean with zero documents worse** — compared row by row in `RANKING-TXT.csv`,
-> not by the tool's own verdict.
->
-> **Refuted.** P8, "an empty `/ToUnicode` destination contributes no character", looked like the same
-> one-clause instrument change and is not. Deleting those characters from the source side alone makes
-> `Prakashan` **worse**: `t01` 98.5 → 93.0 and `t12` 88 → **448**, while `t03` 421 → 392 and `t07` 1171 →
-> 1121 improve. The 29 Nov note says "the `.txt` is right, the reference is not"; it is half right. The
-> `.txt` does not carry the Malayalam or Urdu letter the glyph really is — it carries the **same
-> `chr(code)` fallback**, because PDFBox has no better answer either. So the two sides agree today on those
-> 43 codes, and removing one side's copy turns an agreement into 360 invented characters. P8 needs the
-> engine half as well. Reverted; `git diff` on `verify_txt.py` is empty.
->
-> **A third defect, found on the way.** `txt_rank.py` took the rotation cursor's modulus from the
-> n-document slice it had just built, so the cursor was always 0. Twelve consecutive `--rescore` passes
-> each printed `scoring 20 of 0` and the table still held the same four failures — the exact starvation the
-> cursor was added on 30 Nov to stop. Fixed; the next pass reported `scoring 20 of 20`.
->
-> Accounts share 22% of their significant words - a different account (the cut is 50%).
-
-Accounts share 18% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **9.7 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **9.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -167,11 +79,11 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 04:00 → running · 1h 01m |
+| Slot window | 05:01 → running · 13 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 78 |
-| Longest silence | **7.2 min** — from 04:45:15, after `all 214 rendered; scoring` |
-| Silences over 2 min | 9 |
+| Tool beats | 34 |
+| Longest silence | **6.8 min** — from 05:02:13, after `testing the four-step order end to end` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -179,16 +91,15 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **5 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **48 min** | `#################` |
-| other - not attributed to a tool | **6 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `##################` |
+| report - the report and the chain | **1 min** | `###` |
+| other - not attributed to a tool | **0 min** | `#` |
 
-The unattributed row is 7 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
-- `half-row applied+build OK; adding pgMar patch, one pass for both`
-- `score-slice: slice 1 starting, 213 to go`
-- `score slice 2`
+- `18_displacement -> lead`
+- `testing the four-step order end to end`
+- `score-slice: slice 1 starting, 155 to go`
 ## Best results this round
 
 | Document | Before | After | Change |
