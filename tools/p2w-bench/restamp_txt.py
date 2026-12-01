@@ -189,10 +189,24 @@ def run(budget):
             _st = os.stat(txt)
             rec = {"document": d,
                  "verifier": verifier_hash(),
+                   # TOTAL IS THE DENOMINATOR `abstained` IS COMPUTED FROM, AND THIS RECORD DID NOT
+                   # CARRY IT. apply() reads `r.get("total") or (applicable + abstained)`, so with no
+                   # `total` in the record the fallback fired and every document was published with
+                   # abstained = 0 - the exact 23 Nov defect apply()'s own comment says was fixed,
+                   # reintroduced by the producer a day later. Measured 01 Dec: a restamp of all 214
+                   # rewrote 60 rows from "10,10,0,2" to "10,10,0,0", claiming two checks that never
+                   # ran had passed. The abstention count is the difference between "passed every
+                   # check it was offered" and "passed every check there is", and the charter says a
+                   # document is judged on the checks it was actually given - so it must be published.
+                   "total": len(c),
                    "applicable": sum(1 for k, (s, g, ok, a) in c.items() if a),
                    "passed": sum(1 for k, (s, g, ok, a) in c.items() if a and ok),
                    "failed": len(failed),
-                   "failed_ids": " ".join(failed),
+                   # THE PUBLISHED TABLE WRITES "-" FOR A DOCUMENT THAT FAILS NOTHING, and this
+                   # producer wrote "". _ids() reads both as the empty set, so the meaning is the
+                   # same - but the diff is not: re-stamping 214 documents with an empty cell
+                   # rewrote all 210 clean rows, which buries the one row that really moved.
+                   "failed_ids": " ".join(failed) or "-",
                    "txt_size": _st.st_size,
                    "txt_mtime": _st.st_mtime}
         except Exception as e:
