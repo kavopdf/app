@@ -1,9 +1,9 @@
 {
   "baseline_started": 1796075169.689481,
-  "fixer_doing": "relay: recording lead, running gate",
-  "fixer_doing_since": 1796090263.4239287,
+  "fixer_doing": "relay: verifying push and gate before release",
+  "fixer_doing_since": 1796090354.2026315,
   "fixer_engine_at_claim": "892433e",
-  "fixer_last_beat": 1796090263.4239297,
+  "fixer_last_beat": 1796090354.202632,
   "fixer_started": 1796090275.6289392,
   "history": [
     {

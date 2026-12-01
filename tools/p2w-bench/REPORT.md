@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-01 07:19
+# Fixer report - 2026-12-01 07:27
 
 ```
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 07:19 → running IST · 9 min**
+**01 Dec 2026 · slot 07:27 → running IST · 5 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 8.2 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 8.3 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -27,8 +27,8 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `t12_word_invention` - taken from the pending list (64 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `t12_word_invention` by hand instead |
+| Working on | `-` - taken from the pending list (64 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
@@ -59,25 +59,11 @@
 > one check away with a one-line guard missing from a loop whose neighbour already had it. That was the
 > cheapest CLEAN document on the board.
 
-### The run before this one said
-
->
->
-> Nothing moved because the only thing measured was refused by the gate, and the refusal is correct under the
-> rules as written. The patch converts 2 documents from open to CLEAN in Google and, in doing so, moves 21
-> documents up in the LibreOffice proxy - including the 2 it fixes. Two renderers disagree about what
-> "worse" means, the gate ratchets on the one the user does not open, and the patch loses. The honest
-> conclusion is that `18_displacement`'s guarded patch is **not landable through this gate** and should be
-> moved out of the "land it, nothing else is this close" slot in the handoff until the ratchet and the prize
-> share a renderer.
-
-Accounts share 13% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **8.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.3 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -92,9 +78,9 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 07:19 → running · 9 min |
+| Slot window | 07:27 → running · 5 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 34 |
+| Tool beats | 6 |
 | Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
@@ -103,15 +89,8 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `############` |
-| record - attempt, handoff, class rows | **1 min** | `#####` |
-| other - not attributed to a tool | **2 min** | `#####` |
-
-The unattributed row is 6 distinct beat(s) that matched no phase. They said:
-
-- `relay: fetching corpus (long, chunked)`
-- `relay: gate check`
-- `relay: building patched engine (PdfToWord annotation guard)`
+| record - attempt, handoff, class rows | **0 min** | `###` |
+| report - the report and the chain | **4 min** | `###################` |
 ## Best results this round
 
 | Document | Before | After | Change |
