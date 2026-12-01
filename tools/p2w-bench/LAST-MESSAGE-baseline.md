@@ -1,10 +1,10 @@
 # P2W Baseline - Run Report
 
-**01 Dec 2026 · 14:52 IST**
+**01 Dec 2026 · 15:59 IST**
 
-> 98 of 214 documents are at or under 1% share@5px in LibreOffice. The corpus is -23.5% closer to the 15 Nov baseline than it started.
+> 98 of 214 documents are at or under 1% share@5px in LibreOffice. The corpus is 23.5% FURTHER from the 15 Nov baseline than it started.
 
-This run started from an empty pod: it rebuilt the corpus and the engine from origin, converted every source PDF, then measured the whole corpus on the current engine and republished the tables. The gate self-test passed before any number was taken, and the census was rebuilt from this run's sources. Nothing in the engine was touched - measuring only.
+This run started from an empty pod: it converted the corpus with the engine in the tree, measured every document on both axes, rebuilt the census, and moved the round out of measure into classify. No engine code was touched - measuring is the whole job here - and the regression list below is exactly what the fixer inherits.
 
 ## Corpus
 
@@ -15,13 +15,13 @@ This run started from an empty pod: it rebuilt the corpus and the engine from or
 | .docx still open | **116** |
 | .txt clean | **210** |
 | .txt failing | **4** |
-| Google measured | **175** of 214 |
-| Google clean | **48** |
+| Google measured | **206** of 214 |
+| Google clean | **52** |
 
 ## Against the 15 Nov baseline
 
-| | baseline | now | |
-|:--|--:|--:|:--|
+| | baseline | now | change |
+|:--|--:|--:|--:|
 | mean share@5 | 6.15 | **7.59** | +23.48% |
 | documents improved at all (any fall) | | **47** | |
 | regressions | | **84** | LOOK |
