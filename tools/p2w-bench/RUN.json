@@ -1,13 +1,15 @@
 {
  "agents": [
   "18_dA-03",
-  "60_tA-01"
+  "60_tA-01",
+  "18-PAGE1-DROP-01",
+  "60-TEXT-COLUMN-RIGHT-EDGE-01"
  ],
  "attempts": 2,
  "class": "t12_word_invention",
  "docs_improved": 1,
- "ended": null,
- "ended_ts": null,
+ "ended": "11:05",
+ "ended_ts": 1796103310.03128,
  "kept": 1,
  "needs_human": 0,
  "obstacles_cleared": 0,
