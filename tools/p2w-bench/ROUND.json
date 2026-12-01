@@ -1,13 +1,11 @@
 {
- "baseline_started": 0,
- "fixer_doing": "writing the report",
- "fixer_doing_since": 1796120458.9755456,
- "fixer_engine_at_claim": "4fb03904",
- "fixer_last_beat": 1796120458.9755464,
- "fixer_started": 1796117700,
- "history": [],
- "phase": "measure",
- "round": 1,
- "rounds_total": 3,
- "started": 1796114376.326362
+  "baseline_started": 0,
+  "fixer_engine_at_claim": "4fb03904",
+  "fixer_last_beat": 1796120458.9755464,
+  "fixer_started": 0,
+  "history": [],
+  "phase": "measure",
+  "round": 1,
+  "rounds_total": 3,
+  "started": 1796114376.326362
 }
