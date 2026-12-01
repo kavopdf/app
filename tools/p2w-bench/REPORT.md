@@ -1,11 +1,11 @@
-# Fixer report - 2026-12-01 12:56
+# Fixer report - 2026-12-01 13:19
 
 ```
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 12:56 → running IST · 36 min**
+**01 Dec 2026 · slot 13:19 → running IST · 0 min**
 
-> **600_reviewed_invoice_with_annotations** improved — 1.00 → 0.00. Corpus ratchet clean across 214 documents.
+> No change was kept this run. The numbers below say what was tried.
 
 ## Progress
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1 |
-| Document-moves this run | **1** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| Self-check | **every field agrees with its second source** |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -27,14 +27,8 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `t12_word_invention` - taken from the pending list (62 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `t12_word_invention` by hand instead |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 13:29 | **kept** | 1/None | restamp of all 214 with the abstention column the producer never recorded; 600_reviewed_invoice_with_annotations t12_word_invention 1 -> 0, corpus .txt 209 -> 210 clean, 0 worse |
+| Working on | `-` - taken from the pending list (63 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
 
@@ -107,12 +101,12 @@
 
 | | |
 |:--|:--|
-| Measured | **2.1 h ago** |
+| Measured | **1.9 h ago** |
 | Scored | **214** of 214 |
-| Clean - every applicable check passes | **210** (98.1%) |
-| Failing at least one check | **4** |
+| Clean - every applicable check passes | **209** (97.7%) |
+| Failing at least one check | **5** |
 | Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t12_word_invention` - 3 documents |
+| Most common failure | `t12_word_invention` - 4 documents |
 
 ## Subagents
 
@@ -122,23 +116,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 12:56 → running · 36 min |
+| Slot window | 13:19 → running · 0 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 34 |
-| Longest silence | **10.4 min** — from 12:58:36, after `corpus-slice: 57 of 57 converted` |
-| Silences over 2 min | 7 |
+| Tool beats | 4 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| fix - diagnose and change the engine | **4 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change |

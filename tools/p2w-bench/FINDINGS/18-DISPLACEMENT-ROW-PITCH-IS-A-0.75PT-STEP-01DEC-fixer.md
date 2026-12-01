@@ -115,8 +115,42 @@ baselines. If the dy span collapses from 26.5 pt to under 1 pt, the dither is re
 build. If Google normalises the rows back onto one height, the pattern is being read as a minimum and the
 axis is closed for good.
 
+
+## 4b. The dither was built and measured. It kills the slope and leaves a constant offset.
+
+Two more builds of `341_shipping_manifest`, both changing only the 25 `w:trHeight` values:
+
+| build | asks | laid pitch | `n_out/304` | FIT dy | span | score |
+|:--|:--|:--|--:|:--|--:|:--|
+| HEAD | 260 `atLeast` x25 | 13.50 x24 | 194 | +4.38 + 0.03597 y | 26.50 | 46/47 |
+| D1 naive repeat | 240,240,260 | 12.75 x16, 13.50 x8 | 302 | -5.23 - 0.00042 y | 3.74 | 41/42 |
+| D2 cumulative | 240,260,240,240,260... | as D1 | 302 | -4.98 - 0.00029 y | 3.74 | 41/42 |
+
+**The slope is gone.** 0.03597 -> 0.00042 on D1 and -0.00029 on D2, with rms residual 2.00 -> 0.30 pt
+and the dy span 26.50 -> 3.74 pt. Rows alternate between the two grid values exactly as asked, and the
+running mean is the page's own 13.00 pt. This is the first build in the class's history that stops the
+drift instead of trading one sign of it for the other.
+
+**What it does NOT fix is a constant offset, and that offset was already there.** `dy.py` reports
+`top-of-page dy -3.28` for HEAD **and** for both dithered builds - the same number - so the table sits
+~3-5 pt high independently of its row heights. D1 and D2 differ only in phase (which row gets the short
+height first) and their constants differ by 0.25 pt, confirming the offset is not a dither artefact.
+That is why the score got WORSE, 46/47 -> 41/42: a flat -5 pt against a 2.1-2.5 pt tolerance puts every
+run out, while HEAD's error was still small at the top of the table.
+
+So the class decomposes into **two independent defects on this document**:
+
+1. a constant offset of about -4 pt, present in HEAD, untouched by anything in the row-height axis;
+2. a per-row pitch error that accumulates to +12 pt down the page, killed by the dither.
+
+Fix (1) and the document is clean: probe 3b proved a cell's `w:before` moves 1:1, so ~4 pt of `before`
+above the table is expressible. Fix (2) alone moves the document from 46/47 to 41/42 - a regression -
+which is why the two must land together, and why "the dither works" is not by itself a reason to ship it.
+
 ## 5. What was NOT claimed
 
-No document moved this slot. The four before-measurements reproduce the store exactly, so nothing was
+No document moved this slot. The dither (4b) is a lead with a measured
+mechanism and a measured blocker, not a kept change: it removes the drift and exposes a constant offset
+that must be corrected in the same patch or the document gets worse. The four before-measurements reproduce the store exactly, so nothing was
 recorded to it. The engine patch in 3a was reverted (`app/` is clean) and is preserved as the recipe
 above, not as a patch file, because it was refuted.
