@@ -9,8 +9,11 @@ This run measured a fresh batch of documents through Google and committed them, 
 Held back by the gate: `383\_api\_docs\_page`, `80\_gstin\_pan\_cin\_ifsc\_table`, `marksheet\_subject\_left\_marks\_right`, `payslip\_label\_left\_amount\_right`.
 
 
+| the run | |
+|:--|--:|
 | checks applied | **42, 44, 47 (mixed - a document is clean only against its own set)** |
 | measured against the current set | **69 of 202** |
+
 ## Measured
 
 | | |

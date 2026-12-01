@@ -494,3 +494,28 @@ The route that did work, on all sixty:
 
 The repository is public, so the raw URL is fetchable by Drive's server, and the whole batch of sixty
 runs in one program with `asyncio.gather`. Delete the branch when the collection is done.
+
+## THE STAGING ROUTE FAILED ON EVERY DOCUMENT; UPLOAD-FROM-URL WORKED ON EVERY ONE
+
+Measured 01 Dec 2026, in one run, on this pod.
+
+    route                          documents tried   worked
+    upload -> s3key -> CREATE_FILE      59              0
+    upload-from-url -> CREATE_FILE      64             64
+
+The s3key route returned, on all 59, "IO error occurred while retrieving or processing file
+content: Apollo files API". A fresh single upload immediately followed by CREATE_FILE did work,
+so the key is valid only for a very short window - a batch of uploads gathered first and converted
+later is stale by the time the conversions run.
+
+**The batch route that works is the git branch one already documented above**, and it is also the
+only one that can be gathered: push the .docx to a branch, then one program with
+
+    GOOGLEDRIVE_UPLOAD_FROM_URL(source_url=<raw github url>, name=<name>,
+                                mime_type="application/vnd.google-apps.document",
+                                parent_folder_id="1OoSHtsv-qEUwk8CnNa9d5hsCKu8PFeij")
+    GOOGLEDRIVE_DOWNLOAD_FILE(fileId=<id>, mime_type="application/pdf")
+
+**`GOOGLEDRIVE_DOWNLOAD_FILE` names the artifact without the .pdf suffix** (`<name>-2`), so a
+caller that selects the artifact by `endswith(".pdf")` finds nothing and collects nothing. Take the
+first artifact with a `workspace_path`; the mime type is on the artifact itself.
