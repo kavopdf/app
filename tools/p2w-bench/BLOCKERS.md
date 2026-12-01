@@ -3195,3 +3195,51 @@ wedged run, and deleting one puts the silent-dead failure back.
 verify_google.py, verify_txt.py, regress.py and progress.py are unmodified; stage.py --set was not called; no
 past row of PROGRESS.md was edited; no Drive file was read or deleted; no cron was paused; no slot was
 force-released.
+
+**21:05 pass - nothing stopped, and the flat row is now five rows deep with the attempt count beside it.**
+health.py reads all five stages done or moving: measure-google done 214 of 214 at 3.4 h, matrix done 214 of
+214 at 7.2 h with 212 of 214 results carrying the engine in the tree, classify moving at 4.1 h, fix moving
+with 2 attempt(s) in 3 h and a 1.2 h age, txt moving at 210 clean and 4 failing with a 0.7 h age.
+health.py --stalled exits 0 and prints "nothing is stopped". round.py --phase prints fix, which is the
+correct phase while classes are open, so round.py --reopen was not called - it refuses only when nothing is
+failing and there is nothing here for it to do. Nothing was paused, deleted, recreated, reopened or
+force-released, and no slot was touched.
+
+**The trend row did not move on the two counts that matter, and this is the fifth flat docx row.**
+progress.py appended nothing because today already has a row; it prints today's row as docx open 116/213,
+txt failing 4/214, google 206 with clean 52, and the delta against 2026-11-30 as docx open 116 -> 116, txt
+failing 5 -> 5, google 206 -> 206, google clean 48 -> 52. benchmarks/PROGRESS.md now carries 116 on the 27,
+28, 29 and 30 November rows and on today's, so docx open has read 116 for five consecutive rows. The fixer
+attempt count beside it is 2 attempt(s) in 3 h from health.py. The stored row still carries txt failing 5
+while the live read is 4, because the row was written before the last document cleared and progress.py does
+not rewrite a row it already has; I did not edit it, and tomorrow's row will carry the live number.
+
+**STEP 5 - the docx stall is older than a day and today's evidence still supports the earlier decision.**
+The prior pass kept the redirect to the txt leg and declined classpick.py --exhaust. That prediction held
+again in this pass: health.py reads txt at 210 clean and 4 failing against the 5 in the stored row, and
+progress.py reads google clean 48 -> 52. The docx leg is measurable rather than unwinnable, so parking the
+class would be asserting a wall that the evidence does not show. Decision unchanged: keep working the leg,
+do not exhaust the class.
+
+**What would overturn it.** A docx row that moves below 116 - the leg is being worked and the redirect is
+too narrow. A fixer attempt whose measurement stops reproducing the stored verdict - the blocker is back.
+A txt row that stops moving while the attempt count climbs - the redirect has stopped paying and the
+approach needs replacing rather than continuing.
+
+**No cron tool in this run.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. Nothing was listed, inspected, paused, resumed, deleted or recreated, and no cron id is reported
+because none was read. The calls it would have made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50, from the HEALTH-BRIEF table
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10, from the same table
+
+and then, for a stale next_fire_at, pause then resume in the same run; for a run still listed running past an
+hour with ended_at null, delete and recreate. This is a missing tool, not a decision waiting for a person.
+Both fixer crons were left alone: the pair sharing one slot through round.py --claim-fixer is what survives a
+wedged run, and deleting one puts the silent-dead failure back.
+
+**Touched nothing else.** Nothing under app/src/main/java/com/kavopdf/app/engine/ was read or changed;
+verify_google.py, verify_txt.py, regress.py and progress.py are unmodified; stage.py --set was not called; no
+past row of PROGRESS.md was edited; no Drive file was read or deleted; no cron was paused; no slot was
+force-released.
