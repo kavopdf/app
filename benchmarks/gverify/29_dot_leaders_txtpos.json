@@ -2,17 +2,17 @@
  "name": "29_dot_leaders_txtpos",
  "status": "ok",
  "rc": 0,
- "at": "2026-11-29T01:15:49",
+ "at": "2026-12-01T00:07:45",
  "passed": 42,
  "total": 42,
  "failed": [],
  "displacement": {
-  "med_dy": 0.7,
-  "worst_dy": 3.3,
+  "med_dy": 0.8,
+  "worst_dy": 2.2,
   "med_dx": -0.3,
   "bad_pages": [],
   "runs_matched": 52
  },
- "engine": "f4ce54f257d15f1c",
- "checks": "390200-1795913940"
+ "engine": "a05b20eb05fe0fc8",
+ "checks": "390200-1796082658"
 }

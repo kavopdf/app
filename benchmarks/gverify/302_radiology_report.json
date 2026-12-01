@@ -2,19 +2,19 @@
  "name": "302_radiology_report",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-30T13:00:22",
+ "at": "2026-12-01T00:07:52",
  "passed": 41,
  "total": 42,
  "failed": [
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": -2.2,
-  "worst_dy": 2.6,
+  "med_dy": -0.7,
+  "worst_dy": 2.0,
   "med_dx": -0.6,
   "bad_pages": [],
-  "runs_matched": 32
+  "runs_matched": 33
  },
- "engine": "f4ce54f257d15f1c",
- "checks": "390200-1796043024"
+ "engine": "a05b20eb05fe0fc8",
+ "checks": "390200-1796082658"
 }

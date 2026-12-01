@@ -2,25 +2,22 @@
  "name": "02_stamp_rotated_15deg_upleft",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-29T01:14:37",
- "passed": 37,
+ "at": "2026-12-01T00:06:37",
+ "passed": 38,
  "total": 42,
  "failed": [
   "04_chars_missing",
   "13_text_colours",
-  "18_displacement",
   "35_rotation",
-  "59_shape_anchor"
+  "46_text_crossing_rule"
  ],
  "displacement": {
-  "med_dy": -3.0,
-  "worst_dy": 4.7,
+  "med_dy": 0.3,
+  "worst_dy": 3.2,
   "med_dx": -0.9,
-  "bad_pages": [
-   0
-  ],
+  "bad_pages": [],
   "runs_matched": 87
  },
- "engine": "f4ce54f257d15f1c",
- "checks": "390200-1795913940"
+ "engine": "a05b20eb05fe0fc8",
+ "checks": "390200-1796082658"
 }

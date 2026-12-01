@@ -1,23 +1,18 @@
 {
  "name": "10_stamp_as_image",
  "status": "ok",
- "rc": 1,
- "at": "2026-11-29T01:15:13",
- "passed": 40,
+ "rc": 0,
+ "at": "2026-12-01T00:06:55",
+ "passed": 42,
  "total": 42,
- "failed": [
-  "18_displacement",
-  "59_shape_anchor"
- ],
+ "failed": [],
  "displacement": {
-  "med_dy": -1.8,
-  "worst_dy": 3.1,
+  "med_dy": 1.7,
+  "worst_dy": 2.4,
   "med_dx": -0.4,
-  "bad_pages": [
-   0
-  ],
+  "bad_pages": [],
   "runs_matched": 52
  },
- "engine": "f4ce54f257d15f1c",
- "checks": "390200-1795913940"
+ "engine": "a05b20eb05fe0fc8",
+ "checks": "390200-1796082658"
 }

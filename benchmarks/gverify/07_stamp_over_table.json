@@ -2,8 +2,8 @@
  "name": "07_stamp_over_table",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-29T01:14:55",
- "passed": 34,
+ "at": "2026-12-01T00:06:47",
+ "passed": 35,
  "total": 42,
  "failed": [
   "04_chars_missing",
@@ -12,11 +12,10 @@
   "26_text_overlap",
   "35_rotation",
   "43_within_10pt_x",
-  "47_margins",
-  "59_shape_anchor"
+  "47_margins"
  ],
  "displacement": {
-  "med_dy": -4.0,
+  "med_dy": -2.2,
   "worst_dy": 4.3,
   "med_dx": -0.6,
   "bad_pages": [
@@ -24,6 +23,6 @@
   ],
   "runs_matched": 77
  },
- "engine": "f4ce54f257d15f1c",
- "checks": "390200-1795913940"
+ "engine": "a05b20eb05fe0fc8",
+ "checks": "390200-1796082658"
 }
