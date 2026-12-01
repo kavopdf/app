@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**02 Dec 2026 · slot 02:18 → running IST · 1h 21m**
+**02 Dec 2026 · slot 04:00 → running IST · 1h 01m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,7 +12,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 8.3 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 9.7 h ago vs nothing re-measures it on a schedule |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
@@ -23,15 +23,40 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (58 still open), not a new class |
+| Working on | `18_displacement` - taken from the pending list (57 still open), not a new class |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 03:40 | **lead** | 0/None | two Google-proven patches (PGMAR page-top guard, single-line-cell-box half-row) applied cleanly, built engine 3ee9ea38920b2eca, converted 214/214, PROVED in the bytes (208/214 docx carry nonzero w:pgM |
+| 05:01 | **lead** | 0/None | instrument fix committed (9a3843f0): score-slice.py now sets P2W_ENGINE_SRC=ROOT, so a score measures the working tree the corpus was converted from instead of a clone of committed HEAD. Proven: score |
 
 ## Why nothing moved, in this run's own words
+
+> The class was `18_displacement` — worth 48.3 clean documents, the largest single check in the
+> leverage table, and the only class in the repository with two patches carrying a Google proof that
+> the current store still reproduces as their before-state. Both patches applied cleanly, the engine
+> built, the corpus converted, and I read the construct back out of the `.docx` bytes before spending
+> a score: 412, 416 and 74 carry the exact `w:pgMar w:top` values the 02 Dec run measured, so the
+> change reached the output.
+>
+> It then died at the score, and not for the usual reason. The scorer and the converter disagreed
+> about which engine they were building. `corpus-convert.py` runs the compiled engine in the working
+> tree. `p2w.py`, which `score-slice.py` drives, takes its engine from a clone of committed HEAD —
+> and it re-converts the corpus from that clone, so it throws an uncommitted patch away as well as
+> scoring the wrong engine. Four slices, each one building the clone, each one measuring nothing.
+>
+> That is the mechanical reason two hundred and eighteen attempts have produced no kept change: the
+> step that would earn the commit could never see the change it was meant to measure. I fixed it in
+> `score-slice.py` and proved the fix by watching the same command build from the working tree
+> instead of the clone.
+>
+> What I would do differently: read `p2w.py`'s engine source before applying a patch, not after four
+> slices. What the next run must do: build the engine, convert, record the manifest, then score — in
+> that order — and the two displacement patches are already sitting in `tools/p2w-bench/patches/`
+> with their proof attached.
+
+### The run before this one said
 
 > **Because the slot spent its first 25 minutes on pod-prep and two patch hunts, and the score is 21 minutes
 > on its own. The engine change itself worked and is proven in the bytes.**
@@ -45,32 +70,31 @@
 > What happened, in order, with the clock on it:
 >
 > - **0–15 min**: `install-gate.sh` ran `pod-prep.sh` and was killed at 300 s mid-corpus-fetch. The hook was
->   therefore never installed. I installed it by hand and `regress.py --check` PASSED — the pod was already
->   warm (214 PDFs, JDK, libs, `ConvertAll.class`), so the 15 minutes bought nothing. **`pod-prep.sh` needs to
->   be resumable in <300 s slices, or the gate install must not depend on it.**
+> therefore never installed. I installed it by hand and `regress.py --check` PASSED — the pod was already
+> warm (214 PDFs, JDK, libs, `ConvertAll.class`), so the 15 minutes bought nothing. **`pod-prep.sh` needs to
+> be resumable in <300 s slices, or the gate install must not depend on it.**
 > - **15–35 min**: two Explore agents (both returned inside the turn). They found the two patches above, and
->   they refuted two numbers the brief still carries: `59-C`'s "2/45 → 44/45" was measured against a
->   `_box_moved` that no longer exists in that form, and the `shift = 0.961 × gap − 0.58 pt` law is refuted at
->   this engine (`18-DISPLACEMENT-SPACER-MODEL-REFUTED-DRIFT-IS-THE-LEAD-28NOV-fixer.md` — an exact `w:line`
->   on an empty spacer delivers 0.2288 of the ask, r=1.0000).
+> they refuted two numbers the brief still carries: `59-C`'s "2/45 → 44/45" was measured against a
+> `_box_moved` that no longer exists in that form, and the `shift = 0.961 × gap − 0.58 pt` law is refuted at
+> this engine (`18-DISPLACEMENT-SPACER-MODEL-REFUTED-DRIFT-IS-THE-LEAD-28NOV-fixer.md` — an exact `w:line`
+> on an empty spacer delivers 0.2288 of the ask, r=1.0000).
 > - **35–45 min**: applied both patches, built the working tree (34 s), converted 214/214 (63 s), and **proved
->   the patch reached the output before spending a score on it** — the step whose absence cost the last run a
->   whole slot: **208 of 214** `.docx` now carry a non-zero `w:pgMar w:top` (412 = 1227, 416 = 1790, 74 = 1190
->   twips). The 02 Dec finding that the build cannot see the working tree **did not reproduce**; that finding
->   describes `p2w.py`'s copy, not `corpus-convert.py`, whose classpath is `tools/engine-verify/out` — the
->   same directory `build-engine.sh` writes from the working tree.
+> the patch reached the output before spending a score on it** — the step whose absence cost the last run a
+> whole slot: **208 of 214** `.docx` now carry a non-zero `w:pgMar w:top` (412 = 1227, 416 = 1790, 74 = 1190
+> twips). The 02 Dec finding that the build cannot see the working tree **did not reproduce**; that finding
+> describes `p2w.py`'s copy, not `corpus-convert.py`, whose classpath is `tools/engine-verify/out` — the
+> same directory `build-engine.sh` writes from the working tree.
 > - **45–81 min**: four `score-slice.py` passes, **199 of 213 scored**. `rank.py` refused: *"measured 199
->   document(s), the corpus expects 212"*. No stamp, therefore no commit — an engine change whose table was not
->   earned on it is exactly the false green 01 Dec paid for. **Reverted**; `git diff` on `app/` is empty.
+> document(s), the corpus expects 212"*. No stamp, therefore no commit — an engine change whose table was not
+> earned on it is exactly the false green 01 Dec paid for. **Reverted**; `git diff` on `app/` is empty.
 >
 > So: the change is not a failure and not a kept attempt. It is a **lead with the expensive half measured** —
 > the build, the conversion and the proof are all done and written down in
 > `FINDINGS/18-DISPLACEMENT-TWO-PATCHES-CONVERT-PROVEN-SCORE-INCOMPLETE-02DEC-fixer.md`, with the exact cost
 > of finishing: build 34 s, convert 63 s, **score ~21 min**, then `rank.py` → `txt_rank.py` →
 > `regress.py --stamp` → commit. **A run that applies these two patches by minute 20 finishes.**
-
-### The run before this one said
-
+>
+>
 > **The one change worth landing this run is already measured in Google and I could not land it — and the
 > reason is a pipeline defect, not a hard problem.** The `dejavuserif → Libre Baskerville` rename is five
 > documents clean in Google (measured 01 Dec: 302, 313, 316, 321, 370 all 41/42→42/42 and 46/47→47/47). I
@@ -116,14 +140,16 @@
 > n-document slice it had just built, so the cursor was always 0. Twelve consecutive `--rescore` passes
 > each printed `scoring 20 of 0` and the table still held the same four failures — the exact starvation the
 > cursor was added on 30 Nov to stop. Fixed; the next pass reported `scoring 20 of 20`.
+>
+> Accounts share 22% of their significant words - a different account (the cut is 50%).
 
-Accounts share 22% of their significant words - a different account (the cut is 50%).
+Accounts share 18% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **8.3 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **9.7 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -138,11 +164,11 @@ Accounts share 22% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 02:18 → running · 1h 21m |
+| Slot window | 04:00 → running · 1h 01m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 156 |
-| Longest silence | **35.5 min** — from 02:23:40, after `corpus-slice: 160 of 214 converted` |
-| Silences over 2 min | 4 |
+| Tool beats | 78 |
+| Longest silence | **7.2 min** — from 04:45:15, after `all 214 rendered; scoring` |
+| Silences over 2 min | 9 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -150,16 +176,16 @@ Accounts share 22% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **8 min** | `##` |
-| fix - diagnose and change the engine | **3 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 02m** | `#################` |
-| other - not attributed to a tool | **5 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **5 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **48 min** | `#################` |
+| other - not attributed to a tool | **6 min** | `##` |
 
-The unattributed row is 10 distinct beat(s) that matched no phase. They said:
+The unattributed row is 7 distinct beat(s) that matched no phase. They said:
 
-- `applying two Google-proven 18_displacement patches`
-- `building engine with 2 patches`
-- `finishing conversion, 188/214 on patched engine`
+- `half-row applied+build OK; adding pgMar patch, one pass for both`
+- `score-slice: slice 1 starting, 213 to go`
+- `score slice 2`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -178,3 +204,32 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
   written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+
+## What landed, and the one order the next run needs
+
+**Committed `9a3843f0`** — `score-slice.py` now sets `P2W_ENGINE_SRC=ROOT`. It changes no document,
+so the gate passes on it unchanged, and it is the step where every uncommitted engine change has
+been dying: `corpus-convert.py` converts the working tree, `p2w.py` scored a clone of committed HEAD
+and re-converted the corpus from it. Proven by the same command printing
+`engine -- building from /scratch/work/CS` / `local tree, not syncing to origin` where it printed
+`/scratch/work/p2w/repo` before. Detail: `FINDINGS/SCORER-BUILT-COMMITTED-HEAD-NOT-WORKING-TREE-FIXED-02DEC-fixer.md`.
+
+**The lead, with the expensive half already done.** Both Google-proven `18_displacement` patches
+applied cleanly at HEAD, built in 35 s, converted 214/214, and the construct was read back out of
+the bytes before any score was spent: `412_page_labels_roman` `w:pgMar w:top="1227"`,
+`416_many_tiny_pages` `"1790"`, `74_balance_sheet_indented_subitems` `"1190"` — the same three
+values the 02 Dec run measured. Their Google proofs are 40/42→42/42, 40/42→42/42 and 41/42→42/42.
+The engine patch is reverted so the tree is clean; the patches are in `tools/p2w-bench/patches/`.
+
+**The order, which is the whole finding.** With the fix in place, `p2w.py` rebuilds the engine
+inside its own pass, which makes the compiled class newer than every `.docx`, so it treats all 213
+as stale and spends the slice re-converting. So:
+
+    build-engine.sh                  # engine first
+    corpus-convert.py --ensure -j 8  # then the .docx, all newer than the class
+    corpus-changed.py --record       # then the manifest
+    score-slice.py                   # nothing stale; the slice measures
+
+A run that applies the two patches and runs those four in that order finishes the score and has a
+commit. A run that scores first gets 0 new documents per slice, which is what this run watched
+happen four times.

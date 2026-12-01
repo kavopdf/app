@@ -9,9 +9,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 00:14 |
-| ended | 02:02 |
-| how it ended | forced |
+| started | 04:00 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## What the next run should do first
@@ -52,7 +52,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `15:52` agent landed: p2w 204 / general-purpose -> FINDINGS/INSTRUMENT-FAILURE-RETIREMENT-01DEC-fixer.md
 - `17:33` attempt 28 on 60_text_column_right_edge -> lead
 - `17:37` attempt 29 on 60_text_column_right_edge -> lead
 - `17:38` agent deployed: 60_text_column_right_edge / A - what DocxWriter does with a DejaVu face name and what Google substitutes for it
@@ -77,6 +76,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `02:01` attempt 31 on 60_text_column_right_edge -> lead
 - `03:24` attempt 32 on 60_text_column_right_edge -> lead (0/213 moved)
 - `03:46` attempt 185 on 18_displacement -> lead
+- `05:01` attempt 186 on 18_displacement -> lead
 
 ## Where the rest of the state lives
 

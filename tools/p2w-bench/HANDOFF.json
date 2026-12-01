@@ -2,10 +2,6 @@
  "plan": "",
  "notes": [
   {
-   "at": "03:44",
-   "text": "attempt 172 on 18_displacement -> lead (0/9 moved)"
-  },
-  {
    "at": "03:45",
    "text": "agent deployed: 18_displacement / R - 18_displacement root cause: definition, 111-document population, 3 ranked engine"
   },
@@ -240,6 +236,10 @@
   {
    "at": "03:46",
    "text": "attempt 185 on 18_displacement -> lead"
+  },
+  {
+   "at": "05:01",
+   "text": "attempt 186 on 18_displacement -> lead"
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.",
