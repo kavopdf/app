@@ -2,14 +2,6 @@
  "plan": "land the annotation /Contents guard on 600 (patch proven, 1-doc blast radius)",
  "notes": [
   {
-   "at": "00:27",
-   "text": "attempt 148 on 18_displacement -> lead"
-  },
-  {
-   "at": "01:36",
-   "text": "attempt 149 on 18_displacement -> lead"
-  },
-  {
    "at": "01:37",
    "text": "agent deployed: 18_displacement / A - measure the .txt half of the 18_displacement class: is it one construct or sever"
   },
@@ -240,32 +232,18 @@
   {
    "at": "08:48",
    "text": "attempt 18 on t12_word_invention -> lead"
+  },
+  {
+   "at": "08:50",
+   "text": "agent deployed: t12_C-01 / t12_word_invention - narrow the annotation patch to a subtype allow-list + print flag"
+  },
+  {
+   "at": "08:50",
+   "text": "agent deployed: txt-D-01 / txt_remaining_4 - root-cause the 4 remaining txt failures, engine vs check"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 33 item(s) you can close - run pending.py and take them in its order before the class below. apply PATCHES/ANNOT-CONTENTS-PRINTING-ONLY-01DEC.patch, build, convert --force, then START score-slice.py BY MINUTE 10 - a fresh pod pays 43 min for 213 docs and the store is not in git",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 34 item(s) you can close - run pending.py and take them in its order before the class below. apply PATCHES/ANNOT-CONTENTS-PRINTING-ONLY-01DEC.patch, build, convert --force, then START score-slice.py BY MINUTE 10 - a fresh pod pays 43 min for 213 docs and the store is not in git",
  "agents": [
-  {
-   "id": "18dA-01",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "root-cause 18_displacement across the whole class: which construct costs the most documents, where in DocxWriter, and what is the smallest change",
-   "expected": "02:20",
-   "deployed": "01:56",
-   "status": "landed",
-   "finding": "FINDINGS/18dA-01-AGENT-CENSUS-111-IN-GOOGLE-TWO-CONSTRUCTS-0200.md",
-   "deployed_at": "2026-11-30T01:56"
-  },
-  {
-   "id": "18_dA-04",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "what condition makes Google lay a w:trHeight row a border pair taller, and does it separate the two documents a -15 twip correction cleans from 341_shipping_manifest which it destroyed - returned the ladder law laid=15*round(d/15)+B and named electricity-bill as the sz-4 boundary",
-   "expected": "03:45",
-   "deployed": "03:47",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-11-30T03:47"
-  },
   {
    "id": "18_dA-05",
    "class": "18_displacement",
@@ -508,6 +486,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-01T07:36"
+  },
+  {
+   "id": "t12_t12_word_invention-01",
+   "class": "t12_C-01",
+   "angle": "t12_word_invention",
+   "question": "narrow the annotation patch to a subtype allow-list + print flag",
+   "expected": "proposed ANNOT-NARROWED-01DEC.patch; superseded by this run's measured patch",
+   "deployed": "08:50",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-01T08:50"
+  },
+  {
+   "id": "txt-txt_remaining_4-01",
+   "class": "txt-D-01",
+   "angle": "txt_remaining_4",
+   "question": "root-cause the 4 remaining txt failures, engine vs check",
+   "expected": "wrote FINDINGS/TXT-REMAINING-4-01DEC.md: two are the check, two need two changes",
+   "deployed": "08:50",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-01T08:50"
   }
  ],
  "run": {

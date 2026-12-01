@@ -1,11 +1,14 @@
 {
- "agents": [],
+ "agents": [
+  "t12_t12_word_invention-01",
+  "txt-txt_remaining_4-01"
+ ],
  "attempts": 2,
+ "class": "t12_word_invention",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
  "started": "08:05",
- "started_ts": 1796092540.0791268,
- "class": "t12_word_invention"
+ "started_ts": 1796092540.0791268
 }
