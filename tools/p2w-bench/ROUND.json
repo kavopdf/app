@@ -1,10 +1,10 @@
 {
   "baseline_started": 1796132784.4250658,
   "classifier_started": 0,
-  "fixer_doing": "corpus-slice: 40 of 214 converted",
-  "fixer_doing_since": 1796132583.7851684,
-  "fixer_engine_at_claim": "4fb03904",
-  "fixer_last_beat": 1796132583.78517,
+  "fixer_doing": "findings written, running the gate",
+  "fixer_doing_since": 1796133956.5276477,
+  "fixer_engine_at_claim": "00851c15",
+  "fixer_last_beat": 1796133956.5276487,
   "fixer_started": 1796131755.4287229,
   "history": [
     {

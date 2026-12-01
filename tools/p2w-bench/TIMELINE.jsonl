@@ -17318,3 +17318,52 @@
 {"t": 1796129904.509968, "ist": "18:28:24", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796129904.9821348, "ist": "18:28:24", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796129908.067883, "ist": "18:28:28", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796131576.91716, "ist": "18:56:16", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 214 converted"}
+{"t": 1796131603.4686902, "ist": "18:56:43", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 214 converted"}
+{"t": 1796131605.5794122, "ist": "18:56:45", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 214 converted"}
+{"t": 1796131608.0995162, "ist": "18:56:48", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 214 converted"}
+{"t": 1796131709.5601063, "ist": "18:58:29", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 50 of 214 converted"}
+{"t": 1796131711.970905, "ist": "18:58:31", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 60 of 214 converted"}
+{"t": 1796131714.78648, "ist": "18:58:34", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 70 of 214 converted"}
+{"t": 1796131717.672961, "ist": "18:58:37", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 80 of 214 converted"}
+{"t": 1796131720.3786614, "ist": "18:58:40", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 90 of 214 converted"}
+{"t": 1796131722.7754576, "ist": "18:58:42", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 100 of 214 converted"}
+{"t": 1796131726.1832824, "ist": "18:58:46", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 110 of 214 converted"}
+{"t": 1796131759.1354609, "ist": "18:59:19", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796131759.3373716, "ist": "18:59:19", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796131759.4424658, "ist": "18:59:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796131777.1253455, "ist": "18:59:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796131779.672757, "ist": "18:59:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796131886.7807946, "ist": "19:01:26", "ev": "beat", "d": "corpus-slice: 10 of 71 converted"}
+{"t": 1796131889.4606366, "ist": "19:01:29", "ev": "beat", "d": "corpus-slice: 20 of 71 converted"}
+{"t": 1796131891.6575541, "ist": "19:01:31", "ev": "beat", "d": "corpus-slice: 30 of 71 converted"}
+{"t": 1796131902.776519, "ist": "19:01:42", "ev": "beat", "d": "corpus-slice: 40 of 71 converted"}
+{"t": 1796131904.4714925, "ist": "19:01:44", "ev": "beat", "d": "corpus-slice: 50 of 71 converted"}
+{"t": 1796131907.5772805, "ist": "19:01:47", "ev": "beat", "d": "corpus-slice: 60 of 71 converted"}
+{"t": 1796131926.3967218, "ist": "19:02:06", "ev": "beat", "d": "corpus-slice: 70 of 71 converted"}
+{"t": 1796131926.697329, "ist": "19:02:06", "ev": "beat", "d": "corpus-slice: 71 of 71 converted"}
+{"t": 1796132370.0529592, "ist": "19:09:30", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796132401.4575696, "ist": "19:10:01", "ev": "beat", "d": "ladder quantisation written, building"}
+{"t": 1796132571.5090346, "ist": "19:12:51", "ev": "beat", "d": "converting corpus on the ladder engine"}
+{"t": 1796132873.912128, "ist": "19:17:53", "ev": "beat", "d": "converting corpus slice 2"}
+{"t": 1796133128.5756173, "ist": "19:22:08", "ev": "beat", "d": "engine reverted, re-converting corpus"}
+{"t": 1796133596.8079264, "ist": "19:29:56", "ev": "beat", "d": "score-slice: slice 1 starting, 213 to go"}
+{"t": 1796133709.6567032, "ist": "19:31:49", "ev": "beat", "d": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
+{"t": 1796133714.9729526, "ist": "19:31:54", "ev": "beat", "d": "p2w.py: scoring 04_stamp_180deg_upside_down (4 in this pass)"}
+{"t": 1796133720.8626099, "ist": "19:32:00", "ev": "beat", "d": "p2w.py: scoring 06_rect_paid_stamp_red_trans (6 in this pass)"}
+{"t": 1796133726.825099, "ist": "19:32:06", "ev": "beat", "d": "p2w.py: scoring 08_two_overlapping_stamps (8 in this pass)"}
+{"t": 1796133732.6534498, "ist": "19:32:12", "ev": "beat", "d": "p2w.py: scoring 10_stamp_as_image (10 in this pass)"}
+{"t": 1796133738.9053032, "ist": "19:32:18", "ev": "beat", "d": "p2w.py: scoring 13_stamp_non_english (12 in this pass)"}
+{"t": 1796133760.5318253, "ist": "19:32:40", "ev": "beat", "d": "p2w.py: scoring 15_stamp_on_scanned_page (2 in this pass)"}
+{"t": 1796133766.7365289, "ist": "19:32:46", "ev": "beat", "d": "p2w.py: scoring 17_three_column_widths_txtpo (4 in this pass)"}
+{"t": 1796133772.332784, "ist": "19:32:52", "ev": "beat", "d": "p2w.py: scoring 19_hanging_indent_txtpos (6 in this pass)"}
+{"t": 1796133778.0611677, "ist": "19:32:58", "ev": "beat", "d": "p2w.py: scoring 21_form_labels_x60_values_x3 (8 in this pass)"}
+{"t": 1796133783.4535997, "ist": "19:33:03", "ev": "beat", "d": "p2w.py: scoring 23_timetable_grid_txtpos (10 in this pass)"}
+{"t": 1796133788.9845452, "ist": "19:33:08", "ev": "beat", "d": "p2w.py: scoring 25_signature_block_underscor (12 in this pass)"}
+{"t": 1796133814.5977402, "ist": "19:33:34", "ev": "beat", "d": "p2w.py: scoring 27_two_column_left_short_txt (2 in this pass)"}
+{"t": 1796133820.5988839, "ist": "19:33:40", "ev": "beat", "d": "p2w.py: scoring 29_dot_leaders_txtpos (4 in this pass)"}
+{"t": 1796133826.382492, "ist": "19:33:46", "ev": "beat", "d": "p2w.py: scoring 301_lab_report_panel (6 in this pass)"}
+{"t": 1796133832.1503623, "ist": "19:33:52", "ev": "beat", "d": "p2w.py: scoring 303_discharge_summary (8 in this pass)"}
+{"t": 1796133838.91565, "ist": "19:33:58", "ev": "beat", "d": "p2w.py: scoring 305_vaccination_certificate (10 in this pass)"}
+{"t": 1796133845.3069034, "ist": "19:34:05", "ev": "beat", "d": "p2w.py: scoring 30_mixed_font_sizes_one_base (12 in this pass)"}
+{"t": 1796133956.5265372, "ist": "19:35:56", "ev": "beat", "d": "findings written, running the gate"}
