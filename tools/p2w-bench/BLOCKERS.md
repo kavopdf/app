@@ -3296,3 +3296,60 @@ wedged run, and deleting one puts the silent-dead failure back.
 verify_google.py, verify_txt.py, regress.py and progress.py are unmodified; stage.py --set was not called; no
 past row of PROGRESS.md was edited; no Drive file was read or deleted; no cron was paused; no slot was
 force-released.
+
+**2026-12-02 03:05 IST pass - one stage stopped, the slot is held by a silent run, and the no-cron statement stands.**
+
+health.py reads fix **stopped** at an age of 1.0 h with 2 attempt(s) in 3 h; measure-google done 214 of 214 at
+5.7 h, matrix done 214 of 214 at 13.1 h with 212 of 214 results carrying the engine in the tree, classify
+superseded at 4.4 h, txt moving 211 clean and 3 failing at 1.1 h. health.py --stalled exits 1 naming fix, and
+its blockers list is empty.
+
+**What is stopped, since when.** ROUND.json carries fixer_started 02:18 IST and fixer_last_beat 02:23 IST,
+fixer_doing "corpus-slice: 160 of 214 converted" with fixer_doing_since equal to the last beat. RUN.json
+carries ended_ts null and attempts 0. status.py --json at 03:04 IST: claim_age_min 41.1, elapsed_min 46.0,
+verdict SILENT. So the run started 46 minutes ago, spoke once five minutes in, and has said nothing for 41
+minutes while claiming to be inside one corpus-slice conversion. health.py's own note names the two
+possibilities: inside one long step it did not announce, or wedged.
+
+**Why the slot was not force-released.** round.py releases a fixer claim 45 minutes after the run last did
+anything (CLAIM_STALE_MIN["fixer"]), measured from fixer_last_beat, not from fixer_started. At 03:05 IST the
+claim is 41 minutes old, so it frees itself at about 03:08 IST and the :10 relay cron is the designed taker of
+a freed slot. Force-releasing now would buy about three minutes and would risk a second run editing the engine
+while this one is still inside a long step - the exact double-edit CLAIM_STALE_MIN exists to prevent, since two
+runs in the engine revert each other's fix. RUN-HISTORY shows the same shape has been cleared by force before
+("killed - slot cleared by a force release", "found dead, no beat"); it has not been cleared early here.
+
+**What the next pass must check.** If at the next watchdog pass ROUND.json still carries this fixer_started with
+the same fixer_last_beat and ATTEMPTS.json has gained nothing, the run is dead rather than slow and the claim is
+past its timer: then round.py --release-fixer --force is correct, with that evidence quoted. If an attempt has
+landed, the run was alive and the timer did its job.
+
+**STEP 5 - the docx stall is older than a day and tonight's evidence still supports keeping the redirect.**
+benchmarks/PROGRESS.md carries docx open 116 on the 27, 28, 29 and 30 November rows and on the 2026-12-01 row.
+Against that flat leg, txt moved from 5 failing in the stored row to 3 failing live (211 clean of 214) and
+google clean went 48 to 52. classpick.py --exhaust would assert the docx class is not winnable with what the
+engine can emit; nothing measured tonight shows that, so the class is not parked. What would overturn it: a docx
+row that moves below 116, or a txt row that stops moving while attempts keep landing.
+
+**The stored row is stale and was not edited.** progress.py appended nothing because 2026-12-01 already has a
+row; it prints today as docx open 116 of 213, txt failing 3 of 214, google 206 with clean 52, and the delta
+against 2026-11-30 as docx open 116 -> 116, txt failing 5 -> 5, google 206 -> 206, google clean 48 -> 52. The
+row was written before the last two txt documents cleared, and progress.py does not rewrite a row it has.
+
+**No cron tool in this run.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. Nothing was listed, inspected, paused, resumed, deleted or recreated, and no cron id is reported
+because none was read. The calls it would have made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50, from the HEALTH-BRIEF table
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10, from the same table
+
+and then, for a stale next_fire_at, pause then resume in the same run; for a run still listed running past an
+hour with ended_at null, delete and recreate. This is a missing tool, not a decision waiting for a person. Both
+fixer crons were left alone: the pair sharing one slot through round.py --claim-fixer is what survives a wedged
+run, and deleting one puts the silent-dead failure back.
+
+**Touched nothing else.** Nothing under app/src/main/java/com/kavopdf/app/engine/ was read or changed;
+verify_google.py, verify_txt.py, regress.py and progress.py are unmodified; stage.py --set was not called; no
+past row of PROGRESS.md was edited; no Drive file was read or deleted; no cron was paused; no slot was
+force-released.

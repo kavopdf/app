@@ -1,35 +1,55 @@
-## Watchdog - 2 December, 00:00 IST
+# P2W Watchdog - 02 Dec 2026, 03:05 IST
 
-**The pipeline is moving. Nothing is stopped, and I changed no cron, no slot and no engine file.**
+**One stage stopped: fix. The other four are done, superseded or moving.**
 
-### The five stages
+## Stages
 
-- **measure-google** - done, 214 of 214, age 2.7 h.
-- **matrix** - done, 214 of 214, age 10.1 h; 212 of 214 results carry the engine in the tree.
-- **classify** - superseded, age 1.4 h.
-- **fix** - moving, 4 attempts in 3 h, age 0.1 h.
-- **txt** - moving, 211 clean and 3 failing, age 0.1 h.
+| stage | state | progress | age |
+|:--|:--|--:|--:|
+| measure-google | done | 214 of 214 | 5.7 h |
+| matrix | done | 214 of 214, 212 on the engine in the tree | 13.1 h |
+| classify | superseded |  | 4.4 h |
+| fix | stopped | 2 attempt(s) in 3 h | 1.0 h |
+| txt | moving | 211 clean, 3 failing | 1.1 h |
 
-health.py --stalled exits 0 and its blocker list is empty.
+## Why fix reads stopped, and why I left it alone
 
-### The trend
+The run that started at 02:18 is still marked running and last beaconed at 02:23, with no attempt recorded
+against it. health.py calls that stopped rather than moving, and it is right to: a run that has stopped
+speaking is the failure this watchdog exists to catch.
 
-Today's row already existed, so progress.py appended nothing. It reads docx open 116, google 206 with 52 clean, and the change against 2026-11-30 as: docx open 116 to 116 (no change), txt failing 5 to 5 (no change), google 206 to 206, google clean 48 to 52.
+But the slot is not free, and that is a second fact. round.py frees a fixer claim on its own timer counted
+from the run's last activity, and that timer has not expired. The relay fixer cron is the designed taker of a freed
+slot. Force-releasing the claim now would buy a few minutes and would risk a second run editing the
+engine while this one is still inside one long corpus-slice step, which is the double edit the timer exists
+to prevent. So nothing was force-released. The next pass checks whether an attempt landed: if the same
+fixer_started is still there with the same last beat and the ledger has gained nothing, the run was dead and
+the claim goes then.
 
-So the docx leg has now read 116 for five rows running, while the txt leg is ahead of its stored row: the live read is 3 failing against the 5 in the row, because progress.py does not rewrite a row it already has. The fixer attempt count beside that flat row is 4 attempts in 3 h.
+## Trend
 
-### The round
+progress.py appended nothing, because today already has a row. Against 2026-11-30: docx open 116 -> 116, txt
+failing 5 -> 5, google 206 -> 206, google clean 48 -> 52.
 
-round.py --phase prints fix, round 1 of 3, with classes still open. That is the correct phase while classes are open, so --reopen was not called and had nothing to do.
+The committed row carries txt failing 5 while the live read is 3 failing of 214. The row was written before
+the last two documents cleared and progress.py does not rewrite a row it already has, so I did not edit it.
 
-### What I did not do, and why
+## Round
 
-The fixer slot is free, not wedged: ROUND.json carries fixer_started 0 with the last beat 0.23 h ago, so no dead run is holding it and --release-fixer --force was not called.
+round.py --phase prints fix, round 1 of 3. Documents still fail, so round.py --reopen was not called: it only
+reopens a phase that is finished, and this one is not.
 
-**This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation.** Nothing was listed, paused, resumed, deleted or recreated, and no cron id is reported because none was read. The calls it would have made: cron(action="list"), then cron(action="runs") on the fixer and its relay, then pause and resume for a stale fire time, or delete and recreate for a run listed running past an hour with no end time. Both fixer crons were left alone - the pair sharing one slot is what survives a wedged run.
+## The docx stall, decided again rather than parked
 
-### The stalled leg, decided on the evidence
+docx open has read 116 on five rows in a row while txt moved to 211 clean and google clean went 48 to 52.
+That is the redirect paying. classpick.py --exhaust would assert the class is not winnable with what the
+engine can emit, and nothing measured tonight shows that. Decision: keep working the leg. What would
+overturn it: a docx row below 116, or a txt row that stops moving while attempts keep landing.
 
-docx open has not moved for more than a day, and I am not parking the class. The txt leg is moving, with 211 clean against the 5 in the stored row, and google clean rose 48 to 52 on the same day, so declaring docx unwinnable would assert a wall the evidence does not show. The redirect to the txt leg keeps paying. That flips if a docx row moves below 116, or the txt leg stops moving while the attempt count climbs.
+## No cron tool in this run
 
-Full record, including the exact cron calls I could not make, is in tools/p2w-bench/BLOCKERS.md.
+This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation from here. Nothing
+was listed, paused, resumed, deleted or recreated, and no cron id is reported because none was read. The call
+it would have made first is cron(action="list"), then cron(action="runs", cron_id=...) for each fixer. Both
+fixer crons were left alone on purpose: the pair sharing one slot through round.py --claim-fixer is what
+survives a wedged run.
