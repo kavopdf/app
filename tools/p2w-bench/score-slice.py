@@ -45,6 +45,7 @@ EXIT 2  the slice overran its own timeout and was killed - some documents were s
 import argparse
 import os
 import re
+import importlib.util
 import subprocess
 import sys
 import time
@@ -90,12 +91,83 @@ def remaining():
     return int(m.group(1)), int(m.group(2)), int(m.group(3))
 
 
+def _changed_only_ok():
+    """True when P2W_CHANGED_ONLY may be set safely. Returns (ok, why).
+
+    p2w.py already has a --changed-only path: it reads benchmarks/DOCX-CHANGED.json and scores only
+    the documents whose .docx actually moved. It is guarded twice - the manifest must parse, and its
+    mtime must be NEWER than the corpus stamp, because a manifest that predates the build describes
+    bytes that no longer exist.
+
+    This driver never set it, so a full score always ran: ~43 minutes for 213 documents even when the
+    patch touched two. Measured 1 Dec: the guarded row-pitch patch changes w:trHeight on 2 documents
+    of 214, and the slot that measured it spent 43 minutes on the other 211.
+
+    WHY THE GUARD IS HERE AND NOT LEFT TO p2w.py. When the manifest is stale, p2w.py logs
+    "refusing; run corpus-changed.py --record after the build" and RETURNS - exit 0 having scored
+    nothing. This driver decides "DONE" from what it prints and its exit code, so a refusal read as a
+    finished pass would let the gate pass on an unmeasured corpus. That is the one failure this whole
+    tool exists to prevent, so the manifest is checked here, before the variable is ever set, and any
+    doubt falls back to the full score.
+
+    Failing safe: missing file, unreadable JSON, missing stamp, or an older manifest all return False
+    and the caller scores everything. The cost of being wrong that way is 43 minutes. The cost of being
+    wrong the other way is a commit measured on nothing.
+    """
+    import json as _j
+    man = os.path.join(ROOT, "benchmarks", "DOCX-CHANGED.json")
+    # THE STAMP MUST BE THE ONE p2w.py READS, WHICH IS NOT DERIVED FROM THIS FILE'S ROOT.
+    #
+    # p2w.py:66 sets its own ROOT - /scratch/work/p2w - and DOCX=ROOT+"/out", so its stamp is
+    # /scratch/work/p2w/.stamp. This file's ROOT is the REPOSITORY, a different directory. The first
+    # version of this guard guessed /scratch/work/p2w/out/.stamp, which does not exist, and then a
+    # second guess of dirname(P2W_OUT or ...) landed on /scratch/work/p2w/.stamp - a stamp belonging
+    # to whatever corpus happened to be there, not necessarily the one about to be scored.
+    #
+    # Caught by testing the stale branch against a temporary tree: it returned True, because it was
+    # comparing a fresh manifest against an unrelated stamp. A guard that answers about the wrong
+    # file is worse than no guard - it passes.
+    #
+    # So the value is READ FROM p2w.py ITSELF. If that cannot be done, the guard fails safe and the
+    # caller does the full score.
+    try:
+        _spec = importlib.util.spec_from_file_location("_p2w_probe", P2W)
+        _p2w = importlib.util.module_from_spec(_spec)
+        _spec.loader.exec_module(_p2w)
+        stamp = os.path.join(os.path.dirname(_p2w.DOCX.rstrip("/")), ".stamp")
+    except Exception as _pe:
+        return False, ("could not read p2w.py's DOCX to find its stamp (%s) - scoring everything"
+                       % type(_pe).__name__)
+    try:
+        if not os.path.exists(man):
+            return False, "no benchmarks/DOCX-CHANGED.json"
+        d = _j.load(open(man, encoding="utf-8"))
+        todo = d.get("todo") or []
+        if not todo:
+            return False, "the manifest lists no changed documents"
+        if not os.path.exists(stamp):
+            return False, "no corpus stamp to compare the manifest against"
+        if os.path.getmtime(man) <= os.path.getmtime(stamp):
+            return False, ("the manifest is older than the corpus - it describes bytes that no "
+                           "longer exist; run corpus-changed.py --record after the build")
+        return True, "%d of %s documents moved since the last record" % (len(todo), d.get("of"))
+    except Exception as _e:
+        return False, "the manifest could not be read (%s)" % type(_e).__name__
+
+
 def one_slice(budget, outer):
     """Run one bounded p2w.py --budget pass, beating while it works. Returns p2w's exit code."""
     t0 = time.time()
+    _env = dict(os.environ)
+    _ok, _why = _changed_only_ok()
+    if _ok:
+        _env["P2W_CHANGED_ONLY"] = "1"
+        print("  changed-only: %s" % _why)
+    else:
+        print("  full score: %s" % _why)
     p = subprocess.Popen([sys.executable, P2W, "--budget", str(budget)],
                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                         cwd=ROOT)
+                         cwd=ROOT, env=_env)
     lines = []
     killed = False
     try:
