@@ -1,34 +1,34 @@
-# Fixer report - 2026-12-01 05:11
+# Fixer report - 2026-12-01 05:29
 
 ```
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 05:11 → running IST · 17 min**
+**01 Dec 2026 · slot 05:29 → running IST · 32 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
 ## Progress
 
-| Check-instances passing | **0** of 0 (0.0%) on 0 documents |
-| Check-instances still failing | **0** |
-| Kept attempts vs documents clean | **18** classes with a kept attempt, **56** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Check-instances passing | **2444** of 2622 (93.2%) on 60 documents |
+| Check-instances still failing | **178** |
+| Kept attempts vs documents clean | **18** classes with a kept attempt, **58** documents clean - a kept attempt is progress inside a class, not a finished document |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 1 code commit(s) in this window, first: txt: t12 is a duplicated container - TxtWriter d vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 6.2 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - kept change: 3 code commit(s) in this window, first: cronreport: count only verdicts on the engine in vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 6.8 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 05:29 vs TIMELINE.jsonl records the claim at 03:19, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **0** — none |
-| **Fixed - Google, every applicable check** | **0** of the **206** scored re-measured on this engine (a05b20eb05fe0fc8) - every row was measured on `f4ce54f257d15f1c` (206 of 206), newest 2026-11-30T13:00:22. **48** of the 206 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **4** run(s) for the 206 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **14** of the **60** re-measured on this engine - **146** of the 206 scored are still on an older engine, and **36** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **3** run(s) for the 146 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 212 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `04_chars_missing` - taken from the pending list (56 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `04_chars_missing` by hand instead |
+| Working on | `-` - taken from the pending list (61 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
@@ -47,7 +47,7 @@
 
 | | |
 |:--|:--|
-| Measured | **6.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **6.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -62,11 +62,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 05:11 → running · 17 min |
+| Slot window | 05:29 → running · 32 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 35 |
-| Longest silence | **4.9 min** — from 05:19:19, after `gaps.py: reading the timeline` |
-| Silences over 2 min | 2 |
+| Tool beats | 20 |
+| Longest silence | **28.8 min** — from 05:29:44, after `lastmessage.py: running report.py for the numbers` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -74,15 +74,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `##########` |
-| build - compiling the engine | **4 min** | `######` |
-| other - not attributed to a tool | **4 min** | `######` |
-
-The unattributed row is 7 distinct beat(s) that matched no phase. They said:
-
-- `relay: post-timeout, checking git state`
-- `relay: txt leg inspection`
-- `relay: building engine to screen t12 patch`
+| build - compiling the engine | **3 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **28 min** | `####################` |
 ## Best results this round
 
 | Document | Before | After | Change |

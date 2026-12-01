@@ -16137,3 +16137,32 @@
 {"t": 1796083181.7173386, "ist": "05:29:41", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796083182.1152887, "ist": "05:29:42", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796083184.4179926, "ist": "05:29:44", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796084912.428155, "ist": "05:58:32", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796084932.7212636, "ist": "05:58:52", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796084934.8086612, "ist": "05:58:54", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796084936.9405136, "ist": "05:58:56", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796085039.132595, "ist": "06:00:39", "ev": "beat", "d": "corpus-slice: 50 of 214 converted"}
+{"t": 1796085041.4312356, "ist": "06:00:41", "ev": "beat", "d": "corpus-slice: 60 of 214 converted"}
+{"t": 1796085044.053901, "ist": "06:00:44", "ev": "beat", "d": "corpus-slice: 70 of 214 converted"}
+{"t": 1796085046.812354, "ist": "06:00:46", "ev": "beat", "d": "corpus-slice: 80 of 214 converted"}
+{"t": 1796085049.8234086, "ist": "06:00:49", "ev": "beat", "d": "corpus-slice: 90 of 214 converted"}
+{"t": 1796085052.5163567, "ist": "06:00:52", "ev": "beat", "d": "corpus-slice: 100 of 214 converted"}
+{"t": 1796085055.5269575, "ist": "06:00:55", "ev": "beat", "d": "corpus-slice: 110 of 214 converted"}
+{"t": 1796085060.445047, "ist": "06:01:00", "ev": "beat", "d": "corpus-slice: 120 of 214 converted"}
+{"t": 1796085081.4335787, "ist": "06:01:21", "ev": "beat", "d": "corpus-slice: 130 of 214 converted"}
+{"t": 1796085083.622656, "ist": "06:01:23", "ev": "beat", "d": "corpus-slice: 140 of 214 converted"}
+{"t": 1796085097.116623, "ist": "06:01:37", "ev": "beat", "d": "corpus-slice: 150 of 214 converted"}
+{"t": 1796085114.4400537, "ist": "06:01:54", "ev": "beat", "d": "pod prep: jdk + engine compile"}
+{"t": 1796085203.4224672, "ist": "06:03:23", "ev": "beat", "d": "corpus-slice: 10 of 51 converted"}
+{"t": 1796085204.823871, "ist": "06:03:24", "ev": "beat", "d": "corpus-slice: 20 of 51 converted"}
+{"t": 1796085206.3329134, "ist": "06:03:26", "ev": "beat", "d": "corpus-slice: 30 of 51 converted"}
+{"t": 1796085214.034517, "ist": "06:03:34", "ev": "beat", "d": "corpus-slice: 40 of 51 converted"}
+{"t": 1796085214.2086504, "ist": "06:03:34", "ev": "beat", "d": "corpus-slice: 50 of 51 converted"}
+{"t": 1796085214.3511724, "ist": "06:03:34", "ev": "beat", "d": "corpus-slice: 51 of 51 converted"}
+{"t": 1796085227.5436313, "ist": "06:03:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796085228.1279294, "ist": "06:03:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796085228.713838, "ist": "06:03:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796085229.2532833, "ist": "06:03:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796085231.1200671, "ist": "06:03:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796088174.7534754, "ist": "06:52:54", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796088176.510271, "ist": "06:52:56", "ev": "beat", "d": "attempt.py: recording an attempt"}
