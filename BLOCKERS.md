@@ -290,3 +290,15 @@ decision owed by a person. The exact calls, had the tool existed, are:
 STEP 4A and 4B did not run, and this report does not claim they did. STEP 4C does not apply: the round
 phase is fix, not done. STEP 4D does not apply: ROUND.json shows fixer_started 0, so the slot is free
 and no dead run is holding it - forcing a release would have been wrong.
+
+## 2026-12-01 13:25 - the two agents cannot run in the background on a scheduled run
+
+Measured again this slot: `delegate_task(background=true)` returned `status: completed` inside the turn,
+both times, with the note "Ran inside this turn, not in the background (an unattended run has no one to
+answer later)". Two agents were deployed at minute 8 and both finished before this run's own first attempt,
+so their findings were available - but the tool does not return a delegation id and the run cannot carry on
+in parallel with them. RUN.json's `agents` list stays empty because nothing was ever backgrounded, which is
+also why `round.py --release-fixer` refuses without --force.
+
+needed: either a background-capable delegation in a scheduled run, or a release guard that accepts
+"two delegations returned synchronously, here are their reports" as deployed.
