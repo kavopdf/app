@@ -1,11 +1,13 @@
 {
- "agents": [],
- "attempts": 4,
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1796095613.0,
+ "started": "08:56",
+ "window_for_claim": 1796095613.0,
  "ended_ts": null,
+ "ended": null,
+ "attempts": 1,
  "kept": 0,
- "started": "08:18",
- "started_ts": 1796093282.4841943,
- "window_for_claim": 1796093282.4841943
+ "agents": [
+  "T12-ANNOTATION-NARROWED-01DEC"
+ ],
+ "docs_improved": 0
 }
