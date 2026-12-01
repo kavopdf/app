@@ -9,9 +9,14 @@
       "at": "2026-12-01 15:58",
       "phase": "measure",
       "round": 1
+    },
+    {
+      "at": "2026-12-01 16:56",
+      "phase": "classify",
+      "round": 1
     }
   ],
-  "phase": "classify",
+  "phase": "fix",
   "round": 1,
   "rounds_total": 3,
   "started": 1796114376.326362

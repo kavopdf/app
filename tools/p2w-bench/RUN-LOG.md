@@ -198,3 +198,4 @@
 | 01 Dec 15:49 | fixer | attempt 25_invisible_text -> lead (0/? moved) |
 | 01 Dec 15:49 | fixer | attempt 47_margins -> lead (0/? moved) |
 | 01 Dec 15:49 | fixer | attempt 60_text_column_right_edge -> lead (0/? moved) |
+| 01 Dec 16:52 | classifier | slot claimed - classifier running |
