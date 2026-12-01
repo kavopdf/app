@@ -513,8 +513,8 @@
  ],
  "run": {
   "started": "08:06",
-  "ended": null,
-  "ended_how": null
+  "ended": "09:42",
+  "ended_how": "forced"
  },
  "history": [
   {
@@ -611,6 +611,11 @@
    "at": "08:50",
    "how": "forced",
    "plan": "land the annotation /Contents guard on 600 (patch proven, 1-doc blast radius)"
+  },
+  {
+   "at": "09:42",
+   "how": "forced",
+   "plan": ""
   }
  ],
  "next_class": ""

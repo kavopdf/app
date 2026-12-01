@@ -198,3 +198,4 @@
 | 01 Dec 09:30 | fixer | attempt t12_word_invention -> lead (1/214 moved) |
 | 01 Dec 09:39 | fixer | attempt 18_displacement -> lead (0/214 moved) |
 | 01 Dec 09:41 | fixer | attempt t12_word_invention -> lead (1/214 moved) |
+| 01 Dec 09:42 | fixer | slot FORCED released - see INCIDENTS.md for why |
