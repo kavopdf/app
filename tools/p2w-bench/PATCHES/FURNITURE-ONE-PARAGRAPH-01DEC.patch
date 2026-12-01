@@ -1,0 +1,46 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index efbc4cd..148b196 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -5644,6 +5644,20 @@ public final class DocxWriter {
+                                     float lx, float ly, float wPt, float hPt, float rotDeg,
+                                     String geomXml, String lnXml, String inner,
+                                     float lInsPt, float tInsPt, String vert) {
++        // ONE PARAGRAPH FOR THE PAGE'S TEXT BOXES, NOT ONE EACH.
++        //
++        // Every text box this writes is anchored to the PAPER
++        // (wp:positionH/V relativeFrom="page", wp:wrapNone): it does not consult the paragraph
++        // it sits in, so the paragraph buys nothing. Google Docs charges for it anyway - it does
++        // not implement w:lineRule="exact", rewrites the 1-twip box to w:line="14.4"
++        // w:lineRule="auto", and bills every paragraph that much flow. A round seal written as
++        // one box per letter (05_round_company_seal_curved_text: 63) therefore costs Google
++        // ~907 pt on an 842 pt sheet and lands on a second page LibreOffice does not make.
++        //
++        // So the run goes into the page's carrier paragraph instead, which flushShapes() writes
++        // once per page - the same paragraph shape() already uses for a page's drawn geometry.
++        // One line box for the page, and the same drawing either way.
++        sb = ctx.shapeCarrier;
+         double th = Math.toRadians(rotDeg);
+         double cos = Math.cos(th), sin = Math.sin(th);
+         double dx = lx - wPt / 2.0, dy = ly - hPt / 2.0;
+@@ -5685,10 +5699,7 @@ public final class DocxWriter {
+         long offY = Math.round(offYpt * EMU_PER_PT);
+         int relHeight = 251658240 + (id & 0xFFFF);
+ 
+-        sb.append("<w:p><w:pPr><w:snapToGrid w:val=\"0\"/>")
+-                .append("<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\"0\" w:after=\"0\" w:line=\"1\" w:lineRule=\"exact\"/>")
+-                .append("<w:rPr><w:sz w:val=\"2\"/><w:szCs w:val=\"2\"/></w:rPr></w:pPr>")
+-                .append("<w:r><w:drawing>")
++        sb.append("<w:r><w:drawing>")
+                 .append("<wp:anchor distT=\"0\" distB=\"0\" distL=\"0\" distR=\"0\"")
+                 .append(" simplePos=\"0\" relativeHeight=\"").append(relHeight).append("\"")
+                 // behindDoc="1": a stamp is a mark ON the paper, not a lid over it. In front, the
+@@ -5734,7 +5745,7 @@ public final class DocxWriter {
+                 .append(vert == null ? "" : " vert=\"" + vert + "\"")
+                 .append(" anchor=\"t\" anchorCtr=\"0\"><a:noAutofit/></wps:bodyPr>")
+                 .append("</wps:wsp></a:graphicData></a:graphic>")
+-                .append("</wp:anchor></w:drawing></w:r></w:p>");
++                .append("</wp:anchor></w:drawing></w:r>");
+         ctx.anchorCount++;
+     }
+ 
