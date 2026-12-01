@@ -2,21 +2,22 @@
  "name": "351_omr_answer_sheet",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-29T02:29:38",
- "passed": 41,
+ "at": "2026-12-01T00:28:59",
+ "passed": 40,
  "total": 42,
  "failed": [
-  "18_displacement"
+  "18_displacement",
+  "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 1.2,
-  "worst_dy": 3.8,
+  "med_dy": 3.7,
+  "worst_dy": 5.6,
   "med_dx": -0.4,
   "bad_pages": [
    0
   ],
   "runs_matched": 66
  },
- "engine": "f4ce54f257d15f1c",
- "checks": "390200-1795917348"
+ "engine": "a05b20eb05fe0fc8",
+ "checks": "390200-1796082658"
 }

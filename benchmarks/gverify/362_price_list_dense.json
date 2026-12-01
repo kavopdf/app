@@ -1,22 +1,18 @@
 {
  "name": "362_price_list_dense",
  "status": "ok",
- "rc": 1,
- "at": "2026-11-29T03:15:45",
- "passed": 41,
+ "rc": 0,
+ "at": "2026-12-01T00:29:17",
+ "passed": 42,
  "total": 42,
- "failed": [
-  "18_displacement"
- ],
+ "failed": [],
  "displacement": {
-  "med_dy": -5.3,
-  "worst_dy": 7.6,
+  "med_dy": -1.3,
+  "worst_dy": 2.8,
   "med_dx": -0.2,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 257
+  "bad_pages": [],
+  "runs_matched": 258
  },
- "engine": "f4ce54f257d15f1c",
- "checks": "390200-1795920687"
+ "engine": "a05b20eb05fe0fc8",
+ "checks": "390200-1796082658"
 }

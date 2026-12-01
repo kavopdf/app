@@ -2,17 +2,17 @@
  "name": "36_embedded_subset_font",
  "status": "ok",
  "rc": 0,
- "at": "2026-11-29T03:15:56",
+ "at": "2026-12-01T00:29:26",
  "passed": 42,
  "total": 42,
  "failed": [],
  "displacement": {
-  "med_dy": 0.0,
-  "worst_dy": 3.2,
+  "med_dy": 0.3,
+  "worst_dy": 3.6,
   "med_dx": -0.1,
   "bad_pages": [],
   "runs_matched": 29
  },
- "engine": "f4ce54f257d15f1c",
- "checks": "390200-1795920687"
+ "engine": "a05b20eb05fe0fc8",
+ "checks": "390200-1796082658"
 }

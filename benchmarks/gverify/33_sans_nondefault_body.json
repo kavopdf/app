@@ -2,19 +2,19 @@
  "name": "33_sans_nondefault_body",
  "status": "ok",
  "rc": 1,
- "at": "2026-11-29T02:22:54",
+ "at": "2026-12-01T00:28:35",
  "passed": 41,
  "total": 42,
  "failed": [
-  "59_shape_anchor"
+  "46_text_crossing_rule"
  ],
  "displacement": {
-  "med_dy": -2.2,
-  "worst_dy": 3.0,
+  "med_dy": 1.7,
+  "worst_dy": 2.8,
   "med_dx": -0.4,
   "bad_pages": [],
   "runs_matched": 35
  },
- "engine": "f4ce54f257d15f1c",
- "checks": "390200-1795917348"
+ "engine": "a05b20eb05fe0fc8",
+ "checks": "390200-1796082658"
 }
