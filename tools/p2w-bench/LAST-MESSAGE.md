@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 09:30 → running IST · 12 min**
+**01 Dec 2026 · slot 09:30 → 09:42 IST · 12 min**
 
 > No change was kept this run. Two agents came back with measured work and both findings are committed;
 > the reason neither is a kept attempt is a measurement cost, and it is written down below.
@@ -13,7 +13,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; run window: RUN.json says this run began at 09:30 vs TIMELINE.jsonl records the claim at 08:21, so the window was reset and the duration is short; subagents: 2 deployed vs no FINDINGS filename carries T12--01, 18-D-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; subagents: 2 deployed vs no FINDINGS filename carries T12--01, 18-D-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
@@ -109,7 +109,33 @@
 > still carry the sticky note's 30 characters that no page paints, so the `.txt` and the `.docx` would
 > describe different documents, which is the one thing the charter says a document must not do.
 >
+>
+> # Why nothing was kept
+>
+> One attempt, measured, real: the `annotationRuns` narrowing. It moved a document - 600 goes from 7/8 to
+> 8/8 applicable txt checks, `t12_word_invention` 83 -> 0, corpus .txt 209 -> 210 clean of 214, nothing
+> worse - and it is not committed because of where the fix lives, not because of what it measured.
+>
+> The change is in `PdfToWord.java`, and `corpus-convert.py:134` excludes only `TxtWriter.java` from the
+> docx fingerprint. So the moment the patch lands, every docx score in the table is "on an older engine",
+> `measure_gate.py` stops saying READY, and the pre-commit hook refuses. Landing it honestly costs the full
+> docx re-score plus a Google pass on 600. The previous run hit exactly this wall at 08:48 and at 08:50
+> and lost the patch with its sandbox; this run hit the same wall with about twenty minutes left.
+>
+> So the wall is the finding. Not "the class is hard" - a 20-line change to one Java method that is
+> measured, safe, and cannot be committed without 40 minutes of docx measurement that this slot did not
+> have. The patch is now in `FINDINGS/annotation-narrowed-01DEC.patch` with its numbers, so the next run
+> that has the slot can apply it, run the docx pass, and record a kept attempt instead of reconstructing
+> the work a third time.
+>
+> What I did NOT do, and why: I did not re-implement the same two rules inside `TxtWriter` to get a
+> txt-only commit. It would pass the gate and it would be a lie about the document - the `.docx` would
+> still carry the sticky note's 30 characters that no page paints, so the `.txt` and the `.docx` would
+> describe different documents, which is the one thing the charter says a document must not do.
+>
 > Accounts share 100% of their significant words - **the same blocker, named twice** (the cut is 50%).
+>
+> Accounts share 90% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 Accounts share 90% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
@@ -135,9 +161,9 @@ Accounts share 90% of their significant words - **the same blocker, named twice*
 
 | | |
 |:--|:--|
-| Slot window | 09:30 → running · 12 min |
+| Slot window | 09:30 → 09:42 · 12 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 27 |
+| Tool beats | 32 |
 | Longest silence | **8.0 min** — from 09:31:38, after `deploying the second agent: 18_displacement mechanism` |
 | Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
@@ -147,8 +173,8 @@ Accounts share 90% of their significant words - **the same blocker, named twice*
 
 | Phase | Time | |
 |:--|--:|:--|
-| fix - diagnose and change the engine | **8 min** | `################` |
-| report - the report and the chain | **3 min** | `######` |
+| fix - diagnose and change the engine | **8 min** | `###############` |
+| report - the report and the chain | **3 min** | `#######` |
 ## Best results this round
 
 | Document | Before | After | Change |
