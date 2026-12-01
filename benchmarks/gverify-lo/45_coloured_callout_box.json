@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/45_coloured_callout_box.pdf",
-  "render": "/scratch/tmp/lo-one-jm2i7bl7/45_coloured_callout_box.pdf",
+  "render": "/scratch/tmp/lo-one-e3ycb13x/45_coloured_callout_box.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "a05b20eb05fe0fc8",
+  "engine": "2d7332b40254490c",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -251,5 +251,5 @@
   },
   "document": "45_coloured_callout_box",
   "source_file": "/scratch/work/p2w/corpus/45_coloured_callout_box.pdf",
-  "render_file": "/scratch/tmp/lo-one-jm2i7bl7/45_coloured_callout_box.pdf"
+  "render_file": "/scratch/tmp/lo-one-e3ycb13x/45_coloured_callout_box.pdf"
 }
