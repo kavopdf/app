@@ -4,6 +4,81 @@
 |:--|:--|:--|:--|
 | 2026-11-30 | first delegated angle: the guarded row-pitch corpus cost | the agent's returned measurement was an empty list - 57 of 213 documents scored, no number usable, 1495 s spent. Deploying a second agent in an unattended slot repeats that cost and the run cannot afford it | no - worked the same question directly instead, and got a verdict |
 
+## 1 Dec 09:15 - fix reads stopped on a slot that is not free, and the instrument was why it looked free
+
+**What is stopped:** the `fix` stage, and only that. A run claimed the fixer slot at 08:18 IST,
+beaconed last at 08:40 ("gverify: closing the LibreOffice stale backlog"), and has not beaconed for
+34 minutes. measure-google is moving at 210 of 214, matrix is done at 214 of 214, txt is moving at 209
+clean and 5 failing, classify is waiting behind the measurement. The corpus itself has not moved:
+docx open is 116 on the 27, 28, 29 and 30 Nov rows and on today's - five rows unchanged - and txt
+failing is 5 on the 28, 29 and 30 Nov rows and today's - four rows unchanged.
+
+**No dead-run release was made, and that is the decision.** Three facts, read from the tree:
+
+* **The claim is not takeable yet.** round.py gates the slot on the newest of `fixer_started`,
+  `fixer_last_beat` and `fixer_doing_since` - 08:40 - and releases at 45 minutes of that age, so the
+  slot frees itself at 09:25 IST. `round.py --claim-fixer` would print "fixer busy" until then.
+* **Nothing needs the slot before then.** The fixer fires at :50 and the relay at :10, and no timeline
+  event exists after 08:54:15 today - so the 09:10 relay left no beacon. The next fixer fire is 09:50,
+  twenty-five minutes after the claim frees itself. A `--release-fixer --force` now would be exercised
+  by no run at all.
+* **The run was working after its last beacon.** Its last commit is b874074b at 08:55 IST, fifteen
+  minutes after its last beat, so this run's beacons lag its commits by a quarter of an hour. A force
+  release would take the slot from a run that wrote to the tree 21 minutes ago - the two-runs-one-tree
+  fault round.py documents at length, and the one it says silently reverted a 218-line engine fix.
+
+**Resolved at 09:20, without intervention.** The run beaconed at 09:05:26 IST with "corpus-slice: 40 of
+214 converted" and is still going, so the 25-minute silence was one long unannounced step, not a death.
+health.py reads fix moving and nothing is stopped. That is the evidence for the decision above: a force
+release at 09:16 would have taken the slot from a working run, which is the fault round.py's own comments
+record three times over.
+
+**The trigger for the next run.** If the claim is still held, with no beat and no new commit, past
+09:25 IST, then `round.py --release-fixer --force` is the right call and this entry is the reason for
+it. Do not release it before that clock runs out. If the 09:50 fire also leaves no beacon, the relay
+pair is not surviving whatever is wedging :50, and that - not this claim - is the next problem.
+
+### The instrument was lying, and it is fixed (STEP 5, third branch)
+
+status.py computed the claim's age from `fixer_started` alone and printed "LIKELY DEAD - the run has
+not refreshed its claim for 54 min, past the 45-min stale window - the next run will take it over",
+while round.py read 31 minutes of silence and would have refused every newcomer for another 14. Its
+own comment justified that with "round.py --heartbeat refreshes the claim as well as the beacon", which
+round.py stopped doing deliberately: its comment records two faults caused by that one line, one of
+them two runs on one tree for 65 minutes.
+
+A watchdog line that says "the next run will take it over" when the next run cannot take it is the
+worst kind of wrong, because it is the line a reader acts on. Fixed: status.py now takes the same
+newest-of-three that `claim()` gates on, and health.py's fix row reads "45 min after the run last did
+anything" instead of "after it is taken". After the fix status.py reads SILENT at 34 minutes, health
+still reads stopped because 34 is past its 20-minute flag, and both now agree with the gate. Neither
+threshold was moved.
+
+**What would overturn this:** round.py's claim() going back to reading `fixer_started` alone. Then the
+old status.py reading was right and this entry is wrong.
+
+### STEP 5 - the standing decision still holds
+
+The 03:05 entry decided: the class is winnable, the instrument is honest, and the approach is what
+fails - the separating variable is magnitude (rows corrected times 15 twips against the page's slack),
+not the structure of what follows the table. Nothing since contradicts it. Attempts at 08:50 and 08:51
+IST re-tested 18_displacement and refuted the unruled-row cap in Google with no engine commit; the
+last engine commit is b78ac1bf at 30 Nov 23:03 IST and it is a revert. The one number that moved is
+Google clean, 48 to 52 across the last two rows, and it moved on measurement - the LibreOffice backlog
+closing - not on an engine change. What would overturn the decision is unchanged: a measurement showing
+the magnitude rule splits 303 and 342 from the documents the guarded patch breaks.
+
+### This watchdog has no cron tool (unchanged, fourth run)
+
+A paused or zombie cron cannot be moved by automation from this run. This is a missing tool, not a
+decision owed by a person. The exact calls, had the tool existed, are:
+
+    cron(action="list")
+    cron(action="runs", cron_id="<id from the HEALTH-BRIEF table>")
+
+STEP 4A and 4B did not run, and this report does not claim they did. STEP 4C does not apply: the round
+phase is fix, not done.
+
 ## 30 Nov - the two-agent rule and the 90-minute slot are in conflict, and it was measured
 
 `round.py --release-fixer` refused this run because it deployed one agent, not two. The reason the

@@ -380,8 +380,8 @@ def compute():
             pass
         out["stages"]["fix"]["why"] = (
             "a run is still marked running but has not beaconed for %d min - round.py frees a fixer "
-            "claim %d min after it is taken, so a run before then stands down and one after it takes "
-            "over; if the platform keeps the old one running it never will" % (hung, _limit))
+            "claim %d min after the run last did anything, so a run before then stands down and one "
+            "after it takes over; if the platform keeps the old one running it never will" % (hung, _limit))
 
     # A TABLE NEWER THAN EVERYTHING THAT CAN CHANGE IT IS CURRENT, NOT LATE - the same rule the
     # `classify` row uses, applied to the inputs a .txt score actually has.

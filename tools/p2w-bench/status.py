@@ -62,7 +62,17 @@ def collect():
     doing = r.get("fixer_doing") or ""
     doing_since = r.get("fixer_doing_since")
 
-    claim_age = mins(started)
+    # THE CLAIM'S AGE IS THE AGE round.py GATES ON - time since the run last spoke for itself, NOT time
+    # since it claimed. round.py's heartbeat deliberately does NOT rewrite fixer_started (rewriting it
+    # let two runs work one tree for 65 minutes, measured 21 Nov), and claim() takes the newest of
+    # fixer_started, fixer_last_beat and fixer_doing_since. Reading only fixer_started here therefore
+    # declared a still-beating run dead while round.py would still have refused every newcomer its slot.
+    # Measured 1 Dec 09:11 IST: this printed claim_age 54 min, "LIKELY DEAD ... the next run will take it
+    # over", against round.py's own reading of 31 min of silence - "fixer busy" for another 14. Two tools,
+    # one state, opposite answers, and the watchdog line was the one a reader acts on.
+    claim_age = mins(max(started or 0,
+                         r.get("fixer_last_beat") or 0,
+                         r.get("fixer_doing_since") or 0))
     # CLAIMING IS SPEAKING. This read fixer_last_beat only, so a run that claimed two minutes ago
     # inherited the PREVIOUS run's last beacon and read as silent for that whole age. Measured
     # 22 Nov 07:56: the :50 run claimed at 07:50, the previous run's last beat was 62 min old, and
@@ -75,10 +85,11 @@ def collect():
     elapsed = mins(run.get("started_ts"))
     attempts = run.get("attempts", 0) or 0
 
-    # THE VERDICT IS THE BEACON, NOT THE CLAIM. round.py --heartbeat refreshes the claim as well
-    # as the beacon, so on a live run the two agree - but the claim is what the stale check reads,
-    # and the beacon is what says work is happening. Judging liveness by the claim age meant a run
-    # that had been going twenty-five minutes while reporting every two was called dead.
+    # THE VERDICT IS THE CLAIM, AND THE CLAIM'S AGE IS TIME SINCE THE RUN LAST SPOKE. This paragraph used
+    # to say "round.py --heartbeat refreshes the claim as well as the beacon, so on a live run the two
+    # agree". It does not: round.py's heartbeat stopped rewriting fixer_started on purpose, and its own
+    # comment says why. claim_age above now takes the same newest-of-three that claim() gates on, so this
+    # verdict and round.py cannot disagree about whether the slot is takeable.
     if not started:
         verdict, why = "IDLE", "no fixer claim - the slot is free"
     elif claim_age is not None and claim_age >= SLOW_MIN:

@@ -10,20 +10,18 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 08:06 |
-| ended | still running |
-| how it ended | - |
+| ended | 09:42 |
+| how it ended | forced |
 | plan | - |
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 34 item(s) you can close - run pending.py and take them in its order before the class below. apply PATCHES/ANNOT-CONTENTS-PRINTING-ONLY-01DEC.patch, build, convert --force, then START score-slice.py BY MINUTE 10 - a fresh pod pays 43 min for 213 docs and the store is not in git
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 29 item(s) you can close - run pending.py and take them in its order before the class below. apply PATCHES/ANNOT-CONTENTS-PRINTING-ONLY-01DEC.patch, build, convert --force, then START score-slice.py BY MINUTE 10 - a fresh pod pays 43 min for 213 docs and the store is not in git
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-05 | 18_displacement | A | the corpus-wide condition under which the 15-twip row-pitch correction | 05:04 | 04:00 | running |  |
-| 00_pB-02 | 00_page_count | B | why 8 documents draw the wrong page count in Google - cause per docume | 05:04 | 04:00 | landed | FINDINGS/PAGECOUNT-MISMATCH-30NOV.md |
 | gate-01 | gate feasibility: measured pod-prep 73.5 s, found per_doc=4.5 under-estimate and one-JVM-per-document cost |  |  | 06:34 |  | running |  |
 | regr-01 | regression probe: 14 docs unpatched vs patched in Google, found 314 at 44/47 -> 41/47, proved the 3 named regression classes byte-identical in trHeight |  |  | 06:34 |  | running |  |
 | 18_dResearch-02 | 18_displacement | Research | root-cause 18_displacement and return one falsifiable engine change wi | 07:22 | 07:11 | running |  |
@@ -46,18 +44,14 @@ unfinished work, not as a result.
 | t12_A-01 | t12_word_invention | A | gate ratchet analysis - returned empty, sub-agent sandbox cannot see / | 07:36 | 07:27 | running |  |
 | t12_t12_word_invention-01 | t12_C-01 | t12_word_invention | narrow the annotation patch to a subtype allow-list + print flag | 08:50 | proposed ANNOT-NARROWED-01DEC.patch; superseded by this run's measured patch | running |  |
 | txt-txt_remaining_4-01 | txt-D-01 | txt_remaining_4 | root-cause the 4 remaining txt failures, engine vs check | 08:50 | wrote FINDINGS/TXT-REMAINING-4-01DEC.md: two are the check, two need two changes | running |  |
+| T12--01 | T12-ANNOTATION-NARROWED-01DEC: rebuilt the annotationRuns patch, measured txt 209->210, one doc clean |  |  | 09:40 |  | landed | FINDINGS/T12-ANNOTATION-NARROWED-MEASURED-01DEC.md |
+| 18-D-01 | 18-DISPATCH-01DEC: 18_displacement code reading + 3-doc local measurement, ask already on baseline to 0.02pt |  |  | 09:40 |  | landed | FINDINGS/18-DISPATCH-01DEC.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `15:08` attempt 164 on 18_displacement -> lead
-- `16:44` attempt 165 on 18_displacement -> lead
-- `18:14` attempt 21 on content-missing-partly-replaced -> lead (0/1 moved)
-- `18:34` attempt 26 on 60_text_column_right_edge -> lead
-- `19:15` attempt 166 on 18_displacement -> lead
-- `21:16` agent deployed: 18_displacement / A - narrow the guarded row-border patch to the failing rows only
 - `21:16` agent deployed: gate / B - find or write the producer of benchmarks/RANKING.csv
 - `21:45` attempt 167 on 18_displacement -> lead
 - `22:34` attempt 168 on 18_displacement -> lead
@@ -76,7 +70,13 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `07:36` agent deployed: t12_word_invention / B - independent review of the annotation patch: /F bit 3 is the right discriminator,
 - `07:36` agent deployed: t12_word_invention / A - gate ratchet analysis - returned empty, sub-agent sandbox cannot see /scratch/wo
 - `08:50` attempt 175 on 18_displacement -> lead
-- `10:11` attempt 20 on t12_word_invention -> lead
+- `09:30` attempt 20 on t12_word_invention -> lead (1/214 moved)
+- `09:39` attempt 176 on 18_displacement -> lead (0/214 moved)
+- `09:40` agent deployed: T12-ANNOTATION-NARROWED-01DEC: rebuilt the annotationRuns patch, measured txt 209->210, one doc clean /  - 
+- `09:40` agent deployed: 18-DISPATCH-01DEC: 18_displacement code reading + 3-doc local measurement, ask already on baseline to 0.02pt /  - 
+- `09:40` agent landed: T12--01 /  -> FINDINGS/T12-ANNOTATION-NARROWED-MEASURED-01DEC.md
+- `09:40` agent landed: 18-D-01 /  -> FINDINGS/18-DISPATCH-01DEC.md
+- `09:41` attempt 21 on t12_word_invention -> lead (1/214 moved)
 
 ## Where the rest of the state lives
 

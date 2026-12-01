@@ -1,17 +1,5 @@
 [
  {
-  "started": "19:15",
-  "started_ts": 1795873514.4836054,
-  "ended": "(never)",
-  "ended_ts": 1795873517.6573486,
-  "attempts": 0,
-  "kept": 0,
-  "agents": [],
-  "docs_improved": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat"
- },
- {
   "agents": [
    "ag-a18_displacement-01",
    "ag-g18_displacement-01"
@@ -838,5 +826,21 @@
   "docs_improved": 0,
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat"
+ },
+ {
+  "agents": [
+   "T12--01",
+   "18-D-01"
+  ],
+  "attempts": 3,
+  "class": "t12_word_invention",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": null,
+  "kept": 0,
+  "started": "09:30",
+  "started_ts": 1796097602.9658818,
+  "window_for_claim": 1796097602.9658818,
+  "ended_how": "killed - slot cleared by a force release"
  }
 ]

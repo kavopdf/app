@@ -1,11 +1,15 @@
 {
- "started_ts": 1796100103.5786612,
- "started": "10:11",
- "window_for_claim": 1796100103.5786612,
- "ended_ts": null,
- "ended": null,
- "attempts": 1,
+ "agents": [
+  "T12--01",
+  "18-D-01"
+ ],
+ "attempts": 3,
+ "class": "t12_word_invention",
+ "docs_improved": 0,
+ "ended": "09:42",
+ "ended_ts": 1796098373.049321,
  "kept": 0,
- "agents": [],
- "docs_improved": 0
+ "started": "09:30",
+ "started_ts": 1796097602.9658818,
+ "window_for_claim": 1796097602.9658818
 }
