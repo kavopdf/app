@@ -6,9 +6,6 @@
 | 26 Nov 19:24 | fixer | build-engine | engine built in 40s |
 | 26 Nov 19:31 | fixer | build-engine | started |
 | 26 Nov 19:31 | fixer | build-engine | engine built in 46s |
-| 27 Nov 01:51 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 27 Nov 01:52 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 27 Nov 02:02 | fixer | claim | fixer claimed the slot |
 | 27 Nov 02:18 | fixer | claim | fixer claimed the slot |
 | 27 Nov 02:24 | fixer | attempt | 18_displacement -> lead |
 | 27 Nov 02:26 | fixer | attempt | 18_displacement -> lead |
@@ -406,3 +403,6 @@
 | 01 Dec 22:17 | fixer | build-engine | started |
 | 01 Dec 22:17 | fixer | build-engine | engine built in 41s |
 | 01 Dec 23:11 | fixer | attempt | 60_text_column_right_edge -> lead (5/? moved) |
+| 01 Dec 23:24 | fixer | claim | fixer claimed the slot |
+| 01 Dec 23:54 | fixer | attempt | t01_word_accuracy -> kept (1/214 moved) |
+| 01 Dec 23:55 | fixer | attempt | t12_word_invention -> lead (0/214 moved) |

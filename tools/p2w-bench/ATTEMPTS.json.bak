@@ -1762,20 +1762,9 @@
   "status": "OPEN"
  },
  "60_text_column_right_edge": {
-  "attempts": 29,
+  "attempts": 30,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-28 10:33",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a single-line cell is written at its row's height, because Google lays the cell"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "Google-measured on 313_power_of_attorney (fails only 60). The font-name lever was measured in Google for the first time: HEAD renders ArialMT at max right edge 480.14 against a source 538.63; Georgia ",
-    "total": null
-   },
    {
     "at": "2026-11-28 10:33",
     "changed": {
@@ -1986,6 +1975,17 @@
     "outcome": "lead",
     "reason": "INSTRUMENT CONFLICT, proved on the check code: 53_embedded_faces (verify_google.py:2105-2215) reads word/document.xml and word/styles.xml only and requires that for every family the SOURCE PDF drew wi",
     "total": null
+   },
+   {
+    "at": "2026-12-01 23:11",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "attempt: 60_text_column_right_edge -> lead (0 of None)"
+    },
+    "moved": 5,
+    "outcome": "lead",
+    "reason": "dejavuserif renamed to Libre Baskerville (prose-width match +0.00% vs Arial's -13.06%) plus SAME_FACE admission: five solo-60 documents measured in Google go 41/42->42/42 and 46/47->47/47, widest righ",
+    "total": null
    }
   ],
   "last": null,
@@ -2021,11 +2021,14 @@
    "lead",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
+  "park_reason": "no progress in the last 12 attempts (lead, lead, lead, lead, lead, lead, error, error, lead, lead, lead, lead)",
+  "parked_at": "01 Dec 23:11",
   "ratchet_at": "01 Dec 15:49",
   "ratchet_docs": 213,
-  "reason": "INSTRUMENT CONFLICT, proved on the check code: 53_embedded_faces (verify_google.py:2105-2215) reads word/document.xml and word/styles.xml only and requires that for every family the SOURCE PDF drew with, the .docx carries >=25% of that family's characters under the SAME normalised name (docx_faces at 4773-4834; SAME_FACE at 4566-4643, which deliberately has no dejavuserif entry). 60_text_column_right_edge requires Google to render the column at the source's width. Google Docs has no DejaVu face, and its fallback is Arial, which is 14-15% narrower. So for a DejaVu-drawn document the two checks cannot both pass: keeping the name passes 53 and fails 60; renaming to a face Google has (Noto Serif) passes 60 and fails 53. Measured on 302_radiology_report both ways - 41/42 with the source name, 41/42 with Noto Serif, a different check each time. CORRECTION to attempt 28: the hand-edited Noto Serif variant that scored 42/42 was scored without --docx, and 53 passes vacuously when --docx is absent (line 2164) - that 42/42 was an unmeasured check, not a clean document. The fix is on the instrument side: admit dejavuserif->notoserif in SAME_FACE, with the width measurement as the reason, then re-measure 302 and the four other solo-60 documents.",
+  "reason": "dejavuserif renamed to Libre Baskerville (prose-width match +0.00% vs Arial's -13.06%) plus SAME_FACE admission: five solo-60 documents measured in Google go 41/42->42/42 and 46/47->47/47, widest right edge from 68 pt short to within 4.7 pt. Not kept: regress.py --check refuses it on 29 LibreOffice regressions (worst 302 1.36->5.28), because Libre Baskerville is 2.92% narrower than DejaVu Serif in ASCII and the LO leg cannot see the Google gain. Patch saved to FINDINGS/PATCHES/.",
   "reasons": [
    "stale-engine hypothesis for the 24 one-check documents refuted on the 4 that share 60_text_column_right_edge: re-measured 302/313/316/321 on the current engine, all four still 41,46,41,41 with 60_text_column_right_edge and render=1 vs source=0. The table was accurate. Records re-stamped to b7699196 so the class is now a current-engine class, not a stale one.",
    "the check fires UNDER not over: all four report source=0 render=1 and the render's column is 58-66 pt NARROWER. Cause measured: docx declares DejaVuSerif/DejaVuSans, Google substitutes Arial, median line width drops 10-15%. Margins are zero and the page is A4, so it is a font-substitution defect, not a column defect.",
@@ -2055,10 +2058,11 @@
    "six Google renders of 302 split the check's 13 documents into 10 whose source face DejaVu is absent from Google (no available face within 13% of its width; embedded odttf and w:spacing both measured and both ignored on import) and 3 whose Liberation faces ARE metric-exact and so remain a real defect - the 17.1 of leverage is in those 3, not in the 10. FINDINGS/60-RIGHT-EDGE-SPLITS-10-RENDERER-3-METRIC-EXACT-30NOV-relay.md",
    "corpus-wide ratchet: all 213 documents re-measured on the engine that carries this class's kept fix; regress.py --check PASS in both formats (no document worse, google-safe clean). 0 moved this run - no engine change was made, so the fix is unchanged and unregressed.",
    "engine writes DejaVuSerif, a face Google Docs does not have; Google substitutes Arial, 14-15% narrower. Measured on 302_radiology_report in Google: page draws the widest body line to 543.74 pt, engine output ended at 475.60 pt (68.1 pt short) and failed 60_text_column_right_edge 41/42. Same .docx with only the family name changed: Georgia 472.94 (fail), Noto Serif 510.55 (inside the 32.68 pt one-word slack) -> 42/42 PASS. Implemented as a BASE14 entry dejavuserif -> Noto Serif, committed 5869af4e, gate PASS both legs. Then measured the ENGINE'S OWN output in Google: 41/42, 60 now passes but 53_embedded_faces fires - the .docx names a face it never declares in word/fontTable.xml. Net zero on that document and unmeasured on the other 213, so the change is reverted in the tree and left as the lead: complete it by writing a w:font entry for every named face, then re-measure 302 and the four other solo-60 documents.",
-   "INSTRUMENT CONFLICT, proved on the check code: 53_embedded_faces (verify_google.py:2105-2215) reads word/document.xml and word/styles.xml only and requires that for every family the SOURCE PDF drew with, the .docx carries >=25% of that family's characters under the SAME normalised name (docx_faces at 4773-4834; SAME_FACE at 4566-4643, which deliberately has no dejavuserif entry). 60_text_column_right_edge requires Google to render the column at the source's width. Google Docs has no DejaVu face, and its fallback is Arial, which is 14-15% narrower. So for a DejaVu-drawn document the two checks cannot both pass: keeping the name passes 53 and fails 60; renaming to a face Google has (Noto Serif) passes 60 and fails 53. Measured on 302_radiology_report both ways - 41/42 with the source name, 41/42 with Noto Serif, a different check each time. CORRECTION to attempt 28: the hand-edited Noto Serif variant that scored 42/42 was scored without --docx, and 53 passes vacuously when --docx is absent (line 2164) - that 42/42 was an unmeasured check, not a clean document. The fix is on the instrument side: admit dejavuserif->notoserif in SAME_FACE, with the width measurement as the reason, then re-measure 302 and the four other solo-60 documents."
+   "INSTRUMENT CONFLICT, proved on the check code: 53_embedded_faces (verify_google.py:2105-2215) reads word/document.xml and word/styles.xml only and requires that for every family the SOURCE PDF drew with, the .docx carries >=25% of that family's characters under the SAME normalised name (docx_faces at 4773-4834; SAME_FACE at 4566-4643, which deliberately has no dejavuserif entry). 60_text_column_right_edge requires Google to render the column at the source's width. Google Docs has no DejaVu face, and its fallback is Arial, which is 14-15% narrower. So for a DejaVu-drawn document the two checks cannot both pass: keeping the name passes 53 and fails 60; renaming to a face Google has (Noto Serif) passes 60 and fails 53. Measured on 302_radiology_report both ways - 41/42 with the source name, 41/42 with Noto Serif, a different check each time. CORRECTION to attempt 28: the hand-edited Noto Serif variant that scored 42/42 was scored without --docx, and 53 passes vacuously when --docx is absent (line 2164) - that 42/42 was an unmeasured check, not a clean document. The fix is on the instrument side: admit dejavuserif->notoserif in SAME_FACE, with the width measurement as the reason, then re-measure 302 and the four other solo-60 documents.",
+   "dejavuserif renamed to Libre Baskerville (prose-width match +0.00% vs Arial's -13.06%) plus SAME_FACE admission: five solo-60 documents measured in Google go 41/42->42/42 and 46/47->47/47, widest right edge from 68 pt short to within 4.7 pt. Not kept: regress.py --check refuses it on 29 LibreOffice regressions (worst 302 1.36->5.28), because Libre Baskerville is 2.92% narrower than DejaVu Serif in ASCII and the LO leg cannot see the Google gain. Patch saved to FINDINGS/PATCHES/."
   ],
   "requeues": 0,
-  "status": "OPEN"
+  "status": "PARKED"
  },
  "63_table_rows": {
   "attempts": 7,
@@ -2717,16 +2721,9 @@
   "status": "OPEN"
  },
  "t01_word_accuracy": {
-  "attempts": 24,
+  "attempts": 25,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-20 22:39",
-    "moved": 2,
-    "outcome": "reverted",
-    "reason": "U+FFFD is the /ToUnicode CMap's own destination value (<0124> <FFFD> etc. in REAQAG+Effra-Regular), not a missing or malformed CMap; PdfToWord.processTextPosition trusts it because isJunk() accepts U+",
-    "total": 7
-   },
    {
     "at": "2026-11-20 23:16",
     "moved": 2,
@@ -2879,12 +2876,23 @@
     "outcome": "lead",
     "reason": "third attempt: added the subset-stripped key to glyph_truth's font lookup (facts is keyed on /BaseFont 'Noto-Nastaliq-Urdu' while the trace reports 'QXPZAC+Noto-Nastaliq-Urdu', so base resolved '' on ",
     "total": 1
+   },
+   {
+    "at": "2026-12-01 23:53",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "release: fixer frees the slot"
+    },
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "txt instrument: a ZapfDingbats appearance has no Annex D table and the declaration reads code 0x33 as the digit 3; glyph_truth now contributes nothing for a character drawn through a face with no Anne",
+    "total": 214
    }
   ],
   "last": null,
-  "last_engine": "f6814b7a",
-  "last_moved": 0,
-  "last_total": 1,
+  "last_engine": "ebabc4e",
+  "last_moved": 1,
+  "last_total": 214,
   "outcomes": [
    "reverted",
    "kept",
@@ -2909,11 +2917,12 @@
    "lead",
    "kept",
    "lead",
-   "lead"
+   "lead",
+   "kept"
   ],
   "ratchet_at": "20 Nov 21:49",
   "ratchet_docs": 4,
-  "reason": "third attempt: added the subset-stripped key to glyph_truth's font lookup (facts is keyed on /BaseFont 'Noto-Nastaliq-Urdu' while the trace reports 'QXPZAC+Noto-Nastaliq-Urdu', so base resolved '' on every subset span). Built, re-scored 601 and Prakashan against unchanged .txt: every number identical, undeclared_face still empty, empty_dest still 0. The lookup fix alone is insufficient; a second cause is unidentified. Reverted.",
+  "reason": "txt instrument: a ZapfDingbats appearance has no Annex D table and the declaration reads code 0x33 as the digit 3; glyph_truth now contributes nothing for a character drawn through a face with no Annex D entry, walking /AS and the /XObject the appearance invokes. 601_fillable_admission_form t01 97.6 FAIL -> 7/7 PASS; corpus 210 -> 211 clean of 214, zero worse by row-by-row CSV comparison. Also fixed txt_rank.py's rotation cursor (modulus taken from the slice, so it never advanced).",
   "reasons": [
    "claimed. t01_word_accuracy (.txt half, 10 documents). Failing: 041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled, 38_faux_bold_italic_synthesised, 391_survey_questionnaire_grid, 39_small_caps_letter_spacing, 406_passport_mrz_page, 411_nested_xobject_transforms, 601_fillable_admission_form, 77_arabic_rtl_document, 79_inr_indian_digit_grouping_table. Check is 'source words all present >= 98%', so the .txt is dropping words the page drew.",
    "CONTROL-CHAR TOKENISATION in verify_txt.py _words(). A PDF that declares U+0000 for a glyph with no Unicode of its own (a space between two words, a bullet, an empty MRZ cell) had its source words welded to those NULs by r'\\S+', so 'Strongly\\x00agree' and '\\x00\\x00\\x00\\x00PHOTOGRAPH' were single tokens no .txt can ever contain, and t01 charged each one as lost text. _words now splits on control characters instead of treating them as word characters. Measured: 79_inr_indian_digit_grouping_table 91.9 -> 100.0 (9/10 -> 10/10 checks), 391_survey_questionnaire_grid 97.5 -> 100.0 (5/7 -> 7/7), 406_passport_mrz_page 98.5 -> 100.0 (5/7 -> 7/7); all three now PASS every applicable txt check. t12 improved on 391 and 406 for the same reason - a NUL token was counted as an invented word. Scanned all 213 documents with glyph_truth: exactly 6 declare a control character inside a source token, and the other three (balance-sheet-and-profit-loss, 392_statistical_console_output, balance-sheet-two-columns-of-figures) still PASS t01. The change only removes source tokens and adds none, so no document can regress. test_txt_checks.py 8/8.",
@@ -2938,7 +2947,8 @@
    "t01's whitespace token unit charges the source's own bidi and letter-spacing extraction artefacts as lost words: 77_arabic_rtl_document and 39_small_caps_letter_spacing carry every alphanumeric character the source carries (546/546 and 930/930, 0 missing, 0 extra) yet score 92.1 and 97.4. FINDINGS/T01-WHITESPACE-TOKEN-CHARGES-SOURCE-EXTRACTION-ARTEFACTS-27NOV-fixer.md. The corpus-wide pass->fail/fail->pass count that would justify changing the check did not fit this slot.",
    "reader fault, not writer fault: t01 charged a regrouped word as lost text (zero character deficit) and t02 read the span bbox left edge instead of the first inked glyph. 205->208 of 214 .txt clean, 0 newly failing; proved by paired A/B, restamp_txt.py blind, and test_txt_checks 8/8",
    "sub-agent root-caused all 5 remaining .txt failures with per-document mechanism and measured patch effect (FINDINGS/29NOV-TXT-FIVE-FAILURES-ROOT-CAUSE.md); three patches need the glyph path that is inert",
-   "third attempt: added the subset-stripped key to glyph_truth's font lookup (facts is keyed on /BaseFont 'Noto-Nastaliq-Urdu' while the trace reports 'QXPZAC+Noto-Nastaliq-Urdu', so base resolved '' on every subset span). Built, re-scored 601 and Prakashan against unchanged .txt: every number identical, undeclared_face still empty, empty_dest still 0. The lookup fix alone is insufficient; a second cause is unidentified. Reverted."
+   "third attempt: added the subset-stripped key to glyph_truth's font lookup (facts is keyed on /BaseFont 'Noto-Nastaliq-Urdu' while the trace reports 'QXPZAC+Noto-Nastaliq-Urdu', so base resolved '' on every subset span). Built, re-scored 601 and Prakashan against unchanged .txt: every number identical, undeclared_face still empty, empty_dest still 0. The lookup fix alone is insufficient; a second cause is unidentified. Reverted.",
+   "txt instrument: a ZapfDingbats appearance has no Annex D table and the declaration reads code 0x33 as the digit 3; glyph_truth now contributes nothing for a character drawn through a face with no Annex D entry, walking /AS and the /XObject the appearance invokes. 601_fillable_admission_form t01 97.6 FAIL -> 7/7 PASS; corpus 210 -> 211 clean of 214, zero worse by row-by-row CSV comparison. Also fixed txt_rank.py's rotation cursor (modulus taken from the slice, so it never advanced)."
   ],
   "requeues": 0,
   "status": "OPEN"
