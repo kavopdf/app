@@ -17703,3 +17703,8 @@
 {"t": 1796149161.3291302, "ist": "23:49:21", "ev": "beat", "d": "relay: full 214-doc txt re-score (cursor fixed, one pass)"}
 {"t": 1796149435.044068, "ist": "23:53:55", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796149438.427043, "ist": "23:53:58", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796149443.6543853, "ist": "23:54:03", "ev": "attempt", "d": "t01_word_accuracy -> kept"}
+{"t": 1796149443.8744583, "ist": "23:54:03", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796149443.9999666, "ist": "23:54:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796149444.83546, "ist": "23:54:04", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796149530.9039445, "ist": "23:55:30", "ev": "beat", "d": "attempt.py: recording an attempt"}
