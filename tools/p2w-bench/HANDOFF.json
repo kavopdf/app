@@ -2,6 +2,18 @@
  "plan": "",
  "notes": [
   {
+   "at": "00:27",
+   "text": "attempt 148 on 18_displacement -> lead"
+  },
+  {
+   "at": "01:36",
+   "text": "attempt 149 on 18_displacement -> lead"
+  },
+  {
+   "at": "01:37",
+   "text": "agent deployed: 18_displacement / A - measure the .txt half of the 18_displacement class: is it one construct or sever"
+  },
+  {
    "at": "01:37",
    "text": "agent deployed: pending / B - triage the 38 closeable items in pending.py against HEAD and say which are stale"
   },
@@ -226,20 +238,8 @@
    "text": "agent deployed: t12_word_invention / A - gate ratchet analysis - returned empty, sub-agent sandbox cannot see /scratch/wo"
   },
   {
-   "at": "08:48",
-   "text": "attempt 18 on t12_word_invention -> lead"
-  },
-  {
    "at": "08:50",
-   "text": "agent deployed: t12_C-01 / t12_word_invention - narrow the annotation patch to a subtype allow-list + print flag"
-  },
-  {
-   "at": "08:50",
-   "text": "agent deployed: txt-D-01 / txt_remaining_4 - root-cause the 4 remaining txt failures, engine vs check"
-  },
-  {
-   "at": "08:50",
-   "text": "attempt 19 on t12_word_invention -> lead"
+   "text": "attempt 175 on 18_displacement -> lead"
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 34 item(s) you can close - run pending.py and take them in its order before the class below. apply PATCHES/ANNOT-CONTENTS-PRINTING-ONLY-01DEC.patch, build, convert --force, then START score-slice.py BY MINUTE 10 - a fresh pod pays 43 min for 213 docs and the store is not in git",

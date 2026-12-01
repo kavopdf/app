@@ -404,5 +404,5 @@
 | 01 Dec 07:25 | fixer | build-engine | started |
 | 01 Dec 07:26 | fixer | build-engine | engine built in 35s |
 | 01 Dec 07:27 | fixer | attempt | t12_word_invention -> lead (0/? moved) |
-| 01 Dec 08:48 | baseline | attempt | t12_word_invention -> lead (1/? moved) |
-| 01 Dec 08:50 | fixer | attempt | t12_word_invention -> lead (1/? moved) |
+| 01 Dec 08:06 | fixer | claim | fixer claimed the slot |
+| 01 Dec 08:50 | fixer | attempt | 18_displacement -> lead (0/? moved) |
