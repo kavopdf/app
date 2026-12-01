@@ -1,19 +1,13 @@
 {
  "agents": [],
- "attempts": 2,
- "class": "t12_word_invention",
- "counted": [
-  [
-   "t01_word_accuracy",
-   1
-  ]
- ],
- "docs_improved": 1,
+ "attempts": 1,
+ "class": "",
+ "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
- "kept": 1,
+ "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "23:24",
- "started_ts": 1796147693.397129
+ "started": "00:14",
+ "started_ts": 1796150686.9924142
 }

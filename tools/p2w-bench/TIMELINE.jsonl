@@ -17731,3 +17731,114 @@
 {"t": 1796149735.5799148, "ist": "23:58:55", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796149735.7230186, "ist": "23:58:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796150762.058038, "ist": "00:16:02", "ev": "claim", "d": "baseline claimed the slot"}
+{"t": 1796150686.2420354, "ist": "00:14:46", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796150686.3876987, "ist": "00:14:46", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796150686.4805584, "ist": "00:14:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796150694.2929409, "ist": "00:14:54", "ev": "beat", "d": "relay: claimed, reading last run + gaps"}
+{"t": 1796150694.425711, "ist": "00:14:54", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796150703.0717633, "ist": "00:15:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796150703.6925018, "ist": "00:15:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796150704.266059, "ist": "00:15:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796150704.8367193, "ist": "00:15:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796150705.7544103, "ist": "00:15:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796150787.3027613, "ist": "00:16:27", "ev": "beat", "d": "pod-prep: corpus + jdk + libs + engine"}
+{"t": 1796150904.5340655, "ist": "00:18:24", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796150925.1270573, "ist": "00:18:45", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796150927.4337664, "ist": "00:18:47", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796150929.9269323, "ist": "00:18:49", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796151032.4229286, "ist": "00:20:32", "ev": "beat", "d": "corpus-slice: 50 of 214 converted"}
+{"t": 1796151035.6379657, "ist": "00:20:35", "ev": "beat", "d": "corpus-slice: 60 of 214 converted"}
+{"t": 1796151038.529848, "ist": "00:20:38", "ev": "beat", "d": "corpus-slice: 70 of 214 converted"}
+{"t": 1796151041.522179, "ist": "00:20:41", "ev": "beat", "d": "corpus-slice: 80 of 214 converted"}
+{"t": 1796151044.5459836, "ist": "00:20:44", "ev": "beat", "d": "corpus-slice: 90 of 214 converted"}
+{"t": 1796151047.140637, "ist": "00:20:47", "ev": "beat", "d": "corpus-slice: 100 of 214 converted"}
+{"t": 1796151049.6305773, "ist": "00:20:49", "ev": "beat", "d": "corpus-slice: 110 of 214 converted"}
+{"t": 1796151052.3308272, "ist": "00:20:52", "ev": "beat", "d": "corpus-slice: 120 of 214 converted"}
+{"t": 1796151070.0397434, "ist": "00:21:10", "ev": "beat", "d": "corpus-slice: 130 of 214 converted"}
+{"t": 1796151072.24501, "ist": "00:21:12", "ev": "beat", "d": "corpus-slice: 140 of 214 converted"}
+{"t": 1796151087.9460235, "ist": "00:21:27", "ev": "beat", "d": "corpus-slice: converting"}
+{"t": 1796151173.928172, "ist": "00:22:53", "ev": "beat", "d": "corpus-slice: 10 of 57 converted"}
+{"t": 1796151175.6228824, "ist": "00:22:55", "ev": "beat", "d": "corpus-slice: 20 of 57 converted"}
+{"t": 1796151178.4701667, "ist": "00:22:58", "ev": "beat", "d": "corpus-slice: 30 of 57 converted"}
+{"t": 1796151179.733876, "ist": "00:22:59", "ev": "beat", "d": "corpus-slice: 40 of 57 converted"}
+{"t": 1796151198.69521, "ist": "00:23:18", "ev": "beat", "d": "corpus-slice: 50 of 57 converted"}
+{"t": 1796151198.8808248, "ist": "00:23:18", "ev": "beat", "d": "corpus-slice: 57 of 57 converted"}
+{"t": 1796151469.3493805, "ist": "00:27:49", "ev": "beat", "d": "18_displacement: cell box at the foot of the row (74 PASS 42/42 in Google)"}
+{"t": 1796151492.0241475, "ist": "00:28:12", "ev": "beat", "d": "engine rebuilt with the foot-box form; reconverting corpus"}
+{"t": 1796151559.2422383, "ist": "00:29:19", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796151579.6488354, "ist": "00:29:39", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796151581.7432704, "ist": "00:29:41", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796151584.3371382, "ist": "00:29:44", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796151687.522405, "ist": "00:31:27", "ev": "beat", "d": "corpus-slice: 50 of 214 converted"}
+{"t": 1796151690.3349965, "ist": "00:31:30", "ev": "beat", "d": "corpus-slice: 60 of 214 converted"}
+{"t": 1796151692.8389802, "ist": "00:31:32", "ev": "beat", "d": "corpus-slice: 70 of 214 converted"}
+{"t": 1796151695.64585, "ist": "00:31:35", "ev": "beat", "d": "corpus-slice: 80 of 214 converted"}
+{"t": 1796151698.937571, "ist": "00:31:38", "ev": "beat", "d": "corpus-slice: 90 of 214 converted"}
+{"t": 1796151701.8552954, "ist": "00:31:41", "ev": "beat", "d": "corpus-slice: 100 of 214 converted"}
+{"t": 1796151703.9382155, "ist": "00:31:43", "ev": "beat", "d": "corpus-slice: 110 of 214 converted"}
+{"t": 1796151706.228867, "ist": "00:31:46", "ev": "beat", "d": "corpus-slice: 120 of 214 converted"}
+{"t": 1796151724.4257047, "ist": "00:32:04", "ev": "beat", "d": "corpus-slice: 130 of 214 converted"}
+{"t": 1796151726.8189852, "ist": "00:32:06", "ev": "beat", "d": "corpus-slice: 140 of 214 converted"}
+{"t": 1796151741.7351189, "ist": "00:32:21", "ev": "beat", "d": "corpus-slice: 150 of 214 converted"}
+{"t": 1796151744.3249679, "ist": "00:32:24", "ev": "beat", "d": "corpus-slice: 160 of 214 converted"}
+{"t": 1796151875.3579142, "ist": "00:34:35", "ev": "beat", "d": "A/B: 30 documents, HEAD vs foot-box form"}
+{"t": 1796152238.541985, "ist": "00:40:38", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796152260.3284452, "ist": "00:41:00", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796152262.6186187, "ist": "00:41:02", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796152264.8212566, "ist": "00:41:04", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796152365.736726, "ist": "00:42:45", "ev": "beat", "d": "corpus-slice: 50 of 214 converted"}
+{"t": 1796152368.2541337, "ist": "00:42:48", "ev": "beat", "d": "corpus-slice: 60 of 214 converted"}
+{"t": 1796152370.8187616, "ist": "00:42:50", "ev": "beat", "d": "corpus-slice: 70 of 214 converted"}
+{"t": 1796152373.3327804, "ist": "00:42:53", "ev": "beat", "d": "corpus-slice: 80 of 214 converted"}
+{"t": 1796152455.6663272, "ist": "00:44:15", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796152475.7961636, "ist": "00:44:35", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796152477.9383452, "ist": "00:44:37", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796152480.0768974, "ist": "00:44:40", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796152585.6334152, "ist": "00:46:25", "ev": "beat", "d": "corpus-slice: 50 of 214 converted"}
+{"t": 1796152588.4474669, "ist": "00:46:28", "ev": "beat", "d": "corpus-slice: 60 of 214 converted"}
+{"t": 1796152685.0537677, "ist": "00:48:05", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796152706.0389974, "ist": "00:48:26", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796152708.5517652, "ist": "00:48:28", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796152710.9250696, "ist": "00:48:30", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796152812.326505, "ist": "00:50:12", "ev": "beat", "d": "corpus-slice: 50 of 214 converted"}
+{"t": 1796152815.0492513, "ist": "00:50:15", "ev": "beat", "d": "corpus-slice: 60 of 214 converted"}
+{"t": 1796152895.333639, "ist": "00:51:35", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796152916.0271938, "ist": "00:51:56", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796152918.3495872, "ist": "00:51:58", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796152921.0198917, "ist": "00:52:01", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796153019.4244478, "ist": "00:53:39", "ev": "beat", "d": "corpus-slice: 50 of 214 converted"}
+{"t": 1796153021.7357674, "ist": "00:53:41", "ev": "beat", "d": "corpus-slice: 60 of 214 converted"}
+{"t": 1796153024.224265, "ist": "00:53:44", "ev": "beat", "d": "corpus-slice: 70 of 214 converted"}
+{"t": 1796153026.4235332, "ist": "00:53:46", "ev": "beat", "d": "corpus-slice: 80 of 214 converted"}
+{"t": 1796153029.136391, "ist": "00:53:49", "ev": "beat", "d": "corpus-slice: 90 of 214 converted"}
+{"t": 1796153192.6277907, "ist": "00:56:32", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796153214.3482425, "ist": "00:56:54", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796153216.124295, "ist": "00:56:56", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796153218.0485573, "ist": "00:56:58", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796153315.6220636, "ist": "00:58:35", "ev": "beat", "d": "corpus-slice: 50 of 214 converted"}
+{"t": 1796153318.1411273, "ist": "00:58:38", "ev": "beat", "d": "corpus-slice: 60 of 214 converted"}
+{"t": 1796153320.8309336, "ist": "00:58:40", "ev": "beat", "d": "corpus-slice: 70 of 214 converted"}
+{"t": 1796153323.7413087, "ist": "00:58:43", "ev": "beat", "d": "corpus-slice: 80 of 214 converted"}
+{"t": 1796153326.2240486, "ist": "00:58:46", "ev": "beat", "d": "corpus-slice: 90 of 214 converted"}
+{"t": 1796153420.0551186, "ist": "01:00:20", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796153444.3471267, "ist": "01:00:44", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796153446.631548, "ist": "01:00:46", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796153449.039965, "ist": "01:00:49", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796153541.2630212, "ist": "01:02:21", "ev": "beat", "d": "corpus-slice: 50 of 214 converted"}
+{"t": 1796153543.2465878, "ist": "01:02:23", "ev": "beat", "d": "corpus-slice: 60 of 214 converted"}
+{"t": 1796153545.3389966, "ist": "01:02:25", "ev": "beat", "d": "corpus-slice: 70 of 214 converted"}
+{"t": 1796153547.7237391, "ist": "01:02:27", "ev": "beat", "d": "corpus-slice: 80 of 214 converted"}
+{"t": 1796153549.9424284, "ist": "01:02:29", "ev": "beat", "d": "corpus-slice: 90 of 214 converted"}
+{"t": 1796153552.8555262, "ist": "01:02:32", "ev": "beat", "d": "corpus-slice: 100 of 214 converted"}
+{"t": 1796153555.5708797, "ist": "01:02:35", "ev": "beat", "d": "corpus-slice: 110 of 214 converted"}
+{"t": 1796153604.5951188, "ist": "01:03:24", "ev": "beat", "d": "A/B 12 docs, LO proxy, foot-box form"}
+{"t": 1796153983.0418751, "ist": "01:09:43", "ev": "beat", "d": "corpus-slice: 10 of 96 converted"}
+{"t": 1796153985.4455914, "ist": "01:09:45", "ev": "beat", "d": "corpus-slice: 20 of 96 converted"}
+{"t": 1796153987.6667974, "ist": "01:09:47", "ev": "beat", "d": "corpus-slice: 30 of 96 converted"}
+{"t": 1796154011.0442164, "ist": "01:10:11", "ev": "beat", "d": "corpus-slice: 40 of 96 converted"}
+{"t": 1796154064.2448976, "ist": "01:11:04", "ev": "beat", "d": "corpus-slice: 10 of 38 converted"}
+{"t": 1796154064.446461, "ist": "01:11:04", "ev": "beat", "d": "corpus-slice: 20 of 38 converted"}
+{"t": 1796154064.6191986, "ist": "01:11:04", "ev": "beat", "d": "corpus-slice: 30 of 38 converted"}
+{"t": 1796154064.7760222, "ist": "01:11:04", "ev": "beat", "d": "corpus-slice: 38 of 38 converted"}
+{"t": 1796154073.1358614, "ist": "01:11:13", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796154076.4838505, "ist": "01:11:16", "ev": "beat", "d": "attempt.py: recording an attempt"}
