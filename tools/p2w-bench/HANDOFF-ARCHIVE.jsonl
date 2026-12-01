@@ -709,3 +709,7 @@
 {"_list": "notes", "_entry": {"at": "02:25", "text": "attempt 150 on 18_displacement -> lead"}}
 {"_list": "notes", "_entry": {"at": "02:39", "text": "attempt 151 on 18_displacement -> lead"}}
 {"_list": "notes", "_entry": {"at": "02:43", "text": "attempt 152 on 18_displacement -> lead"}}
+{"_list": "notes", "_entry": {"at": "03:46", "text": "attempt 153 on 18_displacement -> lead"}}
+{"_list": "agents", "_entry": {"id": "gate-01", "class": "gate feasibility: measured pod-prep 73.5 s, found per_doc=4.5 under-estimate and one-JVM-per-document cost", "angle": "", "question": "", "expected": "", "deployed": "06:34", "status": "running", "finding": "", "deployed_at": "2026-11-30T06:34"}}
+{"_list": "notes", "_entry": {"at": "03:46", "text": "attempt 154 on 18_displacement -> lead"}}
+{"_list": "agents", "_entry": {"id": "regr-01", "class": "regression probe: 14 docs unpatched vs patched in Google, found 314 at 44/47 -> 41/47, proved the 3 named regression classes byte-identical in trHeight", "angle": "", "question": "", "expected": "", "deployed": "06:34", "status": "running", "finding": "", "deployed_at": "2026-11-30T06:34"}}

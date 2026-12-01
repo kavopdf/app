@@ -1,7 +1,9 @@
 {
   "baseline_started": 1796096398.5312896,
-  "fixer_engine_at_claim": "892433e",
-  "fixer_last_beat": 1796097698.489244,
+  "fixer_doing": "213/213 scored on patched engine, running gate",
+  "fixer_doing_since": 1796103036.1498706,
+  "fixer_engine_at_claim": "b78ac1bf",
+  "fixer_last_beat": 1796103036.1498713,
   "fixer_started": 1796099095.1919832,
   "history": [
     {

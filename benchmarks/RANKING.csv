@@ -3,8 +3,8 @@ rank,document,signature,problem,share1,share2,share3,share5,share10,median_pt,p9
 2,Prakashan_Print_Fidelity_Handbook,content-loss,content-missing-nothing-in-its-place,98.19,98.19,98.19,98.19,98.19,429.6,515.04,731.52,99.66,65,9,10,1.85,1338017,12.37,54.84,99.32
 3,Account_Opening_Form_Fillable_filled,content-loss,content-missing-partly-replaced,97.9,97.72,97.66,97.62,97.55,138.72,312.0,358.08,99.67,131,7,9,0.00,520618,40.16,78.94,99.77
 4,one-page-rotated-180-degrees,content-loss,content-missing-partly-replaced,81.64,81.64,81.64,81.64,81.64,27.84,156.0,177.6,100.0,0,2,2,,0,42.66,91.78,100.00
-5,600_reviewed_invoice_with_annotations,content-loss,content-missing-partly-replaced,73.32,69.66,67.49,61.86,51.49,11.52,48.48,63.84,100.0,0,1,1,66.42,15927,63.50,93.04,100.00
-6,601_fillable_admission_form,content-loss,content-missing-partly-replaced,61.58,57.93,55.92,52.39,44.76,12.0,24.96,27.84,99.58,2,1,1,,0,61.13,96.47,97.65
+5,601_fillable_admission_form,content-loss,content-missing-partly-replaced,61.58,57.93,55.92,52.39,44.76,12.0,24.96,27.84,99.58,2,1,1,,0,61.13,96.47,97.65
+6,600_reviewed_invoice_with_annotations,mixed,content-partly-lost-and-displaced,63.21,58.4,55.86,51.25,36.25,6.24,32.64,36.96,100.0,0,1,1,71.52,15927,56.06,93.04,100.00
 7,360_restaurant_menu,content-loss,content-missing-partly-replaced,59.8,56.17,54.18,50.18,41.96,7.68,27.36,46.08,100.0,0,1,1,33.01,5713,67.45,74.77,100.00
 8,table-with-no-header-row,displacement,content-present-wholly-displaced,62.6,57.42,54.14,47.48,28.24,4.8,9.12,15.84,100.0,0,1,1,,0,84.42,100.00,100.00
 9,boq-tender-bill-of-quantities,mixed,content-partly-lost-and-displaced,57.04,51.04,47.71,41.95,27.41,4.8,9.6,15.84,100.0,0,1,1,,0,81.29,99.49,100.00
