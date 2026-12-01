@@ -302,3 +302,27 @@ also why `round.py --release-fixer` refuses without --force.
 
 needed: either a background-capable delegation in a scheduled run, or a release guard that accepts
 "two delegations returned synchronously, here are their reports" as deployed.
+
+## 2026-12-01 19:10 — the two required agents cannot run in the background on a scheduled run
+
+**What happened.** Both agents the brief asks for in the first ten minutes were deployed this run, and
+neither ran in the background. `delegate_task(background=true)` returned `status: completed` and held
+the turn for **244 s** and **156 s** respectively — 400 s of a 90-minute slot spent with the run
+unable to do anything else. A scheduled run has no later turn for an agent to answer in, so the
+platform runs the delegation inline.
+
+**Why it matters.** The brief's timing table gives 0–10 min to claim, read and deploy, and 10–75 min
+to attempt. An inline delegation turns the first ten minutes into seven. It also means the two angles
+cannot overlap each other or this run's own work, which is the whole point of asking for two.
+
+**What was tried.** Nothing can be tried from inside the run: the tool's `background` flag is set and
+ignored. This is the same blocker recorded on 2026-12-01 13:39 and 2026-11-30 06:25, now with the
+measured cost of one run (400 s) rather than a description.
+
+**What would clear it.** Either a platform where `delegate_task` returns a delegation id on a
+scheduled run and the result arrives as a later message, or a brief that says what a scheduled run
+should do instead of two parallel agents — for example "one agent, deployed first, before any
+reading", which is what this run effectively did with its two.
+
+**Not a reason to have stopped.** Both agents returned usable work; the second one refuted this run's
+own candidate fix and is the reason the finding in `FINDINGS/60-vs-53-...-01DEC-fixer.md` is correct.
