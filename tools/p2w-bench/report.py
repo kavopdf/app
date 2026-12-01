@@ -256,8 +256,27 @@ def self_check():
         if _lo:
             _lg = _sp2.run(["git", "log", "--since=@%d" % int(_lo), "--pretty=%s", "--no-merges"],
                            cwd=ROOT, capture_output=True, text=True, timeout=30)
+            # A COMMIT THAT CHANGED A GATE OR A TOOL IS NOT A KEPT CLASS CHANGE, AND COUNTING IT AS ONE
+            # FIRES A FALSE ALARM EVERY TIME THE AGENT FIXES THE PIPELINE.
+            #
+            # The self-check below compares "code commits in this window" against "kept records in
+            # ATTEMPTS.json" and warns when the first is non-zero and the second is zero. That is right
+            # for an engine change - it must be recorded or the next run reads the class as parked.
+            #
+            # It is wrong for a tooling change. Measured 30 Nov 18:14: the run reported
+            #   "kept change: 3 code commit(s) in this window, first: findings: state the gate mechanism
+            #    precisely ins ... ATTEMPTS.json has no kept record in the window"
+            # and the three commits were gate.py, p2w.py and a refuted .patch - none of them a class fix,
+            # none of them owed an ATTEMPTS.json row. The alarm was true to its rule and false about the
+            # world, and it would fire on every pipeline repair.
+            #
+            # So the bookkeeping list now covers every tool that is not the engine. A commit whose
+            # subject starts with one of these touched the pipeline, not a document.
             _book = ("state:", "report:", "claim", "release:", "gverify:", "attempt:", "baseline:",
-                     "round:", "handoff:", "pending:", "classrow:", "measure:", "relay:", "corpus:")
+                     "round:", "handoff:", "pending:", "classrow:", "measure:", "relay:", "corpus:",
+                     "findings:", "gate:", "p2w:", "regress:", "rank:", "brief:", "health-brief:",
+                     "classify", "txt_rank:", "txt_gate:", "corpus-slice:", "corpus-convert:",
+                     "verify_google:", "verify-change:", "revert", "audit:")
             _code = [m for m in (_lg.stdout or "").splitlines()
                      if m.strip() and not m.strip().lower().startswith(_book)]
             _kept = 0
