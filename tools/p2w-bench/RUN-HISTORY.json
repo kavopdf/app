@@ -1,21 +1,5 @@
 [
  {
-  "agents": [
-   "REGRESSIONS: 84 of 84 .docx regressions attributed to two commits (33863086 cell fill, 8fb4f503 row rung); isolated revert falsified (53/53 restored, 13 collateral)",
-   "SINGLE-CHECK: census reproduced (31 one-check docs); 47_margins best unblocked check; 380+392 one defect - DejaVuSansMono substituted by Google"
-  ],
-  "attempts": 5,
-  "class": "47_margins",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": null,
-  "kept": 0,
-  "started": "04:00",
-  "started_ts": 1795905057.0031495,
-  "window_for_claim": 1795905057.0031495,
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "started": "06:04",
   "started_ts": 1795912499.381063,
   "ended": "(never)",
@@ -833,5 +817,18 @@
   "docs_improved": 0,
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat"
+ },
+ {
+  "agents": [],
+  "attempts": 2,
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": null,
+  "kept": 0,
+  "started": "21:52",
+  "started_ts": 1796142177.7790205,
+  "window_for_claim": 1796142177.7790205,
+  "class": "60_text_column_right_edge",
+  "ended_how": "killed - slot cleared by a force release"
  }
 ]

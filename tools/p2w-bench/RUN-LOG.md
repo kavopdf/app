@@ -198,3 +198,4 @@
 | 01 Dec 20:54 | fixer | slot claimed - fixer running |
 | 01 Dec 21:15 | fixer | attempt 53_embedded_faces -> lead (0/? moved) |
 | 01 Dec 23:11 | fixer | attempt 60_text_column_right_edge -> lead (5/? moved) |
+| 01 Dec 23:15 | fixer | slot FORCED released - see INCIDENTS.md for why |

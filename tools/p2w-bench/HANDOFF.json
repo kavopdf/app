@@ -519,15 +519,10 @@
  ],
  "run": {
   "started": "20:54",
-  "ended": null,
-  "ended_how": null
+  "ended": "23:15",
+  "ended_how": "forced"
  },
  "history": [
-  {
-   "at": "03:53",
-   "how": "forced",
-   "plan": ""
-  },
   {
    "at": "06:36",
    "how": "forced",
@@ -620,6 +615,11 @@
   },
   {
    "at": "20:47",
+   "how": "forced",
+   "plan": ""
+  },
+  {
+   "at": "23:15",
    "how": "forced",
    "plan": ""
   }

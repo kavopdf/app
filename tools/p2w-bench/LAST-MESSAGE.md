@@ -139,7 +139,14 @@ changed" when only 37 `.docx` actually differ, forcing a full 30-minute re-score
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `60_eX-01` | the `60_text_column_right_edge` mechanism and the failing population, read-only — 2026-12-01 | 22:08 | nothing: no repo in its sandbox, it needs `files=` | 2.1 min |
+| `DejaVu face research` | which Google Docs face is closest to DejaVu Serif, measured over 1,049 Google Fonts families — 2026-12-01 | 22:12 | **Libre Baskerville, +0.00 % on prose** — the fix this run measured | 7.8 min |
+
+Neither ran in the background: `delegate_task` returns synchronously on a scheduled run, so both blocked the
+turn for their full duration. Passing the repository with `files=` is the difference between a useful agent and
+a wasted one — the first had no files and could only say so.
 
 ## Timing
 
