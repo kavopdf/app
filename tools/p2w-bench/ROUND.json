@@ -3,8 +3,14 @@
   "fixer_engine_at_claim": "4fb03904",
   "fixer_last_beat": 1796120458.9755464,
   "fixer_started": 0,
-  "history": [],
-  "phase": "measure",
+  "history": [
+    {
+      "at": "2026-12-01 15:58",
+      "phase": "measure",
+      "round": 1
+    }
+  ],
+  "phase": "classify",
   "round": 1,
   "rounds_total": 3,
   "started": 1796114376.326362
