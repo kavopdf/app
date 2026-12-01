@@ -6,9 +6,6 @@
 | 26 Nov 19:24 | fixer | build-engine | engine built in 40s |
 | 26 Nov 19:31 | fixer | build-engine | started |
 | 26 Nov 19:31 | fixer | build-engine | engine built in 46s |
-| 26 Nov 23:26 | fixer | build-engine | engine unchanged, compile skipped |
-| 27 Nov 01:05 | fixer | attempt | none -> lead (0/? moved) |
-| 27 Nov 01:44 | baseline | restamp-txt | 213 scored, 0 newly clean, 0 newly failing, 213 unchanged |
 | 27 Nov 01:51 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 27 Nov 01:52 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 27 Nov 02:02 | fixer | claim | fixer claimed the slot |
@@ -406,3 +403,6 @@
 | 01 Dec 21:12 | fixer | build-engine | started |
 | 01 Dec 21:13 | fixer | build-engine | engine built in 40s |
 | 01 Dec 21:15 | fixer | attempt | 53_embedded_faces -> lead (0/? moved) |
+| 01 Dec 22:17 | fixer | build-engine | started |
+| 01 Dec 22:17 | fixer | build-engine | engine built in 41s |
+| 01 Dec 23:11 | fixer | attempt | 60_text_column_right_edge -> lead (5/? moved) |
