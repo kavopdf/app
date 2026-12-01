@@ -1,13 +1,13 @@
 {
- "started_ts": 1796117700,
- "started": "15:05",
- "window_for_claim": 1796117700,
- "ended_ts": 1796120590.3548198,
- "ended": "15:53",
- "attempts": 4,
+ "started_ts": 1796124593.8578336,
+ "started": "16:59",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "agents": [
-  "p2wA-01"
- ],
- "docs_improved": 0
+ "docs_improved": 0,
+ "agents": [],
+ "obstacles_cleared": 0,
+ "needs_human": 0
 }

@@ -547,8 +547,8 @@
    "best_ids": ""
   },
   "600_reviewed_invoice_with_annotations": {
-   "best_failed": 1,
-   "best_ids": "t12_word_invention"
+   "best_failed": 0,
+   "best_ids": "-"
   },
   "601_fillable_admission_form": {
    "best_failed": 1,
