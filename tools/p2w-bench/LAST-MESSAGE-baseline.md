@@ -4,7 +4,7 @@
 
 > 98 of 214 documents are at or under 1% share@5px in LibreOffice. The corpus is 23.5% FURTHER from the 15 Nov baseline than it started.
 
-This run started from an empty pod: it converted the corpus with the engine in the tree, measured every document on both axes, rebuilt the census, and moved the round out of measure into classify. No engine code was touched - measuring is the whole job here - and the regression list below is exactly what the fixer inherits.
+This run started from an empty pod: it converted the corpus with the engine in the tree, measured every document on both axes, rebuilt the census, and moved the round out of measure into classify. No engine code was touched - measuring is the whole job here - and the regression list below is exactly what the fixer inherits. One caveat on the trail: the conversion loop and the soffice renders write no beacon, so the timeline understates what this run did.
 
 ## Corpus
 
