@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 23:24 → running IST · 32 min**
+**01 Dec 2026 · slot 23:24 → running IST · 33 min**
 
 > **601_fillable_admission_form** improved — 1.00 → 0.00. Corpus ratchet clean across 214 documents.
 
@@ -33,37 +33,40 @@
 | 23:53 | **kept** | 1/214 | txt instrument: a ZapfDingbats appearance has no Annex D table and the declaration reads code 0x33 as the digit 3; glyph_truth now contributes nothing for a character drawn through a face with no Anne |
 | 23:55 | **lead** | 0/214 | P8 refuted: an empty /ToUnicode destination contributes no character - instrument-only it makes Prakashan WORSE (t01 98.5->93.0, t12 88->448) because the .txt carries the same chr(code) fallback, so d |
 
-
 ## Why nothing moved, in this run's own words
 
-Two attempts, one kept and one refuted, both on the `.txt` instrument — the side where a change can be
-measured end to end in one slot without Google.
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-**Kept.** The four remaining `.txt` failures were root-caused on 29 Nov and their fixes written down but
-never landed. The cheapest, P6, is "a span whose face is ZapfDingbats contributes no character".
-Implemented exactly that way it changed nothing: the two ticks in `601_fillable_admission_form` are not
-page content. The page's own `/Resources /Font` holds only Helvetica; the ZapfDingbats face is reached
-only from a checkbox widget's appearance, whose `/AP /N` is a **state dictionary** and whose tick is
-drawn by a 9x9 Form that the appearance invokes. `get_text()` paints annotation appearances into the page
-text, so the source carried two `3` characters the glyph walk never saw, and `_ap_stream_text` returned
-`""` for every checkbox in the corpus because it only understood `/N N 0 R`. With `/AS` selection and one
-level of `/XObject` recursion, `601` goes from `t01` 97.6 FAIL to **7/7 PASS**, and the full 214-document
-re-score moves **210 → 211 clean with zero documents worse** — compared row by row in `RANKING-TXT.csv`,
-not by the tool's own verdict.
+### The run before this one said
 
-**Refuted.** P8, "an empty `/ToUnicode` destination contributes no character", looked like the same
-one-clause instrument change and is not. Deleting those characters from the source side alone makes
-`Prakashan` **worse**: `t01` 98.5 → 93.0 and `t12` 88 → **448**, while `t03` 421 → 392 and `t07` 1171 →
-1121 improve. The 29 Nov note says "the `.txt` is right, the reference is not"; it is half right. The
-`.txt` does not carry the Malayalam or Urdu letter the glyph really is — it carries the **same
-`chr(code)` fallback**, because PDFBox has no better answer either. So the two sides agree today on those
-43 codes, and removing one side's copy turns an agreement into 360 invented characters. P8 needs the
-engine half as well. Reverted; `git diff` on `verify_txt.py` is empty.
-
-**A third defect, found on the way.** `txt_rank.py` took the rotation cursor's modulus from the
-n-document slice it had just built, so the cursor was always 0. Twelve consecutive `--rescore` passes
-each printed `scoring 20 of 0` and the table still held the same four failures — the exact starvation the
-cursor was added on 30 Nov to stop. Fixed; the next pass reported `scoring 20 of 20`.
+> Two attempts, one kept and one refuted, both on the `.txt` instrument — the side where a change can be
+> measured end to end in one slot without Google.
+>
+> **Kept.** The four remaining `.txt` failures were root-caused on 29 Nov and their fixes written down but
+> never landed. The cheapest, P6, is "a span whose face is ZapfDingbats contributes no character".
+> Implemented exactly that way it changed nothing: the two ticks in `601_fillable_admission_form` are not
+> page content. The page's own `/Resources /Font` holds only Helvetica; the ZapfDingbats face is reached
+> only from a checkbox widget's appearance, whose `/AP /N` is a **state dictionary** and whose tick is
+> drawn by a 9x9 Form that the appearance invokes. `get_text()` paints annotation appearances into the page
+> text, so the source carried two `3` characters the glyph walk never saw, and `_ap_stream_text` returned
+> `""` for every checkbox in the corpus because it only understood `/N N 0 R`. With `/AS` selection and one
+> level of `/XObject` recursion, `601` goes from `t01` 97.6 FAIL to **7/7 PASS**, and the full 214-document
+> re-score moves **210 → 211 clean with zero documents worse** — compared row by row in `RANKING-TXT.csv`,
+> not by the tool's own verdict.
+>
+> **Refuted.** P8, "an empty `/ToUnicode` destination contributes no character", looked like the same
+> one-clause instrument change and is not. Deleting those characters from the source side alone makes
+> `Prakashan` **worse**: `t01` 98.5 → 93.0 and `t12` 88 → **448**, while `t03` 421 → 392 and `t07` 1171 →
+> 1121 improve. The 29 Nov note says "the `.txt` is right, the reference is not"; it is half right. The
+> `.txt` does not carry the Malayalam or Urdu letter the glyph really is — it carries the **same
+> `chr(code)` fallback**, because PDFBox has no better answer either. So the two sides agree today on those
+> 43 codes, and removing one side's copy turns an agreement into 360 invented characters. P8 needs the
+> engine half as well. Reverted; `git diff` on `verify_txt.py` is empty.
+>
+> **A third defect, found on the way.** `txt_rank.py` took the rotation cursor's modulus from the
+> n-document slice it had just built, so the cursor was always 0. Twelve consecutive `--rescore` passes
+> each printed `scoring 20 of 0` and the table still held the same four failures — the exact starvation the
+> cursor was added on 30 Nov to stop. Fixed; the next pass reported `scoring 20 of 20`.
 
 ## The txt
 
@@ -78,19 +81,13 @@ cursor was added on 30 Nov to stop. Fixed; the next pass reported `scoring 20 of
 
 ## Subagents
 
-One, `general-purpose`, on the table row-pitch question. It ran **inside** the turn (a scheduled run
-has no later turn for an agent to answer in) and took 15.9 min — the longest silence in the table above.
-Its measurement is real and it is in the report: the engine declares 17.000 pt exactly, Google lays each
-row on a 0.75 pt grid and 17.000 is 0.25 below the same grid point on all seventeen rows, so the error
-sums instead of cancelling. `FINDINGS/18-LOOK-THE-PITCH-IS-A-GRID-01DEC` territory — but the row-pitch
-patch is already measured as a LibreOffice regression (5 of 6 solo-`18` documents worse), so the finding
-does not unblock it.
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 23:24 → running · 32 min |
+| Slot window | 23:24 → running · 33 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 18 |
 | Longest silence | **15.9 min** — from 23:24:58, after `gaps.py: reading the timeline` |
@@ -104,9 +101,9 @@ does not unblock it.
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **4 min** | `###` |
 | fix - diagnose and change the engine | **4 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `##############` |
+| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `#############` |
 | record - attempt, handoff, class rows | **2 min** | `##` |
-| report - the report and the chain | **0 min** | `#` |
+| report - the report and the chain | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change |
