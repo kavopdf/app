@@ -87,9 +87,12 @@ edited away.
 `/scratch/work/CS` as its repo path, and a sub-agent runs in its **own** sandbox: that path does not
 exist there, so it searched the filesystem, found nothing, and correctly refused to invent an answer
 (48 s). It could not be handed the clone either - the repo is 2,182 files. What it would have analysed
-(the gate's ratchet) was read by this run directly in four tool calls instead. **No second agent was
-deployed**: the class was already chosen by then, and the measurement that mattered was 35 seconds of
-javac, not a 25-minute delegation.
+(the gate's ratchet) was read by this run directly in four tool calls instead.
+
+**A second agent was deployed later, and it earned its slot.** Given the patch as a zip (the only way
+to hand a sub-agent files), it reviewed the two hunks against the source in 143 s and returned a
+verdict the run could not have given itself: the patch is not yet the right fix, and the right
+discriminator is `/F` bit 3 rather than the subtype test. That review is at the end of this report.
 
 ## Timing
 
