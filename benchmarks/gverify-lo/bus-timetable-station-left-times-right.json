@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/bus-timetable-station-left-times-right.pdf",
-  "render": "/scratch/tmp/lo-one-6lv441rz/bus-timetable-station-left-times-right.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-6h46x4_0/bus-timetable-station-left-times-right.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "f4ce54f257d15f1c",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "a05b20eb05fe0fc8",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,13 +51,15 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": -0.0,
-        "worst_dy": 0.5,
+        "med_dy": 3.2,
+        "worst_dy": 3.2,
         "med_dx": 0.0,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 177
       }
     },
@@ -251,5 +255,5 @@
   },
   "document": "bus-timetable-station-left-times-right",
   "source_file": "/scratch/work/p2w/corpus/bus-timetable-station-left-times-right.pdf",
-  "render_file": "/scratch/tmp/lo-one-6lv441rz/bus-timetable-station-left-times-right.pdf"
+  "render_file": "/scratch/tmp/lo-one-6h46x4_0/bus-timetable-station-left-times-right.pdf"
 }
