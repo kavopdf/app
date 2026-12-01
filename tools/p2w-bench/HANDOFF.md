@@ -52,7 +52,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `12:41` attempt 163 on 18_displacement -> lead
 - `15:08` attempt 164 on 18_displacement -> lead
 - `16:44` attempt 165 on 18_displacement -> lead
 - `18:14` attempt 21 on content-missing-partly-replaced -> lead (0/1 moved)
@@ -77,6 +76,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `07:36` agent deployed: t12_word_invention / B - independent review of the annotation patch: /F bit 3 is the right discriminator,
 - `07:36` agent deployed: t12_word_invention / A - gate ratchet analysis - returned empty, sub-agent sandbox cannot see /scratch/wo
 - `08:50` attempt 175 on 18_displacement -> lead
+- `10:11` attempt 20 on t12_word_invention -> lead
 
 ## Where the rest of the state lives
 

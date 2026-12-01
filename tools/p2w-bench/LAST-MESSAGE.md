@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-01 08:06
+# Fixer report - 2026-12-01 10:11
 
 ```
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 08:06 → running IST · 44 min**
+**01 Dec 2026 · slot 10:11 → running IST · 1 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 9.6 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       51 clean of 206 scored in Google;  209 clean of 214 in txt vs the stores say: ['today       52 clean of 206 scored in Google;  209 clean of 214 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - run window: RUN.json says this run began at 10:11 vs TIMELINE.jsonl records the claim at 08:21, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -27,78 +27,42 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (63 still open), not a new class |
+| Working on | `-` - taken from the pending list (63 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 08:50 | **lead** | 0/None | cellPlaced capTw hypothesis REFUTED in Google on all 6 unruled solo-18 documents: 41/42 -> 41/42, displacement identical to 0.1pt across 663 matched runs (72: med_dy -1.0 worst_dy 3.5 both sides). Pat |
+| 10:11 | **lead** | 0/None | ANNOT-CONTENTS-PRINTING-ONLY applied and built (engine ff42f6bac043a2ad), corpus converted 214/214. 600 .txt 7/8 -> 8/8 PASS; corpus txt 209 -> 210 clean (98.1%); txt ratchet: no document worse. .docx |
 
-## What moved, and why it did not land
+## Why nothing moved, in this run's own words
 
-> The class was `18_displacement`, chosen on a number this run found to be false and on a census this run
-> measured. `classpick.py --leverage` prices it at 48.8 CLEAN documents. It is `sum(1/len(failed))` with no
-> engine filter, so a document failing five checks pays 0.2 and one failing only this pays 1.0 - it is a
-> weight, not a count. Recomputed from `benchmarks/gverify/*.json`: 106 documents fail the check at all, 21
-> fail it alone, 20 of those on the engine in the tree. The ceiling is ~21, not 48.8.
+> One change was measured and it moved one document in the `.txt`: `600_reviewed_invoice_with_annotations`
+> went 7 passed / 1 failed to **8 passed / 0 failed** on `verify_txt.py`, and the corpus `.txt` went
+> **209 to 210 clean** (98.1%, 4 failing) with the txt ratchet reporting no document worse. It did not
+> become a committed engine change, and the reason is not the patch.
 >
-> Those 21 are not one construct. Read from `word/document.xml`: 14 are ruled tables where Google charges the
-> full top+bottom border pair against the declared `w:trHeight` and LibreOffice charges half, so rows drift
-> 0.75 pt apiece and the tail runs leave tolerance; 6 are unruled tables that pay no pair at all; 1 has no
-> table. Two mechanisms, so two fixes.
+> `rank.py` will not publish `benchmarks/RANKING.csv` unless **212** documents are measured. This pod
+> measures **202 of 213**: `p2w.py` says LibreOffice gave no render for `041122-Account_Opening_Form`,
+> `Account_Opening_Form_Fillable_filled` and `Prakashan_Print_Fidelity_Handbook` after two attempts each
+> at 48-50 s, plus eight more in the same batch. The committed table holds 213 rows, so it was measured
+> where every document rendered. No published table means nothing for `regress.py --stamp --only docx`
+> to stamp, and no stamp means the pre-commit hook refuses the engine change. Stamping over a leg the
+> gate cannot see is the silent pass the gate exists to refuse, so the patch stayed in `PATCHES/`.
 >
-> I took the six unruled ones because it was the only half whose blast radius fits a slot: a one-line cap in
-> `cellPlaced`, guarded to `ruleTwHere == 0`, leaving every ruled table byte-identical. The hypothesis was
-> that the requested `w:before` was being clipped by a cap of `content - box` instead of the descent
-> `content - (1 - LINE_BASE)*box`, holding the baseline at `0.8*box + (content - box)` whatever the PDF drew.
->
-> Prediction, written before the run: 72_bank_statement `med_dy -1.0 -> within ±0.3`, `worst_dy 3.5 -> <= 1.0`,
-> 42/42. Measured in Google Docs - converted, uploaded, converted to a Doc, exported, scored - on all six:
-> every one still 41/42, and the displacement identical to the tenth of a point across 663 matched runs.
-> 72 came back `med_dy -1.0, worst_dy 3.5`, the same numbers to the digit.
->
-> That is a refutation, not a partial win, and a result that exact means the cap never bound or the branch
-> never ran. Either way the cap is not the cause, the patch was reverted, and `regress.py --check` passes on
-> the reverted tree. The finding, the census and the refutation are in
-> `FINDINGS/18-DISPLACEMENT-IS-TWO-CONSTRUCTS-AND-THE-UNRULED-CAP-IS-REFUTED-01DEC-fixer.md`.
->
-> The next run starts from a corrected number (21, and the 14 ruled documents are the prize), a measured
-> mechanism split, and one question that costs ten minutes and no patch: for 72's worst page, dump the
-> requested `beforeTw`, the applied `capTw` and the resulting baseline per cell, and see which one differs
-> from the PDF's own baseline. This run guessed at the third of three candidates instead of measuring which
-> one binds - that guess is the reason the slot moved nothing.
-
-### The run before this one said
-
-> Nothing landed, and the reason is arithmetic that this run measured instead of assuming.
->
-> The patch was found, built, and proven: on `600_reviewed_invoice_with_annotations`, `verify_txt.py`
-> goes from 7 passed / 1 failed to 8 passed / 0 failed, its `.docx` loses the two paragraphs the page
-> does not show (67 -> 65), and a census of every annotation on all 214 corpus PDFs says the patch can
-> move exactly that one document and no other.
->
-> It did not land because the fix is in `PdfToWord.java`, the one file `txt_gate.py` says "moves both"
-> formats, and the gate will not accept a `.docx` table that was not measured on the engine in the
-> tree. `score-slice.py --status` on this pod reads `scored 0/213, 213 to go`: the measurement store is
-> not in git, so a fresh pod pays the whole ~43 minutes, plus a ~7-minute re-conversion, before a single
-> document can be committed. That is 50 minutes of a 90-minute slot that also has to claim, prove and
-> report. Starting it would have ended in a half-scored corpus and a reverted engine - the failure the
-> last four runs recorded - so the slot went to the proof instead.
->
-> The choice of class was mine and it was `t12_word_invention`, not the rotation's `18_displacement`.
-> The reason: `18_displacement`'s guarded patch is already measured as refused (5 of 6 documents worse
-> in LibreOffice, and the carry-over note says DO NOT LAND IT), while the `.txt` half had one document
-> one check away with a one-line guard missing from a loop whose neighbour already had it. That was the
-> cheapest CLEAN document on the board.
-
-Accounts share 14% of their significant words - a different account (the cut is 50%).
+> Two findings of today were also corrected from the source: `drawnByAppearance` at `PdfToWord.java:2366`
+> is case-**sensitive** (no `toLowerCase`, and its Javadoc uses 600's `Approved`/`APPROVED` as the worked
+> example), so the allow-list patch's stated reason for exempting `Stamp` is false, and the comment the
+> additive patch adds at `:966` inherits that wrong premise. The additive patch shipped instead because
+> the allow-list one also deletes the `flat` content-stream test at the call site, which is the only
+> guard against a `/Contents` the generator already drew into the content stream.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **9.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **1.6 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -113,11 +77,10 @@ Accounts share 14% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 08:06 → running · 44 min |
+| Slot window | 10:11 → running · 1 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 102 |
-| Longest silence | **21.7 min** — from 08:06:15, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
+| Tool beats | 7 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -125,15 +88,7 @@ Accounts share 14% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **10 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **29 min** | `###############` |
-| other - not attributed to a tool | **4 min** | `##` |
-
-The unattributed row is 7 distinct beat(s) that matched no phase. They said:
-
-- `measuring score-slice throughput before choosing the attempt`
-- `score-slice: slice 1 starting, 213 to go`
-- `score-slice: slice 1 starting, 189 to go`
+| report - the report and the chain | **1 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -146,14 +101,7 @@ The unattributed row is 7 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-THE ONE THING THAT UNBLOCKS EVERY ENGINE PATCH: an instrument that scores a NEW engine's `.docx` in
-Google (blocker 9). Until it exists, every measured engine change in `PATCHES/` stops at the gate.
-
-To land `ANNOT-SUBTYPE-AND-AP-DEDUPE-01DEC.patch`: install the gate FIRST (`bash
-tools/install-gate.sh` runs `pod-prep.sh`, which fetches the JDK, the libs and the 214 PDFs), apply
-the patch, `corpus-slice.py --budget 250 -j 6` twice, score the `.txt` with `verify_txt.py` (expect
-210 clean), then earn the `.docx` leg in Google and `regress.py --check`. A warm pod does that in 25
-minutes; this one paid 40 for the cold start.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 34 item(s) you can close - run pending.py and take them in its order before the class below. apply PATCHES/ANNOT-CONTENTS-PRINTING-ONLY-01DEC.patch, build, convert --force, then START score-slice.py BY MINUTE 10 - a fresh pod pays 43 min for 213 docs and the store is not in git
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
