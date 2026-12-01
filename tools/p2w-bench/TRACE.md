@@ -6,7 +6,6 @@
 | 21 Nov 07:16 | fixer | attempt | 47_margins -> partial (0/26 moved) |
 | 21 Nov 07:58 | fixer | claim | fixer claimed the slot |
 | 21 Nov 07:58 | fixer | stale-claim | fixer slot was stale (41 min) - the previous run ended without releasing it |
-| 26 Nov 15:46 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 26 Nov 15:48 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 26 Nov 17:12 | fixer | claim | fixer claimed the slot |
 | 26 Nov 17:39 | fixer | attempt | 44_header_footer -> lead (0/? moved) |
@@ -406,3 +405,4 @@
 | 01 Dec 07:26 | fixer | build-engine | engine built in 35s |
 | 01 Dec 07:27 | fixer | attempt | t12_word_invention -> lead (0/? moved) |
 | 01 Dec 08:48 | baseline | attempt | t12_word_invention -> lead (1/? moved) |
+| 01 Dec 08:50 | fixer | attempt | t12_word_invention -> lead (1/? moved) |
