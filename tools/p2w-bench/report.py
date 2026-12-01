@@ -304,6 +304,45 @@ def self_check():
         out.append(("self-check", "the kept-change check raised " + _e.__class__.__name__ + ": " + str(_e)[:60],
                     "it is not known whether a landed change was recorded"))
 
+    # 2b. A PATH THE NEXT-RUN TEXT NAMES MUST EXIST. THIS REPORT TELLS THE FIXER TO SKIP VERIFICATION.
+    #
+    # Measured 1 Dec: the "Next run" block said
+    #
+    #   "30 Nov 22:18 run measured PATCHES/ROW-BORDER-PAIR-GUARDED-30NOV.patch in Google on 4 documents
+    #    (FINDINGS/18-DISPLACEMENT-GUARDED-PATCH-MEASURED-IN-GOOGLE-30NOV-fixer-2300.md): 303_discharge_summary
+    #    46/47 -> 47/47 CLEAN ... Do NOT spend the slot re-verifying it."
+    #
+    # The .patch exists. The FINDINGS file does not. So the one instruction that tells a run to trust a
+    # measurement and not re-take it was pointing at evidence that is not in the repository - and a run
+    # that obeys it lands an engine change on nothing it can read.
+    #
+    # The text is hand-written into HANDOFF.json's "next" field, so this cannot be fixed by correcting
+    # one string: the next hand-written line can name another missing file. The check is the fix. Every
+    # FINDINGS/ and PATCHES/ path the block names is looked up, and a missing one is reported.
+    try:
+        import re as _re
+        _nd = ""
+        try:
+            _nd = str(json.load(open(os.path.join(HERE, "HANDOFF.json"),
+                                     encoding="utf-8")).get("next") or "")
+        except Exception:
+            _nd = ""
+        if _nd:
+            _seen = []
+            for _m in _re.finditer(r"(?:FINDINGS|PATCHES)/[A-Za-z0-9._\-]+\.(?:md|patch)", _nd):
+                _rel = _m.group(0)
+                if _rel in _seen:
+                    continue
+                _seen.append(_rel)
+                if not os.path.exists(os.path.join(HERE, _rel)):
+                    out.append(("next-run evidence",
+                                "the Next-run block names %s" % _rel,
+                                "that file is not in the repository - the block tells the next run to "
+                                "trust a measurement it cannot read, so either restore the file or "
+                                "remove the instruction to skip re-verification"))
+    except Exception:
+        pass
+
     # 3. the .txt table's own size against the corpus it claims to cover.
     try:
         _tr = t.get("scored")
