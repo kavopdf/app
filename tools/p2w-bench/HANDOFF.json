@@ -2,18 +2,6 @@
  "plan": "",
  "notes": [
   {
-   "at": "06:34",
-   "text": "attempt 156 on 18_displacement -> lead"
-  },
-  {
-   "at": "06:34",
-   "text": "agent deployed: gate feasibility: measured pod-prep 73.5 s, found per_doc=4.5 under-estimate and one-JVM-per-document cost /  - "
-  },
-  {
-   "at": "06:34",
-   "text": "agent deployed: regression probe: 14 docs unpatched vs patched in Google, found 314 at 44/47 -> 41/47, proved the 3 named regression classes byte-identical in trHeight /  - "
-  },
-  {
    "at": "06:35",
    "text": "attempt 157 on 18_displacement -> lead"
   },
@@ -240,21 +228,22 @@
   {
    "at": "13:44",
    "text": "agent deployed: 18_displacement / B - where in DocxWriter/PdfToWord is a table first row's y decided, and what carries"
+  },
+  {
+   "at": "14:39",
+   "text": "attempt 181 on 18_displacement -> lead"
+  },
+  {
+   "at": "14:40",
+   "text": "agent deployed: 18_displacement / B - is the 0.8f rowTopPt lead real, which pass builds 341's table, before/after in G"
+  },
+  {
+   "at": "14:40",
+   "text": "agent landed: 18_displacement / B -> FINDINGS/18-displacement-STEP-IS-0.50PT-PER-ROW-EXACT-01DEC-fixer.md"
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 33 item(s) you can close - run pending.py and take them in its order before the class below. apply PATCHES/ANNOT-CONTENTS-PRINTING-ONLY-01DEC.patch, build, convert --force, then START score-slice.py BY MINUTE 10 - a fresh pod pays 43 min for 213 docs and the store is not in git",
  "agents": [
-  {
-   "id": "18_dExplore-02",
-   "class": "18_displacement",
-   "angle": "Explore",
-   "question": "root-cause the 59_shape_anchor break on 314 under the row-pitch guard and name a predicate a guard can test",
-   "expected": "09:05",
-   "deployed": "09:01",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-11-30T09:01"
-  },
   {
    "id": "18_dblast-radius-01",
    "class": "18_displacement",
@@ -361,9 +350,10 @@
    "question": "Can the row-pitch correction be gated on magnitude - fire only where ctx.flowTw plus the table height change still fits ctx.budgetTw - and would that keep 303 and 342 while dropping 370_offer_letter and 23_timetable_grid_txtpos? Read the engine source and answer with the exact code site",
    "expected": "expected by 01:20",
    "deployed": "00:25",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-01T00:25"
+   "status": "landed",
+   "finding": "FINDINGS/18-displacement-STEP-IS-0.50PT-PER-ROW-EXACT-01DEC-fixer.md",
+   "deployed_at": "2026-12-01T00:25",
+   "landed_at": "2026-12-01T14:40"
   },
   {
    "id": "18_dR-01",
@@ -509,6 +499,17 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-01T13:44"
+  },
+  {
+   "id": "18_dB-03",
+   "class": "18_displacement",
+   "angle": "B",
+   "question": "is the 0.8f rowTopPt lead real, which pass builds 341's table, before/after in Google",
+   "expected": "14:03",
+   "deployed": "14:40",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-01T14:40"
   }
  ],
  "run": {

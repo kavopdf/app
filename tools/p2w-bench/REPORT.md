@@ -1,42 +1,46 @@
-# Fixer report - 2026-12-01 13:32
+# Fixer report - 2026-12-01 14:39
 
 ```
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 13:32 → running IST · 12 min**
+**01 Dec 2026 · slot 14:39 → running IST · 1 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
 ## Progress
 
-| Check-instances passing | **3321** of 3524 (94.2%) on 81 documents |
-| Check-instances still failing | **203** |
+| Check-instances passing | **5718** of 6059 (94.4%) on 140 documents |
+| Check-instances still failing | **341** |
 | Kept attempts vs documents clean | **18** classes with a kept attempt, **60** documents clean - a kept attempt is progress inside a class, not a finished document |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; run window: RUN.json says this run began at 13:32 vs TIMELINE.jsonl records the claim at 13:19, so the window was reset and the duration is short; subagents: 2 deployed vs no FINDINGS filename carries 18_dB-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Self-check | **every field agrees with its second source** |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **0** — none |
-| **Fixed - Google, every applicable check** | **17** of the **81** re-measured on this engine - **125** of the 206 scored are still on an older engine, and **35** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **3** run(s) for the 125 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **41** of the **140** re-measured on this engine - **66** of the 206 scored are still on an older engine, and **11** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **2** run(s) for the 66 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 212 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (63 still open), not a new class |
+| Working on | `-` - taken from the pending list (63 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 13:32 | **lead** | 0/None | dither of trHeight (240,240,260) built and measured: dy span 26.50->3.74pt, slope 0.036->0.0003, but a pre-existing constant -4pt offset puts every run out (46/47->41/42); offset and slope must land t |
-| 13:40 | **reverted** | 0/None | CORRECTION after this run's agent audited it: the trHeight dither was already refuted 4x in FINDINGS (0 of 13 moved, 18-60-59:68); the 0.75pt grid is law since 29 Nov and hRule-inert since 27 Nov. Wha |
+| 14:39 | **lead** | 0/None | Three Google-measured probes on 341_shipping_manifest via probe-docx.sh (25-36s each). (A) engine FOOT_ROOM_MIN_TW 100->60 admits the rung on all 25 rows and emits trHeight 250 instead of 260: Google |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > The first half of this run built a lever that already existed in the repo and had already been refuted, and
 > this run's own agent found that out at 13:52. The correction is in the FINDINGS file and in the ledger; what
@@ -83,7 +87,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2.3 h ago** |
+| Measured | **3.2 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **210** (98.1%) |
 | Failing at least one check | **4** |
@@ -94,34 +98,24 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-04` | is today's row-pitch finding a duplicate, and has th | 13:41 | - | - |
-| `18_dB-02` | where in DocxWriter/PdfToWord is a table first row's | 13:44 | - | - |
+| `18_dB-03` | is the 0.8f rowTopPt lead real, which pass builds 34 | 14:40 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:32 → running · 12 min |
+| Slot window | 14:39 → running · 1 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 18 |
-| Longest silence | **2.2 min** — from 13:42:13, after `lastmessage.py: running report.py for the numbers` |
-| Silences over 2 min | 1 |
-| Obstacles | 0 cleared · 1 parked, with the evidence to re-open them |
-| Still a wall | delegate_task still returns synchronously on a scheduled run and blocks the turn - BLOCKERS.md has it measured |
+| Tool beats | 12 |
+| Silences over 2 min | 0 |
+| Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| report - the report and the chain | **11 min** | `#####################` |
-| other - not attributed to a tool | **0 min** | `#` |
-
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
-
-- `18_displacement -> lead`
-- `relay: writing report`
-- `relay: report final`
+| report - the report and the chain | **1 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change |

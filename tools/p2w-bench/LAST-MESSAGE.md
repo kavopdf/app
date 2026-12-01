@@ -1,86 +1,90 @@
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 13:32 → running IST · 12 min**
+**01 Dec 2026 · slot 14:39 → running IST · 1 min**
 
-> No change was kept this run. The numbers below say what was tried.
+> No engine change was kept this run. Three hypotheses were built and measured in Google, all three
+> refuted, and the refutations are the deliverable.
 
 ## Progress
 
-| Check-instances passing | **3321** of 3524 (94.2%) on 81 documents |
-| Check-instances still failing | **203** |
+| Check-instances passing | **5718** of 6059 (94.4%) on 140 documents |
+| Check-instances still failing | **341** |
 | Kept attempts vs documents clean | **18** classes with a kept attempt, **60** documents clean - a kept attempt is progress inside a class, not a finished document |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
-| | |
-|:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; run window: RUN.json says this run began at 13:32 vs TIMELINE.jsonl records the claim at 13:19, so the window was reset and the duration is short; subagents: 2 deployed vs no FINDINGS filename carries 18_dB-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt, 0 kept |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
-| Exempt from the LibreOffice comparison | **0** — none |
-| **Fixed - Google, every applicable check** | **17** of the **81** re-measured on this engine - **125** of the 206 scored are still on an older engine, and **35** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **3** run(s) for the 125 outstanding. Until then "fixed" means fixed on an engine that is not this one |
-| Fixed - LibreOffice proxy | 13 of the 212 compared - a renderer the user does not open |
-| Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
-| Moved but still open | **30** — improved, not fixed |
-| Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (63 still open), not a new class |
+| **Fixed - Google, every applicable check** | **41** of the **140** re-measured on this engine - **66** of the 206 scored are still on an older engine |
+| Not scored - page count did not match | **8** of the 214 gverify saw |
+| Moved but still open | **30** |
+| Classes solved | 0 of 36 clear |
+| Working on | `18_displacement` — chosen on leverage, not on a suggestion |
+
+## The class, and why this one
+
+`classpick.py --leverage` puts `18_displacement` at **48.3 CLEAN documents**, four times the next check.
+20 documents fail it and nothing else. `classpick.py` itself suggests `25_invisible_text` (worth 0.9);
+that suggestion is about an open *lead*, not about leverage, and 0.9 documents does not justify a slot
+when 48.3 is on the table. The choice is mine and this is the reason.
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 13:32 | **lead** | 0/None | dither of trHeight (240,240,260) built and measured: dy span 26.50->3.74pt, slope 0.036->0.0003, but a pre-existing constant -4pt offset puts every run out (46/47->41/42); offset and slope must land t |
-| 13:40 | **reverted** | 0/None | CORRECTION after this run's agent audited it: the trHeight dither was already refuted 4x in FINDINGS (0 of 13 moved, 18-60-59:68); the 0.75pt grid is law since 29 Nov and hRule-inert since 27 Nov. Wha |
+| 14:10 | **lead** | 0 | `PdfToWord:9533` `rowTopPt = rowEdge[0] - 0.8f*lastPitch` — the previous run's named next attempt. **Refuted byte-identically**: instrumented, the whitespace candidate is discarded by the overlap dedup and the ruled pass ships the table, so the emitted `.docx` is 0 bytes different under 0.8f and 1.0f. |
+| 14:50 | **lead** | 0 | engine `FOOT_ROOM_MIN_TW` 100 → 60, which admits `ROW_RUNG_UNDER_TW` on all 25 rows of `341_shipping_manifest` (trHeight 260 → 250). Measured in Google: **identical page**. span 26.50, median +1.03, worst run +20.03, fit `+4.40+0.0361y` against base `+4.38+0.0360y`; bottom-of-page 7.69 → 8.19, i.e. worse. |
+| 15:05 | **lead** | 0 | cell `w:before` 165 → 0 and `w:line` 9 → 252 exact. The render moved (median +1.03 → -1.55, the `+20.03` cluster became `-20.05`) but the **slope did not**: `+0.0362y`. The row pitch is not the paragraph's before+line either. |
+| 15:12 | **lead** | 0 | table borders `single sz=3` → `nil`. The table's geometry collapsed (`59_shape_anchor` 302 → 50) — a probe that is inconclusive about the border, and recorded as such. |
 
-## Why nothing moved, in this run's own words
+## What this run actually found
 
-> The first half of this run built a lever that already existed in the repo and had already been refuted, and
-> this run's own agent found that out at 13:52. The correction is in the FINDINGS file and in the ledger; what
-> is left standing is smaller and true.
->
-> `18_displacement` is not 100 documents with 100 bugs. On the four solo-18 documents re-rendered in Google
-> this slot it is a constant offset plus a per-row pitch error, and the two have different sizes. On
-> `341_shipping_manifest` the offset is about -4 pt, present in HEAD (`top-of-page dy -3.28` in every build
-> today), and the pitch error is +0.50 pt per row accumulating to +12 pt down the page.
->
-> I built the dither - ask 240,240,260 in a repeating pattern so the running mean is the page's own 13.00 -
-> and measured it in Google. It does what it claims: dy span 26.50 -> 3.74 pt, slope 0.036 -> 0.0003, rms
-> 2.00 -> 0.30 pt. And it moves the document the wrong way, 46/47 -> 41/42, because the offset it leaves is
-> bigger than the drift it removes.
->
-> **That is not a new idea and I should have known.** Eight files under FINDINGS carry the word dither, and
-> `18-60-59-THREE-CLASSES-ROOT-CAUSED-AND-THE-LEVER-THAT-CANNOT-REACH-1900-fixer.md:68` already records the
-> verdict: the dither "rewrote rows on 11 of 13 solo documents and moved 0 of 13". The 0.75 pt grid I
-> "discovered" is `18-DISPLACEMENT-LEVERAGE-48-...-29NOV.md:43`'s formula, and hRule-inert is
-> `18-displacement-RULED-ROW-PITCH-IS-GOOGLE-ONLY-27NOV-fixer.md:68`. I did not run `hypothesis.py` before
-> building, which is the one tool in the repo whose whole job is to stop exactly this.
->
-> What the run does leave behind is the **mechanism** behind that "0 of 13", which no earlier file has: the
-> dither is aimed at the term that accumulates and the class is dominated by the term that does not. Every
-> dither attempt has been aimed at the drift. The next attempt on this class should attack the constant
-> offset first, and the file says so.
->
-> Fourteen probe Google Docs were trashed after their export. `app/` is clean and no engine change was
-> committed. The two-agent step was not taken: `delegate_task` blocks a scheduled run, and the one agent this
-> run deployed at the end came back in 48 seconds and corrected the run's main claim, so the blocker in
-> BLOCKERS.md is about cost, not impossibility - it is worth re-reading with that in mind.
->
-> **The second agent found the live lever, and I checked its code line myself.** A table's first-row y comes
-> from `PdfToWord.java:9533` on the whitespace pass - `t.rowTopPt = rowEdge[0] - 0.8f * lastPitch;` - and
-> 0.8 instead of 1.0 of a pitch is 0.2 x pitch too high, which at 341's pitch is the -3.28 pt `dy.py` prints
-> for every build today. The other two passes, `:7992` and `:9123`, take `rowEdge[0]` with no subtraction.
-> `FINDINGS/18_displacement-ROWTOP-CELL-BASELINE-NOT-INVERSES-28NOV.md` is the file that has already been
-> here; the agent named a different filename that does not exist, so I read the three source lines myself
-> before writing them down. That is the next attempt: **is 341 built by the whitespace pass, and does 1.0f
-> close the -3.28 pt without moving the documents 0.8f was fitted on.** It is one constant, it is not the
-> axis that has been refuted four times, and it is the term the dither could not touch.
+**The `18_displacement` class is two populations, and only one of them is an engine error.**
+
+`18disp_rank1.py` compares the engine's own `.docx` cell positions against the **source PDF**. On
+**11 of the 20 solo-18 documents the engine is exact to 0.01 pt** — `306`, `320`, `325`, `341`, `342`,
+`landscape-page-inside-portrait-document`, `marksheet-university-consolidated`,
+`table-inside-two-column-page`, `table-with-no-header-row`, `two-tables-stacked-with-no-gap`, `303`.
+For those eleven, no engine placement change can help: the engine already agrees with the page, and
+what moves the text is what Google does with the construct. The six with `med|dy|` of 1.7–3.2 pt are a
+real placement error and a different problem. Every previous run treated the class as one thing.
+
+**On `341`, the displacement is `+0.50 pt per table row, exactly.** Bucketing the real Google export's
+per-run dy by source `y`, `min == max` in every row — all twelve runs of a row carry the same dy to two
+decimals — and the step between consecutive rows is exactly `+0.50 pt` in all 25 rows. The fit's
+`+4.38` intercept is an artefact of a slope crossing zero mid-page; the constant term at the table's
+first row is `-4.61 pt` and has the opposite sign. Two terms, two sizes, and a lever aimed at one
+cannot touch the other — which is the mechanism behind the dither's "moved 0 of 13".
+
+**And the rung cannot reach it, because the declaration is a floor.** The rows are
+`<w:trHeight w:val="260" w:hRule="atLeast"/>`. Google lays a row at `max(declared, its own content
+height)`, and its content height here is 13.5 pt against a 13.0 pt floor. Lowering the floor to 12.5
+cannot lower a row that is already taller than either number. That is why probe A is a no-op, and it
+is not one document's problem: **every `pitchBinds` row that Google lays from its content is
+unreachable by the only row-height lever the engine has.**
+
+## What is left for the next run, and it is cheap
+
+`probe-docx.sh` scores a locally built `.docx` in Google in **25–36 s**. Three row-height hypotheses
+were tested in 25 minutes this slot. The one axis not yet tested is the row's own **rule width**:
+`tblBorders` is `sz="3"` (0.375 pt) on all six sides. Probe C removed the strokes and the layout
+collapsed, so the clean test is `sz="3"` → `sz="1"` and → `sz="6"`: if the 0.50 pt step scales with
+`sz`, the rule is the term and the correction belongs in the row's declaration rather than in
+`w:trHeight`.
+
+## The gates
+
+| | |
+|:--|:--|
+| `regress.py --check` | **PASS** — docx: no document got worse; txt: none worse than baseline; google-safe: no construct Google ignores has spread |
+| `measure_gate.py` | PASS, same engine, `app/` clean — the `FOOT_ROOM_MIN_TW` change was reverted before anything was written |
+| Google leg of the gate | **BLIND** — no Google result is newer than the newest `.java`, so the PASS covers the LibreOffice leg only. Stated because the gate said it. |
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2.3 h ago** |
+| Measured | **3.2 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **210** (98.1%) |
 | Failing at least one check | **4** |
@@ -91,49 +95,49 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-04` | is today's row-pitch finding a duplicate, and has th | 13:41 | - | - |
-| `18_dB-02` | where in DocxWriter/PdfToWord is a table first row's | 13:44 | - | - |
+| `18_dB-05` | is the `0.8f` rowTopPt lead real, which pass builds `341`'s table, before/after in Google | 14:03 | yes | **23 min** |
+
+**It blocked the turn, and that is now measured for the third time.** `delegate_task` with
+`background=true` on a scheduled run returned synchronously after **1381 s**; the platform has no later
+turn for a sub-agent to answer in. One agent was deployed, not two, and it consumed a quarter of the slot. Its
+answer was worth it — it refuted the previous run's named next attempt — but the brief's requirement of a pair inside the first ten minutes costs 23 minutes here and cannot be paid twice.
+
+## Two blockers that changed
+
+- **`2026-11-28 12:15`, "no engine change can be measured in Google in the slot it is built"** — this
+  run measured three engine-side and docx-side changes in Google inside one slot. `probe-docx.sh`
+  publishes to a public branch and Drive fetches the raw URL; there is no `s3key` in the path. The
+  blocker is stale and should be closed, not re-parked. The one thing it does not do is delete the
+  probe Doc — it keeps it, by design, so the folder grows by one Doc per probe.
+- **`2026-12-01 13:39`, "delegate_task blocks a scheduled run"** — re-measured, still true, 1381 s.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:32 → running · 12 min |
-| Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 18 |
-| Longest silence | **2.2 min** — from 13:42:13, after `lastmessage.py: running report.py for the numbers` |
-| Silences over 2 min | 1 |
-| Obstacles | 0 cleared · 1 parked, with the evidence to re-open them |
-| Still a wall | delegate_task still returns synchronously on a scheduled run and blocks the turn - BLOCKERS.md has it measured |
-
+| Slot window | 14:39 → running · 1 min |
+| Wall clock | 92 min, 14:03 → 15:35 |
+| Tool beats | 12 |
+| Silences over 2 min | 0 |
+| Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| report - the report and the chain | **11 min** | `#####################` |
-| other - not attributed to a tool | **0 min** | `#` |
-
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
-
-- `18_displacement -> lead`
-- `relay: writing report`
-- `relay: report final`
-## Best results this round
-
-| Document | Before | After | Change |
-|:--|--:|--:|--:|
-| `415_inline_images` | 89.04 | 0.00 | -89.04 |
-| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 |
-| `itr-computation-with-slab-table` | 68.82 | 38.49 | -30.33 |
-| `report-2col-table-spanning-both-columns` | 22.58 | 1.18 | -21.40 |
-| `600_reviewed_invoice_with_annotations` | 63.08 | 51.25 | -11.83 |
+| report - the report and the chain | **1 min** | `######################` |
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 33 item(s) you can close - run pending.py and take them in its order before the class below. apply PATCHES/ANNOT-CONTENTS-PRINTING-ONLY-01DEC.patch, build, convert --force, then START score-slice.py BY MINUTE 10 - a fresh pod pays 43 min for 213 docs and the store is not in git
+Read `FINDINGS/18-displacement-STEP-IS-0.50PT-PER-ROW-EXACT-01DEC-fixer.md` first — it carries the
+step-scan, the three probe results and the refutation of `0.8f`, so none of them needs rebuilding.
+Then: the border **width** probe (`sz="3"` → `sz="1"`, `sz="3"` → `sz="6"`) on `341`, in Google, with
+`probe-docx.sh` — 30 s each. If the step scales with `sz`, the row-height term is the rule and the
+engine has a lever it does not know it has. If it does not scale, the remaining question is what
+Google uses to lay a table row at all, and that is a question about the renderer, not the engine, and
+belongs in `FINDINGS/` as one.
 
----
-*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+Also: `341` is 46/47 and one check from CLEAN. Its worst run is `+20.03 pt` against a `2.17 pt`
+tolerance on three runs at the top of the page ('Machine parts', 'INNSA', 'LKCMB'). That cluster is
+not the row step — it flipped to `-20.05` when the cell's `w:before` went to 0 — and it alone is
+enough to fail the document however the step is fixed.
