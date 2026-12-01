@@ -1,8 +1,9 @@
 {
-  "baseline_started": 1796118424.007662,
-  "fixer_doing": "corpus-slice: 121 of 121 converted",
-  "fixer_doing_since": 1796118399.9034348,
-  "fixer_last_beat": 1796118399.9034355,
+  "baseline_started": 0,
+  "fixer_doing": "corpus closed 213/213, publishing rank",
+  "fixer_doing_since": 1796120323.41743,
+  "fixer_engine_at_claim": "4fb03904",
+  "fixer_last_beat": 1796120323.4174309,
   "fixer_started": 1796117736.9246228,
   "history": [],
   "phase": "measure",

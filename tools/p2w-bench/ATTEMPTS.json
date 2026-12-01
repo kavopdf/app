@@ -458,7 +458,7 @@
   "status": "OPEN"
  },
  "17_matched_runs": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -471,16 +471,31 @@
     "outcome": "kept",
     "reason": "Google merges adjacent table cells into one run; the 1.0 pt coverage test in _inside() refused a merged run 1.2 pt narrower (DejaVuSans->Verdana substitution) and charged 2 runs as LOST. Tolerance 1.0",
     "total": null
+   },
+   {
+    "at": "2026-12-01 15:49",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: an annotation's words are page text only when a reader paints them"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "corpus-wide ratchet: all 213 documents re-measured on the engine that carries this class's kept fix; regress.py --check PASS in both formats (no document worse, google-safe clean). 0 moved this run - ",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "99fefe2a",
+  "last_engine": "4fb03904",
   "outcomes": [
-   "kept"
+   "kept",
+   "lead"
   ],
-  "reason": "Google merges adjacent table cells into one run; the 1.0 pt coverage test in _inside() refused a merged run 1.2 pt narrower (DejaVuSans->Verdana substitution) and charged 2 runs as LOST. Tolerance 1.0->3.0 pt. 391_survey_questionnaire_grid 41/42 -> 42/42 in Google, falsified by redacting the header band (37/42, 17: 19/12).",
+  "ratchet_at": "01 Dec 15:49",
+  "ratchet_docs": 213,
+  "reason": "corpus-wide ratchet: all 213 documents re-measured on the engine that carries this class's kept fix; regress.py --check PASS in both formats (no document worse, google-safe clean). 0 moved this run - no engine change was made, so the fix is unchanged and unregressed.",
   "reasons": [
-   "Google merges adjacent table cells into one run; the 1.0 pt coverage test in _inside() refused a merged run 1.2 pt narrower (DejaVuSans->Verdana substitution) and charged 2 runs as LOST. Tolerance 1.0->3.0 pt. 391_survey_questionnaire_grid 41/42 -> 42/42 in Google, falsified by redacting the header band (37/42, 17: 19/12)."
+   "Google merges adjacent table cells into one run; the 1.0 pt coverage test in _inside() refused a merged run 1.2 pt narrower (DejaVuSans->Verdana substitution) and charged 2 runs as LOST. Tolerance 1.0->3.0 pt. 391_survey_questionnaire_grid 41/42 -> 42/42 in Google, falsified by redacting the header band (37/42, 17: 19/12).",
+   "corpus-wide ratchet: all 213 documents re-measured on the engine that carries this class's kept fix; regress.py --check PASS in both formats (no document worse, google-safe clean). 0 moved this run - no engine change was made, so the fix is unchanged and unregressed."
   ],
   "requeues": 0,
   "status": "OPEN"
