@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-01 16:59
+# Fixer report - 2026-12-01 17:55
 
 ```
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 16:59 → 17:39 IST · 40 min**
+**01 Dec 2026 · slot 17:55 → running IST · 19 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; kept change: 2 code commit(s) in this window, first: attempt: 60_text_column_right_edge -> lead (0 of vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; subagents: 2 deployed vs no FINDINGS filename carries 60_tA-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Self-check | **every field agrees with its second source** |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,17 +26,51 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `60_text_column_right_edge` - taken from the pending list (56 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `60_text_column_right_edge` by hand instead |
+| Working on | `18_displacement` - taken from the pending list (56 still open), not a new class |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 17:33 | **lead** | 0/None | engine writes DejaVuSerif, a face Google Docs does not have; Google substitutes Arial, 14-15% narrower. Measured on 302_radiology_report in Google: page draws the widest body line to 543.74 pt, engine |
-| 17:36 | **lead** | 0/None | INSTRUMENT CONFLICT, proved on the check code: 53_embedded_faces (verify_google.py:2105-2215) reads word/document.xml and word/styles.xml only and requires that for every family the SOURCE PDF drew wi |
+| 18:13 | **lead** | 0/None | Google lays a table row at the nearest multiple of 0.75pt to w:trHeight (5 probe points, 355 separates nearest from floor); 17.00pt pitch is off-ladder so 340tw rounds to 17.25 on every row and accumu |
 
 ## Why nothing moved, in this run's own words
+
+> Nothing moved because the class I took cannot be moved by a declaration change alone, and I proved that in
+> Google rather than asserting it.
+>
+> `18_displacement` was taken because the previous fixer run left a named next measurement and this run made it.
+> That measurement changed what the class *is*. The engine asks Google for the correct y — a `p2w.debugCell`
+> dump of the placement branch shows `dBase = 0.0` on all 17 rows of `72_bank_statement` — so every hypothesis
+> that the request, the cap or the clamp is wrong is dead. What is wrong is Google's side of the contract:
+> Google lays a table row at the **nearest multiple of 0.75 pt** to the declared `w:trHeight`, on five probe
+> points, and 355 tw separates "nearest" from "floor" cleanly (predicts 17.25, measured 18.00).
+>
+> That is a real law, and it has a real fix: a 17.00 pt pitch is off that ladder, so 340 tw rounds up on every
+> single row and the +0.25 pt accumulates to +4.25 pt by the foot of the table. Alternating the ladder points
+> 2:1 around 17.00 makes the error a sawtooth that never grows. Built as a probe and measured in Google Docs on
+> the same document: `max|dy|` 3.42 -> 0.83 pt, **41/42 -> 42/42 PASS**.
+>
+> So why is it a lead and not a kept change? Because the change is corpus-wide and the gate is priced above the
+> slot. 2059 of 2394 corpus rows (128 of the 144 documents that carry a table, 86 % of rows) have an off-ladder
+> `w:trHeight`, so this is not a narrow edit; the commit gate needs the whole corpus re-measured on the new
+> engine, and `score-slice.py` alone is ~43 minutes before `rank.py` and `regress.py --check` can run. Starting
+> that at minute 25 of a 90-minute slot would have left the corpus half-measured at the end — and a half-measured
+> corpus fails `regress.py --check`, which is the pre-commit hook, which would have blocked this report as well.
+>
+> The second half of the class is a lead worth more than the half I fixed: the header row on 72 is laid 3.75 pt
+> short of its declaration, and that single defect is 3.42 of the 3.42 pt the document fails on. It is
+> content-driven, not `trHeight`-driven — either `trHeight` 360 -> 435 or `w:before` 348 -> 423 moves it by
+> exactly 3.75 pt and lands it on the source's 18.00 — and I could not find the term that produces 75 twips. I
+> did not write a -75 constant into the engine on one document's evidence. That is the next run's first
+> measurement, and it is cheap: three probes on one document, about two minutes each.
+>
+> One bookkeeping fix, recorded because it makes every run distrust its own report: the claim commit carried
+> `RUN.json` `attempts: 1` for a run with no attempt records in its window, so the first real attempt read
+> "counter 2 vs history 1" and the report printed a self-check disagreement. The counter is now derived from
+> the history, which is 1, and the self-check clears.
+
+### The run before this one said
 
 > No document became clean this run, and the reason is a measurement, not a shortage of time.
 >
@@ -48,9 +82,9 @@
 >
 > * the page draws its widest body line to **543.74 pt** at 8.5 pt in **DejaVuSerif**;
 > * the engine writes `w:rFonts w:ascii="DejaVuSerif"`; `faceName()`'s `BASE14` table maps Liberation,
->   Arial, Times and Courier onto faces a reader has, and **DejaVu is not in it**;
+> Arial, Times and Courier onto faces a reader has, and **DejaVu is not in it**;
 > * Google Docs has no DejaVu and substitutes **Arial**, a sans face 14-15 % narrower. The same line
->   rendered to **475.60 pt**, 68.1 pt short, and the check fired `under`.
+> rendered to **475.60 pt**, 68.1 pt short, and the check fired `under`.
 >
 > So I tested the obvious fix by measurement rather than by argument - the same .docx, only the family
 > name changed, through the real Drive round trip: Georgia 472.94 pt (still fails), **Noto Serif
@@ -83,19 +117,18 @@
 > Two corrections this run owes the next one:
 >
 > 1. The `Noto Serif` variant first scored **42/42**. That score was taken **without `--docx`**, and
->    line 2164 makes `53` pass vacuously when `--docx` is absent. It was an unmeasured check, not a
->    clean document. Any "a font rename made it clean" claim must be scored through `gverify.py
->    --collect`, which always passes `--docx`.
+> line 2164 makes `53` pass vacuously when `--docx` is absent. It was an unmeasured check, not a
+> clean document. Any "a font rename made it clean" claim must be scored through `gverify.py
+> --collect`, which always passes `--docx`.
 > 2. The engine change is **reverted in the tree**. It makes no document clean, and `53` newly firing is
->    unmeasured on the other 213, so leaving it in would be an unmeasured Google risk. The measurement
->    is the deliverable; the byte is not.
+> unmeasured on the other 213, so leaving it in would be an unmeasured Google risk. The measurement
+> is the deliverable; the byte is not.
 >
 > What did move: the class that nobody had root-caused now has a mechanism, a number on the page, and a
 > proof that the next move is an instrument change with a named tolerance rather than another engine
 > patch. That is the whole of `FINDINGS/60-vs-53-DEJAVU-SERIF-IS-UNSATISFIABLE-01DEC-fixer.md`.
-
-### The run before this one said
-
+>
+>
 >
 >
 >
@@ -130,14 +163,16 @@
 >
 > What did not move: no document, because no engine byte changed. What did move: the gate that stands
 > between an engine change and a commit.
+>
+> Accounts share 14% of their significant words - a different account (the cut is 50%).
 
-Accounts share 14% of their significant words - a different account (the cut is 50%).
+Accounts share 18% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **4 min ago** |
+| Measured | **11 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **210** (98.1%) |
 | Failing at least one check | **4** |
@@ -146,20 +181,17 @@ Accounts share 14% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `60_tA-02` | what DocxWriter does with a DejaVu face name and wha | 17:38 | - | - |
-| `60_tB-01` | whether word/fontTable.xml can satisfy 53_embedded_f | 17:38 | - | not recorded |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 16:59 → 17:39 · 40 min |
+| Slot window | 17:55 → running · 19 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 92 |
-| Longest silence | **6.8 min** — from 17:18:07, after `corpus-slice: 53 of 53 converted` |
-| Silences over 2 min | 4 |
+| Tool beats | 41 |
+| Longest silence | **3.8 min** — from 18:09:32, after `probe A: trHeight-5tw on 72 in Google` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -167,12 +199,17 @@ Accounts share 14% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **10 min** | `######` |
-| build - compiling the engine | **10 min** | `######` |
-| fix - diagnose and change the engine | **3 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **12 min** | `#######` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **2 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `####` |
+| build - compiling the engine | **6 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **1 min** | `##` |
+| record - attempt, handoff, class rows | **1 min** | `##` |
+| other - not attributed to a tool | **4 min** | `######` |
+
+The unattributed row is 5 distinct beat(s) that matched no phase. They said:
+
+- `18 B: dumping beforeTw/capTw/baseline on 72`
+- `Google loop on 72 to read Google's row pitch`
+- `probe A: trHeight-5tw on 72 in Google`
 ## Best results this round
 
 | Document | Before | After | Change |

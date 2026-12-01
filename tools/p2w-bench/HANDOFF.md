@@ -52,7 +52,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `09:41` attempt 21 on t12_word_invention -> lead (1/214 moved)
 - `11:02` agent deployed: 18_displacement / A - measure Google's page-1 top drop on two solo-18 documents by Drive render
 - `11:02` agent deployed: 60_text_column_right_edge / A - root-cause the largest class with no verdict
 - `11:04` attempt 22 on t12_word_invention -> kept
@@ -77,6 +76,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:38` agent deployed: 60_text_column_right_edge / B - whether word/fontTable.xml can satisfy 53_embedded_faces and what the check actu
 - `17:38` agent landed: 60_text_column_right_edge / A -> FINDINGS/60-vs-53-DEJAVU-SERIF-IS-UNSATISFIABLE-01DEC-fixer.md
 - `17:38` agent landed: 60_text_column_right_edge / B -> FINDINGS/60-vs-53-DEJAVU-SERIF-IS-UNSATISFIABLE-01DEC-fixer.md
+- `18:13` attempt 182 on 18_displacement -> lead
 
 ## Where the rest of the state lives
 

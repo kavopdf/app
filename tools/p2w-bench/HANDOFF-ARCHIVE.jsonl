@@ -736,3 +736,4 @@
 {"_list": "agents", "_entry": {"id": "uploResearch-01", "class": "upload-ceiling", "angle": "Research", "question": "is the 120KB upload ceiling real, and how do the 3 over-ceiling documents get measured", "expected": "a tested route for every document", "deployed": "11:17", "status": "running", "finding": "", "deployed_at": "2026-11-30T11:17"}}
 {"_list": "notes", "_entry": {"at": "11:17", "text": "agent deployed: upload-ceiling / Research - is the 120KB upload ceiling real, and how do the 3 over-ceiling documents get me"}}
 {"_list": "notes", "_entry": {"at": "11:17", "text": "agent deployed: row-pitch / Explore - measure what the guarded row-pitch patch buys and costs, document by document"}}
+{"_list": "notes", "_entry": {"at": "12:36", "text": "attempt 161 on 18_displacement -> lead"}}

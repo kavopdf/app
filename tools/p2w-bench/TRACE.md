@@ -6,7 +6,6 @@
 | 26 Nov 19:24 | fixer | build-engine | engine built in 40s |
 | 26 Nov 19:31 | fixer | build-engine | started |
 | 26 Nov 19:31 | fixer | build-engine | engine built in 46s |
-| 26 Nov 22:52 | fixer | build-engine | started |
 | 26 Nov 22:52 | fixer | build-engine | engine unchanged, compile skipped |
 | 26 Nov 22:57 | fixer | build-engine | started |
 | 26 Nov 22:57 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +405,4 @@
 | 01 Dec 16:59 | fixer | claim | fixer claimed the slot |
 | 01 Dec 17:33 | fixer | attempt | 60_text_column_right_edge -> lead (0/? moved) |
 | 01 Dec 17:37 | fixer | attempt | 60_text_column_right_edge -> lead (0/? moved) |
+| 01 Dec 18:13 | fixer | attempt | 18_displacement -> lead (0/? moved) |
