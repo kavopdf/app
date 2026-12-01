@@ -1,6 +1,3 @@
-| 28 Nov 03:24 | fixer | attempt 18_displacement -> lead (0/? moved) |
-| 28 Nov 03:28 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 28 Nov 03:40 | fixer | attempt 63_table_rows -> lead |
 | 28 Nov 04:00 | fixer | slot claimed - fixer running |
 | 28 Nov 04:27 | fixer | attempt 63_table_rows -> lead |
 | 28 Nov 04:29 | fixer | attempt 63_table_rows -> lead |
@@ -199,3 +196,5 @@
 | 01 Dec 05:29 | fixer | attempt 04_chars_missing -> lead (0/? moved) |
 | 01 Dec 06:52 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 01 Dec 06:57 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 01 Dec 07:19 | fixer | slot claimed - fixer running |
+| 01 Dec 07:27 | fixer | attempt t12_word_invention -> lead (0/? moved) |

@@ -1,0 +1,33 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+index ad56dac..baf1bef 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
++++ b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+@@ -957,6 +957,15 @@ public final class PdfToWord {
+                 if (flat.contains(ar.text.replaceAll("\\s+", " ").toLowerCase(Locale.ROOT))) {
+                     continue;
+                 }
++                // NOR AGAIN WHAT ITS OWN APPEARANCE DRAWS. The content-stream test above cannot
++                // see an appearance stream, so a stamp whose /AP /N prints "APPROVED" and whose
++                // /Contents says "Approved" passed it and was written twice - measured on
++                // 600_reviewed_invoice_with_annotations, whose .txt carried "Approved" on line 3
++                // while the page draws it in the stamp. The form-value loop above has applied
++                // exactly this guard since 21 Nov; this loop was the one place it was missing.
++                if (drawnByAppearance(apDrawn, ar.text)) {
++                    continue;
++                }
+                 Para p = new Para();
+                 p.runs.add(ar);
+                 p.top = 0;
+@@ -2460,6 +2469,12 @@ public final class PdfToWord {
+                 if (ann == null || ann.isHidden()) continue;
+                 if (ann instanceof com.tom_roush.pdfbox.pdmodel.interactive.annotation
+                         .PDAnnotationWidget) continue;      // its /V was already read
++                // A STICKY NOTE NEVER PRINTS. /Text is a comment: the reader shows its body in
++                // a panel and draws an icon on the page. Hoisting /Contents put "Rate for HSN
++                // 8536 confirmed with PO." into 600's .txt as body text, which the page does
++                // not show - 7 invented words. The appearance reader above already draws the
++                // icon; the words are not the page's.
++                if ("Text".equals(ann.getSubtype())) continue;
+                 String c = ann.getContents();
+                 if (c == null || c.trim().isEmpty()) continue;
+                 float[] style = appearanceStyle(ann);

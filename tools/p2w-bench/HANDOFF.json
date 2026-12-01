@@ -3,10 +3,6 @@
  "notes": [
   {
    "at": "23:46",
-   "text": "agent deployed: gate-producer-leg / Explore - find why regress.py --check's third leg is starved and where rank.py is called"
-  },
-  {
-   "at": "23:46",
    "text": "agent landed: 18_displacement / Research -> FINDINGS/GOOGLE-RENDER-ROUTE-29NOV.md"
   },
   {
@@ -240,6 +236,10 @@
   {
    "at": "07:27",
    "text": "t12 half of 600 proven: 7/8 -> 8/8, blast radius 1 of 214 (annotation census). Lead, not landed: PdfToWord moves both formats, full rescore is 43 min from an empty store"
+  },
+  {
+   "at": "07:27",
+   "text": "attempt 17 on t12_word_invention -> lead"
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 34 item(s) you can close - run pending.py and take them in its order before the class below. apply PATCHES/ANNOT-CONTENTS-PRINTING-ONLY-01DEC.patch, build, convert --force, then START score-slice.py BY MINUTE 10 - a fresh pod pays 43 min for 213 docs and the store is not in git",

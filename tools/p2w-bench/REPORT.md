@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-01 05:29
+# Fixer report - 2026-12-01 07:19
 
 ```
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 05:29 → 06:57 IST · 1h 28m**
+**01 Dec 2026 · slot 07:19 → running IST · 0 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 7.7 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 8.1 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.93%** — mean 6.15 → 7.25 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -27,37 +27,28 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (64 still open), not a new class |
+| Working on | `-` - taken from the pending list (65 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 05:29 | **lead** | 0/None | t12_word_invention is a duplicated container, not invented text: TxtWriter dedupes consecutive paragraph lines (TxtWriter.java:565-568) but never hands that ledger to appendTable, so a run the model p |
-| 06:52 | **lead** | 0/None | guarded 30NOV patch re-measured: 5 of 6 solo-18 docs worse in LibreOffice (303 0.00->0.62, 341 0.00->7.55), 0 better. HALFPAIR variant built and refuted: 3 worse, 0 better (324 0.00->4.81, 341 0.00->6 |
 
 ## Why nothing moved, in this run's own words
 
-> I took `18_displacement` on purpose, not from the rotation. It is the largest docx class in the corpus - 23 documents fail it alone, and 26 more fail it alongside `59_shape_anchor` (which the 24 Nov root-cause says is 18 charged a second time), `60_text_column_right_edge`, `27_text_off_page` and `53_embedded_faces`. No other single construct is attached to that many failures. The question I asked before starting was the one the charter asks: if this works, which documents become CLEAN? The answer was 23.
->
-> Nothing moved, and the reason is not that the patch was hard. It is that the patch was already written, already measured in Google, and already known to buy 2 documents - and nobody had priced it against the renderer the gate actually reads.
->
-> **What I found.** `PATCHES/ROW-BORDER-PAIR-GUARDED-30NOV.patch` was measured in Google on 30 Nov and made `303_discharge_summary` and `342_packing_list` clean (46/47 -> 47/47). It was then reverted, and the revert reason on record was a stamp mismatch - "table measured on f4ce54f257d15f1c, the tree is 072b500a4f61de28". That reads like a bookkeeping refusal. It is not. Re-measured today with the gate's own scorer, with the harness validated first (HEAD reproduces `RANKING.csv` for 303 exactly at 1.31 / 0.0 / 1.92), the patch makes **5 of the 6 documents that fail 18_displacement alone worse in LibreOffice and none better**: 303 0.00 -> 0.62, 320 0.00 -> 0.47, 342 0.00 -> 2.08, 341 0.00 -> 7.55, 306 1.11 -> 1.64. `regress.py` refuses a share@5px that goes up. So the 43-minute rescore the 30 Nov handoff budgeted for would have ended in REFUSED, not in a commit, and the next run would have spent its slot discovering that.
->
-> **Then I tried the obvious repair, and it failed for a structural reason.** A half-pair, no-fill-back variant (`PATCHES/ROW-BORDER-PAIR-HALFPAIR-01DEC.patch`) is three times better than the 30NOV patch on 303 and still no better than HEAD, and over six documents it is 3 worse, 0 better, 3 unchanged (324 0.00 -> 4.81, 341 0.00 -> 6.92). Reading the rule positions out of the LibreOffice PDFs explains why, and this is the part worth carrying forward: **LibreOffice charges half the border pair only when the cell content is the binding term, and nothing when the `w:trHeight` floor binds; Google charges the full pair always.** With `M = max(trHeight, content)` the two renderers differ by at least half a pair per row whatever the engine writes. There is no `w:trHeight` value that satisfies both. HEAD's floor binds on 303, which is why HEAD is already exact in LibreOffice there (pitch 15.00 pt, the source's own 15.00 pt) and why every subtraction is a pure loss.
->
-> That is a closed line, and closing it is the result. The lead it leaves is a different construct, not a different constant: take the pair out of the row's border-box entirely - a borderless row plus a drawn rule - so there is no pair for either renderer to charge. Neither agent tested it. That is where the next run should start, and it should start with one document.
->
-> **And I fixed an instrument, because the instrument was telling runs to do the thing I just refuted.** The handoff's next-run block still said "LAND THE GUARDED PATCH - it is Google-verified and nothing else is this close. Do NOT spend the slot re-verifying it." I rewrote it with today's measurement. While doing that, the self-check flagged my own findings file as "not in the repository" - and it was tracked. The check joined every path to `tools/p2w-bench/`, but `FINDINGS/` has lived at the repo root since 27 Nov (152 tracked files); `tools/p2w-bench/FINDINGS/` is the older archive. So the check reported a false positive on every `FINDINGS/` reference the handoff made, including the one that mattered. A self-check that cries wolf is one runs learn to skip. Fixed to resolve against the repo root first, then `HERE`. Measured: disagreements 4 -> 3, `next-run evidence` 1 -> 0. Negative control, checked outside the edited file: a genuinely missing path is still reported.
->
-> **What I did not do.** I did not commit an engine change, so no document moved and no attempt is recorded as kept. The half-pair patch is on disk as evidence and not applied, because applying it would fail the gate. And I could not measure Google directly - neither agent had a Drive round trip - so every Google number above is quoted from committed findings rather than re-derived. The one worth re-taking: whether 303 and 342 are still clean in Google on the current engine `a05b20eb`. The only Google evidence is on the deleted engine `072b500a4f61de28`, and HEAD's `b78ac1bf` reverted the `cellBeforeTw` line the patch fed, so the recorded result describes a `.docx` HEAD can no longer produce. That is a one-document measurement and it should be first, because if it fails, the +2 that justified the whole patch was never real.
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
+
+> Nothing moved because the only thing measured was refused by the gate, and the refusal is correct under the
+> rules as written. The patch converts 2 documents from open to CLEAN in Google and, in doing so, moves 21
+> documents up in the LibreOffice proxy - including the 2 it fixes. Two renderers disagree about what
+> "worse" means, the gate ratchets on the one the user does not open, and the patch loses. The honest
+> conclusion is that `18_displacement`'s guarded patch is **not landable through this gate** and should be
+> moved out of the "land it, nothing else is this close" slot in the handoff until the ratchet and the prize
+> share a renderer.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **7.7 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **209** (97.7%) |
 | Failing at least one check | **5** |
@@ -66,32 +57,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dStatus-01` | Determine the exact status of the guarded 30NOV row- | 00:30 | - | - |
-| `18_dHalfpair-02` | Build and measure a half-pair, no-fill-back variant  | 00:31 | - | - |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 05:29 → 06:57 · 1h 28m |
+| Slot window | 07:19 → running · 0 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 51 |
-| Longest silence | **49.1 min** — from 06:03:51, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
+| Tool beats | 4 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| build - compiling the engine | **5 min** | `#` |
-| fix - diagnose and change the engine | **49 min** | `############` |
-| measure or build - a conversion, screen or compile writes no beacon | **28 min** | `#######` |
-| report - the report and the chain | **2 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change |

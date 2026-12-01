@@ -16272,3 +16272,7 @@
 {"t": 1796090259.677275, "ist": "07:27:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796090263.4235277, "ist": "07:27:43", "ev": "beat", "d": "relay: recording lead, running gate"}
 {"t": 1796090271.5754836, "ist": "07:27:51", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796090275.628114, "ist": "07:27:55", "ev": "attempt", "d": "t12_word_invention -> lead"}
+{"t": 1796090275.7592616, "ist": "07:27:55", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796090275.8517003, "ist": "07:27:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796090276.4812474, "ist": "07:27:56", "ev": "beat", "d": "classrow.py: refreshing the class file"}
