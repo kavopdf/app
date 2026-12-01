@@ -15,7 +15,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 4 deployed vs no FINDINGS filename carries 00_pA-01, 00_pB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |

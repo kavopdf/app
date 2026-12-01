@@ -15,7 +15,7 @@
    "ran": "in-turn",
    "duration_s": 1428,
    "goal": "root-cause the 8 page_count_refused documents",
-   "result": "FINDINGS/PAGECOUNT-8-FOUR-MECHANISMS-01DEC-agent.md - four mechanisms; Google implements neither exact line rule nor exact row height"
+   "result": "FINDINGS/00_pA-01-PAGECOUNT-8-FOUR-MECHANISMS-01DEC.md - four mechanisms; Google implements neither exact line rule nor exact row height"
   },
   {
    "name": "furniture-one-paragraph",
@@ -25,7 +25,7 @@
    "ran": "in-turn",
    "duration_s": 1505,
    "goal": "coalesce the hairline furniture paragraphs and measure the Google page count",
-   "result": "FINDINGS/PAGECOUNT-M2-FURNITURE-COALESCED-MEASURED-01DEC-agent.md - 63/47 paragraphs -> one carrier each, 1288 paragraphs removed corpus-wide, 2 pages -> 1 under Google's rewrite; patch in PATCHES/"
+   "result": "FINDINGS/00_pB-01-FURNITURE-COALESCED-MEASURED-01DEC.md - 63/47 paragraphs -> one carrier each, 1288 paragraphs removed corpus-wide, 2 pages -> 1 under Google's rewrite; patch in PATCHES/"
   },
   "00_pA-01",
   "00_pB-01"

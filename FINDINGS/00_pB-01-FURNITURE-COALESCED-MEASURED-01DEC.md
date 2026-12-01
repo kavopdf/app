@@ -31,7 +31,7 @@ unpatched output.
 
 LibreOffice is 1 page before and 1 page after on both — which is exactly why LibreOffice cannot see this
 defect. Rewriting every `w:line="1" w:lineRule="exact"` to `w:line="14.4" w:lineRule="auto"` (the
-transformation `FINDINGS/PAGECOUNT-8-FOUR-MECHANISMS-01DEC-agent.md` records from Google's own re-export)
+transformation `FINDINGS/00_pA-01-PAGECOUNT-8-FOUR-MECHANISMS-01DEC.md` records from Google's own re-export)
 and rendering in LibreOffice:
 
 | document | unpatched | patched |
