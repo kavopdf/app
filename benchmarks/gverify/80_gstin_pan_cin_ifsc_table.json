@@ -2,7 +2,7 @@
  "name": "80_gstin_pan_cin_ifsc_table",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-01T04:03:58",
+ "at": "2026-12-01T09:25:06",
  "passed": 35,
  "total": 42,
  "failed": [
@@ -23,6 +23,6 @@
   ],
   "runs_matched": 62
  },
- "engine": "a05b20eb05fe0fc8",
- "checks": "390200-1796097172"
+ "engine": "2d7332b40254490c",
+ "checks": "390200-1796115477"
 }

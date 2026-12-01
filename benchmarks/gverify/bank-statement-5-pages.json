@@ -2,7 +2,7 @@
  "name": "bank-statement-5-pages",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-01T02:10:04",
+ "at": "2026-12-01T09:25:27",
  "passed": 42,
  "total": 47,
  "failed": [
@@ -25,6 +25,6 @@
   ],
   "runs_matched": 585
  },
- "engine": "a05b20eb05fe0fc8",
- "checks": "390200-1796090075"
+ "engine": "2d7332b40254490c",
+ "checks": "390200-1796115477"
 }

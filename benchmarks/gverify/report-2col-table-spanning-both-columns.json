@@ -2,7 +2,7 @@
  "name": "report-2col-table-spanning-both-columns",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-01T02:12:24",
+ "at": "2026-12-01T09:27:30",
  "passed": 47,
  "total": 47,
  "failed": [],
@@ -13,6 +13,6 @@
   "bad_pages": [],
   "runs_matched": 90
  },
- "engine": "a05b20eb05fe0fc8",
- "checks": "390200-1796090075"
+ "engine": "2d7332b40254490c",
+ "checks": "390200-1796115477"
 }

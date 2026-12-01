@@ -1,23 +1,21 @@
-**gverify — the Google renderer pass**
+**gverify — the Google side is complete**
 
-Stage: **measure-google**. 183 of 214 corpus documents now carry a Google result — 175 scored, 8 refused on page count. `--plan` prints `0 to go`, so the Google backlog on this engine is closed.
+Stage: **classify** (changed from measure-google). 214 of 214 corpus documents now carry a Google result — 206 scored, 8 refused on page count. `--plan` prints `0 to go`. The measurement pass is finished; this cron's last deliverable is the capability table, and it is written.
 
-This run measured every document the plan listed and closed the gap; each result carries the current engine and check stamps, so none of them is stale.
+**Google alone, 214 measured**
 
-**Google alone, 183 measured**
-
-- 48 pass every check offered
-- 127 fail at least one
+- 52 pass every check offered
+- 154 fail at least one
 
 Top five failing checks, by documents failing:
 
 | check | docs |
 |---|---:|
-| `18\_displacement` | 87 |
-| `04\_chars\_missing` | 46 |
-| `59\_shape\_anchor` | 40 |
-| `60\_text\_column\_right\_edge` | 39 |
-| `13\_text\_colours` | 26 |
+| `18\_displacement` | 107 |
+| `04\_chars\_missing` | 54 |
+| `59\_shape\_anchor` | 49 |
+| `60\_text\_column\_right\_edge` | 48 |
+| `13\_text\_colours` | 32 |
 
 **Both renderers, 206 documents**
 
@@ -26,8 +24,19 @@ Top five failing checks, by documents failing:
 | LibreOffice | 88 of 206 |
 | Google Docs | 52 of 206 |
 
-LibreOffice sits on the engine in the tree for 206 of 206 pairs, Google for 175 of 206. `--lo-stale` found 0 stale, so the LibreOffice half needed nothing this run.
+Both halves are on the engine in the tree for 206 of 206 pairs, so every pair is a same-engine comparison and the table is safe to act on.
 
-STEP 4 is not due — the stage is still measure-google. `--matrix` already shows where the two disagree: `32\_stroke\_lines` is LibreOffice 0, Google 4, the floating-drawing construct already written up in FINDINGS.
+**The capability table** is committed at `benchmarks/GOOGLE-VS-LIBREOFFICE.md`. Where Google is strictly worse, the construct that carries it:
 
-Engine code untouched. 206 pairs committed with the Google results.
+| check | LibreOffice | Google |
+|---|---:|---:|
+| `04\_chars\_missing` | 2 | 54 |
+| `60\_text\_column\_right\_edge` | 15 | 48 |
+| `13\_text\_colours` | 1 | 32 |
+| `45\_char\_accuracy` | 1 | 32 |
+| `44\_header\_footer` | 0 | 19 |
+| `46\_text\_crossing\_rule` | 0 | 11 |
+
+`14\_filled\_shapes` is the one check that runs the other way — LibreOffice fails it on 3 documents, Google on 0.
+
+This is my last act on this pass: classify and fix belong to the other crons. Engine code untouched.

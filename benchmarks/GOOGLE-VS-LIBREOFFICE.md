@@ -7,7 +7,7 @@ Same source PDF, same instrument. Only the renderer differs.
 
 ## Which engine each half was measured on
 
-    engine in the tree : a05b20eb05fe0fc8
+    engine in the tree : 2d7332b40254490c
     Google on it       : 206 of 206 pairs
     LibreOffice on it  : 206 of 206 pairs
 
@@ -17,16 +17,16 @@ Same source PDF, same instrument. Only the renderer differs.
 |---|---:|---:|---|
 | `04_chars_missing` | 2 | 54 | **Google** |
 | `60_text_column_right_edge` | 15 | 48 | **Google** |
-| `45_char_accuracy` | 2 | 33 | **Google** |
 | `13_text_colours` | 1 | 32 | **Google** |
+| `45_char_accuracy` | 1 | 32 | **Google** |
 | `17_matched_runs` | 2 | 26 | **Google** |
 | `44_header_footer` | 0 | 19 | **Google** |
 | `18_displacement` | 89 | 107 | **Google** |
 | `26_text_overlap` | 3 | 19 | **Google** |
 | `27_text_off_page` | 2 | 17 | **Google** |
-| `47_margins` | 15 | 27 | **Google** |
+| `47_margins` | 14 | 26 | **Google** |
 | `46_text_crossing_rule` | 0 | 11 | **Google** |
-| `59_shape_anchor` | 39 | 48 | **Google** |
+| `59_shape_anchor` | 39 | 49 | **Google** |
 | `43_within_10pt_x` | 7 | 13 | **Google** |
 | `10_font_sizes` | 0 | 6 | **Google** |
 | `23_line_pitch` | 0 | 4 | **Google** |
@@ -42,9 +42,9 @@ Same source PDF, same instrument. Only the renderer differs.
 | `05_chars_extra` | 3 | 3 | same |
 | `62_table_columns` | 3 | 3 | same |
 | `34a_span_size_match` | 2 | 2 | same |
-| `28_clipped_at_edge` | 1 | 1 | same |
 | `37_super_subscript` | 1 | 1 | same |
 | `40_link_targets` | 1 | 1 | same |
+| `50_annotation_text` | 1 | 1 | same |
 | `51_field_values` | 1 | 1 | same |
 | `52_outline` | 1 | 1 | same |
 | `64_table_span_across` | 1 | 1 | same |
@@ -65,12 +65,3 @@ Same source PDF, same instrument. Only the renderer differs.
 
 * `14_filled_shapes` - 3 documents
 
-
-## What carries a disagreement - the two already measured
-
-* `32_stroke_lines` - a rule is emitted as a floating `<w:drawing>`; Google drops the shape and keeps
-  the anchor. See `FINDINGS/RULES-ARE-DRAWINGS-GOOGLE-DROPS-THEM.md`.
-* `05_chars_extra` - the same anchor, counted as a character.
-
-Every other row above is a measurement, not a diagnosis: this table says which check Google fails on
-how many documents. The construct behind a row is named only after it has been measured.
