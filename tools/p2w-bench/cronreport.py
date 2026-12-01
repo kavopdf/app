@@ -369,8 +369,7 @@ def baseline():
 
     L = ["# P2W Baseline - Run Report", "",
          "**%s · %s IST**" % (d, t), "",
-         "> %d of %d documents are at or under 1%% share@5px in LibreOffice. The corpus is %.1f%% closer to the 15 Nov baseline"
-         " than it started." % (fixed, total, gain), "",
+         "> %d of %d documents are at or under 1%% share@5px in LibreOffice. %s" % (fixed, total, _closer(gain)), "",
          "## Corpus", "",
          "| | |", "|:--|--:|",
          "| Documents | **%d** |" % total,
@@ -381,7 +380,7 @@ def baseline():
          "| Google measured | **%d** of %d |" % (scored, total),
          "| Google clean | **%d** |" % gclean,
          "", "## Against the 15 Nov baseline", "",
-         "| | baseline | now | |", "|:--|--:|--:|:--|",
+         "| | baseline | now | change |", "|:--|--:|--:|--:|",
          "| mean share@5 | %.2f | **%.2f** | %+.2f%% |" % (mean_base, mean_now, -gain),
          "| documents improved at all (any fall) | | **%d** | |" % improved,
          "| regressions | | **%d** | %s |" % (len(worse), "none" if not worse else "LOOK"),
@@ -688,6 +687,27 @@ def numbers(cron):
     for m in re.finditer(r"\d+(?:\.\d+)?", text):
         out.append(m.group(0))
     return "\n".join(sorted(set(out)))
+
+
+def _closer(gain):
+    """One sentence that is true whichever way the corpus moved.
+
+    `gain` is (base - now) / base, so it is POSITIVE when the mean fell and NEGATIVE when it rose. The
+    quote used to read "The corpus is %.1f%% closer ..." with the raw value, which printed
+    "-23.4% closer" whenever the corpus had moved the wrong way - a negative "closer", which says
+    nothing. Measured on the 01 Dec 14:52 baseline: mean share@5 6.15 -> 7.59, gain -23.41, and the
+    report's first line read "The corpus is -23.4% closer to the 15 Nov baseline than it started"
+    while the table directly below it said +23.41%.
+
+    A reader takes the pull-quote as the headline and never reaches the table, so the one number a run
+    is judged by said the opposite of what happened.
+    """
+    if abs(gain) < 0.05:
+        return "The corpus is level with the 15 Nov baseline."
+    if gain > 0:
+        return ("The corpus is %.1f%% closer to the 15 Nov baseline than it started." % gain)
+    return ("The corpus is %.1f%% FURTHER from the 15 Nov baseline than it started."
+            % (-gain))
 
 
 def main(argv):
