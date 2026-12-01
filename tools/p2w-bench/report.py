@@ -1582,9 +1582,23 @@ def main(argv):
     L.append("")
     try:
         _cp, _ct, _cn = check_instances()
-        _pct = (100.0 * _cp / _ct) if _ct else 0.0
-        L.append("| Check-instances passing | **%d** of %d (%.1f%%) on %d documents |" % (_cp, _ct, _pct, _cn))
-        L.append("| Check-instances still failing | **%d** |" % (_ct - _cp))
+        if not _cn:
+            # "0 of 0 (0.0%) on 0 documents" IS NOT A MEASUREMENT, IT IS AN EMPTY SET PRINTED AS A SCORE.
+            #
+            # check_instances() keeps only rows stamped with the engine in the tree. Measured 1 Dec 05:11:
+            # the tree had moved to a05b20eb05fe0fc8 while every Google row was still on f4ce54f257d15f1c,
+            # so the report's first line read "Check-instances passing | 0 of 0 (0.0%) on 0 documents". A
+            # reader takes that as total failure; it is the absence of data. The same report says so
+            # correctly a few rows later for the Google count - "The zero is a real zero, not a failed
+            # read: nothing has been measured on this engine yet" - and then contradicted it here.
+            L.append("| Check-instances passing | **not measured on this engine yet** - no Google result "
+                     "carries the engine in the tree, so there is no population to score |")
+            L.append("| Check-instances still failing | **unknown** - the same reason |")
+        else:
+            _pct = (100.0 * _cp / _ct) if _ct else 0.0
+            L.append("| Check-instances passing | **%d** of %d (%.1f%%) on %d documents |"
+                     % (_cp, _ct, _pct, _cn))
+            L.append("| Check-instances still failing | **%d** |" % (_ct - _cp))
     except Exception:
         L.append("| Check-instances passing | could not be read |")
     # A KEPT ATTEMPT IS NOT A CLEAN DOCUMENT. 15 classes carry a kept attempt and 42 documents
