@@ -1,16 +1,11 @@
 {
- "agents": [
-  "60_tA-02",
-  "60_tB-01"
- ],
- "attempts": 3,
- "class": "60_text_column_right_edge",
+ "agents": [],
+ "attempts": 1,
  "docs_improved": 0,
- "ended": "17:41",
- "ended_ts": 1796127064.0183861,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "16:59",
- "started_ts": 1796124593.8578336
+ "started": "17:55",
+ "started_ts": 1796127948.6204178,
+ "window_for_claim": 1796127948.6204178
 }

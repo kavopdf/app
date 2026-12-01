@@ -17201,3 +17201,40 @@
 {"t": 1796127063.0992947, "ist": "17:41:03", "ev": "release", "d": "fixer released (forced)"}
 {"t": 1796127063.2064407, "ist": "17:41:03", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796127063.3064225, "ist": "17:41:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796128085.1793184, "ist": "17:58:05", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796128103.884017, "ist": "17:58:23", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796128105.8759408, "ist": "17:58:25", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796128107.9062848, "ist": "17:58:27", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796128214.982815, "ist": "18:00:14", "ev": "beat", "d": "corpus-slice: 50 of 214 converted"}
+{"t": 1796128217.6880338, "ist": "18:00:17", "ev": "beat", "d": "corpus-slice: 60 of 214 converted"}
+{"t": 1796128220.6915581, "ist": "18:00:20", "ev": "beat", "d": "corpus-slice: 70 of 214 converted"}
+{"t": 1796128223.490638, "ist": "18:00:23", "ev": "beat", "d": "corpus-slice: 80 of 214 converted"}
+{"t": 1796128226.699214, "ist": "18:00:26", "ev": "beat", "d": "corpus-slice: 90 of 214 converted"}
+{"t": 1796128229.6928222, "ist": "18:00:29", "ev": "beat", "d": "corpus-slice: 100 of 214 converted"}
+{"t": 1796128231.9823637, "ist": "18:00:31", "ev": "beat", "d": "corpus-slice: 110 of 214 converted"}
+{"t": 1796128234.5757563, "ist": "18:00:34", "ev": "beat", "d": "corpus-slice: 120 of 214 converted"}
+{"t": 1796128265.1956131, "ist": "18:01:05", "ev": "beat", "d": "install-gate timed out; inspecting pod-prep"}
+{"t": 1796128272.5138888, "ist": "18:01:12", "ev": "beat", "d": "re-running install-gate, pod warm"}
+{"t": 1796128384.0028777, "ist": "18:03:04", "ev": "beat", "d": "corpus-slice: 10 of 60 converted"}
+{"t": 1796128385.695113, "ist": "18:03:05", "ev": "beat", "d": "corpus-slice: 20 of 60 converted"}
+{"t": 1796128386.8999388, "ist": "18:03:06", "ev": "beat", "d": "corpus-slice: 30 of 60 converted"}
+{"t": 1796128387.9847214, "ist": "18:03:07", "ev": "beat", "d": "corpus-slice: 40 of 60 converted"}
+{"t": 1796128405.5811572, "ist": "18:03:25", "ev": "beat", "d": "corpus-slice: 50 of 60 converted"}
+{"t": 1796128406.065112, "ist": "18:03:26", "ev": "beat", "d": "corpus-slice: 60 of 60 converted"}
+{"t": 1796128423.8824546, "ist": "18:03:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796128424.5231428, "ist": "18:03:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796128425.1344788, "ist": "18:03:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796128425.7103598, "ist": "18:03:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796128431.4849179, "ist": "18:03:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796128436.3801336, "ist": "18:03:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796128442.7149265, "ist": "18:04:02", "ev": "beat", "d": "probing Drive upload path (pending #1)"}
+{"t": 1796128535.5901544, "ist": "18:05:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796128571.662704, "ist": "18:06:11", "ev": "beat", "d": "18 B: dumping beforeTw/capTw/baseline on 72"}
+{"t": 1796128595.5023363, "ist": "18:06:35", "ev": "beat", "d": "compiling instrumented engine"}
+{"t": 1796128650.0977075, "ist": "18:07:30", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796128717.304859, "ist": "18:08:37", "ev": "beat", "d": "Google loop on 72 to read Google's row pitch"}
+{"t": 1796128719.0588856, "ist": "18:08:39", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796128772.931657, "ist": "18:09:32", "ev": "beat", "d": "probe A: trHeight-5tw on 72 in Google"}
+{"t": 1796129001.8861969, "ist": "18:13:21", "ev": "beat", "d": "writing the ladder finding"}
+{"t": 1796129021.8706486, "ist": "18:13:41", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796129025.6130025, "ist": "18:13:45", "ev": "beat", "d": "attempt.py: recording an attempt"}
