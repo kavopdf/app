@@ -1,6 +1,6 @@
 # P2W Baseline - Run Report
 
-**01 Dec 2026 · 14:51 IST**
+**01 Dec 2026 · 14:52 IST**
 
 > 98 of 214 documents are at or under 1% share@5px in LibreOffice. The corpus is -23.5% closer to the 15 Nov baseline than it started.
 
@@ -15,8 +15,8 @@ This run started from an empty pod: it rebuilt the corpus and the engine from or
 | .docx still open | **116** |
 | .txt clean | **210** |
 | .txt failing | **4** |
-| Google measured | **140** of 214 |
-| Google clean | **41** |
+| Google measured | **175** of 214 |
+| Google clean | **48** |
 
 ## Against the 15 Nov baseline
 
