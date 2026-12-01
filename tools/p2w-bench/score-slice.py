@@ -159,6 +159,23 @@ def one_slice(budget, outer):
     """Run one bounded p2w.py --budget pass, beating while it works. Returns p2w's exit code."""
     t0 = time.time()
     _env = dict(os.environ)
+    # MEASURE THE TREE THE CORPUS WAS CONVERTED FROM, NOT A CLONE OF COMMITTED HEAD.
+    #
+    # p2w.py takes its engine source from P2W_ENGINE_SRC and falls back to ROOT/repo - a clone it
+    # fetches and checks out to FETCH_HEAD, i.e. committed HEAD with no patch in it. corpus-convert.py
+    # has no such indirection: it runs the engine in tools/engine-verify/out, which build-engine.sh
+    # writes from the WORKING TREE. So without this line an uncommitted engine change is converted by
+    # one engine and scored by another, and p2w.py's own docx() pass then re-converts the corpus from
+    # committed HEAD and throws the patch away.
+    #
+    # Measured 02 Dec: with the two 18_displacement patches in app/ and the corpus converted on engine
+    # 3ee9ea38920b2eca, this driver logged "engine -- building from /scratch/work/p2w/repo" and
+    # "engine: ok head=521f52a1", then measured 0 new documents in four consecutive slices. The clone
+    # was at 521f52a1 with the patch absent (grep of the added guard: 0 hits there, 1 here).
+    #
+    # An explicit P2W_ENGINE_SRC from the caller still wins - p2w.py has a local-tree path for it and
+    # a run may point it elsewhere on purpose.
+    _env.setdefault("P2W_ENGINE_SRC", ROOT)
     _ok, _why = _changed_only_ok()
     if _ok:
         _env["P2W_CHANGED_ONLY"] = "1"
