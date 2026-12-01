@@ -2,27 +2,26 @@
  "name": "600_reviewed_invoice_with_annotations",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-01T02:09:01",
- "passed": 37,
+ "at": "2026-12-01T08:09:02",
+ "passed": 38,
  "total": 44,
  "failed": [
   "05_chars_extra",
   "18_displacement",
-  "28_clipped_at_edge",
   "32_stroke_lines",
-  "45_char_accuracy",
-  "47_margins",
+  "50_annotation_text",
+  "59_shape_anchor",
   "62_table_columns"
  ],
  "displacement": {
-  "med_dy": 100.5,
-  "worst_dy": 124.0,
+  "med_dy": 37.6,
+  "worst_dy": 61.1,
   "med_dx": 0.0,
   "bad_pages": [
    0
   ],
   "runs_matched": 56
  },
- "engine": "a05b20eb05fe0fc8",
- "checks": "390200-1796090075"
+ "engine": "2d7332b40254490c",
+ "checks": "390200-1796111483"
 }

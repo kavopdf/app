@@ -1,18 +1,16 @@
 {
   "source": "/scratch/work/p2w/corpus/600_reviewed_invoice_with_annotations.pdf",
-  "render": "/scratch/tmp/lo-one-x35_kx9n/600_reviewed_invoice_with_annotations.pdf",
-  "passed": 37,
+  "render": "/scratch/tmp/lo-one-a22hgdcf/600_reviewed_invoice_with_annotations.pdf",
+  "passed": 39,
   "total": 44,
   "failed": [
     "05_chars_extra",
     "18_displacement",
-    "28_clipped_at_edge",
-    "45_char_accuracy",
-    "47_margins",
+    "50_annotation_text",
     "59_shape_anchor",
     "62_table_columns"
   ],
-  "engine": "a05b20eb05fe0fc8",
+  "engine": "2d7332b40254490c",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -27,7 +25,7 @@
     },
     "05_chars_extra": {
       "source": 0,
-      "render": 91,
+      "render": 8,
       "ok": false
     },
     "08_image_count": {
@@ -60,8 +58,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 105.1,
-        "worst_dy": 128.1,
+        "med_dy": 39.1,
+        "worst_dy": 62.1,
         "med_dx": 0.7,
         "bad_pages": [
           0
@@ -91,8 +89,8 @@
     },
     "28_clipped_at_edge": {
       "source": 0,
-      "render": 3,
-      "ok": false
+      "render": 1,
+      "ok": true
     },
     "31_pages_lost_their_text": {
       "source": 1,
@@ -169,8 +167,8 @@
     },
     "45_char_accuracy": {
       "source": 100,
-      "render": 88,
-      "ok": false
+      "render": 99,
+      "ok": true
     },
     "46_text_crossing_rule": {
       "source": 24,
@@ -180,7 +178,7 @@
     "47_margins": {
       "source": 0.8,
       "render": 0,
-      "ok": false
+      "ok": true
     },
     "48_image_area": {
       "source": 0,
@@ -194,8 +192,8 @@
     },
     "50_annotation_text": {
       "source": 3,
-      "render": 3,
-      "ok": true
+      "render": 2,
+      "ok": false
     },
     "51_field_values": {
       "source": 0,
@@ -237,7 +235,7 @@
     },
     "59_shape_anchor": {
       "source": 37,
-      "render": 6,
+      "render": 3,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -265,17 +263,11 @@
     "47_margins": {
       "worst_median_pt": 0.8,
       "worst_unregistered": 0,
-      "margin_bad": [
-        {
-          "page": 1,
-          "source": 48,
-          "render": 0
-        }
-      ],
+      "margin_bad": [],
       "indent_bad": []
     }
   },
   "document": "600_reviewed_invoice_with_annotations",
   "source_file": "/scratch/work/p2w/corpus/600_reviewed_invoice_with_annotations.pdf",
-  "render_file": "/scratch/tmp/lo-one-x35_kx9n/600_reviewed_invoice_with_annotations.pdf"
+  "render_file": "/scratch/tmp/lo-one-a22hgdcf/600_reviewed_invoice_with_annotations.pdf"
 }

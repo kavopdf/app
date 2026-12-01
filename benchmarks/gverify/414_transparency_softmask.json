@@ -2,7 +2,7 @@
  "name": "414_transparency_softmask",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-01T01:09:02",
+ "at": "2026-12-01T08:06:42",
  "passed": 42,
  "total": 42,
  "failed": [],
@@ -13,6 +13,6 @@
   "bad_pages": [],
   "runs_matched": 2
  },
- "engine": "a05b20eb05fe0fc8",
- "checks": "390200-1796086640"
+ "engine": "2d7332b40254490c",
+ "checks": "390200-1796111483"
 }
