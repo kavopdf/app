@@ -1,32 +1,53 @@
-# gverify — measurement pass complete, nothing left to measure
+# gverify — Google measurement, 1 Dec 2026
 
-| | |
-|:--|--:|
-| Measured through Google | 214 |
-| Scored | 206 |
-| Refused, page count did not match | 8 |
-| Pass every check offered | 52 |
-| Fail at least one check | 154 |
+**Stage: `classify`.** The Google side is complete: 214 verified, 206 scored, 8 refused (page count).
+154 documents fail at least one check, 52 pass every check offered. This cron's measuring work is
+finished; the table is written and the classifier cron takes over.
 
-`--plan` prints 0 to go, and `--lo-stale` re-measured 0 of 0 stale. Both halves sit on the engine in the tree (`2d7332b40254490c`): Google 206 of 206 pairs, LibreOffice 206 of 206 pairs. The LibreOffice backlog the brief warns about is empty.
+## What this run did
+
+One document was left without a Google result. `302_radiology_report` was staged, uploaded, converted
+to a Google Doc in folder `1OoSHtsv-qEUwk8CnNa9d5hsCKu8PFeij`, exported, and collected. It scores
+clean apart from `53\_embedded\_faces`. The LibreOffice half was already present, so no backlog work was
+needed. `benchmarks/gverify/`, `benchmarks/gverify-lo/` and the capability table are committed and pushed.
+
+## Google failures by check — top of the list
+
+| check | Google fails |
+|---|---:|
+| `18_displacement` | 107 |
+| `04_chars_missing` | 54 |
+| `59_shape_anchor` | 49 |
+| `60_text_column_right_edge` | 47 |
+| `13_text_colours` | 32 |
+| `45_char_accuracy` | 32 |
+| `47_margins` | 26 |
+| `17_matched_runs` | 26 |
 
 ## The capability table
 
-`benchmarks/GOOGLE-VS-LIBREOFFICE.md` was regenerated from `gverify.py --matrix` and is byte-identical to the committed copy, so this slot had no table change to commit. It reads:
+Both renderers measured on engine `2d7332b40254490c`, 206 of 206 pairs on each side.
 
-    LibreOffice : 88 of 206 pass every check offered
-    Google Docs : 52 of 206 pass every check offered
+| | pass every check |
+|---|---:|
+| LibreOffice | 88 of 206 |
+| Google Docs | 52 of 206 |
 
-Top five checks Google fails, from `--report`:
+Checks LibreOffice passes and Google fails — each is a construct LibreOffice honours and Google drops:
 
 | check | documents |
 |---|---:|
-| `18\_displacement` | 107 |
-| `04\_chars\_missing` | 54 |
-| `59\_shape\_anchor` | 49 |
-| `60\_text\_column\_right\_edge` | 48 |
-| `13\_text\_colours` | 32 |
+| `44_header_footer` | 19 |
+| `46_text_crossing_rule` | 11 |
+| `10_font_sizes` | 6 |
+| `23_line_pitch` | 4 |
+| `32_stroke_lines` | 4 |
+| `31_pages_lost_their_text` | 1 |
+| `42_justification_edges` | 1 |
 
-## Stage
+The one check that runs the other way: `14_filled_shapes`, Google 0, LibreOffice 3.
 
-`stage.py` says **classify**, on 154 failing documents. That row is the class table, `benchmarks/DEFECT-CLASSES-GOOGLE.md`, which was last regenerated on an earlier engine than the one in the tree — the classifier cron's work, not this one. Per the brief this cron stops after publishing the matrix; nothing was measured, classified or fixed here, and no engine code was touched.
+## Next
+
+`stage.py` says `classify`: 154 failing documents and the table is older than the results. That is the
+classifier cron's slot. No engine code was touched by this run.
