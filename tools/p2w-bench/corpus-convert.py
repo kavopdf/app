@@ -181,8 +181,25 @@ def read_stamp():
 
 
 def write_stamp(engine, count):
+    """Two engine keys, because one conversion writes two artefacts.
+
+    `engine` stays exactly what it has always been - regress.engine_fingerprint("docx"), which
+    EXCLUDES TxtWriter.java because a .txt edit cannot move a .docx byte. rank.py checks the stamp
+    against that value, so it must not change.
+
+    `txt_engine` is new and covers the whole engine. Measured 1 Dec, in the 05:11 run's own words:
+    "p2w.py reported DONE - 214 documents converted after the TxtWriter change, because the
+    conversion staleness check keys on the docx fingerprint and a .txt-only edit does not move it. A
+    forced re-convert is required, or the restamp scores the old .txt files and reports nothing
+    moved." A TxtWriter-only patch was therefore invisible to --ensure: the corpus read as warm, the
+    stale .txt files were re-scored, and the run would have reported that its change moved nothing.
+
+    One conversion produces both files, so the cache must be invalidated by a change to either.
+    """
     os.makedirs(os.path.dirname(STAMP), exist_ok=True)
-    json.dump({"engine": engine, "documents": count, "at": time.strftime("%Y-%m-%dT%H:%M:%S")},
+    json.dump({"engine": engine,
+               "txt_engine": engine_sources("txt") or "unknown",
+               "documents": count, "at": time.strftime("%Y-%m-%dT%H:%M:%S")},
               open(STAMP, "w", encoding="utf-8"), indent=1)
 
 
@@ -492,13 +509,20 @@ def ensure(jobs, quiet=False):
     eng = engine_now()
     st = read_stamp()
     have = have_docx()
-    if st.get("engine") == eng and st.get("documents") == want and have == want:
+    # A .txt-ONLY ENGINE CHANGE MUST INVALIDATE THE CACHE TOO. `eng` is the docx fingerprint, which
+    # excludes TxtWriter.java on purpose; the cache holds the .txt files that fingerprint cannot see.
+    txt_eng = engine_sources("txt") or "unknown"
+    if (st.get("engine") == eng and st.get("txt_engine") == txt_eng
+            and st.get("documents") == want and have == want):
         if not quiet:
             print("  corpus is warm: %d documents, engine %s - nothing to rebuild" % (have, eng))
         return 0
     why = []
     if st.get("engine") != eng:
         why.append("engine is %s, the cache is %s" % (eng, st.get("engine") or "unstamped"))
+    if st.get("txt_engine") != txt_eng:
+        why.append("the .txt engine is %s, the cache is %s - a TxtWriter-only change does not move "
+                   "the docx fingerprint" % (txt_eng, st.get("txt_engine") or "unstamped"))
     if st.get("documents") != want:
         why.append("the corpus has %d PDFs, the cache says %s" % (want, st.get("documents")))
     if have != want:
