@@ -2,7 +2,7 @@
  "name": "302_radiology_report",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-01T11:53:32",
+ "at": "2026-12-01T12:07:14",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -15,6 +15,6 @@
   "bad_pages": [],
   "runs_matched": 33
  },
- "engine": "88931454d0790792",
- "checks": "390200-1796125285"
+ "engine": "2d7332b40254490c",
+ "checks": "390200-1796126428"
 }
