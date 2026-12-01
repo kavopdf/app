@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/07_stamp_over_table.pdf",
-  "render": "/scratch/tmp/lo-one-72jymmdr/07_stamp_over_table.pdf",
+  "render": "/scratch/tmp/lo-one-1vsj9sib/07_stamp_over_table.pdf",
   "passed": 36,
   "total": 42,
   "failed": [
@@ -11,7 +11,7 @@
     "47_margins",
     "59_shape_anchor"
   ],
-  "engine": "a05b20eb05fe0fc8",
+  "engine": "2d7332b40254490c",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -271,5 +271,5 @@
   },
   "document": "07_stamp_over_table",
   "source_file": "/scratch/work/p2w/corpus/07_stamp_over_table.pdf",
-  "render_file": "/scratch/tmp/lo-one-72jymmdr/07_stamp_over_table.pdf"
+  "render_file": "/scratch/tmp/lo-one-1vsj9sib/07_stamp_over_table.pdf"
 }
