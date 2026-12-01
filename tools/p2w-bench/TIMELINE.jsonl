@@ -16512,3 +16512,7 @@
 {"t": 1796096126.1918018, "ist": "09:05:26", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
 {"t": 1796096401.8194563, "ist": "09:10:01", "ev": "claim", "d": "baseline claimed the slot"}
 {"t": 1796099138.7452826, "ist": "09:55:38", "ev": "release", "d": "baseline released"}
+{"t": 1796100643.7823107, "ist": "10:20:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796100652.5700843, "ist": "10:20:52", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1796100652.6890922, "ist": "10:20:52", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796100652.7797139, "ist": "10:20:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
