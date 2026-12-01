@@ -16,7 +16,7 @@ Same source PDF, same instrument. Only the renderer differs.
 | check | LibreOffice fails | Google fails | who is stricter |
 |---|---:|---:|---|
 | `04_chars_missing` | 2 | 54 | **Google** |
-| `60_text_column_right_edge` | 15 | 47 | **Google** |
+| `60_text_column_right_edge` | 15 | 48 | **Google** |
 | `13_text_colours` | 1 | 32 | **Google** |
 | `45_char_accuracy` | 1 | 32 | **Google** |
 | `17_matched_runs` | 2 | 26 | **Google** |
@@ -32,12 +32,12 @@ Same source PDF, same instrument. Only the renderer differs.
 | `23_line_pitch` | 0 | 4 | **Google** |
 | `32_stroke_lines` | 0 | 4 | **Google** |
 | `25_invisible_text` | 1 | 4 | **Google** |
-| `53_embedded_faces` | 4 | 5 | **Google** |
 | `38_list_markers` | 1 | 2 | **Google** |
 | `31_pages_lost_their_text` | 0 | 1 | **Google** |
 | `42_justification_edges` | 0 | 1 | **Google** |
 | `35_rotation` | 12 | 12 | same |
 | `66_table_cell_width` | 6 | 6 | same |
+| `53_embedded_faces` | 4 | 4 | same |
 | `63_table_rows` | 4 | 4 | same |
 | `05_chars_extra` | 3 | 3 | same |
 | `62_table_columns` | 3 | 3 | same |
