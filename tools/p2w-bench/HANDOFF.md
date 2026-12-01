@@ -52,7 +52,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `15:52` agent deployed: p2w 204 / general-purpose - why benchmarks/p2w.py stops at 204 of 213 and the minimal diff that records a fa
 - `15:52` agent landed: p2w 204 / general-purpose -> FINDINGS/INSTRUMENT-FAILURE-RETIREMENT-01DEC-fixer.md
 - `17:33` attempt 28 on 60_text_column_right_edge -> lead
 - `17:37` attempt 29 on 60_text_column_right_edge -> lead
@@ -77,6 +76,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `01:11` attempt 184 on 18_displacement -> lead
 - `02:01` attempt 31 on 60_text_column_right_edge -> lead
 - `03:24` attempt 32 on 60_text_column_right_edge -> lead (0/213 moved)
+- `03:46` attempt 185 on 18_displacement -> lead
 
 ## Where the rest of the state lives
 
