@@ -2,18 +2,6 @@
  "plan": "",
  "notes": [
   {
-   "at": "07:22",
-   "text": "agent deployed: 18_displacement / Explore - independently falsify the 15-twip rung law against the corpus's own committed da"
-  },
-  {
-   "at": "09:00",
-   "text": "attempt 159 on 18_displacement -> lead (2/3 moved)"
-  },
-  {
-   "at": "09:01",
-   "text": "agent deployed: 18_displacement / Explore - root-cause the 59_shape_anchor break on 314 under the row-pitch guard and name a"
-  },
-  {
    "at": "09:10",
    "text": "attempt 159 on 18_displacement -> lead"
   },
@@ -240,21 +228,22 @@
   {
    "at": "15:49",
    "text": "attempt 27 on 47_margins -> lead"
+  },
+  {
+   "at": "15:49",
+   "text": "attempt 27 on 60_text_column_right_edge -> lead"
+  },
+  {
+   "at": "15:52",
+   "text": "agent deployed: p2w 204 / general-purpose - why benchmarks/p2w.py stops at 204 of 213 and the minimal diff that records a fa"
+  },
+  {
+   "at": "15:52",
+   "text": "agent landed: p2w 204 / general-purpose -> FINDINGS/INSTRUMENT-FAILURE-RETIREMENT-01DEC-fixer.md"
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 28 item(s) you can close - run pending.py and take them in its order before the class below. apply PATCHES/ANNOT-CONTENTS-PRINTING-ONLY-01DEC.patch, build, convert --force, then START score-slice.py BY MINUTE 10 - a fresh pod pays 43 min for 213 docs and the store is not in git",
  "agents": [
-  {
-   "id": "18_dblast-radius-01",
-   "class": "18_displacement",
-   "angle": "blast-radius",
-   "question": "diff the emitted w:trHeight for all 214 documents under both engines; 51 documents move, 528 of 690 rows, 9 with >15 twip moves",
-   "expected": "09:00",
-   "deployed": "09:13",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-11-30T09:13"
-  },
   {
    "id": "18_dExplore-03",
    "class": "18_displacement",
@@ -510,6 +499,18 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-01T14:40"
+  },
+  {
+   "id": "p2w general-purpose-01",
+   "class": "p2w 204",
+   "angle": "general-purpose",
+   "question": "why benchmarks/p2w.py stops at 204 of 213 and the minimal diff that records a failure",
+   "expected": "12:34",
+   "deployed": "15:52",
+   "status": "landed",
+   "finding": "FINDINGS/INSTRUMENT-FAILURE-RETIREMENT-01DEC-fixer.md",
+   "deployed_at": "2026-12-01T15:52",
+   "landed_at": "2026-12-01T15:52"
   }
  ],
  "run": {

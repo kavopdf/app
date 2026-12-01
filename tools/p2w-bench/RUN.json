@@ -1,13 +1,13 @@
 {
- "agents": [],
- "attempts": 4,
- "class": "47_margins",
- "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
- "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
+ "started_ts": 1796117700,
  "started": "15:05",
- "started_ts": 1796117742.1779072
+ "window_for_claim": 1796117700,
+ "ended_ts": null,
+ "ended": null,
+ "attempts": 4,
+ "kept": 0,
+ "agents": [
+  "p2w general-purpose-01"
+ ],
+ "docs_improved": 0
 }

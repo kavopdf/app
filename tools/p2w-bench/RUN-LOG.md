@@ -1,10 +1,3 @@
-| 28 Nov 09:41 | fixer | attempt 18_displacement -> lead (0/? moved) |
-| 28 Nov 09:44 | fixer | attempt 18_displacement -> lead (0/? moved) |
-| 28 Nov 09:45 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 28 Nov 09:54 | fixer | slot claimed - fixer running |
-| 28 Nov 10:21 | fixer | attempt t09_page_furniture -> lead (0/? moved) |
-| 28 Nov 10:22 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 28 Nov 10:33 | fixer | attempt 60_text_column_right_edge -> lead (0/? moved) |
 | 28 Nov 10:40 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 28 Nov 11:00 | fixer | slot claimed - fixer running |
 | 28 Nov 11:29 | fixer | attempt t08_line_order -> kept (1/? moved) |
@@ -200,4 +193,8 @@
 
 | 28 Nov 09:28 | fixer | attempt t09_page_furniture -> lead (0/? moved) |
 | 01 Dec 14:09 | baseline | slot claimed - baseline running |
-| 01 Dec 14:39 | fixer | attempt 18_displacement -> lead (0/? moved) |
+| 01 Dec 14:39 | fixer | attempt 18_displacement -> lead (0/? moved) || 01 Dec 15:05 | fixer | slot claimed - fixer running |
+| 01 Dec 15:49 | fixer | attempt 17_matched_runs -> lead (0/? moved) |
+| 01 Dec 15:49 | fixer | attempt 25_invisible_text -> lead (0/? moved) |
+| 01 Dec 15:49 | fixer | attempt 47_margins -> lead (0/? moved) |
+| 01 Dec 15:49 | fixer | attempt 60_text_column_right_edge -> lead (0/? moved) |

@@ -379,3 +379,7 @@
 {"at": "2026-12-01 13:29", "attempt": 178, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-01 13:32", "attempt": 179, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-01 13:40", "attempt": 180, "class": "18_displacement", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
+{"at": "2026-12-01 15:49", "attempt": 2, "class": "17_matched_runs", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-01 15:49", "attempt": 4, "class": "25_invisible_text", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-01 15:49", "attempt": 27, "class": "47_margins", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-01 15:49", "attempt": 27, "class": "60_text_column_right_edge", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}

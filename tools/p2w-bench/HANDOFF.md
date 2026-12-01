@@ -9,20 +9,19 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 13:19 |
-| ended | 13:45 |
-| how it ended | forced |
+| started | 15:05 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 33 item(s) you can close - run pending.py and take them in its order before the class below. apply PATCHES/ANNOT-CONTENTS-PRINTING-ONLY-01DEC.patch, build, convert --force, then START score-slice.py BY MINUTE 10 - a fresh pod pays 43 min for 213 docs and the store is not in git
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 28 item(s) you can close - run pending.py and take them in its order before the class below. apply PATCHES/ANNOT-CONTENTS-PRINTING-ONLY-01DEC.patch, build, convert --force, then START score-slice.py BY MINUTE 10 - a fresh pod pays 43 min for 213 docs and the store is not in git
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dblast-radius-01 | 18_displacement | blast-radius | diff the emitted w:trHeight for all 214 documents under both engines;  | 09:13 | 09:00 | running |  |
 | 18_dExplore-03 | 18_displacement | Explore | price every path to measuring a document Google reflows, and what the  | 09:14 | 10:15 | running |  |
 | uploResearch-01 | upload-ceiling | Research | is the 120KB upload ceiling real, and how do the 3 over-ceiling docume | 11:17 | a tested route for every document | running |  |
 | row-Explore-01 | row-pitch | Explore | measure what the guarded row-pitch patch buys and costs, document by d | 11:17 | the safe-to-land verdict | running |  |
@@ -46,18 +45,13 @@ unfinished work, not as a result.
 | 18_dA-04 | 18_displacement | A | is today's row-pitch finding a duplicate, and has the dither already b | 13:41 | 13:52 | running |  |
 | 18_dB-02 | 18_displacement | B | where in DocxWriter/PdfToWord is a table first row's y decided, and wh | 13:44 | 13:47 | running |  |
 | 18_dB-03 | 18_displacement | B | is the 0.8f rowTopPt lead real, which pass builds 341's table, before/ | 14:40 | 14:03 | running |  |
+| p2w general-purpose-01 | p2w 204 | general-purpose | why benchmarks/p2w.py stops at 204 of 213 and the minimal diff that re | 15:52 | 12:34 | landed | FINDINGS/INSTRUMENT-FAILURE-RETIREMENT-01DEC-fixer.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `07:0x` 01 Dec fixer released with --force for a reason that is not this run's change. The release gate said 'the engine changed this run (f6814b7a -> b78ac1bf) and no attempt was kept'. This run touched no file under app/ at all (git log --name-only d8f829d2..HEAD -- app/ is empty). b78ac1bf is another run's commit, 'engine: revert the cell-before LINE_BASE change - measured as a 9-document regression on all 213', and it arrived in this clone by git pull. The delta is real and already measured by the run that made it; what is missing is the kept ATTEMPTS.json record that would let the ratchet see it. The next run should record it rather than re-measure the engine. regress.py --check passes on the tree at HEAD (fingerprint b030e6edde531cbf, table matches this engine, no document worse in either format).
-- `07:27` t12 half of 600 proven: 7/8 -> 8/8, blast radius 1 of 214 (annotation census). Lead, not landed: PdfToWord moves both formats, full rescore is 43 min from an empty store
-- `07:27` attempt 17 on t12_word_invention -> lead
-- `07:36` agent deployed: t12_word_invention / B - independent review of the annotation patch: /F bit 3 is the right discriminator,
-- `07:36` agent deployed: t12_word_invention / A - gate ratchet analysis - returned empty, sub-agent sandbox cannot see /scratch/wo
-- `08:50` attempt 175 on 18_displacement -> lead
 - `09:30` attempt 20 on t12_word_invention -> lead (1/214 moved)
 - `09:39` attempt 176 on 18_displacement -> lead (0/214 moved)
 - `09:40` agent deployed: T12-ANNOTATION-NARROWED-01DEC: rebuilt the annotationRuns patch, measured txt 209->210, one doc clean /  - 
@@ -77,6 +71,12 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `14:39` attempt 181 on 18_displacement -> lead
 - `14:40` agent deployed: 18_displacement / B - is the 0.8f rowTopPt lead real, which pass builds 341's table, before/after in G
 - `14:40` agent landed: 18_displacement / B -> FINDINGS/18-displacement-STEP-IS-0.50PT-PER-ROW-EXACT-01DEC-fixer.md
+- `15:49` attempt 2 on 17_matched_runs -> lead
+- `15:49` attempt 4 on 25_invisible_text -> lead
+- `15:49` attempt 27 on 47_margins -> lead
+- `15:49` attempt 27 on 60_text_column_right_edge -> lead
+- `15:52` agent deployed: p2w 204 / general-purpose - why benchmarks/p2w.py stops at 204 of 213 and the minimal diff that records a fa
+- `15:52` agent landed: p2w 204 / general-purpose -> FINDINGS/INSTRUMENT-FAILURE-RETIREMENT-01DEC-fixer.md
 
 ## Where the rest of the state lives
 

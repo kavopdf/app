@@ -1,13 +1,13 @@
 {
-  "baseline_started": 0,
-  "fixer_doing": "corpus closed 213/213, publishing rank",
-  "fixer_doing_since": 1796120323.41743,
-  "fixer_engine_at_claim": "4fb03904",
-  "fixer_last_beat": 1796120323.4174309,
-  "fixer_started": 1796120366.7045867,
-  "history": [],
-  "phase": "measure",
-  "round": 1,
-  "rounds_total": 3,
-  "started": 1796114376.326362
+ "baseline_started": 0,
+ "fixer_doing": "writing the report",
+ "fixer_doing_since": 1796120458.9755456,
+ "fixer_engine_at_claim": "4fb03904",
+ "fixer_last_beat": 1796120458.9755464,
+ "fixer_started": 1796117700,
+ "history": [],
+ "phase": "measure",
+ "round": 1,
+ "rounds_total": 3,
+ "started": 1796114376.326362
 }

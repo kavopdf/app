@@ -721,3 +721,10 @@
 {"_list": "agents", "_entry": {"id": "18_dResearch-02", "class": "18_displacement", "angle": "Research", "question": "root-cause 18_displacement and return one falsifiable engine change with a falsification test", "expected": "07:11", "deployed": "07:22", "status": "running", "finding": "", "deployed_at": "2026-11-30T07:22"}}
 {"_list": "notes", "_entry": {"at": "06:33", "text": "attempt 155 on 18_displacement -> lead"}}
 {"_list": "agents", "_entry": {"id": "18_dExplore-01", "class": "18_displacement", "angle": "Explore", "question": "independently falsify the 15-twip rung law against the corpus's own committed data", "expected": "07:28", "deployed": "07:22", "status": "running", "finding": "", "deployed_at": "2026-11-30T07:22"}}
+{"_list": "notes", "_entry": {"at": "06:35", "text": "attempt 157 on 18_displacement -> lead"}}
+{"_list": "notes", "_entry": {"at": "07:22", "text": "attempt 158 on 18_displacement -> lead"}}
+{"_list": "notes", "_entry": {"at": "07:22", "text": "agent deployed: 18_displacement / Research - root-cause 18_displacement and return one falsifiable engine change with a falsi"}}
+{"_list": "notes", "_entry": {"at": "07:22", "text": "agent deployed: 18_displacement / Explore - independently falsify the 15-twip rung law against the corpus's own committed da"}}
+{"_list": "notes", "_entry": {"at": "09:00", "text": "attempt 159 on 18_displacement -> lead (2/3 moved)"}}
+{"_list": "agents", "_entry": {"id": "18_dblast-radius-01", "class": "18_displacement", "angle": "blast-radius", "question": "diff the emitted w:trHeight for all 214 documents under both engines; 51 documents move, 528 of 690 rows, 9 with >15 twip moves", "expected": "09:00", "deployed": "09:13", "status": "running", "finding": "", "deployed_at": "2026-11-30T09:13"}}
+{"_list": "notes", "_entry": {"at": "09:01", "text": "agent deployed: 18_displacement / Explore - root-cause the 59_shape_anchor break on 314 under the row-pitch guard and name a"}}
