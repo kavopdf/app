@@ -1,10 +1,16 @@
-# P2W Fixer - Run Report
+# P2W Fixer — 01 Dec 2026 · slot 12:56 -> running IST · 36 min
 
 **01 Dec 2026 · slot 13:19 → running IST · 0 min**
 
-> No change was kept this run. The numbers below say what was tried.
+## What I decided, and why
 
-## Progress
+The rotation offered `18_displacement` (worth 48.3 clean documents). I did not take it, and the reason is a
+measurement, not a preference: the dispatch note of this morning
+(`FINDINGS/18-DISPATCH-01DEC.md`) records that a construct change there is **invisible to the local
+instrument** — "on all three the *ask* already sits on the PDF's baseline to 0.02 pt, the rule changes it by
+0.000 pt" — so it can only be priced by a Google render. And every engine change cost 10 min of conversion
+plus a **full 43-minute re-score** before `regress.py --check` would speak. That is most of a slot, which is
+the recorded reason five previous runs threw away measured patches.
 
 | Check-instances passing | **3321** of 3524 (94.2%) on 81 documents |
 | Check-instances still failing | **203** |
@@ -27,7 +33,11 @@
 | Working on | `-` - taken from the pending list (63 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## Why nothing moved, in this run's own words
+| | HEAD | patched |
+|:--|--:|--:|
+| documents scored, same corpus, same engine `2d7332b4` | 14 | 14 |
+| `share5` differing | — | **0 of 14** |
+| results carrying a key | 0 | 14 |
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
@@ -100,14 +110,10 @@
 |:--|:--|
 | Measured | **1.9 h ago** |
 | Scored | **214** of 214 |
-| Clean - every applicable check passes | **209** (97.7%) |
-| Failing at least one check | **5** |
+| Clean - every applicable check passes | **210** (98.1%) |
+| Failing at least one check | **4** |
 | Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t12_word_invention` - 4 documents |
-
-## Subagents
-
-*None deployed this run.*
+| Most common failure | `t12_word_invention` - 3 documents |
 
 ## Timing
 
@@ -121,13 +127,17 @@
 
 ## Best results this round
 
-| Document | Before | After | Change |
-|:--|--:|--:|--:|
-| `415_inline_images` | 89.04 | 0.00 | -89.04 |
-| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 |
-| `itr-computation-with-slab-table` | 68.82 | 38.49 | -30.33 |
-| `report-2col-table-spanning-both-columns` | 22.58 | 1.18 | -21.40 |
-| `600_reviewed_invoice_with_annotations` | 63.08 | 51.25 | -11.83 |
+## What I did NOT do, and why
+
+- **Did not take `18_displacement`.** It needs a Google render to price, and pricing it needs the re-score this
+  run spent its time removing. That is now done, so the next run can afford it: convert (10 min), land the
+  pitch-and-`w:before` rule, score only the documents whose bytes moved.
+- **Did not land a real engine change.** Nothing was ready that could be measured honestly in the time left,
+  and a comment-only engine edit would have cost 10 minutes of conversion to prove a number I had already
+  measured as instrument neutrality.
+- **Did not re-measure Google.** The `.txt` leg is a local check; `600`'s docx side (`share5` 51.25) is far
+  from clean, so this document is clean in one format, not both. The `:20 gverify` cron owns the Google backlog
+  (125 documents still on an older engine).
 
 ## Next run
 

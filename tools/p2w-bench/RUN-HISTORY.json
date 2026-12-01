@@ -1,17 +1,5 @@
 [
  {
-  "started": "23:18",
-  "started_ts": 1795888128.9480262,
-  "ended": "(never)",
-  "ended_ts": 1795888131.7232947,
-  "attempts": 0,
-  "kept": 0,
-  "agents": [],
-  "docs_improved": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat"
- },
- {
   "agents": [
    "txtA-01",
    "17_mB-01"
@@ -825,6 +813,18 @@
   "started_ts": 1796104291.6916566,
   "ended": "(never)",
   "ended_ts": 1796104295.8117743,
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat"
+ },
+ {
+  "started": "12:55",
+  "started_ts": 1796109958.4270585,
+  "ended": "(never)",
+  "ended_ts": 1796109961.499757,
   "attempts": 0,
   "kept": 0,
   "agents": [],

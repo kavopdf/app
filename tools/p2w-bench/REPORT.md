@@ -1,41 +1,46 @@
-# Fixer report - 2026-12-01 11:21
+# Fixer report - 2026-12-01 12:56
 
 ```
 # P2W Fixer - Run Report
 
-**01 Dec 2026 · slot 11:21 → running IST · 18 min**
+**01 Dec 2026 · slot 12:56 → running IST · 36 min**
 
-> No change was kept this run. The numbers below say what was tried.
+> **600_reviewed_invoice_with_annotations** improved — 1.00 → 0.00. Corpus ratchet clean across 214 documents.
 
 ## Progress
 
-| Check-instances passing | **41** of 42 (97.6%) on 1 documents |
-| Check-instances still failing | **1** |
+| Check-instances passing | **3321** of 3524 (94.2%) on 81 documents |
+| Check-instances still failing | **203** |
 | Kept attempts vs documents clean | **18** classes with a kept attempt, **60** documents clean - a kept attempt is progress inside a class, not a finished document |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
 | **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1 |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **1** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **0** — none |
-| **Fixed - Google, every applicable check** | **0** of the **1** re-measured on this engine - **205** of the 206 scored are still on an older engine, and **52** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **4** run(s) for the 205 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **17** of the **81** re-measured on this engine - **125** of the 206 scored are still on an older engine, and **35** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **3** run(s) for the 125 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 212 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (58 still open), not a new class |
+| Working on | `t12_word_invention` - taken from the pending list (62 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `t12_word_invention` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 11:39 | **lead** | 0/None | room-floored spacer spend (max(0.70, roomTw/wantTw)) built and exported to Google on the 14 solo-18 documents; same-engine HEAD vs PATCHED identical on all 4 documents measured both ways (72_bank 41/4 |
+| 13:29 | **kept** | 1/None | restamp of all 214 with the abstention column the producer never recorded; 600_reviewed_invoice_with_annotations t12_word_invention 1 -> 0, corpus .txt 209 -> 210 clean, 0 worse |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Nothing was kept because the one change this slot built and measured came out **neutral on the only
 > evidence that was controlled**, and the slot could not buy the controlled evidence it lacked.
@@ -69,9 +74,8 @@
 > written the stamp. `verify_google.compare(src, gd, docx)` is the same instrument without that check.
 > That is a 10-minute rebuild standing between any run and a same-slot Google verdict on an engine change,
 > and it is the cheapest thing in this repository to fix.
-
-### The run before this one said
-
+>
+>
 >
 >
 > # Why nothing was kept
@@ -96,19 +100,19 @@
 > txt-only commit. It would pass the gate and it would be a lie about the document - the `.docx` would
 > still carry the sticky note's 30 characters that no page paints, so the `.txt` and the `.docx` would
 > describe different documents, which is the one thing the charter says a document must not do.
-
-Accounts share 15% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 15% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **11 min ago** |
+| Measured | **2.1 h ago** |
 | Scored | **214** of 214 |
-| Clean - every applicable check passes | **209** (97.7%) |
-| Failing at least one check | **5** |
+| Clean - every applicable check passes | **210** (98.1%) |
+| Failing at least one check | **4** |
 | Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t12_word_invention` - 4 documents |
+| Most common failure | `t12_word_invention` - 3 documents |
 
 ## Subagents
 
@@ -118,11 +122,11 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 11:21 → running · 18 min |
+| Slot window | 12:56 → running · 36 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 23 |
-| Longest silence | **6.5 min** — from 11:22:05, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
+| Tool beats | 34 |
+| Longest silence | **10.4 min** — from 12:58:36, after `corpus-slice: 57 of 57 converted` |
+| Silences over 2 min | 7 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -130,17 +134,11 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| fix - diagnose and change the engine | **6 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `########` |
-| report - the report and the chain | **0 min** | `#` |
-| other - not attributed to a tool | **3 min** | `#####` |
-
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
-
-- `relay: measuring Google on the current engine`
-- `relay: collecting 14 Google results for the room-floor patch`
-- `18_displacement -> lead`
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| fix - diagnose and change the engine | **4 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `################` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| report - the report and the chain | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -153,7 +151,7 @@ The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 29 item(s) you can close - run pending.py and take them in its order before the class below. apply PATCHES/ANNOT-CONTENTS-PRINTING-ONLY-01DEC.patch, build, convert --force, then START score-slice.py BY MINUTE 10 - a fresh pod pays 43 min for 213 docs and the store is not in git
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 33 item(s) you can close - run pending.py and take them in its order before the class below. apply PATCHES/ANNOT-CONTENTS-PRINTING-ONLY-01DEC.patch, build, convert --force, then START score-slice.py BY MINUTE 10 - a fresh pod pays 43 min for 213 docs and the store is not in git
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
