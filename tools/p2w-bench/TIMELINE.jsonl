@@ -17430,3 +17430,19 @@
 {"t": 1796138428.041271, "ist": "20:50:28", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796138428.6204095, "ist": "20:50:28", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796138431.563851, "ist": "20:50:31", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796138655.3229463, "ist": "20:54:15", "ev": "beat", "d": "heartbeat before any claim: cloned, about to read"}
+{"t": 1796138662.5980504, "ist": "20:54:22", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796138662.749282, "ist": "20:54:22", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796138662.8429716, "ist": "20:54:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796138677.5794783, "ist": "20:54:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796138681.3746457, "ist": "20:54:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796138686.8765655, "ist": "20:54:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796138712.0214243, "ist": "20:55:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796138712.5842383, "ist": "20:55:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796138713.225312, "ist": "20:55:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796138713.7860909, "ist": "20:55:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796138717.566743, "ist": "20:55:17", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796139710.6600661, "ist": "21:11:50", "ev": "beat", "d": "corpus fetch + engine build"}
+{"t": 1796139858.1970394, "ist": "21:14:18", "ev": "beat", "d": "302 google round trip"}
+{"t": 1796139926.8736472, "ist": "21:15:26", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796139933.1825101, "ist": "21:15:33", "ev": "beat", "d": "attempt.py: recording an attempt"}

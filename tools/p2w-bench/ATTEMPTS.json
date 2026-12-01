@@ -1679,15 +1679,31 @@
   "status": "OPEN"
  },
  "53_embedded_faces": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": 1794543907.188078,
-  "history": [],
-  "last": 1794543907.1880815,
-  "last_engine": null,
-  "outcomes": [
-   "error"
+  "history": [
+   {
+    "at": "2026-12-01 21:15",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "attempt: 60_text_column_right_edge -> lead (0 of None)"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "302_radiology_report re-scored in Google on the engine in the tree: the stored row said 41/42 failing 53_embedded_faces, the re-measurement says 41/42 failing 60_text_column_right_edge - same engine f",
+    "total": null
+   }
   ],
-  "reason": "CORRECTED 28 Nov: this row was created by a mis-keyed attempt.py invocation and carries NO measurement - outcome 'error' with an empty reason is an artefact, not a run. The measurement that belongs to this class is recorded under 60_text_column_right_edge (attempt 14, lead), because 53 is the check that REFUSED the change, not the class that was worked. Left in place rather than deleted: this ledger is append-only.",
+  "last": 1794543907.1880815,
+  "last_engine": "00851c15",
+  "outcomes": [
+   "error",
+   "lead"
+  ],
+  "reason": "302_radiology_report re-scored in Google on the engine in the tree: the stored row said 41/42 failing 53_embedded_faces, the re-measurement says 41/42 failing 60_text_column_right_edge - same engine fingerprint. 53 passes (reproduced from the .docx alone, no Google needed), 60 fails. Total unchanged, so no document moved; the store had 302 filed under the wrong class. The four other 53 failures (601, payslip-label, price-list, salary-slip) reproduce exactly, so the instrument is sound and 302 was the stale row. No change makes 302 pass both 53 and 60 while keeping the source face: renaming DejaVuSerif to Noto Serif makes 60 pass and 53 fail, measured. Lead for the 60 class: check 53 after any face rename, or the rename trades one check for another.",
+  "reasons": [
+   "302_radiology_report re-scored in Google on the engine in the tree: the stored row said 41/42 failing 53_embedded_faces, the re-measurement says 41/42 failing 60_text_column_right_edge - same engine fingerprint. 53 passes (reproduced from the .docx alone, no Google needed), 60 fails. Total unchanged, so no document moved; the store had 302 filed under the wrong class. The four other 53 failures (601, payslip-label, price-list, salary-slip) reproduce exactly, so the instrument is sound and 302 was the stale row. No change makes 302 pass both 53 and 60 while keeping the source face: renaming DejaVuSerif to Noto Serif makes 60 pass and 53 fail, measured. Lead for the 60 class: check 53 after any face rename, or the rename trades one check for another."
+  ],
   "requeues": 0,
   "status": "OPEN"
  },
