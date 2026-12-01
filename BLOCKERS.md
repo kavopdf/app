@@ -4,6 +4,83 @@
 |:--|:--|:--|:--|
 | 2026-11-30 | first delegated angle: the guarded row-pitch corpus cost | the agent's returned measurement was an empty list - 57 of 213 documents scored, no number usable, 1495 s spent. Deploying a second agent in an unattended slot repeats that cost and the run cannot afford it | no - worked the same question directly instead, and got a verdict |
 
+## 1 Dec 12:12 - fix stopped on a slot that frees itself before the next fire, and the magnitude variant is now measured neutral
+
+**What is stopped:** the `fix` stage, and only that. health.py reads measure-google moving at 89 of 214,
+matrix done at 214 of 214 (81 of those carry the engine in the tree), classify waiting at 13.6 h behind
+the measurement, txt moving at 209 clean and 5 failing of 214. The fix row reads stopped with 5 attempts
+in the last 3 hours and an age of 0.5 h.
+
+**No dead-run release was made.** The run that holds the slot started at 11:21, recorded 2 attempts and
+0 kept, and last touched the tree at 11:40 - attempt e7d0d741, "18_displacement room-floor spend measured
+in Google on one engine, neutral on controlled evidence, not landed", which is also its last timeline
+beat at 11:40:27. round.py gates the slot on the newest of `fixer_started` (11:39:21), `fixer_last_beat`
+and `fixer_doing_since`, and frees it 45 minutes after that - so it frees itself at about 12:24 IST.
+The next fire is the 12:10 relay, which is 14 minutes too early and will stand down; the 12:50 fixer
+fires 26 minutes after the slot is free and takes it. A `--release-fixer --force` now would move the
+clock on a slot no run is waiting for, and round.py's own comments record the two-runs-one-tree fault it
+causes three times over. **The trigger for the next run:** if the claim is still held, with no beat and
+no new commit, past 12:24 IST, the force release is the right call and this paragraph is the reason.
+
+**STEP 2 - the trend row did not move, and that is the signal.** Today's row already existed, so
+progress.py appended nothing; the numbers are docx open 116 of 213, txt failing 5 of 214, google 206
+scored with 52 clean. Against the 30 Nov row: docx open 116 -> 116 no change, txt failing 5 -> 5 no
+change, google 206 -> 206 no change, google clean 48 -> 52 up 4. docx open has now read 116 on the
+27, 28, 29 and 30 Nov rows and on today's - five rows unchanged. txt failing has read 5 on the 28, 29
+and 30 Nov rows and today's - four rows unchanged. Beside those two: the fixer's attempt count is 5 in
+the last 3 hours, and the run that just ended recorded 2 attempts and kept 0. The one number that moved,
+google clean, moved on measurement - the LibreOffice stale backlog closing - not on an engine change.
+
+### STEP 5 - the approach is wrong, and the magnitude variant has now been tested too
+
+The 03:05 entry decided the approach was wrong and named the replacement direction: the separating
+variable is magnitude, not the structure of what follows the table. **That direction has now been
+measured and it is neutral.** The 11:39 attempt built the room-floored spacer spend,
+max(0.70, roomTw/wantTw), on the 14 documents where `18_displacement` is the only stored failure, and
+exported 17 documents through Drive. Where HEAD and PATCHED were both measured on the engine in the
+tree - four documents - the result was identical on all four. On the one document whose gap the patch
+actually moves, 72_bank_statement_no_rules_right_amounts, the gap moved 109 twips, 5.45 pt, with
+`before + line` still equal to the gap to the twip and `word/document.xml` the only file changed in the
+package - and the check did not flip.
+
+So the decision this run records:
+
+* **Not parked.** `classpick.py --exhaust` would throw away a real measurement - the patch does move
+  the bytes it claims to move, and four documents is a small controlled sample.
+* **The approach is wrong.** Relocating the table-gap carrier between `w:line` and `w:before` is now
+  neutral under both a structural test and a magnitude test. Six attempts on 18_displacement today -
+  00:25, 01:31, 06:52, 08:50, 09:39 and 11:39 - moved 0 documents each.
+* **What replaces it.** Before another slot is spent on 18_displacement, establish what the
+  `18_displacement` check actually compares. A 5.45 pt move in the exact direction the hypothesis
+  names left the score identical on the only document it moved, and that datum is unexplained. Until
+  it is explained, every further gap-carrier variant is a bet on a mechanism the check has not been
+  shown to read.
+
+**A correction to the 03:05 entry, because the settled facts age.** That entry said the git log for
+`app/src/main/java/com/kavopdf/app/engine/` since 2026-11-29 was empty. It is not any more: b78ac1bf at
+30 Nov 23:03 (a revert) and 4fb03904 at 1 Dec 05:30, "an annotation's words are page text only when a
+reader paints them", which was kept and moved 1 document on t12_word_invention. That does not overturn
+the 03:05 decision - the engine commit landed on a different class and docx open still reads 116 - but
+the sentence that said no engine change existed is now false and should not be repeated.
+
+**What would overturn this:** a measurement showing the magnitude rule splits 303_discharge_summary and
+342_packing_list from the documents the guarded patch breaks; or two more slots of 18_displacement work
+producing an engine commit that moves docx open off 116, in which case the approach was not the problem;
+or a demonstration that the 18_displacement check does read the gap, in which case the neutrality on
+72_bank_statement is a different fault and this entry is wrong about the mechanism.
+
+### This watchdog has no cron tool (unchanged, fifth run)
+
+A paused or zombie cron cannot be moved by automation from this run. This is a missing tool, not a
+decision owed by a person. The exact calls, had the tool existed, are:
+
+    cron(action="list")
+    cron(action="runs", cron_id="<id from the HEALTH-BRIEF table>")
+
+STEP 4A and 4B did not run, and this report does not claim they did. STEP 4C does not apply: round 1 of
+3 is in phase fix, not done. STEP 4D did not run: the slot frees itself at about 12:24 IST, before the
+12:50 fire that would take it, so no dead run is holding it past its window.
+
 ## 1 Dec 09:15 - fix reads stopped on a slot that is not free, and the instrument was why it looked free
 
 **What is stopped:** the `fix` stage, and only that. A run claimed the fixer slot at 08:18 IST,
