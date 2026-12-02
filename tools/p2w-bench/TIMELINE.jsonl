@@ -2857,3 +2857,4 @@
 {"t": 1796240344.271544, "ist": "01:09:04", "ev": "beat", "d": "corpus-slice: 40 of 58 converted"}
 {"t": 1796240361.8763278, "ist": "01:09:21", "ev": "beat", "d": "corpus-slice: 50 of 58 converted"}
 {"t": 1796240362.0274274, "ist": "01:09:22", "ev": "beat", "d": "corpus-slice: 58 of 58 converted"}
+{"t": 1796241773.1734529, "ist": "01:32:53", "ev": "release", "d": "baseline released"}
