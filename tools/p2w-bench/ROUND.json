@@ -1,25 +1,25 @@
 {
- "baseline_started": 0,
- "classifier_started": 0,
- "fixer_doing": "corpus-slice: 33 of 33 converted",
- "fixer_doing_since": 1796239711.7833982,
- "fixer_engine_at_claim": "49afd2ea",
- "fixer_last_beat": 1796239711.7833993,
- "fixer_started": 1796236500.149561,
- "history": [
-  {
-   "at": "2026-12-01 15:58",
-   "phase": "measure",
-   "round": 1
-  },
-  {
-   "at": "2026-12-01 16:56",
-   "phase": "classify",
-   "round": 1
-  }
- ],
- "phase": "fix",
- "round": 1,
- "rounds_total": 3,
- "started": 1796114376.326362
+  "baseline_started": 1796240245.075613,
+  "classifier_started": 0,
+  "fixer_doing": "corpus-slice: 120 of 214 converted",
+  "fixer_doing_since": 1796240187.6746094,
+  "fixer_engine_at_claim": "49afd2ea",
+  "fixer_last_beat": 1796240187.6746101,
+  "fixer_started": 1796236500.149561,
+  "history": [
+    {
+      "at": "2026-12-01 15:58",
+      "phase": "measure",
+      "round": 1
+    },
+    {
+      "at": "2026-12-01 16:56",
+      "phase": "classify",
+      "round": 1
+    }
+  ],
+  "phase": "fix",
+  "round": 1,
+  "rounds_total": 3,
+  "started": 1796114376.326362
 }
