@@ -2080,3 +2080,15 @@
 {"t": 1796203132.131586, "ist": "14:48:52", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796203132.2242527, "ist": "14:48:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796203132.8221214, "ist": "14:48:52", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1796203385.8372343, "ist": "14:53:05", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 214 converted"}
+{"t": 1796203407.2467628, "ist": "14:53:27", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 214 converted"}
+{"t": 1796203409.321569, "ist": "14:53:29", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 214 converted"}
+{"t": 1796203411.127446, "ist": "14:53:31", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 214 converted"}
+{"t": 1796203513.3541195, "ist": "14:55:13", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 50 of 214 converted"}
+{"t": 1796203515.4826114, "ist": "14:55:15", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 60 of 214 converted"}
+{"t": 1796203518.0309193, "ist": "14:55:18", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 70 of 214 converted"}
+{"t": 1796203520.7293723, "ist": "14:55:20", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 80 of 214 converted"}
+{"t": 1796203523.2730024, "ist": "14:55:23", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 90 of 214 converted"}
+{"t": 1796203525.7473047, "ist": "14:55:25", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 100 of 214 converted"}
+{"t": 1796203528.0693176, "ist": "14:55:28", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 110 of 214 converted"}
+{"t": 1796203537.0314636, "ist": "14:55:37", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 120 of 214 converted"}
