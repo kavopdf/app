@@ -781,3 +781,5 @@
 {"_list": "notes", "_entry": {"at": "09:40", "text": "agent deployed: T12-ANNOTATION-NARROWED-01DEC: rebuilt the annotationRuns patch, measured txt 209->210, one doc clean /  - "}}
 {"_list": "notes", "_entry": {"at": "09:40", "text": "agent deployed: 18-DISPATCH-01DEC: 18_displacement code reading + 3-doc local measurement, ask already on baseline to 0.02pt /  - "}}
 {"_list": "agents", "_entry": {"id": "t12_A-01", "class": "t12_word_invention", "angle": "A", "question": "gate ratchet analysis - returned empty, sub-agent sandbox cannot see /scratch/work/CS", "expected": "07:27", "deployed": "07:36", "status": "running", "finding": "", "deployed_at": "2026-12-01T07:36"}}
+{"_list": "notes", "_entry": {"at": "09:40", "text": "agent landed: T12--01 /  -> FINDINGS/T12-ANNOTATION-NARROWED-MEASURED-01DEC.md"}}
+{"_list": "notes", "_entry": {"at": "09:40", "text": "agent landed: 18-D-01 /  -> FINDINGS/18-DISPATCH-01DEC.md"}}

@@ -1,12 +1,3 @@
-| 26 Nov 19:17 | fixer | build-engine | started |
-| 26 Nov 19:18 | fixer | build-engine | engine built in 38s |
-| 26 Nov 19:20 | fixer | build-engine | started |
-| 26 Nov 19:21 | fixer | build-engine | engine built in 37s |
-| 26 Nov 19:23 | fixer | build-engine | started |
-| 26 Nov 19:24 | fixer | build-engine | engine built in 40s |
-| 26 Nov 19:31 | fixer | build-engine | started |
-| 26 Nov 19:31 | fixer | build-engine | engine built in 46s |
-| 28 Nov 08:54 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 28 Nov 08:54 | fixer | attempt | 05_chars_extra -> lead (0/? moved) |
 | 28 Nov 08:56 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 28 Nov 09:06 | fixer | attempt | 18_displacement -> lead (0/? moved) |
@@ -406,3 +397,9 @@
 | 02 Dec 13:13 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 02 Dec 13:16 | fixer | claim | fixer claimed the slot |
 | 02 Dec 13:34 | fixer | attempt | 60_text_column_right_edge -> lead (0/? moved) |
+| 02 Dec 14:29 | fixer | claim | fixer claimed the slot |
+| 02 Dec 14:32 | fixer | build-engine | started |
+| 02 Dec 14:32 | fixer | build-engine | engine unchanged, compile skipped |
+| 02 Dec 14:32 | fixer | build-engine | started |
+| 02 Dec 14:33 | fixer | build-engine | engine built in 54s |
+| 02 Dec 14:41 | fixer | attempt | 18_displacement -> lead (0/107 moved) |

@@ -1,0 +1,26 @@
+  already records: DocxWriter.java is 451 KB and the only working commit path,
+  GITHUB_COMMIT_MULTIPLE_FILES, takes file contents inline. The change is 14 lines at
+  `patches/carry-ceiling-span.patch`; apply with `git apply
+  patches/carry-ceiling-span.patch` from the repository root and rebuild. It was built,
+  converted over the whole corpus, diffed entry by entry and measured on all three documents it
+  changes before being set aside, so applying it needs no new measurement - only the
+  three-document check that it still applies and still gives 10 pages.
+  recorded: 2026-11-17 19:00
+
+- MEASURED, THIS RUN - the LAST spurious page of 041122 is a FOLIO WRITTEN AS A TABLE ROW, and
+  it is why both form documents still read 99.02 with a page count of 10 against the source's 9.
+  evidence: the table that holds the declaration form (24 rows) ends with a single-cell row whose
+  whole text is "7". Rendered, that row is the only content of our page 8 (y 25.3-35.3, 1
+  character), so pages 8-10 are compared against source pages 8-9 shifted by one: our page 8
+  reads share@5 99.02 with text_recall 0.04, and the Annexure-2 page lands on page 11 of 11. The
+  flow-line folio rule (the `b.y > 0.88 * pageHeightPt && isFolio(p)` anchor, which exists and
+  names this document in its own comment) cannot fire because this folio is not a flow line - it
+  is a row of the table. Until it is a position instead of a row, no amount of table arithmetic
+  moves this document's number.
+  recorded: 2026-11-17 19:00
+
+- UNTESTED - A table's last row that is a folio in the page's bottom band should be anchored, not
+  emitted as a row, exactly as a flow-line folio already is.
+  evidence: the row is single-cell, its text matches isFolio, and its top is in the bottom band
+  (0.88 x 842 = 741 pt; the page drew the folio at y 805.2). The flow path already does this and
+  its comment measures the same document: anchoring the folio "lands at the y the page drew it

@@ -1075,20 +1075,9 @@
   ]
  },
  "60_text_column_right_edge": {
-  "attempts": 32,
+  "attempts": 33,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-28 12:36",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "txt: hoist a paragraph the model parked at the end back to its own top"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "Google round trip (6 probes): face substitution is the cause. 313 HEAD 41/42 (60 FAIL, edge 477.66 vs src 538.63) -> Verdana face 42/42 PASS (edge 536.15); 302 HEAD 41/42 -> Verdana 42/42 PASS. Georgi",
-    "total": null
-   },
    {
     "at": "2026-11-28 13:38",
     "changed": {
@@ -1301,7 +1290,27 @@
     "outcome": "lead",
     "reason": "Libre Baskerville rename applied, converted 214/214, proven to reach every .docx (302 DejaVuSerif->Libre Baskerville, 37 renamed, 0 DejaVuSerif left); scoring stopped at 196/213 because soffice exits ",
     "total": 213
+   },
+   {
+    "at": "2026-12-02 13:34",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "relay 12:16: t12 glyph patch verified on txt (3 fixed, 0 broken); report"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "68 of 214 source PDFs are set in DejaVu faces Google Docs does not carry; the .docx declares DejaVuSerif faithfully and Google substitutes ArialMT, rendering the same words with the same breaks 15.2% ",
+    "total": null
    }
+  ],
+  "last": null,
+  "last_engine": "7e16eb1",
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "68 of 214 source PDFs are set in DejaVu faces Google Docs does not carry; the .docx declares DejaVuSerif faithfully and Google substitutes ArialMT, rendering the same words with the same breaks 15.2% narrower (313_power_of_attorney: source max right 538.6 pt vs Google 480.1 pt, 30 of 30 line texts identical). 60_text_column_right_edge is therefore RIGHT, not a false positive, and 29 of its 48 corpus-wide failures are inside the 68. The w:spacing compensation was built and measured in Google and is byte-identically ignored (480.1 before and after; google_safe.py:78 already lists w:spacing-letter). Next: one-document test of a metric-twin face, then embedded font. See FINDINGS/DEJAVU-FACE-GOOGLE-SUBSTITUTES-02DEC-relay.md",
+  "reasons": [
+   "68 of 214 source PDFs are set in DejaVu faces Google Docs does not carry; the .docx declares DejaVuSerif faithfully and Google substitutes ArialMT, rendering the same words with the same breaks 15.2% narrower (313_power_of_attorney: source max right 538.6 pt vs Google 480.1 pt, 30 of 30 line texts identical). 60_text_column_right_edge is therefore RIGHT, not a false positive, and 29 of its 48 corpus-wide failures are inside the 68. The w:spacing compensation was built and measured in Google and is byte-identically ignored (480.1 before and after; google_safe.py:78 already lists w:spacing-letter). Next: one-document test of a metric-twin face, then embedded font. See FINDINGS/DEJAVU-FACE-GOOGLE-SUBSTITUTES-02DEC-relay.md"
   ]
  },
  "63_table_rows": {
