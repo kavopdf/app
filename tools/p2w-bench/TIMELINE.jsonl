@@ -2096,3 +2096,21 @@
 {"t": 1796204314.11501, "ist": "15:08:34", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796204314.3044705, "ist": "15:08:34", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796204342.6199362, "ist": "15:09:02", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796205783.190187, "ist": "15:33:03", "ev": "beat", "d": "measure last 2 docs through Google"}
+{"t": 1796205988.7433689, "ist": "15:36:28", "ev": "beat", "d": "corpus-slice: 10 of 82 converted"}
+{"t": 1796205991.1673238, "ist": "15:36:31", "ev": "beat", "d": "corpus-slice: 20 of 82 converted"}
+{"t": 1796205993.459475, "ist": "15:36:33", "ev": "beat", "d": "corpus-slice: 30 of 82 converted"}
+{"t": 1796205995.8437014, "ist": "15:36:35", "ev": "beat", "d": "corpus-slice: 40 of 82 converted"}
+{"t": 1796206009.4607117, "ist": "15:36:49", "ev": "beat", "d": "corpus-slice: 50 of 82 converted"}
+{"t": 1796206013.240355, "ist": "15:36:53", "ev": "beat", "d": "corpus-slice: 60 of 82 converted"}
+{"t": 1796206018.7591605, "ist": "15:36:58", "ev": "beat", "d": "corpus-slice: 70 of 82 converted"}
+{"t": 1796206034.8425863, "ist": "15:37:14", "ev": "beat", "d": "corpus-slice: 80 of 82 converted"}
+{"t": 1796206035.0423024, "ist": "15:37:15", "ev": "beat", "d": "corpus-slice: 82 of 82 converted"}
+{"t": 1796206071.6511383, "ist": "15:37:51", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796206073.0529823, "ist": "15:37:53", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796206073.4593573, "ist": "15:37:53", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796206074.1050634, "ist": "15:37:54", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796206074.602311, "ist": "15:37:54", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796206076.077395, "ist": "15:37:56", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796206076.4578907, "ist": "15:37:56", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796206076.9515452, "ist": "15:37:56", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
