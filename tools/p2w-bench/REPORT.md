@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-02 05:01
+# Fixer report - 2026-12-02 05:59
 
 ```
 # P2W Fixer - Run Report
 
-**02 Dec 2026 · slot 05:01 → running IST · 13 min**
+**02 Dec 2026 · slot 05:59 → running IST · 58 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 9.9 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 05:01 vs TIMELINE.jsonl records the claim at 04:00, so the window was reset and the duration is short |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 11.6 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,16 +26,48 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (58 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - taken from the pending list (57 still open), not a new class |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 05:01 | **lead** | 0/None | instrument fix committed (9a3843f0): score-slice.py now sets P2W_ENGINE_SRC=ROOT, so a score measures the working tree the corpus was converted from instead of a clone of committed HEAD. Proven: score |
+| 06:58 | **lead** | 0/None | joint revert of ROW_RUNG_UNDER_TW=10 and the cell-fill block, measured full-corpus: debt vs the 15 Nov baseline 84 -> 0, mean share5 7.2034 -> 3.6705 (baseline 6.1506). REFUSED by regress.py on 8 docu |
 
 ## Why nothing moved, in this run's own words
+
+> The class was 18_displacement, chosen because it is the largest debt in the repository and because a
+> 29 Nov study had already root-caused all 84 documents that are worse than the 15 Nov baseline to two
+> commits, with a falsification test that restored 84/84 in document.xml and changed the page count of
+> none of the 214. That study never ran a scored corpus pass on the joint revert and explicitly deferred
+> the decision to a run that could.
+>
+> This run ran that pass. It is not a mystery and it is not a blocked gate. The revert does exactly what
+> the study said: debt vs the 15 Nov baseline 84 -> 0, and the corpus mean goes 7.2034 -> 3.6705, past
+> the 6.1506 baseline rather than back to it. The construct was read out of the .docx bytes before any
+> score was spent and matched the study's deltas exactly (+260 tw of trHeight, -13077 tw of cell w:before).
+>
+> It is not landed because it costs 8 documents against HEAD, by +0.32 to +6.80 share5. regress.py:325
+> refuses any document that moves up against the last commit, even when the same change erases 84
+> documents of baseline debt. That is the correct refusal: the trade is 84 documents of debt for 8
+> documents moved from better-than-baseline to at-baseline, and nobody authorised that trade.
+>
+> The one escape is regress.py:367-381, which ALLOWS a LibreOffice regression when Google strictly
+> improves on the same document. That needs 8 Google measurements (upload, convert, export, collect),
+> and the slot reached the wind-down before them. So the number that decides this change is not measured,
+> and an unmeasured change is not a pass.
+>
+> What the next run must do, in this order: apply FINDINGS/02DEC-JOINT-REVERT-PAYS-84-DEBT-TO-ZERO.patch,
+> build, convert, score six slices, rank, then gverify those 8 documents in Google. If each strictly
+> improves, the change lands and clears the entire debt in one commit. If fewer than 8 do, repair those
+> 8 individually rather than abandon the revert - all 8 are table documents and the two hunks being
+> reverted are the only two changes in play.
+>
+> Measured, for the next run's budget: build 41 s, full convert 1.2-1.5 min at -j 8, full score six
+> 240 s slices (~26 min). The 11 multi-page documents are the tail: five slices reach 203/213 and the
+> sixth spends its whole budget on those 11.
+
+### The run before this one said
 
 > The class was `18_displacement` — worth 48.3 clean documents, the largest single check in the
 > leverage table, and the only class in the repository with two patches carrying a Google proof that
@@ -60,11 +92,13 @@
 > that order — and the two displacement patches are already sitting in `tools/p2w-bench/patches/`
 > with their proof attached.
 
+Accounts share 15% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **9.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **11.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -79,11 +113,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 05:01 → running · 13 min |
+| Slot window | 05:59 → running · 58 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 34 |
-| Longest silence | **6.8 min** — from 05:02:13, after `testing the four-step order end to end` |
-| Silences over 2 min | 1 |
+| Tool beats | 153 |
+| Longest silence | **5.6 min** — from 06:03:11, after `corpus-slice: 49 of 49 converted` |
+| Silences over 2 min | 5 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -91,15 +125,17 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `##################` |
-| report - the report and the chain | **1 min** | `###` |
-| other - not attributed to a tool | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `#` |
+| build - compiling the engine | **4 min** | `##` |
+| fix - diagnose and change the engine | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **36 min** | `##############` |
+| other - not attributed to a tool | **12 min** | `#####` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 14 distinct beat(s) that matched no phase. They said:
 
-- `18_displacement -> lead`
-- `testing the four-step order end to end`
-- `score-slice: slice 1 starting, 155 to go`
+- `evaluating 84-doc revert lead`
+- `applying joint revert: row rung + cell fill`
+- `score slice 1 of ~5`
 ## Best results this round
 
 | Document | Before | After | Change |

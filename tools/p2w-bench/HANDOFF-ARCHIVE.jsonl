@@ -765,3 +765,4 @@
 {"_list": "agents", "_entry": {"id": "18_dB-01", "class": "18_displacement", "angle": "B", "question": "Can the row-pitch correction be gated on magnitude - fire only where ctx.flowTw plus the table height change still fits ctx.budgetTw - and would that keep 303 and 342 while dropping 370_offer_letter and 23_timetable_grid_txtpos? Read the engine source and answer with the exact code site", "expected": "expected by 01:20", "deployed": "00:25", "status": "landed", "finding": "FINDINGS/18-displacement-STEP-IS-0.50PT-PER-ROW-EXACT-01DEC-fixer.md", "deployed_at": "2026-12-01T00:25", "landed_at": "2026-12-01T14:40"}}
 {"_list": "notes", "_entry": {"at": "04:33", "text": "attempt 173 on 18_displacement -> kept"}}
 {"_list": "notes", "_entry": {"at": "05:29", "text": "attempt 15 on 04_chars_missing -> lead"}}
+{"_list": "notes", "_entry": {"at": "06:53", "text": "attempt 174 on 18_displacement -> lead"}}

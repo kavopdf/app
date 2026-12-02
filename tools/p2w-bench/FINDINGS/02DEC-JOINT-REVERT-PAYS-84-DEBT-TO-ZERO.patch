@@ -1,0 +1,36 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index efbc4cd1..52720753 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -50,8 +50,12 @@ public final class DocxWriter {
+     private static final double EMU_PER_PT = 12700.0;
+     /** 1 point in twips, for every w:* length. */
+     private static final double TWIPS_PER_PT = 20.0;
+-    /** How far under a pitch-bound row's own pitch w:trHeight is declared (see the row loop). */
+-    private static final int ROW_RUNG_UNDER_TW = 10;
++    /** How far under a pitch-bound row's own pitch w:trHeight is declared (see the row loop).
++     *  0 since 02 Dec: the 10-twip rung was a 4-point fit on one document (mobile-bill) and on every
++     *  document in the debt it subtracted from a declaration that already equalled the pitch, which
++     *  accumulates into -13 to -62.5 pt per table. See
++     *  FINDINGS/29NOV-REGRESSIONS-ROOT-CAUSED-84-OF-84-TWO-COMMITS-0530-fixer.md. */
++    private static final int ROW_RUNG_UNDER_TW = 0;
+     /** A row gives up a rung only when its own text leaves at least this much below it. */
+     private static final int FOOT_ROOM_MIN_TW = 100;
+     /** The share of a table gap moved from w:line (Google draws 21.6 %) into w:before (1:1). */
+@@ -7007,11 +7011,11 @@ public final class DocxWriter {
+                 // that holds several lines and whose row is tall for a reason this paragraph does
+                 // not carry; filling it would double the row, which is the 402 breakage the
+                 // scope was first written for. So the bound is the shortfall's share of the row.
+-                int deficitTw = rowHeightTw - cellBeforeTw - cellBoxTw;
+-                if (vspan <= 1 && !cell.isEmpty() && rowTwHere > 0 && cellBoxTw > 0
+-                        && deficitTw > 0 && deficitTw * 4 <= rowHeightTw) {
+-                    cellBeforeTw = rowHeightTw - cellBoxTw;
+-                }
++                // DISABLED 02 Dec. Raising the cell's leading by the row's shortfall moved the
++                // cell's text down 3-9 px inside a row whose trHeight already held the height, and
++                // it regressed 58 of the 74 documents it fired on (share5). w:before is a top
++                // margin inside the cell, not a way to fill the row.
++                // See FINDINGS/29NOV-REGRESSIONS-ROOT-CAUSED-84-OF-84-TWO-COMMITS-0530-fixer.md.
+                 if (cell.isEmpty() && rowTwHere > 0) {
+                     cellBoxTw = 1;
+                     cellBeforeTw = 0;
