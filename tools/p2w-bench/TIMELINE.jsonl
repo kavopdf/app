@@ -2699,3 +2699,22 @@
 {"t": 1796234639.1648514, "ist": "23:33:59", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796234639.2986667, "ist": "23:33:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796234639.9389408, "ist": "23:33:59", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796234686.168475, "ist": "23:34:46", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796234706.439528, "ist": "23:35:06", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796234708.729991, "ist": "23:35:08", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796234711.136536, "ist": "23:35:11", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796234814.5538692, "ist": "23:36:54", "ev": "beat", "d": "corpus-slice: 50 of 214 converted"}
+{"t": 1796234816.962314, "ist": "23:36:56", "ev": "beat", "d": "corpus-slice: 60 of 214 converted"}
+{"t": 1796234819.720036, "ist": "23:36:59", "ev": "beat", "d": "corpus-slice: 70 of 214 converted"}
+{"t": 1796234821.723969, "ist": "23:37:01", "ev": "beat", "d": "corpus-slice: 80 of 214 converted"}
+{"t": 1796234824.2284024, "ist": "23:37:04", "ev": "beat", "d": "corpus-slice: 90 of 214 converted"}
+{"t": 1796234826.5404923, "ist": "23:37:06", "ev": "beat", "d": "corpus-slice: 100 of 214 converted"}
+{"t": 1796234829.2369406, "ist": "23:37:09", "ev": "beat", "d": "corpus-slice: 110 of 214 converted"}
+{"t": 1796234832.1245835, "ist": "23:37:12", "ev": "beat", "d": "corpus-slice: 120 of 214 converted"}
+{"t": 1796234858.5308764, "ist": "23:37:38", "ev": "beat", "d": "corpus-slice: 130 of 214 converted"}
+{"t": 1796234860.4455194, "ist": "23:37:40", "ev": "beat", "d": "corpus-slice: 140 of 214 converted"}
+{"t": 1796234876.2181666, "ist": "23:37:56", "ev": "beat", "d": "corpus-slice: 150 of 214 converted"}
+{"t": 1796234879.1315527, "ist": "23:37:59", "ev": "beat", "d": "corpus-slice: 160 of 214 converted"}
+{"t": 1796235031.1560133, "ist": "23:40:31", "ev": "beat", "d": "corpus-slice: 10 of 30 converted"}
+{"t": 1796235031.3333879, "ist": "23:40:31", "ev": "beat", "d": "corpus-slice: 20 of 30 converted"}
+{"t": 1796235031.5376341, "ist": "23:40:31", "ev": "beat", "d": "corpus-slice: 30 of 30 converted"}
