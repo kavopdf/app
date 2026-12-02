@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**02 Dec 2026 · slot 22:11 → running IST · 1h 14m**
+**02 Dec 2026 · slot 22:11 → 23:26 IST · 1h 15m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,7 +12,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 7.9 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 7.9 h ago vs nothing re-measures it on a schedule; subagents: 1 deployed vs no FINDINGS filename carries 18_dsource audit - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
@@ -25,7 +25,7 @@
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
 | Working on | `-` - taken from the pending list (58 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
-| Committed | **15** files in 1 commit(s) from `4507c37` — ...-CELLBOX-SCOPED-PREDICATE-SOURCE-AUDIT-02DEC.md, ...CELLBOX-SCOPED-WHOLE-CORPUS-AND-GOOGLE-02DEC.md, ATTEMPTS.json.bak, CLASS-HISTORY.jsonl, HANDOFF-ARCHIVE.jsonl, HANDOFF.json, HANDOFF.md, LAST-MESSAGE.md, REPORT.md, |
+| Committed | **16** files in 3 commit(s) from `b6cf3ee` — ...-CELLBOX-SCOPED-PREDICATE-SOURCE-AUDIT-02DEC.md, ...CELLBOX-SCOPED-WHOLE-CORPUS-AND-GOOGLE-02DEC.md, ATTEMPTS.json.bak, CLASS-HISTORY.jsonl, HANDOFF-ARCHIVE.jsonl, HANDOFF.json, HANDOFF.md, LAST-MESSAGE.md, REPORT.md, |
 
 ## What was tried
 
@@ -34,6 +34,52 @@
 | 23:06 | **lead** | 0/59 | scoped cell-box patch measured whole-corpus on e3cd1f96ed3be97a: 53 improved, 6 worse (sum +3.96 share@5), net -139.52; Google on the patched engine 74_balance_sheet 41/42->42/42 PASS (reproduced) but |
 
 ## Why nothing moved, in this run's own words
+
+> **Nothing moved because four Google renders closed the door on this patch, and closing it is worth more than
+> the one document it opens.**
+>
+> The carried work was one patch with a Google proof on two documents. I took it the whole way: applied,
+> built (`36 s`, engine `e3cd1f96ed3be97a`), converted all 214 documents on it, scored **213 of 213**, and let
+> the gate speak. Then I put four documents in front of Google instead of taking the handoff's word for the
+> two it had.
+>
+> - **53 documents better, 6 worse, net -139.52 share@5.** The single biggest win is
+>   `price-list-2col-dense-right-aligned` 27.89 → 13.79. This is not a marginal patch.
+> - The six that got worse cost **+3.96 share@5 in total** — `71_invoice_space_aligned_no_rules` alone is
+>   1.71 against a 14.10 win elsewhere. Six per-document vetoes, no override.
+> - `regress.py --check` refused.
+>
+> The gate has one lawful way through: allow a LibreOffice regression when Google improved on the same
+> document. It is arithmetic, not discretion — `_net >= 3.96` across the corpus, and every regressing
+> document measured. So I measured, on the patched engine, before and after:
+>
+> - `74_balance_sheet_indented_subitems` **41/42 → 42/42 PASS**. The 21:01 run's claim, reproduced. **+1.00.**
+> - `68_journal_wide_table_spanning` **40/42 → 40/42**, same two failures. **0.00.**
+> - `salary-slip-corporate` **45/47 → 45/47**, same two. **0.00.**
+> - `71_invoice_space_aligned_no_rules` **41/42 → 41/42**, same one. **0.00.**
+>
+> **One paid, three paid nothing.** Three documents that the patch rewrites cell-by-cell fail
+> `18_displacement` identically before and after it. That is not a tolerance question: the half-row cell box
+> does not move them in the renderer the user opens. And `68` is the sharpest case — it is one of the twenty
+> documents whose *only* stored Google failure is `18_displacement`, the population the patch exists for, and
+> its displacement is `med_dy -32.6`, `worst 35.5`. Thirty-two points against a 3.05 pt tolerance.
+>
+> So the predicate is the defect, not the mechanism. It selects on column count (`cols <= 10 && totalTw <=
+> 12000`) when the thing that separates a cell-box document from a page-displacement document is the size of
+> the displacement itself. That is the next run's first move, and the FINDINGS file carries the arithmetic
+> and the four-minute-per-document loop that produced it.
+>
+> **The two Google results are not in the tree.** They describe engine `e3cd1f96ed3be97a`, and the tree ends
+> this run on `2d7332b40254490c`. A Google result that outlives its engine is the corruption the gate's BLIND
+> warning exists to catch, so the numbers live in the FINDINGS file and the JSONs are back at HEAD.
+>
+> **And the agents.** `delegate_task` still returns synchronously on a scheduled run — it ran inside this turn
+> for 180 s and said so in its own note. It earned its keep anyway: a read-only source audit found eight ways
+> the predicate admits a table it will get wrong, the sharpest being that horizontal merges are never tested
+> (only `vspan`) and that `rowParts == 1` does not mean one line. That audit is committed as
+> `FINDINGS/18-DISPLACEMENT-CELLBOX-SCOPED-PREDICATE-SOURCE-AUDIT-02DEC.md`.
+
+### The run before this one said
 
 > **Nothing moved because the patch is 3.96 short of what the gate will accept, and this run is the first to
 > put a number on that.**
@@ -45,24 +91,24 @@
 > What the gate said, and what the corpus says underneath it:
 >
 > - **53 documents better, 6 worse, net -139.52 share@5.** The biggest single win is
->   `price-list-2col-dense-right-aligned` 27.89 → 13.79. This is not a marginal patch.
+> `price-list-2col-dense-right-aligned` 27.89 → 13.79. This is not a marginal patch.
 > - The six that got worse are **+3.96 share@5 in total**, and the worst of them,
->   `71_invoice_space_aligned_no_rules` 26.99 → 28.70, is a 1.71 pt loss against a 14.10 pt win elsewhere.
+> `71_invoice_space_aligned_no_rules` 26.99 → 28.70, is a 1.71 pt loss against a 14.10 pt win elsewhere.
 > - `regress.py --check` refused: six per-document vetoes, no override.
 >
 > The gate has a lawful way through that — allow a LibreOffice regression when Google improved on the same
 > document — and it is written as arithmetic, not discretion:
 >
->     _net = sum(max(0, g_before[d] - g_after[d]) for d in g_after if d in g_before)
->     if _accepted and _net <= sum(b - a for _d, a, b in _accepted):   # 3.96
+> _net = sum(max(0, g_before[d] - g_after[d]) for d in g_after if d in g_before)
+> if _accepted and _net <= sum(b - a for _d, a, b in _accepted):   # 3.96
 >
 > So the question was never "is this patch good", it was "is its Google improvement at least 3.96". This run
 > measured two documents in Google, on the patched engine, end to end:
 >
 > - `74_balance_sheet_indented_subitems` **42/42 PASS** — the 21:01 run's 41/42 → 42/42 claim, reproduced
->   from a separate render. **+1.00.**
+> from a separate render. **+1.00.**
 > - `68_journal_wide_table_spanning` **40/42, unchanged** — still fails `18_displacement` and
->   `59_shape_anchor`, exactly as committed. **0.00.**
+> `59_shape_anchor`, exactly as committed. **0.00.**
 >
 > `68` is the correction to the handoff, and it is the reason this is a lead and not a landing. It is one of
 > the twenty documents whose *only* stored Google failure is `18_displacement` — the population the patch
@@ -93,6 +139,8 @@
 > that `rowParts == 1` does not mean one line. That audit is committed as
 > `FINDINGS/18-DISPLACEMENT-CELLBOX-SCOPED-PREDICATE-SOURCE-AUDIT-02DEC.md`.
 
+Accounts share 55% of their significant words - **the same blocker, named twice** (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -106,15 +154,17 @@
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dsource audit of the scoped cell-box predicate-01` | completed, 180 s, synchronous - returned a FINDINGS  | 23:26 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 22:11 → running · 1h 14m |
+| Slot window | 22:11 → 23:26 · 1h 15m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 194 |
+| Tool beats | 201 |
 | Longest silence | **5.1 min** — from 22:14:00, after `converting corpus on patched engine` |
 | Silences over 2 min | 6 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
@@ -124,13 +174,14 @@
 
 | Phase | Time | |
 |:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
 | build - compiling the engine | **17 min** | `#####` |
 | measure or build - a conversion, screen or compile writes no beacon | **38 min** | `############` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **1 min** | `#` |
+| report - the report and the chain | **2 min** | `#` |
 | other - not attributed to a tool | **14 min** | `####` |
 
-The unattributed row is 22 distinct beat(s) that matched no phase. They said:
+The unattributed row is 24 distinct beat(s) that matched no phase. They said:
 
 - `applying scoped patch`
 - `building patched engine`
