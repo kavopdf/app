@@ -3355,3 +3355,54 @@ run, and deleting one puts the silent-dead failure back.
 verify_google.py, verify_txt.py, regress.py and progress.py are unmodified; stage.py --set was not called; no
 past row of PROGRESS.md was edited; no Drive file was read or deleted; no cron was paused; no slot was
 force-released.
+
+---
+
+## 2026-12-02 06:10 IST — watchdog pass: nothing stopped, docx flat a sixth row
+
+**The picture.** health.py --stalled exits 0: nothing is stopped. measure-google done 214 of 214 (8.9 h),
+matrix done 214 of 214 (16.3 h), classify superseded (7.6 h), fix moving with 3 attempts in 3 h (1.2 h),
+txt moving 211 clean of 214 with 3 failing (4.2 h). round.py --phase reads round 1 of 3, phase fix, 213 of
+213 documents scored, 158 open classes.
+
+**The trend row, appended by progress.py and not edited.** 2026-12-02: docx open 116 of 213, txt failing 3
+of 214, google 206 with 52 clean. Against the 2026-12-01 row: docx open 116 -> 116, txt failing 5 -> 3,
+google 206 -> 206, google clean 52 -> 52.
+
+**A row that does not move.** docx open has read 116 on the 27, 28, 29 and 30 November rows, the 2026-12-01
+row and now the 2026-12-02 row - six consecutive rows, five days flat. Beside it, the fixer's count is 3
+attempts in the last 3 hours, 0 kept and 0 partial, which is 1.7 attempts per hour landing nothing. txt is
+not flat: it moved 5 -> 3 failing on this row. google clean is flat at 52 since 2026-12-01. So the fixer is
+running, is landing attempts, and none of them has moved a docx document in five days.
+
+**The dead-run test the last pass set.** It asked this pass to check whether ROUND.json still carried the
+same fixer_started and fixer_last_beat with ATTEMPTS.json unmoved, in which case the claim was dead. It is
+not: status.py reads the run started 04:24, 107 minutes elapsed, claim 12 minutes old, last beacon 12
+minutes ago, 3 attempts recorded. A run that beaconed 12 minutes ago is alive, so round.py
+--release-fixer --force was not called and the slot was left to its owner and to the :10 relay.
+
+**STEP 5 — the docx stall is past a day and the redirect still stands.** The previous pass kept the
+flowing-text redirect rather than parking the class. Nothing measured tonight contradicts that: the txt
+format is still clearing documents (5 -> 3 on this row), so the fixer's one-construct-at-a-time method is
+producing results somewhere, and classpick.py --exhaust would assert the docx class is not winnable with
+what the engine can emit, which no measurement here shows. The class is not parked. What would overturn it:
+a docx row that moves below 116, or txt attempts that stop landing while the attempts keep coming, or a
+measurement showing the remaining docx failures share one construct the engine cannot emit.
+
+**No cron tool in this run.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. Nothing was listed, inspected, paused, resumed, deleted or recreated, and no cron id is reported
+because none was read. The calls it would have made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50, from the HEALTH-BRIEF table
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10, from the same table
+
+and then, for a stale next_fire_at, pause then resume in the same run; for a run still listed running past an
+hour with ended_at null and the slot free, delete and recreate. This is a missing tool, not a decision waiting
+for a person. Both fixer crons were left alone: the pair sharing one slot through round.py --claim-fixer is
+what survives a wedged run, and deleting one puts the silent-dead failure back.
+
+**Touched nothing else.** Nothing under app/src/main/java/com/kavopdf/app/engine/ was read or changed;
+verify_google.py, verify_txt.py, regress.py and progress.py are unmodified; stage.py --set was not called; no
+past row of PROGRESS.md was edited; no Drive file was read or deleted; no cron was paused; no slot was
+force-released.
