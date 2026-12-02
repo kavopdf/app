@@ -35,12 +35,17 @@ JVM-startup-bound at four workers on this pod's CPU share, and it is paid **twic
 | build | 0.7 min |
 | convert, 214 docs, cold, `-j 4` | **19 min** |
 | score, 213 docs at 13.8 s/doc | **49 min** |
-| **one side of an A/B** | **~68 min** |
-| **an A/B with both sides** | **~136 min** |
+| **one side of an A/B** | **68.8 min** |
+| **an A/B with both sides** | **137.6 min** |
+| the same A/B on the 20 solo documents (both sides) | **14.1 min** |
 
-A 90-minute slot cannot do one side and still write a report. That is the mechanical reason the cellbox
-patch - which is gate-clean on its content legs, applies to today's tree, and is worth up to 20 solo
-`18_displacement` documents - has not landed in four slots. It is not a shortage of evidence.
+One side plus a 10-minute report is 78.8 min and *does* fit in a 90-minute slot - but one side is not an
+A/B: the baseline table in the repo was scored on another pod, and comparing a patched score to it
+conflates the patch with the pod. **Both sides is 137.6 min, and that is what does not fit.** That is the
+mechanical reason the cellbox patch - gate-clean on its content legs, applying to today's tree, worth up to
+20 solo `18_displacement` documents - has not landed in four slots. It is not a shortage of evidence, and
+it is not the score pass: it is that the conversion was scoped to 214 documents when the question is about
+20. (Arithmetic re-checked independently in this run; conversion 5.37 s/doc, scoring 13.8 s/doc.)
 
 ## What is left in place for the next run
 

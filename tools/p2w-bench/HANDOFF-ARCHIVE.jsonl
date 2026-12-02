@@ -792,3 +792,7 @@
 {"_list": "notes", "_entry": {"at": "11:39", "text": "attempt 177 on 18_displacement -> lead"}}
 {"_list": "notes", "_entry": {"at": "11:39", "text": "attempt 177 on 18_displacement -> lead"}}
 {"_list": "notes", "_entry": {"at": "13:30", "text": "attempt 178 on 18_displacement -> lead"}}
+{"_list": "notes", "_entry": {"at": "13:32", "text": "attempt 179 on 18_displacement -> lead"}}
+{"_list": "agents", "_entry": {"id": "T12--01", "class": "T12-ANNOTATION-NARROWED-01DEC: rebuilt the annotationRuns patch, measured txt 209->210, one doc clean", "angle": "", "question": "", "expected": "", "deployed": "09:40", "status": "landed", "finding": "FINDINGS/T12-ANNOTATION-NARROWED-MEASURED-01DEC.md", "deployed_at": "2026-12-01T09:40", "landed_at": "2026-12-01T09:40"}}
+{"_list": "notes", "_entry": {"at": "13:40", "text": "attempt 180 on 18_displacement -> reverted"}}
+{"_list": "agents", "_entry": {"id": "18-D-01", "class": "18-DISPATCH-01DEC: 18_displacement code reading + 3-doc local measurement, ask already on baseline to 0.02pt", "angle": "", "question": "", "expected": "", "deployed": "09:40", "status": "landed", "finding": "FINDINGS/18-DISPATCH-01DEC.md", "deployed_at": "2026-12-01T09:40", "landed_at": "2026-12-01T09:40"}}
