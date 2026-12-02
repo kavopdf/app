@@ -379,20 +379,9 @@
   ]
  },
  "18_displacement": {
-  "attempts": 188,
+  "attempts": 189,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-30 23:58",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "per-table snap patch: full 213-doc published-instrument measurement, 58 better 9 worse, regress.py --check refused; reverted, see FINDINGS/18-DISPLACEMENT-PER-TABLE-SNAP-MEASURED-58-9-NOT-LANDABLE-30N",
-    "total": 213
-   },
    {
     "at": "2026-12-01 00:14",
     "changed": {
@@ -601,8 +590,31 @@
     "outcome": "lead",
     "reason": "joint revert Google leg measured on all 8 refusing documents: 0 of 8 strictly improve, 1 loses a check (text-held-twice-shadow-text 44->43), 1 stops scoring (itr-computation-with-slab-table renders 2 ",
     "total": null
+   },
+   {
+    "at": "2026-12-02 10:27",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "Revert \"engine: rename DejaVu Serif to Libre Baskerville - 60_text_column_right_edge\""
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
+    "total": null
    }
-  ]
+  ],
+  "last": null,
+  "last_engine": "49afd2ea",
+  "outcomes": [
+   "lead"
+  ],
+  "park_reason": "189 attempts without converging (ceiling 120)",
+  "parked_at": "02 Dec 10:27",
+  "reason": "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
+  "reasons": [
+   "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx"
+  ],
+  "status": "PARKED"
  },
  "20_within_10pt (+4)": {
   "attempts": 14,

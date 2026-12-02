@@ -52,7 +52,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `18:25` agent deployed: 18_displacement / A - what in the header row's XML (vs a data row) could cost 75 twips - exhaustive di
 - `18:25` agent deployed: 18_displacement / B - public OOXML/Docs rules that could make only a table's first row lose 75 twips
 - `18:25` agent landed: 18_displacement / A -> FINDINGS/18-LADDER-QUANTISATION-01DEC-fixer.md
 - `18:25` agent landed: 18_displacement / B -> FINDINGS/18-LADDER-QUANTISATION-01DEC-fixer.md
@@ -77,6 +76,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `08:33` attempt 188 on 18_displacement -> lead
 - `10:08` attempt 189 on 18_displacement -> lead
 - `12:31` agent deployed: t12_word_invention / A - independent review of part (B): which documents lose content
+- `12:48` attempt 25 on t12_word_invention -> lead
 
 ## Where the rest of the state lives
 

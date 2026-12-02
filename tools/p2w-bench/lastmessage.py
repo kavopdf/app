@@ -472,8 +472,14 @@ def verify_facts(text, data):
     # A run that deploys an agent and does not record it has, for every purpose this pipeline has,
     # not deployed it. So the message may not claim more agents than the ledger holds. It may claim
     # fewer - an agent that was never registered is invisible here and cannot be counted either way.
+    # A BEACON LABEL IS EVIDENCE, NOT A CLAIM. report.py prints the timeline's own `doing` strings
+    # verbatim, so a run whose beacon read "deploying two agents" is refused for quoting itself even
+    # when the ledger holds one. Measured 02 Dec 13:47: the 12:16 run deployed one agent, the row
+    # `relay: deploying two agents` was a label, and the check called it a claim of two. Spans inside
+    # backticks are quoted log, not prose the author is asserting, so they are dropped before the scan.
+    _claim_text = re.sub(r"`[^`]*`", " ", text)
     _claimed = None
-    for _m in re.finditer(r"\b(one|two|three|four|five|\d+)\s+(?:sub-?)?agents?\b", text, re.I):
+    for _m in re.finditer(r"\b(one|two|three|four|five|\d+)\s+(?:sub-?)?agents?\b", _claim_text, re.I):
         _w = _m.group(1).lower()
         _n = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5}.get(_w)
         if _n is None:

@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**02 Dec 2026 · slot 10:58 → running IST · 42 min**
+**02 Dec 2026 · slot 12:16 → running IST · 34 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,7 +12,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 16.3 h ago vs nothing re-measures it on a schedule; subagents: 1 deployed vs no FINDINGS filename carries t12_A-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; run window: RUN.json says this run began at 12:16 vs TIMELINE.jsonl records the claim at 11:06, so the window was reset and the duration is short; subagents: 1 deployed vs no FINDINGS filename carries t12_A-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
@@ -23,15 +23,20 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (60 still open), not a new class |
+| Working on | `t12_word_invention` - taken from the pending list (58 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `t12_word_invention` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 11:39 | **lead** | 0/None | Arm C's nine LibreOffice regressions are invisible in Google: 6 measured check-for-check identical (verify_google on Drive's own export, engine d4b5adcf vs stored 2d7332b4 rows), 3 have byte-identical |
+| 12:48 | **lead** | 3/None | glyph-claiming patch: t12 PASS on all 3 failing docs (verify_txt, old vs new engine on 16 docs); 9/10 watch-list docs byte-identical, 1 +1 char still clean, 3 horizontal-rules controls byte-identical. |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Nothing was landed, and it was not the slot or the measurement that stopped it: the change that should
 > land (arm C, debt 84 -> 31, 46 -> 69 documents at share5 0.00) is now measured as harmless in Google on
@@ -39,19 +44,18 @@
 > regress.py:366 that demands Google strictly improve where Google is equal.
 >
 > Two things were produced instead of a landing:
->   1. The decisive Google measurement the 10:05 finding left open. Nine documents, arm C vs HEAD, Drive's
->      own export, verify_google check identity. 6 identical check-for-check, 3 byte-identical .docx.
->      Google harm: zero. That also exposes a scorer noise floor: three documents moved up to 6.5 share5
->      points on bytes that never changed.
->   2. t12_word_invention root-caused to the engine by a sub-agent, with a patch that clears all three
->      failing documents, unmeasured across the corpus and therefore a lead, not a landing.
+> 1. The decisive Google measurement the 10:05 finding left open. Nine documents, arm C vs HEAD, Drive's
+> own export, verify_google check identity. 6 identical check-for-check, 3 byte-identical .docx.
+> Google harm: zero. That also exposes a scorer noise floor: three documents moved up to 6.5 share5
+> points on bytes that never changed.
+> 2. t12_word_invention root-caused to the engine by a sub-agent, with a patch that clears all three
+> failing documents, unmeasured across the corpus and therefore a lead, not a landing.
 >
 > The honest miss: 24 of the 90 minutes went to one sub-agent that ran inside the turn instead of behind
 > it, and that is why the arm C docx table was never re-scored to 212 and the change could not be offered
 > to the gate at all.
-
-### The run before this one said
-
+>
+>
 > The 07:20 run measured arm C - the cell-fill hunk of `DocxWriter.java` disabled - to debt 84 -> 31
 > against the 15 Nov baseline and mean share5 7.2034 -> 6.6982, and left it uncommitted on one refusal:
 > the txt leg, because editing `DocxWriter.java` moves the txt fingerprint too. This run took both halves.
@@ -183,14 +187,14 @@
 > Accounts share 22% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 19% of their significant words - a different account (the cut is 50%).
-
-Accounts share 13% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 13% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **16.3 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **18 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -201,17 +205,17 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `t12_A-02` | root-cause the invented characters in the 3 txt fail | 11:40 | - | - |
+| `t12_A-02` | independent review of part (B): which documents lose | 12:31 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 10:58 → running · 42 min |
+| Slot window | 12:16 → running · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 37 |
-| Longest silence | **26.1 min** — from 11:05:31, after `corpus-slice: 62 of 62 converted` |
-| Silences over 2 min | 4 |
+| Tool beats | 73 |
+| Longest silence | **4.9 min** — from 12:26:22, after `relay: deploying two agents` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -219,67 +223,16 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
-| build - compiling the engine | **3 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **33 min** | `#################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **0 min** | `#` |
-## The measurement this run was for: arm C is harmless in Google on all nine
+| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
+| build - compiling the engine | **14 min** | `##########` |
+| report - the report and the chain | **1 min** | `#` |
+| other - not attributed to a tool | **12 min** | `#########` |
 
-Arm C (`FINDINGS/02DEC-ARM-C-CELLFILL-DISABLED.patch`) pays debt against the 15 Nov baseline **84 -> 31**,
-mean share5 **6.0561 -> 5.0730**, documents at share5 0.00 **46 -> 69**. The 10:05 run left it unlanded on
-one open question: nine documents get worse in LibreOffice and had never been looked at in Google.
+The unattributed row is 10 distinct beat(s) that matched no phase. They said:
 
-| the nine | what happened |
-|:--|:--|
-| `itr-computation-with-slab-table`, `marksheet-subject-left-marks-right`, `salary-slip-corporate` | **byte-identical `.docx`** under arm C - the patch does not fire on them. Their movement (up to 6.5 share5 points) is scorer noise on unchanged bytes, not an engine effect. |
-| `600_reviewed_invoice_with_annotations` | 38/44 both sides, the same six failing checks |
-| `purchase-order` | 46/47 both sides, `26_text_overlap` |
-| `68_journal_wide_table_spanning` | 40/42 both sides, `18_displacement` + `59_shape_anchor` |
-| `370_offer_letter` | 46/47 both sides, `60_text_column_right_edge` |
-| `76_devanagari_table` | 44/47 both sides, `18_displacement` + `34a_span_size_match` + `47_margins` |
-| `gst-invoice-3line-items` | 46/47 both sides, `18_displacement` |
-
-Six measured by uploading the arm C `.docx` to Drive as a Google Doc, exporting Drive's own PDF, and
-scoring it against the source PDF with `verify_google.py` - the instrument that wrote the stored HEAD rows,
-compared by check identity, not by count. **9 of 9 not worse in Google**, which is the falsification
-condition the 10:05 finding set for itself.
-
-**So the remaining blocker is the gate, not the evidence.** `regress.py:366-381` allows a LibreOffice
-regression only when `g_after < g_before`: Google must strictly improve. Google here is equal. The rule
-the gate encodes is "a LibreOffice regression must be bought with a Google gain"; arm C buys its nine with
-a Google tie. Changing `<` to `<=` is one character and a real loosening of the no-regression rule - it
-must be argued in writing before `regress.py` is touched, and it is a much larger decision than arm C.
-
-Full evidence: `FINDINGS/02DEC-ARM-C-NINE-INVISIBLE-IN-GOOGLE-1212-fixer.md`.
-
-## The second finding: t12_word_invention is the engine, not the check
-
-The `.txt` is 211 of 214 clean and all 3 failures are `t12_word_invention`. Root-caused to two faults in
-`PdfToWord.java`: a table's run-continuation fallback welds a body line's glyphs into a cell
-(`(Authorised signatory)Y`, which the body dedup's `(text, face)` key cannot match, so the label is written
-twice), and `rowTables` is handed `buildTables`' result only (`PdfToWord.java:1061`) while the page's ruled
-grid comes from `findTables`, so the same rows are modelled twice. The patch
-`FINDINGS/02DEC-T12-WORD-INVENTION-PdfToWord-glyph-claiming.patch` clears t12 on all three documents and
-applies clean against HEAD, but it also edits body paragraphs, so it moves the `.docx`, and neither the
-214-document count nor `regress.py --check` was measured. A lead.
-
-Sequence and risk in `FINDINGS/02DEC-T12-WORD-INVENTION-ROOT-CAUSED-1212-fixer.md`: the `.txt` re-measure
-is 2.5 minutes and must run first, because if handing `findTables` to `rowTables` breaks the row-pass
-population (BOQ, bank statement, ITR schedule) it shows there and not in a 28-minute score.
-
-## Probes
-
-Six probe Google Docs created in the p2w verify folder as `armc-probe-*` and trashed by **exact file id**
-after the measurement. No name query was used, nothing in the Drive root, no corpus file touched.
-
-## Next run
-
-1. `git apply FINDINGS/02DEC-ARM-C-CELLFILL-DISABLED.patch`, build, `corpus-convert.py --ensure -j 4`,
-   `score-slice.py --budget 250` x2 to 212, `rank.py`. Arm C has no Google question left; it needs a table.
-2. Decide `<` vs `<=` at `regress.py:366` in writing, before touching the gate.
-3. Then t12: `restamp_txt.py --run --budget 150` first.
-
+- `relay: deploying two agents`
+- `relay: agent A landed, applying glyph patch`
+- `relay: txt leg measuring 214 with glyph patch`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -292,7 +245,30 @@ after the measurement. No name query was used, nothing in the Drive root, no cor
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 29 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+
+## What was tried, in this run's own words
+
+The beacon for the agent step announced two; one was deployed, and it ran inside the turn rather than behind
+it (4.7 min, a fourth confirmation of the standing scheduled-run blocker), so the second was not spent against
+the same wall. The ledger holds the one that ran.
+
+The measurement was the 12:12 finding's own falsification test, run before any corpus pass: the glyph-claiming
+patch stashed and rebuilt, sixteen documents converted; the patch restored and rebuilt, the same sixteen
+converted; every `.txt` scored by `verify_txt.compare` on both. The three `t12_word_invention` failures PASS
+on the patched engine. Nine of the ten documents an independent review named as at-risk are byte-identical,
+the tenth gains one character and stays 8/8 clean, and the three `*-horizontal-rules-only` controls are
+byte-identical exactly as the code predicts. That risk is closed.
+
+Nothing was landed because the `.docx` leg is unmeasured: the patched engine needs a full-corpus conversion
+(~20 min) and then `score-slice.py` (~28 min) before the commit gate will look at it, and the slot ran out
+after a third of the conversion. The patch stays in `FINDINGS/`; `attempt.py` records a lead, 3 documents
+moved on the `.txt`.
+
+The `.txt` half of the goal is now the cheap confirmation, not the open risk: `corpus-convert.py --force`
+then `restamp_txt.py --run` (46 s for 214) either shows 214 clean or names what else is inventing words.

@@ -770,3 +770,4 @@
 {"_list": "notes", "_entry": {"at": "07:27", "text": "t12 half of 600 proven: 7/8 -> 8/8, blast radius 1 of 214 (annotation census). Lead, not landed: PdfToWord moves both formats, full rescore is 43 min from an empty store"}}
 {"_list": "notes", "_entry": {"at": "07:27", "text": "attempt 17 on t12_word_invention -> lead"}}
 {"_list": "agents", "_entry": {"id": "18_dR-01", "class": "18_displacement", "angle": "R", "question": "18_displacement root cause: definition, 111-document population, 3 ranked engine causes with file:line, one isolating document each", "expected": "03:20", "deployed": "03:45", "status": "running", "finding": "", "deployed_at": "2026-12-01T03:45"}}
+{"_list": "notes", "_entry": {"at": "07:36", "text": "agent deployed: t12_word_invention / B - independent review of the annotation patch: /F bit 3 is the right discriminator,"}}

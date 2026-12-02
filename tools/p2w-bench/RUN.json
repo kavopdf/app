@@ -2,12 +2,13 @@
  "agents": [
   "t12_A-02"
  ],
- "attempts": 1,
+ "attempts": 2,
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
  "started": "12:16",
  "started_ts": 1796193960.967582,
- "window_for_claim": 1796193960.967582
+ "window_for_claim": 1796193960.967582,
+ "class": "t12_word_invention"
 }
