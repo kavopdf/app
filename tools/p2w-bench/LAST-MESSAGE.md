@@ -105,8 +105,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| report - the report and the chain | **3 min** | `##################` |
-| other - not attributed to a tool | **0 min** | `####` |
+| report - the report and the chain | **3 min** | `###################` |
+| other - not attributed to a tool | **0 min** | `###` |
 
 The unattributed row is 1 distinct beat(s) that matched no phase. They said:
 
@@ -123,7 +123,7 @@ The unattributed row is 1 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below. Land the single-line cell-box patch: git apply tools/p2w-bench/patches/18-displacement-SINGLE-LINE-CELL-BOX-HALF-ROW-02DEC.patch, build (engine ffff788a45e8e14f), corpus-convert --ensure, score-slice the full corpus (~28 min), regress.py --stamp, then attempt.py --moved <n> --outcome kept. Both content legs already PASS on that engine (FINDINGS/18-displacement-CELLBOX-PATCH-GATE-VERIFIED-ON-TODAYS-TREE-02DEC-relay.md). Do NOT open 59-C as written - falsified 29 Nov.
+READ FIRST: FINDINGS/TAIL-OF-QUEUE-NOT-A-TIMEOUT-02DEC-relay.md - this run measured why the last ten documents were never scored, and it is the tail of the shortest-first queue, NOT a render timeout. Do not raise PER_DOC and do not "measure a document at a 240-second budget"; the slowest of them renders in 64 s inside a 90 s budget and measures in 23 s. The corpus is COMPLETE (213/213, measure_gate READY) - keep it that way with score-slice.py --budget 250 until it says DONE before choosing a class, it costs ~20 min and it is what --stamp needs. THEN the first attempt is the cell-box same-pod baseline, not the patch: the 17:00 run measured the patch at 54 documents better and 6 worse and the 6 are causal (it fires on all six), so rule 3 forbids landing it as measured. Revert nothing yet: build HEAD, corpus-convert --ensure, and score only the twelve documents where the patch fires (six up big, six down) on this pod; then apply the patch, rebuild, reconvert and score the same twelve. If the six do not move, the losses were pod-to-pod font state and the patch is a pure gain. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below. Do NOT open 59-C as written - falsified 29 Nov.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
