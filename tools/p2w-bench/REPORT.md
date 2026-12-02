@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**02 Dec 2026 · slot 13:09 → running IST · 1 min**
+**02 Dec 2026 · slot 13:09 → running IST · 3 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,7 +15,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - .txt age: measured 17.8 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 13:09 vs TIMELINE.jsonl records the claim at 11:56, so the window was reset and the duration is short; subagents: 2 deployed vs no FINDINGS filename carries txt A-02, rendB-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **2 disagreement(s)** - run window: RUN.json says this run began at 13:09 vs TIMELINE.jsonl records the claim at 11:56, so the window was reset and the duration is short; subagents: 2 deployed vs no FINDINGS filename carries txt A-02, rendB-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
@@ -41,6 +41,8 @@
 
 ### The run before this one said
 
+>
+>
 > Nothing was landed, and it was not the slot or the measurement that stopped it: the change that should
 > land (arm C, debt 84 -> 31, 46 -> 69 documents at share5 0.00) is now measured as harmless in Google on
 > all nine documents that blocked it, and the thing still refusing it is one comparison operator in
@@ -197,7 +199,7 @@
 
 | | |
 |:--|:--|
-| Measured | **17.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **40 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -215,7 +217,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 13:09 → running · 1 min |
+| Slot window | 13:09 → running · 3 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 16 |
 | Silences over 2 min | 0 |
@@ -226,8 +228,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| record - attempt, handoff, class rows | **0 min** | `########` |
-| report - the report and the chain | **0 min** | `##############` |
+| record - attempt, handoff, class rows | **0 min** | `####` |
+| report - the report and the chain | **2 min** | `##################` |
 ## Best results this round
 
 | Document | Before | After | Change |
