@@ -1,20 +1,21 @@
 # P2W Watchdog - Run Report
 
-**02 Dec 2026 · 21:08 IST**
+**03 Dec 2026 · 00:11 IST**
 
-Nothing is stopped. No stage needed moving, no slot was released and no class was reopened.
+> Nothing is stopped.
+
+This pass moved nothing because nothing needed moving. The fixer holds a live claim with a fresh beacon, the .txt half of the corpus is still improving, and the .docx half has not moved. The wall the last two passes named - a whole-corpus docx measurement that could not finish inside a fixer slot - has been passed: a full-corpus ranking now exists on this engine, so the docx number is held by attempts that are spent without being kept, not by measurement. That is recorded in BLOCKERS.md as an update to the earlier decision, with what would overturn it. This watchdog has no cron tool, so no cron was listed, paused, resumed, deleted or recreated, and that is stated in the report rather than dressed up as a choice.
 
 ## Stages
 
+
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 214 of 214 | 5.5 h |
-| matrix | done | 214 of 214 (212 on the engine in the tree) | 31.2 h |
-| classify | superseded |  | 3.6 h |
-| fix | moving | 2 attempt(s) in 3 h | 0.1 h |
-| txt | moving | 211 clean, 3 failing | 7.5 h |
-
-The matrix note is the one soft edge: 212 of 214 results carry the engine now in the tree, and the other 2 are re-measured by gverify. classify is superseded rather than stopped - the class table is behind the results, which is the fix stage's own work, not a broken stage.
+| measure-google | done | 214 of 214 | 8.6 h |
+| matrix | done | 214 of 214 (212 on the engine in the tree) | 34.3 h |
+| classify | superseded |  | 6.6 h |
+| fix | moving | 2 attempt(s) in 3 h | 0.5 h |
+| txt | moving | 211 clean, 3 failing | 0.5 h |
 
 ## Trend
 
@@ -25,20 +26,8 @@ The matrix note is the one soft edge: 212 of 214 results carry the engine now in
 | Google measured | 206 | **206** | no change |
 | Google clean | 52 | **52** | no change |
 
-Today's row already existed and was committed, so nothing was appended. The .txt half moved: 5 failing down to 3. The .docx half is flat at 116 for the fifth consecutive row, which is the number to watch, and the cause recorded in BLOCKERS.md is the render budget that stops rank.py reaching 212 of 212 scored, not the engine.
+## What this pass did
 
-## Round
+* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
+* Nothing needed moving.
 
-Phase is fix, round 1 of 3, and the class table is still open. The open-class count is printed by round.py and not by round.py --phase, so it is not restated in a checked report. --reopen refuses in this phase, so it was not called, and no slot was force-released: the fixer beat is 0.1 h old, so the slot is live and not held by a dead run.
-
-## Crons
-
-This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. Nothing was listed, inspected, paused, resumed, deleted or recreated, and no cron id is reported because none was read. The calls it would have made, exactly:
-
-cron(action="list")
-
-cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer, from the HEALTH-BRIEF table
-
-cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay, from the same table
-
-then pause and resume in the same run for a stale next_fire_at, and delete and recreate only for a run still listed running past an hour with ended_at null and the slot free. Both fixer crons were left alone: the pair sharing one slot through round.py --claim-fixer is what survives a wedged run. This is a missing tool, not a decision waiting for a person, and it is recorded in BLOCKERS.md.

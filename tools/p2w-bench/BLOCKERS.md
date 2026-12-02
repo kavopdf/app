@@ -3629,3 +3629,57 @@ and the count reaches 212, or a docx change that lands and moves docx open off 1
 Touched nothing else: no engine file read or changed, verify_google.py, verify_txt.py, regress.py and
 progress.py unmodified, stage.py --set not called, no past PROGRESS row edited, no Drive file touched, no cron
 paused, no slot force-released.
+
+## 2026-12-03 00:11 IST — nothing stopped, and the wall the last two passes named has been passed
+
+**Nothing is stopped.** health.py --stalled exits 0: measure-google done 214 of 214 at 8.6 h, matrix done
+214 of 214 (212 on the engine in the tree) at 34.3 h, classify superseded at 6.6 h, fix moving 2 attempts
+in 3 h at 0.5 h, txt moving 211 clean and 3 failing at 0.5 h. So nothing was reopened: round.py --phase is
+`fix`, and --reopen refuses there. Nothing was force-released: the fixer claim is minutes old, not a dead
+run holding a slot.
+
+**The trend row did not need appending** - progress.py reports 2026-12-02 already has one: docx open 116,
+txt failing 3, google 206, google clean 52. Against 2026-12-01 that is docx 116 -> 116, txt 5 -> 3, google
+206 -> 206, clean 52 -> 52. So the .txt half moved and the .docx half did not: 116 is now the sixth
+consecutive row at 116 (27 Nov, 28 Nov, 29 Nov, 30 Nov, 1 Dec, 2 Dec).
+
+**STEP 5, updated on evidence — the premise of the 18:12 decision no longer holds.** That decision said the
+approach was wrong because "a whole-corpus docx re-measure inside one fixer slot cannot reach 212, so every
+docx landing attempt is spent and returns nothing", and that the 9 expensive documents needed a slice of
+their own. Today round.py --phase prints `documents scored : 213 of 213`, and benchmarks/ carries
+RANKING-ARMC-02DEC.csv with 213 data rows and RANKING.csv with 213 - a full-corpus docx ranking, published
+2 Dec, on this engine. The render-budget wall that spent the docx attempts has been crossed; measurement is
+no longer what stops the docx number. What remains is throughput and landings: RUN.json's last completed
+run (23:33 to 23:42) records 1 attempt, 0 kept, 0 documents improved, and the two runs before it record 0
+attempts each. status.py on the live claim reads 1.6 attempts/hour against the stated floor of 1.5 an hour,
+which is at the floor rather than under it - but 0 kept across those runs is why 116 has not moved.
+
+What replaces the 18:12 decision: no slice is needed, and building one would now be work spent on a wall
+that is already down. The open question is why attempts are spent without a keep - that belongs to the fixer
+and is visible in FINDINGS/, not to this watchdog. What would overturn this: a run that records a kept
+attempt with docx open still at 116, or a measurement that drops back below 212 scored.
+
+**A second claim landed on a live claim.** git log shows 6d47a5b7 "claim: fixer takes the slot" at 18:35
+UTC and feef5e45 "claim: baseline takes the slot" at 18:38, three minutes later, while ROUND.json's
+fixer_started still reads 18:35. That is the same shape as the 16:50 entry on 2 Dec, where the relay
+claimed a slot the earlier run still held and both worked it. Recorded, not acted on: neither run is a dead
+slot, and yanking a live claim is the one thing this watchdog may not do to a working stage.
+
+**No cron tool in this run.** This watchdog has no cron tool - the declared tool list carries no `cron`
+action - so a paused or zombie cron cannot be moved by automation. Nothing was listed, inspected, paused,
+resumed, deleted or recreated, and no cron id is reported because none was read. The calls it would have
+made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50, from the HEALTH-BRIEF table
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10, from the same table
+
+then pause and resume in the same run for a stale next_fire_at, and delete and recreate only for a run still
+listed running past an hour with ended_at null and the slot free. Both fixer crons were left alone: the pair
+sharing one slot through round.py --claim-fixer is what survives a wedged run, and deleting one puts the
+silent-dead failure back. This is a missing tool, not a decision waiting for a person.
+
+**Touched nothing else.** Nothing under app/src/main/java/com/kavopdf/app/engine/ was read or changed;
+verify_google.py, verify_txt.py, regress.py and progress.py are unmodified; stage.py --set was not called;
+no past row of PROGRESS.md was edited; no Drive file was read or deleted; no cron was paused; no slot was
+force-released.
