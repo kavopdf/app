@@ -10,8 +10,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 22:09 |
-| ended | still running |
-| how it ended | - |
+| ended | 23:26 |
+| how it ended | forced |
 | plan | - |
 
 ## What the next run should do first
@@ -22,7 +22,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dB-02 | 18_displacement | B | where in DocxWriter/PdfToWord is a table first row's y decided, and wh | 13:44 | 13:47 | landed | FINDINGS/18-LADDER-QUANTISATION-01DEC-fixer.md |
 | 18_dB-03 | 18_displacement | B | is the 0.8f rowTopPt lead real, which pass builds 341's table, before/ | 14:40 | 14:03 | running |  |
 | p2w general-purpose-01 | p2w 204 | general-purpose | why benchmarks/p2w.py stops at 204 of 213 and the minimal diff that re | 15:52 | 12:34 | landed | FINDINGS/INSTRUMENT-FAILURE-RETIREMENT-01DEC-fixer.md |
 | 60_tA-02 | 60_text_column_right_edge | A | what DocxWriter does with a DejaVu face name and what Google substitut | 17:38 | 17:33 | running |  |
@@ -46,13 +45,13 @@ unfinished work, not as a result.
 | 18_dA-02 | 18_displacement | A | does a width/column-scoped cell-box predicate fire on the small tables | 21:19 | 21:25 | running |  |
 | 60_tB-02 | 60_text_column_right_edge | B | what causes 60 solo-5 - answered: rightTw is hard 0 for left-aligned b | 21:19 | 21:28 | running |  |
 | 18_dsource audit of the scoped cell-box predicate: which tables it admits and the eight ways it can still be wrong-01 | 18_displacement | source audit of the scoped cell-box predicate: which tables it admits and the eight ways it can still be wrong | completed, 180 s, synchronous - returned a FINDINGS file naming eight  | 23:07 | 22:15 | running |  |
+| 18_dsource audit of the scoped cell-box predicate-01 | 18_displacement | source audit of the scoped cell-box predicate | completed, 180 s, synchronous - returned a FINDINGS file naming eight  | 23:26 | 22:15 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `05:47` attempt 187 on 18_displacement -> lead
 - `06:58` attempt 187 on 18_displacement -> lead
 - `08:33` attempt 188 on 18_displacement -> lead
 - `10:08` attempt 189 on 18_displacement -> lead
@@ -77,6 +76,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `21:31` attempt 196 on 18_displacement -> lead
 - `23:06` attempt 197 on 18_displacement -> lead (0/59 moved)
 - `23:07` agent deployed: 18_displacement / source audit of the scoped cell-box predicate: which tables it admits and the eight ways it can still be wrong - completed, 180 s, synchronous - returned a FINDINGS file naming eight leaks, the
+- `23:26` agent deployed: 18_displacement / source audit of the scoped cell-box predicate - completed, 180 s, synchronous - returned a FINDINGS file naming eight leaks, the
 
 ## Where the rest of the state lives
 

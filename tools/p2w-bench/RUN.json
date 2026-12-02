@@ -2,10 +2,12 @@
  "started_ts": 1796229666.7493412,
  "started": "22:11",
  "window_for_claim": 1796229666.7493412,
- "ended_ts": null,
- "ended": null,
+ "ended_ts": 1796234176.4107647,
+ "ended": "23:26",
  "attempts": 1,
  "kept": 0,
- "agents": [],
+ "agents": [
+  "18_dsource audit of the scoped cell-box predicate-01"
+ ],
  "docs_improved": 0
 }

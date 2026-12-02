@@ -800,3 +800,5 @@
 {"_list": "notes", "_entry": {"at": "13:44", "text": "agent deployed: 18_displacement / B - where in DocxWriter/PdfToWord is a table first row's y decided, and what carries"}}
 {"_list": "notes", "_entry": {"at": "14:39", "text": "attempt 181 on 18_displacement -> lead"}}
 {"_list": "agents", "_entry": {"id": "18_dA-04", "class": "18_displacement", "angle": "A", "question": "is today's row-pitch finding a duplicate, and has the dither already been refuted", "expected": "13:52", "deployed": "13:41", "status": "running", "finding": "", "deployed_at": "2026-12-01T13:41"}}
+{"_list": "notes", "_entry": {"at": "14:40", "text": "agent deployed: 18_displacement / B - is the 0.8f rowTopPt lead real, which pass builds 341's table, before/after in G"}}
+{"_list": "agents", "_entry": {"id": "18_dB-02", "class": "18_displacement", "angle": "B", "question": "where in DocxWriter/PdfToWord is a table first row's y decided, and what carries a constant 4pt offset", "expected": "13:47", "deployed": "13:44", "status": "landed", "finding": "FINDINGS/18-LADDER-QUANTISATION-01DEC-fixer.md", "deployed_at": "2026-12-01T13:44", "landed_at": "2026-12-01T18:25"}}
