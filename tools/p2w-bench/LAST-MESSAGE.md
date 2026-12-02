@@ -152,7 +152,34 @@ The unattributed row is 45 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 26 item(s) you can close - run pending.py and take them in its order before the class below. TAKE 59_shape_anchor, not 18_displacement. 18_displacement is PARKED after 200 attempts (park_reason in ATTEMPTS.json) and the 48.3 leverage figure in classpick --leverage was computed before the park - do not take it on that number alone. 59_shape_anchor is worth 15.0 clean documents, travels with 18_displacement in 13 of them, and has had 3 attempts. CHEAPEST WIN FIRST, 20 min, no corpus pass: close the restamp_txt --apply gate gap. restamp_txt.py --run scores but does NOT publish; --apply writes txt/RANKING-TXT.csv + STATE-TXT.json. The 01:11 recipe omits --apply, and regress.py --stamp --only txt will then stamp the new engine fingerprint onto a stale table. Either make --run refuse to exit without --apply, or make the stamp compare a table digest instead of a commit date. Measured this slot - see FINDINGS/03DEC-T12-PART-A-LANDED-BLAST-RADIUS-2-OF-214-03DEC-fixer.md. DO NOT land t12 part (B): it buys Prakashan_Print_Fidelity_Handbook and costs 323_credit_card_statement 0.09 -> 1.05 share@5. The t12 .txt result is 211 of 214 clean, NOT 214 - the 01:11 finding's '214 of 214' was a misreading of restamp --report, which means 'newly clean of that check'. The engine is e2e92d44fae74de4 and the whole gverify store is on 2d7332b4, so the Google leg needs ~4 gverify runs before 'fixed' means anything again.
+**The mechanism stands; the predicate is what is wrong.** `bus-timetable-station-left-times-right` goes 41/42 to
+**42/42 in Google** when each pitch-bound row is declared 2 tw short, because Google lays 16.48 pt for a 16.40 pt
+declaration (0.08 pt a row, 32 rows, measured from the two PDFs directly). The whole-corpus gate refused the same
+change with **15 LibreOffice regressions**, three of them from 0.00 - so do not re-apply
+`patches/18-displacement-CELLBOX-PLUS-ROW-CHARGE-LANDS-BUS-TIMETABLE-03DEC.patch` as it stands.
+
+**The work is a narrower guard.** 0.08 pt a row only becomes a check failure in a **tall table of identical rows
+with no rules**; `bus-timetable` is 32 rows, all 328 tw, no rules. `341_shipping_manifest`,
+`324_loan_amortisation_schedule` and `330_cad_drawing_sheet` are not that shape and are what the patch cost. Admit
+only the tall-identical-ruleless shape, then run the pass - measured this slot at ~30 min total: convert 5 min,
+`score-slice.py` four times at ~4 min, `rank.py`, `regress.py --stamp --only docx`, `regress.py --check`.
+
+**Do not re-run the two refuted constructs.** The cell-box half-row alone is inert on the solo-18 set (0 clean, 1
+lost check) and `w:hRule="exact"` with the rule subtracted is byte-identical in Google. Both measured in
+`FINDINGS/18-displacement-CELLBOX-HALF-ROW-REFUTED-ON-THE-SOLO-18-SET-6DOCS-12GOOGLE-RENDERS-03DEC-fixer.md`.
+
+**Read `worst_dy` against tolerance, not `med_dy`.** A construct that translates a baseline moves the median and
+never the tail; this class has been steered by medians for four runs.
+
+**Two instrument corrections, both measured here.** `GOOGLEDRIVE_CREATE_FILE` needs `file_to_upload.s3key` like every
+other upload tool - the shortcut in the previous LAST-MESSAGE is stale and costs a run its Drive leg. And
+`round.py --heartbeat` refreshes `window_for_claim` on every beat, so a run that beats regularly reports a window
+that keeps restarting; this run's start was restored to its 02:56 claim.
+
+**Probe artefacts.** The 25 documents rendered this slot are in the Drive folder `p2w-probe-03dec-cellbox`, nested
+inside the corpus folder. Nothing was written to the Drive root and nothing of the user's was deleted.
 
 ---
-*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl,
+benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv, or measured this slot by a paired Google render and
+recorded in FINDINGS/. Never remembered, never estimated.*
