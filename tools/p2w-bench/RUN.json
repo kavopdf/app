@@ -1,14 +1,13 @@
 {
- "agents": [
-  "t12_A-02"
- ],
- "attempts": 2,
+ "agents": [],
+ "attempts": 1,
+ "class": "",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
- "started": "12:16",
- "started_ts": 1796193960.967582,
- "window_for_claim": 1796193960.967582,
- "class": "t12_word_invention"
+ "needs_human": 0,
+ "obstacles_cleared": 0,
+ "started": "11:56",
+ "started_ts": 1796192767.6703653
 }
