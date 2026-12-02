@@ -9,9 +9,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 21:13 |
-| ended | 21:33 |
-| how it ended | forced |
+| started | 22:11 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## What the next run should do first
@@ -52,7 +52,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:24` agent deployed: page-count-mismatch / B - The 8 documents gverify could not score because the page count did not match: wh
 - `05:47` attempt 186 on 18_displacement -> lead
 - `05:47` attempt 187 on 18_displacement -> lead
 - `06:58` attempt 187 on 18_displacement -> lead
@@ -77,6 +76,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `21:19` agent deployed: 18_displacement / A - does a width/column-scoped cell-box predicate fire on the small tables and skip 
 - `21:19` agent deployed: 60_text_column_right_edge / B - what causes 60 solo-5 - answered: rightTw is hard 0 for left-aligned body lines;
 - `21:31` attempt 196 on 18_displacement -> lead
+- `23:33` attempt 197 on 18_displacement -> lead
 
 ## Where the rest of the state lives
 
