@@ -94,6 +94,37 @@ A selector can only choose **which** documents pay it, never **whether** they do
 
 Census in `18-cellbox-baseline-shift-census-66docs-03DEC.json` (document → cells, median, min, max).
 
+## Result 4 — the scoped predicate reaches only 8 of the 20 documents it exists for.
+
+`benchmarks/gverify/*.json` holds 20 documents whose stored Google failure is `18_displacement`
+and nothing else. Cross-referenced against the 66-document accept set:
+
+| | |
+|:--|:--|
+| documents failing ONLY `18_displacement` | **20** |
+| of those, reached by the scoped patch | **8** |
+| of those, **not reached at all** | **12** |
+
+Reached (the entire possible upside): `403_crossword_puzzle`, `71_invoice_space_aligned_no_rules`,
+`72_bank_statement_no_rules_right_amounts`, `74_balance_sheet_indented_subitems`,
+`bus-timetable-station-left-times-right`, `eway-bill`, `gst-invoice-3line-items`,
+`price-list-2col-dense-right-aligned`.
+
+**Not reached** — the predicate never fires on them, so no version of this construct can fix them:
+`303_discharge_summary`, `306_clinical_protocol_synopsis`, `320_balance_sheet_statutory`,
+`325_demat_holdings_statement`, `341_shipping_manifest`, `342_packing_list`,
+`70_magazine_drop_cap_photo_caption`, `landscape-page-inside-portrait-document`,
+`marksheet-university-consolidated`, `table-inside-two-column-page`, `table-with-no-header-row`,
+`two-tables-stacked-with-no-gap`.
+
+And the accept set's composition is 23 documents that **already pass** `18_displacement` against 8
+that could become clean — a 23:8 ratio of pure blast radius to possible upside.
+
+**So `18_displacement` is not one construct.** Twelve of the twenty documents that fail only this
+check are untouched by a rewrite of table cell boxes; a clinical protocol synopsis, a shipping
+manifest, a two-table stack and a landscape page are not the same defect as a balance-sheet column
+of figures. This class has been worked as one thing for three runs and it is at least two.
+
 ## What this means for the next run
 
 1. **Stop looking for a sub-predicate.** The 66-document accept set is homogeneous in the one
