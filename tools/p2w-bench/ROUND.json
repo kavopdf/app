@@ -1,9 +1,11 @@
 {
   "baseline_started": 1796157630.6857538,
   "classifier_started": 0,
+  "fixer_doing": "relay: gaps/status/phase",
+  "fixer_doing_since": 1796183389.24092,
   "fixer_engine_at_claim": "49afd2ea",
   "fixer_last_beat": 1796180550.038191,
-  "fixer_started": 1796181647.389744,
+  "fixer_started": 1796183395.25253,
   "history": [
     {
       "at": "2026-12-01 15:58",
