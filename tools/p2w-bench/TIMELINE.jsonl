@@ -2838,3 +2838,22 @@
 {"t": 1796239872.1068923, "ist": "01:01:12", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796239872.4877858, "ist": "01:01:12", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796239874.4013646, "ist": "01:01:14", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796240040.9790106, "ist": "01:04:00", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796240057.865802, "ist": "01:04:17", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796240059.8677533, "ist": "01:04:19", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796240062.0662923, "ist": "01:04:22", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796240167.3922322, "ist": "01:06:07", "ev": "beat", "d": "corpus-slice: 50 of 214 converted"}
+{"t": 1796240170.0808208, "ist": "01:06:10", "ev": "beat", "d": "corpus-slice: 60 of 214 converted"}
+{"t": 1796240172.868892, "ist": "01:06:12", "ev": "beat", "d": "corpus-slice: 70 of 214 converted"}
+{"t": 1796240175.7753303, "ist": "01:06:15", "ev": "beat", "d": "corpus-slice: 80 of 214 converted"}
+{"t": 1796240178.7709982, "ist": "01:06:18", "ev": "beat", "d": "corpus-slice: 90 of 214 converted"}
+{"t": 1796240181.3873012, "ist": "01:06:21", "ev": "beat", "d": "corpus-slice: 100 of 214 converted"}
+{"t": 1796240184.868419, "ist": "01:06:24", "ev": "beat", "d": "corpus-slice: 110 of 214 converted"}
+{"t": 1796240187.672692, "ist": "01:06:27", "ev": "beat", "d": "corpus-slice: 120 of 214 converted"}
+{"t": 1796240249.739119, "ist": "01:07:29", "ev": "claim", "d": "baseline claimed the slot"}
+{"t": 1796240339.8857896, "ist": "01:08:59", "ev": "beat", "d": "corpus-slice: 10 of 58 converted"}
+{"t": 1796240341.4678478, "ist": "01:09:01", "ev": "beat", "d": "corpus-slice: 20 of 58 converted"}
+{"t": 1796240342.7906852, "ist": "01:09:02", "ev": "beat", "d": "corpus-slice: 30 of 58 converted"}
+{"t": 1796240344.271544, "ist": "01:09:04", "ev": "beat", "d": "corpus-slice: 40 of 58 converted"}
+{"t": 1796240361.8763278, "ist": "01:09:21", "ev": "beat", "d": "corpus-slice: 50 of 58 converted"}
+{"t": 1796240362.0274274, "ist": "01:09:22", "ev": "beat", "d": "corpus-slice: 58 of 58 converted"}
