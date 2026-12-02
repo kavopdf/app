@@ -1,55 +1,36 @@
-# P2W Watchdog - 02 Dec 2026, 03:05 IST
+## Pipeline moving — nothing stopped
 
-**One stage stopped: fix. The other four are done, superseded or moving.**
-
-## Stages
+health.py --stalled exits clean. No stage is stopped, so there is nothing to unstick and no cron was
+touched.
 
 | stage | state | progress | age |
-|:--|:--|--:|--:|
-| measure-google | done | 214 of 214 | 5.7 h |
-| matrix | done | 214 of 214, 212 on the engine in the tree | 13.1 h |
-| classify | superseded |  | 4.4 h |
-| fix | stopped | 2 attempt(s) in 3 h | 1.0 h |
-| txt | moving | 211 clean, 3 failing | 1.1 h |
+|---|---|---|---|
+| measure-google | done | 214 of 214 | 8.9 h |
+| matrix | done | 214 of 214 | 16.3 h |
+| classify | superseded | — | 7.6 h |
+| fix | moving | 3 attempts in 3 h | 1.2 h |
+| txt | moving | 211 clean, 3 failing | 4.3 h |
 
-## Why fix reads stopped, and why I left it alone
+matrix still carries the standing note: 212 of 214 results hold the engine in the tree, the rest are
+re-measured by gverify.py --lo-stale. That is the designed gap, not a stall. round.py --phase reads
+phase fix, with 3 rounds in the round and no round closed.
 
-The run that started at 02:18 is still marked running and last beaconed at 02:23, with no attempt recorded
-against it. health.py calls that stopped rather than moving, and it is right to: a run that has stopped
-speaking is the failure this watchdog exists to catch.
+**Trend row, appended and committed.** 2026-12-02: docx open 116, txt failing 3 of 214, google 206 with 52
+clean.
 
-But the slot is not free, and that is a second fact. round.py frees a fixer claim on its own timer counted
-from the run's last activity, and that timer has not expired. The relay fixer cron is the designed taker of a freed
-slot. Force-releasing the claim now would buy a few minutes and would risk a second run editing the
-engine while this one is still inside one long corpus-slice step, which is the double edit the timer exists
-to prevent. So nothing was force-released. The next pass checks whether an attempt landed: if the same
-fixer_started is still there with the same last beat and the ledger has gained nothing, the run was dead and
-the claim goes then.
+**The one thing worth saying.** docx open has read 116 on every row since late November, and the fixer is
+landing 3 attempts in 3 h with none kept. txt is not flat — it fell from 5 failing to 3 today — and google
+clean sits at 52. So the fixer runs, attempts land, and no docx document has moved in days. That is
+recorded in BLOCKERS.md with the attempt count beside it, and the flowing-text redirect stands: nothing
+measured shows the docx class is unwinnable, and txt is still clearing.
 
-## Trend
+**Slot.** The fixer run's last beacon was 12 minutes old and its claim younger than that, so it is alive,
+not a zombie. No force release, and no reopen — the phase is fix, so reopen would refuse.
 
-progress.py appended nothing, because today already has a row. Against 2026-11-30: docx open 116 -> 116, txt
-failing 5 -> 5, google 206 -> 206, google clean 48 -> 52.
-
-The committed row carries txt failing 5 while the live read is 3 failing of 214. The row was written before
-the last two documents cleared and progress.py does not rewrite a row it already has, so I did not edit it.
-
-## Round
-
-round.py --phase prints fix, round 1 of 3. Documents still fail, so round.py --reopen was not called: it only
-reopens a phase that is finished, and this one is not.
-
-## The docx stall, decided again rather than parked
-
-docx open has read 116 on five rows in a row while txt moved to 211 clean and google clean went 48 to 52.
-That is the redirect paying. classpick.py --exhaust would assert the class is not winnable with what the
-engine can emit, and nothing measured tonight shows that. Decision: keep working the leg. What would
-overturn it: a docx row below 116, or a txt row that stops moving while attempts keep landing.
-
-## No cron tool in this run
-
-This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation from here. Nothing
-was listed, paused, resumed, deleted or recreated, and no cron id is reported because none was read. The call
-it would have made first is cron(action="list"), then cron(action="runs", cron_id=...) for each fixer. Both
-fixer crons were left alone on purpose: the pair sharing one slot through round.py --claim-fixer is what
-survives a wedged run.
+**No cron tool in this run.** A paused or zombie cron cannot be moved by automation here. Nothing was
+listed, paused, resumed, deleted or recreated, and no cron id is reported because none was read. The calls
+it would have made: cron(action="list"), then cron(action="runs") on the fixer and on its relay from the
+HEALTH-BRIEF table, then pause and resume in the same run for a stale next_fire_at, or delete and recreate
+for a run still listed running past an hour with the slot free. This is a missing tool, not a decision
+waiting for a person. Both fixer crons were left alone — the pair sharing one slot is what survives a
+wedged run.
