@@ -18404,3 +18404,169 @@
 {"t": 1796172283.722031, "ist": "06:14:43", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796172283.9061694, "ist": "06:14:43", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796172315.4076214, "ist": "06:15:15", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796171192.3371255, "ist": "05:56:32", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796171208.837283, "ist": "05:56:48", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796171211.3323567, "ist": "05:56:51", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796171213.7306561, "ist": "05:56:53", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796171317.1444685, "ist": "05:58:37", "ev": "beat", "d": "corpus-slice: 50 of 214 converted"}
+{"t": 1796171319.8606384, "ist": "05:58:39", "ev": "beat", "d": "corpus-slice: 60 of 214 converted"}
+{"t": 1796171322.9676285, "ist": "05:58:42", "ev": "beat", "d": "corpus-slice: 70 of 214 converted"}
+{"t": 1796171325.842357, "ist": "05:58:45", "ev": "beat", "d": "corpus-slice: 80 of 214 converted"}
+{"t": 1796171328.1427698, "ist": "05:58:48", "ev": "beat", "d": "corpus-slice: 90 of 214 converted"}
+{"t": 1796171330.9329073, "ist": "05:58:50", "ev": "beat", "d": "corpus-slice: 100 of 214 converted"}
+{"t": 1796171333.8284135, "ist": "05:58:53", "ev": "beat", "d": "corpus-slice: 110 of 214 converted"}
+{"t": 1796171336.4378886, "ist": "05:58:56", "ev": "beat", "d": "corpus-slice: 120 of 214 converted"}
+{"t": 1796171357.7277315, "ist": "05:59:17", "ev": "beat", "d": "corpus-slice: 130 of 214 converted"}
+{"t": 1796171359.7678745, "ist": "05:59:19", "ev": "beat", "d": "corpus-slice: 140 of 214 converted"}
+{"t": 1796171373.9535751, "ist": "05:59:33", "ev": "beat", "d": "corpus-slice: 150 of 214 converted"}
+{"t": 1796171376.4706755, "ist": "05:59:36", "ev": "beat", "d": "corpus-slice: 160 of 214 converted"}
+{"t": 1796171380.8526316, "ist": "05:59:40", "ev": "beat", "d": "reading pod-prep"}
+{"t": 1796171390.8594832, "ist": "05:59:50", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796171391.0397677, "ist": "05:59:51", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796171391.1355665, "ist": "05:59:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796171578.060481, "ist": "06:02:58", "ev": "beat", "d": "corpus-slice: 10 of 49 converted"}
+{"t": 1796171578.9296873, "ist": "06:02:58", "ev": "beat", "d": "corpus-slice: 20 of 49 converted"}
+{"t": 1796171579.6463053, "ist": "06:02:59", "ev": "beat", "d": "corpus-slice: 30 of 49 converted"}
+{"t": 1796171591.6728866, "ist": "06:03:11", "ev": "beat", "d": "corpus-slice: 40 of 49 converted"}
+{"t": 1796171591.8598228, "ist": "06:03:11", "ev": "beat", "d": "corpus-slice: 49 of 49 converted"}
+{"t": 1796171929.5843241, "ist": "06:08:49", "ev": "beat", "d": "evaluating 84-doc revert lead"}
+{"t": 1796171958.6033077, "ist": "06:09:18", "ev": "beat", "d": "applying joint revert: row rung + cell fill"}
+{"t": 1796172024.0473552, "ist": "06:10:24", "ev": "beat", "d": "corpus convert on reverted engine"}
+{"t": 1796172313.6869256, "ist": "06:15:13", "ev": "beat", "d": "corpus convert slice 2"}
+{"t": 1796172392.455914, "ist": "06:16:32", "ev": "beat", "d": "score slice 1 of ~5"}
+{"t": 1796172393.8518703, "ist": "06:16:33", "ev": "beat", "d": "score-slice: slice 1 starting, 213 to go"}
+{"t": 1796172427.378141, "ist": "06:17:07", "ev": "beat", "d": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
+{"t": 1796172432.6046352, "ist": "06:17:12", "ev": "beat", "d": "p2w.py: scoring 04_stamp_180deg_upside_down (4 in this pass)"}
+{"t": 1796172437.845636, "ist": "06:17:17", "ev": "beat", "d": "p2w.py: scoring 06_rect_paid_stamp_red_trans (6 in this pass)"}
+{"t": 1796172442.643001, "ist": "06:17:22", "ev": "beat", "d": "p2w.py: scoring 08_two_overlapping_stamps (8 in this pass)"}
+{"t": 1796172447.992637, "ist": "06:17:27", "ev": "beat", "d": "p2w.py: scoring 10_stamp_as_image (10 in this pass)"}
+{"t": 1796172453.4307106, "ist": "06:17:33", "ev": "beat", "d": "p2w.py: scoring 13_stamp_non_english (12 in this pass)"}
+{"t": 1796172474.0887876, "ist": "06:17:54", "ev": "beat", "d": "p2w.py: scoring 15_stamp_on_scanned_page (2 in this pass)"}
+{"t": 1796172479.9540892, "ist": "06:17:59", "ev": "beat", "d": "p2w.py: scoring 17_three_column_widths_txtpo (4 in this pass)"}
+{"t": 1796172484.9357195, "ist": "06:18:04", "ev": "beat", "d": "p2w.py: scoring 19_hanging_indent_txtpos (6 in this pass)"}
+{"t": 1796172490.3750024, "ist": "06:18:10", "ev": "beat", "d": "p2w.py: scoring 21_form_labels_x60_values_x3 (8 in this pass)"}
+{"t": 1796172495.693281, "ist": "06:18:15", "ev": "beat", "d": "p2w.py: scoring 23_timetable_grid_txtpos (10 in this pass)"}
+{"t": 1796172500.756676, "ist": "06:18:20", "ev": "beat", "d": "p2w.py: scoring 25_signature_block_underscor (12 in this pass)"}
+{"t": 1796172523.7721512, "ist": "06:18:43", "ev": "beat", "d": "p2w.py: scoring 27_two_column_left_short_txt (2 in this pass)"}
+{"t": 1796172529.3489914, "ist": "06:18:49", "ev": "beat", "d": "p2w.py: scoring 29_dot_leaders_txtpos (4 in this pass)"}
+{"t": 1796172534.4779775, "ist": "06:18:54", "ev": "beat", "d": "p2w.py: scoring 301_lab_report_panel (6 in this pass)"}
+{"t": 1796172539.781991, "ist": "06:18:59", "ev": "beat", "d": "p2w.py: scoring 303_discharge_summary (8 in this pass)"}
+{"t": 1796172545.2459662, "ist": "06:19:05", "ev": "beat", "d": "p2w.py: scoring 305_vaccination_certificate (10 in this pass)"}
+{"t": 1796172550.9102664, "ist": "06:19:10", "ev": "beat", "d": "p2w.py: scoring 30_mixed_font_sizes_one_base (12 in this pass)"}
+{"t": 1796172572.7846808, "ist": "06:19:32", "ev": "beat", "d": "p2w.py: scoring 311_fir_police_form (2 in this pass)"}
+{"t": 1796172578.037978, "ist": "06:19:38", "ev": "beat", "d": "p2w.py: scoring 313_power_of_attorney (4 in this pass)"}
+{"t": 1796172583.1698546, "ist": "06:19:43", "ev": "beat", "d": "p2w.py: scoring 315_gazette_notification (6 in this pass)"}
+{"t": 1796172588.4090943, "ist": "06:19:48", "ev": "beat", "d": "p2w.py: scoring 317_rti_response (8 in this pass)"}
+{"t": 1796172593.525472, "ist": "06:19:53", "ev": "beat", "d": "p2w.py: scoring 31_times_body_arial_headings (10 in this pass)"}
+{"t": 1796172598.7715433, "ist": "06:19:58", "ev": "beat", "d": "p2w.py: scoring 321_auditors_report (12 in this pass)"}
+{"t": 1796172678.846643, "ist": "06:21:18", "ev": "beat", "d": "score-slice: slice 1 starting, 165 to go"}
+{"t": 1796172711.6735272, "ist": "06:21:51", "ev": "beat", "d": "p2w.py: scoring 323_credit_card_statement (2 in this pass)"}
+{"t": 1796172725.147622, "ist": "06:22:05", "ev": "beat", "d": "p2w.py: scoring 326_itr_computation (4 in this pass)"}
+{"t": 1796172737.355032, "ist": "06:22:17", "ev": "beat", "d": "p2w.py: scoring 330_cad_drawing_sheet (6 in this pass)"}
+{"t": 1796172748.1299527, "ist": "06:22:28", "ev": "beat", "d": "p2w.py: scoring 332_bom_on_drawing (8 in this pass)"}
+{"t": 1796172758.7379868, "ist": "06:22:38", "ev": "beat", "d": "p2w.py: scoring 334_patent_document (10 in this pass)"}
+{"t": 1796172770.1702356, "ist": "06:22:50", "ev": "beat", "d": "p2w.py: scoring 33_sans_nondefault_body (12 in this pass)"}
+{"t": 1796172798.661106, "ist": "06:23:18", "ev": "beat", "d": "p2w.py: scoring 341_shipping_manifest (2 in this pass)"}
+{"t": 1796172808.8308024, "ist": "06:23:28", "ev": "beat", "d": "p2w.py: scoring 343_air_waybill (4 in this pass)"}
+{"t": 1796172818.5344903, "ist": "06:23:38", "ev": "beat", "d": "p2w.py: scoring 34_monospace_document (6 in this pass)"}
+{"t": 1796172828.2343323, "ist": "06:23:48", "ev": "beat", "d": "p2w.py: scoring 351_omr_answer_sheet (8 in this pass)"}
+{"t": 1796172838.469712, "ist": "06:23:58", "ev": "beat", "d": "p2w.py: scoring 353_admit_card (10 in this pass)"}
+{"t": 1796172848.4467363, "ist": "06:24:08", "ev": "beat", "d": "p2w.py: scoring 360_restaurant_menu (12 in this pass)"}
+{"t": 1796172874.4633565, "ist": "06:24:34", "ev": "beat", "d": "p2w.py: scoring 362_price_list_dense (2 in this pass)"}
+{"t": 1796172879.3449805, "ist": "06:24:39", "ev": "beat", "d": "p2w.py: scoring 364_event_ticket (4 in this pass)"}
+{"t": 1796172884.1483066, "ist": "06:24:44", "ev": "beat", "d": "p2w.py: scoring 36_embedded_subset_font (6 in this pass)"}
+{"t": 1796172888.7526839, "ist": "06:24:48", "ev": "beat", "d": "p2w.py: scoring 371_experience_certificate (8 in this pass)"}
+{"t": 1796172893.3504488, "ist": "06:24:53", "ev": "beat", "d": "p2w.py: scoring 373_leave_application_form (10 in this pass)"}
+{"t": 1796172897.903466, "ist": "06:24:57", "ev": "beat", "d": "p2w.py: scoring 375_attendance_register (12 in this pass)"}
+{"t": 1796172961.6691256, "ist": "06:26:01", "ev": "beat", "d": "score-slice: slice 1 starting, 129 to go"}
+{"t": 1796172988.261733, "ist": "06:26:28", "ev": "beat", "d": "p2w.py: scoring 380_runbook_terminal_output (2 in this pass)"}
+{"t": 1796172998.6257405, "ist": "06:26:38", "ev": "beat", "d": "p2w.py: scoring 382_architecture_diagram (4 in this pass)"}
+{"t": 1796173008.0649786, "ist": "06:26:48", "ev": "beat", "d": "p2w.py: scoring 38_faux_bold_italic_synthesi (6 in this pass)"}
+{"t": 1796173018.5452528, "ist": "06:26:58", "ev": "beat", "d": "p2w.py: scoring 391_survey_questionnaire_gri (8 in this pass)"}
+{"t": 1796173028.7468946, "ist": "06:27:08", "ev": "beat", "d": "p2w.py: scoring 393_spectrum_peak_table (10 in this pass)"}
+{"t": 1796173038.6733851, "ist": "06:27:18", "ev": "beat", "d": "p2w.py: scoring 39_small_caps_letter_spacing (12 in this pass)"}
+{"t": 1796173048.5684388, "ist": "06:27:28", "ev": "beat", "d": "p2w.py: scoring 401_trifold_brochure (2 in this pass)"}
+{"t": 1796173058.1414084, "ist": "06:27:38", "ev": "beat", "d": "p2w.py: scoring 403_crossword_puzzle (4 in this pass)"}
+{"t": 1796173067.3640394, "ist": "06:27:47", "ev": "beat", "d": "p2w.py: scoring 405_sheet_music_lyrics (6 in this pass)"}
+{"t": 1796173076.9376285, "ist": "06:27:56", "ev": "beat", "d": "p2w.py: scoring 407_id_card_front_back (8 in this pass)"}
+{"t": 1796173086.0646582, "ist": "06:28:06", "ev": "beat", "d": "p2w.py: scoring 410_form_xobject_reused (10 in this pass)"}
+{"t": 1796173095.56763, "ist": "06:28:15", "ev": "beat", "d": "p2w.py: scoring 413_tagged_pdf_actualtext (12 in this pass)"}
+{"t": 1796173127.3524275, "ist": "06:28:47", "ev": "beat", "d": "p2w.py: scoring 415_inline_images (2 in this pass)"}
+{"t": 1796173135.2765908, "ist": "06:28:55", "ev": "beat", "d": "p2w.py: scoring 42_table_coloured_header_alt (4 in this pass)"}
+{"t": 1796173140.0312116, "ist": "06:29:00", "ev": "beat", "d": "p2w.py: scoring 44_coloured_underlined_hyper (6 in this pass)"}
+{"t": 1796173144.7021997, "ist": "06:29:04", "ev": "beat", "d": "p2w.py: scoring 46_chart_coloured_labels_bod (8 in this pass)"}
+{"t": 1796173149.586716, "ist": "06:29:09", "ev": "beat", "d": "p2w.py: scoring 48_form_coloured_border_colo (10 in this pass)"}
+{"t": 1796173154.2779484, "ist": "06:29:14", "ev": "beat", "d": "p2w.py: scoring 50_invoice_coloured_total_ro (12 in this pass)"}
+{"t": 1796173173.7602105, "ist": "06:29:33", "ev": "beat", "d": "p2w.py: scoring 52_one_cm_margin_wide_body (2 in this pass)"}
+{"t": 1796173178.5415976, "ist": "06:29:38", "ev": "beat", "d": "p2w.py: scoring 54_two_column_body_full_widt (4 in this pass)"}
+{"t": 1796173183.441819, "ist": "06:29:43", "ev": "beat", "d": "p2w.py: scoring 56_table_indented_from_margi (6 in this pass)"}
+{"t": 1796173188.1863272, "ist": "06:29:48", "ev": "beat", "d": "p2w.py: scoring 601_fillable_admission_form (8 in this pass)"}
+{"t": 1796173193.155579, "ist": "06:29:53", "ev": "beat", "d": "p2w.py: scoring 61_two_col_abstract_spanning (10 in this pass)"}
+{"t": 1796173243.8648427, "ist": "06:30:43", "ev": "beat", "d": "score-slice: slice 1 starting, 83 to go"}
+{"t": 1796173270.859603, "ist": "06:31:10", "ev": "beat", "d": "p2w.py: scoring 63_three_column_brochure (2 in this pass)"}
+{"t": 1796173280.8331473, "ist": "06:31:20", "ev": "beat", "d": "p2w.py: scoring 65_two_col_full_width_figure (4 in this pass)"}
+{"t": 1796173290.763482, "ist": "06:31:30", "ev": "beat", "d": "p2w.py: scoring 67_two_col_with_sidebar (6 in this pass)"}
+{"t": 1796173300.7666237, "ist": "06:31:40", "ev": "beat", "d": "p2w.py: scoring 69_two_col_legal_numbered_cl (8 in this pass)"}
+{"t": 1796173311.357604, "ist": "06:31:51", "ev": "beat", "d": "p2w.py: scoring 71_invoice_space_aligned_no_ (10 in this pass)"}
+{"t": 1796173321.7563825, "ist": "06:32:01", "ev": "beat", "d": "p2w.py: scoring 73_marksheet_subject_marks_g (12 in this pass)"}
+{"t": 1796173352.8605309, "ist": "06:32:32", "ev": "beat", "d": "p2w.py: scoring 75_merged_header_cell_three_ (2 in this pass)"}
+{"t": 1796173362.731182, "ist": "06:32:42", "ev": "beat", "d": "p2w.py: scoring 77_arabic_rtl_document (4 in this pass)"}
+{"t": 1796173372.358877, "ist": "06:32:52", "ev": "beat", "d": "p2w.py: scoring 79_inr_indian_digit_grouping (6 in this pass)"}
+{"t": 1796173382.3477254, "ist": "06:33:02", "ev": "beat", "d": "p2w.py: scoring admission-form-labels-left-b (8 in this pass)"}
+{"t": 1796173392.6519403, "ist": "06:33:12", "ev": "beat", "d": "p2w.py: scoring annual-review-2col-uneven-co (10 in this pass)"}
+{"t": 1796173402.3671353, "ist": "06:33:22", "ev": "beat", "d": "p2w.py: scoring bank-statement-horizontal-ru (12 in this pass)"}
+{"t": 1796173430.9299204, "ist": "06:33:50", "ev": "beat", "d": "p2w.py: scoring boq-tender-bill-of-quantitie (2 in this pass)"}
+{"t": 1796173435.8385513, "ist": "06:33:55", "ev": "beat", "d": "p2w.py: scoring bus-timetable-station-left-t (4 in this pass)"}
+{"t": 1796173440.8351405, "ist": "06:34:00", "ev": "beat", "d": "p2w.py: scoring electricity-bill (6 in this pass)"}
+{"t": 1796173445.8315172, "ist": "06:34:05", "ev": "beat", "d": "p2w.py: scoring gst-invoice-3line-items (8 in this pass)"}
+{"t": 1796173450.6588805, "ist": "06:34:10", "ev": "beat", "d": "p2w.py: scoring gst-invoice-with-qr-code (10 in this pass)"}
+{"t": 1796173455.6040142, "ist": "06:34:15", "ev": "beat", "d": "p2w.py: scoring invoice-line-items-qty-rate- (12 in this pass)"}
+{"t": 1796173520.260198, "ist": "06:35:20", "ev": "beat", "d": "score slice 5, 46 remaining"}
+{"t": 1796173525.930021, "ist": "06:35:25", "ev": "beat", "d": "score-slice: slice 1 starting, 46 to go"}
+{"t": 1796173552.1622539, "ist": "06:35:52", "ev": "beat", "d": "p2w.py: scoring magazine-2col-pullquote-span (2 in this pass)"}
+{"t": 1796173562.6353185, "ist": "06:36:02", "ev": "beat", "d": "p2w.py: scoring marksheet-university-consoli (4 in this pass)"}
+{"t": 1796173572.8429708, "ist": "06:36:12", "ev": "beat", "d": "p2w.py: scoring newsletter-3col-header-foote (6 in this pass)"}
+{"t": 1796173584.5329823, "ist": "06:36:24", "ev": "beat", "d": "p2w.py: scoring payslip-label-left-amount-ri (8 in this pass)"}
+{"t": 1796173594.3609343, "ist": "06:36:34", "ev": "beat", "d": "p2w.py: scoring price-list-2col-dense-right- (10 in this pass)"}
+{"t": 1796173604.6438158, "ist": "06:36:44", "ev": "beat", "d": "p2w.py: scoring product-catalogue-code-left- (12 in this pass)"}
+{"t": 1796173626.1477065, "ist": "06:37:06", "ev": "beat", "d": "p2w.py: scoring purchase-order (2 in this pass)"}
+{"t": 1796173635.7367363, "ist": "06:37:15", "ev": "beat", "d": "p2w.py: scoring report-2col-table-spanning-b (4 in this pass)"}
+{"t": 1796173645.937021, "ist": "06:37:25", "ev": "beat", "d": "p2w.py: scoring salary-slip-factory-wages (6 in this pass)"}
+{"t": 1796173655.364134, "ist": "06:37:35", "ev": "beat", "d": "p2w.py: scoring table-of-contents-dot-leader (8 in this pass)"}
+{"t": 1796173665.1359518, "ist": "06:37:45", "ev": "beat", "d": "p2w.py: scoring table-with-no-header-row (10 in this pass)"}
+{"t": 1796173674.480412, "ist": "06:37:54", "ev": "beat", "d": "p2w.py: scoring text-held-twice-shadow-text (12 in this pass)"}
+{"t": 1796173703.8554056, "ist": "06:38:23", "ev": "beat", "d": "p2w.py: scoring 12_stamp_across_page_break (2 in this pass)"}
+{"t": 1796173712.2355926, "ist": "06:38:32", "ev": "beat", "d": "p2w.py: scoring 57_centred_title_page_left_b (4 in this pass)"}
+{"t": 1796173720.7899814, "ist": "06:38:40", "ev": "beat", "d": "p2w.py: scoring 59_landscape_mixed_portrait (6 in this pass)"}
+{"t": 1796173729.3410127, "ist": "06:38:49", "ev": "beat", "d": "p2w.py: scoring balance-sheet-and-profit-los (8 in this pass)"}
+{"t": 1796173738.0545485, "ist": "06:38:58", "ev": "beat", "d": "p2w.py: scoring mutual-fund-statement (10 in this pass)"}
+{"t": 1796173746.6055088, "ist": "06:39:06", "ev": "beat", "d": "p2w.py: scoring 602_bookmarked_annual_report (12 in this pass)"}
+{"t": 1796173808.934061, "ist": "06:40:08", "ev": "beat", "d": "score-slice: slice 1 starting, 10 to go"}
+{"t": 1796174103.6373146, "ist": "06:45:03", "ev": "beat", "d": "publishing RANKING.csv"}
+{"t": 1796174120.7706633, "ist": "06:45:20", "ev": "beat", "d": "scoring the 11 multipage docs"}
+{"t": 1796174123.6946232, "ist": "06:45:23", "ev": "beat", "d": "score-slice: slice 1 starting, 10 to go"}
+{"t": 1796174241.9903383, "ist": "06:47:21", "ev": "beat", "d": "p2w.py: scoring table-across-page-break-repe (2 in this pass)"}
+{"t": 1796174254.2254488, "ist": "06:47:34", "ev": "beat", "d": "p2w.py: scoring gst-invoice-multipage-item-t (4 in this pass)"}
+{"t": 1796174271.0593948, "ist": "06:47:51", "ev": "beat", "d": "p2w.py: scoring bank-statement-5-pages (6 in this pass)"}
+{"t": 1796174295.4703882, "ist": "06:48:15", "ev": "beat", "d": "p2w.py: scoring 041122-Account_Opening_Form (8 in this pass)"}
+{"t": 1796174334.535845, "ist": "06:48:54", "ev": "beat", "d": "p2w.py: scoring Prakashan_Print_Fidelity_Han (10 in this pass)"}
+{"t": 1796174453.3471615, "ist": "06:50:53", "ev": "beat", "d": "wind down: save patch, restore tree"}
+{"t": 1796174505.5466406, "ist": "06:51:45", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796174525.3395743, "ist": "06:52:05", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796174527.7363553, "ist": "06:52:07", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796174530.3321977, "ist": "06:52:10", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796174637.4428017, "ist": "06:53:57", "ev": "beat", "d": "corpus-slice: 50 of 214 converted"}
+{"t": 1796174640.2293994, "ist": "06:54:00", "ev": "beat", "d": "corpus-slice: 60 of 214 converted"}
+{"t": 1796174642.6368978, "ist": "06:54:02", "ev": "beat", "d": "corpus-slice: 70 of 214 converted"}
+{"t": 1796174645.5457573, "ist": "06:54:05", "ev": "beat", "d": "corpus-slice: 80 of 214 converted"}
+{"t": 1796174648.1435595, "ist": "06:54:08", "ev": "beat", "d": "corpus-slice: 90 of 214 converted"}
+{"t": 1796174651.3536515, "ist": "06:54:11", "ev": "beat", "d": "corpus-slice: 100 of 214 converted"}
+{"t": 1796174653.8360684, "ist": "06:54:13", "ev": "beat", "d": "corpus-slice: 110 of 214 converted"}
+{"t": 1796174656.5250216, "ist": "06:54:16", "ev": "beat", "d": "corpus-slice: 120 of 214 converted"}
+{"t": 1796174675.8315058, "ist": "06:54:35", "ev": "beat", "d": "corpus-slice: 130 of 214 converted"}
+{"t": 1796174677.7332196, "ist": "06:54:37", "ev": "beat", "d": "corpus-slice: 140 of 214 converted"}
+{"t": 1796174694.936034, "ist": "06:54:54", "ev": "beat", "d": "corpus-slice: 150 of 214 converted"}
+{"t": 1796174697.6278746, "ist": "06:54:57", "ev": "beat", "d": "corpus-slice: 160 of 214 converted"}
+{"t": 1796174747.8936965, "ist": "06:55:47", "ev": "beat", "d": "restoring corpus to HEAD engine"}
+{"t": 1796174901.3644197, "ist": "06:58:21", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796174903.2465072, "ist": "06:58:23", "ev": "beat", "d": "attempt.py: recording an attempt"}
