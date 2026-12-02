@@ -1,30 +1,38 @@
-The class was 18_displacement, chosen because it is the largest debt in the repository and because a
-29 Nov study had already root-caused all 84 documents that are worse than the 15 Nov baseline to two
-commits, with a falsification test that restored 84/84 in document.xml and changed the page count of
-none of the 214. That study never ran a scored corpus pass on the joint revert and explicitly deferred
-the decision to a run that could.
+Nothing was kept because the change that should have been kept ran out of slot at the last gate leg,
+not because the measurement failed. Three arms of the same two-hunk revert were measured in full.
 
-This run ran that pass. It is not a mystery and it is not a blocked gate. The revert does exactly what
-the study said: debt vs the 15 Nov baseline 84 -> 0, and the corpus mean goes 7.2034 -> 3.6705, past
-the 6.1506 baseline rather than back to it. The construct was read out of the .docx bytes before any
-score was spent and matched the study's deltas exactly (+260 tw of trHeight, -13077 tw of cell w:before).
+The class was 18_displacement: the largest debt in the repo. The 05:59 run reverted both hunks the
+29 Nov study blamed, was refused on 8 documents, and left "measure those 8 in Google" as the next
+step. This run did that first. Eight documents went to a probe folder, Drive converted them, they were
+exported and scored on engine c3d683fab13bc32b: **0 of 8 strictly improve, 1 strictly worsens**
+(text-held-twice-shadow-text 3 -> 4 failing checks). regress.py:367-381 needs g_after < g_before, so
+the escape the 05:59 run left for itself does not exist. The joint revert is dead as a landing and
+should not be re-run. Six of its eight LibreOffice "regressions" are invisible to Google.
 
-It is not landed because it costs 8 documents against HEAD, by +0.32 to +6.80 share5. regress.py:325
-refuses any document that moves up against the last commit, even when the same change erases 84
-documents of baseline debt. That is the correct refusal: the trade is 84 documents of debt for 8
-documents moved from better-than-baseline to at-baseline, and nobody authorised that trade.
+So the two hunks were split and each measured:
 
-The one escape is regress.py:367-381, which ALLOWS a LibreOffice regression when Google strictly
-improves on the same document. That needs 8 Google measurements (upload, convert, export, collect),
-and the slot reached the wind-down before them. So the number that decides this change is not measured,
-and an unmeasured change is not a pass.
+- **Arm B, row rung 10 -> 0, cell-fill kept.** 61 documents moved; 27 measured: 10 better, 3 worse,
+  14 same. REFUSED.
+- **Arm C, row rung left at 10, cell-fill disabled.** 71 documents moved; 27 measured: 24 better,
+  0 worse, 3 same. Then a full corpus pass, 213/213 scored on engine 0b930c84d8717c6f, and rank.py
+  returned `OK: no regressions against baseline`. Debt against the 15 Nov baseline **84 -> 31**,
+  mean share5 **7.2034 -> 6.6982**, 72 documents at share5 0.00. Arm C also clears the ten stamp
+  documents and the `_txtpos` set outright.
 
-What the next run must do, in this order: apply FINDINGS/02DEC-JOINT-REVERT-PAYS-84-DEBT-TO-ZERO.patch,
-build, convert, score six slices, rank, then gverify those 8 documents in Google. If each strictly
-improves, the change lands and clears the entire debt in one commit. If fewer than 8 do, repair those
-8 individually rather than abandon the revert - all 8 are table documents and the two hunks being
-reverted are the only two changes in play.
+Arm C is the fix. It is not committed because `regress.py --check` refused on the txt leg: editing
+DocxWriter.java moves the txt engine fingerprint as well (e0388ef4306576d8 -> c13b94255f98a3), so the
+gate calls the txt table unmeasured even though no .txt byte can come from that file. The docx leg is
+stamped and passes. The second refusal was a stale Google row - the 8 joint-revert results describe
+engine c3d683, not the tree - and those were restored to HEAD, with the measurements kept under
+FINDINGS/02dec-jointrevert-google/.
 
-Measured, for the next run's budget: build 41 s, full convert 1.2-1.5 min at -j 8, full score six
-240 s slices (~26 min). The 11 multi-page documents are the tail: five slices reach 203/213 and the
-sixth spends its whole budget on those 11.
+That is 21 minutes of scoring ending at minute 75, and the txt leg needs its own measurement. Rushing
+a commit through an unstamped leg is the exact thing the gate exists to stop, so the run stopped.
+
+Next run, in order: apply FINDINGS/02DEC-ARM-C-CELLFILL-DISABLED.patch, build, convert, score five
+slices (55/57/80/18/3 documents, ~21 min), rank, then settle the txt leg - re-measure it, or teach
+scope.py that a DocxWriter-only edit cannot move the txt table - and only then stamp and check.
+
+Zero agents were deployed. delegate_task blocks a scheduled run's turn anyway, measured at 27, 38.7,
+30.6 and 49 minutes in BLOCKERS.md, and this slot had a 21-minute corpus score that had to finish.
+The two angles were worked serially instead: three arms and one Google measurement, all recorded.
