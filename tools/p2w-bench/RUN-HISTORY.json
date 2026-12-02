@@ -1,17 +1,5 @@
 [
  {
-  "started": "12:16",
-  "started_ts": 1796021190.645828,
-  "ended": "(never)",
-  "ended_ts": 1796021193.9936357,
-  "attempts": 0,
-  "kept": 0,
-  "agents": [],
-  "docs_improved": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat"
- },
- {
   "agents": [
    "18_dExplore-04",
    "p2w Explore-01"
@@ -818,6 +806,18 @@
   "started_ts": 1796250494.6258829,
   "started": "03:58",
   "window_for_claim": 1796250494.6258829,
+  "ended_ts": null,
+  "ended": "(never)",
+  "attempts": 1,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - slot cleared by a force release"
+ },
+ {
+  "started_ts": 1796250669.158647,
+  "started": "04:01",
+  "window_for_claim": 1796250669.158647,
   "ended_ts": null,
   "ended": "(never)",
   "attempts": 1,

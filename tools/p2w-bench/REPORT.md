@@ -1,11 +1,9 @@
-# Fixer report - 2026-12-03 03:58
-# Fixer report - 2026-12-03 04:01
+# Fixer report - 2026-12-03 02:56
 
 ```
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 03:58 → 04:18 IST · 19 min**
-**03 Dec 2026 · slot 04:01 → running IST · 26 min**
+**03 Dec 2026 · slot 02:56 → 04:30 IST · 1h 34m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -17,10 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 1 vs ATTEMPTS.json history 2 |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 12.9 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 04:01 vs TIMELINE.jsonl records the claim at 03:14, so the window was reset and the duration is short |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 1 vs ATTEMPTS.json history 4 |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -31,17 +27,80 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (58 still open), not a new class |
+| Working on | `-` - taken from the pending list (57 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
+| 03:12 | **lead** | 0/None | scoped cell-box half-row rewrite measured in Google on the 6 remaining solo-18 documents as a paired HEAD-vs-patched experiment (12 renders): 0 became clean, eway-bill lost a check (41/42 -> 40/42), G |
+| 03:17 | **lead** | 1/None | cell-box half-row + a measured row-height charge lands bus-timetable-station-left-times-right 41/42 -> 42/42 in Google (6-document paired HEAD-vs-patched render, 18 renders this slot). The mechanism i |
 | 03:58 | **kept** | 2/214 | t12 part (A) glyph-claiming landed: .txt 041122-Account_Opening_Form and Account_Opening_Form_Fillable_filled each drop t12_word_invention (3 failing checks -> 2), 0 newly failing, 212 unchanged, corp |
 | 04:01 | **lead** | 0/None | WHOLE-CORPUS GATE RESULT on the cell-box + row-charge patch: 213/213 converted on 0626fd6e11913c96 and scored in LibreOffice, rank.py published, regress.py --check named 15 REGRESSIONS (306 1.11->1.71 |
 
 ## Why nothing moved, in this run's own words
+
+> The one document that moved this slot - `bus-timetable-station-left-times-right`, 41/42 -> **42/42 in
+> Google** - was measured, landed, and **refused by the gate on a whole-corpus number**. That is the run.
+>
+> **The number.** The corpus was converted on the patched engine, scored 213/213 in LibreOffice, published by
+> `rank.py` and stamped, all inside this slot. `regress.py --check` answered **15 REGRESSION(S)** and
+> **REFUSED**. It buys one Google document and costs fifteen in the proxy - three of them (`341_shipping_manifest`
+> 0.00 -> 0.69, `324_loan_amortisation_schedule` 0.00 -> 1.36, `330_cad_drawing_sheet` 4.91 -> 6.10) were
+> **clean** documents that the change makes dirty. A change that takes a clean document and makes it dirty is
+> the clearest signal there is that the predicate is wrong, not that the gate is. Everything was reverted:
+> `app/`, `benchmarks/` and the engine stamp are at HEAD, the corpus is reconverted on HEAD, and
+> `regress.py --check` passes again.
+>
+> **What the run found, in one sentence each.** The source PDF draws `bus-timetable` at a pitch of **16.40 pt**;
+> the engine declares exactly 328 tw = 16.40 pt; **Google lays 16.48 pt**, 32 times, which is 2.56 pt of drift
+> at the foot of the table and the whole of what `18_displacement` was still charging after the cell-box
+> constant came off. Declaring each pitch-bound row 2 tw short removes it and makes the document clean. And
+> `w:hRule="exact"`, which the repo's own patch file proposed as the fix for a renderer that grows rows, came
+> back **byte-identical** on 5 of 6 exports - that theory is dead on measurement.
+>
+> **Two constructs refuted before the third nearly landed.** The cell-box rewrite alone went 0 clean on the
+> six solo-18 documents and lost `eway-bill` a check, for a reason now measured rather than argued: it
+> translates every run in a table by a constant, so it moves `med_dy` (bus-timetable +4.2 -> +1.2, a 71%
+> improvement) and leaves `worst_dy` (5.9 -> 3.2, against a 3.01 pt tolerance). `72_bank_statement` is the
+> proof in one row - median improves 0.3 pt, worst run does not move at all. The class has been steered by
+> medians for four runs and this is why.
+>
+> **What the next run should do, and it is not another patch.** The mechanism stands; the *predicate* does not.
+> 0.08 pt a row only accumulates into a check failure in a **tall table of identical rows with no rules** -
+> `bus-timetable` is 32 rows, all 328 tw, no rules. The three documents the patch newly broke are not that
+> shape. So the work is to make the guard admit that shape and nothing else, then re-run the corpus pass
+> (~30 min, measured this slot: convert 5 min, score 4 slices of ~4 min, rank, stamp, check) - which now fits
+> a slot comfortably, and is the reason this run's corpus pass was worth doing even though it refused.
+>
+> **Two instrument facts, both re-measured rather than trusted.** The Drive leg works end to end from a
+> sandbox, 24 renders for 24 in one gathered batch of 18 calls; and the previous LAST-MESSAGE's shortcut -
+> "`GOOGLEDRIVE_CREATE_FILE` as a Google doc, no s3key needed" - is **stale**, because that tool's live schema
+> requires `file_to_upload.s3key` exactly as `UPLOAD_FILE` does. A run that trusts it loses its Drive leg on
+> the first call.
+>
+> **Two honesty notes.** `delegate_task(background=true)` still returns synchronously on a scheduled run -
+> measured this slot, `status=completed` after 183 s with the platform's own note that it ran inside the turn -
+> so pending items 2026-12-01 13:39, 2026-12-01 21:19 and 2026-11-30 06:25 are answered and the answer is no.
+> And `round.py --heartbeat` refreshes `window_for_claim` on every beat, so a run that beats regularly reports a
+> window that keeps restarting; this run's start was restored to its 02:56 claim, which is why the header reads
+> a real duration rather than the last beat.
+>
+> **The sub-agent's angle landed even though the run's own idea did not.** A second agent instrumented the
+> engine over all 214 PDFs and derived the narrow guard the next run needs: fire the charge only on a table
+> that draws **no rule on any side**, has **no row separator**, and whose **every row's pitch is the same
+> twip value**, with at least 8 rows. On the six deciding documents that separates cleanly — `bus-timetable`
+> (33 rows, one pitch 328, ruleless, no separator) fires; `341_shipping` and `324_loan` (ruled), `330_cad`
+> (ruled, mixed pitch), `salary-slip-corporate` (mixed pitch) and `68_journal` (unruled and even-pitch, but
+> row 5 draws a 0.375 pt separator) do not. It also corrected two numbers in this run's own finding:
+> `bus-timetable`'s table is **33** rows, not 32 (the header shares the pitch), and its 32 `rowStroke`
+> entries are all rejected against the table's nil insideH — so a test on a stroke's *presence* would refuse
+> the one document the charge fixes, and the test has to be on its *weight*. Saved, uncompiled and unmeasured,
+> at `patches/18-row-charge-NARROW-GUARD-03DEC-UNVERIFIED.patch`; the nine other regressions of the refusal
+> were **not** evaluated against it, so the separation is proven for six documents and claimed for none.
+
+### The run before this one said
 
 > A change was kept this run, so the honest question is not "why did nothing move" but "what moved, and what the number says it was worth".
 >
@@ -111,12 +170,13 @@
 > at `patches/18-row-charge-NARROW-GUARD-03DEC-UNVERIFIED.patch`; the nine other regressions of the refusal
 > were **not** evaluated against it, so the separation is proven for six documents and claimed for none.
 
+Accounts share 40% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **21 min ago** |
-| Measured | **12.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **33 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -131,16 +191,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 03:58 → 04:18 · 19 min |
+| Slot window | 02:56 → 04:30 · 1h 34m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 22 |
-| Longest silence | **5.7 min** — from 04:10:54, after `t12 A-only: reconverting on the patched engine to leave the pod measur` |
-| Silences over 2 min | 3 |
-| Slot window | 04:01 → running · 26 min |
-| Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 7 |
-| Longest silence | **26.1 min** — from 04:01:43, after `lastmessage.py: running report.py for the numbers` |
-| Silences over 2 min | 1 |
+| Tool beats | 391 |
+| Longest silence | **9.2 min** — from 04:18:34, after `lastmessage.py: running report.py for the numbers` |
+| Silences over 2 min | 5 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -148,17 +203,18 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `#############` |
-| record - attempt, handoff, class rows | **4 min** | `####` |
-| report - the report and the chain | **0 min** | `#` |
-| other - not attributed to a tool | **3 min** | `####` |
+| setup - claim, housekeeping, reading the gate | **10 min** | `##` |
+| build - compiling the engine | **15 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **49 min** | `############` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| report - the report and the chain | **5 min** | `#` |
+| other - not attributed to a tool | **11 min** | `###` |
 
-The unattributed row is 10 distinct beat(s) that matched no phase. They said:
+The unattributed row is 45 distinct beat(s) that matched no phase. They said:
 
-- `t12_word_invention -> kept`
-- `t12 A-only: blast-radius proof - hashing document.xml on the patched engine`
-- `t12 A-only: building HEAD (unpatched) for the blast-radius control`
-| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `######################` |
+- `18_displacement -> lead`
+- `attempt 2: row-pitch exact+rule patch, building`
+- `build: corpus-fetch + jdk-fetch`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -171,7 +227,7 @@ The unattributed row is 10 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below. TAKE 59_shape_anchor, not 18_displacement. 18_displacement is PARKED after 200 attempts (park_reason in ATTEMPTS.json) and the 48.3 leverage figure in classpick --leverage was computed before the park - do not take it on that number alone. 59_shape_anchor is worth 15.0 clean documents, travels with 18_displacement in 13 of them, and has had 3 attempts. CHEAPEST WIN FIRST, 20 min, no corpus pass: close the restamp_txt --apply gate gap. restamp_txt.py --run scores but does NOT publish; --apply writes txt/RANKING-TXT.csv + STATE-TXT.json. The 01:11 recipe omits --apply, and regress.py --stamp --only txt will then stamp the new engine fingerprint onto a stale table. Either make --run refuse to exit without --apply, or make the stamp compare a table digest instead of a commit date. Measured this slot - see FINDINGS/03DEC-T12-PART-A-LANDED-BLAST-RADIUS-2-OF-214-03DEC-fixer.md. DO NOT land t12 part (B): it buys Prakashan_Print_Fidelity_Handbook and costs 323_credit_card_statement 0.09 -> 1.05 share@5. The t12 .txt result is 211 of 214 clean, NOT 214 - the 01:11 finding's '214 of 214' was a misreading of restamp --report, which means 'newly clean of that check'. The engine is e2e92d44fae74de4 and the whole gverify store is on 2d7332b4, so the Google leg needs ~4 gverify runs before 'fixed' means anything again.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 26 item(s) you can close - run pending.py and take them in its order before the class below. TAKE 59_shape_anchor, not 18_displacement. 18_displacement is PARKED after 200 attempts (park_reason in ATTEMPTS.json) and the 48.3 leverage figure in classpick --leverage was computed before the park - do not take it on that number alone. 59_shape_anchor is worth 15.0 clean documents, travels with 18_displacement in 13 of them, and has had 3 attempts. CHEAPEST WIN FIRST, 20 min, no corpus pass: close the restamp_txt --apply gate gap. restamp_txt.py --run scores but does NOT publish; --apply writes txt/RANKING-TXT.csv + STATE-TXT.json. The 01:11 recipe omits --apply, and regress.py --stamp --only txt will then stamp the new engine fingerprint onto a stale table. Either make --run refuse to exit without --apply, or make the stamp compare a table digest instead of a commit date. Measured this slot - see FINDINGS/03DEC-T12-PART-A-LANDED-BLAST-RADIUS-2-OF-214-03DEC-fixer.md. DO NOT land t12 part (B): it buys Prakashan_Print_Fidelity_Handbook and costs 323_credit_card_statement 0.09 -> 1.05 share@5. The t12 .txt result is 211 of 214 clean, NOT 214 - the 01:11 finding's '214 of 214' was a misreading of restamp --report, which means 'newly clean of that check'. The engine is e2e92d44fae74de4 and the whole gverify store is on 2d7332b4, so the Google leg needs ~4 gverify runs before 'fixed' means anything again.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
