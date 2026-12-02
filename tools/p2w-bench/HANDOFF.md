@@ -9,9 +9,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 07:20 |
-| ended | 08:33 |
-| how it ended | forced |
+| started | 05:59 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## What the next run should do first
@@ -76,7 +76,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `05:47` attempt 186 on 18_displacement -> lead
 - `05:47` attempt 187 on 18_displacement -> lead
 - `06:58` attempt 187 on 18_displacement -> lead
-- `08:32` attempt 188 on 18_displacement -> lead (0/213 moved)
+- `08:33` attempt 188 on 18_displacement -> lead
 
 ## Where the rest of the state lives
 
