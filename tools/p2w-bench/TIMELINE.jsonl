@@ -2502,3 +2502,27 @@
 {"t": 1796226059.182381, "ist": "21:10:59", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796226059.358, "ist": "21:10:59", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796226095.4530463, "ist": "21:11:35", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796226205.8650715, "ist": "21:13:25", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796226206.0242193, "ist": "21:13:26", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796226206.1167583, "ist": "21:13:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796226211.7239463, "ist": "21:13:31", "ev": "beat", "d": "relay: claimed, reading handoff"}
+{"t": 1796226220.7496798, "ist": "21:13:40", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796226224.0141056, "ist": "21:13:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796226229.6910057, "ist": "21:13:49", "ev": "beat", "d": "relay: classpick + pending decisions"}
+{"t": 1796226230.0575209, "ist": "21:13:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796226233.8557763, "ist": "21:13:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796226234.5943785, "ist": "21:13:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796226516.3776, "ist": "21:18:36", "ev": "beat", "d": "relay: agents landed, reading the Google-sample recipe"}
+{"t": 1796226548.0849776, "ist": "21:19:08", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796226548.2113204, "ist": "21:19:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796226548.9898453, "ist": "21:19:08", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796226549.1292057, "ist": "21:19:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796226561.6059415, "ist": "21:19:21", "ev": "beat", "d": "relay: scoped cell-box patch applied, building engine"}
+{"t": 1796226567.5968394, "ist": "21:19:27", "ev": "beat", "d": "relay: building engine (scoped cell-box)"}
+{"t": 1796226639.547308, "ist": "21:20:39", "ev": "beat", "d": "relay: fetching corpus (214 PDFs)"}
+{"t": 1796226661.7542279, "ist": "21:21:01", "ev": "beat", "d": "relay: converting corpus on scoped engine e3cd1f96"}
+{"t": 1796226763.708942, "ist": "21:22:43", "ev": "beat", "d": "relay: converting corpus 65/214 on scoped engine"}
+{"t": 1796227163.7545636, "ist": "21:29:23", "ev": "beat", "d": "relay: corpus converted 214/214 on e3cd1f96; checking which docx moved"}
+{"t": 1796227294.0393307, "ist": "21:31:34", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796227299.2842696, "ist": "21:31:39", "ev": "beat", "d": "relay: writing the scoped patch and finding"}
+{"t": 1796227310.5729227, "ist": "21:31:50", "ev": "beat", "d": "attempt.py: recording an attempt"}
