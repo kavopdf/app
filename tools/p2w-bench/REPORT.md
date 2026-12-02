@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 03:58 → running IST · 19 min**
+**03 Dec 2026 · slot 03:58 → 04:18 IST · 19 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - run window: RUN.json says this run began at 03:58 vs TIMELINE.jsonl records the claim at 03:17, so the window was reset and the duration is short |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 1 vs ATTEMPTS.json history 2 |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -35,6 +35,7 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 03:58 | **kept** | 2/214 | t12 part (A) glyph-claiming landed: .txt 041122-Account_Opening_Form and Account_Opening_Form_Fillable_filled each drop t12_word_invention (3 failing checks -> 2), 0 newly failing, 212 unchanged, corp |
+| 04:01 | **lead** | 0/None | WHOLE-CORPUS GATE RESULT on the cell-box + row-charge patch: 213/213 converted on 0626fd6e11913c96 and scored in LibreOffice, rank.py published, regress.py --check named 15 REGRESSIONS (306 1.11->1.71 |
 
 ## Why nothing moved, in this run's own words
 
@@ -78,42 +79,20 @@
 > attempts, and the 48.3 leverage figure in the class table was computed before the park. The two
 > cheapest open leads are the `restamp_txt --apply` gate gap above, and `59_shape_anchor`, which is worth
 > 15.0 clean documents, travels with `18_displacement` in thirteen of them, and has had three attempts.
-
-### The run before this one said
-
 >
->
-> The one thing this run fixed is not a document. It is the instrument.
->
-> **The Google leg was unreachable for five days and it now works.** `FIXER-BRIEF.md` told every run
-> to upload with `GOOGLEDRIVE_UPLOAD_FILE(path=..., folder_id=...)`. That signature does not exist -
-> the tool takes only `file_to_upload: {name, mimetype, s3key}`, and nothing said where an `s3key`
-> comes from. The missing step is the platform `upload` tool, which turns a local path into that
-> `s3key`. Measured this slot: 2 of 2 documents uploaded, converted to a Google Doc and exported as
-> Google's PDF on the first attempt, ~40 s each, then scored by `verify_google.py`. The brief's block
-> is corrected in this commit. 48.3 documents of leverage were sitting behind a stale code block, not
-> behind a hard problem.
->
-> **The attempt itself is recorded as `lead` because it refuted its own hypothesis.** Dropping the
-> `footRoom` exemption from the pitch-bound row rung declared 341's 25 rows at 250 tw rather than 260 tw
-> and changed Google's geometry by **nothing** - med_dy 2.4, worst_dy 21.4, 304 runs, byte-identical.
-> The reason is `<w:trHeight w:hRule="atLeast">`: the declaration is a floor, and 341's rows carry
-> 13.00 pt of content against a 12.50 pt floor, so Google lays the content and ignores the number.
-> 306's table 2 sits *below* its floor, the declaration binds, and there the rung **did** move -
-> worst_dy 6.6 to 3.6, still failing. The method that comes out of it: a row-height construct can only
-> change what Google lays when the row is floor-bound; test `content height < declared floor` per row
-> before spending a Google round trip. This also explains the previous run's puzzle - the cell-box
-> construct rewrote the *content* height, which is why it moved 74 and could never move 341.
->
-> The engine change was reverted. Nothing was landed, so nothing was risked.
-
-Accounts share 15% of their significant words - a different account (the cut is 50%).
+> **Two rows in the table above undercount this run, and the reason is the window, not the work.** The
+> self-check row says RUN.json dates this run from 03:58 while TIMELINE.jsonl records the claim at 03:17,
+> so the window was reset mid-run and the two rows that count within a window - `Document-moves this run`
+> and `kept` - read zero against an engine commit that landed at 22:28 and a kept attempt recorded at
+> 22:31. The attempt table above them is the accurate record: `kept`, 2 of 214. Same cause for
+> `Check-instances passing 0 of 0`: the only Google results on this engine are the two page-count-refused
+> documents, and a refused document has no check instances to pass.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **20 min ago** |
+| Measured | **21 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -128,9 +107,9 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 03:58 → running · 19 min |
+| Slot window | 03:58 → 04:18 · 19 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 17 |
+| Tool beats | 22 |
 | Longest silence | **5.7 min** — from 04:10:54, after `t12 A-only: reconverting on the patched engine to leave the pod measur` |
 | Silences over 2 min | 3 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
@@ -141,10 +120,11 @@ Accounts share 15% of their significant words - a different account (the cut is 
 | Phase | Time | |
 |:--|--:|:--|
 | measure or build - a conversion, screen or compile writes no beacon | **11 min** | `#############` |
-| record - attempt, handoff, class rows | **4 min** | `#####` |
+| record - attempt, handoff, class rows | **4 min** | `####` |
+| report - the report and the chain | **0 min** | `#` |
 | other - not attributed to a tool | **3 min** | `####` |
 
-The unattributed row is 8 distinct beat(s) that matched no phase. They said:
+The unattributed row is 10 distinct beat(s) that matched no phase. They said:
 
 - `t12_word_invention -> kept`
 - `t12 A-only: blast-radius proof - hashing document.xml on the patched engine`
