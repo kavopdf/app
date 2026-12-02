@@ -3599,3 +3599,33 @@ decision waiting for a person. Both fixer crons were left alone: the pair sharin
 verify_google.py, verify_txt.py, regress.py and progress.py are unmodified; stage.py --set was not called; no
 past row of PROGRESS.md was edited; no Drive file was read or deleted; no cron was paused; no slot was
 force-released.
+
+## 2026-12-02 21:08 IST — nothing stopped, and this watchdog still has no cron tool
+
+health.py --stalled exits 0: measure-google done, matrix done, classify superseded, fix moving at 0.1 h with
+2 attempts in 3 h, txt moving at 211 clean and 3 failing. So nothing was reopened (round.py --reopen refuses
+in phase fix anyway) and nothing was force-released - the fixer beat is 0.1 h old, so the slot is live and
+not a dead run holding it.
+
+**No cron tool in this run.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. Nothing was listed, inspected, paused, resumed, deleted or recreated, and no cron id is reported
+because none was read. The calls it would have made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50, from the HEALTH-BRIEF table
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10, from the same table
+
+then pause and resume in the same run for a stale next_fire_at, and delete and recreate only for a run still
+listed running past an hour with ended_at null and the slot free. Both fixer crons were left alone: the pair
+sharing one slot through round.py --claim-fixer is what survives a wedged run, and deleting one puts the
+silent-dead failure back. This is a missing tool, not a decision waiting for a person.
+
+**Carried forward, unchanged.** .docx open is 116 for the fifth consecutive PROGRESS row while .txt failing
+moved 5 to 3. The STEP 5 decision stands as recorded at 18:12 today: the approach, not the class, is wrong -
+a whole-corpus docx re-measure cannot reach rank.py's 212 of 212 scored inside one fixer slot, so the 9
+expensive documents need a slice of their own. What would overturn it: a slice in which those documents render
+and the count reaches 212, or a docx change that lands and moves docx open off 116.
+
+Touched nothing else: no engine file read or changed, verify_google.py, verify_txt.py, regress.py and
+progress.py unmodified, stage.py --set not called, no past PROGRESS row edited, no Drive file touched, no cron
+paused, no slot force-released.
