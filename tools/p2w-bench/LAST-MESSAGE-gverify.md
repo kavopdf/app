@@ -1,34 +1,20 @@
-# gverify - Google measurement is complete
+gverify run — 2 Dec 2026
 
-The last documents went through Google this run. Every document in the corpus now has a Google result, so this cron's measuring work is finished and the stage has moved on to the fixer.
+Stage: classify. 214 documents measured through Google: 206 scored, 8 refused on page count. 52 pass every check offered, 154 fail at least one.
 
-| metric | count |
-|---|---:|
-| documents with a Google result | 214 |
-| scored | 206 |
-| refused (page count) | 8 |
-| pass every check offered | 52 |
-| fail at least one check | 154 |
+| check | Google fails | LibreOffice fails |
+|---|---:|---:|
+| 18\_displacement | 107 | 89 |
+| 04\_chars\_missing | 54 | 2 |
+| 59\_shape\_anchor | 49 | 39 |
+| 60\_text\_column\_right\_edge | 48 | 15 |
+| 13\_text\_colours | 32 | 1 |
+| 45\_char\_accuracy | 32 | 1 |
+| 47\_margins | 26 | 14 |
+| 17\_matched\_runs | 26 | 2 |
+| 44\_header\_footer | 19 | 0 |
+| 26\_text\_overlap | 19 | 3 |
 
-## Top failing checks
+Both renderers on the engine in the tree: LibreOffice passes every check on 88 of 206, Google on 52 of 206. The LibreOffice half is already full at 206 of 206 pairs, so nothing was re-measured there this run.
 
-| check | documents |
-|---|---:|
-| 18\_displacement | 107 |
-| 04\_chars\_missing | 54 |
-| 59\_shape\_anchor | 49 |
-| 60\_text\_column\_right\_edge | 48 |
-| 13\_text\_colours | 32 |
-
-## Both renderers
-
-| | pass every check offered |
-|---|---:|
-| LibreOffice | 88 of 206 |
-| Google Docs | 52 of 206 |
-
-Both halves are on the engine in the tree, so the pairs are comparable: Google on 206 of 206 pairs, LibreOffice on 206 of 206 pairs. No LibreOffice backlog was left behind - the stale check found nothing to re-measure.
-
-## Stage
-
-Stage is **fix**. Next action: fix one class at a time; 154 documents still fail a check. That is the fixer cron's work, not this one's.
+Next: classify — 154 failing documents, and the class table is older than the results.
