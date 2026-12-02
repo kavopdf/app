@@ -9,9 +9,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 11:56 |
-| ended | 13:13 |
-| how it ended | forced |
+| started | 13:16 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## What the next run should do first
@@ -52,7 +52,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `20:48` agent deployed: 00_page_count / A - root-cause the 8 page_count_refused documents: four mechanisms, Google implement
 - `20:48` agent deployed: 00_page_count / B - coalesce the hairline furniture paragraphs onto the page carrier: 63/47 -> one, 
 - `21:15` attempt 2 on 53_embedded_faces -> lead
 - `21:17` agent deployed: 53_embedded_faces / A - does 53 pass on the engine in the tree, and is there a change that makes 53 and 
@@ -77,6 +76,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `13:10` agent deployed: txt leg / A - is arm C txt leg real or a fingerprint artefact
 - `13:11` agent deployed: render budget / B - why the corpus pass cannot reach 212
 - `13:13` attempt 191 on 18_displacement -> lead
+- `13:34` attempt 33 on 60_text_column_right_edge -> lead
 
 ## Where the rest of the state lives
 

@@ -379,20 +379,9 @@
   ]
  },
  "18_displacement": {
-  "attempts": 190,
+  "attempts": 191,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-01 01:31",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "all 31 documents the row-pitch patch changes measured in Google with a HEAD control: +5 passing check-instances, 0 new failures, 2 documents to 47/47; the 20:02 finding's 0->5 page count is not reprod",
-    "total": 31
-   },
    {
     "at": "2026-12-01 03:44",
     "changed": {
@@ -601,20 +590,33 @@
     "outcome": "lead",
     "reason": "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof",
     "total": null
+   },
+   {
+    "at": "2026-12-02 13:13",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "Revert \"engine: rename DejaVu Serif to Libre Baskerville - 60_text_column_right_edge\""
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "arm C measured to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212 so no table to stamp; its txt leg is closed by proof (TxtWriter reads the PDF; one local int written; 74_balance_shee",
+    "total": null
    }
   ],
   "last": null,
   "last_engine": "49afd2ea",
   "outcomes": [
    "lead",
+   "lead",
    "lead"
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
   "parked_at": "02 Dec 10:27",
-  "reason": "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
+  "reason": "arm C measured to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212 so no table to stamp; its txt leg is closed by proof (TxtWriter reads the PDF; one local int written; 74_balance_sheet .txt byte-identical across two rebuilt engines while 30 cells move w:before 170->136). Remaining distance: three documents needing >200s of soffice; prerender cache now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
   "reasons": [
    "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
-   "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice)."
+   "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
+   "arm C measured to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212 so no table to stamp; its txt leg is closed by proof (TxtWriter reads the PDF; one local int written; 74_balance_sheet .txt byte-identical across two rebuilt engines while 30 cells move w:before 170->136). Remaining distance: three documents needing >200s of soffice; prerender cache now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice)."
   ],
   "status": "PARKED"
  },

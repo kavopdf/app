@@ -778,3 +778,4 @@
 {"_list": "notes", "_entry": {"at": "09:30", "text": "attempt 20 on t12_word_invention -> lead (1/214 moved)"}}
 {"_list": "agents", "_entry": {"id": "t12_B-01", "class": "t12_word_invention", "angle": "B", "question": "independent review of the annotation patch: /F bit 3 is the right discriminator, drawnByAppearance is a flat case-sensitive substring test", "expected": "07:59", "deployed": "07:36", "status": "running", "finding": "", "deployed_at": "2026-12-01T07:36"}}
 {"_list": "notes", "_entry": {"at": "09:39", "text": "attempt 176 on 18_displacement -> lead (0/214 moved)"}}
+{"_list": "notes", "_entry": {"at": "09:40", "text": "agent deployed: T12-ANNOTATION-NARROWED-01DEC: rebuilt the annotationRuns patch, measured txt 209->210, one doc clean /  - "}}

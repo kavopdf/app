@@ -18886,3 +18886,7 @@
 {"t": 1796198575.7120953, "ist": "13:32:55", "ev": "beat", "d": "census: which source PDFs use a face Google lacks"}
 {"t": 1796198641.9547577, "ist": "13:34:01", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796198644.5064456, "ist": "13:34:04", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796198649.8483596, "ist": "13:34:09", "ev": "attempt", "d": "60_text_column_right_edge -> lead"}
+{"t": 1796198650.167949, "ist": "13:34:10", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796198650.38355, "ist": "13:34:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796198651.2916648, "ist": "13:34:11", "ev": "beat", "d": "classrow.py: refreshing the class file"}
