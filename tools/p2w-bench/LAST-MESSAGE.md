@@ -24,7 +24,7 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (57 still open), not a new class |
+| Working on | `-` - taken from the pending list (58 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
@@ -97,83 +97,11 @@
 > at `patches/18-row-charge-NARROW-GUARD-03DEC-UNVERIFIED.patch`; the nine other regressions of the refusal
 > were **not** evaluated against it, so the separation is proven for six documents and claimed for none.
 
-### The run before this one said
-
-> A change was kept this run, so the honest question is not "why did nothing move" but "what moved, and what the number says it was worth".
->
-> **What moved.** The t12 glyph-claiming patch landed as its part (A) only, committed as `4c3b3795`. In the
-> `.txt`, `041122-Account_Opening_Form` and `Account_Opening_Form_Fillable_filled` each stopped failing
-> `t12_word_invention`. Neither document became clean: both still fail `t06_encoding` and
-> `t09_page_furniture`. So the `.txt` corpus is still 211 of 214 clean, and the three open `.txt`
-> documents are the same three as yesterday. One check on two documents is real progress inside a class
-> and it is not a finished document - the brief says so, and this run is a clean example of why.
->
-> **The claim that had to be corrected.** The 01:11 finding that prepared this patch ended with
-> "`.txt` would be 214 of 214 clean". That was a misreading of `restamp_txt.py --report`, whose phrase
-> "2 documents newly clean" means newly clean *of that check*. I ran the whole recipe and read the
-> published table instead of the summary line: 211 of 214, three failing, `t06_encoding` now the most
-> common failure. If the run had reported the finding's number rather than the table's, the next run
-> would have started from a false baseline.
->
-> **The instrument gap underneath it.** `restamp_txt.py --run` scores; `--apply` publishes. The 01:11
-> recipe runs `--run` and never `--apply`, so `txt/RANKING-TXT.csv` and `STATE-TXT.json` stay stale -
-> and `regress.py --stamp --only txt` will stamp the new engine fingerprint onto that stale table. I
-> hit this directly: the gate refused for the *docx* stamp first, and had it refused for the txt leg
-> second I would have stamped a table that still described the previous engine. The fix is either to
-> make `--run` refuse to exit without `--apply`, or to make the stamp compare a table digest rather
-> than a commit date. It is written up in
-> `FINDINGS/03DEC-T12-PART-A-LANDED-BLAST-RADIUS-2-OF-214-03DEC-fixer.md` and is the cheapest gate
-> integrity change available to the next run.
->
-> **Why the Google leg is not the hole it looks like.** The gate prints `google-leg : BLIND`, and the
-> Progress table reads `0 of 0 on 2 documents` because the only Google results on this engine are the two
-> I collected and both are page-count refused. That is a true zero. But this change cannot have moved a
-> Google document, and that is measured rather than assumed: I rebuilt the unpatched tree, converted the
-> whole corpus on it, and hashed `word/document.xml` for all 214 documents on both engines. Exactly two
-> differ, and they are the two Google refuses to score - at 11 pages against a 9-page source, on this
-> engine, on 29 Nov and on 26 Nov, with the same words, drawings and images on the trailing pages. The
-> blind spot is empty for this commit.
->
-> **What the next run should not do.** Not part (B): it buys `Prakashan` and costs
-> `323_credit_card_statement` 0.09 -> 1.05 share@5. Not `18_displacement`: it is parked after 200
-> attempts, and the 48.3 leverage figure in the class table was computed before the park. The two
-> cheapest open leads are the `restamp_txt --apply` gate gap above, and `59_shape_anchor`, which is worth
-> 15.0 clean documents, travels with `18_displacement` in thirteen of them, and has had three attempts.
->
-> **Two rows in the table above undercount this run, and the reason is the window, not the work.** The
-> self-check row says RUN.json dates this run from 03:58 while TIMELINE.jsonl records the claim at 03:17,
-> so the window was reset mid-run and the two rows that count within a window - `Document-moves this run`
-> and `kept` - read zero against an engine commit that landed at 22:28 and a kept attempt recorded at
-> 22:31. The attempt table above them is the accurate record: `kept`, 2 of 214. Same cause for
-> `Check-instances passing 0 of 0`: the only Google results on this engine are the two page-count-refused
-> documents, and a refused document has no check instances to pass.
-> **Two honesty notes.** `delegate_task(background=true)` still returns synchronously on a scheduled run -
-> measured this slot, `status=completed` after 183 s with the platform's own note that it ran inside the turn -
-> so pending items 2026-12-01 13:39, 2026-12-01 21:19 and 2026-11-30 06:25 are answered and the answer is no.
-> And `round.py --heartbeat` refreshes `window_for_claim` on every beat, so a run that beats regularly reports a
-> window that keeps restarting; this run's start was restored to its 02:56 claim, which is why the header reads
-> a real duration rather than the last beat.
->
-> **The sub-agent's angle landed even though the run's own idea did not.** A second agent instrumented the
-> engine over all 214 PDFs and derived the narrow guard the next run needs: fire the charge only on a table
-> that draws **no rule on any side**, has **no row separator**, and whose **every row's pitch is the same
-> twip value**, with at least 8 rows. On the six deciding documents that separates cleanly — `bus-timetable`
-> (33 rows, one pitch 328, ruleless, no separator) fires; `341_shipping` and `324_loan` (ruled), `330_cad`
-> (ruled, mixed pitch), `salary-slip-corporate` (mixed pitch) and `68_journal` (unruled and even-pitch, but
-> row 5 draws a 0.375 pt separator) do not. It also corrected two numbers in this run's own finding:
-> `bus-timetable`'s table is **33** rows, not 32 (the header shares the pitch), and its 32 `rowStroke`
-> entries are all rejected against the table's nil insideH — so a test on a stroke's *presence* would refuse
-> the one document the charge fixes, and the test has to be on its *weight*. Saved, uncompiled and unmeasured,
-> at `patches/18-row-charge-NARROW-GUARD-03DEC-UNVERIFIED.patch`; the nine other regressions of the refusal
-> were **not** evaluated against it, so the separation is proven for six documents and claimed for none.
-
-Accounts share 40% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **33 min ago** |
+| Measured | **37 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -228,37 +156,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-## Next run
-
-**The mechanism stands; the predicate is what is wrong.** `bus-timetable-station-left-times-right` goes 41/42 to
-**42/42 in Google** when each pitch-bound row is declared 2 tw short, because Google lays 16.48 pt for a 16.40 pt
-declaration (0.08 pt a row, 32 rows, measured from the two PDFs directly). The whole-corpus gate refused the same
-change with **15 LibreOffice regressions**, three of them from 0.00 - so do not re-apply
-`patches/18-displacement-CELLBOX-PLUS-ROW-CHARGE-LANDS-BUS-TIMETABLE-03DEC.patch` as it stands.
-
-**The work is a narrower guard.** 0.08 pt a row only becomes a check failure in a **tall table of identical rows
-with no rules**; `bus-timetable` is 32 rows, all 328 tw, no rules. `341_shipping_manifest`,
-`324_loan_amortisation_schedule` and `330_cad_drawing_sheet` are not that shape and are what the patch cost. Admit
-only the tall-identical-ruleless shape, then run the pass - measured this slot at ~30 min total: convert 5 min,
-`score-slice.py` four times at ~4 min, `rank.py`, `regress.py --stamp --only docx`, `regress.py --check`.
-
-**Do not re-run the two refuted constructs.** The cell-box half-row alone is inert on the solo-18 set (0 clean, 1
-lost check) and `w:hRule="exact"` with the rule subtracted is byte-identical in Google. Both measured in
-`FINDINGS/18-displacement-CELLBOX-HALF-ROW-REFUTED-ON-THE-SOLO-18-SET-6DOCS-12GOOGLE-RENDERS-03DEC-fixer.md`.
-
-**Read `worst_dy` against tolerance, not `med_dy`.** A construct that translates a baseline moves the median and
-never the tail; this class has been steered by medians for four runs.
-
-**Two instrument corrections, both measured here.** `GOOGLEDRIVE_CREATE_FILE` needs `file_to_upload.s3key` like every
-other upload tool - the shortcut in the previous LAST-MESSAGE is stale and costs a run its Drive leg. And
-`round.py --heartbeat` refreshes `window_for_claim` on every beat, so a run that beats regularly reports a window
-that keeps restarting; this run's start was restored to its 02:56 claim.
-
-**Probe artefacts.** The 25 documents rendered this slot are in the Drive folder `p2w-probe-03dec-cellbox`, nested
-inside the corpus folder. Nothing was written to the Drive root and nothing of the user's was deleted.
-
----
-*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl,
-benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv, or measured this slot by a paired Google render and
-recorded in FINDINGS/. Never remembered, never estimated.*
