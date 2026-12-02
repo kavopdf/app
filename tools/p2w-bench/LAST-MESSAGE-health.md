@@ -1,50 +1,41 @@
-## Pipeline moving — nothing stopped
+## Verdict
 
-`health.py --stalled` exits clean and its blocker list is empty. No stage is stopped, so there is nothing to
-unstick and no cron was touched.
+Nothing is stopped. health.py --stalled exits clean with an empty blocker list: measure-google and matrix are done, classify is superseded, fix and txt are moving. No slot was force-released, no stage reopened, no cron touched.
+
+## The five stages
 
 | stage | state | progress | age |
 |---|---|---|---|
-| measure-google | done | 214 of 214 | 11.8 h |
-| matrix | done | 214 of 214 | 19.2 h |
-| classify | superseded | — | 10.5 h |
-| fix | moving | 2 attempts in 3 h | 0.5 h |
-| txt | moving | 211 clean, 3 failing | 7.1 h |
+| measure-google | done | 214 of 214 | 14.8 h |
+| matrix | done | 214 of 214 | 22.2 h |
+| classify | superseded | - | 13.5 h |
+| fix | moving | 1 attempt in 3 h | 1.6 h |
+| txt | moving | 211 clean, 3 failing | 10.1 h |
 
-matrix still carries its standing note: 212 of the 214 results hold the engine in the tree, the rest are
-re-measured by gverify.py --lo-stale. That is the designed gap, not a stall. `round.py --phase` reads phase
-fix, round 1 of 3.
+## The trend
 
-**Trend row.** Today's row already existed and `progress.py` appended nothing, so no past row was touched.
-2026-12-02 reads docx open 116, txt failing 3 of 214, google 206 with 52 clean. Against 2026-12-01: docx
-open 116 to 116, txt failing 5 to 3, google 206 to 206, google clean 52 to 52. txt moved, the other three
-did not.
+progress.py found today's row already written and appended nothing, so the working tree stayed clean and no past row was touched. Against the 2026-12-01 row: docx open 116 to 116, txt failing 5 to 3, google 206 to 206, google clean 52 to 52. txt is the only column that moved, and it moved before this pass opened.
 
-**The one thing worth saying.** docx open has read 116 on six consecutive rows, and google clean has read 52
-for two. Beside that the fixer's counter reads 2 attempts in the last 3 h, 0 kept, 0 partial, and
-`status.py` puts its rate at 1.1 attempts per hour against its own stated floor of 1.5. The new evidence
-this pass is where those attempts go: in the last day ATTEMPTS.json records 11 entries on
-18\_displacement and every one moved 0, while what did land in that window was txt - a
-60\_text\_column\_right\_edge lead that moved 5 and a t01\_word\_accuracy attempt kept that moved 1. So the
-fixer is running and choosing the same expensive docx class over and over, which is why docx stays pinned
-while txt clears. Recorded in BLOCKERS.md with the attempt count beside it.
+## The round
 
-**The redirect stands.** The docx stall is past a day and the decision is the same one, restated on today's
-evidence: flowing text, no class parked, no rewrite. txt is still clearing documents, so one construct at a
-time still produces results, and `classpick.py` has rotated off 18\_displacement - it now suggests
-t12\_word\_invention on an open lead. Parking the class would assert it is not winnable, and 11 zero-moved
-attempts prove it is expensive, not impossible. What would overturn this is docx open rising with google
-clean falling, or txt attempts that stop landing while the attempts keep coming.
+round.py --phase reads fix, round 1 of 3. That is the phase that should be running, so round.py --reopen was not called and would have refused.
 
-**Slot.** `status.py` reads the claim sixteen minutes old, the last beacon sixteen minutes ago, the run
-started at 07:20 and carrying 2 attempts recorded. A run that beaconed sixteen minutes ago is
-alive inside a step it did not announce, and an attempt costs about seven minutes. No force release, and no
-reopen - the phase is fix, so reopen would refuse.
+## What moved on the docx wall
 
-**No cron tool in this run.** A paused or zombie cron cannot be moved by automation here. Nothing was
-listed, paused, resumed, deleted or recreated, and no cron id is reported because none was read. The calls
-it would have made: cron(action="list"), then cron(action="runs") on the fixer and on its relay from the
-HEALTH-BRIEF table, then pause and resume in the same run for a stale next\_fire\_at, or delete and recreate
-for a run still listed running past an hour with the slot free. This is a missing tool, not a decision
-waiting for a person. Both fixer crons were left alone - the pair sharing one slot is what survives a wedged
-run.
+18\_displacement is now parked, at 10:27 today, for passing its attempt ceiling. The reason on record is a measurement, not an opinion: the arm C re-measurement scored 212 and the documents soffice would not render kept rank.py from publishing, so nothing landed. classpick.py has rotated to 17\_matched\_runs on an open lead. I raised no floor and lowered none: letting an unmeasured change past rank.py is the one thing that gate exists to stop.
+
+## The fixer slot
+
+status.py reads the claim and the last beacon both minutes old, well inside one attempt, so the slot is alive and round.py --release-fixer --force was not called.
+
+## Throughput, which is the number that looks wrong
+
+Eight of the last ten fixer runs ended without releasing the slot and without making an attempt, and the counter reads 1 attempt in 3 h against the instrument's own floor of 1.5 an hour. Every one of those slots was picked up by the relay pair, so the work continues at roughly a third of the rate the fixer calls acceptable. Recorded, not acted on: there is no slot to release and no cron I can move.
+
+## Crons
+
+No cron tool in this run. Two tool\_search calls for cron returned nothing, so a paused or zombie cron cannot be moved by automation. Nothing was listed, inspected, paused, resumed, deleted or recreated. The calls it would have made: cron list, then cron runs for the fixer and for the relay using the ids in the HEALTH-BRIEF table; then pause and resume in one run for a stale fire time; delete and recreate only for a run still listed running past an hour with no end and the slot free. Both fixer crons were left alone, because the pair sharing one slot through round.py --claim-fixer is what survives a wedged run.
+
+## Files
+
+This pass is written into BLOCKERS.md. PROGRESS.md was not edited, nothing under the engine was read or changed, and verify\_google.py, verify\_txt.py, regress.py and progress.py are untouched.

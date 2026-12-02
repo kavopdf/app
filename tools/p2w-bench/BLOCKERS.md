@@ -3466,3 +3466,57 @@ verify\_google.py, verify\_txt.py, regress.py and progress.py are unmodified; st
 past row of PROGRESS.md was edited; no Drive file was read or deleted; no cron was paused; no slot was
 force-released.
 | 2026-12-02 09:38 | landing arm C (cell-fill disabled), which the 07:20 run had measured to debt 84 -> 31: patched, built, converted 214/214, then scored so `rank.py` could publish | 9 of the 212 scoreable documents will not render. Seven slices, budgets 240-265 s, took the count to 203 and then added 0 three times in a row: `041122-Account_Opening_Form gave no render in 90s - retried next call (1/2)` and `prerender: 2s of budget left - not launching the rest`. `rank.py` refuses below 212, so no table was published, no stamp could be written and the arm could not be committed through the gate. The conversion of all 214 documents took 1.9 min at `-j 8` - it is only the soffice render leg that stalls, and only on these 9. The same 9 scored on engine `0b930c84d8717c6f` at 07:20, so the documents are renderable; the pod and the budget are the difference. | ran the tail in three separate slices with nothing else in them (no change); ran `rank.py` on the partial to confirm it refuses rather than publishes (it does) | yes, but not from this slot: it needs either a render budget above 90 s for these 9, or a slice that contains only them and nothing else | one uninterrupted slice for the 9 expensive documents, or a `PER_DOC` render budget that does not fire at 90 s. What would overturn this: a slice in which they render and the count reaches 212. |
+
+## 2026-12-02 12:05 IST — watchdog pass: nothing stopped, docx flat an eighth pass, and the class the last pass argued to keep open has since been parked on its own measurement
+
+**The picture.** `health.py --stalled` exits 0 and its blocker list is empty. measure-google done 214 of 214
+(14.8 h), matrix done 214 of 214 (22.2 h, 212 of the 214 carry the engine in the tree), classify superseded
+(13.5 h), fix moving with 1 attempt in 3 h (1.6 h), txt moving 211 clean of 214 with 3 failing (10.1 h).
+`round.py --phase` reads fix, round 1 of 3.
+
+**The trend row was already there and was not edited.** `progress.py` found today's row and appended
+nothing; the working tree stayed clean. Against the 2026-12-01 row: docx open 116 -> 116, txt failing 5 -> 3,
+google 206 -> 206, google clean 52 -> 52. Only txt moved, and it moved before this pass opened.
+
+**STEP 5 — the decision the last pass was still holding has been taken, by the fixer, on its own
+measurement.** The 09:05 pass argued the class 18\_displacement should not be parked. It is now parked:
+ATTEMPTS.json records `parked_at 02 Dec 10:27`, `park_reason 189 attempts without converging (ceiling 120)`,
+and the reason string is the arm C re-measurement — 203 of 212 scored, the 9 documents that gave soffice no
+render in 90 s, `rank.py` refusing to publish below 212. That is the instrument, not the class, and the
+record now says so. `classpick.py` has rotated on: it suggests 17\_matched\_runs on an open lead. So the docx
+stall is no longer "a class we keep retrying" — it is "a class measured to its ceiling and parked, with the
+landing gate as the remaining wall". I take no action against that wall this pass: raising `rank.py`'s floor
+would let an unmeasured change land, which is the one thing the gate exists to stop. What would overturn
+this: a slice in which those 9 documents render and the count reaches 212, or a scope change that removes
+them from the gate's denominator.
+
+**The slot is not dead.** `status.py` reads claim 11 minutes old, last beacon 9 minutes ago, and ROUND.json
+`fixer_started` 06:26 UTC. An attempt costs about seven minutes, so 11 minutes is inside one attempt, not a
+wedge. `round.py --release-fixer --force` was not called. `round.py --reopen` was not called either — the
+phase is fix, so it would refuse.
+
+**Throughput, which is the one number that looks wrong.** In the last ten RUN-HISTORY entries, eight ended
+`killed - never released the slot` with 0 attempts, and the fixer's own counter reads 1 attempt in 3 h
+against `status.py`'s stated floor of 1.5 an hour. Every one of those slots was recovered by the pair — the
+:10 relay picks up what a dead :50 run left — so the work continues, but at roughly a third of the attempt
+rate the fixer's own instrument calls acceptable. I am recording it rather than acting on it: there is no
+slot to release and no cron I can touch, and the recovery mechanism is doing what it was built to do.
+
+**No cron tool in this run.** This watchdog has no cron tool — two `tool_search` calls for cron returned
+nothing — so a paused or zombie cron cannot be moved by automation. Nothing was listed, inspected, paused,
+resumed, deleted or recreated, and no cron id is reported because none was read. The calls it would have
+made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50, from the HEALTH-BRIEF table
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10, from the same table
+
+then pause and resume in the same run for a stale next\_fire\_at, and delete and recreate only for a run still
+listed running past an hour with ended\_at null and the slot free. This is a missing tool, not a decision
+waiting for a person. Both fixer crons were left alone: the pair sharing one slot through
+`round.py --claim-fixer` is what survives a wedged run, and deleting one puts the silent-dead failure back.
+
+**Touched nothing else.** Nothing under app/src/main/java/com/kavopdf/app/engine/ was read or changed;
+verify\_google.py, verify\_txt.py, regress.py and progress.py are unmodified; stage.py --set was not called; no
+past row of PROGRESS.md was edited; no Drive file was read or deleted; no cron was paused; no slot was
+force-released.
