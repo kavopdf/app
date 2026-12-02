@@ -18672,3 +18672,71 @@
 {"t": 1796192853.1773036, "ist": "11:57:33", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796192853.4334018, "ist": "11:57:33", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796192853.7628956, "ist": "11:57:33", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796194143.6191027, "ist": "12:19:03", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796194179.8296487, "ist": "12:19:39", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796194181.955009, "ist": "12:19:41", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796194184.8699362, "ist": "12:19:44", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796194270.2695394, "ist": "12:21:10", "ev": "beat", "d": "relay: install-gate timed out, inspecting"}
+{"t": 1796194352.4707477, "ist": "12:22:32", "ev": "beat", "d": "corpus-slice: 10 of 127 converted"}
+{"t": 1796194360.3261375, "ist": "12:22:40", "ev": "beat", "d": "corpus-slice: 20 of 127 converted"}
+{"t": 1796194443.031654, "ist": "12:24:03", "ev": "beat", "d": "corpus-slice: 30 of 127 converted"}
+{"t": 1796194445.8347611, "ist": "12:24:05", "ev": "beat", "d": "corpus-slice: 40 of 127 converted"}
+{"t": 1796194448.4570913, "ist": "12:24:08", "ev": "beat", "d": "corpus-slice: 50 of 127 converted"}
+{"t": 1796194451.5473108, "ist": "12:24:11", "ev": "beat", "d": "corpus-slice: 60 of 127 converted"}
+{"t": 1796194479.7829237, "ist": "12:24:39", "ev": "beat", "d": "corpus-slice: 70 of 127 converted"}
+{"t": 1796194484.273707, "ist": "12:24:44", "ev": "beat", "d": "corpus-slice: 80 of 127 converted"}
+{"t": 1796194515.1136613, "ist": "12:25:15", "ev": "beat", "d": "corpus-slice: 90 of 127 converted"}
+{"t": 1796194537.3248186, "ist": "12:25:37", "ev": "beat", "d": "relay: reading brief"}
+{"t": 1796194544.5195305, "ist": "12:25:44", "ev": "beat", "d": "relay: reading last run state"}
+{"t": 1796194544.69101, "ist": "12:25:44", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796194547.4836423, "ist": "12:25:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796194553.242849, "ist": "12:25:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796194582.0048697, "ist": "12:26:22", "ev": "beat", "d": "relay: deploying two agents"}
+{"t": 1796194877.260417, "ist": "12:31:17", "ev": "beat", "d": "relay: agent A landed, applying glyph patch"}
+{"t": 1796194877.4975297, "ist": "12:31:17", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796194877.6283736, "ist": "12:31:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796194924.951829, "ist": "12:32:04", "ev": "beat", "d": "relay: txt leg measuring 214 with glyph patch"}
+{"t": 1796194993.1738954, "ist": "12:33:13", "ev": "beat", "d": "relay: checking gate state"}
+{"t": 1796195035.7491884, "ist": "12:33:55", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796195053.4370854, "ist": "12:34:13", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796195055.7438097, "ist": "12:34:15", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796195058.2476542, "ist": "12:34:18", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796195160.1436834, "ist": "12:36:00", "ev": "beat", "d": "corpus-slice: 50 of 214 converted"}
+{"t": 1796195162.156343, "ist": "12:36:02", "ev": "beat", "d": "corpus-slice: 60 of 214 converted"}
+{"t": 1796195164.629462, "ist": "12:36:04", "ev": "beat", "d": "corpus-slice: 70 of 214 converted"}
+{"t": 1796195167.2288363, "ist": "12:36:07", "ev": "beat", "d": "corpus-slice: 80 of 214 converted"}
+{"t": 1796195170.040954, "ist": "12:36:10", "ev": "beat", "d": "corpus-slice: 90 of 214 converted"}
+{"t": 1796195173.5516434, "ist": "12:36:13", "ev": "beat", "d": "corpus-slice: 100 of 214 converted"}
+{"t": 1796195176.2434738, "ist": "12:36:16", "ev": "beat", "d": "corpus-slice: 110 of 214 converted"}
+{"t": 1796195178.8653169, "ist": "12:36:18", "ev": "beat", "d": "corpus-slice: 120 of 214 converted"}
+{"t": 1796195205.8659403, "ist": "12:36:45", "ev": "beat", "d": "corpus-slice: 130 of 214 converted"}
+{"t": 1796195208.2390342, "ist": "12:36:48", "ev": "beat", "d": "corpus-slice: 140 of 214 converted"}
+{"t": 1796195219.65257, "ist": "12:36:59", "ev": "beat", "d": "corpus-slice: 150 of 214 converted"}
+{"t": 1796195222.3276083, "ist": "12:37:02", "ev": "beat", "d": "corpus-slice: 160 of 214 converted"}
+{"t": 1796195291.947827, "ist": "12:38:11", "ev": "beat", "d": "corpus-slice: 170 of 214 converted"}
+{"t": 1796195306.786863, "ist": "12:38:26", "ev": "beat", "d": "relay: old-vs-new engine diff on 20 target docs"}
+{"t": 1796195320.5353417, "ist": "12:38:40", "ev": "beat", "d": "relay: A/B engine diff running"}
+{"t": 1796195513.0028167, "ist": "12:41:53", "ev": "beat", "d": "relay: verify_txt old vs new on 16 docs"}
+{"t": 1796195553.4997528, "ist": "12:42:33", "ev": "beat", "d": "relay: reverting patch to warm the gate cache"}
+{"t": 1796195635.6728938, "ist": "12:43:55", "ev": "beat", "d": "corpus-slice: 10 of 200 converted"}
+{"t": 1796195655.9498281, "ist": "12:44:15", "ev": "beat", "d": "corpus-slice: 20 of 200 converted"}
+{"t": 1796195658.6514165, "ist": "12:44:18", "ev": "beat", "d": "corpus-slice: 30 of 200 converted"}
+{"t": 1796195661.347178, "ist": "12:44:21", "ev": "beat", "d": "corpus-slice: 40 of 200 converted"}
+{"t": 1796195691.2281682, "ist": "12:44:51", "ev": "beat", "d": "corpus-slice: 50 of 200 converted"}
+{"t": 1796195694.036852, "ist": "12:44:54", "ev": "beat", "d": "corpus-slice: 60 of 200 converted"}
+{"t": 1796195696.6483452, "ist": "12:44:56", "ev": "beat", "d": "corpus-slice: 70 of 200 converted"}
+{"t": 1796195699.232737, "ist": "12:44:59", "ev": "beat", "d": "corpus-slice: 80 of 200 converted"}
+{"t": 1796195714.6562104, "ist": "12:45:14", "ev": "beat", "d": "corpus-slice: 90 of 200 converted"}
+{"t": 1796195721.5405662, "ist": "12:45:21", "ev": "beat", "d": "corpus-slice: 100 of 200 converted"}
+{"t": 1796195736.0277977, "ist": "12:45:36", "ev": "beat", "d": "corpus-slice: 110 of 200 converted"}
+{"t": 1796195738.8384697, "ist": "12:45:38", "ev": "beat", "d": "corpus-slice: 120 of 200 converted"}
+{"t": 1796195774.349237, "ist": "12:46:14", "ev": "beat", "d": "corpus-slice: 130 of 200 converted"}
+{"t": 1796195808.1374786, "ist": "12:46:48", "ev": "beat", "d": "corpus-slice: 140 of 200 converted"}
+{"t": 1796195810.7314382, "ist": "12:46:50", "ev": "beat", "d": "corpus-slice: 150 of 200 converted"}
+{"t": 1796195831.8392572, "ist": "12:47:11", "ev": "beat", "d": "corpus-slice: 160 of 200 converted"}
+{"t": 1796195833.268644, "ist": "12:47:13", "ev": "beat", "d": "corpus-slice: 170 of 200 converted"}
+{"t": 1796195834.9455333, "ist": "12:47:14", "ev": "beat", "d": "corpus-slice: 180 of 200 converted"}
+{"t": 1796195891.430775, "ist": "12:48:11", "ev": "beat", "d": "corpus-slice: 10 of 19 converted"}
+{"t": 1796195902.592722, "ist": "12:48:22", "ev": "beat", "d": "corpus-slice: 19 of 19 converted"}
+{"t": 1796195913.963053, "ist": "12:48:33", "ev": "beat", "d": "relay: recording lead"}
+{"t": 1796195914.1327271, "ist": "12:48:34", "ev": "beat", "d": "attempt.py: recording an attempt"}

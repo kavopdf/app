@@ -1,10 +1,10 @@
 {
   "baseline_started": 1796193788.8686316,
   "classifier_started": 0,
-  "fixer_doing": "relay: cloned, checking phase",
-  "fixer_doing_since": 1796193645.4271917,
+  "fixer_doing": "relay: recording lead",
+  "fixer_doing_since": 1796195913.9633632,
   "fixer_engine_at_claim": "49afd2ea",
-  "fixer_last_beat": 1796193645.4271927,
+  "fixer_last_beat": 1796195913.963364,
   "fixer_started": 1796193960.967582,
   "history": [
     {
