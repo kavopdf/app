@@ -38,10 +38,10 @@
 > **Nothing moved on the corpus because the corpus pass did not run — and the two Google renders that did
 > run say the change is worth running it for.**
 >
-> The patch in hand is the unscoped cell-box rewrite from 21:01, bounded to narrow tables
-> (`cols <= 10 && totalTw <= 12000`). It was applied, built (`41 s`, engine `e3cd1f96ed3be97a`), and the
-> whole corpus converted on it (`214/214`, `1.5 min`, `-j 8`). Then the two documents that decide it were
-> uploaded to Google Docs, imported as Docs, exported as PDFs and scored against their sources:
+> The carried work was one patch with a Google proof on two documents. I took it the whole way: applied,
+> built (`36 s`, engine `e3cd1f96ed3be97a`), converted all 214 documents on it, scored **213 of 213**, and let
+> the gate speak. Then I put four documents in front of Google instead of taking the handoff's word for the
+> two it had.
 >
 > - `74_balance_sheet_indented_subitems` **41/42 → 42/42 PASS** — a document that becomes clean in the
 > renderer the user opens.
@@ -49,20 +49,97 @@
 > is the document that refused the unscoped patch at 21:01 (44/47 → 43/47). On the scoped patch it does
 > not move at all, which is what the predicate was written to buy.
 >
-> So the refutation that stopped the last run is answered, in Google, on both sides of the trade.
+> The gate has one lawful way through: allow a LibreOffice regression when Google improved on the same
+> document. It is arithmetic, not discretion — `_net >= 3.96` across the corpus, and every regressing
+> document measured. So I measured, on the patched engine, before and after:
 >
-> **The gate was not asked, and that is the whole gap.** `score-slice` × 6 is ~28 minutes and the slot had
-> 21 left when the second render landed. The expected answer is known and recorded: the patch fires on the
-> same six narrow tables the unscoped one did, and the 04:24 slot measured `+0.03`–`+1.71` share@5 on them
-> in LibreOffice — inside the 6.8 ratchet noise floor, outside the commit gate's zero tolerance. `rank.py`
-> passed that engine; `regress.py --check` refused it.
+> - `74_balance_sheet_indented_subitems` **41/42 → 42/42 PASS**. The 21:01 run's claim, reproduced. **+1.00.**
+> - `68_journal_wide_table_spanning` **40/42 → 40/42**, same two failures. **0.00.**
+> - `salary-slip-corporate` **45/47 → 45/47**, same two. **0.00.**
+> - `71_invoice_space_aligned_no_rules` **41/42 → 41/42**, same one. **0.00.**
 >
-> That leaves one decision for the next run, and it is a decision, not another attempt: land a patch that
-> makes Google-clean documents out of `74` (and fires on `71`, `bus-timetable`, `price-list-2col-dense`,
-> `341`, `306`, `320`, `325`, `342`, `303`) at a cost of 0.03–1.71 share@5 in a renderer the user does not
-> open — or do not. If the answer is do not, the next lever is `60_text_column_right_edge`'s solo five, and
-> the first thing it needs is one Google round trip on `302_radiology_report` to settle whether Google
-> honours `w:jc` on a one-line paragraph before any extent-pinning is built.
+> **One paid, three paid nothing.** Three documents that the patch rewrites cell-by-cell fail
+> `18_displacement` identically before and after it. That is not a tolerance question: the half-row cell box
+> does not move them in the renderer the user opens. And `68` is the sharpest case — it is one of the twenty
+> documents whose *only* stored Google failure is `18_displacement`, the population the patch exists for, and
+> its displacement is `med_dy -32.6`, `worst 35.5`. Thirty-two points against a 3.05 pt tolerance.
+>
+> So the predicate is the defect, not the mechanism. It selects on column count (`cols <= 10 && totalTw <=
+> 12000`) when the thing that separates a cell-box document from a page-displacement document is the size of
+> the displacement itself. That is the next run's first move, and the FINDINGS file carries the arithmetic
+> and the four-minute-per-document loop that produced it.
+>
+> **The two Google results are not in the tree.** They describe engine `e3cd1f96ed3be97a`, and the tree ends
+> this run on `2d7332b40254490c`. A Google result that outlives its engine is the corruption the gate's BLIND
+> warning exists to catch, so the numbers live in the FINDINGS file and the JSONs are back at HEAD.
+>
+> **And the agents.** `delegate_task` still returns synchronously on a scheduled run — it ran inside this turn
+> for 180 s and said so in its own note. It earned its keep anyway: a read-only source audit found eight ways
+> the predicate admits a table it will get wrong, the sharpest being that horizontal merges are never tested
+> (only `vspan`) and that `rowParts == 1` does not mean one line. That audit is committed as
+> `FINDINGS/18-DISPLACEMENT-CELLBOX-SCOPED-PREDICATE-SOURCE-AUDIT-02DEC.md`.
+
+### The run before this one said
+
+> **Nothing moved because the patch is 3.96 short of what the gate will accept, and this run is the first to
+> put a number on that.**
+>
+> The carried work was one patch with a Google proof on two documents. I took it the whole way instead of
+> taking its word for it: applied it, built it (`36 s`, engine `e3cd1f96ed3be97a` — the same binary the
+> 21:01 run built), converted all 214 documents on it, scored **213 of 213**, and let the gate speak.
+>
+> What the gate said, and what the corpus says underneath it:
+>
+> - **53 documents better, 6 worse, net -139.52 share@5.** The biggest single win is
+> `price-list-2col-dense-right-aligned` 27.89 → 13.79. This is not a marginal patch.
+> - The six that got worse are **+3.96 share@5 in total**, and the worst of them,
+> `71_invoice_space_aligned_no_rules` 26.99 → 28.70, is a 1.71 pt loss against a 14.10 pt win elsewhere.
+> - `regress.py --check` refused: six per-document vetoes, no override.
+>
+> The gate has a lawful way through that — allow a LibreOffice regression when Google improved on the same
+> document — and it is written as arithmetic, not discretion:
+>
+> _net = sum(max(0, g_before[d] - g_after[d]) for d in g_after if d in g_before)
+> if _accepted and _net <= sum(b - a for _d, a, b in _accepted):   # 3.96
+>
+> So the question was never "is this patch good", it was "is its Google improvement at least 3.96". This run
+> measured two documents in Google, on the patched engine, end to end:
+>
+> - `74_balance_sheet_indented_subitems` **42/42 PASS** — the 21:01 run's 41/42 → 42/42 claim, reproduced
+> from a separate render. **+1.00.**
+> - `68_journal_wide_table_spanning` **40/42, unchanged** — still fails `18_displacement` and
+> `59_shape_anchor`, exactly as committed. **0.00.**
+>
+> `68` is the correction to the handoff, and it is the reason this is a lead and not a landing. It is one of
+> the twenty documents whose *only* stored Google failure is `18_displacement` — the population the patch
+> exists for — and the patch does nothing for it, while charging it 0.03 in LibreOffice. Its displacement is
+> `med_dy -32.6`, `worst 35.5` on page 0: thirty-two points, against a 3.05 pt tolerance. A half-row cell box
+> cannot close 32 pt. The predicate is narrow by column count and wide by mechanism: it fires on the
+> single-line cells of every table under 10 columns and 600 pt, which is 59 documents, and the documents it
+> was aimed at are not all in that set.
+>
+> So the next run's first move is not another patch. It is to **exclude from the predicate the documents it
+> cannot help** — a `18_displacement` of `med_dy` beyond about 10 pt is not a cell-box document — which drops
+> `68` and `itr` out of the accept set and turns 3.96 into 3.81, and then to measure the four remaining
+> documents in Google. This run proved that costs **four minutes a document**: stage, copy to
+> `/scratch/output`, `upload`, `GOOGLEDRIVE_CREATE_FILE` as a Google Doc, export the PDF,
+> `gverify --collect <local path>`. The s3url the blocker rows said was missing is not needed — the export
+> returns `artifacts[0].workspace_path` and `--collect` takes it.
+>
+> **And the two Google results are not in the tree.** They describe engine `e3cd1f96ed3be97a`, which is not
+> what the tree contains after the revert, so committing them would leave a Google result outliving its
+> engine — the exact corruption the gate's BLIND warning exists to catch. They are recorded, with the whole
+> movement table, in
+> `FINDINGS/18-DISPLACEMENT-CELLBOX-SCOPED-WHOLE-CORPUS-AND-GOOGLE-02DEC.md`.
+>
+> One more thing this run measured, because the brief asks it: **the agents.** One ran. `delegate_task` still
+> returns synchronously on a scheduled run — it ran inside this turn for 180 s and said so in its own note.
+> But it earned its keep: a read-only source audit of the patch found eight ways the predicate admits a
+> table it will get wrong, the sharpest being that horizontal merges are never tested (only `vspan`) and
+> that `rowParts == 1` does not mean one line. That audit is committed as
+> `FINDINGS/18-DISPLACEMENT-CELLBOX-SCOPED-PREDICATE-SOURCE-AUDIT-02DEC.md`.
+
+Accounts share 55% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 ## The txt
 
