@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**02 Dec 2026 · slot 22:11 → running IST · 13 min**
+**02 Dec 2026 · slot 23:33 → running IST · 7 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,8 +12,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 6.8 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 8.1 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 23:33 vs TIMELINE.jsonl records the claim at 22:11, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -23,15 +23,62 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (58 still open), not a new class |
+| Working on | `-` - taken from the pending list (57 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 23:33 | **lead** | 0/None | full-corpus score pass on the single-line cell-box patch (engine ffff788a): 213/213 measured, rank OK vs baseline, stamped, then regress.py --check named 2 REGRESSION(S) - 71_invoice_space_aligned_no_ |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> **Nothing moved because the patch this slot was handed has a cost, and this run is the first to name the
+> documents that pay it.**
+>
+> The handoff said: land the single-line cell-box patch, it is "free once the score pass is paid". The
+> evidence behind that was `regress.py --check` printing no `docx: N REGRESSION(S)` block. That block was
+> absent because the gate was blind, not because nothing regressed: `RANKING.csv` was measured on
+> `2d7332b4`, the patched tree is `ffff788a`, and with the two out of step the gate can only say "an
+> unmeasured change is not a pass" - it never gets as far as comparing documents.
+>
+> So this run paid the score pass. `score-slice` x 7 slices, ~30 documents a slice, **213 of 213 measured**
+> on `ffff788a45e8e14f` in about 28 minutes; `rank.py` published 213 rows and its own verdict was "OK: no
+> regressions against baseline"; `regress.py --stamp --only docx` earned the stamp. Then `regress.py --check`
+> ran the comparison that had never run, and named two documents:
+>
+> - `71_invoice_space_aligned_no_rules` 26.99 -> 28.70 share@5 (+1.71)
+> - `purchase-order` 14.34 -> 14.97 share@5 (+0.63)
+>
+> Both are worse in the renderer the pipeline uses for the gate. Non-negotiable 3 is "no document gets
+> worse", not "no document gets worse by less than the noise floor", so the patch was reverted rather than
+> committed. The attempt is recorded as a lead, with the measurement, in
+> `FINDINGS/18-displacement-CELLBOX-PATCH-COSTS-TWO-DOCUMENTS-MEASURED-02DEC-relay.md`.
+>
+> **A concurrent run in this same slot reached the same wall from the other side and got further than this
+> one did.** `FINDINGS/18-DISPLACEMENT-CELLBOX-SCOPED-WHOLE-CORPUS-AND-GOOGLE-02DEC.md` (22:34) measured the
+> *narrower* scoped predicate on engine `e3cd1f96ed3be97a`: 53 documents better, 6 worse, net -139.52
+> share@5, and four Google renders of which one paid +1.00 and three paid nothing. Two of its six regressions
+> are the two this run named, with identical before/after pairs to the second decimal - so the cost is a
+> property of the construct, not of how wide the predicate is drawn. Narrowing the predicate did not remove
+> it.
+>
+> **That is the finding worth more than the patch:** the construct is real and Google-proven on one document
+> (`74_balance_sheet_indented_subitems`, 41/42 -> 42/42, reproduced twice on two engines), but the predicate
+> selects documents the construct does not help. The next lever is selection, not another full-corpus pass on
+> a predicate already known to be refused - and the pass costs 28 minutes of a slot, so it should be spent
+> once, on a predicate that has been changed.
+>
+> **The Google leg was never run by this run and it says so.** `regress.py --check` printed
+> `google-leg : BLIND - no Google result is newer than the engine source`. Every number above is LibreOffice,
+> a proxy. The one Google datum that exists for this patch is the concurrent run's four renders, and it is
+> the datum that closes the patch rather than opening it.
 
 ### The run before this one said
 
+>
+>
 > **Nothing moved on the corpus because the corpus pass did not run — and the two Google renders that did
 > run say the change is worth running it for.**
 >
@@ -75,9 +122,8 @@
 > the predicate admits a table it will get wrong, the sharpest being that horizontal merges are never tested
 > (only `vspan`) and that `rowParts == 1` does not mean one line. That audit is committed as
 > `FINDINGS/18-DISPLACEMENT-CELLBOX-SCOPED-PREDICATE-SOURCE-AUDIT-02DEC.md`.
-
-### The run before this one said
-
+>
+>
 > **Nothing moved because the patch is 3.96 short of what the gate will accept, and this run is the first to
 > put a number on that.**
 >
@@ -135,14 +181,16 @@
 > table it will get wrong, the sharpest being that horizontal merges are never tested (only `vspan`) and
 > that `rowParts == 1` does not mean one line. That audit is committed as
 > `FINDINGS/18-DISPLACEMENT-CELLBOX-SCOPED-PREDICATE-SOURCE-AUDIT-02DEC.md`.
+>
+> Accounts share 55% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
-Accounts share 55% of their significant words - **the same blocker, named twice** (the cut is 50%).
+Accounts share 23% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **6.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -157,11 +205,11 @@ Accounts share 55% of their significant words - **the same blocker, named twice*
 
 | | |
 |:--|:--|
-| Slot window | 22:11 → running · 13 min |
+| Slot window | 23:33 → running · 7 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 17 |
-| Longest silence | **3.3 min** — from 22:11:11, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
+| Tool beats | 25 |
+| Longest silence | **2.5 min** — from 23:37:59, after `corpus-slice: 160 of 214 converted` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -169,14 +217,8 @@ Accounts share 55% of their significant words - **the same blocker, named twice*
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `#####` |
-| build - compiling the engine | **5 min** | `#########` |
-| other - not attributed to a tool | **4 min** | `########` |
-
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
-
-- `relay: installing gate`
-- `relay: corpus conversion for gate`
+| build - compiling the engine | **6 min** | `####################` |
+| record - attempt, handoff, class rows | **0 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -193,3 +235,4 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+

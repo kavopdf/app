@@ -2718,3 +2718,8 @@
 {"t": 1796235031.1560133, "ist": "23:40:31", "ev": "beat", "d": "corpus-slice: 10 of 30 converted"}
 {"t": 1796235031.3333879, "ist": "23:40:31", "ev": "beat", "d": "corpus-slice: 20 of 30 converted"}
 {"t": 1796235031.5376341, "ist": "23:40:31", "ev": "beat", "d": "corpus-slice: 30 of 30 converted"}
+{"t": 1796235087.6543293, "ist": "23:41:27", "ev": "beat", "d": "relay: writing the report"}
+{"t": 1796235101.6796458, "ist": "23:41:41", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796235104.8967574, "ist": "23:41:44", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796235105.3529282, "ist": "23:41:45", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796235107.8529255, "ist": "23:41:47", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
