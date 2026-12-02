@@ -517,9 +517,9 @@
   }
  ],
  "run": {
-  "started": "11:56",
-  "ended": "13:13",
-  "ended_how": "forced"
+  "started": "13:16",
+  "ended": null,
+  "ended_how": null
  },
  "history": [
   {

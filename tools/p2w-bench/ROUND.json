@@ -1,8 +1,10 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
-  "fixer_engine_at_claim": "49afd2ea",
-  "fixer_last_beat": 1796197226.0588326,
+  "fixer_doing": "census: which source PDFs use a face Google lacks",
+  "fixer_doing_since": 1796198575.71298,
+  "fixer_engine_at_claim": "7e16eb1",
+  "fixer_last_beat": 1796198575.712981,
   "fixer_started": 1796197589.5356593,
   "history": [
     {

@@ -1,15 +1,13 @@
 {
- "agents": [
-  "txt A-02",
-  "rendB-02"
- ],
+ "agents": [],
  "attempts": 1,
+ "class": "",
  "docs_improved": 0,
- "ended": "13:13",
- "ended_ts": 1796197436.8479526,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
- "started": "11:56",
- "started_ts": 1796192760.0,
- "window_for_claim": 1796192760.0,
- "class": "18_displacement"
+ "needs_human": 0,
+ "obstacles_cleared": 0,
+ "started": "13:16",
+ "started_ts": 1796197593.9817033
 }
