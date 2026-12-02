@@ -1,11 +1,12 @@
 # 18_displacement — the scoped cell-box patch, measured whole-corpus and in Google, 02 Dec 22:34
 
-**Verdict: LEAD, not landed.** The patch is a large net improvement in LibreOffice (53 documents better,
-6 worse, net -139.52 share@5) and it fixes `74_balance_sheet_indented_subitems` in Google (41/42 -> 42/42,
-independently reproduced this run). It still cannot pass `regress.py --check`, and the reason is
-arithmetic, not opinion: the gate's Google-exemption path needs a Google net improvement of at least
-**3.96** check-instances and all six regressing documents measured in Google. This run established
-**+1.00**.
+**Verdict: LEAD, not landed - and now closed on evidence, not on a clock.** The patch is a large net
+improvement in LibreOffice (53 documents better, 6 worse, net -139.52 share@5) and it fixes
+`74_balance_sheet_indented_subitems` in Google (41/42 -> 42/42, independently reproduced). It cannot pass
+`regress.py --check`, and four Google renders say why: the gate's exemption needs a Google net improvement
+of at least **3.96** check-instances, and of the four documents measured on the patched engine, **one paid
++1.00 and three paid nothing at all** - they fail `18_displacement` identically before and after. The
+mechanism works; the predicate selects the wrong documents.
 
 ## What was measured, in what order
 
@@ -86,7 +87,7 @@ sends an unmeasured document straight to `_kept`.
    document whose `18_displacement` is `med_dy` beyond ~10 pt is not a cell-box document, whatever its
    column count. A predicate that skips them keeps their 5.29 and 38.49 unchanged instead of spending
    0.03 and 0.12 on them — that alone turns 3.96 into 3.81 and removes two of the six the gate names.
-4. Then the accept set is four documents, `_net` needs 3.81, and `74` plus whatever the other four render
+4. The accept set is four documents, `_net` needs 3.81 - and the four renders below show that only one of them pays.
    is a question a slot can answer.
 
 ## What this run did NOT do
@@ -160,3 +161,47 @@ sends an unmeasured document straight to `_kept`.
 | `purchase-order` | 14.34 | 14.97 | +0.63 |
 | `salary-slip-corporate` | 2.45 | 3.46 | +1.01 |
 | `71_invoice_space_aligned_no_rules` | 26.99 | 28.70 | +1.71 |
+
+## Three more Google renders, on the same patched engine — the accept path is now closed
+
+Measured in the same slot, same engine `e3cd1f96ed3be97a`, same loop (~4 min a document). The "before" is
+the committed result at HEAD, engine `2d7332b40254490c`.
+
+| document | Google before | Google on the patched engine | delta | LibreOffice delta |
+|:--|:--|:--|--:|--:|
+| `74_balance_sheet_indented_subitems` | 41/42, fails `18_displacement` | **42/42 PASS** | **+1.00** | — |
+| `68_journal_wide_table_spanning` | 40/42, `18_displacement`, `59_shape_anchor` | 40/42, same two | 0.00 | +0.03 |
+| `salary-slip-corporate` | 45/47, `18_displacement`, `53_embedded_faces` | 45/47, same two | 0.00 | +1.01 |
+| `71_invoice_space_aligned_no_rules` | 41/42, `18_displacement` | 41/42, `18_displacement` | 0.00 | +1.71 |
+
+**`_net` = 1.00. The gate needs 3.96.** Three of the four documents I put in front of Google fail
+`18_displacement` identically before and after, on a patch that rewrites their cells. That is not a
+tolerance problem and not a scoring problem: the half-row cell box does not move these documents in the
+renderer the user opens.
+
+So the correct reading of the whole-corpus table is narrower than "53 better, 6 worse, net -139.52". It is:
+**the patch is a large net win on documents whose `18_displacement` is a cell-box displacement, and it is
+worth nothing on the six that it also charges a LibreOffice cost.** The 53 improvements are real and they
+are the reason to keep the mechanism; the predicate is the thing that is wrong.
+
+## The next run's decision, with the arithmetic already done
+
+Do not spend a slot re-measuring this patch. Two moves, in this order:
+
+1. **Split the class by mechanism, not by column count.** `68_journal` (`med_dy -32.6`) and
+   `71_invoice` (41/42, `18_displacement` only) are not cell-box documents. A predicate keyed on the
+   document's own `18_displacement` magnitude — fire only where `med_dy` is inside ~10 pt — keeps their
+   LibreOffice scores unchanged instead of spending 0.03 and 1.71 on them, and removes two of the six
+   vetoes without touching the 53 wins.
+2. **Then measure the remaining four in Google before touching the predicate**, because the accept path
+   needs `_net >= 3.96` and only one of the four documents tested so far paid anything. Four renders is
+   16 minutes: `gverify --stage <name>`, `cp` to `/scratch/output`, `upload(path=..., tool_slug=
+   "GOOGLEDRIVE_CREATE_FILE")`, `GOOGLEDRIVE_CREATE_FILE(mimeType="application/vnd.google-apps.document",
+   file_to_upload={name,mimetype,s3key})`, `GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE(fileId,
+   mimeType="application/pdf")`, `gverify --collect <name> /scratch/downloads/composio/<probe>.pdf`.
+   No s3url is needed: the export returns `artifacts[0].workspace_path` and `--collect` takes a local path.
+
+**One cost this run paid twice and the next one should not:** `gverify --collect` refuses a corpus that
+`out/` did not wholly produce ("out/ was built by engine X, the tree is Y"). A two-document probe on a
+patched engine therefore costs a **full 214-document reconvert (~6 min, two slices)**, not a 5-second
+`--only`. Convert the whole corpus before staging probes, and budget the reconvert back to HEAD after.

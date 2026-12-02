@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-02 22:09
+# Fixer report - 2026-12-02 22:11
 
 ```
 # P2W Fixer - Run Report
 
-**02 Dec 2026 · slot 22:09 → running IST · 57 min**
+**02 Dec 2026 · slot 22:11 → running IST · 1h 14m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 7.6 h ago vs nothing re-measures it on a schedule; subagents: 1 deployed vs no FINDINGS filename carries 18_dsource audit - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 7.9 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,8 +26,9 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (58 still open), not a new class |
-| Findings vs landing | **83** finding(s) on this class and **0** documents moved - writing is cheaper than landing, and nothing else says so |
+| Working on | `-` - taken from the pending list (58 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Committed | **15** files in 1 commit(s) from `4507c37` — ...-CELLBOX-SCOPED-PREDICATE-SOURCE-AUDIT-02DEC.md, ...CELLBOX-SCOPED-WHOLE-CORPUS-AND-GOOGLE-02DEC.md, ATTEMPTS.json.bak, CLASS-HISTORY.jsonl, HANDOFF-ARCHIVE.jsonl, HANDOFF.json, HANDOFF.md, LAST-MESSAGE.md, REPORT.md, |
 
 ## What was tried
 
@@ -95,44 +96,11 @@
 > that `rowParts == 1` does not mean one line. That audit is committed as
 > `FINDINGS/18-DISPLACEMENT-CELLBOX-SCOPED-PREDICATE-SOURCE-AUDIT-02DEC.md`.
 
-### The run before this one said
-
-> **Nothing moved on the corpus because the corpus pass did not run — and the two Google renders that did
-> run say the change is worth running it for.**
->
-> The patch in hand is the unscoped cell-box rewrite from 21:01, bounded to narrow tables
-> (`cols <= 10 && totalTw <= 12000`). It was applied, built (`41 s`, engine `e3cd1f96ed3be97a`), and the
-> whole corpus converted on it (`214/214`, `1.5 min`, `-j 8`). Then the two documents that decide it were
-> uploaded to Google Docs, imported as Docs, exported as PDFs and scored against their sources:
->
-> - `74_balance_sheet_indented_subitems` **41/42 → 42/42 PASS** — a document that becomes clean in the
-> renderer the user opens.
-> - `390_wide_data_appendix` **44/47 → 44/47**, failing exactly the three checks it failed at baseline. This
-> is the document that refused the unscoped patch at 21:01 (44/47 → 43/47). On the scoped patch it does
-> not move at all, which is what the predicate was written to buy.
->
-> So the refutation that stopped the last run is answered, in Google, on both sides of the trade.
->
-> **The gate was not asked, and that is the whole gap.** `score-slice` × 6 is ~28 minutes and the slot had
-> 21 left when the second render landed. The expected answer is known and recorded: the patch fires on the
-> same six narrow tables the unscoped one did, and the 04:24 slot measured `+0.03`–`+1.71` share@5 on them
-> in LibreOffice — inside the 6.8 ratchet noise floor, outside the commit gate's zero tolerance. `rank.py`
-> passed that engine; `regress.py --check` refused it.
->
-> That leaves one decision for the next run, and it is a decision, not another attempt: land a patch that
-> makes Google-clean documents out of `74` (and fires on `71`, `bus-timetable`, `price-list-2col-dense`,
-> `341`, `306`, `320`, `325`, `342`, `303`) at a cost of 0.03–1.71 share@5 in a renderer the user does not
-> open — or do not. If the answer is do not, the next lever is `60_text_column_right_edge`'s solo five, and
-> the first thing it needs is one Google round trip on `302_radiology_report` to settle whether Google
-> honours `w:jc` on a one-line paragraph before any extent-pinning is built.
-
-Accounts share 19% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **7.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **7.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -141,19 +109,17 @@ Accounts share 19% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dsource audit of the scoped cell-box predicate: which tables it admits and the eight ways it can still be wrong-01` | completed, 180 s, synchronous - returned a FINDINGS  | 23:07 | - | - |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 22:09 → running · 57 min |
+| Slot window | 22:11 → running · 1h 14m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 167 |
+| Tool beats | 194 |
 | Longest silence | **5.1 min** — from 22:14:00, after `converting corpus on patched engine` |
-| Silences over 2 min | 5 |
+| Silences over 2 min | 6 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -161,13 +127,13 @@ Accounts share 19% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `#` |
-| build - compiling the engine | **7 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **32 min** | `#############` |
+| build - compiling the engine | **17 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **38 min** | `############` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **13 min** | `#####` |
+| report - the report and the chain | **1 min** | `#` |
+| other - not attributed to a tool | **14 min** | `####` |
 
-The unattributed row is 20 distinct beat(s) that matched no phase. They said:
+The unattributed row is 22 distinct beat(s) that matched no phase. They said:
 
 - `applying scoped patch`
 - `building patched engine`
