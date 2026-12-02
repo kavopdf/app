@@ -1,6 +1,6 @@
-# gverify — Google measurement: stage moved from classify to fix
+# gverify — Google measurement: the table is regenerated, the stage is now fix
 
-**214** documents measured through Google: **206** scored, **8** refused on page count. **52** pass every check offered, **154** fail at least one. The capability table was regenerated and committed, so the pipeline now reads `fix` — not my stage, and I stopped there.
+**214** documents measured through Google: **206** scored, **8** refused on page count. **52** pass every check offered, **154** fail at least one. The capability table was regenerated from the current measurement and committed, so the pipeline now reads `fix` — not my stage, and I stopped there.
 
 ## Capability table — 206 documents with both renders
 
@@ -8,19 +8,19 @@ Same source PDF, same instrument, engine `2d7332b40254490c` on both halves. Libr
 
 | check | LibreOffice fails | Google fails |
 |---|---:|---:|
+| `18\_displacement` | 89 | 107 |
 | `04\_chars\_missing` | 2 | 54 |
+| `59\_shape\_anchor` | 39 | 49 |
 | `60\_text\_column\_right\_edge` | 15 | 48 |
 | `13\_text\_colours` | 1 | 32 |
 | `45\_char\_accuracy` | 1 | 32 |
-| `17\_matched\_runs` | 2 | 26 |
-| `44\_header\_footer` | 0 | 19 |
-| `18\_displacement` | 89 | 107 |
-| `26\_text\_overlap` | 3 | 19 |
-| `27\_text\_off\_page` | 2 | 17 |
 | `47\_margins` | 14 | 26 |
-| `46\_text\_crossing\_rule` | 0 | 11 |
-| `59\_shape\_anchor` | 39 | 49 |
+| `17\_matched\_runs` | 2 | 26 |
+| `26\_text\_overlap` | 3 | 19 |
+| `44\_header\_footer` | 0 | 19 |
+| `27\_text\_off\_page` | 2 | 17 |
 | `43\_within\_10pt\_x` | 7 | 13 |
+| `46\_text\_crossing\_rule` | 0 | 11 |
 
 Constructs LibreOffice honours and Google drops, by documents affected: `44\_header\_footer` 19, `46\_text\_crossing\_rule` 11, `10\_font\_sizes` 6, `23\_line\_pitch` 4, `32\_stroke\_lines` 4, `31\_pages\_lost\_their\_text` 1, `42\_justification\_edges` 1. The one construct Google honours and LibreOffice does not is `14\_filled\_shapes`, 3 documents.
 
@@ -30,4 +30,4 @@ Constructs LibreOffice honours and Google drops, by documents affected: `44\_hea
 
 ## Next
 
-`fix`: one class at a time, starting with the largest Google-only gap — `04\_chars\_missing`, 54 documents, of which LibreOffice passes 52.
+`fix`: one class at a time, starting with the largest Google-only gap — `04\_chars\_missing`, 54 documents, of which LibreOffice passes 2.
