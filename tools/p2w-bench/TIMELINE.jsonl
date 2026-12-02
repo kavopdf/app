@@ -3010,3 +3010,15 @@
 {"t": 1796247786.9379723, "ist": "03:13:06", "ev": "beat", "d": "attempt 2: row-pitch exact+rule patch, building"}
 {"t": 1796247983.569154, "ist": "03:16:23", "ev": "beat", "d": "attempt 3: cellbox+row-charge combined, 6 Google renders"}
 {"t": 1796248073.0609305, "ist": "03:17:53", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796248075.6252928, "ist": "03:17:55", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1796248075.7340732, "ist": "03:17:55", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796248075.824406, "ist": "03:17:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796248076.405349, "ist": "03:17:56", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796248166.6631951, "ist": "03:19:26", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796248168.5523386, "ist": "03:19:28", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796248168.9150903, "ist": "03:19:28", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796248170.7597818, "ist": "03:19:30", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796248178.7392333, "ist": "03:19:38", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796248180.6149998, "ist": "03:19:40", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796248180.9567618, "ist": "03:19:40", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796248183.104868, "ist": "03:19:43", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
