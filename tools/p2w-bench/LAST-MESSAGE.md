@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**02 Dec 2026 · slot 14:29 → running IST · 13 min**
+**02 Dec 2026 · slot 14:29 → running IST · 15 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -37,6 +37,8 @@
 
 ### The run before this one said
 
+>
+>
 > The 5 documents I picked all fail exactly one Google check, `60_text_column_right_edge`, so "if this works,
 > which documents become CLEAN" had a clean answer: five. What I found instead is that the check is correct
 > and the documents are genuinely wrong - Google renders their text 15 % narrower than the source because the
@@ -78,7 +80,7 @@
 > 2. t12_word_invention root-caused to the engine by a sub-agent, with a patch that clears all three
 > failing documents, unmeasured across the corpus and therefore a lead, not a landing.
 >
-> The honest miss: 24 of the 90 minutes went to one sub-agent that ran inside the turn instead of behind
+> The honest miss: 24 of the 90 minutes went to `one sub-agent` that ran inside the turn instead of behind
 > it, and that is why the arm C docx table was never re-scored to 212 and the change could not be offered
 > to the gate at all.
 >
@@ -238,7 +240,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 14:29 → running · 13 min |
+| Slot window | 14:29 → running · 15 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 29 |
 | Longest silence | **5.0 min** — from 14:33:20, after `engine built with cell-box patch; converting corpus` |
@@ -251,10 +253,10 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **2 min** | `####` |
-| build - compiling the engine | **1 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `########` |
-| report - the report and the chain | **0 min** | `#` |
-| other - not attributed to a tool | **3 min** | `######` |
+| build - compiling the engine | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `#######` |
+| report - the report and the chain | **2 min** | `####` |
+| other - not attributed to a tool | **3 min** | `#####` |
 
 The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
