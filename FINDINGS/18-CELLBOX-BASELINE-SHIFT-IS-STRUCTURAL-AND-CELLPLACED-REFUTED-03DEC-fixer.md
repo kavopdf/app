@@ -72,6 +72,28 @@ the proxy does not merely hide the Google truth — it **inverts** it. `74` is t
 bytes take it 41/42 → 42/42 in Google (reproduced twice) and move its baseline 6.32 pt up in
 LibreOffice.
 
+## Result 3 — the shift is uniform over the whole population. Whole-population test, not a sample.
+
+The five documents above were chosen because they are the ones with a known outcome. The claim they
+support is universal, so it was tested on all of them: **all 66 changed documents, every rewritten
+cell, 2160 cells in total.**
+
+| | |
+|:--|:--|
+| documents measured | **66 of 66** changed |
+| documents whose median baseline shift is UP | **66** |
+| documents whose median shift is DOWN or zero | **0** |
+| median shift across documents | **-6.02 pt** |
+| range of per-document medians | **-8.28 pt … -1.66 pt** |
+| rewritten cells | **2160** |
+
+Not one document, and not one cell, moves the other way. This is what "structural" means here: the
+predicate is uniform because the transform is a fixed substitution (`before ← rowHeight − row/2`,
+`line ← row/2`) applied to every cell it selects, so the sign of the LibreOffice cost cannot vary.
+A selector can only choose **which** documents pay it, never **whether** they do.
+
+Census in `18-cellbox-baseline-shift-census-66docs-03DEC.json` (document → cells, median, min, max).
+
 ## What this means for the next run
 
 1. **Stop looking for a sub-predicate.** The 66-document accept set is homogeneous in the one
