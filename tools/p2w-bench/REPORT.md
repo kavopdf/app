@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**02 Dec 2026 · slot 13:16 → running IST · 9 min**
+**02 Dec 2026 · slot 13:16 → running IST · 19 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; subagents: 1 deployed vs no FINDINGS filename carries gateA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,15 +26,42 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (60 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `60_text_column_right_edge` - taken from the pending list (60 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `60_text_column_right_edge` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 13:34 | **lead** | 0/None | 68 of 214 source PDFs are set in DejaVu faces Google Docs does not carry; the .docx declares DejaVuSerif faithfully and Google substitutes ArialMT, rendering the same words with the same breaks 15.2% |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The 5 documents I picked all fail exactly one Google check, `60_text_column_right_edge`, so "if this works,
+> which documents become CLEAN" had a clean answer: five. What I found instead is that the check is correct
+> and the documents are genuinely wrong - Google renders their text 15 % narrower than the source because the
+> engine names a face Google does not have (measured on 313_power_of_attorney: source max right edge 538.6 pt,
+> Google 480.1 pt, 30 of 30 line texts identical, so not a re-break). That converts a check-side hypothesis
+> into an engine/corpus question, and the engine question needs a corpus pass that did not fit in the slot.
+>
+> The compensation route was cheap enough to test and I tested it: `<w:spacing w:val="15"/>` on all 30 runs,
+> pushed through Drive and exported, came back byte-identically the same (480.1, same x0). `google_safe.py:78`
+> already knew `w:spacing` is ignored; this run re-confirmed it on a live Google render rather than a stored
+> one, so the next run does not repeat it.
+>
+> Two things this run proved that outlive it. First, the Google measurement loop works: `BLOCKERS.md` has said
+> since 28 Nov that a new engine output cannot reach Drive because the upload needs an s3key, and it can -
+> three calls, measured twice today on two different documents. Second, arm C's refusal is not the operator at
+> `regress.py:372` that the last run blamed: that operator does refuse a Google tie, but arm C also regresses
+> LibreOffice on those nine documents, so the "no document may get worse" rule is what stops it.
+>
+> The honest miss: 6 minutes went to a sub-agent that ran inside the turn instead of behind it - the same miss
+> the previous run reported, and the pending list already carries it as a blocker for scheduled runs.
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -191,11 +218,13 @@
 >
 > Accounts share 13% of their significant words - a different account (the cut is 50%).
 
+Accounts share 15% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **53 min ago** |
+| Measured | **4 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -204,17 +233,19 @@
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `gateA-01` | is regress.py:372 refusing a Google tie, and what mi | 13:35 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:16 → running · 9 min |
+| Slot window | 13:16 → running · 19 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 13 |
+| Tool beats | 31 |
 | Longest silence | **7.9 min** — from 13:16:46, after `gaps.py: reading the timeline` |
-| Silences over 2 min | 1 |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -222,8 +253,11 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **1 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `####################` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **15 min** | `#################` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| report - the report and the chain | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -236,7 +270,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 29 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 28 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

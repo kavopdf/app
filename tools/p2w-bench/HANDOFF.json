@@ -3,10 +3,6 @@
  "notes": [
   {
    "at": "09:40",
-   "text": "agent deployed: 18-DISPATCH-01DEC: 18_displacement code reading + 3-doc local measurement, ask already on baseline to 0.02pt /  - "
-  },
-  {
-   "at": "09:40",
    "text": "agent landed: T12--01 /  -> FINDINGS/T12-ANNOTATION-NARROWED-MEASURED-01DEC.md"
   },
   {
@@ -240,21 +236,14 @@
   {
    "at": "13:34",
    "text": "attempt 33 on 60_text_column_right_edge -> lead"
+  },
+  {
+   "at": "13:35",
+   "text": "agent deployed: gate-strict-improve / A - is regress.py:372 refusing a Google tie, and what minimal change lets arm C thro"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 29 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 28 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.",
  "agents": [
-  {
-   "id": "t12_A-01",
-   "class": "t12_word_invention",
-   "angle": "A",
-   "question": "gate ratchet analysis - returned empty, sub-agent sandbox cannot see /scratch/work/CS",
-   "expected": "07:27",
-   "deployed": "07:36",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-01T07:36"
-  },
   {
    "id": "t12_t12_word_invention-01",
    "class": "t12_C-01",
@@ -514,6 +503,17 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-02T13:11"
+  },
+  {
+   "id": "gateA-01",
+   "class": "gate-strict-improve",
+   "angle": "A",
+   "question": "is regress.py:372 refusing a Google tie, and what minimal change lets arm C through",
+   "expected": "13:25",
+   "deployed": "13:35",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-02T13:35"
   }
  ],
  "run": {

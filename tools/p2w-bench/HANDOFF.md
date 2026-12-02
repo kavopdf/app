@@ -16,13 +16,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 29 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 28 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| t12_A-01 | t12_word_invention | A | gate ratchet analysis - returned empty, sub-agent sandbox cannot see / | 07:36 | 07:27 | running |  |
 | t12_t12_word_invention-01 | t12_C-01 | t12_word_invention | narrow the annotation patch to a subtype allow-list + print flag | 08:50 | proposed ANNOT-NARROWED-01DEC.patch; superseded by this run's measured patch | running |  |
 | txt-txt_remaining_4-01 | txt-D-01 | txt_remaining_4 | root-cause the 4 remaining txt failures, engine vs check | 08:50 | wrote FINDINGS/TXT-REMAINING-4-01DEC.md: two are the check, two need two changes | running |  |
 | T12--01 | T12-ANNOTATION-NARROWED-01DEC: rebuilt the annotationRuns patch, measured txt 209->210, one doc clean |  |  | 09:40 |  | landed | FINDINGS/T12-ANNOTATION-NARROWED-MEASURED-01DEC.md |
@@ -46,13 +45,13 @@ unfinished work, not as a result.
 | rendB-01 | render budget | B | why the corpus pass cannot reach 212 - PER_DOC, rank floor, existing f | 13:10 | 12:35 | running |  |
 | txt A-02 | txt leg | A | is arm C txt leg real or a fingerprint artefact | 13:10 | 12:30 | running |  |
 | rendB-02 | render budget | B | why the corpus pass cannot reach 212 | 13:11 | 12:35 | running |  |
+| gateA-01 | gate-strict-improve | A | is regress.py:372 refusing a Google tie, and what minimal change lets  | 13:35 | 13:25 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `20:48` agent deployed: 00_page_count / B - coalesce the hairline furniture paragraphs onto the page carrier: 63/47 -> one, 
 - `21:15` attempt 2 on 53_embedded_faces -> lead
 - `21:17` agent deployed: 53_embedded_faces / A - does 53 pass on the engine in the tree, and is there a change that makes 53 and 
 - `21:17` agent landed: 53_embedded_faces / A -> FINDINGS/53-EMBEDDED-FACES-VERDICT-01DEC-agent.md
@@ -77,6 +76,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `13:11` agent deployed: render budget / B - why the corpus pass cannot reach 212
 - `13:13` attempt 191 on 18_displacement -> lead
 - `13:34` attempt 33 on 60_text_column_right_edge -> lead
+- `13:35` agent deployed: gate-strict-improve / A - is regress.py:372 refusing a Google tie, and what minimal change lets arm C thro
 
 ## Where the rest of the state lives
 
