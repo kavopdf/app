@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**02 Dec 2026 · slot 19:58 → running IST · 10 min**
+**02 Dec 2026 · slot 19:58 → running IST · 11 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -75,171 +75,6 @@
 > blocks the turn, and the 15:41 report measured that cost at 25 minutes of a 90-minute slot. The
 > evidence wins over the step, and this run spent the time scoring 208 documents instead.
 
-### The run before this one said
-
-> # Why nothing moved
->
-> Not for want of a patch, and not for want of a proof. For want of a score pass that can finish.
->
-> **The circle.** `p2w.py` keeps one LibreOffice result per document in `/scratch/work/p2w/dist2`, and
-> `rank.py` refuses to publish a table that holds fewer scores than the corpus expects. That directory
-> is on the pod. The pod dies with the run. Nothing in the tree seeds it - `benchmarks/` carries no DIST
-> files. So every run starts at `measured 0/213 remaining 213`.
->
-> **The manifest cannot break the circle.** `corpus-changed.py --record` is the step that makes the
-> changed-only path cheap, and it refuses to rotate while changed documents have no verdict on the
-> current engine. On a fresh pod no document has a verdict, so it refuses, so `score-slice.py` does the
-> full pass, so the slot is gone. Measured this run: `REFUSED to record: 129 document(s) are listed as
-> changed and have no verdict on engine ffff788a45e8e14f`, manifest recorded 2026-11-29T04:25:21.
->
-> **The full pass cannot finish either.** 21 documents in a 290 s slice is 13.8 s/document, so 213 is
-> ~49 minutes of a 90-minute slot. The run before this one got to 202 of 213 and `rank.py` answered
-> `measured 202 document(s), the corpus expects 212` - twelve documents do not render inside the
-> per-document budget, so the pass tops out short of what rank requires. A store that cannot be
-> completed cannot be seeded, and a table that cannot be published cannot stamp an engine change.
->
-> So the slot went to the one question that decides whether the patch in hand is even landable: how
-> many documents does it move? 67 of 214. That answer is worth more than a half-run score pass, because
-> it stops the next run from spending its own 49 minutes landing a 31%-of-corpus change on a
-> one-document Google proof.
->
->
-> > **The gate was not blocked by the engine patch. It was blocked by a merge marker, and then by a render
-> > timeout that is shorter than the documents it renders.** Both are now measured, one is fixed and pushed.
->
-> **1. Every commit on this clone was refused, by a markdown file.** `regress.py --check` answered
-> `conflict markers: 1 tracked file(s) carry a committed merge marker` on
-> `tools/p2w-bench/LAST-MESSAGE-relay-1611.md` - a run report committed with eight `<<<<<<<`/`=======`/
-> `>>>>>>>` blocks in it. No engine change, no patch, no finding could land behind it. Resolved by keeping
-> both sides in order (nothing dropped, nothing deleted) and committed as `2947366f`; the gate then PASSed
-> `both formats` with `google-safe : no construct Google ignores has spread`. That commit is the run's kept
-> change, and it is the reason the next run can commit at all.
->
-> **2. The 18_displacement cell-box patch still applies, builds, converts and gates - and the score pass is
-> now paid except for the documents that do not render.** `git apply --check` clean on today's HEAD, engine
-> `ffff788a45e8e14f`, corpus `214 of 214` converted on it, `0 failed`. Seven `score-slice` calls then
-> measured `202 of 213`; `rank.py` refuses with `measured 202 document(s), the corpus expects 212`.
->
-> **3. The twelve unmeasured documents are not unrenderable. The instrument gives them 45 seconds and they
-> need more.** The missing set is `041122-Account_Opening_Form`, `324_loan_amortisation_schedule`,
-> `412_page_labels_roman`, `416_many_tiny_pages`, `602_bookmarked_annual_report`,
-> `Account_Opening_Form_Fillable_filled`, `Prakashan_Print_Fidelity_Handbook`, `bank-statement-5-pages`,
-> `gst-invoice-multipage-item-table`, `landscape-page-inside-portrait-document`,
-> `table-across-page-break-repeated-header`, `very-long-single-column-table` - every one of them a
-> multi-page document. Two earlier runs read this set as "part of the unrenderable set is the document".
-> It is not: run by hand through `soffice --headless --convert-to pdf` with a fresh profile,
-> `041122-Account_Opening_Form` produced its PDF in **1m54s of wall clock**. `benchmarks/p2w.py`'s
-> prerender waits `timeout=45` (its own comment says the 45 is deliberate) and `soffice_pdf` gives a
-> document less than that again, so the longest documents in the corpus are the ones the instrument
-> declines to read, and they are exactly the ones whose page breaks the corpus was built to test.
->
-> That reframes the wall the last four runs hit. The score pass is not 43 minutes of render - it is 43
-> minutes of render *plus* a set of documents the renderer is told to give up on. Nothing in this run
-> changed a timeout: a 45-second budget is a decision about a slice that fits one call, and changing it
-> without measuring the slice it lands in is the trade rule 3 forbids. The next run should measure a
-> document at a 240-second budget and record what it does to the number of documents a 250-second slice
-> can hold before it changes anything.
->
-> **4. Two things this run did not do, and why.** No delegation: `pending.py` carries five separate rows
-> saying `delegate_task` returns synchronously on a scheduled run and blocks the turn, so handing work to
-> one here would have spent the slot rather than saved it. No Google leg: `regress.py` reports
-> `google-leg : BLIND - no Google result is newer than the engine source`, so every number below is a
-> LibreOffice number and the .docx half of this run is unverified in the renderer the user opens.
->
->
-> **The fix was not refused by the tool that was blamed for it.** Two runs said the serif rename could not land
-> because `benchmarks/p2w.py` scores a clone at `/scratch/work/p2w/repo` and cannot score a fixer's tree. That
-> is now refuted by measurement: `P2W_ENGINE_SRC=/scratch/work/CS` scored **213 of 213** documents on the
-> patched engine in six calls and `rank.py` published the table. Six calls, about 17 minutes - that is the whole
-> cost of making an engine patch scoreable, and it is the first thing any run holding an engine patch should do.
->
-> With the publisher out of the way the gate refused for the reason it has always refused, and this run measured
-> what that reason costs. The pod has **22 DejaVu faces and 0 Libre Baskerville**. The corpus's DejaVu documents
-> are drawn in DejaVu, so today's `.docx` renders as a near-perfect match in LibreOffice
-> (`313_power_of_attorney` share@5 = 0.11) and the renamed one falls back to a face that is not DejaVu at all
-> (10.94). Nine documents, +7.68 to +11.25, every one of them a DejaVu Serif document.
->
-> Libre Baskerville is in Google Docs' font menu; the pod did not have it, so the pod was not modelling the
-> renderer it exists to model. Fetched from `google/fonts`, installed, `fc-cache -f`, then the 37 documents that
-> declare the new face re-rendered and re-scored with their cached PNGs and stored rows **moved** aside rather
-> than deleted. The same change now reads **27 documents up by 0.01 to 1.22 points, worst +1.22**. `rank.py`:
-> *"OK: no regressions against baseline"*. `regress.py --check` still refused, on the stricter last-commit
-> comparison.
->
-> So the proxy inflated this change's penalty by roughly tenfold, silently, because nothing in the pipeline
-> records which fonts a table was measured under. The rename was **reverted rather than landed**: 27 documents
-> up is a trade, and rule 3 does not authorise a trade. What the next run needs is the leg that can see the
-> gain - the gate's own `google-leg` reports `BLIND - no Google result is newer than the engine source` - so
-> either collect fresh Google results for those 27 into `benchmarks/gverify/` and re-run the gate with its
-> Google leg awake, or park the rename with the proof that it is a LibreOffice-only cost.
->
-> Sub-agent results also change the next run's plan. **`59-C` is not 15.1 documents clean** - the 24 Nov
-> finding measures step 1 at 2 of 45, 15.1 is `clean_leverage()` (a share of a check's weight, not a count), and
-> 0 or 1 documents would go clean; `HANDOFF.md` already says not to open it as written. And the DejaVu **Sans**
-> plan (69 documents) has its patch shape confirmed but its predicted pass is optimistic: -0.94 % against Work
-> Sans's own 2.47 % mean absolute error, so the check's window decides it, not the mean.
->
->
->
->
->
->
-> **The fix was already measured and was never committed.** `grep -rn librebaskerville app/ tools/` on main this
-> morning returned nothing. The 01 Dec run measured `dejavuserif -> Libre Baskerville` at 5 documents clean in
-> Google and wrote it up; the change never landed, so the corpus still renders DejaVu Serif as Arial and 29
-> documents still fail `60_text_column_right_edge` for a reason that was solved three days ago. This run rebuilt
-> it, rebuilt the engine (28 s), converted the five solo-60 documents and pushed two of them through Drive.
->
-> 313_power_of_attorney   source max right 538.6 pt   Google before 480.1 pt   after 544.8 pt   42/42
-> 321_auditors_report     source max right 538.6 pt                            after 538.7 pt   42/42
->
-> Both measured with PyMuPDF on the exported PDF, not with the instrument that was just edited, and all line
-> texts identical in both - advance width, not a re-break. The `.docx` for all five now declares
-> `Libre Baskerville` where it declared `DejaVuSerif`; 302, 316 and 370 still carry `DejaVuSans`, which is
-> correct and is the next piece of work (Work Sans, 2.47 % mean absolute against Arial's 11.16 %, 69 documents).
->
-> **Then the gate refused, and the refusal is the finding.** `regress.py --check` wants the docx score table
-> re-earned on the new engine. The corpus was converted on it - 214 documents, stamp written, 37 `.docx` now
-> declare the new face, the same 37 the 01 Dec run counted - so conversion is not the blocker.
-> `benchmarks/p2w.py` is: it builds the engine it scores from `REPO = ROOT + "/repo"`, a separate clone of
-> origin/main, and that clone has none of the patch.
->
-> [09:11:15] engine -- building from /scratch/work/p2w/repo
-> grep -c "Libre Baskerville" /scratch/work/p2w/repo/.../DocxWriter.java  ->  0
->
-> So the publisher scored the OLD engine and wrote a table that cannot certify the new one. That is the
-> mechanical reason a fixer's engine patch is unlandable, and it is a different cause from PENDING-NOW item 5
-> (the missing RANKING.csv producer). **The publisher already has the switch** - `p2w.py:101`,
-> `ENGINE_SRC = os.environ.get("P2W_ENGINE_SRC") or REPO`, with a comment at line 1742 recording this same
-> defect being fixed once before. This run started the scoring pass without it, watched 36 documents
-> score from the stale clone, and had 11 minutes left when it caught the path.
->
-> The honest miss, second: 25 minutes went to the sub-agents that ran *inside* the turn. `background=true` was
-> passed and both returned `note: "Ran inside this turn, not in the background (an unattended run has no one to
-> answer later)"` after 1,376 s and 1,489 s. Their work was real and is in FINDINGS and in this report - the
-> corpus census (68 DejaVu-only documents, 8 partial, 138 none), the advance-width tables, and the finding that
-> SETTLED.md's "53.2 % of text is in textboxes" is one document's number (Prakashan_Print_Fidelity_Handbook),
-> not the corpus: the corpus figure is 8.1 %, and 90.5 % of it comes from a single line, `DocxWriter.java:3192`,
-> where one line that misses by 6 pt flips a whole page to `positioned`. But PENDING-NOW items 6, 7 and 12 said
-> this would happen and it cost a third of the slot. **A scheduled run should not delegate.**
->
->
-> The 5 documents I picked all fail exactly one Google check, `60_text_column_right_edge`, so "if this works,
-> which documents become CLEAN" had a clean answer: five. What I found instead is that the check is correct
-> and the documents are genuinely wrong - Google renders their text 15 % narrower than the source because the
-> engine names a face Google does not have.
->
-> That was right, and the answer to it was already in `FINDINGS/` from the previous day. The chain was broken
-> at the commit, not at the measurement.
->
-> Accounts share 20% of their significant words - a different account (the cut is 50%).
->
-> Accounts share 20% of their significant words - a different account (the cut is 50%).
->
-> Accounts share 11% of their significant words - a different account (the cut is 50%).
-
-Accounts share 24% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -259,7 +94,7 @@ Accounts share 24% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 19:58 → running · 10 min |
+| Slot window | 19:58 → running · 11 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 1 |
 | Silences over 2 min | 0 |
@@ -270,8 +105,8 @@ Accounts share 24% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| report - the report and the chain | **2 min** | `#################` |
-| other - not attributed to a tool | **0 min** | `#####` |
+| report - the report and the chain | **3 min** | `##################` |
+| other - not attributed to a tool | **0 min** | `####` |
 
 The unattributed row is 1 distinct beat(s) that matched no phase. They said:
 
