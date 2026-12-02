@@ -1,8 +1,8 @@
 {
   "baseline_started": 1796247836.3153179,
   "classifier_started": 0,
-  "fixer_doing": "12 Drive renders for 6 solo-18 docs, HEAD vs patched",
-  "fixer_doing_since": 1796247635.3470654,
+  "fixer_doing": "attempt 3: cellbox+row-charge combined, 6 Google renders",
+  "fixer_doing_since": 1796247983.5695393,
   "fixer_engine_at_claim": "49afd2ea",
   "fixer_last_beat": 1796247635.3470662,
   "fixer_started": 1796248050.0956357,

@@ -3003,3 +3003,10 @@
 {"t": 1796247635.3466177, "ist": "03:10:35", "ev": "beat", "d": "12 Drive renders for 6 solo-18 docs, HEAD vs patched"}
 {"t": 1796247718.7045836, "ist": "03:11:58", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796247731.9719458, "ist": "03:12:11", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796247735.71353, "ist": "03:12:15", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1796247735.819699, "ist": "03:12:15", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796247735.9112966, "ist": "03:12:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796247736.521969, "ist": "03:12:16", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796247786.9379723, "ist": "03:13:06", "ev": "beat", "d": "attempt 2: row-pitch exact+rule patch, building"}
+{"t": 1796247983.569154, "ist": "03:16:23", "ev": "beat", "d": "attempt 3: cellbox+row-charge combined, 6 Google renders"}
+{"t": 1796248073.0609305, "ist": "03:17:53", "ev": "beat", "d": "attempt.py: recording an attempt"}
