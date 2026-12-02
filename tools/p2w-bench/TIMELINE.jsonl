@@ -2114,3 +2114,30 @@
 {"t": 1796206076.077395, "ist": "15:37:56", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796206076.4578907, "ist": "15:37:56", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796206076.9515452, "ist": "15:37:56", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796204491.9155517, "ist": "15:11:31", "ev": "beat", "d": "relay: cloned, phase=fix, about to read"}
+{"t": 1796204496.9615908, "ist": "15:11:36", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796204497.1405592, "ist": "15:11:37", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796204497.2327824, "ist": "15:11:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796204501.8279011, "ist": "15:11:41", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796204542.6958563, "ist": "15:12:22", "ev": "beat", "d": "relay: pod-prep / install-gate"}
+{"t": 1796204688.6251903, "ist": "15:14:48", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796204711.7270892, "ist": "15:15:11", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796204713.8346395, "ist": "15:15:13", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796204716.2316785, "ist": "15:15:16", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796204820.0664432, "ist": "15:17:00", "ev": "beat", "d": "corpus-slice: 50 of 214 converted"}
+{"t": 1796204822.6374774, "ist": "15:17:02", "ev": "beat", "d": "corpus-slice: 60 of 214 converted"}
+{"t": 1796204825.1495893, "ist": "15:17:05", "ev": "beat", "d": "corpus-slice: 70 of 214 converted"}
+{"t": 1796204827.7434242, "ist": "15:17:07", "ev": "beat", "d": "corpus-slice: 80 of 214 converted"}
+{"t": 1796204830.6459165, "ist": "15:17:10", "ev": "beat", "d": "corpus-slice: 90 of 214 converted"}
+{"t": 1796204833.3485157, "ist": "15:17:13", "ev": "beat", "d": "corpus-slice: 100 of 214 converted"}
+{"t": 1796204836.4475877, "ist": "15:17:16", "ev": "beat", "d": "corpus-slice: 110 of 214 converted"}
+{"t": 1796204841.0269957, "ist": "15:17:21", "ev": "beat", "d": "corpus-slice: 120 of 214 converted"}
+{"t": 1796205334.229061, "ist": "15:25:34", "ev": "beat", "d": "relay: probing the render leg - arm C patch + engine"}
+{"t": 1796205353.9163315, "ist": "15:25:53", "ev": "beat", "d": "relay: corpus-convert 144->213 on HEAD"}
+{"t": 1796205567.1185596, "ist": "15:29:27", "ev": "beat", "d": "relay: render probe, unpatched code, slice 1 of N"}
+{"t": 1796205807.819586, "ist": "15:33:27", "ev": "beat", "d": "relay: timing soffice hand launches"}
+{"t": 1796206429.7602181, "ist": "15:43:49", "ev": "beat", "d": "relay: patching the per-process profile cold start"}
+{"t": 1796206441.3293698, "ist": "15:44:01", "ev": "beat", "d": "relay: render probe PATCHED slice 1"}
+{"t": 1796206684.9645348, "ist": "15:48:04", "ev": "beat", "d": "relay: render probe PATCHED slice 2 (warm pod profile)"}
+{"t": 1796206958.5425658, "ist": "15:52:38", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796206966.7842205, "ist": "15:52:46", "ev": "beat", "d": "attempt.py: recording an attempt"}
