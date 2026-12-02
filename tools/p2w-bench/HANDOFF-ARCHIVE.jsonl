@@ -783,3 +783,4 @@
 {"_list": "agents", "_entry": {"id": "t12_A-01", "class": "t12_word_invention", "angle": "A", "question": "gate ratchet analysis - returned empty, sub-agent sandbox cannot see /scratch/work/CS", "expected": "07:27", "deployed": "07:36", "status": "running", "finding": "", "deployed_at": "2026-12-01T07:36"}}
 {"_list": "notes", "_entry": {"at": "09:40", "text": "agent landed: T12--01 /  -> FINDINGS/T12-ANNOTATION-NARROWED-MEASURED-01DEC.md"}}
 {"_list": "notes", "_entry": {"at": "09:40", "text": "agent landed: 18-D-01 /  -> FINDINGS/18-DISPATCH-01DEC.md"}}
+{"_list": "notes", "_entry": {"at": "09:41", "text": "attempt 21 on t12_word_invention -> lead (1/214 moved)"}}

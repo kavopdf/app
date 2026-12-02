@@ -52,7 +52,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `21:17` agent landed: 53_embedded_faces / A -> FINDINGS/53-EMBEDDED-FACES-VERDICT-01DEC-agent.md
 - `23:11` attempt 30 on 60_text_column_right_edge -> lead
 - `23:54` attempt 25 on t01_word_accuracy -> kept (1/214 moved)
 - `23:55` attempt 24 on t12_word_invention -> lead (0/214 moved)
@@ -77,6 +76,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `13:35` agent deployed: gate-strict-improve / A - is regress.py:372 refusing a Google tie, and what minimal change lets arm C thro
 - `14:41` attempt 192 on 18_displacement -> lead (0/107 moved)
 - `14:41` cell-box patch gate-verified on today's tree; blocked only by the score pass
+- `14:48` attempt 34 on 60_text_column_right_edge -> lead
 
 ## Where the rest of the state lives
 

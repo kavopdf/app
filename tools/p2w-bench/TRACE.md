@@ -403,3 +403,4 @@
 | 02 Dec 14:32 | fixer | build-engine | started |
 | 02 Dec 14:33 | fixer | build-engine | engine built in 54s |
 | 02 Dec 14:41 | fixer | attempt | 18_displacement -> lead (0/107 moved) |
+| 02 Dec 14:48 | baseline | attempt | 60_text_column_right_edge -> lead (2/? moved) |
