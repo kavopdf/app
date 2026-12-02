@@ -2,10 +2,6 @@
  "plan": "",
  "notes": [
   {
-   "at": "13:41",
-   "text": "agent deployed: 18_displacement / A - is today's row-pitch finding a duplicate, and has the dither already been refute"
-  },
-  {
    "at": "13:44",
    "text": "agent deployed: 18_displacement / B - where in DocxWriter/PdfToWord is a table first row's y decided, and what carries"
   },
@@ -240,6 +236,10 @@
   {
    "at": "20:36",
    "text": "agent deployed: 18_displacement / B - independent arithmetic check of the A/B conversion and scoring cost"
+  },
+  {
+   "at": "20:36",
+   "text": "attempt 196 on 18_displacement -> lead"
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below. Land the single-line cell-box patch: git apply tools/p2w-bench/patches/18-displacement-SINGLE-LINE-CELL-BOX-HALF-ROW-02DEC.patch, build (engine ffff788a45e8e14f), corpus-convert --ensure, score-slice the full corpus (~28 min), regress.py --stamp, then attempt.py --moved <n> --outcome kept. Both content legs already PASS on that engine (FINDINGS/18-displacement-CELLBOX-PATCH-GATE-VERIFIED-ON-TODAYS-TREE-02DEC-relay.md). Do NOT open 59-C as written - falsified 29 Nov.",
@@ -518,15 +518,10 @@
  ],
  "run": {
   "started": "20:23",
-  "ended": null,
-  "ended_how": null
+  "ended": "20:37",
+  "ended_how": "forced"
  },
  "history": [
-  {
-   "at": "06:57",
-   "how": "forced",
-   "plan": ""
-  },
   {
    "at": "07:36",
    "how": "forced",
@@ -619,6 +614,11 @@
   },
   {
    "at": "17:34",
+   "how": "forced",
+   "plan": ""
+  },
+  {
+   "at": "20:37",
    "how": "forced",
    "plan": ""
   }

@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**02 Dec 2026 · slot 20:23 → running IST · 12 min**
+**02 Dec 2026 · slot 20:23 → 20:37 IST · 13 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1 |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2 |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -34,6 +34,7 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 20:34 | **lead** | 0/None | cold-pod conversion measured at 5.2 s/doc (-j 4): a full corpus conversion is 19 min, not the 1.2-2.0 min the 18:56 finding carried, so an A/B side costs ~68 min (convert 19 + score 49) and no 90-min |
+| 20:36 | **lead** | 0/None | cold-pod conversion 5.4 s/doc: the cellbox A/B costs 137.6 min on 214 docs and 14.1 min on the 20 solo-18 docs; convert the twenty, not the corpus |
 
 ## Why nothing moved, in this run's own words
 
@@ -81,7 +82,7 @@
 
 | | |
 |:--|:--|
-| Measured | **5.0 h ago** |
+| Measured | **5.1 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -99,9 +100,9 @@
 
 | | |
 |:--|:--|
-| Slot window | 20:23 → running · 12 min |
+| Slot window | 20:23 → 20:37 · 13 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 26 |
+| Tool beats | 37 |
 | Longest silence | **5.4 min** — from 20:28:15, after `relay: converting corpus on patched engine (slice 2)` |
 | Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
@@ -118,10 +119,11 @@
 | report - the report and the chain | **1 min** | `###` |
 | other - not attributed to a tool | **0 min** | `#` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 - `relay: measuring cellbox blast radius, building HEAD`
 - `18_displacement -> lead`
+- `fixer released (forced)`
 ## Best results this round
 
 | Document | Before | After | Change |

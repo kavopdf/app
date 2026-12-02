@@ -10,8 +10,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 20:23 |
-| ended | still running |
-| how it ended | - |
+| ended | 20:37 |
+| how it ended | forced |
 | plan | - |
 
 ## What the next run should do first
@@ -52,7 +52,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:24` agent deployed: 59-C / A - What is 59-C (check-side, reported worth 15.1 clean documents)? Which check id, 
 - `04:24` agent deployed: page-count-mismatch / B - The 8 documents gverify could not score because the page count did not match: wh
 - `05:47` attempt 186 on 18_displacement -> lead
 - `05:47` attempt 187 on 18_displacement -> lead
@@ -77,6 +76,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `20:34` attempt 195 on 18_displacement -> lead
 - `20:36` agent deployed: 18_displacement / A - timing probe: does delegate_task return in the background on a scheduled run
 - `20:36` agent deployed: 18_displacement / B - independent arithmetic check of the A/B conversion and scoring cost
+- `20:36` attempt 196 on 18_displacement -> lead
 
 ## Where the rest of the state lives
 

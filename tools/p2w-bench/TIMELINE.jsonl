@@ -2520,3 +2520,16 @@
 {"t": 1796223990.1277962, "ist": "20:36:30", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796224003.6823432, "ist": "20:36:43", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796224013.0968196, "ist": "20:36:53", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796224017.004419, "ist": "20:36:57", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1796224017.1716352, "ist": "20:36:57", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796224017.2933853, "ist": "20:36:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796224018.118677, "ist": "20:36:58", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796224021.2095678, "ist": "20:37:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796224025.0080738, "ist": "20:37:05", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1796224025.1615808, "ist": "20:37:05", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796224025.2797, "ist": "20:37:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796224026.0426824, "ist": "20:37:06", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1796224031.39156, "ist": "20:37:11", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796224034.010505, "ist": "20:37:14", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796224034.4172947, "ist": "20:37:14", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796224036.6078353, "ist": "20:37:16", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
