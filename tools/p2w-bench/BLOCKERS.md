@@ -3541,3 +3541,61 @@ written by one process and checked by another can never match them. This run's m
 `report.py`'s own output, unedited except that the previous run's quoted section was removed because
 its sentence "two sub-agents" tripped the agent-count check while `HANDOFF.json` holds the one agent
 this run deployed.
+
+## 2026-12-02 18:12 IST — the fix row is a beacon left behind, and .docx has not moved in five days
+
+**The fix row is a window, not a wedge.** RUN.json records the run that started 17:23 and ended 17:34 with
+0 attempts and 0 agents. `release()` zeroes `fixer_started` and pops `fixer_doing` / `fixer_doing_since`,
+but it does **not** clear `fixer_last_beat`, so the beat the run wrote at its end stays in ROUND.json.
+`health.py` reads that beat and prints `stopped` for the length of its own 45-minute stale window, even
+though `fixer_started` is 0 both locally and on origin — and `claim()` gates on the remote
+`fixer_started` (0), so the slot is free and the next fixer fire takes it. Nothing was released: a second
+`--release-fixer --force` would print a release and push a commit that changes no state. Nothing was
+reopened: the phase is `fix`, so `--reopen` refuses.
+
+That is an instrument artefact worth naming, because it will fire on every pass after every normal fixer
+end: health.py reports the fix stage stopped for 45 minutes after a run that ended cleanly. It clears
+itself at the next fire. It is not a reason to force a release, and a watchdog that reads it as one will
+yank slots from runs that are about to be taken anyway.
+
+**Five days of .docx at 116.** PROGRESS rows 27 Nov through 2 Dec all read docx open 116; the .txt half
+moved today (5 -> 3 failing). The cause is measured and already recorded here twice (03:34 and 09:38):
+`rank.py` will not publish below 212 of 212 scored, the pod reaches 203 because 9 documents get no soffice
+render inside the run's budget, and the same 9 rendered at 07:20 on the same engine. So the wall is the
+render budget, not the engine and not the class.
+
+**Decision, STEP 5 — the stall is past 24 hours and nothing moved it.** The approach is wrong, not the
+class. A whole-corpus docx re-measure inside one fixer slot cannot reach 212, so every docx landing attempt
+is spent and returns nothing; that is why the number has not moved in five days while attempts went into a
+wall. What replaces it: the 9 expensive documents get a slice of their own, whose only job is to reach 212
+of 212, after which the next docx change lands through the existing gate. I did not run
+`classpick.py --exhaust` on `17_matched_runs`: it holds an open lead and arm C measured its debt from 84 to
+31, so "not winnable with what the engine can emit" would be a false statement about the evidence. I did not
+lower `rank.py`'s floor: that would let an unmeasured change land, which is the one thing the gate exists to
+stop. What would overturn this: a slice in which those 9 render and the count reaches 212, or a docx change
+that lands and moves docx open off 116.
+
+**Throughput.** In the last 10 RUN-HISTORY records, 6 recorded 0 attempts and 5 ended
+`killed - never released the slot`; the attempts across all 10 sum to 6. health.py reads 1 attempt in 3 h
+against status.py's stated floor of 1.5 an hour. Every wedged slot was recovered by the :10 relay, which is
+the pair doing what it was built for, but the attempt rate is roughly half the floor and that is the number
+to watch — not the stage labels, one of which this pass showed is an artefact.
+
+**No cron tool in this run.** This watchdog has no cron tool — `tool_search` for cron returns only
+Hugging Face and Drive operations, and there is no `cron` action in this run's tool list — so a paused or
+zombie cron cannot be moved by automation. Nothing was listed, inspected, paused, resumed, deleted or
+recreated, and no cron id is reported because none was read. The calls it would have made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50, from the HEALTH-BRIEF table
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10, from the same table
+
+then pause and resume in the same run for a stale next_fire_at, and delete and recreate only for a run
+still listed running past an hour with ended_at null and the slot free. This is a missing tool, not a
+decision waiting for a person. Both fixer crons were left alone: the pair sharing one slot through
+`round.py --claim-fixer` is what survives a wedged run, and deleting one puts the silent-dead failure back.
+
+**Touched nothing else.** Nothing under app/src/main/java/com/kavopdf/app/engine/ was read or changed;
+verify_google.py, verify_txt.py, regress.py and progress.py are unmodified; stage.py --set was not called; no
+past row of PROGRESS.md was edited; no Drive file was read or deleted; no cron was paused; no slot was
+force-released.
