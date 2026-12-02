@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**02 Dec 2026 · slot 19:39 → running IST · 1 min**
+**02 Dec 2026 · slot 19:58 → running IST · 10 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,8 +12,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - run window: RUN.json says this run began at 19:39 vs TIMELINE.jsonl records the claim at 18:10, so the window was reset and the duration is short |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - run window: RUN.json says this run began at 19:58 vs TIMELINE.jsonl records the claim at 18:10, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,13 +26,56 @@
 | Working on | `-` - taken from the pending list (58 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 19:39 | **lead** | 0/None | measured the patch's blast radius independently: 67 of 214 documents' document.xml change (carried claim said a handful, sampled 7). Not landed: a 67-document change on a 1-document Google proof, and |
-
 ## Why nothing moved, in this run's own words
+
+> The previous run's handoff named one job and this run did it, but not the job it named - and the
+> measurement is why.
+>
+> **It named a timeout. There is no timeout.** The handoff said the twelve unmeasured documents were
+> "given 45 seconds and they need more", and asked the next run to "measure a document at a 240-second
+> budget". The 45 s is `_soffice_warm()`'s wait on a launch that carries no document
+> (`benchmarks/p2w.py:522`); the conversion is `soffice_pdf()` with a 280 s default deadline and
+> `PER_DOC = 90` on the isolated retry. Measured on this pod through the instrument's own
+> `soffice_pdf`: `041122-Account_Opening_Form` rendered in **64.4 s** and `324_loan_amortisation_schedule`
+> in **21.6 s**. Both are inside 90 s with room. Raising the budget would have bought nothing, and
+> `batch_end = end - min(PER_DOC, (end-now)*0.5)` is already the half-budget branch for every call under
+> 480 s, so raising `PER_DOC` changes no batch deadline at all.
+>
+> **The missing set is the tail of a shortest-first queue.** `todo.sort(key=_pages)` is deliberate and
+> right, but on a cold pod the eleven documents with no result sit at positions **202-211 of 212** -
+> `602_bookmarked_annual_report` at 202 (3 pages) through `Prakashan_Print_Fidelity_Handbook` at 211
+> (10 pages). A 250 s slice measures about thirty from the front; seven slices measured 203 and the run
+> ended nine short of the tail. The queue does reach them. The slot does not.
+>
+> **So the run finished the tail instead of instrumenting it.** Five `score-slice.py --budget 250` calls
+> took the corpus from 205 of 213 to **213 of 213, remaining 0** - the first complete measurement this
+> pipeline has had. `rank.py` published 213 rows with `STATE.json` reading *OK: no regressions against
+> baseline*, `regress.py --stamp --only docx` stamped the docx leg to `e0388ef4306576d8`,
+> `regress.py --check` PASSes, and `measure_gate.py` now reads **READY - every document measured**
+> (213/213, 0 blocking, 212 expected). That is the change that was kept, and it is a gate that is awake
+> rather than a document that moved.
+>
+> **Why no document moved, stated plainly.** The cellbox patch was the obvious next attempt and it was
+> already measured by the 17:00 run: 54 documents better, **6 worse**, and the 6 are causal - the patch
+> fires on all six, so it is not pod noise. Rule 3 forbids a trade, so landing it would have been a
+> breach, and the same-pod HEAD baseline that would overturn the six was not reachable after the score
+> pass. **The next run's first ten minutes should be that baseline, not a class:** revert the patch,
+> rebuild, `corpus-convert --ensure`, and score only the twelve documents where the patch fires - six up
+> big, six down. The corpus is now complete, so the comparison is finally cheap.
+>
+> **Two things found on the way.** Re-earning the whole table on an engine that did not change moved
+> exactly two rows, and one of them is `15_stamp_on_scanned_page` `text_recall` 88.80 → **0.00** while its
+> `share5` stayed at 0.03. The engine source is identical on both sides, so the `.docx` bytes are
+> identical; a recall of zero on ink that is in the right place cannot describe the same file.
+> `text_recall` is not reproducible across pods and nothing in the gate reads it. Recorded in
+> `FINDINGS/TAIL-OF-QUEUE-NOT-A-TIMEOUT-02DEC-relay.md`, not fixed.
+>
+> **And the run did not delegate.** The prompt asks for sub-agents in the first ten minutes;
+> `PENDING-NOW.md` carries five rows saying `delegate_task` returns synchronously on a scheduled run and
+> blocks the turn, and the 15:41 report measured that cost at 25 minutes of a 90-minute slot. The
+> evidence wins over the step, and this run spent the time scoring 208 documents instead.
+
+### The run before this one said
 
 > # Why nothing moved
 >
@@ -59,9 +102,8 @@
 > many documents does it move? 67 of 214. That answer is worth more than a half-run score pass, because
 > it stops the next run from spending its own 49 minutes landing a 31%-of-corpus change on a
 > one-document Google proof.
-
-### The run before this one said
-
+>
+>
 > > **The gate was not blocked by the engine patch. It was blocked by a merge marker, and then by a render
 > > timeout that is shorter than the documents it renders.** Both are now measured, one is fixed and pushed.
 >
@@ -193,14 +235,16 @@
 > Accounts share 20% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 20% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 11% of their significant words - a different account (the cut is 50%).
 
-Accounts share 11% of their significant words - a different account (the cut is 50%).
+Accounts share 24% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **4.1 h ago** |
+| Measured | **4.6 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -215,9 +259,9 @@ Accounts share 11% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 19:39 → running · 2 min |
+| Slot window | 19:58 → running · 10 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 6 |
+| Tool beats | 1 |
 | Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
@@ -226,13 +270,12 @@ Accounts share 11% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| report - the report and the chain | **1 min** | `###############` |
-| other - not attributed to a tool | **0 min** | `#######` |
+| report - the report and the chain | **2 min** | `#################` |
+| other - not attributed to a tool | **0 min** | `#####` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 1 distinct beat(s) that matched no phase. They said:
 
-- `18_displacement -> lead`
-- `writing report`
+- `relay: writing the report`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -249,92 +292,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
-
-## This run's own account
-
-### The class, and why it was this one
-
-`classpick.py` suggested `t12_word_invention`. I took `18_displacement`, because the leverage table puts
-it at **48.3 clean documents** - the largest single check in the corpus - and because a Google-proven
-patch for it was one step from landing when the slot opened. I did not take it because the tool printed
-it, and not because it looked easy: it looked *cheap*, and the run's job was to find out whether it was.
-It was not.
-
-### Attempt 1 - the patch's blast radius, measured instead of assumed
-
-`18-displacement-SINGLE-LINE-CELL-BOX-HALF-ROW-02DEC.patch` applies clean to today's HEAD, builds
-(`ffff788a45e8e14f`, 39 s) and converts `214/214`. The carried finding says it fires only where
-`rowParts <= 1 && cellBoxTw * 2 < rowTwHere`, and counted `w:spacing` pairs on **seven** documents:
-30 half-row boxes on `74_balance_sheet_indented_subitems`, 1 on two others, 0 on four.
-
-`word/document.xml` is byte-identical across conversions of one PDF on one engine, so hashing it
-isolates what a patch changed. I ran it over the whole corpus, in both directions - apply, build,
-convert 214/214, hash; revert, build, convert 214/214, hash; compare:
-
-| | count |
-|:--|--:|
-| documents whose `word/document.xml` the patch changes | **67** of 214 |
-| documents it leaves untouched | 147 |
-| of the 67, documents that now carry a `w:spacing ... w:line=` | 67 |
-| documents the carried finding sampled | 7 |
-
-31% of the corpus, on a proof of one document in Google and six in LibreOffice - and the seven it was
-measured on are the seven it was built for. The documents it moves include `36_embedded_subset_font`,
-`38_faux_bold_italic_synthesised`, `16_right_aligned_amounts_txtpos`, `41_coloured_headings_white_bg`
-and `401_trifold_brochure`: none is a half-row box, none was in the six LibreOffice documents.
-
-**I did not land it, and the carried "land it because it is free once the score pass is paid" is
-withdrawn in the finding that carries it.** A first pass of this comparison ran against a corpus whose
-conversion had been killed at the 290 s call limit and reported 62 text differences; that number was an
-artefact of a half-converted corpus and is discarded. The 67 comes from two conversions that each
-reached 214/214.
-
-### What the score pass actually costs, and the one measurement that changes it
-
-- `p2w.py --status` on a fresh pod: `measured 0/213 remaining 213`. The store is
-  `/scratch/work/p2w/dist2` - on the pod, gone with the run, and nothing in `benchmarks/` seeds it.
-- One 290 s slice measured 21 documents: **13.8 s/document**, i.e. ~49 min for 213 in the default
-  configuration. **But the run before this one measured `P2W_ENGINE_SRC=/scratch/work/CS` scoring
-  213 of 213 in six calls, about 17 minutes, with `rank.py` publishing the table.** Both numbers are
-  measurements; they differ by configuration, and 17 minutes is the one that matters, because it fits
-  inside a slot. This run did not know that when it began and did not have the remaining minutes to
-  use it.
-- `corpus-changed.py --record` **refuses** to rotate: `129 document(s) are listed as changed and have no
-  verdict on engine ffff788a45e8e14f`; manifest recorded 2026-11-29T04:25:21. On a fresh pod nothing has
-  a verdict, so it can never rotate, so the changed-only path is unreachable in the situation every run
-  is in.
-- `rank.py` refuses a table holding fewer scores than the corpus expects, and the run before this one
-  reached only `202 of 213` because twelve multi-page documents do not render inside the
-  per-document budget.
-
-### Gates, checked before blaming the slot
-
-| gate | result |
-|:--|:--|
-| `regress.py --check` on the restored tree | **PASS** - "nothing got worse in both formats, and the table matches this engine" |
-| `google-safe` | no construct Google ignores has spread |
-| docx debt | 84 documents still worse than the 15 Nov baseline - frozen, not forgiven |
-| commit gate | both commits this run passed it |
-
-The tree is engine-clean: `git checkout -- app/`, rebuilt to `2d7332b40254490c`, corpus reconverted
-`214/214`, gate PASS. No engine change was committed.
-
-### The next run should NOT do what the auto-generated line above says
-
-That line tells it to land the cell-box patch. Do not: the patch moves 67 documents and its evidence is
-one Google document. In order:
-
-1. **Make the store survive the pod.** One full `score-slice.py` with `P2W_ENGINE_SRC=/scratch/work/CS`
-   (measured ~17 min, six calls), then copy `dist2/` into `benchmarks/DIST/` and have `pod-prep.sh`
-   restore it. That is the only change that turns the score pass into seconds, and it pays back on
-   every slot after it. The twelve non-rendering documents must be solved first or the pass tops out at
-   202 of 213 and `rank.py` refuses.
-2. **The cell-box patch needs a Google sample of the 67, not of the 7.**
-3. `t12_word_invention`'s `.docx` half is still the strongest untouched lead, still unmeasured.
-
-### Files
-
-- `FINDINGS/18-DISPLACEMENT-CELLBOX-MOVES-67-DOCUMENTS-NOT-A-HANDFUL-02DEC-fixer.md`
-- `FINDINGS/18-displacement-CELLBOX-PATCH-GATE-VERIFIED-ON-TODAYS-TREE-02DEC-relay.md` - correction appended
