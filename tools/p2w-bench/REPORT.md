@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-02 05:59
+# Fixer report - 2026-12-02 07:20
 
 ```
 # P2W Fixer - Run Report
 
-**02 Dec 2026 · slot 05:59 → running IST · 58 min**
+**02 Dec 2026 · slot 07:20 → running IST · 1h 12m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,7 +15,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 11.6 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 13.2 h ago vs nothing re-measures it on a schedule |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
@@ -26,15 +26,19 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (57 still open), not a new class |
+| Working on | `18_displacement` - taken from the pending list (61 still open), not a new class |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 06:58 | **lead** | 0/None | joint revert of ROW_RUNG_UNDER_TW=10 and the cell-fill block, measured full-corpus: debt vs the 15 Nov baseline 84 -> 0, mean share5 7.2034 -> 3.6705 (baseline 6.1506). REFUSED by regress.py on 8 docu |
+| 08:32 | **lead** | 0/213 | arm C (cell-fill disabled alone) measured full corpus: debt vs 15 Nov baseline 84 -> 31, mean share5 7.2034 -> 6.6982, rank.py no regressions against baseline, 213/213 scored on 0b930c84d8717c6f; not |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > The class was 18_displacement, chosen because it is the largest debt in the repository and because a
 > 29 Nov study had already root-caused all 84 documents that are worse than the 15 Nov baseline to two
@@ -66,9 +70,8 @@
 > Measured, for the next run's budget: build 41 s, full convert 1.2-1.5 min at -j 8, full score six
 > 240 s slices (~26 min). The 11 multi-page documents are the tail: five slices reach 203/213 and the
 > sixth spends its whole budget on those 11.
-
-### The run before this one said
-
+>
+>
 > The class was `18_displacement` — worth 48.3 clean documents, the largest single check in the
 > leverage table, and the only class in the repository with two patches carrying a Google proof that
 > the current store still reproduces as their before-state. Both patches applied cleanly, the engine
@@ -91,14 +94,14 @@
 > slices. What the next run must do: build the engine, convert, record the manifest, then score — in
 > that order — and the two displacement patches are already sitting in `tools/p2w-bench/patches/`
 > with their proof attached.
-
-Accounts share 15% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 15% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **11.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **13.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -113,11 +116,11 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 05:59 → running · 58 min |
+| Slot window | 07:20 → running · 1h 12m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 153 |
-| Longest silence | **5.6 min** — from 06:03:11, after `corpus-slice: 49 of 49 converted` |
-| Silences over 2 min | 5 |
+| Tool beats | 143 |
+| Longest silence | **7.4 min** — from 07:39:18, after `arm B built next: row-rung only` |
+| Silences over 2 min | 10 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -125,17 +128,16 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `#` |
-| build - compiling the engine | **4 min** | `##` |
-| fix - diagnose and change the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **36 min** | `##############` |
-| other - not attributed to a tool | **12 min** | `#####` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **53 min** | `################` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| other - not attributed to a tool | **17 min** | `#####` |
 
-The unattributed row is 14 distinct beat(s) that matched no phase. They said:
+The unattributed row is 19 distinct beat(s) that matched no phase. They said:
 
-- `evaluating 84-doc revert lead`
-- `applying joint revert: row rung + cell fill`
-- `score slice 1 of ~5`
+- `applying joint revert patch, building engine`
+- `arm B prep: rebuilding HEAD baseline`
+- `arm B built next: row-rung only`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -148,7 +150,7 @@ The unattributed row is 14 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 31 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

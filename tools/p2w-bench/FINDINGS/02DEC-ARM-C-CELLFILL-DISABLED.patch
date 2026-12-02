@@ -1,0 +1,18 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index efbc4cd..5ed4f2e 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -7008,7 +7008,12 @@ public final class DocxWriter {
+                 // not carry; filling it would double the row, which is the 402 breakage the
+                 // scope was first written for. So the bound is the shortfall's share of the row.
+                 int deficitTw = rowHeightTw - cellBeforeTw - cellBoxTw;
+-                if (vspan <= 1 && !cell.isEmpty() && rowTwHere > 0 && cellBoxTw > 0
++                // DISABLED 02 Dec, arm C: raising the cell's leading by the row's shortfall moved
++                // the cell's text down inside a row whose trHeight already held the height, and it
++                // regressed 58 of the 74 documents it fired on (share5). w:before is a top margin
++                // inside the cell, not a way to fill the row. The row rung is left at 10 in this arm.
++                // See FINDINGS/29NOV-REGRESSIONS-ROOT-CAUSED-84-OF-84-TWO-COMMITS-0530-fixer.md.
++                if (false && vspan <= 1 && !cell.isEmpty() && rowTwHere > 0 && cellBoxTw > 0
+                         && deficitTw > 0 && deficitTw * 4 <= rowHeightTw) {
+                     cellBeforeTw = rowHeightTw - cellBoxTw;
+                 }
