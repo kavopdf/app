@@ -2043,20 +2043,9 @@
   ]
  },
  "t12_word_invention": {
-  "attempts": 24,
+  "attempts": 25,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-25 10:44",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "fixer: foot-band four-site patch - anchored running foot becomes flowed text"
-    },
-    "moved": 1,
-    "outcome": "lead",
-    "reason": "annotationRuns() reads /Contents from every annotation, not only FreeText+Stamp, and the :956 hoist lacks the drawnByAppearance guard its sibling loop at :947 has. Measured on 600: verify_txt 8/12 7 p",
-    "total": 1
-   },
    {
     "at": "2026-11-25 17:02",
     "changed": {
@@ -2265,7 +2254,27 @@
     "outcome": "lead",
     "reason": "P8 refuted: an empty /ToUnicode destination contributes no character - instrument-only it makes Prakashan WORSE (t01 98.5->93.0, t12 88->448) because the .txt carries the same chr(code) fallback, so d",
     "total": 214
+   },
+   {
+    "at": "2026-12-02 12:48",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "Revert \"engine: rename DejaVu Serif to Libre Baskerville - 60_text_column_right_edge\""
+    },
+    "moved": 3,
+    "outcome": "lead",
+    "reason": "glyph-claiming patch: t12 PASS on all 3 failing docs (verify_txt, old vs new engine on 16 docs); 9/10 watch-list docs byte-identical, 1 +1 char still clean, 3 horizontal-rules controls byte-identical.",
+    "total": null
    }
+  ],
+  "last": null,
+  "last_engine": "49afd2ea",
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "glyph-claiming patch: t12 PASS on all 3 failing docs (verify_txt, old vs new engine on 16 docs); 9/10 watch-list docs byte-identical, 1 +1 char still clean, 3 horizontal-rules controls byte-identical. Corpus-wide docx leg unmeasured.",
+  "reasons": [
+   "glyph-claiming patch: t12 PASS on all 3 failing docs (verify_txt, old vs new engine on 16 docs); 9/10 watch-list docs byte-identical, 1 +1 char still clean, 3 horizontal-rules controls byte-identical. Corpus-wide docx leg unmeasured."
   ]
  },
  "t13_amount_columns": {
