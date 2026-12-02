@@ -379,20 +379,9 @@
   ]
  },
  "18_displacement": {
-  "attempts": 196,
+  "attempts": 197,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-01 11:39",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: an annotation's words are page text only when a reader paints them"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "room-floored spacer spend (max(0.70, roomTw/wantTw)) built and exported to Google on the 14 solo-18 documents; same-engine HEAD vs PATCHED identical on all 4 documents measured both ways (72_bank 41/4",
-    "total": null
-   },
    {
     "at": "2026-12-01 13:29",
     "changed": {
@@ -601,13 +590,25 @@
     "outcome": "lead",
     "reason": "scoped cell-box rewrite (cols<=10 && totalTw<=12000) measured in Google Docs on the two documents that decide it: 74_balance_sheet 41/42 -> 42/42 PASS, 390_wide_data_appendix 44/47 unchanged check-for",
     "total": null
+   },
+   {
+    "at": "2026-12-02 23:33",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "claim: fixer takes the slot"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "full-corpus score pass on the single-line cell-box patch (engine ffff788a): 213/213 measured, rank OK vs baseline, stamped, then regress.py --check named 2 REGRESSION(S) - 71_invoice_space_aligned_no_",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "49afd2ea",
+  "last_engine": "dc17b08",
   "last_moved": 0,
   "last_total": 203,
   "outcomes": [
+   "lead",
    "lead",
    "lead",
    "lead",
@@ -619,7 +620,7 @@
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
   "parked_at": "02 Dec 10:27",
-  "reason": "scoped cell-box rewrite (cols<=10 && totalTw<=12000) measured in Google Docs on the two documents that decide it: 74_balance_sheet 41/42 -> 42/42 PASS, 390_wide_data_appendix 44/47 unchanged check-for-check (the document that refuted the unscoped patch). Corpus score pass and regress.py --check not run: 28 min pass, 21 min left. Patch preserved at patches/18-displacement-CELLBOX-SCOPED-NARROW-TABLES-02DEC-relay.patch",
+  "reason": "full-corpus score pass on the single-line cell-box patch (engine ffff788a): 213/213 measured, rank OK vs baseline, stamped, then regress.py --check named 2 REGRESSION(S) - 71_invoice_space_aligned_no_rules 26.99->28.70 and purchase-order 14.34->14.97 share@5. The patch was previously believed regression-free only because the gate was blind on the engine stamp. Reverted; next lever is a predicate that keeps 74's 30 half-row boxes and drops the collateral.",
   "reasons": [
    "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
    "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
@@ -628,7 +629,8 @@
    "single-line cell-box patch measured on 203 of 213 documents on engine ffff788a: 54 improved (best -14.10 share5), 6 worse (worst +1.71), mean -0.702. A trade, so reverted, not landed. rank.py refuses to publish at 203/212 because 10 documents are never attempted (no result file, not failures). Also resolved 7 committed conflict markers in LAST-MESSAGE-relay-1611 that had made regress.py --check refuse before reaching any real leg.",
    "measured the patch's blast radius independently: 67 of 214 documents' document.xml change (carried claim said a handful, sampled 7). Not landed: a 67-document change on a 1-document Google proof, and the changed-only score path cannot engage on a fresh pod (corpus-changed --record refuses to rotate with 0 verdicts; full pass is 49 min at 13.8 s/doc). Next run: seed benchmarks/DIST from one full pass.",
    "Google sample of the documents the patch moves: 390_wide_data_appendix 44/47 -> 43/47, newly fails 18_displacement; bus-timetable unchanged 41/42; 74_balance_sheet 42/42. Patch not landed - Google regression.",
-   "scoped cell-box rewrite (cols<=10 && totalTw<=12000) measured in Google Docs on the two documents that decide it: 74_balance_sheet 41/42 -> 42/42 PASS, 390_wide_data_appendix 44/47 unchanged check-for-check (the document that refuted the unscoped patch). Corpus score pass and regress.py --check not run: 28 min pass, 21 min left. Patch preserved at patches/18-displacement-CELLBOX-SCOPED-NARROW-TABLES-02DEC-relay.patch"
+   "scoped cell-box rewrite (cols<=10 && totalTw<=12000) measured in Google Docs on the two documents that decide it: 74_balance_sheet 41/42 -> 42/42 PASS, 390_wide_data_appendix 44/47 unchanged check-for-check (the document that refuted the unscoped patch). Corpus score pass and regress.py --check not run: 28 min pass, 21 min left. Patch preserved at patches/18-displacement-CELLBOX-SCOPED-NARROW-TABLES-02DEC-relay.patch",
+   "full-corpus score pass on the single-line cell-box patch (engine ffff788a): 213/213 measured, rank OK vs baseline, stamped, then regress.py --check named 2 REGRESSION(S) - 71_invoice_space_aligned_no_rules 26.99->28.70 and purchase-order 14.34->14.97 share@5. The patch was previously believed regression-free only because the gate was blind on the engine stamp. Reverted; next lever is a predicate that keeps 74's 30 half-row boxes and drops the collateral."
   ],
   "status": "PARKED"
  },
