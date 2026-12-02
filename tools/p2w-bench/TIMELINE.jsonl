@@ -18655,3 +18655,20 @@
 {"t": 1796187750.3993452, "ist": "10:32:30", "ev": "release", "d": "fixer released"}
 {"t": 1796187750.5965176, "ist": "10:32:30", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796187750.7388568, "ist": "10:32:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796189562.832823, "ist": "11:02:42", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796189580.8465726, "ist": "11:03:00", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796189583.1355605, "ist": "11:03:03", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796189585.5254424, "ist": "11:03:05", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796189691.6286411, "ist": "11:04:51", "ev": "beat", "d": "corpus-slice: 50 of 214 converted"}
+{"t": 1796189694.2293482, "ist": "11:04:54", "ev": "beat", "d": "corpus-slice: 60 of 214 converted"}
+{"t": 1796189696.874211, "ist": "11:04:56", "ev": "beat", "d": "corpus-slice: 70 of 214 converted"}
+{"t": 1796189699.4463017, "ist": "11:04:59", "ev": "beat", "d": "corpus-slice: 80 of 214 converted"}
+{"t": 1796189701.8405294, "ist": "11:05:01", "ev": "beat", "d": "corpus-slice: 90 of 214 converted"}
+{"t": 1796189704.8441944, "ist": "11:05:04", "ev": "beat", "d": "corpus-slice: 100 of 214 converted"}
+{"t": 1796189707.2287116, "ist": "11:05:07", "ev": "beat", "d": "corpus-slice: 110 of 214 converted"}
+{"t": 1796189709.971474, "ist": "11:05:09", "ev": "beat", "d": "corpus-slice: 120 of 214 converted"}
+{"t": 1796189798.066865, "ist": "11:06:38", "ev": "claim", "d": "baseline claimed the slot"}
+{"t": 1796192852.780903, "ist": "11:57:32", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796192853.1773036, "ist": "11:57:33", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796192853.4334018, "ist": "11:57:33", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796192853.7628956, "ist": "11:57:33", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}

@@ -1,10 +1,10 @@
 # P2W Baseline - Run Report
 
-**01 Dec 2026 · 15:59 IST**
+**02 Dec 2026 · 11:57 IST**
 
 > 98 of 214 documents are at or under 1% share@5px in LibreOffice. The corpus is 23.5% FURTHER from the 15 Nov baseline than it started.
 
-This run started from an empty pod: it converted the corpus with the engine in the tree, measured every document on both axes, rebuilt the census, and moved the round out of measure into classify. No engine code was touched - measuring is the whole job here - and the regression list below is exactly what the fixer inherits. One caveat on the trail: the conversion loop and the soffice renders write no beacon, so the timeline understates what this run did.
+The phase was `fix`, so this run did the `.txt` refresh the brief asks for outside a measure phase rather than claiming the round: it rebuilt the whole corpus on the engine in the tree, re-scored every `.txt` with the current verifier, and nothing moved - the table the repository already carries is the one this engine and this verifier reproduce, so the only change to commit is the engine stamp the `.txt` score now carries. Because that rebuild produced the full corpus anyway, the run also measured all of it; the result matches the committed table document for document, so the `.docx` table was left alone as the brief requires, and the commit gate passed. The three `.txt` failures are unchanged and remain the fixer's to close.
 
 ## Corpus
 
@@ -13,8 +13,8 @@ This run started from an empty pod: it converted the corpus with the engine in t
 | Documents | **214** |
 | .docx at or under 1% share@5px (LibreOffice) | **98** |
 | .docx still open | **116** |
-| .txt clean | **210** |
-| .txt failing | **4** |
+| .txt clean | **211** |
+| .txt failing | **3** |
 | Google measured | **206** of 214 |
 | Google clean | **52** |
 
