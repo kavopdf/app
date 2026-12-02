@@ -344,19 +344,64 @@ SOFFICE_BIN = ("/usr/bin/soffice" if os.path.exists("/usr/bin/soffice")
 LO_PROFILE_ROOT = "/tmp/p2w-lo"
 _LO_PROFILE = None
 
+# THE FIRST CONVERSION ON A FRESH PROFILE COSTS 60-90 SECONDS, AND THAT IS THE WHOLE SLICE.
+#
+# Measured 2 Dec 2026 on this pod (2 cores, 2 GB), three launches, one binary, hand-run:
+#
+#     brand-new profile, warmed (2.2 s), then 12 documents   105.9 s
+#     the same profile, the next 12 documents                 31.6 s
+#     a profile that had already converted, 12 documents      20.0 s
+#     brand-new profile, warmed, 12 documents                213.3 s   (first run of the day)
+#
+# So the cold start is per PROFILE, not per pod and not per document: the second profile built
+# on this pod paid 106 s where the first paid 213 s, and reusing an already-used profile paid 20 s.
+# The profile below used to be named "p<pid>-<uuid>", i.e. one per PROCESS, so every
+# `score-slice.py` invocation and every `fresh=True` retry inside `soffice_pdf` paid it again.
+# With a 265 s slice budget that is one chunk of twelve documents per slice, which is exactly the
+# shape the 2 Dec run recorded: 203 of 212 in seven slices, nine documents never rendered, and
+# `rank.py` refusing to publish.
+#
+# The profile is now POD-PERSISTENT - one directory per pod, created by the first process and
+# reused by every later one - which pays the cold start once instead of once per slice. That is
+# safe because the slot is a lock: one p2w process runs at a time on this pod, and `soffice_pdf`
+# is serial within a process (it waits for or kills its own launch before returning), so no two
+# launches are ever live on the same profile. `fresh=True` keeps its own uuid directory: its job
+# is to answer "would soffice convert this at all", and it must not be a profile a previous
+# launch has touched.
+#
+# A stable name brings back the orphan question the per-process name solved by accident: a
+# soffice left behind by an earlier process now holds OUR directory. `_sweep_pod_profile` runs
+# once per process, before the first launch, and kills exactly those (they are named in their
+# own cmdline, so nothing outside this pod's pipeline can be hit).
+POD_PROFILE = os.path.join(LO_PROFILE_ROOT, "pod")
+_POD_SWEPT = [False]
+
+
+def _sweep_pod_profile():
+    if _POD_SWEPT[0]:
+        return
+    _POD_SWEPT[0] = True
+    killed = _kill_profile_holders("-env:UserInstallation=file://" + POD_PROFILE)
+    if killed:
+        log("soffice: swept %d orphan(s) left holding the pod profile by an earlier process: %s"
+            % (len(killed), killed))
+
 
 def _soffice_profile(fresh=False):
-    """A user-profile argument this process alone owns.
+    """A user-profile argument, one per pod; `fresh=True` takes one nobody has used.
 
-    `fresh=True` abandons the current profile and takes a new one. It is used when a launch
-    produced nothing: the profile it ran on is the one thing that can be poisoned by an orphan
-    (see _kill_profile_holders), and a retry on a fresh profile answers the question the retry
-    is asking - "would soffice convert this document at all" - instead of repeating the same
-    poisoned launch.
+    `fresh=True` is used when a launch produced nothing: the profile it ran on is the one thing
+    that can be poisoned by an orphan (see _kill_profile_holders), and a retry on a fresh profile
+    answers the question the retry is asking - "would soffice convert this document at all" -
+    instead of repeating the same poisoned launch.
     """
     global _LO_PROFILE
     if _LO_PROFILE is None or fresh:
-        d = os.path.join(LO_PROFILE_ROOT, "p%d-%s" % (os.getpid(), uuid.uuid4().hex[:8]))
+        if fresh:
+            d = os.path.join(LO_PROFILE_ROOT, "p%d-%s" % (os.getpid(), uuid.uuid4().hex[:8]))
+        else:
+            d = POD_PROFILE
+            _sweep_pod_profile()
         os.makedirs(d, exist_ok=True)
         _LO_PROFILE = "-env:UserInstallation=file://" + d
     return _LO_PROFILE
