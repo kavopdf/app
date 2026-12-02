@@ -1,8 +1,4 @@
-# P2W Fixer - Run Report
-
-**02 Dec 2026 · slot 23:33 → 23:42 IST · 8 min**
-
-> No change was kept this run. The numbers below say what was tried.
+**03 Dec 2026 · slot 00:05 → running IST · 56 min**
 
 ## Progress
 
@@ -12,7 +8,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 8.2 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 9.5 h ago vs nothing re-measures it on a schedule |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
@@ -26,60 +22,118 @@
 | Working on | `-` - taken from the pending list (57 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
+> No change was kept this run. Nothing was kept because the two things I measured were both
+> refuted, and refuting them cost no score pass and no Google round trip. The numbers below say
+> what was tried.
+
+## The class I chose, and why
+
+`18_displacement`. Not because the rotation said so — the rotation said `17_matched_runs` and the
+classpick suggestion said `17_matched_runs` too. I took 18 because it is the largest single
+shape in the corpus (20 documents fail **only** this check) and because the previous slot left it
+with a live lead and a 28-minute score pass the next run was told to spend.
+
+The previous handoff's instruction was: *"the next move is selection, not another patch — exclude
+from the predicate the documents it cannot help (med_dy beyond ~10 pt), re-derive the accept set,
+measure the remainder in Google."* This run tested that instruction and it does not hold. Both
+halves of it are wrong, and the measurement that refutes it is cheap.
+
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 23:33 | **lead** | 0/None | full-corpus score pass on the single-line cell-box patch (engine ffff788a): 213/213 measured, rank OK vs baseline, stamped, then regress.py --check named 2 REGRESSION(S) - 71_invoice_space_aligned_no_ |
+| 00:20 | **lead** | 0/214 | `!cellPlaced` selector, engine `12330a3f549f5b4f`, whole corpus converted and `word/document.xml` hashed against HEAD: **4 of 214** documents change and the proven win `74_balance_sheet_indented_subitems` is **not one of them** |
+| 00:45 | **lead** | 0/214 | cell-level `w:spacing` census of the scoped patch, HEAD vs `e3cd1f96`: **66 of 214** documents rewritten, **2160** cells, **66 of 66** documents shift the LibreOffice baseline **up**, median **-6.02 pt**, range **-1.66 to -8.28 pt** |
 
-## Why nothing moved, in this run's own words
+Neither is recorded as a failure. Both are measurements that close a direction.
 
-> **Nothing moved because the patch this slot was handed has a cost, and this run is the first to name the
-> documents that pay it.**
->
-> The handoff said: land the single-line cell-box patch, it is "free once the score pass is paid". The
-> evidence behind that was `regress.py --check` printing no `docx: N REGRESSION(S)` block. That block was
-> absent because the gate was blind, not because nothing regressed: `RANKING.csv` was measured on
-> `2d7332b4`, the patched tree is `ffff788a`, and with the two out of step the gate can only say "an
-> unmeasured change is not a pass" - it never gets as far as comparing documents.
->
-> So this run paid the score pass. `score-slice` x 7 slices, ~30 documents a slice, **213 of 213 measured**
-> on `ffff788a45e8e14f` in about 28 minutes; `rank.py` published 213 rows and its own verdict was "OK: no
-> regressions against baseline"; `regress.py --stamp --only docx` earned the stamp. Then `regress.py --check`
-> ran the comparison that had never run, and named two documents:
->
-> - `71_invoice_space_aligned_no_rules` 26.99 -> 28.70 share@5 (+1.71)
-> - `purchase-order` 14.34 -> 14.97 share@5 (+0.63)
->
-> Both are worse in the renderer the pipeline uses for the gate. Non-negotiable 3 is "no document gets
-> worse", not "no document gets worse by less than the noise floor", so the patch was reverted rather than
-> committed. The attempt is recorded as a lead, with the measurement, in
-> `FINDINGS/18-displacement-CELLBOX-PATCH-COSTS-TWO-DOCUMENTS-MEASURED-02DEC-relay.md`.
->
-> **A concurrent run in this same slot reached the same wall from the other side and got further than this
-> one did.** `FINDINGS/18-DISPLACEMENT-CELLBOX-SCOPED-WHOLE-CORPUS-AND-GOOGLE-02DEC.md` (22:34) measured the
-> *narrower* scoped predicate on engine `e3cd1f96ed3be97a`: 53 documents better, 6 worse, net -139.52
-> share@5, and four Google renders of which one paid +1.00 and three paid nothing. Two of its six regressions
-> are the two this run named, with identical before/after pairs to the second decimal - so the cost is a
-> property of the construct, not of how wide the predicate is drawn. Narrowing the predicate did not remove
-> it.
->
-> **That is the finding worth more than the patch:** the construct is real and Google-proven on one document
-> (`74_balance_sheet_indented_subitems`, 41/42 -> 42/42, reproduced twice on two engines), but the predicate
-> selects documents the construct does not help. The next lever is selection, not another full-corpus pass on
-> a predicate already known to be refused - and the pass costs 28 minutes of a slot, so it should be spent
-> once, on a predicate that has been changed.
->
-> **The Google leg was never run by this run and it says so.** `regress.py --check` printed
-> `google-leg : BLIND - no Google result is newer than the engine source`. Every number above is LibreOffice,
-> a proxy. The one Google datum that exists for this patch is the concurrent run's four renders, and it is
-> the datum that closes the patch rather than opening it.
+## 1. `!cellPlaced` is refuted — it kills the win
+
+A sub-agent read the guard order in `DocxWriter.table()` and proposed the sharpest version of the
+handoff's "selection" idea: a cell placed from the page's own measured baseline has nothing for the
+construct to recover, so adding `!cellPlaced` to the predicate should drop the cost documents and
+keep the win. That is a good hypothesis and it is wrong.
+
+Measured: the variant changes **4 of 214** documents, and `74_balance_sheet_indented_subitems` —
+the only document this construct was ever proven on in Google, 41/42 → 42/42, twice — is not
+changed at all. **The win comes from cells that ARE placed from the page's own baseline.**
+Placement state separates nothing.
+
+## 2. The LibreOffice cost is structural, not selective
+
+The scoped predicate rewrites `w:before` **down** and `w:line` **up** in the same step, and
+LibreOffice charges `before`. Cell by cell:
+
+| document | cells rewritten | before/line HEAD | before/line scoped | baseline |
+|:--|--:|:--|:--|--:|
+| 74_balance_sheet_indented_subitems | 15 | 328 / 12 | 170 / 170 | **-6.32 pt** |
+| 71_invoice_space_aligned_no_rules | 14 | 348 / 12 | 180 / 180 | **-6.72 pt** |
+| salary-slip-corporate | 36 | 311 / 9 | 160 / 160 | **-6.04 pt** |
+| purchase-order | 2 | 230 / 10 | 120 / 120 | **-4.40 pt** |
+
+Tested on the whole population, not the sample: **66 of 66** changed documents, **2160** cells, and
+**every one** moves the LibreOffice baseline up. Zero exceptions. A predicate can choose *which*
+documents pay the cost; it cannot choose *whether* they do.
+
+**That is why three consecutive runs have refused this patch, and why `regress.py --check` always
+will.** The gate's zero-tolerance rule runs on the LibreOffice proxy, and for this construct the
+proxy does not merely hide the Google truth — it inverts it. `74` is the proof: the same bytes take
+it to a full pass in Google and move its baseline 6.32 pt up in LibreOffice.
+
+## 3. The scoped predicate reaches only 8 of the 20 documents it exists for
+
+`benchmarks/gverify/*.json` holds 20 documents whose stored Google failure is `18_displacement`
+and nothing else. Cross-referenced against the 66-document accept set: **8 reached, 12 not reached
+at all.** And the accept set contains **23** documents that already pass `18_displacement` against
+those 8 that could become clean — a 23:8 ratio of pure blast radius to possible upside.
+
+One of the twelve is out of reach of any table construct: `70_magazine_drop_cap_photo_caption` has
+**0** table rows. Its displacement is a paragraph, not a cell.
+
+**`18_displacement` is not one construct.** A clinical protocol synopsis, a shipping manifest, a
+two-table stack and a landscape page are not the same defect as a balance-sheet column of figures.
+This class has been worked as one thing for three runs and it is at least two.
+
+## Where the run went, honestly
+
+The slot opened at 00:05. Between 00:05 and 00:30 I deployed one agent — it ran inside the turn
+rather than in the background and took 24 minutes of the slot, which is the single biggest cost of
+this run and it is mine to own: the brief asks for sub-agents inside the first ten minutes and I
+deployed mine at 00:20.
+
+I also lost about 6 minutes to a real trap worth recording: **`corpus-convert.py --force` does not
+rebuild the engine.** It caches on a hash of the *source*, so after a source edit it will happily
+convert 214 documents with the previous engine's classes and stamp the result under the new
+engine's name. My first blast-radius measurement came back "0 of 214 changed" because of exactly
+that. `pod-prep.sh` is the step that compiles; nothing else does. The first result in this report
+was thrown away and re-measured after that. The second measurement is the one I trust, and it was
+cross-checked: the HEAD reference hashes were reproduced from a clean rebuild and matched an
+independently produced file on all 214 documents.
+
+## Next run — read this before touching 18_displacement
+
+1. **Do not spend a score pass on any sub-predicate of the cell-box construct.** Two are now dead on
+   measurement: `med_dy <= 10` (inert — keeps 3.35 of the 3.96 cost, and cannot touch
+   `purchase-order`, which fails `26_text_overlap`, not `18`) and `!cellPlaced` (refuted, kills the
+   win). The 66-document accept set is homogeneous: all 66 shift up. There is nothing left to split.
+2. **The blocker is the gate, not the patch.** Non-negotiable 3 is written against
+   `regress.py --check`, which is LibreOffice. A construct that is Google-positive and
+   LibreOffice-negative is structurally unlandable. The work is a Google leg with its own tolerance.
+   If one is built, render `71_invoice_space_aligned_no_rules`, `purchase-order`,
+   `salary-slip-corporate` and `600_reviewed_invoice_with_annotations` — `74` is already proven.
+3. **Split the class.** 12 documents that fail only `18_displacement` are untouched by any cell-box
+   rewrite. Start from `306_clinical_protocol_synopsis`, `341_shipping_manifest`, `342_packing_list`
+   and `two-tables-stacked-with-no-gap` — four documents, one page each, no cell box involved.
+   `70_magazine_drop_cap_photo_caption` has no table at all; take it out of this class entirely.
+4. `benchmarks/DISP-TABLE.csv` and `benchmarks/gverify/*.json` disagree on the `google_fail_18`
+   boolean for at least four documents. The stored check result is the one to trust; the CSV is not
+   reconciled with it.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **8.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **9.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -88,17 +142,17 @@
 
 ## Subagents
 
-*None deployed this run.*
+*One sub-agent, `18_displacement|A`, recorded in HANDOFF.json. It ran inside the turn rather than in the background, took 24 minutes of the slot, and its `!cellPlaced` proposal is the variant refuted in section 1.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 23:33 → 23:42 · 8 min |
+| Slot window | 00:05 → running · 56 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 30 |
-| Longest silence | **2.5 min** — from 23:37:59, after `corpus-slice: 160 of 214 converted` |
-| Silences over 2 min | 1 |
+| Tool beats | 73 |
+| Longest silence | **24.6 min** — from 00:06:03, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 4 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -106,23 +160,28 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **6 min** | `##################` |
-| record - attempt, handoff, class rows | **0 min** | `##` |
-| report - the report and the chain | **0 min** | `##` |
-## Best results this round
+| build - compiling the engine | **11 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **39 min** | `###############` |
+| report - the report and the chain | **1 min** | `#` |
+| other - not attributed to a tool | **3 min** | `#` |
 
-| Document | Before | After | Change |
-|:--|--:|--:|--:|
-| `415_inline_images` | 89.04 | 0.00 | -89.04 |
-| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 |
-| `itr-computation-with-slab-table` | 68.82 | 38.49 | -30.33 |
-| `report-2col-table-spanning-both-columns` | 22.58 | 1.18 | -21.40 |
-| `600_reviewed_invoice_with_annotations` | 63.08 | 51.25 | -11.83 |
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
-## Next run
+- `prepping pod (build+corpus) for cellbox !cellPlaced variant`
+- `rebuilding HEAD to capture head XML for the 4 watch docs`
+- `18_displacement -> lead`
 
-DO NOT land either cell-box patch. Both are now closed on evidence, not on a clock: the UNSCOPED one (patch 18-displacement-SINGLE-LINE-CELL-BOX-HALF-ROW-02DEC) was measured whole-corpus on engine ffff788a this slot - 213/213 scored, stamped, then regress.py --check named 2 REGRESSION(S): 71_invoice_space_aligned_no_rules 26.99->28.70 and purchase-order 14.34->14.97 share@5 (FINDINGS/18-displacement-CELLBOX-PATCH-COSTS-TWO-DOCUMENTS-MEASURED-02DEC-relay.md); the SCOPED one (patch 18-displacement-CELLBOX-SCOPED-NARROW-TABLES-02DEC-relay) was measured whole-corpus AND in four Google renders on engine e3cd1f96 by the 22:34 run - 6 regressions, +3.96 share@5, one Google document +1.00 and three at 0.00, which is under the gate's 3.96 exemption (FINDINGS/18-DISPLACEMENT-CELLBOX-SCOPED-WHOLE-CORPUS-AND-GOOGLE-02DEC.md). Narrowing the predicate did not remove the cost: the same two documents regress by the same numbers on both engines. THE NEXT MOVE IS SELECTION, NOT ANOTHER PATCH: exclude from the predicate the documents it cannot help (a 18_displacement of med_dy beyond ~10 pt is not a cell-box document - 68_journal_wide_table_spanning is med_dy -32.6, worst 35.5, against a 3.05 pt tolerance), re-derive the accept set, and measure the remainder in Google at ~4 min a document (stage, copy to /scratch/output, upload, GOOGLEDRIVE_CREATE_FILE as a Google doc, export PDF, gverify.py --collect <local path> - the export returns artifacts[0].workspace_path and --collect takes it, no s3key needed). Do NOT spend another 28-minute score pass on a predicate that has not been changed. Second lead if the selection work stalls: 60_text_column_right_edge solo five, one Google round trip on 302_radiology_report first (FINDINGS/60_tB-02-SOLO-5-FIRE-UNDER-GOOGLE-HAS-NO-DEJAVU-02DEC-agentB.md).
+## Evidence
+
+- `FINDINGS/18-CELLBOX-BASELINE-SHIFT-IS-STRUCTURAL-AND-CELLPLACED-REFUTED-03DEC-fixer.md`
+- `FINDINGS/18-cellbox-HEAD-hashes-03DEC.json` (214 documents, cross-checked)
+- `FINDINGS/18-cellbox-SCOPED-e3cd1f96-hashes-03DEC.json`
+- `FINDINGS/18-cellbox-CELLPLACED-12330a3f-hashes-03DEC.json`
+- `FINDINGS/18-cellbox-baseline-shift-census-66docs-03DEC.json`
+- `tools/p2w-bench/variant-convert.py` — converts the corpus on a second engine in the same pod,
+  which `corpus-convert.py` cannot do because its cache path and key are fixed.
 
 ---
-*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
+*Every number above is read from `report.py`, from `ATTEMPTS.json`, or from a command run in this
+slot whose output is committed under `FINDINGS/`. None is remembered.*
