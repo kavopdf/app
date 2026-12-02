@@ -2397,3 +2397,45 @@
 {"t": 1796213123.4966807, "ist": "17:35:23", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796213124.2892127, "ist": "17:35:24", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796215215.5820088, "ist": "18:10:15", "ev": "claim", "d": "baseline claimed the slot"}
+{"t": 1796218132.5630693, "ist": "18:58:52", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796218155.2494884, "ist": "18:59:15", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796218157.4347546, "ist": "18:59:17", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796218159.7949078, "ist": "18:59:19", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796218275.3940437, "ist": "19:01:15", "ev": "beat", "d": "corpus-slice: 50 of 214 converted"}
+{"t": 1796218277.6501136, "ist": "19:01:17", "ev": "beat", "d": "corpus-slice: 60 of 214 converted"}
+{"t": 1796218280.4418395, "ist": "19:01:20", "ev": "beat", "d": "corpus-slice: 70 of 214 converted"}
+{"t": 1796218284.1293426, "ist": "19:01:24", "ev": "beat", "d": "corpus-slice: 80 of 214 converted"}
+{"t": 1796218287.1427882, "ist": "19:01:27", "ev": "beat", "d": "corpus-slice: 90 of 214 converted"}
+{"t": 1796218289.6813238, "ist": "19:01:29", "ev": "beat", "d": "corpus-slice: 100 of 214 converted"}
+{"t": 1796218292.2400348, "ist": "19:01:32", "ev": "beat", "d": "corpus-slice: 110 of 214 converted"}
+{"t": 1796218294.961632, "ist": "19:01:34", "ev": "beat", "d": "corpus-slice: 120 of 214 converted"}
+{"t": 1796218422.5531507, "ist": "19:03:42", "ev": "beat", "d": "corpus-slice: 10 of 74 converted"}
+{"t": 1796218424.8340228, "ist": "19:03:44", "ev": "beat", "d": "corpus-slice: 20 of 74 converted"}
+{"t": 1796218427.871472, "ist": "19:03:47", "ev": "beat", "d": "corpus-slice: 30 of 74 converted"}
+{"t": 1796218438.3322754, "ist": "19:03:58", "ev": "beat", "d": "corpus-slice: 40 of 74 converted"}
+{"t": 1796218439.6374478, "ist": "19:03:59", "ev": "beat", "d": "corpus-slice: 50 of 74 converted"}
+{"t": 1796218453.3552175, "ist": "19:04:13", "ev": "beat", "d": "corpus-slice: 60 of 74 converted"}
+{"t": 1796218453.5389535, "ist": "19:04:13", "ev": "beat", "d": "corpus-slice: 70 of 74 converted"}
+{"t": 1796218453.7546291, "ist": "19:04:13", "ev": "beat", "d": "corpus-slice: 74 of 74 converted"}
+{"t": 1796218472.4840052, "ist": "19:04:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796218473.1826434, "ist": "19:04:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796218473.8953488, "ist": "19:04:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796218474.6546266, "ist": "19:04:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796218478.1403718, "ist": "19:04:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796218479.13319, "ist": "19:04:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796218484.2144537, "ist": "19:04:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796218700.127494, "ist": "19:08:20", "ev": "beat", "d": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
+{"t": 1796218705.0719392, "ist": "19:08:25", "ev": "beat", "d": "p2w.py: scoring 04_stamp_180deg_upside_down (4 in this pass)"}
+{"t": 1796218710.5767248, "ist": "19:08:30", "ev": "beat", "d": "p2w.py: scoring 06_rect_paid_stamp_red_trans (6 in this pass)"}
+{"t": 1796218715.8806324, "ist": "19:08:35", "ev": "beat", "d": "p2w.py: scoring 08_two_overlapping_stamps (8 in this pass)"}
+{"t": 1796218721.2521214, "ist": "19:08:41", "ev": "beat", "d": "p2w.py: scoring 10_stamp_as_image (10 in this pass)"}
+{"t": 1796218726.803284, "ist": "19:08:46", "ev": "beat", "d": "p2w.py: scoring 13_stamp_non_english (12 in this pass)"}
+{"t": 1796218748.0713153, "ist": "19:09:08", "ev": "beat", "d": "p2w.py: scoring 15_stamp_on_scanned_page (2 in this pass)"}
+{"t": 1796218754.0402644, "ist": "19:09:14", "ev": "beat", "d": "p2w.py: scoring 17_three_column_widths_txtpo (4 in this pass)"}
+{"t": 1796218759.32859, "ist": "19:09:19", "ev": "beat", "d": "p2w.py: scoring 19_hanging_indent_txtpos (6 in this pass)"}
+{"t": 1796218764.5437155, "ist": "19:09:24", "ev": "beat", "d": "p2w.py: scoring 21_form_labels_x60_values_x3 (8 in this pass)"}
+{"t": 1796218888.3371043, "ist": "19:11:28", "ev": "beat", "d": "applying 18-displacement cell-box patch, build+convert"}
+{"t": 1796218930.3851666, "ist": "19:12:10", "ev": "beat", "d": "converting corpus on patched engine"}
+{"t": 1796219319.239307, "ist": "19:18:39", "ev": "beat", "d": "reverting patch to measure blast radius"}
+{"t": 1796220525.3418262, "ist": "19:38:45", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796220545.950646, "ist": "19:39:05", "ev": "beat", "d": "attempt.py: recording an attempt"}
