@@ -125,6 +125,17 @@ check are untouched by a rewrite of table cell boxes; a clinical protocol synops
 manifest, a two-table stack and a landscape page are not the same defect as a balance-sheet column
 of figures. This class has been worked as one thing for three runs and it is at least two.
 
+One of the twelve is structurally out of reach of any table construct: `70_magazine_drop_cap_photo_caption`
+has `docx_table_rows = 0` in `benchmarks/DISP-TABLE.csv` — there is no table in the document for a
+cell-box rewrite to touch. Its 18_displacement (Google med_dy +2.9, worst +3.3) is a paragraph, not a cell.
+
+Note also that `benchmarks/DISP-TABLE.csv` and `benchmarks/gverify/*.json` disagree on whether several
+of these documents currently fail 18 (`320_balance_sheet_statutory`, `341_shipping_manifest`,
+`403_crossword_puzzle` and `price-list-2col-dense-right-aligned` read `google_fail_18=False` in the
+CSV but are solo-18 in the stored check result). The counts above use `gverify/*.json`, the stored
+per-check result; the CSV is not reconciled with it and the next run should not treat the CSV's
+boolean as authoritative.
+
 ## What this means for the next run
 
 1. **Stop looking for a sub-predicate.** The 66-document accept set is homogeneous in the one
