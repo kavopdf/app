@@ -9,7 +9,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 15:11 |
+| started | 14:57 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -52,7 +52,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `23:11` attempt 30 on 60_text_column_right_edge -> lead
 - `23:54` attempt 25 on t01_word_accuracy -> kept (1/214 moved)
 - `23:55` attempt 24 on t12_word_invention -> lead (0/214 moved)
 - `01:11` attempt 184 on 18_displacement -> lead
@@ -77,6 +76,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `14:41` attempt 192 on 18_displacement -> lead (0/107 moved)
 - `14:41` cell-box patch gate-verified on today's tree; blocked only by the score pass
 - `14:48` attempt 34 on 60_text_column_right_edge -> lead
+- `16:05` attempt 35 on 60_text_column_right_edge -> lead
 
 ## Where the rest of the state lives
 

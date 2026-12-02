@@ -1,0 +1,58 @@
+--- a/tools/p2w-bench/verify_google.py
++++ b/tools/p2w-bench/verify_google.py
+@@ -2468,7 +2468,7 @@
+                    if abs(s.width - a.width) <= ANCHOR_RECT_TOL
+                    and abs(s.height - a.height) <= ANCHOR_RECT_TOL)
+ 
+-    def _box_moved(a, gshapes, sshapes):
++    def _box_moved(a, gshapes, sshapes, sp, gp, srs, grs):
+         """The source box, reproduced at its own SIZE somewhere else on the page.
+ 
+         This is the difference the check turns on, and it cannot be read off the run's
+@@ -2490,9 +2490,28 @@
+         (M1b). What distinguishes the two is not whether the size occurs but whether the
+         page still has AS MANY of them: a moved box leaves its size class the size it
+         was, a re-primitivised table destroys it.
++
++        THE POSITION TERM, which this test did not have. "The outline moved" is only true
++        if the source's rectangle is NOT still where the source put it. A box of the
++        source's size sitting on the source's own four corners is the box the text is
++        already in - same object, same place - and calling it "the outline is on the page,
++        somewhere else" is a false charge. Measured on the 45 real Google renders of
++        24 Nov (DOCS-ROOT-CAUSES-24NOV.md:747-780): of the 21 runs this branch convicted,
++        the 14 with no render box at all were false in 14 of 14 - the shape _box_moved
++        found was the source box in the source box's own place. The other 7, where the
++        render's box genuinely differs, stay convicted. `_same_object` - defined at :2449
++        and called nowhere before this change - supplies the "same object" half;
++        `_same_box` supplies the position.
+         """
+         if _class_count(a, gshapes) == 0:
+             return False
++        here = [s for s in gshapes
++                if abs(s.width - a.width) <= ANCHOR_RECT_TOL
++                and abs(s.height - a.height) <= ANCHOR_RECT_TOL
++                and _same_box(s, a)
++                and _same_object(a, s, sp, gp, srs, grs)]
++        if here:
++            return False
+         return _class_count(a, gshapes) >= _class_count(a, sshapes)
+ 
+     for si in range(min(src.page_count, gd.page_count)):
+@@ -2543,7 +2562,7 @@
+             gx = (min(gruns[j]["x"] for j in js) + max(gruns[j]["x1"] for j in js)) / 2.0
+             gy = (min(gruns[j]["y"] for j in js) + max(gruns[j]["y1"] for j in js)) / 2.0
+             if not bs:
+-                if _box_moved(sb, gshapes, sshapes):
++                if _box_moved(sb, gshapes, sshapes, sp, gp, sruns, gruns):
+                     moved += 1    # the outline is on the page, somewhere else
+                     n_judged += 1
+                     n_out += 1
+@@ -2616,7 +2635,7 @@
+                 # its own size, which is what _box_moved asks.
+                 dtx, dty = gx - sx, gy - sy
+                 if (abs(dtx) <= ANCHOR_TOL_PT and abs(dty) <= ANCHOR_TOL_PT
+-                        and _box_moved(sb, gshapes, sshapes)):
++                        and _box_moved(sb, gshapes, sshapes, sp, gp, sruns, gruns)):
+                     moved += 1
+                     n_judged += 1
+                     n_out += 1

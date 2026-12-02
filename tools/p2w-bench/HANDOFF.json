@@ -3,10 +3,6 @@
  "notes": [
   {
    "at": "11:02",
-   "text": "agent deployed: 18_displacement / A - measure Google's page-1 top drop on two solo-18 documents by Drive render"
-  },
-  {
-   "at": "11:02",
    "text": "agent deployed: 60_text_column_right_edge / A - root-cause the largest class with no verdict"
   },
   {
@@ -240,6 +236,10 @@
   {
    "at": "14:48",
    "text": "attempt 34 on 60_text_column_right_edge -> lead"
+  },
+  {
+   "at": "16:05",
+   "text": "attempt 35 on 60_text_column_right_edge -> lead"
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 31 item(s) you can close - run pending.py and take them in its order before the class below. Land the single-line cell-box patch: git apply tools/p2w-bench/patches/18-displacement-SINGLE-LINE-CELL-BOX-HALF-ROW-02DEC.patch, build (engine ffff788a45e8e14f), corpus-convert --ensure, score-slice the full corpus (~28 min), regress.py --stamp, then attempt.py --moved <n> --outcome kept. Both content legs already PASS on that engine (FINDINGS/18-displacement-CELLBOX-PATCH-GATE-VERIFIED-ON-TODAYS-TREE-02DEC-relay.md). Do NOT open 59-C as written - falsified 29 Nov.",

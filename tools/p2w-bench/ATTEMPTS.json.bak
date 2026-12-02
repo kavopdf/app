@@ -1079,20 +1079,9 @@
   ]
  },
  "60_text_column_right_edge": {
-  "attempts": 33,
+  "attempts": 34,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-28 13:38",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "txt: hoist a paragraph the model parked at the end back to its own top"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "DejaVu face map, measured through Google on 12 documents. The Verdana rename makes 60 PASS on 5 of 5 target documents (313, 302, 316, 370, 321) and makes 53_embedded_faces FAIL on all 12 - including 5",
-    "total": null
-   },
    {
     "at": "2026-11-28 13:38",
     "changed": {
@@ -1305,16 +1294,29 @@
     "outcome": "lead",
     "reason": "68 of 214 source PDFs are set in DejaVu faces Google Docs does not carry; the .docx declares DejaVuSerif faithfully and Google substitutes ArialMT, rendering the same words with the same breaks 15.2% ",
     "total": null
+   },
+   {
+    "at": "2026-12-02 14:48",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "Revert \"engine: rename DejaVu Serif to Libre Baskerville - 60_text_column_right_edge\""
+    },
+    "moved": 2,
+    "outcome": "lead",
+    "reason": "Rebuilt the uncommitted 01 Dec dejavuserif->Libre Baskerville rename; measured live in Google on 313 and 321, both 41/42 -> 42/42 (max right edge 480.1 -> 544.8 / 538.7 pt, 30/30 and 34/34 line texts ",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "7e16eb1",
+  "last_engine": "49afd2ea",
   "outcomes": [
+   "lead",
    "lead"
   ],
-  "reason": "68 of 214 source PDFs are set in DejaVu faces Google Docs does not carry; the .docx declares DejaVuSerif faithfully and Google substitutes ArialMT, rendering the same words with the same breaks 15.2% narrower (313_power_of_attorney: source max right 538.6 pt vs Google 480.1 pt, 30 of 30 line texts identical). 60_text_column_right_edge is therefore RIGHT, not a false positive, and 29 of its 48 corpus-wide failures are inside the 68. The w:spacing compensation was built and measured in Google and is byte-identically ignored (480.1 before and after; google_safe.py:78 already lists w:spacing-letter). Next: one-document test of a metric-twin face, then embedded font. See FINDINGS/DEJAVU-FACE-GOOGLE-SUBSTITUTES-02DEC-relay.md",
+  "reason": "Rebuilt the uncommitted 01 Dec dejavuserif->Libre Baskerville rename; measured live in Google on 313 and 321, both 41/42 -> 42/42 (max right edge 480.1 -> 544.8 / 538.7 pt, 30/30 and 34/34 line texts identical). Not committed: benchmarks/p2w.py scores an engine built from /scratch/work/p2w/repo, a stale clone, so the docx score table cannot be earned on the patched tree. Fix identified: P2W_ENGINE_SRC=/scratch/work/CS. Patch at PATCHES/DEJAVU-SERIF-LIBRE-BASKERVILLE-02DEC.patch.",
   "reasons": [
-   "68 of 214 source PDFs are set in DejaVu faces Google Docs does not carry; the .docx declares DejaVuSerif faithfully and Google substitutes ArialMT, rendering the same words with the same breaks 15.2% narrower (313_power_of_attorney: source max right 538.6 pt vs Google 480.1 pt, 30 of 30 line texts identical). 60_text_column_right_edge is therefore RIGHT, not a false positive, and 29 of its 48 corpus-wide failures are inside the 68. The w:spacing compensation was built and measured in Google and is byte-identically ignored (480.1 before and after; google_safe.py:78 already lists w:spacing-letter). Next: one-document test of a metric-twin face, then embedded font. See FINDINGS/DEJAVU-FACE-GOOGLE-SUBSTITUTES-02DEC-relay.md"
+   "68 of 214 source PDFs are set in DejaVu faces Google Docs does not carry; the .docx declares DejaVuSerif faithfully and Google substitutes ArialMT, rendering the same words with the same breaks 15.2% narrower (313_power_of_attorney: source max right 538.6 pt vs Google 480.1 pt, 30 of 30 line texts identical). 60_text_column_right_edge is therefore RIGHT, not a false positive, and 29 of its 48 corpus-wide failures are inside the 68. The w:spacing compensation was built and measured in Google and is byte-identically ignored (480.1 before and after; google_safe.py:78 already lists w:spacing-letter). Next: one-document test of a metric-twin face, then embedded font. See FINDINGS/DEJAVU-FACE-GOOGLE-SUBSTITUTES-02DEC-relay.md",
+   "Rebuilt the uncommitted 01 Dec dejavuserif->Libre Baskerville rename; measured live in Google on 313 and 321, both 41/42 -> 42/42 (max right edge 480.1 -> 544.8 / 538.7 pt, 30/30 and 34/34 line texts identical). Not committed: benchmarks/p2w.py scores an engine built from /scratch/work/p2w/repo, a stale clone, so the docx score table cannot be earned on the patched tree. Fix identified: P2W_ENGINE_SRC=/scratch/work/CS. Patch at PATCHES/DEJAVU-SERIF-LIBRE-BASKERVILLE-02DEC.patch."
   ]
  },
  "63_table_rows": {
