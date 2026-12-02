@@ -54,3 +54,12 @@ because it is free once the score pass is paid, not because it closes the class.
 unlanded move**. That was falsified on 29 Nov
 (`FINDINGS/29NOV-RELAY-THREE-CARRIED-CLAIMS-RE-VERIFIED-AND-ONE-FALSIFIED.md` §1): the `_box_moved`
 it describes no longer exists in that form. Do not open it as written.
+
+## CORRECTION, 02 Dec 18:56 (later the same day)
+
+**"The next run should land it because it is free once the score pass is paid" is withdrawn.** The
+blast radius in this file was counted on a seven-document sample; measured against the whole corpus,
+the patch changes `word/document.xml` on **67 of 214** documents, not a handful. See
+`FINDINGS/18-DISPLACEMENT-CELLBOX-MOVES-67-DOCUMENTS-NOT-A-HANDFUL-02DEC-fixer.md` for the
+revert/apply measurement and the list. Do not land it on the one-document Google proof: it needs a
+Google sample of the documents it actually moves.
