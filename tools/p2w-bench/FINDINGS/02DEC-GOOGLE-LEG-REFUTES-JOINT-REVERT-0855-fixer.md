@@ -70,3 +70,16 @@ repaired, and the cheapest repair is now a bounded, known list rather than a gue
     # per document: upload /scratch/output/probe-<name>.docx -> CREATE_FILE as
     # application/vnd.google-apps.document in the verify folder -> export PDF -> download
     # -> python3 tools/p2w-bench/gverify.py --collect <name> <workspace_path>
+
+## Corroboration: two runs measured this independently
+
+A second fixer run in the same 07:20 window (commit `2ad251b5`, report in `LAST-MESSAGE.md`) ran the same
+Google leg on its own engine build and reached the same answer — 0 of 8 improve, `text-held-twice-shadow-text`
+strictly worsens. Two independent Drive measurements agreeing on the same eight documents is the strongest
+form this number can take, and it is the reason the joint revert should not be re-run.
+
+That run then split the two hunks and measured each: **arm C (cell-fill disabled, row rung left at 10)** pays
+the debt 84 -> 31 with mean share5 7.2034 -> 6.6982 and `rank.py` reporting no regressions against baseline;
+arm B (row rung 0, cell-fill kept) is refused. See `FINDINGS/02DEC-ARM-C-PAYS-DEBT-84-TO-31-NOT-LANDED-fixer.md`
+and `FINDINGS/02DEC-ARM-C-CELLFILL-DISABLED.patch`. **Arm C, not the joint revert, is the live lead**, and it
+is blocked only on the txt engine fingerprint leg, not on Google.
