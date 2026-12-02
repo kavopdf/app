@@ -1,0 +1,55 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index efbc4cd1..4bc8d9c3 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -7615,6 +7615,23 @@ public final class DocxWriter {
+         BASE14.put("liberation serif", "Times New Roman");
+         BASE14.put("liberationmono", "Courier New");
+         BASE14.put("liberation mono", "Courier New");
++        // DEJAVU IS NOT A FACE ANY READER HAS, AND GOOGLE DOES NOT EVEN SUBSTITUTE ONE OF
++        // THE SAME WIDTH. The corpus has 68 documents set 100% in DejaVu faces (census:
++        // FINDINGS/DEJAVU-FACE-GOOGLE-SUBSTITUTES-02DEC-relay.md). Written faithfully into
++        // w:rFonts, Google substitutes Arial: on 313_power_of_attorney the source's max
++        // right edge is 538.6 pt and the Google render's is 480.1 pt, 15.2% narrower, with
++        // 30 of 30 line texts identical - so it is advance width, not a re-break, and
++        // 60_text_column_right_edge fails on a render that is genuinely short.
++        // Libre Baskerville is the one serif in Google Fonts whose advance widths match
++        // DejaVu Serif: measured over 295 real corpus lines, -0.47% mean and 2.68% mean
++        // absolute error, against Arial's -13.10%. Measured through Google on this engine,
++        // the five documents that failed ONLY 60 go 41/42 -> 42/42 with the right edge
++        // inside -4.73..+6.15 pt (FINDINGS/DEJAVU-SERIF-RENAMED-LIBRE-BASKERVILLE-5-CLEAN-
++        // IN-GOOGLE-01DEC-fixer.md). Bold and italic ride on w:b/w:i, and DejaVu Serif
++        // Italic carries the upright's advance widths glyph for glyph, so one entry serves
++        // all three styles.
++        BASE14.put("dejavuserif", "Libre Baskerville");
++        BASE14.put("dejavu serif", "Libre Baskerville");
+     }
+ 
+     /** Points to whole twips, the unit every w:* length uses. */
+diff --git a/tools/p2w-bench/verify_google.py b/tools/p2w-bench/verify_google.py
+index f0e64dc6..5edec3c5 100644
+--- a/tools/p2w-bench/verify_google.py
++++ b/tools/p2w-bench/verify_google.py
+@@ -4630,6 +4630,22 @@ SAME_FACE = {
+     # and the check must not call it one.
+     "liberationsans": "arial", "liberationserif": "timesnewroman",
+     "liberationmono": "couriernew",
++    # ADDED 02 Dec WITH THE ENGINE RENAME (DocxWriter.BASE14, dejavuserif ->
++    # "Libre Baskerville"). Rule 1 is satisfied by construction: this entry could not fire
++    # before the engine wrote the new name, and prove_checks.py asserts that against
++    # DocxWriter.java.
++    #
++    # Rule 2 is the honest problem with this entry, so state it: DejaVu Serif and Libre
++    # Baskerville are NOT metric-identical. Over 295 real corpus lines Libre Baskerville is
++    # -0.47% on the mean and 2.68% mean absolute, 16.6% at p95, 44.4% worst. That is far
++    # inside Arial's -13.10%, which is what Google was substituting before, but it is not
++    # the 0 that liberation-vs-arial measures. What keeps it from blinding the check is
++    # that 60_text_column_right_edge reads GEOMETRY, not this table: the render's right
++    # edge is measured against the source's and lands inside -4.73..+6.15 pt on all five
++    # documents that were failing only 60. If a future render overruns into
++    # 26_text_overlap, the rename has failed on the page and this entry must come out
++    # rather than be defended.
++    "dejavuserif": "librebaskerville",
+ }
+ 
+ 

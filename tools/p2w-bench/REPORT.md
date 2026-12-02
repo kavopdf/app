@@ -1,38 +1,40 @@
-# Fixer report - 2026-12-02 14:29
+# Fixer report - 2026-12-02 14:00
 
 ```
 # P2W Fixer - Run Report
 
-**02 Dec 2026 · slot 14:29 → running IST · 15 min**
+**02 Dec 2026 · slot 14:00 → running IST · 47 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
 ## Progress
 
-| Check-instances passing | **8495** of 9011 (94.3%) on 206 documents |
-| Check-instances still failing | **516** |
-| Kept attempts vs documents clean | **0** classes with a kept attempt, **60** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Check-instances passing | **8413** of 8927 (94.2%) on 204 documents |
+| Check-instances still failing | **514** |
+| Kept attempts vs documents clean | **0** classes with a kept attempt, **62** documents clean - a kept attempt is progress inside a class, not a finished document |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1 |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; run window: RUN.json says this run began at 14:00 vs TIMELINE.jsonl records the claim at 13:16, so the window was reset and the duration is short; subagents: 2 deployed vs no FINDINGS filename carries 60_tdejavu-font-, texttxtbx-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **0** — none |
-| **Fixed - Google, every applicable check** | **52** of the **206** re-measured on this engine - **0** of the 206 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **52** of the **204** re-measured on this engine - **2** of the 206 scored are still on an older engine, and **2** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 2 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 212 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (61 still open), not a new class |
+| Working on | `60_text_column_right_edge` - taken from the pending list (62 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `60_text_column_right_edge` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 14:41 | **lead** | 0/107 | single-line cell-box patch (patches/18-displacement-SINGLE-LINE-CELL-BOX-HALF-ROW-02DEC.patch) applies clean to HEAD 2d7332b4, builds (ffff788a), converts 214/214, and both content legs of regress.py |
+| 14:46 | **lead** | 2/None | Rebuilt the uncommitted 01 Dec dejavuserif->Libre Baskerville rename; measured live in Google on 313 and 321, both 41/42 -> 42/42 (max right edge 480.1 -> 544.8 / 538.7 pt, 30/30 and 34/34 line texts |
 
 ## Why nothing moved, in this run's own words
 
@@ -40,8 +42,6 @@
 
 ### The run before this one said
 
->
->
 > The 5 documents I picked all fail exactly one Google check, `60_text_column_right_edge`, so "if this works,
 > which documents become CLEAN" had a clean answer: five. What I found instead is that the check is correct
 > and the documents are genuinely wrong - Google renders their text 15 % narrower than the source because the
@@ -228,7 +228,7 @@
 
 | | |
 |:--|:--|
-| Measured | **1.2 h ago** |
+| Measured | **1.3 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -237,17 +237,20 @@
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `60_tdejavu-font-01` | which Google-available face matches DejaVu Serif/San | 14:47 | - | - |
+| `texttxtbx-01` | where body text becomes a wps:txbx and what it costs | 14:47 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 14:29 → running · 15 min |
+| Slot window | 14:00 → running · 47 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 29 |
-| Longest silence | **5.0 min** — from 14:33:20, after `engine built with cell-box patch; converting corpus` |
-| Silences over 2 min | 2 |
+| Tool beats | 68 |
+| Longest silence | **25.8 min** — from 14:01:00, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -255,17 +258,11 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `####` |
-| build - compiling the engine | **1 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `#######` |
-| report - the report and the chain | **2 min** | `####` |
-| other - not attributed to a tool | **3 min** | `#####` |
-
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
-
-- `building engine for 18_displacement single-line cell box (patch applies clean to HEAD)`
-- `checking gate for cell-box patch`
-- `18_displacement -> lead`
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| build - compiling the engine | **12 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `##############` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| report - the report and the chain | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -278,7 +275,7 @@ The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 30 item(s) you can close - run pending.py and take them in its order before the class below. Land the single-line cell-box patch: git apply tools/p2w-bench/patches/18-displacement-SINGLE-LINE-CELL-BOX-HALF-ROW-02DEC.patch, build (engine ffff788a45e8e14f), corpus-convert --ensure, score-slice the full corpus (~28 min), regress.py --stamp, then attempt.py --moved <n> --outcome kept. Both content legs already PASS on that engine (FINDINGS/18-displacement-CELLBOX-PATCH-GATE-VERIFIED-ON-TODAYS-TREE-02DEC-relay.md). Do NOT open 59-C as written - falsified 29 Nov.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 30 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
