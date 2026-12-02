@@ -1,31 +1,29 @@
-# Google verify - run report
+**gverify — 60 more documents measured through Google**
 
-**The classify stage is done; the stage is now `fix`.**
+This run took the plan's next 60 documents and every one of them scored; the batch produced no refusals. Corpus is 214 and the stage has not moved.
 
-All 214 documents in the corpus have a Google result on the engine in the tree (2d7332b40254490c): 206 scored, 8 refused on page count. 52 pass every check they were offered, 154 fail at least one.
+| | count |
+|---|---:|
+| measured through Google on this engine | 68 |
+| pass every check offered | 12 |
+| fail at least one check | 48 |
+| refused (page count) | 8 |
+| LibreOffice half on the same engine | 47 |
 
-I regenerated the Google defect class table from the committed results (35 rows), committed it, and pushed. The capability table already matched the current matrix exactly, so it needed no change.
+Top failing checks, from `gverify.py --report`:
 
-## Where the two renderers disagree
+| check | documents |
+|---|---:|
+| 18\_displacement | 29 |
+| 60\_text\_column\_right\_edge | 19 |
+| 04\_chars\_missing | 18 |
+| 59\_shape\_anchor | 16 |
+| 13\_text\_colours | 13 |
+| 45\_char\_accuracy | 10 |
+| 47\_margins | 9 |
 
-LibreOffice passes 88 of the 206 it scored; Google passes 52. The gap is the construct list a fixer works from.
+**Stage: measure-google.** 68 of 214 measured, next is 20 more through Google. Engine in the tree is e2e92d44fae74de4; Google has 60 of 206 pairs on it and LibreOffice 47 of 206, so the capability table is still not due.
 
-| check | Google fails | LibreOffice fails |
-|---|---:|---:|
-| `18_displacement` | 107 | 89 |
-| `04_chars_missing` | 54 | 2 |
-| `59_shape_anchor` | 49 | 39 |
-| `60_text_column_right_edge` | 48 | 15 |
-| `13_text_colours` | 32 | 1 |
-| `45_char_accuracy` | 32 | 1 |
-| `17_matched_runs` | 26 | 2 |
-| `47_margins` | 26 | 14 |
-| `44_header_footer` | 19 | 0 |
-| `26_text_overlap` | 19 | 3 |
-| `27_text_off_page` | 17 | 2 |
+Both halves were committed: benchmarks/gverify/ and benchmarks/gverify-lo/, which moved 48 documents onto the current engine this run.
 
-Constructs LibreOffice honours and Google drops: `44_header_footer` (19), `46_text_crossing_rule` (11), `10_font_sizes` (6), `23_line_pitch` (4), `32_stroke_lines` (4), `31_pages_lost_their_text` (1), `42_justification_edges` (1). The other direction is `14_filled_shapes`, which Google passes on 3 documents LibreOffice fails.
-
-## Next
-
-The fixer takes one class at a time. 154 documents still fail a check.
+One measurement worth recording: `GOOGLEDRIVE_CREATE_FILE` called from inside run_program failed on every attempt with "Failed to retrieve uploaded file content", while the identical call made directly as a tool call succeeded with the same staged key. The batch was therefore issued as direct calls, one per document, and the three-call flow in the brief (upload, create, download) held.
