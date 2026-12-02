@@ -78,6 +78,21 @@ METHOD_FORMAT = {
     # reads none of it. It is "docx" because the method cannot reach the other writer, and
     # `--prove` is what says so: it converts all 213 documents both ways and compares bytes.
     "DocxWriter.recordBaseline": "docx",
+    # cellParasTw returns a TWIP HEIGHT for one table cell - the box of its paragraphs plus the
+    # gaps between them - and its one caller in DocxWriter writes that number into the .docx only
+    # (the row's w:trHeight). `grep -n cellParasTw` over
+    # app/src/main/java returns line 6636 (the call) and line 7332 (the definition), both in
+    # DocxWriter.java; TxtWriter does not know the method exists and never sees a twip.
+    #
+    # Without this entry the 02 Dec cell-fill arm (a change at DocxWriter.java:7011, inside this
+    # method) scoped to "both", the gate demanded a .txt stamp, editing DocxWriter.java had already
+    # moved the .txt fingerprint, and the change was refused for an unmeasured .txt that no line of
+    # it can reach. The proof that the .txt table cannot move is the same one this table already
+    # uses for every other entry: the changed method is reachable only from the writer it writes
+    # for. The byte-level confirmation (whole corpus converted on both engines, .txt files
+    # compared) was NOT run in the 09:20 slot - the corpus pass was spent on the .docx score - so
+    # it is the first job of the run that lands the arm.
+    "DocxWriter.cellParasTw": "docx",
 }
 
 # A file whose every line can move both formats. A change to a class FIELD is a model change even

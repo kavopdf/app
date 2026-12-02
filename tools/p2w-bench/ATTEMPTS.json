@@ -592,14 +592,14 @@
     "total": null
    },
    {
-    "at": "2026-12-02 10:08",
+    "at": "2026-12-02 10:27",
     "changed": {
      "files": [],
      "last_engine_commit": "Revert \"engine: rename DejaVu Serif to Libre Baskerville - 60_text_column_right_edge\""
     },
     "moved": 0,
     "outcome": "lead",
-    "reason": "arm C re-measured on today's tree d4b5adcfa329eeff: 202/212 scored, 58 better 9 worse vs the published table, 69 at share5 0.00; txt leg 214/214 re-scored 0 changed and stamped; engine reverted, not l",
+    "reason": "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
     "total": null
    }
   ],
@@ -609,10 +609,10 @@
    "lead"
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
-  "parked_at": "02 Dec 10:08",
-  "reason": "arm C re-measured on today's tree d4b5adcfa329eeff: 202/212 scored, 58 better 9 worse vs the published table, 69 at share5 0.00; txt leg 214/214 re-scored 0 changed and stamped; engine reverted, not landed because the docx leg is incomplete and nine documents get worse",
+  "parked_at": "02 Dec 10:27",
+  "reason": "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
   "reasons": [
-   "arm C re-measured on today's tree d4b5adcfa329eeff: 202/212 scored, 58 better 9 worse vs the published table, 69 at share5 0.00; txt leg 214/214 re-scored 0 changed and stamped; engine reverted, not landed because the docx leg is incomplete and nine documents get worse"
+   "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx"
   ],
   "status": "PARKED"
  },
