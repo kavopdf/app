@@ -196,5 +196,5 @@
 | 02 Dec 08:50 | fixer | slot claimed - fixer running |
 | 02 Dec 10:08 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 02 Dec 10:11 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 02 Dec 11:06 | baseline | slot claimed - baseline running |
-| 02 Dec 12:48 | fixer | attempt t12_word_invention -> lead (3/? moved) |
+| 02 Dec 11:56 | fixer | slot claimed - fixer running |
+| 02 Dec 13:09 | fixer | attempt 18_displacement -> lead (0/? moved) |

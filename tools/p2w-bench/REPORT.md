@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-02 12:16
+# Fixer report - 2026-12-02 13:09
 
 ```
 # P2W Fixer - Run Report
 
-**02 Dec 2026 · slot 12:16 → running IST · 34 min**
+**02 Dec 2026 · slot 13:09 → running IST · 1 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; run window: RUN.json says this run began at 12:16 vs TIMELINE.jsonl records the claim at 11:06, so the window was reset and the duration is short; subagents: 1 deployed vs no FINDINGS filename carries t12_A-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - .txt age: measured 17.8 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 13:09 vs TIMELINE.jsonl records the claim at 11:56, so the window was reset and the duration is short; subagents: 2 deployed vs no FINDINGS filename carries txt A-02, rendB-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,14 +26,14 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `t12_word_invention` - taken from the pending list (58 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `t12_word_invention` by hand instead |
+| Working on | `-` - taken from the pending list (60 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 12:48 | **lead** | 3/None | glyph-claiming patch: t12 PASS on all 3 failing docs (verify_txt, old vs new engine on 16 docs); 9/10 watch-list docs byte-identical, 1 +1 char still clean, 3 horizontal-rules controls byte-identical. |
+| 13:09 | **lead** | 0/None | arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof |
 
 ## Why nothing moved, in this run's own words
 
@@ -197,7 +197,7 @@
 
 | | |
 |:--|:--|
-| Measured | **18 min ago** |
+| Measured | **17.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -208,17 +208,17 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `t12_A-02` | independent review of part (B): which documents lose | 12:31 | - | - |
+| `txt A-02` | is arm C txt leg real or a fingerprint artefact | 13:10 | - | - |
+| `rendB-02` | why the corpus pass cannot reach 212 | 13:11 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 12:16 → running · 34 min |
+| Slot window | 13:09 → running · 1 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 73 |
-| Longest silence | **4.9 min** — from 12:26:22, after `relay: deploying two agents` |
-| Silences over 2 min | 2 |
+| Tool beats | 16 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -226,16 +226,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| build - compiling the engine | **14 min** | `##########` |
-| report - the report and the chain | **1 min** | `#` |
-| other - not attributed to a tool | **12 min** | `#########` |
-
-The unattributed row is 10 distinct beat(s) that matched no phase. They said:
-
-- `relay: deploying two agents`
-- `relay: agent A landed, applying glyph patch`
-- `relay: txt leg measuring 214 with glyph patch`
+| record - attempt, handoff, class rows | **0 min** | `########` |
+| report - the report and the chain | **0 min** | `##############` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -248,7 +240,7 @@ The unattributed row is 10 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 28 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
