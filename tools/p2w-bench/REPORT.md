@@ -68,24 +68,29 @@
 
 > # Why nothing moved
 >
-> Not for want of a patch, and not for want of a proof. For want of a score pass that can finish.
+> The handoff said the first attempt was a same-pod A/B of the cell-box patch on the twelve documents where
+> it fires. The 18:56 finding said the revert/apply cycle costs "1.2-2.0 min each way" for 214 documents at
+> `-j 4`, which makes an A/B look like a ten-minute job with a 49-minute score pass behind it. So I did the
+> cheap half first: apply, build, convert, and time it.
 >
-> **The circle.** `p2w.py` keeps one LibreOffice result per document in `/scratch/work/p2w/dist2`, and
-> `rank.py` refuses to publish a table that holds fewer scores than the corpus expects. That directory
-> is on the pod. The pod dies with the run. Nothing in the tree seeds it - `benchmarks/` carries no DIST
-> files. So every run starts at `measured 0/213 remaining 213`.
+> The build is 39 s. The conversion is **not** 2 minutes: one 290 s call converted **54 of 214** documents
+> and reported `resuming`, which is 5.4 s/document and **19.2 minutes for the corpus**, paid twice for an
+> A/B. Add the 49-minute score pass and one side of the A/B is **68.8 minutes**; both sides is **137.6
+> minutes**, and a 90-minute slot cannot hold that. That is the arithmetic, and it is the first time it has
+> been done on a cold pod rather than inherited from a warm one.
 >
-> **The manifest cannot break the circle.** `corpus-changed.py --record` is the step that makes the
-> changed-only path cheap, and it refuses to rotate while changed documents have no verdict on the
-> current engine. On a fresh pod no document has a verdict, so it refuses, so `score-slice.py` does the
-> full pass, so the slot is gone. Measured this run: `REFUSED to record: 129 document(s) are listed as
-> changed and have no verdict on engine ffff788a45e8e14f`, manifest recorded 2026-11-29T04:25:21.
+> **So the run did not spend the rest of the slot on a half-measurement.** It reverted the engine change so
+> the tree carries no unlanded patch, wrote the arithmetic into
+> `FINDINGS/18-DISPLACEMENT-COLD-POD-CONVERSION-IS-19-MIN-02DEC-relay.md`, and recorded the attempt as a
+> lead with 0 moved. A measured construct, no document moved - stated plainly rather than dressed up.
 >
-> **The full pass cannot finish either.** 21 documents in a 290 s slice is 13.8 s/document, so 213 is
-> ~49 minutes of a 90-minute slot. The run before this one got to 202 of 213 and `rank.py` answered
-> `measured 202 document(s), the corpus expects 212` - twelve documents do not render inside the
-> per-document budget, so the pass tops out short of what rank requires. A store that cannot be
-> completed cannot be seeded, and a table that cannot be published cannot stamp an engine change.
+> **The correction matters more than the complaint, and it is arithmetic, not opinion.** The 18:56 finding
+> converted all 214 documents to answer "which documents does the patch move?". The question that decides a
+> landing is narrower: the **20 documents whose only stored Google failure is `18_displacement`**, read
+> straight out of `benchmarks/gverify/*.json`. Nineteen of them converted on the patched engine inside this
+> slot at 5.4 s each. Twenty documents is **1.8 minutes to convert and 4.6 to score**, so both sides of that
+> A/B plus a report is **24 minutes** - not 137. Convert the twenty, not the corpus, and the experiment four
+> runs have called unaffordable fits in a third of a slot with room for a second attempt.
 >
 > So the slot went to the one question that decides whether the patch in hand is even landable: how
 > many documents does it move? 67 of 214. That answer is worth more than a half-run score pass, because
@@ -242,7 +247,10 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-01` | timing probe: does delegate_task return in the backg | 20:36 | - | - |
+| `18_dB-01` | independent arithmetic check of the A/B conversion a | 20:36 | - | - |
 
 ## Timing
 
