@@ -379,20 +379,9 @@
   ]
  },
  "18_displacement": {
-  "attempts": 189,
+  "attempts": 190,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-01 00:14",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: cell-before deficit rule scaled by LINE_BASE (18) - corpus measured, no regression"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "three structural narrowings of the guarded row-pitch guard built and measured by blast radius (content hash, 214 docs each): last-page-only 2 docs, nothing-flows-after 4 docs, nothing-flows-after igno",
-    "total": null
-   },
    {
     "at": "2026-12-01 01:31",
     "changed": {
@@ -601,18 +590,31 @@
     "outcome": "lead",
     "reason": "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
     "total": null
+   },
+   {
+    "at": "2026-12-02 13:09",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "Revert \"engine: rename DejaVu Serif to Libre Baskerville - 60_text_column_right_edge\""
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof",
+    "total": null
    }
   ],
   "last": null,
   "last_engine": "49afd2ea",
   "outcomes": [
+   "lead",
    "lead"
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
   "parked_at": "02 Dec 10:27",
-  "reason": "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
+  "reason": "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
   "reasons": [
-   "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx"
+   "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
+   "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice)."
   ],
   "status": "PARKED"
  },
@@ -2043,20 +2045,9 @@
   ]
  },
  "t12_word_invention": {
-  "attempts": 24,
+  "attempts": 25,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-25 10:44",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "fixer: foot-band four-site patch - anchored running foot becomes flowed text"
-    },
-    "moved": 1,
-    "outcome": "lead",
-    "reason": "annotationRuns() reads /Contents from every annotation, not only FreeText+Stamp, and the :956 hoist lacks the drawnByAppearance guard its sibling loop at :947 has. Measured on 600: verify_txt 8/12 7 p",
-    "total": 1
-   },
    {
     "at": "2026-11-25 17:02",
     "changed": {
@@ -2265,7 +2256,27 @@
     "outcome": "lead",
     "reason": "P8 refuted: an empty /ToUnicode destination contributes no character - instrument-only it makes Prakashan WORSE (t01 98.5->93.0, t12 88->448) because the .txt carries the same chr(code) fallback, so d",
     "total": 214
+   },
+   {
+    "at": "2026-12-02 12:48",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "Revert \"engine: rename DejaVu Serif to Libre Baskerville - 60_text_column_right_edge\""
+    },
+    "moved": 3,
+    "outcome": "lead",
+    "reason": "glyph-claiming patch: t12 PASS on all 3 failing docs (verify_txt, old vs new engine on 16 docs); 9/10 watch-list docs byte-identical, 1 +1 char still clean, 3 horizontal-rules controls byte-identical.",
+    "total": null
    }
+  ],
+  "last": null,
+  "last_engine": "49afd2ea",
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "glyph-claiming patch: t12 PASS on all 3 failing docs (verify_txt, old vs new engine on 16 docs); 9/10 watch-list docs byte-identical, 1 +1 char still clean, 3 horizontal-rules controls byte-identical. Corpus-wide docx leg unmeasured.",
+  "reasons": [
+   "glyph-claiming patch: t12 PASS on all 3 failing docs (verify_txt, old vs new engine on 16 docs); 9/10 watch-list docs byte-identical, 1 +1 char still clean, 3 horizontal-rules controls byte-identical. Corpus-wide docx leg unmeasured."
   ]
  },
  "t13_amount_columns": {

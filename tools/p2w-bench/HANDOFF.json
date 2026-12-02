@@ -2,10 +2,6 @@
  "plan": "",
  "notes": [
   {
-   "at": "09:39",
-   "text": "attempt 176 on 18_displacement -> lead (0/214 moved)"
-  },
-  {
    "at": "09:40",
    "text": "agent deployed: T12-ANNOTATION-NARROWED-01DEC: rebuilt the annotationRuns patch, measured txt 209->210, one doc clean /  - "
   },
@@ -240,9 +236,13 @@
   {
    "at": "13:11",
    "text": "agent deployed: render budget / B - why the corpus pass cannot reach 212"
+  },
+  {
+   "at": "13:13",
+   "text": "attempt 191 on 18_displacement -> lead"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 28 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 29 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.",
  "agents": [
   {
    "id": "t12_A-01",
@@ -518,15 +518,10 @@
  ],
  "run": {
   "started": "11:56",
-  "ended": null,
-  "ended_how": null
+  "ended": "13:13",
+  "ended_how": "forced"
  },
  "history": [
-  {
-   "at": "12:16",
-   "how": "forced",
-   "plan": ""
-  },
   {
    "at": "12:42",
    "how": "forced",
@@ -620,6 +615,11 @@
   {
    "at": "10:32",
    "how": "released",
+   "plan": ""
+  },
+  {
+   "at": "13:13",
+   "how": "forced",
    "plan": ""
   }
  ],

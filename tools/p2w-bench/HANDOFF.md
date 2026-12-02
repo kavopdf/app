@@ -10,13 +10,13 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 11:56 |
-| ended | still running |
-| how it ended | - |
+| ended | 13:13 |
+| how it ended | forced |
 | plan | - |
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 28 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 29 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.
 
 ## Agents deployed and not yet accounted for
 
@@ -52,7 +52,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `19:53` attempt 183 on 18_displacement -> lead
 - `20:48` agent deployed: 00_page_count / A - root-cause the 8 page_count_refused documents: four mechanisms, Google implement
 - `20:48` agent deployed: 00_page_count / B - coalesce the hairline furniture paragraphs onto the page carrier: 63/47 -> one, 
 - `21:15` attempt 2 on 53_embedded_faces -> lead
@@ -77,6 +76,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `13:10` agent deployed: render budget / B - why the corpus pass cannot reach 212 - PER_DOC, rank floor, existing flags
 - `13:10` agent deployed: txt leg / A - is arm C txt leg real or a fingerprint artefact
 - `13:11` agent deployed: render budget / B - why the corpus pass cannot reach 212
+- `13:13` attempt 191 on 18_displacement -> lead
 
 ## Where the rest of the state lives
 

@@ -3,12 +3,13 @@
   "txt A-02",
   "rendB-02"
  ],
- "attempts": 2,
+ "attempts": 1,
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "13:13",
+ "ended_ts": 1796197436.8479526,
  "kept": 0,
- "started": "13:09",
- "started_ts": 1796197166.0550823,
- "window_for_claim": 1796197166.0550823
+ "started": "11:56",
+ "started_ts": 1796192760.0,
+ "window_for_claim": 1796192760.0,
+ "class": "18_displacement"
 }
