@@ -379,9 +379,20 @@
   ]
  },
  "18_displacement": {
-  "attempts": 201,
+  "attempts": 200,
   "first_seen": null,
   "history": [
+   {
+    "at": "2026-12-01 14:39",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: an annotation's words are page text only when a reader paints them"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "Three Google-measured probes on 341_shipping_manifest via probe-docx.sh (25-36s each). (A) engine FOOT_ROOM_MIN_TW 100->60 admits the rung on all 25 rows and emits trHeight 250 instead of 260: Google ",
+    "total": null
+   },
    {
     "at": "2026-12-01 18:13",
     "changed": {
@@ -590,17 +601,6 @@
     "outcome": "lead",
     "reason": "scoped cell-box half-row rewrite measured in Google on the 6 remaining solo-18 documents as a paired HEAD-vs-patched experiment (12 renders): 0 became clean, eway-bill lost a check (41/42 -> 40/42), G",
     "total": null
-   },
-   {
-    "at": "2026-12-03 03:17",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "Revert \"engine: rename DejaVu Serif to Libre Baskerville - 60_text_column_right_edge\""
-    },
-    "moved": 1,
-    "outcome": "lead",
-    "reason": "cell-box half-row + a measured row-height charge lands bus-timetable-station-left-times-right 41/42 -> 42/42 in Google (6-document paired HEAD-vs-patched render, 18 renders this slot). The mechanism i",
-    "total": null
    }
   ],
   "last": null,
@@ -619,12 +619,11 @@
    "lead",
    "lead",
    "lead",
-   "lead",
    "lead"
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
   "parked_at": "02 Dec 10:27",
-  "reason": "cell-box half-row + a measured row-height charge lands bus-timetable-station-left-times-right 41/42 -> 42/42 in Google (6-document paired HEAD-vs-patched render, 18 renders this slot). The mechanism is measured, not guessed: source row pitch 16.40 pt, Google lays 16.48 pt, 32 rows = 2.56 pt of drift, and w:hRule=exact leaves it byte-identical. The class cannot be landed this slot: the patch moves the engine fingerprint, so the gate needs a full corpus re-convert + a 43-min score pass and the slot has 40 min left. Patch saved at patches/18-displacement-CELLBOX-PLUS-ROW-CHARGE-LANDS-BUS-TIMETABLE-03DEC.patch, reapplies clean on HEAD, app/ is clean. NEXT RUN: apply it, run pod-prep + score-slice to DONE + rank.py + regress --stamp --only docx, then regress --check and stamp the 8 solo-18 verdicts. Whole-corpus Google cost UNMEASURED - the 3 known cell-box cost documents (71_invoice, salary-slip, purchase-order) are the ones to render first. Evidence: FINDINGS/18-displacement-CELLBOX-HALF-ROW-REFUTED-ON-THE-SOLO-18-SET-6DOCS-12GOOGLE-RENDERS-03DEC-fixer.md",
+  "reason": "scoped cell-box half-row rewrite measured in Google on the 6 remaining solo-18 documents as a paired HEAD-vs-patched experiment (12 renders): 0 became clean, eway-bill lost a check (41/42 -> 40/42), Google _net -1.00 against a gate that needs +3.35. The construct translates a baseline, so it moves med_dy (bus-timetable 4.2->1.2) and leaves worst_dy, and 18_displacement judges both. Not landable; lead closed. FINDINGS/18-displacement-CELLBOX-HALF-ROW-REFUTED-ON-THE-SOLO-18-SET-6DOCS-12GOOGLE-RENDERS-03DEC-fixer.md",
   "reasons": [
    "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
    "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
@@ -637,8 +636,7 @@
    "full-corpus score pass on the single-line cell-box patch (engine ffff788a): 213/213 measured, rank OK vs baseline, stamped, then regress.py --check named 2 REGRESSION(S) - 71_invoice_space_aligned_no_rules 26.99->28.70 and purchase-order 14.34->14.97 share@5. The patch was previously believed regression-free only because the gate was blind on the engine stamp. Reverted; next lever is a predicate that keeps 74's 30 half-row boxes and drops the collateral.",
    "byte blast radius of scoped+!cellPlaced vs HEAD: 4/214 changed, the proven win 74_balance_sheet is NOT among them - variant refuted; and cell-level diff shows the construct raises the LibreOffice baseline 4.4-6.7pt on every rewritten cell by design, so no sub-predicate can make it LibreOffice-neutral. No score pass spent.",
    "footRoom drop on the pitch-bound row rung: 341's Google geometry byte-identical (260->250 on all 25 rows, med_dy 2.4 worst 21.4 unchanged) because w:trHeight hRule=atLeast makes the declaration a floor and 341's content is above it. 306 table 2 did move (worst_dy 6.6->3.6) and still fails. Engine reverted, nothing landed.",
-   "scoped cell-box half-row rewrite measured in Google on the 6 remaining solo-18 documents as a paired HEAD-vs-patched experiment (12 renders): 0 became clean, eway-bill lost a check (41/42 -> 40/42), Google _net -1.00 against a gate that needs +3.35. The construct translates a baseline, so it moves med_dy (bus-timetable 4.2->1.2) and leaves worst_dy, and 18_displacement judges both. Not landable; lead closed. FINDINGS/18-displacement-CELLBOX-HALF-ROW-REFUTED-ON-THE-SOLO-18-SET-6DOCS-12GOOGLE-RENDERS-03DEC-fixer.md",
-   "cell-box half-row + a measured row-height charge lands bus-timetable-station-left-times-right 41/42 -> 42/42 in Google (6-document paired HEAD-vs-patched render, 18 renders this slot). The mechanism is measured, not guessed: source row pitch 16.40 pt, Google lays 16.48 pt, 32 rows = 2.56 pt of drift, and w:hRule=exact leaves it byte-identical. The class cannot be landed this slot: the patch moves the engine fingerprint, so the gate needs a full corpus re-convert + a 43-min score pass and the slot has 40 min left. Patch saved at patches/18-displacement-CELLBOX-PLUS-ROW-CHARGE-LANDS-BUS-TIMETABLE-03DEC.patch, reapplies clean on HEAD, app/ is clean. NEXT RUN: apply it, run pod-prep + score-slice to DONE + rank.py + regress --stamp --only docx, then regress --check and stamp the 8 solo-18 verdicts. Whole-corpus Google cost UNMEASURED - the 3 known cell-box cost documents (71_invoice, salary-slip, purchase-order) are the ones to render first. Evidence: FINDINGS/18-displacement-CELLBOX-HALF-ROW-REFUTED-ON-THE-SOLO-18-SET-6DOCS-12GOOGLE-RENDERS-03DEC-fixer.md"
+   "scoped cell-box half-row rewrite measured in Google on the 6 remaining solo-18 documents as a paired HEAD-vs-patched experiment (12 renders): 0 became clean, eway-bill lost a check (41/42 -> 40/42), Google _net -1.00 against a gate that needs +3.35. The construct translates a baseline, so it moves med_dy (bus-timetable 4.2->1.2) and leaves worst_dy, and 18_displacement judges both. Not landable; lead closed. FINDINGS/18-displacement-CELLBOX-HALF-ROW-REFUTED-ON-THE-SOLO-18-SET-6DOCS-12GOOGLE-RENDERS-03DEC-fixer.md"
   ],
   "status": "PARKED"
  },

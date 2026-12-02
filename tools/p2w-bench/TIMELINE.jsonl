@@ -3151,3 +3151,17 @@
 {"t": 1796250485.7039604, "ist": "03:58:05", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796250488.813045, "ist": "03:58:08", "ev": "beat", "d": "t12 A-only: committing the measured change"}
 {"t": 1796250492.0673826, "ist": "03:58:12", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796250494.6254327, "ist": "03:58:14", "ev": "attempt", "d": "t12_word_invention -> kept"}
+{"t": 1796250494.7502253, "ist": "03:58:14", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796250494.844064, "ist": "03:58:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796250495.5110152, "ist": "03:58:15", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796250735.7142773, "ist": "04:02:15", "ev": "beat", "d": "t12 A-only: collecting the two Google exports"}
+{"t": 1796250805.5121253, "ist": "04:03:25", "ev": "beat", "d": "t12 A-only: blast-radius proof - hashing document.xml on the patched engine"}
+{"t": 1796250807.95644, "ist": "04:03:27", "ev": "beat", "d": "t12 A-only: building HEAD (unpatched) for the blast-radius control"}
+{"t": 1796250811.6030314, "ist": "04:03:31", "ev": "beat", "d": "t12 A-only: building HEAD~1 control"}
+{"t": 1796250827.151466, "ist": "04:03:47", "ev": "beat", "d": "t12 A-only: control build (unpatched HEAD~2)"}
+{"t": 1796250864.5709302, "ist": "04:04:24", "ev": "beat", "d": "t12 A-only: converting corpus on the control engine"}
+{"t": 1796251140.3417768, "ist": "04:09:00", "ev": "beat", "d": "t12 A-only: finishing the control conversion"}
+{"t": 1796251217.5470462, "ist": "04:10:17", "ev": "beat", "d": "t12 A-only: restoring the patched engine"}
+{"t": 1796251254.0175712, "ist": "04:10:54", "ev": "beat", "d": "t12 A-only: reconverting on the patched engine to leave the pod measured"}
+{"t": 1796251596.5335672, "ist": "04:16:36", "ev": "beat", "d": "t12 A-only: committing the finding and the two Google results"}

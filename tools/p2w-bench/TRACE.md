@@ -6,15 +6,6 @@
 | 28 Nov 09:41 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 28 Nov 09:44 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 28 Nov 09:53 | fixer | attempt | t09_page_furniture -> lead (0/? moved) |
-| 29 Nov 09:59 | fixer | build-engine | engine unchanged, compile skipped |
-| 29 Nov 10:04 | fixer | build-engine | started |
-| 29 Nov 10:04 | fixer | build-engine | engine unchanged, compile skipped |
-| 29 Nov 10:08 | fixer | build-engine | started |
-| 29 Nov 10:08 | fixer | build-engine | engine unchanged, compile skipped |
-| 29 Nov 10:13 | fixer | build-engine | started |
-| 29 Nov 10:13 | fixer | build-engine | engine unchanged, compile skipped |
-| 29 Nov 10:18 | fixer | build-engine | started |
-| 29 Nov 10:18 | fixer | build-engine | engine unchanged, compile skipped |
 | 29 Nov 10:23 | fixer | build-engine | started |
 | 29 Nov 10:23 | fixer | build-engine | engine unchanged, compile skipped |
 | 29 Nov 10:28 | fixer | build-engine | started |
@@ -406,3 +397,12 @@
 | 03 Dec 03:46 | fixer | build-engine | engine unchanged, compile skipped |
 | 03 Dec 03:50 | fixer | build-engine | started |
 | 03 Dec 03:50 | fixer | build-engine | engine unchanged, compile skipped |
+| 03 Dec 03:58 | fixer | attempt | t12_word_invention -> kept (2/214 moved) |
+| 03 Dec 04:03 | fixer | build-engine | started |
+| 03 Dec 04:03 | fixer | build-engine | engine unchanged, compile skipped |
+| 03 Dec 04:03 | fixer | build-engine | started |
+| 03 Dec 04:03 | fixer | build-engine | engine unchanged, compile skipped |
+| 03 Dec 04:03 | fixer | build-engine | started |
+| 03 Dec 04:04 | fixer | build-engine | engine built in 36s |
+| 03 Dec 04:10 | fixer | build-engine | started |
+| 03 Dec 04:10 | fixer | build-engine | engine built in 34s |

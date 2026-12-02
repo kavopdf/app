@@ -1,4 +1,3 @@
-| 29 Nov 05:38 | fixer | attempt 18_displacement -> kept (1/? moved) |
 | 29 Nov 06:05 | fixer | slot claimed - fixer running |
 | 29 Nov 06:48 | fixer | attempt t12_word_invention -> lead (0/4 moved) |
 | 29 Nov 06:48 | fixer | attempt t01_word_accuracy -> lead (0/1 moved) |
@@ -198,3 +197,4 @@
 | 03 Dec 02:04 | fixer | slot claimed - fixer running |
 | 03 Dec 02:31 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 03 Dec 03:17 | fixer | slot claimed - fixer running |
+| 03 Dec 03:58 | fixer | attempt t12_word_invention -> kept (2/214 moved) |
