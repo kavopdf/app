@@ -81,3 +81,20 @@ which is now known to be refused.
 **not** committed: the patch is not in the tree, so a table on its engine would be a stamp for an engine
 that is not there. Re-earning it costs ~28 minutes of `score-slice`, and it is only worth re-earning on a
 predicate that has been changed.
+
+## Independent replication, same slot, different engine
+
+`FINDINGS/18-DISPLACEMENT-CELLBOX-SCOPED-WHOLE-CORPUS-AND-GOOGLE-02DEC.md` (22:34, a concurrent run in
+this slot) measured the *scoped* patch on engine `e3cd1f96ed3be97a` and named six regressions summing
++3.96 share@5. Two of its six are the two this run named on the *unscoped* patch and engine
+`ffff788a45e8e14f`, with identical before/after pairs:
+
+| document | this run (`ffff788a`, unscoped) | the 22:34 run (`e3cd1f96`, scoped) |
+|:--|:--|:--|
+| `71_invoice_space_aligned_no_rules` | 26.99 -> 28.70 (+1.71) | 26.99 -> 28.70 (+1.71) |
+| `purchase-order` | 14.34 -> 14.97 (+0.63) | 14.34 -> 14.97 (+0.63) |
+
+Two engines, two predicates, the same two documents, the same numbers to the second decimal. The cost is
+a property of the construct, not of the predicate's width — which is why narrowing the predicate did not
+remove it, and why the 22:34 run's Google sample (one document +1.00, three at 0.00) is the evidence that
+closes the patch rather than the LibreOffice delta.
