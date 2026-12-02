@@ -379,20 +379,9 @@
   ]
  },
  "18_displacement": {
-  "attempts": 198,
+  "attempts": 199,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-01 13:32",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: an annotation's words are page text only when a reader paints them"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "dither of trHeight (240,240,260) built and measured: dy span 26.50->3.74pt, slope 0.036->0.0003, but a pre-existing constant -4pt offset puts every run out (46/47->41/42); offset and slope must land t",
-    "total": null
-   },
    {
     "at": "2026-12-01 13:40",
     "changed": {
@@ -601,6 +590,17 @@
     "outcome": "lead",
     "reason": "byte blast radius of scoped+!cellPlaced vs HEAD: 4/214 changed, the proven win 74_balance_sheet is NOT among them - variant refuted; and cell-level diff shows the construct raises the LibreOffice base",
     "total": 214
+   },
+   {
+    "at": "2026-12-03 02:31",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "Revert \"engine: rename DejaVu Serif to Libre Baskerville - 60_text_column_right_edge\""
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "footRoom drop on the pitch-bound row rung: 341's Google geometry byte-identical (260->250 on all 25 rows, med_dy 2.4 worst 21.4 unchanged) because w:trHeight hRule=atLeast makes the declaration a floo",
+    "total": null
    }
   ],
   "last": null,
@@ -617,11 +617,12 @@
    "lead",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
   "parked_at": "02 Dec 10:27",
-  "reason": "byte blast radius of scoped+!cellPlaced vs HEAD: 4/214 changed, the proven win 74_balance_sheet is NOT among them - variant refuted; and cell-level diff shows the construct raises the LibreOffice baseline 4.4-6.7pt on every rewritten cell by design, so no sub-predicate can make it LibreOffice-neutral. No score pass spent.",
+  "reason": "footRoom drop on the pitch-bound row rung: 341's Google geometry byte-identical (260->250 on all 25 rows, med_dy 2.4 worst 21.4 unchanged) because w:trHeight hRule=atLeast makes the declaration a floor and 341's content is above it. 306 table 2 did move (worst_dy 6.6->3.6) and still fails. Engine reverted, nothing landed.",
   "reasons": [
    "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
    "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
@@ -632,7 +633,8 @@
    "Google sample of the documents the patch moves: 390_wide_data_appendix 44/47 -> 43/47, newly fails 18_displacement; bus-timetable unchanged 41/42; 74_balance_sheet 42/42. Patch not landed - Google regression.",
    "scoped cell-box rewrite (cols<=10 && totalTw<=12000) measured in Google Docs on the two documents that decide it: 74_balance_sheet 41/42 -> 42/42 PASS, 390_wide_data_appendix 44/47 unchanged check-for-check (the document that refuted the unscoped patch). Corpus score pass and regress.py --check not run: 28 min pass, 21 min left. Patch preserved at patches/18-displacement-CELLBOX-SCOPED-NARROW-TABLES-02DEC-relay.patch",
    "full-corpus score pass on the single-line cell-box patch (engine ffff788a): 213/213 measured, rank OK vs baseline, stamped, then regress.py --check named 2 REGRESSION(S) - 71_invoice_space_aligned_no_rules 26.99->28.70 and purchase-order 14.34->14.97 share@5. The patch was previously believed regression-free only because the gate was blind on the engine stamp. Reverted; next lever is a predicate that keeps 74's 30 half-row boxes and drops the collateral.",
-   "byte blast radius of scoped+!cellPlaced vs HEAD: 4/214 changed, the proven win 74_balance_sheet is NOT among them - variant refuted; and cell-level diff shows the construct raises the LibreOffice baseline 4.4-6.7pt on every rewritten cell by design, so no sub-predicate can make it LibreOffice-neutral. No score pass spent."
+   "byte blast radius of scoped+!cellPlaced vs HEAD: 4/214 changed, the proven win 74_balance_sheet is NOT among them - variant refuted; and cell-level diff shows the construct raises the LibreOffice baseline 4.4-6.7pt on every rewritten cell by design, so no sub-predicate can make it LibreOffice-neutral. No score pass spent.",
+   "footRoom drop on the pitch-bound row rung: 341's Google geometry byte-identical (260->250 on all 25 rows, med_dy 2.4 worst 21.4 unchanged) because w:trHeight hRule=atLeast makes the declaration a floor and 341's content is above it. 306 table 2 did move (worst_dy 6.6->3.6) and still fails. Engine reverted, nothing landed."
   ],
   "status": "PARKED"
  },
