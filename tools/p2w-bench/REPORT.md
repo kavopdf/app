@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 04:56 → running IST · 27 min**
+**03 Dec 2026 · slot 04:56 → running IST · 28 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -40,6 +40,9 @@
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
+### The run before this one said
+
+
 ## The txt
 
 | | |
@@ -59,7 +62,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 04:56 → running · 27 min |
+| Slot window | 04:56 → running · 28 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 34 |
 | Longest silence | **9.7 min** — from 05:13:57, after `lastmessage.py: running report.py for the numbers` |
