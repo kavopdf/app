@@ -1,5 +1,4 @@
 
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
 # P2W Fixer - Run Report
 
 **03 Dec 2026 · slot 04:56 → running IST · 28 min**
@@ -150,7 +149,7 @@ one. The fillable twin scores 131 missing, so 4 of its characters are **not** th
 
 | | |
 |:--|:--|
-| Slot window | 04:56 → running · 28 min |
+| Slot window | 04:56 → running · 29 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 34 |
 | Longest silence | **9.7 min** — from 05:13:57, after `lastmessage.py: running report.py for the numbers` |
