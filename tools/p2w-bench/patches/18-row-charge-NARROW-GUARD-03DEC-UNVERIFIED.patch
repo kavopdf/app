@@ -1,0 +1,49 @@
+UNVERIFIED - NOT COMPILED, NOT MEASURED. Derived 3 Dec by a sub-agent from an instrumented run of
+the engine over all 214 PDFs; the separation it claims is measured for the six documents named below
+and NOT for the other nine regressions. Compile it, run the six documents, then the corpus pass.
+
+The condition to insert (before `inner.append("<w:tr>");`), with a pre-pass above the row loop:
+
+    boolean rulelessTable  = szRuleTop == 0 && szRuleInside == 0 && szRuleBottom == 0;
+    boolean sepFreeTable   = true;
+    if (t.rowStroke != null)
+        for (int i = 1; i < keepRows && i < t.rowStroke.length; i++) {
+            float[] sep = t.rowStroke[i];
+            if (sep != null && szOf(sep[0]) != szRuleInside) { sepFreeTable = false; break; }
+        }
+    boolean evenPitchTable = exactRows && keepRows >= 8;
+    if (evenPitchTable) {
+        long pitch0 = Math.round((rowEdge[1] - rowEdge[0]) * TWIPS_PER_PT);
+        for (int r = 1; r < keepRows; r++)
+            if (Math.round((rowEdge[r + 1] - rowEdge[r]) * TWIPS_PER_PT) != pitch0) {
+                evenPitchTable = false; break;
+            }
+    }
+    boolean rowChargeTable = rulelessTable && sepFreeTable && evenPitchTable;
+
+    ... and in the row loop:
+    if (rowChargeTable && rowCapTw < 0 && ctx.squeeze == 1f && !t.recut
+            && rowTwHere > 0 && rowHeightTw == rowTwHere) {
+        rowHeightTw = Math.max(1, rowHeightTw - 2);
+    }
+
+MEASURED EVIDENCE for the separation (engine model, all 214 PDFs dumped):
+
+  document                         rows  distinct pitch tw      rules sz     separator   fires
+  bus-timetable-station-left-...    33   {328}                 0/0/0        none        YES
+  341_shipping_manifest             25   {260}                 3/3/3        ruled       no
+  324_loan_amortisation_schedule    41   {260}                 3/3/3        ruled       no
+  330_cad_drawing_sheet            4, 8  {240,260,220}/{260,300} 3/3/3      ruled       no
+  salary-slip-corporate            6,9,7  mixed                4/4/4,0/0/0  none        no
+  68_journal_wide_table_spanning     7   {380}                 0/0/0        row 5 sz 6  no
+
+Two corrections this derivation produced, both worth keeping:
+  * bus-timetable's table is 33 rows, not 32 - the header row shares the 16.40 pt pitch, so the drift
+    at the foot is 33 x 0.08 = 2.64 pt.
+  * bus-timetable carries 32 rowStroke entries and still draws no separator, because all 32 are
+    rejected against the table's nil insideH. A test on the stroke's PRESENCE would wrongly refuse
+    the one document the charge fixes; the test must be on the stroke's WEIGHT.
+
+NOT DONE, and it is the whole of what is left: compile it; re-run the six documents above in Google
+to confirm bus-timetable still reaches 42/42 and that 68_journal is untouched; evaluate the predicate
+against the other nine regressions of the 3 Dec gate refusal; then the corpus pass (~30 min).

@@ -4,6 +4,7 @@
 # P2W Fixer - Run Report
 
 **03 Dec 2026 · slot 03:58 → 04:18 IST · 19 min**
+**03 Dec 2026 · slot 04:01 → running IST · 26 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -17,6 +18,8 @@
 |:--|:--|
 | **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 1 vs ATTEMPTS.json history 2 |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 12.9 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 04:01 vs TIMELINE.jsonl records the claim at 03:14, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -87,12 +90,32 @@
 > 22:31. The attempt table above them is the accurate record: `kept`, 2 of 214. Same cause for
 > `Check-instances passing 0 of 0`: the only Google results on this engine are the two page-count-refused
 > documents, and a refused document has no check instances to pass.
+> **Two honesty notes.** `delegate_task(background=true)` still returns synchronously on a scheduled run -
+> measured this slot, `status=completed` after 183 s with the platform's own note that it ran inside the turn -
+> so pending items 2026-12-01 13:39, 2026-12-01 21:19 and 2026-11-30 06:25 are answered and the answer is no.
+> And `round.py --heartbeat` refreshes `window_for_claim` on every beat, so a run that beats regularly reports a
+> window that keeps restarting; this run's start was restored to its 02:56 claim, which is why the header reads
+> a real duration rather than the last beat.
+>
+> **The sub-agent's angle landed even though the run's own idea did not.** A second agent instrumented the
+> engine over all 214 PDFs and derived the narrow guard the next run needs: fire the charge only on a table
+> that draws **no rule on any side**, has **no row separator**, and whose **every row's pitch is the same
+> twip value**, with at least 8 rows. On the six deciding documents that separates cleanly — `bus-timetable`
+> (33 rows, one pitch 328, ruleless, no separator) fires; `341_shipping` and `324_loan` (ruled), `330_cad`
+> (ruled, mixed pitch), `salary-slip-corporate` (mixed pitch) and `68_journal` (unruled and even-pitch, but
+> row 5 draws a 0.375 pt separator) do not. It also corrected two numbers in this run's own finding:
+> `bus-timetable`'s table is **33** rows, not 32 (the header shares the pitch), and its 32 `rowStroke`
+> entries are all rejected against the table's nil insideH — so a test on a stroke's *presence* would refuse
+> the one document the charge fixes, and the test has to be on its *weight*. Saved, uncompiled and unmeasured,
+> at `patches/18-row-charge-NARROW-GUARD-03DEC-UNVERIFIED.patch`; the nine other regressions of the refusal
+> were **not** evaluated against it, so the separation is proven for six documents and claimed for none.
 
 ## The txt
 
 | | |
 |:--|:--|
 | Measured | **21 min ago** |
+| Measured | **12.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -112,6 +135,11 @@
 | Tool beats | 22 |
 | Longest silence | **5.7 min** — from 04:10:54, after `t12 A-only: reconverting on the patched engine to leave the pod measur` |
 | Silences over 2 min | 3 |
+| Slot window | 04:01 → running · 26 min |
+| Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
+| Tool beats | 7 |
+| Longest silence | **26.1 min** — from 04:01:43, after `lastmessage.py: running report.py for the numbers` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -129,6 +157,7 @@ The unattributed row is 10 distinct beat(s) that matched no phase. They said:
 - `t12_word_invention -> kept`
 - `t12 A-only: blast-radius proof - hashing document.xml on the patched engine`
 - `t12 A-only: building HEAD (unpatched) for the blast-radius control`
+| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change |

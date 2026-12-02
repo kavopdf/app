@@ -4,6 +4,11 @@
   "fixer_engine_at_claim": "49afd2ea",
   "fixer_last_beat": 1796251596.5341442,
   "fixer_started": 0,
+  "fixer_doing": "report final",
+  "fixer_doing_since": 1796252268.0214689,
+  "fixer_engine_at_claim": "49afd2ea",
+  "fixer_last_beat": 1796252268.0214696,
+  "fixer_started": 1796250669.158647,
   "history": [
     {
       "at": "2026-12-01 15:58",
