@@ -9,21 +9,19 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 04:00 |
+| started | 04:24 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 26 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-02 | 18_displacement | A | Name the five documents that newly fail 01_page_count under ROW-BORDER | 00:25 | expected by 01:20 | running |  |
-| 18_dB-01 | 18_displacement | B | Can the row-pitch correction be gated on magnitude - fire only where c | 00:25 | expected by 01:20 | landed | FINDINGS/18-displacement-STEP-IS-0.50PT-PER-ROW-EXACT-01DEC-fixer.md |
 | 18_dR-01 | 18_displacement | R | 18_displacement root cause: definition, 111-document population, 3 ran | 03:45 | 03:20 | running |  |
 | 18_dStatus-01 | 18_displacement | Explore | Determine the exact status of the guarded 30NOV row-pitch patch at HEA | 00:30 | a decision-ready apply/do-not-apply verdict | landed | FINDINGS/18_dStatus-01-ROW-PITCH-GUARDED-PATCH-STATUS-01DEC.md |
 | 18_dHalfpair-02 | 18_displacement | general-purpose | Build and measure a half-pair, no-fill-back variant of the row-pitch p | 00:31 | a variant that satisfies both renderers, or the measurement proving none can | landed | FINDINGS/18_dHalfpair-02-HALFPAIR-VARIANT-REFUTED-01DEC.md |
@@ -46,15 +44,14 @@ unfinished work, not as a result.
 | 00_pA-01 | 00_page_count | A | root-cause the 8 page_count_refused documents: four mechanisms, Google | 20:48 | 19:57 | running |  |
 | 00_pB-01 | 00_page_count | B | coalesce the hairline furniture paragraphs onto the page carrier: 63/4 | 20:48 | 20:22 | running |  |
 | 53_eA-01 | 53_embedded_faces | A | does 53 pass on the engine in the tree, and is there a change that mak | 21:17 | 21:11 | landed | FINDINGS/53-EMBEDDED-FACES-VERDICT-01DEC-agent.md |
+| 59-CA-01 | 59-C | A | What is 59-C (check-side, reported worth 15.1 clean documents)? Which  | 04:24 | expected by 05:10 | running |  |
+| pageB-01 | page-count-mismatch | B | The 8 documents gverify could not score because the page count did not | 04:24 | expected by 05:10 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `17:33` attempt 28 on 60_text_column_right_edge -> lead
-- `17:37` attempt 29 on 60_text_column_right_edge -> lead
-- `17:38` agent deployed: 60_text_column_right_edge / A - what DocxWriter does with a DejaVu face name and what Google substitutes for it
 - `17:38` agent deployed: 60_text_column_right_edge / B - whether word/fontTable.xml can satisfy 53_embedded_faces and what the check actu
 - `17:38` agent landed: 60_text_column_right_edge / A -> FINDINGS/60-vs-53-DEJAVU-SERIF-IS-UNSATISFIABLE-01DEC-fixer.md
 - `17:38` agent landed: 60_text_column_right_edge / B -> FINDINGS/60-vs-53-DEJAVU-SERIF-IS-UNSATISFIABLE-01DEC-fixer.md
@@ -76,7 +73,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `02:01` attempt 31 on 60_text_column_right_edge -> lead
 - `03:24` attempt 32 on 60_text_column_right_edge -> lead (0/213 moved)
 - `03:46` attempt 185 on 18_displacement -> lead
-- `05:01` attempt 186 on 18_displacement -> lead
+- `04:24` agent deployed: 59-C / A - What is 59-C (check-side, reported worth 15.1 clean documents)? Which check id, 
+- `04:24` agent deployed: page-count-mismatch / B - The 8 documents gverify could not score because the page count did not match: wh
+- `05:47` attempt 186 on 18_displacement -> lead
+- `05:47` attempt 187 on 18_displacement -> lead
 
 ## Where the rest of the state lives
 

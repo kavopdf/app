@@ -2,18 +2,6 @@
  "plan": "",
  "notes": [
   {
-   "at": "03:45",
-   "text": "agent deployed: 18_displacement / R - 18_displacement root cause: definition, 111-document population, 3 ranked engine"
-  },
-  {
-   "at": "04:33",
-   "text": "attempt 173 on 18_displacement -> kept"
-  },
-  {
-   "at": "05:29",
-   "text": "attempt 15 on 04_chars_missing -> lead"
-  },
-  {
    "at": "06:53",
    "text": "attempt 174 on 18_displacement -> lead"
   },
@@ -238,35 +226,24 @@
    "text": "attempt 185 on 18_displacement -> lead"
   },
   {
-   "at": "05:01",
+   "at": "04:24",
+   "text": "agent deployed: 59-C / A - What is 59-C (check-side, reported worth 15.1 clean documents)? Which check id, "
+  },
+  {
+   "at": "04:24",
+   "text": "agent deployed: page-count-mismatch / B - The 8 documents gverify could not score because the page count did not match: wh"
+  },
+  {
+   "at": "05:47",
    "text": "attempt 186 on 18_displacement -> lead"
+  },
+  {
+   "at": "05:47",
+   "text": "attempt 187 on 18_displacement -> lead"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 26 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.",
  "agents": [
-  {
-   "id": "18_dA-02",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "Name the five documents that newly fail 01_page_count under ROW-BORDER-PAIR-GUARDED-30NOV.patch, and the specific element in each that pushes content onto an extra page - read off the exported Google PDF, not LibreOffice",
-   "expected": "expected by 01:20",
-   "deployed": "00:25",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-01T00:25"
-  },
-  {
-   "id": "18_dB-01",
-   "class": "18_displacement",
-   "angle": "B",
-   "question": "Can the row-pitch correction be gated on magnitude - fire only where ctx.flowTw plus the table height change still fits ctx.budgetTw - and would that keep 303 and 342 while dropping 370_offer_letter and 23_timetable_grid_txtpos? Read the engine source and answer with the exact code site",
-   "expected": "expected by 01:20",
-   "deployed": "00:25",
-   "status": "landed",
-   "finding": "FINDINGS/18-displacement-STEP-IS-0.50PT-PER-ROW-EXACT-01DEC-fixer.md",
-   "deployed_at": "2026-12-01T00:25",
-   "landed_at": "2026-12-01T14:40"
-  },
   {
    "id": "18_dR-01",
    "class": "18_displacement",
@@ -515,10 +492,32 @@
    "finding": "FINDINGS/53-EMBEDDED-FACES-VERDICT-01DEC-agent.md",
    "deployed_at": "2026-12-01T21:17",
    "landed_at": "2026-12-01T21:17"
+  },
+  {
+   "id": "59-CA-01",
+   "class": "59-C",
+   "angle": "A",
+   "question": "What is 59-C (check-side, reported worth 15.1 clean documents)? Which check id, which file, what does it assert, and what is the exact smallest change that makes it pass on the documents it fails - measured on 3 documents, not guessed. Write finding to FINDINGS/59C-CHECK-SIDE-AUDIT-02DEC-agentA.md and return its path plus the 3-document measurement.",
+   "expected": "expected by 05:10",
+   "deployed": "04:24",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-02T04:24"
+  },
+  {
+   "id": "pageB-01",
+   "class": "page-count-mismatch",
+   "angle": "B",
+   "question": "The 8 documents gverify could not score because the page count did not match: which documents, how many pages each side, and is one construct responsible? Write finding to FINDINGS/PAGECOUNT-MISMATCH-8-DOCS-CENSUS-02DEC-agentB.md and return path plus the census table.",
+   "expected": "expected by 05:10",
+   "deployed": "04:24",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-02T04:24"
   }
  ],
  "run": {
-  "started": "04:00",
+  "started": "04:24",
   "ended": null,
   "ended_how": null
  },
