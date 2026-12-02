@@ -52,7 +52,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `13:09` attempt 190 on 18_displacement -> lead
 - `13:10` agent deployed: txt leg / A - is arm C's txt leg real or a fingerprint artefact - static call-graph proof
 - `13:10` agent deployed: render budget / B - why the corpus pass cannot reach 212 - PER_DOC, rank floor, existing flags
 - `13:10` agent deployed: txt leg / A - is arm C txt leg real or a fingerprint artefact
@@ -77,6 +76,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `02:31` attempt 199 on 18_displacement -> lead
 - `03:12` attempt 200 on 18_displacement -> lead
 - `03:17` attempt 201 on 18_displacement -> lead
+- `04:01` attempt 202 on 18_displacement -> lead
 
 ## Where the rest of the state lives
 

@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 02:56 → running IST · 23 min**
+**03 Dec 2026 · slot 02:56 → running IST · 1h 05m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,7 +12,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; .txt age: measured 11.8 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 1 vs ATTEMPTS.json history 3; .txt age: measured 12.5 h ago vs nothing re-measures it on a schedule |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
@@ -23,8 +23,8 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (57 still open), not a new class |
-| Findings vs landing | **83** finding(s) on this class and **0** documents moved - writing is cheaper than landing, and nothing else says so |
+| Working on | `-` - taken from the pending list (57 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
@@ -32,8 +32,57 @@
 |--:|:--|--:|:--|
 | 03:12 | **lead** | 0/None | scoped cell-box half-row rewrite measured in Google on the 6 remaining solo-18 documents as a paired HEAD-vs-patched experiment (12 renders): 0 became clean, eway-bill lost a check (41/42 -> 40/42), G |
 | 03:17 | **lead** | 1/None | cell-box half-row + a measured row-height charge lands bus-timetable-station-left-times-right 41/42 -> 42/42 in Google (6-document paired HEAD-vs-patched render, 18 renders this slot). The mechanism i |
+| 04:01 | **lead** | 0/None | WHOLE-CORPUS GATE RESULT on the cell-box + row-charge patch: 213/213 converted on 0626fd6e11913c96 and scored in LibreOffice, rank.py published, regress.py --check named 15 REGRESSIONS (306 1.11->1.71 |
 
 ## Why nothing moved, in this run's own words
+
+> The one document that moved this slot - `bus-timetable-station-left-times-right`, 41/42 -> **42/42 in
+> Google** - was measured, landed, and **refused by the gate on a whole-corpus number**. That is the run.
+>
+> **The number.** The corpus was converted on the patched engine, scored 213/213 in LibreOffice, published by
+> `rank.py` and stamped, all inside this slot. `regress.py --check` answered **15 REGRESSION(S)** and
+> **REFUSED**. It buys one Google document and costs fifteen in the proxy - three of them (`341_shipping_manifest`
+> 0.00 -> 0.69, `324_loan_amortisation_schedule` 0.00 -> 1.36, `330_cad_drawing_sheet` 4.91 -> 6.10) were
+> **clean** documents that the change makes dirty. A change that takes a clean document and makes it dirty is
+> the clearest signal there is that the predicate is wrong, not that the gate is. Everything was reverted:
+> `app/`, `benchmarks/` and the engine stamp are at HEAD, the corpus is reconverted on HEAD, and
+> `regress.py --check` passes again.
+>
+> **What the run found, in one sentence each.** The source PDF draws `bus-timetable` at a pitch of **16.40 pt**;
+> the engine declares exactly 328 tw = 16.40 pt; **Google lays 16.48 pt**, 32 times, which is 2.56 pt of drift
+> at the foot of the table and the whole of what `18_displacement` was still charging after the cell-box
+> constant came off. Declaring each pitch-bound row 2 tw short removes it and makes the document clean. And
+> `w:hRule="exact"`, which the repo's own patch file proposed as the fix for a renderer that grows rows, came
+> back **byte-identical** on 5 of 6 exports - that theory is dead on measurement.
+>
+> **Two constructs refuted before the third nearly landed.** The cell-box rewrite alone went 0 clean on the
+> six solo-18 documents and lost `eway-bill` a check, for a reason now measured rather than argued: it
+> translates every run in a table by a constant, so it moves `med_dy` (bus-timetable +4.2 -> +1.2, a 71%
+> improvement) and leaves `worst_dy` (5.9 -> 3.2, against a 3.01 pt tolerance). `72_bank_statement` is the
+> proof in one row - median improves 0.3 pt, worst run does not move at all. The class has been steered by
+> medians for four runs and this is why.
+>
+> **What the next run should do, and it is not another patch.** The mechanism stands; the *predicate* does not.
+> 0.08 pt a row only accumulates into a check failure in a **tall table of identical rows with no rules** -
+> `bus-timetable` is 32 rows, all 328 tw, no rules. The three documents the patch newly broke are not that
+> shape. So the work is to make the guard admit that shape and nothing else, then re-run the corpus pass
+> (~30 min, measured this slot: convert 5 min, score 4 slices of ~4 min, rank, stamp, check) - which now fits
+> a slot comfortably, and is the reason this run's corpus pass was worth doing even though it refused.
+>
+> **Two instrument facts, both re-measured rather than trusted.** The Drive leg works end to end from a
+> sandbox, 24 renders for 24 in one gathered batch of 18 calls; and the previous LAST-MESSAGE's shortcut -
+> "`GOOGLEDRIVE_CREATE_FILE` as a Google doc, no s3key needed" - is **stale**, because that tool's live schema
+> requires `file_to_upload.s3key` exactly as `UPLOAD_FILE` does. A run that trusts it loses its Drive leg on
+> the first call.
+>
+> **Two honesty notes.** `delegate_task(background=true)` still returns synchronously on a scheduled run -
+> measured this slot, `status=completed` after 183 s with the platform's own note that it ran inside the turn -
+> so pending items 2026-12-01 13:39, 2026-12-01 21:19 and 2026-11-30 06:25 are answered and the answer is no.
+> And `round.py --heartbeat` refreshes `window_for_claim` on every beat, so a run that beats regularly reports a
+> window that keeps restarting; this run's start was restored to its 02:56 claim, which is why the header reads
+> a real duration rather than the last beat.
+
+### The run before this one said
 
 > One document did move - `bus-timetable-station-left-times-right`, 41/42 -> **42/42 in Google** - and it is
 > recorded as a lead, not a kept attempt, because the engine change could not earn the gate inside the slot.
@@ -80,9 +129,8 @@
 > is no. And the self-check's second disagreement is real and not chased: `RUN.json` counts 2 attempts this run
 > against 2 new entries in `ATTEMPTS.json`'s history, which now agree, so the flag should clear on the next
 > report - if it does not, the counter is the bug, not the ledger.
-
-### The run before this one said
-
+>
+>
 > The one thing this run fixed is not a document. It is the instrument.
 >
 > **The Google leg was unreachable for five days and it now works.** `FIXER-BRIEF.md` told every run
@@ -106,14 +154,16 @@
 > construct rewrote the *content* height, which is why it moved 74 and could never move 341.
 >
 > The engine change was reverted. Nothing was landed, so nothing was risked.
+>
+> Accounts share 17% of their significant words - a different account (the cut is 50%).
 
-Accounts share 17% of their significant words - a different account (the cut is 50%).
+Accounts share 40% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **11.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **12.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -128,9 +178,9 @@ Accounts share 17% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 02:56 → running · 23 min |
+| Slot window | 02:56 → running · 1h 05m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 46 |
+| Tool beats | 211 |
 | Longest silence | **3.6 min** — from 02:57:21, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 3 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
@@ -140,16 +190,18 @@ Accounts share 17% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `######` |
-| build - compiling the engine | **5 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `#####` |
-| record - attempt, handoff, class rows | **2 min** | `###` |
-| other - not attributed to a tool | **3 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `##` |
+| build - compiling the engine | **15 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **27 min** | `#########` |
+| record - attempt, handoff, class rows | **2 min** | `#` |
+| report - the report and the chain | **6 min** | `##` |
+| other - not attributed to a tool | **7 min** | `##` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 15 distinct beat(s) that matched no phase. They said:
 
 - `18_displacement -> lead`
 - `attempt 2: row-pitch exact+rule patch, building`
+- `landing attempt: applying patch, corpus pass`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -169,25 +221,29 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ## Next run
 
-**LAND THIS FIRST.** `tools/p2w-bench/patches/18-displacement-CELLBOX-PLUS-ROW-CHARGE-LANDS-BUS-TIMETABLE-03DEC.patch`
-applies clean on HEAD and measured `bus-timetable-station-left-times-right` 41/42 -> **42/42 in Google** with no
-check lost on any of the 9 documents rendered this slot. It is not landed only because the corpus pass
-(`score-slice.py` to DONE, ~43 min) did not fit the slot. Order: apply the patch, `bash tools/p2w-bench/pod-prep.sh`,
-`score-slice.py` until DONE, `rank.py`, `regress.py --stamp --only docx`, `regress.py --check`. If the check names
-regressions, the three to look at first are the cell-box cost documents - their LibreOffice cost under the cell box
-alone was +1.71 / +1.01 / +0.63 share@5 and this slot measured their **Google** cost at zero.
+**The mechanism stands; the predicate is what is wrong.** `bus-timetable-station-left-times-right` goes 41/42 to
+**42/42 in Google** when each pitch-bound row is declared 2 tw short, because Google lays 16.48 pt for a 16.40 pt
+declaration (0.08 pt a row, 32 rows, measured from the two PDFs directly). The whole-corpus gate refused the same
+change with **15 LibreOffice regressions**, three of them from 0.00 - so do not re-apply
+`patches/18-displacement-CELLBOX-PLUS-ROW-CHARGE-LANDS-BUS-TIMETABLE-03DEC.patch` as it stands.
 
-**Do not re-run the two refuted constructs.** The cell-box half-row alone is inert on the solo-18 set (0 clean, 1 lost
-check) and `w:hRule="exact"` with the rule subtracted is byte-identical in Google. Both are measured in
+**The work is a narrower guard.** 0.08 pt a row only becomes a check failure in a **tall table of identical rows
+with no rules**; `bus-timetable` is 32 rows, all 328 tw, no rules. `341_shipping_manifest`,
+`324_loan_amortisation_schedule` and `330_cad_drawing_sheet` are not that shape and are what the patch cost. Admit
+only the tall-identical-ruleless shape, then run the pass - measured this slot at ~30 min total: convert 5 min,
+`score-slice.py` four times at ~4 min, `rank.py`, `regress.py --stamp --only docx`, `regress.py --check`.
+
+**Do not re-run the two refuted constructs.** The cell-box half-row alone is inert on the solo-18 set (0 clean, 1
+lost check) and `w:hRule="exact"` with the rule subtracted is byte-identical in Google. Both measured in
 `FINDINGS/18-displacement-CELLBOX-HALF-ROW-REFUTED-ON-THE-SOLO-18-SET-6DOCS-12GOOGLE-RENDERS-03DEC-fixer.md`.
 
-**Read `worst_dy` against tolerance, not `med_dy`.** That is the whole of what this slot learned: a construct that
-translates a baseline moves the median and never the tail, and this class has been steered by medians for four runs.
+**Read `worst_dy` against tolerance, not `med_dy`.** A construct that translates a baseline moves the median and
+never the tail; this class has been steered by medians for four runs.
 
 **Two instrument corrections, both measured here.** `GOOGLEDRIVE_CREATE_FILE` needs `file_to_upload.s3key` like every
 other upload tool - the shortcut in the previous LAST-MESSAGE is stale and costs a run its Drive leg. And
-`round.py --heartbeat` refreshes `window_for_claim` on every beat, so a run that beats regularly reports a window that
-keeps restarting; this run's window was restored to its 02:56 start by hand, which is why the header reads correctly.
+`round.py --heartbeat` refreshes `window_for_claim` on every beat, so a run that beats regularly reports a window
+that keeps restarting; this run's start was restored to its 02:56 claim.
 
 **Probe artefacts.** The 25 documents rendered this slot are in the Drive folder `p2w-probe-03dec-cellbox`, nested
 inside the corpus folder. Nothing was written to the Drive root and nothing of the user's was deleted.

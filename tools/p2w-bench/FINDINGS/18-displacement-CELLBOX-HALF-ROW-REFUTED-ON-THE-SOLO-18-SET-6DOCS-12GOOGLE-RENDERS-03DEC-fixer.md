@@ -90,14 +90,44 @@ No Google cost on any of the three, and `71`'s tail collapses from 26.3 pt to 9.
 those documents carried under the cell box alone (+1.71, +1.01, +0.63 share@5) has not been re-measured —
 that needs the corpus pass, and it is the one number a landing run still owes.
 
-## Not landed, and exactly why
+## Landed? No - and the gate's own number is why, not the clock
 
-The change moves the engine fingerprint, so `regress.py --check` needs the whole corpus re-converted and
-re-scored (`score-slice.py` to DONE, ~43 min) plus `rank.py` and `regress.py --stamp --only docx`. The slot
-had 40 minutes left when the measurement finished. The patch is saved, applies clean on HEAD, and is the
-first thing the next run should pick up:
+The whole corpus was converted on the patched engine (`0626fd6e11913c96`), scored 213/213 in
+LibreOffice, published by `rank.py` and stamped, in this slot. `regress.py --check` then said:
 
-    tools/p2w-bench/patches/18-displacement-CELLBOX-PLUS-ROW-CHARGE-LANDS-BUS-TIMETABLE-03DEC.patch
+    15 REGRESSION(S)
+      306_clinical_protocol_synopsis        1.11 -> 1.71
+      marksheet-subject-left-marks-right    2.15 -> 2.91
+      68_journal_wide_table_spanning        5.29 -> 7.34
+      324_loan_amortisation_schedule        0.00 -> 1.36
+      itr-computation-with-slab-table      38.49 -> 40.13
+      341_shipping_manifest                 0.00 -> 0.69
+      salary-slip-corporate                 2.45 -> 5.25
+      600_reviewed_invoice_with_annotations 51.25 -> 53.19
+      71_invoice_space_aligned_no_rules    26.99 -> 28.28
+      gst-invoice-3line-items               1.12 -> 1.47
+      ... and five more
+    REFUSED. This commit would land a regression or an unmeasured engine.
+
+**The construct buys one Google document and costs fifteen in the proxy. That is not a trade the
+gate can accept, and it is not a trade a fixer should argue with.** The engine change was reverted,
+`benchmarks/` and the stamp restored to HEAD, the corpus reconverted on HEAD, and `regress.py --check`
+passes again. Nothing landed.
+
+The important part for the next run is *which* documents pay. Under the cell box alone the cost was
+6 documents; the row charge adds 9 more, and three of the new ones (`341_shipping_manifest`,
+`324_loan_amortisation_schedule`, `330_cad_drawing_sheet`) were at **0.00** share@5 — documents that
+were clean and are now not. A row-height change that makes a clean document dirty is the clearest
+possible signal that the charge is being taken off rows the page did not decide, so the guard
+(`rowHeightTw == rowTwHere`, no cap, no squeeze, no re-cut) is not tight enough: it admits rows whose
+pitch came from somewhere other than the page's own rule.
+
+**What is worth keeping from it.** The mechanism — Google lays 16.48 pt for a 16.40 pt declaration,
+0.08 pt a row, and `w:hRule="exact"` does not change it — is measured and does not go away. What is
+missing is a predicate that identifies a *tall table of identical rows with no rules*, which is the
+only shape where 0.08 pt a row accumulates into a check failure. `bus-timetable` is exactly that
+shape: 32 rows, all 328 tw, no rules. `341_shipping_manifest`, `324_loan_amortisation_schedule` and
+`330_cad_drawing_sheet` are not, and they are what the patch cost.
 
 ## Method, for the next construct
 
