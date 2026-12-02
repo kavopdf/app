@@ -1,7 +1,9 @@
 {
- "agents": [],
- "attempts": 1,
- "class": "",
+ "agents": [
+  "18_dsource audit of the scoped cell-box predicate: which tables it admits and the eight ways it can still be wrong-01"
+ ],
+ "attempts": 2,
+ "class": "18_displacement",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,

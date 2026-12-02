@@ -2720,3 +2720,19 @@
 {"t": 1796232967.0796015, "ist": "23:06:07", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796232969.8908885, "ist": "23:06:09", "ev": "beat", "d": "recording lead"}
 {"t": 1796232970.2265007, "ist": "23:06:10", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796232972.9974358, "ist": "23:06:12", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1796232973.1444213, "ist": "23:06:13", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796232973.333137, "ist": "23:06:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796232974.472231, "ist": "23:06:14", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796232999.3033087, "ist": "23:06:39", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796233002.8608654, "ist": "23:06:42", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796233003.5372534, "ist": "23:06:43", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796233006.8473718, "ist": "23:06:46", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796233018.8730254, "ist": "23:06:58", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796233018.9770892, "ist": "23:06:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796233023.2909572, "ist": "23:07:03", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796233023.4066713, "ist": "23:07:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796233033.5165281, "ist": "23:07:13", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796233035.82462, "ist": "23:07:15", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796233036.2230701, "ist": "23:07:16", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796233038.703548, "ist": "23:07:18", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
