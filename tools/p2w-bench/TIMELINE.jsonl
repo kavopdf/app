@@ -3150,3 +3150,4 @@
 {"t": 1796250476.2532175, "ist": "03:57:56", "ev": "beat", "d": "t12 A-only: restamp --apply writes the txt table"}
 {"t": 1796250485.7039604, "ist": "03:58:05", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796250488.813045, "ist": "03:58:08", "ev": "beat", "d": "t12 A-only: committing the measured change"}
+{"t": 1796250492.0673826, "ist": "03:58:12", "ev": "beat", "d": "attempt.py: recording an attempt"}

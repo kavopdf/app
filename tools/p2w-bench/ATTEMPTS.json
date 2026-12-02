@@ -2084,20 +2084,9 @@
   ]
  },
  "t12_word_invention": {
-  "attempts": 25,
+  "attempts": 26,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-25 17:02",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "fixer: foot-band four-site patch - anchored running foot becomes flowed text"
-    },
-    "moved": 5,
-    "outcome": "kept",
-    "reason": "t12 compared a token multiset across two different tokenisers; 51 of 55 invented tokens were word-boundary artefacts. Unit is now the non-space character multiset. 5 newly clean, 0 of 213 newly failin",
-    "total": 8
-   },
    {
     "at": "2026-11-25 17:05",
     "changed": {
@@ -2306,16 +2295,31 @@
     "outcome": "lead",
     "reason": "glyph-claiming patch: t12 PASS on all 3 failing docs (verify_txt, old vs new engine on 16 docs); 9/10 watch-list docs byte-identical, 1 +1 char still clean, 3 horizontal-rules controls byte-identical.",
     "total": null
+   },
+   {
+    "at": "2026-12-03 03:58",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
+    },
+    "moved": 2,
+    "outcome": "kept",
+    "reason": "t12 part (A) glyph-claiming landed: .txt 041122-Account_Opening_Form and Account_Opening_Form_Fillable_filled each drop t12_word_invention (3 failing checks -> 2), 0 newly failing, 212 unchanged, corp",
+    "total": 214
    }
   ],
   "last": null,
-  "last_engine": "49afd2ea",
+  "last_engine": "4c3b3795",
+  "last_moved": 2,
+  "last_total": 214,
   "outcomes": [
-   "lead"
+   "lead",
+   "kept"
   ],
-  "reason": "glyph-claiming patch: t12 PASS on all 3 failing docs (verify_txt, old vs new engine on 16 docs); 9/10 watch-list docs byte-identical, 1 +1 char still clean, 3 horizontal-rules controls byte-identical. Corpus-wide docx leg unmeasured.",
+  "reason": "t12 part (A) glyph-claiming landed: .txt 041122-Account_Opening_Form and Account_Opening_Form_Fillable_filled each drop t12_word_invention (3 failing checks -> 2), 0 newly failing, 212 unchanged, corpus 214 scored. .docx leg corpus-wide on engine e2e92d44fae74de4: 213/213 scored, regress.py --check PASS both formats, 0 worse. NOTE: neither document becomes CLEAN - both still fail t06_encoding and t09_page_furniture - so txt stays 211 of 214 clean; part (B) is what buys Prakashan and costs 323_credit_card_statement. google-leg BLIND on this pod.",
   "reasons": [
-   "glyph-claiming patch: t12 PASS on all 3 failing docs (verify_txt, old vs new engine on 16 docs); 9/10 watch-list docs byte-identical, 1 +1 char still clean, 3 horizontal-rules controls byte-identical. Corpus-wide docx leg unmeasured."
+   "glyph-claiming patch: t12 PASS on all 3 failing docs (verify_txt, old vs new engine on 16 docs); 9/10 watch-list docs byte-identical, 1 +1 char still clean, 3 horizontal-rules controls byte-identical. Corpus-wide docx leg unmeasured.",
+   "t12 part (A) glyph-claiming landed: .txt 041122-Account_Opening_Form and Account_Opening_Form_Fillable_filled each drop t12_word_invention (3 failing checks -> 2), 0 newly failing, 212 unchanged, corpus 214 scored. .docx leg corpus-wide on engine e2e92d44fae74de4: 213/213 scored, regress.py --check PASS both formats, 0 worse. NOTE: neither document becomes CLEAN - both still fail t06_encoding and t09_page_furniture - so txt stays 211 of 214 clean; part (B) is what buys Prakashan and costs 323_credit_card_statement. google-leg BLIND on this pod."
   ]
  },
  "t13_amount_columns": {
