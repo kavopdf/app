@@ -3165,3 +3165,13 @@
 {"t": 1796251217.5470462, "ist": "04:10:17", "ev": "beat", "d": "t12 A-only: restoring the patched engine"}
 {"t": 1796251254.0175712, "ist": "04:10:54", "ev": "beat", "d": "t12 A-only: reconverting on the patched engine to leave the pod measured"}
 {"t": 1796251596.5335672, "ist": "04:16:36", "ev": "beat", "d": "t12 A-only: committing the finding and the two Google results"}
+{"t": 1796251640.1715724, "ist": "04:17:20", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796251640.2635143, "ist": "04:17:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796251643.5642, "ist": "04:17:23", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796251645.7461956, "ist": "04:17:25", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796251646.1159563, "ist": "04:17:26", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796251648.1470425, "ist": "04:17:28", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796251654.0687065, "ist": "04:17:34", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796251656.162281, "ist": "04:17:36", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796251656.546312, "ist": "04:17:36", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796251658.5988967, "ist": "04:17:38", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
