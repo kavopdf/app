@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-02 10:27
+# Fixer report - 2026-12-02 10:58
 
 ```
 # P2W Fixer - Run Report
 
-**02 Dec 2026 · slot 10:27 → running IST · 0 min**
+**02 Dec 2026 · slot 10:58 → running IST · 42 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 15.1 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 10:27 vs TIMELINE.jsonl records the claim at 09:20, so the window was reset and the duration is short |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 16.3 h ago vs nothing re-measures it on a schedule; subagents: 1 deployed vs no FINDINGS filename carries t12_A-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,16 +26,34 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (62 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - taken from the pending list (60 still open), not a new class |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 10:27 | **lead** | 0/None | arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx |
+| 11:39 | **lead** | 0/None | Arm C's nine LibreOffice regressions are invisible in Google: 6 measured check-for-check identical (verify_google on Drive's own export, engine d4b5adcf vs stored 2d7332b4 rows), 3 have byte-identical |
 
 ## Why nothing moved, in this run's own words
+
+> Nothing was landed, and it was not the slot or the measurement that stopped it: the change that should
+> land (arm C, debt 84 -> 31, 46 -> 69 documents at share5 0.00) is now measured as harmless in Google on
+> all nine documents that blocked it, and the thing still refusing it is one comparison operator in
+> regress.py:366 that demands Google strictly improve where Google is equal.
+>
+> Two things were produced instead of a landing:
+>   1. The decisive Google measurement the 10:05 finding left open. Nine documents, arm C vs HEAD, Drive's
+>      own export, verify_google check identity. 6 identical check-for-check, 3 byte-identical .docx.
+>      Google harm: zero. That also exposes a scorer noise floor: three documents moved up to 6.5 share5
+>      points on bytes that never changed.
+>   2. t12_word_invention root-caused to the engine by a sub-agent, with a patch that clears all three
+>      failing documents, unmeasured across the corpus and therefore a lead, not a landing.
+>
+> The honest miss: 24 of the 90 minutes went to one sub-agent that ran inside the turn instead of behind
+> it, and that is why the arm C docx table was never re-scored to 212 and the change could not be offered
+> to the gate at all.
+
+### The run before this one said
 
 > The 07:20 run measured arm C - the cell-fill hunk of `DocxWriter.java` disabled - to debt 84 -> 31
 > against the 15 Nov baseline and mean share5 7.2034 -> 6.6982, and left it uncommitted on one refusal:
@@ -64,9 +82,8 @@
 > What the next run does, in order: apply the patch (the conversion is cached against it), run the txt
 > byte comparison, put the 9 documents in their own slice and score to 212, rank, stamp docx, check,
 > commit. Measured cost this run: build 48 s, convert 1.9 min, score about 24 min.
-
-### The run before this one said
-
+>
+>
 > Nothing was kept because the change that should have been kept ran out of slot at the last gate leg,
 > not because the measurement failed. Three arms of the same two-hunk revert were measured in full.
 >
@@ -167,14 +184,16 @@
 > Accounts share 15% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 22% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 19% of their significant words - a different account (the cut is 50%).
 
-Accounts share 19% of their significant words - a different account (the cut is 50%).
+Accounts share 13% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **15.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **16.3 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -183,18 +202,31 @@ Accounts share 19% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `t12_A-02` | root-cause the invented characters in the 3 txt fail | 11:40 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 10:27 → running · 0 min |
+| Slot window | 10:58 → running · 42 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 6 |
-| Silences over 2 min | 0 |
+| Tool beats | 37 |
+| Longest silence | **26.1 min** — from 11:05:31, after `corpus-slice: 62 of 62 converted` |
+| Silences over 2 min | 4 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
+| build - compiling the engine | **3 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **33 min** | `#################` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| report - the report and the chain | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -207,7 +239,7 @@ Accounts share 19% of their significant words - a different account (the cut is 
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 32 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 29 item(s) you can close - run pending.py and take them in its order before the class below. 302_radiology_report is a 60_text_column_right_edge document, not 53: its stored row was stale. Next run: check 53 after any face rename on 313/316/321/370, and 53 reads the .docx so it needs no Google trip. 59-C (check-side, worth 15.1 clean) is still the largest unlanded move.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
