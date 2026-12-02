@@ -789,3 +789,4 @@
 {"_list": "agents", "_entry": {"id": "t12_t12_word_invention-01", "class": "t12_C-01", "angle": "t12_word_invention", "question": "narrow the annotation patch to a subtype allow-list + print flag", "expected": "proposed ANNOT-NARROWED-01DEC.patch; superseded by this run's measured patch", "deployed": "08:50", "status": "running", "finding": "", "deployed_at": "2026-12-01T08:50"}}
 {"_list": "notes", "_entry": {"at": "11:04", "text": "attempt 22 on t12_word_invention -> kept"}}
 {"_list": "agents", "_entry": {"id": "txt-txt_remaining_4-01", "class": "txt-D-01", "angle": "txt_remaining_4", "question": "root-cause the 4 remaining txt failures, engine vs check", "expected": "wrote FINDINGS/TXT-REMAINING-4-01DEC.md: two are the check, two need two changes", "deployed": "08:50", "status": "running", "finding": "", "deployed_at": "2026-12-01T08:50"}}
+{"_list": "notes", "_entry": {"at": "11:39", "text": "attempt 177 on 18_displacement -> lead"}}

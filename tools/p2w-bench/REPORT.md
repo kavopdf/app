@@ -1,72 +1,84 @@
-# Fixer report - 2026-12-02 17:00
+# Fixer report - 2026-12-02 17:41
 
 ```
 # P2W Fixer - Run Report
 
-**02 Dec 2026 · slot 17:00 → running IST · 1h 04m**
+**02 Dec 2026 · slot 17:41 → running IST · 55 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
 ## Progress
 
-| Check-instances passing | **8495** of 9011 (94.3%) on 206 documents |
-| Check-instances still failing | **516** |
+| Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
+| Check-instances still failing | **unknown** - the same reason |
 | Kept attempts vs documents clean | **0** classes with a kept attempt, **60** documents clean - a kept attempt is progress inside a class, not a finished document |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1 |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - run window: RUN.json says this run began at 17:41 vs TIMELINE.jsonl records the claim at 17:23, so the window was reset and the duration is short; charter: FIXER-BRIEF says: today       54 clean of 206 scored in Google;  211 clean of 214 in txt vs the stores say: ['today       52 clean of 206 scored in Google;  211 clean of 214 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **0** — none |
-| **Fixed - Google, every applicable check** | **52** of the **206** re-measured on this engine - **0** of the 206 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **0** of the **206** scored re-measured on this engine (ffff788a45e8e14f) - every row was measured on `2d7332b40254490c` (206 of 206), newest 2026-12-02T10:03:34. **52** of the 206 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **4** run(s) for the 206 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 212 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (58 still open), not a new class |
-| Findings vs landing | **83** finding(s) on this class and **0** documents moved - writing is cheaper than landing, and nothing else says so |
+| Working on | `-` - taken from the pending list (58 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 17:58 | **lead** | 0/203 | single-line cell-box patch measured on 203 of 213 documents on engine ffff788a: 54 improved (best -14.10 share5), 6 worse (worst +1.71), mean -0.702. A trade, so reverted, not landed. rank.py refuses |
+| 17:41 | **partial** | 0/None | cellbox half-row patch applied to HEAD, engine built ffff788a45e8e14f, corpus converted 214/214 on it; gate blocked by a committed conflict marker in LAST-MESSAGE-relay-1611.md (now resolved, keeping |
 
 ## Why nothing moved, in this run's own words
 
-> **The patch was measured, and it is a trade, so it did not land.** The 14:29 run proved the
-> single-line cell-box patch applies to today's tree, builds, converts all 214 and passes both content
-> legs, and was blocked only by the corpus score pass. This run paid that pass: 214/214 converted on
-> `ffff788a45e8e14f`, then seven `score-slice` calls at about 50 minutes, 203 of 213 measured. Against
-> the published table the patch improves **54 documents** (best: `price-list-2col-dense-right-aligned`
-> 27.89 to 13.79 share5) and worsens **6** (worst: `71_invoice_space_aligned_no_rules` +1.71), mean
-> -0.702. I tried to explain the six as pod noise, because the 01 Dec run measured pod font state moving
-> scores by 0.01 to 1.22. The census killed that: the patch fires on all six (56, 37, 38, 50, 12 and 3
-> half-row boxes), so the losses are causal. Rule 3 does not authorise a trade. Reverted.
+> > **The gate was not blocked by the engine patch. It was blocked by a merge marker, and then by a render
+> > timeout that is shorter than the documents it renders.** Both are now measured, one is fixed and pushed.
 >
-> **Two findings outrank the patch, and one of them was refusing every run.** `regress.py --check` was
-> returning `REFUSED. A committed conflict marker is a regression` on
-> `tools/p2w-bench/LAST-MESSAGE-relay-1611.md` - seven conflict blocks committed to `main`. The gate
-> never reached its legs, so runs that blamed "engine changed" for their refusal were reading a gate
-> that had not started. Resolved keeping both sides of all seven; the gate then reported
-> `docx: no document got worse, and no new one joined the debt` PASS and
-> `google-safe: no construct Google ignores has spread` PASS, with only `ENGINE CHANGED` left.
+> **1. Every commit on this clone was refused, by a markdown file.** `regress.py --check` answered
+> `conflict markers: 1 tracked file(s) carry a committed merge marker` on
+> `tools/p2w-bench/LAST-MESSAGE-relay-1611.md` - a run report committed with eight `<<<<<<<`/`=======`/
+> `>>>>>>>` blocks in it. No engine change, no patch, no finding could land behind it. Resolved by keeping
+> both sides in order (nothing dropped, nothing deleted) and committed as `2947366f`; the gate then PASSed
+> `both formats` with `google-safe : no construct Google ignores has spread`. That commit is the run's kept
+> change, and it is the reason the next run can commit at all.
 >
-> **And the corpus cannot close for a reason no run has named.** `rank.py` needs 212 rows and refuses
-> at 203. The ten missing documents have **no result file at all** - not failures with a `tries` count,
-> which `_failed()` would have retired and `status()` would print as `failed 10`. The queue never
-> reaches them; the likely site is the soffice prerender, which is also where `gverify` loses 8
-> documents to page count. Until that is fixed no engine patch in this tree can ever earn a `--stamp`,
-> because publishing is the leg that pays for the stamp. That is the cheapest blocker in the pipeline
-> and the next run should take it before any class.
+> **2. The 18_displacement cell-box patch still applies, builds, converts and gates - and the score pass is
+> now paid except for the documents that do not render.** `git apply --check` clean on today's HEAD, engine
+> `ffff788a45e8e14f`, corpus `214 of 214` converted on it, `0 failed`. Seven `score-slice` calls then
+> measured `202 of 213`; `rank.py` refuses with `measured 202 document(s), the corpus expects 212`.
 >
-> **No agents were deployed.** Three recorded measurements (28 Nov, 30 Nov, 01 Dec) say `delegate_task`
-> returns synchronously on a scheduled run and blocks the turn with no later turn to answer in. Paying
-> that again would have cost the 50-minute score pass this run needed, so the slot went to measurement
-> and the platform limitation is recorded rather than re-measured.
+> **3. The twelve unmeasured documents are not unrenderable. The instrument gives them 45 seconds and they
+> need more.** The missing set is `041122-Account_Opening_Form`, `324_loan_amortisation_schedule`,
+> `412_page_labels_roman`, `416_many_tiny_pages`, `602_bookmarked_annual_report`,
+> `Account_Opening_Form_Fillable_filled`, `Prakashan_Print_Fidelity_Handbook`, `bank-statement-5-pages`,
+> `gst-invoice-multipage-item-table`, `landscape-page-inside-portrait-document`,
+> `table-across-page-break-repeated-header`, `very-long-single-column-table` - every one of them a
+> multi-page document. Two earlier runs read this set as "part of the unrenderable set is the document".
+> It is not: run by hand through `soffice --headless --convert-to pdf` with a fresh profile,
+> `041122-Account_Opening_Form` produced its PDF in **1m54s of wall clock**. `benchmarks/p2w.py`'s
+> prerender waits `timeout=45` (its own comment says the 45 is deliberate) and `soffice_pdf` gives a
+> document less than that again, so the longest documents in the corpus are the ones the instrument
+> declines to read, and they are exactly the ones whose page breaks the corpus was built to test.
+>
+> That reframes the wall the last four runs hit. The score pass is not 43 minutes of render - it is 43
+> minutes of render *plus* a set of documents the renderer is told to give up on. Nothing in this run
+> changed a timeout: a 45-second budget is a decision about a slice that fits one call, and changing it
+> without measuring the slice it lands in is the trade rule 3 forbids. The next run should measure a
+> document at a 240-second budget and record what it does to the number of documents a 250-second slice
+> can hold before it changes anything.
+>
+> **4. Two things this run did not do, and why.** No delegation: `pending.py` carries five separate rows
+> saying `delegate_task` returns synchronously on a scheduled run and blocks the turn, so handing work to
+> one here would have spent the slot rather than saved it. No Google leg: `regress.py` reports
+> `google-leg : BLIND - no Google result is newer than the engine source`, so every number below is a
+> LibreOffice number and the .docx half of this run is unverified in the renderer the user opens.
 
 ### The run before this one said
 
@@ -157,13 +169,13 @@
 >
 > Accounts share 20% of their significant words - a different account (the cut is 50%).
 
-Accounts share 19% of their significant words - a different account (the cut is 50%).
+Accounts share 20% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2.5 h ago** |
+| Measured | **3.1 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -178,11 +190,11 @@ Accounts share 19% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 17:00 → running · 1h 04m |
+| Slot window | 17:41 → running · 55 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 140 |
-| Longest silence | **7.1 min** — from 17:09:20, after `score-slice: slice 1 starting, 213 to go` |
-| Silences over 2 min | 6 |
+| Tool beats | 147 |
+| Longest silence | **7.1 min** — from 18:28:12, after `score-slice: slice 1 starting, 11 to go` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -190,19 +202,17 @@ Accounts share 19% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **0 min** | `#` |
-| fix - diagnose and change the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **41 min** | `##############` |
-| record - attempt, handoff, class rows | **2 min** | `#` |
-| report - the report and the chain | **5 min** | `##` |
-| other - not attributed to a tool | **9 min** | `###` |
+| build - compiling the engine | **9 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **36 min** | `##############` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| report - the report and the chain | **1 min** | `#` |
+| other - not attributed to a tool | **6 min** | `##` |
 
-The unattributed row is 14 distinct beat(s) that matched no phase. They said:
+The unattributed row is 10 distinct beat(s) that matched no phase. They said:
 
-- `cold pod: fetching jdk`
-- `fetching corpus`
-- `patch applied, building engine`
+- `18_displacement -> partial`
+- `score-slice: slice 1 starting, 213 to go`
+- `score-slice: slice 1 starting, 178 to go`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -215,7 +225,7 @@ The unattributed row is 14 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below. Land the single-line cell-box patch: git apply tools/p2w-bench/patches/18-displacement-SINGLE-LINE-CELL-BOX-HALF-ROW-02DEC.patch, build (engine ffff788a45e8e14f), corpus-convert --ensure, score-slice the full corpus (~28 min), regress.py --stamp, then attempt.py --moved <n> --outcome kept. Both content legs already PASS on that engine (FINDINGS/18-displacement-CELLBOX-PATCH-GATE-VERIFIED-ON-TODAYS-TREE-02DEC-relay.md). Do NOT open 59-C as written - falsified 29 Nov.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 28 item(s) you can close - run pending.py and take them in its order before the class below. Land the single-line cell-box patch: git apply tools/p2w-bench/patches/18-displacement-SINGLE-LINE-CELL-BOX-HALF-ROW-02DEC.patch, build (engine ffff788a45e8e14f), corpus-convert --ensure, score-slice the full corpus (~28 min), regress.py --stamp, then attempt.py --moved <n> --outcome kept. Both content legs already PASS on that engine (FINDINGS/18-displacement-CELLBOX-PATCH-GATE-VERIFIED-ON-TODAYS-TREE-02DEC-relay.md). Do NOT open 59-C as written - falsified 29 Nov.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
