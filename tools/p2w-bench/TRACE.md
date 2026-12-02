@@ -6,18 +6,6 @@
 | 28 Nov 09:41 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 28 Nov 09:44 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 28 Nov 09:53 | fixer | attempt | t09_page_furniture -> lead (0/? moved) |
-| 29 Nov 00:57 | fixer | claim | fixer claimed the slot |
-| 29 Nov 01:40 | fixer | build-engine | started |
-| 29 Nov 01:41 | fixer | build-engine | started |
-| 29 Nov 01:41 | fixer | build-engine | engine built in 36s |
-| 29 Nov 01:46 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 29 Nov 02:22 | fixer | claim | fixer claimed the slot |
-| 29 Nov 02:41 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 29 Nov 02:41 | fixer | attempt | 00_page_count -> lead (0/? moved) |
-| 29 Nov 02:48 | fixer | attempt | 47_margins -> lead (0/? moved) |
-| 29 Nov 03:02 | ? | attempt | 18_displacement -> lead (1/? moved) |
-| 29 Nov 03:13 | fixer | claim | fixer claimed the slot |
-| 29 Nov 04:00 | fixer | claim | fixer claimed the slot |
 | 29 Nov 04:19 | baseline | claim | baseline claimed the slot |
 | 29 Nov 04:51 | fixer | attempt | 47_margins -> lead (0/? moved) |
 | 29 Nov 04:51 | fixer | attempt | 18_displacement -> lead (0/? moved) |
@@ -406,3 +394,15 @@
 | 02 Dec 19:32 | fixer | build-engine | started |
 | 02 Dec 19:33 | fixer | build-engine | engine built in 35s |
 | 02 Dec 19:39 | fixer | attempt | 18_displacement -> lead (0/? moved) |
+| 02 Dec 19:58 | fixer | claim | fixer claimed the slot |
+| 02 Dec 20:23 | fixer | build-engine | started |
+| 02 Dec 20:23 | fixer | build-engine | engine unchanged, compile skipped |
+| 02 Dec 20:23 | fixer | build-engine | started |
+| 02 Dec 20:24 | fixer | build-engine | engine built in 55s |
+| 02 Dec 20:32 | fixer | build-engine | started |
+| 02 Dec 20:33 | fixer | build-engine | engine built in 67s |
+| 02 Dec 20:42 | fixer | build-engine | started |
+| 02 Dec 20:43 | fixer | build-engine | engine built in 47s |
+| 02 Dec 20:52 | fixer | build-engine | started |
+| 02 Dec 20:53 | fixer | build-engine | engine built in 92s |
+| 02 Dec 21:01 | fixer | attempt | 18_displacement -> lead |
