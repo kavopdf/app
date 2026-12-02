@@ -1,11 +1,27 @@
 {
- "started_ts": 1796207729.2506416,
- "started": "16:05",
+ "started_ts": 1796203620.543609,
+ "started": "14:57",
  "window_for_claim": 1796207729.2506416,
  "ended_ts": null,
  "ended": null,
  "attempts": 1,
  "kept": 0,
- "agents": [],
- "docs_improved": 0
+ "agents": [
+  {
+   "id": "dejavusans-plan-01",
+   "sent": "the DejaVu Sans (69 doc) rename: patch shape, solo-60 list, first document to prove on",
+   "deployed": "14:59",
+   "landed": "15:01",
+   "took": "1.7 min"
+  },
+  {
+   "id": "59c-spec-01",
+   "sent": "what 59-C is, its exact diff, and whether it is really 15.1 documents clean",
+   "deployed": "15:00",
+   "landed": "15:08",
+   "took": "7.8 min"
+  }
+ ],
+ "docs_improved": 0,
+ "class": "60_text_column_right_edge"
 }

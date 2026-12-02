@@ -1,38 +1,75 @@
 # P2W Fixer - Run Report
 
-**02 Dec 2026 · slot 15:11 → running IST · 0 min**
+**02 Dec 2026 · slot 14:57 → running IST · 1h 12m**
 
 > No change was kept this run. The numbers below say what was tried.
 
 ## Progress
 
-| Check-instances passing | **8413** of 8927 (94.2%) on 204 documents |
-| Check-instances still failing | **514** |
-| Kept attempts vs documents clean | **0** classes with a kept attempt, **62** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Check-instances passing | **8495** of 9011 (94.3%) on 206 documents |
+| Check-instances still failing | **516** |
+| Kept attempts vs documents clean | **0** classes with a kept attempt, **60** documents clean - a kept attempt is progress inside a class, not a finished document |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries dejavusans-plan-, 59c-spec-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       54 clean of 206 scored in Google;  211 clean of 214 in txt vs the stores say: ['today       52 clean of 206 scored in Google;  211 clean of 214 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **0** — none |
-| **Fixed - Google, every applicable check** | **52** of the **204** re-measured on this engine - **2** of the 206 scored are still on an older engine, and **2** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 2 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **52** of the **206** re-measured on this engine - **0** of the 206 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 13 of the 212 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (62 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `60_text_column_right_edge` - taken from the pending list (60 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `60_text_column_right_edge` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 16:05 | **lead** | 0/None | The publisher was never the blocker: P2W_ENGINE_SRC=/scratch/work/CS scored 213/213 on the patched tree in six calls, and rank.py published it. With that out of the way the gate refused on 9 documents |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> **The fix was not refused by the tool that was blamed for it.** Two runs said the serif rename could not land
+> because `benchmarks/p2w.py` scores a clone at `/scratch/work/p2w/repo` and cannot score a fixer's tree. That
+> is now refuted by measurement: `P2W_ENGINE_SRC=/scratch/work/CS` scored **213 of 213** documents on the
+> patched engine in six calls and `rank.py` published the table. Six calls, about 17 minutes - that is the whole
+> cost of making an engine patch scoreable, and it is the first thing any run holding an engine patch should do.
+>
+> With the publisher out of the way the gate refused for the reason it has always refused, and this run measured
+> what that reason costs. The pod has **22 DejaVu faces and 0 Libre Baskerville**. The corpus's DejaVu documents
+> are drawn in DejaVu, so today's `.docx` renders as a near-perfect match in LibreOffice
+> (`313_power_of_attorney` share@5 = 0.11) and the renamed one falls back to a face that is not DejaVu at all
+> (10.94). Nine documents, +7.68 to +11.25, every one of them a DejaVu Serif document.
+>
+> Libre Baskerville is in Google Docs' font menu; the pod did not have it, so the pod was not modelling the
+> renderer it exists to model. Fetched from `google/fonts`, installed, `fc-cache -f`, then the 37 documents that
+> declare the new face re-rendered and re-scored with their cached PNGs and stored rows **moved** aside rather
+> than deleted. The same change now reads **27 documents up by 0.01 to 1.22 points, worst +1.22**. `rank.py`:
+> *"OK: no regressions against baseline"*. `regress.py --check` still refused, on the stricter last-commit
+> comparison.
+>
+> So the proxy inflated this change's penalty by roughly tenfold, silently, because nothing in the pipeline
+> records which fonts a table was measured under. The rename was **reverted rather than landed**: 27 documents
+> up is a trade, and rule 3 does not authorise a trade. What the next run needs is the leg that can see the
+> gain - the gate's own `google-leg` reports `BLIND - no Google result is newer than the engine source` - so
+> either collect fresh Google results for those 27 into `benchmarks/gverify/` and re-run the gate with its
+> Google leg awake, or park the rename with the proof that it is a LibreOffice-only cost.
+>
+> Two sub-agent results also change the next run's plan. **`59-C` is not 15.1 documents clean** - the 24 Nov
+> finding measures step 1 at 2 of 45, 15.1 is `clean_leverage()` (a share of a check's weight, not a count), and
+> 0 or 1 documents would go clean; `HANDOFF.md` already says not to open it as written. And the DejaVu **Sans**
+> plan (69 documents) has its patch shape confirmed but its predicted pass is optimistic: -0.94 % against Work
+> Sans's own 2.47 % mean absolute error, so the check's window decides it, not the mean.
 
 ### The run before this one said
 
+>
+>
 >
 >
 > **The fix was already measured and was never committed.** `grep -rn librebaskerville app/ tools/` on main this
@@ -83,11 +120,13 @@
 > That was right, and the answer to it was already in `FINDINGS/` from the previous day. The chain was broken
 > at the commit, not at the measurement.
 
+Accounts share 20% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.7 h ago** |
+| Measured | **35 min ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -96,18 +135,39 @@
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `dejavusans-plan-01` | 14:59 | 14:59 | 15:10 | 11 min |
+| `59c-spec-01` | 15:00 | 14:59 | 15:10 | 11 min |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 15:11 → running · 0 min |
+| Slot window | 14:57 → running · 1h 12m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 4 |
-| Silences over 2 min | 0 |
+| Tool beats | 242 |
+| Longest silence | **10.0 min** — from 14:57:00, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 5 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| build - compiling the engine | **15 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **38 min** | `############` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| report - the report and the chain | **7 min** | `##` |
+| other - not attributed to a tool | **8 min** | `###` |
+
+The unattributed row is 17 distinct beat(s) that matched no phase. They said:
+
+- `engine built, checking the gate`
+- `relay: cloned, phase=fix, about to read`
+- `score pass: 59/213, continuing`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -120,7 +180,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 31 item(s) you can close - run pending.py and take them in its order before the class below. Land the single-line cell-box patch: git apply tools/p2w-bench/patches/18-displacement-SINGLE-LINE-CELL-BOX-HALF-ROW-02DEC.patch, build (engine ffff788a45e8e14f), corpus-convert --ensure, score-slice the full corpus (~28 min), regress.py --stamp, then attempt.py --moved <n> --outcome kept. Both content legs already PASS on that engine (FINDINGS/18-displacement-CELLBOX-PATCH-GATE-VERIFIED-ON-TODAYS-TREE-02DEC-relay.md). Do NOT open 59-C as written - falsified 29 Nov.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 30 item(s) you can close - run pending.py and take them in its order before the class below. Land the single-line cell-box patch: git apply tools/p2w-bench/patches/18-displacement-SINGLE-LINE-CELL-BOX-HALF-ROW-02DEC.patch, build (engine ffff788a45e8e14f), corpus-convert --ensure, score-slice the full corpus (~28 min), regress.py --stamp, then attempt.py --moved <n> --outcome kept. Both content legs already PASS on that engine (FINDINGS/18-displacement-CELLBOX-PATCH-GATE-VERIFIED-ON-TODAYS-TREE-02DEC-relay.md). Do NOT open 59-C as written - falsified 29 Nov.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

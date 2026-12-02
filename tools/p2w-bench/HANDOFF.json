@@ -2,14 +2,6 @@
  "plan": "",
  "notes": [
   {
-   "at": "11:02",
-   "text": "agent deployed: 60_text_column_right_edge / A - root-cause the largest class with no verdict"
-  },
-  {
-   "at": "11:04",
-   "text": "attempt 22 on t12_word_invention -> kept"
-  },
-  {
    "at": "11:39",
    "text": "attempt 177 on 18_displacement -> lead"
   },
@@ -240,32 +232,18 @@
   {
    "at": "16:05",
    "text": "attempt 35 on 60_text_column_right_edge -> lead"
+  },
+  {
+   "at": "16:07",
+   "text": "agent deployed: dejavusans-plan / the DejaVu Sans (69 doc) rename: patch shape, solo-60 list, first document to prove on - 14:59"
+  },
+  {
+   "at": "16:07",
+   "text": "agent deployed: 59c-spec / what 59-C is, its exact diff, and whether it really is 15.1 clean - 15:00"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 31 item(s) you can close - run pending.py and take them in its order before the class below. Land the single-line cell-box patch: git apply tools/p2w-bench/patches/18-displacement-SINGLE-LINE-CELL-BOX-HALF-ROW-02DEC.patch, build (engine ffff788a45e8e14f), corpus-convert --ensure, score-slice the full corpus (~28 min), regress.py --stamp, then attempt.py --moved <n> --outcome kept. Both content legs already PASS on that engine (FINDINGS/18-displacement-CELLBOX-PATCH-GATE-VERIFIED-ON-TODAYS-TREE-02DEC-relay.md). Do NOT open 59-C as written - falsified 29 Nov.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 30 item(s) you can close - run pending.py and take them in its order before the class below. Land the single-line cell-box patch: git apply tools/p2w-bench/patches/18-displacement-SINGLE-LINE-CELL-BOX-HALF-ROW-02DEC.patch, build (engine ffff788a45e8e14f), corpus-convert --ensure, score-slice the full corpus (~28 min), regress.py --stamp, then attempt.py --moved <n> --outcome kept. Both content legs already PASS on that engine (FINDINGS/18-displacement-CELLBOX-PATCH-GATE-VERIFIED-ON-TODAYS-TREE-02DEC-relay.md). Do NOT open 59-C as written - falsified 29 Nov.",
  "agents": [
-  {
-   "id": "t12_t12_word_invention-01",
-   "class": "t12_C-01",
-   "angle": "t12_word_invention",
-   "question": "narrow the annotation patch to a subtype allow-list + print flag",
-   "expected": "proposed ANNOT-NARROWED-01DEC.patch; superseded by this run's measured patch",
-   "deployed": "08:50",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-01T08:50"
-  },
-  {
-   "id": "txt-txt_remaining_4-01",
-   "class": "txt-D-01",
-   "angle": "txt_remaining_4",
-   "question": "root-cause the 4 remaining txt failures, engine vs check",
-   "expected": "wrote FINDINGS/TXT-REMAINING-4-01DEC.md: two are the check, two need two changes",
-   "deployed": "08:50",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-01T08:50"
-  },
   {
    "id": "T12--01",
    "class": "T12-ANNOTATION-NARROWED-01DEC: rebuilt the annotationRuns patch, measured txt 209->210, one doc clean",
@@ -514,6 +492,30 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-02T13:35"
+  },
+  {
+   "id": "dejavusans-plan-01",
+   "class": "DejaVu Sans (69 doc) rename: patch shape (BASE14 + SAME_FACE), the solo-60 list, and the first document to prove on",
+   "angle": "the DejaVu Sans (69 doc) rename: patch shape, solo-60 list, first document to prove on",
+   "question": "14:59",
+   "expected": "16:00",
+   "deployed": "14:59",
+   "status": "landed",
+   "finding": "FINDINGS/DEJAVU-SANS-PLAN-1025.md",
+   "deployed_at": "2026-12-02T14:59",
+   "landed_at": "2026-12-02T15:10"
+  },
+  {
+   "id": "59c-spec-01",
+   "class": "what 59-C is, its exact diff, and whether it is really 15.1 documents clean",
+   "angle": "what 59-C is, its exact diff, and whether it really is 15.1 clean",
+   "question": "15:00",
+   "expected": "16:08",
+   "deployed": "14:59",
+   "status": "landed",
+   "finding": "FINDINGS/59-C-SPEC-1030.md",
+   "deployed_at": "2026-12-02T14:59",
+   "landed_at": "2026-12-02T15:10"
   }
  ],
  "run": {

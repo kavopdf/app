@@ -785,3 +785,7 @@
 {"_list": "notes", "_entry": {"at": "09:40", "text": "agent landed: 18-D-01 /  -> FINDINGS/18-DISPATCH-01DEC.md"}}
 {"_list": "notes", "_entry": {"at": "09:41", "text": "attempt 21 on t12_word_invention -> lead (1/214 moved)"}}
 {"_list": "notes", "_entry": {"at": "11:02", "text": "agent deployed: 18_displacement / A - measure Google's page-1 top drop on two solo-18 documents by Drive render"}}
+{"_list": "notes", "_entry": {"at": "11:02", "text": "agent deployed: 60_text_column_right_edge / A - root-cause the largest class with no verdict"}}
+{"_list": "agents", "_entry": {"id": "t12_t12_word_invention-01", "class": "t12_C-01", "angle": "t12_word_invention", "question": "narrow the annotation patch to a subtype allow-list + print flag", "expected": "proposed ANNOT-NARROWED-01DEC.patch; superseded by this run's measured patch", "deployed": "08:50", "status": "running", "finding": "", "deployed_at": "2026-12-01T08:50"}}
+{"_list": "notes", "_entry": {"at": "11:04", "text": "attempt 22 on t12_word_invention -> kept"}}
+{"_list": "agents", "_entry": {"id": "txt-txt_remaining_4-01", "class": "txt-D-01", "angle": "txt_remaining_4", "question": "root-cause the 4 remaining txt failures, engine vs check", "expected": "wrote FINDINGS/TXT-REMAINING-4-01DEC.md: two are the check, two need two changes", "deployed": "08:50", "status": "running", "finding": "", "deployed_at": "2026-12-01T08:50"}}
