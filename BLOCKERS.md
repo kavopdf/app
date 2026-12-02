@@ -4,6 +4,40 @@
 |:--|:--|:--|:--|
 | 2026-11-30 | first delegated angle: the guarded row-pitch corpus cost | the agent's returned measurement was an empty list - 57 of 213 documents scored, no number usable, 1495 s spent. Deploying a second agent in an unattended slot repeats that cost and the run cannot afford it | no - worked the same question directly instead, and got a verdict |
 
+## 2 Dec 15:07 - nothing is stopped; the trend row did not move on .docx, and this run still has no cron tool
+
+**What the evidence says:** health.py reads measure-google moving at 212 of 214, matrix done at 214 of
+214 with 212 of those carrying the engine in the tree, classify waiting behind the measurement, fix
+moving with 6 attempts in the last 3 hours, txt moving at 211 clean and 3 failing of 214. Every age is
+0.2 h. health.py --stalled exits 0, so no stage is stopped and there was nothing for STEP 4 to move.
+
+**STEP 2 - the trend row did not move on the number that matters.** Today's row already existed, so
+progress.py appended nothing and printed no change against 1 Dec: docx open 116 -> 116, txt failing
+5 -> 3 (down 2), google 206 -> 206, google clean 52 -> 52. Beside the unchanged .docx number: the
+fixer's attempt count is 6 in the last 3 hours. That is the same fact the 1 Dec entry recorded - the
+fixer is spending slots and the .docx corpus is not moving - with the one difference that .txt failing
+has come down by two.
+
+**A stale value inside today's committed row, recorded and not rewritten.** The row says google clean
+52; the data behind it now reads 54, and cronreport.py prints that mismatch itself. progress.py refuses
+a second row for the same date, and a past row is never edited, so the row stands as committed and the
+discrepancy lives here and in the report's own note. No tool was changed to reconcile it.
+
+### This watchdog has no cron tool (unchanged, sixth run)
+
+This run's declared tool list carries no `cron` operation, and two tool_search calls for one returned
+nothing but unrelated Hugging Face, Google Drive, Google Slides and Netlify operations. So a paused or
+zombie cron cannot be moved by automation from this run. This is a missing tool, not a decision owed by
+a person. The exact calls, had the tool existed, are:
+
+    cron(action="list")
+    cron(action="runs", cron_id="<id from the HEALTH-BRIEF table>")
+
+STEP 3, STEP 4A and STEP 4B did not run, and this report does not claim they did. STEP 4C does not
+apply: round.py --phase prints fix, not done, so a reopen would be refused. STEP 4D did not run: fix is
+moving with 6 attempts in the last 3 hours, so no dead run is holding the slot and a forced release
+would move the clock on a slot that is being worked.
+
 ## 1 Dec 12:12 - fix stopped on a slot that frees itself before the next fire, and the magnitude variant is now measured neutral
 
 **What is stopped:** the `fix` stage, and only that. health.py reads measure-google moving at 89 of 214,
