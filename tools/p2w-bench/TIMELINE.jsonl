@@ -2539,3 +2539,5 @@
 {"t": 1796227399.257359, "ist": "21:33:19", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796227399.36355, "ist": "21:33:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796227400.1189919, "ist": "21:33:20", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1796227419.0242743, "ist": "21:33:39", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796227419.16477, "ist": "21:33:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
