@@ -820,10 +820,10 @@
   "ended_source": "found dead, no beat"
  },
  {
-  "started": "02:57",
-  "started_ts": 1796246823.5160015,
+  "started": "03:17",
+  "started_ts": 1796248050.0970838,
   "ended": "(never)",
-  "ended_ts": 1796246826.6339478,
+  "ended_ts": 1796248053.5121517,
   "attempts": 0,
   "kept": 0,
   "agents": [],

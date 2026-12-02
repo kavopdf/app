@@ -96,8 +96,8 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
-| 041122-Account_Opening_Form | 98.65 | 9 | 1 | 1 | 48837 | 48623 | 2534 | 659 |
-| Account_Opening_Form_Fillable_fill | 97.62 | 7 | 1 | 1 | 48936 | 48702 | 2534 | 659 |
+| 041122-Account_Opening_Form | 98.65 | 9 | 1 | 1 | 48837 | 48573 | 2534 | 659 |
+| Account_Opening_Form_Fillable_fill | 97.62 | 7 | 1 | 1 | 48936 | 48652 | 2534 | 659 |
 | one-page-rotated-180-degrees | 81.64 | 2 | 0 | 0 | 1951 | 1923 | 42 | 59 |
 | 601_fillable_admission_form | 52.39 | 1 | 0 | 0 | 562 | 539 | 13 | 0 |
 | 360_restaurant_menu | 50.18 | 1 | 0 | 0 | 1778 | 2116 | 45 | 82 |
