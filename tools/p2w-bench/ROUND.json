@@ -1,10 +1,10 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
-  "fixer_doing": "attempt 3: cellbox+row-charge combined, 6 Google renders",
-  "fixer_doing_since": 1796247983.5695393,
+  "fixer_doing": "corpus-slice: 33 of 33 converted",
+  "fixer_doing_since": 1796250643.2257106,
   "fixer_engine_at_claim": "49afd2ea",
-  "fixer_last_beat": 1796247635.3470662,
+  "fixer_last_beat": 1796250643.2257113,
   "fixer_started": 1796248050.0956357,
   "history": [
     {
