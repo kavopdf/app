@@ -40,9 +40,6 @@
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
-
 ## The txt
 
 | | |
@@ -77,8 +74,8 @@
 | setup - claim, housekeeping, reading the gate | **2 min** | `##` |
 | build - compiling the engine | **6 min** | `#####` |
 | fix - diagnose and change the engine | **2 min** | `##` |
-| report - the report and the chain | **12 min** | `##########` |
-| other - not attributed to a tool | **4 min** | `####` |
+| report - the report and the chain | **13 min** | `##########` |
+| other - not attributed to a tool | **4 min** | `###` |
 
 The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
