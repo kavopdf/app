@@ -198,3 +198,4 @@
 | 03 Dec 02:57 | fixer | slot claimed - fixer running |
 | 03 Dec 03:12 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 03 Dec 03:17 | fixer | attempt 18_displacement -> lead (1/? moved) |
+| 03 Dec 03:14 | baseline | slot claimed - baseline running |
