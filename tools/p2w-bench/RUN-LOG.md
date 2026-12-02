@@ -198,3 +198,4 @@
 | 02 Dec 14:29 | fixer | slot claimed - fixer running |
 | 02 Dec 14:41 | fixer | attempt 18_displacement -> lead (0/107 moved) |
 | 02 Dec 14:48 | fixer | attempt 60_text_column_right_edge -> lead (2/? moved) |
+| 02 Dec 14:48 | fixer | slot FORCED released - see INCIDENTS.md for why |
