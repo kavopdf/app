@@ -3683,3 +3683,59 @@ silent-dead failure back. This is a missing tool, not a decision waiting for a p
 verify_google.py, verify_txt.py, regress.py and progress.py are unmodified; stage.py --set was not called;
 no past row of PROGRESS.md was edited; no Drive file was read or deleted; no cron was paused; no slot was
 force-released.
+
+## 2026-12-03 03:05 IST — nothing stopped; the docx number is the seventh row at 116 and the slot is alive, not dead
+
+**Nothing is stopped.** health.py --stalled exits 0: measure-google done 214 of 214 at 11.5 h, matrix done
+214 of 214 (212 on the engine in the tree, the other 2 re-measured by gverify.py --lo-stale) at 37.2 h,
+classify superseded at 9.6 h, fix moving 2 attempts in 3 h at 0.6 h, txt moving 211 clean and 3 failing at
+3.4 h. round.py --phase is `fix`, 213 of 213 documents scored, 158 classes open, round 1 of 3. Nothing was
+reopened - --reopen refuses in the fix phase - and nothing was force-released.
+
+**The trend row did not need appending.** progress.py reports 2026-12-02 already has one: docx open 116,
+txt failing 3, google 206, google clean 52. Against 2026-12-01 that is docx 116 -> 116, txt 5 -> 3, google
+206 -> 206, clean 52 -> 52. The .txt half moved by two documents; the .docx half did not. 116 is now the
+seventh consecutive row at 116 (27, 28, 29, 30 Nov and 1, 2 Dec), with the fixer's live attempt count
+beside it: 2 attempts in the last 3 h, 0 kept, 0 documents improved.
+
+**The held slot is a live run, not a dead one — so it was left alone.** status.py reads: this run started
+02:04, 63 min elapsed, 2 attempts, 0 kept, 0 partial, rate 1.9 attempts/hour, verdict SILENT because there
+has been no beacon for 10 min. That is under the fixer's own limit: CLAIM_STALE_MIN["fixer"] is 45 min, and
+a claim that goes 45 min without a beacon is taken by the next fixer run with a stale-claim note. Ten
+minutes of silence inside a 45-minute window is not a dead slot, and a force release is how live runs were
+killed 42 times before. The :50 fixer and the :10 relay still share the slot through --claim-fixer, so a
+wedged run costs at most twenty minutes.
+
+**No cron tool in this run.** This watchdog has no cron tool - the declared tool list carries no `cron`
+action - so a paused or zombie cron cannot be moved by automation. Nothing was listed, inspected, paused,
+resumed, deleted or recreated, and no cron id is reported because none was read. The calls it would have
+made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50, from the HEALTH-BRIEF table
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10, from the same table
+
+then pause and resume in the same run for a stale next_fire_at, and delete and recreate only for a run
+still listed running past an hour with ended_at null and the slot free. Both fixer crons were left alone:
+the pair sharing one slot is what survives a wedged run, and deleting one puts the silent-dead failure
+back. This is a missing tool, not a decision waiting for a person.
+
+**STEP 5, the docx stall, reaffirmed on this run's evidence.** The 00:11 IST decision stands: the
+render-budget wall is down - round.py --phase prints 213 of 213 documents scored, so measurement is not
+what stops the docx number. What this run adds is the shape of the remaining problem: attempts are being
+spent and reverted. The live run holds class 18_displacement, 2 attempts, 0 kept; RUN-HISTORY's last eight
+runs record 0, 0, 2, 0, 1, 0 and 0 attempts and 0 kept in every one of them. So the stall is neither
+coordination nor measurement nor a lying instrument - health, progress, round and status all agree on the
+same numbers. It is that a landed construct is not being found.
+
+What this run decides: no slice is built (the wall it would aim at is already down), no class is parked
+yet, because 2 attempts is not proof that 18_displacement cannot be won with what the engine emits. The
+boundary is set here rather than left to the next reader - if docx open is still 116 on a run after
+2026-12-04 03:05 IST while attempts keep landing and keeps stay at 0, that is the proof, and the class is
+parked with classpick.py --exhaust "<what the attempts measured>". What would overturn this sooner: a kept
+attempt, or any measurement that drops below 213 scored.
+
+**Touched nothing else.** Nothing under app/src/main/java/com/kavopdf/app/engine/ was read or changed;
+verify_google.py, verify_txt.py, regress.py and progress.py are unmodified; stage.py --set was not called;
+no past row of PROGRESS.md was edited; no Drive file was read or deleted; no cron was paused; no slot was
+force-released.
