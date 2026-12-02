@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 04:56 → running IST · 17 min**
+**03 Dec 2026 · slot 04:56 → running IST · 27 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -44,7 +44,7 @@
 
 | | |
 |:--|:--|
-| Measured | **1.3 h ago** |
+| Measured | **1.5 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -59,11 +59,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 04:56 → running · 17 min |
+| Slot window | 04:56 → running · 27 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 34 |
-| Longest silence | **4.5 min** — from 04:57:06, after `fetching corpus` |
-| Silences over 2 min | 3 |
+| Longest silence | **9.7 min** — from 05:13:57, after `lastmessage.py: running report.py for the numbers` |
+| Silences over 2 min | 4 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -71,11 +71,11 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `###` |
-| build - compiling the engine | **6 min** | `########` |
-| fix - diagnose and change the engine | **2 min** | `###` |
-| report - the report and the chain | **1 min** | `##` |
-| other - not attributed to a tool | **4 min** | `######` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
+| build - compiling the engine | **6 min** | `#####` |
+| fix - diagnose and change the engine | **2 min** | `##` |
+| report - the report and the chain | **12 min** | `##########` |
+| other - not attributed to a tool | **4 min** | `####` |
 
 The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
