@@ -32,12 +32,6 @@
 | Working on | `00_page_count` - taken from the pending list (58 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 05:11 | **lead** | 0/None | mechanism of the phantom extra page found and PROVEN in Google on two documents: anchorShape() writes one w:p per anchored text box and Google bills each one ~0.83 pt of flow its sz=2 w:line=1 exact a |
-
 ## What this run decided, and why
 
 **Class: `00_page_count`, chosen by hand against a rotation that said `18_displacement`.**
