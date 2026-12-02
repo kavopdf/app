@@ -2468,3 +2468,27 @@
 {"t": 1796220678.045001, "ist": "19:41:18", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796220678.4658873, "ist": "19:41:18", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796220680.9820855, "ist": "19:41:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796223059.4760323, "ist": "20:20:59", "ev": "beat", "d": "corpus-slice: 10 of 214 converted"}
+{"t": 1796223087.2809381, "ist": "20:21:27", "ev": "beat", "d": "corpus-slice: 20 of 214 converted"}
+{"t": 1796223089.5094051, "ist": "20:21:29", "ev": "beat", "d": "corpus-slice: 30 of 214 converted"}
+{"t": 1796223092.0728426, "ist": "20:21:32", "ev": "beat", "d": "corpus-slice: 40 of 214 converted"}
+{"t": 1796223198.8726997, "ist": "20:23:18", "ev": "beat", "d": "corpus-slice: 50 of 214 converted"}
+{"t": 1796223201.5804656, "ist": "20:23:21", "ev": "beat", "d": "corpus-slice: 60 of 214 converted"}
+{"t": 1796223204.175877, "ist": "20:23:24", "ev": "beat", "d": "corpus-slice: 70 of 214 converted"}
+{"t": 1796223206.8789773, "ist": "20:23:26", "ev": "beat", "d": "corpus-slice: 80 of 214 converted"}
+{"t": 1796223222.6805077, "ist": "20:23:42", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796223222.8682663, "ist": "20:23:42", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796223222.969559, "ist": "20:23:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796223229.004992, "ist": "20:23:49", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796223234.9263668, "ist": "20:23:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796223235.6195714, "ist": "20:23:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796223236.2660356, "ist": "20:23:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796223236.8842251, "ist": "20:23:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796223244.1492195, "ist": "20:24:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796223248.14848, "ist": "20:24:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796223313.189238, "ist": "20:25:13", "ev": "beat", "d": "relay: measuring cellbox blast radius, building HEAD"}
+{"t": 1796223348.6813557, "ist": "20:25:48", "ev": "beat", "d": "relay: applying cellbox patch, building, converting 20 solo-18 docs"}
+{"t": 1796223400.5955973, "ist": "20:26:40", "ev": "beat", "d": "relay: converting corpus on patched engine"}
+{"t": 1796223495.2020617, "ist": "20:28:15", "ev": "beat", "d": "relay: converting corpus on patched engine (slice 2)"}
+{"t": 1796223820.1876292, "ist": "20:33:40", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796223850.0897474, "ist": "20:34:10", "ev": "beat", "d": "attempt.py: recording an attempt"}
