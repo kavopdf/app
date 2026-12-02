@@ -803,3 +803,4 @@
 {"_list": "agents", "_entry": {"id": "18_dB-03", "class": "18_displacement", "angle": "B", "question": "is the 0.8f rowTopPt lead real, which pass builds 341's table, before/after in Google", "expected": "14:03", "deployed": "14:40", "status": "running", "finding": "", "deployed_at": "2026-12-01T14:40"}}
 {"_list": "notes", "_entry": {"at": "14:40", "text": "agent landed: 18_displacement / B -> FINDINGS/18-displacement-STEP-IS-0.50PT-PER-ROW-EXACT-01DEC-fixer.md"}}
 {"_list": "notes", "_entry": {"at": "15:49", "text": "attempt 2 on 17_matched_runs -> lead"}}
+{"_list": "notes", "_entry": {"at": "15:49", "text": "attempt 4 on 25_invisible_text -> lead"}}

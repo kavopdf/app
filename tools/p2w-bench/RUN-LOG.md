@@ -1,7 +1,3 @@
-| 29 Nov 06:05 | fixer | slot claimed - fixer running |
-| 29 Nov 06:48 | fixer | attempt t12_word_invention -> lead (0/4 moved) |
-| 29 Nov 06:48 | fixer | attempt t01_word_accuracy -> lead (0/1 moved) |
-| 29 Nov 06:49 | fixer | attempt t01_word_accuracy -> lead (0/1 moved) |
 | 29 Nov 06:50 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 29 Nov 08:13 | fixer | attempt 00_page_count -> lead (0/? moved) |
 | 29 Nov 08:21 | fixer | slot claimed - fixer running |
@@ -200,3 +196,5 @@
 | 03 Dec 03:58 | fixer | attempt t12_word_invention -> kept (2/214 moved) |
 | 03 Dec 04:18 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 03 Dec 04:30 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 03 Dec 04:56 | fixer | slot claimed - fixer running |
+| 03 Dec 05:11 | fixer | attempt 00_page_count -> lead (0/? moved) |
