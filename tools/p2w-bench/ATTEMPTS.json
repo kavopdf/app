@@ -379,20 +379,9 @@
   ]
  },
  "18_displacement": {
-  "attempts": 194,
+  "attempts": 195,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-01 08:50",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: revert the cell-before LINE_BASE change - measured as a 9-document regression on a"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "cellPlaced capTw hypothesis REFUTED in Google on all 6 unruled solo-18 documents: 41/42 -> 41/42, displacement identical to 0.1pt across 663 matched runs (72: med_dy -1.0 worst_dy 3.5 both sides). Pat",
-    "total": null
-   },
    {
     "at": "2026-12-01 09:39",
     "changed": {
@@ -601,6 +590,17 @@
     "outcome": "lead",
     "reason": "measured the patch's blast radius independently: 67 of 214 documents' document.xml change (carried claim said a handful, sampled 7). Not landed: a 67-document change on a 1-document Google proof, and ",
     "total": null
+   },
+   {
+    "at": "2026-12-02 21:01",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "Revert \"engine: rename DejaVu Serif to Libre Baskerville - 60_text_column_right_edge\""
+    },
+    "moved": null,
+    "outcome": "lead",
+    "reason": "Google sample of the documents the patch moves: 390_wide_data_appendix 44/47 -> 43/47, newly fails 18_displacement; bus-timetable unchanged 41/42; 74_balance_sheet 42/42. Patch not landed - Google reg",
+    "total": null
    }
   ],
   "last": null,
@@ -613,18 +613,20 @@
    "lead",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
   "parked_at": "02 Dec 10:27",
-  "reason": "measured the patch's blast radius independently: 67 of 214 documents' document.xml change (carried claim said a handful, sampled 7). Not landed: a 67-document change on a 1-document Google proof, and the changed-only score path cannot engage on a fresh pod (corpus-changed --record refuses to rotate with 0 verdicts; full pass is 49 min at 13.8 s/doc). Next run: seed benchmarks/DIST from one full pass.",
+  "reason": "Google sample of the documents the patch moves: 390_wide_data_appendix 44/47 -> 43/47, newly fails 18_displacement; bus-timetable unchanged 41/42; 74_balance_sheet 42/42. Patch not landed - Google regression.",
   "reasons": [
    "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
    "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
    "arm C measured to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212 so no table to stamp; its txt leg is closed by proof (TxtWriter reads the PDF; one local int written; 74_balance_sheet .txt byte-identical across two rebuilt engines while 30 cells move w:before 170->136). Remaining distance: three documents needing >200s of soffice; prerender cache now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
    "single-line cell-box patch (patches/18-displacement-SINGLE-LINE-CELL-BOX-HALF-ROW-02DEC.patch) applies clean to HEAD 2d7332b4, builds (ffff788a), converts 214/214, and both content legs of regress.py --check PASS on it - no document worse, no new debt, google-safe clean; only the RANKING.csv score pass on the new engine is missing (~28 min). Emission census: the patch fires on 74 (30 half-row boxes) but 0-1 on five of seven other 18_displacement-solo documents, so its yield is a handful, not the class.",
    "single-line cell-box patch measured on 203 of 213 documents on engine ffff788a: 54 improved (best -14.10 share5), 6 worse (worst +1.71), mean -0.702. A trade, so reverted, not landed. rank.py refuses to publish at 203/212 because 10 documents are never attempted (no result file, not failures). Also resolved 7 committed conflict markers in LAST-MESSAGE-relay-1611 that had made regress.py --check refuse before reaching any real leg.",
-   "measured the patch's blast radius independently: 67 of 214 documents' document.xml change (carried claim said a handful, sampled 7). Not landed: a 67-document change on a 1-document Google proof, and the changed-only score path cannot engage on a fresh pod (corpus-changed --record refuses to rotate with 0 verdicts; full pass is 49 min at 13.8 s/doc). Next run: seed benchmarks/DIST from one full pass."
+   "measured the patch's blast radius independently: 67 of 214 documents' document.xml change (carried claim said a handful, sampled 7). Not landed: a 67-document change on a 1-document Google proof, and the changed-only score path cannot engage on a fresh pod (corpus-changed --record refuses to rotate with 0 verdicts; full pass is 49 min at 13.8 s/doc). Next run: seed benchmarks/DIST from one full pass.",
+   "Google sample of the documents the patch moves: 390_wide_data_appendix 44/47 -> 43/47, newly fails 18_displacement; bus-timetable unchanged 41/42; 74_balance_sheet 42/42. Patch not landed - Google regression."
   ],
   "status": "PARKED"
  },

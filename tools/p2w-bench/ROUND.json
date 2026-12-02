@@ -1,8 +1,10 @@
 {
   "baseline_started": 1796219224.2418559,
   "classifier_started": 0,
+  "fixer_doing": "baseline rebuild for before-numbers",
+  "fixer_doing_since": 1796224939.1500738,
   "fixer_engine_at_claim": "49afd2ea",
-  "fixer_last_beat": 1796213064.9087915,
+  "fixer_last_beat": 1796224939.1500747,
   "fixer_started": 1796221731.9574552,
   "history": [
     {

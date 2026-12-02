@@ -2468,3 +2468,21 @@
 {"t": 1796220678.045001, "ist": "19:41:18", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796220678.4658873, "ist": "19:41:18", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796220680.9820855, "ist": "19:41:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796221655.408008, "ist": "19:57:35", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 214 converted"}
+{"t": 1796221701.992664, "ist": "19:58:21", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 214 converted"}
+{"t": 1796221705.5440829, "ist": "19:58:25", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 214 converted"}
+{"t": 1796221709.2902358, "ist": "19:58:29", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 214 converted"}
+{"t": 1796221736.0567994, "ist": "19:58:56", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796221736.308522, "ist": "19:58:56", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796221736.440403, "ist": "19:58:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796223203.1662145, "ist": "20:23:23", "ev": "beat", "d": "pod prep"}
+{"t": 1796223211.1576073, "ist": "20:23:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796223215.2715187, "ist": "20:23:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796223219.8944561, "ist": "20:23:39", "ev": "beat", "d": "applying 18-displacement cell-box patch"}
+{"t": 1796223222.9998105, "ist": "20:23:42", "ev": "beat", "d": "building engine with cell-box patch"}
+{"t": 1796223287.618176, "ist": "20:24:47", "ev": "beat", "d": "one-doc test of cell-box patch on 74_balance_sheet"}
+{"t": 1796223299.6617815, "ist": "20:24:59", "ev": "beat", "d": "corpus-convert --ensure on new engine"}
+{"t": 1796223761.8717413, "ist": "20:32:41", "ev": "beat", "d": "baseline hash census (revert+build+convert)"}
+{"t": 1796224386.99296, "ist": "20:43:06", "ev": "beat", "d": "re-converting patched corpus for hash diff"}
+{"t": 1796224939.148221, "ist": "20:52:19", "ev": "beat", "d": "baseline rebuild for before-numbers"}
+{"t": 1796225505.4144125, "ist": "21:01:45", "ev": "beat", "d": "attempt.py: recording an attempt"}
