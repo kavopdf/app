@@ -1,0 +1,169 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+index 270065c..0c57436 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
++++ b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+@@ -332,6 +332,25 @@ public final class PdfToWord {
+          */
+         public final List<List<List<CellPara>>> paras = new ArrayList<>();
+ 
++        /**
++         * THE GLYPHS THIS TABLE HAS ALREADY WRITTEN, by identity.
++         *
++         * <p>A glyph is a piece of ink on the page, and ink is drawn once. Two structures that
++         * both claim it write it twice - which is exactly the fault the corpus's only
++         * surviving t12_word_invention documents show: on the account forms the date boxes are
++         * a table, and the label beside them is a body line, and the run that begins inside the
++         * last box is absorbed into that cell, so "(Authorised signatory)" is written as a cell
++         * and again as a paragraph.
++         *
++         * <p>The existing guard compares cell TEXT with line text, which cannot see it: the
++         * cell holds "(Authorised signatory)Y" - the label with the box's own Y welded on - and
++         * the line holds "(Authorised signatory)". No string comparison across a weld can be
++         * exact, and a containment test would be a threshold. Glyph identity needs neither: the
++         * objects are the page's own and are shared by the cell and the line.
++         */
++        final java.util.Set<Glyph> claimed =
++                java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<Glyph, Boolean>());
++
+         /** One paragraph inside a cell: one line the page drew, with the style it drew it in. */
+         public static final class CellPara {
+             public String text = "";
+@@ -1054,6 +1073,18 @@ public final class PdfToWord {
+         if (turn == 180) topRules = mirrorX(topRules, pageWidth);
+         List<Table> firstPass = buildTables(topRules, rawLines, pageWidth);
+ 
++        // THE RULED PASS IS NOT ONE PASS, AND THE ROW PASS HAS TO BE TOLD ABOUT BOTH.
++        //
++        // A page's ruled tables come from two different readers: buildTables (the rules with
++        // the lines inside them) and findTables (the pdfplumber-style grid of edges). On most
++        // pages the first finds what the second does, so the row pass below - whose whole job
++        // is to skip the lines a ruled table already owns - was handed firstPass alone and
++        // never noticed. On Prakashan_Print_Fidelity_Handbook page 10 buildTables finds
++        // nothing and findTables finds the bordered panel on the right, so the row pass cut
++        // every line of that panel into cells and built a second, borderless table over the
++        // same eight label/value rows. The page draws CLASSIFICATION twice; the model held it
++        // three times, and both writers wrote all three.
++        //
+         // Borderless tables are found here, before the column starts are filtered, so that a
+         // table's cell positions are known to be cell separators. Otherwise the cells look
+         // like page columns, and the heading above the table gets a later column than the
+@@ -1290,9 +1321,6 @@ public final class PdfToWord {
+             ring.addAll(inner);
+         }
+ 
+-        // Rules come from the graphics engine with y measured up from the page bottom; glyphs
+-        // carry y measured down from the top. Without flipping one into the other, no glyph ever
+-        // falls inside a cell and every table comes out empty.
+         float pageH = pageHeight;
+         List<Edge> edges = new ArrayList<>();
+         for (float[] h : rules.horizontal) {
+@@ -1469,6 +1497,48 @@ public final class PdfToWord {
+             if (!inTable) body.add(line);
+         }
+ 
++        // THE SAME INK IS NOT WRITTEN TWICE. The guard above asks whether a table holds this
++        // line's TEXT; this asks whether it holds this line's GLYPHS, and a glyph is an
++        // object, so the question has an exact answer where a string comparison does not.
++        //
++        // On 041122-Account_Opening_Form page 4 the page draws "(Authorised signatory)" once,
++        // at x 133.05, and the date boxes D D M M Y Y Y sit in a row of rules whose last box
++        // begins at x 133 - so the label's first glyphs fall inside that box and the rest of
++        // the run is carried into it by tableFromCells' run-continuation, and the cell comes
++        // out as "(Authorised signatory)Y". The line is 64 pt wider than the table's box, so
++        // `inside` is false, and the text guard cannot match a welded string. Both the .docx
++        // and the .txt then carried the label twice (t12: +21 characters, minus the seven the
++        // same page loses elsewhere).
++        //
++        // A line keeps only the glyphs no table wrote. If every glyph of it was written, the
++        // line is not written again; if some were, it is written from the rest - which is the
++        // right answer for "Date: D", where the D is the first date box's D and "Date:" is
++        // the form's label beside it.
++        java.util.Set<Glyph> inkWritten = java.util.Collections.newSetFromMap(
++                new java.util.IdentityHashMap<Glyph, Boolean>());
++        for (Table t : tables) inkWritten.addAll(t.claimed);
++        if (!inkWritten.isEmpty()) {
++            List<Line> kept = new ArrayList<>(body.size());
++            for (Line line : body) {
++                List<Glyph> rest = null;
++                int n = 0;
++                for (Glyph g : line.glyphs) if (!inkWritten.contains(g)) n++;
++                if (n == line.glyphs.size()) { kept.add(line); continue; }
++                if (n == 0) continue;
++                rest = new ArrayList<>(n);
++                for (Glyph g : line.glyphs) if (!inkWritten.contains(g)) rest.add(g);
++                line.glyphs.clear();
++                line.glyphs.addAll(rest);
++                line.text = textOf(rest);
++                line.x = rest.get(0).x;
++                float rr = line.x;
++                for (Glyph g : rest) rr = Math.max(rr, g.x + g.width);
++                line.right = rr;
++                kept.add(line);
++            }
++            body = kept;
++        }
++
+         int bands = columns(body, pageWidth, asBands(starts));
+         boolean row = ROW || rowMajor(body, starts, rules, pageHeight);
+         List<Para> paras = toParagraphs(body, pageWidth, bands, row, flippedPage, pageHeight);
+@@ -7965,6 +8035,10 @@ public final class PdfToWord {
+         }
+ 
+         Table t = new Table();
++        // Every glyph that landed in a cell is written by this table from here on. The set is
++        // identity, not equality: these are the page's own Glyph objects and the body pass
++        // holds the same ones. See Table.claimed.
++        t.claimed.addAll(glyphKeep);
+         float top = Float.MAX_VALUE, bottom = -Float.MAX_VALUE;
+         float left = Float.MAX_VALUE, right = -Float.MAX_VALUE;
+         for (float[] c : group) {
+@@ -8575,6 +8649,8 @@ public final class PdfToWord {
+ 
+         // ---- the re-cut itself --------------------------------------------------------
+         Table u = new Table();
++        // A re-cut is the same table: the glyphs the page drew in it stay written by it.
++        u.claimed.addAll(t.claimed);
+         u.recut = true;
+         u.ruled = t.ruled;
+         u.innerH = false;                 // one column row: no inside-horizontal rules
+@@ -8830,6 +8906,27 @@ public final class PdfToWord {
+     /** The band re-cut, on by default; {@code -Dp2w.recut=false} turns it off. */
+     static final boolean RECUT = !"false".equals(System.getProperty("p2w.recut"));
+ 
++    /**
++     * The page's rules as edges in the frame the lines use.
++     *
++     * <p>Rules come from the graphics engine with y measured up from the page bottom; glyphs
++     * carry y measured down from the top. Without flipping one into the other, no glyph ever
++     * falls inside a cell and every table comes out empty.
++     */
++    private static List<Edge> pageEdges(Rules rules, float pageH) {
++        List<Edge> edges = new ArrayList<>();
++        for (float[] h : rules.horizontal) {
++            float y = pageH > 0 ? pageH - h[0] : h[0];
++            edges.add(new Edge(true, h[1], y, h[2], y));
++        }
++        for (float[] v : rules.vertical) {
++            float y0 = pageH > 0 ? pageH - v[2] : v[1];
++            float y1 = pageH > 0 ? pageH - v[1] : v[2];
++            edges.add(new Edge(false, v[0], y0, v[0], y1));
++        }
++        return edges;
++    }
++
+     /** All tables on a page, found the way pdfplumber finds them. */
+     private static List<Table> findTables(List<Edge> rawEdges, List<Glyph> glyphs, float pageWidth) {
+         List<Table> out = new ArrayList<>();
+@@ -9374,7 +9471,11 @@ public final class PdfToWord {
+                 // table claims lines and then does not write them - the one failure mode a
+                 // percentage guard cannot see. Measured: a genuine space-aligned invoice loses
+                 // 0 of 216 tokens, while two false tables lost 5 of 223 and 36 of 760.
+-                if (t != null && wordsSurvive(t, coveredLines(rows, i, j))) out.add(t);
++                if (t != null && wordsSurvive(t, coveredLines(rows, i, j))) {
++                    // The lines this table was cut from are written by it now.
++                    for (Line cl : coveredLines(rows, i, j)) t.claimed.addAll(cl.glyphs);
++                    out.add(t);
++                }
+             }
+             i = Math.max(j, i + 1);
+         }
