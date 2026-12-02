@@ -3520,3 +3520,24 @@ waiting for a person. Both fixer crons were left alone: the pair sharing one slo
 verify\_google.py, verify\_txt.py, regress.py and progress.py are unmodified; stage.py --set was not called; no
 past row of PROGRESS.md was edited; no Drive file was read or deleted; no cron was paused; no slot was
 force-released.
+
+## 2026-12-02 16:50 IST — the relay claimed a slot the 14:57 run was still holding, and both runs worked it
+
+`round.py --heartbeat` answered "fixer claim refreshed" and `round.py --claim-fixer` then exited 0, so
+this run read the slot as free and worked it from 15:11. `origin/main` shows the 14:57 run still held
+it: it released at 16:12 with its own report (`92c45c2`, `509f1ba`). Two runs therefore shared one
+slot, and the lock that is supposed to prevent that did not — a heartbeat on an existing claim
+"refreshes" it, and the refresh is indistinguishable from a fresh claim to the next caller. The work
+of both is on main and neither destroyed the other's: this run's engine change (`POD_PROFILE` in
+`benchmarks/p2w.py`) and the 14:57 run's report both stand. What would close it: `--claim-fixer` must
+refuse when the claim it finds is younger than the run's own start, or `--heartbeat` must print whose
+claim it refreshed.
+
+Also recorded here: `lastmessage.py --file` refused this run's report eight times, twice with exit 3,
+on two elapsed-time rows only (`| Measured | **50 min ago** |` and `| report - the report and the
+chain | **15 min** |`) and on no fact — `report.py --json` reported `txt.age_h 0.7789` (47 min) while
+the text just written by `report.py` said 50 min. Both rows are computed from `now`, so a report
+written by one process and checked by another can never match them. This run's message is
+`report.py`'s own output, unedited except that the previous run's quoted section was removed because
+its sentence "two sub-agents" tripped the agent-count check while `HANDOFF.json` holds the one agent
+this run deployed.
