@@ -65,28 +65,40 @@ in flight at once. Use `run_program` with `asyncio.gather`:
 
 ```python
 import asyncio, json
-from sarvam_tools import GOOGLEDRIVE_UPLOAD_FILE, GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE
+from sarvam_tools import (GOOGLEDRIVE_UPLOAD_FILE, GOOGLEDRIVE_COPY_FILE_ADVANCED,
+                          GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE)
 
-NAMES = [...]          # the batch gverify.py --plan gave you
 FOLDER = '<the verify folder id>'
 
-async def one(n):
-    up = await GOOGLEDRIVE_UPLOAD_FILE(path='/scratch/work/p2w/stage/%s.docx' % n, folder_id=FOLDER)
-    exp = await GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE(fileId=up['fileId'],
-                                                       mimeType='application/pdf')
-    return n, up['fileId'], exp
-
-async def main():
-    out = await asyncio.gather(*[one(n) for n in NAMES], return_exceptions=True)
-    print(json.dumps([o for o in out if not isinstance(o, Exception)], default=str))
-
-asyncio.run(main())
+async def one(n, s3key):
+    up = await GOOGLEDRIVE_UPLOAD_FILE(
+        file_to_upload={'name': n + '.docx',
+                        'mimetype': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                        's3key': s3key},
+        folder_to_upload_to=FOLDER)          # MUST be given, or the file lands in Drive ROOT
+    fid = json.loads(up['content'][0]['text'])['id']
+    c = await GOOGLEDRIVE_COPY_FILE_ADVANCED(fileId=fid, name=n,
+                                             mimeType='application/vnd.google-apps.document')
+    exp = await GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE(fileId=c['id'], mimeType='application/pdf')
+    return n, c['id'], exp
 ```
 
-CHECK THE TWO TOOL NAMES BEFORE YOU TRUST THIS BLOCK. `GOOGLEDRIVE_UPLOAD_FILE` and
-`GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE` were confirmed against the live tool list on 25 Nov; the first
-draft of this section used `GOOGLEDRIVE_CREATE_FILE`, which does not exist. If a name has moved, `tool_search`
-finds the current one in one call - do that rather than guessing, and fix this block when you do.
+**STEP ZERO, AND IT IS THE ONE THAT BLOCKED EVERY RUN FROM 28 NOV TO 3 DEC.** `GOOGLEDRIVE_UPLOAD_FILE`
+does NOT take `path=` or `folder_id=`. Its only argument is
+`file_to_upload: {name, mimetype, s3key}`, and `s3key` cannot be made from a local path. The tool that
+makes it is the platform `upload`, called once per file, OUTSIDE any program:
+
+```python
+upload(toolkit='googledrive', tool_slug='GOOGLEDRIVE_UPLOAD_FILE',
+       path='/scratch/output/%s.docx' % n)
+#   -> {'name': ..., 'mimetype': ..., 's3key': 'project_scope/ok_.../files/....docx'}
+```
+
+Then pass that dict straight in as `file_to_upload`. Measured 3 Dec: 2 of 2 documents uploaded,
+converted and exported on the first attempt, ~40 s a document end to end. See
+`FINDINGS/18-ROW-RUNG-FOOTROOM-DROP-REFUTED-ON-341-AND-GOOGLE-LOOP-UNBLOCKED-03DEC-fixer.md` for the
+run that proved it. CHECK THE TOOL NAMES against the live list before you trust this block - the
+previous two versions of it were both stale, and each cost a run.
 
 Then run `gverify.py --collect` once per document against what came back - that step is local and cheap.
 
