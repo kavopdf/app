@@ -4181,3 +4181,4 @@
 {"t": 1796267720.034409, "ist": "08:45:20", "ev": "beat", "d": "corpus-slice: 180 of 192 converted"}
 {"t": 1796267723.9200737, "ist": "08:45:23", "ev": "beat", "d": "corpus-slice: 190 of 192 converted"}
 {"t": 1796267724.0756266, "ist": "08:45:24", "ev": "beat", "d": "corpus-slice: 192 of 192 converted"}
+{"t": 1796267767.0195115, "ist": "08:46:07", "ev": "beat", "d": "relay: measuring the other 7 of the 13 in Google"}
