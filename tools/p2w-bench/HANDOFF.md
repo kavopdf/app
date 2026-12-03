@@ -22,7 +22,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 00_pA-01 | 00_page_count | A | root-cause the 8 page_count_refused documents: four mechanisms, Google | 20:48 | 19:57 | running |  |
 | 00_pB-01 | 00_page_count | B | coalesce the hairline furniture paragraphs onto the page carrier: 63/4 | 20:48 | 20:22 | running |  |
 | 53_eA-01 | 53_embedded_faces | A | does 53 pass on the engine in the tree, and is there a change that mak | 21:17 | 21:11 | landed | FINDINGS/53-EMBEDDED-FACES-VERDICT-01DEC-agent.md |
 | 59-CA-01 | 59-C | A | What is 59-C (check-side, reported worth 15.1 clean documents)? Which  | 04:24 | expected by 05:10 | running |  |
@@ -46,14 +45,13 @@ unfinished work, not as a result.
 | ExplA-01 | Explore | A | measure which Google-carried font family is closest to DejaVuSerif/San | 06:39 | 06:16 | running |  |
 | ExplA-02 | Explore | A | run the Condensed-face refutation test on the corpus: does any of the  | 06:42 | 07:11 | running |  |
 | pageA-01 | page | A | does the page-top patch regress page count and first-line position acr | 08:07 | 07:30 | landed | FINDINGS/PAGE-TOP-MARGIN-GUARD-REFUTED-03DEC-fixer.md |
+| singB-01 | sing | B | is the page-top patch worse on single-page documents on share@5 | 08:19 | 08:20 | landed | FINDINGS/SINGLE-PAGE-SHARE5-TABLE-03DEC-fixer.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `16:05` attempt 35 on 60_text_column_right_edge -> lead
-- `16:07` agent deployed: dejavusans-plan / the DejaVu Sans (69 doc) rename: patch shape, solo-60 list, first document to prove on - 14:59
 - `16:07` agent deployed: 59c-spec / what 59-C is, its exact diff, and whether it really is 15.1 clean - 15:00
 - `19:39` attempt 194 on 18_displacement -> lead
 - `21:01` attempt 195 on 18_displacement -> lead
@@ -77,6 +75,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `06:42` agent deployed: Explore / A - run the Condensed-face refutation test on the corpus: does any of the 214 PDFs u
 - `08:07` agent deployed: page / A - does the page-top patch regress page count and first-line position across all 22
 - `08:07` agent landed: page / A -> FINDINGS/PAGE-TOP-MARGIN-GUARD-REFUTED-03DEC-fixer.md
+- `08:19` agent deployed: sing / B - is the page-top patch worse on single-page documents on share@5
+- `08:19` agent landed: sing / B -> FINDINGS/SINGLE-PAGE-SHARE5-TABLE-03DEC-fixer.md
 
 ## Where the rest of the state lives
 
