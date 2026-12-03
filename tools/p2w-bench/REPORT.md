@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-03 13:12
+# Fixer report - 2026-12-03 14:01
 
 ```
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 13:12 → running IST · 38 min**
+**03 Dec 2026 · slot 14:01 → running IST · 1h 02m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1 |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Self-check | **every field agrees with its second source** |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,16 +26,65 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `60_text_column_right_edge` - **the pending list could not be read**: pending.py printed no PENDING line (exit 0) |
-| The rotation says | `18_displacement` - the run chose `60_text_column_right_edge` by hand instead |
+| Working on | `18_displacement` - **the pending list could not be read**: pending.py printed no PENDING line (exit 0) |
+| Findings vs landing | **83** finding(s) on this class and **0** documents moved - writing is cheaper than landing, and nothing else says so |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 13:49 | **lead** | None/None | DejaVu Serif -> Libre Baskerville metric twin + SAME_FACE entry: measured in live Google on 5 solo-60 documents, all 5 41/42->42/42 (316/370 46/47->47/47). Engine-only arm trades 60 for 53; the SAME_F |
+| 15:03 | **lead** | 0/None | PAGE-TOP-MARGIN-GUARDED applied, full corpus converted and scored (243/243), regress --check: 159 docx regressions - reverted, gate PASS restored. LO proxy scores 412 clean (share@5 0.0) both sides wh |
 
 ## Why nothing moved, in this run's own words
+
+> # Why nothing moved
+>
+> One attempt, `18_displacement`, and the honest headline is that the fix this run was built to land is
+> real in Google and refused by the proxy. Both halves are measured; neither is an excuse.
+>
+> **What was built.** The 00:18 run left `PATCHES/PAGE-TOP-MARGIN-GUARDED-03DEC.patch` unmeasured on the
+> corpus. It said so in its own words: "Two documents clean is measured; 'no document got worse' is
+> **not**." That is what this run went to settle, because a patch that takes two documents from 40/42 to
+> 42/42 in Google Docs is the goal and it was one sweep away from landing.
+>
+> **What the sweep found.** The patch applies clean, the engine rebuilds, and the patch is in the output -
+> `412_page_labels_roman.docx` goes from `<w:pgMar w:top="0">` to `w:top="1227"` (61.35 pt, against a
+> measured `med_dy` of -61.0). Its blast radius is not two documents: 226 of 244 converted `.docx` carry a
+> non-zero `w:pgMar w:top`, so the change rewrites the top margin of nearly the whole corpus. That is why
+> two documents could not have signed it off.
+>
+> The full corpus was then converted (244/244) and scored (243/243, seven slices, ~30 minutes) and
+> `regress.py --check` returned **159 REGRESSION(S)** in the docx leg, txt clean. `41_coloured_headings_white_bg`
+> went 2.16 -> 96.30 `share@5`; `marksheet-subject-left-marks-right` 2.15 -> 43.82; `318_court_summons_form`
+> 0.00 -> 26.90. Non-negotiable 3 has no override, so the patch was reverted, `app/` and `benchmarks/`
+> returned to HEAD, the corpus re-converted on `e2e92d44fae74de4`, and `regress.py --check` re-run to
+> confirm **PASS**.
+>
+> **Why that refusal is the finding, not the failure.** The LibreOffice store scores
+> `412_page_labels_roman` as **`clean`, `share@5` 0.0, `share@1` 0.0** both before and after the patch. The
+> proxy cannot see a 61 pt page-top gap at all - on either side of the change. So the leg with the veto is
+> blind to the defect the other leg measures, and this construct cannot be landed by any fixer until that
+> is decided. That decision is the user's rule, not a fixer's judgement, and it is written down as the
+> first item the next run inherits.
+>
+> **Two things the next run inherits that it did not have.**
+>
+> 1. `18_displacement`'s real reach is **6 documents, not 52**. Of the 122 failing it, only 6 fail geometry
+>    alone with faces Google Docs actually carries; the other 15 geometry-only documents are DejaVu-set and
+>    the offset is the substitute face's metrics, not the engine's pitch. The class's 51.8-document leverage
+>    is not reachable. Spending more attempts on it as one class is spending them on a renderer.
+> 2. The **82 "regressions"** in this report are not a regression set. They are LibreOffice-only, against a
+>    15 Nov baseline that records no engine, and `regress.py` already freezes them as debt. Across the 82,
+>    Google gained a check on 20, cleared 31, and 12 are Google-clean today - net **-31** check-instances.
+>    Nobody should quote them as documents that got worse.
+>
+> **What was not done.** No second attempt. The sweep consumed the slot's middle and the revert-and-restore
+> consumed its end, so the one experiment that would have discriminated the 159 - render
+> `41_coloured_headings_white_bg` in Google on the patched engine and see whether Google also moves it -
+> was not run. It is the single cheapest next step in this pipeline and it is written at the top of the
+> finding.
+
+### The run before this one said
 
 > Two things were settled, and one of them was already settled - which is the honest headline.
 >
@@ -60,9 +109,8 @@
 > matching stamp; `regress.py --check` passes. What the next run gets that it did not have: the refutation
 > written down twice, and the bound on 60's real reach - the documents whose widest line is in a family the
 > engine already maps to a metric-identical face, where the short edge is something the engine controls.
-
-### The run before this one said
-
+>
+>
 > # Why nothing moved
 >
 > The attempt was chosen because it was the last untested variant of a family the repo had already
@@ -184,14 +232,16 @@
 > is not "213 documents".
 >
 > Accounts share 16% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 18% of their significant words - a different account (the cut is 50%).
 
-Accounts share 18% of their significant words - a different account (the cut is 50%).
+Accounts share 19% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **4.5 h ago** |
+| Measured | **5.7 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -206,11 +256,11 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 13:12 → running · 38 min |
+| Slot window | 14:01 → running · 1h 02m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 41 |
-| Longest silence | **25.7 min** — from 13:21:21, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
+| Tool beats | 193 |
+| Longest silence | **9.5 min** — from 14:04:59, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 4 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -218,10 +268,17 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `###` |
-| build - compiling the engine | **4 min** | `###` |
-| fix - diagnose and change the engine | **2 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `###############` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **15 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **36 min** | `#############` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| other - not attributed to a tool | **7 min** | `###` |
+
+The unattributed row is 9 distinct beat(s) that matched no phase. They said:
+
+- `applying PAGE-TOP-MARGIN-GUARDED, rebuilding engine`
+- `score-slice: slice 1 starting, 243 to go`
+- `score-slice: slice 1 starting, 195 to go`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -234,7 +291,7 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 ## Next run
 
-DO NOT re-derive the DejaVu Serif -> Libre Baskerville twin: measured twice today, it trades 60 for 53 and the SAME_FACE entry that would make it pass is check-blinding (FINDINGS/60-DEJAVU-METRIC-TWIN-5-CLEAN-IN-GOOGLE-03DEC-fixer.md, CORRECTION at the top). Also refuted: PAGE-TOP-MARGIN-03DEC landable form is inert at HEAD (w:pgMar top hard-coded 0). Next: 60's reach is documents whose widest line is in a family the engine already maps to a metric-identical face - that short edge the engine controls.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 1 item(s) you can close - run pending.py and take them in its order before the class below. DO NOT re-derive the DejaVu Serif -> Libre Baskerville twin: measured twice today, it trades 60 for 53 and the SAME_FACE entry that would make it pass is check-blinding (FINDINGS/60-DEJAVU-METRIC-TWIN-5-CLEAN-IN-GOOGLE-03DEC-fixer.md, CORRECTION at the top). Also refuted: PAGE-TOP-MARGIN-03DEC landable form is inert at HEAD (w:pgMar top hard-coded 0). Next: 60's reach is documents whose widest line is in a family the engine already maps to a metric-identical face - that short edge the engine controls.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

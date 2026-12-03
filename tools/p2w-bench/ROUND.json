@@ -1,11 +1,11 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
-  "fixer_doing": "gverify: stage classify - filling 1-doc LibreOffice backlog, then capability table",
-  "fixer_doing_since": 1796288695.7577107,
+  "fixer_doing": "corpus-slice: 89 of 89 converted",
+  "fixer_doing_since": 1796290377.265108,
   "fixer_engine_at_claim": "bfc81901",
-  "fixer_last_beat": 1796288695.7577114,
-  "fixer_started": 1796286694.759448,
+  "fixer_last_beat": 1796290377.265109,
+  "fixer_started": 1796290405.5480757,
   "history": [
     {
       "at": "2026-12-01 15:58",
