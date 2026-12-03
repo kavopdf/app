@@ -246,46 +246,64 @@ coordination.
 What would overturn this: a fixer attempt that lands a document in Google and keeps it, or a row with docx
 open below 136 and txt failing below 16.
 
-## 03 Dec 18:03 watchdog - a dead fixer claim, released; and the cron I cannot read
+## 03 Dec 18:03 watchdog - I released a claim that was alive. Claim age from a clone is not evidence.
 
-**What was stopped.** The fix stage read `stopped` at 18:00 with a claim held. A fixer run claimed the slot at
-15:50, recorded one attempt (`00_page_count -> lead`, 0 moved), and then stopped speaking: `fixer_last_beat`
-16:43, `RUN.json` `ended_ts` null, `status.py` verdict `LIKELY DEAD` at 72 minutes of silence. The window
-`round.py` waits is 45 minutes, so this was past the window and not the 15:05 mistake of acting at 32.
+This replaces my own entry for this slot, written twenty minutes earlier, which said the fixer claim was dead.
+It was not. The run that held it recorded its third attempt at 18:07 and released the slot itself at 18:08,
+five minutes after I forced it out from under it. A record that stays wrong misleads every run after it, so
+here is what the repository actually held and what I got wrong.
 
-**What I did.** Pulled again immediately before acting, as the 15:05 entry above says to. Origin was unchanged
-and `status.py` still read `LIKELY DEAD`, so the claim was dead on the fresh state too, not on a stale clone.
-Then `round.py --release-fixer --force`: printed `releasing after 72 minute(s) with 2 attempt(s), FORCED past
-2 pending item(s)` and `fixer released (forced)`. `status.py` now reads `IDLE`, `RUN.json` is closed at 18:03,
-and `health.py --stalled` exits 0. Engine in the tree is `bfc81901`, the same hash the run claimed at, so no
-unmeasured engine change was left behind by it.
+**What my clone said at 18:00.** `ROUND.json` `fixer_started` 16:51, `fixer_last_beat` 16:43, `RUN.json`
+`started` 15:50 with one attempt, `ended_ts` null. `status.py` read `LIKELY DEAD` at 72 minutes of silence,
+past the 45-minute window. Two pulls, the second immediately before acting as the 15:05 entry says to, both
+printed `Already up to date`, so the state I acted on was the newest state the clone could see.
 
-**What I could not do, and this is the part that matters.** This watchdog has no `cron` tool - its declared
-tool list carries none, and the paragraph above from earlier today says the same. So the state of the two
-fixer crons is not readable from here, and the calls I would have made, ids from HEALTH-BRIEF's table:
+**What origin held at 18:08.** The live run started 16:51, was still beaconing at 18:01, recorded three
+attempts (`18_displacement` among them), wrote its report and released at 18:08. Its beacons had never reached
+my clone, because a fixer works in its own sandbox and a beacon only arrives here when the run commits. The
+`RUN.json` I read belonged to the previous slot and the beat I read was the fossil of its last push.
+
+**So the fault is the instrument, not the window.** A claim age read from a clone is a lower bound on how long
+the run has been quiet, never evidence that it has died: the only beats a watchdog can see are the ones a live
+run has already pushed. `status.py` and `health.py` cannot separate "dead" from "alive and not yet committed",
+and the 45-minute window in `round.py` has the same blind spot - it is measured against a beat that also only
+arrives on push. Two watchdog passes have now force-released a live claim on this reading, at 15:05 and at
+18:03, which makes it a defect in the rule rather than bad luck in one run.
+
+**Decision, and it changes what this slot does.** This watchdog will not force-release a fixer claim on claim
+age again. `round.py`'s own window already hands a stale claim to the next fire, so a force release adds no
+schedule - it only closes a run's record, and it can strip a live run's claim while it is working. The
+evidence of a real stall is a missed fire, not a silence: a slot that is still claimed, and still with no new
+commit from that run, after both the fixer fire and the relay fire have passed. On that evidence the release is
+justified; on age alone it is not. Written into HEALTH-BRIEF.md so the next pass reads the rule where it looks
+for it.
+
+**Cost, measured.** None that shows. The run recorded its third attempt at 18:07 and released at 18:08 on its
+own terms, its report is committed, and `RUN.json` closes at 18:08 with 3 attempts, 0 kept. The risk it carried
+is real though: had the run gone on working past 18:10, the relay would have found a free slot and claimed into
+a tree another run was still editing - the two-runs-one-tree failure measured at 65 minutes on 21 Nov.
+
+**What would overturn this.** A slot that stays claimed across both fixer fires with no new commit and no
+beacon, and where the next fire still does not take it. That is a wedged slot, and it would justify a release
+on the spot - the difference being a fire that came and went, which a clone can see in `RUN-LOG.md` and the
+commit graph, rather than a clock.
+
+**What I still cannot read: the crons.** This watchdog has no `cron` tool, so whether the fixer and its relay
+are firing, paused, or blocked by a zombie is not visible from here. The calls I would have made, ids from
+HEALTH-BRIEF's table and never from memory:
 
     cron(action="list")
     cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")      # fixer :50
     cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")      # fixer relay :10
 
-The evidence that points at the :50 fixer cron: the slot was claimable from 17:28 onward (45 minutes after the
-last beat), the fixer fires at :50, and the 17:50 fire did not claim it - no new `RUN.json`, no new attempt.
-A cron that does not fire while its own previous run is still marked running is what a zombie looks like from
-inside the repository, and the only clear for it is `delete` then `create`, which needs the tool I do not have.
-The designed recovery is the :10 relay, which is a different cron and so is not blocked by the :50 run; it had
-no fire with a free slot before this pass ended. **That is the thing to check on the next pass**: if the relay
-has also not claimed, the pair is broken and the fault is the platform, not the repository.
-
-**What would overturn this.** A fixer or relay claim that appears before the next watchdog pass would mean the
-recovery worked and the release was all that was needed. A second pass with a free slot and no claim means the
-45-minute window and the relay are both failing, and the thing to change is `CLAIM_STALE_MIN`, not the brief.
+Nothing in this pass needed them: the slot was free by 18:08 and a fixer released it on its own. That is the
+missing tool stated plainly, not a decision a person has to make.
 
 **One instrument note, not a stall.** `cronreport.py` warns that today's committed trend row understates
-`google clean` - the row says 54, the data says 60. `progress.py` refuses a second row for the day, and editing
-a past row is not allowed, so the row stands and the warning is recorded here instead. The direction matters:
-the trend is being read as weaker than the data.
+`google clean` - the row says 54, the data says 60. `progress.py` refuses a second row for the day and editing
+a past row is not allowed, so the row stands and the warning is recorded here. The direction matters: the trend
+is being read as weaker than the data.
 
-**Not a 24-hour stall, so nothing is parked.** `round.py --phase` is `fix`, so there is nothing to reopen, and
-`rounds_total` is 3 with round 1 in progress. The fixer landed a kept attempt at 15:38 today
-(`45_char_accuracy`, 6 moved), so the class work is not frozen - the failure this pass is a slot that died
-holding a claim, which is coordination and is now cleared.
+**Nothing is parked.** `round.py --phase` is `fix`, so there is nothing to reopen; the stage has moved today
+(`45_char_accuracy` kept at 15:38, 6 documents moved), so STEP 5's 24-hour test is not met and no class is
+exhausted. `health.py --stalled` exits 0.

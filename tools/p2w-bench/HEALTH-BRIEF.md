@@ -215,6 +215,28 @@ happens. **That is the quietest failure in the whole system.**
 
 ---
 
+## CLAIM AGE FROM A CLONE IS NOT EVIDENCE THAT A RUN DIED
+
+Measured 03 Dec 18:03, the second time in one day. A watchdog read `fixer_last_beat` 16:43, `RUN.json`
+`ended_ts` null and `status.py` verdict `LIKELY DEAD` at 72 minutes, pulled twice, and force-released the
+claim. The run was alive: it recorded attempts at 18:05 and 18:07 and released the slot itself at 18:08,
+five minutes after the release. Its beacons had never reached the watchdog's clone, because a fixer works in
+its own sandbox and a beat only lands here when the run commits.
+
+So `status.py`'s `LIKELY DEAD` and `health.py`'s `stopped` cannot separate "dead" from "alive and not yet
+committed", and `round.py`'s 45-minute window is measured against a beat with the same blind spot. The 15:05
+entry in BLOCKERS.md records the first time; both are the same defect.
+
+**The rule, from here:**
+
+* Do not force-release a fixer claim on claim age. `round.py`'s own window already hands a stale claim to the
+  next fire, so a release adds no schedule - it only closes a run's record, and it can strip a live run's
+  claim while that run is editing the engine.
+* The evidence of a wedged slot is a **missed fire**, not a silence: the claim still set, still no new commit
+  from that run, and both the fixer fire and the relay fire have come and gone. `RUN-LOG.md` and the commit
+  graph show a fire that passed; a clock does not.
+* On that evidence, release. On age alone, report the stage and leave the slot to `round.py`.
+
 ## DOES THE WATCHDOG ACTUALLY HAVE THE `cron` TOOL?
 
 The baseline cron's own prompt says, and has said since it was written:

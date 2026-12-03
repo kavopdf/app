@@ -1,6 +1,6 @@
 # P2W Watchdog - Run Report
 
-**03 Dec 2026 · 18:05 IST**
+**03 Dec 2026 · 18:11 IST**
 
 > Nothing is stopped.
 
@@ -11,11 +11,11 @@
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 2.5 h |
-| matrix | done | 244 of 244 (240 on the engine in the tree) | 8.2 h |
-| classify | superseded |  | 1.5 h |
-| fix | moving | 2 attempt(s) in 3 h | 1.3 h |
-| txt | moving | 220 clean, 16 failing | 1.2 h |
+| measure-google | done | 244 of 244 | 2.6 h |
+| matrix | done | 244 of 244 (240 on the engine in the tree) | 8.3 h |
+| classify | superseded |  | 1.6 h |
+| fix | moving | 4 attempt(s) in 3 h | 0.1 h |
+| txt | moving | 220 clean, 16 failing | 1.3 h |
 
 ## Trend
 
@@ -28,11 +28,15 @@
 
 ## What this pass did
 
-The fix stage read stopped when this run opened, and the cause was a claim, not a missing cron: a fixer run claimed the slot in the late afternoon, recorded one attempt, and then went silent. status.py called it LIKELY DEAD past the window round.py itself waits for, so this was not the earlier mistake today of acting on a short silence.
+The fix stage read stopped when this run opened: a claim held, no beacon for longer than the window round.py waits, and the verdict LIKELY DEAD. I pulled again before acting and the state was unchanged, so I force-released the claim.
 
-I pulled again immediately before acting, as the earlier entry in this slot says to, and the verdict was unchanged on the fresh state. Then I force-released the claim: the slot is now IDLE and that run is closed with its attempt recorded, so the next fire claims cleanly instead of racing a dead claim.
+That was wrong, and the next pull proved it. The run was alive in its own sandbox, recorded two more attempts and released the slot itself minutes later. Its beacons had never reached my clone, because a fixer works in its own sandbox and a beat only lands in the repository when the run commits. What my clone showed was the previous slot's record, not a dead run.
 
-One thing I could not do. This watchdog has no cron tool, so it cannot read or move a cron. The hourly fixer cron did not claim a slot that had been free since well past the stale window, which is what a zombie run on that cron looks like from inside the repository, and the relay cron is the designed recovery for exactly that. I could not confirm either way. The calls I would have made are written into BLOCKERS.md with the ids from HEALTH-BRIEF's table.
+So I dropped my own release and kept the live run's state instead of pushing over it, and I corrected the entry I had written rather than leaving a record that says the claim was dead. The rule that comes out of it is now in HEALTH-BRIEF.md: a claim age read from a clone is a lower bound on silence, never evidence of death, and a force release on age alone can only strip a working run. The evidence of a wedged slot is a missed fire, with the fixer fire and the relay fire both passed and the claim still set.
 
-No reopen: the phase is fix, so there was nothing to reopen.
+Nothing else needed moving. The phase is fix, so there was nothing to reopen. Today's trend row already existed; it was not appended to and not edited.
+
+One thing I cannot read from this slot: whether the fixer and its relay are firing, paused or blocked. This watchdog has no cron tool. The exact calls I would have made are in BLOCKERS.md with the ids from HEALTH-BRIEF's table.
+
+One instrument note, not a stall: the generator warns that today's committed trend row understates Google clean against the data, and a past row may not be edited, so the row stands and the warning is recorded in BLOCKERS.md.
 
