@@ -399,20 +399,9 @@
   ]
  },
  "18_displacement": {
-  "attempts": 207,
+  "attempts": 208,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-02 08:33",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "Revert \"engine: rename DejaVu Serif to Libre Baskerville - 60_text_column_right_edge\""
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "joint revert Google leg measured on all 8 refusing documents: 0 of 8 strictly improve, 1 loses a check (text-held-twice-shadow-text 44->43), 1 stops scoring (itr-computation-with-slab-table renders 2 ",
-    "total": null
-   },
    {
     "at": "2026-12-02 10:27",
     "changed": {
@@ -621,6 +610,17 @@
     "outcome": "lead",
     "reason": "PAGE-TOP-MARGIN-03DEC applied, engine 08267f4d1c2afade built, 243/243 converted and scored: 131 of 243 worse, 128 of them carry page-relative anchors (a section top margin displaces every one); 3 bett",
     "total": null
+   },
+   {
+    "at": "2026-12-03 12:37",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "anchor compensation refuted in three arms: rule applied exactly (2888 anchors, 12/12 docs, delta = pgMar top) but 3.7x-20x worse than guarded-only on 4 documents measured with p2w.measure_doc; page-re",
+    "total": null
    }
   ],
   "last": null,
@@ -646,11 +646,12 @@
    "lead",
    "lead",
    "reverted",
+   "lead",
    "lead"
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
   "parked_at": "02 Dec 10:27",
-  "reason": "PAGE-TOP-MARGIN-03DEC applied, engine 08267f4d1c2afade built, 243/243 converted and scored: 131 of 243 worse, 128 of them carry page-relative anchors (a section top margin displaces every one); 3 better, best -5.91 (eq-fraction-03); the two documents the patch is for read share5 0.00 in both arms, so the Google gain is invisible to the table while the loss is not. Reverted; FINDINGS/PAGE-TOP-MARGIN-IS-NOT-FREE-ON-ANCHORED-PAGES-REFUTED-AT-CORPUS-SCALE-03DEC-fixer.md",
+  "reason": "anchor compensation refuted in three arms: rule applied exactly (2888 anchors, 12/12 docs, delta = pgMar top) but 3.7x-20x worse than guarded-only on 4 documents measured with p2w.measure_doc; page-relative anchors resolve from the page edge, so subtracting the margin lifts every box off the page. Engine reverted; patch kept at PATCHES/ANCHOR-COMPENSATION-03DEC-REFUTED.patch",
   "reasons": [
    "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
    "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
@@ -670,7 +671,8 @@
    "ENGINE PATCH BUILT AND MEASURED IN GOOGLE, then reverted to PATCHES/PAGE-TOP-MARGIN-03DEC.patch (169 lines). The page-top gap is carried by w:pgMar instead of a page-top w:before: 416_many_tiny_pages 40/42 -> 42/42 PASS (med_dy +2.25, n_out 0 on all 300 pages) and 412_page_labels_roman 40/42 -> 42/42 PASS (med_dy +2.32, n_out 0 on all 5), both through the real Drive loop on the built engine. Reverted because the engine fingerprint moves and the LibreOffice + txt tables must be re-measured and re-stamped (~43 min of score-slice) - the gate refused it as an unmeasured engine, correctly. Refuted in Google on the way: break moved inside the next paragraph (-87.29, gap still dropped); flow spacer line (42/42 in Google but -71.69 in LibreOffice, so the two-renderer gate refuses it). A next run lands the patch in ~50 min; the sequence is in FINDINGS/GOOGLE-DROPS-THE-PAGE-TOP-GAP-AND-THE-SECTION-MARGIN-RESTORES-IT-03DEC-fixer.md.",
    "Uniform row-height declarations (average 358, minimum 350, rungs 355/360/365) measured in Google on table-with-no-header-row: n_out 28 control vs 116/188/132/132/132. The alternating 350/370 the engine already writes is the best of six arms, so the pitch family is closed. 13 documents identified as one check from CLEAN; all measured in Google; six within 1.26x of tolerance.",
    "slot-mean geometry patch (PdfToWord slotX/slotY at the cell emit, 7873) built and measured in Google on table-with-no-header-row: control n_out 12/215, patched n_out 100/215, same instrument (dy.py over verify_google's matcher). Uniform 358 twips removes the alternating 350/370 compensation DocxWriter:6557 describes. Reverted; patch kept at PATCHES/SLOT-MEAN-GEOMETRY-03DEC-REFUTED.patch",
-   "PAGE-TOP-MARGIN-03DEC applied, engine 08267f4d1c2afade built, 243/243 converted and scored: 131 of 243 worse, 128 of them carry page-relative anchors (a section top margin displaces every one); 3 better, best -5.91 (eq-fraction-03); the two documents the patch is for read share5 0.00 in both arms, so the Google gain is invisible to the table while the loss is not. Reverted; FINDINGS/PAGE-TOP-MARGIN-IS-NOT-FREE-ON-ANCHORED-PAGES-REFUTED-AT-CORPUS-SCALE-03DEC-fixer.md"
+   "PAGE-TOP-MARGIN-03DEC applied, engine 08267f4d1c2afade built, 243/243 converted and scored: 131 of 243 worse, 128 of them carry page-relative anchors (a section top margin displaces every one); 3 better, best -5.91 (eq-fraction-03); the two documents the patch is for read share5 0.00 in both arms, so the Google gain is invisible to the table while the loss is not. Reverted; FINDINGS/PAGE-TOP-MARGIN-IS-NOT-FREE-ON-ANCHORED-PAGES-REFUTED-AT-CORPUS-SCALE-03DEC-fixer.md",
+   "anchor compensation refuted in three arms: rule applied exactly (2888 anchors, 12/12 docs, delta = pgMar top) but 3.7x-20x worse than guarded-only on 4 documents measured with p2w.measure_doc; page-relative anchors resolve from the page edge, so subtracting the margin lifts every box off the page. Engine reverted; patch kept at PATCHES/ANCHOR-COMPENSATION-03DEC-REFUTED.patch"
   ],
   "status": "PARKED"
  },
@@ -887,6 +889,34 @@
     "total": null
    }
   ]
+ },
+ "45_char_accuracy": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-03 11:36",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
+    },
+    "moved": 2,
+    "outcome": "kept",
+    "reason": "instrument fix: 45_char_accuracy read 0% when source and render are BOTH empty (max(1,...) denominator). 6 image-only docs fail this check and nothing else; 2 of them re-measured in Google 41/42->42/4",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "bfc81901",
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "instrument fix: 45_char_accuracy read 0% when source and render are BOTH empty (max(1,...) denominator). 6 image-only docs fail this check and nothing else; 2 of them re-measured in Google 41/42->42/42, other 4 predicted not measured. regress PASS.",
+  "reasons": [
+   "instrument fix: 45_char_accuracy read 0% when source and render are BOTH empty (max(1,...) denominator). 6 image-only docs fail this check and nothing else; 2 of them re-measured in Google 41/42->42/42, other 4 predicted not measured. regress PASS."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
  },
  "47_margins": {
   "attempts": 28,

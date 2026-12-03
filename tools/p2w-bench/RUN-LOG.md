@@ -1,7 +1,3 @@
-| 29 Nov 12:52 | fixer | attempt 60_text_column_right_edge -> error |
-| 29 Nov 14:00 | fixer | attempt 18_displacement -> lead (0/? moved) |
-| 29 Nov 14:00 | fixer | attempt t06_encoding -> lead (0/? moved) |
-| 29 Nov 14:00 | fixer | attempt none -> lead (0/? moved) |
 | 29 Nov 14:12 | baseline | slot claimed - baseline running |
 | 29 Nov 15:13 | fixer | attempt 04_chars_missing -> lead (2/? moved) |
 | 29 Nov 15:15 | fixer | slot FORCED released - see INCIDENTS.md for why |
@@ -199,3 +195,6 @@
 | 03 Dec 11:10 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 03 Dec 11:36 | fixer | attempt 45_char_accuracy -> kept (2/? moved) |
 | 03 Dec 11:38 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 03 Dec 12:00 | fixer | slot claimed - fixer running |
+| 03 Dec 12:37 | fixer | attempt 18_displacement -> lead (0/? moved) |
+| 03 Dec 12:44 | fixer | attempt 18_displacement -> lead (0/? moved) |

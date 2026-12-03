@@ -1,19 +1,19 @@
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 11:17 → running IST · 20 min**
+**03 Dec 2026 · slot 12:00 → running IST · 44 min**
 
-> **2 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
+> No change was kept this run. The numbers below say what was tried.
 
 ## Progress
 
-| Check-instances passing | **9629** of 10291 (93.6%) on 238 documents |
+| Check-instances passing | **9629** of 10291 (93.6%) on 236 documents |
 | Check-instances still failing | **662** |
 | Kept attempts vs documents clean | **2** classes with a kept attempt, **62** documents clean - a kept attempt is progress inside a class, not a finished document |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt scored: RANKING-TXT says 236 vs corpus says 244; charter: FIXER-BRIEF says: today       54 clean of 236 scored in Google;  211 clean of 214 in txt vs the stores say: ['today       54 clean of 236 scored in Google;  228 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **2** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; .txt scored: RANKING-TXT says 236 vs corpus says 244 |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -23,21 +23,44 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `45_char_accuracy` - **the pending list could not be read**: pending.py printed no PENDING line (exit 0) |
-| The rotation says | `18_displacement` - the run chose `45_char_accuracy` by hand instead |
+| Working on | `18_displacement` - **the pending list could not be read**: pending.py printed no PENDING line (exit 0) |
+| Findings vs landing | **83** finding(s) on this class and **0** documents moved - writing is cheaper than landing, and nothing else says so |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 11:36 | **kept** | 2/None | instrument fix: 45_char_accuracy read 0% when source and render are BOTH empty (max(1,...) denominator). 6 image-only docs fail this check and nothing else; 2 of them re-measured in Google 41/42->42/4 |
+| 12:37 | **lead** | 0/None | anchor compensation refuted in three arms: rule applied exactly (2888 anchors, 12/12 docs, delta = pgMar top) but 3.7x-20x worse than guarded-only on 4 documents measured with p2w.measure_doc; page-re |
+| 12:44 | **lead** | 0/None | page-top margin gated to multi-page documents: 199 of 211 affected documents are single page and become byte-identical to HEAD (proved on 4 by sha1), but the remaining 12 are 11 worse / 1 unchanged / |
+
+Three carriers of the same idea, all measured on this engine today:
+
+| carrier | outcome |
+|:--|:--|
+| gap → `w:pgMar`, guarded, every document | 131 of 243 worse (previous run) |
+| + compensation on every page-relative anchor | **worse still** — 3.7×–20× the guard alone; the anchors were never charged |
+| gap → `w:pgMar`, multi-page documents only | 11 of 12 worse, 1 unchanged, 0 better; two clean documents destroyed |
+
+**The page-top-margin family is closed.** Full numbers, the anchor census and the reproduce block:
+`FINDINGS/ANCHOR-COMPENSATION-REFUTED-THREE-ARMS-03DEC-fixer.md`. Both refuted patches are kept in
+`PATCHES/` so nobody rebuilds them.
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The carry-over told me to build one rule and measure it. I built it, and it is worse than the thing it
+> was meant to rescue. Then I built the narrower version the census implied, and it is worse again. That
+> is two refutations in 90 minutes and no kept change - but the family that has cost this pipeline at
+> least three runs is now closed by measurement at every carrier it has, so the next run starts on
+> 18_displacement with the margin ruled out instead of re-proposing it.
+>
+> Nothing moved because I spent the slot proving a proposed landing does not land, rather than landing
+> something smaller. The smaller thing was available and I did not take it: the run that closes a class
+> by measurement and the run that closes one by a patch both count, and this one is the first.
 
 ### The run before this one said
 
+>
+>
 > The carry-over said APPLY THE PAGE-TOP PATCH FIRST, and its evidence was good: two Google renders, 1:1, a
 > `w:before` at a page top after a hard break is dropped (416 lost 87.25 pt on 299 breaks, 412 lost 61.0), and
 > both renderers honour `w:pgMar`. So the patch moves the page's top gap out of the before and into the section
@@ -119,11 +142,13 @@
 > `table-with-no-header-row` (25, 27, 27, 30 Nov); `refresh-google.py` keys on name, so "213 names, 213 files"
 > is not "213 documents".
 
+Accounts share 8% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2.2 h ago** |
+| Measured | **3.4 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -138,11 +163,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 11:17 → running · 20 min |
+| Slot window | 12:00 → running · 44 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 33 |
-| Longest silence | **7.1 min** — from 11:17:51, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
+| Tool beats | 28 |
+| Longest silence | **25.2 min** — from 12:00:37, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 4 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -150,10 +175,18 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `#######` |
-| build - compiling the engine | **5 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `########` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| build - compiling the engine | **1 min** | `#` |
+| fix - diagnose and change the engine | **11 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `############` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
+| other - not attributed to a tool | **5 min** | `###` |
+
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+
+- `checking gates at HEAD`
+- `building patched engine`
+- `rebuilding guarded-only arm`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -166,75 +199,9 @@
 
 ## Next run
 
-PAGE-TOP-MARGIN-03DEC is refuted as written: it moves 131 of 243 worse and 128 of them carry wp:positionV relativeFrom=page anchors. Landable form is one rule - when pageTopTw>0 subtract pageTopTw from every page-relative anchor offset on that page - then convert+score 243 (4 min + 25 min). Do not re-derive the Google measurement (40/42 -> 42/42 is real); the table reads the two target documents as 0.00 in both arms so it cannot certify the gain. Second, unexplained: 76_devanagari_table and 78_mixed_english_devanagari_line (no anchors, pgMar top 1322, w:line=13 exact) went 0.96 -> 11.04 pt. Third: the 8 page_count_refused are one cause - zero bottom margin, FINDINGS/PAGE-COUNT-REFUSALS-ONE-CAUSE-ZERO-BOTTOM-MARGIN-03DEC-agent.md
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 1 item(s) you can close - run pending.py and take them in its order before the class below. PAGE-TOP-MARGIN-03DEC is refuted as written: it moves 131 of 243 worse and 128 of them carry wp:positionV relativeFrom=page anchors. Landable form is one rule - when pageTopTw>0 subtract pageTopTw from every page-relative anchor offset on that page - then convert+score 243 (4 min + 25 min). Do not re-derive the Google measurement (40/42 -> 42/42 is real); the table reads the two target documents as 0.00 in both arms so it cannot certify the gain. Second, unexplained: 76_devanagari_table and 78_mixed_english_devanagari_line (no anchors, pgMar top 1322, w:line=13 exact) went 0.96 -> 11.04 pt. Third: the 8 page_count_refused are one cause - zero bottom margin, FINDINGS/PAGE-COUNT-REFUSALS-ONE-CAUSE-ZERO-BOTTOM-MARGIN-03DEC-agent.md
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 12:33 | **kept** | 2/2 | `45_char_accuracy` read 0 % when source and render are BOTH empty: `ratio = 100*common/max(1, max(len(s), len(g)))` with both empty gives 0. Six image-only documents fail this check and nothing else. Google, end to end, before and after: hand-note-plain-02 41/42 FAIL to **42/42 PASS**; scan-tilted-08 41/42 FAIL to **42/42 PASS** |
-
-## The gate was blocked, and that was the first half hour
-
-The first `regress.py --check` REFUSED - `corpus: could not be built (1) - no corpus PDFs found`.
-The corpus is release assets, not repository content, so a fresh pod has none and nothing the gate
-does can pass until `pod-prep.sh` has fetched them. `install-gate.sh` calls `pod-prep.sh` and that
-step alone exceeds the 300 s a command gets here, so the first call timed out and looked like a
-dead gate. It is idempotent: the second call found corpus, JDK, libs, stubs and engine warm,
-converted the remaining 111 documents and wrote the stamp for engine `e2e92d44fae74de4`.
-`regress.py --check` then PASSED and `measure_gate.py` reads `READY - every document measured`.
-A run that finds the gate refusing should run `pod-prep.sh` before it concludes anything.
-
-## What I now know that I did not know before
-
-**`45_char_accuracy` charged 0 % to a document whose source and render are both empty.** The
-denominator `max(1, max(len(s_cs), len(g_cs)))` exists to stop a divide-by-zero and it silently
-turned "no glyphs on either side" into "nothing matched". Eight PDFs in the corpus have no text
-layer at all; the engine's `.txt` for each is 0 bytes and Google's `.txt` export of the same
-`.docx` is 3 bytes - a UTF-8 BOM and nothing else. Source and render agree perfectly and the check
-failed them.
-
-The fix fires only when **both** sides are empty, so it cannot flatter a real failure: text lost
-(source non-empty, render empty) still reads 0, and text invented (source empty, render non-empty)
-still reads 0. `regress.py --check` PASS.
-
-**What this does not say.** A green `45_char_accuracy` on an image-only PDF means the check does
-not apply, not that the scan converted well. What distinguishes a good scan is whether the picture
-survived - `15_stamp_on_scanned_page` and the visual SSIM - and those are untouched here. This is
-the third instrument fault of the same shape: a check answering a question the document cannot be
-asked.
-
-## Why not `18_displacement`
-
-It is the largest prize by leverage (51.8 clean documents, 21 failing it and nothing else) and I
-did not spend the slot on it, for a measured reason. It has **207 recorded attempts** and is
-**PARKED** at a 120 ceiling. Reading the ledger and the 03 Dec findings, the class is at least two
-populations: 57 failing documents declare only faces Google Docs does not carry (DejaVu), where the
-displacement is a constant plus or minus 3.6 pt offset with no drift - a substituted face's ascent,
-and both levers that would close it are refused by design; and a smaller Google-carried subset
-where the engine's arithmetic is the cause. The 21 solos split `med_dy` across **both signs**
-(-7.7 to +8.0), so no global constant exists, and both attempts that tried one (the
-`0.961*gap - 0.58` inversion and whole-gap-into-`w:before`) measured 0 documents clean. The
-reachable remainder is the page-top gap, and this morning's run refuted the section-margin form at
-corpus scale: 131 of 243 worse, 128 of them carrying a `relativeFrom="page"` anchor. Landing it
-needs anchor compensation, which is a build, not a slot's last forty minutes.
-
-## What the next run should do
-
-1. **Re-measure the other four image-only documents** - hand-note-ruled-01, scan-form-clean-05,
-   scan-form-shadow-06, scan-receipt-07. Same construct, same check set, predicted not measured.
-   Four Google round trips, not a run.
-2. **`charter.py --write`** - the charter every run reads first is stale in both its counts.
-3. **The `.txt` store is short by 8**: `RANKING-TXT.csv` says 236, the corpus says 244.
-4. `18_displacement` needs the anchor-compensated page-top patch built with
-   `table-with-no-header-row` as the acceptance test before it is measured corpus-wide.
-
-## Evidence
-
-`FINDINGS/45-CHAR-ACCURACY-EMPTY-SOURCE-READS-ZERO-SIX-DOCUMENTS-03DEC-fixer.md`, and the same file
-under `tools/p2w-bench/FINDINGS/` where `attempt.py` looks. Commit `8e1376be`.
-Probe files created this run and left in `kavopdf-verify-213`: relay-probe-handnote.docx,
-relay-probe-handnote-gdoc, relay-probe-scan-tilted.docx, relay-probe-scan-tilted-gdoc.
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
