@@ -1,0 +1,109 @@
+--- tools/p2w-bench/corpus-convert.py	2026-12-03 14:24:05.424495492 +0000
++++ /tmp/cc_new.py	2026-12-03 15:06:15.244396630 +0000
+@@ -344,6 +344,35 @@
+         return 0
+ 
+ 
++def _merge_fingerprint():
++    """A hash of the POST-PROCESSOR that writes the .docx, so the cache can see it move.
++
++    THE KEY NAMED EVERYTHING THAT WRITES THE FILE EXCEPT THE THING THAT WRITES THE FILE LAST.
++    engine_sources() hashes app/src/main/java/.../engine, and merge-anchor-carriers.py is not in
++    that directory. So landing the merge, wiring it, or fixing it left every per-document key
++    byte-identical: doc_fresh() said "converted on this engine" and the merge was never offered an
++    already-converted document. Measured 03 Dec: 65_two_col_full_width_figure_caption kept 25
++    carrier paragraphs and 69_two_col_legal_numbered_clauses kept 36, in a corpus run that merges,
++    while a direct call on the same two files folds them 25->1 and 36->1. A key that cannot see the
++    last writer is a key for a file that is not the one on disk.
++    """
++    global _MERGE_FP
++    try:
++        return _MERGE_FP
++    except NameError:
++        pass
++    try:
++        h = hashlib.sha256()
++        for n in ("merge-anchor-carriers.py",):
++            with open(os.path.join(HERE, n), "rb") as f:
++                h.update(n.encode())
++                h.update(f.read())
++        _MERGE_FP = h.hexdigest()[:16]
++    except Exception:
++        _MERGE_FP = "unknown"
++    return _MERGE_FP
++
++
+ def _docx_ok(path):
+     """Is this a document we may skip, or a corpse a killed worker left behind?
+ 
+@@ -422,7 +451,8 @@
+     try:
+         os.makedirs(KEYS, exist_ok=True)
+         tmp = _key_path(stem) + ".tmp%d" % os.getpid()
+-        json.dump({"engine": engine, "pdf": sig, "docx": docx, "at": time.strftime("%Y-%m-%dT%H:%M:%S")},
++        json.dump({"engine": engine, "pdf": sig, "docx": docx, "merge": _merge_fingerprint(),
++                   "at": time.strftime("%Y-%m-%dT%H:%M:%S")},
+                   open(tmp, "w", encoding="utf-8"), indent=1)
+         os.replace(tmp, _key_path(stem))
+         return True
+@@ -446,6 +476,10 @@
+         engine = engine_now()
+     if k.get("engine") != engine:
+         return False
++    # A KEY WITH NO `merge` FIELD PREDATES THE POST-PROCESSOR BEING NAMED, so the .docx it
++    # describes was never offered to it. One re-conversion, then the key is complete.
++    if k.get("merge") != _merge_fingerprint():
++        return False
+     if sig is None:
+         sig = pdf_sig(src)
+     if not sig or k.get("pdf") != sig:
+@@ -486,6 +520,13 @@
+     sig = pdf_sig(src)
+     if not sig:
+         return False
++    # ADOPTING A FILE IS NOT THE SAME AS PRODUCING ONE. This is the only place that issues a key
++    # for a .docx this build did not write, and it was the one key-writing path with no merge in
++    # front of it - so a complete-but-unmerged .docx (a shard whose JVM hit the 280 s ceiling, or a
++    # document benchmarks/p2w.py wrote with ConvertOne into the same out/) got certified as this
++    # engine's output and was skipped by every later slice. Merge before the key, so a key is only
++    # ever issued for a file the merge has seen.
++    _merge_carriers(docx)
+     return write_key(stem, engine, sig, os.path.getsize(docx))
+ 
+ 
+@@ -505,6 +546,20 @@
+         pass
+ 
+ 
++def _merge_written(srcs, out):
++    """Merge every .docx a shard left on disk, however the JVM call ended.
++
++    The merge loop below only runs on the success path. A shard that hit the 280 s ceiling, or that
++    raised after the JVM had already written some of its documents, returns from an `except` branch
++    and those documents keep their carriers - complete files, valid zips, no key. That is exactly
++    the state adopt_legacy() then certifies, so the defect outlives the run that caused it.
++    """
++    for src in srcs:
++        docx = os.path.join(out, os.path.basename(src)[:-4] + ".docx")
++        if os.path.exists(docx):
++            _merge_carriers(docx)
++
++
+ def convert_shard(args):
+     """One JVM, many documents. Returns [(name, ok, seconds, message)].
+ 
+@@ -544,8 +599,14 @@
+                         "" if good else (msg or "no .docx written")))
+         return res
+     except subprocess.TimeoutExpired:
++        # A KILLED JVM IS NOT A SHARD WITH NOTHING ON DISK. The documents it finished before the
++        # ceiling are complete .docx files that were never merged, and returning here is how they
++        # escaped: no key was written, the next slice's adopt_legacy() issued one, and the merge
++        # never ran on them again. Merge what the JVM did write before returning.
++        _merge_written(srcs, out)
+         return [(os.path.basename(s), False, time.time() - t0, "timed out after 280 s") for s in srcs]
+     except Exception as e:
++        _merge_written(srcs, out)
+         return [(os.path.basename(s), False, time.time() - t0,
+                  "%s: %s" % (type(e).__name__, e)) for s in srcs]
+     finally:

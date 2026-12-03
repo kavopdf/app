@@ -3,10 +3,6 @@
  "notes": [
   {
    "at": "13:10",
-   "text": "agent deployed: render budget / B - why the corpus pass cannot reach 212 - PER_DOC, rank floor, existing flags"
-  },
-  {
-   "at": "13:10",
    "text": "agent deployed: txt leg / A - is arm C txt leg real or a fingerprint artefact"
   },
   {
@@ -240,6 +236,10 @@
   {
    "at": "19:22",
    "text": "attempt 212 on 18_displacement -> lead"
+  },
+  {
+   "at": "20:36",
+   "text": "attempt 213 on 18_displacement -> lead (0/122 moved)"
   }
  ],
  "next": "land the carrier-merge patch (needs full corpus conversion + regress.py --check), then re-test the sub-floor 0.069 em box charge on a body-paragraph document (not a table cell) with the proven 4-minute Google loop",
