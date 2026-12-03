@@ -361,9 +361,25 @@ def compute():
         r = subprocess.run([sys.executable, os.path.join(HERE, "status.py"), "--json"],
                            capture_output=True, text=True, timeout=90)
         st = json.loads(r.stdout) if r.stdout.strip().startswith("{") else {}
-        mins = st.get("beacon_age_min") or st.get("claim_age_min")
-        if isinstance(mins, (int, float)) and mins > 20:
-            hung = round(mins)
+        # A FREE SLOT CANNOT BE HUNG, AND status.py's VERDICT IS THE AUTHORITY ON WHETHER IT IS FREE.
+        #
+        # This read claim_age_min without reading the verdict beside it. round.py release() clears
+        # fixer_started but deliberately leaves fixer_last_beat (the autopsy in that function reads it
+        # to stamp the dead run's ended_ts), so claim_age_min keeps ageing after a release while
+        # status.py correctly prints IDLE - "no fixer claim - the slot is free". Measured 3 Dec 15:06:
+        # this watchdog force-released a dead claim, and two minutes later health.py printed
+        # "fix stopped - a run is still marked running but has not beaconed for 32 min" against the
+        # same state status.py was calling IDLE. Eight forced releases landed on 3 Dec alone, so the
+        # phantom stall was reported after most of them.
+        #
+        # IDLE means fixer_started is 0, so no run holds the slot and no later run can be blocked by
+        # it - which is the only thing this check exists to catch. SILENT and LIKELY DEAD both mean a
+        # claim is held and are still read as hung. If status.py cannot be read at all, st is empty and
+        # mins is None, so this stays as silent as it was before.
+        if st.get("verdict") != "IDLE":
+            mins = st.get("beacon_age_min") or st.get("claim_age_min")
+            if isinstance(mins, (int, float)) and mins > 20:
+                hung = round(mins)
     except Exception:
         pass
     out["stages"]["fix"] = {
