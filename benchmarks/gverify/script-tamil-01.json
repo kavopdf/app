@@ -1,0 +1,32 @@
+{
+ "name": "script-tamil-01",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-03T03:00:31",
+ "passed": 36,
+ "total": 47,
+ "failed": [
+  "04_chars_missing",
+  "05_chars_extra",
+  "17_matched_runs",
+  "18_displacement",
+  "26_text_overlap",
+  "38_list_markers",
+  "43_within_10pt_x",
+  "47_margins",
+  "53_embedded_faces",
+  "59_shape_anchor",
+  "60_text_column_right_edge"
+ ],
+ "displacement": {
+  "med_dy": 9.3,
+  "worst_dy": 288.9,
+  "med_dx": -0.3,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 54
+ },
+ "engine": "e2e92d44fae74de4",
+ "checks": "390200-1796266363"
+}

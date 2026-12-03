@@ -1,0 +1,24 @@
+{
+ "name": "legal-lineno-table-04",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-03T02:59:45",
+ "passed": 42,
+ "total": 47,
+ "failed": [
+  "04_chars_missing",
+  "17_matched_runs",
+  "45_char_accuracy",
+  "47_margins",
+  "60_text_column_right_edge"
+ ],
+ "displacement": {
+  "med_dy": 2.1,
+  "worst_dy": 2.2,
+  "med_dx": 0.5,
+  "bad_pages": [],
+  "runs_matched": 32
+ },
+ "engine": "e2e92d44fae74de4",
+ "checks": "390200-1796266363"
+}

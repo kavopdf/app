@@ -1,0 +1,276 @@
+{
+  "source": "/scratch/work/p2w/corpus/eq-integral-04.pdf",
+  "render": "/scratch/tmp/lo-one-ixruothu/eq-integral-04.pdf",
+  "passed": 33,
+  "total": 42,
+  "failed": [
+    "04_chars_missing",
+    "05_chars_extra",
+    "10_font_sizes",
+    "26_text_overlap",
+    "34c_span_weight_match",
+    "37_super_subscript",
+    "43_within_10pt_x",
+    "47_margins",
+    "60_text_column_right_edge"
+  ],
+  "engine": "e2e92d44fae74de4",
+  "ok": false,
+  "checks": {
+    "01_page_count": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "04_chars_missing": {
+      "source": 0,
+      "render": 10,
+      "ok": false
+    },
+    "05_chars_extra": {
+      "source": 0,
+      "render": 10,
+      "ok": false
+    },
+    "08_image_count": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "10_font_sizes": {
+      "source": 4,
+      "render": 2,
+      "ok": false
+    },
+    "13_text_colours": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "14_filled_shapes": {
+      "source": 0,
+      "render": 90,
+      "ok": true
+    },
+    "17_matched_runs": {
+      "source": 191,
+      "render": 173,
+      "ok": true
+    },
+    "18_displacement": {
+      "source": 0,
+      "render": 0,
+      "ok": true,
+      "detail": {
+        "med_dy": 0.1,
+        "worst_dy": 0.9,
+        "med_dx": 0.1,
+        "bad_pages": [],
+        "runs_matched": 173
+      }
+    },
+    "23_line_pitch": {
+      "source": 72.1,
+      "render": 72.1,
+      "ok": true
+    },
+    "25_invisible_text": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "26_text_overlap": {
+      "source": 0,
+      "render": 4,
+      "ok": false,
+      "detail": {
+        "wrap": 0,
+        "line_on_line": 4,
+        "anchored": 0
+      }
+    },
+    "27_text_off_page": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "28_clipped_at_edge": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "31_pages_lost_their_text": {
+      "source": 1,
+      "render": 0,
+      "ok": true
+    },
+    "32_stroke_lines": {
+      "source": 5,
+      "render": 0,
+      "ok": true
+    },
+    "34a_span_size_match": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "34b_span_colour_match": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "34c_span_weight_match": {
+      "source": 100,
+      "render": 71,
+      "ok": false
+    },
+    "35_rotation": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "36_underline_rules": {
+      "source": 2,
+      "render": 5,
+      "ok": true
+    },
+    "37_super_subscript": {
+      "source": [
+        7,
+        5
+      ],
+      "render": 0,
+      "ok": false
+    },
+    "38_list_markers": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "39_image_position": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "40_link_targets": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "42_justification_edges": {
+      "source": 0,
+      "render": 3,
+      "ok": true
+    },
+    "43_within_10pt_x": {
+      "source": 100,
+      "render": 97,
+      "ok": false
+    },
+    "44_header_footer": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "45_char_accuracy": {
+      "source": 100,
+      "render": 98,
+      "ok": true
+    },
+    "46_text_crossing_rule": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "47_margins": {
+      "source": 0.8,
+      "render": 49,
+      "ok": false
+    },
+    "48_image_area": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "49_page_size": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "50_annotation_text": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "51_field_values": {
+      "source": 0,
+      "render": 0,
+      "ok": true,
+      "detail": {
+        "state": "none",
+        "widgets": 0,
+        "empty": 0,
+        "unreadable": 0
+      }
+    },
+    "52_outline": {
+      "source": 0,
+      "render": 1,
+      "ok": true,
+      "detail": "source has no outline; render adds 1 entries (not scored)"
+    },
+    "53_embedded_faces": {
+      "source": 10,
+      "render": 10,
+      "ok": true
+    },
+    "54_image_dpi": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "55_orientation_mix": {
+      "source": [
+        0,
+        1
+      ],
+      "render": [
+        0,
+        1
+      ],
+      "ok": true
+    },
+    "59_shape_anchor": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "60_text_column_right_edge": {
+      "source": 1,
+      "render": 0,
+      "ok": false
+    },
+    "61_blank_not_filled": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    }
+  },
+  "detail": {
+    "47_margins": {
+      "worst_median_pt": 0.8,
+      "worst_unregistered": 49,
+      "margin_bad": [],
+      "indent_bad": [
+        {
+          "page": 1,
+          "unregistered": 49,
+          "worst_pt": 70.8
+        }
+      ]
+    }
+  },
+  "document": "eq-integral-04",
+  "source_file": "/scratch/work/p2w/corpus/eq-integral-04.pdf",
+  "render_file": "/scratch/tmp/lo-one-ixruothu/eq-integral-04.pdf"
+}

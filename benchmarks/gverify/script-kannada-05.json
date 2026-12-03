@@ -1,0 +1,28 @@
+{
+ "name": "script-kannada-05",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-03T03:00:20",
+ "passed": 35,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "05_chars_extra",
+  "17_matched_runs",
+  "18_displacement",
+  "45_char_accuracy",
+  "47_margins",
+  "59_shape_anchor"
+ ],
+ "displacement": {
+  "med_dy": 0.9,
+  "worst_dy": 4.9,
+  "med_dx": -0.5,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 33
+ },
+ "engine": "e2e92d44fae74de4",
+ "checks": "390200-1796266363"
+}

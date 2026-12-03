@@ -1,0 +1,26 @@
+{
+ "name": "script-telugu-03",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-03T03:00:42",
+ "passed": 35,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "05_chars_extra",
+  "17_matched_runs",
+  "26_text_overlap",
+  "34a_span_size_match",
+  "43_within_10pt_x",
+  "47_margins"
+ ],
+ "displacement": {
+  "med_dy": 1.4,
+  "worst_dy": 3.9,
+  "med_dx": -0.2,
+  "bad_pages": [],
+  "runs_matched": 32
+ },
+ "engine": "e2e92d44fae74de4",
+ "checks": "390200-1796266363"
+}

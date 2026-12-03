@@ -1,0 +1,33 @@
+{
+ "name": "eq-integral-04",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-03T02:59:32",
+ "passed": 30,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "05_chars_extra",
+  "10_font_sizes",
+  "17_matched_runs",
+  "18_displacement",
+  "26_text_overlap",
+  "34c_span_weight_match",
+  "37_super_subscript",
+  "43_within_10pt_x",
+  "45_char_accuracy",
+  "47_margins",
+  "60_text_column_right_edge"
+ ],
+ "displacement": {
+  "med_dy": 3.1,
+  "worst_dy": 5.8,
+  "med_dx": -0.6,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 161
+ },
+ "engine": "e2e92d44fae74de4",
+ "checks": "390200-1796266363"
+}

@@ -1,0 +1,25 @@
+{
+ "name": "checkbox-acroform-08",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-03T02:58:39",
+ "passed": 38,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "47_margins",
+  "51_field_values",
+  "59_shape_anchor"
+ ],
+ "displacement": {
+  "med_dy": 33.7,
+  "worst_dy": 124.2,
+  "med_dx": -0.5,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 32
+ },
+ "engine": "e2e92d44fae74de4",
+ "checks": "390200-1796266363"
+}
