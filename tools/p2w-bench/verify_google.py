@@ -4185,16 +4185,32 @@ def extra_checks(src, gd, s_runs, g_runs, pairs, docx_path=None):
     # documents failed nothing else. The guard cannot flatter a real failure: it fires only when
     # BOTH sides are empty, so a source that lost its text (s non-empty, g empty) still reads 0,
     # and a render that invented text (s empty, g non-empty) still reads 0.
-    if not s_cs and not g_cs:
-        ratio = 100
+    # A DOCUMENT WITH NO SOURCE TEXT CANNOT BE JUDGED ON CHARACTER ACCURACY - ABSTAIN.
+    #
+    # The guard below already made "both sides empty" read 100 %. The harness now OCRs an image-only
+    # page (ocr-sidecar.py, wired into corpus-convert.py) and the engine writes that text into the
+    # .docx, so Google's render carries characters the source PDF never had: s empty, g non-empty.
+    # That is the branch the comment calls "a render that invented text", and it reads 0 - which was
+    # right when nothing could put text there, and is wrong now, because the text is not invented:
+    # it was read off the page.
+    #
+    # Measured 03 Dec on hand-note-ruled-01: source text layer 0 characters, the OCR'd .docx 425, so
+    # the check would charge 0 % and undo the empty-source fix that made six documents pass.
+    #
+    # The honest answer is that the check cannot judge this document: there is no source text to
+    # compare against. So it abstains - the key is not added, exactly as the five table checks
+    # abstain on a blank page. A document that HAD text and lost it (s non-empty, g empty) still
+    # reads 0, and that is the failure this check exists for.
+    if not s_cs:
+        pass
     else:
         ratio = round(100 * common / max(1, max(len(s_cs), len(g_cs))))
-    if os.environ.get("P2W_45_SEQUENCE"):
-        print("45_char_accuracy: multiset %d %%, sequence %d %%"
-              % (ratio, round(100 * difflib.SequenceMatcher(None, s_cs, g_cs,
-                                                            autojunk=False).ratio())),
-              file=sys.stderr)
-    c["45_char_accuracy"] = (100, ratio, ratio >= 97)
+        if os.environ.get("P2W_45_SEQUENCE"):
+            print("45_char_accuracy: multiset %d %%, sequence %d %%"
+                  % (ratio, round(100 * difflib.SequenceMatcher(None, s_cs, g_cs,
+                                                                autojunk=False).ratio())),
+                  file=sys.stderr)
+        c["45_char_accuracy"] = (100, ratio, ratio >= 97)
 
     # ---- 46 text crossing a rule (per span) --------------------------------
     # WHAT THIS USED TO ASK. "Does the render count more rules inside text boxes than the

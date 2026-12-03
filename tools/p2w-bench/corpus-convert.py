@@ -222,6 +222,43 @@ def convert_one(args):
         # ConvertAll takes a DIRECTORY and reuses one JVM for every file in it. ConvertOne spawns a JVM
         # per document, and 75 documents across 4 workers blew the whole 290 s call limit on start-up
         # alone. So the unit of work is a shard: a directory of symlinks handed to one ConvertAll.
+        # THE OCR THE PHONE HAS AND THIS HARNESS DID NOT - AND IT WAS NEVER CALLED.
+        #
+        # ocr-sidecar.py was written on 03 Dec so an image-only page could be read the way
+        # ToolsActivity.kt:483 `WordOcr` reads it on the phone. It was committed and nothing called
+        # it: `grep -rn ocr-sidecar` over the tree returned only the file itself. Measured 03 Dec:
+        # a tool that is never invoked is the same as a tool that does not exist, and the eight
+        # image-only scans still came out with a 0-byte .txt and `applicable = 0` in RANKING-TXT.csv.
+        #
+        # Runs before the conversion, because ConvertAll reads `<name>.ocr.json` beside the PDF and
+        # passes it as the OcrHook. A document that already has a text layer is skipped inside the
+        # tool, so this costs nothing on the other 236.
+        try:
+            # THE NAME CONVERTALL READS, NOT THE NAME THIS WOULD NATURALLY PICK.
+            #
+            # ConvertAll.java:40 builds `pdf.getName().replaceFirst("\\.pdf$", "") + ".ocr.json"`,
+            # so it looks for `hand-note-ruled-01.ocr.json`. This wrote `src + ".ocr.json"`, which is
+            # `hand-note-ruled-01.pdf.ocr.json` - a different file. Measured 03 Dec end to end: the
+            # sidecar was written, ConvertAll did not find it, and the .txt came out 0 bytes with
+            # "page 1 has no text layer and was not OCR'd". The tool worked and the pair did not
+            # meet, which is the same failure as the tool never being called.
+            _side = os.path.splitext(src)[0] + ".ocr.json"
+            if not os.path.exists(_side):
+                import importlib.util as _ilu
+                _sp = _ilu.spec_from_file_location(
+                    "ocr_sidecar", os.path.join(HERE, "ocr-sidecar.py"))
+                _mod = _ilu.module_from_spec(_sp)
+                _sp.loader.exec_module(_mod)
+                if not _mod.has_text_layer(src):
+                    _pages = _mod.ocr_pdf(src)
+                    import json as _json
+                    with open(_side, "w", encoding="utf-8") as _f:
+                        _json.dump({"pages": _pages}, _f, ensure_ascii=False)
+        except Exception:
+            # A document that cannot be OCR'd still converts: the engine writes the page image and
+            # the .txt is empty, which is what it did before. Refusing the conversion here would turn
+            # "no text" into "no file".
+            pass
         shard = "/scratch/work/.cc-shard-%s" % str(abs(hash(src)) % 100000)
         if os.path.isdir(shard):
             shutil.rmtree(shard, ignore_errors=True)
