@@ -427,20 +427,9 @@
   ]
  },
  "18_displacement": {
-  "attempts": 212,
+  "attempts": 213,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-02 17:58",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "Revert \"engine: rename DejaVu Serif to Libre Baskerville - 60_text_column_right_edge\""
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "single-line cell-box patch measured on 203 of 213 documents on engine ffff788a: 54 improved (best -14.10 share5), 6 worse (worst +1.71), mean -0.702. A trade, so reverted, not landed. rank.py refuses ",
-    "total": 203
-   },
    {
     "at": "2026-12-02 19:39",
     "changed": {
@@ -649,12 +638,23 @@
     "outcome": "lead",
     "reason": "cell-raise to w:after: clears 18_displacement on bus-timetable in Google (med_dy 4.2->1.1) but swaps it for 46_text_crossing_rule (41/42 both ways), regresses 7 docs on share@5 (68_journal 5.29->9.60,",
     "total": null
+   },
+   {
+    "at": "2026-12-03 20:36",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "Google law measured: charges 23/24 of an exact line box (0.9583 at 14.4/72/144pt), w:before 1:1, sub-floor box charged a 0.069em floor. Pitch-in-box corrected x24/23 REFUTED in Google on bus-timetable",
+    "total": 122
    }
   ],
   "last": null,
   "last_engine": "bfc81901",
   "last_moved": 0,
-  "last_total": 244,
+  "last_total": 122,
   "outcomes": [
    "lead",
    "lead",
@@ -679,11 +679,12 @@
    "lead",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
   "parked_at": "02 Dec 10:27",
-  "reason": "cell-raise to w:after: clears 18_displacement on bus-timetable in Google (med_dy 4.2->1.1) but swaps it for 46_text_crossing_rule (41/42 both ways), regresses 7 docs on share@5 (68_journal 5.29->9.60, Google med_dy -32.6->-36.3). Zero documents become clean. Not landed; engine reverted, regress PASS.",
+  "reason": "Google law measured: charges 23/24 of an exact line box (0.9583 at 14.4/72/144pt), w:before 1:1, sub-floor box charged a 0.069em floor. Pitch-in-box corrected x24/23 REFUTED in Google on bus-timetable: 41/42 both ways, med_dy 4.2->6.2, worst 5.9->120.1, n_out 155->174",
   "reasons": [
    "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
    "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
@@ -708,7 +709,8 @@
    "page-top margin gated to multi-page documents: 199 of 211 affected documents are single page and become byte-identical to HEAD (proved on 4 by sha1), but the remaining 12 are 11 worse / 1 unchanged / 0 better, worst +54.91 pt, including 2 documents that were clean at HEAD. Family closed at all three carriers.",
    "Table-cell row-fill raise moved from w:before to w:after. Measured IN GOOGLE: 74_balance_sheet_indented_subitems 41/42 -> 42/42 CLEAN, bus-timetable 18_displacement n_out 165 -> 0, price-list n_out 239 -> 1. Corpus-wide docx diff: 230/244 byte-identical, 12 changed, 381 paragraphs, 0 invariant violations (before+after constant). NOT COMMITTED: full-corpus score-slice+rank+regress did not fit the slot, so HEAD keeps the pre-patch engine and the gate passes. Patch + numbers in FINDINGS/18-DISP-CELL-RAISE-MOVES-TEXT-03DEC-fixer.md",
    "Table-cell row-fill raise moved from w:before to w:after; measured IN GOOGLE: 74_balance_sheet_indented_subitems 41/42 -> 42/42 CLEAN, bus-timetable n_out 165 -> 0, price-list n_out 239 -> 1. Corpus-wide docx diff 230/244 identical, 12 changed, 381 paragraphs, 0 violations. Engine NOT committed (full-corpus score did not fit); patch in FINDINGS/patches/18disp-cell-raise-before-to-after-03DEC.patch",
-   "cell-raise to w:after: clears 18_displacement on bus-timetable in Google (med_dy 4.2->1.1) but swaps it for 46_text_crossing_rule (41/42 both ways), regresses 7 docs on share@5 (68_journal 5.29->9.60, Google med_dy -32.6->-36.3). Zero documents become clean. Not landed; engine reverted, regress PASS."
+   "cell-raise to w:after: clears 18_displacement on bus-timetable in Google (med_dy 4.2->1.1) but swaps it for 46_text_crossing_rule (41/42 both ways), regresses 7 docs on share@5 (68_journal 5.29->9.60, Google med_dy -32.6->-36.3). Zero documents become clean. Not landed; engine reverted, regress PASS.",
+   "Google law measured: charges 23/24 of an exact line box (0.9583 at 14.4/72/144pt), w:before 1:1, sub-floor box charged a 0.069em floor. Pitch-in-box corrected x24/23 REFUTED in Google on bus-timetable: 41/42 both ways, med_dy 4.2->6.2, worst 5.9->120.1, n_out 155->174"
   ],
   "status": "PARKED"
  },

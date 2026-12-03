@@ -2844,3 +2844,28 @@
 {"t": 1796307121.256506, "ist": "19:42:01", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796307121.3577278, "ist": "19:42:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796307121.8284438, "ist": "19:42:01", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1796307855.2517366, "ist": "19:54:15", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796307855.479199, "ist": "19:54:15", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796307855.5880892, "ist": "19:54:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796307861.3538225, "ist": "19:54:21", "ev": "beat", "d": "read brief, getting numbers"}
+{"t": 1796307865.5078967, "ist": "19:54:25", "ev": "beat", "d": "reading last message + classpick"}
+{"t": 1796307868.4407861, "ist": "19:54:28", "ev": "beat", "d": "classpick"}
+{"t": 1796307868.8031306, "ist": "19:54:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796307872.7497878, "ist": "19:54:32", "ev": "beat", "d": "pending list"}
+{"t": 1796307872.871935, "ist": "19:54:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796307905.3738384, "ist": "19:55:05", "ev": "beat", "d": "state check before agents"}
+{"t": 1796310151.930529, "ist": "20:32:31", "ev": "beat", "d": "google law measured, writing finding"}
+{"t": 1796310168.9615743, "ist": "20:32:48", "ev": "beat", "d": "building engine for bus-timetable probe"}
+{"t": 1796310201.6164389, "ist": "20:33:21", "ev": "beat", "d": "checking build state after timeout"}
+{"t": 1796310208.5361586, "ist": "20:33:28", "ev": "beat", "d": "jdk+engine build"}
+{"t": 1796310213.7538347, "ist": "20:33:33", "ev": "beat", "d": "build-engine"}
+{"t": 1796310295.8945525, "ist": "20:34:55", "ev": "beat", "d": "converting bus-timetable"}
+{"t": 1796310302.4025922, "ist": "20:35:02", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796310344.9274855, "ist": "20:35:44", "ev": "beat", "d": "scoring bus probe in google"}
+{"t": 1796310375.0754452, "ist": "20:36:15", "ev": "beat", "d": "writing finding: google charges 23/24 of exact line box"}
+{"t": 1796310380.2907226, "ist": "20:36:20", "ev": "beat", "d": "recording attempt"}
+{"t": 1796310384.554145, "ist": "20:36:24", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796310384.682396, "ist": "20:36:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796310385.6465118, "ist": "20:36:25", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796310385.81066, "ist": "20:36:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796310389.5973547, "ist": "20:36:29", "ev": "beat", "d": "attempt.py: recording an attempt"}
