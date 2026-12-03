@@ -1,10 +1,10 @@
 {
   "baseline_started": 1796258441.4788992,
   "classifier_started": 0,
-  "fixer_doing": "building hand-edited probe for page-top before-gap",
-  "fixer_last_beat": 1796258370.5879548,
-  "fixer_doing_since": 1796258370.587953,
+  "fixer_doing": "corpus-slice: 33 of 33 converted",
+  "fixer_doing_since": 1796260104.6980488,
   "fixer_engine_at_claim": "bfc81901",
+  "fixer_last_beat": 1796260104.6980498,
   "fixer_started": 1796257875.6340013,
   "history": [
     {
