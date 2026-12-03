@@ -46,10 +46,28 @@ STATE = os.path.join(ROOT, "benchmarks", "STATE.json")
 ROUND = os.path.join(HERE, "ROUND.json")
 EXEMPT = os.path.join(HERE, "EXEMPT.json")
 
-# The corpus is 211 synthetic documents plus whatever real ones sit in
-# benchmarks/realworld/. The floor exists so that a corpus that failed to build - zero
-# rows, or a handful - cannot be read as "everything measured".
-SYNTHETIC = 211
+# THE CORPUS SIZE IS READ FROM THE MANIFEST, NOT TYPED IN.
+#
+# This was `SYNTHETIC = 211`, true on the day it was written and wrong from the next corpus change
+# on. On 03 Dec thirty documents were added (eight scanned, six equations, eight legal/checkbox,
+# eight regional scripts) plus Prakashan_Print_Fidelity_Handbook, and the corpus went to 244. The
+# constant still said 211, so expected_docs() returned 212 while RANKING.csv held 244 rows - a gate
+# that refuses its own publisher's table, which is the exact failure its own comment describes for
+# 23 Nov. Measured 03 Dec: SYNTHETIC 211, expected_docs() 212, RANKING 244, MATCH False.
+#
+# The manifest is a file in the repository, so it travels with the documents it describes. The
+# literal stays only as a floor for a checkout that has no manifest at all.
+def _manifest_count():
+    for d in (HERE, ROOT, os.path.join(ROOT, "benchmarks")):
+        f = os.path.join(d, "corpus-manifest.txt")
+        if os.path.exists(f):
+            names = [l.strip() for l in open(f, encoding="utf-8") if l.strip()]
+            if names:
+                return len(names)
+    return 0
+
+
+SYNTHETIC = _manifest_count() or 211
 
 
 def exempt():
@@ -80,10 +98,26 @@ def expected_docs():
     still NOT READY. A gate that cannot accept its own publisher's table blocks every engine
     change, which is the shape of the two runs that measured a fix and could not land it.
     """
+    # THE MANIFEST ALREADY HOLDS THE REAL-WORLD DOCUMENTS, AND AN EXEMPT DOCUMENT THAT IS PRESENT
+    # IS NOT MISSING - the same rule regress.py already applies.
+    #
+    # This read `SYNTHETIC + n - exempt`, right while SYNTHETIC counted only the release zips and
+    # the real-world documents were added on top. The manifest is built from the corpus itself, so
+    # adding `n` again made expected_docs() 246 for a 244-row table.
+    #
+    # Subtracting every exempt document was wrong for one that IS in the table. 416_many_tiny_pages
+    # is exempt from re-measurement but its score is recorded, so it sits in RANKING.csv like any
+    # other row: measured 03 Dec, manifest 244, expected 243, RANKING 244 - a gate one row short of
+    # its own table, refusing it. An exempt document only comes off the denominator when it is
+    # genuinely absent from the table.
     real = os.path.join(ROOT, "benchmarks", "realworld")
     n = 0
     if os.path.isdir(real):
         n = len([f for f in os.listdir(real) if f.lower().endswith(".pdf")])
+    if SYNTHETIC:
+        have = {d for d, _s, _p in read_ranking()}
+        absent_exempt = [d for d in exempt()["docx"] if d not in have]
+        return SYNTHETIC - len(absent_exempt)
     return SYNTHETIC + n - len(exempt()["docx"])
 
 
