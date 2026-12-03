@@ -212,7 +212,19 @@ def _txt_state():
         rows = list(csv.DictReader(open(TXT, encoding="utf-8")))
     except Exception:
         return {"measured": 0, "clean": 0, "failing": 0, "age_h": 1e9}
-    clean = len([r for r in rows if int(r.get("failed") or 0) == 0])
+    # A DOCUMENT THAT WAS NEVER CHECKED IS NOT A CLEAN ONE.
+    #
+    # This counted every row with failed == 0, and RANKING-TXT.csv marks the eight image-only scans
+    # `applicable = 0` - they have no text layer, so no .txt check applies to them. Their `failed`
+    # column is 0 because nothing ran, and this read that as a pass. Measured 03 Dec: 244 rows, 236
+    # applicable, 220 clean among them, 8 not applicable - and health.py printed "228 clean", which
+    # is 220 + 8. The same lie in the direction that makes the work look done.
+    #
+    # Now: clean is counted over the applicable rows only, and the not-applicable count is carried
+    # separately so a reader can see the denominator is 236 and not 244.
+    _app = [r for r in rows if (r.get("applicable") or "").strip() not in ("0", "false", "False", "")]
+    clean = len([r for r in _app if int(r.get("failed") or 0) == 0])
+    _na = len(rows) - len(_app)
     # The age of the newest thing that can change a .txt score. The table is current when it is
     # younger than all of them; `_age` is hours since the path last changed, so the newest input is
     # the SMALLEST of the three.
@@ -222,7 +234,8 @@ def _txt_state():
     # or after its newest input is current.
     inputs = max(_commit_time(p) or 0.0 for p in (ENGINE_DIR, VERIFY_TXT, RESTAMP_TXT))
     table = _commit_time(TXT) or 0.0
-    return {"measured": len(rows), "clean": clean, "failing": len(rows) - clean,
+    return {"measured": len(_app), "clean": clean, "failing": len(_app) - clean,
+            "not_applicable": _na, "rows": len(rows),
             "age_h": round(_age(TXT), 1),
             "inputs_age_h": round(max(0.0, (time.time() - inputs) / HOUR), 1),
             "current": bool(table) and table >= inputs}

@@ -726,6 +726,17 @@ def check_instances():
             continue
         if (j.get("engine") or "") != now:
             continue
+        # A DOCUMENT THAT OFFERED NO CHECK IS NOT A DOCUMENT IN THE DENOMINATOR.
+        #
+        # gverify writes status page_count_refused when Google reflowed the document onto a different
+        # number of pages: passed is null, failed is empty. This counted it anyway, so the report said
+        # "9629 of 10291 on 238 documents" over a store where 236 documents actually offered a check
+        # and 2 offered none. Measured 03 Dec: 238 engine rows, 236 with total > 0, 2 refused.
+        #
+        # The two documents are not hidden by this - google_fixed() and the page-count row both name
+        # them. They just do not belong in a per-document check count they contribute nothing to.
+        if int(j.get("total") or 0) <= 0:
+            continue
         n += 1
         p += int(j.get("passed") or 0)
         f += len(j.get("failed") or [])
