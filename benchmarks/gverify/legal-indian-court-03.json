@@ -1,0 +1,45 @@
+{
+ "name": "legal-indian-court-03",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-03T03:22:28",
+ "passed": 39,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "27_text_off_page",
+  "44_header_footer"
+ ],
+ "displacement": {
+  "med_dy": 0.8,
+  "worst_dy": 41.2,
+  "med_dx": -0.4,
+  "bad_pages": [
+   0,
+   1
+  ],
+  "runs_matched": 110,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 63,
+    "n_out": 12,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 4.47,
+    "worst_over_tolerance": 1.38
+   },
+   {
+    "page": 2,
+    "runs": 47,
+    "n_out": 47,
+    "budget": 3,
+    "every_run_out": true,
+    "worst_pt": 41.21,
+    "worst_over_tolerance": 13.74
+   }
+  ]
+ },
+ "engine": "e2e92d44fae74de4",
+ "checks": "391531-1796266945"
+}

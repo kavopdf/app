@@ -1,0 +1,37 @@
+{
+ "name": "script-bengali-02",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-03T03:23:21",
+ "passed": 37,
+ "total": 42,
+ "failed": [
+  "05_chars_extra",
+  "17_matched_runs",
+  "18_displacement",
+  "43_within_10pt_x",
+  "47_margins"
+ ],
+ "displacement": {
+  "med_dy": 2.3,
+  "worst_dy": 5.7,
+  "med_dx": -0.2,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 28,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 28,
+    "n_out": 7,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 5.74,
+    "worst_over_tolerance": 1.56
+   }
+  ]
+ },
+ "engine": "e2e92d44fae74de4",
+ "checks": "391531-1796266945"
+}

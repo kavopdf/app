@@ -1,0 +1,24 @@
+{
+ "name": "script-malayalam-06",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-03T03:23:47",
+ "passed": 38,
+ "total": 42,
+ "failed": [
+  "05_chars_extra",
+  "17_matched_runs",
+  "47_margins",
+  "60_text_column_right_edge"
+ ],
+ "displacement": {
+  "med_dy": 1.1,
+  "worst_dy": 3.7,
+  "med_dx": -0.2,
+  "bad_pages": [],
+  "runs_matched": 43,
+  "pages": []
+ },
+ "engine": "e2e92d44fae74de4",
+ "checks": "391531-1796266945"
+}

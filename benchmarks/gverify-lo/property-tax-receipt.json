@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/property-tax-receipt.pdf",
-  "render": "/scratch/tmp/lo-one-1ag_kzjp/property-tax-receipt.pdf",
+  "render": "/scratch/tmp/lo-one-4tigsaur/property-tax-receipt.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,18 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 107
+        "runs_matched": 107,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 104,
+            "n_out": 60,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 8.47,
+            "worst_over_tolerance": 3.78
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -280,5 +291,5 @@
   },
   "document": "property-tax-receipt",
   "source_file": "/scratch/work/p2w/corpus/property-tax-receipt.pdf",
-  "render_file": "/scratch/tmp/lo-one-1ag_kzjp/property-tax-receipt.pdf"
+  "render_file": "/scratch/tmp/lo-one-4tigsaur/property-tax-receipt.pdf"
 }
