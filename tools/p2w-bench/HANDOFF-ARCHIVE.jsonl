@@ -826,3 +826,6 @@
 {"_list": "notes", "_entry": {"at": "21:15", "text": "attempt 2 on 53_embedded_faces -> lead"}}
 {"_list": "notes", "_entry": {"at": "21:17", "text": "agent deployed: 53_embedded_faces / A - does 53 pass on the engine in the tree, and is there a change that makes 53 and "}}
 {"_list": "notes", "_entry": {"at": "21:17", "text": "agent landed: 53_embedded_faces / A -> FINDINGS/53-EMBEDDED-FACES-VERDICT-01DEC-agent.md"}}
+{"_list": "notes", "_entry": {"at": "23:11", "text": "attempt 30 on 60_text_column_right_edge -> lead"}}
+{"_list": "notes", "_entry": {"at": "23:54", "text": "attempt 25 on t01_word_accuracy -> kept (1/214 moved)"}}
+{"_list": "notes", "_entry": {"at": "23:55", "text": "attempt 24 on t12_word_invention -> lead (0/214 moved)"}}

@@ -3,14 +3,20 @@
   "18_dA-01",
   "60_tB-01"
  ],
- "attempts": 0,
- "class": "18_displacement",
- "docs_improved": 0,
+ "attempts": 1,
+ "class": "45_char_accuracy",
+ "docs_improved": 6,
  "ended": "15:05",
  "ended_ts": 1796290507.7206328,
- "kept": 0,
+ "kept": 1,
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "14:01",
- "started_ts": 1796286699.911446
+ "started_ts": 1796286699.911446,
+ "counted": [
+  [
+   "45_char_accuracy",
+   6
+  ]
+ ]
 }

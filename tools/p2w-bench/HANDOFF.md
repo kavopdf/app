@@ -24,15 +24,14 @@ unfinished work, not as a result.
 |---|---|---|---|---|---|---|---|
 | 18-AG-01 | 18_displacement | audit | independently verify that exactly 20 documents fail only 18_displaceme | 09:03 | 09:15 | landed | VERIFY-18-DISPLACEMENT-POPULATION-03DEC-agent.md |
 | 18-AG-02 | 18_displacement | root-cause | does the whole-point quantisation of page geometry reach colX as well  | 09:03 | 09:15 | landed | PAGE-GEOMETRY-IS-QUANTISED-TO-WHOLE-POINTS-03DEC-agent.md |
+| 18_dA-01 | 18_displacement | A | which of the 122 documents can an engine change actually reach | 15:38 | 15:30 | running |  |
+| 60_tB-01 | 60_text_column_right_edge | B | root cause of 60 and 59 and the smallest engine change that tests it | 15:38 | 15:30 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `01:00` agent deployed: 18_displacement / A - derive a selection predicate for the cell-box construct that keeps the proven wi
-- `02:31` attempt 199 on 18_displacement -> lead
-- `03:58` attempt 26 on t12_word_invention -> kept (2/214 moved)
 - `05:11` attempt 18 on 00_page_count -> lead
 - `05:37` attempt 2 on t06_encoding -> lead
 - `05:38` agent deployed: 18_displacement / A:measured-history - 
@@ -55,6 +54,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:44` attempt 209 on 18_displacement -> lead
 - `13:50` attempt 36 on 60_text_column_right_edge -> lead
 - `15:03` attempt 210 on 18_displacement -> lead
+- `15:38` agent deployed: 18_displacement / A - which of the 122 documents can an engine change actually reach
+- `15:38` agent deployed: 60_text_column_right_edge / B - root cause of 60 and 59 and the smallest engine change that tests it
+- `15:38` attempt 2 on 45_char_accuracy -> kept (6/244 moved)
 
 ## Where the rest of the state lives
 
