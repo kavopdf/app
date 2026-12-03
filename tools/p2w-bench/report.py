@@ -1656,15 +1656,38 @@ def main(argv):
         # A document is clean when it was SCORED and every applicable check passed. `status == "ok"` is
         # the only thing that says it was scored; the Google leg writes "page_count_refused" for the rest.
         _cl = 0
+        # A DOCUMENT IS CLEAN ONLY AGAINST THE CHECKS IT WAS SCORED ON, AND THE SET IS NOT THE SAME FOR
+        # EVERY DOCUMENT. Measured 03 Dec: 60 documents carry no failing check, but only 7 of them were
+        # scored against the FULL current set (47 checks); the other 53 were measured against older,
+        # smaller sets (41, 42, 44 checks). Printed alone, 60 reads as sixty finished documents and
+        # hides 53 that have never faced the checks that now exist. The gverify report already prints
+        # this honestly ("a document is clean only against its own set"); every other report did not.
+        _cl_full = 0
+        _full_total = 0
+        _totals = {}
         for _n in os.listdir(_gd):
             if not _n.endswith(".json"):
                 continue
             _r = json.load(open(os.path.join(_gd, _n), encoding="utf-8"))
             if _r.get("status") != "ok":
                 continue
+            _t = _r.get("total")
+            if isinstance(_t, int):
+                _totals[_t] = _totals.get(_t, 0) + 1
             if not (_r.get("failed") or []):
                 _cl += 1
+        if _totals:
+            _full_total = max(_totals)
+        for _n in os.listdir(_gd):
+            if not _n.endswith(".json"):
+                continue
+            _r = json.load(open(os.path.join(_gd, _n), encoding="utf-8"))
+            if _r.get("status") != "ok" or _r.get("total") != _full_total:
+                continue
+            if not (_r.get("failed") or []):
+                _cl_full += 1
         L.append("| Kept attempts vs documents clean | **%d** classes with a kept attempt, **%d** documents clean - a kept attempt is progress inside a class, not a finished document |" % (_ka, _cl))
+        L.append("| **Clean against the full current set** | **%d** of those %d were scored on the full %d-check set; the other %d carry a verdict from an older, smaller set |" % (_cl_full, _cl, _full_total, _cl - _cl_full))
         # THE PIXEL SCORE ANSWERS "DOES IT LOOK LIKE THE ORIGINAL", which no boolean check does.
         try:
             import csv as _csvmod
