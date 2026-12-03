@@ -68,7 +68,7 @@ Baseline is the committed store's verdict for the unmodified document.
 Google verdict did not move by one check. The merge is already wired into `convert_one()` and
 `convert_shard()` in `corpus-convert.py`; what was still open was the cache key, which could not see the
 post-processor move. That patch is correct and is saved at
-`FINDINGS/patches/carrier-merge-key-v2-04DEC.patch`, **not landed** — it moves no document, and landing
+`FINDINGS/carrA-02-carrier-merge-key-v2-04DEC.patch`, **not landed** — it moves no document, and landing
 it makes every key and the corpus stamp stale by design, paying a full 244-document reconversion for a
 guard. It is a guard against a future false-clean, not progress on the goal.
 
