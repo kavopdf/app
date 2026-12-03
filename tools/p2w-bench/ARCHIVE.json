@@ -1,5 +1,5 @@
 {
- "last": "2026-12-02",
+ "last": "2026-12-03",
  "moved": [
   "tools/p2w-bench/HYPOTHESES.md (rotated)",
   "tools/p2w-bench/TRACE.md (rotated)",
@@ -11,6 +11,8 @@
   "tools/p2w-bench/HYPOTHESES.md (rotated)",
   "tools/p2w-bench/TRACE.md (rotated)",
   "tools/p2w-bench/TIMELINE.jsonl (rotated)",
-  "tools/p2w-bench/HYPOTHESES.md (rotated)"
+  "tools/p2w-bench/HYPOTHESES.md (rotated)",
+  "tools/p2w-bench/TRACE.md (rotated)",
+  "tools/p2w-bench/TIMELINE.jsonl (rotated)"
  ]
 }

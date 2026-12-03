@@ -30,7 +30,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `21:19` agent deployed: 18_displacement / A - does a width/column-scoped cell-box predicate fire on the small tables and skip 
 - `21:19` agent deployed: 60_text_column_right_edge / B - what causes 60 solo-5 - answered: rightTw is hard 0 for left-aligned body lines;
 - `21:31` attempt 196 on 18_displacement -> lead
 - `23:33` attempt 197 on 18_displacement -> lead
@@ -55,6 +54,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `08:49` attempt 205 on 18_displacement -> lead
 - `09:39` attempt 206 on 18_displacement -> reverted (0/244 moved)
 - `11:07` attempt 207 on 18_displacement -> lead
+- `11:36` attempt 1 on 45_char_accuracy -> kept
 
 ## Where the rest of the state lives
 

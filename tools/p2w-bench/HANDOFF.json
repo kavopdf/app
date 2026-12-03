@@ -3,10 +3,6 @@
  "notes": [
   {
    "at": "20:48",
-   "text": "agent deployed: 00_page_count / A - root-cause the 8 page_count_refused documents: four mechanisms, Google implement"
-  },
-  {
-   "at": "20:48",
    "text": "agent deployed: 00_page_count / B - coalesce the hairline furniture paragraphs onto the page carrier: 63/47 -> one, "
   },
   {
@@ -240,6 +236,10 @@
   {
    "at": "11:07",
    "text": "attempt 207 on 18_displacement -> lead"
+  },
+  {
+   "at": "11:36",
+   "text": "attempt 1 on 45_char_accuracy -> kept"
   }
  ],
  "next": "PAGE-TOP-MARGIN-03DEC is refuted as written: it moves 131 of 243 worse and 128 of them carry wp:positionV relativeFrom=page anchors. Landable form is one rule - when pageTopTw>0 subtract pageTopTw from every page-relative anchor offset on that page - then convert+score 243 (4 min + 25 min). Do not re-derive the Google measurement (40/42 -> 42/42 is real); the table reads the two target documents as 0.00 in both arms so it cannot certify the gain. Second, unexplained: 76_devanagari_table and 78_mixed_english_devanagari_line (no anchors, pgMar top 1322, w:line=13 exact) went 0.96 -> 11.04 pt. Third: the 8 page_count_refused are one cause - zero bottom margin, FINDINGS/PAGE-COUNT-REFUSALS-ONE-CAUSE-ZERO-BOTTOM-MARGIN-03DEC-agent.md",

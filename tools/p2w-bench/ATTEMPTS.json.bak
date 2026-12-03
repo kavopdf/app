@@ -399,20 +399,9 @@
   ]
  },
  "18_displacement": {
-  "attempts": 206,
+  "attempts": 207,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-02 06:58",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "Revert \"engine: rename DejaVu Serif to Libre Baskerville - 60_text_column_right_edge\""
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "joint revert of ROW_RUNG_UNDER_TW=10 and the cell-fill block, measured full-corpus: debt vs the 15 Nov baseline 84 -> 0, mean share5 7.2034 -> 3.6705 (baseline 6.1506). REFUSED by regress.py on 8 docu",
-    "total": null
-   },
    {
     "at": "2026-12-02 08:33",
     "changed": {
@@ -621,6 +610,17 @@
     "outcome": "reverted",
     "reason": "slot-mean geometry patch (PdfToWord slotX/slotY at the cell emit, 7873) built and measured in Google on table-with-no-header-row: control n_out 12/215, patched n_out 100/215, same instrument (dy.py ov",
     "total": 244
+   },
+   {
+    "at": "2026-12-03 11:07",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "PAGE-TOP-MARGIN-03DEC applied, engine 08267f4d1c2afade built, 243/243 converted and scored: 131 of 243 worse, 128 of them carry page-relative anchors (a section top margin displaces every one); 3 bett",
+    "total": null
    }
   ],
   "last": null,
@@ -645,11 +645,12 @@
    "lead",
    "lead",
    "lead",
-   "reverted"
+   "reverted",
+   "lead"
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
   "parked_at": "02 Dec 10:27",
-  "reason": "slot-mean geometry patch (PdfToWord slotX/slotY at the cell emit, 7873) built and measured in Google on table-with-no-header-row: control n_out 12/215, patched n_out 100/215, same instrument (dy.py over verify_google's matcher). Uniform 358 twips removes the alternating 350/370 compensation DocxWriter:6557 describes. Reverted; patch kept at PATCHES/SLOT-MEAN-GEOMETRY-03DEC-REFUTED.patch",
+  "reason": "PAGE-TOP-MARGIN-03DEC applied, engine 08267f4d1c2afade built, 243/243 converted and scored: 131 of 243 worse, 128 of them carry page-relative anchors (a section top margin displaces every one); 3 better, best -5.91 (eq-fraction-03); the two documents the patch is for read share5 0.00 in both arms, so the Google gain is invisible to the table while the loss is not. Reverted; FINDINGS/PAGE-TOP-MARGIN-IS-NOT-FREE-ON-ANCHORED-PAGES-REFUTED-AT-CORPUS-SCALE-03DEC-fixer.md",
   "reasons": [
    "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
    "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
@@ -668,7 +669,8 @@
    "Page-top gap root-caused and measured 1:1 in Google (416: 1790 tw = 89.50 pt asked, 87.25 pt dropped on 299 of 300 pages; 412: 1227 tw = 61.35 pt asked, 61.0 dropped on 4 of 4). Two repairs refuted in Google: break moved inside the next paragraph (-87.29), flow spacer line (+2.25 and 42/42 in Google but -71.69 in LibreOffice, so the two-renderer gate refuses it). The section top margin (w:pgMar top = gap, before=0) measures 42/42 PASS in Google and unchanged in LibreOffice on 416_many_tiny_pages - not landed because it needs ctx.budgetTw reduced by the same gap (DocxWriter.java:1178) or every document overflows its sheet; the three edits are written down in FINDINGS/GOOGLE-DROPS-THE-PAGE-TOP-GAP-AND-THE-SECTION-MARGIN-RESTORES-IT-03DEC-fixer.md. Also measured: 18_displacement is two populations, 6 geometry-only failures declare only faces Google carries (4 after removing the 2 page-top documents) and 15 are DejaVu-set where both width levers are refused by design (FINDINGS/18-DISPLACEMENT-IS-TWO-POPULATIONS-AND-ONLY-ONE-IS-THE-ENGINES-03DEC-fixer.md). 5 documents through the real Drive loop: 303, 306, 342 reproduce the store exactly; 416 taken to 42/42 by the margin probe.",
    "ENGINE PATCH BUILT AND MEASURED IN GOOGLE, then reverted to PATCHES/PAGE-TOP-MARGIN-03DEC.patch (169 lines). The page-top gap is carried by w:pgMar instead of a page-top w:before: 416_many_tiny_pages 40/42 -> 42/42 PASS (med_dy +2.25, n_out 0 on all 300 pages) and 412_page_labels_roman 40/42 -> 42/42 PASS (med_dy +2.32, n_out 0 on all 5), both through the real Drive loop on the built engine. Reverted because the engine fingerprint moves and the LibreOffice + txt tables must be re-measured and re-stamped (~43 min of score-slice) - the gate refused it as an unmeasured engine, correctly. Refuted in Google on the way: break moved inside the next paragraph (-87.29, gap still dropped); flow spacer line (42/42 in Google but -71.69 in LibreOffice, so the two-renderer gate refuses it). A next run lands the patch in ~50 min; the sequence is in FINDINGS/GOOGLE-DROPS-THE-PAGE-TOP-GAP-AND-THE-SECTION-MARGIN-RESTORES-IT-03DEC-fixer.md.",
    "Uniform row-height declarations (average 358, minimum 350, rungs 355/360/365) measured in Google on table-with-no-header-row: n_out 28 control vs 116/188/132/132/132. The alternating 350/370 the engine already writes is the best of six arms, so the pitch family is closed. 13 documents identified as one check from CLEAN; all measured in Google; six within 1.26x of tolerance.",
-   "slot-mean geometry patch (PdfToWord slotX/slotY at the cell emit, 7873) built and measured in Google on table-with-no-header-row: control n_out 12/215, patched n_out 100/215, same instrument (dy.py over verify_google's matcher). Uniform 358 twips removes the alternating 350/370 compensation DocxWriter:6557 describes. Reverted; patch kept at PATCHES/SLOT-MEAN-GEOMETRY-03DEC-REFUTED.patch"
+   "slot-mean geometry patch (PdfToWord slotX/slotY at the cell emit, 7873) built and measured in Google on table-with-no-header-row: control n_out 12/215, patched n_out 100/215, same instrument (dy.py over verify_google's matcher). Uniform 358 twips removes the alternating 350/370 compensation DocxWriter:6557 describes. Reverted; patch kept at PATCHES/SLOT-MEAN-GEOMETRY-03DEC-REFUTED.patch",
+   "PAGE-TOP-MARGIN-03DEC applied, engine 08267f4d1c2afade built, 243/243 converted and scored: 131 of 243 worse, 128 of them carry page-relative anchors (a section top margin displaces every one); 3 better, best -5.91 (eq-fraction-03); the two documents the patch is for read share5 0.00 in both arms, so the Google gain is invisible to the table while the loss is not. Reverted; FINDINGS/PAGE-TOP-MARGIN-IS-NOT-FREE-ON-ANCHORED-PAGES-REFUTED-AT-CORPUS-SCALE-03DEC-fixer.md"
   ],
   "status": "PARKED"
  },
