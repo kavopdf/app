@@ -419,3 +419,42 @@ and the committed table's engine is older.
 
 **What would overturn it.** `--matrix` printing `LibreOffice on it : 206 of 206 pairs` on the engine in
 the tree. At that point the table is a genuine pair set and should be regenerated and committed.
+
+## 2026-12-03 09:15 — `run_program` cannot use an `upload` s3key; the direct tool call can. Measured, both ways
+
+**What happened.** Twenty documents were staged with `upload` (14 in one response, 6 in another), and the
+batch then ran inside one `run_program`. Every `GOOGLEDRIVE_CREATE_FILE` in it returned
+`Failed to retrieve uploaded file content` — 20 of 20. The same call for one of those exact keys
+(`checkbox-mixed-07`), made as a direct tool call two minutes later, succeeded on the first try.
+
+**The controlled comparison.** A second `run_program` then created the remaining 19 one at a time,
+sequentially, with no concurrency and a retry on the export: 0 of 19 succeeded, all with the same error.
+Direct tool calls in the same minutes: 5 of 5, then 7 of 7, then 6 of 6, using keys staged in the
+immediately preceding response. So the difference is the caller, not the key, not the file size (the
+8 KB `checkbox-mixed-07` failed in the program and succeeded by hand) and not the folder.
+
+**What works, and what this run did.** Stage, then `upload` and `GOOGLEDRIVE_CREATE_FILE` as direct tool
+calls in consecutive responses, then one `run_program` for the exports (exports do not touch a staged
+key and batched fine: 5, 7 and 6 in one call each), then `gverify.py --collect` per document. That
+measured 20 documents in about twenty minutes.
+
+**What would overturn it.** A `run_program` that creates a Doc from a key staged in the same turn,
+succeeding. Until then the brief's STEP 2 batch sample is wrong for this pod and the pairwise route is
+the one to take.
+
+## 2026-12-03 09:15 — the corpus is converted: 244 PDFs, 236 docx, 8 with no docx at all
+
+**What happened.** `corpus-convert.py --ensure -j 6` rebuilt the corpus on the engine in the tree:
+236 converted, 8 FAILED in 3.4 min, and no stamp written, so the corpus is still COLD and the next
+`--ensure` will retry those 8. The five named in the log were `hand-note-plain-02.pdf`,
+`scan-form-shadow-06.pdf`, `hand-note-ruled-01.pdf`, `scan-receipt-07.pdf`, `hand-note-stamp-04.pdf`,
+yet all five do have a `.docx` on disk from an earlier pass, and all five were measured through Google
+this run. So "no .docx written" here means "not written by this pass", not "absent".
+
+**Two documents soffice will not load.** `--lo-stale` reports `soffice produced nothing (exit 0: Error:
+source file could not be loaded)` for `admit-card` and `65_two_col_full_width_figure_caption`, on every
+pass. That is why the LibreOffice column stops short of the Google column; it is a renderer refusal, not
+a missing result, and re-running it does not change it.
+
+**The table now.** `benchmarks/GOOGLE-VS-LIBREOFFICE.md` was regenerated at 236 documents, Google 236 of
+236 pairs on `e2e92d44fae74de4`, LibreOffice 207 of 236. That supersedes the 92-of-206 entry above.
