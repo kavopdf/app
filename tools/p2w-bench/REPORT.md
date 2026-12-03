@@ -83,7 +83,7 @@
 
 | | |
 |:--|:--|
-| Measured | **18 min ago** |
+| Measured | **19 min ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -114,7 +114,7 @@
 | build - compiling the engine | **7 min** | `#########` |
 | measure or build - a conversion, screen or compile writes no beacon | **5 min** | `######` |
 | record - attempt, handoff, class rows | **1 min** | `##` |
-| report - the report and the chain | **1 min** | `##` |
+| report - the report and the chain | **2 min** | `###` |
 | other - not attributed to a tool | **0 min** | `#` |
 
 The unattributed row is 5 distinct beat(s) that matched no phase. They said:

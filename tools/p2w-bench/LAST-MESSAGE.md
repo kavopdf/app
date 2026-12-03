@@ -80,7 +80,7 @@
 
 | | |
 |:--|:--|
-| Measured | **18 min ago** |
+| Measured | **19 min ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -111,8 +111,14 @@
 | build - compiling the engine | **7 min** | `#########` |
 | measure or build - a conversion, screen or compile writes no beacon | **5 min** | `######` |
 | record - attempt, handoff, class rows | **1 min** | `##` |
-| report - the report and the chain | **1 min** | `##` |
+| report - the report and the chain | **2 min** | `###` |
 | other - not attributed to a tool | **0 min** | `#` |
+
+**The clock and the unattributed-beat list are wrong, and the reason is worth a line.** The header reads
+17 minutes for a slot that ran 09:23 to about 10:55; `RUN.json`'s `started_ts` is re-derived mid-run, exactly
+the fault the 08:49 report recorded. The unattributed beats include `47_margins -> lead`, which is not this
+run's beat at all — it arrived with the rebase that merged another run's `TIMELINE.jsonl`. A derived value in
+a merged store cannot be trusted to name the run that wrote it.
 
 The unattributed row is 5 distinct beat(s) that matched no phase. They said:
 
