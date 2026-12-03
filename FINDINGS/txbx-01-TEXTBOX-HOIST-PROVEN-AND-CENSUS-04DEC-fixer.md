@@ -181,3 +181,40 @@ Rule 5 forbids deleting a release asset, so these are recorded for the owner rat
   `344_customs_declaration` at `h0`/`h1`.
 - A Drive folder `P2WPROBE-04DEC` holding 11 Google Docs converted from those variants. Created by this
   run's agent, not in the user's Drive root. Safe for a human to delete; no tool here deletes Drive.
+
+---
+
+## 6. ADDENDUM — the dead gate leg was hiding a real spread, and it is the spread that caused this bug
+
+Measured after the fix above, by diffing `benchmarks/GOOGLE-PREDICT.json` (recorded 25 Nov, 213
+documents, per-document construct counts) against a fresh `google_safe.scan()` of today's 243 `.docx`:
+
+- **212 of 243 documents are in both populations** (31 are new).
+- **6 pre-existing documents gained `w:drawing` / `wp:anchor` instances, +205 in total.**
+
+| document | w:drawing then → now |
+|:--|--:|
+| `policy-2col-spanning-section-heading` | **3 → 65** |
+| `69_two_col_legal_numbered_clauses` | 10 → 39 |
+| `041122-Account_Opening_Form` | 2599 → 2653 |
+| `Account_Opening_Form_Fillable_filled` | 2599 → 2653 |
+
+`w:before-any` gained in 13 documents (+176); `w:spacing-letter` in 2 (+24).
+
+**Why this matters more than a bookkeeping slip.** Both documents at the top of that table are exactly
+the documents the §3 census found full of hoistable text boxes:
+`policy-2col-spanning-section-heading` carries **62** boxes and `69_two_col_legal_numbered_clauses`
+carries **36**. The engine gained the ability to emit a `<wps:txbx>` shape, that emitted +205 floating
+drawings, and Google drops the text inside every one of them — which is precisely the mechanism behind
+`04_chars_missing` on 31 documents. **The gate that exists to stop a construct Google ignores from
+spreading was blind to the one spread that created the defect class this run was working on**, for two
+independent reasons: the leg never executed (defect 1), and it counted documents rather than instances
+(defect 2). `policy-2col` went from 3 drawings to 65 and **no document-carrier count moved**, because
+that document already carried drawings.
+
+Honest limit on the claim: `GOOGLE-PREDICT.json` was produced by an older engine, so a gain is not
+automatically a defect — it may be a change that was measured and accepted at the time. The point is
+that **nothing required that measurement**, and the leg that would have asked for it had been skipping.
+
+This is the strongest argument for the two fixes above, and for treating the `google-safe` leg's output
+as load-bearing from now on: it is not a formality that prints PASS.
