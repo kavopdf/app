@@ -65,3 +65,45 @@ it would never have been converted again. Fixed this slot in `corpus-convert.py:
 fix `corpus-slice.py` reported 213 converted / 1 to go and one 18 s slice wrote the missing file —
 214 `.docx`, 214 `.txt`. **The `.txt` half's clean count was, until this slot, being computed with
 one document scored against a file that did not exist.**
+
+---
+
+## The 127 U+FFFD are ligature glyphs — measured, and the lead for the next run
+
+The same document's `t06_encoding` failure is **not** an unrecoverable `/ToUnicode` CMap, which is
+what the 29 Nov lead says. Every replacement character sits where a ligature was drawn:
+
+| `.txt` reads | the page says |
+|:--|:--|
+| `Please \uFFFDll up in BLOCK letters` | fill up |
+| `Bank/Branch to a\uFFFDx rubber stamp` | affix |
+| `(For o\uFFDCce use only)` | office |
+| `Sta\uFFFD` | Staff |
+| `ii. Di\uFFFDerently abled` | Differently |
+
+**PyMuPDF reads the same PDF with zero replacement characters** (`041122-Account_Opening_Form.pdf`,
+9 pages, 48 837 characters). The character is in the file; the engine is losing it.
+
+**Where the engine loses it.** `PdfToWord.processTextPosition` (:2172) takes `tp.getUnicode()` and
+re-decodes only when `isJunk(u)`. `isJunk` (:2602) rejects control characters and nothing else, so a
+`U+FFFD` is accepted as the page's own text and written through to the `.txt`. `decodeThroughFont`
+(:2614) asks the font's ToUnicode CMap, which answers `U+FFFD` for these codes, and stops there.
+
+**What the next run should try, in this order.**
+
+1. Treat `U+FFFD` as "not decoded" in the `isJunk(u)` test at :2180, so the font is asked again.
+2. In `decodeThroughFont`, when the CMap answers `U+FFFD`, ask the **font's own encoding** for the
+   glyph name and run it through `GlyphList.getAdobeGlyphList().toUnicode(name)`. The glyph is named
+   `fi`; the AGL knows it.
+3. Expand the seven Latin ligature code points `U+FB00`–`U+FB06` to ASCII on the way out.
+
+**Attempted this slot and not landed.** Steps 1 and 3 built and converted cleanly but changed nothing
+(127 U+FFFD before and after) — the CMap's `U+FFFD` is returned as a valid string, so the re-decode
+never ran. Step 2 needs `PDFont`'s encoding accessor, which is not on the base class in this PDFBox
+port; my first attempt did not compile (2 errors) and the slot's remaining time went to the report
+rather than to an unverified API hunt. `app/` is at HEAD and the engine builds.
+
+**Two cautions for whoever takes it.** `t03_symbols` and `t07_symbol_counts` read glyph truth, so
+expanding a ligature from one drawn glyph to two characters may move them — score the whole `.txt`
+half before and after (46 s for 214 documents with `restamp_txt.py --run`), not one document.
+And even a clean `t06` does not make either form document clean: `t09` still has to go.
