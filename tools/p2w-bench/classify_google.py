@@ -144,7 +144,36 @@ def counts():
     for c in gf:
         rows.append((c, gf[c], lf.get(c, 0)))
     rows.sort(key=lambda r: (-(r[1] - r[2]), -r[1]))
-    return rows, len(paired), clean_g, clean_l
+    # THE HEADER COUNTED 236 OF 244 AND CALLED IT "documents with both".
+    #
+    # `paired` is built from load(), and load() drops page_count_refused on purpose - they have no
+    # score. But a refused document still HAS both renders: gverify wrote a result for it, gverify-lo
+    # wrote a result for it, and the class loop above counts it under 00_page_count. So the header
+    # said "236 documents with both renders" over a directory that holds 244, and the eight that
+    # reflowed onto the wrong page count - the worst defect there is - were invisible in the one
+    # number a reader looks at first.
+    #
+    # Measured 03 Dec: gverify 244 files, gverify-lo 244 files, both sets identical, load() 236 and
+    # 244, so paired was 236.
+    #
+    # The population is every document that has a result in BOTH stores. Refused ones are in it;
+    # they simply contribute to 00_page_count instead of a check class.
+    _g_all = set()
+    for _f in glob.glob(os.path.join(G, "*.json")):
+        try:
+            _j = json.load(open(_f, encoding="utf-8"))
+        except Exception:
+            continue
+        _g_all.add(_j.get("name") or os.path.basename(_f)[:-5])
+    _l_all = set()
+    for _f in glob.glob(os.path.join(L, "*.json")):
+        try:
+            _j = json.load(open(_f, encoding="utf-8"))
+        except Exception:
+            continue
+        _l_all.add(_j.get("name") or os.path.basename(_f)[:-5])
+    population = len(_g_all & _l_all)
+    return rows, population, clean_g, clean_l
 
 
 def render():
