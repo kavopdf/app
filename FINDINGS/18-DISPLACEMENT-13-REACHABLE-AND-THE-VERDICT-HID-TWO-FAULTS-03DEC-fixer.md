@@ -397,3 +397,27 @@ The remaining 5.8 pt is real and it is still worth ~13 documents. It needs a con
 amplitude of the jitter — not one that removes it — or a cell-box change that moves the text inside each
 row by the same amount. The acceptance test is unchanged and is now cheap: any candidate must beat
 `n_out` 28 on this document before it is worth a corpus pass.
+
+---
+
+# CORRECTION, 03 Dec 09:05 — the population is 21, not 20, and it is a moving target
+
+An independent sub-agent audited the count against `benchmarks/gverify/*.json` and **refuted it**. Verified
+again by hand in this run before writing it down: the store holds **21** documents whose `failed` list is
+exactly `["18_displacement"]`, not 20.
+
+The breaker is `legal-pleading-us-01` (41/42, engine `e2e92d44fae74de4`). Its verdict file was written
+**after** this run counted — six `benchmarks/gverify/*.json` files are newer than 02:50, and the gverify cron
+was running alongside this slot. So 20 was true at 02:52 and 21 is true at 03:05, and **neither number is a
+property of the corpus**: it is a property of the store at an instant, while another cron is adding to it.
+
+That matters for the next run more than the one-document difference: **stamp the count.** A population read
+from `benchmarks/gverify/` is only true as of the newest verdict in it, and the newest verdict may be seconds
+old. The 13 that declare only Google-carried faces was computed with the same read and carries the same
+caveat; the 12 measured before/after in Google this run are the part of it that is nailed down by a
+measurement rather than a store read.
+
+The sub-agent also reported that it could not test the font half at all, because the generated `.docx` files
+are not committed — only four exist in the repo, all under `benchmarks/gverify-stage/`, none of them one of
+these documents. That is correct and it is a real gap: **the font filter in this finding is reproducible only
+from a pod that has converted the corpus**, which is every fixer pod and no auditor.
