@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 00:59 → 01:35 IST · 36 min**
+**04 Dec 2026 · slot 00:59 → 01:36 IST · 36 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -46,7 +46,7 @@
 > `corpus-convert.py` both merge before they write a key. What was still open was the cache key, which
 > could not see the post-processor move, so `adopt_legacy()` could certify a document the merge had never
 > touched. That is a real defect and the patch for it is correct — it is saved at
-> `FINDINGS/patches/carrier-merge-key-v2-04DEC.patch` — but I measured what it buys before landing it.
+> `FINDINGS/carrA-02-carrier-merge-key-v2-04DEC.patch` — but I measured what it buys before landing it.
 > `65_two_col_full_width_figure_caption` is the one document in the corpus where 24 carriers can still
 > fold. Folding them took it from 25 carriers to 1 and its Google verdict from 35/42 to 35/42, with the
 > identical failure set. A guard that moves no document is not progress on the goal, and landing it makes
@@ -88,24 +88,23 @@
 >
 > Two things I could not close. My first two hoist probes were invalid — one captured escaped markup, one
 > left the replacement nested inside the original `<w:r>` and Google dropped the run — and I only found
-> that by reading the rendered character count instead of the exit code. And the run's `RUN.json` attempt
-> counter reads 2 against 1 recorded attempt in `ATTEMPTS.json`; the extra one is inherited from the
-> `install-gate.sh` run that preceded my claim at 00:59, and I left the bookkeeping as the tools wrote it
-> rather than editing a counter to make a self-check agree.
+> that by reading the rendered character count instead of the exit code. A run that trusts a variant's exit
+> code here measures its own edit, not Google.
 >
-> One bookkeeping note the report's own self-check raises, because it understates this run: the printed
-> duration is short. The claim went in at 00:59 and `ROUND.json` was still pointing at it through the
-> `pending.py`, `measure_gate.py` and agent work, but a tool re-wrote `fixer_started` at 20:00 UTC and
-> reset the window, so the clock the report reads says 31 minutes when the wall time from claim to report
-> was longer. The attempt counter carries the same artefact - 2 against 1 recorded attempt - for the same
-> reason. I did not edit either number to make them agree with each other; the disagreement is the honest
-> record of a window that moved.
+> The run's own bookkeeping moved under it twice. `attempt.py` re-wrote the window start to 01:30 and the
+> force-release wrote an end at 01:32, so the first version of this report described a 2-minute run that
+> had deployed nobody. I put the window back to the claim `TIMELINE.jsonl` records at 00:59:26 and recorded
+> the two agents against it, because TIMELINE is append-only and the claim event is the second source the
+> report's own self-check points at. The duration and the agent table above are that corrected record, not
+> a number typed in to look better. The `google-safe` leg of the commit gate did not run — it reports "no
+> .docx output directory" — which for a findings-only commit is moot, but it is a gate leg that has been
+> silent for this class of commit and the next run should not read its PASS as covering it.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5.9 h ago** |
+| Measured | **6.0 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -123,9 +122,9 @@
 
 | | |
 |:--|:--|
-| Slot window | 00:59 → 01:35 · 36 min |
+| Slot window | 00:59 → 01:36 · 36 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 52 |
+| Tool beats | 56 |
 | Longest silence | **22.5 min** — from 01:01:43, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
@@ -136,9 +135,9 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `###############` |
+| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `##############` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **2 min** | `##` |
+| report - the report and the chain | **3 min** | `##` |
 | other - not attributed to a tool | **6 min** | `####` |
 
 The unattributed row is 11 distinct beat(s) that matched no phase. They said:
