@@ -17,3 +17,9 @@ The one-line repair is to make `_docx_ok` mirror `p2w.py --status`'s own rule. I
 because the slot was spent proving the construct (see
 `FINDINGS/PAGE-TOP-PATCH-TAKES-TWO-DOCS-TO-42-OF-42-IN-GOOGLE-03DEC-fixer.md`), and it is the first item of
 the next run.
+
+## 03 Dec - the second agent, and why it was not deployed
+
+| date | what I was doing | the obstacle | status |
+|:--|:--|:--|:--|
+| 2026-12-03 | the page-top patch measured on all 243 documents | `pending.py` printed NOTHING PENDING - no findings to answer, an empty list - and delegation runs SYNCHRONOUSLY in this unattended slot: the one agent deployed (the page-count refusals) ran 21 minutes inside the turn. A second agent would have taken the 20 minutes the 243-document convert-and-score needed, and that measurement is what decides whether a patch lands. Recorded so the next run does not read the missing second agent as an oversight | open |
