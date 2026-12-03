@@ -417,3 +417,9 @@
 | 03 Dec 22:46 | fixer | build-engine | engine built in 38s |
 | 03 Dec 22:56 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 03 Dec 22:15 | baseline | claim | baseline claimed the slot |
+| 03 Dec 23:18 | fixer | claim | fixer claimed the slot |
+| 03 Dec 23:26 | fixer | build-engine | started |
+| 03 Dec 23:26 | fixer | build-engine | engine built in 37s |
+| 03 Dec 23:28 | fixer | build-engine | started |
+| 03 Dec 23:29 | fixer | build-engine | engine built in 36s |
+| 03 Dec 23:29 | fixer | attempt | 18_displacement -> error (0/? moved) |

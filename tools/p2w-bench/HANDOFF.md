@@ -9,9 +9,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 19:54 |
-| ended | 22:58 |
-| how it ended | forced |
+| started | 23:18 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -28,7 +28,7 @@ unfinished work, not as a result.
 |---|---|---|---|---|---|---|---|
 | 18-AG-01 | 18_displacement | audit | independently verify that exactly 20 documents fail only 18_displaceme | 09:03 | 09:15 | landed | VERIFY-18-DISPLACEMENT-POPULATION-03DEC-agent.md |
 | 18-AG-02 | 18_displacement | root-cause | does the whole-point quantisation of page geometry reach colX as well  | 09:03 | 09:15 | landed | PAGE-GEOMETRY-IS-QUANTISED-TO-WHOLE-POINTS-03DEC-agent.md |
-| 18_dA-01 | 18_displacement | A | which of the 122 documents can an engine change actually reach | 15:38 | 15:30 | running |  |
+| 18_dA-01 | 18_displacement | A | which of the 122 documents can an engine change actually reach | 15:38 | 15:30 | landed | FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md |
 | 60_tB-01 | 60_text_column_right_edge | B | root cause of 60 and 59 and the smallest engine change that tests it | 15:38 | 15:30 | running |  |
 | corp-01 | corpus stamp / _docx_ok |  |  | 16:45 |  | running |  |
 | one--01 | one-check-away census |  |  | 16:45 |  | running |  |
@@ -37,18 +37,15 @@ unfinished work, not as a result.
 | 18_dA-02 | 18_displacement | A | root-cause the table-cell row-fill raise; Google-measure the patch on  | 18:07 | 11:31 | running |  |
 | 18_dB-01 | 18_displacement | B | prove or refute the Google upload loop; deliver a reusable Drive verif | 18:07 | 11:31 | landed | FINDINGS/18-DISPLACEMENT-MECHANISM.md |
 | carrA-01 | carrier-merge | A | why the corpus run loses the merge write on 65 and 69 | 20:37 | 20:29 | landed | FINDINGS/CARRIER-MERGE-KEY-CANNOT-SEE-THE-POST-PROCESSOR-03DEC-agent.md |
-| 18_dB-02 | 18_displacement | B | what structural mechanism causes med_dy across 122 documents | 20:37 | 20:41 | running |  |
+| 18_dB-02 | 18_displacement | B | what structural mechanism causes med_dy across 122 documents | 20:37 | 20:41 | landed | FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md |
+| 18_dA-03 | 18_displacement | A | is r<keepRows the bug in the row-pitch guard, and what does rowTw cove | 23:30 | 23:20 | running |  |
+| 18_dB-03 | 18_displacement | B | what the Google store holds for the 14 docs failing only 18_displaceme | 23:30 | 23:20 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `13:50` attempt 36 on 60_text_column_right_edge -> lead
-- `15:03` attempt 210 on 18_displacement -> lead
-- `15:38` agent deployed: 18_displacement / A - which of the 122 documents can an engine change actually reach
-- `15:38` agent deployed: 60_text_column_right_edge / B - root cause of 60 and 59 and the smallest engine change that tests it
-- `15:38` attempt 2 on 45_char_accuracy -> kept (6/244 moved)
 - `16:41` attempt 20 on 00_page_count -> lead
 - `16:41` attempt 21 on 00_page_count -> lead
 - `16:45` agent deployed: corpus stamp / _docx_ok /  - 
@@ -69,6 +66,11 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `20:37` agent landed: 18_displacement / B -> FINDINGS/18-DISPLACEMENT-MECHANISM.md
 - `21:09` attempt 214 on 18_displacement -> lead
 - `22:56` attempt 215 on 18_displacement -> lead
+- `23:29` attempt 216 on 18_displacement -> error
+- `23:30` agent deployed: 18_displacement / A - is r<keepRows the bug in the row-pitch guard, and what does rowTw cover
+- `23:30` agent landed: 18_displacement / A -> FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md
+- `23:30` agent deployed: 18_displacement / B - what the Google store holds for the 14 docs failing only 18_displacement
+- `23:30` agent landed: 18_displacement / B -> FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md
 
 ## Where the rest of the state lives
 

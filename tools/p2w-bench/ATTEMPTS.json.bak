@@ -427,20 +427,9 @@
   ]
  },
  "18_displacement": {
-  "attempts": 214,
+  "attempts": 215,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-02 21:01",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "Revert \"engine: rename DejaVu Serif to Libre Baskerville - 60_text_column_right_edge\""
-    },
-    "moved": null,
-    "outcome": "lead",
-    "reason": "Google sample of the documents the patch moves: 390_wide_data_appendix 44/47 -> 43/47, newly fails 18_displacement; bus-timetable unchanged 41/42; 74_balance_sheet 42/42. Patch not landed - Google reg",
-    "total": null
-   },
    {
     "at": "2026-12-02 21:31",
     "changed": {
@@ -649,6 +638,17 @@
     "outcome": "lead",
     "reason": "both agent angles refuted at the premise (whole-point table quantisation inert; 75-twip first-row deficit not in the emitted XML) + paired LO-vs-Google measurement of 3 docs: LO reports 6x the out-run",
     "total": null
+   },
+   {
+    "at": "2026-12-03 22:56",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "row-pitch dither CONFIRMED at XML level: mobile-bill trHeight 350/370 -> 358/357, table-with-no-header-row 350/370 -> 358 uniform. Substitution REFUTED on 03_stamp_vertical_90deg: share@5px 34.38 -> 1",
+    "total": null
    }
   ],
   "last": null,
@@ -681,11 +681,12 @@
    "lead",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
   "parked_at": "02 Dec 10:27",
-  "reason": "both agent angles refuted at the premise (whole-point table quantisation inert; 75-twip first-row deficit not in the emitted XML) + paired LO-vs-Google measurement of 3 docs: LO reports 6x the out-runs Google does (marksheet 95 vs 16 of 164), so the class is two shapes - uniform -2.7pt block shift (eway-bill 67/129) and a scattered tail. No engine change landed.",
+  "reason": "row-pitch dither CONFIRMED at XML level: mobile-bill trHeight 350/370 -> 358/357, table-with-no-header-row 350/370 -> 358 uniform. Substitution REFUTED on 03_stamp_vertical_90deg: share@5px 34.38 -> 12.05, because the uniform guard is evaluated over keepRows (the uniform prefix) not all t.rows. Patch left unlanded at patches/18-row-pitch-uniform-grid-03DEC-UNMEASURED.patch. Google leg not run.",
   "reasons": [
    "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
    "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
@@ -712,7 +713,8 @@
    "Table-cell row-fill raise moved from w:before to w:after; measured IN GOOGLE: 74_balance_sheet_indented_subitems 41/42 -> 42/42 CLEAN, bus-timetable n_out 165 -> 0, price-list n_out 239 -> 1. Corpus-wide docx diff 230/244 identical, 12 changed, 381 paragraphs, 0 violations. Engine NOT committed (full-corpus score did not fit); patch in FINDINGS/patches/18disp-cell-raise-before-to-after-03DEC.patch",
    "cell-raise to w:after: clears 18_displacement on bus-timetable in Google (med_dy 4.2->1.1) but swaps it for 46_text_crossing_rule (41/42 both ways), regresses 7 docs on share@5 (68_journal 5.29->9.60, Google med_dy -32.6->-36.3). Zero documents become clean. Not landed; engine reverted, regress PASS.",
    "Google law measured: charges 23/24 of an exact line box (0.9583 at 14.4/72/144pt), w:before 1:1, sub-floor box charged a 0.069em floor. Pitch-in-box corrected x24/23 REFUTED in Google on bus-timetable: 41/42 both ways, med_dy 4.2->6.2, worst 5.9->120.1, n_out 155->174",
-   "both agent angles refuted at the premise (whole-point table quantisation inert; 75-twip first-row deficit not in the emitted XML) + paired LO-vs-Google measurement of 3 docs: LO reports 6x the out-runs Google does (marksheet 95 vs 16 of 164), so the class is two shapes - uniform -2.7pt block shift (eway-bill 67/129) and a scattered tail. No engine change landed."
+   "both agent angles refuted at the premise (whole-point table quantisation inert; 75-twip first-row deficit not in the emitted XML) + paired LO-vs-Google measurement of 3 docs: LO reports 6x the out-runs Google does (marksheet 95 vs 16 of 164), so the class is two shapes - uniform -2.7pt block shift (eway-bill 67/129) and a scattered tail. No engine change landed.",
+   "row-pitch dither CONFIRMED at XML level: mobile-bill trHeight 350/370 -> 358/357, table-with-no-header-row 350/370 -> 358 uniform. Substitution REFUTED on 03_stamp_vertical_90deg: share@5px 34.38 -> 12.05, because the uniform guard is evaluated over keepRows (the uniform prefix) not all t.rows. Patch left unlanded at patches/18-row-pitch-uniform-grid-03DEC-UNMEASURED.patch. Google leg not run."
   ],
   "status": "PARKED"
  },

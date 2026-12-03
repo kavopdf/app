@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-03 22:02
+# Fixer report - 2026-12-03 23:18
 
 ```
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 22:02 → 22:58 IST · 55 min**
+**03 Dec 2026 · slot 23:18 → running IST · 13 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -16,8 +16,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1 |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -33,9 +33,13 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 22:56 | **lead** | 0/None | row-pitch dither CONFIRMED at XML level: mobile-bill trHeight 350/370 -> 358/357, table-with-no-header-row 350/370 -> 358 uniform. Substitution REFUTED on 03_stamp_vertical_90deg: share@5px 34.38 -> 1 |
+| 23:29 | **error** | 0/None | slot-mean cell geometry (pointKey quantisation) built, converted and measured in Google on 2 documents: table-with-no-header-row n_out 28->108 and mobile-bill 47/47 clean -> 46/47 with n_out 45. Both |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > The change I built is real and I can show it at the XML level, but I could not show it is safe, so I did
 > not land it. That is the honest reason nothing moved.
@@ -65,7 +69,7 @@
 
 | | |
 |:--|:--|
-| Measured | **3.4 h ago** |
+| Measured | **3.9 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -74,17 +78,20 @@
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-03` | is r<keepRows the bug in the row-pitch guard, and wh | 23:30 | - | - |
+| `18_dB-03` | what the Google store holds for the 14 docs failing  | 23:30 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 22:02 → 22:58 · 55 min |
+| Slot window | 23:18 → running · 13 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 60 |
-| Longest silence | **20.8 min** — from 22:04:19, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
+| Tool beats | 40 |
+| Longest silence | **3.2 min** — from 23:22:04, after `corpus-slice: 89 of 89 converted` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -92,19 +99,18 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **3 min** | `#` |
-| fix - diagnose and change the engine | **6 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **37 min** | `###############` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `#####` |
+| build - compiling the engine | **6 min** | `##########` |
+| measure or build - a conversion, screen or compile writes no beacon | **1 min** | `###` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **0 min** | `#` |
-| other - not attributed to a tool | **6 min** | `###` |
+| report - the report and the chain | **1 min** | `##` |
+| other - not attributed to a tool | **0 min** | `#` |
 
-The unattributed row is 7 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
-- `checking regress gate`
-- `applying row-pitch dither fix`
-- `regress after row-pitch fix`
+- `relay: implementing slot-mean cell geometry`
+- `relay: building engine with slot-mean cells`
+- `18_displacement -> error`
 ## Best results this round
 
 | Document | Before | After | Change |

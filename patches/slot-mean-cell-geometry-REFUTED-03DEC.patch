@@ -1,0 +1,44 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+index 0c574361..fc654685 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
++++ b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+@@ -7807,6 +7807,27 @@ public final class PdfToWord {
+ 
+     private static float keyY(long key) { return (float) (int) (key & 0xffffffffL); }
+ 
++    /**
++     * The point a slot really sits at: the mean of the edges that landed in it.
++     *
++     * pointKey rounds x and y to whole points and keyX/keyY decode those integers back out, so a
++     * page whose rules sit on a 18.40 pt pitch alternating 18.0/19.0 reaches every consumer as
++     * two pitches the page does not contain. The edges in the slot still carry the page's own
++     * coordinates, so their mean is the page's edge - measured on script-tamil-01: rounded colX
++     * 51, 174, 298, 421, 544 against a slot mean of 51.1, 174.4, 297.7, 421.0, 544.3.
++     * (FINDINGS/18-DISPLACEMENT-13-REACHABLE-AND-THE-VERDICT-HID-TWO-FAULTS-03DEC-fixer.md)
++     */
++    private static float[] slotMean(Map<Long, List<Edge>[]> isect, long key) {
++        List<Edge>[] slot = isect.get(key);
++        float sx = 0f, sy = 0f;
++        int nx = 0, ny = 0;
++        if (slot != null) {
++            for (Edge v : slot[0]) { sx += v.x0; nx++; }
++            for (Edge h : slot[1]) { sy += h.top; ny++; }
++        }
++        return new float[]{nx > 0 ? sx / nx : keyX(key), ny > 0 ? sy / ny : keyY(key)};
++    }
++
+     /** Points where a vertical and a horizontal edge meet, with the edges touching each point. */
+     private static Map<Long, List<Edge>[]> edgesToIntersections(List<Edge> edges) {
+         List<Edge> vs = new ArrayList<>(), hs = new ArrayList<>();
+@@ -7870,7 +7891,10 @@ public final class PdfToWord {
+                     if (!edgeConnects(isect, pt, rp)) continue;
+                     long br = pointKey(keyX(rp), keyY(bp));
+                     if (isect.containsKey(br) && edgeConnects(isect, br, rp) && edgeConnects(isect, br, bp)) {
+-                        cells.add(new float[]{px, py, keyX(rp), keyY(bp)});
++                        // The cell's rectangle is built from each slot's MEAN, not from the
++                        // integer bucket key: the key is a hash, the mean is the page's edge.
++                        float[] a0 = slotMean(isect, pt), a1 = slotMean(isect, rp), a2 = slotMean(isect, bp);
++                        cells.add(new float[]{a0[0], a0[1], a1[0], a2[1]});
+                         found = true;
+                         break;
+                     }

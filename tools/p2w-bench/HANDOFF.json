@@ -2,26 +2,6 @@
  "plan": "",
  "notes": [
   {
-   "at": "14:41",
-   "text": "cell-box patch gate-verified on today's tree; blocked only by the score pass"
-  },
-  {
-   "at": "14:48",
-   "text": "attempt 34 on 60_text_column_right_edge -> lead"
-  },
-  {
-   "at": "16:05",
-   "text": "attempt 35 on 60_text_column_right_edge -> lead"
-  },
-  {
-   "at": "16:07",
-   "text": "agent deployed: dejavusans-plan / the DejaVu Sans (69 doc) rename: patch shape, solo-60 list, first document to prove on - 14:59"
-  },
-  {
-   "at": "16:07",
-   "text": "agent deployed: 59c-spec / what 59-C is, its exact diff, and whether it really is 15.1 clean - 15:00"
-  },
-  {
    "at": "19:39",
    "text": "attempt 194 on 18_displacement -> lead"
   },
@@ -240,6 +220,26 @@
   {
    "at": "22:56",
    "text": "attempt 215 on 18_displacement -> lead"
+  },
+  {
+   "at": "23:29",
+   "text": "attempt 216 on 18_displacement -> error"
+  },
+  {
+   "at": "23:30",
+   "text": "agent deployed: 18_displacement / A - is r<keepRows the bug in the row-pitch guard, and what does rowTw cover"
+  },
+  {
+   "at": "23:30",
+   "text": "agent landed: 18_displacement / A -> FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md"
+  },
+  {
+   "at": "23:30",
+   "text": "agent deployed: 18_displacement / B - what the Google store holds for the 14 docs failing only 18_displacement"
+  },
+  {
+   "at": "23:30",
+   "text": "agent landed: 18_displacement / B -> FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md"
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 1 item(s) you can close - run pending.py and take them in its order before the class below. land the carrier-merge patch (needs full corpus conversion + regress.py --check), then re-test the sub-floor 0.069 em box charge on a body-paragraph document (not a table cell) with the proven 4-minute Google loop",
@@ -273,9 +273,10 @@
    "question": "which of the 122 documents can an engine change actually reach",
    "expected": "15:30",
    "deployed": "15:38",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-03T15:38"
+   "status": "landed",
+   "finding": "FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md",
+   "deployed_at": "2026-12-03T15:38",
+   "landed_at": "2026-12-03T23:30"
   },
   {
    "id": "60_tB-01",
@@ -376,9 +377,32 @@
    "question": "what structural mechanism causes med_dy across 122 documents",
    "expected": "20:41",
    "deployed": "20:37",
+   "status": "landed",
+   "finding": "FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md",
+   "deployed_at": "2026-12-03T20:37",
+   "landed_at": "2026-12-03T23:30"
+  },
+  {
+   "id": "18_dA-03",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "is r<keepRows the bug in the row-pitch guard, and what does rowTw cover",
+   "expected": "23:20",
+   "deployed": "23:30",
    "status": "running",
    "finding": "",
-   "deployed_at": "2026-12-03T20:37"
+   "deployed_at": "2026-12-03T23:30"
+  },
+  {
+   "id": "18_dB-03",
+   "class": "18_displacement",
+   "angle": "B",
+   "question": "what the Google store holds for the 14 docs failing only 18_displacement",
+   "expected": "23:20",
+   "deployed": "23:30",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-03T23:30"
   }
  ],
  "run": {
