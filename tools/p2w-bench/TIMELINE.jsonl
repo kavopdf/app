@@ -2042,3 +2042,22 @@
 {"t": 1796278099.3340535, "ist": "11:38:19", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796278099.420147, "ist": "11:38:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796278099.8269563, "ist": "11:38:19", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1796279437.0654433, "ist": "12:00:37", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796279437.2539513, "ist": "12:00:37", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796279437.3417723, "ist": "12:00:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796280949.669917, "ist": "12:25:49", "ev": "beat", "d": "checking gates at HEAD"}
+{"t": 1796281039.1337757, "ist": "12:27:19", "ev": "beat", "d": "corpus-slice: 10 of 82 converted"}
+{"t": 1796281118.3166063, "ist": "12:28:38", "ev": "beat", "d": "corpus-slice: 20 of 82 converted"}
+{"t": 1796281119.1113532, "ist": "12:28:39", "ev": "beat", "d": "corpus-slice: 30 of 82 converted"}
+{"t": 1796281119.733993, "ist": "12:28:39", "ev": "beat", "d": "corpus-slice: 40 of 82 converted"}
+{"t": 1796281120.6089613, "ist": "12:28:40", "ev": "beat", "d": "corpus-slice: 50 of 82 converted"}
+{"t": 1796281121.2348611, "ist": "12:28:41", "ev": "beat", "d": "corpus-slice: 60 of 82 converted"}
+{"t": 1796281121.4925537, "ist": "12:28:41", "ev": "beat", "d": "corpus-slice: 70 of 82 converted"}
+{"t": 1796281121.6552496, "ist": "12:28:41", "ev": "beat", "d": "corpus-slice: 80 of 82 converted"}
+{"t": 1796281121.8357663, "ist": "12:28:41", "ev": "beat", "d": "corpus-slice: 82 of 82 converted"}
+{"t": 1796281128.0782313, "ist": "12:28:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796281145.2581758, "ist": "12:29:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796281178.7779622, "ist": "12:29:38", "ev": "beat", "d": "building patched engine"}
+{"t": 1796281403.738385, "ist": "12:33:23", "ev": "beat", "d": "rebuilding guarded-only arm"}
+{"t": 1796281627.4527264, "ist": "12:37:07", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796281629.8629966, "ist": "12:37:09", "ev": "beat", "d": "attempt.py: recording an attempt"}
