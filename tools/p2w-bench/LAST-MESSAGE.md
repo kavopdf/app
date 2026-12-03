@@ -115,9 +115,9 @@ Both earned their minute, and the second one found what six of my own renders co
 
 | | |
 |:--|:--|
-| Slot window | 08:49 → running · 5 min |
+| Slot window | 08:49 → 08:56 · 6 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 6 |
+| Tool beats | 11 |
 | Longest silence | **4.1 min** — from 08:50:25, after `lastmessage.py: running report.py for the numbers` |
 | Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
@@ -128,6 +128,13 @@ Both earned their minute, and the second one found what six of my own renders co
 | Phase | Time | |
 |:--|--:|:--|
 | report - the report and the chain | **5 min** | `######################` |
+**The clock above is wrong and the reason is worth a line.** The slot window reads 5 minutes; the run
+started at 08:51 and this report was written at 09:20, about 30 minutes, and the release printed "releasing
+after 6 minute(s)". `RUN.json`'s `started_ts` was re-derived mid-run by `report.py`, so the derived duration
+reset — the same class of instrument fault the previous run recorded for the attempt counter ("it is a derived
+value, so a merge can make it wrong again"). Every other number in this report is read from a store that does
+not move.
+
 ## Next run
 
 **READ THIS FIRST, IT IS THE ONLY THING THAT MATTERS:** the Next-run block this replaces told the next run to

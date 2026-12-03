@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 08:49 → running IST · 5 min**
+**03 Dec 2026 · slot 08:49 → 08:56 IST · 6 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,7 +15,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - next-run evidence: the Next-run block names FINDINGS/SHARE5-DIRECTION-IS-INVERTED-...-01DEC-agent.md vs that file is not in the repository - the block tells the next run to trust a measurement it cannot read, so either restore the file or remove the instruction to skip re-verification; .txt scored: RANKING-TXT says 214 vs corpus says 224 |
+| **Self-check** | **3 disagreement(s)** - next-run evidence: the Next-run block names FINDINGS/SHARE5-DIRECTION-IS-INVERTED-...-01DEC-agent.md vs that file is not in the repository - the block tells the next run to trust a measurement it cannot read, so either restore the file or remove the instruction to skip re-verification; .txt scored: RANKING-TXT says 214 vs corpus says 224; subagents: 2 deployed vs no FINDINGS filename carries 18-AG-01, 18-AG-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 234 compared (corpus 224) |
 | Corpus improvement vs 15 Nov | **-15.01%** — mean 6.35 → 7.31 |
@@ -65,6 +65,12 @@
 > What the slot bought instead is the thing that made all six arms affordable: the Google loop now runs in-slot,
 > documented and proved, so a candidate costs four Drive calls and one verifier run instead of a 43-minute
 > corpus score. That is what turned a 50-minute mistake into a 12-minute one.
+>
+> **And it bought the root cause.** Six of my own renders said "no uniform declaration works" but could not say
+> why. A sub-agent reading the parser said why in 105 seconds: the cell rectangles are built from
+> `pointKey`'s rounded integers, so the page's true geometry is destroyed before the writer sees it and every
+> `w:trHeight` value I could pick was scaling an input that already alternated. The next run does not have to
+> search for that any more.
 
 ## The txt
 
@@ -79,15 +85,18 @@
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18-AG-01` | independently verify that exactly 20 documents fail  | 09:03 | - | - |
+| `18-AG-02` | does the whole-point quantisation of page geometry r | 09:03 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 08:49 → running · 5 min |
+| Slot window | 08:49 → 08:56 · 6 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 6 |
+| Tool beats | 11 |
 | Longest silence | **4.1 min** — from 08:50:25, after `lastmessage.py: running report.py for the numbers` |
 | Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |

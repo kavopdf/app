@@ -245,288 +245,34 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 25 item(s) you can close - run pending.py and take them in its order before the class below. PAKKA KARO - YE PAANCH BAATEIN PEHLE PADHO, YE GALAT SABIT HO CHUKI HAIN. (agent, 01-03 Dec) 1. share@5px: KAM = BEHTAR. Ye siyahi ka hissa hai jo apni jagah se 5 px se ZYADA door hai - p2w.py:1053 problem 'none' return karta hai jab share5 <= 1.0, comment 'at most 1 % of ink over 5 px away'. median_pt gawahi deta hai: rank 1 (041122, share5 98.65) ka median displacement 477.6 pt hai, rank 213 (412_page_labels_roman, share5 0.0) ka 0.0. Rank column worst-first sorted hai (p2w.py:2033, key=lambda x: -x['share5']), isliye sabse bada number sabse behtar LAGTA hai - hai nahi. cronreport.py aur regress.py dono pehle se sahi the; ek agent commit ne unhe ulta kar diya tha aur 91aedeb mein revert hua. Rank column dekh kar unhe dobara ulta mat karo. 2. 8fb4f503 (spacer) REFUTED hai - dobara mat try karo. Usne min(wantTw, roomTw) ko 0.70*wantTw se badla tha (DocxWriter.java:6171). min(fraction, room) bana kar, engine build kar ke, table-with-no-header-row convert kar ke naapa: 47.48 -> 47.48. Files alag hain, score ek hundredth nahi hila. 3. 33863086 ('a single-line cell is written at its row's height') UNTESTED hai - suspect, cause nahi. Us document mein 78 w:tr rows hain. Test karne ka ek hi tareeka jo chalta hai: woh ek commit revert karo, build karo, convert karo, share5 naapo, aur number hile tabhi maano. 4. WINDOW: table-with-no-header-row ka share5 0.61 tha 6582e6a7 (26 Nov 20:47) par aur 47.48 hua 560986db (27 Nov 20:43) par. Us window mein do engine commit hain aur dono tree mein hain, koi revert nahi hua: 8fb4f503 aur 33863086. 84 documents bigde, jinme 40 table-shaped hain mean +9.9 ke saath against +3.4 baaki sab ke - yeh ratio hi ek construct ka proof hai, 84 alag galtiyon ka nahi. 5. 18_displacement ke liye TEEN raaste REFUTED hain: partial-spend (68_journal_wide_table_spanning, corpus ka sabse bada gap 144 pt, unmodified engine par 41/42 aur partial spend ke saath 40/42 - kuch nahi badla, plus naya 59_shape_anchor); gap (border 1 apni rule se 0.5 pt ke andar); below=flowBoxPt*(1-LINEBASE) (flush par flowBoxPt 0 hai); aur kind!=0 guard (hataane se kuch nahi badla). Flush-by-top patch PROVEN hai (32strokelines Google mein FAIL->PASS) par 18_displacement todta hai. BACHA HUA: reader ki position carrier paragraph ke baad - woh untested hai. 6. LO STORE 149 ROWS PEEECHE HAI, 17 NAHI. benchmarks/gverify-lo/ mein 147 rows 2d7332b4 par, 65 e2e92d44 par, 2 a05b20eb par - tree ke engine par ek bhi nahi. RANKING.csv, jise docx ratchet padhta hai, ek aise engine ko describe kar rahi hai jo tree mein nahi hai. regress.py ab 'lo-leg : BLIND' chhapta hai. Google store bhi: 214 files, 206 scored, 8 page_count_refused - commit message mein '214 of 214' likhna galat hai. 7. ConvertOne <in.pdf> <outDir> leta hai, file path nahi. File naam dene se har 'docx' directory ban jaati hai aur measure_doc nau minute soffice ko uspar retry karta rehta hai. 8. Arithmetic jo symptom se match kare, woh evidence NAHI hai. 160 tw = 8 pt next to median_pt 4.8 proof jaisa laga tha - tha nahi. Sirf measurement count karti hai. DETAIL: FINDINGS/SHARE5-DIRECTION-IS-INVERTED-...-01DEC-agent.md (refutation ke saath), FINDINGS/TABLE-REGRESSION-TRACED-NOT-THE-SPACER-01DEC-agent.md, FINDINGS/TWO-REFUTATIONS-NOT-IN-THE-REPO-03DEC-agent.md, FINDINGS/TWO-CLAIMS-VERIFIED-03DEC-agent.md, FINDINGS/THE-CORPUS-IS-IMPROVING-MEASURED-01DEC-agent.md READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below. APPLY THE PAGE-TOP PATCH FIRST - it is measured twice and costs ~50 min to land. git apply PATCHES/PAGE-TOP-MARGIN-03DEC.patch, then corpus-convert.py --force, score-slice.py to DONE, rank.py, regress.py --stamp --only docx, restamp_txt.py --run --apply, regress.py --check. It takes 416_many_tiny_pages and 412_page_labels_roman to 42/42 in Google on the built engine (both 40/42 today) and pays the page-top gap down on every multi-page document whose first line sits below the sheet's top edge. Do not re-derive the mechanism - FINDINGS/GOOGLE-DROPS-THE-PAGE-TOP-GAP-AND-THE-SECTION-MARGIN-RESTORES-IT-03DEC-fixer.md has the 1:1 measurement on two documents and both refuted repairs. DO NOT take 60_text_column_right_edge or 47_margins: the font wall is now CLOSED by measurement - zero of the 214 PDFs use a Condensed DejaVu face and 76 carry a DejaVu face, so no legal metric-identical rename exists (FINDINGS/ExplA-01-ExplA-02-NO-GOOGLE-FAMILY-IS-WITHIN-13-6-PERCENT-OF-DEJAVU-AND-NO-DOC-IS-CONDENSED-03DEC-fixer.md). The one live case is DejaVuSansMono -> Courier New at 0.9968 width, mono to mono, which needs a SAME_FACE entry with a proof obligation. After the patch, the next class is 18_displacement FILTERED to documents that declare only Google-carried faces: 4 of them, med_dy inside +-3.6 pt with no drift. INSTRUMENT: RUN.json's attempt counter disagreed with the ledger (3 vs 2) because a rebase merged two runs' RUN.json and the newer started_ts window over-counted; re-derived to 2. It is a derived value, so a merge can make it wrong again - report.py's self-check catches it.",
  "agents": [
   {
-   "id": "00_pB-01",
-   "class": "00_page_count",
-   "angle": "B",
-   "question": "coalesce the hairline furniture paragraphs onto the page carrier: 63/47 -> one, page count 2 -> 1 under Google's rewrite",
-   "expected": "20:22",
-   "deployed": "20:48",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-01T20:48"
-  },
-  {
-   "id": "53_eA-01",
-   "class": "53_embedded_faces",
-   "angle": "A",
-   "question": "does 53 pass on the engine in the tree, and is there a change that makes 53 and 60 both pass on 302",
-   "expected": "21:11",
-   "deployed": "21:17",
+   "id": "18-AG-01",
+   "class": "18_displacement",
+   "angle": "audit",
+   "question": "independently verify that exactly 20 documents fail only 18_displacement, and whether the Google-carried-font split is testable",
+   "expected": "09:15",
+   "deployed": "09:03",
    "status": "landed",
-   "finding": "FINDINGS/53-EMBEDDED-FACES-VERDICT-01DEC-agent.md",
-   "deployed_at": "2026-12-01T21:17",
-   "landed_at": "2026-12-01T21:17"
+   "finding": "VERIFY-18-DISPLACEMENT-POPULATION-03DEC-agent.md",
+   "deployed_at": "2026-12-03T09:03"
   },
   {
-   "id": "59-CA-01",
-   "class": "59-C",
-   "angle": "A",
-   "question": "What is 59-C (check-side, reported worth 15.1 clean documents)? Which check id, which file, what does it assert, and what is the exact smallest change that makes it pass on the documents it fails - measured on 3 documents, not guessed. Write finding to FINDINGS/59C-CHECK-SIDE-AUDIT-02DEC-agentA.md and return its path plus the 3-document measurement.",
-   "expected": "expected by 05:10",
-   "deployed": "04:24",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-02T04:24"
-  },
-  {
-   "id": "pageB-01",
-   "class": "page-count-mismatch",
-   "angle": "B",
-   "question": "The 8 documents gverify could not score because the page count did not match: which documents, how many pages each side, and is one construct responsible? Write finding to FINDINGS/PAGECOUNT-MISMATCH-8-DOCS-CENSUS-02DEC-agentB.md and return path plus the census table.",
-   "expected": "expected by 05:10",
-   "deployed": "04:24",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-02T04:24"
-  },
-  {
-   "id": "txt A-01",
-   "class": "txt leg",
-   "angle": "A",
-   "question": "is arm C's txt leg real or a fingerprint artefact - static call-graph proof",
-   "expected": "12:30",
-   "deployed": "13:10",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-02T13:10"
-  },
-  {
-   "id": "rendB-01",
-   "class": "render budget",
-   "angle": "B",
-   "question": "why the corpus pass cannot reach 212 - PER_DOC, rank floor, existing flags",
-   "expected": "12:35",
-   "deployed": "13:10",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-02T13:10"
-  },
-  {
-   "id": "txt A-02",
-   "class": "txt leg",
-   "angle": "A",
-   "question": "is arm C txt leg real or a fingerprint artefact",
-   "expected": "12:30",
-   "deployed": "13:10",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-02T13:10"
-  },
-  {
-   "id": "rendB-02",
-   "class": "render budget",
-   "angle": "B",
-   "question": "why the corpus pass cannot reach 212",
-   "expected": "12:35",
-   "deployed": "13:11",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-02T13:11"
-  },
-  {
-   "id": "gateA-01",
-   "class": "gate-strict-improve",
-   "angle": "A",
-   "question": "is regress.py:372 refusing a Google tie, and what minimal change lets arm C through",
-   "expected": "13:25",
-   "deployed": "13:35",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-02T13:35"
-  },
-  {
-   "id": "dejavusans-plan-01",
-   "class": "DejaVu Sans (69 doc) rename: patch shape (BASE14 + SAME_FACE), the solo-60 list, and the first document to prove on",
-   "angle": "the DejaVu Sans (69 doc) rename: patch shape, solo-60 list, first document to prove on",
-   "question": "14:59",
-   "expected": "16:00",
-   "deployed": "14:59",
+   "id": "18-AG-02",
+   "class": "18_displacement",
+   "angle": "root-cause",
+   "question": "does the whole-point quantisation of page geometry reach colX as well as rowEdge, and is the true float still recoverable in the intersection slots",
+   "expected": "09:15",
+   "deployed": "09:03",
    "status": "landed",
-   "finding": "FINDINGS/DEJAVU-SANS-PLAN-1025.md",
-   "deployed_at": "2026-12-02T14:59",
-   "landed_at": "2026-12-02T15:10"
-  },
-  {
-   "id": "59c-spec-01",
-   "class": "what 59-C is, its exact diff, and whether it is really 15.1 documents clean",
-   "angle": "what 59-C is, its exact diff, and whether it really is 15.1 clean",
-   "question": "15:00",
-   "expected": "16:08",
-   "deployed": "14:59",
-   "status": "landed",
-   "finding": "FINDINGS/59-C-SPEC-1030.md",
-   "deployed_at": "2026-12-02T14:59",
-   "landed_at": "2026-12-02T15:10"
-  },
-  {
-   "id": "18_dA-01",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "timing probe: does delegate_task return in the background on a scheduled run",
-   "expected": "21:04",
-   "deployed": "20:36",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-02T20:36"
-  },
-  {
-   "id": "18_dB-01",
-   "class": "18_displacement",
-   "angle": "B",
-   "question": "independent arithmetic check of the A/B conversion and scoring cost",
-   "expected": "21:05",
-   "deployed": "20:36",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-02T20:36"
-  },
-  {
-   "id": "18_dA-02",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "does a width/column-scoped cell-box predicate fire on the small tables and skip 390_wide_data_appendix - answered: cols<=10 && totalTw<=12000 tw excludes 390 (650pt/19cols), fires on 74/71/bus/price-list/341",
-   "expected": "21:25",
-   "deployed": "21:19",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-02T21:19"
-  },
-  {
-   "id": "60_tB-02",
-   "class": "60_text_column_right_edge",
-   "angle": "B",
-   "question": "what causes 60 solo-5 - answered: rightTw is hard 0 for left-aligned body lines; solo-5 fire UNDER because DejaVu has no Google face; extent-pinning untested in Google",
-   "expected": "21:28",
-   "deployed": "21:19",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-02T21:19"
-  },
-  {
-   "id": "18_dsource audit of the scoped cell-box predicate: which tables it admits and the eight ways it can still be wrong-01",
-   "class": "18_displacement",
-   "angle": "source audit of the scoped cell-box predicate: which tables it admits and the eight ways it can still be wrong",
-   "question": "completed, 180 s, synchronous - returned a FINDINGS file naming eight leaks, the sharpest being that horizontal merges are never tested (only vspan) and rowParts==1 does not mean one line",
-   "expected": "22:15",
-   "deployed": "23:07",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-02T23:07"
-  },
-  {
-   "id": "18_dsource audit of the scoped cell-box predicate-01",
-   "class": "18_displacement",
-   "angle": "source audit of the scoped cell-box predicate",
-   "question": "completed, 180 s, synchronous - returned a FINDINGS file naming eight leaks, the sharpest being that horizontal merges are never tested (only vspan) and rowParts==1 does not mean one line",
-   "expected": "22:15",
-   "deployed": "23:26",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-02T23:26"
-  },
-  {
-   "id": "18_dA-03",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "derive a selection predicate for the cell-box construct that keeps the proven win and drops the cost documents",
-   "expected": "00:20",
-   "deployed": "01:00",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-03T01:00"
-  },
-  {
-   "id": "18_dA:measured-history-01",
-   "class": "18_displacement",
-   "angle": "A:measured-history",
-   "question": "",
-   "expected": "",
-   "deployed": "05:38",
-   "status": "landed",
-   "finding": "tools/p2w-bench/FINDINGS/18-displacement-TWO-LEVERS-REFUTED-IN-GOOGLE-SEPARATOR-BORDERS-AND-ROW-CHARGE-03DEC-fixer.md",
-   "deployed_at": "2026-12-03T05:38",
-   "landed_at": "2026-12-03T05:38"
-  },
-  {
-   "id": "18_dB:guard-predicate-01",
-   "class": "18_displacement",
-   "angle": "B:guard-predicate",
-   "question": "",
-   "expected": "",
-   "deployed": "05:38",
-   "status": "landed",
-   "finding": "tools/p2w-bench/FINDINGS/18-displacement-TWO-LEVERS-REFUTED-IN-GOOGLE-SEPARATOR-BORDERS-AND-ROW-CHARGE-03DEC-fixer.md",
-   "deployed_at": "2026-12-03T05:38",
-   "landed_at": "2026-12-03T05:38"
-  },
-  {
-   "id": "ExplA-01",
-   "class": "Explore",
-   "angle": "A",
-   "question": "measure which Google-carried font family is closest to DejaVuSerif/Sans/SansMono on advance width and vertical metrics, and whether Arial at a 1.5in left margin explains 313_power_of_attorney's right edge",
-   "expected": "06:16",
-   "deployed": "06:39",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-03T06:39"
-  },
-  {
-   "id": "ExplA-02",
-   "class": "Explore",
-   "angle": "A",
-   "question": "run the Condensed-face refutation test on the corpus: does any of the 214 PDFs use a DejaVu Condensed face, which at 0.9757 against Arial would make a legal metric-identical rename possible",
-   "expected": "07:11",
-   "deployed": "06:42",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-03T06:42"
-  },
-  {
-   "id": "pageA-01",
-   "class": "page",
-   "angle": "A",
-   "question": "does the page-top patch regress page count and first-line position across all 22 multi-page documents",
-   "expected": "07:30",
-   "deployed": "08:07",
-   "status": "landed",
-   "finding": "FINDINGS/PAGE-TOP-MARGIN-GUARD-REFUTED-03DEC-fixer.md",
-   "deployed_at": "2026-12-03T08:07",
-   "landed_at": "2026-12-03T08:07"
-  },
-  {
-   "id": "singB-01",
-   "class": "sing",
-   "angle": "B",
-   "question": "is the page-top patch worse on single-page documents on share@5",
-   "expected": "08:20",
-   "deployed": "08:19",
-   "status": "landed",
-   "finding": "FINDINGS/SINGLE-PAGE-SHARE5-TABLE-03DEC-fixer.md",
-   "deployed_at": "2026-12-03T08:19",
-   "landed_at": "2026-12-03T08:19"
+   "finding": "PAGE-GEOMETRY-IS-QUANTISED-TO-WHOLE-POINTS-03DEC-agent.md",
+   "deployed_at": "2026-12-03T09:03"
   }
  ],
  "run": {
   "started": "06:58",
-  "ended": "08:10",
+  "ended": "08:56",
   "ended_how": "forced"
  },
  "history": [
-  {
-   "at": "18:28",
-   "how": "forced",
-   "plan": ""
-  },
   {
    "at": "20:47",
    "how": "forced",
@@ -619,6 +365,11 @@
   },
   {
    "at": "08:10",
+   "how": "forced",
+   "plan": ""
+  },
+  {
+   "at": "08:56",
    "how": "forced",
    "plan": ""
   }
