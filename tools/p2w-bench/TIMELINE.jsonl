@@ -3563,3 +3563,38 @@
 {"t": 1796256500.6447294, "ist": "05:38:20", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796256500.73311, "ist": "05:38:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796256501.2736185, "ist": "05:38:21", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1796257585.3125045, "ist": "05:56:25", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 214 converted"}
+{"t": 1796257604.5316164, "ist": "05:56:44", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 214 converted"}
+{"t": 1796257606.821293, "ist": "05:56:46", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 214 converted"}
+{"t": 1796257609.027012, "ist": "05:56:49", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 214 converted"}
+{"t": 1796257645.3222578, "ist": "05:57:25", "ev": "beat", "d": "heartbeat before any claim: running install-gate"}
+{"t": 1796257690.621624, "ist": "05:58:10", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 141 converted"}
+{"t": 1796257693.022285, "ist": "05:58:13", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 141 converted"}
+{"t": 1796257695.9140017, "ist": "05:58:15", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 141 converted"}
+{"t": 1796257775.8109543, "ist": "05:59:35", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 141 converted"}
+{"t": 1796257778.6018052, "ist": "05:59:38", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 50 of 141 converted"}
+{"t": 1796257781.2206354, "ist": "05:59:41", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 60 of 141 converted"}
+{"t": 1796257783.8224351, "ist": "05:59:43", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 70 of 141 converted"}
+{"t": 1796257786.9979353, "ist": "05:59:46", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 80 of 141 converted"}
+{"t": 1796257793.0295415, "ist": "05:59:53", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 90 of 141 converted"}
+{"t": 1796257836.1979206, "ist": "06:00:36", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 100 of 141 converted"}
+{"t": 1796257837.4294755, "ist": "06:00:37", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 110 of 141 converted"}
+{"t": 1796257838.8192873, "ist": "06:00:38", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 120 of 141 converted"}
+{"t": 1796257866.1149595, "ist": "06:01:06", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 130 of 141 converted"}
+{"t": 1796257866.2835724, "ist": "06:01:06", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 140 of 141 converted"}
+{"t": 1796257866.451501, "ist": "06:01:06", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 141 of 141 converted"}
+{"t": 1796257884.059267, "ist": "06:01:24", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796257884.2539494, "ist": "06:01:24", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796257884.3594108, "ist": "06:01:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796257896.6192, "ist": "06:01:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796257897.251242, "ist": "06:01:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796257897.8642542, "ist": "06:01:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796257898.5259433, "ist": "06:01:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796257899.4577577, "ist": "06:01:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796257901.4641323, "ist": "06:01:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796257907.553378, "ist": "06:01:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796258182.3674083, "ist": "06:06:22", "ev": "beat", "d": "reading google_safe + engine rPr writer"}
+{"t": 1796258250.1551356, "ist": "06:07:30", "ev": "beat", "d": "google round trip: collecting 3 docs"}
+{"t": 1796258330.9744685, "ist": "06:08:50", "ev": "beat", "d": "building hand-edited probe for page-top before-gap"}
+{"t": 1796258452.2410774, "ist": "06:10:52", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796259050.2133782, "ist": "06:20:50", "ev": "beat", "d": "attempt.py: recording an attempt"}

@@ -1,16 +1,13 @@
 {
- "agents": [
-  "18_dA:measured-history-01",
-  "18_dB:guard-predicate-01"
- ],
- "attempts": 2,
- "class": "t06_encoding",
+ "agents": [],
+ "attempts": 1,
+ "class": "",
  "docs_improved": 0,
- "ended": "05:38",
- "ended_ts": 1796256501.2742686,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "05:30",
- "started_ts": 1796256059.948965
+ "started": "06:01",
+ "started_ts": 1796257884.918055
 }
