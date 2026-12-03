@@ -1,21 +1,21 @@
 # P2W Watchdog - Run Report
 
-**03 Dec 2026 · 18:11 IST**
+**03 Dec 2026 · 21:09 IST**
 
 > Nothing is stopped.
 
-## Stages
+This pass found every stage done or moving, so nothing needed to move. The fixer's slot is claimed and the claim is young; the run behind it has committed after taking the slot, so I did not release it. This watchdog has no cron tool in its declared tool list, so a paused or zombie cron cannot be moved by automation here - the exact calls would have been cron(action="list"), then pause and resume on the fixer id, and none was needed because no stage is stopped. That is a missing tool, stated plainly, not a decision a person has to make.
 
-> **Today's row is stale** - google_clean: committed row says 54, the data says 60. The trend below is the committed row; the data has moved.
+## Stages
 
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 2.6 h |
-| matrix | done | 244 of 244 (240 on the engine in the tree) | 8.3 h |
-| classify | superseded |  | 1.6 h |
-| fix | moving | 4 attempt(s) in 3 h | 0.1 h |
-| txt | moving | 220 clean, 16 failing | 1.3 h |
+| measure-google | done | 244 of 244 | 1.5 h |
+| matrix | done | 244 of 244 (241 on the engine in the tree) | 0.5 h |
+| classify | moving |  | 4.5 h |
+| fix | moving | 2 attempt(s) in 3 h | 0.6 h |
+| txt | moving | 220 clean, 16 failing | 0.2 h |
 
 ## Trend
 
@@ -24,19 +24,10 @@
 | .docx open | 116 | **136** | +20 |
 | .txt failing | 3 | **16** | +13 |
 | Google measured | 206 | **236** | +30 |
-| Google clean | 52 | **54** | +2 |
+| Google clean | 52 | **60** | +8 |
 
 ## What this pass did
 
-The fix stage read stopped when this run opened: a claim held, no beacon for longer than the window round.py waits, and the verdict LIKELY DEAD. I pulled again before acting and the state was unchanged, so I force-released the claim.
-
-That was wrong, and the next pull proved it. The run was alive in its own sandbox, recorded two more attempts and released the slot itself minutes later. Its beacons had never reached my clone, because a fixer works in its own sandbox and a beat only lands in the repository when the run commits. What my clone showed was the previous slot's record, not a dead run.
-
-So I dropped my own release and kept the live run's state instead of pushing over it, and I corrected the entry I had written rather than leaving a record that says the claim was dead. The rule that comes out of it is now in HEALTH-BRIEF.md: a claim age read from a clone is a lower bound on silence, never evidence of death, and a force release on age alone can only strip a working run. The evidence of a wedged slot is a missed fire, with the fixer fire and the relay fire both passed and the claim still set.
-
-Nothing else needed moving. The phase is fix, so there was nothing to reopen. Today's trend row already existed; it was not appended to and not edited.
-
-One thing I cannot read from this slot: whether the fixer and its relay are firing, paused or blocked. This watchdog has no cron tool. The exact calls I would have made are in BLOCKERS.md with the ids from HEALTH-BRIEF's table.
-
-One instrument note, not a stall: the generator warns that today's committed trend row understates Google clean against the data, and a past row may not be edited, so the row stands and the warning is recorded in BLOCKERS.md.
+* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
+* Nothing needed moving.
 
