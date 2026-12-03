@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 09:23 → running IST · 17 min**
+**03 Dec 2026 · slot 09:23 → running IST · 18 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,7 +15,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; next-run evidence: the Next-run block names FINDINGS/SHARE5-DIRECTION-IS-INVERTED-...-01DEC-agent.md vs that file is not in the repository - the block tells the next run to trust a measurement it cannot read, so either restore the file or remove the instruction to skip re-verification; .txt scored: RANKING-TXT says 236 vs corpus says 244 |
+| **Self-check** | **3 disagreement(s)** - next-run evidence: the Next-run block names FINDINGS/SHARE5-DIRECTION-IS-INVERTED-...-01DEC-agent.md vs that file is not in the repository - the block tells the next run to trust a measurement it cannot read, so either restore the file or remove the instruction to skip re-verification; .txt scored: RANKING-TXT says 236 vs corpus says 244; charter: FIXER-BRIEF says: today       54 clean of 236 scored in Google;  211 clean of 214 in txt vs the stores say: ['today       54 clean of 236 scored in Google;  228 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
@@ -26,13 +26,14 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (56 still open), not a new class |
+| Working on | `18_displacement` - **the pending list could not be read**: pending.py printed no PENDING line (exit 0) |
 | Findings vs landing | **83** finding(s) on this class and **0** documents moved - writing is cheaper than landing, and nothing else says so |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
+| 09:32 | **lead** | 0/None | PAGE-TOP-MARGIN-GUARDED patch applied + engine rebuilt: 416_many_tiny_pages and 412_page_labels_roman both 40/42 -> 42/42 in Google (measured via verify_google.py on Google's exported PDF). Not landed |
 | 09:39 | **reverted** | 0/244 | slot-mean geometry patch (PdfToWord slotX/slotY at the cell emit, 7873) built and measured in Google on table-with-no-header-row: control n_out 12/215, patched n_out 100/215, same instrument (dy.py ov |
 
 ## Why nothing moved, in this run's own words
@@ -78,46 +79,11 @@
 > `table-with-no-header-row` (25, 27, 27, 30 Nov); `refresh-google.py` keys on name, so "213 names, 213 files"
 > is not "213 documents".
 
-### The run before this one said
-
-> **Because the repair I had the evidence for was wrong, and I found that out in twelve minutes instead of
-> forty-three.**
->
-> I came in with a clean diagnosis. `table-with-no-header-row` declares `w:trHeight` 350 on 16 rows and 370 on
-> 10, for a page whose rules and baselines are both a uniform 18.40 pt. The model's own table average is 368 tw
-> — right — and it is thrown away per row because `rowEdge` is quantised to whole points before it is
-> differenced (`PdfToWord.mergeEdges` keys a horizontal edge by `Math.round(e.top)`), so 86.52 / 104.92 / 123.32
-> arrive as 87 / 105 / 123 and their differences alternate 18, 18, 19. The obvious repair is to use a uniform
-> pitch. I built it, converted, rendered and scored it. It was worse: `n_out` 28 → 116.
->
-> So I built the other obvious one — the file's own calibration says a declared 350 lays exactly 18.40 pt, so
-> declare 350 everywhere. Worse again: 28 → 188, and the table came out 137 pt short. Then the four-point probe
-> that the file's own note says is the way to get the constant: 355, 360 and 365 render **identically**, which
-> means there is no constant to interpolate to. Six Google renders of one document, and the alternating 350/370
-> the engine already writes beats every uniform value by a factor of four to seven.
->
-> That is why nothing moved: the thing I was sure of was a rounding artefact that is, in the renderer, doing
-> useful work. A uniform pitch has no cancellation; the alternating one does, and its 5.8 pt residual is much
-> smaller than the 13 pt a uniform overshoot would leave. **The pitch family is closed and the next run should
-> not reopen it without a new mechanism.**
->
-> What the slot bought instead is the thing that made all six arms affordable: the Google loop now runs in-slot,
-> documented and proved, so a candidate costs four Drive calls and one verifier run instead of a 43-minute
-> corpus score. That is what turned a 50-minute mistake into a 12-minute one.
->
-> **And it bought the root cause.** Six of my own renders said "no uniform declaration works" but could not say
-> why. A sub-agent reading the parser said why in 105 seconds: the cell rectangles are built from
-> `pointKey`'s rounded integers, so the page's true geometry is destroyed before the writer sees it and every
-> `w:trHeight` value I could pick was scaling an input that already alternated. The next run does not have to
-> search for that any more.
-
-Accounts share 20% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **17 min ago** |
+| Measured | **18 min ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -132,11 +98,11 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 09:23 → running · 17 min |
+| Slot window | 09:23 → running · 18 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 24 |
-| Longest silence | **7.3 min** — from 09:23:32, after `gaps.py: reading the timeline` |
-| Silences over 2 min | 2 |
+| Tool beats | 66 |
+| Longest silence | **3.6 min** — from 09:27:15, after `converting full corpus on patched engine (j8)` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -145,16 +111,17 @@ Accounts share 20% of their significant words - a different account (the cut is 
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **1 min** | `##` |
-| build - compiling the engine | **1 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `#############` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| other - not attributed to a tool | **2 min** | `###` |
+| build - compiling the engine | **7 min** | `#########` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `######` |
+| record - attempt, handoff, class rows | **1 min** | `##` |
+| report - the report and the chain | **1 min** | `##` |
+| other - not attributed to a tool | **0 min** | `#` |
 
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+The unattributed row is 5 distinct beat(s) that matched no phase. They said:
 
 - `relay: two agents back; slot-mean patch refuted on twips, going to Google`
+- `47_margins -> lead`
 - `relay: slot-mean patch applied, building`
-- `relay: slot mean refuted in Google (12 -> 100), writing it up`
 ## Best results this round
 
 | Document | Before | After | Change |
