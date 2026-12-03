@@ -351,11 +351,22 @@ def self_check():
         pass
 
     # 3. the .txt table's own size against the corpus it claims to cover.
+    #
+    # COMPARED THE APPLICABLE COUNT AGAINST THE CORPUS SIZE, WHICH ARE NOT THE SAME NUMBER.
+    # `scored` is the rows the .txt checks could actually run on - 236 of 244, because the eight
+    # image-only scans have no text layer and their checks abstain. `total` is every row the table
+    # holds. Comparing 236 against 244 reported a disagreement on every run for a corpus that was
+    # completely covered, and a self-check that cries wolf every time is one a run learns to ignore -
+    # which is the exact failure this block exists to prevent.
+    #
+    # Measured 03 Dec: RANKING-TXT rows 244, manifest 244, applicable 236, not applicable 8.
+    # The size question is total-vs-corpus. Whether the applicable count is right is a different
+    # question, and it is answered by the not-applicable count being the abstaining documents.
     try:
-        _tr = t.get("scored")
+        _tr = t.get("total") or t.get("scored")
         _cr = c.get("docs")
         if _tr and _cr and int(_tr) != int(_cr):
-            out.append((".txt scored", "RANKING-TXT says %s" % _tr, "corpus says %s" % _cr))
+            out.append((".txt scored", "RANKING-TXT holds %s rows" % _tr, "corpus says %s" % _cr))
     except Exception as _e:
         out.append(("self-check", "the txt scored check raised " + _e.__class__.__name__ + ": " + str(_e)[:60], "it did not run, so it cannot vouch for anything"))
 
