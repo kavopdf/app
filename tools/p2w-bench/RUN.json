@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "carrA-01",
+  "18_dB-02"
+ ],
  "attempts": 2,
  "class": "18_displacement",
  "docs_improved": 0,

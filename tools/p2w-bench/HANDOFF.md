@@ -35,17 +35,15 @@ unfinished work, not as a result.
 | 00_pstamp-01 | 00_page_count | stamp | is the 08:49 corpus-stamp blocker real, and what does _docx_ok actuall | 16:45 | a stamp written on a cold pod, or a proven cause | landed | FINDINGS/00_pstamp-01-STAMP-BLOCKER-DOES-NOT-REPRODUCE-03DEC-fixer.md |
 | 18_dcensus-01 | 18_displacement | census | which open documents are one check from clean, and what does that chec | 16:45 | a signature table with counts and code line references | landed | FINDINGS/18_dcensus-01-ONE-CHECK-AWAY-CENSUS-03DEC-fixer.md |
 | 18_dA-02 | 18_displacement | A | root-cause the table-cell row-fill raise; Google-measure the patch on  | 18:07 | 11:31 | running |  |
-| 18_dB-01 | 18_displacement | B | prove or refute the Google upload loop; deliver a reusable Drive verif | 18:07 | 11:31 | running |  |
+| 18_dB-01 | 18_displacement | B | prove or refute the Google upload loop; deliver a reusable Drive verif | 18:07 | 11:31 | landed | FINDINGS/18-DISPLACEMENT-MECHANISM.md |
+| carrA-01 | carrier-merge | A | why the corpus run loses the merge write on 65 and 69 | 20:37 | 20:29 | landed | FINDINGS/CARRIER-MERGE-KEY-CANNOT-SEE-THE-POST-PROCESSOR-03DEC-agent.md |
+| 18_dB-02 | 18_displacement | B | what structural mechanism causes med_dy across 122 documents | 20:37 | 20:41 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:49` attempt 205 on 18_displacement -> lead
-- `09:39` attempt 206 on 18_displacement -> reverted (0/244 moved)
-- `11:07` attempt 207 on 18_displacement -> lead
-- `11:36` attempt 1 on 45_char_accuracy -> kept
 - `12:37` attempt 208 on 18_displacement -> lead
 - `12:44` attempt 209 on 18_displacement -> lead
 - `13:50` attempt 36 on 60_text_column_right_edge -> lead
@@ -67,6 +65,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `18:07` attempt 211 on 18_displacement -> lead
 - `19:22` attempt 212 on 18_displacement -> lead
 - `20:36` attempt 213 on 18_displacement -> lead (0/122 moved)
+- `20:37` agent deployed: carrier-merge / A - why the corpus run loses the merge write on 65 and 69
+- `20:37` agent deployed: 18_displacement / B - what structural mechanism causes med_dy across 122 documents
+- `20:37` agent landed: carrier-merge / A -> FINDINGS/CARRIER-MERGE-KEY-CANNOT-SEE-THE-POST-PROCESSOR-03DEC-agent.md
+- `20:37` agent landed: 18_displacement / B -> FINDINGS/18-DISPLACEMENT-MECHANISM.md
 
 ## Where the rest of the state lives
 

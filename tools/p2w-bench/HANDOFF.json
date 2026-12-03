@@ -2,22 +2,6 @@
  "plan": "",
  "notes": [
   {
-   "at": "13:10",
-   "text": "agent deployed: txt leg / A - is arm C txt leg real or a fingerprint artefact"
-  },
-  {
-   "at": "13:11",
-   "text": "agent deployed: render budget / B - why the corpus pass cannot reach 212"
-  },
-  {
-   "at": "13:13",
-   "text": "attempt 191 on 18_displacement -> lead"
-  },
-  {
-   "at": "13:34",
-   "text": "attempt 33 on 60_text_column_right_edge -> lead"
-  },
-  {
    "at": "13:35",
    "text": "agent deployed: gate-strict-improve / A - is regress.py:372 refusing a Google tie, and what minimal change lets arm C thro"
   },
@@ -240,6 +224,22 @@
   {
    "at": "20:36",
    "text": "attempt 213 on 18_displacement -> lead (0/122 moved)"
+  },
+  {
+   "at": "20:37",
+   "text": "agent deployed: carrier-merge / A - why the corpus run loses the merge write on 65 and 69"
+  },
+  {
+   "at": "20:37",
+   "text": "agent deployed: 18_displacement / B - what structural mechanism causes med_dy across 122 documents"
+  },
+  {
+   "at": "20:37",
+   "text": "agent landed: carrier-merge / A -> FINDINGS/CARRIER-MERGE-KEY-CANNOT-SEE-THE-POST-PROCESSOR-03DEC-agent.md"
+  },
+  {
+   "at": "20:37",
+   "text": "agent landed: 18_displacement / B -> FINDINGS/18-DISPLACEMENT-MECHANISM.md"
   }
  ],
  "next": "land the carrier-merge patch (needs full corpus conversion + regress.py --check), then re-test the sub-floor 0.069 em box charge on a body-paragraph document (not a table cell) with the proven 4-minute Google loop",
@@ -352,9 +352,33 @@
    "question": "prove or refute the Google upload loop; deliver a reusable Drive verify driver",
    "expected": "11:31",
    "deployed": "18:07",
+   "status": "landed",
+   "finding": "FINDINGS/18-DISPLACEMENT-MECHANISM.md",
+   "deployed_at": "2026-12-03T18:07",
+   "landed_at": "2026-12-03T20:37"
+  },
+  {
+   "id": "carrA-01",
+   "class": "carrier-merge",
+   "angle": "A",
+   "question": "why the corpus run loses the merge write on 65 and 69",
+   "expected": "20:29",
+   "deployed": "20:37",
+   "status": "landed",
+   "finding": "FINDINGS/CARRIER-MERGE-KEY-CANNOT-SEE-THE-POST-PROCESSOR-03DEC-agent.md",
+   "deployed_at": "2026-12-03T20:37",
+   "landed_at": "2026-12-03T20:37"
+  },
+  {
+   "id": "18_dB-02",
+   "class": "18_displacement",
+   "angle": "B",
+   "question": "what structural mechanism causes med_dy across 122 documents",
+   "expected": "20:41",
+   "deployed": "20:37",
    "status": "running",
    "finding": "",
-   "deployed_at": "2026-12-03T18:07"
+   "deployed_at": "2026-12-03T20:37"
   }
  ],
  "run": {

@@ -843,3 +843,7 @@
 {"_list": "notes", "_entry": {"at": "13:09", "text": "attempt 190 on 18_displacement -> lead"}}
 {"_list": "notes", "_entry": {"at": "13:10", "text": "agent deployed: txt leg / A - is arm C's txt leg real or a fingerprint artefact - static call-graph proof"}}
 {"_list": "notes", "_entry": {"at": "13:10", "text": "agent deployed: render budget / B - why the corpus pass cannot reach 212 - PER_DOC, rank floor, existing flags"}}
+{"_list": "notes", "_entry": {"at": "13:10", "text": "agent deployed: txt leg / A - is arm C txt leg real or a fingerprint artefact"}}
+{"_list": "notes", "_entry": {"at": "13:11", "text": "agent deployed: render budget / B - why the corpus pass cannot reach 212"}}
+{"_list": "notes", "_entry": {"at": "13:13", "text": "attempt 191 on 18_displacement -> lead"}}
+{"_list": "notes", "_entry": {"at": "13:34", "text": "attempt 33 on 60_text_column_right_edge -> lead"}}
