@@ -117,3 +117,28 @@ lead in its own right: the arm that exposes it also proves the placement is righ
 - Engine reverted with `git checkout -- app/.../DocxWriter.java`; `git status` on `app/` is clean.
 - The corpus census (75 documents / 3437 cells / 3312 placed) and the 21-document Google faithfulness
   table are sub-agent self-reports; the numbers are quoted as they reported them.
+
+---
+
+## Addendum, measured after the first draft: 362 is not an in-row defect at all
+
+The arm was refused because 362 goes 42/42 → 41/42. That refusal was re-measured with the same
+instrument before it was written down: `probe-docx.sh 362_price_list_dense --docx <committed .docx>` →
+**42/42 PASS**, and the arm → **41/42**. Both arms and the source were then read with PyMuPDF, matching
+257 of 258 text lines by content and comparing the render's baseline y with the source's:
+
+| arm | `w:before` | median `dy` of the table block | spread |
+|:--|--:|--:|:--|
+| committed engine | 160 | **−4.29 pt** | 251 of 257 lines at −4.3 |
+| this run's arm | 128 + `after` 32 | **−5.91 pt** | 252 of 257 lines at −5.9 |
+
+Row pitch is identical in all three (source 81.59 → 89.99 → 98.39 = 8.4 pt; render 8.4 pt), so nothing
+inside the rows is stretched: **the whole table sits 4.3 pt too high on the page**, and the raise was
+buying back 1.6 pt of that by dragging every cell to the row's foot. That 1.6 pt is the difference
+between 42/42 and 41/42 — the raise is not fixing placement, it is *compensating a block offset by
+accident*, on the one document where the compensation happens to land inside the check's tolerance.
+
+So the thing to fix on 362 is above the table, not inside it: the block is 4.3 pt high in both arms, and
+the header row is worse (−0.33 before, −2.63 after — it takes a different path, `cps.size() >= 2`). The
+next run should measure the stack above the table (the two heading paragraphs, `PRICE LIST - APRIL 2024`
+at −3.48 and `Effective 01-04-2024` at −3.12) rather than reach for another predicate on the cell.

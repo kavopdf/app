@@ -879,3 +879,5 @@
 {"_list": "notes", "_entry": {"at": "08:19", "text": "agent deployed: sing / B - is the page-top patch worse on single-page documents on share@5"}}
 {"_list": "notes", "_entry": {"at": "08:19", "text": "agent landed: sing / B -> FINDINGS/SINGLE-PAGE-SHARE5-TABLE-03DEC-fixer.md"}}
 {"_list": "notes", "_entry": {"at": "08:49", "text": "attempt 205 on 18_displacement -> lead"}}
+{"_list": "notes", "_entry": {"at": "09:39", "text": "attempt 206 on 18_displacement -> reverted (0/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "11:07", "text": "attempt 207 on 18_displacement -> lead"}}

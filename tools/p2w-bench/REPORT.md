@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 03:23 → running IST · 17 min**
+**04 Dec 2026 · slot 03:23 → running IST · 18 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -16,8 +16,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; subagents: 2 deployed vs no FINDINGS filename carries 18_dA-06, 18_dB-06 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 4 vs ATTEMPTS.json history 3; subagents: 2 deployed vs no FINDINGS filename carries 18_dA-06, 18_dB-06 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -34,6 +34,8 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 03:40 | **lead** | 0/None | Two engine arms built and scored in Google via probe-docx.sh. Arm 1 (shortfall in w:after, text on the page's own baseline) fixes 18_displacement on bus-timetable in Google (18 fails -> passes) but ex |
+| 03:41 | **error** | None/None | Arm 2: scope the w:after fill on cellPlaced. Built, converted the same four documents, and the resulting document.xml is BYTE-IDENTICAL to arm 1 on all four - the cells it was meant to exclude are cel |
+| 03:42 | **lead** | 0/None | Attempt 3: read both arms and the source with PyMuPDF on 362_price_list_dense. The row pitch is identical in all three (8.4 pt) but the whole table block sits 4.29 pt too high on the committed engine |
 
 ## Why nothing moved, in this run's own words
 
@@ -77,163 +79,6 @@
 > The engine is reverted; `app/` is clean. What carries forward is the XML before/after table, the Google
 > probe results, and the closure of the carried-over item.
 
-### The run before this one said
-
-> The run had a proven mechanism in hand and could not land it, so the honest answer is not "the class was
-> hard" - it is "the measurement survived and the code did not".
->
-> `04_chars_missing` fails on nearly every open document because **Google Docs discards the text inside a
-> `<wps:txbx>` text box on import**. The document is complete; the renderer is not. Agent A proved a hoist
-> that moves the box's text into the document flow, in Google, on `65_two_col_full_width_figure_caption`:
-> 35/42 -> **42/42**, rendered non-space characters 1059 -> **1605** against a source of **1593**. Seven
-> checks cleared at once: `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `44_header_footer`,
-> `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge`. I did not take the agent's word for
-> it: I read the two verdict JSONs (`passed 35, total 42` / `passed 42, failed []`) and the two PDFs myself.
->
-> Four routes were refuted on the way and should not be re-tried: carrier merge (identical render),
-> `behindDoc="1"`->`"0"` on all 74 anchors (identical 1305 chars), `<wp:anchor>`->`<wp:inline>` (still
-> 1305, and added a page), and an `mc:AlternateContent` + VML `<w:textbox>` fallback (35/42, 1305 chars -
-> Google takes the DrawingML choice and throws the text away). Only moving the text out of the shape
-> recovers it.
->
-> **The patch was written in the agent's sandbox and that sandbox is gone.** `files_returned` carried the
-> probe `.docx`/`.pdf`/`.json` but not `DocxWriter.java`, and no branch or stash holds it (`git branch -r`
-> checked). Re-writing ~310 lines of Java from prose, compiling, re-verifying 42/42 and then a full
-> 244-document reconversion did not fit the slot with room to verify - and an unverified engine change
-> breaks non-negotiables 2 and 3. So it is a **lead** with the measurement attached, and the spec is
-> committed at `FINDINGS/txbx-01-TEXTBOX-HOIST-PROVEN-AND-CENSUS-04DEC-fixer.md` so the next run
-> implements rather than rediscovers.
->
-> Agent B then priced the mechanism, and it is worth more than one document. Of the 51 `.docx` carrying a
-> `<wps:txbx>` (1410 shapes), **1128 shapes are upright-body boxes (80 %)**; the refusal is *entirely*
-> rotation or vertical text - **zero** boxes contain a `w:tbl`, and only 5 sit in a table cell, all in an
-> unscored document, so two of the three guards are vacuous here. **45 are scored and all 45 fail `04`.**
-> **38 have at least one hoistable box; 31 have every box hoistable**, which is the subset where `04` can
-> be *cleared* rather than merely reduced. No document fails `04` alone, so the hoist buys 0 clean
-> documents by itself - what it does is put four documents **one check** from clean:
-> `legal-pleading-us-02` (`27_text_off_page`), `newspaper-2col-fullwidth-headline` (`26_text_overlap`),
-> `311_fir_police_form` (`60_text_column_right_edge`), `330_cad_drawing_sheet` (`47_margins`).
->
-> So the run turned to the gates, on the principle that a blocked gate is work. It found two defects, and
-> the second is the reason the first mattered.
->
-> **Defect 1 - the `google-safe` leg had not run, and said the wrong reason why.** `regress.py` printed
-> `SKIPPED - no .docx output directory` for *every* exit 3, but `google_safe.py` returns 3 for that **and**
-> for "cannot compare: the mark was recorded over N documents, this corpus is M". The mark was recorded
-> over **214** documents and the corpus is **243**, so the leg printed a missing corpus while 243 `.docx`
-> sat in the output dir, and had not run since the corpus grew. It now prints the tool's own reason:
-> before, `SKIPPED - no .docx output directory`; after, `SKIPPED - Carrier counts are a property of the
-> population. Run --mark to re-base it.` The mark is re-based 214 -> 243, as the tool instructs.
->
-> **Defect 2 - the ratchet counted documents and not instances.** With the mark's `w:drawing` total
-> injected as 13000 against a corpus holding 13983, the check returned 0 and printed "no construct spread
-> beyond the mark". Only a *document-carrier* rise refused. So an engine change that turned one floating
-> drawing into five hundred in the same document passed the gate that exists to stop exactly that. Now:
-> `REFUSED - w:drawing: 13983 instances, the mark is 13000`. Applied only when `corpus_docs` is unchanged,
-> since across a re-base the totals are confounded by the added documents. Both directions proven by
-> injection, and the clean tree still passes.
->
-> **What that blindness was hiding.** Diffing `benchmarks/GOOGLE-PREDICT.json` (25 Nov, per-document)
-> against a fresh scan of today's 243 `.docx`: 212 documents are in both, and **6 pre-existing documents
-> gained `w:drawing`/`wp:anchor` instances, +205 in total** - `policy-2col-spanning-section-heading`
-> **3 -> 65**, `69_two_col_legal_numbered_clauses` 10 -> 39, `041122-Account_Opening_Form` and its fillable
-> twin 2599 -> 2653. Those are the *same* documents the census found packed with text boxes (62 and 36).
-> The engine gained the ability to emit a `wps:txbx`, that emitted +205 floating drawings, and Google drops
-> the text inside every one - which is the mechanism behind `04_chars_missing` on 31 documents. **No
-> document-carrier count moved, because those documents already carried drawings.** The gate could not see
-> the spread that created the defect class this run was working on, for two independent reasons at once.
->
-> One thing I checked and it did *not* apply: the before-gap key was split on 25 Nov (`8d5a3eb4`), which
-> would have made the totals incomparable - but the mark was written 27 Nov, after the split, so both sides
-> use the same counting and `w:before-any` falling 22815 -> 21602 is a real fall, not a rename.
->
-> The run did **not** chase the `lo-leg`, which still reports `BLIND - no LibreOffice result carries the
-> engine in the tree`. That is correctly a warning: it needs a 244-document LibreOffice restamp, and
-> LibreOffice is the proxy the user never opens. Non-negotiable 1 puts it last and the slot was worth more
-> elsewhere.
->
-> Two things I could not close. The hoist is proven on one document and does **not** yet generalise: on
-> `364_event_ticket`, `property-tax-receipt` and `344_customs_declaration` the guards refused and the hoist
-> produced byte-identical renders and identical check sets. And two of its constants (`hoistreorder` = 24 pt,
-> the 0.6 pt row-match tolerance) are hand-tuned to doc 65 and unswept - worth sweeping, because 7
-> documents are refused entirely by an 8/352 degree `a:xfrm/@rot` on the shape and a hoist that reproduced
-> rotation would reach them, though the engine does no rotation at all (`35_rotation` fails on 12 of 45).
->
-> The run's bookkeeping moved under it: `attempt.py` rewrote the window start to 02:36, so `runclock.py`
-> reports a 1-minute run with 59 minutes remaining. The true window is the claim at 01:52 that
-> `round.py --claim-fixer` recorded on origin. The Timing table below is the tool's, not mine, and the
-> self-check row names the same disagreement.
->
->
-> Nothing was kept because the only change that recovers the text is also a change that has not been
-> placed yet, and I would rather hand over a proven mechanism than a patch that costs two checks.
->
-> The run took the pending item first. The carry-over said: land the carrier-merge patch, then re-test the
-> sub-floor 0.069 em box charge on a body paragraph. I did both, and both came back negative, measured in
-> Google rather than in the proxy.
->
-> The carrier merge is already wired into the build. `convert_one()` and `convert_shard()` in
-> `corpus-convert.py` both merge before they write a key. What was still open was the cache key, which
-> could not see the post-processor move, so `adopt_legacy()` could certify a document the merge had never
-> touched. That is a real defect and the patch for it is correct — it is saved at
-> `FINDINGS/carrA-02-carrier-merge-key-v2-04DEC.patch` — but I measured what it buys before landing it.
-> `65_two_col_full_width_figure_caption` is the one document in the corpus where 24 carriers can still
-> fold. Folding them took it from 25 carriers to 1 and its Google verdict from 35/42 to 35/42, with the
-> identical failure set. A guard that moves no document is not progress on the goal, and landing it makes
-> every key and the corpus stamp stale by design — a full 244-document reconversion to buy nothing. So it
-> is a patch, not a commit.
->
-> The sub-floor question was answered by an agent before I got to it: Google charges a body paragraph's
-> sub-floor exact line box at 0.069 em, the same floor as a table cell, measured across a 9.5 to 18 pt
-> sweep on `57_centred_title_page_left_body_pages`. `DocxWriter.hairlinePt()` already writes
-> `min(0.069*size, 0.6485)`, so the engine's own floor is right; the residual is 0.04 pt per line at 10 pt,
-> which is under every tolerance. Nothing to change there.
->
-> Then the run turned to what the census had put in front of it and nobody had followed: `04_chars_missing`
-> sits on nearly every open document. I asked which construct separates the documents that fail it from
-> the documents that do not, and got a clean split from the committed store joined to the `.docx` — 45 of
-> 45 scored documents carrying a `<wps:txbx>` text box fail it and none is clean, while 60 of 190 without
-> one are clean. That is 100 % of the population and 25 % of every open document.
->
-> I then tested that in Google on `65_two_col_full_width_figure_caption`, which loses 627 of its 1932
-> source characters, and checked each variant against the source PDF rather than against the file I had
-> just edited. Three hypotheses died: the carrier merge (identical 35/42), `behindDoc="1"` — which is the
-> engine's own stated cause at `DocxWriter.java:412` — flipped to `0` on all 74 anchors (identical 35/42,
-> identical 1305 rendered characters), and `<wp:anchor>` rewritten to `<wp:inline>` (still 1305
-> characters, and it added a page). The fourth worked: replacing each drawing-bearing run with the text of
-> its box gave 1937 rendered characters against the source's 1932, and `04_chars_missing`,
-> `45_char_accuracy` and `18_displacement` all cleared while `59_shape_anchor` stopped judging.
-> A fifth variant closed the last route that would have kept the layout: an `mc:AlternateContent` with a
-> VML `<v:textbox>` fallback around the same content came back 35/42 with the same 1305 characters, so
-> Google takes the DrawingML choice and throws the text away. Every way of keeping the shape is now
-> refuted; only moving the text out of the shape recovers it.
->
-> It still scores 33/42 against 35/42, because I dumped the text into the flow at the carrier's position
-> and the lines landed on top of each other — `26_text_overlap` 7, `28_clipped_at_edge` 6, `47_margins`,
-> `32_stroke_lines`. That is a placement failure, not a mechanism failure, and the mechanism is what the
-> next run needs. The fix is to place the box's text as an ordinary paragraph carrying the box's own
-> `w:before` and `w:line`, which is the trade the engine already makes in exactly one band: `inFootBand()`
-> keeps the foot as text instead of an anchor because "in the bottom tenth the gap is spent as space".
-> This finding asks for that band one wider, at `anchorShape()`.
->
-> Two things I could not close. My first two hoist probes were invalid — one captured escaped markup, one
-> left the replacement nested inside the original `<w:r>` and Google dropped the run — and I only found
-> that by reading the rendered character count instead of the exit code. A run that trusts a variant's exit
-> code here measures its own edit, not Google.
->
-> The run's own bookkeeping moved under it twice. `attempt.py` re-wrote the window start to 01:30 and the
-> force-release wrote an end at 01:32, so the first version of this report described a 2-minute run that
-> had deployed nobody. I put the window back to the claim `TIMELINE.jsonl` records at 00:59:26 and recorded
-> the two agents against it, because TIMELINE is append-only and the claim event is the second source the
-> report's own self-check points at. The duration and the agent table above are that corrected record, not
-> a number typed in to look better. The `google-safe` leg of the commit gate did not run — it reports "no
-> .docx output directory" — which for a findings-only commit is moot, but it is a gate leg that has been
-> silent for this class of commit and the next run should not read its PASS as covering it.
->
-> Accounts share 25% of their significant words - a different account (the cut is 50%).
-
-Accounts share 14% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -256,9 +101,9 @@ Accounts share 14% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 03:23 → running · 17 min |
+| Slot window | 03:23 → running · 18 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 22 |
+| Tool beats | 32 |
 | Longest silence | **11.0 min** — from 03:24:58, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
@@ -270,10 +115,12 @@ Accounts share 14% of their significant words - a different account (the cut is 
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **1 min** | `#` |
 | fix - diagnose and change the engine | **3 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `###############` |
+| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `#############` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| report - the report and the chain | **0 min** | `#` |
 | other - not attributed to a tool | **1 min** | `##` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 - `relay: patching deficit raise to fill the row below the text, not above it`
 - `relay: Google probe of the w:after arm (bus-timetable)`

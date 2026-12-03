@@ -56,8 +56,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `23:35` attempt 217 on 18_displacement -> error
-- `23:36` agent deployed: 18_displacement / A - is r<keepRows the bug in the row-pitch guard and what does rowTw cover
 - `23:36` agent landed: 18_displacement / A -> FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md
 - `23:36` agent deployed: 18_displacement / B - what the Google store holds for the 14 docs failing only 18_displacement
 - `23:36` agent landed: 18_displacement / B -> FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md
@@ -81,6 +79,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `03:40` agent deployed: 18_displacement / B - is 18_displacement a faithful predictor of Google on the 21 documents that fail 
 - `03:40` agent landed: 18_displacement / A -> FINDINGS/18_displacement-ROW-FILL-SPENT-BELOW-THE-TEXT-04DEC-fixer.md
 - `03:40` agent landed: 18_displacement / B -> FINDINGS/18_displacement-THE-21-SOLO-DOCUMENTS-MEASURED-IN-GOOGLE-04DEC-fixer.md
+- `03:41` attempt 223 on 18_displacement -> error
+- `03:42` attempt 224 on 18_displacement -> lead
 
 ## Where the rest of the state lives
 
