@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-03 06:58
+# Fixer report - 2026-12-03 08:21
 
 ```
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 06:58 → 08:19 IST · 1h 20m**
+**03 Dec 2026 · slot 08:21 → running IST · 2 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 0 vs ATTEMPTS.json history 1; next-run evidence: the Next-run block names FINDINGS/SHARE5-DIRECTION-IS-INVERTED-...-01DEC-agent.md vs that file is not in the repository - the block tells the next run to trust a measurement it cannot read, so either restore the file or remove the instruction to skip re-verification; subagents: 2 deployed vs no FINDINGS filename carries pageA-01, patch-landing-re - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - next-run evidence: the Next-run block names FINDINGS/SHARE5-DIRECTION-IS-INVERTED-...-01DEC-agent.md vs that file is not in the repository - the block tells the next run to trust a measurement it cannot read, so either restore the file or remove the instruction to skip re-verification |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -28,12 +28,6 @@
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
 | Working on | `-` - taken from the pending list (57 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 08:00 | **error** | 0/43 | page-top gap carried by w:pgMar (PATCHES/PAGE-TOP-MARGIN-03DEC.patch): Google 40/42->42/42 on 416+412 as measured 06:01, but full-corpus LO score regresses 122 documents beyond the 6.8pt noise floor ( |
 
 ## Why nothing moved, in this run's own words
 
@@ -81,7 +75,7 @@
 
 | | |
 |:--|:--|
-| Measured | **4.4 h ago** |
+| Measured | **4.5 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -90,19 +84,16 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `pageA-01` | does the page-top patch regress page count and first | 08:07 | - | not recorded |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 06:58 → 08:19 · 1h 20m |
+| Slot window | 08:21 → running · 2 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 392 |
-| Longest silence | **8.6 min** — from 08:10:48, after `dead claim cleared by force release` |
-| Silences over 2 min | 4 |
+| Tool beats | 10 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -110,18 +101,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| build - compiling the engine | **17 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **46 min** | `#############` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **3 min** | `#` |
-| other - not attributed to a tool | **10 min** | `###` |
-
-The unattributed row is 33 distinct beat(s) that matched no phase. They said:
-
-- `applying page-top patch with a uniformity guard`
-- `building guarded engine`
-- `fetching corpus`
+| setup - claim, housekeeping, reading the gate | **1 min** | `###############` |
+| build - compiling the engine | **0 min** | `#######` |
 ## Best results this round
 
 | Document | Before | After | Change |

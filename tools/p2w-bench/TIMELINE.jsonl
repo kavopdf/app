@@ -4110,3 +4110,28 @@
 {"t": 1796265647.9083, "ist": "08:10:47", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796265648.0050194, "ist": "08:10:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796265648.5475042, "ist": "08:10:48", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1796266295.548137, "ist": "08:21:35", "ev": "beat", "d": "relay: reading charter"}
+{"t": 1796266300.8516376, "ist": "08:21:40", "ev": "beat", "d": "relay: checking pod state"}
+{"t": 1796266305.729492, "ist": "08:21:45", "ev": "beat", "d": "relay: finishing pod-prep"}
+{"t": 1796266402.730175, "ist": "08:23:22", "ev": "beat", "d": "corpus-slice: 10 of 63 converted"}
+{"t": 1796266404.321645, "ist": "08:23:24", "ev": "beat", "d": "corpus-slice: 20 of 63 converted"}
+{"t": 1796266405.7321126, "ist": "08:23:25", "ev": "beat", "d": "corpus-slice: 30 of 63 converted"}
+{"t": 1796266434.0766773, "ist": "08:23:54", "ev": "beat", "d": "corpus-slice: 40 of 63 converted"}
+{"t": 1796266434.241886, "ist": "08:23:54", "ev": "beat", "d": "corpus-slice: 50 of 63 converted"}
+{"t": 1796266434.3882132, "ist": "08:23:54", "ev": "beat", "d": "corpus-slice: 60 of 63 converted"}
+{"t": 1796266434.5471473, "ist": "08:23:54", "ev": "beat", "d": "corpus-slice: 63 of 63 converted"}
+{"t": 1796266451.1017685, "ist": "08:24:11", "ev": "beat", "d": "relay: reading last run + gaps"}
+{"t": 1796266455.9694374, "ist": "08:24:15", "ev": "beat", "d": "relay: reading gaps + classpick"}
+{"t": 1796266456.1304235, "ist": "08:24:16", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796266458.936278, "ist": "08:24:18", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796266462.7902675, "ist": "08:24:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796266463.4388142, "ist": "08:24:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796266464.105283, "ist": "08:24:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796266464.8400261, "ist": "08:24:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796266469.0327585, "ist": "08:24:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796266472.0419812, "ist": "08:24:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796266476.3411303, "ist": "08:24:36", "ev": "beat", "d": "relay: reading pending gate"}
+{"t": 1796266476.4811652, "ist": "08:24:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796266480.5605204, "ist": "08:24:40", "ev": "beat", "d": "relay: probing the Google upload path"}
+{"t": 1796266507.2394338, "ist": "08:25:07", "ev": "beat", "d": "relay: Google loop proved, verifying the render"}
+{"t": 1796266553.4283252, "ist": "08:25:53", "ev": "beat", "d": "relay: pushed the unblock, now a Google A/B"}
