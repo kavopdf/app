@@ -3,10 +3,6 @@
  "notes": [
   {
    "at": "14:41",
-   "text": "attempt 192 on 18_displacement -> lead (0/107 moved)"
-  },
-  {
-   "at": "14:41",
    "text": "cell-box patch gate-verified on today's tree; blocked only by the score pass"
   },
   {
@@ -240,6 +236,10 @@
   {
    "at": "21:09",
    "text": "attempt 214 on 18_displacement -> lead"
+  },
+  {
+   "at": "22:35",
+   "text": "attempt 215 on 18_displacement -> lead"
   }
  ],
  "next": "land the carrier-merge patch (needs full corpus conversion + regress.py --check), then re-test the sub-floor 0.069 em box charge on a body-paragraph document (not a table cell) with the proven 4-minute Google loop",

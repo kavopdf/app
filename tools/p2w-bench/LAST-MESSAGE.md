@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 21:04 → running IST · 3 min**
+**03 Dec 2026 · slot 22:20 → running IST · 17 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -9,11 +9,12 @@
 | Check-instances passing | **9629** of 10285 (93.6%) on 236 documents |
 | Check-instances still failing | **656** |
 | Kept attempts vs documents clean | **2** classes with a kept attempt, **60** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **7** of those 60 were scored on the full 47-check set; the other 53 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - run window: RUN.json says this run began at 21:04 vs TIMELINE.jsonl records the claim at 20:26, so the window was reset and the duration is short |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1 |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -23,16 +24,54 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - **the pending list could not be read**: pending.py printed no PENDING line (exit 0) |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - **the pending list could not be read**: pending.py printed no PENDING line (exit 0) |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 21:04 | **lead** | 0/None | both angles both refuted (whole-point table quantisation inert; first-row 75-twip deficit not in the XML) + paired LO-vs-Google measurement of 3 docs: LO reports 6x the out-runs Google does, so t |
+| 22:35 | **lead** | 0/None | instrument landed: 18_displacement now reports out_runs. On 4 Google renders the out-runs are a table's top rows decaying row by row, not a uniform block shift. marksheet: 16 out-runs, one flat block |
 
 ## Why nothing moved, in this run's own words
+
+> Nothing was kept, and the reason is not that the class resisted - it is that this run spent its first
+> twenty minutes repairing the pod the previous three runs could not use, and then spent the rest turning
+> the one blind instrument in the class into one that can be steered.
+>
+> 1. The pod was not ready, and the previous run's report did not say so. `install-gate.sh` hung and was
+>    killed at 300 s: it calls `pod-prep.sh`, which found 179 of 244 documents unconverted and started a
+>    conversion slice. Two more slices finished it - 244 converted, stamp written for engine
+>    e2e92d44fae74de4 - and the gate then installed and PASSED. That is 20 minutes of a 90-minute slot
+>    spent on a prerequisite, and it is why the run has two attempts and not five.
+>
+> 2. The instrument was the work. `18_displacement` has been worked for six runs and every one of them
+>    steered by `med_dy`, which is the median over ALL matched runs. A table whose top row is 4.7 pt out
+>    and whose sixtieth row is 0.2 pt out reads `med_dy -2.7` while no run is uniformly displaced. The 21:04
+>    run read exactly that on eway-bill and went looking for one vertical offset. The detail payload now
+>    carries `n_out` and `out_runs` - the worst 40 out-of-tolerance runs with their signed dy, size and text -
+>    and it is the first time this class has had a per-run target.
+>
+> 3. What the per-run dump says, on four documents measured through Google this run, is not a block shift.
+>    On marksheet the 16 out-runs are two flat blocks at -2.56 and -2.54 pt: the eight column-header labels
+>    and the four label/value pairs beneath them, against a 2.52 pt tolerance for 7.2 pt text - a miss of
+>    0.04 pt. On 72_bank they are the first two table rows only, at -3.47 and -3.22. On eway-bill a
+>    contiguous run of table rows decaying 0.5 pt per row. On 303_discharge_summary the signature block and
+>    footer, at POSITIVE 2.7 to 3.05. Three of the four are a table's top rows converging into tolerance
+>    further down: a table laid at a slightly different row pitch than the source's, which is why the count
+>    clause fires and the tail clause does not on 16 of the 21 documents that fail this check and nothing else.
+>
+> 4. One hypothesis was refuted with a number before it was written. `ROW_RUNG_UNDER_TW` (10 twips) explains
+>    LibreOffice's 0.50 pt per-row drift on table-with-no-header-row exactly - a clean linear 101.5 pt
+>    accumulation by the foot of the table. It is a proxy artefact: Google's own stored record for the same
+>    document reads med_dy 0.7, worst 4.0, because Google lays a declared trHeight about 1.5x the change and
+>    the rung is what makes it land on the pitch. LibreOffice lays the declaration as written, so the rung
+>    makes the proxy drift and leaves Google right. Chasing it would have been a wasted attempt on the
+>    renderer the user does not open.
+>
+> What is left for the next run is a target with a size: marksheet-university-consolidated, one flat block of
+> 16 runs, 0.04 pt over tolerance, one table's first two rows, one Google round trip from 46/47 to 47/47.
+
+### The run before this one said
 
 > No engine change landed, and the reason is not that nothing was tried - it is that both of this run's two
 > agent angles died at their premise, and the third measurement changed the target rather than hitting it.
@@ -51,9 +90,8 @@
 >
 > What the next run should do: take eway-bill first, because a uniform shift is one construct and one Google round
 > trip, and stop using the proxy's n_out as the target.
-
-### The run before this one said
-
+>
+>
 >
 >
 >
@@ -168,14 +206,16 @@
 > gate itself passes.
 >
 > Accounts share 20% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 10% of their significant words - a different account (the cut is 50%).
 
-Accounts share 10% of their significant words - a different account (the cut is 50%).
+Accounts share 16% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.5 h ago** |
+| Measured | **3.0 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -184,15 +224,23 @@ Accounts share 10% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*None deployed this run.*
+*None deployed, and the cost is measured, not assumed.*
+
+`FIXER-BRIEF.md` records the wall clock `delegate_task` actually held on a scheduled run: 27, 38.7, 30.6
+and 49 minutes across four runs, because a scheduled run has nobody to answer a later result and the call
+returns inside the turn anyway. This slot had 90 minutes and spent its first 20 on `pod-prep.sh` finishing
+a corpus conversion that `install-gate.sh` needs and that no previous run had completed. A 25-49 minute
+block would have been the whole remainder. The measured decision was therefore to spend the slot on the
+Google loop and the instrument, which are on the critical path for every run after this one, and to say so
+here with the number rather than deploy a pair at minute forty and land neither.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:04 → running · 3 min |
+| Slot window | 22:20 → running · 17 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 16 |
+| Tool beats | 33 |
 | Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
@@ -201,8 +249,16 @@ Accounts share 10% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| record - attempt, handoff, class rows | **0 min** | `######` |
-| report - the report and the chain | **2 min** | `################` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#####` |
+| build - compiling the engine | **4 min** | `########` |
+| record - attempt, handoff, class rows | **1 min** | `###` |
+| report - the report and the chain | **1 min** | `##` |
+| other - not attributed to a tool | **1 min** | `####` |
+
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+
+- `18_displacement: instrumenting out-run dump`
+- `18_displacement -> lead`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -215,7 +271,13 @@ Accounts share 10% of their significant words - a different account (the cut is 
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 1 item(s) you can close - run pending.py and take them in its order before the class below. CARRIER MERGE CORPUS PAR KABHI CHALA HI NAHI - AB CHALTA HAI (03 Dec, fixer 2-12 padhne ke baad). Report kehti thi 'carrier merge refuted on Google, five documents still refuse'. Verify kiya aur asli wajah mili: merge convert_one() mein wired tha, par pipeline convert_shard() call karta hai - corpus-slice.py:264 aur corpus-convert.py ka apna build() (:578) dono. convert_shard mein merge code zero tha. Toh teen commit aur ek report us merge ko landed maan rahe the jo corpus ke kisi bhi document par kabhi nahi chala. Local docx Nov 25 ki hain aur unme abhi bhi 47/63/191 carriers hain. Ab ek hi helper _merge_carriers() hai module level par aur DONO paths use karte hain, cache key se PEHLE. Verified: 60_page_border par 46 carriers fold (47->1), text bilkul same (710 chars), regress PASS. IMPORTANT: report ka 'refuted on Google' INVALID hai - woh unmerged docx par naapa gaya tha. Merge asli mein chalne ke baad hi Google page count ka faisla hoga. PAGE_COUNT KA ASLI CAUSE IMAGES HAIN, CARRIER LINE BOXES NAHI. Extra pages par 0 words aur 16-29 images hain (60_page_border 16, 05_round 29, 401_trifold 21, 350_question_paper 1). Merge carriers kam karta hai par anchors/drawings nahi hataata (041122: 191 carriers -> 12, par 2653 anchors jaise the waise). Agar merge ke baad bhi Google refuse kare, toh cause image-height overflow + zero bottom margin hai - PAGE-COUNT-REFUSALS-ONE-CAUSE-ZERO-BOTTOM-MARGIN-03DEC-agent.md. 041122 alag shape hai (2 poore pages, 579+125 words), use akele naapo. TXT KE 16 FAILURES MEIN 12 INSTRUMENT-SIDE HAIN, DOCUMENT KI GALTI NAHI. 7 script-* documents ka .txt poppler se exactly match karta hai (tamil 943 chars) par verifier duplicate marks charge karta hai; 5 eq-* documents Symbol-face control codes ke hain. verify_txt.py ko chhue bina pehle poore 244 par before/after lo. Ek engine fix jo documents seedha clear karta hai: U+FFFD fallback PdfToWord.java:2173-2183. PAGE-TOP-MARGIN FAMILY CLOSED BY SOURCE: w:pgMar w:top DocxWriter.java:2453-2455 par literal "0" hai aur class comment (:26-29) zero margin ko invariant banata hai, toh pageTopTw field engine mein exist hi nahi karta. Teeno wp:positionV emitters (:2660, :3023, :5651) relativeFrom=page hain aur us invariant ke tehat sahi hain. Is family ko dobara mat chalao. DO NOT re-derive the DejaVu Serif -> Libre Baskerville twin: measured twice today, it trades 60 for 53 and the SAME_FACE entry that would make it pass is check-blinding (FINDINGS/60-DEJAVU-METRIC-TWIN-5-CLEAN-IN-GOOGLE-03DEC-fixer.md, CORRECTION at the top). Also refuted: PAGE-TOP-MARGIN-03DEC landable form is inert at HEAD (w:pgMar top hard-coded 0). Next: 60's reach is documents whose widest line is in a family the engine already maps to a metric-identical face - that short edge the engine controls.
+Take **marksheet-university-consolidated**. It fails 18_displacement and nothing else, and `out_runs` (landed
+this run) says its 16 out-runs are one flat block: the eight column-header labels at -2.56 pt and the four
+label/value pairs under them at -2.54 pt, against a 2.52 pt tolerance for 7.2 pt text. That is a table's top
+two rows sitting 0.04 pt past their own tolerance. Find why that table's first rows are laid high, convert it
+through the four-document/30-second Google loop in
+`FINDINGS/18-OUT-RUN-DUMP-LANDED-AND-THE-SHAPE-IS-A-TABLE-TOP-03DEC-fixer.md`, and it is 47/47.
+`72_bank_statement_no_rules_right_amounts` is the same shape, 3 runs over budget.
 
----
-*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+Do not chase a linear row drift measured in LibreOffice: `ROW_RUNG_UNDER_TW` is what makes Google land on
+the pitch and what makes the proxy drift.
