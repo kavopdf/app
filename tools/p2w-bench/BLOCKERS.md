@@ -307,3 +307,32 @@ is being read as weaker than the data.
 **Nothing is parked.** `round.py --phase` is `fix`, so there is nothing to reopen; the stage has moved today
 (`45_char_accuracy` kept at 15:38, 6 documents moved), so STEP 5's 24-hour test is not met and no class is
 exhausted. `health.py --stalled` exits 0.
+
+## 03 Dec 21:09 IST watchdog - nothing stopped; no cron tool again; claim not released
+
+`health.py --stalled` exits 0. Every stage is `done` or `moving`: measure-google and matrix done, classify,
+fix and txt moving. `round.py --phase` is `fix`, so there is nothing to reopen (STEP 4 C does not apply), and
+nothing is failing at a `done` phase to justify it.
+
+**The fixer slot is claimed and 43 minutes old, and I did not force-release it.** This is the rule this slot
+learned the hard way at 15:05 and 18:03 today: claim age from a clone is not evidence of a dead run. Here the
+evidence points the other way - the run that took the slot at 14:56 has committed after its claim, up to
+`6c6a8211` at 15:33 (`finding: cell-raise finding par REFUTED header`). A beat that never reaches this clone
+except through a commit is exactly the blind spot the 18:03 entry records. `status.py` reads SILENT at 43 min,
+below its own LIKELY DEAD threshold, and `round.py`'s window hands a stale claim to the next fire on its own.
+No release, by the rule.
+
+**The trend row did not worsen for the reason it looks like.** Today against 2026-12-02: docx open 116 -> 136,
+txt failing 3 -> 16, google 206 -> 236, google clean 52 -> 60. The txt rise is the denominator, not a
+regression - `RANKING-TXT.csv` grew 214 -> 244 rows and 13 of the 16 failing are documents scored for the first
+time (`845b9a50`). No pre-existing .txt document got worse. Nothing to park; STEP 5's 24-hour test is not met.
+
+**This watchdog has no `cron` tool** in its declared tool list, so a paused or zombie cron cannot be moved by
+automation. Had one been needed, the exact calls, ids from HEALTH-BRIEF's table:
+
+    cron(action="list")
+    cron(action="pause",  cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+Nothing this pass needed them: no stage is stopped. This is a missing tool stated plainly, not a decision a
+person has to make.
