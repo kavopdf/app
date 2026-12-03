@@ -1,13 +1,11 @@
 {
- "started_ts": 1796273683.0421972,
- "started": "10:24",
- "window_for_claim": 1796273683.0421972,
- "ended_ts": 1796276425.0127647,
- "ended": "11:10",
+ "agents": [],
  "attempts": 1,
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
- "agents": [
-  "PAGE-COUNT-REFUSALS"
- ],
- "docs_improved": 0
+ "started": "11:17",
+ "started_ts": 1796276847.056538,
+ "window_for_claim": 1796276847.056538
 }
