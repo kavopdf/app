@@ -9,9 +9,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 01:34 |
-| ended | 01:36 |
-| how it ended | forced |
+| started | 01:52 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -46,17 +46,14 @@ unfinished work, not as a result.
 | 18_dB-05 | 18_displacement | B | find the within-row baseline offset cause on bus-timetable and price-l | 00:29 | 00:40 | running |  |
 | carrA-02 | carrier-merge | A | where is the corpus cache key and does the 03 Dec patch still apply | 01:30 | 00:44 | landed | FINDINGS/patches/carrier-merge-key-v2-04DEC.patch |
 | 04_cB-01 | 04_chars_missing | B | what does Google charge for a sub-floor exact line box on a body parag | 01:30 | 00:44 | landed | FINDINGS/04_cB-01-BODY-PARAGRAPH-SUBFLOOR-CHARGE-04DEC.md |
+| 04_cA-01 | 04_chars_missing | A | prove or refute hoisting wps:txbx text into the flow at anchorShape()  | 02:38 | 01:56 | landed | FINDINGS/txbx-01-TEXTBOX-HOIST-PROVEN-AND-CENSUS-04DEC-fixer.md |
+| 04_cB-02 | 04_chars_missing | B | classify the 45 scored wps:txbx documents hoistable vs refused - 1128/ | 02:38 | 02:08 | landed | FINDINGS/txbx-01-TEXTBOX-HOIST-PROVEN-AND-CENSUS-04DEC-fixer.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `20:37` agent deployed: 18_displacement / B - what structural mechanism causes med_dy across 122 documents
-- `20:37` agent landed: carrier-merge / A -> FINDINGS/CARRIER-MERGE-KEY-CANNOT-SEE-THE-POST-PROCESSOR-03DEC-agent.md
-- `20:37` agent landed: 18_displacement / B -> FINDINGS/18-DISPLACEMENT-MECHANISM.md
-- `21:09` attempt 214 on 18_displacement -> lead
-- `22:56` attempt 215 on 18_displacement -> lead
 - `23:29` attempt 216 on 18_displacement -> error
 - `23:30` agent deployed: 18_displacement / A - is r<keepRows the bug in the row-pitch guard, and what does rowTw cover
 - `23:30` agent landed: 18_displacement / A -> FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md
@@ -77,6 +74,11 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `01:30` agent deployed: 04_chars_missing / B - what does Google charge for a sub-floor exact line box on a body paragraph
 - `01:30` agent landed: carrier-merge / A -> FINDINGS/patches/carrier-merge-key-v2-04DEC.patch
 - `01:30` agent landed: 04_chars_missing / B -> FINDINGS/ANCHORED-TEXT-BOX-TEXT-IS-INVISIBLE-TO-GOOGLE-04DEC-fixer.md
+- `02:36` attempt 17 on 04_chars_missing -> lead
+- `02:38` agent deployed: 04_chars_missing / A - prove or refute hoisting wps:txbx text into the flow at anchorShape() - PROVEN 3
+- `02:38` agent deployed: 04_chars_missing / B - classify the 45 scored wps:txbx documents hoistable vs refused - 1128/1410 shape
+- `02:38` agent landed: 04_chars_missing / A -> FINDINGS/txbx-01-TEXTBOX-HOIST-PROVEN-AND-CENSUS-04DEC-fixer.md
+- `02:38` agent landed: 04_chars_missing / B -> FINDINGS/txbx-01-TEXTBOX-HOIST-PROVEN-AND-CENSUS-04DEC-fixer.md
 
 ## Where the rest of the state lives
 

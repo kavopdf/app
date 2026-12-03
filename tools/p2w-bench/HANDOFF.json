@@ -2,26 +2,6 @@
  "plan": "",
  "notes": [
   {
-   "at": "05:38",
-   "text": "agent landed: 18_dB:guard-predicate-01 /  -> tools/p2w-bench/FINDINGS/18-displacement-TWO-LEVERS-REFUTED-IN-GOOGLE-SEPARATOR-BORDERS-AND-ROW-CHARGE-03DEC-fixer.md"
-  },
-  {
-   "at": "06:20",
-   "text": "attempt 203 on 18_displacement -> lead (0/214 moved)"
-  },
-  {
-   "at": "06:38",
-   "text": "attempt 204 on 18_displacement -> lead (0/214 moved)"
-  },
-  {
-   "at": "06:39",
-   "text": "agent deployed: Explore / A - measure which Google-carried font family is closest to DejaVuSerif/Sans/SansMono"
-  },
-  {
-   "at": "06:42",
-   "text": "agent deployed: Explore / A - run the Condensed-face refutation test on the corpus: does any of the 214 PDFs u"
-  },
-  {
    "at": "08:07",
    "text": "agent deployed: page / A - does the page-top patch regress page count and first-line position across all 22"
   },
@@ -240,6 +220,26 @@
   {
    "at": "01:30",
    "text": "agent landed: 04_chars_missing / B -> FINDINGS/ANCHORED-TEXT-BOX-TEXT-IS-INVISIBLE-TO-GOOGLE-04DEC-fixer.md"
+  },
+  {
+   "at": "02:36",
+   "text": "attempt 17 on 04_chars_missing -> lead"
+  },
+  {
+   "at": "02:38",
+   "text": "agent deployed: 04_chars_missing / A - prove or refute hoisting wps:txbx text into the flow at anchorShape() - PROVEN 3"
+  },
+  {
+   "at": "02:38",
+   "text": "agent deployed: 04_chars_missing / B - classify the 45 scored wps:txbx documents hoistable vs refused - 1128/1410 shape"
+  },
+  {
+   "at": "02:38",
+   "text": "agent landed: 04_chars_missing / A -> FINDINGS/txbx-01-TEXTBOX-HOIST-PROVEN-AND-CENSUS-04DEC-fixer.md"
+  },
+  {
+   "at": "02:38",
+   "text": "agent landed: 04_chars_missing / B -> FINDINGS/txbx-01-TEXTBOX-HOIST-PROVEN-AND-CENSUS-04DEC-fixer.md"
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 1 item(s) you can close - run pending.py and take them in its order before the class below. land the carrier-merge patch (needs full corpus conversion + regress.py --check), then re-test the sub-floor 0.069 em box charge on a body-paragraph document (not a table cell) with the proven 4-minute Google loop",
@@ -473,6 +473,30 @@
    "finding": "FINDINGS/04_cB-01-BODY-PARAGRAPH-SUBFLOOR-CHARGE-04DEC.md",
    "deployed_at": "2026-12-04T01:30",
    "landed_at": "2026-12-04T01:30"
+  },
+  {
+   "id": "04_cA-01",
+   "class": "04_chars_missing",
+   "angle": "A",
+   "question": "prove or refute hoisting wps:txbx text into the flow at anchorShape() - PROVEN 35/42 to 42/42 on doc 65, 1059 to 1605 chars vs 1593",
+   "expected": "01:56",
+   "deployed": "02:38",
+   "status": "landed",
+   "finding": "FINDINGS/txbx-01-TEXTBOX-HOIST-PROVEN-AND-CENSUS-04DEC-fixer.md",
+   "deployed_at": "2026-12-04T02:38",
+   "landed_at": "2026-12-04T02:38"
+  },
+  {
+   "id": "04_cB-02",
+   "class": "04_chars_missing",
+   "angle": "B",
+   "question": "classify the 45 scored wps:txbx documents hoistable vs refused - 1128/1410 shapes hoistable, 38 docs reachable, 31 can clear 04",
+   "expected": "02:08",
+   "deployed": "02:38",
+   "status": "landed",
+   "finding": "FINDINGS/txbx-01-TEXTBOX-HOIST-PROVEN-AND-CENSUS-04DEC-fixer.md",
+   "deployed_at": "2026-12-04T02:38",
+   "landed_at": "2026-12-04T02:38"
   }
  ],
  "run": {

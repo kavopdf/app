@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-04 00:59
+# Fixer report - 2026-12-04 02:36
 
 ```
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 00:59 → 01:36 IST · 36 min**
+**04 Dec 2026 · slot 02:36 → running IST · 2 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -16,7 +16,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **2 disagreement(s)** - run window: RUN.json says this run began at 02:36 vs TIMELINE.jsonl records the claim at 01:52, so the window was reset and the duration is short; subagents: 2 deployed vs no FINDINGS filename carries 04_cA-01, 04_cB-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
@@ -34,9 +34,96 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 01:30 | **lead** | 0/None | Measured in Google on 65: the anchored wps:txbx text is invisible to Google Docs. Hoisting it into plain runs recovers all 627 lost chars (1305->1937) and clears 04/45/18, abstains 59. Crude placement |
+| 02:36 | **lead** | 0/None | The txbx hoist is proven in Google at 35/42 -> 42/42 on 65_two_col_full_width_figure_caption (verified independently from the returned 65-hoist4.json and 65-hoist4.pdf: passed 42, failed [], 1605 non- |
 
 ## Why nothing moved, in this run's own words
+
+> The run had a proven mechanism in hand and could not land it, so the honest answer is not "the class was
+> hard" - it is "the measurement survived and the code did not".
+>
+> `04_chars_missing` fails on nearly every open document because **Google Docs discards the text inside a
+> `<wps:txbx>` text box on import**. The document is complete; the renderer is not. Agent A proved a hoist
+> that moves the box's text into the document flow, in Google, on `65_two_col_full_width_figure_caption`:
+> 35/42 -> **42/42**, rendered non-space characters 1059 -> **1605** against a source of **1593**. Seven
+> checks cleared at once: `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `44_header_footer`,
+> `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge`. I did not take the agent's word for
+> it: I read the two verdict JSONs (`passed 35, total 42` / `passed 42, failed []`) and the two PDFs myself.
+>
+> Four routes were refuted on the way and should not be re-tried: carrier merge (identical render),
+> `behindDoc="1"`->`"0"` on all 74 anchors (identical 1305 chars), `<wp:anchor>`->`<wp:inline>` (still
+> 1305, and added a page), and an `mc:AlternateContent` + VML `<w:textbox>` fallback (35/42, 1305 chars -
+> Google takes the DrawingML choice and throws the text away). Only moving the text out of the shape
+> recovers it.
+>
+> **The patch was written in the agent's sandbox and that sandbox is gone.** `files_returned` carried the
+> probe `.docx`/`.pdf`/`.json` but not `DocxWriter.java`, and no branch or stash holds it (`git branch -r`
+> checked). Re-writing ~310 lines of Java from prose, compiling, re-verifying 42/42 and then a full
+> 244-document reconversion did not fit the slot with room to verify - and an unverified engine change
+> breaks non-negotiables 2 and 3. So it is a **lead** with the measurement attached, and the spec is
+> committed at `FINDINGS/txbx-01-TEXTBOX-HOIST-PROVEN-AND-CENSUS-04DEC-fixer.md` so the next run
+> implements rather than rediscovers.
+>
+> Agent B then priced the mechanism, and it is worth more than one document. Of the 51 `.docx` carrying a
+> `<wps:txbx>` (1410 shapes), **1128 shapes are upright-body boxes (80 %)**; the refusal is *entirely*
+> rotation or vertical text - **zero** boxes contain a `w:tbl`, and only 5 sit in a table cell, all in an
+> unscored document, so two of the three guards are vacuous here. **45 are scored and all 45 fail `04`.**
+> **38 have at least one hoistable box; 31 have every box hoistable**, which is the subset where `04` can
+> be *cleared* rather than merely reduced. No document fails `04` alone, so the hoist buys 0 clean
+> documents by itself - what it does is put four documents **one check** from clean:
+> `legal-pleading-us-02` (`27_text_off_page`), `newspaper-2col-fullwidth-headline` (`26_text_overlap`),
+> `311_fir_police_form` (`60_text_column_right_edge`), `330_cad_drawing_sheet` (`47_margins`).
+>
+> So the run turned to the gates, on the principle that a blocked gate is work. It found two defects, and
+> the second is the reason the first mattered.
+>
+> **Defect 1 - the `google-safe` leg had not run, and said the wrong reason why.** `regress.py` printed
+> `SKIPPED - no .docx output directory` for *every* exit 3, but `google_safe.py` returns 3 for that **and**
+> for "cannot compare: the mark was recorded over N documents, this corpus is M". The mark was recorded
+> over **214** documents and the corpus is **243**, so the leg printed a missing corpus while 243 `.docx`
+> sat in the output dir, and had not run since the corpus grew. It now prints the tool's own reason:
+> before, `SKIPPED - no .docx output directory`; after, `SKIPPED - Carrier counts are a property of the
+> population. Run --mark to re-base it.` The mark is re-based 214 -> 243, as the tool instructs.
+>
+> **Defect 2 - the ratchet counted documents and not instances.** With the mark's `w:drawing` total
+> injected as 13000 against a corpus holding 13983, the check returned 0 and printed "no construct spread
+> beyond the mark". Only a *document-carrier* rise refused. So an engine change that turned one floating
+> drawing into five hundred in the same document passed the gate that exists to stop exactly that. Now:
+> `REFUSED - w:drawing: 13983 instances, the mark is 13000`. Applied only when `corpus_docs` is unchanged,
+> since across a re-base the totals are confounded by the added documents. Both directions proven by
+> injection, and the clean tree still passes.
+>
+> **What that blindness was hiding.** Diffing `benchmarks/GOOGLE-PREDICT.json` (25 Nov, per-document)
+> against a fresh scan of today's 243 `.docx`: 212 documents are in both, and **6 pre-existing documents
+> gained `w:drawing`/`wp:anchor` instances, +205 in total** - `policy-2col-spanning-section-heading`
+> **3 -> 65**, `69_two_col_legal_numbered_clauses` 10 -> 39, `041122-Account_Opening_Form` and its fillable
+> twin 2599 -> 2653. Those are the *same* documents the census found packed with text boxes (62 and 36).
+> The engine gained the ability to emit a `wps:txbx`, that emitted +205 floating drawings, and Google drops
+> the text inside every one - which is the mechanism behind `04_chars_missing` on 31 documents. **No
+> document-carrier count moved, because those documents already carried drawings.** The gate could not see
+> the spread that created the defect class this run was working on, for two independent reasons at once.
+>
+> One thing I checked and it did *not* apply: the before-gap key was split on 25 Nov (`8d5a3eb4`), which
+> would have made the totals incomparable - but the mark was written 27 Nov, after the split, so both sides
+> use the same counting and `w:before-any` falling 22815 -> 21602 is a real fall, not a rename.
+>
+> The run did **not** chase the `lo-leg`, which still reports `BLIND - no LibreOffice result carries the
+> engine in the tree`. That is correctly a warning: it needs a 244-document LibreOffice restamp, and
+> LibreOffice is the proxy the user never opens. Non-negotiable 1 puts it last and the slot was worth more
+> elsewhere.
+>
+> Two things I could not close. The hoist is proven on one document and does **not** yet generalise: on
+> `364_event_ticket`, `property-tax-receipt` and `344_customs_declaration` the guards refused and the hoist
+> produced byte-identical renders and identical check sets. And two of its constants (`hoistreorder` = 24 pt,
+> the 0.6 pt row-match tolerance) are hand-tuned to doc 65 and unswept - worth sweeping, because 7
+> documents are refused entirely by an 8/352 degree `a:xfrm/@rot` on the shape and a hoist that reproduced
+> rotation would reach them, though the engine does no rotation at all (`35_rotation` fails on 12 of 45).
+>
+> The run's bookkeeping moved under it: `attempt.py` rewrote the window start to 02:36, so `runclock.py`
+> reports a 1-minute run with 59 minutes remaining. The true window is the claim at 01:52 that
+> `round.py --claim-fixer` recorded on origin. The Timing table below is the tool's, not mine, and the
+> self-check row names the same disagreement.
+
+### The run before this one said
 
 > Nothing was kept because the only change that recovers the text is also a change that has not been
 > placed yet, and I would rather hand over a proven mechanism than a patch that costs two checks.
@@ -103,11 +190,13 @@
 > .docx output directory" — which for a findings-only commit is moot, but it is a gate leg that has been
 > silent for this class of commit and the next run should not read its PASS as covering it.
 
+Accounts share 25% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **6.0 h ago** |
+| Measured | **2 min ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -118,18 +207,17 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `carrA-02` | where is the corpus cache key and does the 03 Dec pa | 01:30 | - | not recorded |
-| `04_cB-01` | what does Google charge for a sub-floor exact line b | 01:30 | - | not recorded |
+| `04_cA-01` | prove or refute hoisting wps:txbx text into the flow | 02:38 | - | not recorded |
+| `04_cB-02` | classify the 45 scored wps:txbx documents hoistable  | 02:38 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:59 → 01:36 · 36 min |
+| Slot window | 02:36 → running · 2 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 56 |
-| Longest silence | **22.5 min** — from 01:01:43, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
+| Tool beats | 21 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -137,17 +225,14 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `##############` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **3 min** | `##` |
-| other - not attributed to a tool | **6 min** | `####` |
+| report - the report and the chain | **0 min** | `##########` |
+| other - not attributed to a tool | **1 min** | `############` |
 
-The unattributed row is 11 distinct beat(s) that matched no phase. They said:
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
-- `gates before the carrier-merge landing`
-- `testing behindDoc flip on 65 in Google`
-- `attempt 2b: corrected hoist probe on 65`
+- `04_chars_missing -> lead`
+- `checking lo-leg and re-base window`
+- `investigating lo-leg BLIND`
 ## Best results this round
 
 | Document | Before | After | Change |

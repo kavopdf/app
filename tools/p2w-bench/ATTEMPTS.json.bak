@@ -198,7 +198,7 @@
   ]
  },
  "04_chars_missing": {
-  "attempts": 15,
+  "attempts": 16,
   "first_seen": null,
   "history": [
    {
@@ -349,7 +349,27 @@
     "outcome": "lead",
     "reason": "t12_word_invention is a duplicated container, not invented text: TxtWriter dedupes consecutive paragraph lines (TxtWriter.java:565-568) but never hands that ledger to appendTable, so a run the model p",
     "total": null
+   },
+   {
+    "at": "2026-12-04 01:30",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "Measured in Google on 65: the anchored wps:txbx text is invisible to Google Docs. Hoisting it into plain runs recovers all 627 lost chars (1305->1937) and clears 04/45/18, abstains 59. Crude placement",
+    "total": null
    }
+  ],
+  "last": null,
+  "last_engine": "bfc81901",
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "Measured in Google on 65: the anchored wps:txbx text is invisible to Google Docs. Hoisting it into plain runs recovers all 627 lost chars (1305->1937) and clears 04/45/18, abstains 59. Crude placement costs 26/28/47/32, so 33/42 vs 35/42 - a lead, not a keep. Carrier merge, behindDoc=0 and anchor->inline all measured and refuted.",
+  "reasons": [
+   "Measured in Google on 65: the anchored wps:txbx text is invisible to Google Docs. Hoisting it into plain runs recovers all 627 lost chars (1305->1937) and clears 04/45/18, abstains 59. Crude placement costs 26/28/47/32, so 33/42 vs 35/42 - a lead, not a keep. Carrier merge, behindDoc=0 and anchor->inline all measured and refuted."
   ]
  },
  "05_chars_extra": {
