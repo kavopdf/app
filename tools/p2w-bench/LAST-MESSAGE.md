@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 01:30 → running IST · 2 min**
+**04 Dec 2026 · slot 00:59 → 01:35 IST · 36 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -13,7 +13,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - run window: RUN.json says this run began at 01:30 vs TIMELINE.jsonl records the claim at 00:59, so the window was reset and the duration is short |
+| Self-check | **every field agrees with its second source** |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
@@ -73,6 +73,10 @@
 > characters, and it added a page). The fourth worked: replacing each drawing-bearing run with the text of
 > its box gave 1937 rendered characters against the source's 1932, and `04_chars_missing`,
 > `45_char_accuracy` and `18_displacement` all cleared while `59_shape_anchor` stopped judging.
+> A fifth variant closed the last route that would have kept the layout: an `mc:AlternateContent` with a
+> VML `<v:textbox>` fallback around the same content came back 35/42 with the same 1305 characters, so
+> Google takes the DrawingML choice and throws the text away. Every way of keeping the shape is now
+> refuted; only moving the text out of the shape recovers it.
 >
 > It still scores 33/42 against 35/42, because I dumped the text into the flow at the carrier's position
 > and the lines landed on top of each other — `26_text_overlap` 7, `28_clipped_at_edge` 6, `47_margins`,
@@ -110,16 +114,20 @@
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `carrA-02` | where is the corpus cache key and does the 03 Dec pa | 01:30 | - | not recorded |
+| `04_cB-01` | what does Google charge for a sub-floor exact line b | 01:30 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 01:30 → running · 2 min |
+| Slot window | 00:59 → 01:35 · 36 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 20 |
-| Silences over 2 min | 0 |
+| Tool beats | 52 |
+| Longest silence | **22.5 min** — from 01:01:43, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -127,8 +135,17 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| record - attempt, handoff, class rows | **0 min** | `########` |
-| report - the report and the chain | **1 min** | `##############` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `###############` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| report - the report and the chain | **2 min** | `##` |
+| other - not attributed to a tool | **6 min** | `####` |
+
+The unattributed row is 11 distinct beat(s) that matched no phase. They said:
+
+- `gates before the carrier-merge landing`
+- `testing behindDoc flip on 65 in Google`
+- `attempt 2b: corrected hoist probe on 65`
 ## Best results this round
 
 | Document | Before | After | Change |

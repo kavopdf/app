@@ -3344,3 +3344,31 @@
 {"t": 1796328169.5473151, "ist": "01:32:49", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796328169.6377482, "ist": "01:32:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796328170.060945, "ist": "01:32:50", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1796328200.0611832, "ist": "01:33:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796328202.172064, "ist": "01:33:22", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796328202.555276, "ist": "01:33:22", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796328204.6185882, "ist": "01:33:24", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796328216.7955806, "ist": "01:33:36", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796328218.8122194, "ist": "01:33:38", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796328219.1942239, "ist": "01:33:39", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796328221.254594, "ist": "01:33:41", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796328237.158721, "ist": "01:33:57", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796328239.2109704, "ist": "01:33:59", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796328239.6123447, "ist": "01:33:59", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796328241.6654928, "ist": "01:34:01", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796328260.9843016, "ist": "01:34:20", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796328261.1444614, "ist": "01:34:21", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796328261.2322454, "ist": "01:34:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796328268.3005712, "ist": "01:34:28", "ev": "beat", "d": "attempt 2: VML fallback for text boxes"}
+{"t": 1796328314.6145542, "ist": "01:35:14", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796328316.705446, "ist": "01:35:16", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796328317.0604255, "ist": "01:35:17", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796328319.1406152, "ist": "01:35:19", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796328329.0077474, "ist": "01:35:29", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796328331.0682113, "ist": "01:35:31", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796328331.4466105, "ist": "01:35:31", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796328333.5616097, "ist": "01:35:33", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796328341.5230863, "ist": "01:35:41", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796328343.659269, "ist": "01:35:43", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796328344.0283344, "ist": "01:35:44", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796328346.1455615, "ist": "01:35:46", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}

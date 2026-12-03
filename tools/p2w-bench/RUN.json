@@ -1,11 +1,29 @@
 {
- "started_ts": 1796328010.5340743,
- "started": "01:30",
- "window_for_claim": 1796328010.5340743,
- "ended_ts": 1796328170.0614438,
- "ended": "01:32",
+ "started_ts": 1796326166.146808,
+ "started": "00:59",
+ "ended_ts": 1796328326.5981956,
+ "ended": "01:35",
+ "class": "",
  "attempts": 1,
  "kept": 0,
- "agents": [],
- "docs_improved": 0
+ "docs_improved": 0,
+ "agents": [
+  {
+   "id": "carrA-02",
+   "class": "carrier-merge",
+   "angle": "A",
+   "question": "where is the corpus cache key and does the 03 Dec patch still apply",
+   "status": "landed"
+  },
+  {
+   "id": "04_cB-01",
+   "class": "04_chars_missing",
+   "angle": "B",
+   "question": "what does Google charge for a sub-floor exact line box on a body paragraph",
+   "status": "landed"
+  }
+ ],
+ "obstacles_cleared": 0,
+ "needs_human": 0,
+ "window_for_claim": 1796326166.146808
 }

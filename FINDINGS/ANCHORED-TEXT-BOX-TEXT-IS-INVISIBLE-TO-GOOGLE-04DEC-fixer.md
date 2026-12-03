@@ -60,7 +60,8 @@ Baseline is the committed store's verdict for the unmodified document.
 | 1 | carriers merged 25 -> 1 (`merge-anchor-carriers.py`) | 1305 | **35/42** | identical set — the merge has **no** Google effect |
 | 2 | `behindDoc="1"` -> `"0"` on all 74 anchors | 1305 | **35/42** | identical — `behindDoc` is **not** the switch |
 | 3 | `<wp:anchor>` -> `<wp:inline>` on all 74 | 1305 | **32/42** | identical text loss, **plus** page 1 -> 2 |
-| 4 | text hoisted into plain `<w:r><w:t>` runs, 0 drawings left | **1937** | 33/42 | **04, 45, 18 GONE**; 59 abstains; new 26, 28, 47, 32 |
+| 4 | `mc:AlternateContent` with a VML `<v:textbox>` fallback on all 25 boxes | 1305 | **35/42** | identical — Google takes the Choice and drops the text |
+| 5 | text hoisted into plain `<w:r><w:t>` runs, 0 drawings left | **1937** | 33/42 | **04, 45, 18 GONE**; 59 abstains; new 26, 28, 47, 32 |
 
 ### Row 1 — the carrier merge is not a document mover
 
@@ -72,13 +73,21 @@ post-processor move. That patch is correct and is saved at
 it makes every key and the corpus stamp stale by design, paying a full 244-document reconversion for a
 guard. It is a guard against a future false-clean, not progress on the goal.
 
-### Row 2 and row 3 — the engine's own hypothesis is refuted
+### Rows 2, 3 and 4 — the engine's own hypothesis is refuted
 
 `DocxWriter.java:412` says the loss is a `behindDoc` problem. It is not: flipping all 74 anchors to
-`behindDoc="0"` changed nothing. Neither does making them inline. **Google Docs does not read the text of
-a `wps:txbx` at all**, in either anchoring mode.
+`behindDoc="0"` changed nothing. Neither does making them inline, and neither does offering a VML text box as the
+`mc:Fallback`. **Google Docs does not read the text of a `wps:txbx` at all** — not anchored, not
+inline, not through the fallback.
 
-### Row 4 — the mechanism, proven
+### Row 4 — the VML fallback is refuted too
+
+Wrapping each drawing in `mc:AlternateContent` with a `mc:Fallback` carrying a VML
+`<v:shape><v:textbox>` around the same `w:txbxContent` changed nothing: 35/42, 1305 characters.
+Google reads the `mc:Choice` (DrawingML) and discards the text. Every route that keeps the shape is
+closed.
+
+### Row 5 — the mechanism, proven
 
 Replacing the whole `<w:r>` that holds each `<w:drawing>` with `<w:r><w:t>` carrying the box's text —
 74 runs replaced, 0 drawings left, no nested runs — gives a Google export of 1937 chars against the
@@ -86,7 +95,7 @@ source's 1932, and the checks the text-box construct was failing go quiet:
 
 - `04_chars_missing` — **gone** (was source 0 / render 535)
 - `45_char_accuracy` — **gone** (was 100 / 66)
-- `18_displacement` — **gone**; it is not in the failure list of row 4 at all
+- `18_displacement` — **gone**; it is not in the failure list of row 5 at all
 - `59_shape_anchor` — **abstains** ("15 anchored run(s) unjudged"), no longer fails
 - `44_header_footer` — 4 / 2 -> 4 / 3, still fails
 - `13_text_colours` — still fails, and now by more (`#595959 -12.8 %` vs `-11.7 %`)
@@ -118,8 +127,9 @@ and clears four checks, so the remaining failure mode is purely `w:before`/`w:li
 
 ## 6. What this run did not settle
 
-- Whether the hoist can be placed without `26_text_overlap` and `28_clipped_at_edge`. Rows 4's four new
-  failures are placement artefacts of a crude edit; a placed hoist has not been built.
+- Whether the hoist can be placed without `26_text_overlap` and `28_clipped_at_edge`. Row 5's four new
+  failures are placement artefacts of a crude edit; a placed hoist has not been built. Every route that
+  keeps the shape is now closed (rows 1-4), so the placed hoist is the only route left.
 - Whether `44_header_footer` and `13_text_colours` need anything beyond the hoist. On row 4 both still
   fail, so the 45 documents are not automatically clean once the text is readable — the ceiling is 45
   documents **losing** `04_chars_missing`, not 45 documents becoming clean.
@@ -127,7 +137,8 @@ and clears four checks, so the remaining failure mode is purely `w:before`/`w:li
 
 ## 7. Probe hygiene
 
-Twelve Drive objects were created by this run and all twelve were deleted by it: `PROBE-65-{merged,
-behind0,hoist,hoist2,hoist3,inline}.docx` and `P2WMEAS-65-{merged,behind0,hoist,hoist2,hoist3,inline}`.
+Fourteen Drive objects were created by this run and all fourteen were deleted by it:
+`PROBE-65-{merged,behind0,hoist,hoist2,hoist3,inline,vml}.docx` and
+`P2WMEAS-65-{merged,behind0,hoist,hoist2,hoist3,inline,vml}`.
 Nothing else in Drive was touched, and no corpus `.docx` in Drive was replaced. No file was deleted from
 the repository.

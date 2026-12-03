@@ -470,15 +470,15 @@
    "expected": "00:44",
    "deployed": "01:30",
    "status": "landed",
-   "finding": "FINDINGS/ANCHORED-TEXT-BOX-TEXT-IS-INVISIBLE-TO-GOOGLE-04DEC-fixer.md",
+   "finding": "FINDINGS/04_cB-01-BODY-PARAGRAPH-SUBFLOOR-CHARGE-04DEC.md",
    "deployed_at": "2026-12-04T01:30",
    "landed_at": "2026-12-04T01:30"
   }
  ],
  "run": {
-  "started": "00:59",
-  "ended": "01:32",
-  "ended_how": "forced"
+  "started": "01:34",
+  "ended": null,
+  "ended_how": null
  },
  "history": [
   {
