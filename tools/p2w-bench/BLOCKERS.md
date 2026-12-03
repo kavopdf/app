@@ -162,10 +162,18 @@ reverted on its own evidence, 159 LibreOffice regressions.
 
 How much of this is the denominator is not decidable from the row, and I am not going to assert it. Google's
 scored set grew 206 -> 236 today, so 30 documents entered the comparison and some of the .docx movement can be
-documents that were never scored before now failing rather than documents that regressed. The txt figure is
-harder to explain that way: `PROGRESS.md` records today's row as amended from `txt 3` to `txt 16` while its own
-google column already read `236/54`, so the .txt worsening happened inside today at a Google count that had
-already reached 236.
+documents that were never scored before now failing rather than documents that regressed. **The txt figure is
+the same story, and this entry first said it was not.** Measured 03 Dec (agent) from the commit that grew the
+table, `845b9a50`: `RANKING-TXT.csv` went from 214 rows / 3 failing to 244 rows / 16 failing, and the 13
+documents that became newly failing are **all 13 of them among the 30 new documents** that commit scored for
+the first time - `eq-display-02`, `eq-inline-01`, `eq-integral-04`, `eq-matrix-05`, `eq-mixed-06`,
+`legal-pleading-us-02`, `script-bengali-02`, `script-devanagari-heavy-08`, `script-gujarati-04`,
+`script-kannada-05`, `script-malayalam-06`, `script-tamil-01`, `script-telugu-03`. The three that were already
+failing - `041122-Account_Opening_Form`, `Account_Opening_Form_Fillable_filled`, `Prakashan_Print_Fidelity_Handbook`
+- are the same three. **No pre-existing .txt document got worse; the denominator grew by 30 and 13 of the new
+ones fail.** The earlier reading, that the .txt worsened "inside today at a Google count that had already
+reached 236", was wrong: the txt table and the Google store grew in separate commits, so their timestamps do
+not order the two populations the way that sentence assumed.
 
 Decision: not a stall, so nothing is parked and no class is exhausted. The row did move, so STEP 5's 24-hour
 test is not met. The next row decides which of the two readings is right: docx open and txt failing both
