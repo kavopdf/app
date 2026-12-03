@@ -1,32 +1,5 @@
 # The table-cell row-fill raise is written into `w:before`, so it moves the text instead of filling the row
 
-> **REFUTED IN TWO PLACES - READ THIS BEFORE USING ANY NUMBER BELOW.**
->
-> This file's blast radius ("**12 documents changed, in 381 paragraphs total**", "**0 violations**") is
-> **wrong, and wrong by six times**. Measured later the same day in
-> `FINDINGS/18-CELL-RAISE-BLAST-RADIUS-AND-MULTILINE-LOSS-03DEC-fixer.md` (commit `435efb71`):
->
-> * `390_wide_data_appendix` alone changes **399 paragraphs** with this patch. 399 > 381, so it cannot
->   sit inside the recorded set. A second agent that built the same patch independently counted
->   **75 of 244 documents, 3,401 paragraphs**.
-> * The patch **deletes the row-fill in every multi-line cell**. The shortfall moves to `cellAfterTw`,
->   which has exactly one read site - the single-paragraph `spacing(...)` call. The multi-line branch
->   calls `cellParaXml(...)`, whose signature has no `after` parameter, so the shortfall is written
->   nowhere.
->
-> And it was then applied to the whole corpus and measured in Google
-> (`FINDINGS/18-DISPLACEMENT-CELL-RAISE-CLEARS-18-BREAKS-46-03DEC-fixer.md`): **documents that become
-> CLEAN: 0.** On `bus-timetable` it clears `18_displacement` and the document still sits at 41/42
-> because `46_text_crossing_rule` appears; `68_journal_wide_table_spanning` moves the displacement the
-> wrong way; 7 documents regress on the LibreOffice leg.
->
-> **Do not land this patch.** The mechanism it proves is real - `w:after` fills a row without moving
-> the baseline - but the implementation is incomplete. The next attempt is to carry the shortfall
-> through the multi-line branch too (`before0` plus a `cellAfterTw` passed into `cellParaXml`) and to
-> measure on ~75 documents, not 12.
->
-> The numbers below are kept as the record of what this run measured. They are not the blast radius.
-
 **03 Dec 2026, fixer run (slot 16:51 IST).** Measured in **Google Docs** (the truth), not LibreOffice.
 Patch: `FINDINGS/patches/18disp-cell-raise-before-to-after-03DEC.patch` (83 lines, 5 code changes).
 

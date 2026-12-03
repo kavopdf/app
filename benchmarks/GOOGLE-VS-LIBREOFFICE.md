@@ -3,22 +3,26 @@
 Same source PDF, same instrument. Only the renderer differs.
 
     LibreOffice : 94 of 236 pass every check offered
-    Google Docs : 60 of 236 pass every check offered
+    Google Docs : 54 of 236 pass every check offered
 
 ## Which engine each half was measured on
 
     engine in the tree : e2e92d44fae74de4
     Google on it       : 236 of 236 pairs
-    LibreOffice on it  : 236 of 236 pairs
+    LibreOffice on it  : 235 of 236 pairs
+
+A pair whose two halves were measured on two engines is not a pair: the LibreOffice
+column describes the .docx an older engine wrote. Read a row as a construct Google
+drops only for the 235 pairs where both halves are on the engine above.
 
 ## Where they disagree
 
 | check | LibreOffice fails | Google fails | who is stricter |
 |---|---:|---:|---|
 | `04_chars_missing` | 7 | 67 | **Google** |
+| `45_char_accuracy` | 10 | 48 | **Google** |
 | `60_text_column_right_edge` | 23 | 58 | **Google** |
 | `17_matched_runs` | 7 | 41 | **Google** |
-| `45_char_accuracy` | 10 | 42 | **Google** |
 | `13_text_colours` | 1 | 32 | **Google** |
 | `18_displacement` | 95 | 122 | **Google** |
 | `44_header_footer` | 1 | 22 | **Google** |

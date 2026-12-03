@@ -196,5 +196,5 @@
 | 03 Dec 19:41 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 03 Dec 19:41 | fixer | slot claimed - fixer running |
 | 03 Dec 19:42 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 03 Dec 19:54 | fixer | slot claimed - fixer running |
-| 03 Dec 20:36 | fixer | attempt 18_displacement -> lead (0/122 moved) |
+| 03 Dec 20:26 | fixer | slot claimed - fixer running |
+| 03 Dec 21:04 | fixer | attempt 18_displacement -> lead (0/? moved) |

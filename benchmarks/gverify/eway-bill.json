@@ -2,7 +2,7 @@
  "name": "eway-bill",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:14:47",
+ "at": "2026-12-03T15:33:49",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -15,8 +15,19 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 129
+  "runs_matched": 129,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 129,
+    "n_out": 67,
+    "budget": 7,
+    "every_run_out": false,
+    "worst_pt": 4.68,
+    "worst_over_tolerance": 1.86
+   }
+  ]
  },
  "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "checks": "393514-1796309400"
 }

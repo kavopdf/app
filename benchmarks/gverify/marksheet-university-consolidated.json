@@ -2,7 +2,7 @@
  "name": "marksheet-university-consolidated",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:15:27",
+ "at": "2026-12-03T15:33:45",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -15,8 +15,19 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 164
+  "runs_matched": 164,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 164,
+    "n_out": 16,
+    "budget": 9,
+    "every_run_out": false,
+    "worst_pt": 2.56,
+    "worst_over_tolerance": 1.02
+   }
+  ]
  },
  "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "checks": "393514-1796309400"
 }

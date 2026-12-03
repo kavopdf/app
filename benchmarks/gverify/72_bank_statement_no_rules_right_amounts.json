@@ -2,7 +2,7 @@
  "name": "72_bank_statement_no_rules_right_amounts",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:13:42",
+ "at": "2026-12-03T15:33:52",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -15,8 +15,19 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 80
+  "runs_matched": 80,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 80,
+    "n_out": 7,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 3.47,
+    "worst_over_tolerance": 1.15
+   }
+  ]
  },
  "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "checks": "393514-1796309400"
 }
