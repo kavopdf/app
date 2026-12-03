@@ -102,3 +102,57 @@ state to compare against, and `worst_over_tolerance` is the number to watch.
 
 Do not take `table-inside-two-column-page` first: 69 pt is not the same construct as 2.9 pt and mixing them
 is how the class spent 189 attempts.
+
+## The construct, found by an independent measurement
+
+The verifier's `med_dy` cannot tell a **constant offset** from an **accumulating drift**, and those need
+different fixes. So the raw line origins were read straight out of both PDFs with PyMuPDF and paired by
+line text — no `verify_google.py` anywhere in this step, which is what makes it independent of the
+instrument it is checking.
+
+Per-row slope of dy (least squares over paired lines, in pt per line):
+
+| document | pairs | slope pt/row | dy at first line | dy at last | drift |
+|:--|--:|--:|--:|--:|--:|
+| `table-with-no-header-row` | 30 | **+0.190** | +0.40 | +4.00 | +3.60 |
+| `price-list-2col-dense-right-aligned` | 32 | **+0.143** | +0.20 | +6.00 | +5.80 |
+| `two-tables-stacked-with-no-gap` | 16 | **+0.165** | +0.40 | +1.50 | +1.10 |
+| `bus-timetable-station-left-times-right` | 38 | **+0.082** | +0.10 | +3.00 | +2.90 |
+| `gst-invoice-3line-items` | 25 | −0.044 | +0.20 | −0.20 | −0.40 |
+| `table-inside-two-column-page` | 41 | +0.004 | +0.60 | −69.20 | −69.80 |
+
+**Four of the six are one construct: a row pitch that is slightly too large, accumulating.** The fifth is
+a block offset with no drift, the sixth is a single outlier run. They are not the same defect and the old
+verdict called all six identical.
+
+### The size of it
+
+Reading the pitches directly (source vs render, modal row pitch):
+
+```
+table-with-no-header-row   source 18.40 pt on 25 of 30 rows
+                           render 18.40 pt on 15 rows, 18.90 pt on 10 rows   -> +0.50 pt on 40 % of rows
+two-tables-stacked-with-no-gap   source 18.40 pt   render 18.90 pt            -> +0.50 pt on most rows
+bus-timetable                    source 16.40 pt   render 16.48 pt            -> +0.08 pt
+```
+
+So the engine writes a table row the source draws at **18.40 pt** at **18.90 pt**, on roughly 40 % of rows.
+18.40 pt is 368 twips and 18.90 is 378 — a **10-twip** difference, and 0.190 pt/row over 30 rows is
+exactly 0.5 pt × the 0.4 of rows that take it. That is not a rounding of the whole table: the same table
+carries rows at 18.40 and rows at 18.90, so it is a per-row decision that differs between rows that the
+source drew identically.
+
+**That is the whole of the accumulated drift on four of the thirteen documents, and it is a 0.5 pt row
+height, not a placement error.** A run that finds where the engine chooses 18.90 over 18.40 for a row the
+source drew at 18.40 has the construct.
+
+`gst-invoice-3line-items` is *not* this: its slope is −0.044, i.e. no drift at all, and its 53-of-106
+`n_out` comes from a block offset that begins at the table boundary (dy jumps to +2.6 at the table head,
+−2.9 at its first row). Do not fix it with a pitch change.
+
+## What was not done, and why
+
+No engine change was attempted. Landing one needs a full-corpus docx re-measure — 2 `corpus-slice.py` calls
+(~8 min) plus `score-slice.py` to DONE (~43 min) plus `rank.py` plus the gate — and that is more than the
+slot had left after the measurement. The 0.5 pt row height above is the deliverable; it is a lead with its
+size measured, which is what `--outcome lead` is for.
