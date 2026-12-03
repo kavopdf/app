@@ -6168,10 +6168,24 @@ def compare(src_path, gd_path, docx_path=None):
             if (r["page"], r["ry"], r["text"]) in flat]
     med_dy = round(median(dy18), 1) if dy18 else 0.0
     worst_dy = round(max((abs(d) for d in dy18), default=0), 1)
+    # WHICH RUNS ARE OUT, not just how many. page_report says how far a page is from its
+    # budget and med_dy says the direction of the block; neither says WHICH text moved, and
+    # that is the one thing a fixer needs: a tail made of table-cell runs and a tail made of
+    # superscripts are two different constructs that read identically from outside. An
+    # instrument change only - nothing below is read by the verdict, which is the tuple's
+    # second element built above.
+    _out = sorted(((abs(g["roy"] - r["roy"]), g["roy"] - r["roy"], r["size"], r["text"][:40])
+                   for r, g in pairs
+                   if (r["page"], r["ry"], r["text"]) in flat
+                   and abs(g["roy"] - r["roy"]) > _tol(r["size"])),
+                  key=lambda t: -t[0])
+    out_runs = [{"abs_pt": round(a, 2), "dy": round(d, 2), "size": round(sz, 1), "text": t}
+                for a, d, sz, t in _out[:40]]
     checks["18_displacement"] = (0, len(bad_pages), not bad_pages, {
         "med_dy": med_dy, "worst_dy": worst_dy, "med_dx": med_dx,
         "bad_pages": bad_pages, "runs_matched": len(pairs),
-        "pages": page_report,
+        "pages": page_report, "n_out": sum(p["n_out"] for p in page_report),
+        "out_runs": out_runs,
     })
     # 21_median_dx RETIRED 13 Nov - folded into 43_within_10pt_x, which now carries its
     # median clause. It was the median-only half of one question, and both of the documents
