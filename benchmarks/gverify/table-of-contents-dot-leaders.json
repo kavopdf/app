@@ -2,7 +2,7 @@
  "name": "table-of-contents-dot-leaders",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-01T09:27:49",
+ "at": "2026-12-03T01:26:45",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -16,6 +16,6 @@
   "bad_pages": [],
   "runs_matched": 76
  },
- "engine": "2d7332b40254490c",
- "checks": "390200-1796115477"
+ "engine": "e2e92d44fae74de4",
+ "checks": "390200-1796259579"
 }
