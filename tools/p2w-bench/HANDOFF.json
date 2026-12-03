@@ -3,10 +3,6 @@
  "notes": [
   {
    "at": "16:45",
-   "text": "agent deployed: corpus stamp / _docx_ok /  - "
-  },
-  {
-   "at": "16:45",
    "text": "agent deployed: one-check-away census /  - "
   },
   {
@@ -240,6 +236,10 @@
   {
    "at": "04:35",
    "text": "agent landed: 60_tB-02 /  -> FINDINGS/GOOGLE-FACE-SUBSTITUTION-MAP-04DEC-agentB.md"
+  },
+  {
+   "at": "04:36",
+   "text": "attempt 39 on 60_text_column_right_edge -> lead (0/5 moved)"
   }
  ],
  "next": "DECIDE, do not re-measure: 60's mechanism is proven (FINDINGS/FACE-SUBSTITUTION-AND-60-04DEC-fixer.md). The only open question is whether a face change that gains 11.7 pts of share@5px in Google and loses 8% of width in the LibreOffice proxy is a regression at all. If the answer is no: add dejavuserif->Verdana to DocxWriter.BASE14 (DocxWriter.java:7600, two lines, same shape as the Liberation entries), add dejavuserif->verdana to verify_google.SAME_FACE (metric ratio 1.151 vs 1.157 measured), rebuild, probe 302/313/316/321/370 - the five documents blocked by 60 alone - then screen, ratchet, regress. Expect 5 clean documents. If the answer is yes, park 60 with these numbers and take 18_displacement instead: 21 documents are blocked by it alone, four times the leverage.",

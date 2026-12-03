@@ -1282,20 +1282,9 @@
   ]
  },
  "60_text_column_right_edge": {
-  "attempts": 37,
+  "attempts": 38,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-28 18:32",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "txt: hoist a paragraph the model parked at the end back to its own top"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "probe measured: 313 is 42/42 with DejaVu (LO) and 41/42 without it (Google, Calibri). Embedding probe inconclusive - LO did not decode the .odttf, so Google's substitution is not a verdict on embedded",
-    "total": null
-   },
    {
     "at": "2026-11-28 22:39",
     "changed": {
@@ -1508,6 +1497,17 @@
     "outcome": "lead",
     "reason": "w:jc=distribute + w:ind w:right states the page's drawn right edge; it moves 4/5 solo documents from FAIL to PASS in LibreOffice and 0/4 in Google Docs (identical verdicts). Construct measured ignored",
     "total": null
+   },
+   {
+    "at": "2026-12-04 03:52",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "w:jc=distribute + w:ind w:right states the page's drawn right edge: 4/5 solo documents FAIL->PASS in LibreOffice, 0/4 in Google (identical verdicts). Construct measured ignored in the truth renderer; ",
+    "total": null
    }
   ],
   "last": null,
@@ -1517,15 +1517,17 @@
    "lead",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
-  "reason": "w:jc=distribute + w:ind w:right states the page's drawn right edge; it moves 4/5 solo documents from FAIL to PASS in LibreOffice and 0/4 in Google Docs (identical verdicts). Construct measured ignored in the truth renderer; added to google_safe IGNORED. Lead: pay the shortfall with a right-aligned tab stop instead. Also refuted the 18_displacement per-row ramp three ways (28->148/156/140).",
+  "reason": "w:jc=distribute + w:ind w:right states the page's drawn right edge: 4/5 solo documents FAIL->PASS in LibreOffice, 0/4 in Google (identical verdicts). Construct measured ignored in the truth renderer; added to google_safe IGNORED. Lead: pay the shortfall with a right-aligned tab stop. Also refuted the 18_displacement per-row ramp three ways (28->148/156/140).",
   "reasons": [
    "68 of 214 source PDFs are set in DejaVu faces Google Docs does not carry; the .docx declares DejaVuSerif faithfully and Google substitutes ArialMT, rendering the same words with the same breaks 15.2% narrower (313_power_of_attorney: source max right 538.6 pt vs Google 480.1 pt, 30 of 30 line texts identical). 60_text_column_right_edge is therefore RIGHT, not a false positive, and 29 of its 48 corpus-wide failures are inside the 68. The w:spacing compensation was built and measured in Google and is byte-identically ignored (480.1 before and after; google_safe.py:78 already lists w:spacing-letter). Next: one-document test of a metric-twin face, then embedded font. See FINDINGS/DEJAVU-FACE-GOOGLE-SUBSTITUTES-02DEC-relay.md",
    "Rebuilt the uncommitted 01 Dec dejavuserif->Libre Baskerville rename; measured live in Google on 313 and 321, both 41/42 -> 42/42 (max right edge 480.1 -> 544.8 / 538.7 pt, 30/30 and 34/34 line texts identical). Not committed: benchmarks/p2w.py scores an engine built from /scratch/work/p2w/repo, a stale clone, so the docx score table cannot be earned on the patched tree. Fix identified: P2W_ENGINE_SRC=/scratch/work/CS. Patch at PATCHES/DEJAVU-SERIF-LIBRE-BASKERVILLE-02DEC.patch.",
    "The publisher was never the blocker: P2W_ENGINE_SRC=/scratch/work/CS scored 213/213 on the patched tree in six calls, and rank.py published it. With that out of the way the gate refused on 9 documents up 7.7-11.5 share@5 - all DejaVu Serif documents, on a pod with 22 DejaVu faces and 0 Libre Baskerville. Installing the face Google actually has and re-rendering the 37 documents that declare it turns the same change into 27 documents up 0.01-1.22 (worst +1.22), so the proxy's font inventory inflated the penalty about tenfold. The gate still refuses the 27, so the rename was reverted rather than landed; the decision it needs is a Google leg on those 27.",
    "DejaVu Serif -> Libre Baskerville metric twin + SAME_FACE entry: measured in live Google on 5 solo-60 documents, all 5 41/42->42/42 (316/370 46/47->47/47). Engine-only arm trades 60 for 53; the SAME_FACE entry is the second half. Not landed: the corpus-wide gate needs a conversion + 43 min score.",
-   "w:jc=distribute + w:ind w:right states the page's drawn right edge; it moves 4/5 solo documents from FAIL to PASS in LibreOffice and 0/4 in Google Docs (identical verdicts). Construct measured ignored in the truth renderer; added to google_safe IGNORED. Lead: pay the shortfall with a right-aligned tab stop instead. Also refuted the 18_displacement per-row ramp three ways (28->148/156/140)."
+   "w:jc=distribute + w:ind w:right states the page's drawn right edge; it moves 4/5 solo documents from FAIL to PASS in LibreOffice and 0/4 in Google Docs (identical verdicts). Construct measured ignored in the truth renderer; added to google_safe IGNORED. Lead: pay the shortfall with a right-aligned tab stop instead. Also refuted the 18_displacement per-row ramp three ways (28->148/156/140).",
+   "w:jc=distribute + w:ind w:right states the page's drawn right edge: 4/5 solo documents FAIL->PASS in LibreOffice, 0/4 in Google (identical verdicts). Construct measured ignored in the truth renderer; added to google_safe IGNORED. Lead: pay the shortfall with a right-aligned tab stop. Also refuted the 18_displacement per-row ramp three ways (28->148/156/140)."
   ]
  },
  "63_table_rows": {

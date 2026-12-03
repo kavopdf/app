@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 03:52 → running IST · 2 min**
+**04 Dec 2026 · slot 03:59 → running IST · 0 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -13,8 +13,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - run window: RUN.json says this run began at 03:52 vs TIMELINE.jsonl records the claim at 03:23, so the window was reset and the duration is short |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Self-check | **every field agrees with its second source** |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -24,17 +24,14 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - **the pending list could not be read**: pending.py printed no PENDING line (exit 0) |
+| Working on | `-` - taken from the pending list (1 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 03:51 | **lead** | 0/None | w:jc=distribute + w:ind w:right states the page's drawn right edge; it moves 4/5 solo documents from FAIL to PASS in LibreOffice and 0/4 in Google Docs (identical verdicts). Construct measured ignored |
-| 03:52 | **lead** | 0/None | w:jc=distribute + w:ind w:right states the page's drawn right edge: 4/5 solo documents FAIL->PASS in LibreOffice, 0/4 in Google (identical verdicts). Construct measured ignored in the truth renderer; |
-
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Nothing was kept because the one patch that worked in the proxy was measured in the truth renderer
 > and moved zero documents there. The run's value is the exclusion, and it is sharp: Google Docs reads
@@ -43,38 +40,38 @@
 > Three attempts, each measured before and after.
 >
 > 1. The 18_displacement per-row ramp, handed over by the previous run as "take the per-row ramp, not
->    another constant". Built literally, three modes, measured on table-with-no-header-row with
->    probe-docx.sh. Control reproduces n_out 28 exactly; the three ramp arms score 148, 156 and 140.
->    It is refuted algebraically as well: the ledger reads its own declaration back
->    (`laidTw = max(rowHeightTw, rowContentTw + ruleTwHere)`), so the residual is a constant +10 tw at
->    every row rather than a drift, and the ramp is identical to deleting the rung. The arm that holds
->    cumulative row height to +-0.75 pt at all 26 rows - the drift the class names, nulled - is the
->    one that scores 140. Nulling the drift makes it five times worse. What survives is a location:
->    the four worst runs sit ABOVE the table, in the page header band, at +3.99 pt.
+> another constant". Built literally, three modes, measured on table-with-no-header-row with
+> probe-docx.sh. Control reproduces n_out 28 exactly; the three ramp arms score 148, 156 and 140.
+> It is refuted algebraically as well: the ledger reads its own declaration back
+> (`laidTw = max(rowHeightTw, rowContentTw + ruleTwHere)`), so the residual is a constant +10 tw at
+> every row rather than a drift, and the ramp is identical to deleting the rung. The arm that holds
+> cumulative row height to +-0.75 pt at all 26 rows - the drift the class names, nulled - is the
+> one that scores 140. Nulling the drift makes it five times worse. What survives is a location:
+> the four worst runs sit ABOVE the table, in the page header band, at +3.99 pt.
 >
 > 2. An agent found a plausible engine cause for 60_text_column_right_edge and a patch for it: the
->    writer leaves the paragraph's right boundary at the paper edge (595.28 pt) and pays the page's
->    justification shortfall as run-level w:spacing, which Google ignores. State the drawn edge as
->    w:ind w:right + w:jc="distribute". In LibreOffice it moved four of the five solo documents from
->    FAIL to PASS, with no other check moving - 313, 321, 316, 370 all cleared, 302 correctly unchanged
->    because its body block is ragged right.
+> writer leaves the paragraph's right boundary at the paper edge (595.28 pt) and pays the page's
+> justification shortfall as run-level w:spacing, which Google ignores. State the drawn edge as
+> w:ind w:right + w:jc="distribute". In LibreOffice it moved four of the five solo documents from
+> FAIL to PASS, with no other check moving - 313, 321, 316, 370 all cleared, 302 correctly unchanged
+> because its body block is ragged right.
 >
->    In Google it moved nothing. Four patched documents, three shapes (a stamped deed, a contract with
->    schedules, an audit report, an offer letter with a salary table), each uploaded, converted and
->    exported by Google Docs and scored against its own source PDF: 41/42, 46/47, 41/42, 46/47 - the
->    same passed count and the same single failure as the store on every one. The construct reached
->    the output (7, 4, 10 and 1 distribute paragraphs in the emitted .docx), so this is not a build
->    that failed to apply. It is category 2: the construct reached the output and Google ignored it.
+> In Google it moved nothing. Four patched documents, three shapes (a stamped deed, a contract with
+> schedules, an audit report, an offer letter with a salary table), each uploaded, converted and
+> exported by Google Docs and scored against its own source PDF: 41/42, 46/47, 41/42, 46/47 - the
+> same passed count and the same single failure as the store on every one. The construct reached
+> the output (7, 4, 10 and 1 distribute paragraphs in the emitted .docx), so this is not a build
+> that failed to apply. It is category 2: the construct reached the output and Google ignored it.
 >
 > 3. So I isolated the variable on one document rather than trusting the first probe. Same patched
->    313, all 7 w:jc="distribute" rewritten to w:jc="both", nothing else touched, re-uploaded. The
->    PDF differs (md5 47692c8e vs e8bd4a9a), so the change reached the render - and the right edge is
->    identical to the hundredth: 477.66 pt in both, against a source that draws 538.63 and a declared
->    w:ind w:right asking for 540.6.
+> 313, all 7 w:jc="distribute" rewritten to w:jc="both", nothing else touched, re-uploaded. The
+> PDF differs (md5 47692c8e vs e8bd4a9a), so the change reached the render - and the right edge is
+> identical to the hundredth: 477.66 pt in both, against a source that draws 538.63 and a declared
+> w:ind w:right asking for 540.6.
 >
->    That is the sentence worth the run: Google does not honour the right edge at all, in either
->    alignment. The body text stops 60.97 pt short because the face Google resolves is narrower than
->    the face the page was drawn with, and no paragraph property can change that.
+> That is the sentence worth the run: Google does not honour the right edge at all, in either
+> alignment. The body text stops 60.97 pt short because the face Google resolves is narrower than
+> the face the page was drawn with, and no paragraph property can change that.
 >
 > This is non-negotiable 1 firing in its purest form. A patch that would have been committed as four
 > documents had it been measured in LibreOffice, measured at zero in the renderer the user opens. The
@@ -93,9 +90,8 @@
 > I did not get to the right-aligned tab stop, which is the next candidate and is named in the
 > hand-off. It is the one construct Google demonstrably honours for numbers in this engine, and it is
 > the only remaining route that is not a font change.
-
-### The run before this one said
-
+>
+>
 > Nothing was kept, and the reason is not that the class is hard - it is that this run found the mechanism,
 > proved it in Google, and then found the one document that refuses it.
 > >
@@ -135,14 +131,14 @@
 > >
 > The engine is reverted; `app/` is clean. What carries forward is the XML before/after table, the Google
 > probe results, and the closure of the carried-over item.
-
-Accounts share 18% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 18% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.3 h ago** |
+| Measured | **1.4 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -151,28 +147,18 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18ra-01` | 18ramp / A / 2S96KFRGWH88XAQWHY286CYMZJ - per-row ra | 03:53 | - | not recorded |
-| `60ed-01` | 60edge / B / 2NH5PQR5PR8FVA9R3SBM5WEYT3 - 60 right e | 03:53 | - | not recorded |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 03:52 → running · 2 min |
+| Slot window | 03:59 → running · 0 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 27 |
+| Tool beats | 4 |
 | Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `############` |
-| record - attempt, handoff, class rows | **0 min** | `##########` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -189,5 +175,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

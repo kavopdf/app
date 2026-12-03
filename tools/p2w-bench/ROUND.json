@@ -1,11 +1,11 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
-  "fixer_doing": "probing a DejaVu Sans document to split the population",
-  "fixer_doing_since": 1796339070.8069081,
+  "fixer_doing": "corpus-slice: 150 of 228 converted",
+  "fixer_doing_since": 1796339457.657586,
   "fixer_engine_at_claim": "bfc81901",
-  "fixer_last_beat": 1796339070.8069086,
-  "fixer_started": 1796336994.2740781,
+  "fixer_last_beat": 1796339457.6575873,
+  "fixer_started": 1796339166.0820875,
   "history": [
     {
       "at": "2026-12-01 15:58",

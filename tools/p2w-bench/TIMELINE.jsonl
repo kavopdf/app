@@ -3685,3 +3685,22 @@
 {"t": 1796339159.3631756, "ist": "04:35:59", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796339159.4525409, "ist": "04:35:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796339163.5867722, "ist": "04:36:03", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796339166.081644, "ist": "04:36:06", "ev": "attempt", "d": "60_text_column_right_edge -> lead"}
+{"t": 1796339166.2020683, "ist": "04:36:06", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796339166.2987592, "ist": "04:36:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796339166.8545945, "ist": "04:36:06", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796339243.0304375, "ist": "04:37:23", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796339282.1301105, "ist": "04:38:02", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796339284.026953, "ist": "04:38:04", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796339286.1317294, "ist": "04:38:06", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796339343.038479, "ist": "04:39:03", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1796339344.7476964, "ist": "04:39:04", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1796339347.054497, "ist": "04:39:07", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1796339349.1328754, "ist": "04:39:09", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1796339351.1373389, "ist": "04:39:11", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1796339391.0443854, "ist": "04:39:51", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
+{"t": 1796339409.7424822, "ist": "04:40:09", "ev": "beat", "d": "corpus-slice: 110 of 228 converted"}
+{"t": 1796339412.534762, "ist": "04:40:12", "ev": "beat", "d": "corpus-slice: 120 of 228 converted"}
+{"t": 1796339415.2533255, "ist": "04:40:15", "ev": "beat", "d": "corpus-slice: 130 of 228 converted"}
+{"t": 1796339417.6499565, "ist": "04:40:17", "ev": "beat", "d": "corpus-slice: 140 of 228 converted"}
+{"t": 1796339457.6457653, "ist": "04:40:57", "ev": "beat", "d": "corpus-slice: 150 of 228 converted"}
