@@ -127,7 +127,35 @@ The one movement that is real is the one in "Why nothing moved": `03_stamp_verti
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 1 item(s) you can close - run pending.py and take them in its order before the class below. land the carrier-merge patch (needs full corpus conversion + regress.py --check), then re-test the sub-floor 0.069 em box charge on a body-paragraph document (not a table cell) with the proven 4-minute Google loop
+**One line, on one document, and it is already measured everywhere but Google.**
+
+    git apply patches/18-row-pitch-uniform-grid-03DEC-UNMEASURED.patch
+    # in rowsAgreeWithAverage(...): scan r < t.rows.size(), NOT r < keepRows
+    bash tools/p2w-bench/build-engine.sh
+    python3 tools/p2w-bench/corpus-convert.py --ensure -j 6
+    # Google-measure mobile-bill and table-with-no-header-row on BOTH arms
+
+Why that guard: `keepRows` covers only the uniform PREFIX of a table, so a table whose last few rows are
+a different height passes the uniformity test and then gets the average substituted into its uniform
+head. That is exactly what moved `03_stamp_vertical_90deg` from 310 to 291 twips and cost it
+share@5px 34.38 -> 12.05. Scanning all of `t.rows` is the fix; it was written, built and not measured.
+
+Why those two documents: both fail `18_displacement` **and nothing else** (14 of the 190 rows in the Google store do; recomputed this
+run from `RATCHET-GOOGLE.json`), and both change at the XML level under the patch - 350/370 alternating
+becomes a uniform 358. If Google agrees, that is two clean documents from a one-line change, and the
+class is worth 51.8 clean documents in total.
+
+Two warnings for the next run, both measured:
+
+1. **The corpus pass is the real cost, not the fix.** `benchmarks/p2w.py --budget 250` reached 48 of 243
+   in a full 280 s and logged "soffice gave no render in 0s" for at least six documents. Those rows score
+   0.00 and look like catastrophic regressions. They are render failures. Do not read a partial pass as
+   a verdict - and do not publish its "best results" table.
+2. **A delegated agent can burn a fifth of the slot.** `delegate_task` ran inside the turn and took 20.8
+   minutes. It must be `background=true`. The finding it produced was worth it, but the slot was not.
+
+The carry-over on the pending list - landing the carrier-merge patch - is still open and is still ahead of
+a new class. This run did not reach it.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
