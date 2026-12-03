@@ -241,3 +241,4 @@ table-with-rotated-header
 text-held-twice-shadow-text
 two-tables-stacked-with-no-gap
 very-long-single-column-table
+Prakashan_Print_Fidelity_Handbook
