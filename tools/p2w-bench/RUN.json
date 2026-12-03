@@ -1,23 +1,13 @@
 {
-  "agents": [
-    {
-      "angle": "root-cause",
-      "class": "18_displacement",
-      "deployed": "17:28",
-      "expected": "17:28",
-      "finding": "subfloor-01-SUBFLOOR-IS-A-BODY-PARAGRAPH-FACT-03DEC-fixer.md",
-      "id": "subfloor-01",
-      "question": "does the 0.069 em sub-floor line-box charge apply to body paragraphs, and does removing the clamp on flow paragraphs move a document",
-      "result": "INCONCLUSIVE on Google - the delegated pod cannot mint an s3key for GOOGLEDRIVE_UPLOAD_FILE, so the Google leg could not run. Premise refuted from the repo record: the floor was measured on plain body paragraphs (probe-pitch.py stack A, no table). Code at DocxWriter.java:4130, HAIRLINE_EM 0.069 at :113.",
-      "status": "landed"
-    }
-  ],
-  "attempts": 1,
-  "class": "18_displacement",
-  "docs_improved": 0,
-  "ended": "22:58",
-  "ended_ts": 1796318883.8274095,
-  "kept": 0,
-  "started": "22:02",
-  "started_ts": 1796315524.0444446
+ "agents": [],
+ "attempts": 1,
+ "class": "",
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
+ "needs_human": 0,
+ "obstacles_cleared": 0,
+ "started": "23:18",
+ "started_ts": 1796320100.499495
 }

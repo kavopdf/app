@@ -382,9 +382,9 @@
   }
  ],
  "run": {
-  "started": "19:54",
-  "ended": "22:58",
-  "ended_how": "forced"
+  "started": "23:18",
+  "ended": null,
+  "ended_how": null
  },
  "history": [
   {
