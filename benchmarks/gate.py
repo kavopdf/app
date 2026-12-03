@@ -210,7 +210,27 @@ def _expected_docs():
 
     416_many_tiny_pages is the one entry: 300 pages, and no 280 s command can measure it.
     """
-    n = 211
+    # THE CORPUS IS 244 AND THIS SAID 212. `n = 211` is a hard-coded count of the synthetic set that
+    # was true when the corpus was 213; the corpus has since grown to 244 (31 documents added on
+    # 03 Dec) and this never learned about them. Measured 03 Dec (agent): n=211 + real=2 - exempt=1
+    # = 212 while benchmarks/corpus-manifest.txt holds 244, so `complete` was reachable with 32
+    # documents never measured, under a verdict that says the corpus is finished - the exact defect
+    # this function's own docstring records from 21 Nov, one growth later.
+    #
+    # The manifest is the single source of truth (measure_gate.py already reads it that way). The
+    # literal is kept only as the fallback for a clone with no manifest, so this cannot go blind.
+    n = 0
+    for _d in (os.path.dirname(os.path.abspath(__file__)), HERE,
+               os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "benchmarks")):
+        _f = os.path.join(_d, "corpus-manifest.txt")
+        if os.path.exists(_f):
+            _names = [l.strip() for l in open(_f, encoding="utf-8") if l.strip()]
+            if _names:
+                n = len(_names)
+                break
+    _from_manifest = bool(n)
+    if not n:
+        n = 211
     real = 0
     # THE CLONE THIS SCRIPT IS RUNNING FROM IS THE FIRST PLACE TO LOOK, AND IT WAS NOT ON THE LIST.
     #
@@ -231,6 +251,10 @@ def _expected_docs():
             real = len([f for f in os.listdir(d) if f.lower().endswith(".pdf")])
             if real:
                 break
+    # WHEN THE MANIFEST ANSWERED, IT ALREADY CONTAINS THE REAL-WORLD DOCUMENTS, SO ADDING `real`
+    # COUNTS THEM TWICE. Measured 03 Dec: manifest 244 and `real`=2 for the two PDFs in
+    # benchmarks/realworld, both of which are named in the manifest - so the first fix here read 245.
+    # `real` is only the repair for the no-manifest fallback, where n is the bare synthetic 211.
     exempt = 0
     try:
         ep = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -238,7 +262,7 @@ def _expected_docs():
         exempt = len(json.load(open(ep, encoding="utf-8")).get("docx") or {})
     except Exception:
         exempt = 0
-    return n + real - exempt
+    return n + (0 if _from_manifest else real) - exempt
 
 
 def publish_ranking(src=None, dest=None):
