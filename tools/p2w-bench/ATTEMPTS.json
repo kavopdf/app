@@ -198,7 +198,7 @@
   ]
  },
  "04_chars_missing": {
-  "attempts": 16,
+  "attempts": 17,
   "first_seen": null,
   "history": [
    {
@@ -360,16 +360,29 @@
     "outcome": "lead",
     "reason": "Measured in Google on 65: the anchored wps:txbx text is invisible to Google Docs. Hoisting it into plain runs recovers all 627 lost chars (1305->1937) and clears 04/45/18, abstains 59. Crude placement",
     "total": null
+   },
+   {
+    "at": "2026-12-04 02:36",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "The txbx hoist is proven in Google at 35/42 -> 42/42 on 65_two_col_full_width_figure_caption (verified independently from the returned 65-hoist4.json and 65-hoist4.pdf: passed 42, failed [], 1605 non-",
+    "total": null
    }
   ],
   "last": null,
   "last_engine": "bfc81901",
   "outcomes": [
+   "lead",
    "lead"
   ],
-  "reason": "Measured in Google on 65: the anchored wps:txbx text is invisible to Google Docs. Hoisting it into plain runs recovers all 627 lost chars (1305->1937) and clears 04/45/18, abstains 59. Crude placement costs 26/28/47/32, so 33/42 vs 35/42 - a lead, not a keep. Carrier merge, behindDoc=0 and anchor->inline all measured and refuted.",
+  "reason": "The txbx hoist is proven in Google at 35/42 -> 42/42 on 65_two_col_full_width_figure_caption (verified independently from the returned 65-hoist4.json and 65-hoist4.pdf: passed 42, failed [], 1605 non-space chars vs source 1593). Census of the 51 txbx .docx: 45 scored, all 45 fail 04; 38 have a hoistable box; 31 have every box hoistable so 04 can clear. Patch lost with the agent sandbox, so no document moved this run. Landed instead a real instrument fix: regress.py reported every google_safe exit 3 as 'no .docx output directory' while the true reason was a stale mark (214 vs 243 docs), so the google-safe gate leg had not run since the corpus grew; and the ratchet ignored instance totals, so a construct could spread inside a document already carrying it. Both fixed and both proven by injection. Lead for next run: implement the spec in FINDINGS/txbx-01, reproduce 42/42 on doc 65 as the port's regression test, then take the 4 documents one check from clean.",
   "reasons": [
-   "Measured in Google on 65: the anchored wps:txbx text is invisible to Google Docs. Hoisting it into plain runs recovers all 627 lost chars (1305->1937) and clears 04/45/18, abstains 59. Crude placement costs 26/28/47/32, so 33/42 vs 35/42 - a lead, not a keep. Carrier merge, behindDoc=0 and anchor->inline all measured and refuted."
+   "Measured in Google on 65: the anchored wps:txbx text is invisible to Google Docs. Hoisting it into plain runs recovers all 627 lost chars (1305->1937) and clears 04/45/18, abstains 59. Crude placement costs 26/28/47/32, so 33/42 vs 35/42 - a lead, not a keep. Carrier merge, behindDoc=0 and anchor->inline all measured and refuted.",
+   "The txbx hoist is proven in Google at 35/42 -> 42/42 on 65_two_col_full_width_figure_caption (verified independently from the returned 65-hoist4.json and 65-hoist4.pdf: passed 42, failed [], 1605 non-space chars vs source 1593). Census of the 51 txbx .docx: 45 scored, all 45 fail 04; 38 have a hoistable box; 31 have every box hoistable so 04 can clear. Patch lost with the agent sandbox, so no document moved this run. Landed instead a real instrument fix: regress.py reported every google_safe exit 3 as 'no .docx output directory' while the true reason was a stale mark (214 vs 243 docs), so the google-safe gate leg had not run since the corpus grew; and the ratchet ignored instance totals, so a construct could spread inside a document already carrying it. Both fixed and both proven by injection. Lead for next run: implement the spec in FINDINGS/txbx-01, reproduce 42/42 on doc 65 as the port's regression test, then take the 4 documents one check from clean."
   ]
  },
  "05_chars_extra": {
