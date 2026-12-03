@@ -1446,6 +1446,18 @@ Every cron already writes its report into this repo and commits it:
     LAST-MESSAGE-baseline.md     the corpus pass
     LAST-MESSAGE-classifier.md   the class table
 
+    NEXT-RUN-03DEC-AGENT-FINDINGS.md   FOUR PROVED FINDINGS + the order to work them in
+
+That last one is not a cron report. It is a manual pass that deployed five subagents on the hardest
+classes and came back with proved, measured work: the 67 `04_chars_missing` documents split into
+genuine loss (zero) and instrument fault (67 of 67) with an exact additive change; the carrier merge
+PROVEN to take `60_page_border` and `05_round_company_seal_curved_text` from 2 pages to 1 in Google
+(the earlier "refuted on Google" was measured on an unmerged file and is overturned); the trHeight
+0.75 pt snap law proved and the fix built from it REFUTED (0 land, 4 worse); and a correction showing
+that the `w:sz` mechanism first blamed for the two 9->11 forms is WRONG because `halfPointsDown` never
+returns 0. Read it before you pick a class - it names what is already ruled out, which is most of the
+cost of an attempt.
+
 **You were reading one of the six.** So a gverify run could report "23 refused on page count" and a watchdog
 could report "the fixer's claim is 55 minutes old against a 45-minute window" and the next fixer run would not
 see either. The user asked whether the report he receives in chat is the same one the fixer gets - it already
