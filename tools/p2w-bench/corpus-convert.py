@@ -267,10 +267,25 @@ def _docx_ok(path):
         with zipfile.ZipFile(path) as z:
             if "word/document.xml" not in z.namelist():
                 return False
-        # The .txt sits beside the .docx and is written by the same call. A zero-byte .txt is a
-        # killed writer, not a document with no text.
+        # The .txt sits beside the .docx and is written by the same call. A MISSING .txt is a killed
+        # writer - that is what this check was added for on 03 Dec, when 041122-Account_Opening_Form
+        # had no .txt at all and the cache key written from the .docx skipped it for ever.
+        #
+        # BUT AN EMPTY .txt IS NOT THE SAME FAULT. Measured 03 Dec on the eight image-only scans added
+        # that day: each produced a .docx carrying the whole page as an image - hand-note-ruled-01 at
+        # 8.7 MB with word/media/image1.png at 2481x3507 - and a .txt of exactly 0 bytes, because a
+        # page that is one photograph has no text to write. Requiring size > 0 declared all eight
+        # unconverted, so missing() returned them on every pass and the corpus never closed.
+        #
+        # So: the .txt must EXIST. If it is empty, the .docx must carry an image - which is the only
+        # honest reason for a conversion to produce a document with no text.
         txt = path[:-5] + ".txt"
-        return os.path.getsize(txt) > 0
+        if not os.path.exists(txt):
+            return False
+        if os.path.getsize(txt) > 0:
+            return True
+        with zipfile.ZipFile(path) as z:
+            return any(n.startswith("word/media/") for n in z.namelist())
     except Exception:
         return False
 
