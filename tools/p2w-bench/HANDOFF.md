@@ -9,7 +9,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 04:56 |
+| started | 05:30 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -52,7 +52,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `13:09` attempt 190 on 18_displacement -> lead
 - `13:10` agent deployed: txt leg / A - is arm C's txt leg real or a fingerprint artefact - static call-graph proof
 - `13:10` agent deployed: render budget / B - why the corpus pass cannot reach 212 - PER_DOC, rank floor, existing flags
 - `13:10` agent deployed: txt leg / A - is arm C txt leg real or a fingerprint artefact
@@ -77,6 +76,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `02:31` attempt 199 on 18_displacement -> lead
 - `03:58` attempt 26 on t12_word_invention -> kept (2/214 moved)
 - `05:11` attempt 18 on 00_page_count -> lead
+- `05:37` attempt 2 on t06_encoding -> lead
 
 ## Where the rest of the state lives
 

@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-03 04:56
+# Fixer report - 2026-12-03 05:30
 
 ```
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 04:56 → running IST · 29 min**
+**03 Dec 2026 · slot 05:30 → running IST · 6 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -27,24 +27,62 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `00_page_count` - taken from the pending list (58 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+| Working on | `t06_encoding` - taken from the pending list (58 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `t06_encoding` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 05:11 | **lead** | 0/None | mechanism of the phantom extra page found and PROVEN in Google on two documents: anchorShape() writes one w:p per anchored text box and Google bills each one ~0.83 pt of flow its sz=2 w:line=1 exact a |
+| 05:37 | **lead** | 0/None | The 127 U+FFFD in 041122-Account_Opening_Form are LIGATURE glyphs, not an unrecoverable ToUnicode CMap: every one sits where the page drew a ligature (fill up, affix, office, Staff, Differently), and |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> > **Nothing landed, and the slot spent itself separating two levers the last run had merged.**
+> >
+> > The 02:56 run reported that declaring each pitch-bound row 2 twips short lands
+> > `bus-timetable-station-left-times-right` at 42/42 in Google, and it measured that with the
+> > cell-box rewrite applied *as well*. This slot separated them, and both halves are refuted:
+> > emitting the 32 interior rules the page draws takes the document **41/42 → 40/42** (the rules
+> > sit 5.4 pt above each baseline, so per-cell bottom borders cross the text and
+> > `46_text_crossing_rule` goes 0 → 1), and the 2-twip charge on every pitch-bound row changes
+> > `med_dy 4.2 → 4.1` and `worst_dy 5.9 → 5.8` — **0.01 pt** for 33 rows declared 0.1 pt shorter
+> > each. Google floors the row height and ignores the declaration; the same document exported at
+> > 328 and at 326 produces the same page. The control arm reproduced the store's 4.2 / 5.9 exactly,
+> > so the baseline is not in doubt.
+> >
+> > **What the drift actually is, measured from the two PDFs.** Per-run dy goes **0.12 pt** at the top
+> > of the page to **5.81 pt** at the foot of the table — 0.158 pt a row, i.e. rows laid at 331 twips
+> > against a 328 declaration. So the drift is real and it accumulates; what is false is that the
+> > *declaration* is the lever.
+> >
+> > **The txt half was scored with one document missing its .txt.** The conversion cache treated a
+> > `.docx` on disk as proof that the pair was written. On this slot's 214-document slice the corpus
+> > held **214 `.docx` and 213 `.txt`**: `041122-Account_Opening_Form` had no `.txt` at all and its
+> > cache key was written from the `.docx`, so every later slice skipped it for ever. Fixed in
+> > `corpus-convert.py:_docx_ok`; one 18 s slice wrote the missing file and the corpus is 214 / 214.
+> > That is the one change this run kept, and it is an instrument change: it moves no document's score,
+> > it makes a score about a missing document stop being possible.
+> >
+> > **Two more instrument facts, both measured rather than trusted.** `restamp_txt.py --run` scored 214
+> > documents and exited 2 with the new refusal, then `--apply` published 211 of 214 clean — unchanged,
+> > which is what a correct publish looks like. And the Google loop works from a scheduled run:
+> > 3 documents, 9 calls, 0 failures; `GOOGLEDRIVE_UPLOAD_FILE` returns the file object itself, not a
+> > `{'content': [{'text': ...}]}` envelope, which is a correction to the previous LAST-MESSAGE and
+> > costs a run its Drive leg if it is believed.
+> >
+> > **The t06 lead is now precise.** The 127 U+FFFD in `041122-Account_Opening_Form` are **ligature
+> > glyphs** — `ﬁll`, `aﬃx`, `oﬃce`, `Staﬀ`, `Diﬀerently` — and PyMuPDF reads the same PDF with zero
+> > replacement characters. The engine loses them at `PdfToWord.processTextPosition`: `isJunk()`
+> > rejects only control characters, so U+FFFD is accepted as the page's own text. Two of the three
+> > candidate repairs built and were measured inert; the third needs a `PDFont` encoding accessor that
+> > did not compile on the first try, and it was reverted rather than left unverified in the tree.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.5 h ago** |
+| Measured | **1.7 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -59,11 +97,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 04:56 → running · 29 min |
+| Slot window | 05:30 → running · 6 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 34 |
-| Longest silence | **9.7 min** — from 05:13:57, after `lastmessage.py: running report.py for the numbers` |
-| Silences over 2 min | 4 |
+| Tool beats | 13 |
+| Longest silence | **3.4 min** — from 05:33:36, after `relay: committing findings and the txt table` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -71,17 +109,13 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| build - compiling the engine | **6 min** | `#####` |
-| fix - diagnose and change the engine | **2 min** | `##` |
-| report - the report and the chain | **13 min** | `##########` |
-| other - not attributed to a tool | **4 min** | `###` |
+| other - not attributed to a tool | **6 min** | `######################` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 5 distinct beat(s) that matched no phase. They said:
 
-- `fetching corpus`
-- `google round-trip on 60_page_border`
-- `00_page_count -> lead`
+- `relay: txt half, the two form documents`
+- `relay: gate after the cache fix`
+- `relay: committing findings and the txt table`
 ## Best results this round
 
 | Document | Before | After | Change |

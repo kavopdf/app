@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 17,
+  "attempts": 18,
   "first_seen": null,
   "history": [
    {
@@ -146,7 +146,27 @@
     "outcome": "lead",
     "reason": "LANDED but moved 0, so it is a lead and not a kept fix - attempt.py refuses kept with moved=0 and it is right to. Commits: 209c53f7 tools/p2w-bench/score-slice.py, 538d4a09 pod-prep.sh pointer. rank.p",
     "total": null
+   },
+   {
+    "at": "2026-12-03 05:11",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "mechanism of the phantom extra page found and PROVEN in Google on two documents: anchorShape() writes one w:p per anchored text box and Google bills each one ~0.83 pt of flow its sz=2 w:line=1 exact a",
+    "total": null
    }
+  ],
+  "last": null,
+  "last_engine": "bfc81901",
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "mechanism of the phantom extra page found and PROVEN in Google on two documents: anchorShape() writes one w:p per anchored text box and Google bills each one ~0.83 pt of flow its sz=2 w:line=1 exact asks for none of; 60_page_border 47 carriers -> 2 pages, merged to 1 -> 1 page with all 689 chars; 05_round_company_seal 63 carriers -> 1 page with all 1106 chars; both are LO-clean (median 0.96 pt, text_recall 100) so the prediction is CLEAN in Google, not merely scorable. Engine change not written: ~30 min left, less than the corpus pass the gate demands. Also REFUTED the 18-row-charge narrow guard by an independent PyMuPDF census (it does not fire on bus-timetable and fires on 7 clean documents). See FINDINGS/00-page-count-ONE-CARRIER-PER-PAGE-PROVEN-ON-TWO-GOOGLE-RENDERS-03DEC-fixer.md",
+  "reasons": [
+   "mechanism of the phantom extra page found and PROVEN in Google on two documents: anchorShape() writes one w:p per anchored text box and Google bills each one ~0.83 pt of flow its sz=2 w:line=1 exact asks for none of; 60_page_border 47 carriers -> 2 pages, merged to 1 -> 1 page with all 689 chars; 05_round_company_seal 63 carriers -> 1 page with all 1106 chars; both are LO-clean (median 0.96 pt, text_recall 100) so the prediction is CLEAN in Google, not merely scorable. Engine change not written: ~30 min left, less than the corpus pass the gate demands. Also REFUTED the 18-row-charge narrow guard by an independent PyMuPDF census (it does not fire on bus-timetable and fires on 7 clean documents). See FINDINGS/00-page-count-ONE-CARRIER-PER-PAGE-PROVEN-ON-TWO-GOOGLE-RENDERS-03DEC-fixer.md"
   ]
  },
  "04_chars_missing": {

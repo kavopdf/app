@@ -1,12 +1,11 @@
+# Fixer report - 2026-12-03 05:30
 
+```
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 04:56 → running IST · 28 min**
+**03 Dec 2026 · slot 05:30 → running IST · 6 min**
 
-> **The phantom page is the per-shape carrier paragraph, and I proved it in Google on two
-> documents — but I did not land it.** Both go 2 pages → 1 page with every character kept.
-> The engine change needs a corpus pass that did not fit the slot, so it is recorded as a lead
-> with the recipe written down step by step.
+> No change was kept this run. The numbers below say what was tried.
 
 ## Progress
 
@@ -28,113 +27,62 @@
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `00_page_count` - taken from the pending list (58 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
-
-## What this run decided, and why
-
-**Class: `00_page_count`, chosen by hand against a rotation that said `18_displacement`.**
-The reason is leverage, not convenience: `00_page_count` is worth **8.0** clean documents per fix, the
-highest of any check in the store, and its 8 documents are not failing — they are **not scored at
-all**. `18_displacement` was worth nothing this run: the narrow row-charge guard the last run left
-behind was tested first and **refuted** (below). A class whose only outstanding patch is dead is not
-the class to spend a slot on.
+| Working on | `t06_encoding` - taken from the pending list (58 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `t06_encoding` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 04:40 | **refuted** | — | The `18-row-charge-NARROW-GUARD` patch, tested by an independent source-PDF census (PyMuPDF, all 214 PDFs, no engine). It **does not fire on the document it was written for** — `bus-timetable` draws 32 rules at 0.30 pt and `szOf(0.30)=2 ≠ szRuleInside=0`, so `sepFreeTable=false` — and it **fires on 7 currently-clean documents**. Not compiled. |
-| 05:11 | **lead** | 0 | The `00_page_count` mechanism, found and then **measured in Google**: `anchorShape()` writes one `<w:p>` per anchored text box; Google bills each ~0.83 pt of flow its `w:line="1" exact` asks for none of. `60_page_border` 47 carriers → 2 pages; merged to one → **1 page, all 689 chars**. `05_round_company_seal` 63 carriers → **1 page, all 1106 chars**. |
+| 05:37 | **lead** | 0/None | The 127 U+FFFD in 041122-Account_Opening_Form are LIGATURE glyphs, not an unrecoverable ToUnicode CMap: every one sits where the page drew a ligature (fill up, affix, office, Staff, Differently), and |
 
-## The measurement, and what it is worth
+## Why nothing moved, in this run's own words
 
-`60_page_border` declares **804.25 pt** of flow on an **841.90 pt** sheet — 37.6 pt of headroom, so the
-engine's budget guard is right not to shave. It also carries **47** carrier paragraphs. Google bills
-each one ~0.83 pt (the engine says so itself at `DocxWriter.java:905`): 804.25 + 39.0 = 843.3 pt,
-**over the sheet by 1.4 pt**, and the renderer answers with one blank page. The arithmetic closes to
-within a point, which is why I believe the mechanism rather than merely observing it.
-
-The fix is a pure `.docx` edit, so the renderer is the only variable: merge each run of consecutive
-`anchorShape()` carriers on a page into the first. **LibreOffice renders 1 page before and after** — it
-honours the hairline — which is precisely why no LibreOffice measurement has ever seen this.
-
-**Which documents become clean if this works:** `60_page_border` and
-`05_round_company_seal_curved_text` are both already `signature: clean, problem: none, median_pt 0.96,
-text_recall 100.0, chars_missing 0` in the LibreOffice ranking (ranks 152 and 144). Their content is
-right and only the page count is wrong. That is the prediction the next run must test — **scorable is
-not clean**, and 29 Nov measured a fit-reserve patch that made two documents scorable at 40/42 and
-43/47 without making either clean. I am not claiming clean; I am claiming the page, and naming the test.
-
-`401_trifold_brochure` (6 carriers, 119 pt headroom) and `350_question_paper` (1 carrier, 4.9 pt) are
-**not** this mechanism. Do not expect the same patch to move them.
-
-## Why the engine change is not in `app/`
-
-The corpus pass — convert ~8 min at six workers, score four slices ~16 min, rank, stamp,
-`regress.py --check` — is ~28 minutes. The mechanism was proven at 05:11, with the corpus cold: the pod
-had no JDK, no libs and no converted corpus at claim, and `corpus-fetch.sh` plus `pod-prep.sh` cost the
-first 25 minutes. There was not a pass left, and the gate refuses an unmeasured engine. `app/` is at
-HEAD. The recipe is in the finding, step by step, including the two traps: count `<w:p>` depth because
-the box's `w:txbxContent` nests its own paragraphs, and call it at the end of `pageBody`, not in
-`documentXml`, so the budget guard sees the cheaper page and does not shave gaps it no longer needs.
-
-## What this run inherits from the ledger, and says so
-
-This construct is **not new**. The 0.83 pt per shape paragraph cost has been known since 23 Nov, and a
-merge **landed** on 24 Nov for the `columnPage` path and the table pass (`361` 124→40 paragraphs, `401`
-52→27). What is new here is narrower and specific: the path still emitting one paragraph per box is
-`anchorShape()` (:5643), the text-box emitter, and this run is the first to render the merge of *that*
-path in Google and report the character counts. If the next run finds the merge already reachable from
-a flag, this finding is wrong and should be corrected rather than re-implemented.
-
-## Two honesty notes
-
-`report.py`'s self-check reports **1 disagreement: `RUN.json` counter 2 vs `ATTEMPTS.json` history 1**.
-The counter carried a value in from before this run's claim; `attempt.py` added this run's one attempt
-to the history and incremented the counter from it. I did not touch the counter — editing a bookkeeping
-number to make a check pass is the thing the check exists to catch — so the disagreement stands and is
-named here.
-
-The `18-row-charge` census that refuted the guard was produced by a sub-agent in 232 s and is committed
-verbatim as `FINDINGS/18-row-charge-GUARD-SELECTIVITY-CENSUS-03DEC-subagent.md`. I did not re-derive its
-numbers; I checked the one that decides the patch (that `bus-timetable` draws 32 interior rules at
-0.30 pt) against the source PDF myself before relying on it.
-
-Three probe Google Docs were created in the verify folder and **deleted by exact file id** after export.
-Nothing else in the Drive was touched, and nothing in the corpus was deleted.
-
-## The second agent, and a finding worth more than this run's own
-
-A sub-agent measured the `.docx` half of `t06_encoding` on `041122-Account_Opening_Form` and it is
-committed as `FINDINGS/t06-LIGATURE-FFFD-041122-DOCX-HALF-03DEC-subagent.md`. The lead's premise is
-**wrong in one detail and right in the one that matters**: every one of the 47,477 glyphs HAS a
-`/ToUnicode` entry — 0 have none — and 127 of those entries decode to **U+FFFD**. The four CIDs are
-`0x0123` ×13, `0x0124` ×89, `0x0126` ×23, `0x0127` ×2, and the crops show them to be the **`ff`, `fi`,
-`ffi`, `ffl` ligatures** — real text inside *Off*, *fill*, *affix*, *Offline*. The fix therefore belongs
-in extraction, not the writer: map those four CIDs to ASCII letters when (and only when) the ToUnicode
-destination is U+FFFD. That takes `t06` from 47,477/127 to **47,477/0** on this document and the `.docx`
-from 141 U+FFFD to 0. It needs a corpus gate, because every Effra-typeset PDF will carry the same four.
-The `.docx` also emits 14 of them twice (page 7) — the already-tracked placement defect, not a second
-one. The fillable twin scores 131 missing, so 4 of its characters are **not** this construct.
-
-## Next run
-
-1. Implement `mergeAnchorCarriers`, convert the two documents, and require **1 page and the same
-   character count in Google** — that is the target this run measured.
-2. Corpus pass, `regress.py --check`, commit, then `attempt.py --class 00_page_count --outcome kept`
-   with whatever it moved.
-3. Do **not** compile the `18-row-charge` guard. The only version of it that measures clean is "a rule at
-   every interior row edge, all one weight, no vertical rule, ≥20 rows" — worth 2 documents
-   (`bus-timetable`, `price-list-right-aligned-amounts`) and it touches zero clean ones.
-4. `18_displacement` is **not one construct**: of the 20 solo documents only 4 have the ruleless
-   even-pitch tall-table shape at all. A single patch for that class does not exist.
+> **Nothing landed, and the slot spent itself separating two levers the last run had merged.**
+> >
+> The 02:56 run reported that declaring each pitch-bound row 2 twips short lands
+> `bus-timetable-station-left-times-right` at 42/42 in Google, and it measured that with the
+> cell-box rewrite applied *as well*. This slot separated them, and both halves are refuted:
+> emitting the 32 interior rules the page draws takes the document **41/42 → 40/42** (the rules
+> sit 5.4 pt above each baseline, so per-cell bottom borders cross the text and
+> `46_text_crossing_rule` goes 0 → 1), and the 2-twip charge on every pitch-bound row changes
+> `med_dy 4.2 → 4.1` and `worst_dy 5.9 → 5.8` — **0.01 pt** for 33 rows declared 0.1 pt shorter
+> each. Google floors the row height and ignores the declaration; the same document exported at
+> 328 and at 326 produces the same page. The control arm reproduced the store's 4.2 / 5.9 exactly,
+> so the baseline is not in doubt.
+> >
+> **What the drift actually is, measured from the two PDFs.** Per-run dy goes **0.12 pt** at the top
+> of the page to **5.81 pt** at the foot of the table — 0.158 pt a row, i.e. rows laid at 331 twips
+> against a 328 declaration. So the drift is real and it accumulates; what is false is that the
+> *declaration* is the lever.
+> >
+> **The txt half was scored with one document missing its .txt.** The conversion cache treated a
+> `.docx` on disk as proof that the pair was written. On this slot's 214-document slice the corpus
+> held **214 `.docx` and 213 `.txt`**: `041122-Account_Opening_Form` had no `.txt` at all and its
+> cache key was written from the `.docx`, so every later slice skipped it for ever. Fixed in
+> `corpus-convert.py:_docx_ok`; one 18 s slice wrote the missing file and the corpus is 214 / 214.
+> That is the one change this run kept, and it is an instrument change: it moves no document's score,
+> it makes a score about a missing document stop being possible.
+> >
+> **Two more instrument facts, both measured rather than trusted.** `restamp_txt.py --run` scored 214
+> documents and exited 2 with the new refusal, then `--apply` published 211 of 214 clean — unchanged,
+> which is what a correct publish looks like. And the Google loop works from a scheduled run:
+> 3 documents, 9 calls, 0 failures; `GOOGLEDRIVE_UPLOAD_FILE` returns the file object itself, not a
+> `{'content': [{'text': ...}]}` envelope, which is a correction to the previous LAST-MESSAGE and
+> costs a run its Drive leg if it is believed.
+> >
+> **The t06 lead is now precise.** The 127 U+FFFD in `041122-Account_Opening_Form` are **ligature
+> glyphs** — `ﬁll`, `aﬃx`, `oﬃce`, `Staﬀ`, `Diﬀerently` — and PyMuPDF reads the same PDF with zero
+> replacement characters. The engine loses them at `PdfToWord.processTextPosition`: `isJunk()`
+> rejects only control characters, so U+FFFD is accepted as the page's own text. Two of the three
+> candidate repairs built and were measured inert; the third needs a `PDFont` encoding accessor that
+> did not compile on the first try, and it was reverted rather than left unverified in the tree.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.5 h ago** |
+| Measured | **1.7 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -143,17 +91,22 @@ one. The fillable twin scores 131 missing, so 4 of its characters are **not** th
 
 ## Subagents
 
-*None deployed this run.*
+Two deployed and landed before any attempt of this run's own, both read-only over the public repo.
+
+| Agent | What it answered |
+|:--|:--|
+| Explore | The measured history of `18_displacement` and `59_shape_anchor`: 24 refuted constructs, every calibrated constant, and the 15 LibreOffice regressions that refused the wide patch. It found the census that contradicts the narrow guard. |
+| general-purpose | Whether any engine-side predicate admits `bus-timetable` and no clean document. **Yes** — require `t.rowStroke[i] != null` for every interior separator, i.e. the page drew a rule the engine failed to emit. It also named `DocxWriter.java:6679` as a second, independent defect. I verified that line in the code, converted the document, and measured it in Google: **refuted** (see the diagnosis). |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:56 → running · 29 min |
+| Slot window | 05:30 → running · 6 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 34 |
-| Longest silence | **9.7 min** — from 05:13:57, after `lastmessage.py: running report.py for the numbers` |
-| Silences over 2 min | 4 |
+| Tool beats | 13 |
+| Longest silence | **3.4 min** — from 05:33:36, after `relay: committing findings and the txt table` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -161,17 +114,13 @@ one. The fillable twin scores 131 missing, so 4 of its characters are **not** th
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| build - compiling the engine | **6 min** | `#####` |
-| fix - diagnose and change the engine | **2 min** | `##` |
-| report - the report and the chain | **13 min** | `##########` |
-| other - not attributed to a tool | **4 min** | `###` |
+| other - not attributed to a tool | **6 min** | `######################` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 5 distinct beat(s) that matched no phase. They said:
 
-- `fetching corpus`
-- `google round-trip on 60_page_border`
-- `00_page_count -> lead`
+- `relay: txt half, the two form documents`
+- `relay: gate after the cache fix`
+- `relay: committing findings and the txt table`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -181,3 +130,39 @@ The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 | `itr-computation-with-slab-table` | 68.82 | 38.49 | -30.33 |
 | `report-2col-table-spanning-both-columns` | 22.58 | 1.18 | -21.40 |
 | `600_reviewed_invoice_with_annotations` | 63.08 | 51.25 | -11.83 |
+
+## Next run
+
+**The one thing to do first: `t06_encoding`, and the lead is now exact.** The 127 U+FFFD in
+`041122-Account_Opening_Form` are ligature glyphs (`ﬁll`, `aﬃx`, `oﬃce`, `Staﬀ`, `Diﬀerently`) and
+PyMuPDF reads the same PDF with zero of them. The engine loses them at
+`PdfToWord.processTextPosition` — `isJunk()` rejects only control characters, so U+FFFD is accepted as
+the page's own text. Re-decoding on U+FFFD and expanding U+FB00–U+FB06 both built and were **inert**
+(the CMap answers U+FFFD as a valid string, so the re-decode never ran); the repair that should work
+is to ask the font's own encoding for the glyph name and run it through the Adobe Glyph List. My first
+attempt at that did not compile (2 errors, `PDFont`'s encoding accessor) and was reverted rather than
+left in the tree. Score the whole `.txt` half before and after — `restamp_txt.py --run` does 214
+documents in 46 s — because `t03_symbols` and `t07_symbol_count` read glyph truth.
+
+**Do not re-apply either refuted lever for 18_displacement.** The 2-twip row charge is inert (0.01 pt
+measured) and emitting the page's interior rules costs `46_text_crossing_rule`. The drift is real —
+0.158 pt a row, rows laid at 331 tw for a 328 declaration — but the *declaration* is not the lever;
+the only change measured to reach these rows is the cell-box rewrite the gate refuses.
+
+**Two instruments were fixed this slot and need no more work.** `restamp_txt.py --run` now exits 2
+when the pass is complete but unpublished (unit-tested on five cases, and exercised end to end:
+`--run` refused, `--apply` published 211 of 214 clean, unchanged). `corpus-convert.py:_docx_ok` now
+requires both halves, which repaired a document that had no `.txt` at all.
+
+**The gate is clean.** `regress.py --check` PASS, `google-safe` no construct spread, `app/` at HEAD.
+The docx table is on `e2e92d44fae74de4`; 146 of the 206 scored gverify rows are still on an older
+engine, so the Google leg needs about 3 more gverify runs before "fixed" means anything again.
+
+---
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+```
+
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
