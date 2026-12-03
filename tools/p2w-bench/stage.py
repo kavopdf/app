@@ -58,11 +58,33 @@ def _save(d):
 
 
 def _corpus_names():
-    """The documents that exist. The corpus is whatever is on disk, never a number written down."""
+    """The documents that exist. The corpus is whatever is on disk, never a number written down.
+
+    BUT THE DISK IS NOT THE CORPUS ON A FRESH POD. Measured 03 Dec: `/scratch/work/p2w/corpus` held
+    213 PDFs because 31 of the 244 are release assets a fresh sandbox has not fetched yet, so this
+    printed "corpus: 213 documents" while `benchmarks/corpus-manifest.txt` held 244 and 244 had been
+    measured through Google. `done < total` was already false so the stage still read `fix`, but the
+    line the gverify report copies its corpus number from said 213 - the same 213/244 contradiction
+    this pipeline keeps having to fix, in the one tool every cron reads first.
+
+    The manifest is the single source of truth for the corpus (measure_gate.py already reads it that
+    way). Disk is used only to add a document the manifest does not know about yet, never to drop one.
+    """
+    man = []
+    for d in (ROOT, os.path.join(ROOT, "benchmarks"), HERE):
+        f = os.path.join(d, "corpus-manifest.txt")
+        if os.path.exists(f):
+            man = [l.strip() for l in open(f, encoding="utf-8") if l.strip()]
+            if man:
+                break
+    on_disk = []
     if os.path.isdir(CORPUS):
-        n = [f[:-4] for f in os.listdir(CORPUS) if f.endswith(".pdf")]
-        if n:
-            return sorted(n)
+        on_disk = [f[:-4] for f in os.listdir(CORPUS) if f.endswith(".pdf")]
+    if man:
+        # Union: the manifest decides the population, disk can only add something new.
+        return sorted(set(man) | set(on_disk))
+    if on_disk:
+        return sorted(on_disk)
     # A cron sandbox starts empty; fall back to the committed table, which lists the same documents.
     try:
         import csv
