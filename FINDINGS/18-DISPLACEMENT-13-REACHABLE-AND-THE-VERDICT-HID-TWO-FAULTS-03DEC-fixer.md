@@ -156,3 +156,39 @@ No engine change was attempted. Landing one needs a full-corpus docx re-measure 
 (~8 min) plus `score-slice.py` to DONE (~43 min) plus `rank.py` plus the gate — and that is more than the
 slot had left after the measurement. The 0.5 pt row height above is the deliverable; it is a lead with its
 size measured, which is what `--outcome lead` is for.
+
+## The declared row height is not the rendered pitch, and neither is the page's
+
+The paragraph above reads the **rendered** pitch. It is not the pitch the engine declares, and the
+difference is the defect. Read straight out of the shipped `.docx`:
+
+```
+table-with-no-header-row   source draws 18.40 pt = 368 tw on 25 of 30 rows
+                           engine declares  w:trHeight 350 tw (17.5 pt) on 16 rows
+                                            w:trHeight 370 tw (18.5 pt) on 10 rows
+                           Google renders   18.40 pt on 15 lines, 18.90 pt on 10 lines
+
+two-tables-stacked-with-no-gap   engine declares 350 tw x7, 370 tw x5, 390 tw x1
+price-list-2col-dense-right-aligned   engine declares 328 tw (16.40 pt) == the source's 16.40 pt
+```
+
+Two facts follow, and the second one is the useful one:
+
+1. **Not one of the three heights the engine writes is the page's own 368 tw.** It writes 350 (−18 tw)
+   for most rows and 370 (+2 tw) for the rest, so the error is per-row and goes in both directions.
+2. **Google does not lay the row at the declaration.** It lays it at the cell's content, which is
+   18.40 pt where the declaration says 17.5, and 18.90 where it says 18.5 — the content is 18 tw and
+   8 tw taller than the row it sits in. So the drift a fixer must remove is *not* a `w:trHeight`
+   value: correcting 350 → 368 alone would leave the cell content still driving the row.
+
+This is the same mechanism the file already documents at `DocxWriter.java:6974` — "Google does not honour
+`w:trHeight` as a floor: it lays the row at the height of the cell's own content" — and the scoped raise it
+describes (`w:before` up to the row's own height) is guarded on a shortfall **within a quarter of the
+row**. `price-list-2col-dense-right-aligned` is declared at exactly its source pitch (328 tw = 16.40 pt,
+shortfall 0), so that guard is a correct no-op there and its residual +0.08 pt/row comes from somewhere
+else. **Do not carry the 0.5 pt row height onto it.**
+
+So the lead for the next run is narrower than "fix the row height": on `table-with-no-header-row` and
+`two-tables-stacked-with-no-gap` the engine's per-row height decision writes 350/370/390 tw for rows the
+page drew at a uniform 368 tw, and the cell content then overruns whichever value was written. Both halves
+have to be right.
