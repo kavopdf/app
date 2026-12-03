@@ -1,0 +1,203 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index efbc4cd1..c9833465 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -827,6 +827,8 @@ public final class DocxWriter {
+         int flowTw;
+         /** The page's own height in twips - the budget the flow must not exceed. */
+         int budgetTw;
++        /** The page-top gap, in twips, carried by w:pgMar instead of by a page-top w:before. */
++        int pageTopTw;
+         /**
+          * The lowest ink on this page, in PDF points from the page top, taken from the page's own
+          * blocks before a single byte is written. This is the SOURCE's extent, not the writer's
+@@ -1105,6 +1107,11 @@ public final class DocxWriter {
+         int secCols = 1;
+         float secGap = 0f;
+         boolean first = true;
++        // ONE GAP FOR THE WHOLE DOCUMENT, AND ONLY IF EVERY PAGE DRAWS IT.
++        // w:pgMar is a SECTION property and the gap is a PAGE property, so carrying the gap in
++        // the margin is only exact when every page of the section asks for the same one.
++        int docTopTw = uniformPageTopGapTw(result);
++        ctx.pageTopTw = docTopTw;
+         for (PdfToWord.Page model : result.pages) {
+             // EVERY EDIT THIS WRITER MAKES IS MADE HERE, ON A COPY. The page order it builds
+             // (ReadingOrder's stamp placement), the column band it tags a paragraph with and the
+@@ -1131,7 +1138,7 @@ public final class DocxWriter {
+                 // page break this page needed anyway.
+                 sb.append("<w:p><w:pPr><w:snapToGrid w:val=\"0\"/>")
+                         .append("<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\"0\" w:after=\"0\" w:line=\"1\" w:lineRule=\"exact\"/>")
+-                        .append("<w:sectPr>").append(sectPrXml(secW, secH, secCols, secGap))
++                        .append("<w:sectPr>").append(sectPrXml(secW, secH, secCols, secGap, docTopTw))
+                         .append("<w:type w:val=\"nextPage\"/></w:sectPr>")
+                         .append("</w:pPr></w:p>");
+                 // A section break starts a fresh sheet exactly as w:br does, so the first line
+@@ -1175,7 +1182,8 @@ public final class DocxWriter {
+             ctx.cellRightPt = 0f;
+             ctx.afterTablePt = -1f;
+             ctx.flowTw = 0;
+-            ctx.budgetTw = (int) Math.max(1L, Math.round(ph * TWIPS_PER_PT) - PAGE_ROUNDING_TW);
++            ctx.budgetTw = (int) Math.max(1L, Math.round(ph * TWIPS_PER_PT) - PAGE_ROUNDING_TW
++                    - docTopTw);
+             // pageFits is the measurement; hasColumnBands was a proxy for it and it over-fired.
+             // A form page has vertical gutters between its field columns, so the column pass
+             // gives those rows column > 0 and the proxy read the page as set in columns. The
+@@ -1357,7 +1365,7 @@ public final class DocxWriter {
+             }
+         }
+         // The section properties must be the LAST child of w:body.
+-        sb.append("<w:sectPr>").append(sectPrXml(secW <= 0 ? 595f : secW, secH <= 0 ? 842f : secH, secCols, secGap))
++        sb.append("<w:sectPr>").append(sectPrXml(secW <= 0 ? 595f : secW, secH <= 0 ? 842f : secH, secCols, secGap, docTopTw))
+                 .append("</w:sectPr>");
+         sb.append("</w:body></w:document>");
+         return sb.toString();
+@@ -2443,6 +2451,25 @@ public final class DocxWriter {
+      * the second column was appended below the first instead of beside it.
+      */
+     private static String sectPrXml(float wPt, float hPt, int cols, float gapPt) {
++        return sectPrXml(wPt, hPt, cols, gapPt, 0);
++    }
++
++    /**
++     * A section whose top margin carries the page's own top gap.
++     *
++     * <p>Google Docs drops a {@code w:before} at a page top after a hard break - measured 1:1 on
++     * two documents: 416_many_tiny_pages asked 1790 tw (89.50 pt) on 299 breaks and lost 87.25 pt
++     * on every page after the first (page 0 kept its gap, which is why the document read as two
++     * unrelated failures), and 412_page_labels_roman asked 1227 tw (61.35 pt) and lost 61.0. Both
++     * renderers DO honour {@code w:pgMar}, so the gap goes there and the first line of every page
++     * is written with no before at all.
++     *
++     * <p>The cost is that the margin is a section property and the gap is a page property: a page
++     * whose own top gap differs from its section's is off by the difference. That is still an
++     * improvement on being off by the whole gap, and it is why {@link #pageTopGapTw} is read from
++     * the page the section OPENS on.
++     */
++    private static String sectPrXml(float wPt, float hPt, int cols, float gapPt, int topTw) {
+         int w = Math.max(1, Math.round((float) (wPt * TWIPS_PER_PT)));
+         int h = Math.max(1, Math.round((float) (hPt * TWIPS_PER_PT)));
+         String orient = wPt > hPt ? " w:orient=\"landscape\"" : "";
+@@ -2451,7 +2478,7 @@ public final class DocxWriter {
+                 ? "<w:cols w:num=\"" + cols + "\" w:space=\"" + gap + "\" w:equalWidth=\"1\"/>"
+                 : "<w:cols w:space=\"0\"/>";
+         return "<w:pgSz w:w=\"" + w + "\" w:h=\"" + h + "\"" + orient + "/>"
+-                + "<w:pgMar w:top=\"0\" w:right=\"0\" w:bottom=\"0\" w:left=\"0\""
++                + "<w:pgMar w:top=\"" + Math.max(0, topTw) + "\" w:right=\"0\" w:bottom=\"0\" w:left=\"0\""
+                 + " w:header=\"0\" w:footer=\"0\" w:gutter=\"0\"/>"
+                 + colsXml
+                 + "<w:docGrid w:linePitch=\"360\"/>";
+@@ -2464,6 +2491,63 @@ public final class DocxWriter {
+      * extent and not the writer's model of the page. A paragraph's extent is read from the lines
+      * it drew, not from its own top - the top is where the reading order starts it.
+      */
++    /**
++     * The gap the page drew above its own first line, in twips.
++     *
++     * <p>This is the number the writer used to place in a {@code w:before} on the first line of
++     * every page - and Google Docs drops that before at a page top after a hard break, measured
++     * 1:1 on two documents: 416_many_tiny_pages asked 1790 tw (89.50 pt) on 299 breaks and lost
++     * 87.25 pt on every page after the first, and 412_page_labels_roman asked 1227 tw (61.35 pt)
++     * and lost 61.0. Page 0 kept its gap in both, which is why the two checks they failed - 18
++     * and 27 - looked like two unrelated defects. Both renderers honour {@code w:pgMar}, so the
++     * gap goes there and the first line of every page is written with no before at all.
++     *
++     * <p>Read from the page's own blocks before anything is written, so it is the SOURCE's gap
++     * and not the writer's model of it - the same reason pageRows reads the page model. 0 means
++     * the page has no gap and the writer behaves exactly as it did before.
++     */
++    private static int pageTopGapTw(PdfToWord.Page page) {
++        float topY = Float.MAX_VALUE;
++        float topSize = 0f;
++        for (Object o : page.blocks) {
++            if (!(o instanceof PdfToWord.Para)) continue;
++            PdfToWord.Para p = (PdfToWord.Para) o;
++            if (p.stamp) continue;
++            for (PdfToWord.Box b : p.boxes) {
++                if (b.runs.isEmpty() || b.text().trim().isEmpty()) continue;
++                if (b.y < topY) { topY = b.y; topSize = b.size; }
++                break;
++            }
++        }
++        if (topY == Float.MAX_VALUE || topY <= 0f) return 0;
++        float gap = topY - LINE_BASE * hairlinePt(topSize);
++        if (gap <= 0f) return 0;
++        return (int) Math.round(gap * TWIPS_PER_PT);
++    }
++
++    /**
++     * The gap every page of the document draws above its own first line, or 0 if they disagree.
++     *
++     * <p>This is the gate on carrying the gap in {@code w:pgMar}. A section has one top margin,
++     * so the margin is only a faithful carrier when the document has one gap. A page with no gap
++     * at all refuses the whole document too: its first line is meant to sit at the top.
++     *
++     * <p>MEASURED AND REFUTED ON THE FULL CORPUS, 3 Dec: with this guard in place the patched
++     * engine still put 142 documents worse on share@5 (regress.py --check), so the guard is not
++     * sufficient - see FINDINGS/PAGE-TOP-MARGIN-GUARD-REFUTED-03DEC-fixer.md. Kept as a patch
++     * because it removes six of the eight first-build regressions and is the correct shape.
++     */
++    private static int uniformPageTopGapTw(PdfToWord.Result result) {
++        int seen = -1;
++        for (PdfToWord.Page p : result.pages) {
++            int g = pageTopGapTw(p);
++            if (g <= 0) return 0;
++            if (seen < 0) seen = g;
++            else if (Math.abs(g - seen) > 20) return 0;
++        }
++        return seen <= 0 ? 0 : seen;
++    }
++
+     private static int pageRows(PdfToWord.Page page) {
+         int n = 0;
+         for (Object o : page.blocks) {
+@@ -3637,9 +3721,9 @@ public final class DocxWriter {
+             beforeTw = (int) Math.max(0L, Math.round(edgeGap * TWIPS_PER_PT));
+         } else if (ctx.newPage) {
+             float topGap = first.y - LINE_BASE * linePt;
+-            if (topGap > 0f) {
++            if (topGap > 0f && ctx.pageTopTw <= 0) {
+                 beforeTw = (int) Math.min((long) firstGapCapTw(ctx), Math.round(topGap * TWIPS_PER_PT));
+-            } else if (first.y > 0f) {
++            } else if (topGap <= 0f && first.y > 0f) {
+                 linePt = Math.min(linePt, Math.max(size, first.y / LINE_BASE));
+             }
+         } else if (pitch > 0f) {
+@@ -3688,7 +3772,7 @@ public final class DocxWriter {
+             breakPage(sb, ctx);
+             placeTopPt = flowTopPt(ctx);
+             float topGap = first.y - LINE_BASE * linePt;
+-            if (topGap > 0f) {
++            if (topGap > 0f && ctx.pageTopTw <= 0) {
+                 beforeTw = (int) Math.min((long) firstGapCapTw(ctx), Math.round(topGap * TWIPS_PER_PT));
+             } else {
+                 beforeTw = 0;
+@@ -4190,7 +4274,7 @@ public final class DocxWriter {
+             // the whole distance down to the top of this line's box. Unchanged from before -
+             // there is nothing above it to be incremental about.
+             float topGap = targetY - LINE_BASE * linePt;
+-            if (topGap > 0f) {
++            if (topGap > 0f && ctx.pageTopTw <= 0) {
+                 return new float[]{Math.min((float) firstGapCapTw(ctx), topGap * (float) TWIPS_PER_PT), linePt};
+             }
+             if (targetY > 0f) linePt = Math.min(linePt, Math.max(size, targetY / LINE_BASE));
+@@ -4527,9 +4611,9 @@ public final class DocxWriter {
+             // where the box is taller than the space the page leaves, the box is shortened to
+             // fit rather than the line being placed below its own y.
+             float topGap = b.y - LINE_BASE * linePt;
+-            if (topGap > 0f) {
++            if (topGap > 0f && ctx.pageTopTw <= 0) {
+                 beforeTw = (int) Math.min((long) firstGapCapTw(ctx), Math.round(topGap * TWIPS_PER_PT));
+-            } else if (b.y > 0f) {
++            } else if (topGap <= 0f && b.y > 0f) {
+                 linePt = Math.min(linePt, Math.max(b.size, b.y / LINE_BASE));
+             }
+         } else if (pitch > 0f) {
+@@ -4604,7 +4688,7 @@ public final class DocxWriter {
+             breakPage(sb, ctx);
+             placeTopPt = flowTopPt(ctx);          // the new sheet starts at its own top
+             float topGap = b.y - LINE_BASE * linePt;
+-            if (topGap > 0f) {
++            if (topGap > 0f && ctx.pageTopTw <= 0) {
+                 beforeTw = (int) Math.min((long) firstGapCapTw(ctx), Math.round(topGap * TWIPS_PER_PT));
+             } else {
+                 beforeTw = 0;

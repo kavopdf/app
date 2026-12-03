@@ -6,9 +6,6 @@
 | 28 Nov 09:41 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 28 Nov 09:44 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 28 Nov 09:53 | fixer | attempt | t09_page_furniture -> lead (0/? moved) |
-| 29 Nov 18:05 | fixer | build-engine | started |
-| 29 Nov 18:05 | fixer | build-engine | engine unchanged, compile skipped |
-| 29 Nov 18:12 | fixer | attempt | 18_displacement -> partial (2/26 moved) |
 | 29 Nov 18:12 | fixer | attempt | 60_text_column_right_edge -> error |
 | 29 Nov 19:02 | ? | attempt | 04_chars_missing -> lead (0/? moved) |
 | 29 Nov 19:22 | fixer | claim | fixer claimed the slot |
@@ -390,19 +387,22 @@
 | 03 Dec 06:22 | baseline | build-engine | started |
 | 03 Dec 06:22 | baseline | build-engine | engine built in 36s |
 | 03 Dec 06:38 | baseline | attempt | 18_displacement -> lead (0/214 moved) |
-| 03 Dec 07:19 | fixer | claim | fixer claimed the slot |
-| 03 Dec 07:32 | fixer | build-engine | started |
-| 03 Dec 07:32 | fixer | build-engine | engine unchanged, compile skipped |
-| 03 Dec 07:37 | fixer | build-engine | started |
-| 03 Dec 07:37 | fixer | build-engine | engine unchanged, compile skipped |
-| 03 Dec 07:41 | fixer | build-engine | started |
-| 03 Dec 07:41 | fixer | build-engine | engine unchanged, compile skipped |
-| 03 Dec 07:45 | fixer | build-engine | started |
-| 03 Dec 07:45 | fixer | build-engine | engine unchanged, compile skipped |
+| 03 Dec 06:58 | fixer | claim | fixer claimed the slot |
+| 03 Dec 07:22 | fixer | build-engine | started |
+| 03 Dec 07:23 | fixer | build-engine | engine built in 35s |
+| 03 Dec 07:34 | fixer | build-engine | started |
+| 03 Dec 07:34 | fixer | build-engine | engine unchanged, compile skipped |
+| 03 Dec 07:39 | fixer | build-engine | started |
+| 03 Dec 07:39 | fixer | build-engine | engine unchanged, compile skipped |
+| 03 Dec 07:44 | fixer | build-engine | started |
+| 03 Dec 07:44 | fixer | build-engine | engine unchanged, compile skipped |
+| 03 Dec 07:44 | fixer | build-engine | started |
+| 03 Dec 07:44 | fixer | build-engine | engine unchanged, compile skipped |
 | 03 Dec 07:49 | fixer | build-engine | started |
 | 03 Dec 07:49 | fixer | build-engine | engine unchanged, compile skipped |
-| 03 Dec 07:53 | fixer | build-engine | started |
-| 03 Dec 07:53 | fixer | build-engine | engine unchanged, compile skipped |
+| 03 Dec 07:52 | fixer | build-engine | started |
+| 03 Dec 07:52 | fixer | build-engine | engine unchanged, compile skipped |
 | 03 Dec 07:55 | fixer | build-engine | started |
 | 03 Dec 07:55 | fixer | build-engine | engine unchanged, compile skipped |
-| 03 Dec 08:01 | fixer | attempt | content-present-wholly-displaced -> error (0/43 moved) |
+| 03 Dec 07:58 | fixer | build-engine | started |
+| 03 Dec 07:59 | fixer | build-engine | engine built in 35s |
