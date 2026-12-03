@@ -10,7 +10,7 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 13:12 |
-| ended | 15:05 |
+| ended | 15:39 |
 | how it ended | forced |
 | plan | - |
 

@@ -1,22 +1,22 @@
 {
- "agents": [
-  "18_dA-01",
-  "60_tB-01"
- ],
- "attempts": 1,
- "class": "45_char_accuracy",
- "docs_improved": 6,
- "ended": "15:05",
- "ended_ts": 1796290507.7206328,
- "kept": 1,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "14:01",
- "started_ts": 1796286699.911446,
- "counted": [
-  [
-   "45_char_accuracy",
-   6
+  "agents": [
+    "18_dA-01",
+    "60_tB-01"
+  ],
+  "attempts": 1,
+  "class": "45_char_accuracy",
+  "docs_improved": 6,
+  "ended": "15:39",
+  "ended_ts": 1796292583.9082153,
+  "kept": 1,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "15:15",
+  "started_ts": 1796291111.7635489,
+  "counted": [
+    [
+      "45_char_accuracy",
+      6
+    ]
   ]
- ]
 }
