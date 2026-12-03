@@ -3,14 +3,14 @@
   "carrA-01",
   "18_dB-02"
  ],
- "attempts": 2,
+ "attempts": 1,
  "class": "18_displacement",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "21:10",
+ "ended_ts": 1796312421.4581861,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "19:54",
+ "started": "20:26",
  "started_ts": 1796307856.1913357
 }
