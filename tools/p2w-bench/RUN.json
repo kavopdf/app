@@ -1,14 +1,15 @@
 {
  "started_ts": 1796261308.7542815,
  "started": "06:58",
- "ended_ts": null,
- "ended": null,
+ "ended_ts": 1796265648.5481315,
+ "ended": "08:10",
  "class": "",
  "attempts": 0,
  "kept": 0,
  "docs_improved": 0,
  "agents": [
-  "pageA-01"
+  "pageA-01",
+  "patch-landing-review-01"
  ],
  "obstacles_cleared": 0,
  "needs_human": 0

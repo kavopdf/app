@@ -198,3 +198,4 @@
 | 03 Dec 06:43 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 03 Dec 07:19 | fixer | slot claimed - fixer running |
 | 03 Dec 08:01 | fixer | attempt content-present-wholly-displaced -> error (0/43 moved) |
+| 03 Dec 08:10 | fixer | slot FORCED released - see INCIDENTS.md for why |
