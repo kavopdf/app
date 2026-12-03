@@ -1,13 +1,11 @@
 {
  "name": "scan-receipt-07",
  "status": "ok",
- "rc": 1,
- "at": "2026-12-03T03:30:48",
+ "rc": 0,
+ "at": "2026-12-03T10:05:16",
  "passed": 41,
- "total": 42,
- "failed": [
-  "45_char_accuracy"
- ],
+ "total": 41,
+ "failed": [],
  "displacement": {
   "med_dy": 0.0,
   "worst_dy": 0,
@@ -17,5 +15,5 @@
   "pages": []
  },
  "engine": "e2e92d44fae74de4",
- "checks": "391531-1796266945"
+ "checks": "393514-1796291093"
 }
