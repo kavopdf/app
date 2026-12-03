@@ -1,11 +1,11 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
-  "fixer_doing": "running 42 Google checks on the exported PDFs",
-  "fixer_doing_since": 1796270454.9502833,
+  "fixer_doing": "corpus-slice: 34 of 34 converted",
+  "fixer_doing_since": 1796270970.6132932,
   "fixer_engine_at_claim": "0c4c3cb",
-  "fixer_last_beat": 1796270454.9502842,
-  "fixer_started": 1796267988.4878066,
+  "fixer_last_beat": 1796270970.613294,
+  "fixer_started": 1796270571.26012,
   "history": [
     {
       "at": "2026-12-01 15:58",
