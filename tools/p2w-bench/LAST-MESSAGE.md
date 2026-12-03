@@ -1,24 +1,11 @@
 **Stage: `classify`** - the Google measurement is complete, so this run regenerated the capability table and committed it.
 
-<<<<<<< HEAD
-244 documents measured through Google: 236 scored, 8 refused on page count. 60 pass every check offered, 176 fail at least one.
-=======
 **03 Dec 2026 · slot 19:54 → running IST · 44 min**
->>>>>>> b8c400e2 (report 03dec 20:0x: Google charges 23/24 of an exact line box; pitch-in-box refuted in Google on bus-timetable; carrier-merge mechanism found (patch saved, not landed))
 
 **What this run changed.** The LibreOffice half was one document short: a single pair still carried a LibreOffice result from an older engine, so the two halves were not both on the engine in the tree. That document was reconverted on engine `e2e92d44fae74de4` and re-measured. Both halves now read 236 of 236 pairs.
 
 Top five failing checks, Google side:
 
-<<<<<<< HEAD
-| check | documents |
-|---|---:|
-| `18_displacement` | 122 |
-| `04_chars_missing` | 67 |
-| `60_text_column_right_edge` | 58 |
-| `59_shape_anchor` | 54 |
-| `45_char_accuracy` | 42 |
-=======
 | Check-instances passing | **9629** of 10285 (93.6%) on 236 documents |
 | Check-instances still failing | **656** |
 | Kept attempts vs documents clean | **2** classes with a kept attempt, **60** documents clean - a kept attempt is progress inside a class, not a finished document |
@@ -43,13 +30,9 @@ Top five failing checks, Google side:
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 20:36 | **lead** | 0/122 | Google law measured: charges 23/24 of an exact line box (0.9583 at 14.4/72/144pt), w:before 1:1, sub-floor box charged a 0.069em floor. Pitch-in-box corrected x24/23 REFUTED in Google on bus-timetable |
->>>>>>> b8c400e2 (report 03dec 20:0x: Google charges 23/24 of an exact line box; pitch-in-box refuted in Google on bus-timetable; carrier-merge mechanism found (patch saved, not landed))
 
 Pass every check offered: LibreOffice 94 of 236, Google 60 of 236.
 
-<<<<<<< HEAD
-**Next:** the classifier cron groups the 176 failing documents into classes. This cron stops here - it does not classify and does not touch engine code.
-=======
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ### The run before this one said
@@ -1014,4 +997,3 @@ together.
 Land the carrier-merge patch first - it is cheap, verified, and it decides whether two open documents
 draw the right number of pages. Then take the 0.069 em floor to a body-paragraph document, not a table
 cell, with the four-minute Google loop this run proved.
->>>>>>> b8c400e2 (report 03dec 20:0x: Google charges 23/24 of an exact line box; pitch-in-box refuted in Google on bus-timetable; carrier-merge mechanism found (patch saved, not landed))
