@@ -1,10 +1,10 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
-  "fixer_doing": "relay: writing the report",
-  "fixer_doing_since": 1796267992.3370113,
+  "fixer_doing": "running 42 Google checks on the exported PDFs",
+  "fixer_doing_since": 1796270454.9502833,
   "fixer_engine_at_claim": "0c4c3cb",
-  "fixer_last_beat": 1796267992.337012,
+  "fixer_last_beat": 1796270454.9502842,
   "fixer_started": 1796267988.4878066,
   "history": [
     {

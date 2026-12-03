@@ -4198,3 +4198,51 @@
 {"t": 1796268023.1830654, "ist": "08:50:23", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796268023.543716, "ist": "08:50:23", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796268025.5397496, "ist": "08:50:25", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796268389.7820363, "ist": "08:56:29", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796268411.053261, "ist": "08:56:51", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796268413.4753976, "ist": "08:56:53", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796268416.151711, "ist": "08:56:56", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796268437.4621272, "ist": "08:57:17", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1796268440.361303, "ist": "08:57:20", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1796268448.5753784, "ist": "08:57:28", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1796268472.9635901, "ist": "08:57:52", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1796268475.7557707, "ist": "08:57:55", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1796268481.566699, "ist": "08:58:01", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
+{"t": 1796268503.7693243, "ist": "08:58:23", "ev": "beat", "d": "corpus-slice: 110 of 228 converted"}
+{"t": 1796268511.8722372, "ist": "08:58:31", "ev": "beat", "d": "corpus-slice: 120 of 228 converted"}
+{"t": 1796268514.057085, "ist": "08:58:34", "ev": "beat", "d": "corpus-slice: 130 of 228 converted"}
+{"t": 1796268527.3515253, "ist": "08:58:47", "ev": "beat", "d": "corpus-slice: 140 of 228 converted"}
+{"t": 1796268568.4720767, "ist": "08:59:28", "ev": "beat", "d": "install-gate timed out, inspecting"}
+{"t": 1796268673.8335373, "ist": "09:01:13", "ev": "beat", "d": "corpus-slice: 10 of 65 converted"}
+{"t": 1796268693.3634524, "ist": "09:01:33", "ev": "beat", "d": "corpus-slice: 20 of 65 converted"}
+{"t": 1796268695.1496239, "ist": "09:01:35", "ev": "beat", "d": "corpus-slice: 30 of 65 converted"}
+{"t": 1796268696.856576, "ist": "09:01:36", "ev": "beat", "d": "corpus-slice: 40 of 65 converted"}
+{"t": 1796268711.971133, "ist": "09:01:51", "ev": "beat", "d": "corpus-slice: 50 of 65 converted"}
+{"t": 1796268712.184494, "ist": "09:01:52", "ev": "beat", "d": "corpus-slice: 60 of 65 converted"}
+{"t": 1796268712.4065497, "ist": "09:01:52", "ev": "beat", "d": "corpus-slice: 65 of 65 converted"}
+{"t": 1796268742.2668283, "ist": "09:02:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796268742.987397, "ist": "09:02:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796268743.6843238, "ist": "09:02:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796268744.4093564, "ist": "09:02:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796269862.4739943, "ist": "09:21:02", "ev": "beat", "d": "applying guarded page-top patch and building"}
+{"t": 1796269866.6432009, "ist": "09:21:06", "ev": "beat", "d": "guarded patch applied, building engine"}
+{"t": 1796269942.2919476, "ist": "09:22:22", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796269960.872481, "ist": "09:22:40", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796269963.5564086, "ist": "09:22:43", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796269966.4604774, "ist": "09:22:46", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796269991.7617667, "ist": "09:23:11", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1796269994.3889985, "ist": "09:23:14", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1796270005.0519943, "ist": "09:23:25", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1796270029.748827, "ist": "09:23:49", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1796270031.9730513, "ist": "09:23:51", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1796270042.6496718, "ist": "09:24:02", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
+{"t": 1796270065.4873867, "ist": "09:24:25", "ev": "beat", "d": "corpus-slice: 110 of 228 converted"}
+{"t": 1796270079.572575, "ist": "09:24:39", "ev": "beat", "d": "corpus-slice: 120 of 228 converted"}
+{"t": 1796270081.8422797, "ist": "09:24:41", "ev": "beat", "d": "corpus-slice: 130 of 228 converted"}
+{"t": 1796270097.1686602, "ist": "09:24:57", "ev": "beat", "d": "corpus-slice: 140 of 228 converted"}
+{"t": 1796270175.5301797, "ist": "09:26:15", "ev": "beat", "d": "converted 2 docs, staging for Google"}
+{"t": 1796270225.6272066, "ist": "09:27:05", "ev": "beat", "d": "Google PDFs exported, collecting checks"}
+{"t": 1796270235.2252178, "ist": "09:27:15", "ev": "beat", "d": "converting full corpus on patched engine (j8)"}
+{"t": 1796270454.9493282, "ist": "09:30:54", "ev": "beat", "d": "running 42 Google checks on the exported PDFs"}
+{"t": 1796270566.0595825, "ist": "09:32:46", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796270568.3990958, "ist": "09:32:48", "ev": "beat", "d": "attempt.py: recording an attempt"}

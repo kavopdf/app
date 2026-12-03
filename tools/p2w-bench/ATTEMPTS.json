@@ -885,16 +885,9 @@
   ]
  },
  "47_margins": {
-  "attempts": 27,
+  "attempts": 28,
   "first_seen": 1794518680.890611,
   "history": [
-   {
-    "at": "2026-11-20 15:08",
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "CORRECTED 15:25 - the claim this row was first recorded with was wrong. The 'ungated' build turned out to be a NO-OP: the line it changed is semantically identical to HEAD's, so the docx it produced is HEAD's docx. What was read as '392 1.61 -> 0.06' is therefore HEAD's own score, not the patch's, and HEAD already reads 0.06 where RANKING.csv says 1.61. Measured directly on a pristine HEAD build: 392 share@5 = 0.06 and 42 of 42 checks PASS, while benchmarks/RANKING.csv carries 1.61 and both gverify tables carry a 47_margins FAIL for it. 360 reads 34.18 on HEAD against 34.43 in RANKING. No engine change was kept: the patch does nothing. See FINDINGS/47_margins-STALE-TABLES-152500.md.",
-    "total": 26
-   },
    {
     "at": "2026-11-20 20:28",
     "moved": 0,
@@ -1065,7 +1058,29 @@
     "outcome": "lead",
     "reason": "corpus-wide ratchet: all 213 documents re-measured on the engine that carries this class's kept fix; regress.py --check PASS in both formats (no document worse, google-safe clean). 0 moved this run - ",
     "total": null
+   },
+   {
+    "at": "2026-12-03 09:32",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "PAGE-TOP-MARGIN-GUARDED patch applied + engine rebuilt: 416_many_tiny_pages and 412_page_labels_roman both 40/42 -> 42/42 in Google (measured via verify_google.py on Google's exported PDF). Not landed",
+    "total": null
    }
+  ],
+  "last": null,
+  "last_engine": "bfc81901+9e4683a322",
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "PAGE-TOP-MARGIN-GUARDED patch applied + engine rebuilt: 416_many_tiny_pages and 412_page_labels_roman both 40/42 -> 42/42 in Google (measured via verify_google.py on Google's exported PDF). Not landed: corpus stamp stale (corpus-convert calls the 8 zero-text image-only PDFs failures), so gverify --collect refuses, and score-slice (~43 min) did not fit the slot. See FINDINGS/PAGE-TOP-PATCH-TAKES-TWO-DOCS-TO-42-OF-42-IN-GOOGLE-03DEC-fixer.md",
+  "reasons": [
+   "PAGE-TOP-MARGIN-GUARDED patch applied + engine rebuilt: 416_many_tiny_pages and 412_page_labels_roman both 40/42 -> 42/42 in Google (measured via verify_google.py on Google's exported PDF). Not landed: corpus stamp stale (corpus-convert calls the 8 zero-text image-only PDFs failures), so gverify --collect refuses, and score-slice (~43 min) did not fit the slot. See FINDINGS/PAGE-TOP-PATCH-TAKES-TWO-DOCS-TO-42-OF-42-IN-GOOGLE-03DEC-fixer.md"
   ]
  },
  "53_embedded_faces": {
