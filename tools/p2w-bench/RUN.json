@@ -1,6 +1,7 @@
 {
  "agents": [
-  "ExplA-01"
+  "ExplA-01",
+  "ExplA-02"
  ],
  "attempts": 2,
  "class": "18_displacement",

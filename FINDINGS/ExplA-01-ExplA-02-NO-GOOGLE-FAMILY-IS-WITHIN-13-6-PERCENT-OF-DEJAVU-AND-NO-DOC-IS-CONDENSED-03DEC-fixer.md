@@ -61,3 +61,30 @@ because both are wider than Arial and would have made the text longer, not short
 3. Whether Google Docs uses hhea, typo or win metrics for line height. All three were computed for
    Arial and they diverge (1.1499 / 1.0884 / 1.1172). If Docs uses win metrics, every vertical
    delta above changes.
+
+## The refutation test was run: NO document uses a Condensed face
+
+The second agent of this run was given the one question that would open or close the font wall -
+whether any corpus PDF is set in a Condensed DejaVu face, which at 0.9757 against Arial would be a
+legal metric-identical rename. It could not see the corpus (a sub-agent gets its own sandbox), so it
+returned `not measured` rather than guessing and shipped a tested read-only analyzer. **The run then
+ran that analyzer itself on the real corpus**, `page.get_fonts(full=True)` per page over all 214:
+
+| | |
+|:--|--:|
+| PDFs found / readable | 214 / 214 |
+| documents carrying any DejaVu face | **76** |
+| documents carrying a **Condensed** DejaVu face | **0** |
+
+Every DejaVu BaseFont in the corpus is a regular or Book weight: `DejaVuSans` 69 documents,
+`DejaVuSans-Bold` 66, `DejaVuSerif` 32, `DejaVuSerif-Bold` 17, `DejaVuSansMono` 14,
+`DejaVuSerif-Italic` 12, plus two single-document Book spellings.
+
+**So the font wall is complete and closed.** For all 76 documents the only two levers that could
+close `60_text_column_right_edge` and `47_margins` are refused by design, and no third lever exists
+in the corpus. That is the answer to "why does this class never converge", and it is measured rather
+than argued. It also means the previous count of 68 DejaVu documents was low by eight.
+
+The one live case left is `DejaVuSansMono -> Courier New` at 0.9968 on width, mono to mono - it
+needs the `SAME_FACE` entry added with a proof obligation, and `prove_checks.py` asserts every entry
+against `DocxWriter.BASE14`.

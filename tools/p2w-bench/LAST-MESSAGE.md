@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 06:01 → running IST · 38 min**
+**03 Dec 2026 · slot 06:01 → running IST · 41 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -57,6 +57,26 @@
 
 ### The run before this one said
 
+> # Why nothing moved
+>
+> **Because the one repair that does move a document was finished with 35 minutes left, and landing it
+> needs about 50.**
+>
+> The page-top gap is root-caused and the repair is measured, twice over: by hand on the shipped bytes
+> and then through the built engine. `416_many_tiny_pages` and `412_page_labels_roman` both go
+> **40/42 → 42/42 in Google** on the patched engine, every page inside tolerance. That patch is
+> `PATCHES/PAGE-TOP-MARGIN-03DEC.patch`, and it is not in `app/` because the engine fingerprint moves
+> with it: the LibreOffice table and the `.txt` table then both have to be re-measured and re-stamped,
+> which is `score-slice.py` to DONE (~43 min) plus `restamp_txt.py --run --apply`. `regress.py --check`
+> refused it as an unmeasured engine, and it was right to — non-negotiable 2 says an unmeasured change
+> is not a pass. Committing it would have been the exact thing the gate exists to stop.
+>
+> So this run is two leads and a patch, not a keep. What is different from every earlier run on this
+> class is that the next one does not have to find the mechanism: it is measured 1:1 on two documents,
+> both candidate repairs that fail are recorded with their numbers, and the landing sequence is written
+> down. A run that starts from this patch lands two documents in about fifty minutes.
+>
+>
 >
 >
 > **Nothing landed, and the slot spent itself separating two levers the last run had merged.**
@@ -98,14 +118,16 @@
 > rejects only control characters, so U+FFFD is accepted as the page's own text. Two of the three
 > candidate repairs built and were measured inert; the third needs a `PDFont` encoding accessor that
 > did not compile on the first try, and it was reverted rather than left unverified in the tree.
+>
+> Accounts share 12% of their significant words - a different account (the cut is 50%).
 
-Accounts share 12% of their significant words - a different account (the cut is 50%).
+Accounts share 35% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2.7 h ago** |
+| Measured | **2.8 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -117,14 +139,15 @@ Accounts share 12% of their significant words - a different account (the cut is 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
 | `ExplA-01` | measure which Google-carried font family is closest  | 06:39 | - | - |
+| `ExplA-02` | run the Condensed-face refutation test on the corpus | 06:42 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 06:01 → running · 38 min |
+| Slot window | 06:01 → running · 41 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 73 |
+| Tool beats | 77 |
 | Longest silence | **10.0 min** — from 06:10:52, after `attempt.py: recording an attempt` |
 | Silences over 2 min | 4 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
@@ -136,9 +159,9 @@ Accounts share 12% of their significant words - a different account (the cut is 
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **6 min** | `####` |
 | build - compiling the engine | **9 min** | `#####` |
-| fix - diagnose and change the engine | **12 min** | `#######` |
+| fix - diagnose and change the engine | **12 min** | `######` |
 | record - attempt, handoff, class rows | **2 min** | `#` |
-| report - the report and the chain | **0 min** | `#` |
+| report - the report and the chain | **2 min** | `#` |
 | other - not attributed to a tool | **8 min** | `#####` |
 
 The unattributed row is 7 distinct beat(s) that matched no phase. They said:
@@ -158,7 +181,7 @@ The unattributed row is 7 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below. APPLY THE PAGE-TOP PATCH FIRST - it is measured twice and costs ~50 min to land. git apply PATCHES/PAGE-TOP-MARGIN-03DEC.patch, then corpus-convert.py --force, score-slice.py to DONE, rank.py, regress.py --stamp --only docx, restamp_txt.py --run --apply, regress.py --check. It takes 416_many_tiny_pages and 412_page_labels_roman to 42/42 in Google on the built engine (both 40/42 today) and pays the page-top gap down on every multi-page document whose first line sits below the sheet's top edge. Do not re-derive the mechanism - FINDINGS/GOOGLE-DROPS-THE-PAGE-TOP-GAP-AND-THE-SECTION-MARGIN-RESTORES-IT-03DEC-fixer.md has the 1:1 measurement on two documents and both refuted repairs. DO NOT take 60_text_column_right_edge or 47_margins: every document failing only those declares DejaVu, and both levers are refused by design (53 SAME_FACE demands metric-identical; google_safe.py lists w:spacing as ignored) - see FINDINGS/ExplA-01-GOOGLE-CARRIED-FAMILIES-ARE-AT-BEST-13-6-PERCENT-OFF-DEJAVU-03DEC-fixer.md. The one live font case is DejaVuSansMono -> Courier New at 0.9968 width, mono to mono, and it needs the corpus BaseFont names read first. After the patch, the next class is 18_displacement FILTERED to documents that declare only Google-carried faces: 4 of them, med_dy inside +-3.6 pt with no drift. INSTRUMENT: RUN.json's attempt counter disagreed with the ledger (3 vs 2) because a rebase merged two runs' RUN.json and the newer started_ts window over-counted; re-derived to 2. It is a derived value, so a merge can make it wrong again - report.py's self-check catches it.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below. APPLY THE PAGE-TOP PATCH FIRST - it is measured twice and costs ~50 min to land. git apply PATCHES/PAGE-TOP-MARGIN-03DEC.patch, then corpus-convert.py --force, score-slice.py to DONE, rank.py, regress.py --stamp --only docx, restamp_txt.py --run --apply, regress.py --check. It takes 416_many_tiny_pages and 412_page_labels_roman to 42/42 in Google on the built engine (both 40/42 today) and pays the page-top gap down on every multi-page document whose first line sits below the sheet's top edge. Do not re-derive the mechanism - FINDINGS/GOOGLE-DROPS-THE-PAGE-TOP-GAP-AND-THE-SECTION-MARGIN-RESTORES-IT-03DEC-fixer.md has the 1:1 measurement on two documents and both refuted repairs. DO NOT take 60_text_column_right_edge or 47_margins: the font wall is now CLOSED by measurement - zero of the 214 PDFs use a Condensed DejaVu face and 76 carry a DejaVu face, so no legal metric-identical rename exists (FINDINGS/ExplA-01-ExplA-02-NO-GOOGLE-FAMILY-IS-WITHIN-13-6-PERCENT-OF-DEJAVU-AND-NO-DOC-IS-CONDENSED-03DEC-fixer.md). The one live case is DejaVuSansMono -> Courier New at 0.9968 width, mono to mono, which needs a SAME_FACE entry with a proof obligation. After the patch, the next class is 18_displacement FILTERED to documents that declare only Google-carried faces: 4 of them, med_dy inside +-3.6 pt with no drift. INSTRUMENT: RUN.json's attempt counter disagreed with the ledger (3 vs 2) because a rebase merged two runs' RUN.json and the newer started_ts window over-counted; re-derived to 2. It is a derived value, so a merge can make it wrong again - report.py's self-check catches it.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
