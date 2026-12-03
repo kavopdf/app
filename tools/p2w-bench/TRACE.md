@@ -404,5 +404,5 @@
 | 04 Dec 00:59 | fixer | claim | fixer claimed the slot |
 | 04 Dec 01:30 | fixer | attempt | 04_chars_missing -> lead (0/? moved) |
 | 04 Dec 01:34 | fixer | claim | fixer claimed the slot |
-| 04 Dec 01:52 | fixer | claim | fixer claimed the slot |
-| 04 Dec 02:36 | fixer | attempt | 04_chars_missing -> lead (0/? moved) |
+| 04 Dec 02:17 | fixer | claim | fixer claimed the slot |
+| 04 Dec 02:32 | fixer | attempt | 18_displacement -> lead (0/? moved) |

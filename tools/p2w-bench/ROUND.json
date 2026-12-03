@@ -1,11 +1,9 @@
 {
-  "baseline_started": 0,
+  "baseline_started": 1796330248.7407234,
   "classifier_started": 0,
-  "fixer_doing": "committing report",
-  "fixer_doing_since": 1796332126.6943893,
   "fixer_engine_at_claim": "bfc81901",
-  "fixer_last_beat": 1796332126.69439,
-  "fixer_started": 1796331989.8107011,
+  "fixer_last_beat": 1796331715.5420196,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-01 15:58",

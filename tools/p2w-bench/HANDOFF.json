@@ -222,27 +222,27 @@
    "text": "agent landed: 04_chars_missing / B -> FINDINGS/ANCHORED-TEXT-BOX-TEXT-IS-INVISIBLE-TO-GOOGLE-04DEC-fixer.md"
   },
   {
-   "at": "02:36",
-   "text": "attempt 17 on 04_chars_missing -> lead"
+   "at": "02:32",
+   "text": "attempt 221 on 18_displacement -> lead"
   },
   {
-   "at": "02:38",
-   "text": "agent deployed: 04_chars_missing / A - prove or refute hoisting wps:txbx text into the flow at anchorShape() - PROVEN 3"
+   "at": "02:32",
+   "text": "agent deployed: 18_displacement / eng - the exact engine site that emits a text box as an anchor, and the smallest patch"
   },
   {
-   "at": "02:38",
-   "text": "agent deployed: 04_chars_missing / B - classify the 45 scored wps:txbx documents hoistable vs refused - 1128/1410 shape"
+   "at": "02:32",
+   "text": "agent deployed: 18_displacement / census - how many documents become CLEAN if the text-box construct is fixed, and what it "
   },
   {
-   "at": "02:38",
-   "text": "agent landed: 04_chars_missing / A -> FINDINGS/txbx-01-TEXTBOX-HOIST-PROVEN-AND-CENSUS-04DEC-fixer.md"
+   "at": "02:32",
+   "text": "agent landed: 18_displacement / eng -> FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md"
   },
   {
-   "at": "02:38",
-   "text": "agent landed: 04_chars_missing / B -> FINDINGS/txbx-01-TEXTBOX-HOIST-PROVEN-AND-CENSUS-04DEC-fixer.md"
+   "at": "02:32",
+   "text": "agent landed: 18_displacement / census -> FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 1 item(s) you can close - run pending.py and take them in its order before the class below. land the carrier-merge patch (needs full corpus conversion + regress.py --check), then re-test the sub-floor 0.069 em box charge on a body-paragraph document (not a table cell) with the proven 4-minute Google loop",
+ "next": "Take the per-row ramp, not another constant: track the running laid height against rowEdge[r]-rowEdge[0] and charge each row's box the difference. Acceptance test: beat n_out 28 on table-with-no-header-row with probe-docx.sh (18 s an arm) before any corpus pass. FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md has the arithmetic.",
  "agents": [
   {
    "id": "18-AG-01",
@@ -475,41 +475,36 @@
    "landed_at": "2026-12-04T01:30"
   },
   {
-   "id": "04_cA-01",
-   "class": "04_chars_missing",
-   "angle": "A",
-   "question": "prove or refute hoisting wps:txbx text into the flow at anchorShape() - PROVEN 35/42 to 42/42 on doc 65, 1059 to 1605 chars vs 1593",
-   "expected": "01:56",
-   "deployed": "02:38",
+   "id": "18_deng-01",
+   "class": "18_displacement",
+   "angle": "eng",
+   "question": "the exact engine site that emits a text box as an anchor, and the smallest patch that emits it as a flow paragraph",
+   "expected": "02:22",
+   "deployed": "02:32",
    "status": "landed",
-   "finding": "FINDINGS/txbx-01-TEXTBOX-HOIST-PROVEN-AND-CENSUS-04DEC-fixer.md",
-   "deployed_at": "2026-12-04T02:38",
-   "landed_at": "2026-12-04T02:38"
+   "finding": "FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md",
+   "deployed_at": "2026-12-04T02:32",
+   "landed_at": "2026-12-04T02:32"
   },
   {
-   "id": "04_cB-02",
-   "class": "04_chars_missing",
-   "angle": "B",
-   "question": "classify the 45 scored wps:txbx documents hoistable vs refused - 1128/1410 shapes hoistable, 38 docs reachable, 31 can clear 04",
-   "expected": "02:08",
-   "deployed": "02:38",
+   "id": "18_dcensus-02",
+   "class": "18_displacement",
+   "angle": "census",
+   "question": "how many documents become CLEAN if the text-box construct is fixed, and what it costs in shape-anchor passes",
+   "expected": "02:22",
+   "deployed": "02:32",
    "status": "landed",
-   "finding": "FINDINGS/txbx-01-TEXTBOX-HOIST-PROVEN-AND-CENSUS-04DEC-fixer.md",
-   "deployed_at": "2026-12-04T02:38",
-   "landed_at": "2026-12-04T02:38"
+   "finding": "FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md",
+   "deployed_at": "2026-12-04T02:32",
+   "landed_at": "2026-12-04T02:32"
   }
  ],
  "run": {
-  "started": "01:52",
-  "ended": null,
-  "ended_how": null
+  "started": "02:17",
+  "ended": "02:33",
+  "ended_how": "forced"
  },
  "history": [
-  {
-   "at": "04:18",
-   "how": "forced",
-   "plan": ""
-  },
   {
    "at": "04:30",
    "how": "forced",
@@ -604,8 +599,13 @@
    "at": "01:36",
    "how": "forced",
    "plan": ""
+  },
+  {
+   "at": "02:33",
+   "how": "forced",
+   "plan": ""
   }
  ],
- "next_class": "",
+ "next_class": "table-with-no-header-row",
  "context": "Google loop WORKS from a fixer pod this run (upload->copy to gdoc->export pdf->verify_google.py). Measured law: Google charges 23/24 of a declared exact line box (14.4/72/144pt all 0.9583); w:before is 1:1; a sub-floor box is charged a 0.069 em floor (0.6pt box at 10pt -> 0.69pt). The pitch-in-box patch, corrected x24/23, is REFUTED on bus-timetable in Google: 41/42 both ways, med_dy 4.2->6.2, worst 5.9->120.1, n_out 155->174. Carrier-merge mechanism found: the cache key cannot see merge-anchor-carriers.py; patch in FINDINGS/carrier-merge-key.patch, verified on a 244-doc rebuild, NOT landed."
 }
