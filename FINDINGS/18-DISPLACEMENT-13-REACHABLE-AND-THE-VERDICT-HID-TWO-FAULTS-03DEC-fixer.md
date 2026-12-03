@@ -231,3 +231,65 @@ Everything needed to answer it is already in the tree: the docx, the source PDF,
 that costs four Drive calls per document (`FINDINGS/GOOGLE-AFTER-NUMBER-IS-REACHABLE-IN-SLOT-03DEC-fixer.md`).
 The acceptance test is narrow and it is written down: `table-with-no-header-row` declares a uniform 350 tw
 on every row, Google lays 18.40 pt on every row, and `18_displacement` on it goes from 28 runs out to 0.
+
+---
+
+# REFUTED IN GOOGLE: both uniform row heights are worse than the alternating one
+
+**Two engine variants built, converted, rendered through Google Docs and scored in this slot.** Both are
+worse than the engine in the tree. The patch is not in the tree; `app/` is reverted and
+`regress.py --check` passes on fingerprint `e2e92d44fae74de4`.
+
+## What was built
+
+The diagnosis above says `rowEdge` alternates 18.0/19.0 for a page whose rules and baselines are a uniform
+18.40, so 16 rows declare 350 tw and 10 declare 370. Two obvious repairs, both guarded on "every row's
+pitch is within one point of the table's average", which leaves genuinely uneven tables
+(`23_timetable_grid_txtpos`, 26 pt header over 40 pt day rows) untouched:
+
+| arm | rule | `table-with-no-header-row` declares |
+|:--|:--|:--|
+| **A** | uniform rows take the table's average pitch, `rowTw` | 358 tw × 26 |
+| **B** | uniform rows take the table's **minimum** pitch | 350 tw × 26 |
+| **control** | unchanged engine | 350 tw × 16, 370 tw × 10 |
+
+B was chosen because the file's own calibration (`DocxWriter.java:6557`) records that Google lays a
+declared 350 at 18.40 pt and a declared 360 at 19.15 — so 350 is the declaration that reproduces the page's
+own 18.40 pitch, and the ten rows declared 370 are the ones laying 0.5 pt too tall.
+
+## The measurement
+
+Each arm converted with the built engine, uploaded, made into a Google Doc, exported to PDF and scored
+against the corpus source with `verify_google.py`. Same instrument, same document, same slot.
+
+| arm | document | passed | `n_out` | budget | worst pt | worst ÷ tol |
+|:--|:--|:--|--:|--:|--:|--:|
+| control | table-with-no-header-row | 46/47 | **28** | 11 | 3.99 | 1.78 |
+| A (358) | table-with-no-header-row | 46/47 | **116** | 11 | 8.09 | 3.61 |
+| B (350) | table-with-no-header-row | 46/47 | **188** | 11 | **137.62** | 53.14 |
+| control | two-tables-stacked-with-no-gap | 46/47 | **5** | 4 | 2.95 | 1.14 |
+| A (358) | two-tables-stacked-with-no-gap | 46/47 | **9** | 4 | 3.69 | 1.65 |
+| B (350) | two-tables-stacked-with-no-gap | 46/47 | **59** | 4 | 7.83 | 3.02 |
+
+**Both repairs make both documents worse, and B makes the table 137 pt short.** No document improved, so
+nothing was kept.
+
+## Why the obvious repair is wrong, and what it means
+
+The calibration in the file is real but it is **not a function of the declaration alone**. Declaring 350 on
+a row that previously declared 370 does not leave the row's height unchanged at the content — the row
+collapses, the whole table above the fold shortens, and every line below it slides up by tens of points.
+So Google's laid row height here is a function of `w:trHeight` *and* the cell's own `w:before`/`w:line`
+together, and shortening one without the other does not hold the row — the exact interaction the file
+already documents at `DocxWriter.java:6974` ("raising `w:before` to the row's own height took 362 from
+41/42 to 42/42"). A pitch repair that touches only `w:trHeight` is therefore incomplete by construction.
+
+**What this refutes:** "the 18.0/19.0 alternation is a rounding artefact, so make it uniform." It is a
+rounding artefact — the model's own average is 368 tw and the page draws 18.40 — and making it uniform is
+still worse, because the alternation is currently compensating for the cell box in a way neither uniform
+value does. The next run must move `w:before` and `w:trHeight` **together**, and the acceptance test is the
+one written above: 350 tw on every row, Google laying 18.40 pt on every row, `n_out` 28 → 0.
+
+**Cost of the refutation:** two builds, two conversions, four Drive calls and four verifier runs, about
+twelve minutes. Cheaper than the 43-minute corpus score it would have cost to discover the same thing after
+a full landing attempt — which is the point of having the Google loop reachable in-slot.
