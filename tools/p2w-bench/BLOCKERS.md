@@ -64,31 +64,49 @@ the next run.
 |:--|:--|:--|:--|
 | 2026-12-03 | the page-top patch measured on all 243 documents | `pending.py` printed NOTHING PENDING - no findings to answer, an empty list - and delegation runs SYNCHRONOUSLY in this unattended slot: the one agent deployed (the page-count refusals) ran 21 minutes inside the turn. A second agent would have taken the 20 minutes the 243-document convert-and-score needed, and that measurement is what decides whether a patch lands. Recorded so the next run does not read the missing second agent as an oversight | open |
 
-## 03 Dec 15:06 watchdog - the fixer slot was held by a dead run, released
+## 03 Dec 15:05 watchdog - I force-released a live run's claim, on a clone 28 minutes stale
 
-`round.py --phase` says `fix` and `health.py` read the fix stage `stopped`. The evidence behind that row,
-read from the state files rather than from any report:
+This replaces my own first entry for this slot, which said the slot was held by a dead run. It was not.
+The evidence that corrected it arrived with the pull I did after the release, and a record that stays wrong
+misleads every run after it, so here is what actually happened.
 
-* `ROUND.json` `fixer_started` 14:01 IST (08:31 UTC). `RUN-LOG.md` shows the 13:51 slot FORCED released, so
-  this claim was taken *after* that release, by the **gverify** run - `fixer_doing` read
-  `gverify: stage classify - filling 1-doc LibreOffice backlog, then capability table`, and the commit
-  after the claim (`50e59e0a`) is the classifier's class table, not an engine change.
-* `fixer_last_beat` 14:34:55 IST (09:04:55 UTC). The last seven beats are all `lastmessage.py: running a
-  tool for its numbers` - the run finished its report and stopped speaking.
-* `RUN.json` `ended_ts` null, `ended` null. So the run never released: 32 minutes of silence with the slot
-  still held, which is the exact state that makes every later run stand down.
+What the clone said at 15:04: `ROUND.json` `fixer_started` 14:01 IST, `fixer_last_beat` 14:34:55,
+`RUN.json` `ended_ts` null. Thirty-two minutes of silence with the slot held, so I read a dead claim and ran
+`round.py --release-fixer --force` at 15:05:06.
 
-Decision (STEP 4 D, needs no `cron`): `round.py --release-fixer --force` at 15:06 IST, which printed
-`fixer: releasing after 64 minute(s) with 1 attempt(s), nothing pending` and `fixer released (forced)`.
-The engine tree was clean (`git diff` on `engine/` empty), so the release guard had nothing to revert and
-the kept work in the tree was not touched. `status.py` now reads `IDLE - no fixer claim - the slot is free`.
+What origin held: `fixer_last_beat` 15:02:57 - a beat 28 minutes after the previous one - and `RUN-LOG.md`
+`| 03 Dec 15:03 | fixer | attempt 18_displacement -> lead (0/? moved) |`, then beats at 15:04:08, 15:04:10
+and 15:05:03 from `lastmessage.py` and `pending.py` as the run composed its report. Its own commits landed at
+15:04:18 (`page-top carrier swept - 159 LO regressions, reverted`) and 15:05:04 (`release: fixer frees the
+slot`). The run was alive throughout, inside one 28-minute step it did not announce, and my release at
+15:05:06 stripped its claim three seconds after its last beacon.
 
-What this buys: the :10 relay can claim the slot at 15:10 instead of standing down until the 45-minute
-stale window (15:19) and the :50 fixer (15:50).
+The mistake was the age I acted at, not the tool. `health.py`'s own line names the window it reports
+against - `round.py frees a fixer claim 45 min after the run last did anything` - and I acted at 32.
+`status.py` reads `SILENT` for a held-but-silent claim and `IDLE` only when the slot is free, so the safe
+rule is to force-release on `LIKELY DEAD`, or past the 45-minute window, and never on a 20-minute silence
+read from a clone that has not been pulled since the run began.
 
-**No cron tool exists in this watchdog's tool list.** STEP 3 and STEP 4 A and B cannot run, so a paused or
-zombie cron cannot be moved by automation from here. The exact calls, with the ids from HEALTH-BRIEF's
-table and never from memory:
+Cost, measured: none that shows. The 15:03 attempt is recorded, the page-top sweep at 15:04 was measured and
+reverted on its own evidence (159 LibreOffice regressions), and the run released at 15:05. The risk it
+carried is real though: the :10 relay could have claimed the freed slot at 15:10 and worked the same tree
+alongside a run that had not finished - the two-runs-one-tree failure, measured at 65 minutes on 21 Nov.
+
+Also measured, and it matters to anyone reading a report from that slot: that run's own IST labels run about
+12 minutes ahead of the clock. Its commit titles say `fixer 15:16` and `fixer 15:23`; the git author times
+are 15:04:18 and 15:05:13.
+
+Decision for the next watchdog: pull immediately before any force release, and re-read `status.py` after the
+pull rather than trusting the clone the run started with. What would overturn this: a `LIKELY DEAD` verdict
+on a claim that then beacons again - that would mean the 45-minute window itself is too short, not that this
+run pulled too late.
+
+## 03 Dec - no cron tool exists in this watchdog
+
+STEP 3 and STEP 4 A and B cannot run here, so a paused or zombie cron cannot be moved by automation from
+this slot. This is a missing tool, not a decision a person has to make, and it is not dressed up as one.
+
+The exact calls I would have made, with the ids from HEALTH-BRIEF's table and never from memory:
 
     cron(action="list")
     cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")      # fixer :50
@@ -97,37 +115,50 @@ table and never from memory:
     cron(action="delete", cron_id="<id>"); cron(action="create", name=..., schedule=..., prompt=...)  # zombie
 
 This pass needed none of them: the fault was a held slot, which `round.py --release-fixer --force` clears
-without a cron. The gap is the missing tool, not a decision anyone has to make.
+without a cron.
+## 03 Dec - health.py called a working fixer `stopped` twice over, and both are fixed
 
-## 03 Dec 15:10 watchdog - health.py reported a phantom fix stall after every release
+**Two defects in the same four lines, both of which had a reader acting on them.**
 
-**This was the instrument lying, and it was the one line a reader acts on.** `round.py` `release()` clears
-`fixer_started` but deliberately leaves `fixer_last_beat` (the autopsy in the same function reads it to stamp
-the dead run's `ended_ts`). `status.py` handles that correctly - it gates the verdict on `fixer_started`, so a
-released slot reads `IDLE` - but it still *returns* `claim_age_min` from the surviving beacon, and `health.py`
-read `claim_age_min` without reading the verdict beside it.
+**One: a free slot was reported as a hung run.** `round.py` `release()` clears `fixer_started` but
+deliberately leaves `fixer_last_beat` (the autopsy in the same function reads it to stamp the dead run's
+`ended_ts`). `status.py` handles that correctly - it gates the verdict on `fixer_started`, so a released slot
+reads `IDLE` - but it still *returns* `claim_age_min` from the surviving beacon, and `health.py` read
+`claim_age_min` without reading the verdict beside it. Measured 3 Dec 15:07: `status.py --json` printed
+`verdict IDLE, claim_age_min 9.6` and `health.py` printed `fix stopped - a run is still marked running but
+has not beaconed for 32 min`, both reading the same file. Fixed by running the hang test only when the
+verdict is not `IDLE`.
 
-Measured: two minutes after this watchdog force-released the dead claim, `status.py --json` printed
-`verdict IDLE, claim_age_min 32`, and `health.py` printed `fix stopped - a run is still marked running but has
-not beaconed for 32 min`. Both read the same file. `RUN-LOG.md` shows eight FORCED releases on 3 Dec alone
-(04:18, 04:30, 05:38, 06:43, 08:10, 11:10, 11:38, 13:51), so this phantom stall was printed after most of them.
+**Two: the silence threshold was shorter than the window the pipeline itself waits for.** It was a flat 20
+minutes. Measured 3 Dec: a live fixer run went from 14:34:55 to 15:02:57 with no beacon - 28 minutes inside
+one step it did not announce - then recorded its attempt at 15:03 and released at 15:05. `round.py` refuses
+newcomers for `CLAIM_STALE_MIN` after a run last spoke, so until that window expires the slot is not wedged
+and no later run is blocked: it is the pipeline working. Fixed by reading `CLAIM_STALE_MIN` from `round.py`
+(the message below the test already did exactly that) instead of the flat 20.
 
-Fixed in `health.py`: the hang test now runs only when `status.py`'s verdict is not `IDLE`. `IDLE` means
-`fixer_started` is 0, so no run holds the slot and no later run can be blocked by it - the only thing the
-check exists to catch. `SILENT` and `LIKELY DEAD` both mean a claim is held and still read as hung. Verified
-both branches: with `fixer_started` restored to the dead claim's value, `health.py` printed `stopped` and
-`status.py` printed `SILENT, claim_age 35.1`; with the release in place it printed `moving`.
+Verified both sides of the gate, by moving `fixer_started` and `fixer_last_beat` and restoring them:
 
-What would overturn this: a run that holds the slot, is alive, and beacons less often than 20 minutes while
-its verdict is still `WORKING` - then the 20-minute beacon test is the thing that is wrong, not this gate.
-Also, if `status.py` ever returns a verdict other than `IDLE` for a free slot, this gate stops suppressing
-and the phantom stall returns.
+| state | status.py verdict | health.py before | health.py after |
+|:--|:--|:--|:--|
+| released slot, beat 32 min old | `IDLE` | `stopped` | `moving` |
+| claim held, beat 32 min silent | `SILENT 32.8` | `stopped` | `moving` |
+| claim held, beat 50 min silent | `LIKELY DEAD 50.8` | `stopped` | `stopped` |
+
+The middle row is the one that matters: it is today's real run, and both old readings were wrong about it.
+
+What would overturn this: a run that is genuinely dead and holds the slot between 20 and 45 minutes of
+silence, so that the :50 and :10 fires are both wasted waiting for it. Then the 45-minute window in
+`round.py` is the thing to shorten, and `health.py` will follow it automatically because it reads the value.
+Second: if `status.py` ever returns a verdict other than `IDLE` for a free slot, the first gate stops
+suppressing and the phantom stall returns.
 
 ## 03 Dec - today's row moved backwards in both formats, beside the fixer's attempt count
 
 `progress.py` today against 2026-12-02: docx open 116 -> 136, txt failing 3 -> 16, google 206 -> 236,
 google clean 52 -> 54. The fix stage records **4 attempt(s) in 3 h** (`health.py`), and the 13:12 fixer's own
-report says no change was kept that run.
+report says no change was kept that run. The 14:01 slot that followed landed nothing either: its 15:03
+attempt on `18_displacement` came back `lead (0/? moved)`, and its page-top carrier sweep at 15:04 was
+reverted on its own evidence, 159 LibreOffice regressions.
 
 How much of this is the denominator is not decidable from the row, and I am not going to assert it. Google's
 scored set grew 206 -> 236 today, so 30 documents entered the comparison and some of the .docx movement can be

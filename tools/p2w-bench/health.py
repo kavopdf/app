@@ -367,18 +367,39 @@ def compute():
         # fixer_started but deliberately leaves fixer_last_beat (the autopsy in that function reads it
         # to stamp the dead run's ended_ts), so claim_age_min keeps ageing after a release while
         # status.py correctly prints IDLE - "no fixer claim - the slot is free". Measured 3 Dec 15:06:
-        # this watchdog force-released a dead claim, and two minutes later health.py printed
-        # "fix stopped - a run is still marked running but has not beaconed for 32 min" against the
-        # same state status.py was calling IDLE. Eight forced releases landed on 3 Dec alone, so the
-        # phantom stall was reported after most of them.
+        # this watchdog force-released a claim, and two minutes later health.py printed "fix stopped -
+        # a run is still marked running but has not beaconed for 32 min" against the same state
+        # status.py was calling IDLE. Forced releases are routine on this pipeline, so the phantom
+        # stall was reported after most of them.
         #
         # IDLE means fixer_started is 0, so no run holds the slot and no later run can be blocked by
         # it - which is the only thing this check exists to catch. SILENT and LIKELY DEAD both mean a
         # claim is held and are still read as hung. If status.py cannot be read at all, st is empty and
         # mins is None, so this stays as silent as it was before.
+        #
+        # AND THE SILENCE HAS TO BE LONGER THAN THE WINDOW THE PIPELINE ITSELF WAITS FOR. This was a
+        # flat 20 minutes. Measured 3 Dec: a live fixer run went from 14:34:55 to 15:02:57 with no
+        # beacon - 28 minutes inside one step it did not announce - then recorded its attempt at 15:03
+        # and released at 15:05. At 20 minutes this row read `stopped` about a run that was working,
+        # and this watchdog acted on it and force-released a live claim 13 minutes before round.py's
+        # own window would have freed it. round.py refuses newcomers for CLAIM_STALE_MIN after a run
+        # last spoke, so until that window expires the slot is not wedged and no later run is blocked:
+        # it is the pipeline working. The limit is READ from round.py, not copied, exactly as the
+        # message below already does it.
+        _limit = 45
+        try:
+            # Loaded by path, not by `import round`: a module called `round` on sys.path is one
+            # bad day from shadowing the builtin this file calls on almost every line.
+            import importlib.util as _ilu
+            _spec = _ilu.spec_from_file_location("_roundmod", os.path.join(HERE, "round.py"))
+            _mod = _ilu.module_from_spec(_spec)
+            _spec.loader.exec_module(_mod)
+            _limit = int(_mod.CLAIM_STALE_MIN.get("fixer", 45))
+        except Exception:
+            pass
         if st.get("verdict") != "IDLE":
             mins = st.get("beacon_age_min") or st.get("claim_age_min")
-            if isinstance(mins, (int, float)) and mins > 20:
+            if isinstance(mins, (int, float)) and mins > _limit:
                 hung = round(mins)
     except Exception:
         pass
