@@ -1,42 +1,33 @@
-**Google verify - run report**
+# gverify — 03 Dec, 06:29 IST
 
-Stage: **measure-google**. The corpus is 214 documents; 129 now carry a Google result, 121 of them scored and 8 refused on page count. Next step: measure 20 more through Google.
+**The Google side is finished.** `gverify.py --report` now reads **214 verified, 206 scored, 8 refused** (page count). `--plan` has nothing left to hand out.
 
-**What this pass added.** Sixty-one documents went through the renderer the users open this run - upload, convert to a Google Doc, export to PDF, then the 42 checks. Every one of them scored or was refused; none were skipped. Each Google Doc was deleted after its export, so the verify folder is empty again.
+## What the corpus looks like now
 
-**Measured so far**
-
-| | count |
+| | |
 |---|---:|
-| measured through Google | 129 |
-| pass every check offered | 33 |
-| fail at least one check | 88 |
-| refused - page count did not match | 8 |
+| verified through Google | 214 |
+| scored | 206 |
+| refused (page count) | 8 |
+| pass every check offered | 52 |
+| fail at least one check | 154 |
 
-**The checks that cost the most documents** (a document can fail several)
+## The five checks that cost the most documents
 
-| check | documents |
+| check | documents failing |
 |---|---:|
-| `18\_displacement` | 53 |
-| `04\_chars\_missing` | 34 |
-| `60\_text\_column\_right\_edge` | 33 |
-| `59\_shape\_anchor` | 32 |
-| `13\_text\_colours` | 23 |
-| `47\_margins` | 19 |
-| `45\_char\_accuracy` | 19 |
-| `17\_matched\_runs` | 17 |
+| `18\_displacement` | 107 |
+| `04\_chars\_missing` | 54 |
+| `59\_shape\_anchor` | 49 |
+| `60\_text\_column\_right\_edge` | 48 |
+| `13\_text\_colours` | 32 |
 
-**The capability table - Google Docs against LibreOffice, same source PDF, same instrument**
+`45\_char\_accuracy` sits on the same 32.
 
-| | of 206 documents |
-|---|---:|
-| pass every check in LibreOffice | 88 |
-| pass every check in Google Docs | 52 |
-| Google half measured on the engine in the tree | 121 |
-| LibreOffice half measured on the engine in the tree | 47 |
+## Stage
 
-Engine in the tree: `e2e92d44fae74de4`. Read a row as "a construct Google drops" only for the 47 pairs where both halves were measured on this engine; the other LibreOffice halves describe a .docx an older engine wrote.
+`stage.py` reads **classify**: measured 214 through Google, 206 scored, 8 refused, 154 failing, next is to classify those 154 failing documents.
 
-The widest gaps are all one direction. Google loses text the source had (`04\_chars\_missing`, 54 against 2 in LibreOffice), runs past the column edge (`60\_text\_column\_right\_edge`, 48 against 15), drops colour (`13\_text\_colours`, 32 against 1) and puts content on the wrong baseline (`18\_displacement`, 107 against 89). Only `14\_filled\_shapes` is stricter in LibreOffice.
+The LibreOffice half is not a pair set yet. `--matrix` reads Google on it 206 of 206 pairs and LibreOffice on it 92 of 206 on engine `e2e92d44fae74de4`, while the committed table was written on `2d7332b40254490c` at 206 of 206. So the table was **not** regenerated this run — a 92-pair table would describe fewer documents under a header that still says 206. Three `--lo-stale` passes moved the LibreOffice side forward and each was committed; the pair count is the thing to finish before the table is rebuilt.
 
-**Blocked, and recorded.** The batch could not be gathered in one program: a staged upload's file key belongs to the session that issued it, so every create call made from inside a program was refused as another session's key. Upload then create is two turns per document, and that is the real cost of a pass. Written up in `BLOCKERS.md` with the exact error.
+Across both renderers the split is LibreOffice 88 of 206 passing every check against Google 52 of 206 — the same gap the pass exists to name.
