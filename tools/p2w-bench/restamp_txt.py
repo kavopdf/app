@@ -15,6 +15,9 @@ that runs out of time loses nothing and the next call starts where this one stop
     python3 tools/p2w-bench/restamp_txt.py --apply          # only after --report looks right
 
 --apply is deliberately a separate step. It writes RANKING-TXT.csv and RANKING-TXT-BASELINE.csv
+and STATE-TXT.json. A --run that scores the LAST outstanding document and stops there exits 2 and
+says so, because regress.py --stamp --only txt stamps the engine fingerprint onto whatever table is
+in the tree - and a table nobody rewrote is a table measured on the engine before this one.
 from the new results, and it refuses while any document is unscored.
 """
 import argparse, csv, importlib.util, io, contextlib, json, os, sys, time
@@ -137,6 +140,29 @@ def ensure_inputs():
     return False
 
 
+def unpublished(rows, n):
+    """True when this pass has a record for EVERY document and the table was not rewritten.
+
+    A --run writes only txt/RESTAMP-TXT.jsonl. RANKING-TXT.csv is written by --apply. So the
+    recipe that stops after --run leaves the published table holding the previous engine's
+    numbers, and `regress.py --stamp --only txt` then stamps the NEW engine fingerprint onto it:
+    the table then claims a measurement that was never published. Measured 01 Dec - the 01:11
+    recipe omitted --apply, and the stamp is what the pre-commit hook reads.
+
+    Detected without timestamps in the records: every document scored, and the jsonl newer than
+    the table it has not been published into.
+    """
+    if not n or len(rows) < 1:
+        return False
+    seen = done()
+    if any(r["document"] not in seen for r in rows):
+        return False
+    try:
+        return os.path.getmtime(NEW) > os.path.getmtime(RANK) + 1.0
+    except OSError:
+        return False
+
+
 def run(budget):
     if not ensure_inputs():
         return 3
@@ -214,6 +240,14 @@ def run(budget):
         f.write(json.dumps(rec) + "\n"); f.flush(); n += 1
     f.close()
     print("  scored %d this call in %.0fs" % (n, time.time() - t0))
+    if unpublished(rows, n):
+        print("  REFUSED: every document is now scored in %s and %s was NOT rewritten."
+              % (os.path.basename(NEW), os.path.basename(RANK)))
+        print("  The published table still holds the previous numbers. Publish them:")
+        print("      python3 tools/p2w-bench/restamp_txt.py --apply")
+        print("  Exiting 2 rather than 0, because a stamp taken now would claim this table was")
+        print("  measured on the engine in the tree, and it was not.")
+        return 2
     return 0
 
 
