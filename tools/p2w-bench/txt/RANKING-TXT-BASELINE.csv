@@ -172,19 +172,37 @@ boq-horizontal-rules-only,10,10,0,2,-
 boq-tender-bill-of-quantities,10,10,0,2,-
 brochure-3col-with-sidebar-box,9,9,0,3,-
 bus-timetable-station-left-times-right,9,9,0,3,-
+checkbox-acroform-08,7,7,0,5,-
+checkbox-blank-05,7,7,0,5,-
+checkbox-mixed-07,9,9,0,3,-
+checkbox-ticked-06,9,9,0,3,-
 delivery-challan,10,10,0,2,-
 electricity-bill,10,10,0,2,-
+eq-display-02,9,6,3,3,t01_word_accuracy t02_position t04_structure
+eq-fraction-03,9,9,0,3,-
+eq-inline-01,8,3,5,4,t01_word_accuracy t02_position t04_structure t07_symbol_counts t12_word_invention
+eq-integral-04,9,4,5,3,t01_word_accuracy t02_position t07_symbol_counts t08_line_order t12_word_invention
+eq-matrix-05,9,6,3,3,t01_word_accuracy t07_symbol_counts t12_word_invention
+eq-mixed-06,9,5,4,3,t01_word_accuracy t04_structure t07_symbol_counts t12_word_invention
 eway-bill,10,10,0,2,-
 form16-part-b,11,11,0,1,-
 gst-invoice-3line-items,10,10,0,2,-
 gst-invoice-horizontal-rules-only,10,10,0,2,-
 gst-invoice-multipage-item-table,12,12,0,0,-
 gst-invoice-with-qr-code,10,10,0,2,-
+hand-note-mixed-03,0,0,0,12,-
+hand-note-plain-02,0,0,0,12,-
+hand-note-ruled-01,0,0,0,12,-
+hand-note-stamp-04,0,0,0,12,-
 insurance-policy-schedule,10,10,0,2,-
 invoice-line-items-qty-rate-amount,10,10,0,2,-
 itr-computation-with-slab-table,10,10,0,2,-
 journal-2col-with-footnotes,9,9,0,3,-
 landscape-page-inside-portrait-document,11,11,0,1,-
+legal-indian-court-03,8,8,0,4,-
+legal-lineno-table-04,7,7,0,5,-
+legal-pleading-us-01,8,8,0,4,-
+legal-pleading-us-02,8,7,1,4,t08_line_order
 magazine-2col-pullquote-spanning,9,9,0,3,-
 marksheet-subject-left-marks-right,9,9,0,3,-
 marksheet-university-consolidated,10,10,0,2,-
@@ -204,33 +222,6 @@ question-paper-marks-right-margin,9,9,0,3,-
 report-2col-table-spanning-both-columns,9,9,0,3,-
 salary-slip-corporate,10,10,0,2,-
 salary-slip-factory-wages,10,10,0,2,-
-table-across-page-break-repeated-header,12,12,0,0,-
-table-inside-two-column-page,10,10,0,2,-
-table-of-contents-dot-leaders,9,9,0,3,-
-table-with-merged-cells,9,9,0,3,-
-table-with-no-header-row,9,9,0,3,-
-table-with-rotated-header,10,10,0,2,-
-text-held-twice-shadow-text,10,10,0,2,-
-two-tables-stacked-with-no-gap,10,10,0,2,-
-very-long-single-column-table,11,11,0,1,-
-checkbox-acroform-08,7,7,0,5,-
-checkbox-blank-05,7,7,0,5,-
-checkbox-mixed-07,9,9,0,3,-
-checkbox-ticked-06,9,9,0,3,-
-eq-display-02,9,6,3,3,t01_word_accuracy t02_position t04_structure
-eq-fraction-03,9,9,0,3,-
-eq-inline-01,8,3,5,4,t01_word_accuracy t02_position t04_structure t07_symbol_counts t12_word_invention
-eq-integral-04,9,4,5,3,t01_word_accuracy t02_position t07_symbol_counts t08_line_order t12_word_invention
-eq-matrix-05,9,6,3,3,t01_word_accuracy t07_symbol_counts t12_word_invention
-eq-mixed-06,9,5,4,3,t01_word_accuracy t04_structure t07_symbol_counts t12_word_invention
-hand-note-mixed-03,0,0,0,12,-
-hand-note-plain-02,0,0,0,12,-
-hand-note-ruled-01,0,0,0,12,-
-hand-note-stamp-04,0,0,0,12,-
-legal-indian-court-03,8,8,0,4,-
-legal-lineno-table-04,7,7,0,5,-
-legal-pleading-us-01,8,8,0,4,-
-legal-pleading-us-02,8,7,1,4,t08_line_order
 scan-form-clean-05,0,0,0,12,-
 scan-form-shadow-06,0,0,0,12,-
 scan-receipt-07,0,0,0,12,-
@@ -243,3 +234,12 @@ script-malayalam-06,8,5,3,4,t01_word_accuracy t04_structure t07_symbol_counts
 script-mixed-indian-07,9,9,0,3,-
 script-tamil-01,9,7,2,3,t01_word_accuracy t07_symbol_counts
 script-telugu-03,8,4,4,4,t01_word_accuracy t02_position t07_symbol_counts t12_word_invention
+table-across-page-break-repeated-header,12,12,0,0,-
+table-inside-two-column-page,10,10,0,2,-
+table-of-contents-dot-leaders,9,9,0,3,-
+table-with-merged-cells,9,9,0,3,-
+table-with-no-header-row,9,9,0,3,-
+table-with-rotated-header,10,10,0,2,-
+text-held-twice-shadow-text,10,10,0,2,-
+two-tables-stacked-with-no-gap,10,10,0,2,-
+very-long-single-column-table,11,11,0,1,-
