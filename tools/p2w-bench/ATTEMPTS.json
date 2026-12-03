@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 20,
+  "attempts": 21,
   "first_seen": null,
   "history": [
    {
@@ -179,6 +179,17 @@
     "outcome": "lead",
     "reason": "eight page_count_refused verdicts all predate the 08:37 corpus-path carrier merge (five by 30 min, two by 4 days); after it, five of the eight render the source page count in LibreOffice - they need a",
     "total": null
+   },
+   {
+    "at": "2026-12-03 16:41",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "eight page_count_refused verdicts all predate the 08:37 corpus-path carrier merge (five by 30 min, two by 4 days); after it, five of the eight render the source page count in LibreOffice - a gverify r",
+    "total": null
    }
   ],
   "last": null,
@@ -186,13 +197,15 @@
   "outcomes": [
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
-  "reason": "eight page_count_refused verdicts all predate the 08:37 corpus-path carrier merge (five by 30 min, two by 4 days); after it, five of the eight render the source page count in LibreOffice - they need a gverify re-measure, not a fix. Non-consecutive carrier fold prototyped and refuted: page count unchanged. No Google credential on this pod, so no Google measurement was possible.",
+  "reason": "eight page_count_refused verdicts all predate the 08:37 corpus-path carrier merge (five by 30 min, two by 4 days); after it, five of the eight render the source page count in LibreOffice - a gverify re-measure, not a fix. Non-consecutive carrier fold prototyped and refuted: page count unchanged. No Google credential on this pod.",
   "reasons": [
    "mechanism of the phantom extra page found and PROVEN in Google on two documents: anchorShape() writes one w:p per anchored text box and Google bills each one ~0.83 pt of flow its sz=2 w:line=1 exact asks for none of; 60_page_border 47 carriers -> 2 pages, merged to 1 -> 1 page with all 689 chars; 05_round_company_seal 63 carriers -> 1 page with all 1106 chars; both are LO-clean (median 0.96 pt, text_recall 100) so the prediction is CLEAN in Google, not merely scorable. Engine change not written: ~30 min left, less than the corpus pass the gate demands. Also REFUTED the 18-row-charge narrow guard by an independent PyMuPDF census (it does not fire on bus-timetable and fires on 7 clean documents). See FINDINGS/00-page-count-ONE-CARRIER-PER-PAGE-PROVEN-ON-TWO-GOOGLE-RENDERS-03DEC-fixer.md",
    "Re-measured five page_count_refused documents on Google with TODAY's docx (md5 verified on Drive): all five still refuse with the same extra page. The carrier merge does not change Google's pagination.",
-   "eight page_count_refused verdicts all predate the 08:37 corpus-path carrier merge (five by 30 min, two by 4 days); after it, five of the eight render the source page count in LibreOffice - they need a gverify re-measure, not a fix. Non-consecutive carrier fold prototyped and refuted: page count unchanged. No Google credential on this pod, so no Google measurement was possible."
+   "eight page_count_refused verdicts all predate the 08:37 corpus-path carrier merge (five by 30 min, two by 4 days); after it, five of the eight render the source page count in LibreOffice - they need a gverify re-measure, not a fix. Non-consecutive carrier fold prototyped and refuted: page count unchanged. No Google credential on this pod, so no Google measurement was possible.",
+   "eight page_count_refused verdicts all predate the 08:37 corpus-path carrier merge (five by 30 min, two by 4 days); after it, five of the eight render the source page count in LibreOffice - a gverify re-measure, not a fix. Non-consecutive carrier fold prototyped and refuted: page count unchanged. No Google credential on this pod."
   ]
  },
  "04_chars_missing": {
