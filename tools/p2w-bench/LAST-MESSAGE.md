@@ -1,4 +1,6 @@
-# Relay fixer · slot 23:18 → running IST · 03 Dec 2026
+# Relay fixer · 03 Dec 2026
+
+**03 Dec 2026 · slot 23:29 → running IST · 7 min**
 
 **One attempt, built and measured in Google in the same slot. It failed, and the failure is the deliverable:
 it closes the row-height line on `18_displacement` with two more numbers.**
@@ -87,6 +89,29 @@ never been measured together.
 | Visual match, Google | 4 at 99%+ SSIM, 10 at 95%+, median 84.1% over 213 |
 | Document-moves this run | **0** — 2 attempts, 0 kept |
 | Attempt | 216 on `18_displacement`, outcome `error` |
+| Attempt | 217 on `18_displacement`, outcome `error` — the same slot mean **plus** `ROW_RUNG_UNDER_TW` 10 → 18, so an 18.40 pt page declares a uniform 350 tw |
+
+## Second arm: the rung, measured with the repaired input
+
+The finding above ends by saying the two halves were never measured together. They were, in the same slot.
+
+| document | arm | `n_out` | budget | worst pt | med_dy |
+|:--|:--|--:|--:|--:|--:|
+| `table-with-no-header-row` | control | 28 | 11 | 3.99 | 0.7 |
+| `table-with-no-header-row` | slot mean + rung 18 (350 × 26) | **188** | 11 | **155.7** | −6.1 |
+| `mobile-bill` | control | **CLEAN 47/47** | — | — | — |
+| `mobile-bill` | slot mean + rung 18 (350 × 24) | **96** | 6 | **27.0** | −5.0 |
+
+**188 is exactly arm B's number** from the finding that started this attempt (uniform minimum pitch,
+declared 350 × 26, measured 188 with worst 137.62). A different build reaching the same declaration by a
+different route produces the same 188 — so the declaration decides this, not the route to it. And `med_dy`
+goes **negative** as the declaration shrinks: the rows move the other way, because Google lays the row at the
+cell content's height (`DocxWriter.java:6974`) and a shorter declaration lets the content drive the page
+upward.
+
+**Six declarations have now been measured in Google on `table-with-no-header-row`; the alternating 350/370
+control beats all five uniform ones.** The lever is the cell's content height, not `w:trHeight`, not
+`rowEdge`, not the rung. Reverted, engine `e2e92d44fae74de4`, gate PASS.
 
 ## The txt
 
@@ -102,11 +127,10 @@ never been measured together.
 
 | | |
 |:--|:--|
-| Slot window | 23:18 → running · 13 min |
+| Slot window | 23:29 → running · 7 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 40 |
-| Longest silence | **3.2 min** — from 23:22:04, after `corpus-slice: 89 of 89 converted` |
-| Silences over 2 min | 2 |
+| Tool beats | 34 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -114,18 +138,26 @@ never been measured together.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `#####` |
-| build - compiling the engine | **6 min** | `##########` |
-| measure or build - a conversion, screen or compile writes no beacon | **1 min** | `###` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **1 min** | `##` |
-| other - not attributed to a tool | **0 min** | `#` |
+| build - compiling the engine | **1 min** | `#####` |
+| record - attempt, handoff, class rows | **0 min** | `##` |
+| report - the report and the chain | **3 min** | `############` |
+| other - not attributed to a tool | **0 min** | `###` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
-- `relay: implementing slot-mean cell geometry`
-- `relay: building engine with slot-mean cells`
 - `18_displacement -> error`
+- `relay: attempt 2 - slot mean plus rung recalibration`
+
+## The txt
+
+| | |
+|:--|:--|
+| Measured | **4.0 h ago** |
+| Scored | **236** of 244 |
+| Clean - every applicable check passes | **220** (93.2%) |
+| Failing at least one check | **16** |
+| Moved since the last commit | **none** - nothing changed |
+| Most common failure | `t01_word_accuracy` - 13 documents |
 
 ## Two agents, both landed
 

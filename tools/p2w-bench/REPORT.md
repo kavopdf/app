@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-03 23:18
+# Fixer report - 2026-12-03 23:29
 
 ```
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 23:18 → running IST · 13 min**
+**03 Dec 2026 · slot 23:29 → running IST · 7 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -16,8 +16,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1 |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; run window: RUN.json says this run began at 23:29 vs TIMELINE.jsonl records the claim at 23:18, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -34,42 +34,17 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 23:29 | **error** | 0/None | slot-mean cell geometry (pointKey quantisation) built, converted and measured in Google on 2 documents: table-with-no-header-row n_out 28->108 and mobile-bill 47/47 clean -> 46/47 with n_out 45. Both |
+| 23:35 | **error** | 0/None | slot mean PLUS ROW_RUNG_UNDER_TW 10->18: table-with-no-header-row declares uniform 350 tw and Google lays n_out 188 (worst 155.7) vs control 28; mobile-bill 96 vs clean. Replicates arm B's 188 exactly |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
-> The change I built is real and I can show it at the XML level, but I could not show it is safe, so I did
-> not land it. That is the honest reason nothing moved.
->
-> The construct: `rowEdge[]` — the row separators the model detects — arrives snapped to whole points, and
-> the engine wrote `w:trHeight` from that snapped value instead of from `rowTw`, the table's own extent
-> divided by its row count. Two arms, one build apart, same tree: `mobile-bill` went from `w:trHeight`
-> alternating 350 / 370 to 358 / 357, and `table-with-no-header-row` from 350 / 370 to a uniform 358. On
-> mobile-bill that is 24 rows of up to 10 twips — up to 12 pt of pure dither, against a check whose whole
-> tolerance is clamp(0.35*size, 1.5, 4.5) pt.
->
-> The refutation: on `03_stamp_vertical_90deg` the substitution mixes the two pitches — 310 x16 becomes
-> 291 x16 while three 240-twip rows keep their own — and its share@5px fell 34.38 -> 12.05 on the corpus
-> pass. I built a guard (substitute for the whole table or none of it) and it did not protect that
-> document, because the guard scans `keepRows`, which covers only the uniform prefix of the table. The
-> fix is one line — scan all of `t.rows` — and it was not measured in this slot.
->
-> Two things I could not do and am not dressing up: the Google leg was never run on this patch (every
-> number above is XML or the LibreOffice proxy, and the proxy is not the truth), and the corpus pass ran
-> out of budget at 48 of 243 documents, so the one "worse" verdict rests on a partial pass.
->
-> What is left behind is worth more than a kept attempt would have been: a patch that is one line from
-> correct, the exact document that proves the guard is wrong, and the two documents — both in the 14 that
-> fail 18_displacement and nothing else — that will show whether it pays.
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **3.9 h ago** |
+| Measured | **4.0 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -80,18 +55,17 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-03` | is r<keepRows the bug in the row-pitch guard, and wh | 23:30 | - | - |
-| `18_dB-03` | what the Google store holds for the 14 docs failing  | 23:30 | - | - |
+| `18_dA-04` | is r<keepRows the bug in the row-pitch guard and wha | 23:36 | - | - |
+| `18_dB-04` | what the Google store holds for the 14 docs failing  | 23:36 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 23:18 → running · 13 min |
+| Slot window | 23:29 → running · 7 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 40 |
-| Longest silence | **3.2 min** — from 23:22:04, after `corpus-slice: 89 of 89 converted` |
-| Silences over 2 min | 2 |
+| Tool beats | 34 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -99,18 +73,15 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `#####` |
-| build - compiling the engine | **6 min** | `##########` |
-| measure or build - a conversion, screen or compile writes no beacon | **1 min** | `###` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **1 min** | `##` |
-| other - not attributed to a tool | **0 min** | `#` |
+| build - compiling the engine | **1 min** | `#####` |
+| record - attempt, handoff, class rows | **0 min** | `##` |
+| report - the report and the chain | **3 min** | `############` |
+| other - not attributed to a tool | **0 min** | `###` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
-- `relay: implementing slot-mean cell geometry`
-- `relay: building engine with slot-mean cells`
 - `18_displacement -> error`
+- `relay: attempt 2 - slot mean plus rung recalibration`
 ## Best results this round
 
 | Document | Before | After | Change |

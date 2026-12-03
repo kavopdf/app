@@ -83,3 +83,52 @@ This is the fourth measurement today saying a row-height declaration cannot clos
 `18D-ROW-PITCH-NO-DECLARATION-SATISFIES-BOTH-RENDERERS-01DEC`, `TABLE-ROW-PITCH-IS-FLOORED-BY-GOOGLE-8-VARIANTS-28NOV`,
 arms A and B, and now the slot mean. The next run should not spend its first twenty minutes on
 `rowEdge`/`trHeight` again.
+
+---
+
+# SECOND ARM, SAME SLOT: slot mean **plus** the rung recalibrated. Worse again, and it replicates arm B.
+
+The section above ends by saying the two halves were never measured together. They were, immediately after.
+
+**The build:** the same slot-mean cell geometry, plus `ROW_RUNG_UNDER_TW` changed 10 → 18
+(`DocxWriter.java:54`), so a pitch-bound row on an 18.40 pt page declares `368 − 18 = 350` tw — the value
+`DocxWriter.java:6557` records as the one Google lays at 18.40 pt. The XML is exactly the intent:
+
+```
+table-with-no-header-row   350 × 26   (was 350 × 16, 370 × 10)
+mobile-bill                350 × 24   (was 350 × 15, 370 × 9)
+```
+
+**The measurement, Google Docs, same instrument, same slot:**
+
+| document | arm | verdict | `n_out` | budget | worst pt | med_dy |
+|:--|:--|:--|--:|--:|--:|--:|
+| `table-with-no-header-row` | control | 46/47 | 28 | 11 | 3.99 | 0.7 |
+| `table-with-no-header-row` | slot mean | 46/47 | 108 | 11 | 8.15 | 2.8 |
+| `table-with-no-header-row` | **slot mean + rung 18** | 46/47 | **188** | 11 | **155.7** | −6.1 |
+| `mobile-bill` | control | **47/47 CLEAN** | — | — | — | — |
+| `mobile-bill` | slot mean | 46/47 | 45 | 6 | 7.4 | 1.9 |
+| `mobile-bill` | **slot mean + rung 18** | 46/47 | **96** | 6 | **27.0** | −5.0 |
+
+**188 is arm B's number.** Arm B in
+`FINDINGS/18-DISPLACEMENT-13-REACHABLE-AND-THE-VERDICT-HID-TWO-FAULTS-03DEC-fixer.md` was "uniform rows take
+the table's minimum pitch", declared 350 × 26, measured `n_out` 188 with worst 137.62. A different build, a
+different route to the same declaration, the same 188. That is an independent replication, and it says the
+declaration is what decides this — not how the engine arrived at it.
+
+## What this settles
+
+**On these documents the alternating 350/370 pair is better than every uniform declaration tried, at every
+rung.** Six declarations have now been measured in Google on `table-with-no-header-row` (350/370 control,
+358, 350, and arm A 358, arm B 350, arm C 350-with-true-input) and the control is the best of them at 28.
+The reason is in the numbers above: `med_dy` goes **negative** (−6.1, −5.0) as the declaration shrinks, so
+the rows move the *other* way — the row is laid by its cell content, and a shorter declaration does not
+shorten it, it lets the content drive it and the page collapses upward. `DocxWriter.java:6974` already says
+Google lays the row at the content's height; these two arms are the measurement of what happens when you
+fight it.
+
+So the input quantisation is real and repairing it is not the lever, and the rung is not the lever either.
+**The lever is the cell's content height**, which is the only thing Google is honouring.
+
+Reverted: `app/` clean, engine `e2e92d44fae74de4`, both documents re-converted on it, `regress.py --check`
+PASS. Nothing landed.

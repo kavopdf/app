@@ -6,28 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot || 30 Nov 03:29 | fixer | build-engine | started |
-| 30 Nov 19:09 | fixer | build-engine | engine built in 35s |
-| 30 Nov 19:15 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 30 Nov 21:15 | fixer | claim | fixer claimed the slot |
-| 30 Nov 21:45 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 30 Nov 22:18 | fixer | claim | fixer claimed the slot |
-| 30 Nov 22:19 | fixer | build-engine | started |
-| 30 Nov 22:20 | fixer | build-engine | engine built in 38s |
-| 30 Nov 22:21 | fixer | build-engine | started |
-| 30 Nov 22:22 | fixer | build-engine | engine built in 53s |
-| 30 Nov 22:24 | fixer | build-engine | started |
-| 30 Nov 22:25 | fixer | build-engine | engine built in 51s |
-| 30 Nov 22:34 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 30 Nov 22:57 | fixer | claim | fixer claimed the slot |
-| 30 Nov 23:58 | fixer | attempt | 18_displacement -> lead (0/213 moved) |
-| 01 Dec 00:25 | fixer | claim | fixer claimed the slot |
-| 01 Dec 00:30 | fixer | build-engine | started |
-| 01 Dec 00:31 | fixer | build-engine | engine built in 37s |
-| 01 Dec 00:39 | fixer | build-engine | started |
-| 01 Dec 00:39 | fixer | build-engine | engine built in 37s |
-| 01 Dec 00:46 | fixer | build-engine | started |
-| 01 Dec 00:47 | fixer | build-engine | engine built in 34s |
-| 01 Dec 01:31 | fixer | attempt | 18_displacement -> lead (0/31 moved) |
 | 01 Dec 03:19 | fixer | claim | fixer claimed the slot |
 | 01 Dec 04:33 | fixer | attempt | 18_displacement -> kept (9/? moved) |
 | 01 Dec 05:29 | fixer | attempt | 04_chars_missing -> lead (0/? moved) |
@@ -423,3 +401,8 @@
 | 03 Dec 23:28 | fixer | build-engine | started |
 | 03 Dec 23:29 | fixer | build-engine | engine built in 36s |
 | 03 Dec 23:29 | fixer | attempt | 18_displacement -> error (0/? moved) |
+| 03 Dec 23:33 | fixer | build-engine | started |
+| 03 Dec 23:33 | fixer | build-engine | engine built in 37s |
+| 03 Dec 23:34 | fixer | build-engine | started |
+| 03 Dec 23:35 | fixer | build-engine | engine built in 37s |
+| 03 Dec 23:35 | fixer | attempt | 18_displacement -> error (0/? moved) |
