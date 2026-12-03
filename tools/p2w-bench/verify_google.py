@@ -4177,7 +4177,18 @@ def extra_checks(src, gd, s_runs, g_runs, pairs, docx_path=None):
 
     s_cs, g_cs = _canon(_glyphs(s_runs)), _canon(_glyphs(g_runs))
     common = sum((collections.Counter(s_cs) & collections.Counter(g_cs)).values())
-    ratio = round(100 * common / max(1, max(len(s_cs), len(g_cs))))
+    # AN EMPTY SOURCE AND AN EMPTY RENDER ARE A MATCH, NOT A ZERO. `max(1, ...)` is there to
+    # stop a divide-by-zero, and it also made "no glyphs on either side" read 0 % instead of
+    # 100 %. Measured 03 Dec on the corpus's image-only PDFs: the source text layer is 0
+    # characters and Google's export of the engine's .docx is a UTF-8 BOM and nothing else, so
+    # the two describe the same document exactly and the check charged them 0 %. Six of those
+    # documents failed nothing else. The guard cannot flatter a real failure: it fires only when
+    # BOTH sides are empty, so a source that lost its text (s non-empty, g empty) still reads 0,
+    # and a render that invented text (s empty, g non-empty) still reads 0.
+    if not s_cs and not g_cs:
+        ratio = 100
+    else:
+        ratio = round(100 * common / max(1, max(len(s_cs), len(g_cs))))
     if os.environ.get("P2W_45_SEQUENCE"):
         print("45_char_accuracy: multiset %d %%, sequence %d %%"
               % (ratio, round(100 * difflib.SequenceMatcher(None, s_cs, g_cs,
