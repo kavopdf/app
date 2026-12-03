@@ -192,3 +192,42 @@ So the lead for the next run is narrower than "fix the row height": on `table-wi
 `two-tables-stacked-with-no-gap` the engine's per-row height decision writes 350/370/390 tw for rows the
 page drew at a uniform 368 tw, and the cell content then overruns whichever value was written. Both halves
 have to be right.
+
+## The contradiction the next run should start from
+
+`DocxWriter.java:6599` declares a pitch-bound row **ten twips under** its own pitch:
+
+```java
+if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW) rowHeightTw -= ROW_RUNG_UNDER_TW;
+// ROW_RUNG_UNDER_TW = 10, TWIPS_PER_PT = 20
+```
+
+so a declared `350` is a row the engine believes is **360 tw = 18.0 pt**, and a declared `370` is a row
+it believes is **380 tw = 19.0 pt**. Those are the two values `table-with-no-header-row` carries, 16 rows
+of the first and 10 of the second.
+
+**But the page draws neither.** Measured off the source PDF's own drawing operators:
+
+```
+horizontal rules, y and stroke width:
+   58.52 (1.00 pt)  86.52  104.92  123.32  141.72  160.12  178.52  196.92  215.32  233.72 … (all 0.45 pt)
+rule pitches:  28.00 then 18.40 x 26
+baseline pitches (PyMuPDF line origins): 18.40 x 25
+```
+
+The page's rules are **uniformly 18.40 pt** and its baselines are **uniformly 18.40 pt**. There is no
+18.0/19.0 alternation anywhere in the source. So `rowTwHere` — which is `round(pitchPt * 20)` from
+`rowEdge[r+1] - rowEdge[r]` — is reading 18.0 and 19.0 for rows the page drew at 18.4, and the two
+heights it produces are the two that Google then lays at 18.40 and 18.90.
+
+That is the question worth the next run's first twenty minutes: **why does `rowEdge` carry 18.0/19.0 for a
+table whose rules and baselines are both a uniform 18.4?** It is not a rounding question and it is not the
+rung — the rung is applied identically to every row and would keep a uniform input uniform. It is an
+input that is already alternating before the rung sees it. The ruled pass records the rules the page drew
+and the whitespace pass records first baselines; one of them is producing a pair of pitches that the page
+does not contain.
+
+Everything needed to answer it is already in the tree: the docx, the source PDF, and a Google render path
+that costs four Drive calls per document (`FINDINGS/GOOGLE-AFTER-NUMBER-IS-REACHABLE-IN-SLOT-03DEC-fixer.md`).
+The acceptance test is narrow and it is written down: `table-with-no-header-row` declares a uniform 350 tw
+on every row, Google lays 18.40 pt on every row, and `18_displacement` on it goes from 28 runs out to 0.
