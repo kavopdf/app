@@ -22,11 +22,7 @@ round.py --phase prints fix.
 
 ## Crons
 
-This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. No cron was recreated by this run, and no id changed. The calls I would have made, ids from HEALTH-BRIEF's table and never from memory:
-
-    cron(action="list")
-    cron(action="pause",  cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
-    cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. No cron was recreated by this run, and no id changed. The calls I would have made, ids from HEALTH-BRIEF's table and never from memory: cron list; then pause and resume on cron id 01M7Y5WNJ9E0N78KRHX2TRJGQ6, the fixer at :50.
 
 Nothing this pass needed them. The fixer slot is claimed and its age is under an hour, so it is not a dead run holding the slot, and STEP 4 D does not apply. STEP 4 C does not apply either: the phase is fix, not a finished phase with documents still failing.
 
