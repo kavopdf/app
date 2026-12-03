@@ -3142,3 +3142,9 @@
 {"t": 1796320904.9850368, "ist": "23:31:44", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796320905.3929164, "ist": "23:31:45", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796320907.4001985, "ist": "23:31:47", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796320996.377734, "ist": "23:33:16", "ev": "beat", "d": "relay: attempt 2 - slot mean plus rung recalibration"}
+{"t": 1796321045.543941, "ist": "23:34:05", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796321050.7054524, "ist": "23:34:10", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796321127.962874, "ist": "23:35:27", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796321134.0568776, "ist": "23:35:34", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796321147.8485293, "ist": "23:35:47", "ev": "beat", "d": "attempt.py: recording an attempt"}
