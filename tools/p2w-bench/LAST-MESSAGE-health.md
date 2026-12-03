@@ -1,41 +1,37 @@
-# P2W Watchdog - Run Report
+## Pipeline: measurement moved hard, two stages stopped, neither is code
 
-**03 Dec 2026 · 06:09 IST**
+Measurement is not the wall today. measure-google is done at 244 of 244, 0.2 h old, and google now scores 236 with 54 clean, up from 206 and 52 on the last row. txt is moving, 211 clean and 3 failing out of 214.
 
-> Nothing is stopped.
+| stage | state | evidence |
+|---|---|---|
+| measure-google | done | 244 of 244, 0.2 h |
+| matrix | done | 244 of 244, 0.2 h, 191 carrying the engine in the tree |
+| classify | stopped | 15.6 h |
+| fix | stopped | 4 attempts in 3 h, 0.4 h |
+| txt | moving | 211 clean, 3 failing, 4.9 h |
 
-## Stages
+## The trend row, amended not left stale
 
+progress.py had already written today's row from the 06:05 tables and refused to append a second. The live tables had moved, so I ran progress.py --amend, which rewrote today's row from them and named the old values: docx open 136 of 244, txt failing 3 of the txt corpus, google 236, clean 54. Against 2026-12-02 that is 116 -> 136, 3 -> 3, 206 -> 236, 52 -> 54. The flat 116 streak that five earlier blockers recorded is over, but not because a construct was kept: 30 more documents were measured, so open rose with the corpus and clean rose 2.
 
-| stage | state | progress | age |
-|:--|:--|--:|--:|
-| measure-google | moving | 129 of 214 | 0.3 h |
-| matrix | done | 214 of 214 (48 on the engine in the tree) | 1.4 h |
-| classify | waiting |  | 12.6 h |
-| fix | moving | 6 attempt(s) in 3 h | 0.5 h |
-| txt | moving | 211 clean, 3 failing | 1.9 h |
+## classify is a real stop
 
-## Trend
+The class table is 15.6 h old while the results feeding it are 0.2 h old. This is not the fix-phase stand-down earlier runs described: the phase is fix and the picker still has a table, but that table predates today's measurement. The classifier cron has produced nothing in 15.6 h.
 
-| | 2026-12-02 | 2026-12-03 | |
-|:--|--:|--:|:--|
-| .docx open | 116 | **116** | no change |
-| .txt failing | 3 | **3** | no change |
-| Google measured | 206 | **206** | no change |
-| Google clean | 52 | **52** | no change |
+## fix is a platform stop, not a held slot
 
-## What this pass did
+The newest fixer run ended having landed one attempt and kept none. status.py prints IDLE, the slot is free, so round.py --release-fixer has nothing to release and I did not force one. health.py reads the beacon, older than its silence threshold, as a run still marked running; that is the platform record, not the slot. The relay slot after it produced no run and no claim, so the fixer pair has not fired since that run ended. RUN-HISTORY shows the same shape all morning: runs recorded as killed, never releasing the slot, or found dead with no beat.
 
-* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
-* Nothing needed moving.
+## What I could not do, and why
 
+This watchdog has no cron tool. A paused, zombie or unfired cron cannot be moved by automation from here, and no cron was recreated, so there is no id to report. The calls it would have made, against the ids in HEALTH-BRIEF's table:
 
-## What this pass decided
+cron(action="list")
 
-Nothing was moved, because nothing needed moving. health.py --stalled exits clean, round.py --phase is fix, and the slot is held by a live run rather than a dead one - status.py reads WORKING on a recent beacon, inside its own stale window - so no slot was force-released and nothing was reopened.
+cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6") for the fixer
 
-The trend row is the finding. progress.py appended 2026-12-03, and every row is flat against 2026-12-02: docx open 116 to 116, txt failing 3 to 3, google 206 to 206, google clean 52 to 52. That is the seventh consecutive row at 116, and the fixer's attempt count sits beside it: 6 attempts in the last 3 h, no attempt kept. Across the last ten fixer runs, five attempts and no keep.
+cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D") for the relay
 
-The docx stall, decided on the evidence: the 03:05 decision stands and its boundary is not yet due. Measurement is not the wall - the corpus is being scored and the re-measure is still churning, with the bulk of the scored corpus on an older engine and about two gverify runs of work left - so a kept construct would not show up in the google clean column yet. If docx open is still 116 on a run after tomorrow's 03:05 IST while attempts keep landing and no attempt is kept, the class is parked with classpick.py --exhaust. What would overturn that sooner: a kept attempt, or docx open below 116.
+then pause and resume in one run for a stale next_fire_at, and delete and recreate only for a run still listed running past an hour with ended_at null and the slot free. Both fixer crons were left alone: the pair sharing one slot through --claim-fixer is what survives a wedged run, and deleting one puts the silent-dead failure back. This is a missing tool, not a decision waiting for a person.
 
-No cron tool: this run has none, so a paused or zombie cron cannot be moved by automation. Nothing was listed, paused, resumed, deleted or recreated, no cron id was read and none is reported; the exact calls and the ids from the HEALTH-BRIEF table are written into BLOCKERS.md with this run's evidence.
+Nothing under the engine was read or changed; no instrument was edited; stage.py --set was not called; no past row was edited; no Drive file was touched; no cron was paused; no slot was force-released. Both stops and the amended row are written into BLOCKERS.md and committed.
