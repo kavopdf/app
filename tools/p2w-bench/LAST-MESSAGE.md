@@ -1,31 +1,36 @@
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 06:58 → running IST · 1h 08m**
+**03 Dec 2026 · slot 06:58 → running IST · 1h 10m**
 
 > No change was kept this run. The numbers below say what was tried.
 
 ## Progress
 
-| Check-instances passing | **7427** of 7881 (94.2%) on 183 documents |
-| Check-instances still failing | **454** |
+| Check-instances passing | **8495** of 9011 (94.3%) on 208 documents |
+| Check-instances still failing | **516** |
 | Kept attempts vs documents clean | **1** classes with a kept attempt, **60** documents clean - a kept attempt is progress inside a class, not a finished document |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 1 deployed vs no FINDINGS filename carries pageA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 0 vs ATTEMPTS.json history 1; next-run evidence: the Next-run block names FINDINGS/SHARE5-DIRECTION-IS-INVERTED-...-01DEC-agent.md vs that file is not in the repository - the block tells the next run to trust a measurement it cannot read, so either restore the file or remove the instruction to skip re-verification; subagents: 1 deployed vs no FINDINGS filename carries pageA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **0** — none |
-| **Fixed - Google, every applicable check** | **47** of the **181** re-measured on this engine - **25** of the 206 scored are still on an older engine, and **5** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 25 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **52** of the **206** re-measured on this engine - **0** of the 206 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 13 of the 212 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (58 still open), not a new class |
+| Working on | `-` - taken from the pending list (57 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 08:00 | **error** | 0/43 | page-top gap carried by w:pgMar (PATCHES/PAGE-TOP-MARGIN-03DEC.patch): Google 40/42->42/42 on 416+412 as measured 06:01, but full-corpus LO score regresses 122 documents beyond the 6.8pt noise floor ( |
 
 ## Why nothing moved
 
@@ -86,9 +91,9 @@ being committed.
 
 | | |
 |:--|:--|
-| Slot window | 06:58 → running · 1h 08m |
+| Slot window | 06:58 → running · 1h 10m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 170 |
+| Tool beats | 171 |
 | Longest silence | **24.3 min** — from 06:58:28, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 4 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
@@ -99,11 +104,11 @@ being committed.
 | Phase | Time | |
 |:--|--:|:--|
 | build - compiling the engine | **11 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **45 min** | `###############` |
-| report - the report and the chain | **0 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **45 min** | `##############` |
+| report - the report and the chain | **2 min** | `#` |
 | other - not attributed to a tool | **11 min** | `####` |
 
-The unattributed row is 12 distinct beat(s) that matched no phase. They said:
+The unattributed row is 13 distinct beat(s) that matched no phase. They said:
 
 - `applying page-top patch with a uniformity guard`
 - `building guarded engine`
