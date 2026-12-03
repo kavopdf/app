@@ -3790,3 +3790,51 @@ open dropping below 116.
 verify_google.py, verify_txt.py, regress.py and progress.py are unmodified; stage.py --set was not called; no
 past row of PROGRESS.md was edited; no Drive file was read or deleted; no cron was paused; no slot was
 force-released.
+
+## 2026-12-03 09:15 IST — classify stopped 15.6 h, and the fixer slots have stopped firing; no cron tool this run
+
+**What is stopped, and since when.** Two rows. `classify` is `stopped` at 15.6 h: `health.py` reads the class
+table as older than the results that feed it, and the results are 0.2 h old because measure-google reached 244 of
+244. The classifier cron (:40) has not regenerated `benchmarks/DEFECT-CLASSES-GOOGLE.md` in 15.6 h while two
+gverify passes landed. This is a real stop of that stage, not the fix-phase stand-down earlier runs described:
+`round.py --phase` is fix with 158 open classes, so the fixer still has a table to rank, but the table is stale
+against today's measurement.
+
+`fix` is `stopped` at 0.4 h on a different fact. The newest fixer run started 08:49 and ended 08:56 with 1
+attempt and 0 kept. `status.py` prints `IDLE` - `fixer_started` is 0, so no run holds the slot - while the beacon
+is 23 min old. `health.py` reads that 23-min beacon as "a run is still marked running but has not beaconed", which
+is the platform record, not the slot: the slot is free and `--release-fixer` has nothing to release. The 09:10
+relay produced no run record by 09:13 and no claim, so the pair of fixer crons is not firing at all after 08:56.
+`RUN-HISTORY.json` shows the same shape all morning: 04:56, 05:30, 06:01, 07:19 and 06:58 runs all recorded as
+"killed - never released the slot" or "found dead, no beat". The runs die mid-way and the slot is cleared by a
+later run, not by the run itself.
+
+**What was tried.** Nothing could be tried on the platform: this run has no `cron` tool, so a paused, zombie or
+unfired cron cannot be inspected, paused, resumed, deleted or recreated by automation. Nothing was listed or read
+because the call does not exist here, and no cron id is reported because none was read. The exact calls it would
+have made, in order, against the ids in HEALTH-BRIEF's table:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50, from the HEALTH-BRIEF table
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10, from the same table
+
+then `cron(action="pause")` and `cron(action="resume")` in one run for a stale `next_fire_at`, and delete plus
+recreate only for a run still listed `running` past an hour with `ended_at` null and the slot free. Both fixer
+crons were left alone by design: the pair sharing one slot through `--claim-fixer` is what survives a wedged run,
+and deleting one puts the silent-dead failure back. This is a missing tool, not a decision waiting for a person.
+
+**What was decided about the slot.** No force release. `status.py` says the slot is free, so there is nothing to
+free; a `--force` here would only have marked a finished run dead. `round.py --reopen` was not run either -
+`round.py --phase` is fix, not done, so the reopen condition does not apply.
+
+**The trend row, amended rather than left stale.** `progress.py` had already written 2026-12-03 from the 06:05
+tables as docx open 116, google 206, clean 52, and refused to append a second row. The live tables had moved 30
+documents further: `progress.py --amend` rewrote today's row to docx open 136 of 244, txt failing 3 of 214, google
+236, clean 54, naming the old values. Against 2026-12-02 that is 116 -> 136, 3 -> 3, 206 -> 236 and 52 -> 54. No
+past row was touched. The flat 116 streak that five earlier blockers recorded is over: the row moved because 30
+more documents were measured, not because a construct was kept - open rose with the corpus, and clean rose 2.
+
+**Touched nothing else.** Nothing under app/src/main/java/com/kavopdf/app/engine/ was read or changed;
+verify_google.py, verify_txt.py, regress.py and progress.py are unmodified; stage.py --set was not called; no
+past row of PROGRESS.md was edited; no Drive file was read or deleted; no cron was paused; no slot was
+force-released.
