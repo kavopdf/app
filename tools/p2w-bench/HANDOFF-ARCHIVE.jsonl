@@ -869,3 +869,8 @@
 {"_list": "notes", "_entry": {"at": "05:38", "text": "agent deployed: 18_displacement / A:measured-history - "}}
 {"_list": "notes", "_entry": {"at": "05:38", "text": "agent deployed: 18_displacement / B:guard-predicate - "}}
 {"_list": "notes", "_entry": {"at": "05:38", "text": "agent landed: 18_dA:measured-history-01 /  -> tools/p2w-bench/FINDINGS/18-displacement-TWO-LEVERS-REFUTED-IN-GOOGLE-SEPARATOR-BORDERS-AND-ROW-CHARGE-03DEC-fixer.md"}}
+{"_list": "notes", "_entry": {"at": "05:38", "text": "agent landed: 18_dB:guard-predicate-01 /  -> tools/p2w-bench/FINDINGS/18-displacement-TWO-LEVERS-REFUTED-IN-GOOGLE-SEPARATOR-BORDERS-AND-ROW-CHARGE-03DEC-fixer.md"}}
+{"_list": "notes", "_entry": {"at": "06:20", "text": "attempt 203 on 18_displacement -> lead (0/214 moved)"}}
+{"_list": "notes", "_entry": {"at": "06:38", "text": "attempt 204 on 18_displacement -> lead (0/214 moved)"}}
+{"_list": "notes", "_entry": {"at": "06:39", "text": "agent deployed: Explore / A - measure which Google-carried font family is closest to DejaVuSerif/Sans/SansMono"}}
+{"_list": "notes", "_entry": {"at": "06:42", "text": "agent deployed: Explore / A - run the Condensed-face refutation test on the corpus: does any of the 214 PDFs u"}}

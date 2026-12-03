@@ -9,9 +9,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 01:34 |
-| ended | 01:36 |
-| how it ended | forced |
+| started | 02:17 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -20,7 +20,7 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 1 item(s) you can close - run pending.py and take them in its order before the class below. land the carrier-merge patch (needs full corpus conversion + regress.py --check), then re-test the sub-floor 0.069 em box charge on a body-paragraph document (not a table cell) with the proven 4-minute Google loop
+> Take the per-row ramp, not another constant: track the running laid height against rowEdge[r]-rowEdge[0] and charge each row's box the difference. Acceptance test: beat n_out 28 on table-with-no-header-row with probe-docx.sh (18 s an arm) before any corpus pass. FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md has the arithmetic.
 
 ## Agents deployed and not yet accounted for
 
@@ -46,17 +46,14 @@ unfinished work, not as a result.
 | 18_dB-05 | 18_displacement | B | find the within-row baseline offset cause on bus-timetable and price-l | 00:29 | 00:40 | running |  |
 | carrA-02 | carrier-merge | A | where is the corpus cache key and does the 03 Dec patch still apply | 01:30 | 00:44 | landed | FINDINGS/patches/carrier-merge-key-v2-04DEC.patch |
 | 04_cB-01 | 04_chars_missing | B | what does Google charge for a sub-floor exact line box on a body parag | 01:30 | 00:44 | landed | FINDINGS/04_cB-01-BODY-PARAGRAPH-SUBFLOOR-CHARGE-04DEC.md |
+| 18_deng-01 | 18_displacement | eng | the exact engine site that emits a text box as an anchor, and the smal | 02:32 | 02:22 | landed | FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md |
+| 18_dcensus-02 | 18_displacement | census | how many documents become CLEAN if the text-box construct is fixed, an | 02:32 | 02:22 | landed | FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `20:37` agent deployed: 18_displacement / B - what structural mechanism causes med_dy across 122 documents
-- `20:37` agent landed: carrier-merge / A -> FINDINGS/CARRIER-MERGE-KEY-CANNOT-SEE-THE-POST-PROCESSOR-03DEC-agent.md
-- `20:37` agent landed: 18_displacement / B -> FINDINGS/18-DISPLACEMENT-MECHANISM.md
-- `21:09` attempt 214 on 18_displacement -> lead
-- `22:56` attempt 215 on 18_displacement -> lead
 - `23:29` attempt 216 on 18_displacement -> error
 - `23:30` agent deployed: 18_displacement / A - is r<keepRows the bug in the row-pitch guard, and what does rowTw cover
 - `23:30` agent landed: 18_displacement / A -> FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md
@@ -77,6 +74,11 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `01:30` agent deployed: 04_chars_missing / B - what does Google charge for a sub-floor exact line box on a body paragraph
 - `01:30` agent landed: carrier-merge / A -> FINDINGS/patches/carrier-merge-key-v2-04DEC.patch
 - `01:30` agent landed: 04_chars_missing / B -> FINDINGS/ANCHORED-TEXT-BOX-TEXT-IS-INVISIBLE-TO-GOOGLE-04DEC-fixer.md
+- `02:32` attempt 221 on 18_displacement -> lead
+- `02:32` agent deployed: 18_displacement / eng - the exact engine site that emits a text box as an anchor, and the smallest patch
+- `02:32` agent deployed: 18_displacement / census - how many documents become CLEAN if the text-box construct is fixed, and what it 
+- `02:32` agent landed: 18_displacement / eng -> FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md
+- `02:32` agent landed: 18_displacement / census -> FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md
 
 ## Where the rest of the state lives
 

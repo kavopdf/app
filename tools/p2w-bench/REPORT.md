@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-04 00:59
+# Fixer report - 2026-12-04 02:17
 
 ```
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 00:59 → 01:36 IST · 36 min**
+**04 Dec 2026 · slot 02:17 → running IST · 15 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -16,8 +16,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 6.9 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries 18_deng-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -27,16 +27,47 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - **the pending list could not be read**: pending.py printed no PENDING line (exit 0) |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - **the pending list could not be read**: pending.py printed no PENDING line (exit 0) |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 01:30 | **lead** | 0/None | Measured in Google on 65: the anchored wps:txbx text is invisible to Google Docs. Hoisting it into plain runs recovers all 627 lost chars (1305->1937) and clears 04/45/18, abstains 59. Crude placement |
+| 02:32 | **lead** | 0/None | four arms measured in Google on table-with-no-header-row: 350+before-10tw reproduces the 3 Dec arm B exactly (n_out 188, worst 137.6) so a 10-tw box change is inert; box +-5pt gives n_out 92/100 vs co |
 
 ## Why nothing moved, in this run's own words
+
+> I took `18_displacement`, the largest addressable group in the corpus by the tool's own leverage table
+> (51.8 clean documents), and I took it as the 3 Dec finding left it: the acceptance test was `n_out` 28 on
+> `table-with-no-header-row`, and the instruction was to move `w:trHeight` and `w:before` together.
+>
+> Four arms, each the shipped .docx with one attribute changed, each scored in Google through
+> `probe-docx.sh` in 18 seconds. Arm A — 350 on the ten tall rows *and* their box pulled up by the 10 tw the
+> declaration lost — came back `n_out` 188, `worst` 137.6, which is the 3 Dec run's arm B to the decimal
+> (188, 137.62). That is the answer to the instruction: a 10-tw box change is inert; the declaration alone
+> decides the row. Arms B and C moved the same box by ±5 pt with the declaration untouched and both were
+> worse than control on `n_out` (92 and 100 against 28), while moving the median offset *towards* zero
+> (+0.7 → −0.8). A uniform box change that reduces the median while tripling the out-of-tolerance count is
+> not a block offset being corrected, it is a drift being made worse.
+>
+> So I closed two families rather than opening a third: the declaration set cannot reach the page's own
+> 18.40 pt (the three measured spans give laid heights of 17.48 / 18.23 / 18.98, and 355, 360 and 365 render
+> byte-identically), and a constant-per-row box value cannot null a drift that is proportional to the row
+> index.
+>
+> Nothing landed because nothing moved a document, and I did not have the slot left to build the construct
+> the numbers point at — a per-row ramp that tracks the running laid height against the page's own cumulative
+> row edges. That is written into the finding with the arithmetic, and it is a different construct from every
+> arm measured so far, which is the only thing worth handing over.
+>
+> Two things I did not do that the pending item asked for, and why. The carrier-merge patch: the previous run
+> measured it as buying nothing (65 went 35/42 → 35/42) and costing a full 244-document reconversion, so
+> landing it would spend a slot to move no document; it stays a patch in FINDINGS with its measurement. The
+> sub-floor 0.069 em re-test: answered by measurement before this slot — `hairlinePt()` already writes the
+> floor and the residual is 0.04 pt at 10 pt, under every tolerance. Both are closed as measured, not as
+> done.
+
+### The run before this one said
 
 > Nothing was kept because the only change that recovers the text is also a change that has not been
 > placed yet, and I would rather hand over a proven mechanism than a patch that costs two checks.
@@ -103,11 +134,13 @@
 > .docx output directory" — which for a findings-only commit is moot, but it is a gate leg that has been
 > silent for this class of commit and the next run should not read its PASS as covering it.
 
+Accounts share 15% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **6.0 h ago** |
+| Measured | **6.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -118,17 +151,17 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `carrA-02` | where is the corpus cache key and does the 03 Dec pa | 01:30 | - | not recorded |
-| `04_cB-01` | what does Google charge for a sub-floor exact line b | 01:30 | - | not recorded |
+| `18_deng-01` | the exact engine site that emits a text box as an an | 02:32 | - | not recorded |
+| `18_dcensus-02` | how many documents become CLEAN if the text-box cons | 02:32 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:59 → 01:36 · 36 min |
+| Slot window | 02:17 → running · 15 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 56 |
-| Longest silence | **22.5 min** — from 01:01:43, after `pending.py: reading the pending gate` |
+| Tool beats | 41 |
+| Longest silence | **8.8 min** — from 02:17:47, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
@@ -137,17 +170,17 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `##############` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
+| build - compiling the engine | **1 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **9 min** | `#############` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **3 min** | `##` |
-| other - not attributed to a tool | **6 min** | `####` |
+| other - not attributed to a tool | **3 min** | `####` |
 
-The unattributed row is 11 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
-- `gates before the carrier-merge landing`
-- `testing behindDoc flip on 65 in Google`
-- `attempt 2b: corrected hoist probe on 65`
+- `probe: arm350b on table-with-no-header-row in Google`
+- `gate: regress.py --check before committing findings`
+- `18_displacement -> lead`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -160,7 +193,7 @@ The unattributed row is 11 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 1 item(s) you can close - run pending.py and take them in its order before the class below. land the carrier-merge patch (needs full corpus conversion + regress.py --check), then re-test the sub-floor 0.069 em box charge on a body-paragraph document (not a table cell) with the proven 4-minute Google loop
+Take the per-row ramp, not another constant: track the running laid height against rowEdge[r]-rowEdge[0] and charge each row's box the difference. Acceptance test: beat n_out 28 on table-with-no-header-row with probe-docx.sh (18 s an arm) before any corpus pass. FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md has the arithmetic.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
