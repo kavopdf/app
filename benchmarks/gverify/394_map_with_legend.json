@@ -2,7 +2,7 @@
  "name": "394_map_with_legend",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-01T06:28:25",
+ "at": "2026-12-03T00:14:00",
  "passed": 42,
  "total": 42,
  "failed": [],
@@ -13,6 +13,6 @@
   "bad_pages": [],
   "runs_matched": 15
  },
- "engine": "2d7332b40254490c",
- "checks": "390200-1796104579"
+ "engine": "e2e92d44fae74de4",
+ "checks": "390200-1796255502"
 }

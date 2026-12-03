@@ -2,7 +2,7 @@
  "name": "400_comic_page_speech_bubbles",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-01T08:06:30",
+ "at": "2026-12-03T00:14:05",
  "passed": 35,
  "total": 42,
  "failed": [
@@ -21,6 +21,6 @@
   "bad_pages": [],
   "runs_matched": 1
  },
- "engine": "2d7332b40254490c",
- "checks": "390200-1796111483"
+ "engine": "e2e92d44fae74de4",
+ "checks": "390200-1796255502"
 }
