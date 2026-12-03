@@ -1,11 +1,11 @@
 {
-  "baseline_started": 0,
+  "baseline_started": 1796294643.561715,
   "classifier_started": 0,
-  "fixer_doing": "LibreOffice page-count probe on the 8 refused docs",
-  "fixer_doing_since": 1796295656.2378023,
+  "fixer_doing": "corpus-slice: 133 of 133 converted",
+  "fixer_doing_since": 1796296010.1466296,
   "fixer_engine_at_claim": "bfc81901",
-  "fixer_last_beat": 1796295656.2378032,
-  "fixer_started": 1796296286.6528623,
+  "fixer_last_beat": 1796296010.1466303,
+  "fixer_started": 1796293254.7334185,
   "history": [
     {
       "at": "2026-12-01 15:58",

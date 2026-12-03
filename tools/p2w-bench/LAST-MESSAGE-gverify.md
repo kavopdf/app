@@ -1,24 +1,35 @@
-**gverify — Google measurement pass**
+# P2W Google Verify - Run Report
 
-Stage moved from `classify` to `fix`. The Google side is complete: 244 verified through Google, 236 scored, 8 refused on page count. This run added no new Google measurement; it regenerated the class table from the 244 committed pairs and committed it.
+**03 Dec 2026 · 16:37 IST · stage fix**
 
-| | documents |
-|---|---:|
-| verified through Google | 244 |
-| pass every check | 54 |
-| fail at least one | 182 |
-| refused (page count) | 8 |
+> 244 of 244 measured in Google (236 scored, 8 refused on page count). Google passes every check on 60 of the 236 scored; LibreOffice on 93 of the 235 pairs measured on the same engine.
 
-Top five failing checks in Google:
+**This run: classify.** Regenerated `benchmarks/DEFECT-CLASSES-GOOGLE.md` from the committed measurements - 37 rows - and committed it, so the stage moved from `classify` to `fix`. No document was measured and no engine code was touched.
 
-| check | documents |
-|---|---:|
-| `18_displacement` | 122 |
-| `04_chars_missing` | 67 |
-| `60_text_column_right_edge` | 58 |
-| `59_shape_anchor` | 54 |
-| `45_char_accuracy` | 48 |
+| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **75 of 236** |
+## Measured
 
-The pair, same renderers on the same documents: LibreOffice 94 of 236 pass every check, Google 54 of 236. Google covers 236 of 236 pairs on the engine in the tree, LibreOffice 235 of 236.
+| | |
+|:--|--:|
+| scored | **236** |
+| refused on page count | **8** |
+| clean in Google | **60** |
+| of those, clean against the full current set | **7** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **93** of 235 |
 
-Next: fix one class at a time; 182 documents still fail a check.
+## Checks Google fails and LibreOffice does not
+
+| check | Google | LibreOffice |
+|:--|--:|--:|
+| `04\_chars\_missing` | **67** | 7 |
+| `60\_text\_column\_right\_edge` | **58** | 23 |
+| `17\_matched\_runs` | **41** | 7 |
+| `45\_char\_accuracy` | **42** | 10 |
+| `13\_text\_colours` | **32** | 1 |
+| `18\_displacement` | **122** | 95 |
+| `44\_header\_footer` | **22** | 1 |
+| `26\_text\_overlap` | **27** | 10 |
+
+The first row is the class to take: `04\_chars\_missing`, 67 documents in Google against 7 in LibreOffice.
+
