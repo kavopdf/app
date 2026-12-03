@@ -100,10 +100,15 @@ Measured, same engine, same source:
 
     python3 tools/p2w-bench/gverify.py --plan 60
 
-Prints `N of 213 have a Google result` and then the next sixty names, smallest .docx first (the
+Prints `N of 244 have a Google result` and then the next sixty names, smallest .docx first (the
 platform upload tool fails on files over ~120 KB; the planner already filters those out).
 
-**If it prints `213 of 213` the measurement is finished.** Go to STEP 4.
+**If it prints `244 of 244` the measurement is finished.** Go to STEP 4.
+
+THE DENOMINATOR IS READ FROM THE .docx DIRECTORY, never typed in. It was 213 until 03 Dec, when 31
+documents were added and the corpus became 244. Do not trust this number either - run the command and
+read what it prints. If the corpus grows again, the tool will say the new number and this line will be
+the stale one.
 
   ### WHY 60 AND NOT 20. Measured, 21 Nov.
 

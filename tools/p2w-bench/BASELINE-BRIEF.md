@@ -67,7 +67,11 @@ The gate sets displacement by construction on synthetic pages - 1/2/5/10/20/40 p
 1/5/10 pt vertical, a diagonal 3-4-5 case that proves Euclidean rather than Manhattan, identical
 pages, removed ink, 1 px jitter - and refuses to continue if it cannot read it back.
 
-## 2. Measure all 213 in this one run. Do not stop at the first chunk.
+## 2. Measure all 244 in this one run. Do not stop at the first chunk.
+
+THE NUMBER IS 244 SINCE 03 Dec, not 213: 31 documents were added (8 scanned/handwritten, 6 equations,
+8 legal+checkbox, 8 regional scripts, Prakashan_Print_Fidelity_Handbook). Read it from
+`benchmarks/corpus-manifest.txt` rather than from this line - the line goes stale, the manifest does not.
 
 `p2w.py --budget 250` measures about 45 documents and stops, because a single sandbox command is
 killed at 295 seconds. Running it once per run is why a round used to take five hours to measure a
@@ -95,7 +99,7 @@ overwrite the published `RANKING.csv` with a partial one - it writes `RANKING.pa
 `/scratch/output/STATE.json` and `RANKING.csv`:
 
     ground_truth  blocking; the gate above
-    measurement   213 documents (211 synthetic + benchmarks/realworld/), two axes each:
+    measurement   244 documents (benchmarks/corpus-manifest.txt), two axes each:
                   POSITION (tolerance sweep at 1/2/3/5/10 px, whose SHAPE classifies the defect)
                   and CONTENT (character recall against the source text)
     census        runs itself inside gate.py once the measurement is complete
@@ -172,11 +176,11 @@ belongs to the baseline cron only - the classifier and the fixer do not run it.
 
 ## 9. The report
 
-    **measured 213/213 (0 exempt) - 64 defective - census: N mechanisms - 0 regressions - advanced to classify**
+    **measured 244/244 (1 exempt) - 64 defective - census: N mechanisms - 0 regressions - advanced to classify**
     | | |
     |---|---|
     | Ground-truth gate | pass 14/14 |
-    | Documents | 213 measured + 0 exempt |
+    | Documents | 244 measured + 1 exempt |
     | Defective | 64 |
     | share@5px median | 0.1% |
 

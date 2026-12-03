@@ -307,7 +307,7 @@ border.
 ## 4. A fix that needs a special case is not a fix
 
 **If your change needs "and for this document, do X instead", you have not found the cause.** The corpus is
-213 documents; a special case per document is 213 patches and a codebase nobody can reason about.
+244 documents; a special case per document is 244 patches and a codebase nobody can reason about.
 
 The right shape is: one rule that is true of every document, applied once. If you cannot state it that way,
 you are still at the symptom.
@@ -469,13 +469,14 @@ takes seconds. An attempt is roughly seven minutes.
 
 **The corpus line is not optional, and it was missing here until 30 Nov.** `build-engine.sh` fetches
 its own JDK, so the build succeeds on a fresh pod and the run looks healthy. But the corpus PDFs are
-not in the repository - 208 of the 213 are four release assets - so on a fresh pod the pre-commit
+not in the repository - most are four release assets, and the rest (including every document added
+after 03 Dec) travel in benchmarks/corpus-extra/ - so on a fresh pod the pre-commit
 hook's `regress.py --check` refuses with `corpus : could not be built (1) - no corpus PDFs found -
 run corpus-fetch.sh first`, and the measured fix never lands. That is the shape of the runs before
 30 Nov: attempts recorded, nothing kept, each killed as "dead" while it was doing exactly this.
 
 Measured 30 Nov 06:15 IST on a fresh clone: with no prep, `regress.py --check` prints REFUSED. After
-`corpus-fetch.sh` (214 PDFs, 213 scored, 0 missing) it still refuses - `no java on PATH`. After
+`corpus-fetch.sh` (at the time of that measurement 214 PDFs, 213 scored, 0 missing) it still refuses - `no java on PATH`. After
 `jdk-fetch.sh` and `build-engine.sh` it prints `PASS - nothing got worse in both formats, and the
 table matches this engine`, with `google-safe` listed under CHECKS THAT DID NOT RUN. The three
 scripts are the whole difference, and they take about six minutes.
@@ -610,7 +611,7 @@ It measures only that class's documents against the baseline and prints one of t
     SCREEN PASS   something improved and nothing got worse
                   -> now, and only now, measure the full corpus and run the ratchet
 
-A SCREEN PASS is not a kept fix. The ratchet still has to prove the change across all 213 documents,
+A SCREEN PASS is not a kept fix. The ratchet still has to prove the change across all 244 documents,
 and only that can keep it. The screen only decides whether a corpus pass is worth spending.
 
 WHAT IT COSTS. soffice takes about eighty seconds to start, so the fixed cost of a screen is a few
