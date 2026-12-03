@@ -94,6 +94,27 @@ docDefaults inside a 10 pt line box in a narrow cell; Google wraps it ~27 lines,
 line. Exact construct: **`DocxWriter.java:4796` - `if (half > 0) { emit w:sz }`** - a run under half a point
 gets no size at all.
 
+**CORRECTED 03 Dec (agent) - THAT CAUSE IS WRONG. Do not apply a fix for it.**
+
+I read `halfPointsDown` (`DocxWriter.java:7440-7443`):
+
+    private static int halfPointsDown(float sizePt) {
+        if (!(sizePt > 0f)) return 20;          // unset -> 10 pt
+        return Math.max(2, (int) Math.floor(sizePt * 2f));   // floor 1 pt
+    }
+
+It **never returns 0**. For `sizePt` of 0, 0.1, 0.4, -1 it returns 20, 2, 2, 20 - so `if (half > 0)` at
+`:4796` and `:3861` is **always true and the guard never blocks**. A run under half a point gets
+`w:sz="2"` (1 pt), not "no size at all".
+
+There ARE 199 of 3885 runs in `041122` carrying text with no `w:sz`, but the first one is
+`<w:t xml:space="preserve"> </w:t><w:tab/>` - a whitespace/tab run, which is legitimately size-less and
+comes from a different emitter. So the `w:sz` absence is real but its stated cause is not, and a patch to
+that guard would change nothing.
+
+**The 280 pt row is still unexplained.** Treat mechanism 1 as unproven; mechanism 2 (the seven single-row
+tables against 4.9 pt of slack) stands on its own measurements. Do not land the `w:sz` arm.
+
 **Mechanism 2 - segment 1 (+28.9 pt).** Seven single-row tables against a page budget of **837 pt on an
 842 pt sheet (4.9 pt slack)**. Every row renders **~1.1 pt taller than declared** (22.9->24.0, 16.9->18.0,
 40.8->42.0), and the first table alone shifts the next paragraph **+12.3 pt** vs the model.
