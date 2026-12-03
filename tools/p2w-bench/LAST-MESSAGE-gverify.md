@@ -1,35 +1,48 @@
-# P2W Google Verify - Run Report
+# gverify 03 Dec — the Google measurement is complete: 244 of 244
 
-**03 Dec 2026 · 16:37 IST · stage fix**
+The corpus no longer has a document without a Google render on the engine in the tree. This run measured
+the last two: `68_journal_wide_table_spanning` and `bus-timetable-station-left-times-right`, the second
+re-measured because its committed verdict was stamped on the fixer's experimental engine, which was
+reverted at 18:24. Committed and pushed.
 
-> 244 of 244 measured in Google (236 scored, 8 refused on page count). Google passes every check on 60 of the 236 scored; LibreOffice on 93 of the 235 pairs measured on the same engine.
-
-**This run: classify.** Regenerated `benchmarks/DEFECT-CLASSES-GOOGLE.md` from the committed measurements - 37 rows - and committed it, so the stage moved from `classify` to `fix`. No document was measured and no engine code was touched.
-
-| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **75 of 236** |
-## Measured
+## Where the evidence now says we are
 
 | | |
-|:--|--:|
-| scored | **236** |
-| refused on page count | **8** |
-| clean in Google | **60** |
-| of those, clean against the full current set | **7** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **93** of 235 |
+|---|---:|
+| corpus | 244 documents |
+| measured through Google | 244 |
+| scored | 236 |
+| refused (page count) | 8 |
+| pass every check offered | 60 |
+| fail at least one check | 176 |
 
-## Checks Google fails and LibreOffice does not
+Stage: **classify** — the class table is older than these results. That is the classifier's stage, not
+this cron's, so this run stops here.
 
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `04\_chars\_missing` | **67** | 7 |
-| `60\_text\_column\_right\_edge` | **58** | 23 |
-| `17\_matched\_runs` | **41** | 7 |
-| `45\_char\_accuracy` | **42** | 10 |
-| `13\_text\_colours` | **32** | 1 |
-| `18\_displacement` | **122** | 95 |
-| `44\_header\_footer` | **22** | 1 |
-| `26\_text\_overlap` | **27** | 10 |
+## Which check fails how many documents
 
-The first row is the class to take: `04\_chars\_missing`, 67 documents in Google against 7 in LibreOffice.
+| check | Google fails |
+|---|---:|
+| `18_displacement` | 122 |
+| `04_chars_missing` | 67 |
+| `60_text_column_right_edge` | 58 |
+| `59_shape_anchor` | 54 |
+| `45_char_accuracy` | 42 |
+| `47_margins` | 41 |
+| `17_matched_runs` | 41 |
+| `13_text_colours` | 32 |
+| `26_text_overlap` | 27 |
+| `43_within_10pt_x` | 23 |
+| `44_header_footer` | 22 |
+| `27_text_off_page` | 19 |
 
+## The pair, from `--matrix`
+
+Engine in the tree `e2e92d44fae74de4`. Of 236 documents, LibreOffice passes every check on 94 and Google
+on 60 — the same gap the flowing-text model was chosen on. Both halves are on this engine for 235 of the
+236 pairs, so the table reads as a construct difference, not an engine difference.
+
+## For the next cron
+
+The committed `benchmarks/GOOGLE-VS-LIBREOFFICE.md` still carries the numbers from before these results.
+Regenerating it from `gverify.py --matrix` is the classifier's step, not this one.
