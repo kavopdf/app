@@ -1,3 +1,65 @@
+# 03 Dec, fixer 15:50 - THE 08:49 STAMP BLOCKER DOES NOT REPRODUCE. THE STAMP WRITES.
+
+The 08:49 entry below says `corpus-convert.py --force -j 8` converts 236 of 244 and writes **no stamp**,
+because `_docx_ok` reads "no .docx on disk" for eight image-only documents, and that this is why
+`gverify.py --collect` refuses every verdict. **On this tree, from a cold pod, the stamp wrote on the
+first pass.** Measured, not argued:
+
+    bash tools/p2w-bench/pod-prep.sh          # cold pod: corpus 244 PDFs, jdk, libs, aar, stubs, engine
+      corpus: 244 PDFs, 244 scored in RANKING.csv, 0 missing
+      [8/6] corpus  converting ... 90 to go, 90 this slice
+        90 converted, 0 failed in 199 s
+        DONE - 244 documents converted, stamp written for engine e2e92d44fae74de4
+    cat /scratch/work/p2w/.stamp
+      {"engine": "e2e92d44fae74de4", "txt_engine": "6c932780c45671c4", "documents": 244,
+       "at": "2026-12-03T10:57:54"}
+
+**Why the diagnosis was wrong.** The eight image-only documents are not absent from `out/`. The engine
+writes each of them a real 7-8 MB `.docx` carrying `word/media/image1.png` and a 0-byte `.txt`, and
+`_docx_ok`'s own empty-`.txt` + `word/media/` branch already accepts exactly that shape:
+
+    hand-note-ruled-01.docx  -> (True, "ok - empty .txt, the page is an image")   x8
+
+So the converter, the scorer (`p2w.py --status` prints `docx 244/244`) and the engine agree. The stamp
+was never blocked by `_docx_ok`.
+
+**Where the misleading message came from.** `convert_shard()` reported *every* refusal as
+`"no .docx written"`. That catch-all string was read as "the engine writes no .docx for a text-less
+page", and it became this blocker. A guard that cannot say why it refused gets argued away.
+
+**What was NOT done, and why.** The one-line repair this entry proposed - make `_docx_ok` mirror
+`p2w.py --status` - would have been a regression, not a fix. `--status` counts names by glob only
+(`p=len(glob.glob(CORPUS+"/*.pdf")); d=len(glob.glob(DOCX+"/*.docx"))`, `benchmarks/p2w.py:2156`), so
+`os.path.exists` would accept a truncated 1.5 KB corpse from a killed writer, a 0-byte `.docx`, and a
+`.docx` with no `word/document.xml`. Those are the exact cases `_docx_ok` exists to catch. The change was
+refused; the guard keeps its five tests.
+
+**Still open, and it is a different thing.** The 08:49 message named engine `b4732e49b5588163` while this
+tree stamps `e2e92d44fae74de4`. An engine mismatch is what `gverify.py --collect` actually compares, so
+the refusal that run saw was an engine disagreement, not a missing stamp. Anyone re-reading this should
+check `_stamp_vs_tree()` before assuming the stamp is at fault.
+
+**Corpus-path merge, measured the same way (carry-over item, closed here).** After the conversion above,
+carrier counts in `out/` over 243 `.docx`: 155 documents 0 carriers, 72 one, 11 two, and four documents
+still carrying many - `65_two_col_full_width_figure_caption` 25, `69_two_col_legal_numbered_clauses` 36,
+`Prakashan_Print_Fidelity_Handbook` 15, `041122-Account_Opening_Form` and
+`Account_Opening_Form_Fillable_filled` 12 each. The merge ran on the shard path and folded what it could:
+`merge_page()` on the whole corpus finds only **2** documents that still fold - 65 (24) and 69 (35); the
+other 14 carry non-consecutive carriers, which the tool deliberately does not merge across.
+
+The two that still fold are the interesting ones, because the helper folds them by hand on the same file:
+
+    cc._merge_carriers("/tmp/t65b.docx")   -> folded 24, PREFIX count 25 -> 1
+    cc.convert_shard(([corpus/65...pdf], "/tmp/out1", cp, java)) -> PREFIX count 1
+
+so the shard path folds 65 when it is given the document alone, and the corpus run left it unfolded. 25
+carriers x 0.83 pt = 20.8 pt and 36 x 0.83 = 29.9 pt against an 841.90 pt sheet, which is the blank-page
+mechanism this merge was written for. That is the lead the next run starts from; it was not landed here
+because an engine/instrument change cannot be committed unmeasured and a full `score-slice.py` pass is
+~43 minutes.
+
+---
+
 # BLOCKER - 03 Dec, watchdog pass 12:02
 
 ## This watchdog has no cron tool
