@@ -4183,3 +4183,5 @@
 {"t": 1796267724.0756266, "ist": "08:45:24", "ev": "beat", "d": "corpus-slice: 192 of 192 converted"}
 {"t": 1796267767.0195115, "ist": "08:46:07", "ev": "beat", "d": "relay: measuring the other 7 of the 13 in Google"}
 {"t": 1796267941.4926505, "ist": "08:49:01", "ev": "beat", "d": "relay: scoring the calibration arms"}
+{"t": 1796267982.352321, "ist": "08:49:42", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796267985.1531525, "ist": "08:49:45", "ev": "beat", "d": "attempt.py: recording an attempt"}
