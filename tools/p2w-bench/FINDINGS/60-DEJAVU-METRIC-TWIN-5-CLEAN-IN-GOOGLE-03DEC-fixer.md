@@ -1,6 +1,18 @@
 # 60_text_column_right_edge: the DejaVu Serif twin is worth 5 clean documents, measured in Google
 
 **03 Dec 2026, fixer slot 13:12. Outcome: LEAD - measured end to end in Google, not landed (no slot left
+
+> **CORRECTION, same run, 14:36 - read this before the table.** The 05:37 run today measured the same
+> rename and refused it on principle: `53_embedded_faces` asks the `.docx` to keep the family the page
+> drew, and a `SAME_FACE` entry whose width match is measured over one document's words is not advance
+> identity - admitting it makes 53 blind by construction. I found that text only after measuring, and I
+> agree with it. **Arm B below must NOT be landed**: it buys 5 documents by teaching a check to stop
+> noticing a real face change, which is non-negotiable 4. Arm A (engine only) is the honest change and it
+> moves nothing - 60 passes, 53 fails in its place, same score out of the same total on every document.
+> So this run re-derived a refuted line and the finding's value is the confirmation, not the patch. The
+> correct next step is the previous run's: 60's remaining reach is the documents whose widest line is in a
+> family the engine already maps, where the short edge is something the engine controls.
+
 for the corpus-wide gate).** Patch: `PATCHES/60-DEJAVU-METRIC-TWIN-03DEC.patch` (2 files, 63 lines).
 
 ## The change
