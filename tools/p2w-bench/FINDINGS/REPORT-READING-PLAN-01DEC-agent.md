@@ -97,3 +97,25 @@ were scored against an older check set.
 
 **109 dated reports (21 Nov -> 01 Dec) and 45 undated files.** They are listed in `REPORT-INDEX.txt` in
 order. **Read oldest first.**
+
+
+## The final count, 03 Dec
+
+Every PDF in `/scratch/input` was opened and hashed. **166 distinct bodies**, and they split three ways:
+
+| kind | count | what it is |
+|---|---:|---|
+| standard date header | **117** | a real report, date and slot in the body |
+| ISO date, real report | **6** | a real report, date written `2026-11-24` |
+| prompt wrapper only | **43** | the cron prompt with no report in it |
+
+**So there are 123 reports, not 166, and 43 files that are not reports at all.** A first pass that
+counted files rather than bodies would have set out to read 43 things that do not exist, which is what
+produced the "75 reports" that turned out to be one text.
+
+**All 123 have now been scanned** for refuted claims, problem statements and the clean-count trend. The
+two findings that were in the reports and nowhere in the repo are recorded in
+`TWO-REFUTATIONS-NOT-IN-THE-REPO-03DEC-agent.md` - the partial-spend refutation of `18_displacement`,
+and the flush-by-top patch whose three guesses are refuted while the fourth is untested.
+
+**What is left is not reading. It is the work the reading pointed at**, and it is in `HANDOFF.json`.
