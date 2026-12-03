@@ -360,3 +360,26 @@ reading", which is what this run effectively did with its two.
 
 **Not a reason to have stopped.** Both agents returned usable work; the second one refuted this run's
 own candidate fix and is the reason the finding in `FINDINGS/60-vs-53-...-01DEC-fixer.md` is correct.
+
+## 2026-12-03 00:20 — a staged upload's s3key is session-scoped: `upload` + `CREATE_FILE` is two turns, not one program
+
+**What happened.** The brief's batch pattern is `upload` per file, then one `run_program` that gathers
+`GOOGLEDRIVE_CREATE_FILE` + `EXPORT` for the whole batch. Measured this run: every `CREATE_FILE` in a
+`run_program` failed with
+`Apollo files API ... returned HTTP 403: The file key does not belong to this project or session`.
+The same s3key, the same document, called as a direct tool call one turn after the `upload` returned,
+succeeded. Eleven staged keys gathered in one program: 0 created. The identical keys used one at a time
+as direct tool calls: all created.
+
+**Why it matters.** The platform `upload` stages into the session that issued it, and `run_program` is a
+different session. So the batch cannot be gathered, and the real cost is **two turns per document**
+(`upload`, then `CREATE_FILE`) plus one `run_program` per group for `EXPORT`, which is keyed by
+`fileId` and is not session-bound. Sixty documents is 120 turns, not the 60 the brief's estimate
+assumes. That is the whole reason this run measured 61 and not 80.
+
+**What was tried.** `upload` is not importable from a program (`PLATFORM_TOOL`), `UPLOAD_FILE`,
+`RESUMABLE_UPLOAD` and `UPLOAD_UPDATE_FILE` all take an s3key rather than a path, and re-uploading
+does not fix a key already refused. Only the direct-tool-call ordering worked, 61 times out of 61.
+
+**What would clear it.** A platform `upload` that a program can call, or a Drive create that takes a
+sandbox path instead of an s3key. Until then the honest per-document budget is two turns.
