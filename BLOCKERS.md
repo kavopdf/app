@@ -1,5 +1,7 @@
 # BLOCKER - 03 Dec, fixer slot 08:49
 
+**REFUTED 03 Dec 15:50 - does not reproduce; see `FINDINGS/00_pstamp-01-STAMP-BLOCKER-DOES-NOT-REPRODUCE-03DEC-fixer.md`. Do not spend a slot on `_docx_ok`.**
+
 **The corpus stamp cannot be written, so no engine change can be recorded, so no engine change can land.**
 
 `corpus-convert.py --force -j 8` on the patched engine converts **236 of 244** in 189 s and then writes
@@ -17,3 +19,32 @@ The one-line repair is to make `_docx_ok` mirror `p2w.py --status`'s own rule. I
 because the slot was spent proving the construct (see
 `FINDINGS/PAGE-TOP-PATCH-TAKES-TWO-DOCS-TO-42-OF-42-IN-GOOGLE-03DEC-fixer.md`), and it is the first item of
 the next run.
+
+---
+
+# WATCHDOG - 04 Dec 00:15 IST (03 Dec 18:45 UTC)
+
+**Nothing is stopped.** measure-google done at 3.0 h, matrix done at 2.3 h, classify superseded (its table
+is newer than its inputs - current, not late), fix moving (4 attempts in 3 h, last 0.5 h), txt moving
+(220 clean, 16 failing, 0.8 h). No cron was touched: this watchdog has no `cron` tool (item 4).
+
+1. **The 08:49 stamp blocker is refuted, and it is the top of this file.** A cold pod stamped 244 of 244 on
+   engine e2e92d44; the eight image-only documents are accepted by `_docx_ok`'s empty-`.txt` +
+   `word/media/` branch; the refusal came from an engine disagreement between stamp and tree, not from a
+   missing stamp. Marked at the top of that entry so the next fixer does not re-derive it.
+
+2. **Today's two worsening columns are the corpus, not the fixer.** 30 documents were added on 03 Dec at
+   02:17 (commit 4685fb77) to what was a 213-document corpus; health now counts 244. The +20 .docx open
+   and +13 .txt failing arrive with those documents. No fixer regression is implied and none was acted on.
+
+3. **Fixer slot is not force-released.** ROUND.json carries a claim whose last heartbeat predates it and is
+   older than the stale window, so the next fixer takes the slot on its own; the :50 fixer and the :10 relay
+   already cover a run that died holding it. A forced release here could put two runs on one tree.
+
+4. **NO CRON TOOL.** This watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by
+   automation. The calls it would have made, if a stage were stopped: `cron(action="list")` to read the ids
+   from HEALTH-BRIEF's table, then for a zombie `cron(action="delete", cron_id="<id>")` followed by
+   `cron(action="create", name=<same>, schedule=<same>, prompt=<same>)`, and for a stale `next_fire_at`
+   `cron(action="pause", cron_id="<id>")` then `cron(action="resume", cron_id="<id>")`. None of that can run
+   here. A stopped stage whose only repair is a cron move stays stopped until a tool that can move crons
+   exists on this agent - that is a missing tool, not a decision for a person.
