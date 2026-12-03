@@ -9,9 +9,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 23:18 |
-| ended | 23:38 |
-| how it ended | released |
+| started | 23:59 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -48,7 +48,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `16:45` agent landed: 00_pstamp-01 /  -> FINDINGS/00_pstamp-01-STAMP-BLOCKER-DOES-NOT-REPRODUCE-03DEC-fixer.md
 - `16:45` agent landed: 18_dcensus-01 /  -> FINDINGS/18_dcensus-01-ONE-CHECK-AWAY-CENSUS-03DEC-fixer.md
 - `18:05` attempt 210 on 18_displacement -> lead
 - `18:07` agent deployed: 18_displacement / A - root-cause the table-cell row-fill raise; Google-measure the patch on 3 docs
@@ -73,6 +72,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `23:36` agent deployed: 18_displacement / B - what the Google store holds for the 14 docs failing only 18_displacement
 - `23:36` agent landed: 18_displacement / B -> FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md
 - `23:38` attempt 218 on 18_displacement -> lead
+- `00:21` attempt 219 on 18_displacement -> lead
 
 ## Where the rest of the state lives
 
