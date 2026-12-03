@@ -2423,3 +2423,7 @@
 {"t": 1796296079.1668425, "ist": "16:37:59", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796296080.129766, "ist": "16:38:00", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796296313.445386, "ist": "16:41:53", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796296317.3284664, "ist": "16:41:57", "ev": "attempt", "d": "00_page_count -> lead"}
+{"t": 1796296317.4568853, "ist": "16:41:57", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796296317.5476916, "ist": "16:41:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796296318.0525422, "ist": "16:41:58", "ev": "beat", "d": "classrow.py: refreshing the class file"}
