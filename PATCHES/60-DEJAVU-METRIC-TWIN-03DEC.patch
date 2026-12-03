@@ -1,0 +1,63 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index efbc4cd1..bcd4f811 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -7567,6 +7567,17 @@ public final class DocxWriter {
+         if (dash > 0) base = base.substring(0, dash);
+         String family = BASE14.get(base.toLowerCase(Locale.ROOT));
+         if (family != null) return family;
++        // A family Google Docs does not carry is substituted by the reader, and the substitute's
++        // advances are not the page's. DejaVu Serif comes back as ArialMT, 15.2 % narrower: on
++        // 313_power_of_attorney the widest body line ends at 480.1 pt in Google against the PDF's
++        // 538.6 pt, with 30 of 30 line texts and every break point identical - the words survive
++        // and the column's right edge does not, which is 60_text_column_right_edge. A twin is a
++        // family whose prose width matches the face the PDF was drawn with, so the line the page
++        // ended still ends where the page ended it. Libre Baskerville measures +0.00 % against
++        // DejaVu Serif on printable ASCII advance widths, and was measured in live Google at
++        // 41/42 -> 42/42 on 313 and 321 (right edge 480.1 -> 544.8 and 538.7 pt).
++        String twin = METRIC_TWIN.get(base.toLowerCase(Locale.ROOT));
++        if (twin != null) return twin;
+         // A PDF names a face two ways: "Liberation Sans Bold" (a space, the PostScript full
+         // name) and "LiberationSans-Bold" (a hyphen, the family-with-style form every
+         // FreeType/ghostscript-produced file in this corpus uses). Only the space form was
+@@ -7590,12 +7601,21 @@ public final class DocxWriter {
+             if (f.length() > suf.length() && f.endsWith(suf)) {
+                 String stripped = f.substring(0, f.length() - suf.length());
+                 String mapped = BASE14.get(stripped.toLowerCase(Locale.ROOT));
+-                return mapped != null ? mapped : stripped;
++                if (mapped != null) return mapped;
++                String tw = METRIC_TWIN.get(stripped.toLowerCase(Locale.ROOT));
++                return tw != null ? tw : stripped;
+             }
+         }
+         return f;
+     }
+ 
++    /**
++     * Faces whose declared family Google Docs does not carry, to a family it does carry and that
++     * sets the same prose at the same width. Only entries measured on live Google belong here.
++     */
++    private static final Map<String, String> METRIC_TWIN = new HashMap<>();
++    static { METRIC_TWIN.put("dejavuserif", "Libre Baskerville"); }
++
+     /** PostScript's fourteen standard faces, keyed by family, to the family a Word file names. */
+     private static final Map<String, String> BASE14 = new HashMap<>();
+ 
+diff --git a/tools/p2w-bench/verify_google.py b/tools/p2w-bench/verify_google.py
+index f3ccc787..f09a440e 100644
+--- a/tools/p2w-bench/verify_google.py
++++ b/tools/p2w-bench/verify_google.py
+@@ -4657,6 +4657,13 @@ SAME_FACE = {
+     # and the check must not call it one.
+     "liberationsans": "arial", "liberationserif": "timesnewroman",
+     "liberationmono": "couriernew",
++    # ADDED 03 Dec, when the engine began renaming DejaVu Serif to Libre Baskerville
++    # (DocxWriter.METRIC_TWIN). Both rules hold: the rename is one the engine performs,
++    # and the two faces are the same width - Google renders DejaVu Serif as ArialMT 15.2 %
++    # narrower (313_power_of_attorney: widest line 480.1 pt against the page's 538.6 pt),
++    # while Libre Baskerville was measured on live Google at 544.8 and 538.7 pt with every
++    # line text and break point identical. DejaVu Sans has no measured twin and is not here.
++    "dejavuserif": "librebaskerville",
+ }
+ 
+ 
