@@ -421,3 +421,4 @@
 {"at": "2026-12-03 08:00", "attempt": 1, "class": "content-present-wholly-displaced", "outcome": "error", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-03 08:49", "attempt": 205, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-03 09:32", "attempt": 28, "class": "47_margins", "outcome": "lead", "requeues": 0, "round": 1, "status": null}
+{"at": "2026-12-03 09:39", "attempt": 206, "class": "18_displacement", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}

@@ -1,74 +1,82 @@
-# Fixer report - 2026-12-03 08:49
+# Fixer report - 2026-12-03 09:23
 
 ```
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 08:49 → running IST · 43 min**
+**03 Dec 2026 · slot 09:23 → running IST · 17 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
 ## Progress
 
-| Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
-| Check-instances still failing | **unknown** - the same reason |
-| Kept attempts vs documents clean | **1** classes with a kept attempt, **61** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Check-instances passing | **9629** of 10291 (93.6%) on 238 documents |
+| Check-instances still failing | **662** |
+| Kept attempts vs documents clean | **1** classes with a kept attempt, **62** documents clean - a kept attempt is progress inside a class, not a finished document |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; next-run evidence: the Next-run block names FINDINGS/SHARE5-DIRECTION-IS-INVERTED-...-01DEC-agent.md vs that file is not in the repository - the block tells the next run to trust a measurement it cannot read, so either restore the file or remove the instruction to skip re-verification; .txt scored: RANKING-TXT says 214 vs corpus says 224 |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
-| Documents improved, round total | **43** of the 234 compared (corpus 224) |
-| Corpus improvement vs 15 Nov | **-15.01%** — mean 6.35 → 7.31 |
+| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; next-run evidence: the Next-run block names FINDINGS/SHARE5-DIRECTION-IS-INVERTED-...-01DEC-agent.md vs that file is not in the repository - the block tells the next run to trust a measurement it cannot read, so either restore the file or remove the instruction to skip re-verification; .txt scored: RANKING-TXT says 236 vs corpus says 244 |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Documents improved, round total | **43** of the 243 compared (corpus 244) |
+| Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **0** — none |
-| **Fixed - Google, every applicable check** | **0** of the **216** scored re-measured on this engine (b4732e49b5588163) - every row was measured on `e2e92d44fae74de4` (216 of 216), newest 2026-12-03T03:00:42. **53** of the 216 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **4** run(s) for the 216 outstanding. Until then "fixed" means fixed on an engine that is not this one |
-| Fixed - LibreOffice proxy | 13 of the 234 compared - a renderer the user does not open |
-| Not scored - page count did not match | **8** of the 224 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
+| **Fixed - Google, every applicable check** | **54** of the **236** re-measured on this engine - **0** of the 236 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
+| Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `47_margins` - taken from the pending list (57 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `47_margins` by hand instead |
+| Working on | `18_displacement` - taken from the pending list (56 still open), not a new class |
+| Findings vs landing | **83** finding(s) on this class and **0** documents moved - writing is cheaper than landing, and nothing else says so |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 08:49 | **lead** | 0/None | Uniform row-height declarations (average 358, minimum 350, rungs 355/360/365) measured in Google on table-with-no-header-row: n_out 28 control vs 116/188/132/132/132. The alternating 350/370 the engin |
-| 09:32 | **lead** | 0/None | PAGE-TOP-MARGIN-GUARDED patch applied + engine rebuilt: 416_many_tiny_pages and 412_page_labels_roman both 40/42 -> 42/42 in Google (measured via verify_google.py on Google's exported PDF). Not landed |
+| 09:39 | **reverted** | 0/244 | slot-mean geometry patch (PdfToWord slotX/slotY at the cell emit, 7873) built and measured in Google on table-with-no-header-row: control n_out 12/215, patched n_out 100/215, same instrument (dy.py ov |
 
 ## Why nothing moved, in this run's own words
 
-> **Because the repair worked and the instrument that records it would not take the verdict, and the sweep that
-> would have let me commit it is forty-three minutes long and I started it at minute fifty-five.**
+> **Because the repair the last run told me to build is now measured, in Google, and it is eight times worse.**
 >
-> The repair itself is not in doubt. `PATCHES/PAGE-TOP-MARGIN-GUARDED-03DEC.patch` carries each page's top gap
-> in `w:pgMar` instead of a page-top `w:before`, the engine rebuilt, and Google Docs' own render of the two
-> documents it was claimed for now passes every check it is given: `416_many_tiny_pages` 40/42 -> **42/42**,
-> `412_page_labels_roman` 40/42 -> **42/42**, both previously failing `18_displacement` with med_dy -89.0 and
-> -61.0 and `27_text_off_page`. Six Drive calls and one verifier run, about forty seconds.
+> I came in with the previous run's instruction: start at the root cause, not at the writer. `PdfToWord.java:7873`
+> builds each cell rectangle from `keyX`/`keyY` — whole-point integers — so a page drawn at a uniform 18.40 pt
+> pitch reaches the writer as 18/19, and the writer's `w:trHeight` alternates 350/370. Emit the slot mean instead,
+> the slot already holds the unrounded `Edge` objects, and the page's true geometry comes back.
 >
-> What stopped it being a kept attempt is `gverify.py --collect`, which refuses while
-> `/scratch/work/p2w/.stamp` names an older engine than the tree - correctly, because a verdict must belong to
-> the engine that produced the bytes. Writing the stamp needs a whole-corpus rebuild on the patched engine, and
-> that rebuild converted 236 of 244 and then refused to stamp, because the other eight are image-only sheets
-> with **zero extractable characters** and `corpus-convert.py::_docx_ok` reads "no .docx on disk" as a killed
-> worker's corpse rather than as a page with no text. `p2w.py --status` disagrees with it - it prints
-> `docx 244/244` - so the engine and the scorer already agree and the converter is the odd one out. That is
-> where the run went: not into the construct, into the thing that measures the construct.
+> I built exactly that. Three edits, one function, both axes — and it does what it says: the emitted docx goes
+> from `350,350,370,350,370,...` to `358` on all 26 rows. 368 twips is the page's own 18.40 pt; `DocxWriter`
+> then subtracts `ROW_RUNG_UNDER_TW` (10) and writes 358.
 >
-> So the verdicts above were taken by calling `verify_google.py` directly on Google's exported PDF. That
-> bypasses the **store**, not the **checks** - the PDF is Google's own render of the patched `.docx`, which is
-> the renderer the charter says is the truth.
+> Then I measured both arms in Google Docs, same four steps, same instrument:
 >
-> The sweep is the honest gap. `score-slice.py` is ~43 minutes and `regress.py --stamp --only docx` will not
-> pass without it, so "two documents clean" is measured and "no document got worse" is not. I chose the
-> document-uniform variant of the patch over the plain one precisely so that the unmeasured half is the
-> conservative half - it applies a gap only when every page of the document draws the same one - but that is an
-> argument, not a measurement, and the next run should treat it as one.
+>     control, HEAD            n_out  12 of 215    med dy +0.09    FIT +0.93 + 0.01022·y
+>     slot mean applied        n_out 100 of 215    med dy +2.25    FIT +3.86 + 0.01795·y
 >
-> The lead is one line of code away from landable: make `_docx_ok` mirror `p2w.py --status`, rebuild the
-> corpus, score it, stamp it. Then this becomes `--moved 2 --outcome kept` instead of a finding.
+> Eight times worse, and `verify_google.py` scores both `41/42 FAIL` — the binary check cannot tell them apart.
+> The alternating 350/370 is not an artefact. It is the compensation `DocxWriter.java:6557` documents in its own
+> comment: Google lays a declared `w:trHeight` about 1.5x the declaration's own change. Uniformising the pitch
+> removes the compensation and hands Google a value 0.5 pt short of the page, 26 times.
+>
+> So the previous run was right for the reason it could not see, and its root-cause instruction was wrong in the
+> direction it pointed. That is worth more than an attempt that half-worked: **the pitch family stays closed, and
+> now it is closed from the parser end as well as the writer end.** The patch is kept at
+> `PATCHES/SLOT-MEAN-GEOMETRY-03DEC-REFUTED.patch` so nobody rebuilds it.
+>
+> **What the control bought.** The control arm is `n_out 12` against a page budget of **11** — one run over, on
+> 215. And the residual is not a pitch at all: `FIT dy = +0.93 + 0.01022·y`, top of page −1.36, bottom +3.52.
+> The table starts 1.36 pt high and ends 3.52 pt low: **1.2 % too tall over its 26 rows, first row short, last row
+> long.** A mean cannot fix a distribution, which is exactly why every uniform arm — six of the last run's, mine
+> now — lands worse. The lever is the shape of the 26 declarations or the table's top edge. That is the next
+> attempt and it is written down in the finding, not in a memory.
+>
+> **Two instrument faults found on the way, both real.** `verify_google.py --json` returns
+> `detail["18_displacement"] == null` on this document with and without `--docx`, although commit `da43e56f`
+> added the per-page `runs / n_out / budget / worst_pt` block at lines 6107-6120 — so the number the previous
+> report is built on is not readable from the committed instrument on this document, and I measured both arms
+> with `dy.py` instead of trusting the 28 in that report. And the corpus Drive folder holds **four** files named
+> `table-with-no-header-row` (25, 27, 27, 30 Nov); `refresh-google.py` keys on name, so "213 names, 213 files"
+> is not "213 documents".
 
 ### The run before this one said
 
@@ -96,36 +104,39 @@
 > What the slot bought instead is the thing that made all six arms affordable: the Google loop now runs in-slot,
 > documented and proved, so a candidate costs four Drive calls and one verifier run instead of a 43-minute
 > corpus score. That is what turned a 50-minute mistake into a 12-minute one.
+>
+> **And it bought the root cause.** Six of my own renders said "no uniform declaration works" but could not say
+> why. A sub-agent reading the parser said why in 105 seconds: the cell rectangles are built from
+> `pointKey`'s rounded integers, so the page's true geometry is destroyed before the writer sees it and every
+> `w:trHeight` value I could pick was scaling an input that already alternated. The next run does not have to
+> search for that any more.
 
-Accounts share 15% of their significant words - a different account (the cut is 50%).
+Accounts share 20% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5.6 h ago** |
-| Scored | **214** of 214 |
-| Clean - every applicable check passes | **211** (98.6%) |
-| Failing at least one check | **3** |
+| Measured | **17 min ago** |
+| Scored | **236** of 244 |
+| Clean - every applicable check passes | **220** (93.2%) |
+| Failing at least one check | **16** |
 | Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t06_encoding` - 2 documents |
+| Most common failure | `t01_word_accuracy` - 13 documents |
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18-AG-01` | independently verify that exactly 20 documents fail  | 09:03 | - | - |
-| `18-AG-02` | does the whole-point quantisation of page geometry r | 09:03 | - | - |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 08:49 → running · 43 min |
+| Slot window | 09:23 → running · 17 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 58 |
-| Longest silence | **18.6 min** — from 09:02:24, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
+| Tool beats | 24 |
+| Longest silence | **7.3 min** — from 09:23:32, after `gaps.py: reading the timeline` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -133,16 +144,17 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **8 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **31 min** | `################` |
-| other - not attributed to a tool | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
+| build - compiling the engine | **1 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `#############` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| other - not attributed to a tool | **2 min** | `###` |
 
-The unattributed row is 5 distinct beat(s) that matched no phase. They said:
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
-- `18_displacement -> lead`
-- `relay: writing the report`
-- `applying guarded page-top patch and building`
+- `relay: two agents back; slot-mean patch refuted on twips, going to Google`
+- `relay: slot-mean patch applied, building`
+- `relay: slot mean refuted in Google (12 -> 100), writing it up`
 ## Best results this round
 
 | Document | Before | After | Change |

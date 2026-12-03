@@ -9,9 +9,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 06:58 |
-| ended | 08:56 |
-| how it ended | forced |
+| started | 09:23 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## What the next run should do first
@@ -54,7 +54,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `08:19` agent deployed: sing / B - is the page-top patch worse on single-page documents on share@5
 - `08:19` agent landed: sing / B -> FINDINGS/SINGLE-PAGE-SHARE5-TABLE-03DEC-fixer.md
 - `08:49` attempt 205 on 18_displacement -> lead
-- `09:32` attempt 28 on 47_margins -> lead
+- `09:39` attempt 206 on 18_displacement -> reverted (0/244 moved)
 
 ## Where the rest of the state lives
 
