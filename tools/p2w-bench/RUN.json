@@ -1,14 +1,10 @@
 {
- "started_ts": 1796267988.4878066,
- "started": "08:49",
- "window_for_claim": 1796267988.4878066,
- "ended_ts": 1796268368.2493398,
- "ended": "08:56",
- "attempts": 1,
+ "started": "09:23",
+ "started_ts": 1796269995.3854868,
+ "ended": null,
+ "ended_ts": null,
+ "attempts": 0,
  "kept": 0,
- "agents": [
-  "18-AG-01",
-  "18-AG-02"
- ],
+ "agents": [],
  "docs_improved": 0
 }
