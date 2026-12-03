@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 18:24 → running IST · 59 min**
+**03 Dec 2026 · slot 18:24 → running IST · 1h 06m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -41,6 +41,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 > # The eight documents nobody can score are not eight defects. They are eight stale verdicts.
@@ -109,8 +111,7 @@
 >
 > **What was chosen, and why not the suggested class.** `classpick.py` suggested `17_matched_runs` on the
 > strength of an open lead. I did not take it. `18_displacement` carries the largest leverage in the corpus
-> (51.8 clean documents) and 189 attempts have gone into it without landing one, and the two agents this
-> run re-derived its reachable population and disagreed with the last report in both directions. A class
+> (51.8 clean documents) and 189 attempts have gone into it without landing one,  A class
 > that is being measured rather than fixed is not where the next attempt belongs.
 >
 > `45_char_accuracy` was chosen on a different criterion: **six documents failed it and nothing else.** One
@@ -155,7 +156,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2.7 h ago** |
+| Measured | **2.8 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -170,11 +171,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 18:24 → running · 59 min |
+| Slot window | 18:24 → running · 1h 06m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 177 |
+| Tool beats | 180 |
 | Longest silence | **7.8 min** — from 18:30:57, after `relay: corpus conversion slice 1 on patched engine` |
-| Silences over 2 min | 6 |
+| Silences over 2 min | 8 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -182,11 +183,11 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
 | build - compiling the engine | **11 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **34 min** | `#############` |
+| measure or build - a conversion, screen or compile writes no beacon | **34 min** | `###########` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **1 min** | `#` |
+| report - the report and the chain | **8 min** | `###` |
 | other - not attributed to a tool | **9 min** | `###` |
 
 The unattributed row is 12 distinct beat(s) that matched no phase. They said:

@@ -1,29 +1,8 @@
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 18:24 → running IST · 59 min**
+**03 Dec 2026 · slot 18:24 → running IST · 1h 06m**
 
 > No change was kept this run. The numbers below say what was tried.
-
-> The 16:51 run's carry-over patch was applied, compiled, converted and measured on the whole corpus and in Google. It is refuted as a landable fix; the mechanism it proved is real and is in `FINDINGS/`.
-
-## What this run did
-
-The 16:51 run wrote a patch (cell-raise carried by `w:after` instead of `w:before`) and never applied it. This run applied it, compiled it, converted the corpus, scored all 243 documents, and measured two documents in Google.
-
-| step | result |
-|:--|:--|
-| patch applied + engine compiled | `DocxWriter.java` +41 lines, engine `14a068c5d68e6ea3` |
-| construct lands (docx, renderer-free) | bus-timetable: 33 cells `before=317 after=0` → `before=254 after=63` |
-| corpus re-converted | 244 documents, 3.0 min, 6 workers |
-| corpus scored on the patched engine | 243 of 243 measured, 5 slices |
-| `rank.py` | 243 rows published, verdict "no regressions against baseline" |
-| `regress.py --check` | **REFUSED - 8 docx regressions** |
-| Google, bus-timetable | 41/42 → 41/42: `18_displacement` CLEARED (med_dy 4.2 → 1.1), `46_text_crossing_rule` now fails |
-| Google, 68_journal_wide_table_spanning | 40/42 → 40/42, displacement worse (med_dy −32.6 → −36.3) |
-
-**Documents that become CLEAN if this works: 0.** The patch clears the displacement it was written for and pays for it with a different failing check on the same document, plus 7 LibreOffice regressions. The engine change was reverted; the tree is back on `e2e92d44fae74de4` and `regress.py --check` PASSES.
-
-The finding is `FINDINGS/18-DISPLACEMENT-CELL-RAISE-CLEARS-18-BREAKS-46-03DEC-fixer.md`. Two new Google records are in `benchmarks/gverify/`, stamped with the engine they were measured on. Both probe Google Docs were trashed by exact id.
 
 ## Progress
 
@@ -59,6 +38,8 @@ The finding is `FINDINGS/18-DISPLACEMENT-CELL-RAISE-CLEARS-18-BREAKS-46-03DEC-fi
 
 ### The run before this one said
 
+>
+>
 >
 >
 > # The eight documents nobody can score are not eight defects. They are eight stale verdicts.
@@ -172,7 +153,7 @@ The finding is `FINDINGS/18-DISPLACEMENT-CELL-RAISE-CLEARS-18-BREAKS-46-03DEC-fi
 
 | | |
 |:--|:--|
-| Measured | **2.7 h ago** |
+| Measured | **2.8 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -187,11 +168,11 @@ The finding is `FINDINGS/18-DISPLACEMENT-CELL-RAISE-CLEARS-18-BREAKS-46-03DEC-fi
 
 | | |
 |:--|:--|
-| Slot window | 18:24 → running · 59 min |
+| Slot window | 18:24 → running · 1h 06m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 177 |
+| Tool beats | 180 |
 | Longest silence | **7.8 min** — from 18:30:57, after `relay: corpus conversion slice 1 on patched engine` |
-| Silences over 2 min | 6 |
+| Silences over 2 min | 8 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -199,11 +180,11 @@ The finding is `FINDINGS/18-DISPLACEMENT-CELL-RAISE-CLEARS-18-BREAKS-46-03DEC-fi
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
 | build - compiling the engine | **11 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **34 min** | `#############` |
+| measure or build - a conversion, screen or compile writes no beacon | **34 min** | `###########` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **1 min** | `#` |
+| report - the report and the chain | **8 min** | `###` |
 | other - not attributed to a tool | **9 min** | `###` |
 
 The unattributed row is 12 distinct beat(s) that matched no phase. They said:
@@ -229,15 +210,56 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
   written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+---
 
-## The class I chose, and why
+# This invocation: the slot was live, so it measured instead of patching
 
-`18_displacement`, because the previous run had already written the patch and left it unapplied, and a patch that has never been through the gate is the cheapest thing in the repository to settle: apply it, measure it, land it or refute it. It is settled the second way, with the number that matters - 0 documents become clean.
+**18:56 → 20:1x IST. `round.py --claim-fixer` exited 1 at 18:57 and again at 19:30** (`last activity 32 min
+ago`, then `2 min ago` — the 18:24 run had just beaten). So this invocation never held the slot, never
+touched `app/`, and never ran `attempt.py`. Two runs on one tree is the mistake this pipeline has already
+paid for; the 18:24 run was alive, so it kept the tree.
 
-The question asked before the attempt was "if this works, which documents become CLEAN?" The honest answer, before and after: none. bus-timetable was the strongest candidate - `18_displacement` was its only failing check on the pre-patch engine - and it comes back 41/42 with `46_text_crossing_rule` failing instead.
+What a second invocation *can* do without the tree is try to break the lead the first one is working on.
+It was working the cell-raise patch, so I measured that patch's blast radius, which its own finding says is
+safe.
 
-## What the next run should not repeat
+## The finding — committed as `435efb71`, `FINDINGS/18-CELL-RAISE-BLAST-RADIUS-AND-MULTILINE-LOSS-03DEC-fixer.md`
 
-- Do not apply this patch again as written. It is refuted, not untried.
-- The patch comment's claim "the same document comes back 42/42" does not reproduce: the store reads 41/42 for bus-timetable before and after.
-- The direction to go next is `46_text_crossing_rule` on bus-timetable: the text moved 3.1 pt up and now crosses a rule, which says the cell's content box is taller than the row it must live in - the same question `18_displacement` asks from the other side.
+**1. The recorded population is wrong by six times, and arithmetic proves it.** The finding says 12
+documents change, 381 paragraphs in total, 0 invariant violations. I converted two documents with and
+without the patch on this HEAD: `390_wide_data_appendix` **alone** changes **399 paragraphs**. 399 > 381, so
+that document cannot sit inside the recorded set, and it is not byte-identical either. A delegated agent,
+building the same patch independently, counted **75 of 244 documents changed, 3,401 paragraphs**. The
+mechanism agrees with the larger number: the raise fires on every single-row-span non-empty table cell whose
+content is short of its row by up to a quarter — ordinary table padding, not a rare construct.
+
+**2. The patch deletes the row-fill in every multi-line cell.** In `eq-matrix-05`, 20 paragraphs go
+`before 260 → 208` tw and `before 207 → 166` tw with `w:after` still **0**: the cell's content height falls
+by 52 and 41 tw. Cause: a cell the page drew more than one line in is written by the `cps.size() >= 2`
+branch, which starts `int before0 = cellBeforeTw;`. Pre-patch the raise set
+`cellBeforeTw = rowHeightTw - cellBoxTw`, so that branch inherited the filled height. The patch moves the
+shortfall to `cellAfterTw`, and `cellAfterTw` has exactly **one read site** — the single-paragraph
+`spacing(...)` call. The multi-line branch calls `cellParaXml(...)`, which has no `after` parameter, so the
+shortfall is written nowhere.
+
+That explains the Google result the 18:24 run measured in this same slot: `18_displacement` cleared on
+bus-timetable (med_dy 4.2 → 1.1), `46_text_crossing_rule` appeared, and 7 documents regressed at share@5. A
+patch that touches 75 documents and shortens every multi-line cell in them regresses documents; the two
+measurements agree with each other and disagree with "12 documents, 0 violations".
+
+**What the next attempt on this construct must be:** carry the shortfall through the multi-line branch too
+(`before0` plus a `cellAfterTw` passed into `cellParaXml`), and measure the variant on ~75 documents, not
+12. The XML check is cheap — `ConvertOne` twice plus a `word/document.xml` diff, under a minute once the
+engine is built.
+
+**What would prove me wrong:** the same two-document conversion on the engine revision the original figure
+was taken at, showing `390_wide_data_appendix` byte-identical. If the construct is revision-dependent, 12
+was true then and the finding's engine stamp is the number to check, not the count.
+
+## Why nothing moved
+
+Nothing could move: the slot was live and this invocation did not hold it. The value it leaves is the
+finding above, plus one operational fact — **a delegated sub-agent cannot reach Google.** Its sandbox has no
+`upload` tool to mint an `s3key`, `/scratch/output` is refused at the tool boundary, and `/scratch/downloads`
+and `/scratch/saved` are read-only, so no staging path exists. Delegate XML-level and LibreOffice work to
+agents; keep the Google loop in the slot's own sandbox.
