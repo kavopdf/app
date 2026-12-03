@@ -1,12 +1,15 @@
 {
- "agents": [],
- "attempts": 3,
- "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
- "kept": 0,
- "started": "15:50",
  "started_ts": 1796293254.7334185,
+ "started": "15:50",
  "window_for_claim": 1796293254.7334185,
+ "ended_ts": null,
+ "ended": null,
+ "attempts": 1,
+ "kept": 0,
+ "agents": [
+  "00_pstamp-01",
+  "18_dcensus-01"
+ ],
+ "docs_improved": 0,
  "class": "00_page_count"
 }

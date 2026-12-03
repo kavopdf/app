@@ -179,17 +179,6 @@
     "outcome": "lead",
     "reason": "eight page_count_refused verdicts all predate the 08:37 corpus-path carrier merge (five by 30 min, two by 4 days); after it, five of the eight render the source page count in LibreOffice - they need a",
     "total": null
-   },
-   {
-    "at": "2026-12-03 16:41",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "eight page_count_refused verdicts all predate the 08:37 corpus-path carrier merge (five by 30 min, two by 4 days); after it, five of the eight render the source page count in LibreOffice - a gverify r",
-    "total": null
    }
   ],
   "last": null,
