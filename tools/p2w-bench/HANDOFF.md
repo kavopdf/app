@@ -9,9 +9,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 23:59 |
-| ended | 00:29 |
-| how it ended | forced |
+| started | 00:59 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -44,17 +44,14 @@ unfinished work, not as a result.
 | 18_dB-04 | 18_displacement | B | what the Google store holds for the 14 docs failing only 18_displaceme | 23:36 | 23:20 | running |  |
 | 18_dA-05 | 18_displacement | A | does ROW_RUNG_UNDER_TW 10->0 move the 21 solo-18 documents, and does i | 00:29 | 23:30 | running |  |
 | 18_dB-05 | 18_displacement | B | find the within-row baseline offset cause on bus-timetable and price-l | 00:29 | 00:40 | running |  |
+| carrA-02 | carrier-merge | A | where is the corpus cache key and does the 03 Dec patch still apply | 01:30 | 00:44 | landed | FINDINGS/patches/carrier-merge-key-v2-04DEC.patch |
+| 04_cB-01 | 04_chars_missing | B | what does Google charge for a sub-floor exact line box on a body parag | 01:30 | 00:44 | landed | FINDINGS/ANCHORED-TEXT-BOX-TEXT-IS-INVISIBLE-TO-GOOGLE-04DEC-fixer.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `18:07` agent deployed: 18_displacement / B - prove or refute the Google upload loop; deliver a reusable Drive verify driver
-- `18:07` attempt 211 on 18_displacement -> lead
-- `19:22` attempt 212 on 18_displacement -> lead
-- `20:36` attempt 213 on 18_displacement -> lead (0/122 moved)
-- `20:37` agent deployed: carrier-merge / A - why the corpus run loses the merge write on 65 and 69
 - `20:37` agent deployed: 18_displacement / B - what structural mechanism causes med_dy across 122 documents
 - `20:37` agent landed: carrier-merge / A -> FINDINGS/CARRIER-MERGE-KEY-CANNOT-SEE-THE-POST-PROCESSOR-03DEC-agent.md
 - `20:37` agent landed: 18_displacement / B -> FINDINGS/18-DISPLACEMENT-MECHANISM.md
@@ -75,6 +72,11 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `00:28` attempt 220 on 18_displacement -> lead
 - `00:29` agent deployed: 18_displacement / A - does ROW_RUNG_UNDER_TW 10->0 move the 21 solo-18 documents, and does it survive 
 - `00:29` agent deployed: 18_displacement / B - find the within-row baseline offset cause on bus-timetable and price-list
+- `01:30` attempt 16 on 04_chars_missing -> lead
+- `01:30` agent deployed: carrier-merge / A - where is the corpus cache key and does the 03 Dec patch still apply
+- `01:30` agent deployed: 04_chars_missing / B - what does Google charge for a sub-floor exact line box on a body paragraph
+- `01:30` agent landed: carrier-merge / A -> FINDINGS/patches/carrier-merge-key-v2-04DEC.patch
+- `01:30` agent landed: 04_chars_missing / B -> FINDINGS/ANCHORED-TEXT-BOX-TEXT-IS-INVISIBLE-TO-GOOGLE-04DEC-fixer.md
 
 ## Where the rest of the state lives
 

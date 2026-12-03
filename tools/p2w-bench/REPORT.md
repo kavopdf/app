@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-03 23:59
+# Fixer report - 2026-12-04 00:59
 
 ```
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 23:59 → 00:29 IST · 29 min**
+**04 Dec 2026 · slot 00:59 → running IST · 31 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -16,7 +16,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 4 deployed vs no FINDINGS filename carries 18dA-displacemen, 18dB-withinrow-b - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; subagents: 2 deployed vs no FINDINGS filename carries carrA-02, 04_cB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
@@ -27,17 +27,72 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `18_displacement` - **the pending list could not be read**: pending.py printed no PENDING line (exit 0) |
-| Committed | **14** files in 2 commit(s) from `87a973c` — ...ement-row-rung-REJECTED-BY-GOOGLE-2359-fixer.md, ATTEMPTS.json.bak, CLASS-HISTORY.jsonl, HANDOFF-ARCHIVE.jsonl, HANDOFF.json, HANDOFF.md, LAST-MESSAGE.md, REPORT.md, ROUND.json, RUN-HISTORY.json, RUN-LOG.md, RUN.json, |
+| Working on | `04_chars_missing` - **the pending list could not be read**: pending.py printed no PENDING line (exit 0) |
+| The rotation says | `18_displacement` - the run chose `04_chars_missing` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 00:21 | **lead** | 0/None | ROW_RUNG_UNDER_TW 10->0 fixes 6 docs in LibreOffice but the committed Google store shows all six already at med_dy -2.7..+0.7; -0.5pt/row makes Google worse. Rejected on non-negotiable 3. Findings wri |
-| 00:28 | **lead** | 0/None | Within-row baseline: DocxWriter:7010-7013 deficit raise overwrites a correct cellBeforeTw. Guarded by !cellPlaced, bus +3.16->+0.01 and price +3.17->-0.01, both 41/42->42/42 in LibreOffice, w:trHeight |
+| 01:30 | **lead** | 0/None | Measured in Google on 65: the anchored wps:txbx text is invisible to Google Docs. Hoisting it into plain runs recovers all 627 lost chars (1305->1937) and clears 04/45/18, abstains 59. Crude placement |
 
 ## Why nothing moved, in this run's own words
+
+> Nothing was kept because the only change that recovers the text is also a change that has not been
+> placed yet, and I would rather hand over a proven mechanism than a patch that costs two checks.
+>
+> The run took the pending item first. The carry-over said: land the carrier-merge patch, then re-test the
+> sub-floor 0.069 em box charge on a body paragraph. I did both, and both came back negative, measured in
+> Google rather than in the proxy.
+>
+> The carrier merge is already wired into the build. `convert_one()` and `convert_shard()` in
+> `corpus-convert.py` both merge before they write a key. What was still open was the cache key, which
+> could not see the post-processor move, so `adopt_legacy()` could certify a document the merge had never
+> touched. That is a real defect and the patch for it is correct — it is saved at
+> `FINDINGS/patches/carrier-merge-key-v2-04DEC.patch` — but I measured what it buys before landing it.
+> `65_two_col_full_width_figure_caption` is the one document in the corpus where 24 carriers can still
+> fold. Folding them took it from 25 carriers to 1 and its Google verdict from 35/42 to 35/42, with the
+> identical failure set. A guard that moves no document is not progress on the goal, and landing it makes
+> every key and the corpus stamp stale by design — a full 244-document reconversion to buy nothing. So it
+> is a patch, not a commit.
+>
+> The sub-floor question was answered by an agent before I got to it: Google charges a body paragraph's
+> sub-floor exact line box at 0.069 em, the same floor as a table cell, measured across a 9.5 to 18 pt
+> sweep on `57_centred_title_page_left_body_pages`. `DocxWriter.hairlinePt()` already writes
+> `min(0.069*size, 0.6485)`, so the engine's own floor is right; the residual is 0.04 pt per line at 10 pt,
+> which is under every tolerance. Nothing to change there.
+>
+> Then the run turned to what the census had put in front of it and nobody had followed: `04_chars_missing`
+> sits on nearly every open document. I asked which construct separates the documents that fail it from
+> the documents that do not, and got a clean split from the committed store joined to the `.docx` — 45 of
+> 45 scored documents carrying a `<wps:txbx>` text box fail it and none is clean, while 60 of 190 without
+> one are clean. That is 100 % of the population and 25 % of every open document.
+>
+> I then tested that in Google on `65_two_col_full_width_figure_caption`, which loses 627 of its 1932
+> source characters, and checked each variant against the source PDF rather than against the file I had
+> just edited. Three hypotheses died: the carrier merge (identical 35/42), `behindDoc="1"` — which is the
+> engine's own stated cause at `DocxWriter.java:412` — flipped to `0` on all 74 anchors (identical 35/42,
+> identical 1305 rendered characters), and `<wp:anchor>` rewritten to `<wp:inline>` (still 1305
+> characters, and it added a page). The fourth worked: replacing each drawing-bearing run with the text of
+> its box gave 1937 rendered characters against the source's 1932, and `04_chars_missing`,
+> `45_char_accuracy` and `18_displacement` all cleared while `59_shape_anchor` stopped judging.
+>
+> It still scores 33/42 against 35/42, because I dumped the text into the flow at the carrier's position
+> and the lines landed on top of each other — `26_text_overlap` 7, `28_clipped_at_edge` 6, `47_margins`,
+> `32_stroke_lines`. That is a placement failure, not a mechanism failure, and the mechanism is what the
+> next run needs. The fix is to place the box's text as an ordinary paragraph carrying the box's own
+> `w:before` and `w:line`, which is the trade the engine already makes in exactly one band: `inFootBand()`
+> keeps the foot as text instead of an anchor because "in the bottom tenth the gap is spent as space".
+> This finding asks for that band one wider, at `anchorShape()`.
+>
+> Two things I could not close. My first two hoist probes were invalid — one captured escaped markup, one
+> left the replacement nested inside the original `<w:r>` and Google dropped the run — and I only found
+> that by reading the rendered character count instead of the exit code. And the run's `RUN.json` attempt
+> counter reads 2 against 1 recorded attempt in `ATTEMPTS.json`; the extra one is inherited from the
+> `install-gate.sh` run that preceded my claim at 00:59, and I left the bookkeeping as the tools wrote it
+> rather than editing a counter to make a self-check agree.
+
+### The run before this one said
 
 > The row-rung change was not refused for lack of time or for a failed build. It was measured,
 > it worked in LibreOffice, and it was refused because the renderer the user actually opens says
@@ -91,11 +146,13 @@
 > mechanism and an unmeasured corpus — which is exactly what a lead is for. The next run's first
 > move is the full-corpus regression on this one-line guard, not another theory.
 
+Accounts share 16% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **4.8 h ago** |
+| Measured | **5.9 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -106,18 +163,18 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-05` | does ROW_RUNG_UNDER_TW 10->0 move the 21 solo-18 doc | 00:29 | - | - |
-| `18_dB-05` | find the within-row baseline offset cause on bus-tim | 00:29 | - | - |
+| `carrA-02` | where is the corpus cache key and does the 03 Dec pa | 01:30 | - | not recorded |
+| `04_cB-01` | what does Google charge for a sub-floor exact line b | 01:30 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 23:59 → 00:29 · 29 min |
+| Slot window | 00:59 → running · 31 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 26 |
-| Longest silence | **20.3 min** — from 23:59:40, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
+| Tool beats | 38 |
+| Longest silence | **22.5 min** — from 01:01:43, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -125,10 +182,16 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **0 min** | `#` |
-| fix - diagnose and change the engine | **6 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `###############` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `#################` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| other - not attributed to a tool | **4 min** | `###` |
+
+The unattributed row is 7 distinct beat(s) that matched no phase. They said:
+
+- `gates before the carrier-merge landing`
+- `testing behindDoc flip on 65 in Google`
+- `attempt 2b: corrected hoist probe on 65`
 ## Best results this round
 
 | Document | Before | After | Change |
