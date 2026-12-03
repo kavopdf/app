@@ -94,8 +94,20 @@ def txt():
     """(clean, total) from the committed .txt ranking."""
     if not os.path.exists(TXT):
         return None
+    # A ROW WHOSE CHECKS NEVER RAN IS NOT A CLEAN ROW.
+    #
+    # This counted every row with failed == 0, and RANKING-TXT.csv marks the eight image-only scans
+    # `applicable = 0` - they have no text layer, so no .txt check applies and their failed column is 0
+    # because nothing ran. Measured 03 Dec: 244 rows, 236 applicable, 220 clean among them, 8 not
+    # applicable - and the charter printed "228 clean of 244", which is 220 + 8. Same lie as health.py's,
+    # in the direction that makes the work look done, and this is the line every run reads first.
+    #
+    # Now clean and the denominator are both counted over the applicable rows, so the charter and the
+    # stores agree by construction - which is what this file's own docstring promises.
     clean = total = 0
     for r in csv.DictReader(open(TXT, encoding="utf-8")):
+        if (r.get("applicable") or "").strip() in ("0", "false", "False", ""):
+            continue
         total += 1
         try:
             if int(r.get("failed") or 0) == 0:

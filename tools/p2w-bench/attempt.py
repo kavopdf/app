@@ -179,7 +179,17 @@ def save(d):
         # "attempts: RUN.json counter 8 vs ATTEMPTS.json history 5" - a disagreement about a number
         # that only ever existed to be compared with the ledger. The ledger is the truth, so the
         # counter is now the count of records inside this run's window and cannot disagree with it.
+        # THE SAME WINDOW report.py COUNTS WITH, OR THE TWO CAN NEVER AGREE.
+        #
+        # This counted `_ts >= started_ts - 60` and nothing above, while report.py's self-check counts
+        # `started_ts - 60 <= ts <= ended_ts + 60`. Two definitions of "this run's attempts" is how a
+        # run records 3 and the check derives 2 - measured 03 Dec: RUN.json stored 3, both derivations
+        # over the ledger give 2. The stored value had been derived before started_ts moved forward
+        # (the derived-clock fault the relay reports at 11:07), and nothing re-derived it since.
+        #
+        # One window, written here the way report.py reads it.
         _st = float(_r.get("started_ts") or 0)
+        _en = float(_r.get("ended_ts") or 0) or time.time()
         _n = 0
         for _row in d.values():
             if not isinstance(_row, dict):
@@ -190,7 +200,7 @@ def save(d):
                                                     "%Y-%m-%d %H:%M")) - 19800
                 except Exception:
                     continue
-                if _ts >= _st - 60:
+                if _st - 60 <= _ts <= _en + 60:
                     _n += 1
         _r["attempts"] = _n
         with open(_rp, "w", encoding="utf-8") as _f:
