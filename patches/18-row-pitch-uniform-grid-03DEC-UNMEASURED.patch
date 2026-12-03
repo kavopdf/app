@@ -1,0 +1,55 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index efbc4cd1..87b74e02 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -50,6 +50,25 @@ public final class DocxWriter {
+     private static final double EMU_PER_PT = 12700.0;
+     /** 1 point in twips, for every w:* length. */
+     private static final double TWIPS_PER_PT = 20.0;
++
++    // A ruled table whose every row separator sits within one point of the table's own average
++    // pitch is a snapped uniform grid: the separators were rounded to whole points and the
++    // average is the page's real pitch. Where ANY row disagrees, the rows are genuinely
++    // different heights and the average means nothing - return false and every row keeps its
++    // own pitch. Measured 3 Dec: mixing the two within one table dropped
++    // 03_stamp_vertical_90deg share@5px 34.38 -> 12.05.
++    private static boolean rowsAgreeWithAverage(float[] rowEdge, int keepRows, int rowTw) {
++        if (rowEdge == null || rowTw <= 0) return false;
++        int seen = 0;
++        for (int r = 0; r < keepRows && r + 1 < rowEdge.length; r++) {
++            float pitchPt = rowEdge[r + 1] - rowEdge[r];
++            if (!(pitchPt > 0.5f) || pitchPt >= 2000f) return false;
++            int ownTw = (int) Math.round(pitchPt * TWIPS_PER_PT);
++            if (Math.abs(ownTw - rowTw) > 20) return false;
++            seen++;
++        }
++        return seen > 0;
++    }
+     /** How far under a pitch-bound row's own pitch w:trHeight is declared (see the row loop). */
+     private static final int ROW_RUNG_UNDER_TW = 10;
+     /** A row gives up a rung only when its own text leaves at least this much below it. */
+@@ -6459,7 +6478,23 @@ public final class DocxWriter {
+             if (exactRows) {
+                 float pitchPt = rowEdge[r + 1] - rowEdge[r];
+                 if (pitchPt > 0.5f && pitchPt < 2000f) {
+-                    rowTwHere = (int) Math.round(pitchPt * TWIPS_PER_PT);
++                    int ownTw = (int) Math.round(pitchPt * TWIPS_PER_PT);
++                    // THE ROW'S PITCH IS THE PAGE'S PITCH, AND rowEdge IS NOT IT - BUT ONLY
++                    // WHERE THE TABLE IS UNIFORM.
++                    //
++                    // rowEdge holds the row SEPARATORS the model detected, and they arrive
++                    // snapped to whole points: mobile-bill draws every row 18.40 pt apart and
++                    // rowEdge alternates 18.0 / 19.0, so w:trHeight went out as 360 / 380 and
++                    // Google laid every row at 19.0 where the page drew 18.4. rowTw - the
++                    // table's extent divided by its row count - is 368 there, exact.
++                    //
++                    // The substitution is UNCONDITIONAL over the whole table or not at all.
++                    // Measured this run: substituting row-by-row (each row within 20 twips of
++                    // the average) left 03_stamp_vertical_90deg with a mix of 291 and 240
++                    // twips rows and dropped its share@5px 34.38 -> 12.05. A table whose rows
++                    // disagree with its own average is not a snapped grid; its rows are
++                    // genuinely different heights and every one of them keeps its own pitch.
++                    rowTwHere = (rowTw > 0 && rowsAgreeWithAverage(rowEdge, keepRows, rowTw)) ? rowTw : ownTw;
+                 }
+             }
+             // The row that straddles the paper's bottom edge is cut at it, so the table ends
