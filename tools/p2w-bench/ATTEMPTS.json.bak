@@ -427,20 +427,9 @@
   ]
  },
  "18_displacement": {
-  "attempts": 218,
+  "attempts": 219,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-03 02:31",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "Revert \"engine: rename DejaVu Serif to Libre Baskerville - 60_text_column_right_edge\""
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "footRoom drop on the pitch-bound row rung: 341's Google geometry byte-identical (260->250 on all 25 rows, med_dy 2.4 worst 21.4 unchanged) because w:trHeight hRule=atLeast makes the declaration a floo",
-    "total": null
-   },
    {
     "at": "2026-12-03 03:12",
     "changed": {
@@ -649,6 +638,17 @@
     "outcome": "lead",
     "reason": "control before-state reproduced in Google on two-tables-stacked-with-no-gap: n_out 5 vs budget 4, worst 2.9, med_dy -1.2 - identical to the store's 5/4/2.95/-1.2 twelve hours earlier. The instrument i",
     "total": null
+   },
+   {
+    "at": "2026-12-04 00:21",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "ROW_RUNG_UNDER_TW 10->0 fixes 6 docs in LibreOffice but the committed Google store shows all six already at med_dy -2.7..+0.7; -0.5pt/row makes Google worse. Rejected on non-negotiable 3. Findings wri",
+    "total": null
    }
   ],
   "last": null,
@@ -685,11 +685,12 @@
    "lead",
    "error",
    "error",
+   "lead",
    "lead"
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
   "parked_at": "02 Dec 10:27",
-  "reason": "control before-state reproduced in Google on two-tables-stacked-with-no-gap: n_out 5 vs budget 4, worst 2.9, med_dy -1.2 - identical to the store's 5/4/2.95/-1.2 twelve hours earlier. The instrument is reproducible; this document needs ONE run back inside budget and is the cheapest of the 13.",
+  "reason": "ROW_RUNG_UNDER_TW 10->0 fixes 6 docs in LibreOffice but the committed Google store shows all six already at med_dy -2.7..+0.7; -0.5pt/row makes Google worse. Rejected on non-negotiable 3. Findings written.",
   "reasons": [
    "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
    "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
@@ -720,7 +721,8 @@
    "row-pitch dither CONFIRMED at XML level: mobile-bill trHeight 350/370 -> 358/357, table-with-no-header-row 350/370 -> 358 uniform. Substitution REFUTED on 03_stamp_vertical_90deg: share@5px 34.38 -> 12.05, because the uniform guard is evaluated over keepRows (the uniform prefix) not all t.rows. Patch left unlanded at patches/18-row-pitch-uniform-grid-03DEC-UNMEASURED.patch. Google leg not run.",
    "slot-mean cell geometry (pointKey quantisation) built, converted and measured in Google on 2 documents: table-with-no-header-row n_out 28->108 and mobile-bill 47/47 clean -> 46/47 with n_out 45. Both worse; patch reverted, tree clean at e2e92d44fae74de4.",
    "slot mean PLUS ROW_RUNG_UNDER_TW 10->18: table-with-no-header-row declares uniform 350 tw and Google lays n_out 188 (worst 155.7) vs control 28; mobile-bill 96 vs clean. Replicates arm B's 188 exactly. Reverted.",
-   "control before-state reproduced in Google on two-tables-stacked-with-no-gap: n_out 5 vs budget 4, worst 2.9, med_dy -1.2 - identical to the store's 5/4/2.95/-1.2 twelve hours earlier. The instrument is reproducible; this document needs ONE run back inside budget and is the cheapest of the 13."
+   "control before-state reproduced in Google on two-tables-stacked-with-no-gap: n_out 5 vs budget 4, worst 2.9, med_dy -1.2 - identical to the store's 5/4/2.95/-1.2 twelve hours earlier. The instrument is reproducible; this document needs ONE run back inside budget and is the cheapest of the 13.",
+   "ROW_RUNG_UNDER_TW 10->0 fixes 6 docs in LibreOffice but the committed Google store shows all six already at med_dy -2.7..+0.7; -0.5pt/row makes Google worse. Rejected on non-negotiable 3. Findings written."
   ],
   "status": "PARKED"
  },

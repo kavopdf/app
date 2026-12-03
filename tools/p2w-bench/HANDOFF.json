@@ -2,18 +2,6 @@
  "plan": "",
  "notes": [
   {
-   "at": "01:00",
-   "text": "agent deployed: 18_displacement / A - derive a selection predicate for the cell-box construct that keeps the proven wi"
-  },
-  {
-   "at": "02:31",
-   "text": "attempt 199 on 18_displacement -> lead"
-  },
-  {
-   "at": "03:58",
-   "text": "attempt 26 on t12_word_invention -> kept (2/214 moved)"
-  },
-  {
    "at": "05:11",
    "text": "attempt 18 on 00_page_count -> lead"
   },
@@ -240,6 +228,18 @@
   {
    "at": "00:21",
    "text": "attempt 219 on 18_displacement -> lead"
+  },
+  {
+   "at": "00:28",
+   "text": "attempt 220 on 18_displacement -> lead"
+  },
+  {
+   "at": "00:29",
+   "text": "agent deployed: 18_displacement / A - does ROW_RUNG_UNDER_TW 10->0 move the 21 solo-18 documents, and does it survive "
+  },
+  {
+   "at": "00:29",
+   "text": "agent deployed: 18_displacement / B - find the within-row baseline offset cause on bus-timetable and price-list"
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 1 item(s) you can close - run pending.py and take them in its order before the class below. land the carrier-merge patch (needs full corpus conversion + regress.py --check), then re-test the sub-floor 0.069 em box charge on a body-paragraph document (not a table cell) with the proven 4-minute Google loop",
@@ -427,19 +427,36 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-03T23:36"
+  },
+  {
+   "id": "18_dA-05",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "does ROW_RUNG_UNDER_TW 10->0 move the 21 solo-18 documents, and does it survive Google",
+   "expected": "23:30",
+   "deployed": "00:29",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-04T00:29"
+  },
+  {
+   "id": "18_dB-05",
+   "class": "18_displacement",
+   "angle": "B",
+   "question": "find the within-row baseline offset cause on bus-timetable and price-list",
+   "expected": "00:40",
+   "deployed": "00:29",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-04T00:29"
   }
  ],
  "run": {
   "started": "23:59",
-  "ended": null,
-  "ended_how": null
+  "ended": "00:29",
+  "ended_how": "forced"
  },
  "history": [
-  {
-   "at": "21:33",
-   "how": "forced",
-   "plan": ""
-  },
   {
    "at": "23:26",
    "how": "forced",
@@ -533,6 +550,11 @@
   {
    "at": "23:38",
    "how": "released",
+   "plan": ""
+  },
+  {
+   "at": "00:29",
+   "how": "forced",
    "plan": ""
   }
  ],

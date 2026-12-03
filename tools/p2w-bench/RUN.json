@@ -1,10 +1,15 @@
 {
- "agents": [],
+ "agents": [
+  "18dA-displacement-rootcause",
+  "18dB-withinrow-baseline",
+  "18_dA-05",
+  "18_dB-05"
+ ],
  "attempts": 2,
  "class": "18_displacement",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "00:29",
+ "ended_ts": 1796324355.3680992,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,

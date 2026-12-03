@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 23:59 → running IST · 22 min**
+**04 Dec 2026 · slot 23:59 → 00:29 IST · 29 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -16,8 +16,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - subagents: 4 deployed vs no FINDINGS filename carries 18dA-displacemen, 18dB-withinrow-b - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -28,13 +28,14 @@
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | Working on | `18_displacement` - **the pending list could not be read**: pending.py printed no PENDING line (exit 0) |
-| Committed | **8** files in 1 commit(s) from `edff170` — ...ement-row-rung-REJECTED-BY-GOOGLE-2359-fixer.md, HANDOFF.json, HANDOFF.md, RUN-HISTORY.json, RUN-LOG.md, RUN.json, TIMELINE.jsonl, TRACE.md |
+| Committed | **14** files in 2 commit(s) from `87a973c` — ...ement-row-rung-REJECTED-BY-GOOGLE-2359-fixer.md, ATTEMPTS.json.bak, CLASS-HISTORY.jsonl, HANDOFF-ARCHIVE.jsonl, HANDOFF.json, HANDOFF.md, LAST-MESSAGE.md, REPORT.md, ROUND.json, RUN-HISTORY.json, RUN-LOG.md, RUN.json, |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 00:21 | **lead** | 0/None | ROW_RUNG_UNDER_TW 10->0 fixes 6 docs in LibreOffice but the committed Google store shows all six already at med_dy -2.7..+0.7; -0.5pt/row makes Google worse. Rejected on non-negotiable 3. Findings wri |
+| 00:28 | **lead** | 0/None | Within-row baseline: DocxWriter:7010-7013 deficit raise overwrites a correct cellBeforeTw. Guarded by !cellPlaced, bus +3.16->+0.01 and price +3.17->-0.01, both 41/42->42/42 in LibreOffice, w:trHeight |
 
 ## Why nothing moved, in this run's own words
 
@@ -76,12 +77,25 @@
 > and `price-list` at +4.40 pt, both with pitch already exact and both positive in Google and
 > LibreOffice alike. Sign agreement between the two renderers is the precondition the row-pitch
 > route never met.
+>
+> Two agents ran, and the second one found the thing this run could not: the defect is not the row
+> pitch at all. `DocxWriter.java:7010-7013` computes the cell's placement correctly from the page's
+> own baseline and then overwrites it — a "deficit raise" whose guard fires on a row's real bottom
+> padding and puts the text at the row foot. Guarding it with `!cellPlaced` takes bus-timetable from
+> +3.160 to +0.010 pt and price-list from +3.170 to -0.010, and both go 41/42 -> 42/42 in
+> LibreOffice, with `w:trHeight` byte-identical so the Google amplification that killed the first
+> patch cannot apply.
+>
+> That is not committed, and the reason is the honest one: two of 211 documents were converted, so
+> `regress.py --check` was never run and the change is not landable. It is a lead with a measured
+> mechanism and an unmeasured corpus — which is exactly what a lead is for. The next run's first
+> move is the full-corpus regression on this one-line guard, not another theory.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **4.7 h ago** |
+| Measured | **4.8 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -90,17 +104,20 @@
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-05` | does ROW_RUNG_UNDER_TW 10->0 move the 21 solo-18 doc | 00:29 | - | - |
+| `18_dB-05` | find the within-row baseline offset cause on bus-tim | 00:29 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 23:59 → running · 22 min |
+| Slot window | 23:59 → 00:29 · 29 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 16 |
+| Tool beats | 26 |
 | Longest silence | **20.3 min** — from 23:59:40, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -109,7 +126,8 @@
 | Phase | Time | |
 |:--|--:|:--|
 | build - compiling the engine | **0 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `####################` |
+| fix - diagnose and change the engine | **6 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `###############` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 

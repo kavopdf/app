@@ -10,8 +10,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 23:59 |
-| ended | still running |
-| how it ended | - |
+| ended | 00:29 |
+| how it ended | forced |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -42,15 +42,14 @@ unfinished work, not as a result.
 | 18_dB-03 | 18_displacement | B | what the Google store holds for the 14 docs failing only 18_displaceme | 23:30 | 23:20 | landed | FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md |
 | 18_dA-04 | 18_displacement | A | is r<keepRows the bug in the row-pitch guard and what does rowTw cover | 23:36 | 23:20 | running |  |
 | 18_dB-04 | 18_displacement | B | what the Google store holds for the 14 docs failing only 18_displaceme | 23:36 | 23:20 | running |  |
+| 18_dA-05 | 18_displacement | A | does ROW_RUNG_UNDER_TW 10->0 move the 21 solo-18 documents, and does i | 00:29 | 23:30 | running |  |
+| 18_dB-05 | 18_displacement | B | find the within-row baseline offset cause on bus-timetable and price-l | 00:29 | 00:40 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `16:45` agent landed: 18_dcensus-01 /  -> FINDINGS/18_dcensus-01-ONE-CHECK-AWAY-CENSUS-03DEC-fixer.md
-- `18:05` attempt 210 on 18_displacement -> lead
-- `18:07` agent deployed: 18_displacement / A - root-cause the table-cell row-fill raise; Google-measure the patch on 3 docs
 - `18:07` agent deployed: 18_displacement / B - prove or refute the Google upload loop; deliver a reusable Drive verify driver
 - `18:07` attempt 211 on 18_displacement -> lead
 - `19:22` attempt 212 on 18_displacement -> lead
@@ -73,6 +72,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `23:36` agent landed: 18_displacement / B -> FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md
 - `23:38` attempt 218 on 18_displacement -> lead
 - `00:21` attempt 219 on 18_displacement -> lead
+- `00:28` attempt 220 on 18_displacement -> lead
+- `00:29` agent deployed: 18_displacement / A - does ROW_RUNG_UNDER_TW 10->0 move the 21 solo-18 documents, and does it survive 
+- `00:29` agent deployed: 18_displacement / B - find the within-row baseline offset cause on bus-timetable and price-list
 
 ## Where the rest of the state lives
 
