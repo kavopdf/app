@@ -2,7 +2,7 @@
  "name": "32_serif_nondefault_body",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-01T08:05:56",
+ "at": "2026-12-03T00:07:51",
  "passed": 42,
  "total": 42,
  "failed": [],
@@ -13,6 +13,6 @@
   "bad_pages": [],
   "runs_matched": 20
  },
- "engine": "2d7332b40254490c",
- "checks": "390200-1796111483"
+ "engine": "e2e92d44fae74de4",
+ "checks": "390200-1796255502"
 }
