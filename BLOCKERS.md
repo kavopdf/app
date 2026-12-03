@@ -383,3 +383,39 @@ does not fix a key already refused. Only the direct-tool-call ordering worked, 6
 
 **What would clear it.** A platform `upload` that a program can call, or a Drive create that takes a
 sandbox path instead of an s3key. Until then the honest per-document budget is two turns.
+
+## 2026-12-03 01:30 — the s3key 403 is NOT session-scoped: 85 of 85 `CREATE_FILE` calls inside `run_program` succeeded
+
+**This contradicts the entry above, and the measurement is the newer one.** The 00:20 run recorded
+eleven staged keys gathered in one program, 0 created, all 403 `The file key does not belong to this
+project or session`. This run staged 60 keys with the platform `upload` and passed every one of them to
+`GOOGLEDRIVE_CREATE_FILE` inside a single `run_program`: 60 of 60 created, then 60 of 60 downloaded.
+A second batch of 25 did the same: 25 of 25 created, 25 of 25 downloaded. That is 85 of 85, against
+0 of 11 four hours earlier.
+
+**What is not established.** Why the two differ. Nothing about the call shape changed between them: the
+s3key came from `upload`, the folder was the same `1OoSHtsv-qEUwk8CnNa9d5hsCKu8PFeij`, the program
+gathered the creates. The likeliest reading is that the earlier keys were staged in a session the pod
+had lost, not that `run_program` cannot use them — but that is inference, not measurement, and this run
+did not reproduce the failure.
+
+**What it means for the next run.** Try the one-program batch first, because when it works it is the
+whole pass in two turns instead of two turns per document. This run measured 85 documents in about
+twenty-five minutes of wall clock. If a batch comes back 403 across the board, fall back to the direct
+tool call per document and re-open this with the counts.
+
+## 2026-12-03 01:35 — the capability table is NOT regenerated this run: 92 of 206 pairs, against 206 committed
+
+**What happened.** Google is complete at 214 of 214 (206 scored, 8 refused), so `stage.py` now reads
+`classify`. The classify step says regenerate `benchmarks/GOOGLE-VS-LIBREOFFICE.md` with `--matrix` and
+commit it. Run now, `--matrix` prints `LibreOffice on it : 92 of 206 pairs`; the committed table was
+written on `2d7332b40254490c` with `206 of 206 pairs`.
+
+**Decision: the committed table stands until the pairs are back.** Overwriting it with a 92-pair table
+would hand the classifier cron a table that describes 114 fewer documents, on a header that still reads
+"206 documents". Three `--lo-stale` passes this run (17, then 15, then 14 documents, committed
+separately) moved the LibreOffice side from 64 to 92 of 206; the engine in the tree is `e2e92d44fae74de4`
+and the committed table's engine is older.
+
+**What would overturn it.** `--matrix` printing `LibreOffice on it : 206 of 206 pairs` on the engine in
+the tree. At that point the table is a genuine pair set and should be regenerated and committed.
