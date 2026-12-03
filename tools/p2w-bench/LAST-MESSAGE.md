@@ -13,7 +13,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 1 deployed vs no FINDINGS filename carries subfloor-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
@@ -62,7 +62,7 @@
 
 | | |
 |:--|:--|
-| Measured | **3.3 h ago** |
+| Measured | **3.4 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -78,7 +78,7 @@ rather than table cells. It could not run the Google leg - the delegated pod can
 record: `FINDINGS/probe-pitch.py` builds plain `add_paragraph()` stacks with no table anywhere, so the
 floor was measured on body paragraphs in the first place. The clamp is `DocxWriter.java:4130`,
 `Math.min(HAIRLINE_EM * max(1, size), 0.6485f)`, with `HAIRLINE_EM = 0.069f` at line 113. Written up at
-`FINDINGS/FINDING-SUBFLOOR-BODY-PARAGRAPH.md`.
+`FINDINGS/subfloor-01-SUBFLOOR-IS-A-BODY-PARAGRAPH-FACT-03DEC-fixer.md`.
 
 **It blocked the slot.** `delegate_task` ran it inside the turn rather than in the background, and it
 took 20.8 minutes - the run's longest silence. That is the one procedural mistake of this run: the brief
@@ -117,10 +117,10 @@ The unattributed row is 7 distinct beat(s) that matched no phase. They said:
 
 **No table. This run measured 48 of 243 documents before the pass ran out of budget, and every row of
 that partial table that looks like a movement is a LibreOffice render failure, not a result.**
-`415_inline_images` reading 89.04 -> 0.00 is soffice returning no render (the pass logged it:
-"soffice gave no render in 0s for: 414_transparency_softmask.docx, 415_inline_images.docx, ..."), and a
-score of 0.00 is the absence of a picture, not a worse one. Publishing those five rows as "best results"
-would have been the same mistake the 18-19 Nov runs made: a table of attempts presented as a diagnosis.
+`415_inline_images` reading 89.04 -> 0.00 is soffice returning no render (the pass logged it: "soffice
+gave no render in 0s for: 414_transparency_softmask.docx, 415_inline_images.docx, ..."), and a score of
+0.00 is the absence of a picture, not a worse one. Publishing those five rows as "best results" would
+have been the same mistake the 18-19 Nov runs made: a table of attempts presented as a diagnosis.
 
 The one movement that is real is the one in "Why nothing moved": `03_stamp_vertical_90deg`, share@5px
 34.38 -> 12.05, and it is the reason the patch was not landed.
@@ -129,5 +129,5 @@ The one movement that is real is the one in "Why nothing moved": `03_stamp_verti
 
 READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 1 item(s) you can close - run pending.py and take them in its order before the class below. land the carrier-merge patch (needs full corpus conversion + regress.py --check), then re-test the sub-floor 0.069 em box charge on a body-paragraph document (not a table cell) with the proven 4-minute Google loop
 
-Do not chase a linear row drift measured in LibreOffice: `ROW_RUNG_UNDER_TW` is what makes Google land on
-the pitch and what makes the proxy drift.
+---
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
