@@ -3525,3 +3525,27 @@
 {"t": 1796333932.6744394, "ist": "03:08:52", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796333932.816545, "ist": "03:08:52", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796333970.2971263, "ist": "03:09:30", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796334643.032459, "ist": "03:20:43", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796334680.9398975, "ist": "03:21:20", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796334683.031431, "ist": "03:21:23", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796334685.0623007, "ist": "03:21:25", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796334740.3523576, "ist": "03:22:20", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1796334742.5537364, "ist": "03:22:22", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1796334744.9341235, "ist": "03:22:24", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1796334747.0484343, "ist": "03:22:27", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1796334749.4546876, "ist": "03:22:29", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1796334791.659057, "ist": "03:23:11", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
+{"t": 1796334810.3418977, "ist": "03:23:30", "ev": "beat", "d": "corpus-slice: 110 of 228 converted"}
+{"t": 1796334812.9364874, "ist": "03:23:32", "ev": "beat", "d": "corpus-slice: 120 of 228 converted"}
+{"t": 1796334816.1324155, "ist": "03:23:36", "ev": "beat", "d": "corpus-slice: 130 of 228 converted"}
+{"t": 1796334819.0341594, "ist": "03:23:39", "ev": "beat", "d": "corpus-slice: 140 of 228 converted"}
+{"t": 1796334836.4822426, "ist": "03:23:56", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796334836.6640809, "ist": "03:23:56", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796334836.761618, "ist": "03:23:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796334844.585268, "ist": "03:24:04", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796334893.4658062, "ist": "03:24:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796334896.3485677, "ist": "03:24:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796334898.593598, "ist": "03:24:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796335555.8556755, "ist": "03:35:55", "ev": "beat", "d": "relay: patching deficit raise to fill the row below the text, not above it"}
+{"t": 1796335636.535164, "ist": "03:37:16", "ev": "beat", "d": "relay: Google probe of the w:after arm (bus-timetable)"}
+{"t": 1796335818.2435975, "ist": "03:40:18", "ev": "beat", "d": "attempt.py: recording an attempt"}

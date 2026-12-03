@@ -242,7 +242,7 @@
    "text": "agent landed: 18_displacement / census -> FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md"
   }
  ],
- "next": "Take the per-row ramp, not another constant: track the running laid height against rowEdge[r]-rowEdge[0] and charge each row's box the difference. Acceptance test: beat n_out 28 on table-with-no-header-row with probe-docx.sh (18 s an arm) before any corpus pass. FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md has the arithmetic.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 1 item(s) you can close - run pending.py and take them in its order before the class below. Take the per-row ramp, not another constant: track the running laid height against rowEdge[r]-rowEdge[0] and charge each row's box the difference. Acceptance test: beat n_out 28 on table-with-no-header-row with probe-docx.sh (18 s an arm) before any corpus pass. FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md has the arithmetic.",
  "agents": [
   {
    "id": "18-AG-01",
@@ -500,9 +500,9 @@
   }
  ],
  "run": {
-  "started": "02:17",
-  "ended": "02:39",
-  "ended_how": "released"
+  "started": "03:23",
+  "ended": null,
+  "ended_how": null
  },
  "history": [
   {

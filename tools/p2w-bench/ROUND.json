@@ -1,10 +1,10 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
-  "fixer_doing": "corpus-slice: 140 of 228 converted",
-  "fixer_doing_since": 1796334819.0350363,
+  "fixer_doing": "relay: Google probe of the w:after arm (bus-timetable)",
+  "fixer_doing_since": 1796335636.535465,
   "fixer_engine_at_claim": "bfc81901",
-  "fixer_last_beat": 1796331715.5420196,
+  "fixer_last_beat": 1796335636.5354655,
   "fixer_started": 1796334833.6469545,
   "history": [
     {

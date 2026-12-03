@@ -1,16 +1,13 @@
 {
- "agents": [
-  "18_deng-01",
-  "18_dcensus-02"
- ],
- "attempts": 2,
- "class": "18_displacement",
+ "agents": [],
+ "attempts": 1,
+ "class": "",
  "docs_improved": 0,
- "ended": "02:39",
- "ended_ts": 1796332158.2045114,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "02:17",
- "started_ts": 1796330849.8299003
+ "started": "03:23",
+ "started_ts": 1796334837.241567
 }
