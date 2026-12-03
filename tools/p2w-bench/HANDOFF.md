@@ -9,7 +9,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 15:50 |
+| started | 16:51 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -30,15 +30,14 @@ unfinished work, not as a result.
 | one--01 | one-check-away census |  |  | 16:45 |  | running |  |
 | 00_pstamp-01 | 00_page_count | stamp | is the 08:49 corpus-stamp blocker real, and what does _docx_ok actuall | 16:45 | a stamp written on a cold pod, or a proven cause | landed | FINDINGS/00_pstamp-01-STAMP-BLOCKER-DOES-NOT-REPRODUCE-03DEC-fixer.md |
 | 18_dcensus-01 | 18_displacement | census | which open documents are one check from clean, and what does that chec | 16:45 | a signature table with counts and code line references | landed | FINDINGS/18_dcensus-01-ONE-CHECK-AWAY-CENSUS-03DEC-fixer.md |
+| 18_dA-02 | 18_displacement | A | root-cause the table-cell row-fill raise; Google-measure the patch on  | 18:07 | 11:31 | running |  |
+| 18_dB-01 | 18_displacement | B | prove or refute the Google upload loop; deliver a reusable Drive verif | 18:07 | 11:31 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `06:39` agent deployed: Explore / A - measure which Google-carried font family is closest to DejaVuSerif/Sans/SansMono
-- `06:42` agent deployed: Explore / A - run the Condensed-face refutation test on the corpus: does any of the 214 PDFs u
-- `08:07` agent deployed: page / A - does the page-top patch regress page count and first-line position across all 22
 - `08:07` agent landed: page / A -> FINDINGS/PAGE-TOP-MARGIN-GUARD-REFUTED-03DEC-fixer.md
 - `08:19` agent deployed: sing / B - is the page-top patch worse on single-page documents on share@5
 - `08:19` agent landed: sing / B -> FINDINGS/SINGLE-PAGE-SHARE5-TABLE-03DEC-fixer.md
@@ -61,6 +60,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `16:45` agent deployed: 18_displacement / census - which open documents are one check from clean, and what does that check measure?
 - `16:45` agent landed: 00_pstamp-01 /  -> FINDINGS/00_pstamp-01-STAMP-BLOCKER-DOES-NOT-REPRODUCE-03DEC-fixer.md
 - `16:45` agent landed: 18_dcensus-01 /  -> FINDINGS/18_dcensus-01-ONE-CHECK-AWAY-CENSUS-03DEC-fixer.md
+- `18:05` attempt 210 on 18_displacement -> lead
+- `18:07` agent deployed: 18_displacement / A - root-cause the table-cell row-fill raise; Google-measure the patch on 3 docs
+- `18:07` agent deployed: 18_displacement / B - prove or refute the Google upload loop; deliver a reusable Drive verify driver
 
 ## Where the rest of the state lives
 

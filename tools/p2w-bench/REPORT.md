@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-03 15:50
+# Fixer report - 2026-12-03 16:51
 
 ```
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 15:50 → running IST · 54 min**
+**03 Dec 2026 · slot 16:51 → running IST · 1h 16m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1 |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,16 +26,19 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `00_page_count` - taken from the pending list (3 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+| Working on | `18_displacement` - taken from the pending list (3 still open), not a new class |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 16:41 | **lead** | 0/None | eight page_count_refused verdicts all predate the 08:37 corpus-path carrier merge (five by 30 min, two by 4 days); after it, five of the eight render the source page count in LibreOffice - they need a |
+| 18:05 | **lead** | 1/None | Table-cell row-fill raise moved from w:before to w:after. Measured IN GOOGLE: 74_balance_sheet_indented_subitems 41/42 -> 42/42 CLEAN, bus-timetable 18_displacement n_out 165 -> 0, price-list n_out 23 |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > # The eight documents nobody can score are not eight defects. They are eight stale verdicts.
 >
@@ -92,9 +95,8 @@
 > fold correctly. So the function is right and something in the corpus run lost the write.
 > `_merge_carriers()` catches every exception and returns 0, which is why nobody has seen it. That silent
 > catch is the first thing to open.
-
-### The run before this one said
-
+>
+>
 >
 >
 > # Six documents moved, and the instrument that moved them was already committed
@@ -143,14 +145,14 @@
 > blindness the 14:01 run hit, and it is why this report cannot name its own six documents in the table
 > above. Running `benchmarks/p2w.py --budget 250` until it prints `measured N/N` is what unblocks it. The
 > gate itself passes.
-
-Accounts share 20% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 20% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1 min ago** |
+| Measured | **1.4 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -161,18 +163,18 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `00_pstamp-01` | is the 08:49 corpus-stamp blocker real, and what doe | 16:45 | - | not recorded |
-| `18_dcensus-01` | which open documents are one check from clean, and w | 16:45 | - | not recorded |
+| `18_dA-02` | root-cause the table-cell row-fill raise; Google-mea | 18:07 | - | - |
+| `18_dB-01` | prove or refute the Google upload loop; deliver a re | 18:07 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 15:50 → running · 54 min |
+| Slot window | 16:51 → running · 1h 16m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 35 |
-| Longest silence | **3.9 min** — from 16:38:00, after `lastmessage.py: running a tool for its numbers` |
-| Silences over 2 min | 1 |
+| Tool beats | 96 |
+| Longest silence | **43.2 min** — from 16:56:42, after `fetching corpus PDFs` |
+| Silences over 2 min | 5 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -180,18 +182,18 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| build - compiling the engine | **3 min** | `#######` |
-| fix - diagnose and change the engine | **3 min** | `#######` |
-| record - attempt, handoff, class rows | **0 min** | `##` |
-| report - the report and the chain | **1 min** | `##` |
-| other - not attributed to a tool | **1 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `#` |
+| build - compiling the engine | **16 min** | `#####` |
+| fix - diagnose and change the engine | **4 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **45 min** | `#############` |
+| report - the report and the chain | **1 min** | `#` |
+| other - not attributed to a tool | **4 min** | `#` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 
-- `00_page_count -> lead`
-- `txt_gate --score pass (pending item 2)`
-- `txt_gate --score pass 2`
+- `fetching JDK`
+- `fetching corpus PDFs`
+- `building engine with patch`
 ## Best results this round
 
 | Document | Before | After | Change |

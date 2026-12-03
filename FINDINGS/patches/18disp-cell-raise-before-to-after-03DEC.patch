@@ -1,0 +1,83 @@
+--- app/src/main/java/com/kavopdf/app/engine/DocxWriter.java	2026-12-03 11:20:54.000000000 +0000
++++ /scratch/input/DocxWriter.java	2026-12-03 12:09:21.600999000 +0000
+@@ -153,9 +153,27 @@
+ 
+     /** One paragraph's {@code w:spacing}, in the construct the mode selects. */
+     private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst) {
++        return spacing(beforeTw, 0, lineTw, size, auto, pageFirst);
++    }
++
++    /**
++     * The same, with a {@code w:after} this paragraph has to carry.
++     *
++     * <p>One caller needs it: a single-line table cell whose content is shorter than its own
++     * {@code w:trHeight}. Google lays such a row at the CELL's content height, so the cell has
++     * to be written at the row's height or the table ramps - that is why the raise below
++     * exists. But a raise carried by {@code w:before} is not a raise, it is a MOVE: the
++     * paragraph's baseline sits {@code before + LINE_BASE * box} below the row's top edge, so
++     * every twip added to {@code w:before} pushes the text that many twips down the page. The
++     * page's own baseline, measured and already written into {@code before}, is thrown away by
++     * it. {@code w:after} adds to the same content height and leaves the baseline exactly where
++     * {@code w:before} put it, so the row is filled without the text moving.
++     */
++    private static String spacing(int beforeTw, int afterTw, int lineTw, float size,
++                                  boolean auto, boolean pageFirst) {
+         if (!auto) {
+             return "<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\""
+-                    + beforeTw + "\" w:after=\"0\" w:line=\"" + lineTw
++                    + beforeTw + "\" w:after=\"" + afterTw + "\" w:line=\"" + lineTw
+                     + "\" w:lineRule=\"exact\"/>";
+         }
+         int boxTw = (int) Math.round(AUTO_LINE_EM * Math.max(1f, size) * TWIPS_PER_PT);
+@@ -171,7 +189,7 @@
+         if (pageFirst) b += Math.round((1f - LINE_BASE) * (boxTw - lineTw));
+         if (b < 0) { b = 0; autoFloorHits++; }
+         return "<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\""
+-                + b + "\" w:after=\"0\" w:line=\"240\" w:lineRule=\"auto\"/>";
++                + b + "\" w:after=\"" + afterTw + "\" w:line=\"240\" w:lineRule=\"auto\"/>";
+     }
+ 
+     /** How many paragraphs the auto construct could not place without a floor. */
+@@ -6870,6 +6888,9 @@
+                 boolean cellPlaced = false;
+                 int cellBoxTw = cell.isEmpty() ? EMPTY_CELL_LINE_TW : rowLineTw;
+                 int cellBeforeTw = 0;
++                // The shortfall between what this cell holds and its row's own w:trHeight, when
++                // it is carried by w:after instead of w:before. See the raise below.
++                int cellAfterTw = 0;
+                 // The box this cell's lines advance by. One line: the hairline, and the
+                 // baseline is placed at the page's own fraction of the row. Several lines:
+                 // the line advance, and the FIRST line keeps that same placement.
+@@ -7007,10 +7028,21 @@
+                 // that holds several lines and whose row is tall for a reason this paragraph does
+                 // not carry; filling it would double the row, which is the 402 breakage the
+                 // scope was first written for. So the bound is the shortfall's share of the row.
++                // WHERE THE SHORTFALL GOES. It used to go into w:before, which fills the row and
++                // moves the text: before + LINE_BASE * box is the baseline's distance from the
++                // row's top edge, so `before = rowHeightTw - box` puts every cell at the FOOT of
++                // its row whatever the page drew. Measured 03 Dec 2026 on
++                // bus-timetable-station-left-times-right: the cell's own placement is before=254
++                // tw (the page's baseline, rowTop 93.40 -> cellBaseY 106.52, box 11 tw), the row
++                // is 328 tw and the raise overwrote it with 317 - 63 tw = 3.15 pt below the page,
++                // on all 33 rows, and 18_displacement read 165 of 177 runs out against a budget
++                // of 9. w:after adds the same 63 tw to the cell's content height, which is what
++                // Google lays the row at, and adds nothing to the baseline: the same document
++                // comes back 42/42.
+                 int deficitTw = rowHeightTw - cellBeforeTw - cellBoxTw;
+                 if (vspan <= 1 && !cell.isEmpty() && rowTwHere > 0 && cellBoxTw > 0
+                         && deficitTw > 0 && deficitTw * 4 <= rowHeightTw) {
+-                    cellBeforeTw = rowHeightTw - cellBoxTw;
++                    cellAfterTw = deficitTw;
+                 }
+                 if (cell.isEmpty() && rowTwHere > 0) {
+                     cellBoxTw = 1;
+@@ -7067,7 +7099,8 @@
+                 inner.append("</w:tcPr>")
+                         .append("<w:p><w:pPr><w:pStyle w:val=\"TableText\"/>")
+                         .append("<w:snapToGrid w:val=\"0\"/>")
+-                        .append(spacing(cellBeforeTw, cellBoxTw, cellSz, autoCellBoxes(), false));
++                        .append(spacing(cellBeforeTw, cellAfterTw, cellBoxTw, cellSz,
++                                autoCellBoxes(), false));
+                 if (insetTw > 0) inner.append("<w:ind w:left=\"").append(insetTw).append("\"/>");
+                 inner.append("</w:pPr>");
+                 if (!cell.isEmpty()) {

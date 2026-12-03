@@ -1,5 +1,3 @@
-| 29 Nov 19:10 | baseline | slot claimed - baseline running |
-| 29 Nov 22:01 | fixer | slot claimed - fixer running |
 | 29 Nov 22:48 | fixer | attempt 00_page_count -> lead (0/? moved) |
 | 29 Nov 22:54 | fixer | attempt 00_page_count -> lead (0/? moved) |
 | 29 Nov 22:18 | baseline | slot claimed - baseline running |
@@ -198,3 +196,5 @@
 | 03 Dec 15:50 | fixer | slot claimed - fixer running |
 | 03 Dec 16:41 | fixer | attempt 00_page_count -> lead (0/? moved) |
 | 03 Dec 16:41 | fixer | attempt 00_page_count -> lead (0/? moved) |
+| 03 Dec 16:51 | fixer | slot claimed - fixer running |
+| 03 Dec 18:05 | fixer | attempt 18_displacement -> lead (1/? moved) |
