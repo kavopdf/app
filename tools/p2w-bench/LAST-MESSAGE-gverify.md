@@ -1,21 +1,39 @@
-# gverify — stage `classify`, capability table written and committed
+**gverify — classify done; the evidence now reads fix**
 
-**Stage.** `classify` — corpus 244 documents, 244 measured through Google (236 scored, 8 refused), 176 failing at least one check. The Google side is complete, so this run did no new measurement; its job was the table.
+244 documents, all measured through Google on engine e2e92d44fae74de4: 236 scored, 8 refused on page count (a refusal is not a pass). 60 pass every check offered; 176 fail at least one.
 
-**What this run did.** Regenerated `benchmarks/GOOGLE-VS-LIBREOFFICE.md` from the committed JSON, re-measured the stale LibreOffice pair (`Prakashan_Print_Fidelity_Handbook`) onto engine `e2e92d44fae74de4`, and committed both.
+This run did the classify stage and nothing else: `benchmarks/DEFECT-CLASSES-GOOGLE.md` was regenerated from the current results by `classify_google.py` (its build product, never hand-edited), committed under the gate hook and pushed. `benchmarks/GOOGLE-VS-LIBREOFFICE.md` already matched the engine in the tree, so it was left alone.
 
-**The pair.** LibreOffice 94 of 236 pass every check offered; Google Docs 60 of 236. Both halves carry the engine in the tree for 236 of 236 Google and 235 of 236 LibreOffice. The missing pair is `416_many_tiny_pages`, whose .docx the corpus conversion does not produce, so it cannot be re-rendered — the matrix header says so and its rows are read against the pairs that are on one engine.
+The checks that cost the most documents, from `gverify.py --report`:
 
-**Top failing checks:**
+| check | documents failing |
+|---|---:|
+| `18\_displacement` | 122 |
+| `04\_chars\_missing` | 67 |
+| `60\_text\_column\_right\_edge` | 58 |
+| `59\_shape\_anchor` | 54 |
+| `45\_char\_accuracy` | 42 |
+| `47\_margins` | 41 |
+| `17\_matched\_runs` | 41 |
+| `13\_text\_colours` | 32 |
+| `26\_text\_overlap` | 27 |
+| `43\_within\_10pt\_x` | 23 |
+| `44\_header\_footer` | 22 |
+| `27\_text\_off\_page` | 19 |
+
+Where the two renderers disagree, `gverify.py --matrix` on 236 pairs (LibreOffice measured on the tree's engine for 235 of them):
 
 | check | LibreOffice fails | Google fails |
 |---|---:|---:|
-| `18_displacement` | 95 | 122 |
-| `04_chars_missing` | 7 | 67 |
-| `60_text_column_right_edge` | 23 | 58 |
-| `59_shape_anchor` | 41 | 54 |
-| `45_char_accuracy` | 10 | 42 |
+| `04\_chars\_missing` | 7 | 67 |
+| `60\_text\_column\_right\_edge` | 23 | 58 |
+| `17\_matched\_runs` | 7 | 41 |
+| `13\_text\_colours` | 1 | 32 |
+| `44\_header\_footer` | 1 | 22 |
+| `18\_displacement` | 95 | 122 |
+| `59\_shape\_anchor` | 41 | 54 |
+| `47\_margins` | 28 | 41 |
 
-**Push.** The first attempts were refused while GitHub access was temporarily unavailable; the rebase and push then landed, so the table and both LibreOffice results are committed on `main`.
+Google is the stricter renderer on all but two checks; LibreOffice is stricter only on `42\_justification\_edges` (3 against 1) and `14\_filled\_shapes` (4 against 0). Constructs LibreOffice honours and Google drops, by document count: `32\_stroke\_lines` 4, `61\_blank\_not\_filled` 2, `31\_pages\_lost\_their\_text` 1.
 
-**Next.** The classifier cron takes the 176 failing documents and the table; this cron's measuring work is done until the corpus changes.
+Stage now: fix. Next: the fixer takes one class at a time — 176 documents still fail a check. Nothing here is mine past classify.
