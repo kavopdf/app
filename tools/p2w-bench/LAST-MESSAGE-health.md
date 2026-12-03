@@ -1,47 +1,35 @@
-# P2W Watchdog - Run Report
+## Watchdog, 04 Dec 03:01 IST - nothing is stopped
 
-**04 Dec 2026 · 00:15 IST**
-
-> Nothing is stopped. The pipeline is moving and no cron was touched.
-
-## Stages
+health.py --stalled exits 0. Every stage is done or moving.
 
 | stage | state | progress | age |
-|:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 3.0 h |
-| matrix | done | 244 of 244 (241 on the engine in the tree) | 2.3 h |
-| classify | superseded |  | 1.6 h |
-| fix | moving | 4 attempt(s) in 3 h | 0.5 h |
-| txt | moving | 220 clean, 16 failing | 0.8 h |
+|---|---|---|---|
+| measure-google | done | 244 of 244 | 5.9 h |
+| matrix | done | 244 of 244 | 5.2 h |
+| classify | superseded | | 4.5 h |
+| fix | moving | 5 attempt(s) in 3 h | 0.4 h |
+| txt | moving | 220 clean, 16 failing | 3.7 h |
 
-Classify reads superseded because its table is newer than every input that can change it - current, not late.
+The matrix row carries its standing note: 241 of 244 results carry the engine in the tree, and the rest are re-measured by gverify.py --lo-stale. That is a measurement gap, not a stopped stage.
 
 ## Trend
 
-| | 2026-12-02 | 2026-12-03 | |
-|:--|--:|--:|:--|
-| .docx open | 116 | **136** | +20 |
-| .txt failing | 3 | **16** | +13 |
-| Google measured | 206 | **236** | +30 |
-| Google clean | 52 | **60** | +8 |
+Today's row is 2026-12-03: docx open 136 of 244, txt failing 16 of 244, google 236, google clean 60. progress.py found the row already present and appended nothing, so there is no new row to commit.
 
-The two worsening columns are not a fixer regression. Documents were added to the corpus on 03 Dec at
-02:17 (commit 4685fb77, which added them to a smaller corpus); health now counts 244, and the extra open
-and failing documents arrive with them. Google clean still rose.
+## Round
 
-## What this pass did
+round.py --phase prints fix.
 
-* Read health.py, health.py --stalled, progress.py, round.py --phase and ROUND.json.
-* Nothing stopped, so nothing was moved. round.py --reopen refused because the phase is fix, which is
-  the correct refusal. The fixer slot was left alone: its claim has no heartbeat inside the stale window,
-  so the next fixer takes it on its own, and a forced release could put two runs on one tree.
-* Recorded in BLOCKERS.md, not acted on: the stamp blocker at the top of that file is refuted by the
-  15:50 finding of 03 Dec and is marked so, so the next fixer does not spend its slot on _docx_ok again.
+## Crons
 
-## The one thing this watchdog cannot do
+This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. No cron was recreated by this run, and no id changed. The calls I would have made, ids from HEALTH-BRIEF's table and never from memory:
 
-This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. If a stage were
-stopped, the calls would be cron(action="list") to read the ids from HEALTH-BRIEF's table, then for a
-zombie cron(action="delete", cron_id=...) followed by cron(action="create", name, schedule, prompt), and
-for a stale next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...). None
-of that can run here. That is a missing tool, not a decision for a person.
+    cron(action="list")
+    cron(action="pause",  cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+Nothing this pass needed them. The fixer slot is claimed and its age is under an hour, so it is not a dead run holding the slot, and STEP 4 D does not apply. STEP 4 C does not apply either: the phase is fix, not a finished phase with documents still failing.
+
+## What this run did
+
+Read the evidence, appended no trend row because one already exists for the date, released no claim, recreated no cron, and changed nothing under the engine.

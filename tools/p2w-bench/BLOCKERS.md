@@ -336,3 +336,28 @@ automation. Had one been needed, the exact calls, ids from HEALTH-BRIEF's table:
 
 Nothing this pass needed them: no stage is stopped. This is a missing tool stated plainly, not a decision a
 person has to make.
+
+## 04 Dec 03:01 IST watchdog - nothing stopped; no cron tool; no claim touched
+
+`health.py --stalled` exits 0. measure-google and matrix are `done`, fix and txt are `moving`, classify is
+`superseded`. `round.py --phase` is `fix`, so STEP 4 C has nothing to reopen.
+
+**No claim was released and nothing was recreated.** The fixer slot is claimed and its recorded age is under
+an hour, with commits landing through it up to `80a87384` at 21:28 UTC. Claim age from a clone is not evidence
+of a dead run - that is the lesson of 15:05 and 18:03 today - so STEP 4 D was not invoked.
+
+**The trend row did not move today for a reason worth keeping straight.** `progress.py` found 2026-12-03
+already present and appended nothing: docx open 136, txt failing 16, google 236, google clean 60. The txt
+figure is the denominator growing, not a regression - `RANKING-TXT.csv` went from 214 to 244 rows and the new
+documents are scored for the first time. The committed row still understates google clean (row says 54, data
+says 60); editing a past row is not allowed, so the row stands and the direction of the error is recorded.
+
+**This watchdog has no `cron` tool**, so a paused or zombie cron cannot be moved by automation. The exact
+calls, ids from HEALTH-BRIEF's table:
+
+    cron(action="list")
+    cron(action="pause",  cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+No stage was stopped, so none was needed. That is a missing tool stated plainly, not a decision a person has
+to make.
