@@ -16,4 +16,6 @@
 | `59_shape_anchor` | 41 | 54 |
 | `45_char_accuracy` | 10 | 42 |
 
+**Push.** GitHub refused the write and said not to retry until access is restored; both commits are local to this run, and the table is regenerated from the committed JSON, not lost.
+
 **Next.** The classifier cron takes the 176 failing documents and the table; this cron's measuring work is done until the corpus changes.
