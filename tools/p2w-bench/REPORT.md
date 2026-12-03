@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-04 03:23
+# Fixer report - 2026-12-04 03:52
 
 ```
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 03:23 → running IST · 18 min**
+**04 Dec 2026 · slot 03:52 → running IST · 2 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -16,8 +16,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 4 vs ATTEMPTS.json history 3; subagents: 2 deployed vs no FINDINGS filename carries 18_dA-06, 18_dB-06 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - run window: RUN.json says this run began at 03:52 vs TIMELINE.jsonl records the claim at 03:23, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -27,17 +27,77 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `18_displacement` - **the pending list could not be read**: pending.py printed no PENDING line (exit 0) |
+| Working on | `-` - **the pending list could not be read**: pending.py printed no PENDING line (exit 0) |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 03:40 | **lead** | 0/None | Two engine arms built and scored in Google via probe-docx.sh. Arm 1 (shortfall in w:after, text on the page's own baseline) fixes 18_displacement on bus-timetable in Google (18 fails -> passes) but ex |
-| 03:41 | **error** | None/None | Arm 2: scope the w:after fill on cellPlaced. Built, converted the same four documents, and the resulting document.xml is BYTE-IDENTICAL to arm 1 on all four - the cells it was meant to exclude are cel |
-| 03:42 | **lead** | 0/None | Attempt 3: read both arms and the source with PyMuPDF on 362_price_list_dense. The row pitch is identical in all three (8.4 pt) but the whole table block sits 4.29 pt too high on the committed engine |
+| 03:51 | **lead** | 0/None | w:jc=distribute + w:ind w:right states the page's drawn right edge; it moves 4/5 solo documents from FAIL to PASS in LibreOffice and 0/4 in Google Docs (identical verdicts). Construct measured ignored |
+| 03:52 | **lead** | 0/None | w:jc=distribute + w:ind w:right states the page's drawn right edge: 4/5 solo documents FAIL->PASS in LibreOffice, 0/4 in Google (identical verdicts). Construct measured ignored in the truth renderer; |
 
 ## Why nothing moved, in this run's own words
+
+> Nothing was kept because the one patch that worked in the proxy was measured in the truth renderer
+> and moved zero documents there. The run's value is the exclusion, and it is sharp: Google Docs reads
+> a paragraph's LEFT edge in points and ignores its RIGHT edge entirely.
+>
+> Three attempts, each measured before and after.
+>
+> 1. The 18_displacement per-row ramp, handed over by the previous run as "take the per-row ramp, not
+>    another constant". Built literally, three modes, measured on table-with-no-header-row with
+>    probe-docx.sh. Control reproduces n_out 28 exactly; the three ramp arms score 148, 156 and 140.
+>    It is refuted algebraically as well: the ledger reads its own declaration back
+>    (`laidTw = max(rowHeightTw, rowContentTw + ruleTwHere)`), so the residual is a constant +10 tw at
+>    every row rather than a drift, and the ramp is identical to deleting the rung. The arm that holds
+>    cumulative row height to +-0.75 pt at all 26 rows - the drift the class names, nulled - is the
+>    one that scores 140. Nulling the drift makes it five times worse. What survives is a location:
+>    the four worst runs sit ABOVE the table, in the page header band, at +3.99 pt.
+>
+> 2. An agent found a plausible engine cause for 60_text_column_right_edge and a patch for it: the
+>    writer leaves the paragraph's right boundary at the paper edge (595.28 pt) and pays the page's
+>    justification shortfall as run-level w:spacing, which Google ignores. State the drawn edge as
+>    w:ind w:right + w:jc="distribute". In LibreOffice it moved four of the five solo documents from
+>    FAIL to PASS, with no other check moving - 313, 321, 316, 370 all cleared, 302 correctly unchanged
+>    because its body block is ragged right.
+>
+>    In Google it moved nothing. Four patched documents, three shapes (a stamped deed, a contract with
+>    schedules, an audit report, an offer letter with a salary table), each uploaded, converted and
+>    exported by Google Docs and scored against its own source PDF: 41/42, 46/47, 41/42, 46/47 - the
+>    same passed count and the same single failure as the store on every one. The construct reached
+>    the output (7, 4, 10 and 1 distribute paragraphs in the emitted .docx), so this is not a build
+>    that failed to apply. It is category 2: the construct reached the output and Google ignored it.
+>
+> 3. So I isolated the variable on one document rather than trusting the first probe. Same patched
+>    313, all 7 w:jc="distribute" rewritten to w:jc="both", nothing else touched, re-uploaded. The
+>    PDF differs (md5 47692c8e vs e8bd4a9a), so the change reached the render - and the right edge is
+>    identical to the hundredth: 477.66 pt in both, against a source that draws 538.63 and a declared
+>    w:ind w:right asking for 540.6.
+>
+>    That is the sentence worth the run: Google does not honour the right edge at all, in either
+>    alignment. The body text stops 60.97 pt short because the face Google resolves is narrower than
+>    the face the page was drawn with, and no paragraph property can change that.
+>
+> This is non-negotiable 1 firing in its purest form. A patch that would have been committed as four
+> documents had it been measured in LibreOffice, measured at zero in the renderer the user opens. The
+> proxy said yes; Google said no; Google is the truth.
+>
+> What I committed is therefore not the patch but the exclusion: w:jc="distribute" is now in
+> google_safe.py's IGNORED list, so the gate refuses any future commit that spreads a construct I have
+> measured Google dropping. The current corpus carries 0 instances across 243 .docx, so the entry costs
+> nothing and closes the hole. Both findings are written with the numbers and with what would prove
+> them wrong.
+>
+> One repair: a stash pop during the rebase left a conflict marker committed into TIMELINE.jsonl at
+> line 3520. The pre-commit hook refused the next commit for it, which is the gate working. Both sides
+> kept, three marker lines removed, 0 unparseable lines remain, and the file is committed and pushed.
+>
+> I did not get to the right-aligned tab stop, which is the next candidate and is named in the
+> hand-off. It is the one construct Google demonstrably honours for numbers in this engine, and it is
+> the only remaining route that is not a font change.
+
+### The run before this one said
 
 > Nothing was kept, and the reason is not that the class is hard - it is that this run found the mechanism,
 > proved it in Google, and then found the one document that refuses it.
@@ -79,11 +139,13 @@
 > The engine is reverted; `app/` is clean. What carries forward is the XML before/after table, the Google
 > probe results, and the closure of the carried-over item.
 
+Accounts share 18% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.1 h ago** |
+| Measured | **1.3 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -94,18 +156,17 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-06` | does the deficit raise fire on cells that are alread | 03:40 | - | - |
-| `18_dB-06` | is 18_displacement a faithful predictor of Google on | 03:40 | - | - |
+| `18ra-01` | 18ramp / A / 2S96KFRGWH88XAQWHY286CYMZJ - per-row ra | 03:53 | - | not recorded |
+| `60ed-01` | 60edge / B / 2NH5PQR5PR8FVA9R3SBM5WEYT3 - 60 right e | 03:53 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 03:23 → running · 18 min |
+| Slot window | 03:52 → running · 2 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 32 |
-| Longest silence | **11.0 min** — from 03:24:58, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
+| Tool beats | 27 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -113,18 +174,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| fix - diagnose and change the engine | **3 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `#############` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| report - the report and the chain | **0 min** | `#` |
-| other - not attributed to a tool | **1 min** | `##` |
-
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
-
-- `relay: patching deficit raise to fill the row below the text, not above it`
-- `relay: Google probe of the w:after arm (bus-timetable)`
-- `18_displacement -> lead`
+| setup - claim, housekeeping, reading the gate | **0 min** | `############` |
+| record - attempt, handoff, class rows | **0 min** | `##########` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -137,7 +188,7 @@ The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-THE CARRIED-OVER ITEM IS CLOSED, WITH A MEASUREMENT. The pending list asked for the !cellPlaced guard on the table-cell deficit raise. It is refuted by building it: !cellPlaced produces BYTE-IDENTICAL document.xml on all four probe documents, because the cells it was meant to exclude are cellPlaced already. A corpus census puts the branch at 75 documents / 3437 cells, 3312 (96.4%) already placed from a real page baseline - the predicate does not refine the guard, it switches it off on 72 documents and forfeits the Google row fill they need. See FINDINGS/18_displacement-ROW-FILL-SPENT-BELOW-THE-TEXT-04DEC-fixer.md, which also records the arm that DOES work (the shortfall spent in w:after instead of w:before) and why it is still refused (362_price_list_dense 42/42 -> 41/42). NEXT, IN ORDER. 1. 46_text_crossing_rule on bus-timetable: 13 runs cross a rule the source does not cross, once the text is put back on the page's own baseline; the Google export that shows it is /scratch/work/p2w/probe-docx/bus-timetable-*.google.pdf - that is a rule-position defect the old foot placement was hiding and it is now the only thing between that document and 42/42. 2. Rank check 18 by the GOOGLE med_dy the store already holds, not by the LibreOffice leg: of the 21 documents that fail only 18, 11 are genuinely displaced in Google, 5 are under 1 pt, and on 5 more LibreOffice passes 18 while Google shows 2.0-7.2 pt. Table in FINDINGS/18_displacement-THE-21-SOLO-DOCUMENTS-MEASURED-IN-GOOGLE-04DEC-fixer.md. 3. Corpus: regress.py --check builds the converted corpus itself (corpus-slice.py, 240 s a slice; a cold pod needs two calls). Do not convert by hand.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 1 item(s) you can close - run pending.py and take them in its order before the class below. 60_text_column_right_edge: STOP writing paragraph properties - measured, Google ignores both w:jc=distribute and w:ind w:right (right edge 477.66 pt identical to the hundredth on 313 with either). The line ends where Google's substituted face runs out of text, 60.97 pt short of the source. Next test: a right-aligned w:tabs tab stop, which the engine already emits for right-aligned numbers, plus 53_embedded_faces - does Google honour a right tab on import? Second lead, 18_displacement: the residual on table-with-no-header-row is ABOVE the table (header 'Vehicle log sheet', 'Page 1 of 1', intro line, all +3.99 pt) - do not spend another slot on the row ladder.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

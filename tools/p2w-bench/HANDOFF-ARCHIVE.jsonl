@@ -881,3 +881,11 @@
 {"_list": "notes", "_entry": {"at": "08:49", "text": "attempt 205 on 18_displacement -> lead"}}
 {"_list": "notes", "_entry": {"at": "09:39", "text": "attempt 206 on 18_displacement -> reverted (0/244 moved)"}}
 {"_list": "notes", "_entry": {"at": "11:07", "text": "attempt 207 on 18_displacement -> lead"}}
+{"_list": "notes", "_entry": {"at": "11:36", "text": "attempt 1 on 45_char_accuracy -> kept"}}
+{"_list": "notes", "_entry": {"at": "12:37", "text": "attempt 208 on 18_displacement -> lead"}}
+{"_list": "notes", "_entry": {"at": "12:44", "text": "attempt 209 on 18_displacement -> lead"}}
+{"_list": "agents", "_entry": {"id": "18-AG-01", "class": "18_displacement", "angle": "audit", "question": "independently verify that exactly 20 documents fail only 18_displacement, and whether the Google-carried-font split is testable", "expected": "09:15", "deployed": "09:03", "status": "landed", "finding": "VERIFY-18-DISPLACEMENT-POPULATION-03DEC-agent.md", "deployed_at": "2026-12-03T09:03"}}
+{"_list": "notes", "_entry": {"at": "13:50", "text": "attempt 36 on 60_text_column_right_edge -> lead"}}
+{"_list": "agents", "_entry": {"id": "18-AG-02", "class": "18_displacement", "angle": "root-cause", "question": "does the whole-point quantisation of page geometry reach colX as well as rowEdge, and is the true float still recoverable in the intersection slots", "expected": "09:15", "deployed": "09:03", "status": "landed", "finding": "PAGE-GEOMETRY-IS-QUANTISED-TO-WHOLE-POINTS-03DEC-agent.md", "deployed_at": "2026-12-03T09:03"}}
+{"_list": "notes", "_entry": {"at": "15:03", "text": "attempt 210 on 18_displacement -> lead"}}
+{"_list": "notes", "_entry": {"at": "15:38", "text": "agent deployed: 18_displacement / A - which of the 122 documents can an engine change actually reach"}}

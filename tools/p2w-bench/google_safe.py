@@ -87,7 +87,7 @@ IGNORED = [
     # and it fixed the same documents there - which is exactly the trap this list exists to catch.
     ("w:jc-distribute", "justify-distribute",
      re.compile(r"<w:jc\s+w:val=\"distribute\""),
-     "FINDINGS/60-DISTRIBUTE-IS-IGNORED-BY-GOOGLE-04DEC-fixer.md: Google imports a w:jc=distribute "
+     "FINDINGS/60ed-01-60-DISTRIBUTE-IS-IGNORED-BY-GOOGLE-04DEC-fixer.md: Google imports a w:jc=distribute "
      "paragraph as plain left alignment. Measured 4/4 documents, identical verdicts either way."),
     # RENAMED 24 Nov: this pattern matches ANY w:before, not a page top. Measured by an agent on a
     # 6-paragraph document: 214 matches, table cells included, while the defect is only a w:before

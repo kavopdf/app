@@ -20,14 +20,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> THE CARRIED-OVER ITEM IS CLOSED, WITH A MEASUREMENT. The pending list asked for the !cellPlaced guard on the table-cell deficit raise. It is refuted by building it: !cellPlaced produces BYTE-IDENTICAL document.xml on all four probe documents, because the cells it was meant to exclude are cellPlaced already. A corpus census puts the branch at 75 documents / 3437 cells, 3312 (96.4%) already placed from a real page baseline - the predicate does not refine the guard, it switches it off on 72 documents and forfeits the Google row fill they need. See FINDINGS/18_displacement-ROW-FILL-SPENT-BELOW-THE-TEXT-04DEC-fixer.md, which also records the arm that DOES work (the shortfall spent in w:after instead of w:before) and why it is still refused (362_price_list_dense 42/42 -> 41/42). NEXT, IN ORDER. 1. 46_text_crossing_rule on bus-timetable: 13 runs cross a rule the source does not cross, once the text is put back on the page's own baseline; the Google export that shows it is /scratch/work/p2w/probe-docx/bus-timetable-*.google.pdf - that is a rule-position defect the old foot placement was hiding and it is now the only thing between that document and 42/42. 2. Rank check 18 by the GOOGLE med_dy the store already holds, not by the LibreOffice leg: of the 21 documents that fail only 18, 11 are genuinely displaced in Google, 5 are under 1 pt, and on 5 more LibreOffice passes 18 while Google shows 2.0-7.2 pt. Table in FINDINGS/18_displacement-THE-21-SOLO-DOCUMENTS-MEASURED-IN-GOOGLE-04DEC-fixer.md. 3. Corpus: regress.py --check builds the converted corpus itself (corpus-slice.py, 240 s a slice; a cold pod needs two calls). Do not convert by hand.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 1 item(s) you can close - run pending.py and take them in its order before the class below. 60_text_column_right_edge: STOP writing paragraph properties - measured, Google ignores both w:jc=distribute and w:ind w:right (right edge 477.66 pt identical to the hundredth on 313 with either). The line ends where Google's substituted face runs out of text, 60.97 pt short of the source. Next test: a right-aligned w:tabs tab stop, which the engine already emits for right-aligned numbers, plus 53_embedded_faces - does Google honour a right tab on import? Second lead, 18_displacement: the residual on table-with-no-header-row is ABOVE the table (header 'Vehicle log sheet', 'Page 1 of 1', intro line, all +3.99 pt) - do not spend another slot on the row ladder.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18-AG-01 | 18_displacement | audit | independently verify that exactly 20 documents fail only 18_displaceme | 09:03 | 09:15 | landed | VERIFY-18-DISPLACEMENT-POPULATION-03DEC-agent.md |
-| 18-AG-02 | 18_displacement | root-cause | does the whole-point quantisation of page geometry reach colX as well  | 09:03 | 09:15 | landed | PAGE-GEOMETRY-IS-QUANTISED-TO-WHOLE-POINTS-03DEC-agent.md |
 | 18_dA-01 | 18_displacement | A | which of the 122 documents can an engine change actually reach | 15:38 | 15:30 | landed | FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md |
 | 60_tB-01 | 60_text_column_right_edge | B | root cause of 60 and 59 and the smallest engine change that tests it | 15:38 | 15:30 | running |  |
 | corp-01 | corpus stamp / _docx_ok |  |  | 16:45 |  | running |  |
@@ -50,18 +48,14 @@ unfinished work, not as a result.
 | 18_dcensus-02 | 18_displacement | census | how many documents become CLEAN if the text-box construct is fixed, an | 02:32 | 02:22 | landed | FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md |
 | 18_dA-06 | 18_displacement | A | does the deficit raise fire on cells that are already placed, and is t | 03:40 | 03:37 | running |  |
 | 18_dB-06 | 18_displacement | B | is 18_displacement a faithful predictor of Google on the 21 documents  | 03:40 | 03:52 | running |  |
+| 18ra-01 | 18ramp / A / 2S96KFRGWH88XAQWHY286CYMZJ - per-row ramp refuted 3 ways |  |  | 03:53 |  | landed | FINDINGS/18-ROW-RAMP-REFUTED-THREE-WAYS-AND-THE-RESIDUAL-IS-ABOVE-THE-TABLE-04DEC-fixer.md |
+| 60ed-01 | 60edge / B / 2NH5PQR5PR8FVA9R3SBM5WEYT3 - 60 right edge root cause |  |  | 03:53 |  | landed | FINDINGS/60-DISTRIBUTE-IS-IGNORED-BY-GOOGLE-04DEC-fixer.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `23:36` agent landed: 18_displacement / A -> FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md
-- `23:36` agent deployed: 18_displacement / B - what the Google store holds for the 14 docs failing only 18_displacement
-- `23:36` agent landed: 18_displacement / B -> FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md
-- `23:38` attempt 218 on 18_displacement -> lead
-- `00:21` attempt 219 on 18_displacement -> lead
-- `00:28` attempt 220 on 18_displacement -> lead
 - `00:29` agent deployed: 18_displacement / A - does ROW_RUNG_UNDER_TW 10->0 move the 21 solo-18 documents, and does it survive 
 - `00:29` agent deployed: 18_displacement / B - find the within-row baseline offset cause on bus-timetable and price-list
 - `01:30` attempt 16 on 04_chars_missing -> lead
@@ -81,6 +75,12 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `03:40` agent landed: 18_displacement / B -> FINDINGS/18_displacement-THE-21-SOLO-DOCUMENTS-MEASURED-IN-GOOGLE-04DEC-fixer.md
 - `03:41` attempt 223 on 18_displacement -> error
 - `03:42` attempt 224 on 18_displacement -> lead
+- `03:51` attempt 37 on 60_text_column_right_edge -> lead
+- `03:52` attempt 38 on 60_text_column_right_edge -> lead
+- `03:53` agent deployed: 18ramp / A / 2S96KFRGWH88XAQWHY286CYMZJ - per-row ramp refuted 3 ways /  - 
+- `03:53` agent deployed: 60edge / B / 2NH5PQR5PR8FVA9R3SBM5WEYT3 - 60 right edge root cause /  - 
+- `03:53` agent landed: 18ra-01 /  -> FINDINGS/18-ROW-RAMP-REFUTED-THREE-WAYS-AND-THE-RESIDUAL-IS-ABOVE-THE-TABLE-04DEC-fixer.md
+- `03:53` agent landed: 60ed-01 /  -> FINDINGS/60-DISTRIBUTE-IS-IGNORED-BY-GOOGLE-04DEC-fixer.md
 
 ## Where the rest of the state lives
 
