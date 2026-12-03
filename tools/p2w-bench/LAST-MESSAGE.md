@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 06:58 → running IST · 1h 10m**
+**03 Dec 2026 · slot 06:58 → 08:19 IST · 1h 20m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -12,7 +12,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 0 vs ATTEMPTS.json history 1; next-run evidence: the Next-run block names FINDINGS/SHARE5-DIRECTION-IS-INVERTED-...-01DEC-agent.md vs that file is not in the repository - the block tells the next run to trust a measurement it cannot read, so either restore the file or remove the instruction to skip re-verification; subagents: 1 deployed vs no FINDINGS filename carries pageA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 0 vs ATTEMPTS.json history 1; next-run evidence: the Next-run block names FINDINGS/SHARE5-DIRECTION-IS-INVERTED-...-01DEC-agent.md vs that file is not in the repository - the block tells the next run to trust a measurement it cannot read, so either restore the file or remove the instruction to skip re-verification; subagents: 2 deployed vs no FINDINGS filename carries pageA-01, patch-landing-re - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 212 compared (corpus 214) |
 | Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
@@ -74,7 +74,7 @@ being committed.
 
 | | |
 |:--|:--|
-| Measured | **4.2 h ago** |
+| Measured | **4.4 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -91,10 +91,10 @@ being committed.
 
 | | |
 |:--|:--|
-| Slot window | 06:58 → running · 1h 10m |
+| Slot window | 06:58 → 08:19 · 1h 20m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 171 |
-| Longest silence | **24.3 min** — from 06:58:28, after `pending.py: reading the pending gate` |
+| Tool beats | 392 |
+| Longest silence | **8.6 min** — from 08:10:48, after `dead claim cleared by force release` |
 | Silences over 2 min | 4 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
@@ -103,12 +103,14 @@ being committed.
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **11 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **45 min** | `##############` |
-| report - the report and the chain | **2 min** | `#` |
-| other - not attributed to a tool | **11 min** | `####` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| build - compiling the engine | **17 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **46 min** | `#############` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| report - the report and the chain | **3 min** | `#` |
+| other - not attributed to a tool | **10 min** | `###` |
 
-The unattributed row is 13 distinct beat(s) that matched no phase. They said:
+The unattributed row is 33 distinct beat(s) that matched no phase. They said:
 
 - `applying page-top patch with a uniformity guard`
 - `building guarded engine`
@@ -125,11 +127,14 @@ The unattributed row is 13 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: `FINDINGS/PAGE-TOP-MARGIN-GUARD-REFUTED-03DEC-fixer.md`. The page-top mechanism is still proved
-and still worth landing, but not corpus-wide. Before touching `PATCHES/PAGE-TOP-MARGIN-GUARDED-03DEC.patch`:
-convert **20 single-page** documents on both engines and score `share@5`, not first-line y — that is the
-measurement this run did not take and the reason the gate refused. Then decide between narrowing the guard to
-multi-page uniform-gap documents (412, 416 and twelve others) and abandoning it.
+READ FIRST: `FINDINGS/PAGE-TOP-MARGIN-GUARD-REFUTED-03DEC-fixer.md`, which now carries the decisive
+measurement and the addendum table. **The page-top construct is CLOSED, not narrowed.** The transfer
+`w:before` -> `w:pgMar` is not neutral in LibreOffice at all: 10 of 12 single-page documents are worse, mean
+**+18.27 share@5**, worst +46.28, because the gap is spent twice — the ink top does not move while everything
+below the first block shifts down by almost exactly the new top margin. Do not spend another run on
+`PATCHES/PAGE-TOP-MARGIN-*.patch` without a mechanism that spends the gap once. If Google's 40/42 -> 42/42 on
+416 and 412 is still worth having, the repair has to be per-page (a section break per page, each with its own
+margin), and that is a different patch, measured on `share@5` on single-page documents first.
 
 Do not take `60_text_column_right_edge` or `47_margins`: the font wall is closed by measurement. After this,
 the next class is `18_displacement` filtered to documents that declare only Google-carried faces.
