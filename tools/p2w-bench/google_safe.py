@@ -81,6 +81,14 @@ IGNORED = [
     ("w:position", "vertical-raise",
      re.compile(r"<w:position\b"),
      "Google ignores w:position; a raised or lowered run renders on the baseline."),
+    # ADDED 04 Dec. Measured on four documents of three shapes (313, 316, 321, 370), each uploaded,
+    # converted and exported by Google Docs, scored with verify_google.py: the Google verdict was
+    # byte-for-byte the same failure set with the construct and without it. LibreOffice honours it
+    # and it fixed the same documents there - which is exactly the trap this list exists to catch.
+    ("w:jc-distribute", "justify-distribute",
+     re.compile(r"<w:jc\s+w:val=\"distribute\""),
+     "FINDINGS/60-DISTRIBUTE-IS-IGNORED-BY-GOOGLE-04DEC-fixer.md: Google imports a w:jc=distribute "
+     "paragraph as plain left alignment. Measured 4/4 documents, identical verdicts either way."),
     # RENAMED 24 Nov: this pattern matches ANY w:before, not a page top. Measured by an agent on a
     # 6-paragraph document: 214 matches, table cells included, while the defect is only a w:before
     # AT a page top. The count was quoted as '210 documents, 20786 instances' as if it were page-top
