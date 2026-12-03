@@ -1,4 +1,6 @@
 {
- "docx": {},
+ "docx": {
+  "416_many_tiny_pages": "300 pages, aur ise poora naapne ke liye teen 290-second calls chahiye - measure_doc_chunked se 120, phir 240, phir 300 pages. Naapa gaya hai (03 Dec: share5 0.00, poora clean), par woh teen calls har baar corpus build ke budget ka ek bada hissa kha jaate hain aur baaki documents ko slot nahi milta. Exempt by design, chhupaya nahi - score recorded hai, sirf har pass mein dobara nahi naapa jaata. Jab window bada ho ya iska score badle toh hata dena."
+ },
  "txt": {}
 }

@@ -1,5 +1,6 @@
 import com.kavopdf.app.engine.DocxWriter;
 import com.kavopdf.app.engine.PdfToWord;
+import com.tom_roush.pdfbox.android.PDFBoxResourceLoader;
 import com.tom_roush.pdfbox.pdmodel.PDDocument;
 import com.tom_roush.pdfbox.pdmodel.PDPage;
 import com.tom_roush.pdfbox.pdmodel.PDPageContentStream;
@@ -24,7 +25,34 @@ public class TestPdfToWord {
         else { fail++; System.out.println("  FAIL  " + what); }
     }
 
+    /**
+     * PDFBox-Android keeps its AFM metrics and glyph lists in an assets folder and will not open a
+     * font without them. ConvertAll has always initialised this; the test never did, so running it
+     * threw "resource 'com/tom_roush/pdfbox/resources/afm/Times-Roman.afm' not found" at
+     * PDType1Font's static initialiser - a bootstrap bug, not an engine bug, and it meant the OCR
+     * checks below could not be run at all.
+     */
+    private static void initAssets() {
+        File assets = null;
+        String configured = System.getProperty("p2w.assets");
+        if (configured != null) assets = new File(configured);
+        if (assets == null || !assets.isDirectory()) {
+            for (String c : new String[]{"libs/aar/assets", "../libs/aar/assets",
+                                         "/scratch/work/.p2w-jdk/assets"}) {
+                File f = new File(c);
+                if (f.isDirectory()) { assets = f; break; }
+            }
+        }
+        if (assets == null) {
+            System.err.println("no PDFBox asset folder - pass -Dp2w.assets=/path/to/libs/aar/assets");
+            System.exit(2);
+        }
+        PDFBoxResourceLoader.init(new android.content.Context(
+                new android.content.res.AssetManager(assets)));
+    }
+
     public static void main(String[] a) throws Exception {
+        initAssets();
         W = new File("/tmp/p2w-test");
         W.mkdirs();
 
