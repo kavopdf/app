@@ -1,10 +1,10 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
-  "fixer_doing": "relay: install-gate timed out, inspecting",
-  "fixer_doing_since": 1796261925.497119,
-  "fixer_engine_at_claim": "bfc81901",
-  "fixer_last_beat": 1796261925.49712,
+  "fixer_doing": "relay: recording refuted attempt",
+  "fixer_doing_since": 1796265057.8412497,
+  "fixer_engine_at_claim": "0c4c3cb",
+  "fixer_last_beat": 1796265057.841251,
   "fixer_started": 1796262576.0903392,
   "history": [
     {

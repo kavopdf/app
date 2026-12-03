@@ -1749,6 +1749,36 @@
    }
   ]
  },
+ "content-present-wholly-displaced": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-03 08:00",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "fixer: report - the run's own message, rebuilt and validated against report.py"
+    },
+    "moved": 0,
+    "outcome": "error",
+    "reason": "page-top gap carried by w:pgMar (PATCHES/PAGE-TOP-MARGIN-03DEC.patch): Google 40/42->42/42 on 416+412 as measured 06:01, but full-corpus LO score regresses 122 documents beyond the 6.8pt noise floor (",
+    "total": 43
+   }
+  ],
+  "last": null,
+  "last_engine": "0c4c3cb",
+  "last_moved": 0,
+  "last_total": 43,
+  "outcomes": [
+   "error"
+  ],
+  "reason": "page-top gap carried by w:pgMar (PATCHES/PAGE-TOP-MARGIN-03DEC.patch): Google 40/42->42/42 on 416+412 as measured 06:01, but full-corpus LO score regresses 122 documents beyond the 6.8pt noise floor (147 worse, 2 better, median +10.02 share@5px; 41_coloured_headings_white_bg 2.16->96.30). LO honours w:before, so pgMar double-counts the gap. Reverted; FINDINGS/PAGE-TOP-MARGIN-IN-PGMAR-REGRESSES-LIBREOFFICE-147-OF-213-03DEC-fixer.md",
+  "reasons": [
+   "page-top gap carried by w:pgMar (PATCHES/PAGE-TOP-MARGIN-03DEC.patch): Google 40/42->42/42 on 416+412 as measured 06:01, but full-corpus LO score regresses 122 documents beyond the 6.8pt noise floor (147 worse, 2 better, median +10.02 share@5px; 41_coloured_headings_white_bg 2.16->96.30). LO honours w:before, so pgMar double-counts the gap. Reverted; FINDINGS/PAGE-TOP-MARGIN-IN-PGMAR-REGRESSES-LIBREOFFICE-147-OF-213-03DEC-fixer.md"
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "none": {
   "attempts": 2,
   "first_seen": null,
