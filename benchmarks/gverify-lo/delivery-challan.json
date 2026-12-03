@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/delivery-challan.pdf",
-  "render": "/scratch/tmp/lo-one-fky1qh5v/delivery-challan.pdf",
+  "render": "/scratch/tmp/lo-one-v0axf14p/delivery-challan.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,18 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 86
+        "runs_matched": 86,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 83,
+            "n_out": 12,
+            "budget": 5,
+            "every_run_out": false,
+            "worst_pt": 3.01,
+            "worst_over_tolerance": 1.33
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -280,5 +291,5 @@
   },
   "document": "delivery-challan",
   "source_file": "/scratch/work/p2w/corpus/delivery-challan.pdf",
-  "render_file": "/scratch/tmp/lo-one-fky1qh5v/delivery-challan.pdf"
+  "render_file": "/scratch/tmp/lo-one-v0axf14p/delivery-challan.pdf"
 }

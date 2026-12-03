@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/eway-bill.pdf",
-  "render": "/scratch/tmp/lo-one-ys4fnboo/eway-bill.pdf",
+  "render": "/scratch/tmp/lo-one-f8xbpm3a/eway-bill.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,18 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 129
+        "runs_matched": 129,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 129,
+            "n_out": 86,
+            "budget": 7,
+            "every_run_out": false,
+            "worst_pt": 7.07,
+            "worst_over_tolerance": 3.34
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -280,5 +291,5 @@
   },
   "document": "eway-bill",
   "source_file": "/scratch/work/p2w/corpus/eway-bill.pdf",
-  "render_file": "/scratch/tmp/lo-one-ys4fnboo/eway-bill.pdf"
+  "render_file": "/scratch/tmp/lo-one-f8xbpm3a/eway-bill.pdf"
 }

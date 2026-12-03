@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/gst-invoice-multipage-item-table.pdf",
-  "render": "/scratch/tmp/lo-one-u2pmhlm0/gst-invoice-multipage-item-table.pdf",
+  "render": "/scratch/tmp/lo-one-2qwfh2w7/gst-invoice-multipage-item-table.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -62,7 +62,36 @@
           1,
           2
         ],
-        "runs_matched": 373
+        "runs_matched": 373,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 116,
+            "n_out": 53,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 5.48,
+            "worst_over_tolerance": 2.44
+          },
+          {
+            "page": 2,
+            "runs": 110,
+            "n_out": 53,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 5.48,
+            "worst_over_tolerance": 2.44
+          },
+          {
+            "page": 3,
+            "runs": 110,
+            "n_out": 53,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 5.48,
+            "worst_over_tolerance": 2.44
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -282,5 +311,5 @@
   },
   "document": "gst-invoice-multipage-item-table",
   "source_file": "/scratch/work/p2w/corpus/gst-invoice-multipage-item-table.pdf",
-  "render_file": "/scratch/tmp/lo-one-u2pmhlm0/gst-invoice-multipage-item-table.pdf"
+  "render_file": "/scratch/tmp/lo-one-2qwfh2w7/gst-invoice-multipage-item-table.pdf"
 }

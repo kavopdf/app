@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/600_reviewed_invoice_with_annotations.pdf",
-  "render": "/scratch/tmp/lo-one-a22hgdcf/600_reviewed_invoice_with_annotations.pdf",
+  "render": "/scratch/tmp/lo-one-vorfvya5/600_reviewed_invoice_with_annotations.pdf",
   "passed": 39,
   "total": 44,
   "failed": [
@@ -10,7 +10,7 @@
     "59_shape_anchor",
     "62_table_columns"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -64,7 +64,18 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 56
+        "runs_matched": 56,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 56,
+            "n_out": 56,
+            "budget": 3,
+            "every_run_out": true,
+            "worst_pt": 62.06,
+            "worst_over_tolerance": 22.16
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -269,5 +280,5 @@
   },
   "document": "600_reviewed_invoice_with_annotations",
   "source_file": "/scratch/work/p2w/corpus/600_reviewed_invoice_with_annotations.pdf",
-  "render_file": "/scratch/tmp/lo-one-a22hgdcf/600_reviewed_invoice_with_annotations.pdf"
+  "render_file": "/scratch/tmp/lo-one-vorfvya5/600_reviewed_invoice_with_annotations.pdf"
 }

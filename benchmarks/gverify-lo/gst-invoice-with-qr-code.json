@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/gst-invoice-with-qr-code.pdf",
-  "render": "/scratch/tmp/lo-one-b1420ylo/gst-invoice-with-qr-code.pdf",
+  "render": "/scratch/tmp/lo-one-dsy71ono/gst-invoice-with-qr-code.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
     "66_table_cell_width"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -61,7 +61,18 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 98
+        "runs_matched": 98,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 98,
+            "n_out": 22,
+            "budget": 5,
+            "every_run_out": false,
+            "worst_pt": 2.98,
+            "worst_over_tolerance": 1.33
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -281,5 +292,5 @@
   },
   "document": "gst-invoice-with-qr-code",
   "source_file": "/scratch/work/p2w/corpus/gst-invoice-with-qr-code.pdf",
-  "render_file": "/scratch/tmp/lo-one-b1420ylo/gst-invoice-with-qr-code.pdf"
+  "render_file": "/scratch/tmp/lo-one-dsy71ono/gst-invoice-with-qr-code.pdf"
 }

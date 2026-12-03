@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/60_page_border.pdf",
-  "render": "/scratch/tmp/lo-one-qp4rb6q3/60_page_border.pdf",
+  "render": "/scratch/tmp/lo-one-tj3ndb8h/60_page_border.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "60_text_column_right_edge"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -58,7 +58,8 @@
         "worst_dy": 0.1,
         "med_dx": 0.1,
         "bad_pages": [],
-        "runs_matched": 58
+        "runs_matched": 58,
+        "pages": []
       }
     },
     "23_line_pitch": {
@@ -253,5 +254,5 @@
   },
   "document": "60_page_border",
   "source_file": "/scratch/work/p2w/corpus/60_page_border.pdf",
-  "render_file": "/scratch/tmp/lo-one-qp4rb6q3/60_page_border.pdf"
+  "render_file": "/scratch/tmp/lo-one-tj3ndb8h/60_page_border.pdf"
 }

@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/64_newspaper_uneven_columns_ad_boxes.pdf",
-  "render": "/scratch/tmp/lo-one-sz9djyyy/64_newspaper_uneven_columns_ad_boxes.pdf",
+  "render": "/scratch/tmp/lo-one-kvczhyvg/64_newspaper_uneven_columns_ad_boxes.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,8 @@
         "worst_dy": 2.8,
         "med_dx": 0.5,
         "bad_pages": [],
-        "runs_matched": 77
+        "runs_matched": 77,
+        "pages": []
       }
     },
     "23_line_pitch": {
@@ -251,5 +252,5 @@
   },
   "document": "64_newspaper_uneven_columns_ad_boxes",
   "source_file": "/scratch/work/p2w/corpus/64_newspaper_uneven_columns_ad_boxes.pdf",
-  "render_file": "/scratch/tmp/lo-one-sz9djyyy/64_newspaper_uneven_columns_ad_boxes.pdf"
+  "render_file": "/scratch/tmp/lo-one-kvczhyvg/64_newspaper_uneven_columns_ad_boxes.pdf"
 }

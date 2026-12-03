@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/63_three_column_brochure.pdf",
-  "render": "/scratch/tmp/lo-one-uui8nzbd/63_three_column_brochure.pdf",
+  "render": "/scratch/tmp/lo-one-irkipws6/63_three_column_brochure.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,8 @@
         "worst_dy": 0.2,
         "med_dx": 0.1,
         "bad_pages": [],
-        "runs_matched": 45
+        "runs_matched": 45,
+        "pages": []
       }
     },
     "23_line_pitch": {
@@ -251,5 +252,5 @@
   },
   "document": "63_three_column_brochure",
   "source_file": "/scratch/work/p2w/corpus/63_three_column_brochure.pdf",
-  "render_file": "/scratch/tmp/lo-one-uui8nzbd/63_three_column_brochure.pdf"
+  "render_file": "/scratch/tmp/lo-one-irkipws6/63_three_column_brochure.pdf"
 }

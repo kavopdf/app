@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/form16-part-b.pdf",
-  "render": "/scratch/tmp/lo-one-gp2enjod/form16-part-b.pdf",
+  "render": "/scratch/tmp/lo-one-keb7ulhf/form16-part-b.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -61,7 +61,27 @@
           0,
           1
         ],
-        "runs_matched": 114
+        "runs_matched": 114,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 54,
+            "n_out": 22,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 7.01,
+            "worst_over_tolerance": 3.11
+          },
+          {
+            "page": 2,
+            "runs": 60,
+            "n_out": 34,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 6.51,
+            "worst_over_tolerance": 2.89
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -281,5 +301,5 @@
   },
   "document": "form16-part-b",
   "source_file": "/scratch/work/p2w/corpus/form16-part-b.pdf",
-  "render_file": "/scratch/tmp/lo-one-gp2enjod/form16-part-b.pdf"
+  "render_file": "/scratch/tmp/lo-one-keb7ulhf/form16-part-b.pdf"
 }

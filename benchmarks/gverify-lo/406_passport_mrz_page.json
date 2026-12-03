@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/406_passport_mrz_page.pdf",
-  "render": "/scratch/tmp/lo-one-5ztgz24o/406_passport_mrz_page.pdf",
+  "render": "/scratch/tmp/lo-one-j1f0golo/406_passport_mrz_page.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -61,7 +61,18 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 31
+        "runs_matched": 31,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 31,
+            "n_out": 6,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 6.1,
+            "worst_over_tolerance": 2.05
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -256,5 +267,5 @@
   },
   "document": "406_passport_mrz_page",
   "source_file": "/scratch/work/p2w/corpus/406_passport_mrz_page.pdf",
-  "render_file": "/scratch/tmp/lo-one-5ztgz24o/406_passport_mrz_page.pdf"
+  "render_file": "/scratch/tmp/lo-one-j1f0golo/406_passport_mrz_page.pdf"
 }

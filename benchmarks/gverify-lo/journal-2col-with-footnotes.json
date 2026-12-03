@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/journal-2col-with-footnotes.pdf",
-  "render": "/scratch/tmp/lo-one-ky6idxoo/journal-2col-with-footnotes.pdf",
+  "render": "/scratch/tmp/lo-one-jx9khx83/journal-2col-with-footnotes.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "37_super_subscript"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -58,7 +58,8 @@
         "worst_dy": 0.1,
         "med_dx": 0.1,
         "bad_pages": [],
-        "runs_matched": 72
+        "runs_matched": 72,
+        "pages": []
       }
     },
     "23_line_pitch": {
@@ -253,5 +254,5 @@
   },
   "document": "journal-2col-with-footnotes",
   "source_file": "/scratch/work/p2w/corpus/journal-2col-with-footnotes.pdf",
-  "render_file": "/scratch/tmp/lo-one-ky6idxoo/journal-2col-with-footnotes.pdf"
+  "render_file": "/scratch/tmp/lo-one-jx9khx83/journal-2col-with-footnotes.pdf"
 }

@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/boq-tender-bill-of-quantities.pdf",
-  "render": "/scratch/tmp/lo-one-6jnjd3nf/boq-tender-bill-of-quantities.pdf",
+  "render": "/scratch/tmp/lo-one-e6qdnwtj/boq-tender-bill-of-quantities.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
     "60_text_column_right_edge"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -61,7 +61,18 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 157
+        "runs_matched": 157,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 157,
+            "n_out": 115,
+            "budget": 8,
+            "every_run_out": false,
+            "worst_pt": 28.38,
+            "worst_over_tolerance": 11.58
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -281,5 +292,5 @@
   },
   "document": "boq-tender-bill-of-quantities",
   "source_file": "/scratch/work/p2w/corpus/boq-tender-bill-of-quantities.pdf",
-  "render_file": "/scratch/tmp/lo-one-6jnjd3nf/boq-tender-bill-of-quantities.pdf"
+  "render_file": "/scratch/tmp/lo-one-e6qdnwtj/boq-tender-bill-of-quantities.pdf"
 }

@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/balance-sheet-two-columns-of-figures.pdf",
-  "render": "/scratch/tmp/lo-one-2oihhi_b/balance-sheet-two-columns-of-figures.pdf",
+  "render": "/scratch/tmp/lo-one-2u8zy_yh/balance-sheet-two-columns-of-figures.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "60_text_column_right_edge"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -61,7 +61,18 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 94
+        "runs_matched": 94,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 94,
+            "n_out": 6,
+            "budget": 5,
+            "every_run_out": false,
+            "worst_pt": 6.65,
+            "worst_over_tolerance": 2.79
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -256,5 +267,5 @@
   },
   "document": "balance-sheet-two-columns-of-figures",
   "source_file": "/scratch/work/p2w/corpus/balance-sheet-two-columns-of-figures.pdf",
-  "render_file": "/scratch/tmp/lo-one-2oihhi_b/balance-sheet-two-columns-of-figures.pdf"
+  "render_file": "/scratch/tmp/lo-one-2u8zy_yh/balance-sheet-two-columns-of-figures.pdf"
 }

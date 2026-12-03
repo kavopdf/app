@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/411_nested_xobject_transforms.pdf",
-  "render": "/scratch/tmp/lo-one-yw5xvpfr/411_nested_xobject_transforms.pdf",
+  "render": "/scratch/tmp/lo-one-20n81y8i/411_nested_xobject_transforms.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -8,7 +8,7 @@
     "27_text_off_page",
     "45_char_accuracy"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,8 @@
         "worst_dy": 0.1,
         "med_dx": 1.7,
         "bad_pages": [],
-        "runs_matched": 4
+        "runs_matched": 4,
+        "pages": []
       }
     },
     "23_line_pitch": {
@@ -255,5 +256,5 @@
   },
   "document": "411_nested_xobject_transforms",
   "source_file": "/scratch/work/p2w/corpus/411_nested_xobject_transforms.pdf",
-  "render_file": "/scratch/tmp/lo-one-yw5xvpfr/411_nested_xobject_transforms.pdf"
+  "render_file": "/scratch/tmp/lo-one-20n81y8i/411_nested_xobject_transforms.pdf"
 }

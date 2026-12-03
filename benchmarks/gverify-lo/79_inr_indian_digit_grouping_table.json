@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/79_inr_indian_digit_grouping_table.pdf",
-  "render": "/scratch/tmp/lo-one-0f_n9gk4/79_inr_indian_digit_grouping_table.pdf",
+  "render": "/scratch/tmp/lo-one-dt7_uk9m/79_inr_indian_digit_grouping_table.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -61,7 +61,18 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 48
+        "runs_matched": 48,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 48,
+            "n_out": 34,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 4.61,
+            "worst_over_tolerance": 1.57
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -256,5 +267,5 @@
   },
   "document": "79_inr_indian_digit_grouping_table",
   "source_file": "/scratch/work/p2w/corpus/79_inr_indian_digit_grouping_table.pdf",
-  "render_file": "/scratch/tmp/lo-one-0f_n9gk4/79_inr_indian_digit_grouping_table.pdf"
+  "render_file": "/scratch/tmp/lo-one-dt7_uk9m/79_inr_indian_digit_grouping_table.pdf"
 }

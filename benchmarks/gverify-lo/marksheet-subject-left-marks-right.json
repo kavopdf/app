@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/marksheet-subject-left-marks-right.pdf",
-  "render": "/scratch/tmp/lo-one-8aqvkaq2/marksheet-subject-left-marks-right.pdf",
+  "render": "/scratch/tmp/lo-one-9i15gdy5/marksheet-subject-left-marks-right.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,18 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 109
+        "runs_matched": 109,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 109,
+            "n_out": 32,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 3.35,
+            "worst_over_tolerance": 1.26
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -280,5 +291,5 @@
   },
   "document": "marksheet-subject-left-marks-right",
   "source_file": "/scratch/work/p2w/corpus/marksheet-subject-left-marks-right.pdf",
-  "render_file": "/scratch/tmp/lo-one-8aqvkaq2/marksheet-subject-left-marks-right.pdf"
+  "render_file": "/scratch/tmp/lo-one-9i15gdy5/marksheet-subject-left-marks-right.pdf"
 }

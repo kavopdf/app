@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/50_invoice_coloured_total_row.pdf",
-  "render": "/scratch/tmp/lo-one-s3lghop3/50_invoice_coloured_total_row.pdf",
+  "render": "/scratch/tmp/lo-one-o_uwlcu5/50_invoice_coloured_total_row.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -8,7 +8,7 @@
     "59_shape_anchor",
     "60_text_column_right_edge"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -62,7 +62,18 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 53
+        "runs_matched": 53,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 53,
+            "n_out": 15,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 3.91,
+            "worst_over_tolerance": 1.24
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -257,5 +268,5 @@
   },
   "document": "50_invoice_coloured_total_row",
   "source_file": "/scratch/work/p2w/corpus/50_invoice_coloured_total_row.pdf",
-  "render_file": "/scratch/tmp/lo-one-s3lghop3/50_invoice_coloured_total_row.pdf"
+  "render_file": "/scratch/tmp/lo-one-o_uwlcu5/50_invoice_coloured_total_row.pdf"
 }
