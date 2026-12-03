@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-03 23:29
+# Fixer report - 2026-12-03 23:59
 
 ```
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 23:29 → running IST · 7 min**
+**04 Dec 2026 · slot 23:59 → running IST · 22 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -16,8 +16,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; run window: RUN.json says this run began at 23:29 vs TIMELINE.jsonl records the claim at 23:18, so the window was reset and the duration is short |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Self-check | **every field agrees with its second source** |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -28,23 +28,60 @@
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | Working on | `18_displacement` - **the pending list could not be read**: pending.py printed no PENDING line (exit 0) |
+| Committed | **8** files in 1 commit(s) from `edff170` — ...ement-row-rung-REJECTED-BY-GOOGLE-2359-fixer.md, HANDOFF.json, HANDOFF.md, RUN-HISTORY.json, RUN-LOG.md, RUN.json, TIMELINE.jsonl, TRACE.md |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 23:29 | **error** | 0/None | slot-mean cell geometry (pointKey quantisation) built, converted and measured in Google on 2 documents: table-with-no-header-row n_out 28->108 and mobile-bill 47/47 clean -> 46/47 with n_out 45. Both |
-| 23:35 | **error** | 0/None | slot mean PLUS ROW_RUNG_UNDER_TW 10->18: table-with-no-header-row declares uniform 350 tw and Google lays n_out 188 (worst 155.7) vs control 28; mobile-bill 96 vs clean. Replicates arm B's 188 exactly |
+| 00:21 | **lead** | 0/None | ROW_RUNG_UNDER_TW 10->0 fixes 6 docs in LibreOffice but the committed Google store shows all six already at med_dy -2.7..+0.7; -0.5pt/row makes Google worse. Rejected on non-negotiable 3. Findings wri |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The row-rung change was not refused for lack of time or for a failed build. It was measured,
+> it worked in LibreOffice, and it was refused because the renderer the user actually opens says
+> the opposite.
+>
+> `ROW_RUNG_UNDER_TW = 10 -> 0` moves row pitch from 18.400 to 17.900 pt — exactly -0.500 pt per
+> row, a value I did not have to infer, it fell out of the y-clustered measurement on four
+> documents. On the 21 documents that fail `18_displacement` alone, LibreOffice's check 18 goes
+> 9 -> 15 passing and six documents reach 47/47. On the 40 Google-clean documents nothing regressed.
+> That is the shape of a kept change.
+>
+> The six documents it "fixes" are stamped with this tree's engine in `benchmarks/gverify/`, so
+> their Google displacement is measured, not predicted: med_dy -0.4, -2.7, -1.6, -0.6, +0.7, -1.2 pt.
+> Five are already negative. `dy = render - source`, so Google's row pitch is already slightly too
+> short; shortening every row by another 0.5 pt per preceding row pushes all five further from zero.
+> The largest current Google error among the six is 2.7 pt. Six preceding table rows is 3.0 pt.
+> Every one of these documents has far more than six table rows. The patch buys six LibreOffice
+> passes with six Google regressions.
+>
+> Then I stopped treating it as one bad patch and asked whether the approach had any target at all.
+> Of the 122 engine-matched documents that fail check 18 in Google, 43 have med_dy above +2.0
+> (too tall), 33 below -2.0 (too short), and 46 sit within +-2.0 pt where the pitch is already
+> right and the defect is somewhere else entirely. The sign is split 43 against 33. No single
+> global change to row pitch can serve both halves — it trades one for the other. LibreOffice looked
+> like a win because LibreOffice is short on nearly every document, so shortening rows helps almost
+> everywhere in the proxy and splits the truth. That is the proxy hiding what the phone shows, and
+> it is the whole reason non-negotiable 1 exists.
+>
+> There was a second, independent reason to refuse the blanket change: it is not monotone even in
+> LibreOffice. `table-inside-two-column-page` gets worse, worst 87.5 -> 90.5 pt.
+>
+> So the honest outcome is `lead`, 0 moved, nothing committed to `app/`. What the run bought is the
+> closure of a route that looked like the corpus's largest lever and is not one, plus the numbers
+> that say where check 18 actually lives: 46 documents whose pitch is already correct and 43 whose
+> Google displacement is positive, of which the only single-check document is the one the patch
+> made worse. The next run starts from shape (b) — `bus-timetable` at +3.20 pt on 165 of 177 runs
+> and `price-list` at +4.40 pt, both with pitch already exact and both positive in Google and
+> LibreOffice alike. Sign agreement between the two renderers is the precondition the row-pitch
+> route never met.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **4.0 h ago** |
+| Measured | **4.7 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -53,19 +90,17 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dA-04` | is r<keepRows the bug in the row-pitch guard and wha | 23:36 | - | - |
-| `18_dB-04` | what the Google store holds for the 14 docs failing  | 23:36 | - | - |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 23:29 → running · 7 min |
+| Slot window | 23:59 → running · 22 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 34 |
-| Silences over 2 min | 0 |
+| Tool beats | 16 |
+| Longest silence | **20.3 min** — from 23:59:40, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -73,15 +108,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **1 min** | `#####` |
-| record - attempt, handoff, class rows | **0 min** | `##` |
-| report - the report and the chain | **3 min** | `############` |
-| other - not attributed to a tool | **0 min** | `###` |
-
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
-
-- `18_displacement -> error`
-- `relay: attempt 2 - slot mean plus rung recalibration`
+| build - compiling the engine | **0 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `####################` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change |

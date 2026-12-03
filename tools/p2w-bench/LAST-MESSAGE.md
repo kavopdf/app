@@ -1,136 +1,114 @@
-# Relay fixer · 03 Dec 2026
+# P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 23:29 → running IST · 7 min**
+**04 Dec 2026 · slot 23:59 → running IST · 22 min**
 
-**One attempt, built and measured in Google in the same slot. It failed, and the failure is the deliverable:
-it closes the row-height line on `18_displacement` with two more numbers.**
+> No change was kept this run. The numbers below say what was tried.
 
-## What I did, in order
+## Progress
 
-| time | what |
-|:--|:--|
-| 23:18 | claimed. Pod was cold: `pod-prep` fetched the corpus (244 PDFs), the JDK, the libs and the engine, converted 244 documents and stamped engine `e2e92d44fae74de4`. `install-gate.sh` installed the hook and the gate **PASS**ed at HEAD |
-| 23:20 | two agents deployed on `18_displacement` (see below) |
-| 23:29 | read the last run's handoff and the three findings written today |
-| 23:56 | **chose the class and the attempt** |
-| 00:00 | wrote the patch, built the engine (37 s), converted 3 documents |
-| 00:19 | rendered 2 documents through Google Docs, exported, scored |
-| 00:31 | reverted, rebuilt, re-converted the 3 documents, gate **PASS** |
-
-## The choice, and its reason
-
-`classpick.py --leverage` refused with a pending carry-over, so I read `pending.py` first. The pending item is
-"land the carrier-merge patch (needs full corpus conversion + regress.py --check)". I did **not** take it, and
-the reason is a measurement, not a preference:
-
-> A full-corpus re-measure is `corpus-slice.py` (~8 min) plus `score-slice.py` to DONE (~43 min) — **~51
-> minutes of the 90-minute slot** before a single commit can land. `p2w.py` is serial (no `-j`; 48 documents in
-> 280 s = 5.8 s each), so that cost cannot be parallelised from inside a run today. Landing carrier-merge was
-> therefore arithmetically impossible in what was left of the slot, and attempting it would have produced a
-> second run in a row with no report.
-
-Instead I took the construct the newest finding (`18-DISPLACEMENT-13-REACHABLE-AND-THE-VERDICT-HID-TWO-FAULTS-03DEC`)
-ends on, because it is the biggest class in the table (`18_displacement`, worth **51.8** clean documents) and
-it could be **measured in Google without the full corpus pass** — four Drive calls per document, a path this
-repository proved today. If it worked, 20 documents failing only `18_displacement` were one step from clean.
-
-**The last run's handoff was already refuted and I did not follow it.** It said to apply
-`patches/18-row-pitch-uniform-grid-03DEC-UNMEASURED.patch` with the guard changed to scan all rows. An agent
-read `DocxWriter.java` and found `keepRows == t.rows.size()` for that document (`6372`, `6375-6389`), so the
-proposed guard change cannot move anything; the actual cause of its 310→291 was the guard's own 20-twip
-tolerance against a 19-twip error. Both agents' evidence agreed, so the patch was not retried.
-
-## The attempt: `pointKey` quantisation, repaired by slot mean
-
-`PdfToWord.java:7803/7806/7808` round every intersection to whole points and hand the rounded integers back
-out; `7859`/`7873` build every cell rectangle from them, so `rowEdge` alternates 18.0/19.0 on a page whose
-rules and baselines are a uniform 18.40. I made each slot emit the mean of the edges in it instead.
-
-**Before → after, read out of the shipped `.docx` (the engine really did repair the input):**
-
-| document | control `w:trHeight` | slot mean |
-|:--|:--|:--|
-| `table-with-no-header-row` | 350 × 16, 370 × 10 | **358 × 26** |
-| `mobile-bill` | 350 × 15, 370 × 9 | **358 × 24** |
-| `two-tables-stacked-with-no-gap` | 350 × 7, 370 × 5, 390 × 1 | 358 × 11, 378 × 2 |
-
-**Before → after, measured in Google Docs (upload → Doc → export → `verify_google.py`):**
-
-| document | arm | verdict | `n_out` | budget | worst pt | med_dy |
-|:--|:--|:--|--:|--:|--:|--:|
-| `table-with-no-header-row` | control | 46/47 | 28 | 11 | 3.99 | 0.7 |
-| `table-with-no-header-row` | slot mean | 46/47 | **108** | 11 | **8.15** | 2.8 |
-| `mobile-bill` | control | **47/47 CLEAN** | — | — | — | — |
-| `mobile-bill` | slot mean | **46/47** | **45** | 6 | **7.4** | 1.9 |
-
-**`mobile-bill` was clean and the patch broke it.** That is a Google regression on a clean document, so the
-arm was abandoned at two documents and the patch reverted. `app/` is clean, the engine is rebuilt at
-`e2e92d44fae74de4`, the three affected documents are re-converted on it, and `regress.py --check` **PASS**es.
-
-Written up in `FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md`; patch kept as
-`patches/slot-mean-cell-geometry-REFUTED-03DEC.patch` so nobody builds it again.
-
-## Why it failed, in one line
-
-358 tw is arm A. Arm A was measured at `n_out` 116 earlier today, and the file's own calibration says Google
-lays a declared 350 at 18.40 pt but a declared 360 at 19.15 — so a uniform declaration is worse than the
-alternating pair whichever value you pick (A 358, B 350, and now this 358: all worse). **Repairing the input
-without re-calibrating `ROW_RUNG_UNDER_TW` against the repaired input cannot help**, and the two halves have
-never been measured together.
-
-## Numbers
-
+| Check-instances passing | **9629** of 10285 (93.6%) on 236 documents |
+| Check-instances still failing | **656** |
+| Kept attempts vs documents clean | **2** classes with a kept attempt, **60** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **7** of those 60 were scored on the full 47-check set; the other 53 carry a verdict from an older, smaller set |
+| Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Check-instances passing | **9629** of 10285 (93.6%) on 236 documents |
-| Check-instances failing | **656** |
-| Documents clean, Google | **60** of the 236 re-measured on this engine (corpus 244) |
+| Self-check | **every field agrees with its second source** |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Documents improved, round total | **43** of the 243 compared (corpus 244) |
+| Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
+| Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
+| Exempt from the LibreOffice comparison | **0** — none |
+| **Fixed - Google, every applicable check** | **60** of the **236** re-measured on this engine - **0** of the 236 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
+| Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
+| Moved but still open | **30** — improved, not fixed |
+| Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
+| Working on | `18_displacement` - **the pending list could not be read**: pending.py printed no PENDING line (exit 0) |
+| Committed | **8** files in 1 commit(s) from `edff170` — ...ement-row-rung-REJECTED-BY-GOOGLE-2359-fixer.md, HANDOFF.json, HANDOFF.md, RUN-HISTORY.json, RUN-LOG.md, RUN.json, TIMELINE.jsonl, TRACE.md |
 
-| Visual match, Google | 4 at 99%+ SSIM, 10 at 95%+, median 84.1% over 213 |
-| Document-moves this run | **0** — 2 attempts, 0 kept |
-| Attempt | 216 on `18_displacement`, outcome `error` |
-| Attempt | 217 on `18_displacement`, outcome `error` — the same slot mean **plus** `ROW_RUNG_UNDER_TW` 10 → 18, so an 18.40 pt page declares a uniform 350 tw |
+## What was tried
 
-## Second arm: the rung, measured with the repaired input
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 00:21 | **lead** | 0/None | ROW_RUNG_UNDER_TW 10->0 fixes 6 docs in LibreOffice but the committed Google store shows all six already at med_dy -2.7..+0.7; -0.5pt/row makes Google worse. Rejected on non-negotiable 3. Findings wri |
 
-The finding above ends by saying the two halves were never measured together. They were, in the same slot.
+## Why nothing moved, in this run's own words
 
-| document | arm | `n_out` | budget | worst pt | med_dy |
-|:--|:--|--:|--:|--:|--:|
-| `table-with-no-header-row` | control | 28 | 11 | 3.99 | 0.7 |
-| `table-with-no-header-row` | slot mean + rung 18 (350 × 26) | **188** | 11 | **155.7** | −6.1 |
-| `mobile-bill` | control | **CLEAN 47/47** | — | — | — |
-| `mobile-bill` | slot mean + rung 18 (350 × 24) | **96** | 6 | **27.0** | −5.0 |
-
-**188 is exactly arm B's number** from the finding that started this attempt (uniform minimum pitch,
-declared 350 × 26, measured 188 with worst 137.62). A different build reaching the same declaration by a
-different route produces the same 188 — so the declaration decides this, not the route to it. And `med_dy`
-goes **negative** as the declaration shrinks: the rows move the other way, because Google lays the row at the
-cell content's height (`DocxWriter.java:6974`) and a shorter declaration lets the content drive the page
-upward.
-
-**Six declarations have now been measured in Google on `table-with-no-header-row`; the alternating 350/370
-control beats all five uniform ones.** The lever is the cell's content height, not `w:trHeight`, not
-`rowEdge`, not the rung. Reverted, engine `e2e92d44fae74de4`, gate PASS.
+> The row-rung change was not refused for lack of time or for a failed build. It was measured,
+> it worked in LibreOffice, and it was refused because the renderer the user actually opens says
+> the opposite.
+>
+> `ROW_RUNG_UNDER_TW = 10 -> 0` moves row pitch from 18.400 to 17.900 pt — exactly -0.500 pt per
+> row, a value I did not have to infer, it fell out of the y-clustered measurement on four
+> documents. On the 21 documents that fail `18_displacement` alone, LibreOffice's check 18 goes
+> 9 -> 15 passing and six documents reach 47/47. On the 40 Google-clean documents nothing regressed.
+> That is the shape of a kept change.
+>
+> The six documents it "fixes" are stamped with this tree's engine in `benchmarks/gverify/`, so
+> their Google displacement is measured, not predicted: med_dy -0.4, -2.7, -1.6, -0.6, +0.7, -1.2 pt.
+> Five are already negative. `dy = render - source`, so Google's row pitch is already slightly too
+> short; shortening every row by another 0.5 pt per preceding row pushes all five further from zero.
+> The largest current Google error among the six is 2.7 pt. Six preceding table rows is 3.0 pt.
+> Every one of these documents has far more than six table rows. The patch buys six LibreOffice
+> passes with six Google regressions.
+>
+> Then I stopped treating it as one bad patch and asked whether the approach had any target at all.
+> Of the 122 engine-matched documents that fail check 18 in Google, 43 have med_dy above +2.0
+> (too tall), 33 below -2.0 (too short), and 46 sit within +-2.0 pt where the pitch is already
+> right and the defect is somewhere else entirely. The sign is split 43 against 33. No single
+> global change to row pitch can serve both halves — it trades one for the other. LibreOffice looked
+> like a win because LibreOffice is short on nearly every document, so shortening rows helps almost
+> everywhere in the proxy and splits the truth. That is the proxy hiding what the phone shows, and
+> it is the whole reason non-negotiable 1 exists.
+>
+> There was a second, independent reason to refuse the blanket change: it is not monotone even in
+> LibreOffice. `table-inside-two-column-page` gets worse, worst 87.5 -> 90.5 pt.
+>
+> So the honest outcome is `lead`, 0 moved, nothing committed to `app/`. What the run bought is the
+> closure of a route that looked like the corpus's largest lever and is not one, plus the numbers
+> that say where check 18 actually lives: 46 documents whose pitch is already correct and 43 whose
+> Google displacement is positive, of which the only single-check document is the one the patch
+> made worse. The next run starts from shape (b) — `bus-timetable` at +3.20 pt on 165 of 177 runs
+> and `price-list` at +4.40 pt, both with pitch already exact and both positive in Google and
+> LibreOffice alike. Sign agreement between the two renderers is the precondition the row-pitch
+> route never met.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **3.9 h ago** |
+| Measured | **4.7 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
+| Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 13 documents |
+
+## Subagents
+
+**One deployed, synchronous** (it returned inside this turn, so it cost 19 min of the slot rather
+than running beside it — the wrong choice for a 90-minute run and the reason this run made one
+attempt, not four).
+
+- **Displacement root cause.** Task: find and prove why `18_displacement` fires, and produce a
+  measured fix. It instrumented a writable copy of the engine, reproduced the committed
+  LibreOffice records exactly on three documents, and returned `ROW_RUNG_UNDER_TW = 10 -> 0` with
+  an engine-level A/B on 21 documents and a 40-document regression set. Its own caveat was the
+  decisive one: it could not reach Google, and it warned the patch would not transfer because
+  `w:trHeight` is inert in Google and amplified ~1.5x. Its files are in `work-agent-displacement/`.
+- What it did not do, and this run did: check its conclusion against the committed Google store.
+  The patch is refused on that check, not on its reasoning.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 23:29 → running · 7 min |
+| Slot window | 23:59 → running · 22 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 34 |
-| Silences over 2 min | 0 |
+| Tool beats | 16 |
+| Longest silence | **20.3 min** — from 23:59:40, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -138,46 +116,26 @@ control beats all five uniform ones.** The lever is the cell's content height, n
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **1 min** | `#####` |
-| record - attempt, handoff, class rows | **0 min** | `##` |
-| report - the report and the chain | **3 min** | `############` |
-| other - not attributed to a tool | **0 min** | `###` |
+| build - compiling the engine | **0 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `####################` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+## Best results this round
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
-
-- `18_displacement -> error`
-- `relay: attempt 2 - slot mean plus rung recalibration`
-
-## The txt
-
-| | |
-|:--|:--|
-| Measured | **4.0 h ago** |
-| Scored | **236** of 244 |
-| Clean - every applicable check passes | **220** (93.2%) |
-| Failing at least one check | **16** |
-| Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t01_word_accuracy` - 13 documents |
-
-## Two agents, both landed
-
-- **Row-pitch guard audit** — `keepRows` is a paper-visible prefix, not a uniform prefix; `rowTw` is
-  extent/all-rows; no off-by-one in a full scan; the guard's 20-twip tolerance is as wide as the 19-twip error
-  it excludes. Verdict: the last run's handoff hypothesis is wrong.
-- **`18_displacement` evidence pull** — 14 documents fail only `18_displacement` in `RATCHET-GOOGLE.json`
-  (21 in the live `gverify` store); `mobile-bill` is clean in the live store and stale in RATCHET; every
-  live row is at `e2e92d44fae74de4` while RATCHET is a 24 Nov snapshot. **The two stores disagree and
-  RATCHET is stale** — worth a run of its own.
+| Document | Before | After | Change |
+|:--|--:|--:|--:|
+| `415_inline_images` | 89.04 | 0.00 | -89.04 |
+| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 |
+| `itr-computation-with-slab-table` | 68.82 | 38.49 | -30.33 |
+| `report-2col-table-spanning-both-columns` | 22.58 | 1.18 | -21.40 |
+| `600_reviewed_invoice_with_annotations` | 63.08 | 51.25 | -11.83 |
 
 ## Next run
 
-1. **Do not touch `w:trHeight`, `rowEdge` or `ROW_RUNG_UNDER_TW` without changing the rung in the same
-   build.** Four measurements today; this is the fifth.
-2. **Make the gate affordable before anything else.** 51 of 90 minutes is spent earning the right to commit,
-   which is why three runs in a row have landed nothing. `p2w.py` needs sharding (`--shard i/n` on the
-   document list) so `score-slice.py` can run 4 shards in one call — that is a tool change with a measurable
-   payoff and no engine risk.
-3. Then the pending carrier-merge patch, which is already verified on a 244-document rebuild and needs only
-   the gate.
-4. Reconcile `RATCHET-GOOGLE.json` against `benchmarks/gverify/*.json`: `mobile-bill` is recorded failing
-   there and is clean in the live store, and a stale store is a wrong answer to "what is left".
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 1 item(s) you can close - run pending.py and take them in its order before the class below. land the carrier-merge patch (needs full corpus conversion + regress.py --check), then re-test the sub-floor 0.069 em box charge on a body-paragraph document (not a table cell) with the proven 4-minute Google loop
+
+---
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
