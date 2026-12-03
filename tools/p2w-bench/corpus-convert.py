@@ -251,13 +251,26 @@ def _docx_ok(path):
     A call that hits the 290 s limit kills the JVM mid-write, so the output name can exist while the
     file is truncated. "The name is on disk" is not evidence that the document was converted; a zip
     that opens and holds word/document.xml is.
+
+    BOTH HALVES, BECAUSE ONE CONVERSION WRITES BOTH AND THIS ONLY EVER LOOKED AT ONE. ConvertOne
+    writes <stem>.docx and <stem>.txt in the same run, and a .docx on disk was taken as proof that
+    the pair was complete. Measured 03 Dec on a 214-document slice: 214 .docx, 213 .txt -
+    `041122-Account_Opening_Form` had no .txt at all, and because the cache key was written from the
+    .docx it was skipped by every later slice and would never be converted again. The .txt half is
+    then scored against a file that does not exist, and the report's "clean in txt" count is taken
+    from numbers about a missing document.
     """
     try:
         if os.path.getsize(path) < 2048:
             return False
         import zipfile
         with zipfile.ZipFile(path) as z:
-            return "word/document.xml" in z.namelist()
+            if "word/document.xml" not in z.namelist():
+                return False
+        # The .txt sits beside the .docx and is written by the same call. A zero-byte .txt is a
+        # killed writer, not a document with no text.
+        txt = path[:-5] + ".txt"
+        return os.path.getsize(txt) > 0
     except Exception:
         return False
 
