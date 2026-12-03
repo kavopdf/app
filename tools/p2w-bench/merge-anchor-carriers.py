@@ -141,6 +141,34 @@ def merge_page(xml):
     return xml, folded
 
 
+def read_docx(raw):
+    """{name: bytes} for a .docx held in memory, or None when it is not a readable package.
+
+    corpus-convert.py calls this so the merge happens before the cache key is written - a key taken
+    from an unmerged file would let the next slice skip a document that still carries the defect.
+    """
+    import io
+    try:
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            return {i.filename: z.read(i.filename) for i in z.infolist()}
+    except Exception:
+        return None
+
+
+def write_docx(path, items):
+    """Rewrite a .docx in place from {name: bytes}, atomically.
+
+    Atomic because a killed worker must not leave a half-written package: corpus-convert's _docx_ok
+    treats a truncated zip as "not converted", and the document would then be re-converted on every
+    slice for ever.
+    """
+    tmp = path + ".tmp"
+    with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, data in items.items():
+            z.writestr(name, data)
+    os.replace(tmp, path)
+
+
 def main(argv):
     if len(argv) < 2:
         print(__doc__)
