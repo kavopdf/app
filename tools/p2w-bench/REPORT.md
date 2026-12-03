@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 12:00 → running IST · 44 min**
+**03 Dec 2026 · slot 12:00 → running IST · 46 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -48,93 +48,6 @@
 > something smaller. The smaller thing was available and I did not take it: the run that closes a class
 > by measurement and the run that closes one by a patch both count, and this one is the first.
 
-### The run before this one said
-
->
->
-> The carry-over said APPLY THE PAGE-TOP PATCH FIRST, and its evidence was good: two Google renders, 1:1, a
-> `w:before` at a page top after a hard break is dropped (416 lost 87.25 pt on 299 breaks, 412 lost 61.0), and
-> both renderers honour `w:pgMar`. So the patch moves the page's top gap out of the before and into the section
-> margin. I built it, converted all 244 and scored all 243 on the patched engine - the full table, not a sample,
-> because the gate only reads the table.
->
-> | | documents |
-> |:--|--:|
-> | share5 worse by more than 0.5 | **131** |
-> | unchanged | 109 |
-> | better by more than 0.5 | **3** (best -5.91, eq-fraction-03) |
->
-> Then I split the 243 by one property of the page, and the split is the finding:
->
-> | | worse | unchanged | better |
-> |:--|--:|--:|--:|
-> | `pgMar top > 0` **and** a page-relative anchor | **128** | 48 | 3 |
-> | `pgMar top > 0`, no page-relative anchor | 3 | 9 | 0 |
-> | `pgMar top = 0` - the patch never reaches the document | 0 | 52 | 0 |
->
-> **A section top margin is not free.** The writer places a `relativeFrom="page"` anchor from the page edge; the
-> renderer places it from the text area. Add 1230 tw of top margin and every one of those boxes moves down by up
-> to that margin. One construct, 128 documents.
->
-> Two things make this worth more than a failed attempt:
->
-> * **The table cannot see what the patch buys.** 412_page_labels_roman reads share5 0.00 before and 0.00 after;
-> 416_many_tiny_pages is not scored (300 pages, exempt). The Google gain (40/42 -> 42/42) is real and invisible
-> to `RANKING.csv`, while the loss is 131 loud rows. `regress.py --check` refuses - correctly - and would refuse
-> this patch for ever however right it is in Google. The landing needs the anchor compensation, not a
-> re-argument with the gate.
-> * **Three documents got worse without an anchor**: 76_devanagari_table and 78_mixed_english_devanagari_line,
-> `pgMar top` 1322, first paragraph `before="0"` (the suppression fires), median 0.96 -> 11.04 pt. Their lines
-> are written at `w:line="13"` exact (0.65 pt) and the renderer clamps that, so the flow's height moved, not
-> its start. Not explained, and I did not assume it was the same cause.
->
-> Full numbers, the twelve worst rows and the reproduce block:
-> `FINDINGS/PAGE-TOP-MARGIN-IS-NOT-FREE-ON-ANCHORED-PAGES-REFUTED-AT-CORPUS-SCALE-03DEC-fixer.md`.
->
->
-> **Because the repair the last run told me to build is now measured, in Google, and it is eight times worse.**
->
-> I came in with the previous run's instruction: start at the root cause, not at the writer. `PdfToWord.java:7873`
-> builds each cell rectangle from `keyX`/`keyY` — whole-point integers — so a page drawn at a uniform 18.40 pt
-> pitch reaches the writer as 18/19, and the writer's `w:trHeight` alternates 350/370. Emit the slot mean instead,
-> the slot already holds the unrounded `Edge` objects, and the page's true geometry comes back.
->
-> I built exactly that. Three edits, one function, both axes — and it does what it says: the emitted docx goes
-> from `350,350,370,350,370,...` to `358` on all 26 rows. 368 twips is the page's own 18.40 pt; `DocxWriter`
-> then subtracts `ROW_RUNG_UNDER_TW` (10) and writes 358.
->
-> Then I measured both arms in Google Docs, same four steps, same instrument:
->
-> control, HEAD            n_out  12 of 215    med dy +0.09    FIT +0.93 + 0.01022·y
-> slot mean applied        n_out 100 of 215    med dy +2.25    FIT +3.86 + 0.01795·y
->
-> Eight times worse, and `verify_google.py` scores both `41/42 FAIL` — the binary check cannot tell them apart.
-> The alternating 350/370 is not an artefact. It is the compensation `DocxWriter.java:6557` documents in its own
-> comment: Google lays a declared `w:trHeight` about 1.5x the declaration's own change. Uniformising the pitch
-> removes the compensation and hands Google a value 0.5 pt short of the page, 26 times.
->
-> So the previous run was right for the reason it could not see, and its root-cause instruction was wrong in the
-> direction it pointed. That is worth more than an attempt that half-worked: **the pitch family stays closed, and
-> now it is closed from the parser end as well as the writer end.** The patch is kept at
-> `PATCHES/SLOT-MEAN-GEOMETRY-03DEC-REFUTED.patch` so nobody rebuilds it.
->
-> **What the control bought.** The control arm is `n_out 12` against a page budget of **11** — one run over, on
-> 215. And the residual is not a pitch at all: `FIT dy = +0.93 + 0.01022·y`, top of page −1.36, bottom +3.52.
-> The table starts 1.36 pt high and ends 3.52 pt low: **1.2 % too tall over its 26 rows, first row short, last row
-> long.** A mean cannot fix a distribution, which is exactly why every uniform arm — six of the last run's, mine
-> now — lands worse. The lever is the shape of the 26 declarations or the table's top edge. That is the next
-> attempt and it is written down in the finding, not in a memory.
->
-> **Two instrument faults found on the way, both real.** `verify_google.py --json` returns
-> `detail["18_displacement"] == null` on this document with and without `--docx`, although commit `da43e56f`
-> added the per-page `runs / n_out / budget / worst_pt` block at lines 6107-6120 — so the number the previous
-> report is built on is not readable from the committed instrument on this document, and I measured both arms
-> with `dy.py` instead of trusting the 28 in that report. And the corpus Drive folder holds **four** files named
-> `table-with-no-header-row` (25, 27, 27, 30 Nov); `refresh-google.py` keys on name, so "213 names, 213 files"
-> is not "213 documents".
-
-Accounts share 8% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -154,7 +67,7 @@ Accounts share 8% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 12:00 → running · 44 min |
+| Slot window | 12:00 → running · 46 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 28 |
 | Longest silence | **25.2 min** — from 12:00:37, after `pending.py: reading the pending gate` |
@@ -168,10 +81,11 @@ Accounts share 8% of their significant words - a different account (the cut is 5
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **0 min** | `#` |
 | build - compiling the engine | **1 min** | `#` |
-| fix - diagnose and change the engine | **11 min** | `######` |
+| fix - diagnose and change the engine | **11 min** | `#####` |
 | measure or build - a conversion, screen or compile writes no beacon | **25 min** | `############` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **5 min** | `###` |
+| report - the report and the chain | **1 min** | `#` |
+| other - not attributed to a tool | **5 min** | `##` |
 
 The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
@@ -190,7 +104,7 @@ The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 1 item(s) you can close - run pending.py and take them in its order before the class below. PAGE-TOP-MARGIN-03DEC is refuted as written: it moves 131 of 243 worse and 128 of them carry wp:positionV relativeFrom=page anchors. Landable form is one rule - when pageTopTw>0 subtract pageTopTw from every page-relative anchor offset on that page - then convert+score 243 (4 min + 25 min). Do not re-derive the Google measurement (40/42 -> 42/42 is real); the table reads the two target documents as 0.00 in both arms so it cannot certify the gain. Second, unexplained: 76_devanagari_table and 78_mixed_english_devanagari_line (no anchors, pgMar top 1322, w:line=13 exact) went 0.96 -> 11.04 pt. Third: the 8 page_count_refused are one cause - zero bottom margin, FINDINGS/PAGE-COUNT-REFUSALS-ONE-CAUSE-ZERO-BOTTOM-MARGIN-03DEC-agent.md
+CORPUS 244 HAI, 213 NAHI. 03 Dec ko 31 documents add hue: 8 scanned/handwritten, 6 equations, 8 legal+checkbox, 8 regional scripts, aur Prakashan_Print_Fidelity_Handbook (10 page, share5 98.19). Har count ab benchmarks/corpus-manifest.txt se aata hai - p2w.py, measure_gate.py aur classify_google.py teenon wahan se padhte hain. Agar koi file 213 ya 214 kehti hai toh woh purani hai. OCR AB HARNESS MEIN HAI - YEH NAYA HAI. Pehle ConvertAll.java:62 null hook deta tha kyunki ML Kit Android-only hai, toh aathon image-only scans ka .txt 0 bytes banta tha aur RANKING-TXT.csv mein applicable=0 ho jaate the (12 checks abstain, dono taraf text hi nahi). Ab tools/p2w-bench/ocr-sidecar.py un pages ko RapidOCR se padhta hai aur <name>.ocr.json likhta hai; ConvertAll use OcrHook ki tarah pass karta hai - wahi interface jo phone bharta hai. Engine untouched. Verified 8/8: hand-note-mixed-03 417 B, hand-note-plain-02 504, hand-note-ruled-01 426, hand-note-stamp-04 271, scan-form-clean-05 647, scan-form-shadow-06 636, scan-receipt-07 339, scan-tilted-08 694 - pehle sab 0 bytes the. DO CHEEZEIN YAAD RAKHNA: (1) 200 dpi par RapidOCR std::bad_alloc deta hai (pod par 2 GB RAM), 120 dpi use karo; (2) JSON escape theek se parse karo, warna newline literal 'n' ban jaata hai. PAGE-COUNT REFUSED KA FIX LAND HO GAYA. tools/p2w-bench/merge-anchor-carriers.py har page par consecutive anchorShape() carrier paragraphs ko pehle mein merge karta hai - Google har carrier ka sz=2 line box ~0.83 pt bill karta hai chahe w:line=1 exact kuch na maange, aur 60_page_border par 47 carriers = 1.4 pt over = ek blank page. corpus-convert.py ise har conversion ke baad chalata hai, CACHE KEY LIKHNE SE PEHLE (warna cache unmerged .docx record karta aur agla slice use skip kar deta). Verified: 041122 179 carriers, Account_Opening_Form_Fillable 179, 05_round 62, 60_page_border 46, 401_trifold 4. LibreOffice pages 1->1 aur chars 738->738, kuch delete nahi hua. DO DOCUMENTS IS FIX SE AFFECT NAHI HOTE aur unhe alag se naapna hai: 350_question_paper (0 carriers, genuine near-fit) aur itr-computation-with-slab-table (1 carrier). Google par page count verify abhi NAHI hua - LibreOffice is defect ko dekh hi nahi sakta. Asli proof gverify ka agla run dega. REPORTS MEIN TEEN NUMBER GALAT THE, TEENON FIX: (1) report.py check_instances() 238 documents kehta tha - woh 2 page_count_refused rows bhi ginta tha jinka total 0 hai; ab 236. (2) health.py 228 clean kehta tha - woh 8 not-applicable rows ko clean gin raha tha; ab 220 clean, 16 failing, denominator 236. (3) FIXER-BRIEF ki charter stale thi; charter.py --write chalao. WATCHDOG REPORT KABHI LIKHTI HI NAHI THI - ab likhti hai. Ek cron ke do naam the: cronreport.py --for watchdog report banata hai par lastmessage.py sirf 'health' jaanta tha, aur out_path('health') LAST-MESSAGE-health.md deta hai - toh watchdog apni report health file mein likhta tha aur LAST-MESSAGE-watchdog.md 27 Nov par padi rehti thi. Doosra: 'watchdog' validator list mein bhi nahi tha, toh report report.py ke fixer check par gir jaati thi jo Timing rows maangta hai. Dono fix ho gaye. BASELINE AUR CLASSIFIER CRON PROMPTS GALAT FILE COMMIT KARNE KO KEHTE THE - ab theek hain. Woh 'Commit LAST-MESSAGE.md' kehte the, par unki files LAST-MESSAGE-baseline.md aur LAST-MESSAGE-classifier.md hain; LAST-MESSAGE.md fixer ki hai. Isi wajah se unki reports 02 Dec aur 01 Dec par atki thi. KOTLIN 8 DOCX REFUSED ALAG PROBLEM HAI: 041122-Account_Opening_Form 11->9, Account_Opening_Form_Fillable_filled 11->9, Prakashan 11->10, baaki 5 two->one. Unme se 5 carrier merge se theek hone chahiye; 350_question_paper aur itr-computation-with-slab-table alag cause hain. PAGE-TOP-MARGIN-03DEC is refuted as written: it moves 131 of 243 worse and 128 of them carry wp:positionV relativeFrom=page anchors. Landable form is one rule - when pageTopTw>0 subtract pageTopTw from every page-relative anchor offset on that page - then convert+score 243 (4 min + 25 min). Do not re-derive the Google measurement (40/42 -> 42/42 is real); the table reads the two target documents as 0.00 in both arms so it cannot certify the gain. Second, unexplained: 76_devanagari_table and 78_mixed_english_devanagari_line (no anchors, pgMar top 1322, w:line=13 exact) went 0.96 -> 11.04 pt. Third: the 8 page_count_refused are one cause - zero bottom margin, FINDINGS/PAGE-COUNT-REFUSALS-ONE-CAUSE-ZERO-BOTTOM-MARGIN-03DEC-agent.md
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

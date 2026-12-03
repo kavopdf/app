@@ -1,3 +1,5 @@
+DO NOT BUILD THE PAGE-TOP-MARGIN FAMILY IN ANY FORM. All three carriers refuted 03 Dec 12:00, per-document numbers in FINDINGS/ANCHOR-COMPENSATION-REFUTED-THREE-ARMS-03DEC-fixer.md: (1) gap->w:pgMar guarded: 131 of 243 worse; (2) plus subtracting pageTopTw from every page-relative anchor offset: the rule applies EXACTLY (2888 anchors, 12 documents, every delta = pgMar top x 635 EMU) and is 3.7x-20x WORSE than the guard alone, because LibreOffice resolves relativeFrom=page from the PAGE EDGE - 351_omr_answer_sheet 1.690->36.250, 403_crossword_puzzle 4.130->40.100; (3) gated to multi-page documents: 199 of the 211 affected documents are single page and become byte-identical to HEAD (sha1 proved), but the remaining 12 are 11 worse, 1 unchanged, 0 better, worst +54.91 pt, destroying two documents that were clean at HEAD. All three patches are in PATCHES/ and must not be rebuilt. NEXT: 18_displacement (51.8 clean documents) starts from the line's own placement, NOT from the section margin.
+
 # HANDOFF - read this before you pick a class
 
 Written by handoff.py on every claim, every attempt, every agent and every release.
