@@ -60,7 +60,19 @@ applies passes.
 * The XML change is exactly the family name and nothing else - verified by normalising every
   `w:ascii|hAnsi|cs` value and comparing `word/document.xml` before and after on all five: identical.
 * Only 5 documents were rendered. The corpus-wide yield is bounded above by the DejaVu Serif share of the
-  68 DejaVu documents and is NOT measured.
+  DejaVu documents and is NOT measured.
+
+  **CORRECTED 03 Dec (agent): the "68 DejaVu documents" this line used to say is a FACE count, not a
+  document count, and it was measured on the 213-document pod, not the 244-document corpus.** Measured
+  with `tools/p2w-bench/dejavu_audit.py`:
+    - full 244 corpus: **78 documents carry any DejaVu**, of which `dejavusans` 71, `dejavuserif` 32,
+      `dejavusansbold` 66.
+    - the 213-document pod the probe ran on: 75 carry any DejaVu, `dejavusans` 68, `dejavuserif` 32.
+  So 68 is the `dejavusans` FACE's document count on 213; the document population the sentence means is
+  75 there and 78 corpus-wide. The yield bound is unaffected in direction (DejaVu Serif is the lever and
+  it is 32 documents either way), but a number that names one face as if it were the population is the
+  same defect this pipeline keeps fixing elsewhere, so it is corrected here rather than left to mislead
+  the next run's arithmetic.
 
 ## Why it did not land
 
