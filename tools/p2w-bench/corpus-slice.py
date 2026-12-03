@@ -31,6 +31,28 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+EXEMPT_FILE = os.path.join(HERE, "EXEMPT.json")
+
+
+def _docx_exempt():
+    """The documents EXEMPT.json says cannot be measured, so their absence is not work.
+
+    THE EIGHT IMAGE-ONLY SCANS CAN NEVER PRODUCE A .docx AND THAT IS NOT A FAILED CONVERSION.
+    Added 03 Dec: eight scanned and handwritten documents, all image-only, all measured at 1
+    paragraph and 0 characters because the measurement harness passes a null OCR hook
+    (ConvertAll.java:62) while the app passes a real one (ToolsActivity.kt:582). The engine is not
+    broken; the harness has no OCR.
+
+    Without this, missing() returned those eight for ever, the corpus never closed, the stamp was
+    never written and regress.py --check could not run its .docx leg at all - the same deadlock the
+    comment in missing() describes for 24 Nov, reached from a different direction.
+    """
+    try:
+        import json
+        d = json.load(open(EXEMPT_FILE, encoding="utf-8"))
+        return set((d.get("docx") or {}).keys())
+    except Exception:
+        return set()
 
 
 def beat(doing):
@@ -109,11 +131,14 @@ def missing():
         # slices belong to. Nothing decides anything from it any more; the keys do.
         cc._write_progress(eng)
     out = []
+    _exempt = _docx_exempt()
     for f in sorted(os.listdir(d)):
         if not f.endswith(".pdf"):
             continue
         stem = f[:-4]
         src = os.path.join(d, f)
+        if stem in _exempt:
+            continue
         if cc.doc_fresh(stem, src, eng):
             continue
         if cc.adopt_legacy(stem, src, eng, _prog, _since):
