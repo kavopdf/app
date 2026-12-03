@@ -3517,6 +3517,7 @@
 {"t": 1796332157.6162205, "ist": "02:39:17", "ev": "release", "d": "fixer released"}
 {"t": 1796332157.7047286, "ist": "02:39:17", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796332157.7909687, "ist": "02:39:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+<<<<<<< Updated upstream
 {"t": 1796333805.4815383, "ist": "03:06:45", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796333841.009146, "ist": "03:07:21", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796333841.1846652, "ist": "03:07:21", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
@@ -3583,3 +3584,37 @@
 {"t": 1796335937.7080085, "ist": "03:42:17", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796335938.1308975, "ist": "03:42:18", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796335940.2071395, "ist": "03:42:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+=======
+{"t": 1796333497.256232, "ist": "03:01:37", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796333501.269451, "ist": "03:01:41", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796333503.769562, "ist": "03:01:43", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796333611.0593774, "ist": "03:03:31", "ev": "beat", "d": "corpus-slice: 10 of 159 converted"}
+{"t": 1796333615.9586234, "ist": "03:03:35", "ev": "beat", "d": "corpus-slice: 20 of 159 converted"}
+{"t": 1796333628.4654725, "ist": "03:03:48", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1796333633.9736288, "ist": "03:03:53", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1796333640.1772406, "ist": "03:04:00", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1796333718.9577196, "ist": "03:05:18", "ev": "beat", "d": "corpus-slice: 30 of 159 converted"}
+{"t": 1796333721.6737854, "ist": "03:05:21", "ev": "beat", "d": "corpus-slice: 40 of 159 converted"}
+{"t": 1796333724.858188, "ist": "03:05:24", "ev": "beat", "d": "corpus-slice: 50 of 159 converted"}
+{"t": 1796333728.260539, "ist": "03:05:28", "ev": "beat", "d": "corpus-slice: 60 of 159 converted"}
+{"t": 1796333787.5613256, "ist": "03:06:27", "ev": "beat", "d": "corpus-slice: 10 of 76 converted"}
+{"t": 1796333845.6626663, "ist": "03:07:25", "ev": "beat", "d": "corpus-slice: 20 of 76 converted"}
+{"t": 1796333857.5693119, "ist": "03:07:37", "ev": "beat", "d": "corpus-slice: 30 of 76 converted"}
+{"t": 1796333859.3746254, "ist": "03:07:39", "ev": "beat", "d": "corpus-slice: 40 of 76 converted"}
+{"t": 1796333877.374898, "ist": "03:07:57", "ev": "beat", "d": "corpus-slice: 50 of 76 converted"}
+{"t": 1796333877.523277, "ist": "03:07:57", "ev": "beat", "d": "corpus-slice: 60 of 76 converted"}
+{"t": 1796333877.6873598, "ist": "03:07:57", "ev": "beat", "d": "corpus-slice: 70 of 76 converted"}
+{"t": 1796333877.8655136, "ist": "03:07:57", "ev": "beat", "d": "corpus-slice: 76 of 76 converted"}
+{"t": 1796333899.0711534, "ist": "03:08:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796333901.0910192, "ist": "03:08:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796336377.8854342, "ist": "03:49:37", "ev": "beat", "d": "Google-testing the w:jc=distribute patch on 4 docs"}
+{"t": 1796336474.9666102, "ist": "03:51:14", "ev": "beat", "d": "committing findings + google_safe entry"}
+{"t": 1796336495.687408, "ist": "03:51:35", "ev": "beat", "d": "attempt.py: recording an attempt"}
+>>>>>>> Stashed changes
+{"t": 1796336510.1199508, "ist": "03:51:50", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796336510.797868, "ist": "03:51:50", "ev": "attempt", "d": "60_text_column_right_edge -> lead"}
+{"t": 1796336510.9590251, "ist": "03:51:50", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796336511.0305436, "ist": "03:51:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796336511.5898812, "ist": "03:51:51", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796336520.7916975, "ist": "03:52:00", "ev": "beat", "d": "heartbeat before any claim: resolved state-file conflict, writing report"}
+{"t": 1796336520.9983962, "ist": "03:52:00", "ev": "beat", "d": "attempt.py: recording an attempt"}
