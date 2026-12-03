@@ -452,9 +452,9 @@
   }
  ],
  "run": {
-  "started": "23:59",
-  "ended": "00:29",
-  "ended_how": "forced"
+  "started": "00:59",
+  "ended": null,
+  "ended_how": null
  },
  "history": [
   {

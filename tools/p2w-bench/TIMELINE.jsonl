@@ -3258,3 +3258,37 @@
 {"t": 1796324385.0302732, "ist": "00:29:45", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796324385.5098526, "ist": "00:29:45", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796324388.2582119, "ist": "00:29:48", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796325880.6072552, "ist": "00:54:40", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 228 converted"}
+{"t": 1796325882.7194033, "ist": "00:54:42", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 228 converted"}
+{"t": 1796325885.3007927, "ist": "00:54:45", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 228 converted"}
+{"t": 1796325977.1027799, "ist": "00:56:17", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 177 converted"}
+{"t": 1796325985.8951378, "ist": "00:56:25", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 177 converted"}
+{"t": 1796325991.1004045, "ist": "00:56:31", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 177 converted"}
+{"t": 1796326109.8002112, "ist": "00:58:29", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 177 converted"}
+{"t": 1796326111.9929051, "ist": "00:58:31", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 50 of 177 converted"}
+{"t": 1796326114.5071402, "ist": "00:58:34", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 60 of 177 converted"}
+{"t": 1796326116.5966942, "ist": "00:58:36", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 70 of 177 converted"}
+{"t": 1796326166.146808, "ist": "00:59:26", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796326166.3443213, "ist": "00:59:26", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796326166.4396245, "ist": "00:59:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796326276.6145668, "ist": "01:01:16", "ev": "beat", "d": "corpus-slice: 10 of 46 converted"}
+{"t": 1796326282.3028662, "ist": "01:01:22", "ev": "beat", "d": "corpus-slice: 20 of 46 converted"}
+{"t": 1796326283.3961644, "ist": "01:01:23", "ev": "beat", "d": "corpus-slice: 30 of 46 converted"}
+{"t": 1796326290.3379984, "ist": "01:01:30", "ev": "beat", "d": "corpus-slice: 40 of 46 converted"}
+{"t": 1796326290.5807383, "ist": "01:01:30", "ev": "beat", "d": "corpus-slice: 46 of 46 converted"}
+{"t": 1796326296.0996606, "ist": "01:01:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796326296.6470828, "ist": "01:01:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796326297.195094, "ist": "01:01:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796326297.7655292, "ist": "01:01:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796326299.9283676, "ist": "01:01:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796326303.1310377, "ist": "01:01:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796327651.873142, "ist": "01:24:11", "ev": "beat", "d": "gates before the carrier-merge landing"}
+{"t": 1796327749.3579223, "ist": "01:25:49", "ev": "beat", "d": "carrier census: merge already lands in build; preparing 65 probe"}
+{"t": 1796327802.5181253, "ist": "01:26:42", "ev": "beat", "d": "testing behindDoc flip on 65 in Google"}
+{"t": 1796327828.52211, "ist": "01:27:08", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796327835.5026183, "ist": "01:27:15", "ev": "beat", "d": "attempt 2: hoist text-box text into flow, measure in Google"}
+{"t": 1796327864.9957082, "ist": "01:27:44", "ev": "beat", "d": "attempt 2b: corrected hoist probe on 65"}
+{"t": 1796327904.529535, "ist": "01:28:24", "ev": "beat", "d": "attempt 3: corrected hoist (whole-run replace, txbxContent only)"}
+{"t": 1796327931.3211157, "ist": "01:28:51", "ev": "beat", "d": "attempt 4: anchor->inline probe on 65"}
+{"t": 1796327997.0964563, "ist": "01:29:57", "ev": "beat", "d": "committing the text-box finding"}
+{"t": 1796328006.7279322, "ist": "01:30:06", "ev": "beat", "d": "attempt.py: recording an attempt"}
