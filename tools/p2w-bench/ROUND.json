@@ -1,11 +1,11 @@
 {
   "baseline_started": 1796262004.0094175,
   "classifier_started": 0,
-  "fixer_doing": "corpus-slice: 160 of 214 converted",
+  "fixer_doing": "relay: install-gate timed out, inspecting",
   "fixer_doing_since": 1796261925.497119,
   "fixer_engine_at_claim": "bfc81901",
   "fixer_last_beat": 1796261925.49712,
-  "fixer_started": 1796261305.0269854,
+  "fixer_started": 1796262576.0903392,
   "history": [
     {
       "at": "2026-12-01 15:58",
