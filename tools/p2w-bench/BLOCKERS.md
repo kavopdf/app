@@ -3739,3 +3739,54 @@ attempt, or any measurement that drops below 213 scored.
 verify_google.py, verify_txt.py, regress.py and progress.py are unmodified; stage.py --set was not called;
 no past row of PROGRESS.md was edited; no Drive file was read or deleted; no cron was paused; no slot was
 force-released.
+
+## 2026-12-03 06:05 IST — nothing stopped; the seventh row at 116 is flat with five attempts and no keeps behind it
+
+**Nothing is stopped.** health.py --stalled exits 0. measure-google moving, 129 of 214 at 0.3 h; matrix done,
+214 of 214 at 1.3 h with only 48 of the results carrying the engine in the tree, the rest re-measured by
+gverify.py --lo-stale; classify waiting at 12.6 h, and waiting is correct here because measure-google has not
+finished; fix moving, 6 attempts in 3 h at 0.5 h; txt moving, 211 clean and 3 failing at 1.8 h. round.py --phase
+is fix, ROUND.json says round 1 of rounds_total 3. Nothing was reopened (--reopen refuses in the fix phase) and
+nothing was force-released.
+
+**The trend row moved nothing, so it is recorded here with the attempt count beside it.** progress.py appended
+2026-12-03: docx open 116, txt failing 3, google 206, google clean 52. Against 2026-12-02 that is 116 -> 116,
+3 -> 3, 206 -> 206 and 52 -> 52 - four rows, no change in any of them. 116 is now the seventh consecutive row at
+116 (27, 28, 29 and 30 Nov, 1, 2 and 3 Dec). The fixer's attempt count beside that row, from health.py and
+status.py: 6 attempts in the last 3 h, 0 kept. The live run started 05:30, is 35 min in, holds t06_encoding,
+and has 2 attempts, 0 kept at 3.4 attempts/hour. RUN-HISTORY's last ten runs record 0, 1, 0, 0, 0, 1, 1, 0, 0 and
+2 attempts - five attempts in total, and 0 kept in every one of them.
+
+**The held slot is a live run, so it was left alone.** status.py reads WORKING, beacon 5 min ago, claim 5 min
+old - well inside CLAIM_STALE_MIN["fixer"] of 45 min. A force release is how live runs were killed before; it
+was not called.
+
+**No cron tool in this run.** The declared tool list carries no cron action, so a paused or zombie cron cannot be
+moved by automation. Nothing was listed, inspected, paused, resumed, deleted or recreated, and no cron id is
+reported because none was read. The calls it would have made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50, from the HEALTH-BRIEF table
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10, from the same table
+
+then pause and resume in one run for a stale next_fire_at, and delete and recreate only for a run still listed
+running past an hour with ended_at null and the slot free. Both fixer crons were left alone: the pair sharing
+one slot is what survives a wedged run, and deleting one puts the silent-dead failure back. This is a missing
+tool, not a decision waiting for a person.
+
+**STEP 5 - the docx stall, reaffirmed, and the boundary from 03:05 IST is not yet due.** The 00:11 and 03:05
+decisions stand on today's evidence: measurement is not the wall (round.py --phase is fix, so the corpus is
+being scored), the instruments agree (health, progress, round and status print the same numbers), and attempts
+are landing and being reverted rather than not being made - 5 attempts, 0 kept across the last ten runs. What
+this run adds is that the re-measure is churning underneath the flat row: report.py says 85 of the 206 scored
+are still on an older engine, about 2 gverify runs of work, so a kept construct would not even show up in the
+google clean column until that queue drains. That is a reason the flat row is not yet proof about the class,
+not a reason to wait for a person. The 03:05 boundary holds: if docx open is still 116 on a run after
+2026-12-04 03:05 IST while attempts keep landing and keeps stay at 0, the class is parked with
+classpick.py --exhaust "<what the attempts measured>". What would overturn it sooner: a kept attempt, or docx
+open dropping below 116.
+
+**Touched nothing else.** Nothing under app/src/main/java/com/kavopdf/app/engine/ was read or changed;
+verify_google.py, verify_txt.py, regress.py and progress.py are unmodified; stage.py --set was not called; no
+past row of PROGRESS.md was edited; no Drive file was read or deleted; no cron was paused; no slot was
+force-released.
