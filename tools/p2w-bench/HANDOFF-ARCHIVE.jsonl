@@ -811,3 +811,4 @@
 {"_list": "agents", "_entry": {"id": "60_tA-02", "class": "60_text_column_right_edge", "angle": "A", "question": "what DocxWriter does with a DejaVu face name and what Google substitutes for it", "expected": "17:33", "deployed": "17:38", "status": "running", "finding": "", "deployed_at": "2026-12-01T17:38"}}
 {"_list": "notes", "_entry": {"at": "15:52", "text": "agent landed: p2w 204 / general-purpose -> FINDINGS/INSTRUMENT-FAILURE-RETIREMENT-01DEC-fixer.md"}}
 {"_list": "notes", "_entry": {"at": "17:33", "text": "attempt 28 on 60_text_column_right_edge -> lead"}}
+{"_list": "notes", "_entry": {"at": "17:37", "text": "attempt 29 on 60_text_column_right_edge -> lead"}}

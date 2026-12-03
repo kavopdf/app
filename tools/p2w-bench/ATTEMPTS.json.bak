@@ -1981,7 +1981,7 @@
   ]
  },
  "t06_encoding": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -1994,7 +1994,27 @@
     "outcome": "lead",
     "reason": "the 127 U+FFFD in 041122-Account_Opening_Form and its fillable twin are written into the PDF's own /ToUnicode CMap (<0123>/<0124>/<0126> -> FFFD) and the embedded subset carries no cmap and no post ta",
     "total": null
+   },
+   {
+    "at": "2026-12-03 05:37",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "attempt: 00_page_count -> lead (0 of None)"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "The 127 U+FFFD in 041122-Account_Opening_Form are LIGATURE glyphs, not an unrecoverable ToUnicode CMap: every one sits where the page drew a ligature (fill up, affix, office, Staff, Differently), and ",
+    "total": null
    }
+  ],
+  "last": null,
+  "last_engine": "c11698b",
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "The 127 U+FFFD in 041122-Account_Opening_Form are LIGATURE glyphs, not an unrecoverable ToUnicode CMap: every one sits where the page drew a ligature (fill up, affix, office, Staff, Differently), and PyMuPDF reads the same PDF with zero replacement characters. The engine loses them at PdfToWord.processTextPosition:2172 - isJunk() rejects only control characters, so U+FFFD is accepted as the page's own text. Steps 1 and 3 (re-decode on U+FFFD, expand U+FB00-FB06) built and converted but changed nothing, because the CMap answers U+FFFD as a valid string; step 2 (glyph name through the Adobe Glyph List) did not compile and was reverted rather than left unverified. app/ is at HEAD. See FINDINGS/t09-FURNITURE-KEY-MATCHES-A-FORM-TICK-COLUMN-03DEC-fixer.md",
+  "reasons": [
+   "The 127 U+FFFD in 041122-Account_Opening_Form are LIGATURE glyphs, not an unrecoverable ToUnicode CMap: every one sits where the page drew a ligature (fill up, affix, office, Staff, Differently), and PyMuPDF reads the same PDF with zero replacement characters. The engine loses them at PdfToWord.processTextPosition:2172 - isJunk() rejects only control characters, so U+FFFD is accepted as the page's own text. Steps 1 and 3 (re-decode on U+FFFD, expand U+FB00-FB06) built and converted but changed nothing, because the CMap answers U+FFFD as a valid string; step 2 (glyph name through the Adobe Glyph List) did not compile and was reverted rather than left unverified. app/ is at HEAD. See FINDINGS/t09-FURNITURE-KEY-MATCHES-A-FORM-TICK-COLUMN-03DEC-fixer.md"
   ]
  },
  "t08_line_order": {

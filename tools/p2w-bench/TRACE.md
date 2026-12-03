@@ -6,8 +6,6 @@
 | 28 Nov 09:41 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 28 Nov 09:44 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 28 Nov 09:53 | fixer | attempt | t09_page_furniture -> lead (0/? moved) |
-| 29 Nov 11:41 | fixer | build-engine | started |
-| 29 Nov 11:42 | fixer | build-engine | engine built in 41s |
 | 29 Nov 11:50 | fixer | attempt | 18_displacement -> reverted (0/42 moved) |
 | 29 Nov 11:50 | fixer | attempt | 47_margins -> lead |
 | 29 Nov 11:51 | fixer | attempt | 60_text_column_right_edge -> lead |
@@ -406,3 +404,5 @@
 | 03 Dec 05:36 | fixer | build-engine | started |
 | 03 Dec 05:36 | fixer | build-engine | engine built in 32s |
 | 03 Dec 05:37 | fixer | attempt | t06_encoding -> lead (0/? moved) |
+| 03 Dec 06:01 | fixer | claim | fixer claimed the slot |
+| 03 Dec 06:20 | fixer | attempt | 18_displacement -> lead (0/214 moved) |

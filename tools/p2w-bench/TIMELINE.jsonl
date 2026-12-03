@@ -3598,3 +3598,7 @@
 {"t": 1796258330.9744685, "ist": "06:08:50", "ev": "beat", "d": "building hand-edited probe for page-top before-gap"}
 {"t": 1796258452.2410774, "ist": "06:10:52", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796259050.2133782, "ist": "06:20:50", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796259052.6298854, "ist": "06:20:52", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1796259052.7398765, "ist": "06:20:52", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796259052.8292823, "ist": "06:20:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796259053.429576, "ist": "06:20:53", "ev": "beat", "d": "classrow.py: refreshing the class file"}
