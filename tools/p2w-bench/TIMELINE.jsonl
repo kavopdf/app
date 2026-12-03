@@ -3653,3 +3653,35 @@
 {"t": 1796336685.4638946, "ist": "03:54:45", "ev": "release", "d": "fixer released"}
 {"t": 1796336685.5711381, "ist": "03:54:45", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796336685.659535, "ist": "03:54:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796336997.1637678, "ist": "03:59:57", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796336997.355599, "ist": "03:59:57", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796336997.447531, "ist": "03:59:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796337001.4367912, "ist": "04:00:01", "ev": "beat", "d": "reading handoff and state"}
+{"t": 1796337003.8435946, "ist": "04:00:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796338700.2448688, "ist": "04:28:20", "ev": "beat", "d": "agents landed: tab inert, face is the lever; building engine"}
+{"t": 1796338810.0584328, "ist": "04:30:10", "ev": "beat", "d": "probing embedded DejaVuSerif in Google on 313"}
+{"t": 1796338857.2640579, "ist": "04:30:57", "ev": "beat", "d": "census: face vs check 60"}
+{"t": 1796338884.8506577, "ist": "04:31:24", "ev": "beat", "d": "census: source faces of the 58"}
+{"t": 1796338900.806922, "ist": "04:31:40", "ev": "beat", "d": "measuring DejaVu vs Verdana advance widths"}
+{"t": 1796338922.0935457, "ist": "04:32:02", "ev": "beat", "d": "leverage: which docs fail only 60"}
+{"t": 1796338941.895063, "ist": "04:32:21", "ev": "beat", "d": "probing Verdana variant of 313 and 321 in Google"}
+{"t": 1796339055.704604, "ist": "04:34:15", "ev": "beat", "d": "sizing the DejaVu population"}
+{"t": 1796339063.677306, "ist": "04:34:23", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796339070.8066375, "ist": "04:34:30", "ev": "beat", "d": "probing a DejaVu Sans document to split the population"}
+{"t": 1796339122.1741064, "ist": "04:35:22", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796339122.3563643, "ist": "04:35:22", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796339122.4425964, "ist": "04:35:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796339139.4324994, "ist": "04:35:39", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796339143.5647087, "ist": "04:35:43", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796339143.6782992, "ist": "04:35:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796339144.2540174, "ist": "04:35:44", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796339144.367375, "ist": "04:35:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796339148.358542, "ist": "04:35:48", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796339148.4638517, "ist": "04:35:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796339149.0451345, "ist": "04:35:49", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796339149.1628015, "ist": "04:35:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796339158.7317307, "ist": "04:35:58", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796339158.8058164, "ist": "04:35:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796339159.3631756, "ist": "04:35:59", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796339159.4525409, "ist": "04:35:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796339163.5867722, "ist": "04:36:03", "ev": "beat", "d": "attempt.py: recording an attempt"}

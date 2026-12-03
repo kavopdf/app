@@ -1,22 +1,6 @@
 {
- "plan": "18_displacement: build the w:after arm, score it in Google, refuse it on 362, revert, close the !cellPlaced carry-over",
+ "plan": "",
  "notes": [
-  {
-   "at": "15:38",
-   "text": "agent deployed: 60_text_column_right_edge / B - root cause of 60 and 59 and the smallest engine change that tests it"
-  },
-  {
-   "at": "15:38",
-   "text": "attempt 2 on 45_char_accuracy -> kept (6/244 moved)"
-  },
-  {
-   "at": "16:41",
-   "text": "attempt 20 on 00_page_count -> lead"
-  },
-  {
-   "at": "16:41",
-   "text": "attempt 21 on 00_page_count -> lead"
-  },
   {
    "at": "16:45",
    "text": "agent deployed: corpus stamp / _docx_ok /  - "
@@ -240,33 +224,26 @@
   {
    "at": "03:53",
    "text": "agent landed: 60ed-01 /  -> FINDINGS/60ed-01-60-DISTRIBUTE-IS-IGNORED-BY-GOOGLE-04DEC-fixer.md"
+  },
+  {
+   "at": "04:35",
+   "text": "agent deployed: 60_text_column_right_edge / A - does a right-aligned w:tabs tab stop move the drawn right edge in Google on impo"
+  },
+  {
+   "at": "04:35",
+   "text": "agent deployed: 60_text_column_right_edge / B - which declared family makes a line end at the source's x, and what does Google s"
+  },
+  {
+   "at": "04:35",
+   "text": "agent landed: 60_tA-01 /  -> FINDINGS/RIGHT-TAB-STOP-INERT-04DEC-agentA.md"
+  },
+  {
+   "at": "04:35",
+   "text": "agent landed: 60_tB-02 /  -> FINDINGS/GOOGLE-FACE-SUBSTITUTION-MAP-04DEC-agentB.md"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 1 item(s) you can close - run pending.py and take them in its order before the class below. 60_text_column_right_edge: STOP writing paragraph properties - measured, Google ignores both w:jc=distribute and w:ind w:right (right edge 477.66 pt identical to the hundredth on 313 with either). The line ends where Google's substituted face runs out of text, 60.97 pt short of the source. Next test: a right-aligned w:tabs tab stop, which the engine already emits for right-aligned numbers, plus 53_embedded_faces - does Google honour a right tab on import? Second lead, 18_displacement: the residual on table-with-no-header-row is ABOVE the table (header 'Vehicle log sheet', 'Page 1 of 1', intro line, all +3.99 pt) - do not spend another slot on the row ladder.",
+ "next": "DECIDE, do not re-measure: 60's mechanism is proven (FINDINGS/FACE-SUBSTITUTION-AND-60-04DEC-fixer.md). The only open question is whether a face change that gains 11.7 pts of share@5px in Google and loses 8% of width in the LibreOffice proxy is a regression at all. If the answer is no: add dejavuserif->Verdana to DocxWriter.BASE14 (DocxWriter.java:7600, two lines, same shape as the Liberation entries), add dejavuserif->verdana to verify_google.SAME_FACE (metric ratio 1.151 vs 1.157 measured), rebuild, probe 302/313/316/321/370 - the five documents blocked by 60 alone - then screen, ratchet, regress. Expect 5 clean documents. If the answer is yes, park 60 with these numbers and take 18_displacement instead: 21 documents are blocked by it alone, four times the leverage.",
  "agents": [
-  {
-   "id": "18_dA-01",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "which of the 122 documents can an engine change actually reach",
-   "expected": "15:30",
-   "deployed": "15:38",
-   "status": "landed",
-   "finding": "FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md",
-   "deployed_at": "2026-12-03T15:38",
-   "landed_at": "2026-12-03T23:30"
-  },
-  {
-   "id": "60_tB-01",
-   "class": "60_text_column_right_edge",
-   "angle": "B",
-   "question": "root cause of 60 and 59 and the smallest engine change that tests it",
-   "expected": "15:30",
-   "deployed": "15:38",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-03T15:38"
-  },
   {
    "id": "corp-01",
    "class": "corpus stamp / _docx_ok",
@@ -523,12 +500,36 @@
    "finding": "FINDINGS/60ed-01-60-DISTRIBUTE-IS-IGNORED-BY-GOOGLE-04DEC-fixer.md",
    "deployed_at": "2026-12-04T03:53",
    "landed_at": "2026-12-04T03:53"
+  },
+  {
+   "id": "60_tA-01",
+   "class": "60_text_column_right_edge",
+   "angle": "A",
+   "question": "does a right-aligned w:tabs tab stop move the drawn right edge in Google on import",
+   "expected": "04:20",
+   "deployed": "04:35",
+   "status": "landed",
+   "finding": "FINDINGS/RIGHT-TAB-STOP-INERT-04DEC-agentA.md",
+   "deployed_at": "2026-12-04T04:35",
+   "landed_at": "2026-12-04T04:35"
+  },
+  {
+   "id": "60_tB-02",
+   "class": "60_text_column_right_edge",
+   "angle": "B",
+   "question": "which declared family makes a line end at the source's x, and what does Google substitute",
+   "expected": "04:20",
+   "deployed": "04:35",
+   "status": "landed",
+   "finding": "FINDINGS/GOOGLE-FACE-SUBSTITUTION-MAP-04DEC-agentB.md",
+   "deployed_at": "2026-12-04T04:35",
+   "landed_at": "2026-12-04T04:35"
   }
  ],
  "run": {
-  "started": "03:23",
-  "ended": "03:54",
-  "ended_how": "released"
+  "started": "03:59",
+  "ended": null,
+  "ended_how": null
  },
  "history": [
   {
@@ -632,6 +633,6 @@
    "plan": "18_displacement: build the w:after arm, score it in Google, refuse it on 362, revert, close the !cellPlaced carry-over"
   }
  ],
- "next_class": "table-with-no-header-row",
- "context": "Google loop WORKS from a fixer pod this run (upload->copy to gdoc->export pdf->verify_google.py). Measured law: Google charges 23/24 of a declared exact line box (14.4/72/144pt all 0.9583); w:before is 1:1; a sub-floor box is charged a 0.069 em floor (0.6pt box at 10pt -> 0.69pt). The pitch-in-box patch, corrected x24/23, is REFUTED on bus-timetable in Google: 41/42 both ways, med_dy 4.2->6.2, worst 5.9->120.1, n_out 155->174. Carrier-merge mechanism found: the cache key cannot see merge-anchor-carriers.py; patch in FINDINGS/carrier-merge-key.patch, verified on a 244-doc rebuild, NOT landed."
+ "next_class": "",
+ "context": "60_text_column_right_edge is now measured to the bottom. The right edge is set by the FACE Google draws, and nothing else: w:jc (distribute and both), w:ind w:right, a right-aligned w:tabs tab stop and an embedded ECMA-376 font are all inert on import - the tab arrives as U+200B advancing like a space (3.06 pt where 260.06 was needed), and an embedded DejaVuSerif that LibreOffice draws exactly (539.85 pt vs source 538.63) Google draws as ArialMT at 477.66 pt with a byte-identical verdict to the same file with no font parts. Mechanism: Google has no DejaVu Serif and substitutes Arial, 1.151x narrower (fontTools). 58 documents fail 60, 5 are blocked by 60 alone, 29 are DejaVu-dominant. The candidate fix is BASE14 dejavuserif->Verdana: measured in Google it moves 313 from 82.66% to 94.32% share@5px and 321 from 83.18% to 95.17% (page-wide ink, not just the max edge), and it is metric-defensible (Verdana/Arial 1.157 vs DejaVuSerif/Arial 1.151). It is NOT committed because it costs check 53 (which passes the face Google destroys and fails the face Google reproduces) AND because this box has no Verdana: fc-match resolves it to Noto Sans, 8% narrower than DejaVu Serif, so the LibreOffice leg would get worse and regress.py refuses. One w:rFonts string cannot serve two renderers with disjoint font catalogues - that decision is the next run's, and non-negotiable 1 already says Google is the truth."
 }
