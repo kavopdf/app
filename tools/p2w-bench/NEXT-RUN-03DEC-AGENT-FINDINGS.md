@@ -1,227 +1,160 @@
-# 03 Dec agent pass - four proved findings, and exactly what to do with each
+# Next run — do these in this order, nothing else first
 
-## 0. LAND THIS FIRST - the carrier merge is not lost, the cache key cannot see it
+**03 Dec 2026, agent pass.** Ten reasons were found for why fixing is slow and why classes resist.
+They are not equal. Three are root cause; the rest are cheap only AFTER those three.
 
-Read `FINDINGS/CARRIER-MERGE-KEY-CANNOT-SEE-THE-POST-PROCESSOR-03DEC-agent.md`.
+**The rule this file encodes: make the loop fast and truthful before making the fix good.**
+A dyno that takes 50 minutes and reads the wrong number cannot tune an engine.
+
+---
+
+## TIER 1 — ROOT CAUSE. Do these first, in this order.
+
+### 1.1 Land the carrier-merge cache-key patch (cheapest real win on the board)
+
 Patch ready: `FINDINGS/carrier-merge-key.patch` (four edits, not landed).
 
-**Verified by the agent, and re-verified here:** `engine_sources()`
-(`corpus-convert.py:137`) hashes only `app/src/main/java/com/kavopdf/app/engine/*.java`.
-`merge-anchor-carriers.py` is NOT in that directory, so landing the merge, wiring it, or fixing it
-leaves every per-document key byte-identical - `doc_fresh()` says "converted on this engine" and the
-merge is never offered an already-converted document.
+`engine_sources()` (`corpus-convert.py:137`) hashes only
+`app/src/main/java/com/kavopdf/app/engine/*.java`. `merge-anchor-carriers.py` is NOT in that
+directory, so landing the merge, wiring it, or fixing it leaves every per-document key
+byte-identical - `doc_fresh()` says "converted on this engine" and the merge is never offered an
+already-converted document.
 
-**The merge itself works. Measured here on the current tree, direct call:**
+**The merge itself works. Measured on the current tree, direct call:**
 `65_two_col_full_width_figure_caption` carriers **25 -> 1** (folded 24);
 `69_two_col_legal_numbered_clauses` carriers **36 -> 1** (folded 35).
 
-The patch adds `_merge_fingerprint()` (a hash of `merge-anchor-carriers.py`), writes it into the key,
-refuses a key whose `merge` field is missing or stale, merges inside `adopt_legacy()` before keying,
-and merges whatever a shard left on disk however the JVM call ended.
+The patch adds `_merge_fingerprint()`, writes it into the key, refuses a key whose `merge` field is
+missing or stale, merges inside `adopt_legacy()` before keying, and merges whatever a shard left on
+disk however the JVM call ended.
 
-**Why it is not landed here:** it invalidates all 244 keys, so it owes a full corpus conversion plus
-`regress.py --check`. That did not fit this pass. It is the cheapest real win on the board - two open
-documents' page counts depend on it - so land it before anything else.
-
-
-Five subagents were deployed on the hardest classes. Four returned proved work. This file is what the
-next fixer run should act on, in order, with the verification each one still needs. Nothing in the
-engine was changed by this pass; every claim below was measured by the agent that produced it.
+**Why it is not landed:** it invalidates all 244 keys, so it owes a full corpus conversion plus
+`regress.py --check`. That is one run's work. Two open documents' page counts depend on it.
 
 ---
 
-## 1. `04_chars_missing` - 67 of 67 are INSTRUMENT faults. Genuine character loss is ZERO.
+### 1.2 Take corpus measurement OUT of the slot
 
-Read `FINDINGS/04chars-FINDINGS-03DEC-agent.md`.
+`FINDING-measurement-does-not-fit-a-slot.md` already says this, and it is still not followed.
 
-The split, with proof:
-- **Genuine loss: 0 documents.** Only 9 characters in 4 documents are absent from the `.docx`, and each
-  is a *second copy* of a glyph the page draws twice, or a form-widget appearance glyph. Not content.
-- **Bucket A - shape text: 45 documents, 12,228 characters inside `<w:txbxContent>`.** A perfect
-  separator at HEAD: 45 of 45 documents carrying shape text fail `04`; 0 of the 169 that pass carry any.
-  Google imports the shape as a picture.
-- **Bucket B - the source text layer over-reports: 5 documents, 181 glyph instances.** A `.docx` holding
-  ONE `U+0CBE` re-exports through LibreOffice to a PDF whose text layer reports TWO at the same origin.
-  `04` counts glyph instances, not characters.
-- **Bucket C - substitution: 3 documents, 14 chars.** The engine wrote `∫ ∑ √` where `CMEX10`'s
-  `ToUnicode` lies (`Z`/`X`/`p`). A multiset test cannot tell substitution from loss.
+Measured: conversion **4.5-5.0 s/doc** (~17 min for 213), measure + prerender **4.6 s/doc**
+(~16 min). **33-40 minutes of wall clock against a 300-second command ceiling - an eight-call
+problem, not a two-call one.** The slot is 90 minutes. Measurement is half of it.
 
-**The change (minimal, additive, no verdict changes):** add `04a_writer_chars_missing` next to `04` in
-`tools/p2w-bench/verify_google.py:5037-5040`:
-- `04a` = `norm_text(source) - norm_text(docx)` - the writer's loss. This is what "nothing may be lost"
-  actually means and it is the number the fixer should steer by.
-- `04` = `norm_text(docx) - norm_text(render)` - the construct's loss. Still fails buckets A and E.
-- Both sides counted by ink: collapse glyphs to one per `(page, codepoint, round(x,1), round(y,1))`.
+That finding's own conclusion: *"A run that wants a before/after number for an engine change should
+not try to measure the corpus. It should measure the one document the change touches, with `p2w.py`
+on that document, and use `regress.py --check` for the no-worse guarantee. Corpus measurement is a
+background task that accumulates across several runs, not a step inside one."*
 
-`04a` is STRICTER in the direction that matters: it fires on the 9 characters today's `04` cannot
-separate from the 12,000. No threshold is touched and nothing is silenced.
+**What to do:** for an engine attempt, convert and score **only the documents the change touches**.
+Leave the full-corpus pass to the baseline/gverify crons that exist for it. Two hazards, both real:
+`P2W_ENGINE_SRC` must be identical in every call (it does `rm -rf DOCX DIST PRE` when the engine
+stamp moves), and `gate.py --budget 250` must not be passed after the pre-fill.
 
-**Verification it still needs:** a full 244 before/after. Do NOT land it on a sample.
+**Expected effect:** an attempt drops from ~50 min to ~10 min. Four to five attempts per run instead
+of one.
 
 ---
 
-## 2. Page-count refusals - the carrier merge DOES work on Google. Two documents are fixed.
+### 1.3 Stop targeting the LibreOffice proxy's out-run count
 
-Read `FINDINGS/pagecount-A-FINDINGS-03DEC-agent.md`.
+Measured this week, same three documents, both renderers:
 
-Measured in Google (Drive import -> PDF export), not LibreOffice:
-- **`60_page_border`: 2 -> 1 page** with the already-wired `merge-anchor-carriers.py` (46 carriers folded),
-  62/70 images and 103/168 words at *identical* positions.
-- **`05_round_company_seal_curved_text`: 2 -> 1 page**, 62 carriers folded.
-- **`401_trifold_brochure`: 2 -> 1 page** when its 5 cell-hosted anchors move into the body carrier
-  paragraph with unchanged offsets. It is the only one of the eight refused docs with anchors inside
-  table cells, and the move also recovers the contact block Google was silently dropping.
-- **`350_question_paper`: NOT fixable.** Its deficit is ~3.5 pt; every reliable 1-page variant moves the
-  last line up 3.75-9.25 pt, so no fidelity-preserving fix exists.
+| document | LibreOffice out-runs | Google out-runs |
+|---|---:|---:|
+| `marksheet-university-consolidated` | **95** | **16** |
+| `eway-bill` | **86** | **67** |
+| `72_bank_statement_no_rules_right_amounts` | **5** | **7** |
 
-**The earlier "carrier merge refuted on Google" claim is OVERTURNED.** It was measured on an UNMERGED
-file. The merge runs on the real path now (commit `1003ddf`).
+The proxy over-reports six-fold on marksheet and gets `72_bank`'s median sign wrong.
+*"Every attempt this class has had (205-214) was tuned on the LibreOffice proxy's out-run count,
+which is not the number the user sees."*
 
-**Mechanism:** Google bills the paragraph that HOSTS each page-anchored shape a minimum line box of
-**0.78 pt** where the engine declares **0.05 pt**, and it keeps a **~2 pt bottom inset** even at
-`w:pgMar=0` (page box 841.89 pt, measured flow bottom ~840.0). The images are collateral: every anchor
-is `relativeFrom="page"` + `wrapNone`, so when its host paragraph is pushed over the edge the image
-keeps its page-1 coordinates and reappears on page 2 as "0 words, N images".
-
-**What to do:** RE-CONVERT `60_page_border` and `05_round_company_seal_curved_text` through the merged
-path and re-measure in Google before assuming the store's refusal is current - the gverify records are
-stamped `e2e92d44fae74de4` and do not state whether that conversion ran through the merged path.
-For `401_trifold`, the engine-side form is routing `DocxWriter.java:5457` through `ctx.shapeCarrier`;
-that needs a build plus full-corpus `regress.py --check`.
-
+**What to do:** when working `18_displacement`, the number to move is **Google's** out-run count.
+The proxy is a no-worse gate, not a target. This is why 200+ attempts landed nothing.
 
 ---
 
-## 2b. The two 9->11 forms - a REAL engine bug, and both are fixable
+## TIER 2 — MULTIPLIERS. After Tier 1, these make every later run land more.
 
-Read `FINDINGS/pagecount-B-FINDINGS-03DEC-agent.md`. Measured by rendering the actual `.docx` in
-**Google Docs** (Drive upload -> convert -> PDF export -> PyMuPDF census), not LibreOffice.
+### 2.1 Pick classes by measured return, not by leverage
 
-**The 680 images and the "579 words" are both red herrings.**
+Last 20 runs, from `ATTEMPTS.json`:
 
-- The `.docx` carries **8 explicit `w:br w:type="page"` breaks** -> nine fixed page segments, one per
-  source page. It is not auto-paginated.
-- **The drawing layer is NOT the cause.** All **2653 anchored shapes were deleted** and it was re-rendered
-  in Google: still **11 pages**, with *identical* word counts per page
-  (662/19/595/99/577/1812/1635/482/524/579/125). The carrier merge, the anchors and the 680 images are
-  all symptoms.
-- The 680 images are Google rasterising freeform shapes: 680 placements but only **62 distinct XObjects**,
-  **605 of them the same 18x18 px PNG** at 13.5 pt - one bitmap per form character-box.
-- **The extra pages are #2 and #9, not #10 and #11.** Segment 1 spills onto p2 and segment 7 spills onto
-  p9; pages 10 and 11 are just source pages 8 and 9, renumbered. That is why p10 "carries 579 words" - it
-  *is* source page 8, whole.
+| class | runs | kept | docs moved | docs/run |
+|---|---:|---:|---:|---:|
+| `18_displacement` | **11 (55%)** | **0** | 3 | **0.27** |
+| `60_text_column_right_edge` | 7 | 0 | 7 | 1.0 |
+| `t12_word_invention` | 3 | 1 | 5 | 1.67 |
+| `00_page_count` | 3 | 0 | 0 | **0** |
+| `45_char_accuracy` | 2 | **2** | **8** | **4.0** |
 
-**Mechanism 1 - segment 7 (+~300 pt), and it is a real engine bug.**
-`FORM NO.60`'s heading row is declared **84.6 pt** and renders **280 pt**. Its hidden text-layer cell holds
-the row's 90 words as **one paragraph whose run has no `w:sz`**, so it inherits **11 pt** from `styles.xml`
-docDefaults inside a 10 pt line box in a narrow cell; Google wraps it ~27 lines, the engine's model sees one
-line. Exact construct: **`DocxWriter.java:4796` - `if (half > 0) { emit w:sz }`** - a run under half a point
-gets no size at all.
+`classpick.py` values `18_displacement` at 51.8 CLEAN documents of leverage and puts it top. Its real
+reachable population is **14** (see 2.2). Meanwhile `45_char_accuracy` returns 4 documents per run.
 
-**CORRECTED 03 Dec (agent) - THAT CAUSE IS WRONG. Do not apply a fix for it.**
+**What to do:** rank by `docs_moved / attempts` from `ATTEMPTS.json`, not by leverage. `18_displacement`
+gets at most one run in five until its return moves off 0.27.
 
-I read `halfPointsDown` (`DocxWriter.java:7440-7443`):
+### 2.2 Report both clean numbers, always
 
-    private static int halfPointsDown(float sizePt) {
-        if (!(sizePt > 0f)) return 20;          // unset -> 10 pt
-        return Math.max(2, (int) Math.floor(sizePt * 2f));   // floor 1 pt
-    }
+```
+clean in Google, against each document's own check set : 60
+clean against the full current 47-check set            :  7
+```
 
-It **never returns 0**. For `sizePt` of 0, 0.1, 0.4, -1 it returns 20, 2, 2, 20 - so `if (half > 0)` at
-`:4796` and `:3861` is **always true and the guard never blocks**. A run under half a point gets
-`w:sz="2"` (1 pt), not "no size at all".
+The gverify report already prints this honestly ("a document is clean only against its own set").
+Every other report prints 60 alone, which reads as sixty finished documents.
 
-There ARE 199 of 3885 runs in `041122` carrying text with no `w:sz`, but the first one is
-`<w:t xml:space="preserve"> </w:t><w:tab/>` - a whitespace/tab run, which is legitimately size-less and
-comes from a different emitter. So the `w:sz` absence is real but its stated cause is not, and a patch to
-that guard would change nothing.
+**What to do:** print both, side by side. The gap is the real distance to done.
 
-**The 280 pt row is still unexplained.** Treat mechanism 1 as unproven; mechanism 2 (the seven single-row
-tables against 4.9 pt of slack) stands on its own measurements. Do not land the `w:sz` arm.
+### 2.3 Stop quoting 51.8 leverage for `18_displacement`
 
-**Mechanism 2 - segment 1 (+28.9 pt).** Seven single-row tables against a page budget of **837 pt on an
-842 pt sheet (4.9 pt slack)**. Every row renders **~1.1 pt taller than declared** (22.9->24.0, 16.9->18.0,
-40.8->42.0), and the first table alone shifts the next paragraph **+12.3 pt** vs the model.
-
-`Account_Opening_Form_Fillable_filled` is the same file except segment 1 carries 9 filled-form-value
-paragraphs from `flowParagraph` (`DocxWriter.java:3420`) with **no `w:pPr/w:spacing`**, inheriting 11 pt line
-+ 6 pt after = **17 pt each, 153 pt**.
-
-**Fix, measured in Google:** `w:sz` on un-sized runs -> 11 pages; `+trHeight -22 tw/row` -> 10; `+-15 tw on
-each table's first row` -> **9, `01_page_count {source: 9, render: 9, ok: true}`**. The Fillable twin needs
-the extra `flowParagraph` fix plus `-25/-18` -> also **9, ok: true**.
-
-**RISK, stated by the agent that built it:** the row constants are calibrated, not derived (no single
-constant fit both); the `flowParagraph` fix as written makes those values invisible; and
-**`42_justification_edges` newly fails**. **No corpus sweep was run.** Do not land this without the full
-`regress.py --check`.
+122 documents fail it; **21** fail it alone; of those **7 are DejaVu-set** and Google does not carry
+those faces, so the offset there is the substitute face's metrics, not the engine's pitch.
+**Reachable population: 14.** The 7 to leave alone: `303_discharge_summary`,
+`306_clinical_protocol_synopsis`, `320_balance_sheet_statutory`, `325_demat_holdings_statement`,
+`341_shipping_manifest`, `342_packing_list`, `403_crossword_puzzle`.
 
 ---
 
-## 3. `18_displacement` - the trHeight snap law is proved; the fix it suggested is REFUTED.
+## TIER 3 — ENGINE. Only after Tier 1, because it needs the fast truthful loop.
 
-Read `FINDINGS/18disp-A-FINDINGS-03DEC-agent.md` (writer angle) and
-`FINDINGS/18disp-B-FINDINGS-03DEC-agent.md` (measurement angle).
+Google does not honour what the engine writes, and the difference is measured:
 
-**Law (18disp-A, proved with a 19-point declaration sweep in one probe document through Google):**
-Google lays a table row at `max(cell content height, 15 * round(w:trHeight / 15))` - the declared
-`w:trHeight` is snapped to Google's own **0.75 pt device-pixel grid** (round to nearest), while only the
-cell content is continuous. Word and LibreOffice honour the declaration to the twip.
+| construct | engine declares | Google charges |
+|---|---|---|
+| exact line box | `w:line` | **23/24 of it** (0.9583 at 14.4 / 72 / 144 pt) |
+| `w:trHeight` | the declaration | **`15 * round(v/15)`** - snaps to a 0.75 pt grid |
+| anchor host paragraph | 0.05 pt | **0.78 pt minimum line box** |
+| page bottom at `w:pgMar=0` | 0 | **~2 pt inset** (page 841.89, flow bottom ~840.0) |
 
-This also explains a recorded failure from the prior 189 attempts: "declare the row 2 tw short" is
-**inert by construction** (326 and 328 both snap to 330).
-
-**The fix built from it is REFUTED - do not land it.** Declaring `w:trHeight` one rung under the content
-measured: bus-timetable 155->33 runs out, price-list 218->174 - but table-with-no-header-row 28->132,
-marksheet 16->159, gst-invoice LOSES `46_text_crossing_rule`. **0 documents land, 4 get worse.**
-`regress.py --check` would refuse it, and should. The patch is kept as
-`18disp-A-fix-REFUTED.patch` for the record only.
-
-**The one arm that survived (18disp-B):** Google ignores `lineRule="exact"` and charges
-`max((w:line/240) * r * size, 0.069 * size)`, with `r` measured at 1.1499 for Times/Arial, 1.2602
-Helvetica, 1.2207 Calibri. The clamp at `DocxWriter.java:4130` (0.6485 pt) then costs
-`0.069*size - 0.6485` pt **per line**, one sign, accumulating. Changing that constant **0.6485 -> 0.72**
-cleans **1 of 14** (`legal-pleading-us-01`, 41/42 -> 42/42 on Google) with **0 verdict regressions** on
-the 14, **0 change in LibreOffice** (14/14 identical), and **12/12 clean controls still 42/42**.
-
-**Verification it still needs:** full-corpus `regress.py --check`. It was NOT run - it needs a
-236-document Google pass; only 26 documents were measured.
-
-**Why the class is stuck, in numbers:** 670 out-runs, **468 (70%) are <= 8 pt type** where the tolerance
-floors at 2.24-2.80 pt while the displacement is a rigid 2-4 pt. On 8 of the 14 documents *every*
-out-run is small type. The residual 13 are dominated by a rigid **-3.8...+4.4 pt step at a table's top
-edge**, present in BOTH renderers - the writer's angle.
+Every construct tried against this has been refuted: cell-box half-row, `hRule="exact"`, the trHeight
+snap fix (0 land, 4 worse), `w:before -> w:after` (0 clean, 7 LibreOffice regressions), whole-point
+quantisation, the 75-twip first-row deficit. **36 refuted findings files exist.** Read them before
+proposing.
 
 ---
 
-## 4. `.txt` - the "12 of 16 instrument-side" claim is HALF WRONG.
+## TIER 4 — LEAVE ALONE
 
-Read `FINDINGS/TXT-12-INSTRUMENT-SIDE-CLAIM-PARTLY-WRONG-03DEC-agent.md`.
-
-The 03 Dec report said the seven `script-*` documents' `.txt` character count equals poppler's exactly.
-Measured on the current engine: **`script-tamil-01` poppler 789, engine 787.**
-Multiset difference: **MISSING `{ம: 1, க: 1}`, EXTRA `{}`.** Two Tamil consonants are genuinely absent.
-`eq-inline-01` is mixed: two Symbol-face control codes dropped is CORRECT (and `√` emitted is correct),
-but one `p` is a real loss.
-
-`dedupe()` (`PdfToWord.java:3287`) is NOT the cause - it drops only when `p.text.equals(g.text)`, and
-`ம != ு`.
-
-**So the cheap win - "fix `verify_txt.py`, 12 documents go clean" - is NOT available.** At least one
-script document loses real characters and the verifier is right to charge it. Touching that verifier now
-would hide a genuine engine defect, which is the one move this pipeline forbids. The real work is the
-engine's Indic glyph handling, and it must be measured on all 244 before it lands.
+* **`350_question_paper`** - no fidelity-preserving fix exists; every 1-page variant moves the last
+  line 3.75-9.25 pt.
+* **`18_displacement` pitch constructs** - the trHeight snap law is proved and the fix built from it
+  is refuted. The residual on the 13 is a rigid -3.8...+4.4 pt step at a table's top edge, in both
+  renderers - a flow-to-table gap defect, not a pitch defect.
+* **The 7 DejaVu documents** - Google does not carry those faces. Not an engine bug.
+* **`FIXER-BRIEF.md` trimming** - it is 165 KB / 2,826 lines and that is real cost, but it does not
+  clean a document. Do it only after Tier 1.
 
 ---
 
-## Order to work in
+## What this agent already fixed (do not re-fix)
 
-1. **`04a` addition** - additive, no verdict changes, the largest single unlock (it gives the fixer a
-   number that means "the writer lost this"). Needs a full 244 before/after.
-2. **Re-convert and re-measure `60_page_border` + `05_round`** - possibly 2 documents clean for a
-   conversion that is already wired. Cheapest real win on the board.
-3. **`401_trifold` anchor move** - 1 more document, needs an engine build and full regression.
-4. **`0.6485 -> 0.72`** - 1 document, needs the full-corpus gate that 18disp-B could not run.
-5. **Leave `18_displacement` pitch alone** - the law is proved, the fix is refuted, and the residual is a
-   flow->table step, not a pitch defect.
-6. **Leave `350_question_paper`** - no fidelity-preserving fix exists.
+Nine measurement/reporting bugs, all committed: `report.py` and `classify_google.py` counting 8
+page-count-refused documents as clean (68 vs 60); `corpus-convert.py` swallowing every merge
+exception silently; 9 git conflict markers committed into `LAST-MESSAGE.md`; `PROGRESS.md`'s row
+stale at 54 against a data 60 (twice); `gate.py` expecting 212 documents on a 244 corpus; the
+refuted cell-raise finding carrying no warning; the 04 ink-collapse patch written and locally
+verified; and this file.
+
+**If you see any of those again, it is a regression, not an open task.**
