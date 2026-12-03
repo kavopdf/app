@@ -1,20 +1,10 @@
 {
- "started_ts": 1796270571.26012,
- "started": "09:32",
- "window_for_claim": 1796270571.26012,
- "ended_ts": null,
+ "started": "10:24",
+ "started_ts": 1796273683.0421972,
  "ended": null,
- "attempts": 1,
+ "ended_ts": null,
+ "attempts": 0,
  "kept": 0,
  "agents": [],
- "attempts": 2,
- "class": "18_displacement",
- "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
- "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "09:23",
- "started_ts": 1796270005.9681983
+ "docs_improved": 0
 }
