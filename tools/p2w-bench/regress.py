@@ -364,6 +364,45 @@ def docx_regressions():
             print("               results into benchmarks/gverify/ and re-run before believing it.")
     except Exception:
         pass
+    # THE LIBREOFFICE LEG HAS THE SAME HOLE, AND IT IS WIDER.
+    #
+    # The Google check above asks whether any result is newer than the engine source. The LibreOffice
+    # store answers a better question - it stamps every row with the engine that measured it - so it
+    # can say exactly how much of the table the tree's engine actually produced.
+    #
+    # Measured 03 Dec: benchmarks/gverify-lo/ held 147 rows on 2d7332b4, 65 on e2e92d44 and 2 on
+    # a05b20eb, while the engine in the tree was 6c932780 - so no row at all carried it, and
+    # RANKING.csv, which the docx ratchet reads, described an engine the tree does not contain. The
+    # fixer's 70611ba re-measured 17 rows and said so truthfully; those 17 were part of 149 stale.
+    #
+    # A warning and not a refusal, for the same reason as the Google one: the gate cannot force the
+    # order a run measures in, and refusing would block every commit until a 149-document restamp
+    # finished. It can refuse to be silent.
+    try:
+        _lodir = os.path.join(ROOT, "benchmarks", "gverify-lo")
+        _fp = engine_fingerprint()
+        _on, _off = 0, 0
+        for _f in os.listdir(_lodir):
+            if not _f.endswith(".json"):
+                continue
+            try:
+                _e = str(json.load(open(os.path.join(_lodir, _f), encoding="utf-8"))
+                         .get("engine") or "")
+            except Exception:
+                _e = ""
+            if _e == _fp:
+                _on += 1
+            else:
+                _off += 1
+        if _off and not _on:
+            print("  lo-leg     : BLIND - no LibreOffice result carries the engine in the tree")
+            print("               (%d rows on other engines; RANKING.csv may describe an engine this "
+                  "tree does not contain)" % _off)
+        elif _off:
+            print("  lo-leg     : %d of %d results carry the engine in the tree, %d do not"
+                  % (_on, _on + _off, _off))
+    except Exception:
+        pass
     _kept, _allowed = [], []
     for _it in worse:
         _d, _b, _c = _it[0], _it[1], _it[2]
