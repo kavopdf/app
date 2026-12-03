@@ -1514,7 +1514,28 @@ def validate():
 # no nine-page form, so it could not see that nine-page forms score 98.7% and 97.6%. Adding
 # them to the corpus is how the fixer gets to work on the largest defect in the project on
 # its first run instead of never.
-CORPUS_SYNTHETIC = 211
+def _manifest_count():
+    """How many documents the corpus is supposed to hold, read from the manifest.
+
+    This was `CORPUS_SYNTHETIC = 211`, a number that was true on the day it was typed and wrong
+    every time the corpus changed. On 03 Dec thirty documents were added - eight scanned and
+    handwritten, six with real equations, eight legal/checkbox and eight regional scripts - and
+    the constant still said 211, so `corpus()` would have rebuilt forever and score-slice.py,
+    which reads `want` from this line, would never have called the corpus done.
+
+    The manifest is a file in the repository, so it travels with the documents it describes and
+    a run can check the corpus against it instead of against a number in the source.
+    """
+    for d in (HERE, HERE + "/..", REPO + "/benchmarks"):
+        f = os.path.join(d, "corpus-manifest.txt")
+        if os.path.exists(f):
+            names = [l.strip() for l in open(f, encoding="utf-8") if l.strip()]
+            if names:
+                return len(names)
+    return 0
+
+
+CORPUS_SYNTHETIC = _manifest_count() or 211
 def _realworld_dirs():
     """Every place the real-world documents might sit, most specific first.
 
@@ -1542,7 +1563,14 @@ def _realworld_count():
 
 def corpus():
     real, real_dir = _realworld_count()
-    want=CORPUS_SYNTHETIC+real
+    # THE MANIFEST ALREADY CONTAINS THE REAL-WORLD DOCUMENTS.
+    #
+    # This read `CORPUS_SYNTHETIC + real`, which was right while CORPUS_SYNTHETIC was a count of
+    # the release zips only and the real-world documents were added on top. The manifest is built
+    # from the corpus itself, so it already holds them - adding `real` again made want 245 for a
+    # 243-document corpus, and a want that can never be reached is a corpus() that rebuilds every
+    # call and a score-slice that never reports DONE.
+    want = CORPUS_SYNTHETIC if CORPUS_SYNTHETIC else (211 + real)
     n=len(glob.glob(CORPUS+"/*.pdf"))
     if n>=want: return n
     log(f"corpus {n}/{want} -- rebuilding"); os.makedirs(CORPUS,exist_ok=True); os.makedirs(CACHE,exist_ok=True)
@@ -2139,7 +2167,7 @@ def status():
     x=len([_f for _f in results() if _failed(os.path.basename(_f)[:-5])])
     # The corpus is 211 synthetic + the real documents, so the denominator is counted,
     # never assumed. A hard-coded 211 made a 213-document corpus look permanently short.
-    want = p or (CORPUS_SYNTHETIC + _realworld_count()[0])
+    want = p or (CORPUS_SYNTHETIC if CORPUS_SYNTHETIC else (211 + _realworld_count()[0]))
     # The denominator excludes the documents EXEMPT.json removes from measurement, or `remaining`
     # can never reach 0 and this line reports a corpus that is finished as one that is not.
     want_measured = len([_f for _f in glob.glob(CORPUS+"/*.pdf")
