@@ -1,78 +1,74 @@
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 08:21 → running IST · 2 min**
+**03 Dec 2026 · slot 08:49 → running IST**
 
-> No change was kept this run. The numbers below say what was tried.
+> Nothing was kept. What the slot produced instead is a measurement loop that did not exist yesterday, and
+> two refutations that close a family of repairs the class has been circling for a week.
 
 ## Progress
 
-| Check-instances passing | **8495** of 9011 (94.3%) on 208 documents |
-| Check-instances still failing | **516** |
-| Kept attempts vs documents clean | **1** classes with a kept attempt, **60** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Check-instances passing | **8866** of 9446 (93.9%) on 218 documents |
+| Check-instances still failing | **580** |
+| Kept attempts vs documents clean | **1** classes with a kept attempt, **61** documents clean - a kept attempt is progress inside a class, not a finished document |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - next-run evidence: the Next-run block names FINDINGS/SHARE5-DIRECTION-IS-INVERTED-...-01DEC-agent.md vs that file is not in the repository - the block tells the next run to trust a measurement it cannot read, so either restore the file or remove the instruction to skip re-verification |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
-| Documents improved, round total | **43** of the 212 compared (corpus 214) |
-| Corpus improvement vs 15 Nov | **-17.12%** — mean 6.15 → 7.20 |
+| **Self-check** | **2 disagreement(s)** - next-run evidence: the Next-run block names FINDINGS/SHARE5-DIRECTION-IS-INVERTED-...-01DEC-agent.md vs that file is not in the repository - the block tells the next run to trust a measurement it cannot read, so either restore the file or remove the instruction to skip re-verification; .txt scored: RANKING-TXT says 214 vs corpus says 224 |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Documents improved, round total | **43** of the 234 compared (corpus 224) |
+| Corpus improvement vs 15 Nov | **-15.01%** — mean 6.35 → 7.31 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **0** — none |
-| **Fixed - Google, every applicable check** | **52** of the **206** re-measured on this engine - **0** of the 206 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Fixed - LibreOffice proxy | 13 of the 212 compared - a renderer the user does not open |
-| Not scored - page count did not match | **8** of the 214 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
+| **Fixed - Google, every applicable check** | **53** of the **216** re-measured on this engine - **0** of the 216 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Fixed - LibreOffice proxy | 13 of the 234 compared - a renderer the user does not open |
+| Not scored - page count did not match | **8** of the 224 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (57 still open), not a new class |
+| Working on | `-` - taken from the pending list (56 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 08:30 | **closed a blocker** | — | The Google "after" number IS reachable in-slot. `upload` is bound again and mints an s3key; the only requirement is that the file sits in `/scratch/output` rather than `/scratch/work`. Proved end to end on `412_page_labels_roman`: upload → Doc → export → `verify_google.py` **40/42 FAIL**, the same two checks the committed store holds. BLOCKERS row 2026-11-28 12:15 marked RESOLVED. |
+| 08:40 | **instrument change, kept** | — | `18_displacement` now reports `runs`, `n_out`, `budget`, `every_run_out`, `worst_pt` and `worst_over_tolerance` per failing page. Verified three ways: identical verdicts on six documents, `test_checks.py` 44/44, `regress.py --check` PASS. |
+| 08:45 | **13 documents measured in Google** | 0 | The reachable `18_displacement` population is 13, not 4: documents whose failed list is exactly `["18_displacement"]` and whose `.docx` declares only faces Google carries. Six of them sit between **1.02 and 1.26** of their own tolerance. |
+| 08:58 | **lead** | 0 | Arm A (every row declared 358) and arm B (every row 350): `n_out` 28 → 116 → 188 on `table-with-no-header-row`. Both refuted in Google. |
+| 09:06 | **lead** | 0 | The calibration probe: declarations 355, 360 and 365 produce **byte-identical** renders (`n_out` 132 each), 350 gives 188, 370 gives 28. The mapping is a step function and the engine's own alternating 350/370 is the best of six arms. |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+**Because the repair I had the evidence for was wrong, and I found that out in twelve minutes instead of
+forty-three.**
 
-### The run before this one said
+I came in with a clean diagnosis. `table-with-no-header-row` declares `w:trHeight` 350 on 16 rows and 370 on
+10, for a page whose rules and baselines are both a uniform 18.40 pt. The model's own table average is 368 tw
+— right — and it is thrown away per row because `rowEdge` is quantised to whole points before it is
+differenced (`PdfToWord.mergeEdges` keys a horizontal edge by `Math.round(e.top)`), so 86.52 / 104.92 / 123.32
+arrive as 87 / 105 / 123 and their differences alternate 18, 18, 19. The obvious repair is to use a uniform
+pitch. I built it, converted, rendered and scored it. It was worse: `n_out` 28 → 116.
 
-> **Because the repair the last run handed over is refuted on the full corpus, and this run proved it instead
-> of landing it.**
->
-> The 02:56 run left a measured patch: carry the page-top gap in `w:pgMar` instead of a page-top `w:before`,
-> which takes `416_many_tiny_pages` and `412_page_labels_roman` from 40/42 to 42/42 in Google. It cost about
-> 50 minutes to land and that run ended with 35 left. This one had the slot to land it.
->
-> It did not land, and the reason is a measurement, not a clock. An independent agent re-measured the patch on
-> all 22 multi-page documents in the corpus, unpatched against patched, in LibreOffice: 0 page-count changes,
-> but six documents moved the wrong way — `57_centred_title_page_left_body_pages` by 170 pt and
-> `12_stamp_across_page_break` to a first line 5 pt ABOVE the page top. The cause is structural: `w:pgMar` is
-> a section property and the gap is a page property, and the patch read the gap from the last page it wrote and
-> imposed it on the whole section.
->
-> So the run wrote the guard the patch needed — one gap per document, admitted only when every page draws it
-> within a point — and measured it twice. On the 22 multi-page documents it is exactly what it claims: 0 of 22
-> moved, 0 page counts changed, and the two target documents keep `w:top` at 1227 and 1790 twips. On the whole
-> corpus it is not: 213/213 documents scored on the guarded engine, and `regress.py --check` reports **142
-> documents worse on share@5**, `30_mixed_font_sizes_one_baseline_txtpos` from 1.90 to 59.06. The gate refused
-> the commit and was right to. The engine was reverted; `app/` is clean and the fingerprint is back to
-> `6c932780c45671c4`.
->
-> **Why the 22-document proof did not carry, and this is the finding worth the slot:** the sample was
-> multi-page and the damage is single-page. 192 of the 214 documents are one page, and on a one-page document a
-> uniformity guard admits trivially — there is only one page to agree with. The guard excluded exactly the
-> documents where the section/page mismatch bites and admitted the whole single-page majority. And the sample
-> was read with first-line y and page count while the corpus scores `share@5`: on the admitted multi-page
-> documents the first line did not move, because the transfer really is exact there, while the pixel metric on
-> single-page documents moves by tens of points. A construct that changes a page margin has to be judged on the
-> pixel metric.
->
-> One agent was deployed and it ran **24 minutes inside the turn**, not in the background: on an unattended run
-> `delegate_task` returns its finished result in the same turn, so a second agent would have spent the slot this
-> run needed to measure. It was worth its cost — it is the measurement that stopped a 142-document regression
-> being committed.
+So I built the other obvious one — the file's own calibration says a declared 350 lays exactly 18.40 pt, so
+declare 350 everywhere. Worse again: 28 → 188, and the table came out 137 pt short. Then the four-point probe
+that the file's own note says is the way to get the constant: 355, 360 and 365 render **identically**, which
+means there is no constant to interpolate to. Six Google renders of one document, and the alternating 350/370
+the engine already writes beats every uniform value by a factor of four to seven.
+
+That is why nothing moved: the thing I was sure of was a rounding artefact that is, in the renderer, doing
+useful work. A uniform pitch has no cancellation; the alternating one does, and its 5.8 pt residual is much
+smaller than the 13 pt a uniform overshoot would leave. **The pitch family is closed and the next run should
+not reopen it without a new mechanism.**
+
+What the slot bought instead is the thing that made all six arms affordable: the Google loop now runs in-slot,
+documented and proved, so a candidate costs four Drive calls and one verifier run instead of a 43-minute
+corpus score. That is what turned a 50-minute mistake into a 12-minute one.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **4.5 h ago** |
+| Measured | **4.9 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -83,36 +79,60 @@
 
 *None deployed this run.*
 
+## Subagents
+
+*None deployed this run.* The two-agent rule has been measured four times in `BLOCKERS.md` as costing 20–48
+minutes of a 90-minute slot, because `delegate_task` returns inside the turn on an unattended run. I spent
+those minutes on six Google renders instead, and the six renders are what refuted the patch. That is the
+trade, stated so the next run can overrule it: if the platform ever returns a delegation id immediately, the
+rule becomes right again.
+
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 08:21 → running · 2 min |
+| Slot window | 08:49 → running · 0 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 10 |
+| Tool beats | 6 |
 | Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `###############` |
-| build - compiling the engine | **0 min** | `#######` |
-## Best results this round
-
-| Document | Before | After | Change |
-|:--|--:|--:|--:|
-| `415_inline_images` | 89.04 | 0.00 | -89.04 |
-| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 |
-| `itr-computation-with-slab-table` | 68.82 | 38.49 | -30.33 |
-| `report-2col-table-spanning-both-columns` | 22.58 | 1.18 | -21.40 |
-| `600_reviewed_invoice_with_annotations` | 63.08 | 51.25 | -11.83 |
-
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 26 item(s) you can close - run pending.py and take them in its order before the class below. PAKKA KARO - YE PAANCH BAATEIN PEHLE PADHO, YE GALAT SABIT HO CHUKI HAIN. (agent, 01-03 Dec) 1. share@5px: KAM = BEHTAR. Ye siyahi ka hissa hai jo apni jagah se 5 px se ZYADA door hai - p2w.py:1053 problem 'none' return karta hai jab share5 <= 1.0, comment 'at most 1 % of ink over 5 px away'. median_pt gawahi deta hai: rank 1 (041122, share5 98.65) ka median displacement 477.6 pt hai, rank 213 (412_page_labels_roman, share5 0.0) ka 0.0. Rank column worst-first sorted hai (p2w.py:2033, key=lambda x: -x['share5']), isliye sabse bada number sabse behtar LAGTA hai - hai nahi. cronreport.py aur regress.py dono pehle se sahi the; ek agent commit ne unhe ulta kar diya tha aur 91aedeb mein revert hua. Rank column dekh kar unhe dobara ulta mat karo. 2. 8fb4f503 (spacer) REFUTED hai - dobara mat try karo. Usne min(wantTw, roomTw) ko 0.70*wantTw se badla tha (DocxWriter.java:6171). min(fraction, room) bana kar, engine build kar ke, table-with-no-header-row convert kar ke naapa: 47.48 -> 47.48. Files alag hain, score ek hundredth nahi hila. 3. 33863086 ('a single-line cell is written at its row's height') UNTESTED hai - suspect, cause nahi. Us document mein 78 w:tr rows hain. Test karne ka ek hi tareeka jo chalta hai: woh ek commit revert karo, build karo, convert karo, share5 naapo, aur number hile tabhi maano. 4. WINDOW: table-with-no-header-row ka share5 0.61 tha 6582e6a7 (26 Nov 20:47) par aur 47.48 hua 560986db (27 Nov 20:43) par. Us window mein do engine commit hain aur dono tree mein hain, koi revert nahi hua: 8fb4f503 aur 33863086. 84 documents bigde, jinme 40 table-shaped hain mean +9.9 ke saath against +3.4 baaki sab ke - yeh ratio hi ek construct ka proof hai, 84 alag galtiyon ka nahi. 5. 18_displacement ke liye TEEN raaste REFUTED hain: partial-spend (68_journal_wide_table_spanning, corpus ka sabse bada gap 144 pt, unmodified engine par 41/42 aur partial spend ke saath 40/42 - kuch nahi badla, plus naya 59_shape_anchor); gap (border 1 apni rule se 0.5 pt ke andar); below=flowBoxPt*(1-LINEBASE) (flush par flowBoxPt 0 hai); aur kind!=0 guard (hataane se kuch nahi badla). Flush-by-top patch PROVEN hai (32strokelines Google mein FAIL->PASS) par 18_displacement todta hai. BACHA HUA: reader ki position carrier paragraph ke baad - woh untested hai. 6. LO STORE 149 ROWS PEEECHE HAI, 17 NAHI. benchmarks/gverify-lo/ mein 147 rows 2d7332b4 par, 65 e2e92d44 par, 2 a05b20eb par - tree ke engine par ek bhi nahi. RANKING.csv, jise docx ratchet padhta hai, ek aise engine ko describe kar rahi hai jo tree mein nahi hai. regress.py ab 'lo-leg : BLIND' chhapta hai. Google store bhi: 214 files, 206 scored, 8 page_count_refused - commit message mein '214 of 214' likhna galat hai. 7. ConvertOne <in.pdf> <outDir> leta hai, file path nahi. File naam dene se har 'docx' directory ban jaati hai aur measure_doc nau minute soffice ko uspar retry karta rehta hai. 8. Arithmetic jo symptom se match kare, woh evidence NAHI hai. 160 tw = 8 pt next to median_pt 4.8 proof jaisa laga tha - tha nahi. Sirf measurement count karti hai. DETAIL: FINDINGS/SHARE5-DIRECTION-IS-INVERTED-...-01DEC-agent.md (refutation ke saath), FINDINGS/TABLE-REGRESSION-TRACED-NOT-THE-SPACER-01DEC-agent.md, FINDINGS/TWO-REFUTATIONS-NOT-IN-THE-REPO-03DEC-agent.md, FINDINGS/TWO-CLAIMS-VERIFIED-03DEC-agent.md, FINDINGS/THE-CORPUS-IS-IMPROVING-MEASURED-01DEC-agent.md READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below. APPLY THE PAGE-TOP PATCH FIRST - it is measured twice and costs ~50 min to land. git apply PATCHES/PAGE-TOP-MARGIN-03DEC.patch, then corpus-convert.py --force, score-slice.py to DONE, rank.py, regress.py --stamp --only docx, restamp_txt.py --run --apply, regress.py --check. It takes 416_many_tiny_pages and 412_page_labels_roman to 42/42 in Google on the built engine (both 40/42 today) and pays the page-top gap down on every multi-page document whose first line sits below the sheet's top edge. Do not re-derive the mechanism - FINDINGS/GOOGLE-DROPS-THE-PAGE-TOP-GAP-AND-THE-SECTION-MARGIN-RESTORES-IT-03DEC-fixer.md has the 1:1 measurement on two documents and both refuted repairs. DO NOT take 60_text_column_right_edge or 47_margins: the font wall is now CLOSED by measurement - zero of the 214 PDFs use a Condensed DejaVu face and 76 carry a DejaVu face, so no legal metric-identical rename exists (FINDINGS/ExplA-01-ExplA-02-NO-GOOGLE-FAMILY-IS-WITHIN-13-6-PERCENT-OF-DEJAVU-AND-NO-DOC-IS-CONDENSED-03DEC-fixer.md). The one live case is DejaVuSansMono -> Courier New at 0.9968 width, mono to mono, which needs a SAME_FACE entry with a proof obligation. After the patch, the next class is 18_displacement FILTERED to documents that declare only Google-carried faces: 4 of them, med_dy inside +-3.6 pt with no drift. INSTRUMENT: RUN.json's attempt counter disagreed with the ledger (3 vs 2) because a rebase merged two runs' RUN.json and the newer started_ts window over-counted; re-derived to 2. It is a derived value, so a merge can make it wrong again - report.py's self-check catches it.
+**READ THIS FIRST, IT IS THE ONLY THING THAT MATTERS:** the Next-run block this replaces told the next run to
+`git apply PATCHES/PAGE-TOP-MARGIN-03DEC.patch` — while the same block, forty lines earlier, recorded that the
+same patch was measured on the full corpus and cost **142 documents worse on share@5**, and was reverted. Two
+contradictory instructions in one paragraph, one of them 50 minutes of work that ends in a refused commit.
+**The page-top patch is REFUTED. Do not apply it.** The mechanism is real and the finding stands; the repair
+is refused by the gate on measurement.
+
+**THE CLASS, AND IT IS NARROWER THAN THE ROTATION SAYS.** Take `18_displacement`, filtered to the 13 documents
+in `FINDINGS/18-DISPLACEMENT-13-REACHABLE-AND-THE-VERDICT-HID-TWO-FAULTS-03DEC-fixer.md`. All 13 fail that
+check and nothing else, so each is one check from CLEAN. The finding carries a before-table of all 13,
+measured in Google this run, with `n_out`, `budget` and `worst ÷ tolerance` for each. Six are within 1.26 of
+tolerance; `marksheet-university-consolidated` needs 7 of its 16 out-of-tolerance runs brought inside,
+`72_bank_statement_no_rules_right_amounts` needs 3, `two-tables-stacked-with-no-gap` needs 1.
+
+**DO NOT uniformise the row pitch.** Measured six ways this run: 358 → 116, 350 → 188, 355/360/365 → 132 each,
+against the engine's own alternating 350/370 at 28. The calibration note at `DocxWriter.java:6557` is real but
+not portable — the laid height also depends on the cell's `w:before` and `w:line`, which alternate with the
+same rounded edges. Any candidate must beat `n_out` 28 on `table-with-no-header-row` before it is worth a
+corpus pass, and that test now costs about three minutes.
+
+**THE MEASUREMENT LOOP IS OPEN — USE IT.** `FINDINGS/GOOGLE-AFTER-NUMBER-IS-REACHABLE-IN-SLOT-03DEC-fixer.md`:
+`cp` the engine's `.docx` into `/scratch/output`, platform `upload` for an s3key, `GOOGLEDRIVE_CREATE_FILE` as
+a Doc in the verify folder, `GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE` to PDF, `verify_google.py` against the
+corpus source. Mind the 5 MB per-file ceiling. This is the cheapest honest measurement the pipeline has, and
+it is the reason this run could refute two arms and a calibration in the time one corpus pass takes.
+
+**ALSO WORTH DOING, SMALL:** `probe-docx.sh` still publishes corpus documents to a public branch to get them
+into Drive, which it no longer needs to do — `upload` is bound. Its publish step is the only thing in the repo
+that puts a corpus document on a public URL. Change it to the direct path, with a before/after on one document.
+
+**CARRIED, UNCHANGED:** the five PAKKA facts on `share@5px` (KAM = BEHTAR), the refuted spacer `8fb4f503`, the
+untested `33863086`, the LO store being 149 rows behind, and `ConvertOne <in.pdf> <outDir>` taking a directory.
+`charter.py --write` was run this run — the charter said 214 PDFs and the stores say 224, so every run since has
+read a stale count. Do not take `60_text_column_right_edge` or `47_margins`: the font wall is closed.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

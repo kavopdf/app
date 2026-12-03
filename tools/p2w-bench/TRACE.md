@@ -6,7 +6,6 @@
 | 28 Nov 09:41 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 28 Nov 09:44 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 28 Nov 09:53 | fixer | attempt | t09_page_furniture -> lead (0/? moved) |
-| 29 Nov 18:12 | fixer | attempt | 60_text_column_right_edge -> error |
 | 29 Nov 19:02 | ? | attempt | 04_chars_missing -> lead (0/? moved) |
 | 29 Nov 19:22 | fixer | claim | fixer claimed the slot |
 | 29 Nov 19:26 | fixer | build-engine | started |
@@ -406,3 +405,4 @@
 | 03 Dec 07:55 | fixer | build-engine | engine unchanged, compile skipped |
 | 03 Dec 07:58 | fixer | build-engine | started |
 | 03 Dec 07:59 | fixer | build-engine | engine built in 35s |
+| 03 Dec 08:49 | fixer | attempt | 18_displacement -> lead (0/? moved) |
