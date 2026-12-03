@@ -3186,3 +3186,11 @@
 {"t": 1796321230.3420587, "ist": "23:37:10", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796321256.5080526, "ist": "23:37:36", "ev": "beat", "d": "relay: attempt 3 - control before-state on two-tables-stacked"}
 {"t": 1796321279.3350842, "ist": "23:37:59", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796321282.8004417, "ist": "23:38:02", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1796321282.8962893, "ist": "23:38:02", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796321282.9907486, "ist": "23:38:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796321283.5334933, "ist": "23:38:03", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796321311.0307333, "ist": "23:38:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796321321.3018415, "ist": "23:38:41", "ev": "release", "d": "fixer released"}
+{"t": 1796321321.3927796, "ist": "23:38:41", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796321321.4847245, "ist": "23:38:41", "ev": "beat", "d": "pending.py: reading the pending gate"}

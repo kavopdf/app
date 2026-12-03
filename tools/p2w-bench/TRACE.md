@@ -6,7 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot || 30 Nov 03:29 | fixer | build-engine | started |
-| 01 Dec 03:19 | fixer | claim | fixer claimed the slot |
 | 01 Dec 04:33 | fixer | attempt | 18_displacement -> kept (9/? moved) |
 | 01 Dec 05:29 | fixer | attempt | 04_chars_missing -> lead (0/? moved) |
 | 01 Dec 06:52 | fixer | attempt | 18_displacement -> lead (0/? moved) |
@@ -406,3 +405,4 @@
 | 03 Dec 23:34 | fixer | build-engine | started |
 | 03 Dec 23:35 | fixer | build-engine | engine built in 37s |
 | 03 Dec 23:35 | fixer | attempt | 18_displacement -> error (0/? moved) |
+| 03 Dec 23:38 | fixer | attempt | 18_displacement -> lead (0/? moved) |
