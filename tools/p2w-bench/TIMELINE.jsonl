@@ -4239,3 +4239,23 @@
 {"t": 1796269544.6132233, "ist": "09:15:44", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796269544.762105, "ist": "09:15:44", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796269579.2276661, "ist": "09:16:19", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796270005.0513284, "ist": "09:23:25", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796270005.2530253, "ist": "09:23:25", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796270005.379863, "ist": "09:23:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796270012.6333542, "ist": "09:23:32", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796270448.5275578, "ist": "09:30:48", "ev": "beat", "d": "relay: two agents back; slot-mean patch refuted on twips, going to Google"}
+{"t": 1796270492.817327, "ist": "09:31:32", "ev": "beat", "d": "relay: reading gates (regress/measure) before patching"}
+{"t": 1796270585.9760115, "ist": "09:33:05", "ev": "beat", "d": "corpus-slice: 10 of 89 converted"}
+{"t": 1796270617.8661814, "ist": "09:33:37", "ev": "beat", "d": "corpus-slice: 20 of 89 converted"}
+{"t": 1796270620.1680758, "ist": "09:33:40", "ev": "beat", "d": "corpus-slice: 30 of 89 converted"}
+{"t": 1796270622.6842191, "ist": "09:33:42", "ev": "beat", "d": "corpus-slice: 40 of 89 converted"}
+{"t": 1796270625.288277, "ist": "09:33:45", "ev": "beat", "d": "corpus-slice: 50 of 89 converted"}
+{"t": 1796270684.1668797, "ist": "09:34:44", "ev": "beat", "d": "corpus-slice: 60 of 89 converted"}
+{"t": 1796270684.3433564, "ist": "09:34:44", "ev": "beat", "d": "corpus-slice: 70 of 89 converted"}
+{"t": 1796270684.525639, "ist": "09:34:44", "ev": "beat", "d": "corpus-slice: 80 of 89 converted"}
+{"t": 1796270684.7030613, "ist": "09:34:44", "ev": "beat", "d": "corpus-slice: 89 of 89 converted"}
+{"t": 1796270692.3166802, "ist": "09:34:52", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796270701.474043, "ist": "09:35:01", "ev": "beat", "d": "relay: slot-mean patch applied, building"}
+{"t": 1796270779.1726134, "ist": "09:36:19", "ev": "beat", "d": "relay: converting probe docx for a Google render"}
+{"t": 1796270945.0986605, "ist": "09:39:05", "ev": "beat", "d": "relay: slot mean refuted in Google (12 -> 100), writing it up"}
+{"t": 1796270966.4644363, "ist": "09:39:26", "ev": "beat", "d": "attempt.py: recording an attempt"}

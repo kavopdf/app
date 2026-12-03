@@ -1,8 +1,10 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
-  "fixer_engine_at_claim": "0c4c3cb",
-  "fixer_last_beat": 1796267992.337012,
+  "fixer_doing": "relay: slot mean refuted in Google (12 -> 100), writing it up",
+  "fixer_doing_since": 1796270945.099763,
+  "fixer_engine_at_claim": "bfc81901",
+  "fixer_last_beat": 1796270945.0997636,
   "fixer_started": 1796269995.3841302,
   "history": [
     {
