@@ -2424,3 +2424,7 @@
 {"t": 1796295656.237305, "ist": "16:30:56", "ev": "beat", "d": "LibreOffice page-count probe on the 8 refused docs"}
 {"t": 1796296273.3545802, "ist": "16:41:13", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796296284.0326009, "ist": "16:41:24", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796296286.6524005, "ist": "16:41:26", "ev": "attempt", "d": "00_page_count -> lead"}
+{"t": 1796296286.8006148, "ist": "16:41:26", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796296286.8726676, "ist": "16:41:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796296287.3544085, "ist": "16:41:27", "ev": "beat", "d": "classrow.py: refreshing the class file"}
