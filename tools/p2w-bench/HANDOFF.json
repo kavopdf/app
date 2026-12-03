@@ -383,7 +383,7 @@
  ],
  "run": {
   "started": "19:54",
-  "ended": "22:40",
+  "ended": "22:58",
   "ended_how": "forced"
  },
  "history": [
@@ -483,7 +483,7 @@
    "plan": ""
   },
   {
-   "at": "22:40",
+   "at": "22:58",
    "how": "forced",
    "plan": ""
   }

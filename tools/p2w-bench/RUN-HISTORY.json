@@ -813,15 +813,14 @@
  },
  {
   "agents": [],
-  "attempts": 2,
+  "attempts": 1,
+  "class": "18_displacement",
   "docs_improved": 0,
   "ended": "(never)",
   "ended_ts": null,
   "kept": 0,
-  "started": "22:20",
-  "started_ts": 1796316604.0462568,
-  "window_for_claim": 1796316604.0462568,
-  "class": "18_displacement",
+  "started": "22:02",
+  "started_ts": 1796315524.0444446,
   "ended_how": "killed - slot cleared by a force release"
  }
 ]
