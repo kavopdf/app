@@ -1,0 +1,52 @@
+document,shapes,hoistable,refused,refused_rotated,refused_table_in_box,refused_in_cell,box_chars,hoistable_chars,refused_chars,verdict,chars_missing,src_chars,docx_chars,chars_missing_now,chars_missing_after_hoist,predicted_04,residual_checks
+01_stamp_rotated_15deg_upright,1,1,0,0,0,0,37,37,0,37/42,FAIL,1218,1218,35,0,CLEARS,13_text_colours 35_rotation
+02_stamp_rotated_15deg_upleft,1,1,0,0,0,0,22,22,0,38/42,FAIL,1184,1184,20,0,CLEARS,13_text_colours 35_rotation 46_text_crossing_rule
+03_stamp_vertical_90deg,1,1,0,0,0,0,47,47,0,37/44,FAIL,1370,1370,43,0,CLEARS,13_text_colours 35_rotation 62_table_columns 63_table_rows
+041122-Account_Opening_Form,189,189,0,0,0,0,6789,6789,0,page_count_refused,n/a (page count refused),39823,42296,3207,0,CLEARS,
+04_stamp_180deg_upside_down,1,1,0,0,0,0,25,25,0,36/42,FAIL,829,829,24,0,CLEARS,13_text_colours 35_rotation 60_text_column_right_edge
+05_round_company_seal_curved_text,63,3,60,60,0,0,88,28,60,page_count_refused,n/a (page count refused),1004,1004,86,60,still fails,
+06_rect_paid_stamp_red_transparent,1,1,0,0,0,0,4,4,0,38/42,FAIL,1227,1227,4,0,CLEARS,13_text_colours 35_rotation 46_text_crossing_rule
+07_stamp_over_table,1,1,0,0,0,0,31,31,0,35/42,FAIL,1028,1028,29,0,CLEARS,13_text_colours 26_text_overlap 35_rotation 43_within_10pt_x 47_margins
+08_two_overlapping_stamps,3,2,1,1,0,0,40,30,10,36/42,FAIL,712,712,38,10,still fails,13_text_colours 17_matched_runs 35_rotation 46_text_crossing_rule
+09_stamp_font_not_embedded,1,1,0,0,0,0,17,17,0,38/42,FAIL,1004,1004,16,0,CLEARS,13_text_colours 35_rotation
+11_stamp_with_signature_image,1,1,0,0,0,0,44,44,0,37/42,FAIL,929,929,41,0,CLEARS,13_text_colours 17_matched_runs 35_rotation
+13_stamp_non_english,1,1,0,0,0,0,47,47,0,35/42,FAIL,766,766,43,0,CLEARS,13_text_colours 17_matched_runs 35_rotation
+14_stamp_chars_positioned_td,2,0,2,2,0,0,32,0,32,37/42,FAIL,787,787,30,30,still fails,13_text_colours 46_text_crossing_rule 60_text_column_right_edge
+15_stamp_on_scanned_page,1,1,0,0,0,0,20,20,0,33/42,FAIL,17,17,17,0,CLEARS,10_font_sizes 13_text_colours 17_matched_runs 31_pages_lost_their_text 35_rotation 44_header_footer
+20_numbered_list_separate_column_txtpos,5,5,0,0,0,0,232,232,0,38/42,FAIL,1675,1675,195,0,CLEARS,17_matched_runs 44_header_footer
+305_vaccination_certificate,48,4,44,44,0,0,122,78,44,42/47,FAIL,650,650,113,44,still fails,13_text_colours 17_matched_runs 43_within_10pt_x
+311_fir_police_form,3,3,0,0,0,0,206,206,0,43/47,FAIL,1183,1183,176,0,CLEARS,60_text_column_right_edge
+312_affidavit_stamp_paper,28,4,24,24,0,0,35,11,24,38/42,FAIL,1125,1125,35,24,still fails,13_text_colours 17_matched_runs 60_text_column_right_edge
+318_court_summons_form,31,3,28,28,0,0,38,10,28,39/47,FAIL,833,833,38,28,still fails,13_text_colours 17_matched_runs 43_within_10pt_x 47_margins 60_text_column_right_edge
+322_mutual_fund_factsheet,8,8,0,0,0,0,362,362,0,39/47,FAIL,1112,1112,311,0,CLEARS,13_text_colours 17_matched_runs 26_text_overlap 44_header_footer 60_text_column_right_edge
+323_credit_card_statement,13,13,0,0,0,0,222,222,0,40/47,FAIL,921,921,194,0,CLEARS,13_text_colours 17_matched_runs 60_text_column_right_edge 66_table_cell_width
+330_cad_drawing_sheet,2,2,0,0,0,0,75,75,0,43/47,FAIL,417,417,65,0,CLEARS,47_margins
+331_pid_diagram,25,25,0,0,0,0,248,248,0,33/42,FAIL,263,263,215,0,CLEARS,10_font_sizes 13_text_colours 17_matched_runs 32_stroke_lines 44_header_footer 47_margins
+344_customs_declaration,1,0,1,1,0,0,7,0,7,43/47,FAIL,935,935,7,7,still fails,13_text_colours 60_text_column_right_edge
+352_certificate_ornate_border,28,3,25,25,0,0,36,11,25,37/42,FAIL,390,390,35,25,still fails,13_text_colours 17_matched_runs 60_text_column_right_edge
+353_admit_card,1,1,0,0,0,0,26,26,0,42/47,FAIL,797,797,24,0,CLEARS,26_text_overlap 44_header_footer
+364_event_ticket,1,0,1,1,0,0,52,0,52,39/42,FAIL,497,497,44,44,still fails,
+371_experience_certificate,28,3,25,25,0,0,35,10,25,36/42,FAIL,781,781,35,25,still fails,13_text_colours 17_matched_runs 60_text_column_right_edge
+400_comic_page_speech_bubbles,25,25,0,0,0,0,275,275,0,35/42,FAIL,274,274,246,0,CLEARS,10_font_sizes 13_text_colours 17_matched_runs 32_stroke_lines
+401_trifold_brochure,5,0,5,5,0,5,116,0,116,page_count_refused,n/a (page count refused),366,366,104,104,still fails,
+411_nested_xobject_transforms,1,0,1,1,0,0,28,0,28,40/42,FAIL,113,113,23,23,still fails,17_matched_runs
+43_red_stamp_over_black_text,1,1,0,0,0,0,32,32,0,38/42,FAIL,1196,1196,28,0,CLEARS,13_text_colours 17_matched_runs 35_rotation
+60_page_border,47,2,45,45,0,0,53,8,45,page_count_refused,n/a (page count refused),622,622,53,45,still fails,
+65_two_col_full_width_figure_caption,25,25,0,0,0,0,627,627,0,35/42,FAIL,1593,1593,535,0,CLEARS,13_text_colours 17_matched_runs 44_header_footer 60_text_column_right_edge
+66_two_col_footnotes_bottom,8,8,0,0,0,0,448,448,0,37/42,FAIL,1508,1508,374,0,CLEARS,13_text_colours 17_matched_runs 44_header_footer
+69_two_col_legal_numbered_clauses,36,36,0,0,0,0,1358,1358,0,34/42,FAIL,1710,1710,1155,0,CLEARS,10_font_sizes 13_text_colours 17_matched_runs 38_list_markers 44_header_footer 60_text_column_right_edge
+80_gstin_pan_cin_ifsc_table,3,3,0,0,0,0,77,77,0,35/42,FAIL,1042,1042,63,0,CLEARS,17_matched_runs 23_line_pitch 44_header_footer
+Account_Opening_Form_Fillable_filled,189,189,0,0,0,0,6789,6789,0,page_count_refused,n/a (page count refused),39902,42375,3207,0,CLEARS,
+Prakashan_Print_Fidelity_Handbook,352,352,0,0,0,0,12026,12026,0,page_count_refused,n/a (page count refused),19211,19211,10183,0,CLEARS,
+academic-paper-ieee-2col-abstract,51,51,0,0,0,0,2942,2942,0,39/47,FAIL,5447,5447,2505,0,CLEARS,17_matched_runs 27_text_off_page 44_header_footer 47_margins 60_text_column_right_edge
+admit-card,5,2,3,3,0,0,49,15,34,43/47,FAIL,1249,1249,47,32,still fails,13_text_colours
+delivery-challan,3,0,3,3,0,0,36,0,36,43/47,FAIL,1188,1188,33,33,still fails,13_text_colours 26_text_overlap
+eq-display-02,23,23,0,0,0,0,181,181,0,32/42,FAIL,644,644,152,0,CLEARS,17_matched_runs 26_text_overlap 34c_span_weight_match 37_super_subscript 43_within_10pt_x 47_margins 60_text_column_right_edge
+gst-invoice-horizontal-rules-only,5,5,0,0,0,0,151,151,0,36/42,FAIL,1064,1064,128,0,CLEARS,26_text_overlap 44_header_footer 60_text_column_right_edge
+legal-lineno-table-04,25,25,0,0,0,0,453,453,0,42/47,FAIL,908,908,392,0,CLEARS,17_matched_runs 47_margins 60_text_column_right_edge
+legal-pleading-us-02,3,3,0,0,0,0,126,126,0,38/42,FAIL,1415,1415,111,0,CLEARS,27_text_off_page
+magazine-2col-pullquote-spanning,37,37,0,0,0,0,2182,2182,0,33/42,FAIL,1961,1961,1811,0,CLEARS,10_font_sizes 13_text_colours 17_matched_runs 43_within_10pt_x 44_header_footer 47_margins 60_text_column_right_edge
+newspaper-2col-fullwidth-headline,1,1,0,0,0,0,123,123,0,38/42,FAIL,2980,2980,106,0,CLEARS,26_text_overlap
+policy-2col-spanning-section-heading,62,62,0,0,0,0,3041,3041,0,34/42,FAIL,2827,2827,2586,0,CLEARS,10_font_sizes 13_text_colours 17_matched_runs 44_header_footer 60_text_column_right_edge
+property-tax-receipt,3,0,3,3,0,0,18,0,18,44/47,FAIL,1338,1338,16,16,still fails,13_text_colours
+table-with-rotated-header,11,0,11,11,0,0,96,0,96,43/47,FAIL,876,876,90,90,still fails,47_margins

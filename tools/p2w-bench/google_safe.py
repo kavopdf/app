@@ -302,6 +302,22 @@ def main(argv):
             _was_k = _marked(was, k)
             if _was_k is not None and v > _was_k:
                 bad.append("%s: %d documents carry it, the mark is %d" % (k, v, _was_k))
+        # THE RATCHET COUNTED DOCUMENTS AND NOT INSTANCES, SO IT COULD NOT SEE A CONSTRUCT SPREADING
+        # INSIDE A DOCUMENT THAT ALREADY CARRIED IT. Measured 04 Dec: with the mark's w:drawing total
+        # injected as 13000 against a corpus holding 13983, this returned 0 and printed "no construct
+        # spread beyond the mark". Only a document-carrier rise refused. So an engine change that turned
+        # one floating drawing into five hundred in the same document passed the gate that exists to stop
+        # exactly that, and non-negotiable 4 is about the construct spreading, not about the population
+        # of documents carrying it.
+        #
+        # ONLY COMPARABLE WITHIN ONE POPULATION, which is why this sits below the corpus_docs equality
+        # guard above: when the population is unchanged, a rising instance total is a spread and nothing
+        # else. Across a re-base it would be confounded by the added documents, so it is not applied there.
+        _was_tot = (was or {}).get("totals") or {}
+        for k, v in totals.items():
+            _was_v = _was_tot.get(k)
+            if _was_v is not None and v > _was_v:
+                bad.append("%s: %d instances, the mark is %d" % (k, v, _was_v))
         if bad:
             print()
             print("  REFUSED - a construct Google ignores has spread:")

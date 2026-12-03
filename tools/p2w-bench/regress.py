@@ -801,7 +801,19 @@ def check(allow_engine_change, only=None):
                 print("  %s" % _l.strip())
             fail = 1
         elif _gs.returncode == 3:
-            print("  google-safe : SKIPPED - no .docx output directory"); _skipped.append("google-safe")
+            # EXIT 3 IS NOT ONE REASON, AND THIS PRINTED THE WRONG ONE FOR MONTHS. google_safe.py
+            # returns 3 for "no .docx output directory" AND for "cannot compare: the mark was recorded
+            # over N documents, this corpus is M". This leg printed the first for both, so a stale mark
+            # read as a missing corpus - a leg that had never run looked like a leg with nothing to read.
+            # Measured 04 Dec: the mark was recorded over 214 documents and the corpus is 243, so this
+            # printed "no .docx output directory" while 243 .docx sat in /scratch/work/p2w/out, and the
+            # one check that stops a construct Google ignores from spreading had not run since the
+            # corpus grew. A gate that reports the wrong reason cannot be fixed by whoever reads it.
+            # So print the tool's own last word instead of guessing at it.
+            _why = [l.strip() for l in ((_gs.stderr or "") + "\n" + (_gs.stdout or "")).splitlines()
+                    if l.strip()]
+            print("  google-safe : SKIPPED - %s" % (_why[-1] if _why else "exit 3, and it gave no reason"))
+            _skipped.append("google-safe")
         else:
             print("  google-safe : no construct Google ignores has spread")
     except Exception as _e:
