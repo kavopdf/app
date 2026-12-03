@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/table-with-rotated-header.pdf",
-  "render": "/scratch/tmp/lo-one-409odo_5/table-with-rotated-header.pdf",
+  "render": "/scratch/tmp/lo-one-nqjh42ib/table-with-rotated-header.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,18 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 137
+        "runs_matched": 137,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 126,
+            "n_out": 73,
+            "budget": 7,
+            "every_run_out": false,
+            "worst_pt": 5.51,
+            "worst_over_tolerance": 2.44
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -280,5 +291,5 @@
   },
   "document": "table-with-rotated-header",
   "source_file": "/scratch/work/p2w/corpus/table-with-rotated-header.pdf",
-  "render_file": "/scratch/tmp/lo-one-409odo_5/table-with-rotated-header.pdf"
+  "render_file": "/scratch/tmp/lo-one-nqjh42ib/table-with-rotated-header.pdf"
 }

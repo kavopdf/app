@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/table-inside-two-column-page.pdf",
-  "render": "/scratch/tmp/lo-one-iyiww7m_/table-inside-two-column-page.pdf",
+  "render": "/scratch/tmp/lo-one-a45b01ci/table-inside-two-column-page.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,18 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 64
+        "runs_matched": 64,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 64,
+            "n_out": 46,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 87.47,
+            "worst_over_tolerance": 39.05
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -280,5 +291,5 @@
   },
   "document": "table-inside-two-column-page",
   "source_file": "/scratch/work/p2w/corpus/table-inside-two-column-page.pdf",
-  "render_file": "/scratch/tmp/lo-one-iyiww7m_/table-inside-two-column-page.pdf"
+  "render_file": "/scratch/tmp/lo-one-a45b01ci/table-inside-two-column-page.pdf"
 }

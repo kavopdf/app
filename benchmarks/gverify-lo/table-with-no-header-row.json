@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/table-with-no-header-row.pdf",
-  "render": "/scratch/tmp/lo-one-18z_3dai/table-with-no-header-row.pdf",
+  "render": "/scratch/tmp/lo-one-23l18dls/table-with-no-header-row.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,18 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 215
+        "runs_matched": 215,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 215,
+            "n_out": 156,
+            "budget": 11,
+            "every_run_out": false,
+            "worst_pt": 101.51,
+            "worst_over_tolerance": 39.19
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -280,5 +291,5 @@
   },
   "document": "table-with-no-header-row",
   "source_file": "/scratch/work/p2w/corpus/table-with-no-header-row.pdf",
-  "render_file": "/scratch/tmp/lo-one-18z_3dai/table-with-no-header-row.pdf"
+  "render_file": "/scratch/tmp/lo-one-23l18dls/table-with-no-header-row.pdf"
 }

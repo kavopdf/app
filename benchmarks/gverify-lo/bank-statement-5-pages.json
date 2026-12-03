@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/bank-statement-5-pages.pdf",
-  "render": "/scratch/tmp/lo-one-_og48hr0/bank-statement-5-pages.pdf",
+  "render": "/scratch/tmp/lo-one-a7muge0w/bank-statement-5-pages.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -64,7 +64,54 @@
           3,
           4
         ],
-        "runs_matched": 585
+        "runs_matched": 585,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 117,
+            "n_out": 80,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 11.48,
+            "worst_over_tolerance": 5.13
+          },
+          {
+            "page": 2,
+            "runs": 117,
+            "n_out": 80,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 11.48,
+            "worst_over_tolerance": 5.13
+          },
+          {
+            "page": 3,
+            "runs": 117,
+            "n_out": 80,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 11.48,
+            "worst_over_tolerance": 5.13
+          },
+          {
+            "page": 4,
+            "runs": 117,
+            "n_out": 80,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 11.48,
+            "worst_over_tolerance": 5.13
+          },
+          {
+            "page": 5,
+            "runs": 117,
+            "n_out": 80,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 29.38,
+            "worst_over_tolerance": 12.34
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -284,5 +331,5 @@
   },
   "document": "bank-statement-5-pages",
   "source_file": "/scratch/work/p2w/corpus/bank-statement-5-pages.pdf",
-  "render_file": "/scratch/tmp/lo-one-_og48hr0/bank-statement-5-pages.pdf"
+  "render_file": "/scratch/tmp/lo-one-a7muge0w/bank-statement-5-pages.pdf"
 }

@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/one-page-rotated-180-degrees.pdf",
-  "render": "/scratch/tmp/lo-one-ljmz1not/one-page-rotated-180-degrees.pdf",
+  "render": "/scratch/tmp/lo-one-786h3xmk/one-page-rotated-180-degrees.pdf",
   "passed": 41,
   "total": 47,
   "failed": [
@@ -11,7 +11,7 @@
     "62_table_columns",
     "63_table_rows"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -65,7 +65,18 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 122
+        "runs_matched": 122,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 61,
+            "n_out": 23,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 4.51,
+            "worst_over_tolerance": 2.0
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -285,5 +296,5 @@
   },
   "document": "one-page-rotated-180-degrees",
   "source_file": "/scratch/work/p2w/corpus/one-page-rotated-180-degrees.pdf",
-  "render_file": "/scratch/tmp/lo-one-ljmz1not/one-page-rotated-180-degrees.pdf"
+  "render_file": "/scratch/tmp/lo-one-786h3xmk/one-page-rotated-180-degrees.pdf"
 }

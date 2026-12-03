@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/very-long-single-column-table.pdf",
-  "render": "/scratch/tmp/lo-one-yel4ue_z/very-long-single-column-table.pdf",
+  "render": "/scratch/tmp/lo-one-9gnxdc15/very-long-single-column-table.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -62,7 +62,36 @@
           1,
           2
         ],
-        "runs_matched": 513
+        "runs_matched": 513,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 181,
+            "n_out": 143,
+            "budget": 10,
+            "every_run_out": false,
+            "worst_pt": 31.92,
+            "worst_over_tolerance": 12.32
+          },
+          {
+            "page": 2,
+            "runs": 181,
+            "n_out": 142,
+            "budget": 10,
+            "every_run_out": false,
+            "worst_pt": 34.42,
+            "worst_over_tolerance": 13.29
+          },
+          {
+            "page": 3,
+            "runs": 151,
+            "n_out": 113,
+            "budget": 8,
+            "every_run_out": false,
+            "worst_pt": 138.82,
+            "worst_over_tolerance": 53.6
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -282,5 +311,5 @@
   },
   "document": "very-long-single-column-table",
   "source_file": "/scratch/work/p2w/corpus/very-long-single-column-table.pdf",
-  "render_file": "/scratch/tmp/lo-one-yel4ue_z/very-long-single-column-table.pdf"
+  "render_file": "/scratch/tmp/lo-one-9gnxdc15/very-long-single-column-table.pdf"
 }

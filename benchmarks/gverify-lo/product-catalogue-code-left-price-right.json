@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/product-catalogue-code-left-price-right.pdf",
-  "render": "/scratch/tmp/lo-one-adh5g125/product-catalogue-code-left-price-right.pdf",
+  "render": "/scratch/tmp/lo-one-vm50tz46/product-catalogue-code-left-price-right.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,8 @@
         "worst_dy": 0.0,
         "med_dx": 0.1,
         "bad_pages": [],
-        "runs_matched": 126
+        "runs_matched": 126,
+        "pages": []
       }
     },
     "23_line_pitch": {
@@ -251,5 +252,5 @@
   },
   "document": "product-catalogue-code-left-price-right",
   "source_file": "/scratch/work/p2w/corpus/product-catalogue-code-left-price-right.pdf",
-  "render_file": "/scratch/tmp/lo-one-adh5g125/product-catalogue-code-left-price-right.pdf"
+  "render_file": "/scratch/tmp/lo-one-vm50tz46/product-catalogue-code-left-price-right.pdf"
 }

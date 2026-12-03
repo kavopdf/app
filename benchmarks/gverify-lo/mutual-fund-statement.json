@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/mutual-fund-statement.pdf",
-  "render": "/scratch/tmp/lo-one-n8k4jnki/mutual-fund-statement.pdf",
+  "render": "/scratch/tmp/lo-one-e1pv6hgy/mutual-fund-statement.pdf",
   "passed": 44,
   "total": 47,
   "failed": [
@@ -8,7 +8,7 @@
     "59_shape_anchor",
     "66_table_cell_width"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -63,7 +63,27 @@
           0,
           1
         ],
-        "runs_matched": 256
+        "runs_matched": 256,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 164,
+            "n_out": 110,
+            "budget": 9,
+            "every_run_out": false,
+            "worst_pt": 8.48,
+            "worst_over_tolerance": 3.79
+          },
+          {
+            "page": 2,
+            "runs": 92,
+            "n_out": 32,
+            "budget": 5,
+            "every_run_out": false,
+            "worst_pt": 2.98,
+            "worst_over_tolerance": 1.33
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -283,5 +303,5 @@
   },
   "document": "mutual-fund-statement",
   "source_file": "/scratch/work/p2w/corpus/mutual-fund-statement.pdf",
-  "render_file": "/scratch/tmp/lo-one-n8k4jnki/mutual-fund-statement.pdf"
+  "render_file": "/scratch/tmp/lo-one-e1pv6hgy/mutual-fund-statement.pdf"
 }

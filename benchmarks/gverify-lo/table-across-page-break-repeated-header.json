@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/table-across-page-break-repeated-header.pdf",
-  "render": "/scratch/tmp/lo-one-z7d_d_4w/table-across-page-break-repeated-header.pdf",
+  "render": "/scratch/tmp/lo-one-057fsb44/table-across-page-break-repeated-header.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -61,7 +61,27 @@
           0,
           1
         ],
-        "runs_matched": 468
+        "runs_matched": 468,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 215,
+            "n_out": 152,
+            "budget": 11,
+            "every_run_out": false,
+            "worst_pt": 9.48,
+            "worst_over_tolerance": 4.23
+          },
+          {
+            "page": 2,
+            "runs": 216,
+            "n_out": 152,
+            "budget": 11,
+            "every_run_out": false,
+            "worst_pt": 9.48,
+            "worst_over_tolerance": 4.23
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -281,5 +301,5 @@
   },
   "document": "table-across-page-break-repeated-header",
   "source_file": "/scratch/work/p2w/corpus/table-across-page-break-repeated-header.pdf",
-  "render_file": "/scratch/tmp/lo-one-z7d_d_4w/table-across-page-break-repeated-header.pdf"
+  "render_file": "/scratch/tmp/lo-one-057fsb44/table-across-page-break-repeated-header.pdf"
 }

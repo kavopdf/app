@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/landscape-page-inside-portrait-document.pdf",
-  "render": "/scratch/tmp/lo-one-6v0_k7gq/landscape-page-inside-portrait-document.pdf",
+  "render": "/scratch/tmp/lo-one-hgxlyi0f/landscape-page-inside-portrait-document.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,18 @@
         "bad_pages": [
           1
         ],
-        "runs_matched": 124
+        "runs_matched": 124,
+        "pages": [
+          {
+            "page": 2,
+            "runs": 92,
+            "n_out": 34,
+            "budget": 5,
+            "every_run_out": false,
+            "worst_pt": 4.5,
+            "worst_over_tolerance": 1.84
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -280,5 +291,5 @@
   },
   "document": "landscape-page-inside-portrait-document",
   "source_file": "/scratch/work/p2w/corpus/landscape-page-inside-portrait-document.pdf",
-  "render_file": "/scratch/tmp/lo-one-6v0_k7gq/landscape-page-inside-portrait-document.pdf"
+  "render_file": "/scratch/tmp/lo-one-hgxlyi0f/landscape-page-inside-portrait-document.pdf"
 }

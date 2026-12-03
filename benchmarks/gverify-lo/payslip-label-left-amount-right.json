@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/payslip-label-left-amount-right.pdf",
-  "render": "/scratch/tmp/lo-one-aqmyky0r/payslip-label-left-amount-right.pdf",
+  "render": "/scratch/tmp/lo-one-vw6eqa9g/payslip-label-left-amount-right.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "53_embedded_faces"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -61,7 +61,18 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 117
+        "runs_matched": 117,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 117,
+            "n_out": 43,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 5.35,
+            "worst_over_tolerance": 1.93
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -256,5 +267,5 @@
   },
   "document": "payslip-label-left-amount-right",
   "source_file": "/scratch/work/p2w/corpus/payslip-label-left-amount-right.pdf",
-  "render_file": "/scratch/tmp/lo-one-aqmyky0r/payslip-label-left-amount-right.pdf"
+  "render_file": "/scratch/tmp/lo-one-vw6eqa9g/payslip-label-left-amount-right.pdf"
 }
