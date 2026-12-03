@@ -1,5 +1,29 @@
 # 03 Dec agent pass - four proved findings, and exactly what to do with each
 
+## 0. LAND THIS FIRST - the carrier merge is not lost, the cache key cannot see it
+
+Read `FINDINGS/CARRIER-MERGE-KEY-CANNOT-SEE-THE-POST-PROCESSOR-03DEC-agent.md`.
+Patch ready: `FINDINGS/carrier-merge-key.patch` (four edits, not landed).
+
+**Verified by the agent, and re-verified here:** `engine_sources()`
+(`corpus-convert.py:137`) hashes only `app/src/main/java/com/kavopdf/app/engine/*.java`.
+`merge-anchor-carriers.py` is NOT in that directory, so landing the merge, wiring it, or fixing it
+leaves every per-document key byte-identical - `doc_fresh()` says "converted on this engine" and the
+merge is never offered an already-converted document.
+
+**The merge itself works. Measured here on the current tree, direct call:**
+`65_two_col_full_width_figure_caption` carriers **25 -> 1** (folded 24);
+`69_two_col_legal_numbered_clauses` carriers **36 -> 1** (folded 35).
+
+The patch adds `_merge_fingerprint()` (a hash of `merge-anchor-carriers.py`), writes it into the key,
+refuses a key whose `merge` field is missing or stale, merges inside `adopt_legacy()` before keying,
+and merges whatever a shard left on disk however the JVM call ended.
+
+**Why it is not landed here:** it invalidates all 244 keys, so it owes a full corpus conversion plus
+`regress.py --check`. That did not fit this pass. It is the cheapest real win on the board - two open
+documents' page counts depend on it - so land it before anything else.
+
+
 Five subagents were deployed on the hardest classes. Four returned proved work. This file is what the
 next fixer run should act on, in order, with the verification each one still needs. Nothing in the
 engine was changed by this pass; every claim below was measured by the agent that produced it.
