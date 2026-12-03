@@ -6076,6 +6076,17 @@ def compare(src_path, gd_path, docx_path=None):
     # own threshold unjudged for every run the budget forgives.
     TAIL_FACTOR = 2.0
     bad_pages = []
+    # WHAT EACH FAILING PAGE IS MADE OF. `bad_pages` says WHICH page and the document-level
+    # med_dy/worst_dy say how far the worst run is, but neither says how far a page is from its
+    # own budget - and that is the one number that tells a fixer whether a document is a near miss
+    # (n_out 5 against a budget of 4) or a page moved as a block. Measured 03 Dec on the six
+    # Google-carried geometry documents: the same "render=1" verdict hid n_out 5/budget 4 on
+    # two-tables-stacked-with-no-gap and n_out 46/budget 4 on table-inside-two-column-page - a
+    # near miss and a page-wide 69 pt displacement, reading identically from outside. Obtaining it
+    # took an instrumented COPY of this file, which is why it belongs here.
+    # It is a report and never a verdict: nothing below reads it, and `bad_pages` - the tuple's
+    # second element and the only thing scored - is built by the same expression it always was.
+    page_report = []
     for pg in sorted(set(r["page"] for r in s_runs)):
         flat_src = [r for r in s_runs
                     if r["page"] == pg and (r["page"], r["ry"], r["text"]) in flat]
@@ -6098,9 +6109,16 @@ def compare(src_path, gd_path, docx_path=None):
         # as a block: a two-run page shifted 12 pt is n_out == n == 2, and a bare
         # max(2, ...) passed it. Everything out is a displaced page whatever its run count.
         worst_here = max(abs(d) / _tol(sz) for d, sz in ds)
-        if (n_out > max(2, -(-len(ds) * 5 // 100)) or n_out == len(ds)
-                or worst_here > TAIL_FACTOR):
+        _budget = max(2, -(-len(ds) * 5 // 100))
+        _fails = (n_out > _budget or n_out == len(ds) or worst_here > TAIL_FACTOR)
+        if _fails:
             bad_pages.append(pg)
+            page_report.append({
+                "page": pg + 1, "runs": len(ds), "n_out": n_out, "budget": _budget,
+                "every_run_out": n_out == len(ds),
+                "worst_pt": round(max(abs(d) for d, _ in ds), 2),
+                "worst_over_tolerance": round(worst_here, 2),
+            })
     # WHAT THE COUNT IS MADE OF, reported and never scored (the fourth element, see the note in
     # compare()'s return). med_dy/worst_dy/med_dx have been computed here since the check was
     # rewritten and were then thrown away: the stored result carried `passed/total/failed` and
@@ -6126,6 +6144,7 @@ def compare(src_path, gd_path, docx_path=None):
     checks["18_displacement"] = (0, len(bad_pages), not bad_pages, {
         "med_dy": med_dy, "worst_dy": worst_dy, "med_dx": med_dx,
         "bad_pages": bad_pages, "runs_matched": len(pairs),
+        "pages": page_report,
     })
     # 21_median_dx RETIRED 13 Nov - folded into 43_within_10pt_x, which now carries its
     # median clause. It was the median-only half of one question, and both of the documents

@@ -4135,3 +4135,8 @@
 {"t": 1796266480.5605204, "ist": "08:24:40", "ev": "beat", "d": "relay: probing the Google upload path"}
 {"t": 1796266507.2394338, "ist": "08:25:07", "ev": "beat", "d": "relay: Google loop proved, verifying the render"}
 {"t": 1796266553.4283252, "ist": "08:25:53", "ev": "beat", "d": "relay: pushed the unblock, now a Google A/B"}
+{"t": 1796266595.9288142, "ist": "08:26:35", "ev": "beat", "d": "relay: reading the residual 18_displacement finding"}
+{"t": 1796266614.3394737, "ist": "08:26:54", "ev": "beat", "d": "relay: 13 docs fail only 18 on carried faces - measuring 6 in Google"}
+{"t": 1796266663.575746, "ist": "08:27:43", "ev": "beat", "d": "relay: scoring 6 Google renders"}
+{"t": 1796266748.1184835, "ist": "08:29:08", "ev": "beat", "d": "relay: testing the instrument change"}
+{"t": 1796266773.7192676, "ist": "08:29:33", "ev": "beat", "d": "relay: committing the instrument change"}
