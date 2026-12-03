@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 02:36 → running IST · 2 min**
+**04 Dec 2026 · slot 03:23 → running IST · 17 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -13,8 +13,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - run window: RUN.json says this run began at 02:36 vs TIMELINE.jsonl records the claim at 01:52, so the window was reset and the duration is short; subagents: 2 deployed vs no FINDINGS filename carries 04_cA-01, 04_cB-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; subagents: 2 deployed vs no FINDINGS filename carries 18_dA-06, 18_dB-06 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -24,16 +24,57 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - **the pending list could not be read**: pending.py printed no PENDING line (exit 0) |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - **the pending list could not be read**: pending.py printed no PENDING line (exit 0) |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 02:36 | **lead** | 0/None | The txbx hoist is proven in Google at 35/42 -> 42/42 on 65_two_col_full_width_figure_caption (verified independently from the returned 65-hoist4.json and 65-hoist4.pdf: passed 42, failed [], 1605 non- |
+| 03:40 | **lead** | 0/None | Two engine arms built and scored in Google via probe-docx.sh. Arm 1 (shortfall in w:after, text on the page's own baseline) fixes 18_displacement on bus-timetable in Google (18 fails -> passes) but ex |
 
 ## Why nothing moved, in this run's own words
+
+> Nothing was kept, and the reason is not that the class is hard - it is that this run found the mechanism,
+> proved it in Google, and then found the one document that refuses it.
+> >
+> The carried-over item was the `!cellPlaced` guard on the table-cell deficit raise. I did not argue about
+> it: I built it. It produces **byte-identical `document.xml`** on all four probe documents, because the
+> cells it was written to exclude are `cellPlaced` already - the page's own baseline is inside the row and
+> inside the cap, so the predicate never fires. A corpus census puts the branch at **75 documents, 3437
+> cells, 3312 of them (96.4 %) already placed**. `!cellPlaced` does not refine the guard; it switches it off
+> on 72 documents and forfeits the Google row fill those documents need.
+> >
+> What does work is the other half of the same idea. The raise exists because Google lays a row at the
+> cell's own content height and drops `w:trHeight`, so a cell short of its row ramps the table. Today it
+> fills that shortfall by pushing `w:before` down to the row's foot, which drags the text with it. Putting
+> the same 63 tw in **`w:after`** instead leaves the cell exactly one row tall - `w:trHeight` is
+> byte-identical between the arms on every document - and leaves the text on the baseline the page drew.
+> Measured in Google with `probe-docx.sh`, not in LibreOffice: on **bus-timetable**, `18_displacement` goes
+> from failing to **passing**. That is the first time the within-row sag has been cleared in the renderer
+> the user opens rather than in the proxy.
+> >
+> It is still refused, and the refusal is measured: **`362_price_list_dense` goes 42/42 → 41/42**. One
+> check, one run out, but a clean document that stops being clean. The arm also exposes
+> `46_text_crossing_rule` on bus-timetable - 13 runs cross a rule the source does not cross, now that the
+> text sits where the page put it, which means the render draws that rule lower than the page does and the
+> old foot placement was hiding it.
+> >
+> So the deficit raise is two constructs wearing one block: on 362 it is the *placement* and the row's foot
+> is right; on bus it is a *fill* that corrupts a placement that was already right. The two documents are
+> the same shape - single-line cells, page baseline at 80 % of the row, shortfall 19 % of the row, every
+> cell `cellPlaced` - so none of the numbers in the cell separates them. That is why three runs have now
+> failed on this block with a constant and a bound: the discriminator is not in the cell.
+> >
+> Two measurements came back from the agents and both redirect the class rather than the engine. Of the
+> **21 documents that fail only `18_displacement`** - the largest single lever in the corpus at 51.8 clean
+> documents - **11 are genuinely displaced in Google, 5 are under 1 pt, and on 5 more LibreOffice passes 18
+> while Google shows 2.0–7.2 pt**. So the LibreOffice leg is the wrong instrument on 17 of the 21, and the
+> Google store already holds the number that matters.
+> >
+> The engine is reverted; `app/` is clean. What carries forward is the XML before/after table, the Google
+> probe results, and the closure of the carried-over item.
+
+### The run before this one said
 
 > The run had a proven mechanism in hand and could not land it, so the honest answer is not "the class was
 > hard" - it is "the measurement survived and the code did not".
@@ -119,9 +160,8 @@
 > reports a 1-minute run with 59 minutes remaining. The true window is the claim at 01:52 that
 > `round.py --claim-fixer` recorded on origin. The Timing table below is the tool's, not mine, and the
 > self-check row names the same disagreement.
-
-### The run before this one said
-
+>
+>
 > Nothing was kept because the only change that recovers the text is also a change that has not been
 > placed yet, and I would rather hand over a proven mechanism than a patch that costs two checks.
 >
@@ -186,14 +226,16 @@
 > a number typed in to look better. The `google-safe` leg of the commit gate did not run — it reports "no
 > .docx output directory" — which for a findings-only commit is moot, but it is a gate leg that has been
 > silent for this class of commit and the next run should not read its PASS as covering it.
+>
+> Accounts share 25% of their significant words - a different account (the cut is 50%).
 
-Accounts share 25% of their significant words - a different account (the cut is 50%).
+Accounts share 14% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2 min ago** |
+| Measured | **1.1 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -204,17 +246,18 @@ Accounts share 25% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `04_cA-01` | prove or refute hoisting wps:txbx text into the flow | 02:38 | - | not recorded |
-| `04_cB-02` | classify the 45 scored wps:txbx documents hoistable  | 02:38 | - | not recorded |
+| `18_dA-06` | does the deficit raise fire on cells that are alread | 03:40 | - | - |
+| `18_dB-06` | is 18_displacement a faithful predictor of Google on | 03:40 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 02:36 → running · 2 min |
+| Slot window | 03:23 → running · 17 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 21 |
-| Silences over 2 min | 0 |
+| Tool beats | 22 |
+| Longest silence | **11.0 min** — from 03:24:58, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -222,14 +265,16 @@ Accounts share 25% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| report - the report and the chain | **0 min** | `##########` |
-| other - not attributed to a tool | **1 min** | `############` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| fix - diagnose and change the engine | **3 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `###############` |
+| other - not attributed to a tool | **1 min** | `##` |
 
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
-- `04_chars_missing -> lead`
-- `checking lo-leg and re-base window`
-- `investigating lo-leg BLIND`
+- `relay: patching deficit raise to fill the row below the text, not above it`
+- `relay: Google probe of the w:after arm (bus-timetable)`
+- `18_displacement -> lead`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -242,22 +287,9 @@ The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: `FINDINGS/txbx-01-TEXTBOX-HOIST-PROVEN-AND-CENSUS-04DEC-fixer.md` — it holds the full
-placement spec, the four refuted routes, the census, and the two traps. **Implement §2 exactly.** Verify
-on `65_two_col_full_width_figure_caption` that it reproduces **42/42** — that document is the port's
-regression test, and 42/42 is the number to hit, not "improved". Then take the four documents one check
-from clean: `legal-pleading-us-02`, `newspaper-2col-fullwidth-headline`, `311_fir_police_form`,
-`330_cad_drawing_sheet`. Only then sweep the two hand-tuned constants and consider a corpus-wide landing.
+THE CARRIED-OVER ITEM IS CLOSED, WITH A MEASUREMENT. The pending list asked for the !cellPlaced guard on the table-cell deficit raise. It is refuted by building it: !cellPlaced produces BYTE-IDENTICAL document.xml on all four probe documents, because the cells it was meant to exclude are cellPlaced already. A corpus census puts the branch at 75 documents / 3437 cells, 3312 (96.4%) already placed from a real page baseline - the predicate does not refine the guard, it switches it off on 72 documents and forfeits the Google row fill they need. See FINDINGS/18_displacement-ROW-FILL-SPENT-BELOW-THE-TEXT-04DEC-fixer.md, which also records the arm that DOES work (the shortfall spent in w:after instead of w:before) and why it is still refused (362_price_list_dense 42/42 -> 41/42). NEXT, IN ORDER. 1. 46_text_crossing_rule on bus-timetable: 13 runs cross a rule the source does not cross, once the text is put back on the page's own baseline; the Google export that shows it is /scratch/work/p2w/probe-docx/bus-timetable-*.google.pdf - that is a rule-position defect the old foot placement was hiding and it is now the only thing between that document and 42/42. 2. Rank check 18 by the GOOGLE med_dy the store already holds, not by the LibreOffice leg: of the 21 documents that fail only 18, 11 are genuinely displaced in Google, 5 are under 1 pt, and on 5 more LibreOffice passes 18 while Google shows 2.0-7.2 pt. Table in FINDINGS/18_displacement-THE-21-SOLO-DOCUMENTS-MEASURED-IN-GOOGLE-04DEC-fixer.md. 3. Corpus: regress.py --check builds the converted corpus itself (corpus-slice.py, 240 s a slice; a cold pod needs two calls). Do not convert by hand.
 
-Two traps in that spec: **31 hoistable boxes in 16 documents duplicate text already outside the box**
-(skip those, or risk `05_chars_extra`), and 7 documents are refused entirely by shape rotation, which is
-out of scope for this mechanism.
-
-PENDING FIRST: run `pending.py` and take its items in order. Then `regress.py --check` — its corpus build
-needs a warm pod and two calls on a cold one, and **its `google-safe` leg now genuinely runs**, so do not
-read its PASS as a formality: that leg was skipping for the whole period the corpus grew from 214 to 243.
-
-HOUSEKEEPING for the owner, not deleted because rule 5 forbids it: GitHub release `probe-txbx-04dec` on
-`kavopdf/app` (12 assets) and a Drive folder `P2WPROBE-04DEC` (11 Google Docs) hold this run's probe
-artefacts. Both were created by this run's agent; a human can delete them.
+---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

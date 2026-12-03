@@ -874,3 +874,8 @@
 {"_list": "notes", "_entry": {"at": "06:38", "text": "attempt 204 on 18_displacement -> lead (0/214 moved)"}}
 {"_list": "notes", "_entry": {"at": "06:39", "text": "agent deployed: Explore / A - measure which Google-carried font family is closest to DejaVuSerif/Sans/SansMono"}}
 {"_list": "notes", "_entry": {"at": "06:42", "text": "agent deployed: Explore / A - run the Condensed-face refutation test on the corpus: does any of the 214 PDFs u"}}
+{"_list": "notes", "_entry": {"at": "08:07", "text": "agent deployed: page / A - does the page-top patch regress page count and first-line position across all 22"}}
+{"_list": "notes", "_entry": {"at": "08:07", "text": "agent landed: page / A -> FINDINGS/PAGE-TOP-MARGIN-GUARD-REFUTED-03DEC-fixer.md"}}
+{"_list": "notes", "_entry": {"at": "08:19", "text": "agent deployed: sing / B - is the page-top patch worse on single-page documents on share@5"}}
+{"_list": "notes", "_entry": {"at": "08:19", "text": "agent landed: sing / B -> FINDINGS/SINGLE-PAGE-SHARE5-TABLE-03DEC-fixer.md"}}
+{"_list": "notes", "_entry": {"at": "08:49", "text": "attempt 205 on 18_displacement -> lead"}}

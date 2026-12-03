@@ -6,12 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot || 30 Nov 03:29 | fixer | build-engine | started |
-| 01 Dec 07:27 | fixer | attempt | t12_word_invention -> lead (0/? moved) |
-| 01 Dec 08:06 | fixer | claim | fixer claimed the slot |
-| 01 Dec 08:50 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 01 Dec 08:21 | baseline | claim | baseline claimed the slot |
-| 01 Dec 08:21 | baseline | stale-claim | baseline slot was stale (305 min) - the previous run ended without releasing it |
-| 01 Dec 09:30 | baseline | attempt | t12_word_invention -> lead (1/214 moved) |
 | 01 Dec 09:39 | fixer | attempt | 18_displacement -> lead (0/214 moved) |
 | 01 Dec 09:41 | fixer | attempt | t12_word_invention -> lead (1/214 moved) |
 | 01 Dec 09:10 | baseline | claim | baseline claimed the slot |
@@ -406,3 +400,9 @@
 | 04 Dec 01:34 | fixer | claim | fixer claimed the slot |
 | 04 Dec 02:17 | fixer | claim | fixer claimed the slot |
 | 04 Dec 02:32 | fixer | attempt | 18_displacement -> lead (0/? moved) |
+| 04 Dec 03:23 | fixer | claim | fixer claimed the slot |
+| 04 Dec 03:36 | fixer | build-engine | started |
+| 04 Dec 03:36 | fixer | build-engine | engine built in 35s |
+| 04 Dec 03:38 | fixer | build-engine | started |
+| 04 Dec 03:39 | fixer | build-engine | engine built in 35s |
+| 04 Dec 03:40 | fixer | attempt | 18_displacement -> lead (0/? moved) |
