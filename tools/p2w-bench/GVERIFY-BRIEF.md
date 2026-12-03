@@ -144,6 +144,16 @@ files under `/scratch/output` — and call it once per document:
 **One upload call per document. It cannot be batched.** That is the only step that is not automatable
 and it is why this runs twenty at a time rather than all 213.
 
+## STEP 2 — one program for everything else, EXCEPT the create
+
+**Measured 3 Dec 2026: `GOOGLEDRIVE_CREATE_FILE` inside `run_program` cannot read an `upload` s3key.**
+Twenty creates in one program returned `Failed to retrieve uploaded file content`, 20 of 20; the same
+key created by direct tool call succeeded two minutes later. A sequential retry inside the program
+failed 19 of 19. So `upload` and `GOOGLEDRIVE_CREATE_FILE` must both be **direct tool calls**, in
+consecutive responses, one document each. The **export** batches fine in one program (it does not touch
+a staged key): stage, upload + create by hand, then one program for the exports, then `--collect` per
+document. See BLOCKERS.md, 3 Dec 09:15.
+
 ## STEP 2 — one program for everything else
 
 After the twenty uploads, run ONE `run_program` that, for each document, does all of:
