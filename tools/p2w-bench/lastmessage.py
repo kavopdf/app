@@ -682,6 +682,19 @@ _CMDS = {
     # health.py --json and progress.py --json were listed here too, and the watchdog generator already
     # calls both - so the verifier ran health.py twice and timed out at 180 s (exit 124). The generator
     # is the authority for what its own report can contain; the tools behind it do not need repeating.
+    # THE SAME CRON HAD TWO NAMES AND ONLY ONE OF THEM WROTE A FILE.
+    #
+    # `cronreport.py --for watchdog` is what generates the watchdog's report - `--for health` is not
+    # even a key it knows ("unknown cron 'health' - one of: apk, baseline, classifier, gverify,
+    # watchdog"). But this file only knew "health", and out_path("health") returns
+    # LAST-MESSAGE-health.md. So the watchdog prompt's `--for health` wrote the watchdog's report into
+    # the HEALTH file and never touched LAST-MESSAGE-watchdog.md, which sat at 27 Nov while the cron
+    # ran every three hours. Measured 03 Dec: LAST-MESSAGE-watchdog.md 27 Nov, LAST-MESSAGE-health.md
+    # current, and `allreports.py` showed both as if they were two live reports.
+    #
+    # "watchdog" is now a first-class key with the same sources as "health", so `--for watchdog` both
+    # generates (cronreport.py) and checks (here) under the one name the cron is called.
+    "watchdog": [_gen("watchdog"), "python3 tools/p2w-bench/round.py --phase"],
     "health": [_gen("watchdog"), "python3 tools/p2w-bench/round.py --phase"],
     # THE APK CRON'S NUMBERS ARE NOT THE FIXER'S. `--for apk` used to fall through to report.py's
     # full Progress+Timing check, which demanded a fixer slot window and tool beats - so a correct
@@ -755,7 +768,14 @@ def main(argv):
             if _pat in _title:
                 _for = _key
                 break
-    if _for in ("gverify", "health", "apk", "baseline", "classifier"):
+    # "watchdog" WAS MISSING FROM THIS TUPLE, AND THAT IS WHY ITS REPORT WAS NEVER WRITTEN.
+    #
+    # Adding the key to _CMDS alone was not enough: this line decides which validator runs, and a cron
+    # not in it falls through to report.py's fixer check - which demands a slot window and Timing rows
+    # the watchdog report does not have, so every watchdog report was REFUSED and the file stayed at
+    # 27 Nov. Measured 03 Dec: `cronreport.py --for watchdog | lastmessage.py --for watchdog` printed
+    # "Timing: this row from report.py is missing or altered" and wrote nothing.
+    if _for in ("gverify", "health", "watchdog", "apk", "baseline", "classifier"):
         _cmds = _CMDS.get(_for, [])
         _p = (verify_not_a_transcript(text)
               + verify_names_intact(text, _cmds)
