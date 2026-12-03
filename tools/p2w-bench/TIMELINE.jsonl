@@ -2777,3 +2777,19 @@
 {"t": 1796305945.3436024, "ist": "19:22:25", "ev": "beat", "d": "corpus-slice: 37 of 37 converted"}
 {"t": 1796305958.4653156, "ist": "19:22:38", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796305970.345761, "ist": "19:22:50", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796305974.4119198, "ist": "19:22:54", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1796305974.5650861, "ist": "19:22:54", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796305974.7052417, "ist": "19:22:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796305975.396085, "ist": "19:22:55", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796305995.343916, "ist": "19:23:15", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796305998.3225377, "ist": "19:23:18", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796305998.911038, "ist": "19:23:18", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796306001.7973871, "ist": "19:23:21", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796306024.2257593, "ist": "19:23:44", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796306028.4803379, "ist": "19:23:48", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796306029.1877186, "ist": "19:23:49", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796306032.7871, "ist": "19:23:52", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796306057.723729, "ist": "19:24:17", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796306060.390746, "ist": "19:24:20", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796306060.9742076, "ist": "19:24:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796306063.6022274, "ist": "19:24:23", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}

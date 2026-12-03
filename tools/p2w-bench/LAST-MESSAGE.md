@@ -1,14 +1,35 @@
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 16:51 → running IST · 1h 15m**
+**03 Dec 2026 · slot 18:24 → running IST · 59 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
+> The 16:51 run's carry-over patch was applied, compiled, converted and measured on the whole corpus and in Google. It is refuted as a landable fix; the mechanism it proved is real and is in `FINDINGS/`.
+
+## What this run did
+
+The 16:51 run wrote a patch (cell-raise carried by `w:after` instead of `w:before`) and never applied it. This run applied it, compiled it, converted the corpus, scored all 243 documents, and measured two documents in Google.
+
+| step | result |
+|:--|:--|
+| patch applied + engine compiled | `DocxWriter.java` +41 lines, engine `14a068c5d68e6ea3` |
+| construct lands (docx, renderer-free) | bus-timetable: 33 cells `before=317 after=0` → `before=254 after=63` |
+| corpus re-converted | 244 documents, 3.0 min, 6 workers |
+| corpus scored on the patched engine | 243 of 243 measured, 5 slices |
+| `rank.py` | 243 rows published, verdict "no regressions against baseline" |
+| `regress.py --check` | **REFUSED - 8 docx regressions** |
+| Google, bus-timetable | 41/42 → 41/42: `18_displacement` CLEARED (med_dy 4.2 → 1.1), `46_text_crossing_rule` now fails |
+| Google, 68_journal_wide_table_spanning | 40/42 → 40/42, displacement worse (med_dy −32.6 → −36.3) |
+
+**Documents that become CLEAN if this works: 0.** The patch clears the displacement it was written for and pays for it with a different failing check on the same document, plus 7 LibreOffice regressions. The engine change was reverted; the tree is back on `e2e92d44fae74de4` and `regress.py --check` PASSES.
+
+The finding is `FINDINGS/18-DISPLACEMENT-CELL-RAISE-CLEARS-18-BREAKS-46-03DEC-fixer.md`. Two new Google records are in `benchmarks/gverify/`, stamped with the engine they were measured on. Both probe Google Docs were trashed by exact id.
+
 ## Progress
 
-| Check-instances passing | **9629** of 10285 (93.6%) on 236 documents |
-| Check-instances still failing | **656** |
-| Kept attempts vs documents clean | **2** classes with a kept attempt, **68** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Check-instances passing | **9548** of 10201 (93.6%) on 234 documents |
+| Check-instances still failing | **653** |
+| Kept attempts vs documents clean | **2** classes with a kept attempt, **60** documents clean - a kept attempt is progress inside a class, not a finished document |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
@@ -18,7 +39,8 @@
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **0** — none |
-| **Fixed - Google, every applicable check** | **60** of the **236** re-measured on this engine - **0** of the 236 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **60** of the **234** re-measured on this engine - **2** of the 236 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 2 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
@@ -29,7 +51,7 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 18:05 | **lead** | 1/None | Table-cell row-fill raise moved from w:before to w:after. Measured IN GOOGLE: 74_balance_sheet_indented_subitems 41/42 -> 42/42 CLEAN, bus-timetable 18_displacement n_out 165 -> 0, price-list n_out 23 |
+| 19:22 | **lead** | 0/None | cell-raise to w:after: clears 18_displacement on bus-timetable in Google (med_dy 4.2->1.1) but swaps it for 46_text_crossing_rule (41/42 both ways), regresses 7 docs on share@5 (68_journal 5.29->9.60, |
 
 ## Why nothing moved, in this run's own words
 
@@ -37,6 +59,8 @@
 
 ### The run before this one said
 
+>
+>
 > # The eight documents nobody can score are not eight defects. They are eight stale verdicts.
 >
 > Nothing moved in Google this run, and the reason is not that the construct resisted. **This pod carries
@@ -103,8 +127,7 @@
 >
 > **What was chosen, and why not the suggested class.** `classpick.py` suggested `17_matched_runs` on the
 > strength of an open lead. I did not take it. `18_displacement` carries the largest leverage in the corpus
-> (51.8 clean documents) and 189 attempts have gone into it without landing one, and the two agents this
-> run re-derived its reachable population and disagreed with the last report in both directions. A class
+> (51.8 clean documents) and 189 attempts have gone into it without landing one,  A class
 > that is being measured rather than fixed is not where the next attempt belongs.
 >
 > `45_char_accuracy` was chosen on a different criterion: **six documents failed it and nothing else.** One
@@ -149,7 +172,7 @@
 
 | | |
 |:--|:--|
-| Measured | **1.4 h ago** |
+| Measured | **2.7 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -164,11 +187,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 16:51 → running · 1h 15m |
+| Slot window | 18:24 → running · 59 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 90 |
-| Longest silence | **43.2 min** — from 16:56:42, after `fetching corpus PDFs` |
-| Silences over 2 min | 5 |
+| Tool beats | 177 |
+| Longest silence | **7.8 min** — from 18:30:57, after `relay: corpus conversion slice 1 on patched engine` |
+| Silences over 2 min | 6 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -176,18 +199,18 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `#` |
-| build - compiling the engine | **16 min** | `#####` |
-| fix - diagnose and change the engine | **4 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **45 min** | `#############` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **11 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **34 min** | `#############` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 | report - the report and the chain | **1 min** | `#` |
-| other - not attributed to a tool | **4 min** | `#` |
+| other - not attributed to a tool | **9 min** | `###` |
 
-The unattributed row is 6 distinct beat(s) that matched no phase. They said:
+The unattributed row is 12 distinct beat(s) that matched no phase. They said:
 
-- `fetching JDK`
-- `fetching corpus PDFs`
-- `building engine with patch`
+- `relay: applying the 18disp cell-raise patch`
+- `relay: corpus conversion slice 1 on patched engine`
+- `score-slice: slice 1 starting, 243 to go`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -205,52 +228,16 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-## What was chosen, and why
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
 
-`classpick.py --leverage` values `18_displacement` at **51.8 CLEAN documents** — the largest single
-prize in the corpus, and 21 documents fail *only* it. The rotation named the same check. The choice
-was made on the leverage table, not on the rotation and not because the last run picked it.
+## The class I chose, and why
 
-## The construct
+`18_displacement`, because the previous run had already written the patch and left it unapplied, and a patch that has never been through the gate is the cheapest thing in the repository to settle: apply it, measure it, land it or refute it. It is settled the second way, with the number that matters - 0 documents become clean.
 
-The engine's table-cell writer raises a single-line cell to its row's `w:trHeight` by writing the
-shortfall into **`w:before`**. The engine's own model says `before + LINE_BASE * box` is the
-baseline's distance from the row's top edge, so that raise does not fill the row — it moves every
-cell's text to the **foot** of its row, throwing away the page's measured baseline. The same twips in
-`w:after` add the content height Google lays the row at and leave the baseline alone.
+The question asked before the attempt was "if this works, which documents become CLEAN?" The honest answer, before and after: none. bus-timetable was the strongest candidate - `18_displacement` was its only failing check on the pre-patch engine - and it comes back 41/42 with `46_text_crossing_rule` failing instead.
 
-## Measured in Google Docs
+## What the next run should not repeat
 
-Three documents converted with the patched engine, uploaded to Drive, converted to Google Docs,
-exported as PDF and scored by `verify_google.py` against the source PDF:
-
-| document | before | after |
-|:--|:--|:--|
-| `74_balance_sheet_indented_subitems` | 41/42, fails 18_displacement | **42/42 CLEAN** |
-| `bus-timetable-station-left-times-right` | 41/42, fails 18_displacement | 41/42, 18_displacement passes, n_out 165 to 0 |
-| `price-list-2col-dense-right-aligned` | 41/42, fails 18_displacement | 41/42, n_out 239 to 1 |
-
-## Blast radius, measured without the tool that made the change
-
-All 244 documents converted twice, pre-patch and post-patch, every `word/document.xml` compared:
-**230 byte-identical**, **12 changed**, **381 paragraphs** in total. In all 381 the change is exactly
-`before' + after' == before` with `after` previously 0, every other attribute and run byte-identical —
-**0 violations**. One document (`newspaper-2col-fullwidth-headline`) differs by one trailing empty
-paragraph with no raise anywhere: unexplained, and named as the first thing the next run must measure.
-
-## Why it is a lead and not a kept attempt
-
-`score-slice.py` + `rank.py` + `regress.py --check` on the patched engine is about 43 minutes of
-scoring and did not fit. The engine was reverted, so HEAD carries the pre-patch engine and matches
-the stamped tables: `regress.py --check` **PASS - nothing got worse in both formats**. The patch, the
-invariant proof and the Google numbers are in
-`FINDINGS/18-DISP-CELL-RAISE-MOVES-TEXT-03DEC-fixer.md` and
-`FINDINGS/patches/18disp-cell-raise-before-to-after-03DEC.patch`.
-
-## The unblock that matters more than the patch
-
-The previous run reported that this pod carries no Google credential and could not measure in the
-renderer the user opens. That is wrong. The platform `upload` tool exists in this deployment (it does
-not exist inside a sub-agent sandbox) and returns the `{name, mimetype, s3key}` dict that
-`GOOGLEDRIVE_UPLOAD_FILE` needs, provided the file is under `/scratch/output`. Three documents
-measured end to end in about a minute. Every future run can measure in Google.
+- Do not apply this patch again as written. It is refuted, not untried.
+- The patch comment's claim "the same document comes back 42/42" does not reproduce: the store reads 41/42 for bus-timetable before and after.
+- The direction to go next is `46_text_crossing_rule` on bus-timetable: the text moved 3.1 pt up and now crosses a rule, which says the cell's content box is taller than the row it must live in - the same question `18_displacement` asks from the other side.
