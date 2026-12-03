@@ -198,3 +198,4 @@
 | 03 Dec 05:11 | fixer | attempt 00_page_count -> lead (0/? moved) |
 | 03 Dec 05:30 | fixer | slot claimed - fixer running |
 | 03 Dec 05:37 | fixer | attempt t06_encoding -> lead (0/? moved) |
+| 03 Dec 05:38 | fixer | slot FORCED released - see INCIDENTS.md for why |

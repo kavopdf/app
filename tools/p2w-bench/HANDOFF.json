@@ -2,22 +2,6 @@
  "plan": "",
  "notes": [
   {
-   "at": "15:49",
-   "text": "attempt 27 on 60_text_column_right_edge -> lead"
-  },
-  {
-   "at": "15:52",
-   "text": "agent deployed: p2w 204 / general-purpose - why benchmarks/p2w.py stops at 204 of 213 and the minimal diff that records a fa"
-  },
-  {
-   "at": "15:52",
-   "text": "agent landed: p2w 204 / general-purpose -> FINDINGS/INSTRUMENT-FAILURE-RETIREMENT-01DEC-fixer.md"
-  },
-  {
-   "at": "17:33",
-   "text": "attempt 28 on 60_text_column_right_edge -> lead"
-  },
-  {
    "at": "17:37",
    "text": "attempt 29 on 60_text_column_right_edge -> lead"
   },
@@ -240,33 +224,26 @@
   {
    "at": "05:37",
    "text": "attempt 2 on t06_encoding -> lead"
+  },
+  {
+   "at": "05:38",
+   "text": "agent deployed: 18_displacement / A:measured-history - "
+  },
+  {
+   "at": "05:38",
+   "text": "agent deployed: 18_displacement / B:guard-predicate - "
+  },
+  {
+   "at": "05:38",
+   "text": "agent landed: 18_dA:measured-history-01 /  -> tools/p2w-bench/FINDINGS/18-displacement-TWO-LEVERS-REFUTED-IN-GOOGLE-SEPARATOR-BORDERS-AND-ROW-CHARGE-03DEC-fixer.md"
+  },
+  {
+   "at": "05:38",
+   "text": "agent landed: 18_dB:guard-predicate-01 /  -> tools/p2w-bench/FINDINGS/18-displacement-TWO-LEVERS-REFUTED-IN-GOOGLE-SEPARATOR-BORDERS-AND-ROW-CHARGE-03DEC-fixer.md"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 28 item(s) you can close - run pending.py and take them in its order before the class below. TAKE 59_shape_anchor, not 18_displacement. 18_displacement is PARKED after 200 attempts (park_reason in ATTEMPTS.json) and the 48.3 leverage figure in classpick --leverage was computed before the park - do not take it on that number alone. 59_shape_anchor is worth 15.0 clean documents, travels with 18_displacement in 13 of them, and has had 3 attempts. CHEAPEST WIN FIRST, 20 min, no corpus pass: close the restamp_txt --apply gate gap. restamp_txt.py --run scores but does NOT publish; --apply writes txt/RANKING-TXT.csv + STATE-TXT.json. The 01:11 recipe omits --apply, and regress.py --stamp --only txt will then stamp the new engine fingerprint onto a stale table. Either make --run refuse to exit without --apply, or make the stamp compare a table digest instead of a commit date. Measured this slot - see FINDINGS/03DEC-T12-PART-A-LANDED-BLAST-RADIUS-2-OF-214-03DEC-fixer.md. DO NOT land t12 part (B): it buys Prakashan_Print_Fidelity_Handbook and costs 323_credit_card_statement 0.09 -> 1.05 share@5. The t12 .txt result is 211 of 214 clean, NOT 214 - the 01:11 finding's '214 of 214' was a misreading of restamp --report, which means 'newly clean of that check'. The engine is e2e92d44fae74de4 and the whole gverify store is on 2d7332b4, so the Google leg needs ~4 gverify runs before 'fixed' means anything again.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below. TAKE 59_shape_anchor, not 18_displacement. 18_displacement is PARKED after 200 attempts (park_reason in ATTEMPTS.json) and the 48.3 leverage figure in classpick --leverage was computed before the park - do not take it on that number alone. 59_shape_anchor is worth 15.0 clean documents, travels with 18_displacement in 13 of them, and has had 3 attempts. CHEAPEST WIN FIRST, 20 min, no corpus pass: close the restamp_txt --apply gate gap. restamp_txt.py --run scores but does NOT publish; --apply writes txt/RANKING-TXT.csv + STATE-TXT.json. The 01:11 recipe omits --apply, and regress.py --stamp --only txt will then stamp the new engine fingerprint onto a stale table. Either make --run refuse to exit without --apply, or make the stamp compare a table digest instead of a commit date. Measured this slot - see FINDINGS/03DEC-T12-PART-A-LANDED-BLAST-RADIUS-2-OF-214-03DEC-fixer.md. DO NOT land t12 part (B): it buys Prakashan_Print_Fidelity_Handbook and costs 323_credit_card_statement 0.09 -> 1.05 share@5. The t12 .txt result is 211 of 214 clean, NOT 214 - the 01:11 finding's '214 of 214' was a misreading of restamp --report, which means 'newly clean of that check'. The engine is e2e92d44fae74de4 and the whole gverify store is on 2d7332b4, so the Google leg needs ~4 gverify runs before 'fixed' means anything again.",
  "agents": [
-  {
-   "id": "p2w general-purpose-01",
-   "class": "p2w 204",
-   "angle": "general-purpose",
-   "question": "why benchmarks/p2w.py stops at 204 of 213 and the minimal diff that records a failure",
-   "expected": "12:34",
-   "deployed": "15:52",
-   "status": "landed",
-   "finding": "FINDINGS/INSTRUMENT-FAILURE-RETIREMENT-01DEC-fixer.md",
-   "deployed_at": "2026-12-01T15:52",
-   "landed_at": "2026-12-01T15:52"
-  },
-  {
-   "id": "60_tA-02",
-   "class": "60_text_column_right_edge",
-   "angle": "A",
-   "question": "what DocxWriter does with a DejaVu face name and what Google substitutes for it",
-   "expected": "17:33",
-   "deployed": "17:38",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-01T17:38"
-  },
   {
    "id": "60_tB-01",
    "class": "60_text_column_right_edge",
@@ -512,19 +489,38 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-03T01:00"
+  },
+  {
+   "id": "18_dA:measured-history-01",
+   "class": "18_displacement",
+   "angle": "A:measured-history",
+   "question": "",
+   "expected": "",
+   "deployed": "05:38",
+   "status": "landed",
+   "finding": "tools/p2w-bench/FINDINGS/18-displacement-TWO-LEVERS-REFUTED-IN-GOOGLE-SEPARATOR-BORDERS-AND-ROW-CHARGE-03DEC-fixer.md",
+   "deployed_at": "2026-12-03T05:38",
+   "landed_at": "2026-12-03T05:38"
+  },
+  {
+   "id": "18_dB:guard-predicate-01",
+   "class": "18_displacement",
+   "angle": "B:guard-predicate",
+   "question": "",
+   "expected": "",
+   "deployed": "05:38",
+   "status": "landed",
+   "finding": "tools/p2w-bench/FINDINGS/18-displacement-TWO-LEVERS-REFUTED-IN-GOOGLE-SEPARATOR-BORDERS-AND-ROW-CHARGE-03DEC-fixer.md",
+   "deployed_at": "2026-12-03T05:38",
+   "landed_at": "2026-12-03T05:38"
   }
  ],
  "run": {
   "started": "05:30",
-  "ended": null,
-  "ended_how": null
+  "ended": "05:38",
+  "ended_how": "forced"
  },
  "history": [
-  {
-   "at": "15:53",
-   "how": "released",
-   "plan": ""
-  },
   {
    "at": "17:39",
    "how": "forced",
@@ -617,6 +613,11 @@
   },
   {
    "at": "04:30",
+   "how": "forced",
+   "plan": ""
+  },
+  {
+   "at": "05:38",
    "how": "forced",
    "plan": ""
   }
