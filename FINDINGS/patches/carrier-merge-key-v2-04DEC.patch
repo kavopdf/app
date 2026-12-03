@@ -1,0 +1,157 @@
+--- a/tools/p2w-bench/corpus-convert.py
++++ b/tools/p2w-bench/corpus-convert.py
+@@ -199,6 +199,7 @@
+     os.makedirs(os.path.dirname(STAMP), exist_ok=True)
+     json.dump({"engine": engine,
+                "txt_engine": engine_sources("txt") or "unknown",
++               "merge": _merge_fingerprint(),
+                "documents": count, "at": time.strftime("%Y-%m-%dT%H:%M:%S")},
+               open(STAMP, "w", encoding="utf-8"), indent=1)
+ 
+@@ -344,6 +345,43 @@
+         return 0
+ 
+ 
++# BUMP THIS WHEN _merge_carriers() BELOW CHANGES. The fingerprint hashes merge-anchor-carriers.py,
++# but the loader and the exception policy live in this file, so a fix to the helper that is not a
++# change to that script would leave every key byte-identical - the same defect one level in.
++MERGE_HELPER_VERSION = "1"
++
++
++def _merge_fingerprint():
++    """A hash of the POST-PROCESSOR that writes the .docx, so the cache can see it move.
++
++    THE KEY NAMED EVERYTHING THAT WRITES THE FILE EXCEPT THE THING THAT WRITES IT LAST.
++    engine_sources() hashes app/src/main/java/.../engine, and merge-anchor-carriers.py is not in
++    that directory. So landing the merge, wiring it, or fixing it left every per-document key
++    byte-identical: doc_fresh() said "converted on this engine" and the merge was never offered an
++    already-converted document. Measured 03 Dec: 65_two_col_full_width_figure_caption kept 25
++    carrier paragraphs and 69_two_col_legal_numbered_clauses kept 36, in a corpus run that merges,
++    while a direct call on the same two files folds them 25->1 and 36->1. A key that cannot see the
++    last writer is a key for a file that is not the one on disk.
++    """
++    global _MERGE_FP
++    try:
++        return _MERGE_FP
++    except NameError:
++        pass
++    try:
++        h = hashlib.sha256()
++        h.update(b"merge-anchor-carriers.py\0")
++        with open(os.path.join(HERE, "merge-anchor-carriers.py"), "rb") as f:
++            h.update(f.read())
++        h.update(("\0" + MERGE_HELPER_VERSION).encode())
++        _MERGE_FP = h.hexdigest()[:16]
++    except Exception:
++        # An unreadable post-processor must not make every document stale on every run, so this
++        # degrades to a constant rather than to a per-call value.
++        _MERGE_FP = "unknown"
++    return _MERGE_FP
++
++
+ def _docx_ok(path):
+     """Is this a document we may skip, or a corpse a killed worker left behind?
+ 
+@@ -422,7 +460,8 @@
+     try:
+         os.makedirs(KEYS, exist_ok=True)
+         tmp = _key_path(stem) + ".tmp%d" % os.getpid()
+-        json.dump({"engine": engine, "pdf": sig, "docx": docx, "at": time.strftime("%Y-%m-%dT%H:%M:%S")},
++        json.dump({"engine": engine, "pdf": sig, "docx": docx, "merge": _merge_fingerprint(),
++                   "at": time.strftime("%Y-%m-%dT%H:%M:%S")},
+                   open(tmp, "w", encoding="utf-8"), indent=1)
+         os.replace(tmp, _key_path(stem))
+         return True
+@@ -446,6 +485,10 @@
+         engine = engine_now()
+     if k.get("engine") != engine:
+         return False
++    # A KEY WITH NO `merge` FIELD PREDATES THE POST-PROCESSOR BEING NAMED, so the .docx it
++    # describes was never offered to it. One re-conversion, then the key is complete.
++    if k.get("merge") != _merge_fingerprint():
++        return False
+     if sig is None:
+         sig = pdf_sig(src)
+     if not sig or k.get("pdf") != sig:
+@@ -486,6 +529,13 @@
+     sig = pdf_sig(src)
+     if not sig:
+         return False
++    # ADOPTING A FILE IS NOT THE SAME AS PRODUCING ONE. This is the only place that issues a key
++    # for a .docx this build did not write, and it was the one key-writing path with no merge in
++    # front of it - so a complete-but-unmerged .docx (a shard whose JVM hit the 280 s ceiling, or a
++    # document benchmarks/p2w.py wrote with ConvertOne into the same out/) got certified as this
++    # engine's output and was skipped by every later slice. Merge before the key, so a key is only
++    # ever issued for a file the merge has seen.
++    _merge_carriers(docx)
+     return write_key(stem, engine, sig, os.path.getsize(docx))
+ 
+ 
+@@ -505,6 +555,20 @@
+         pass
+ 
+ 
++def _merge_written(srcs, out):
++    """Merge every .docx a shard left on disk, however the JVM call ended.
++
++    The merge loop below only runs on the success path. A shard that hit the 280 s ceiling, or that
++    raised after the JVM had already written some of its documents, returns from an `except` branch
++    and those documents keep their carriers - complete files, valid zips, no key. That is exactly
++    the state adopt_legacy() then certifies, so the defect outlives the run that caused it.
++    """
++    for src in srcs:
++        docx = os.path.join(out, os.path.basename(src)[:-4] + ".docx")
++        if os.path.exists(docx):
++            _merge_carriers(docx)
++
++
+ def convert_shard(args):
+     """One JVM, many documents. Returns [(name, ok, seconds, message)].
+ 
+@@ -544,8 +608,14 @@
+                         "" if good else (msg or "no .docx written")))
+         return res
+     except subprocess.TimeoutExpired:
++        # A KILLED JVM IS NOT A SHARD WITH NOTHING ON DISK. The documents it finished before the
++        # ceiling are complete .docx files that were never merged, and returning here is how they
++        # escaped: no key was written, the next slice's adopt_legacy() issued one, and the merge
++        # never ran on them again. Merge what the JVM did write before returning.
++        _merge_written(srcs, out)
+         return [(os.path.basename(s), False, time.time() - t0, "timed out after 280 s") for s in srcs]
+     except Exception as e:
++        _merge_written(srcs, out)
+         return [(os.path.basename(s), False, time.time() - t0,
+                  "%s: %s" % (type(e).__name__, e)) for s in srcs]
+     finally:
+@@ -645,6 +715,7 @@
+     # excludes TxtWriter.java on purpose; the cache holds the .txt files that fingerprint cannot see.
+     txt_eng = engine_sources("txt") or "unknown"
+     if (st.get("engine") == eng and st.get("txt_engine") == txt_eng
++            and st.get("merge") == _merge_fingerprint()
+             and st.get("documents") == want and have == want):
+         if not quiet:
+             print("  corpus is warm: %d documents, engine %s - nothing to rebuild" % (have, eng))
+@@ -655,6 +726,13 @@
+     if st.get("txt_engine") != txt_eng:
+         why.append("the .txt engine is %s, the cache is %s - a TxtWriter-only change does not move "
+                    "the docx fingerprint" % (txt_eng, st.get("txt_engine") or "unstamped"))
++    # THE STAMP IS THE OTHER DOOR. --ensure never looks at a per-document key: it reads this file and
++    # returns WARM. So a merge-only change that the keys can see is still invisible to the one call a
++    # run actually makes, and the whole per-document fix above would never be reached.
++    if st.get("merge") != _merge_fingerprint():
++        why.append("the merge post-processor is %s, the cache is %s - the cache named every writer "
++                   "of the .docx except the one that writes it last"
++                   % (_merge_fingerprint(), st.get("merge") or "unstamped"))
+     if st.get("documents") != want:
+         why.append("the corpus has %d PDFs, the cache says %s" % (want, st.get("documents")))
+     if have != want:
+@@ -672,7 +750,8 @@
+     print("  .docx cached: %d  in %s" % (have, CACHE))
+     print("  engine      : %s" % engine_now())
+     print("  stamp       : %s" % (json.dumps(st) if st else "none"))
+-    warm = st.get("engine") == engine_now() and st.get("documents") == want and have == want
++    warm = (st.get("engine") == engine_now() and st.get("merge") == _merge_fingerprint()
++            and st.get("documents") == want and have == want)
+     print("  state       : %s" % ("WARM - a run can gate immediately" if warm
+                                   else "COLD - the next --ensure continues from what is on disk, it does not start over"))
+     return 0
