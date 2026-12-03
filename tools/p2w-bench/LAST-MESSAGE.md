@@ -99,6 +99,12 @@
 
 Accounts share 15% of their significant words - a different account (the cut is 50%).
 
+**And it bought the root cause.** Six of my own renders said "no uniform declaration works" but could not say
+why. A sub-agent reading the parser said why in 105 seconds: the cell rectangles are built from
+`pointKey`'s rounded integers, so the page's true geometry is destroyed before the writer sees it and every
+`w:trHeight` value I could pick was scaling an input that already alternated. The next run does not have to
+search for that any more.
+
 ## The txt
 
 | | |
@@ -112,7 +118,10 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*None deployed this run.*
+**Two deployed, and the blocker that said not to is OVERTURNED.** Four rows in `BLOCKERS.md` record
+`delegate_task` returning inline and costing 20–48 minutes of a 90-minute slot. Measured this run: **63.7
+seconds** and **105.2 seconds**, inside the turn as always, but a minute each instead of twenty-four. The rule
+and the platform now agree, so the rule is right again.
 
 ## Timing
 

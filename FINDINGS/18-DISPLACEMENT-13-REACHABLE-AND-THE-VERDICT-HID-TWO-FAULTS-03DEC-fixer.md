@@ -421,3 +421,41 @@ The sub-agent also reported that it could not test the font half at all, because
 are not committed — only four exist in the repo, all under `benchmarks/gverify-stage/`, none of them one of
 these documents. That is correct and it is a real gap: **the font filter in this finding is reproducible only
 from a pod that has converted the corpus**, which is every fixer pod and no auditor.
+
+---
+
+# ROOT CAUSE, found by the second agent and checked here: the cell rectangles are built from the rounded keys
+
+The two arms above could never have worked, and this is why. Read in `PdfToWord.java` at 7859–7873, in
+`intersectionsToCells`:
+
+```java
+long pt = points.get(i);
+float px = keyX(pt), py = keyY(pt);        // 7859 - the ROUNDED point, decoded back out
+…
+cells.add(new float[]{px, py, keyX(rp), keyY(bp)});   // 7873 - the cell is built from rounded values
+```
+
+`mergeEdges`'s `Math.round` at 7791 is only a `HashMap` bucket, and `joinEdgeGroup` copies the floats through —
+so that rounding is harmless. The value-destroying step is **`pointKey` (7803)**, which rounds x and y
+identically, and **`keyX`/`keyY` (7806, 7808)**, which decode those integers back out and hand them to the cell
+rectangle. `rowEdge` (8063) and `colX` (8068) are then read straight off those rectangles.
+
+**So the page's true geometry is destroyed before `DocxWriter` ever sees it**, and no `w:trHeight` value can
+recover it. That is consistent with every arm measured here: six declarations, all worse than the alternating
+one, because the input alternates and the declaration only scales it.
+
+**And the true value is still recoverable where it matters.** The intersection map's slots still hold the
+`Edge` objects, so a mean of the members of each slot returns the page's exact edges — measured by the agent on
+`script-tamil-01.pdf`: rounded `colX` 51, 174, 298, 421, 544 (diffs 123/124/123/123) against a slot mean of
+51.1, 174.4, 297.7, 421.0, 544.3. **The fix starts at `PdfToWord.java:7873`, with 7859 as the same edit for the
+top-left corner: emit the slot mean instead of `keyX`/`keyY`.** That is a mean of data already present, not a
+re-parse and not a new heuristic.
+
+The agent's own caveat, kept: it ran no Java build, so its page numbers come from a Python port fed by
+pdfplumber rules, not from `PDFBox`. The code reading is cited to lines and I checked 7859–7873 by eye; the
+numbers are the agent's. Its full report is `FINDINGS/PAGE-GEOMETRY-IS-QUANTISED-TO-WHOLE-POINTS-03DEC-agent.md`.
+
+**It also hits columns.** The same two lines build `C` and `R`, and `DocxWriter` takes `colX[c+1]-colX[c]` as
+twips — so a page whose columns sit on a uniform non-integer pitch can alternate by a point exactly as the rows
+do. That is a second, independent defect of the same origin and it is why this is worth more than one class.

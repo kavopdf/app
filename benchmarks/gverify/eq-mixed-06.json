@@ -1,0 +1,44 @@
+{
+ "name": "eq-mixed-06",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-03T03:22:13",
+ "passed": 30,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "05_chars_extra",
+  "17_matched_runs",
+  "18_displacement",
+  "26_text_overlap",
+  "34c_span_weight_match",
+  "37_super_subscript",
+  "43_within_10pt_x",
+  "45_char_accuracy",
+  "46_text_crossing_rule",
+  "47_margins",
+  "60_text_column_right_edge"
+ ],
+ "displacement": {
+  "med_dy": 3.1,
+  "worst_dy": 309.2,
+  "med_dx": -0.5,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 187,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 187,
+    "n_out": 89,
+    "budget": 10,
+    "every_run_out": false,
+    "worst_pt": 309.18,
+    "worst_over_tolerance": 81.04
+   }
+  ]
+ },
+ "engine": "e2e92d44fae74de4",
+ "checks": "391531-1796266945"
+}

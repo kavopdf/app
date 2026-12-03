@@ -698,6 +698,22 @@
    "best_failed": 0,
    "best_ids": ""
   },
+  "checkbox-acroform-08": {
+   "best_failed": 0,
+   "best_ids": "-"
+  },
+  "checkbox-blank-05": {
+   "best_failed": 0,
+   "best_ids": "-"
+  },
+  "checkbox-mixed-07": {
+   "best_failed": 0,
+   "best_ids": "-"
+  },
+  "checkbox-ticked-06": {
+   "best_failed": 0,
+   "best_ids": "-"
+  },
   "delivery-challan": {
    "best_failed": 0,
    "best_ids": ""
@@ -705,6 +721,30 @@
   "electricity-bill": {
    "best_failed": 0,
    "best_ids": ""
+  },
+  "eq-display-02": {
+   "best_failed": 3,
+   "best_ids": "t01_word_accuracy t02_position t04_structure"
+  },
+  "eq-fraction-03": {
+   "best_failed": 0,
+   "best_ids": "-"
+  },
+  "eq-inline-01": {
+   "best_failed": 5,
+   "best_ids": "t01_word_accuracy t02_position t04_structure t07_symbol_counts t12_word_invention"
+  },
+  "eq-integral-04": {
+   "best_failed": 5,
+   "best_ids": "t01_word_accuracy t02_position t07_symbol_counts t08_line_order t12_word_invention"
+  },
+  "eq-matrix-05": {
+   "best_failed": 3,
+   "best_ids": "t01_word_accuracy t07_symbol_counts t12_word_invention"
+  },
+  "eq-mixed-06": {
+   "best_failed": 4,
+   "best_ids": "t01_word_accuracy t04_structure t07_symbol_counts t12_word_invention"
   },
   "eway-bill": {
    "best_failed": 0,
@@ -730,6 +770,22 @@
    "best_failed": 0,
    "best_ids": ""
   },
+  "hand-note-mixed-03": {
+   "best_failed": 0,
+   "best_ids": "-"
+  },
+  "hand-note-plain-02": {
+   "best_failed": 0,
+   "best_ids": "-"
+  },
+  "hand-note-ruled-01": {
+   "best_failed": 0,
+   "best_ids": "-"
+  },
+  "hand-note-stamp-04": {
+   "best_failed": 0,
+   "best_ids": "-"
+  },
   "insurance-policy-schedule": {
    "best_failed": 0,
    "best_ids": ""
@@ -749,6 +805,22 @@
   "landscape-page-inside-portrait-document": {
    "best_failed": 0,
    "best_ids": ""
+  },
+  "legal-indian-court-03": {
+   "best_failed": 0,
+   "best_ids": "-"
+  },
+  "legal-lineno-table-04": {
+   "best_failed": 0,
+   "best_ids": "-"
+  },
+  "legal-pleading-us-01": {
+   "best_failed": 0,
+   "best_ids": "-"
+  },
+  "legal-pleading-us-02": {
+   "best_failed": 1,
+   "best_ids": "t08_line_order"
   },
   "magazine-2col-pullquote-spanning": {
    "best_failed": 0,
@@ -825,6 +897,54 @@
   "salary-slip-factory-wages": {
    "best_failed": 0,
    "best_ids": ""
+  },
+  "scan-form-clean-05": {
+   "best_failed": 0,
+   "best_ids": "-"
+  },
+  "scan-form-shadow-06": {
+   "best_failed": 0,
+   "best_ids": "-"
+  },
+  "scan-receipt-07": {
+   "best_failed": 0,
+   "best_ids": "-"
+  },
+  "scan-tilted-08": {
+   "best_failed": 0,
+   "best_ids": "-"
+  },
+  "script-bengali-02": {
+   "best_failed": 2,
+   "best_ids": "t01_word_accuracy t07_symbol_counts"
+  },
+  "script-devanagari-heavy-08": {
+   "best_failed": 2,
+   "best_ids": "t01_word_accuracy t07_symbol_counts"
+  },
+  "script-gujarati-04": {
+   "best_failed": 2,
+   "best_ids": "t01_word_accuracy t07_symbol_counts"
+  },
+  "script-kannada-05": {
+   "best_failed": 2,
+   "best_ids": "t01_word_accuracy t07_symbol_counts"
+  },
+  "script-malayalam-06": {
+   "best_failed": 3,
+   "best_ids": "t01_word_accuracy t04_structure t07_symbol_counts"
+  },
+  "script-mixed-indian-07": {
+   "best_failed": 0,
+   "best_ids": "-"
+  },
+  "script-tamil-01": {
+   "best_failed": 2,
+   "best_ids": "t01_word_accuracy t07_symbol_counts"
+  },
+  "script-telugu-03": {
+   "best_failed": 4,
+   "best_ids": "t01_word_accuracy t02_position t07_symbol_counts t12_word_invention"
   },
   "table-across-page-break-repeated-header": {
    "best_failed": 0,

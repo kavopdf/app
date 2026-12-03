@@ -1,0 +1,21 @@
+{
+ "name": "hand-note-plain-02",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-03T03:25:19",
+ "passed": 41,
+ "total": 42,
+ "failed": [
+  "45_char_accuracy"
+ ],
+ "displacement": {
+  "med_dy": 0.0,
+  "worst_dy": 0,
+  "med_dx": 0.0,
+  "bad_pages": [],
+  "runs_matched": 0,
+  "pages": []
+ },
+ "engine": "e2e92d44fae74de4",
+ "checks": "391531-1796266945"
+}

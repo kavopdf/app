@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/admit-card.pdf",
-  "render": "/scratch/tmp/lo-one-gbx4580d/admit-card.pdf",
+  "render": "/scratch/tmp/lo-one-v53smce0/admit-card.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "2d7332b40254490c",
+  "engine": "e2e92d44fae74de4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,18 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 75
+        "runs_matched": 75,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 72,
+            "n_out": 20,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 3.41,
+            "worst_over_tolerance": 1.5
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -280,5 +291,5 @@
   },
   "document": "admit-card",
   "source_file": "/scratch/work/p2w/corpus/admit-card.pdf",
-  "render_file": "/scratch/tmp/lo-one-gbx4580d/admit-card.pdf"
+  "render_file": "/scratch/tmp/lo-one-v53smce0/admit-card.pdf"
 }

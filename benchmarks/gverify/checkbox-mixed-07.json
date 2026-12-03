@@ -1,0 +1,19 @@
+{
+ "name": "checkbox-mixed-07",
+ "status": "ok",
+ "rc": 0,
+ "at": "2026-12-03T03:21:16",
+ "passed": 42,
+ "total": 42,
+ "failed": [],
+ "displacement": {
+  "med_dy": 2.0,
+  "worst_dy": 3.2,
+  "med_dx": -0.6,
+  "bad_pages": [],
+  "runs_matched": 37,
+  "pages": []
+ },
+ "engine": "e2e92d44fae74de4",
+ "checks": "391531-1796266945"
+}

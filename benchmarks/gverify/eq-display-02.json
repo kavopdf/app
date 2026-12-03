@@ -1,0 +1,42 @@
+{
+ "name": "eq-display-02",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-03T03:21:32",
+ "passed": 32,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "17_matched_runs",
+  "18_displacement",
+  "26_text_overlap",
+  "34c_span_weight_match",
+  "37_super_subscript",
+  "43_within_10pt_x",
+  "45_char_accuracy",
+  "47_margins",
+  "60_text_column_right_edge"
+ ],
+ "displacement": {
+  "med_dy": 1.7,
+  "worst_dy": 78.2,
+  "med_dx": -1.9,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 138,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 138,
+    "n_out": 29,
+    "budget": 7,
+    "every_run_out": false,
+    "worst_pt": 78.21,
+    "worst_over_tolerance": 20.5
+   }
+  ]
+ },
+ "engine": "e2e92d44fae74de4",
+ "checks": "391531-1796266945"
+}

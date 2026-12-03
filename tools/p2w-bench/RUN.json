@@ -7,5 +7,14 @@
  "attempts": 1,
  "kept": 0,
  "agents": [],
- "docs_improved": 0
+ "attempts": 1,
+ "class": "",
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
+ "needs_human": 0,
+ "obstacles_cleared": 0,
+ "started": "09:23",
+ "started_ts": 1796270005.9681983
 }

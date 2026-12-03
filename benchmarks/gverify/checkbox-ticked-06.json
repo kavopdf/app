@@ -1,0 +1,34 @@
+{
+ "name": "checkbox-ticked-06",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-03T03:24:11",
+ "passed": 40,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "59_shape_anchor"
+ ],
+ "displacement": {
+  "med_dy": 2.2,
+  "worst_dy": 6.6,
+  "med_dx": -0.5,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 43,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 43,
+    "n_out": 10,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 6.57,
+    "worst_over_tolerance": 2.45
+   }
+  ]
+ },
+ "engine": "e2e92d44fae74de4",
+ "checks": "391531-1796266945"
+}

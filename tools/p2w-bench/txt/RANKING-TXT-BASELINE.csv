@@ -213,3 +213,33 @@ table-with-rotated-header,10,10,0,2,-
 text-held-twice-shadow-text,10,10,0,2,-
 two-tables-stacked-with-no-gap,10,10,0,2,-
 very-long-single-column-table,11,11,0,1,-
+checkbox-acroform-08,7,7,0,5,-
+checkbox-blank-05,7,7,0,5,-
+checkbox-mixed-07,9,9,0,3,-
+checkbox-ticked-06,9,9,0,3,-
+eq-display-02,9,6,3,3,t01_word_accuracy t02_position t04_structure
+eq-fraction-03,9,9,0,3,-
+eq-inline-01,8,3,5,4,t01_word_accuracy t02_position t04_structure t07_symbol_counts t12_word_invention
+eq-integral-04,9,4,5,3,t01_word_accuracy t02_position t07_symbol_counts t08_line_order t12_word_invention
+eq-matrix-05,9,6,3,3,t01_word_accuracy t07_symbol_counts t12_word_invention
+eq-mixed-06,9,5,4,3,t01_word_accuracy t04_structure t07_symbol_counts t12_word_invention
+hand-note-mixed-03,0,0,0,12,-
+hand-note-plain-02,0,0,0,12,-
+hand-note-ruled-01,0,0,0,12,-
+hand-note-stamp-04,0,0,0,12,-
+legal-indian-court-03,8,8,0,4,-
+legal-lineno-table-04,7,7,0,5,-
+legal-pleading-us-01,8,8,0,4,-
+legal-pleading-us-02,8,7,1,4,t08_line_order
+scan-form-clean-05,0,0,0,12,-
+scan-form-shadow-06,0,0,0,12,-
+scan-receipt-07,0,0,0,12,-
+scan-tilted-08,0,0,0,12,-
+script-bengali-02,9,7,2,3,t01_word_accuracy t07_symbol_counts
+script-devanagari-heavy-08,9,7,2,3,t01_word_accuracy t07_symbol_counts
+script-gujarati-04,10,8,2,2,t01_word_accuracy t07_symbol_counts
+script-kannada-05,8,6,2,4,t01_word_accuracy t07_symbol_counts
+script-malayalam-06,8,5,3,4,t01_word_accuracy t04_structure t07_symbol_counts
+script-mixed-indian-07,9,9,0,3,-
+script-tamil-01,9,7,2,3,t01_word_accuracy t07_symbol_counts
+script-telugu-03,8,4,4,4,t01_word_accuracy t02_position t07_symbol_counts t12_word_invention

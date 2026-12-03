@@ -112,7 +112,10 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18-AG-01` | independently verify that exactly 20 documents fail  | 09:03 | - | - |
+| `18-AG-02` | does the whole-point quantisation of page geometry r | 09:03 | - | - |
 
 ## Timing
 

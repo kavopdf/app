@@ -1,0 +1,44 @@
+{
+ "name": "eq-matrix-05",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-03T03:22:00",
+ "passed": 30,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "05_chars_extra",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "26_text_overlap",
+  "34c_span_weight_match",
+  "38_list_markers",
+  "43_within_10pt_x",
+  "45_char_accuracy",
+  "47_margins",
+  "60_text_column_right_edge"
+ ],
+ "displacement": {
+  "med_dy": 5.6,
+  "worst_dy": 302.0,
+  "med_dx": -0.4,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 123,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 123,
+    "n_out": 82,
+    "budget": 7,
+    "every_run_out": false,
+    "worst_pt": 301.98,
+    "worst_over_tolerance": 79.16
+   }
+  ]
+ },
+ "engine": "e2e92d44fae74de4",
+ "checks": "391531-1796266945"
+}

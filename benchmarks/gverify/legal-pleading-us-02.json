@@ -1,0 +1,46 @@
+{
+ "name": "legal-pleading-us-02",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-03T03:22:42",
+ "passed": 38,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "18_displacement",
+  "27_text_off_page",
+  "45_char_accuracy"
+ ],
+ "displacement": {
+  "med_dy": 0.9,
+  "worst_dy": 75.3,
+  "med_dx": 0.2,
+  "bad_pages": [
+   0,
+   1
+  ],
+  "runs_matched": 80,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 47,
+    "n_out": 10,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 5.27,
+    "worst_over_tolerance": 1.26
+   },
+   {
+    "page": 2,
+    "runs": 33,
+    "n_out": 33,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 75.33,
+    "worst_over_tolerance": 21.52
+   }
+  ]
+ },
+ "engine": "e2e92d44fae74de4",
+ "checks": "391531-1796266945"
+}

@@ -81,9 +81,21 @@ public class ConvertAll {
                 // An empty Result is not a conversion. It means the fonts did not load,
                 // or the page really holds nothing - and either way a .docx with no
                 // paragraphs must not be counted as a success.
-                if (r.paragraphCount() == 0) {
+                // AN EMPTY RESULT IS NOT A CONVERSION - BUT A SCANNED PAGE IS NOT AN EMPTY RESULT.
+                //
+                // This read `if (r.paragraphCount() == 0)` and called that a failure. Measured
+                // 03 Dec on the eight image-only documents added that day: every one produced a
+                // .docx carrying the whole page as an image - hand-note-ruled-01 came out 8.7 MB
+                // with word/media/image1.png at 2481x3507, and soffice renders it to a 1.3 MB PDF
+                // without complaint. The conversion worked. The check was counting paragraphs and
+                // a page that is one photograph has none.
+                //
+                // So the question is whether the .docx carries anything at all: paragraphs OR
+                // images. A page with neither is the failure this guard is for - the fonts did not
+                // load, or the page really holds nothing.
+                if (r.paragraphCount() == 0 && r.report.images == 0) {
                     System.err.println("EMPTY  " + in.getName()
-                            + " - no paragraphs, so this conversion did not work");
+                            + " - no paragraphs and no images, so this conversion did not work");
                     bad++;
                     continue;
                 }
