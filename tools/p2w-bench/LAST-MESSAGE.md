@@ -83,18 +83,6 @@ search for that any more.
 
 ## Subagents
 
-*None deployed this run.*
-
-## Subagents
-
-*None deployed this run.*
-
-## Subagents
-
-*None deployed this run.*
-
-## Subagents
-
 **Two deployed, and the blocker that said not to is OVERTURNED.** Four rows in `BLOCKERS.md` record
 `delegate_task` returning inline and costing 20–48 minutes of a 90-minute slot. Measured this run: **63.7
 seconds** and **105.2 seconds**, inside the turn as always, but a minute each instead of twenty-four. The rule
