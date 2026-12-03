@@ -527,15 +527,10 @@
  ],
  "run": {
   "started": "03:23",
-  "ended": null,
-  "ended_how": null
+  "ended": "03:54",
+  "ended_how": "released"
  },
  "history": [
-  {
-   "at": "05:38",
-   "how": "forced",
-   "plan": ""
-  },
   {
    "at": "06:43",
    "how": "forced",
@@ -630,6 +625,11 @@
    "at": "02:39",
    "how": "released",
    "plan": ""
+  },
+  {
+   "at": "03:54",
+   "how": "released",
+   "plan": "18_displacement: build the w:after arm, score it in Google, refuse it on 362, revert, close the !cellPlaced carry-over"
   }
  ],
  "next_class": "table-with-no-header-row",
