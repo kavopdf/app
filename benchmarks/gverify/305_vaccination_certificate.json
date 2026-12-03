@@ -2,7 +2,7 @@
  "name": "305_vaccination_certificate",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T00:07:40",
+ "at": "2026-12-03T00:10:45",
  "passed": 42,
  "total": 47,
  "failed": [
