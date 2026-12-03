@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-04 03:59
+# Fixer report - 2026-12-04 04:36
 
 ```
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 03:59 → running IST · 0 min**
+**04 Dec 2026 · slot 04:36 → running IST · 6 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -16,8 +16,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - run window: RUN.json says this run began at 04:36 vs TIMELINE.jsonl records the claim at 03:59, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -27,15 +27,78 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (1 still open), not a new class |
+| Working on | `-` - the pending list is empty, so this is a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 04:36 | **lead** | 0/5 | Mechanism proven, fix not committable this slot. Excluded in Google with numbers: right tab stop inert (313: 480.14 -> 480.71, the +0.57 is the appended space's own advance, scales with size), w:ind w |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Nothing was kept, and for once that is not a story about a class that would not move. It is a story about
+> a class whose mechanism is now closed in four directions, and about the gate that stands between the one
+> remaining fix and the corpus.
+>
+> Four constructs were measured in Google on 313_power_of_attorney and excluded, each by its own probe:
+>
+> 1. A right-aligned tab stop. Four variants, one change each - the stop at 595.30, 540.60 and 538.63 pt,
+>    with and without `w:ind w:right`, with `w:jc` both and left. Every variant lands at 480.71 pt against
+>    a baseline of 480.14 and a source of 538.63. The +0.57 is the advance of the appended run's own
+>    space: it scales with the run's size (10 pt gives +0.30) and is uniform on all 30 body lines. Google
+>    turns `<w:tab/>` into `U+200B` that advances like a space - 3.06 pt where the widest line needed
+>    260.06. The tab stop's position is inert.
+>
+> 2. `w:ind w:right`, already excluded by the run before this one, re-confirmed inside variant C: 1094 tw
+>    asking for 540.60 pt renders identically to no indent.
+>
+> 3. An embedded TrueType face - the construct the check is named after, and the one nobody had actually
+>    built. DejaVu Serif regular/bold/italic/boldItalic, ECMA-376 obfuscation, `w:embedRegular` and
+>    `w:fontKey` in a new `word/fontTable.xml`. The obfuscation round-trips byte-identically, and
+>    LibreOffice draws the embedded face: `DejaVuSerif`, right edge 539.85 pt, within 1.2 pt of the
+>    source's 538.63. Google draws `ArialMT` at 477.66 pt and returns the same 41/42, check 60 only, as
+>    the identical file with no font parts at all. The package is valid and reaches the renderer that
+>    honours it; Google's import drops it.
+>
+> 4. So the right edge is set by the face Google draws and by nothing else, and Google has no DejaVu Serif:
+>    it substitutes Arial, whose advances are 1.151x narrower (fontTools, 78 characters,
+>    unitsPerEm-normalised). 58 documents fail check 60; 29 of them are DejaVu-dominant.
+>
+> The fix that follows from that is two lines in `DocxWriter.BASE14` - `dejavuserif -> Verdana`, the same
+> shape as the existing Liberation entries - and it is real, measured against the pipeline's own ink metric
+> rather than against the check it is meant to move: the Google export's share@5px goes 0.8266 -> 0.9432 on
+> 313 and 0.8318 -> 0.9517 on 321. Eleven and twelve points of ink landing where the source's ink lands,
+> page-wide. Verdana over Arial is 1.157 measured in Google; DejaVu Serif over Arial is 1.151 by fontTools.
+> Half a percent apart - closer than the `liberationserif -> timesnewroman` entry already in the table is to
+> anything measured here.
+>
+> It is not committed, and the reason is a measurement, not a shortage of time. This box has no Verdana:
+> `fc-match Verdana` resolves to Noto Sans, which is 1.056x Arial against DejaVu Serif's 1.151 - eight
+> percent narrower than the source, where LibreOffice today draws DejaVu Serif exactly. So the same two
+> lines that gain 11.7 points in the renderer the user opens lose eight percent of width in the proxy, and
+> `regress.py --check` refuses a document that gets worse in either. One `w:rFonts` string has to serve two
+> renderers whose font catalogues are disjoint, and no single value serves both. The charter already says
+> which side is the truth - Google is, and LibreOffice is "a proxy that hides what the phone shows" - but
+> turning that sentence into a gate decision is not a two-line commit, and committing the engine change
+> without it would have been a change the gate refuses for a reason nobody had written down.
+>
+> The second cost is check 53, and it is worth stating plainly because it is the interesting finding: 53
+> passes when the .docx declares the face Google destroys (82.66% ink) and fails when it declares the face
+> Google reproduces (94.32%). Its comment says its purpose is "whether the metrics ... survive". On this
+> corpus the declared name is anti-correlated with that, because the engine's only lever over Google's
+> metrics is the name it declares.
+>
+> What the run bought: the mechanism, closed in four directions with numbers; the population sized (58 fail,
+> 5 blocked by 60 alone, 29 DejaVu-dominant); the candidate fix measured in Google and in the independent
+> metric; and the wall named precisely, so the next run spends its slot on a decision instead of on another
+> probe of a tab stop.
 
 ### The run before this one said
 
+>
+>
 > Nothing was kept because the one patch that worked in the proxy was measured in the truth renderer
 > and moved zero documents there. The run's value is the exclusion, and it is sharp: Google Docs reads
 > a paragraph's LEFT edge in points and ignores its RIGHT edge entirely.
@@ -137,11 +200,13 @@
 >
 > Accounts share 18% of their significant words - a different account (the cut is 50%).
 
+Accounts share 19% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.4 h ago** |
+| Measured | **2.1 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -150,18 +215,29 @@
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `60_tA-01` | does a right-aligned w:tabs tab stop move the drawn  | 04:35 | - | not recorded |
+| `60_tB-02` | which declared family makes a line end at the source | 04:35 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 03:59 → running · 0 min |
+| Slot window | 04:36 → running · 6 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 4 |
+| Tool beats | 21 |
 | Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **0 min** | `###` |
+| build - compiling the engine | **4 min** | `##############` |
+| record - attempt, handoff, class rows | **1 min** | `####` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -174,7 +250,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 1 item(s) you can close - run pending.py and take them in its order before the class below. 60_text_column_right_edge: STOP writing paragraph properties - measured, Google ignores both w:jc=distribute and w:ind w:right (right edge 477.66 pt identical to the hundredth on 313 with either). The line ends where Google's substituted face runs out of text, 60.97 pt short of the source. Next test: a right-aligned w:tabs tab stop, which the engine already emits for right-aligned numbers, plus 53_embedded_faces - does Google honour a right tab on import? Second lead, 18_displacement: the residual on table-with-no-header-row is ABOVE the table (header 'Vehicle log sheet', 'Page 1 of 1', intro line, all +3.99 pt) - do not spend another slot on the row ladder.
+DECIDE, do not re-measure: 60's mechanism is proven (FINDINGS/FACE-SUBSTITUTION-AND-60-04DEC-fixer.md). The only open question is whether a face change that gains 11.7 pts of share@5px in Google and loses 8% of width in the LibreOffice proxy is a regression at all. If the answer is no: add dejavuserif->Verdana to DocxWriter.BASE14 (DocxWriter.java:7600, two lines, same shape as the Liberation entries), add dejavuserif->verdana to verify_google.SAME_FACE (metric ratio 1.151 vs 1.157 measured), rebuild, probe 302/313/316/321/370 - the five documents blocked by 60 alone - then screen, ratchet, regress. Expect 5 clean documents. If the answer is yes, park 60 with these numbers and take 18_displacement instead: 21 documents are blocked by it alone, four times the leverage.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

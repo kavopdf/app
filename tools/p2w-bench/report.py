@@ -1861,6 +1861,13 @@ def main(argv):
         _m = re.search(r'PENDING \((\d+)\)', _r.stdout or '')
         if _m:
             _pend = int(_m.group(1))
+        elif re.search(r'NOTHING PENDING', _r.stdout or ''):
+            # pending.py's EMPTY case prints "NOTHING PENDING - a new class may be taken." and exits 0.
+            # The pattern above only matched the NON-empty form, so a clean gate was reported as
+            # "the pending list could not be read" - measured 04 Dec on a run whose pending.py
+            # printed NOTHING PENDING and exited 0. An unreadable list and an empty list are
+            # different states and only one of them is a fault.
+            _pend = 0
         else:
             _why = 'pending.py printed no PENDING line (exit %d)' % _r.returncode
     except Exception as _e:
