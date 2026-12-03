@@ -2392,3 +2392,35 @@
 {"t": 1796292588.4158032, "ist": "15:39:48", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796292588.8698277, "ist": "15:39:48", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796292590.918705, "ist": "15:39:50", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796293258.1452985, "ist": "15:50:58", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796293258.3407037, "ist": "15:50:58", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796293258.4671576, "ist": "15:50:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796293262.344277, "ist": "15:51:02", "ev": "beat", "d": "claimed, reading charter"}
+{"t": 1796293273.1799798, "ist": "15:51:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796293276.564616, "ist": "15:51:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796293283.2735426, "ist": "15:51:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796294725.5049887, "ist": "16:15:25", "ev": "beat", "d": "building the converted corpus (cold pod), regress --check"}
+{"t": 1796294980.3998404, "ist": "16:19:40", "ev": "beat", "d": "pod-prep: corpus + jdk + engine"}
+{"t": 1796295102.4121828, "ist": "16:21:42", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796295137.6119573, "ist": "16:22:17", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796295140.2982867, "ist": "16:22:20", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796295142.5242028, "ist": "16:22:22", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796295200.4202454, "ist": "16:23:20", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1796295203.4020526, "ist": "16:23:23", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1796295205.9114137, "ist": "16:23:25", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1796295208.4187992, "ist": "16:23:28", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1796295211.1046934, "ist": "16:23:31", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1796295261.10103, "ist": "16:24:21", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
+{"t": 1796295272.9146926, "ist": "16:24:32", "ev": "beat", "d": "corpus conversion slice 2"}
+{"t": 1796295383.5118146, "ist": "16:26:23", "ev": "beat", "d": "corpus-slice: 10 of 90 converted"}
+{"t": 1796295455.4026024, "ist": "16:27:35", "ev": "beat", "d": "corpus-slice: 20 of 90 converted"}
+{"t": 1796295456.5237408, "ist": "16:27:36", "ev": "beat", "d": "corpus-slice: 30 of 90 converted"}
+{"t": 1796295457.7981107, "ist": "16:27:37", "ev": "beat", "d": "corpus-slice: 40 of 90 converted"}
+{"t": 1796295458.7012982, "ist": "16:27:38", "ev": "beat", "d": "corpus-slice: 50 of 90 converted"}
+{"t": 1796295459.5015504, "ist": "16:27:39", "ev": "beat", "d": "corpus-slice: 60 of 90 converted"}
+{"t": 1796295471.1314416, "ist": "16:27:51", "ev": "beat", "d": "corpus-slice: 70 of 90 converted"}
+{"t": 1796295473.7644408, "ist": "16:27:53", "ev": "beat", "d": "corpus-slice: 80 of 90 converted"}
+{"t": 1796295473.9269533, "ist": "16:27:53", "ev": "beat", "d": "corpus-slice: 90 of 90 converted"}
+{"t": 1796295656.237305, "ist": "16:30:56", "ev": "beat", "d": "LibreOffice page-count probe on the 8 refused docs"}
+{"t": 1796296273.3545802, "ist": "16:41:13", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796296284.0326009, "ist": "16:41:24", "ev": "beat", "d": "attempt.py: recording an attempt"}
