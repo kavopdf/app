@@ -360,3 +360,40 @@ the constant without arithmetic that merely matches the symptom.
 
 What a run should NOT do next: re-derive 350 or 360 from the existing note and rebuild. Both were measured
 this run and both are wrong for this document.
+
+## The calibration probe: five declarations, and the alternating one wins
+
+The note above says the settling measurement is a declaration probe on this document with this cell box.
+It was run. Every arm is `table-with-no-header-row` with **only** the ten rows declared 370 changed — the
+sixteen rows at 350 and every `w:before` and `w:line` are byte-identical — uploaded, made into a Doc,
+exported and scored in Google.
+
+| arm | the ten rows declare | line 3 dy | last line dy | footer dy | **table span** | `n_out` | budget |
+|:--|:--|--:|--:|--:|--:|--:|--:|
+| **control** | **370** | −1.77 | +3.78 | +4.04 | **+5.81** | **28** | 11 |
+| cal355 | 355 | −1.77 | −3.72 | −3.46 | −1.69 | 132 | 11 |
+| cal360 | 360 | −1.77 | −3.72 | −3.46 | −1.69 | 132 | 11 |
+| cal365 | 365 | −1.77 | −3.72 | −3.46 | −1.69 | 132 | 11 |
+| arm A | 358 (every row) | — | — | — | — | 116 | 11 |
+| arm B | 350 (every row) | −1.77 | −11.22 | −10.96 | −9.19 | 188 | 11 |
+
+Two things this settles:
+
+1. **The declaration→laid-height mapping is a step function, not a line.** 355, 360 and 365 produce
+   *byte-identical* renders (−1.69 span, `n_out` 132, `worst_pt` 4.32 to two decimals). So there is no
+   "interpolate between 350 and 370" — Google quantises the declaration, and only a few rungs exist.
+2. **The alternating 350/370 is the best of all six arms.** Every uniform declaration tried — the average,
+   the minimum, and the three rungs between them — is worse, by a factor of 4 to 7 in `n_out`.
+
+So the 18.0/19.0 alternation is *not* a defect that uniformising repairs. It is a ±0.5 pt jitter that
+partially cancels: the rows declared short and the rows declared tall push the page's lines in opposite
+directions, and the net drift over 26 rows is 5.8 pt instead of the 26 × 0.5 = 13 pt a uniform overshoot
+would give. A uniform value has no cancellation and fails far worse.
+
+**That closes the whole "the row pitch is a rounding artefact, so make it uniform" family**, on six
+measured Google renders of one document. The next run should not reopen it without a new mechanism.
+
+The remaining 5.8 pt is real and it is still worth ~13 documents. It needs a construct that reduces the
+amplitude of the jitter — not one that removes it — or a cell-box change that moves the text inside each
+row by the same amount. The acceptance test is unchanged and is now cheap: any candidate must beat
+`n_out` 28 on this document before it is worth a corpus pass.
