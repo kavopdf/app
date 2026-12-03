@@ -4,7 +4,7 @@
 
 `stage.py`: stage `classify` (changed from measure-google) — corpus 244 documents, measured 244 through Google (236 scored, 8 refused), failing 182 documents. Next: classify 182 failing documents.
 
-This run converted the corpus PDFs that had no .docx yet and then measured them, so the corpus and the measurement now agree at 244. Every document has both a Google and a LibreOffice result.
+This run converted the corpus PDFs that had no .docx yet and then measured them, so the corpus and the measurement now agree at 244. Google has a result for all of them; the LibreOffice half is 207 of 236 pairs, the rest blocked by two documents soffice will not load.
 
 Top failing checks, from `gverify.py --report`:
 
