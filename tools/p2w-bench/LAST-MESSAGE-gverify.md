@@ -1,22 +1,30 @@
-# Google verification — capability table regenerated, stage is `classify`
+# Google verify - run report
 
-**Stage: `classify`.** The Google side is complete — 244 measured, 236 scored, 8 refused on page count.
-54 pass every check offered, 182 fail at least one. This run cleared the stale LibreOffice backlog, wrote
-the capability table to `benchmarks/GOOGLE-VS-LIBREOFFICE.md`, and committed and pushed it. Measuring is
-finished for this cron; the classifier cron takes the 182 failing documents from here.
+**Stage was `classify`. The class table was older than the Google results, so this run regenerated it and stopped. The stage is now `fix`.** No document was measured this run, and no engine code was touched.
 
-## Both halves on one engine
+## What the evidence said
 
-The LibreOffice column was behind the engine in the tree when the run started. Five stale sweeps brought
-it to 235 of 236 pairs on `e2e92d44fae74de4`; Google is 236 of 236. One document still has no LibreOffice
-result on the current engine, so read its row as Google-only.
-
-| renderer | pass every check offered |
+| | |
 |---|---:|
-| LibreOffice | 94 of 236 |
-| Google Docs | 54 of 236 |
+| corpus | 244 documents |
+| measured through Google | 244 |
+| scored | 236 |
+| refused (page count) | 8 |
+| pass every check offered | 54 |
+| fail at least one check | 182 |
 
-## Where the two renderers disagree
+The capability table itself was already current: `gverify.py --matrix` output is byte-identical to the committed `benchmarks/GOOGLE-VS-LIBREOFFICE.md`, so there was nothing to rewrite there. What was stale was `benchmarks/DEFECT-CLASSES-GOOGLE.md` - the file `classpick.py` and `round.py` read - so that is what `classify_google.py` rebuilt from the 244 committed pairs and what was committed.
+
+## The pair, by renderer
+
+| | LibreOffice | Google Docs |
+|---|---:|---:|
+| pass every check offered | 94 | 54 |
+| pairs on the engine in the tree | 235 | 236 |
+
+Both halves are on engine `e2e92d44fae74de4`. Google is stricter on nearly every check that separates them, which is the whole point of measuring through the renderer the users open.
+
+## The checks that cost the most documents in Google
 
 | check | LibreOffice fails | Google fails |
 |---|---:|---:|
@@ -25,17 +33,15 @@ result on the current engine, so read its row as Google-only.
 | `60_text_column_right_edge` | 23 | 58 |
 | `59_shape_anchor` | 41 | 54 |
 | `45_char_accuracy` | 10 | 48 |
-| `17_matched_runs` | 7 | 41 |
 | `47_margins` | 28 | 41 |
+| `17_matched_runs` | 7 | 41 |
 | `13_text_colours` | 1 | 32 |
-| `26_text_overlap` | 10 | 27 |
-| `43_within_10pt_x` | 16 | 23 |
-| `44_header_footer` | 1 | 22 |
-| `27_text_off_page` | 2 | 19 |
 
-The four constructs Google drops and LibreOffice keeps outright: `32_stroke_lines` (4 documents),
-`61_blank_not_filled` (2), `31_pages_lost_their_text` (1). Google honours one LibreOffice does not:
-`14_filled_shapes` (4). Thirteen checks fail the same count in both renderers and belong to neither
-renderer's column.
+## Constructs only one renderer honours
 
-No engine code was touched. The table is the deliverable; the fixer acts on it.
+LibreOffice honours and Google drops: `32_stroke_lines` (4 documents), `61_blank_not_filled` (2), `31_pages_lost_their_text` (1).
+Google honours and LibreOffice drops: `14_filled_shapes` (4).
+
+## Next
+
+The stage is `fix`. One class at a time, smallest first, one construct per measurement. The class table now ranks by the Google gap, so `classpick.py` aims at a corpus that exists rather than yesterday's.
