@@ -87,3 +87,40 @@ The first patch version had no slack and cut the last glyph: `26_text_overlap` f
 wrapped lines) and 321 (8). A 2 pt `EDGE_SLACK_TW` removed it. That is category 3 - the construct
 reached the output, the renderer honoured it, and the number was wrong - and it was measured in the
 proxy, which is the only place it ever worked.
+
+## Second probe: `w:ind w:right` is not honoured either
+
+One more arm isolates the variable. The same patched `313_power_of_attorney.docx` was edited in
+place - all 7 `w:jc w:val="distribute"` rewritten to `w:jc w:val="both"`, nothing else touched
+(`w:ind w:right="1094"` tw = 54.7 pt stays on the patched paragraphs) - re-uploaded, converted and
+exported by Google Docs. The PDF is a different file (md5 `47692c8e…` vs `e8bd4a9a…`), so the change
+reached the render.
+
+The right edge did not move. Not by a hundredth of a point:
+
+| render | max x1 (pt) | p99 x1 |
+|:--|--:|--:|
+| source PDF | **538.63** | 538.63 |
+| patched, `w:jc="distribute"` | **477.66** | 477.66 |
+| variant, `w:jc="both"` | **477.66** | 477.66 |
+
+Both Google renders stop the body text at **477.66 pt** against a page that draws it at 538.63 - a
+shortfall of **60.97 pt** - while the declared `w:ind w:right` asks for a boundary at
+595.28 − 54.7 = **540.6 pt**. Google honours neither the boundary nor the alignment.
+
+**So `60_text_column_right_edge` is not an edge question in Google at all.** The line ends where the
+face Google resolves happens to run out of text. The engine states a left edge in points and a right
+edge in points and Google reads only the left one; everything to the right of it is arithmetic in a
+font that is not the font the page was drawn with.
+
+This narrows the class to exactly two routes, and rules out the whole family that states geometry:
+
+1. **Make Google resolve a face with the source's advances** (`53_embedded_faces` passes on 313
+   today, so the engine already declares the right font and Google substitutes anyway - which is
+   itself the open question).
+2. **Change the text so it fills the line under the substituted face** - i.e. accept the face and
+   adjust the run, which is `w:spacing` (ignored) or a real space/tab character (changes the text,
+   so `05_chars_extra` becomes the risk).
+
+Nothing that writes a number into the paragraph properties can clear it. That is now measured, not
+assumed.
