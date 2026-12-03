@@ -1,0 +1,57 @@
+# 04_chars_missing: count CHARACTERS by ink, not glyph instances
+#
+# PROVED 03 Dec by the 04chars subagent, and re-verified locally by the agent:
+#   script-kannada-05  glyph-instances 1028  ink-collapsed 988  (40 phantom duplicates)
+#   script-tamil-01    glyph-instances  788  ink-collapsed 788  (0 - its loss is REAL)
+#
+# Two glyphs sharing a codepoint AND an origin are ONE character a reader sees. The source
+# page draws some marks twice at the same point (normal in Indic shaping), and the engine
+# writes them once, so today's per-glyph count charges a CORRECT document for its own
+# source's duplication - 181 glyph instances over 5 documents.
+#
+# This is a BUG FIX, not a threshold change. It removes false positives and keeps every
+# true positive: script-tamil-01 still fails, because its two missing consonants are not
+# duplicates.
+#
+# DOES NOT touch 04's verdict direction, and does NOT add or remove a check key.
+#
+# VERIFICATION STILL REQUIRED before landing: a full 244 re-measurement, because every
+# stored 04 verdict was produced by the per-glyph count. Do not land on a sample.
+#
+--- a/tools/p2w-bench/verify_google.py
++++ b/tools/p2w-bench/verify_google.py
+@@ -5035,9 +5035,27 @@
+-    s_chars = collections.Counter(norm_text(s_text))
+-    g_char_count = collections.Counter(norm_text(g_text))
++    # A CHARACTER IS ONE THING A READER SEES AT ONE POINT, NOT ONE GLYPH THE EXTRACTOR EMITS.
++    # Two glyphs sharing a codepoint AND an origin are one character. Measured 3 Dec on the
++    # corpus: script-kannada-05 carries 1028 glyph instances but 988 distinct ink points - 40
++    # phantom duplicates - and the engine writes them once, so a per-glyph count charged a
++    # CORRECT document for its own source's duplication (181 instances over 5 documents).
++    # This does NOT silence anything: script-tamil-01 collapses 788 -> 788 and still fails,
++    # because its two missing consonants are real (see FINDINGS/TXT-12-...-03DEC-agent.md).
++    def _ink_chars(pdf_path):
++        c = collections.Counter()
++        if not pdf_path:
++            return c
++        try:
++            import fitz as _fz
++            for _i, _pg in enumerate(_fz.open(pdf_path)):
++                for _b in _pg.get_text("rawdict")["blocks"]:
++                    if _b.get("type") != 0:
++                        continue
++                    for _ln in _b.get("lines", []):
++                        for _sp in _ln.get("spans", []):
++                            for _ch in _sp.get("chars", []):
++                                _t = _ch.get("c", "")
++                                if _t.strip():
++                                    c[( _i, _t,
++                                        round(_ch["origin"][0], 1),
++                                        round(_ch["origin"][1], 1))] = 1
++        except Exception:
++            return collections.Counter(norm_text(s_text))
++        return collections.Counter(k[1] for k in c)
++    s_chars = _ink_chars(src_path) or collections.Counter(norm_text(s_text))
++    g_char_count = _ink_chars(gd_path) or collections.Counter(norm_text(g_text))
+     chars_missing = s_chars - g_char_count
+     checks["04_chars_missing"] = (0, sum(chars_missing.values()), not chars_missing)
