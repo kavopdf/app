@@ -2795,6 +2795,21 @@
 {"t": 1796306060.390746, "ist": "19:24:20", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796306060.9742076, "ist": "19:24:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796306063.6022274, "ist": "19:24:23", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796306451.4830341, "ist": "19:30:51", "ev": "beat", "d": "gverify: measuring 68_journal_wide_table_spanning through Google (1 remaining)"}
+{"t": 1796306734.04539, "ist": "19:35:34", "ev": "beat", "d": "corpus-slice: 10 of 132 converted"}
+{"t": 1796306745.8338954, "ist": "19:35:45", "ev": "beat", "d": "corpus-slice: 20 of 132 converted"}
+{"t": 1796306749.6246567, "ist": "19:35:49", "ev": "beat", "d": "corpus-slice: 30 of 132 converted"}
+{"t": 1796306752.4105783, "ist": "19:35:52", "ev": "beat", "d": "corpus-slice: 40 of 132 converted"}
+{"t": 1796306755.2283268, "ist": "19:35:55", "ev": "beat", "d": "corpus-slice: 50 of 132 converted"}
+{"t": 1796306860.1520972, "ist": "19:37:40", "ev": "beat", "d": "corpus-slice: 60 of 132 converted"}
+{"t": 1796306861.8146098, "ist": "19:37:41", "ev": "beat", "d": "corpus-slice: 70 of 132 converted"}
+{"t": 1796306864.0980086, "ist": "19:37:44", "ev": "beat", "d": "corpus-slice: 80 of 132 converted"}
+{"t": 1796306865.8877726, "ist": "19:37:45", "ev": "beat", "d": "corpus-slice: 90 of 132 converted"}
+{"t": 1796306868.0499232, "ist": "19:37:48", "ev": "beat", "d": "corpus-slice: 100 of 132 converted"}
+{"t": 1796306892.8425934, "ist": "19:38:12", "ev": "beat", "d": "corpus-slice: 110 of 132 converted"}
+{"t": 1796306896.163921, "ist": "19:38:16", "ev": "beat", "d": "corpus-slice: 120 of 132 converted"}
+{"t": 1796306896.4429479, "ist": "19:38:16", "ev": "beat", "d": "corpus-slice: 130 of 132 converted"}
+{"t": 1796306896.7337034, "ist": "19:38:16", "ev": "beat", "d": "corpus-slice: 132 of 132 converted"}
 {"t": 1796306207.1875138, "ist": "19:26:47", "ev": "beat", "d": "independent re-measure of the cell-raise blast radius (slot held by another run)"}
 {"t": 1796306431.35471, "ist": "19:30:31", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796306433.3002007, "ist": "19:30:33", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

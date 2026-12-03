@@ -2,20 +2,32 @@
  "name": "bus-timetable-station-left-times-right",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T13:42:35",
+ "at": "2026-12-03T14:08:58",
  "passed": 41,
  "total": 42,
  "failed": [
-  "46_text_crossing_rule"
+  "18_displacement"
  ],
  "displacement": {
-  "med_dy": 1.1,
-  "worst_dy": 3.0,
+  "med_dy": 4.2,
+  "worst_dy": 5.9,
   "med_dx": 0.2,
-  "bad_pages": [],
+  "bad_pages": [
+   0
+  ],
   "runs_matched": 177,
-  "pages": []
+  "pages": [
+   {
+    "page": 1,
+    "runs": 177,
+    "n_out": 155,
+    "budget": 9,
+    "every_run_out": false,
+    "worst_pt": 5.87,
+    "worst_over_tolerance": 2.62
+   }
+  ]
  },
- "engine": "14a068c5d68e6ea3",
- "checks": "393514-1796302180"
+ "engine": "e2e92d44fae74de4",
+ "checks": "393514-1796306098"
 }
