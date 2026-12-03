@@ -2141,3 +2141,4 @@
 {"t": 1796286093.1251106, "ist": "13:51:33", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796286093.2180958, "ist": "13:51:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796286093.615944, "ist": "13:51:33", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1796288695.7572434, "ist": "14:34:55", "ev": "beat", "d": "gverify: stage classify - filling 1-doc LibreOffice backlog, then capability table"}
