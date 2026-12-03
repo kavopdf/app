@@ -55,5 +55,10 @@ mein nahi hua.
    agla run sochega corpus poora naapa hua hai.
 2. **LO restamp ka poora size 149 hai, 17 nahi.** Jo run ise khatam karne nikalega, usko pata hona
    chahiye ki woh 149 documents ka kaam hai.
-3. **LO leg ke liye bhi BLIND warning add karo**, jaise Google leg ke liye hai - taaki gate kabhi chup
-   na rahe ki usne change dekha hi nahi.
+3. ~~**LO leg ke liye bhi BLIND warning add karo**, jaise Google leg ke liye hai~~ - **HO GAYA,
+   `8d0251c` mein.** `regress.py` ab har run par LO store ko tree ke engine ke against ginta hai aur
+   chhapta hai. Live output 03 Dec ko: `lo-leg : BLIND - no LibreOffice result carries the engine in
+   the tree`. Warning hai, refusal nahi - kyunki gate measurement ka order force nahi kar sakta, aur
+   refuse karna har commit rok deta jab tak 149-document restamp poora na ho.
+
+**Baaki do items fixer ke hain, mere nahi.**
