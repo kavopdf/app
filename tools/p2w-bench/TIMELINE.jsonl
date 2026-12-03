@@ -3065,3 +3065,4 @@
 {"t": 1796319129.3973339, "ist": "23:02:09", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796319129.791235, "ist": "23:02:09", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796319132.1294858, "ist": "23:02:12", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796316347.8049467, "ist": "22:15:47", "ev": "claim", "d": "baseline claimed the slot"}
