@@ -2061,3 +2061,8 @@
 {"t": 1796281403.738385, "ist": "12:33:23", "ev": "beat", "d": "rebuilding guarded-only arm"}
 {"t": 1796281627.4527264, "ist": "12:37:07", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796281629.8629966, "ist": "12:37:09", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796281632.4205546, "ist": "12:37:12", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1796281632.5451083, "ist": "12:37:12", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796281632.6360605, "ist": "12:37:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796281633.113424, "ist": "12:37:13", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796282089.1423855, "ist": "12:44:49", "ev": "beat", "d": "attempt.py: recording an attempt"}
