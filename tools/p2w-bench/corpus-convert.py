@@ -284,30 +284,7 @@ def convert_one(args):
         # The merge runs HERE, before the cache key is written, so the key describes the file that
         # was actually produced. Running it after the key would cache an unmerged .docx and the next
         # slice would skip a document that still has the defect.
-        try:
-            # A HYPHEN IS NOT AN IDENTIFIER. The file is merge-anchor-carriers.py, so
-            # `import merge_anchor_carriers` raises ModuleNotFoundError and the merge silently never
-            # runs - the same shape as every other "wired but never called" bug in this repo. Loaded
-            # by path instead, once, and cached on the module object.
-            _mac = globals().get("_MAC")
-            if _mac is None:
-                import importlib.util as _ilu
-                _sp = _ilu.spec_from_file_location(
-                    "merge_anchor_carriers", os.path.join(HERE, "merge-anchor-carriers.py"))
-                _mac = _ilu.module_from_spec(_sp)
-                _sp.loader.exec_module(_mac)
-                globals()["_MAC"] = _mac
-            with open(_docx, "rb") as _f:
-                _items = _mac.read_docx(_f.read())
-            if _items is not None:
-                _new, _folded = _mac.merge_page(_items["word/document.xml"].decode("utf-8"))
-                if _folded:
-                    _items["word/document.xml"] = _new.encode("utf-8")
-                    _mac.write_docx(_docx, _items)
-        except Exception:
-            # A document that cannot be merged is still a document. Refusing the conversion here
-            # would turn a page-count defect into a missing file, which is worse.
-            pass
+        _merge_carriers(_docx)
         if _docx_ok(_docx):
             write_key(name[:-4], engine_now(), pdf_sig(src), os.path.getsize(_docx))
         return (name, True, time.time() - t0, "")
@@ -315,6 +292,44 @@ def convert_one(args):
         return (name, False, time.time() - t0, "timed out after 300 s")
     except Exception as e:
         return (name, False, time.time() - t0, "%s: %s" % (type(e).__name__, e))
+
+
+def _merge_carriers(docx):
+    """Fold consecutive anchorShape() carrier paragraphs. Returns carriers folded.
+
+    ONE PLACE, CALLED FROM EVERY CONVERSION PATH. It was written into convert_one() only, and
+    convert_one() is the PER-DOCUMENT path - the corpus never uses it. corpus-slice.py:264 and this
+    file's own build() (:578) both call convert_shard(), which had none of this code, so the merge
+    ran zero times on the corpus while three commits and a report treated it as landed.
+
+    Measured 03 Dec: convert_one (lines 213-480) carried 8 references to the merge, convert_shard
+    (481-535) carried 0, and the pipeline calls convert_shard. The five page_count_refused documents
+    the merge was landed for were then measured in Google - on a .docx this code never touched.
+
+    A tool that is called from the path nobody runs is the same failure as a tool nobody calls.
+    """
+    try:
+        _mac = globals().get("_MAC")
+        if _mac is None:
+            import importlib.util as _ilu
+            _sp = _ilu.spec_from_file_location(
+                "merge_anchor_carriers", os.path.join(HERE, "merge-anchor-carriers.py"))
+            _mac = _ilu.module_from_spec(_sp)
+            _sp.loader.exec_module(_mac)
+            globals()["_MAC"] = _mac
+        with open(docx, "rb") as _f:
+            _items = _mac.read_docx(_f.read())
+        if _items is None:
+            return 0
+        _new, _folded = _mac.merge_page(_items["word/document.xml"].decode("utf-8"))
+        if _folded:
+            _items["word/document.xml"] = _new.encode("utf-8")
+            _mac.write_docx(docx, _items)
+        return _folded
+    except Exception:
+        # A document that cannot be merged is still a document. Refusing the conversion here would
+        # turn a page-count defect into a missing file, which is worse.
+        return 0
 
 
 def _docx_ok(path):
@@ -505,6 +520,11 @@ def convert_shard(args):
         for src in srcs:
             name = os.path.basename(src)
             docx = os.path.join(out, name[:-4] + ".docx")
+            # THE MERGE RUNS HERE, ON THE PATH THE CORPUS ACTUALLY TAKES, BEFORE THE KEY IS WRITTEN.
+            # Before the key, because a key written first caches an unmerged .docx and the next slice
+            # skips a document that still has the defect.
+            if os.path.exists(docx):
+                _merge_carriers(docx)
             good = _docx_ok(docx)
             if good:
                 write_key(name[:-4], eng, pdf_sig(src), os.path.getsize(docx))
