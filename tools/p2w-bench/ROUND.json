@@ -1,10 +1,10 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
-  "fixer_doing": "corpus-slice: 1 of 1 converted",
-  "fixer_doing_since": 1796321134.057489,
+  "fixer_doing": "relay: attempt 3 - control before-state on two-tables-stacked",
+  "fixer_doing_since": 1796321256.5088568,
   "fixer_engine_at_claim": "bfc81901",
-  "fixer_last_beat": 1796321134.0574894,
+  "fixer_last_beat": 1796321256.508858,
   "fixer_started": 1796321151.9216776,
   "history": [
     {

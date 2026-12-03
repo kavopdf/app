@@ -3184,3 +3184,5 @@
 {"t": 1796321227.8458831, "ist": "23:37:07", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796321228.2316537, "ist": "23:37:08", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796321230.3420587, "ist": "23:37:10", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796321256.5080526, "ist": "23:37:36", "ev": "beat", "d": "relay: attempt 3 - control before-state on two-tables-stacked"}
+{"t": 1796321279.3350842, "ist": "23:37:59", "ev": "beat", "d": "attempt.py: recording an attempt"}
