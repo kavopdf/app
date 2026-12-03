@@ -1,3 +1,43 @@
+# BLOCKER - 03 Dec, watchdog pass 12:02
+
+## This watchdog has no cron tool
+
+My declared tool list carries no `cron` operation, and one `tool_search` for it returned only unrelated
+Hugging Face, Drive and Sheets tools. So STEP 4 A (a zombie run) and STEP 4 B (a stale `next_fire_at`)
+cannot be executed from this run: a paused or zombie cron cannot be moved by automation here.
+
+The exact calls I would have made, with the ids from HEALTH-BRIEF's table, never from memory:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")      # fixer :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")      # fixer relay :10
+    cron(action="pause", cron_id="<id>"); cron(action="resume", cron_id="<id>")     # stale next_fire_at
+    cron(action="delete", cron_id="<id>"); cron(action="create", name=..., schedule=..., prompt=...)  # zombie
+
+On this pass's evidence none of them was needed: `health.py --stalled` exits 0, every stage reads
+done or moving, and the fixer slot was claimed by a live run while this pass ran. The gap is the missing
+tool, not a decision anyone has to make - and it is the one fault this watchdog exists for that it
+cannot fix itself.
+
+## Both formats moved backwards today
+
+`progress.py` today against 2026-12-02: docx open 116 -> 136, txt failing 3 -> 16, google 206 -> 236
+(clean 52 -> 54). `health.py` records the fix stage at 4 attempt(s) in 3 h, so this is not a stalled
+pipeline - it is a pipeline whose last attempts cost ground in both formats while the Google
+measurement advanced.
+
+Also found: today's committed PROGRESS row said `txt failing 3` while RANKING-TXT.csv reads 16 failing
+of 236 applicable. Corrected with `progress.py --amend`, which rewrites only today's row and keeps the
+old values in its note; no past row was touched.
+
+Decision (STEP 5, on the evidence): not a stall, so nothing is parked and no class is exhausted. The
+next pass reads the next row: if docx open and txt failing are unchanged or worse again while the fixer's
+attempt count keeps rising, the construct being tried is the wrong one and the entry will name the
+approach to replace it, not the coordination.
+
+What would overturn this: the next row with docx open and txt failing lower than today's, or a fixer
+attempt that lands a document in Google and keeps it.
+
 # BLOCKER - 03 Dec, fixer slot 08:49
 
 **The corpus stamp cannot be written, so no engine change can be recorded, so no engine change can land.**

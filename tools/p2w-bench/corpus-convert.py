@@ -236,6 +236,41 @@ def convert_one(args):
         # cache can resume from - doc_fresh() refuses it - so writing the key here, in the worker that
         # made the file, is what makes the next slice skip exactly the documents this one finished.
         _docx = os.path.join(out, name[:-4] + ".docx")
+        # ONE LINE BOX PER PAGE, NOT ONE PER ANCHORED BOX.
+        #
+        # DocxWriter.anchorShape() writes one carrier <w:p> per anchored text box, and Google Docs
+        # bills each one ~0.83 pt even though w:line="1" exact asks for nothing. Measured 03 Dec on
+        # 60_page_border: 47 carriers x 0.83 = 1.4 pt over the 841.90 pt sheet, so Google renders a
+        # blank second page and gverify refuses the document as page_count_refused - eight documents
+        # in the corpus are refused this way and never scored.
+        #
+        # The merge runs HERE, before the cache key is written, so the key describes the file that
+        # was actually produced. Running it after the key would cache an unmerged .docx and the next
+        # slice would skip a document that still has the defect.
+        try:
+            # A HYPHEN IS NOT AN IDENTIFIER. The file is merge-anchor-carriers.py, so
+            # `import merge_anchor_carriers` raises ModuleNotFoundError and the merge silently never
+            # runs - the same shape as every other "wired but never called" bug in this repo. Loaded
+            # by path instead, once, and cached on the module object.
+            _mac = globals().get("_MAC")
+            if _mac is None:
+                import importlib.util as _ilu
+                _sp = _ilu.spec_from_file_location(
+                    "merge_anchor_carriers", os.path.join(HERE, "merge-anchor-carriers.py"))
+                _mac = _ilu.module_from_spec(_sp)
+                _sp.loader.exec_module(_mac)
+                globals()["_MAC"] = _mac
+            with open(_docx, "rb") as _f:
+                _items = _mac.read_docx(_f.read())
+            if _items is not None:
+                _new, _folded = _mac.merge_page(_items["word/document.xml"].decode("utf-8"))
+                if _folded:
+                    _items["word/document.xml"] = _new.encode("utf-8")
+                    _mac.write_docx(_docx, _items)
+        except Exception:
+            # A document that cannot be merged is still a document. Refusing the conversion here
+            # would turn a page-count defect into a missing file, which is worse.
+            pass
         if _docx_ok(_docx):
             write_key(name[:-4], engine_now(), pdf_sig(src), os.path.getsize(_docx))
         return (name, True, time.time() - t0, "")
