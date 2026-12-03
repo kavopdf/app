@@ -51,7 +51,29 @@ Measured on `416_many_tiny_pages`:
 Both renderers honour `w:pgMar` and both are uniform across all 300 pages. This is the construct
 that satisfies both legs.
 
-## Why it was not landed this run
+## The engine patch was built and measured, then reverted to a patch file
+
+The three edits below were made, the engine built in 36 s, and the two documents converted by
+`ConvertOne` and put through the real Drive loop. Both came out **42/42 PASS**, from 40/42:
+
+| document | HEAD | patched engine, Google | every page |
+|:--|:--|:--|:--|
+| `416_many_tiny_pages` | 40/42 | **42/42 PASS** | `med_dy +2.25`, `n_out 0` on all 300 |
+| `412_page_labels_roman` | 40/42 | **42/42 PASS** | `med_dy +2.32`, `n_out 0` on all 5 |
+
+The patch is `PATCHES/PAGE-TOP-MARGIN-03DEC.patch` (169 lines, `git apply` it). It was reverted
+because `regress.py --check` refuses it for the right reason: the engine fingerprint moved, so the
+LibreOffice table and the `.txt` table both have to be re-measured and re-stamped, and the pod-prep
+sequence for that is `score-slice.py` to DONE (~43 min) plus `restamp_txt.py --run --apply`. This
+slot had ~35 min left when the patch was finished, so landing it would have meant committing an
+unmeasured engine. Non-negotiable 2 says that is not a pass, and the gate agreed.
+
+**A next run lands this in ~50 min**: apply the patch, `corpus-convert.py --force`, `score-slice.py`
+to DONE, `rank.py`, `regress.py --stamp --only docx`, `restamp_txt.py --run --apply`, then
+`regress.py --check`. Then collect the two Google results above into `benchmarks/gverify/` on the
+new engine.
+
+## The three edits, as applied
 
 `ctx.budgetTw` is `pageHeight − PAGE_ROUNDING_TW` (DocxWriter.java:1178) and knows nothing about
 `w:pgMar`. Adding a top margin without subtracting it from the budget leaves the flow 89.5 pt

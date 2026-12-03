@@ -812,3 +812,6 @@
 {"_list": "notes", "_entry": {"at": "15:52", "text": "agent landed: p2w 204 / general-purpose -> FINDINGS/INSTRUMENT-FAILURE-RETIREMENT-01DEC-fixer.md"}}
 {"_list": "notes", "_entry": {"at": "17:33", "text": "attempt 28 on 60_text_column_right_edge -> lead"}}
 {"_list": "notes", "_entry": {"at": "17:37", "text": "attempt 29 on 60_text_column_right_edge -> lead"}}
+{"_list": "notes", "_entry": {"at": "17:38", "text": "agent deployed: 60_text_column_right_edge / A - what DocxWriter does with a DejaVu face name and what Google substitutes for it"}}
+{"_list": "notes", "_entry": {"at": "17:38", "text": "agent deployed: 60_text_column_right_edge / B - whether word/fontTable.xml can satisfy 53_embedded_faces and what the check actu"}}
+{"_list": "agents", "_entry": {"id": "60_tB-01", "class": "60_text_column_right_edge", "angle": "B", "question": "whether word/fontTable.xml can satisfy 53_embedded_faces and what the check actually reads", "expected": "19:02", "deployed": "17:38", "status": "landed", "finding": "FINDINGS/60-vs-53-DEJAVU-SERIF-IS-UNSATISFIABLE-01DEC-fixer.md", "deployed_at": "2026-12-01T17:38", "landed_at": "2026-12-01T17:38"}}
