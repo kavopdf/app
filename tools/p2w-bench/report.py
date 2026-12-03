@@ -1646,9 +1646,23 @@ def main(argv):
         _att = json.load(open(os.path.join(ROOT, "tools", "p2w-bench", "ATTEMPTS.json"), encoding="utf-8"))
         _ka = sum(1 for _v in (_att or {}).values() if "kept" in ((_v or {}).get("outcomes") or []))
         _gd = os.path.join(ROOT, "benchmarks", "gverify")
+        # A PAGE-COUNT-REFUSED DOCUMENT IS NOT A CLEAN ONE. It carries an empty `failed` because it was
+        # never scored, and this counted it as clean anyway. Measured 03 Dec: the row printed "68
+        # documents clean" while the corpus has 60 - the extra 8 are exactly the page_count_refused set
+        # (041122, Account_Opening_Form_Fillable_filled, Prakashan, 05_round, 350_question_paper,
+        # 401_trifold, 60_page_border, itr-computation). The same report prints "8 of the 244 gverify saw"
+        # for that set two rows lower, so the two rows disagreed about the same documents.
+        #
+        # A document is clean when it was SCORED and every applicable check passed. `status == "ok"` is
+        # the only thing that says it was scored; the Google leg writes "page_count_refused" for the rest.
         _cl = 0
         for _n in os.listdir(_gd):
-            if _n.endswith(".json") and not (json.load(open(os.path.join(_gd, _n), encoding="utf-8")).get("failed") or []):
+            if not _n.endswith(".json"):
+                continue
+            _r = json.load(open(os.path.join(_gd, _n), encoding="utf-8"))
+            if _r.get("status") != "ok":
+                continue
+            if not (_r.get("failed") or []):
                 _cl += 1
         L.append("| Kept attempts vs documents clean | **%d** classes with a kept attempt, **%d** documents clean - a kept attempt is progress inside a class, not a finished document |" % (_ka, _cl))
         # THE PIXEL SCORE ANSWERS "DOES IT LOOK LIKE THE ORIGINAL", which no boolean check does.
