@@ -33,6 +33,18 @@
 | 12:37 | **lead** | 0/None | anchor compensation refuted in three arms: rule applied exactly (2888 anchors, 12/12 docs, delta = pgMar top) but 3.7x-20x worse than guarded-only on 4 documents measured with p2w.measure_doc; page-re |
 | 12:44 | **lead** | 0/None | page-top margin gated to multi-page documents: 199 of 211 affected documents are single page and become byte-identical to HEAD (proved on 4 by sha1), but the remaining 12 are 11 worse / 1 unchanged / |
 
+Three carriers of the same idea, all measured on this engine today:
+
+| carrier | outcome |
+|:--|:--|
+| gap → `w:pgMar`, guarded, every document | 131 of 243 worse (previous run) |
+| + compensation on every page-relative anchor | **worse still** — 3.7×–20× the guard alone; the anchors were never charged |
+| gap → `w:pgMar`, multi-page documents only | 11 of 12 worse, 1 unchanged, 0 better; two clean documents destroyed |
+
+**The page-top-margin family is closed.** Full numbers, the anchor census and the reproduce block:
+`FINDINGS/ANCHOR-COMPENSATION-REFUTED-THREE-ARMS-03DEC-fixer.md`. Both refuted patches are kept in
+`PATCHES/` so nobody rebuilds them.
+
 ## Why nothing moved, in this run's own words
 
 > The carry-over told me to build one rule and measure it. I built it, and it is worse than the thing it
