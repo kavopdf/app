@@ -427,20 +427,9 @@
   ]
  },
  "18_displacement": {
-  "attempts": 210,
+  "attempts": 211,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-02 13:13",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "Revert \"engine: rename DejaVu Serif to Libre Baskerville - 60_text_column_right_edge\""
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "arm C measured to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212 so no table to stamp; its txt leg is closed by proof (TxtWriter reads the PDF; one local int written; 74_balance_shee",
-    "total": null
-   },
    {
     "at": "2026-12-02 14:41",
     "changed": {
@@ -649,6 +638,17 @@
     "outcome": "lead",
     "reason": "Table-cell row-fill raise moved from w:before to w:after. Measured IN GOOGLE: 74_balance_sheet_indented_subitems 41/42 -> 42/42 CLEAN, bus-timetable 18_displacement n_out 165 -> 0, price-list n_out 23",
     "total": null
+   },
+   {
+    "at": "2026-12-03 18:07",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
+    },
+    "moved": 1,
+    "outcome": "lead",
+    "reason": "Table-cell row-fill raise moved from w:before to w:after; measured IN GOOGLE: 74_balance_sheet_indented_subitems 41/42 -> 42/42 CLEAN, bus-timetable n_out 165 -> 0, price-list n_out 239 -> 1. Corpus-w",
+    "total": null
    }
   ],
   "last": null,
@@ -677,11 +677,12 @@
    "lead",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
   "parked_at": "02 Dec 10:27",
-  "reason": "Table-cell row-fill raise moved from w:before to w:after. Measured IN GOOGLE: 74_balance_sheet_indented_subitems 41/42 -> 42/42 CLEAN, bus-timetable 18_displacement n_out 165 -> 0, price-list n_out 239 -> 1. Corpus-wide docx diff: 230/244 byte-identical, 12 changed, 381 paragraphs, 0 invariant violations (before+after constant). NOT COMMITTED: full-corpus score-slice+rank+regress did not fit the slot, so HEAD keeps the pre-patch engine and the gate passes. Patch + numbers in FINDINGS/18-DISP-CELL-RAISE-MOVES-TEXT-03DEC-fixer.md",
+  "reason": "Table-cell row-fill raise moved from w:before to w:after; measured IN GOOGLE: 74_balance_sheet_indented_subitems 41/42 -> 42/42 CLEAN, bus-timetable n_out 165 -> 0, price-list n_out 239 -> 1. Corpus-wide docx diff 230/244 identical, 12 changed, 381 paragraphs, 0 violations. Engine NOT committed (full-corpus score did not fit); patch in FINDINGS/patches/18disp-cell-raise-before-to-after-03DEC.patch",
   "reasons": [
    "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
    "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
@@ -704,7 +705,8 @@
    "PAGE-TOP-MARGIN-03DEC applied, engine 08267f4d1c2afade built, 243/243 converted and scored: 131 of 243 worse, 128 of them carry page-relative anchors (a section top margin displaces every one); 3 better, best -5.91 (eq-fraction-03); the two documents the patch is for read share5 0.00 in both arms, so the Google gain is invisible to the table while the loss is not. Reverted; FINDINGS/PAGE-TOP-MARGIN-IS-NOT-FREE-ON-ANCHORED-PAGES-REFUTED-AT-CORPUS-SCALE-03DEC-fixer.md",
    "anchor compensation refuted in three arms: rule applied exactly (2888 anchors, 12/12 docs, delta = pgMar top) but 3.7x-20x worse than guarded-only on 4 documents measured with p2w.measure_doc; page-relative anchors resolve from the page edge, so subtracting the margin lifts every box off the page. Engine reverted; patch kept at PATCHES/ANCHOR-COMPENSATION-03DEC-REFUTED.patch",
    "page-top margin gated to multi-page documents: 199 of 211 affected documents are single page and become byte-identical to HEAD (proved on 4 by sha1), but the remaining 12 are 11 worse / 1 unchanged / 0 better, worst +54.91 pt, including 2 documents that were clean at HEAD. Family closed at all three carriers.",
-   "Table-cell row-fill raise moved from w:before to w:after. Measured IN GOOGLE: 74_balance_sheet_indented_subitems 41/42 -> 42/42 CLEAN, bus-timetable 18_displacement n_out 165 -> 0, price-list n_out 239 -> 1. Corpus-wide docx diff: 230/244 byte-identical, 12 changed, 381 paragraphs, 0 invariant violations (before+after constant). NOT COMMITTED: full-corpus score-slice+rank+regress did not fit the slot, so HEAD keeps the pre-patch engine and the gate passes. Patch + numbers in FINDINGS/18-DISP-CELL-RAISE-MOVES-TEXT-03DEC-fixer.md"
+   "Table-cell row-fill raise moved from w:before to w:after. Measured IN GOOGLE: 74_balance_sheet_indented_subitems 41/42 -> 42/42 CLEAN, bus-timetable 18_displacement n_out 165 -> 0, price-list n_out 239 -> 1. Corpus-wide docx diff: 230/244 byte-identical, 12 changed, 381 paragraphs, 0 invariant violations (before+after constant). NOT COMMITTED: full-corpus score-slice+rank+regress did not fit the slot, so HEAD keeps the pre-patch engine and the gate passes. Patch + numbers in FINDINGS/18-DISP-CELL-RAISE-MOVES-TEXT-03DEC-fixer.md",
+   "Table-cell row-fill raise moved from w:before to w:after; measured IN GOOGLE: 74_balance_sheet_indented_subitems 41/42 -> 42/42 CLEAN, bus-timetable n_out 165 -> 0, price-list n_out 239 -> 1. Corpus-wide docx diff 230/244 identical, 12 changed, 381 paragraphs, 0 violations. Engine NOT committed (full-corpus score did not fit); patch in FINDINGS/patches/18disp-cell-raise-before-to-after-03DEC.patch"
   ],
   "status": "PARKED"
  },
