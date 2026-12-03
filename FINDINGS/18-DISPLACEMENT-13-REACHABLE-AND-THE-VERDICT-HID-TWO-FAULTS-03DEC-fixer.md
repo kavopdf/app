@@ -330,3 +330,33 @@ out-of-tolerance runs brought inside, `72_bank_statement` needs 3, `two-tables` 
 
 The three at the bottom of the table are a different construct and should be left until the nine above are
 done: `table-inside-two-column-page` carries a 69 pt run, `71_invoice` a 26 pt one.
+
+## Why B overcorrected — read off the three renders, line by line
+
+Same document, three Google renders, every line's origin compared to the source:
+
+```
+                     source    control      (dy)      min-pitch B     (dy)
+first table row       97.12     95.35      -1.77         95.35        -1.77
+last table line      576.92    580.70      +3.78        565.70       -11.22
+footer               816.38    820.42      +4.04        805.42       -10.96
+```
+
+- The **control** starts 1.77 pt high and finishes 4.04 pt low: the table is **5.8 pt too tall** across 26
+  rows, which is the ten rows declared 370 laying 0.5 pt each too tall. That is the drift, exactly.
+- **B** starts at the same −1.77 and finishes 10.96 pt high: declaring 350 on those ten rows made the table
+  **15 pt shorter** — about 1.5 pt per changed row, not the 0.5 pt the declaration change would suggest.
+
+So the file's calibration is real but **not portable**: it was measured on `mobile-bill`, where a declared
+350 laid 18.40 pt. Here the same 350 lays about 17.5 pt, because the laid height also depends on the cell's
+own `w:before` and `w:line` — and those alternate with the same rounded edges (`w:before` runs
+194, 202, 210, 198, 206 … down the same table). Changing `w:trHeight` alone therefore cannot hit the page's
+18.40 pt: the target lies between the two arms, and no constant in the engine currently knows where.
+
+**The measurement that would settle it** is a calibration of the laid height against `w:trHeight` *on this
+document, with this cell box*, at three or four declarations — the same four-point probe the `mobile-bill`
+note used. It is four Drive calls and four verifier runs, about ten minutes, and it is the only way to get
+the constant without arithmetic that merely matches the symptom.
+
+What a run should NOT do next: re-derive 350 or 360 from the existing note and rebuild. Both were measured
+this run and both are wrong for this document.
