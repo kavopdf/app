@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 08:49 → running IST · 0 min**
+**03 Dec 2026 · slot 08:49 → running IST · 5 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -41,49 +41,36 @@
 
 ### The run before this one said
 
+> **Because the repair I had the evidence for was wrong, and I found that out in twelve minutes instead of
+> forty-three.**
 >
+> I came in with a clean diagnosis. `table-with-no-header-row` declares `w:trHeight` 350 on 16 rows and 370 on
+> 10, for a page whose rules and baselines are both a uniform 18.40 pt. The model's own table average is 368 tw
+> — right — and it is thrown away per row because `rowEdge` is quantised to whole points before it is
+> differenced (`PdfToWord.mergeEdges` keys a horizontal edge by `Math.round(e.top)`), so 86.52 / 104.92 / 123.32
+> arrive as 87 / 105 / 123 and their differences alternate 18, 18, 19. The obvious repair is to use a uniform
+> pitch. I built it, converted, rendered and scored it. It was worse: `n_out` 28 → 116.
 >
-> **Because the repair the last run handed over is refuted on the full corpus, and this run proved it instead
-> of landing it.**
+> So I built the other obvious one — the file's own calibration says a declared 350 lays exactly 18.40 pt, so
+> declare 350 everywhere. Worse again: 28 → 188, and the table came out 137 pt short. Then the four-point probe
+> that the file's own note says is the way to get the constant: 355, 360 and 365 render **identically**, which
+> means there is no constant to interpolate to. Six Google renders of one document, and the alternating 350/370
+> the engine already writes beats every uniform value by a factor of four to seven.
 >
-> The 02:56 run left a measured patch: carry the page-top gap in `w:pgMar` instead of a page-top `w:before`,
-> which takes `416_many_tiny_pages` and `412_page_labels_roman` from 40/42 to 42/42 in Google. It cost about
-> 50 minutes to land and that run ended with 35 left. This one had the slot to land it.
+> That is why nothing moved: the thing I was sure of was a rounding artefact that is, in the renderer, doing
+> useful work. A uniform pitch has no cancellation; the alternating one does, and its 5.8 pt residual is much
+> smaller than the 13 pt a uniform overshoot would leave. **The pitch family is closed and the next run should
+> not reopen it without a new mechanism.**
 >
-> It did not land, and the reason is a measurement, not a clock. An independent agent re-measured the patch on
-> all 22 multi-page documents in the corpus, unpatched against patched, in LibreOffice: 0 page-count changes,
-> but six documents moved the wrong way — `57_centred_title_page_left_body_pages` by 170 pt and
-> `12_stamp_across_page_break` to a first line 5 pt ABOVE the page top. The cause is structural: `w:pgMar` is
-> a section property and the gap is a page property, and the patch read the gap from the last page it wrote and
-> imposed it on the whole section.
->
-> So the run wrote the guard the patch needed — one gap per document, admitted only when every page draws it
-> within a point — and measured it twice. On the 22 multi-page documents it is exactly what it claims: 0 of 22
-> moved, 0 page counts changed, and the two target documents keep `w:top` at 1227 and 1790 twips. On the whole
-> corpus it is not: 213/213 documents scored on the guarded engine, and `regress.py --check` reports **142
-> documents worse on share@5**, `30_mixed_font_sizes_one_baseline_txtpos` from 1.90 to 59.06. The gate refused
-> the commit and was right to. The engine was reverted; `app/` is clean and the fingerprint is back to
-> `6c932780c45671c4`.
->
-> **Why the 22-document proof did not carry, and this is the finding worth the slot:** the sample was
-> multi-page and the damage is single-page. 192 of the 214 documents are one page, and on a one-page document a
-> uniformity guard admits trivially — there is only one page to agree with. The guard excluded exactly the
-> documents where the section/page mismatch bites and admitted the whole single-page majority. And the sample
-> was read with first-line y and page count while the corpus scores `share@5`: on the admitted multi-page
-> documents the first line did not move, because the transfer really is exact there, while the pixel metric on
-> single-page documents moves by tens of points. A construct that changes a page margin has to be judged on the
-> pixel metric.
->
-> One agent was deployed and it ran **24 minutes inside the turn**, not in the background: on an unattended run
-> `delegate_task` returns its finished result in the same turn, so a second agent would have spent the slot this
-> run needed to measure. It was worth its cost — it is the measurement that stopped a 142-document regression
-> being committed.
+> What the slot bought instead is the thing that made all six arms affordable: the Google loop now runs in-slot,
+> documented and proved, so a candidate costs four Drive calls and one verifier run instead of a 43-minute
+> corpus score. That is what turned a 50-minute mistake into a 12-minute one.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **4.9 h ago** |
+| Measured | **5.0 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -98,12 +85,19 @@
 
 | | |
 |:--|:--|
-| Slot window | 08:49 → running · 0 min |
+| Slot window | 08:49 → running · 5 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 6 |
-| Silences over 2 min | 0 |
+| Longest silence | **4.1 min** — from 08:50:25, after `lastmessage.py: running report.py for the numbers` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| report - the report and the chain | **5 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change |

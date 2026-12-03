@@ -64,11 +64,17 @@ What the slot bought instead is the thing that made all six arms affordable: the
 documented and proved, so a candidate costs four Drive calls and one verifier run instead of a 43-minute
 corpus score. That is what turned a 50-minute mistake into a 12-minute one.
 
+**And it bought the root cause.** Six of my own renders said "no uniform declaration works" but could not say
+why. A sub-agent reading the parser said why in 105 seconds: the cell rectangles are built from
+`pointKey`'s rounded integers, so the page's true geometry is destroyed before the writer sees it and every
+`w:trHeight` value I could pick was scaling an input that already alternated. The next run does not have to
+search for that any more.
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **4.9 h ago** |
+| Measured | **5.0 h ago** |
 | Scored | **214** of 214 |
 | Clean - every applicable check passes | **211** (98.6%) |
 | Failing at least one check | **3** |
@@ -81,22 +87,47 @@ corpus score. That is what turned a 50-minute mistake into a 12-minute one.
 
 ## Subagents
 
-*None deployed this run.* The two-agent rule has been measured four times in `BLOCKERS.md` as costing 20–48
-minutes of a 90-minute slot, because `delegate_task` returns inside the turn on an unattended run. I spent
-those minutes on six Google renders instead, and the six renders are what refuted the patch. That is the
-trade, stated so the next run can overrule it: if the platform ever returns a delegation id immediately, the
-rule becomes right again.
+*None deployed this run.*
+
+## Subagents
+
+*None deployed this run.*
+
+## Subagents
+
+**Two deployed, and the blocker that said not to is OVERTURNED.** Four rows in `BLOCKERS.md` record
+`delegate_task` returning inline and costing 20–48 minutes of a 90-minute slot. Measured this run: **63.7
+seconds** and **105.2 seconds**, inside the turn as always, but a minute each instead of twenty-four. The rule
+and the platform now agree, so the rule is right again.
+
+Both earned their minute, and the second one found what six of my own renders could not:
+
+- **Agent 1** audited the population count and **refuted it** — 21 documents, not the 20 I had counted, because
+  `legal-pleading-us-01`'s verdict was written at 02:59:58, after my read. Checked by hand before recording.
+  Its report is `FINDINGS/VERIFY-18-DISPLACEMENT-POPULATION-03DEC-agent.md`.
+- **Agent 2** found the root cause of everything above: `PdfToWord.pointKey` rounds x and y to whole points and
+  `keyX`/`keyY` decode those integers back out into the cell rectangles at 7859 and 7873, so `rowEdge` and
+  `colX` carry rounded geometry into the writer. **The fix starts at `PdfToWord.java:7873`** — emit the slot
+  mean, which the intersection map already holds. Its report is
+  `FINDINGS/PAGE-GEOMETRY-IS-QUANTISED-TO-WHOLE-POINTS-03DEC-agent.md`.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 08:49 → running · 0 min |
+| Slot window | 08:49 → running · 5 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 6 |
-| Silences over 2 min | 0 |
+| Longest silence | **4.1 min** — from 08:50:25, after `lastmessage.py: running report.py for the numbers` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| report - the report and the chain | **5 min** | `######################` |
 ## Next run
 
 **READ THIS FIRST, IT IS THE ONLY THING THAT MATTERS:** the Next-run block this replaces told the next run to
@@ -113,11 +144,17 @@ measured in Google this run, with `n_out`, `budget` and `worst ÷ tolerance` for
 tolerance; `marksheet-university-consolidated` needs 7 of its 16 out-of-tolerance runs brought inside,
 `72_bank_statement_no_rules_right_amounts` needs 3, `two-tables-stacked-with-no-gap` needs 1.
 
+**START AT THE ROOT CAUSE, NOT AT THE WRITER.** `PdfToWord.java:7873` (with 7859 for the top-left corner) builds
+each cell rectangle from `keyX`/`keyY` — the whole-point integers `pointKey` produced — so `rowEdge` and `colX`
+carry rounded geometry into `DocxWriter` and the page's true 18.40 pt pitch arrives as 18.0/19.0. Emit the mean
+of each intersection slot instead: the slot already holds the `Edge` objects, and the agent measured the mean
+returning the page's exact 51.1 / 174.4 / 297.7 / 421.0 / 544.3 where the keys gave 51 / 174 / 298 / 421 / 544.
+That is a mean of data already present. **It also fixes columns**, which take the same rounding through `colX`.
+
 **DO NOT uniformise the row pitch.** Measured six ways this run: 358 → 116, 350 → 188, 355/360/365 → 132 each,
-against the engine's own alternating 350/370 at 28. The calibration note at `DocxWriter.java:6557` is real but
-not portable — the laid height also depends on the cell's `w:before` and `w:line`, which alternate with the
-same rounded edges. Any candidate must beat `n_out` 28 on `table-with-no-header-row` before it is worth a
-corpus pass, and that test now costs about three minutes.
+against the engine's own alternating 350/370 at 28. Those six were scaling a destroyed input, which is exactly
+why none of them worked. Any candidate must still beat `n_out` 28 on `table-with-no-header-row` before it is
+worth a corpus pass, and that test now costs about three minutes.
 
 **THE MEASUREMENT LOOP IS OPEN — USE IT.** `FINDINGS/GOOGLE-AFTER-NUMBER-IS-REACHABLE-IN-SLOT-03DEC-fixer.md`:
 `cp` the engine's `.docx` into `/scratch/output`, platform `upload` for an s3key, `GOOGLEDRIVE_CREATE_FILE` as
