@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-03 09:23
+# Fixer report - 2026-12-03 10:24
 
 ```
 # P2W Fixer - Run Report
 
-**03 Dec 2026 · slot 09:23 → running IST · 18 min**
+**03 Dec 2026 · slot 10:24 → running IST · 44 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -15,8 +15,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - next-run evidence: the Next-run block names FINDINGS/SHARE5-DIRECTION-IS-INVERTED-...-01DEC-agent.md vs that file is not in the repository - the block tells the next run to trust a measurement it cannot read, so either restore the file or remove the instruction to skip re-verification; .txt scored: RANKING-TXT says 236 vs corpus says 244; charter: FIXER-BRIEF says: today       54 clean of 236 scored in Google;  211 clean of 214 in txt vs the stores say: ['today       54 clean of 236 scored in Google;  228 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - .txt scored: RANKING-TXT says 236 vs corpus says 244; run window: RUN.json says this run began at 10:24 vs TIMELINE.jsonl records the claim at 09:23, so the window was reset and the duration is short; charter: FIXER-BRIEF says: today       54 clean of 236 scored in Google;  211 clean of 214 in txt vs the stores say: ['today       54 clean of 236 scored in Google;  228 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -26,17 +26,20 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| Working on | `18_displacement` - **the pending list could not be read**: pending.py printed no PENDING line (exit 0) |
-| Findings vs landing | **83** finding(s) on this class and **0** documents moved - writing is cheaper than landing, and nothing else says so |
+| Working on | `-` - **the pending list could not be read**: pending.py printed no PENDING line (exit 0) |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 09:32 | **lead** | 0/None | PAGE-TOP-MARGIN-GUARDED patch applied + engine rebuilt: 416_many_tiny_pages and 412_page_labels_roman both 40/42 -> 42/42 in Google (measured via verify_google.py on Google's exported PDF). Not landed |
-| 09:39 | **reverted** | 0/244 | slot-mean geometry patch (PdfToWord slotX/slotY at the cell emit, 7873) built and measured in Google on table-with-no-header-row: control n_out 12/215, patched n_out 100/215, same instrument (dy.py ov |
+| 11:07 | **lead** | 0/None | PAGE-TOP-MARGIN-03DEC applied, engine 08267f4d1c2afade built, 243/243 converted and scored: 131 of 243 worse, 128 of them carry page-relative anchors (a section top margin displaces every one); 3 bett |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > **Because the repair the last run told me to build is now measured, in Google, and it is eight times worse.**
 >
@@ -51,8 +54,8 @@
 >
 > Then I measured both arms in Google Docs, same four steps, same instrument:
 >
->     control, HEAD            n_out  12 of 215    med dy +0.09    FIT +0.93 + 0.01022·y
->     slot mean applied        n_out 100 of 215    med dy +2.25    FIT +3.86 + 0.01795·y
+> control, HEAD            n_out  12 of 215    med dy +0.09    FIT +0.93 + 0.01022·y
+> slot mean applied        n_out 100 of 215    med dy +2.25    FIT +3.86 + 0.01795·y
 >
 > Eight times worse, and `verify_google.py` scores both `41/42 FAIL` — the binary check cannot tell them apart.
 > The alternating 350/370 is not an artefact. It is the compensation `DocxWriter.java:6557` documents in its own
@@ -83,7 +86,7 @@
 
 | | |
 |:--|:--|
-| Measured | **19 min ago** |
+| Measured | **1.8 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -98,11 +101,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 09:23 → running · 18 min |
+| Slot window | 10:24 → running · 44 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 66 |
-| Longest silence | **3.6 min** — from 09:27:15, after `converting full corpus on patched engine (j8)` |
-| Silences over 2 min | 1 |
+| Tool beats | 162 |
+| Longest silence | **5.0 min** — from 10:26:40, after `engine built with page-top patch; converting corpus` |
+| Silences over 2 min | 3 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -110,18 +113,18 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
-| build - compiling the engine | **7 min** | `#########` |
-| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `######` |
-| record - attempt, handoff, class rows | **1 min** | `##` |
-| report - the report and the chain | **2 min** | `###` |
-| other - not attributed to a tool | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| build - compiling the engine | **4 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **31 min** | `################` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| report - the report and the chain | **0 min** | `#` |
+| other - not attributed to a tool | **4 min** | `##` |
 
-The unattributed row is 5 distinct beat(s) that matched no phase. They said:
+The unattributed row is 9 distinct beat(s) that matched no phase. They said:
 
-- `relay: two agents back; slot-mean patch refuted on twips, going to Google`
-- `47_margins -> lead`
-- `relay: slot-mean patch applied, building`
+- `score-slice: slice 1 starting, 243 to go`
+- `score-slice: slice 1 starting, 185 to go`
+- `score-slice: slice 1 starting, 133 to go`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -134,7 +137,7 @@ The unattributed row is 5 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 26 item(s) you can close - run pending.py and take them in its order before the class below. PAKKA KARO - YE PAANCH BAATEIN PEHLE PADHO, YE GALAT SABIT HO CHUKI HAIN. (agent, 01-03 Dec) 1. share@5px: KAM = BEHTAR. Ye siyahi ka hissa hai jo apni jagah se 5 px se ZYADA door hai - p2w.py:1053 problem 'none' return karta hai jab share5 <= 1.0, comment 'at most 1 % of ink over 5 px away'. median_pt gawahi deta hai: rank 1 (041122, share5 98.65) ka median displacement 477.6 pt hai, rank 213 (412_page_labels_roman, share5 0.0) ka 0.0. Rank column worst-first sorted hai (p2w.py:2033, key=lambda x: -x['share5']), isliye sabse bada number sabse behtar LAGTA hai - hai nahi. cronreport.py aur regress.py dono pehle se sahi the; ek agent commit ne unhe ulta kar diya tha aur 91aedeb mein revert hua. Rank column dekh kar unhe dobara ulta mat karo. 2. 8fb4f503 (spacer) REFUTED hai - dobara mat try karo. Usne min(wantTw, roomTw) ko 0.70*wantTw se badla tha (DocxWriter.java:6171). min(fraction, room) bana kar, engine build kar ke, table-with-no-header-row convert kar ke naapa: 47.48 -> 47.48. Files alag hain, score ek hundredth nahi hila. 3. 33863086 ('a single-line cell is written at its row's height') UNTESTED hai - suspect, cause nahi. Us document mein 78 w:tr rows hain. Test karne ka ek hi tareeka jo chalta hai: woh ek commit revert karo, build karo, convert karo, share5 naapo, aur number hile tabhi maano. 4. WINDOW: table-with-no-header-row ka share5 0.61 tha 6582e6a7 (26 Nov 20:47) par aur 47.48 hua 560986db (27 Nov 20:43) par. Us window mein do engine commit hain aur dono tree mein hain, koi revert nahi hua: 8fb4f503 aur 33863086. 84 documents bigde, jinme 40 table-shaped hain mean +9.9 ke saath against +3.4 baaki sab ke - yeh ratio hi ek construct ka proof hai, 84 alag galtiyon ka nahi. 5. 18_displacement ke liye TEEN raaste REFUTED hain: partial-spend (68_journal_wide_table_spanning, corpus ka sabse bada gap 144 pt, unmodified engine par 41/42 aur partial spend ke saath 40/42 - kuch nahi badla, plus naya 59_shape_anchor); gap (border 1 apni rule se 0.5 pt ke andar); below=flowBoxPt*(1-LINEBASE) (flush par flowBoxPt 0 hai); aur kind!=0 guard (hataane se kuch nahi badla). Flush-by-top patch PROVEN hai (32strokelines Google mein FAIL->PASS) par 18_displacement todta hai. BACHA HUA: reader ki position carrier paragraph ke baad - woh untested hai. 6. LO STORE 149 ROWS PEEECHE HAI, 17 NAHI. benchmarks/gverify-lo/ mein 147 rows 2d7332b4 par, 65 e2e92d44 par, 2 a05b20eb par - tree ke engine par ek bhi nahi. RANKING.csv, jise docx ratchet padhta hai, ek aise engine ko describe kar rahi hai jo tree mein nahi hai. regress.py ab 'lo-leg : BLIND' chhapta hai. Google store bhi: 214 files, 206 scored, 8 page_count_refused - commit message mein '214 of 214' likhna galat hai. 7. ConvertOne <in.pdf> <outDir> leta hai, file path nahi. File naam dene se har 'docx' directory ban jaati hai aur measure_doc nau minute soffice ko uspar retry karta rehta hai. 8. Arithmetic jo symptom se match kare, woh evidence NAHI hai. 160 tw = 8 pt next to median_pt 4.8 proof jaisa laga tha - tha nahi. Sirf measurement count karti hai. DETAIL: FINDINGS/SHARE5-DIRECTION-IS-INVERTED-...-01DEC-agent.md (refutation ke saath), FINDINGS/TABLE-REGRESSION-TRACED-NOT-THE-SPACER-01DEC-agent.md, FINDINGS/TWO-REFUTATIONS-NOT-IN-THE-REPO-03DEC-agent.md, FINDINGS/TWO-CLAIMS-VERIFIED-03DEC-agent.md, FINDINGS/THE-CORPUS-IS-IMPROVING-MEASURED-01DEC-agent.md READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 27 item(s) you can close - run pending.py and take them in its order before the class below. APPLY THE PAGE-TOP PATCH FIRST - it is measured twice and costs ~50 min to land. git apply PATCHES/PAGE-TOP-MARGIN-03DEC.patch, then corpus-convert.py --force, score-slice.py to DONE, rank.py, regress.py --stamp --only docx, restamp_txt.py --run --apply, regress.py --check. It takes 416_many_tiny_pages and 412_page_labels_roman to 42/42 in Google on the built engine (both 40/42 today) and pays the page-top gap down on every multi-page document whose first line sits below the sheet's top edge. Do not re-derive the mechanism - FINDINGS/GOOGLE-DROPS-THE-PAGE-TOP-GAP-AND-THE-SECTION-MARGIN-RESTORES-IT-03DEC-fixer.md has the 1:1 measurement on two documents and both refuted repairs. DO NOT take 60_text_column_right_edge or 47_margins: the font wall is now CLOSED by measurement - zero of the 214 PDFs use a Condensed DejaVu face and 76 carry a DejaVu face, so no legal metric-identical rename exists (FINDINGS/ExplA-01-ExplA-02-NO-GOOGLE-FAMILY-IS-WITHIN-13-6-PERCENT-OF-DEJAVU-AND-NO-DOC-IS-CONDENSED-03DEC-fixer.md). The one live case is DejaVuSansMono -> Courier New at 0.9968 width, mono to mono, which needs a SAME_FACE entry with a proof obligation. After the patch, the next class is 18_displacement FILTERED to documents that declare only Google-carried faces: 4 of them, med_dy inside +-3.6 pt with no drift. INSTRUMENT: RUN.json's attempt counter disagreed with the ledger (3 vs 2) because a rebase merged two runs' RUN.json and the newer started_ts window over-counted; re-derived to 2. It is a derived value, so a merge can make it wrong again - report.py's self-check catches it.
+PAGE-TOP-MARGIN-03DEC is refuted as written: it moves 131 of 243 worse and 128 of them carry wp:positionV relativeFrom=page anchors. Landable form is one rule - when pageTopTw>0 subtract pageTopTw from every page-relative anchor offset on that page - then convert+score 243 (4 min + 25 min). Do not re-derive the Google measurement (40/42 -> 42/42 is real); the table reads the two target documents as 0.00 in both arms so it cannot certify the gain. Second, unexplained: 76_devanagari_table and 78_mixed_english_devanagari_line (no anchors, pgMar top 1322, w:line=13 exact) went 0.96 -> 11.04 pt. Third: the 8 page_count_refused are one cause - zero bottom margin, FINDINGS/PAGE-COUNT-REFUSALS-ONE-CAUSE-ZERO-BOTTOM-MARGIN-03DEC-agent.md
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

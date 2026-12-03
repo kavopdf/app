@@ -1,10 +1,13 @@
 {
- "agents": [],
- "attempts": 1,
- "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
- "kept": 0,
+ "started_ts": 1796273683.0421972,
  "started": "10:24",
- "started_ts": 1796273683.0421972
+ "window_for_claim": 1796273683.0421972,
+ "ended_ts": null,
+ "ended": null,
+ "attempts": 1,
+ "kept": 0,
+ "agents": [
+  "PAGE-COUNT-REFUSALS"
+ ],
+ "docs_improved": 0
 }
