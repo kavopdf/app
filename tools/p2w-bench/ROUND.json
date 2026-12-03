@@ -1,11 +1,11 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
-  "fixer_doing": "relay: recording refuted attempt",
-  "fixer_doing_since": 1796265057.8412497,
+  "fixer_doing": "corpus-slice: 30 of 30 converted",
+  "fixer_doing_since": 1796265438.2915037,
   "fixer_engine_at_claim": "0c4c3cb",
-  "fixer_last_beat": 1796265057.841251,
-  "fixer_started": 1796262576.0903392,
+  "fixer_last_beat": 1796265438.2915046,
+  "fixer_started": 1796265060.7872567,
   "history": [
     {
       "at": "2026-12-01 15:58",

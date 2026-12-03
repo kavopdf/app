@@ -399,20 +399,9 @@
   ]
  },
  "18_displacement": {
-  "attempts": 203,
+  "attempts": 204,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-02 01:11",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "revert the 18_displacement foot-box change: the gate refuses an unmeasured engine"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "single-line cell that fills its row is written before=whole-row line=0.6pt; Google floors the line box and places the baseline from it, so the text lands at the foot of the row. Patch built and measur",
-    "total": null
-   },
    {
     "at": "2026-12-02 03:45",
     "changed": {
@@ -621,6 +610,17 @@
     "outcome": "lead",
     "reason": "Page-top gap root-caused and measured 1:1 in Google (416: 1790 tw = 89.50 pt asked, 87.25 pt dropped on 299 of 300 pages; 412: 1227 tw = 61.35 pt asked, 61.0 dropped on 4 of 4). Two repairs refuted in",
     "total": 214
+   },
+   {
+    "at": "2026-12-03 06:38",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
+    },
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "ENGINE PATCH BUILT AND MEASURED IN GOOGLE, then reverted to PATCHES/PAGE-TOP-MARGIN-03DEC.patch (169 lines). The page-top gap is carried by w:pgMar instead of a page-top w:before: 416_many_tiny_pages ",
+    "total": 214
    }
   ],
   "last": null,
@@ -642,11 +642,12 @@
    "lead",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
   "parked_at": "02 Dec 10:27",
-  "reason": "Page-top gap root-caused and measured 1:1 in Google (416: 1790 tw = 89.50 pt asked, 87.25 pt dropped on 299 of 300 pages; 412: 1227 tw = 61.35 pt asked, 61.0 dropped on 4 of 4). Two repairs refuted in Google: break moved inside the next paragraph (-87.29), flow spacer line (+2.25 and 42/42 in Google but -71.69 in LibreOffice, so the two-renderer gate refuses it). The section top margin (w:pgMar top = gap, before=0) measures 42/42 PASS in Google and unchanged in LibreOffice on 416_many_tiny_pages - not landed because it needs ctx.budgetTw reduced by the same gap (DocxWriter.java:1178) or every document overflows its sheet; the three edits are written down in FINDINGS/GOOGLE-DROPS-THE-PAGE-TOP-GAP-AND-THE-SECTION-MARGIN-RESTORES-IT-03DEC-fixer.md. Also measured: 18_displacement is two populations, 6 geometry-only failures declare only faces Google carries (4 after removing the 2 page-top documents) and 15 are DejaVu-set where both width levers are refused by design (FINDINGS/18-DISPLACEMENT-IS-TWO-POPULATIONS-AND-ONLY-ONE-IS-THE-ENGINES-03DEC-fixer.md). 5 documents through the real Drive loop: 303, 306, 342 reproduce the store exactly; 416 taken to 42/42 by the margin probe.",
+  "reason": "ENGINE PATCH BUILT AND MEASURED IN GOOGLE, then reverted to PATCHES/PAGE-TOP-MARGIN-03DEC.patch (169 lines). The page-top gap is carried by w:pgMar instead of a page-top w:before: 416_many_tiny_pages 40/42 -> 42/42 PASS (med_dy +2.25, n_out 0 on all 300 pages) and 412_page_labels_roman 40/42 -> 42/42 PASS (med_dy +2.32, n_out 0 on all 5), both through the real Drive loop on the built engine. Reverted because the engine fingerprint moves and the LibreOffice + txt tables must be re-measured and re-stamped (~43 min of score-slice) - the gate refused it as an unmeasured engine, correctly. Refuted in Google on the way: break moved inside the next paragraph (-87.29, gap still dropped); flow spacer line (42/42 in Google but -71.69 in LibreOffice, so the two-renderer gate refuses it). A next run lands the patch in ~50 min; the sequence is in FINDINGS/GOOGLE-DROPS-THE-PAGE-TOP-GAP-AND-THE-SECTION-MARGIN-RESTORES-IT-03DEC-fixer.md.",
   "reasons": [
    "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
    "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
@@ -662,7 +663,8 @@
    "scoped cell-box half-row rewrite measured in Google on the 6 remaining solo-18 documents as a paired HEAD-vs-patched experiment (12 renders): 0 became clean, eway-bill lost a check (41/42 -> 40/42), Google _net -1.00 against a gate that needs +3.35. The construct translates a baseline, so it moves med_dy (bus-timetable 4.2->1.2) and leaves worst_dy, and 18_displacement judges both. Not landable; lead closed. FINDINGS/18-displacement-CELLBOX-HALF-ROW-REFUTED-ON-THE-SOLO-18-SET-6DOCS-12GOOGLE-RENDERS-03DEC-fixer.md",
    "cell-box half-row + a measured row-height charge lands bus-timetable-station-left-times-right 41/42 -> 42/42 in Google (6-document paired HEAD-vs-patched render, 18 renders this slot). The mechanism is measured, not guessed: source row pitch 16.40 pt, Google lays 16.48 pt, 32 rows = 2.56 pt of drift, and w:hRule=exact leaves it byte-identical. The class cannot be landed this slot: the patch moves the engine fingerprint, so the gate needs a full corpus re-convert + a 43-min score pass and the slot has 40 min left. Patch saved at patches/18-displacement-CELLBOX-PLUS-ROW-CHARGE-LANDS-BUS-TIMETABLE-03DEC.patch, reapplies clean on HEAD, app/ is clean. NEXT RUN: apply it, run pod-prep + score-slice to DONE + rank.py + regress --stamp --only docx, then regress --check and stamp the 8 solo-18 verdicts. Whole-corpus Google cost UNMEASURED - the 3 known cell-box cost documents (71_invoice, salary-slip, purchase-order) are the ones to render first. Evidence: FINDINGS/18-displacement-CELLBOX-HALF-ROW-REFUTED-ON-THE-SOLO-18-SET-6DOCS-12GOOGLE-RENDERS-03DEC-fixer.md",
    "WHOLE-CORPUS GATE RESULT on the cell-box + row-charge patch: 213/213 converted on 0626fd6e11913c96 and scored in LibreOffice, rank.py published, regress.py --check named 15 REGRESSIONS (306 1.11->1.71, marksheet 2.15->2.91, 68_journal 5.29->7.34, 324_loan 0.00->1.36, itr 38.49->40.13, 341_shipping 0.00->0.69, salary-slip-corp 2.45->5.25, 600_reviewed 51.25->53.19, 71_invoice 26.99->28.28, gst-invoice 1.12->1.47, +5) and REFUSED. It buys bus-timetable 42/42 in Google and costs fifteen documents in the proxy, three of them from 0.00. Reverted: app/, benchmarks/ and txt/ENGINE-STAMP.json restored to HEAD, corpus reconverted, regress.py --check passes. The row charge fires on rows whose pitch the page did not decide; the guard needs to admit only a tall table of identical rule-less rows. Mechanism (Google lays 16.48 for a 16.40 declaration, hRule=exact changes nothing) is measured and stands. FINDINGS/18-displacement-CELLBOX-HALF-ROW-REFUTED-ON-THE-SOLO-18-SET-6DOCS-12GOOGLE-RENDERS-03DEC-fixer.md",
-   "Page-top gap root-caused and measured 1:1 in Google (416: 1790 tw = 89.50 pt asked, 87.25 pt dropped on 299 of 300 pages; 412: 1227 tw = 61.35 pt asked, 61.0 dropped on 4 of 4). Two repairs refuted in Google: break moved inside the next paragraph (-87.29), flow spacer line (+2.25 and 42/42 in Google but -71.69 in LibreOffice, so the two-renderer gate refuses it). The section top margin (w:pgMar top = gap, before=0) measures 42/42 PASS in Google and unchanged in LibreOffice on 416_many_tiny_pages - not landed because it needs ctx.budgetTw reduced by the same gap (DocxWriter.java:1178) or every document overflows its sheet; the three edits are written down in FINDINGS/GOOGLE-DROPS-THE-PAGE-TOP-GAP-AND-THE-SECTION-MARGIN-RESTORES-IT-03DEC-fixer.md. Also measured: 18_displacement is two populations, 6 geometry-only failures declare only faces Google carries (4 after removing the 2 page-top documents) and 15 are DejaVu-set where both width levers are refused by design (FINDINGS/18-DISPLACEMENT-IS-TWO-POPULATIONS-AND-ONLY-ONE-IS-THE-ENGINES-03DEC-fixer.md). 5 documents through the real Drive loop: 303, 306, 342 reproduce the store exactly; 416 taken to 42/42 by the margin probe."
+   "Page-top gap root-caused and measured 1:1 in Google (416: 1790 tw = 89.50 pt asked, 87.25 pt dropped on 299 of 300 pages; 412: 1227 tw = 61.35 pt asked, 61.0 dropped on 4 of 4). Two repairs refuted in Google: break moved inside the next paragraph (-87.29), flow spacer line (+2.25 and 42/42 in Google but -71.69 in LibreOffice, so the two-renderer gate refuses it). The section top margin (w:pgMar top = gap, before=0) measures 42/42 PASS in Google and unchanged in LibreOffice on 416_many_tiny_pages - not landed because it needs ctx.budgetTw reduced by the same gap (DocxWriter.java:1178) or every document overflows its sheet; the three edits are written down in FINDINGS/GOOGLE-DROPS-THE-PAGE-TOP-GAP-AND-THE-SECTION-MARGIN-RESTORES-IT-03DEC-fixer.md. Also measured: 18_displacement is two populations, 6 geometry-only failures declare only faces Google carries (4 after removing the 2 page-top documents) and 15 are DejaVu-set where both width levers are refused by design (FINDINGS/18-DISPLACEMENT-IS-TWO-POPULATIONS-AND-ONLY-ONE-IS-THE-ENGINES-03DEC-fixer.md). 5 documents through the real Drive loop: 303, 306, 342 reproduce the store exactly; 416 taken to 42/42 by the margin probe.",
+   "ENGINE PATCH BUILT AND MEASURED IN GOOGLE, then reverted to PATCHES/PAGE-TOP-MARGIN-03DEC.patch (169 lines). The page-top gap is carried by w:pgMar instead of a page-top w:before: 416_many_tiny_pages 40/42 -> 42/42 PASS (med_dy +2.25, n_out 0 on all 300 pages) and 412_page_labels_roman 40/42 -> 42/42 PASS (med_dy +2.32, n_out 0 on all 5), both through the real Drive loop on the built engine. Reverted because the engine fingerprint moves and the LibreOffice + txt tables must be re-measured and re-stamped (~43 min of score-slice) - the gate refused it as an unmeasured engine, correctly. Refuted in Google on the way: break moved inside the next paragraph (-87.29, gap still dropped); flow spacer line (42/42 in Google but -71.69 in LibreOffice, so the two-renderer gate refuses it). A next run lands the patch in ~50 min; the sequence is in FINDINGS/GOOGLE-DROPS-THE-PAGE-TOP-GAP-AND-THE-SECTION-MARGIN-RESTORES-IT-03DEC-fixer.md."
   ],
   "status": "PARKED"
  },

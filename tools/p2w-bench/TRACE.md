@@ -6,21 +6,6 @@
 | 28 Nov 09:41 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 28 Nov 09:44 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 28 Nov 09:53 | fixer | attempt | t09_page_furniture -> lead (0/? moved) |
-| 29 Nov 12:17 | fixer | claim | fixer claimed the slot |
-| 29 Nov 12:44 | fixer | attempt | 60_text_column_right_edge -> lead |
-| 29 Nov 12:51 | fixer | attempt | 60_text_column_right_edge -> lead |
-| 29 Nov 12:52 | fixer | attempt | 47_margins -> lead |
-| 29 Nov 12:52 | fixer | attempt | 60_text_column_right_edge -> error |
-| 29 Nov 14:00 | baseline | attempt | 18_displacement -> lead (0/? moved) |
-| 29 Nov 14:00 | fixer | attempt | t06_encoding -> lead (0/? moved) |
-| 29 Nov 14:00 | fixer | attempt | none -> lead (0/? moved) |
-| 29 Nov 14:12 | baseline | claim | baseline claimed the slot |
-| 29 Nov 14:12 | baseline | stale-claim | baseline slot was stale (61 min) - the previous run ended without releasing it |
-| 29 Nov 14:19 | fixer | claim | fixer claimed the slot (line restored after a git reset in this run) |
-| 29 Nov 15:13 | fixer | attempt | 04_chars_missing -> lead (2/? moved) |
-| 29 Nov 17:20 | fixer | claim | fixer claimed the slot |
-| 29 Nov 17:59 | fixer | build-engine | started |
-| 29 Nov 18:00 | fixer | build-engine | engine built in 41s |
 | 29 Nov 18:05 | fixer | build-engine | started |
 | 29 Nov 18:05 | fixer | build-engine | engine unchanged, compile skipped |
 | 29 Nov 18:12 | fixer | attempt | 18_displacement -> partial (2/26 moved) |
@@ -405,4 +390,19 @@
 | 03 Dec 06:22 | baseline | build-engine | started |
 | 03 Dec 06:22 | baseline | build-engine | engine built in 36s |
 | 03 Dec 06:38 | baseline | attempt | 18_displacement -> lead (0/214 moved) |
-| 03 Dec 07:10 | baseline | claim | baseline claimed the slot |
+| 03 Dec 07:19 | fixer | claim | fixer claimed the slot |
+| 03 Dec 07:32 | fixer | build-engine | started |
+| 03 Dec 07:32 | fixer | build-engine | engine unchanged, compile skipped |
+| 03 Dec 07:37 | fixer | build-engine | started |
+| 03 Dec 07:37 | fixer | build-engine | engine unchanged, compile skipped |
+| 03 Dec 07:41 | fixer | build-engine | started |
+| 03 Dec 07:41 | fixer | build-engine | engine unchanged, compile skipped |
+| 03 Dec 07:45 | fixer | build-engine | started |
+| 03 Dec 07:45 | fixer | build-engine | engine unchanged, compile skipped |
+| 03 Dec 07:49 | fixer | build-engine | started |
+| 03 Dec 07:49 | fixer | build-engine | engine unchanged, compile skipped |
+| 03 Dec 07:53 | fixer | build-engine | started |
+| 03 Dec 07:53 | fixer | build-engine | engine unchanged, compile skipped |
+| 03 Dec 07:55 | fixer | build-engine | started |
+| 03 Dec 07:55 | fixer | build-engine | engine unchanged, compile skipped |
+| 03 Dec 08:01 | fixer | attempt | content-present-wholly-displaced -> error (0/43 moved) |
