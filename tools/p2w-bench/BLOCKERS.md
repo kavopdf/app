@@ -245,3 +245,47 @@ coordination.
 
 What would overturn this: a fixer attempt that lands a document in Google and keeps it, or a row with docx
 open below 136 and txt failing below 16.
+
+## 03 Dec 18:03 watchdog - a dead fixer claim, released; and the cron I cannot read
+
+**What was stopped.** The fix stage read `stopped` at 18:00 with a claim held. A fixer run claimed the slot at
+15:50, recorded one attempt (`00_page_count -> lead`, 0 moved), and then stopped speaking: `fixer_last_beat`
+16:43, `RUN.json` `ended_ts` null, `status.py` verdict `LIKELY DEAD` at 72 minutes of silence. The window
+`round.py` waits is 45 minutes, so this was past the window and not the 15:05 mistake of acting at 32.
+
+**What I did.** Pulled again immediately before acting, as the 15:05 entry above says to. Origin was unchanged
+and `status.py` still read `LIKELY DEAD`, so the claim was dead on the fresh state too, not on a stale clone.
+Then `round.py --release-fixer --force`: printed `releasing after 72 minute(s) with 2 attempt(s), FORCED past
+2 pending item(s)` and `fixer released (forced)`. `status.py` now reads `IDLE`, `RUN.json` is closed at 18:03,
+and `health.py --stalled` exits 0. Engine in the tree is `bfc81901`, the same hash the run claimed at, so no
+unmeasured engine change was left behind by it.
+
+**What I could not do, and this is the part that matters.** This watchdog has no `cron` tool - its declared
+tool list carries none, and the paragraph above from earlier today says the same. So the state of the two
+fixer crons is not readable from here, and the calls I would have made, ids from HEALTH-BRIEF's table:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")      # fixer :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")      # fixer relay :10
+
+The evidence that points at the :50 fixer cron: the slot was claimable from 17:28 onward (45 minutes after the
+last beat), the fixer fires at :50, and the 17:50 fire did not claim it - no new `RUN.json`, no new attempt.
+A cron that does not fire while its own previous run is still marked running is what a zombie looks like from
+inside the repository, and the only clear for it is `delete` then `create`, which needs the tool I do not have.
+The designed recovery is the :10 relay, which is a different cron and so is not blocked by the :50 run; it had
+no fire with a free slot before this pass ended. **That is the thing to check on the next pass**: if the relay
+has also not claimed, the pair is broken and the fault is the platform, not the repository.
+
+**What would overturn this.** A fixer or relay claim that appears before the next watchdog pass would mean the
+recovery worked and the release was all that was needed. A second pass with a free slot and no claim means the
+45-minute window and the relay are both failing, and the thing to change is `CLAIM_STALE_MIN`, not the brief.
+
+**One instrument note, not a stall.** `cronreport.py` warns that today's committed trend row understates
+`google clean` - the row says 54, the data says 60. `progress.py` refuses a second row for the day, and editing
+a past row is not allowed, so the row stands and the warning is recorded here instead. The direction matters:
+the trend is being read as weaker than the data.
+
+**Not a 24-hour stall, so nothing is parked.** `round.py --phase` is `fix`, so there is nothing to reopen, and
+`rounds_total` is 3 with round 1 in progress. The fixer landed a kept attempt at 15:38 today
+(`45_char_accuracy`, 6 moved), so the class work is not frozen - the failure this pass is a slot that died
+holding a claim, which is coordination and is now cleared.
