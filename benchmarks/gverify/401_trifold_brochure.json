@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-11-29T20:04:37",
+ "at": "2026-12-03T08:09:38",
  "extra_pages": [
   {
    "page": 2,
@@ -14,6 +14,6 @@
   }
  ],
  "export": "401_trifold_brochure.refused.pdf",
- "engine": "f4ce54f257d15f1c",
- "checks": "390200-1795980172"
+ "engine": "e2e92d44fae74de4",
+ "checks": "392329-1796282988"
 }

@@ -2114,3 +2114,11 @@
 {"t": 1796285510.635573, "ist": "13:41:50", "ev": "beat", "d": "corpus-slice: 30 of 48 converted"}
 {"t": 1796285513.3359728, "ist": "13:41:53", "ev": "beat", "d": "recording the lead: carrier merge refuted on Google for five refused documents"}
 {"t": 1796285521.650947, "ist": "13:42:01", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796285524.376189, "ist": "13:42:04", "ev": "attempt", "d": "00_page_count -> lead"}
+{"t": 1796285524.4993892, "ist": "13:42:04", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796285524.597724, "ist": "13:42:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796285525.100576, "ist": "13:42:05", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796285550.3558183, "ist": "13:42:30", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796285552.2924645, "ist": "13:42:32", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796285552.672105, "ist": "13:42:32", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796285554.6448941, "ist": "13:42:34", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
