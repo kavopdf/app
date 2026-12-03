@@ -326,9 +326,21 @@ def _merge_carriers(docx):
             _items["word/document.xml"] = _new.encode("utf-8")
             _mac.write_docx(docx, _items)
         return _folded
-    except Exception:
+    except Exception as _e:
         # A document that cannot be merged is still a document. Refusing the conversion here would
-        # turn a page-count defect into a missing file, which is worse.
+        # turn a page-count defect into a missing file, which is worse - so this still returns 0 and
+        # the conversion continues.
+        #
+        # BUT IT MUST NOT BE SILENT. Measured 03 Dec: two documents the merge should fold still
+        # carried 25 and 36 carriers after a corpus run that calls this helper, while the same
+        # helper called by hand folds both (25->1, 36->1), in-process and inside a
+        # ProcessPoolExecutor worker. So the function is right and something in the corpus run lost
+        # the write - and this `return 0` is why nobody saw it. A silent catch does not protect a
+        # run, it hides one. The exception now reaches stderr; the exit code and the output file are
+        # unchanged, so a merge failure still cannot turn a document into a missing file.
+        import sys as _sys
+        _sys.stderr.write("carrier merge failed on %s: %s: %s\n"
+                          % (os.path.basename(docx), type(_e).__name__, _e))
         return 0
 
 
