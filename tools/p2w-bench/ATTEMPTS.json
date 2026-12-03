@@ -906,7 +906,7 @@
   ]
  },
  "45_char_accuracy": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -919,16 +919,31 @@
     "outcome": "kept",
     "reason": "instrument fix: 45_char_accuracy read 0% when source and render are BOTH empty (max(1,...) denominator). 6 image-only docs fail this check and nothing else; 2 of them re-measured in Google 41/42->42/4",
     "total": null
+   },
+   {
+    "at": "2026-12-03 15:38",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "watchdog 03dec: release a dead fixer claim, stop health.py reporting a phantom stall, reco"
+    },
+    "moved": 6,
+    "outcome": "kept",
+    "reason": "the instrument's empty-source abstain (committed 6fb94f1, 15:10 IST) had never been measured; six image-only documents re-measured through Google Docs read 41/41, up from 41/42",
+    "total": 244
    }
   ],
   "last": null,
-  "last_engine": "bfc81901",
+  "last_engine": "6fb94f1",
+  "last_moved": 6,
+  "last_total": 244,
   "outcomes": [
+   "kept",
    "kept"
   ],
-  "reason": "instrument fix: 45_char_accuracy read 0% when source and render are BOTH empty (max(1,...) denominator). 6 image-only docs fail this check and nothing else; 2 of them re-measured in Google 41/42->42/42, other 4 predicted not measured. regress PASS.",
+  "reason": "the instrument's empty-source abstain (committed 6fb94f1, 15:10 IST) had never been measured; six image-only documents re-measured through Google Docs read 41/41, up from 41/42",
   "reasons": [
-   "instrument fix: 45_char_accuracy read 0% when source and render are BOTH empty (max(1,...) denominator). 6 image-only docs fail this check and nothing else; 2 of them re-measured in Google 41/42->42/42, other 4 predicted not measured. regress PASS."
+   "instrument fix: 45_char_accuracy read 0% when source and render are BOTH empty (max(1,...) denominator). 6 image-only docs fail this check and nothing else; 2 of them re-measured in Google 41/42->42/42, other 4 predicted not measured. regress PASS.",
+   "the instrument's empty-source abstain (committed 6fb94f1, 15:10 IST) had never been measured; six image-only documents re-measured through Google Docs read 41/41, up from 41/42"
   ],
   "requeues": 0,
   "status": "OPEN"
