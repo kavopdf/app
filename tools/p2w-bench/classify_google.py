@@ -138,8 +138,15 @@ def counts():
             gf[c] = gf.get(c, 0) + 1
         for c in (l[n].get("failed") or []):
             lf[c] = lf.get(c, 0) + 1
-    clean_g = sum(1 for n in paired if not (g[n].get("failed") or []))
-    clean_l = sum(1 for n in paired if not (l[n].get("failed") or []))
+    # A PAGE-COUNT-REFUSED DOCUMENT IS NOT A CLEAN ONE. It carries an empty `failed` because it was never
+    # scored, and `paired` is the intersection of the two stores, which INCLUDES those. Measured 03 Dec:
+    # this read 68 clean while the corpus has 60 - the extra 8 are exactly the page_count_refused set,
+    # which this same function classifies one screen up (g_refused, PAGE_CLASS). The same defect was
+    # fixed in report.py the same day; both counts must say 60.
+    clean_g = sum(1 for n in paired
+                  if g[n].get("status") == "ok" and not (g[n].get("failed") or []))
+    clean_l = sum(1 for n in paired
+                  if l[n].get("status") in (None, "ok") and not (l[n].get("failed") or []))
     rows = []
     for c in gf:
         rows.append((c, gf[c], lf.get(c, 0)))
