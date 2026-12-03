@@ -10,7 +10,7 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 19:54 |
-| ended | 21:10 |
+| ended | 22:40 |
 | how it ended | forced |
 | plan | - |
 
@@ -44,7 +44,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `12:44` attempt 209 on 18_displacement -> lead
 - `13:50` attempt 36 on 60_text_column_right_edge -> lead
 - `15:03` attempt 210 on 18_displacement -> lead
 - `15:38` agent deployed: 18_displacement / A - which of the 122 documents can an engine change actually reach
@@ -69,6 +68,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `20:37` agent landed: carrier-merge / A -> FINDINGS/CARRIER-MERGE-KEY-CANNOT-SEE-THE-POST-PROCESSOR-03DEC-agent.md
 - `20:37` agent landed: 18_displacement / B -> FINDINGS/18-DISPLACEMENT-MECHANISM.md
 - `21:09` attempt 214 on 18_displacement -> lead
+- `22:35` attempt 215 on 18_displacement -> lead
 
 ## Where the rest of the state lives
 
