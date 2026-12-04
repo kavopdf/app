@@ -6,8 +6,11 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   195
     clean, every check       54
-    failing at least one     133
+    failing at least one     129
     not scored (page count)  8
+    on another engine        4   <- their verdict is not this engine's
+    of which clean           3   <- no failing check on their own engine
+        303_discharge_summary, 325_demat_holdings_statement, 71_invoice_space_aligned_no_rules
     engine                   ffc0602ac3221d26
 
 ## Distance to clean
@@ -16,7 +19,7 @@ A document with one check left is finished outright by one class fix. This is th
 
 | checks left | documents |
 |---:|---:|
-| 1 | 33 |
+| 1 | 29 |
 | 2 | 27 |
 | 3 | 18 |
 | 4 | 21 |
@@ -33,11 +36,9 @@ A document with one check left is finished outright by one class fix. This is th
 
 | document | checks left | which checks |
 |---|---:|---|
-| `303_discharge_summary` | **1** | `18_displacement` |
 | `306_clinical_protocol_synopsis` | **1** | `18_displacement` |
 | `317_rti_response` | **1** | `47_margins` |
 | `320_balance_sheet_statutory` | **1** | `18_displacement` |
-| `325_demat_holdings_statement` | **1** | `18_displacement` |
 | `335_msds_safety_data_sheet` | **1** | `18_displacement` |
 | `340_bill_of_lading` | **1** | `18_displacement` |
 | `341_shipping_manifest` | **1** | `18_displacement` |
@@ -49,8 +50,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `403_crossword_puzzle` | **1** | `18_displacement` |
 | `407_id_card_front_back` | **1** | `32_stroke_lines` |
 | `70_magazine_drop_cap_photo_caption` | **1** | `18_displacement` |
-| `71_invoice_space_aligned_no_rules` | **1** | `18_displacement` |
-| `72_bank_statement_no_rules_right_amounts` | **1** | `18_displacement` |
 | `74_balance_sheet_indented_subitems` | **1** | `18_displacement` |
 | `79_inr_indian_digit_grouping_table` | **1** | `59_shape_anchor` |
 | `boq-tender-bill-of-quantities` | **1** | `60_text_column_right_edge` |
@@ -240,4 +239,13 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | `Account_Opening_Form_Fillable_filled` |
 | `itr-computation-with-slab-table` |
 | `Prakashan_Print_Fidelity_Handbook` |
+
+## On another engine — do not read as this engine's
+
+| document | engine |
+|---|---|
+| `303_discharge_summary` | `070054f9fae91c57` |
+| `325_demat_holdings_statement` | `070054f9fae91c57` |
+| `71_invoice_space_aligned_no_rules` | `070054f9fae91c57` |
+| `72_bank_statement_no_rules_right_amounts` | `070054f9fae91c57` |
 
