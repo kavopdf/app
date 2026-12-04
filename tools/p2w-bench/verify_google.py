@@ -228,6 +228,17 @@ def page_reading_frame(page):
     return 180.0 if c180 > c0 else 0.0
 
 
+def _ink_bearing(t):
+    """True when a text run can put ink on the page.
+
+    A zero-width space, a byte-order mark or a soft hyphen has no advance and no
+    glyph; whitespace-only runs are likewise invisible. Google's PDF export of a
+    .docx creates one such run per <w:tab/>, with a bounding box taller than the
+    line it sits on, which is what `26_text_overlap` was counting.
+    """
+    return bool(t.replace("\u200b", "").replace("\ufeff", "").replace("\u00ad", "").strip())
+
+
 def runs(page, page_no=0, mirrored=False, page_angle=None):
     """Every text span on a page, with the attributes we compare."""
     out = []
@@ -1361,6 +1372,65 @@ def _doc_rules(doc, isolated=True, thin=None, band=None, pictures=False,
             s["page"] = i
             out.append(s)
     return out
+
+
+RULE_PIX_DPI = 150
+RULE_PIX_HALF = 1.5     # pt either side of the rule's own line
+RULE_PIX_INK = 0.80     # fraction of the rule's length that must be dark
+
+
+def _rules_lost_pixels(render, lost):
+    """Drop a LOST rule whose ink is on the render's page at the rule's own place.
+
+    Google exports an anchored shape as a RASTER IMAGE at the shape's geometry. When
+    that shape is a card, a box, a bordered panel - anything bigger than a rule - the
+    image is not a thin band, so `_doc_rules(pictures=True)` cannot see the border
+    inside it and every side of the box is reported LOST. Measured 04 Dec on
+    `407_id_card_front_back`: the two card boxes arrive as 320x201 px images at
+    (40,70)-(280,220) and (40,250)-(280,400), the render's pixmap is dark (21/255)
+    all along y=70 and x=40, and all eight sides were counted lost.
+
+    The test is the same one the check states: is the same rule on the same page of
+    the render. Ink within +-1.5 pt of the rule's line over 80 % of its length says
+    yes. It cannot excuse a rule that MOVED further than 1.5 pt, and it cannot
+    excuse one that is not drawn: both leave paper on the line.
+    """
+    if not lost:
+        return lost
+    keep = []
+    cache = {}
+    scale = RULE_PIX_DPI / 72.0
+    for r in lost:
+        i = r.get("page") or 0
+        if i >= render.page_count:
+            keep.append(r)
+            continue
+        if i not in cache:
+            cache[i] = render[i].get_pixmap(dpi=RULE_PIX_DPI)
+        pix = cache[i]
+        a, b = r["a"], r["b"]
+        n = max(8, int((b - a) / 2.0))
+        dark = 0
+        for k in range(n + 1):
+            pos = a + (b - a) * k / float(n)
+            hit = False
+            # Dense, because a rasterised border lands on the pixel grid and not on the
+            # rule's own coordinate: the second card box's top edge is at y=249.0 in the
+            # render and at y=250.0 in the source, so a -1.5/0/+1.5 probe reads 227 at
+            # y=250 and misses the ink one point up. Measured on 407, 04 Dec.
+            for d in (-RULE_PIX_HALF, -1.0, -0.5, 0.0, 0.5, 1.0, RULE_PIX_HALF):
+                x, y = (pos, r["perp"] + d) if r["o"] == "h" else (r["perp"] + d, pos)
+                px, py = int(round(x * scale)), int(round(y * scale))
+                if 0 <= px < pix.width and 0 <= py < pix.height:
+                    c = pix.pixel(px, py)
+                    if (c[0] + c[1] + c[2]) / 3.0 < 128:
+                        hit = True
+                        break
+            if hit:
+                dark += 1
+        if dark / float(n + 1) < RULE_PIX_INK:
+            keep.append(r)
+    return keep
 
 
 def _rules_lost(src_rules, ren_segs, tol=RULE_TOL, overlap=RULE_OVERLAP):
@@ -3188,6 +3258,21 @@ def extra_checks2(src, gd, docx_path=None):
     BLANK_INSET = 1.0
     BLANK_DPI = 100
     BLANK_TOL = 8
+    # A fill that IS the page is not a fill OVER the page.
+    #
+    # Google's PDF export of a .docx begins every page with one white rectangle the
+    # size of the page - measured on 04 Dec on `purchase-order` and
+    # `invoice-line-items-qty-rate-amount`, both 596x842 pt on A4, coverage 0.999 of
+    # the page, both of them clean documents. It is the page background, and the
+    # check is looking for a BOX drawn over paper the page leaves blank.
+    #
+    # It only convicts when the source's paper is not white: a scan on cream stock
+    # has paper (248,249,244), so the white page is not `_near(rgb, paper)` and the
+    # 25-point grid then reads the source as blank everywhere. That is how
+    # `hand-note-mixed-03` and `hand-note-stamp-04` were failing 61 at source=0
+    # render=1 with nothing wrong with either document. Coverage, not colour,
+    # because the colour of a page background is not something the engine controls.
+    BLANK_PAGE_COVER = 0.98
 
     def _rgb_of(col):
         if col is None:
@@ -3242,6 +3327,9 @@ def extra_checks2(src, gd, docx_path=None):
             box = fitz.Rect(r)
             if box.width * box.height < BLANK_FILL_PT2:
                 continue
+            page_area = gd[i].rect.width * gd[i].rect.height
+            if page_area > 0 and (box.width * box.height) / page_area >= BLANK_PAGE_COVER:
+                continue                      # the page background, not a fill over the page
             candidates.append((box, _rgb_of(d.get("fill"))))
         if not candidates:
             continue
@@ -3332,6 +3420,8 @@ def extra_checks(src, gd, s_runs, g_runs, pairs, docx_path=None):
     g_segs = _doc_rules(gd, isolated=False, thin=RULE_THIN_REN, band=RULE_BAND_REN,
                         pictures=True, pic_band=RULE_PIC_MAX, pic_thin=RULE_PIC_MAX)
     _, s_lost = _rules_lost(s_rules, g_segs)
+    # A rule inside a rasterised shape is not a band. Ask the pixels.
+    s_lost = _rules_lost_pixels(gd, s_lost)
     # THE SECOND FIELD IS "LOST", NOT "RENDERED". It read (source, render, ok) to anyone looking at
     # the JSON, so "source=2 render=2" looked like a document whose rules were intact and was in
     # fact a document that had lost both of them - 11 of the first 31 Google-measured documents show
@@ -6545,15 +6635,30 @@ def compare(src_path, gd_path, docx_path=None):
     for p in gd:
         W, H = p.rect.width, p.rect.height
         rs = runs(p)
+        # A run with no ink cannot obscure anything, so it is not text on text.
+        # Google's own PDF export of a .docx emits, for every <w:tab/>, a U+200B
+        # run whose bounding box is 1.2 pt TALLER than the line's text box and
+        # starts 1.7 pt above it - so it pokes into the line above and convicted
+        # `purchase-order` of four overlaps while the source had none and the
+        # document shows nothing. Measured on that document 04 Dec: the four
+        # counted runs are two U+200B and the two lines they touch; dropping the
+        # inkless runs takes the count 4 -> 0 and the source stays 0.
+        #
+        # Applied to the RENDER only. The source side keeps every run, so the
+        # budget max(s_on_text, 2, runs//50) cannot shrink and no document can
+        # get worse: on_text only ever falls, and the pass rule is on_text <=
+        # budget. `31_text_clipped_at_edge` still reads the unfiltered rs.
+        rs_ink = [r for r in rs if _ink_bearing(r.get("text") or "")]
         for r in rs:
             # 26 text boxes overlapping other text
-            for o in rs:
-                if o is r:
-                    continue
-                if (r["x"] < o["x1"] - 1 and r["x1"] > o["x"] + 1 and
-                        r["y"] < o["y1"] - 1 and r["y1"] > o["y"] + 1):
-                    on_text += 1
-                    break
+            if _ink_bearing(r.get("text") or ""):
+                for o in rs_ink:
+                    if o is r:
+                        continue
+                    if (r["x"] < o["x1"] - 1 and r["x1"] > o["x"] + 1 and
+                            r["y"] < o["y1"] - 1 and r["y1"] > o["y"] + 1):
+                        on_text += 1
+                        break
             # 31 text clipped at the edge
             if r["x"] < 1 or r["x1"] > W - 1:
                 clipped += 1

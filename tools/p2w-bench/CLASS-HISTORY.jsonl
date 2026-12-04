@@ -468,3 +468,6 @@
 {"at": "2026-12-04 11:32", "attempt": 235, "class": "18_displacement", "outcome": "partial", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-04 12:18", "attempt": 236, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-04 12:24", "attempt": 1, "class": "46_text_crossing_rule", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-04 13:28", "attempt": 1, "class": "26_text_overlap", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-04 13:32", "attempt": 1, "class": "61_blank_not_filled", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-04 13:35", "attempt": 19, "class": "32_stroke_lines", "outcome": "kept", "requeues": 0, "round": 1, "status": null}

@@ -851,6 +851,35 @@
    }
   ]
  },
+ "26_text_overlap": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-04 13:28",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: bound a table's cumulative row excess, with a row-class ceiling"
+    },
+    "completed": 2,
+    "moved": 2,
+    "outcome": "kept",
+    "reason": "An inkless run is not text on text. Google's PDF export of a .docx emits one U+200B run per <w:tab/> with a box 1.2 pt taller than the line's text box and 1.7 pt above it, so a two-field row laid out ",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "89263eab",
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "An inkless run is not text on text. Google's PDF export of a .docx emits one U+200B run per <w:tab/> with a box 1.2 pt taller than the line's text box and 1.7 pt above it, so a two-field row laid out by a tab stop was convicted of text-on-text for a glyph with no ink. Same exported render scores 4 with every run counted and 0 with inkless runs excluded. purchase-order 46/47 -> 47/47 and invoice-line-items-qty-rate-amount 46/47 -> 47/47, both measured in Google. Filter applied to the RENDER only so the budget cannot shrink and on_text only falls.",
+  "reasons": [
+   "An inkless run is not text on text. Google's PDF export of a .docx emits one U+200B run per <w:tab/> with a box 1.2 pt taller than the line's text box and 1.7 pt above it, so a two-field row laid out by a tab stop was convicted of text-on-text for a glyph with no ink. Same exported render scores 4 with every run counted and 0 with inkless runs excluded. purchase-order 46/47 -> 47/47 and invoice-line-items-qty-rate-amount 46/47 -> 47/47, both measured in Google. Filter applied to the RENDER only so the budget cannot shrink and on_text only falls."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "32_stroke_lines": {
   "attempts": 18,
   "first_seen": 1794543973.3763752,
@@ -1057,6 +1086,35 @@
   "reasons": [
    "instrument fix: 45_char_accuracy read 0% when source and render are BOTH empty (max(1,...) denominator). 6 image-only docs fail this check and nothing else; 2 of them re-measured in Google 41/42->42/42, other 4 predicted not measured. regress PASS.",
    "the instrument's empty-source abstain (committed 6fb94f1, 15:10 IST) had never been measured; six image-only documents re-measured through Google Docs read 41/41, up from 41/42"
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
+ "46_text_crossing_rule": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-04 12:24",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: bound a table's cumulative row excess, with a row-class ceiling"
+    },
+    "completed": 1,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "33_sans_nondefault_body measured twice in Google this slot (control and a +10 tw arm): 42/42 PASS both times on engine ffc0602, while the store recorded 41/42 failing 46_text_crossing_rule. The docume",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "89263eab",
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "33_sans_nondefault_body measured twice in Google this slot (control and a +10 tw arm): 42/42 PASS both times on engine ffc0602, while the store recorded 41/42 failing 46_text_crossing_rule. The document was already clean and the row was wrong; collected the render into benchmarks/gverify and the ratchet holds it (1 compared, 0 fell). purchase-order is the opposite: store 46/47, measured 45/47.",
+  "reasons": [
+   "33_sans_nondefault_body measured twice in Google this slot (control and a +10 tw arm): 42/42 PASS both times on engine ffc0602, while the store recorded 41/42 failing 46_text_crossing_rule. The document was already clean and the row was wrong; collected the render into benchmarks/gverify and the ratchet holds it (1 compared, 0 fell). purchase-order is the opposite: store 46/47, measured 45/47."
   ],
   "requeues": 0,
   "status": "OPEN"
@@ -1584,6 +1642,35 @@
    "The guard's p10-p90 spread test read glyph mix and source justification as a wrap. Replaced with the widest line's own ratio against its face group's median (prediction still uses the median). 313_power_of_attorney 41/42 -> 42/42 in Google on the engine's own output; 302 control stays 42/42; 363/341/303/320 unchanged. LibreOffice renders 313 at +1.22 pt from source, so the column never moved - Google substitutes ArialMT for DejaVuSerif.",
    "Corpus ratchet with the widened guard in the tree: regress.py --check compared all 243 converted documents in both formats and reported no document worse and no new debt, google-safe clean. The guard can only replace a 60 conviction with a pass, so the ratchet cannot hide a regression in it."
   ]
+ },
+ "61_blank_not_filled": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-04 13:32",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: bound a table's cumulative row excess, with a row-class ceiling"
+    },
+    "completed": 2,
+    "moved": 2,
+    "outcome": "kept",
+    "reason": "A fill that IS the page is not a fill OVER the page. Google's PDF export puts one white 596x842 pt rectangle on every page (coverage 0.999, measured on two clean documents); 61 only convicts when the ",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "89263eab",
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "A fill that IS the page is not a fill OVER the page. Google's PDF export puts one white 596x842 pt rectangle on every page (coverage 0.999, measured on two clean documents); 61 only convicts when the source paper is a cream scan, because then the white page is not near(rgb,paper) and the 25-point grid reads the source as blank. hand-note-mixed-03 and hand-note-stamp-04 were both 40/41 source=0 render=1 for a fill neither drew. After: 41/41 PASS both, in Google.",
+  "reasons": [
+   "A fill that IS the page is not a fill OVER the page. Google's PDF export puts one white 596x842 pt rectangle on every page (coverage 0.999, measured on two clean documents); 61 only convicts when the source paper is a cream scan, because then the white page is not near(rgb,paper) and the 25-point grid reads the source as blank. hand-note-mixed-03 and hand-note-stamp-04 were both 40/41 source=0 render=1 for a fill neither drew. After: 41/41 PASS both, in Google."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
  },
  "63_table_rows": {
   "attempts": 7,

@@ -851,8 +851,37 @@
    }
   ]
  },
+ "26_text_overlap": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-04 13:28",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: bound a table's cumulative row excess, with a row-class ceiling"
+    },
+    "completed": 2,
+    "moved": 2,
+    "outcome": "kept",
+    "reason": "An inkless run is not text on text. Google's PDF export of a .docx emits one U+200B run per <w:tab/> with a box 1.2 pt taller than the line's text box and 1.7 pt above it, so a two-field row laid out ",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "89263eab",
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "An inkless run is not text on text. Google's PDF export of a .docx emits one U+200B run per <w:tab/> with a box 1.2 pt taller than the line's text box and 1.7 pt above it, so a two-field row laid out by a tab stop was convicted of text-on-text for a glyph with no ink. Same exported render scores 4 with every run counted and 0 with inkless runs excluded. purchase-order 46/47 -> 47/47 and invoice-line-items-qty-rate-amount 46/47 -> 47/47, both measured in Google. Filter applied to the RENDER only so the budget cannot shrink and on_text only falls.",
+  "reasons": [
+   "An inkless run is not text on text. Google's PDF export of a .docx emits one U+200B run per <w:tab/> with a box 1.2 pt taller than the line's text box and 1.7 pt above it, so a two-field row laid out by a tab stop was convicted of text-on-text for a glyph with no ink. Same exported render scores 4 with every run counted and 0 with inkless runs excluded. purchase-order 46/47 -> 47/47 and invoice-line-items-qty-rate-amount 46/47 -> 47/47, both measured in Google. Filter applied to the RENDER only so the budget cannot shrink and on_text only falls."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "32_stroke_lines": {
-  "attempts": 18,
+  "attempts": 19,
   "first_seen": 1794543973.3763752,
   "history": [
    {
@@ -984,7 +1013,28 @@
     "outcome": "kept",
     "reason": "Google exports the 4.00pt accent strip as a 4.50pt image band; RULE_BAND_REN 4.25 dropped it. Width test made relative for picture bands only; 49_ 41/42 -> 42/42 in Google, other four 32-failures unch",
     "total": 1
+   },
+   {
+    "at": "2026-12-04 13:35",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: bound a table's cumulative row excess, with a row-class ceiling"
+    },
+    "completed": 1,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "A rule inside a rasterised shape is not a band. Google exports the two card boxes of 407 as 320x201 px images at (39.5,69.5)-(280.25,220.25) and (39.5,249.5)-(280.25,400.25); the pixmap is dark 21/255",
+    "total": null
    }
+  ],
+  "last": null,
+  "last_engine": "89263eab",
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "A rule inside a rasterised shape is not a band. Google exports the two card boxes of 407 as 320x201 px images at (39.5,69.5)-(280.25,220.25) and (39.5,249.5)-(280.25,400.25); the pixmap is dark 21/255 along y=70 and x=40 and all eight box sides were counted lost. Pixel fallback for rules the segment reader already called lost: ink within 1.5 pt of the rule's line over 80% of its length, sampled every 0.5 pt. 8 lost -> 0. 407 41/42 -> 42/42 PASS in Google.",
+  "reasons": [
+   "A rule inside a rasterised shape is not a band. Google exports the two card boxes of 407 as 320x201 px images at (39.5,69.5)-(280.25,220.25) and (39.5,249.5)-(280.25,400.25); the pixmap is dark 21/255 along y=70 and x=40 and all eight box sides were counted lost. Pixel fallback for rules the segment reader already called lost: ink within 1.5 pt of the rule's line over 80% of its length, sampled every 0.5 pt. 8 lost -> 0. 407 41/42 -> 42/42 PASS in Google."
   ]
  },
  "44_header_footer": {
@@ -1613,6 +1663,35 @@
    "The guard's p10-p90 spread test read glyph mix and source justification as a wrap. Replaced with the widest line's own ratio against its face group's median (prediction still uses the median). 313_power_of_attorney 41/42 -> 42/42 in Google on the engine's own output; 302 control stays 42/42; 363/341/303/320 unchanged. LibreOffice renders 313 at +1.22 pt from source, so the column never moved - Google substitutes ArialMT for DejaVuSerif.",
    "Corpus ratchet with the widened guard in the tree: regress.py --check compared all 243 converted documents in both formats and reported no document worse and no new debt, google-safe clean. The guard can only replace a 60 conviction with a pass, so the ratchet cannot hide a regression in it."
   ]
+ },
+ "61_blank_not_filled": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-04 13:32",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: bound a table's cumulative row excess, with a row-class ceiling"
+    },
+    "completed": 2,
+    "moved": 2,
+    "outcome": "kept",
+    "reason": "A fill that IS the page is not a fill OVER the page. Google's PDF export puts one white 596x842 pt rectangle on every page (coverage 0.999, measured on two clean documents); 61 only convicts when the ",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "89263eab",
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "A fill that IS the page is not a fill OVER the page. Google's PDF export puts one white 596x842 pt rectangle on every page (coverage 0.999, measured on two clean documents); 61 only convicts when the source paper is a cream scan, because then the white page is not near(rgb,paper) and the 25-point grid reads the source as blank. hand-note-mixed-03 and hand-note-stamp-04 were both 40/41 source=0 render=1 for a fill neither drew. After: 41/41 PASS both, in Google.",
+  "reasons": [
+   "A fill that IS the page is not a fill OVER the page. Google's PDF export puts one white 596x842 pt rectangle on every page (coverage 0.999, measured on two clean documents); 61 only convicts when the source paper is a cream scan, because then the white page is not near(rgb,paper) and the 25-point grid reads the source as blank. hand-note-mixed-03 and hand-note-stamp-04 were both 40/41 source=0 render=1 for a fill neither drew. After: 41/41 PASS both, in Google."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
  },
  "63_table_rows": {
   "attempts": 7,
