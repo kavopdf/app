@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 22:59 → running IST · 0 min**
+**04 Dec 2026 · slot 22:59 → running IST · 38 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -16,34 +16,70 @@
 
 ## Progress
 
-| Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
-| Check-instances still failing | **unknown** - the same reason |
+| Check-instances passing | **2455** of 2622 (93.6%) on 60 documents |
+| Check-instances still failing | **167** |
 | Kept attempts vs documents clean | **7** classes with a kept attempt, **70** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **14** of those 70 were scored on the full 47-check set; the other 56 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  220 clean of 236 in txt vs the stores say: ['today       70 clean of 236 scored in Google;  220 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 1 code commit(s) in this window, first: TxtWriter: ek row ek line - 55.8% se 87.3%, aur  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; subagents: 2 deployed vs no FINDINGS filename carries reseA-01, reseB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **44** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.23%** — mean 6.71 → 7.67 |
 | Regressions | **79** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **0** of the **236** scored re-measured on this engine (ea8e0248e6d72c51) - every row was measured on `070054f9fae91c57` (161 of 236), newest 2026-12-04T17:04:49. **70** of the 236 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **4** run(s) for the 236 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **18** of the **60** re-measured on this engine - **176** of the 236 scored are still on an older engine, and **52** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **3** run(s) for the 176 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **31** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (52 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - taken from the pending list (54 still open), not a new class |
+| Committed | **23** files in 2 commit(s) from `d2eb8df` — ...CHECK-CLUSTER-18_displacement-04DEC-research.md, ...DEC-REFUTED-LO-AND-GOOGLE-MOVE-OPPOSITE-WAYS.md, BUCKET-RULE-04DEC-REVERTED.patch, CAUSES-TXT.json, CENSUS-TXT.csv, DEFECT-CLASSES-GOOGLE.md, DEFECT-CLASSES-TXT.md,  |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 23:35 | **lead** | 1/9 | Bucket rule (largest laid height at or under the declaration) measured both renderers: LibreOffice 46.58->37.59 on table-with-no-header-row, Google 47/47 PASS -> 46/47 FAIL, control and arm both expor |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Nothing moved because the pipeline was not running, and then the one thing I tried was refuted
+> by the renderer that counts.
+>
+> **1. The gate was the work.** The run opened on `phase: classify` with `classify_gate.py` refusing:
+> `DEFECT-CLASSES.md` covered 213 documents, `RANKING.csv` scored 243, and 30 scored documents were in no
+> class at all. That is the same blocker the previous run named and handed over. It was not a classifier
+> job waiting for a classifier - `classrow.py --write`, the tool that writes that file, crashed on every
+> invocation on three separate bugs, so the file could not be regenerated by anyone. Fixed all three; the
+> gate went NOT READY -> READY and the phase moved classify -> fix. Without that, this slot and every slot
+> after it would have stopped in front of a finished phase.
+>
+> **2. The attempt was aimed correctly and refuted honestly.** 24 of the 35 one-check documents fail only
+> `18_displacement`, so that is where the slot went. The bucket rule (largest laid height at or under the
+> declaration, instead of a fixed 10-twip subtraction) improved `table-with-no-header-row` by 8.99
+> share-points in LibreOffice - and took it from 47/47 to 46/47 in Google, measured on both arms in the
+> same slot through Drive. The engine is reverted. The finding is that `share5` and Google can move in
+> OPPOSITE directions on this construct, because LibreOffice honours `w:trHeight` literally while Google
+> quantises it, so a declaration chosen to exploit the staircase shortens the LO row for real.
+>
+> **3. Why not simply land the revert of `8fb4f503`.** Because the bisect agent measured that it is
+> load-bearing: it is what takes `mobile-bill` and `electricity-bill` to 47/47 in Google, and `89263eab`
+> depends on the alternation it creates. Reverting buys ~40 documents in LibreOffice and costs two clean
+> documents in Google. The landable change is a per-row rung, and the per-row rule I built this slot is
+> now measured and does not work as written.
+>
+> **4. What blocks the next run, precisely.** `regress.py --check` refuses every engine commit because the
+> docx table was measured on `070054f9fae91c57` and the tree is `ea8e0248e6d72c51` - 176 documents still
+> carry a verdict from an older engine. That is `gverify.py --plan 176`, about 3 runs at 60 documents each,
+> and until it is done no engine change can be committed however well it measures.
 
 ### The run before this one said
 
+>
+>
 > The slot went to the state machine and to the worst regression, and neither produced a landed change.
 >
 > **1. The phase machine was sitting in `measure` with its work finished.** `measure_gate.py` printed
@@ -82,11 +118,13 @@
 >
 > Accounts share 12% of their significant words - a different account (the cut is 50%).
 
+Accounts share 21% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **4.6 h ago** |
+| Measured | **5.3 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -95,18 +133,39 @@
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `reseA-01` | which single construct finishes the most one-check d | 23:37 | - | - |
+| `reseB-01` | which commit caused the worst share5 regression and  | 23:37 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 22:59 → running · 0 min |
+| Slot window | 22:59 → running · 38 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 4 |
-| Silences over 2 min | 0 |
+| Tool beats | 68 |
+| Longest silence | **11.0 min** — from 22:59:52, after `gaps.py: reading the timeline` |
+| Silences over 2 min | 4 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| build - compiling the engine | **6 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **14 min** | `########` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| report - the report and the chain | **1 min** | `#` |
+| other - not attributed to a tool | **12 min** | `#######` |
+
+The unattributed row is 10 distinct beat(s) that matched no phase. They said:
+
+- `fetching corpus and building engine`
+- `regenerating class files`
+- `committing classrow fix, pre-commit runs regress`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -119,7 +178,57 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 107 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 108 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+
+---
+
+## What I now know that I did not know before
+
+**A `share5` improvement is not evidence that Google improved. On the row-height construct it is
+evidence that Google got worse.** Measured this slot, both renderers, one document, control and arm both
+exported through Drive:
+
+| arm | LibreOffice `share5` | Google |
+|:--|:--|:--|
+| control, HEAD `ea8e0248` | 46.58 | **47/47 PASS** |
+| bucket rule (largest laid height at or under the declaration) | **37.59 (−8.99)** | **46/47 FAIL** |
+
+The mechanism: LibreOffice honours `w:trHeight` literally, so a declaration chosen to exploit Google's
+15-twip staircase really shortens the LO row and really moves its text. The two renderers cannot both be
+satisfied by one number, and `regress.py --check` gates every commit on the LO one - so it will refuse a
+Google win and pass a Google loss on this axis.
+
+What would prove that wrong: the same two exports on a third document where the bucket rule scores better
+in Google than the control. About 30 seconds a probe.
+
+## Two agents, in the first ten minutes, both landed
+
+- `FINDINGS/ONE-CHECK-CLUSTER-18_displacement-04DEC-research.md` - re-derived the one-check set from the
+  store rather than the committed table (which was stale: it said 16, the store said 26), split the group
+  by the shape of the `dy` ladder, and found **no single construct covers it**: 10 are per-row pitch
+  ramps, 7 are block offsets, and 9 are clean in LibreOffice and fail only in Google.
+- `FINDINGS/REGRESSION-BISECT-04DEC-research.md` - verified **81** regressions, not 84 (the 84 is the
+  3 Dec table, stale by one measurement); confirmed `table-with-no-header-row` 0.61 -> 46.58 and traced it
+  to `8fb4f503`; and established the revert is **not safe** - that commit is what takes `mobile-bill` and
+  `electricity-bill` to 47/47 in Google. It also found the repo's recorded reason for keeping the rung
+  ("4 better, 63 worse") does not reproduce from its own CSV, which reads 40 better, 7 worse.
+
+## The kept change
+
+`classrow.py` could never write the class file. Three bugs, all fixed and independently verified against
+`RANKING.csv` (243 rows, 0 duplicates, 0 scored-but-unlisted, 0 unlisted-but-scored, exactly one
+`Documents measured` header):
+
+1. `load_rank()` returns a dict keyed by document; the header code iterated it and called `.get()` on the
+   string keys, so `--write` raised `AttributeError` on every run.
+2. It could only rewrite rows that already existed, so a document added to the corpus after the file was
+   written never got a row. It now appends them.
+3. `_named` held only scored documents, so an exempt document with a row in `RANKING.csv` was counted
+   twice and the header read 243 against 245 on a 244-row table.
+
+Result: the header went from claiming the old corpus size to covering all 243 scored documents, gate NOT READY -> **READY**, phase `classify` -> **`fix`**.

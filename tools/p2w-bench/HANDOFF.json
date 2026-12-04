@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "angle": "eng",
-   "class": "18_displacement",
-   "deployed": "02:32",
-   "deployed_at": "2026-12-04T02:32",
-   "expected": "02:22",
-   "finding": "FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md",
-   "id": "18_deng-01",
-   "landed_at": "2026-12-04T02:32",
-   "question": "the exact engine site that emits a text box as an anchor, and the smallest patch that emits it as a flow paragraph",
-   "status": "landed"
-  },
-  {
-   "angle": "census",
-   "class": "18_displacement",
-   "deployed": "02:32",
-   "deployed_at": "2026-12-04T02:32",
-   "expected": "02:22",
-   "finding": "FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md",
-   "id": "18_dcensus-02",
-   "landed_at": "2026-12-04T02:32",
-   "question": "how many documents become CLEAN if the text-box construct is fixed, and what it costs in shape-anchor passes",
-   "status": "landed"
-  },
-  {
    "angle": "A",
    "class": "18_displacement",
    "deployed": "03:40",
@@ -279,6 +255,28 @@
    "finding": "FINDINGS/PENDING-COUNTS-ONLY-WORK-AND-14-ROWS-CLOSED-BY-MEASUREMENT-1700-fixer.md",
    "deployed_at": "2026-12-04T16:37",
    "landed_at": "2026-12-04T16:37"
+  },
+  {
+   "id": "reseA-01",
+   "class": "research",
+   "angle": "A",
+   "question": "which single construct finishes the most one-check documents",
+   "expected": "22:31",
+   "deployed": "23:37",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-04T23:37"
+  },
+  {
+   "id": "reseB-01",
+   "class": "research",
+   "angle": "B",
+   "question": "which commit caused the worst share5 regression and is reverting it safe",
+   "expected": "22:40",
+   "deployed": "23:37",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-04T23:37"
   }
  ],
  "context": "60_text_column_right_edge is now measured to the bottom. The right edge is set by the FACE Google draws, and nothing else: w:jc (distribute and both), w:ind w:right, a right-aligned w:tabs tab stop and an embedded ECMA-376 font are all inert on import - the tab arrives as U+200B advancing like a space (3.06 pt where 260.06 was needed), and an embedded DejaVuSerif that LibreOffice draws exactly (539.85 pt vs source 538.63) Google draws as ArialMT at 477.66 pt with a byte-identical verdict to the same file with no font parts. Mechanism: Google has no DejaVu Serif and substitutes Arial, 1.151x narrower (fontTools). 58 documents fail 60, 5 are blocked by 60 alone, 29 are DejaVu-dominant. The candidate fix is BASE14 dejavuserif->Verdana: measured in Google it moves 313 from 82.66% to 94.32% share@5px and 321 from 83.18% to 95.17% (page-wide ink, not just the max edge), and it is metric-defensible (Verdana/Arial 1.157 vs DejaVuSerif/Arial 1.151). It is NOT committed because it costs check 53 (which passes the face Google destroys and fails the face Google reproduces) AND because this box has no Verdana: fc-match resolves it to Noto Sans, 8% narrower than DejaVu Serif, so the LibreOffice leg would get worse and regress.py refuses. One w:rFonts string cannot serve two renderers with disjoint font catalogues - that decision is the next run's, and non-negotiable 1 already says Google is the truth.",
@@ -384,21 +382,9 @@
    "plan": ""
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 107 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 108 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named",
  "next_class": "",
  "notes": [
-  {
-   "at": "03:53",
-   "text": "agent landed: 60ed-01 /  -> FINDINGS/60ed-01-60-DISTRIBUTE-IS-IGNORED-BY-GOOGLE-04DEC-fixer.md"
-  },
-  {
-   "at": "04:35",
-   "text": "agent deployed: 60_text_column_right_edge / A - does a right-aligned w:tabs tab stop move the drawn right edge in Google on impo"
-  },
-  {
-   "at": "04:35",
-   "text": "agent deployed: 60_text_column_right_edge / B - which declared family makes a line end at the source's x, and what does Google s"
-  },
   {
    "at": "04:35",
    "text": "agent landed: 60_tA-01 /  -> FINDINGS/RIGHT-TAB-STOP-INERT-04DEC-agentA.md"
@@ -626,6 +612,18 @@
   {
    "at": "22:46",
    "text": "attempt 246 on 18_displacement -> lead"
+  },
+  {
+   "at": "23:35",
+   "text": "attempt 247 on 18_displacement -> lead (1/9 moved)"
+  },
+  {
+   "at": "23:37",
+   "text": "agent deployed: research / A - which single construct finishes the most one-check documents"
+  },
+  {
+   "at": "23:37",
+   "text": "agent deployed: research / B - which commit caused the worst share5 regression and is reverting it safe"
   }
  ],
  "plan": "",

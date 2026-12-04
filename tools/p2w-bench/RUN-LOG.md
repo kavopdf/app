@@ -1,4 +1,3 @@
-| 01 Dec 13:45 | fixer | slot FORCED released - see INCIDENTS.md for why |
 
 | 28 Nov 09:28 | fixer | attempt t09_page_furniture -> lead (0/? moved) |
 | 01 Dec 14:09 | baseline | slot claimed - baseline running |
@@ -198,3 +197,4 @@
 | 04 Dec 21:59 | classifier | slot claimed - classifier running |
 | 04 Dec 22:46 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 04 Dec 22:59 | fixer | slot claimed - fixer running |
+| 04 Dec 23:35 | fixer | attempt 18_displacement -> lead (1/9 moved) |
