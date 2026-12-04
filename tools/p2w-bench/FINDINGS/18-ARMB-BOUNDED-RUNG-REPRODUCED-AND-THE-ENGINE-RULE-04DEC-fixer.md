@@ -88,3 +88,31 @@ that is worth one probe.
 `ConvertOne` 4 s, `edit.py` <1 s, `probe-docx.sh` 13–16 s a document. The whole pair above cost
 under two minutes once the pod was warm. The engine rule plus the full gate is the expensive part:
 build 35 s, corpus convert ~220 s, score ~21 min in five slices, `regress.py --stamp/--check` ~2 min.
+
+## The blocker, measured: `77_arabic_rtl_document`'s control is not 18.72
+
+The run before this one reverted the engine rule because `77_arabic_rtl_document` went max_pt
+18.72 -> 50.40. It never re-scored the control, so 18.72 was unverified. It is measured now, at HEAD,
+engine `6c932780c45671c4`, through `probe-docx.sh`:
+
+| `77_arabic_rtl_document` at HEAD | |
+|:--|:--|
+| checks | **40/47** — 7 failing |
+| `18_displacement` | med_dy **+11.1**, worst **34.27**, `n_out` 12 of 22 matched runs, budget 2 |
+| `17_matched_runs` | source 44, render 22 — half the runs never matched |
+| `26_text_overlap` | 135 |
+
+So the control's worst line is **34.27 pt**, not 18.72, and this document is seven checks from clean
+before any row-height rule touches it. Three consequences:
+
+1. The arm's cost is real but smaller than recorded: 34.27 -> 50.40 is about +16 pt on one line, not
+   +31.7. The 18.72 was not this engine's number.
+2. The document cannot become clean from this class whatever the arm does. Its `17_matched_runs` of
+   44 vs 22 and `26_text_overlap` of 135 are RTL reading-order failures, not row pitch.
+3. Non-negotiable 3 still refuses it. A regression is a regression on a document that is already
+   failing. The guard this needs is one that does not reach a table whose rows are already out of
+   tolerance — the accumulator should refuse to act on a table whose control `n_out` is non-zero,
+   which is a property the engine does not currently compute but the row loop could carry.
+
+**Do not land the arm until 77_arabic's 18_displacement `n_out` is unchanged at 12.** That is a single
+probe and it is the whole remaining objection.
