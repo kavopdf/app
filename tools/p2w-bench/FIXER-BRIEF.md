@@ -27,6 +27,18 @@ A document is done when **every Google check that applies to it passes** on it a
 Not "improved", not "moved", not "the class was worked" - **that document, in the renderer the user
 opens.**
 
+**SO READ THE PER-DOCUMENT TABLE BEFORE YOU CHOOSE ANYTHING:**
+
+    benchmarks/DOCS-RANKING-GOOGLE.md
+
+Every failing document, how many checks are left, and which ones, cheapest first. Measured 04 Dec:
+**176 documents fail, and 33 of them fail exactly ONE check** - one class fix finishes each of those
+outright, and no other table shows them. The class table answers "which check costs the most
+documents"; this one answers "which document is cheapest to finish", and the second question is what
+decides where the slot goes. It is a build product - `docs-rank.py` generates it, `classify_google.py`
+rebuilds it every classifier run, and `health.py` calls it STALE the moment it stops matching the
+store. Read it. Do not edit it.
+
 ## A RULE IS A METHOD. IT NEVER NAMES A CLASS.
 
 The user, 22 Nov: *"koi bhi rules kisi ek specific class ke liye nhi hona chahiye yeh iska kaam karne ka tareeka hona chahiye"*
@@ -1288,6 +1300,14 @@ Google says.
 
 * **Take the class from `benchmarks/DEFECT-CLASSES-GOOGLE.md`**, not from the soffice table. The top
   rows are 145 and 141 documents and they are invisible to every LibreOffice measurement.
+* **THEN CHECK `benchmarks/DOCS-RANKING-GOOGLE.md` BEFORE YOU START.** It is the per-document view:
+  every failing document, how many checks are left, and which ones, cheapest first. Measured 04 Dec:
+  **176 documents fail and 33 of them fail exactly ONE check** - one class fix finishes each of those
+  outright. That is the cheapest work on the board and no other table shows it. The class table
+  answers "which check costs the most documents"; this one answers "which document is cheapest to
+  finish", and the second question is what decides where to spend the slot.
+  It is a build product: `docs-rank.py` generates it, `classify_google.py` rebuilds it, `health.py`
+  reports it STALE the moment it stops matching the store. Read it, do not edit it.
 * **A LibreOffice score that goes up is no longer a reason to revert** - if Google went down. Measure
   both and let Google decide.
 * **LibreOffice is still worth running**: it is fast, it covers all 213, and it catches crashes Google
