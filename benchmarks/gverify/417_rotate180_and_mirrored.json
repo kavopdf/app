@@ -2,7 +2,7 @@
  "name": "417_rotate180_and_mirrored",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T00:18:52",
+ "at": "2026-12-04T06:32:26",
  "passed": 38,
  "total": 42,
  "failed": [
@@ -18,8 +18,40 @@
   "bad_pages": [
    1
   ],
-  "runs_matched": 7
+  "runs_matched": 7,
+  "pages": [
+   {
+    "page": 2,
+    "runs": 3,
+    "n_out": 3,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 60.87,
+    "worst_over_tolerance": 15.81
+   }
+  ],
+  "n_out": 3,
+  "out_runs": [
+   {
+    "abs_pt": 60.87,
+    "dy": -60.87,
+    "size": 11.0,
+    "text": "This page is mirrored with a negative ho"
+   },
+   {
+    "abs_pt": 60.76,
+    "dy": -60.76,
+    "size": 11.0,
+    "text": "It reads correctly only in a mirror."
+   },
+   {
+    "abs_pt": 60.65,
+    "dy": -60.65,
+    "size": 11.0,
+    "text": "The characters are stored in normal orde"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796255502"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796363578"
 }

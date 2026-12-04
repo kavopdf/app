@@ -2,7 +2,7 @@
  "name": "gst-invoice-horizontal-rules-only",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:14:55",
+ "at": "2026-12-04T06:33:31",
  "passed": 36,
  "total": 42,
  "failed": [
@@ -20,8 +20,262 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 80
+  "runs_matched": 80,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 80,
+    "n_out": 58,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 6.9,
+    "worst_over_tolerance": 2.75
+   }
+  ],
+  "n_out": 58,
+  "out_runs": [
+   {
+    "abs_pt": 6.9,
+    "dy": 6.9,
+    "size": 7.2,
+    "text": "96.00"
+   },
+   {
+    "abs_pt": 6.9,
+    "dy": 6.9,
+    "size": 7.2,
+    "text": "3,456.00"
+   },
+   {
+    "abs_pt": 6.9,
+    "dy": 6.9,
+    "size": 7.2,
+    "text": "18"
+   },
+   {
+    "abs_pt": 6.9,
+    "dy": 6.9,
+    "size": 7.2,
+    "text": "622.08"
+   },
+   {
+    "abs_pt": 6.76,
+    "dy": 6.76,
+    "size": 7.2,
+    "text": "Amount in words: Rupees One Lakh Forty E"
+   },
+   {
+    "abs_pt": 6.74,
+    "dy": 6.74,
+    "size": 7.0,
+    "text": "CGST 9%: 11,348.10   \u00b7   SGST 9%: 11,348"
+   },
+   {
+    "abs_pt": 6.73,
+    "dy": 6.73,
+    "size": 7.0,
+    "text": "Bank: ICICI Bank, Chakan  \u00b7  A/c 0044050"
+   },
+   {
+    "abs_pt": 6.7,
+    "dy": 6.7,
+    "size": 7.2,
+    "text": "Total"
+   },
+   {
+    "abs_pt": 6.7,
+    "dy": 6.7,
+    "size": 7.2,
+    "text": "1,26,090.00"
+   },
+   {
+    "abs_pt": 6.7,
+    "dy": 6.7,
+    "size": 7.2,
+    "text": "22,696.20"
+   },
+   {
+    "abs_pt": 6.29,
+    "dy": 6.29,
+    "size": 7.2,
+    "text": "42.60"
+   },
+   {
+    "abs_pt": 6.29,
+    "dy": 6.29,
+    "size": 7.2,
+    "text": "2,556.00"
+   },
+   {
+    "abs_pt": 6.29,
+    "dy": 6.29,
+    "size": 7.2,
+    "text": "18"
+   },
+   {
+    "abs_pt": 6.29,
+    "dy": 6.29,
+    "size": 7.2,
+    "text": "460.08"
+   },
+   {
+    "abs_pt": 6.09,
+    "dy": 6.09,
+    "size": 7.2,
+    "text": "6"
+   },
+   {
+    "abs_pt": 6.09,
+    "dy": 6.09,
+    "size": 7.2,
+    "text": "Anti-vibration Mount, M8"
+   },
+   {
+    "abs_pt": 6.09,
+    "dy": 6.09,
+    "size": 7.2,
+    "text": "4016"
+   },
+   {
+    "abs_pt": 6.09,
+    "dy": 6.09,
+    "size": 7.2,
+    "text": "36"
+   },
+   {
+    "abs_pt": 5.67,
+    "dy": 5.67,
+    "size": 7.2,
+    "text": "318.75"
+   },
+   {
+    "abs_pt": 5.67,
+    "dy": 5.67,
+    "size": 7.2,
+    "text": "38,250.00"
+   },
+   {
+    "abs_pt": 5.67,
+    "dy": 5.67,
+    "size": 7.2,
+    "text": "18"
+   },
+   {
+    "abs_pt": 5.67,
+    "dy": 5.67,
+    "size": 7.2,
+    "text": "6,885.00"
+   },
+   {
+    "abs_pt": 5.48,
+    "dy": 5.48,
+    "size": 7.2,
+    "text": "5"
+   },
+   {
+    "abs_pt": 5.48,
+    "dy": 5.48,
+    "size": 7.2,
+    "text": "Copper Lug 25 sq mm, crimping"
+   },
+   {
+    "abs_pt": 5.48,
+    "dy": 5.48,
+    "size": 7.2,
+    "text": "8536"
+   },
+   {
+    "abs_pt": 5.48,
+    "dy": 5.48,
+    "size": 7.2,
+    "text": "60"
+   },
+   {
+    "abs_pt": 5.06,
+    "dy": 5.06,
+    "size": 7.2,
+    "text": "214.50"
+   },
+   {
+    "abs_pt": 5.06,
+    "dy": 5.06,
+    "size": 7.2,
+    "text": "5,148.00"
+   },
+   {
+    "abs_pt": 5.06,
+    "dy": 5.06,
+    "size": 7.2,
+    "text": "18"
+   },
+   {
+    "abs_pt": 5.06,
+    "dy": 5.06,
+    "size": 7.2,
+    "text": "926.64"
+   },
+   {
+    "abs_pt": 4.87,
+    "dy": 4.87,
+    "size": 7.2,
+    "text": "4"
+   },
+   {
+    "abs_pt": 4.87,
+    "dy": 4.87,
+    "size": 7.2,
+    "text": "Hydraulic Hose 1/2 inch, per metre"
+   },
+   {
+    "abs_pt": 4.87,
+    "dy": 4.87,
+    "size": 7.2,
+    "text": "4009"
+   },
+   {
+    "abs_pt": 4.87,
+    "dy": 4.87,
+    "size": 7.2,
+    "text": "120"
+   },
+   {
+    "abs_pt": 4.45,
+    "dy": 4.45,
+    "size": 7.2,
+    "text": "1,385.00"
+   },
+   {
+    "abs_pt": 4.45,
+    "dy": 4.45,
+    "size": 7.2,
+    "text": "49,860.00"
+   },
+   {
+    "abs_pt": 4.45,
+    "dy": 4.45,
+    "size": 7.2,
+    "text": "18"
+   },
+   {
+    "abs_pt": 4.45,
+    "dy": 4.45,
+    "size": 7.2,
+    "text": "8,974.80"
+   },
+   {
+    "abs_pt": 4.26,
+    "dy": 4.26,
+    "size": 7.2,
+    "text": "3"
+   },
+   {
+    "abs_pt": 4.26,
+    "dy": 4.26,
+    "size": 7.2,
+    "text": "V-Belt A-42, wrapped"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796363578"
 }

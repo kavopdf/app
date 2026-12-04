@@ -2,7 +2,7 @@
  "name": "383_api_docs_page",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T00:13:41",
+ "at": "2026-12-04T06:32:02",
  "passed": 41,
  "total": 47,
  "failed": [
@@ -20,8 +20,166 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 56
+  "runs_matched": 56,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 56,
+    "n_out": 24,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 5.4,
+    "worst_over_tolerance": 2.06
+   }
+  ],
+  "n_out": 24,
+  "out_runs": [
+   {
+    "abs_pt": 5.4,
+    "dy": 5.4,
+    "size": 7.5,
+    "text": "limit"
+   },
+   {
+    "abs_pt": 5.4,
+    "dy": 5.4,
+    "size": 7.5,
+    "text": "integer"
+   },
+   {
+    "abs_pt": 5.4,
+    "dy": 5.4,
+    "size": 7.5,
+    "text": "no"
+   },
+   {
+    "abs_pt": 5.4,
+    "dy": 5.4,
+    "size": 7.5,
+    "text": "Page size, 1-500, default 100"
+   },
+   {
+    "abs_pt": 4.45,
+    "dy": 4.45,
+    "size": 7.5,
+    "text": "temperature"
+   },
+   {
+    "abs_pt": 4.45,
+    "dy": 4.45,
+    "size": 7.5,
+    "text": "number"
+   },
+   {
+    "abs_pt": 4.45,
+    "dy": 4.45,
+    "size": 7.5,
+    "text": "Target temperature in degrees C"
+   },
+   {
+    "abs_pt": 4.2,
+    "dy": 4.2,
+    "size": 7.5,
+    "text": "capacity"
+   },
+   {
+    "abs_pt": 4.2,
+    "dy": 4.2,
+    "size": 7.5,
+    "text": "integer"
+   },
+   {
+    "abs_pt": 4.2,
+    "dy": 4.2,
+    "size": 7.5,
+    "text": "Maximum units storable"
+   },
+   {
+    "abs_pt": 3.95,
+    "dy": 3.95,
+    "size": 7.5,
+    "text": "string"
+   },
+   {
+    "abs_pt": 3.95,
+    "dy": 3.95,
+    "size": 7.5,
+    "text": "Unique pallet identifier, 10 characters"
+   },
+   {
+    "abs_pt": 3.7,
+    "dy": 3.7,
+    "size": 7.5,
+    "text": "Field"
+   },
+   {
+    "abs_pt": 3.7,
+    "dy": 3.7,
+    "size": 7.5,
+    "text": "Type"
+   },
+   {
+    "abs_pt": 3.7,
+    "dy": 3.7,
+    "size": 7.5,
+    "text": "Description"
+   },
+   {
+    "abs_pt": 2.92,
+    "dy": 2.92,
+    "size": 7.0,
+    "text": "RESPONSE FIELDS"
+   },
+   {
+    "abs_pt": 2.48,
+    "dy": 2.48,
+    "size": 7.0,
+    "text": "ERRORS"
+   },
+   {
+    "abs_pt": 2.47,
+    "dy": 2.47,
+    "size": 6.5,
+    "text": "}"
+   },
+   {
+    "abs_pt": 2.45,
+    "dy": 2.45,
+    "size": 6.5,
+    "text": "  \"next_cursor\": null"
+   },
+   {
+    "abs_pt": 2.42,
+    "dy": 2.42,
+    "size": 6.5,
+    "text": "  ],"
+   },
+   {
+    "abs_pt": 2.4,
+    "dy": 2.4,
+    "size": 6.5,
+    "text": "    {\"pallet_id\": \"PUN-044712\", \"capacit"
+   },
+   {
+    "abs_pt": 2.38,
+    "dy": 2.38,
+    "size": 6.5,
+    "text": "    {\"pallet_id\": \"PUN-044711\", \"capacit"
+   },
+   {
+    "abs_pt": 2.35,
+    "dy": 2.35,
+    "size": 6.5,
+    "text": "  \"data\": ["
+   },
+   {
+    "abs_pt": 2.33,
+    "dy": 2.33,
+    "size": 6.5,
+    "text": "{"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796255502"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796363578"
 }

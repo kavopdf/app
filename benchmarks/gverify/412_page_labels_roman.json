@@ -2,7 +2,7 @@
  "name": "412_page_labels_roman",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T00:16:18",
+ "at": "2026-12-04T06:32:24",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -19,8 +19,121 @@
    3,
    4
   ],
-  "runs_matched": 15
+  "runs_matched": 15,
+  "pages": [
+   {
+    "page": 2,
+    "runs": 3,
+    "n_out": 3,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 61.15,
+    "worst_over_tolerance": 15.85
+   },
+   {
+    "page": 3,
+    "runs": 3,
+    "n_out": 3,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 61.15,
+    "worst_over_tolerance": 15.85
+   },
+   {
+    "page": 4,
+    "runs": 3,
+    "n_out": 3,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 61.15,
+    "worst_over_tolerance": 15.85
+   },
+   {
+    "page": 5,
+    "runs": 3,
+    "n_out": 3,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 61.15,
+    "worst_over_tolerance": 15.84
+   }
+  ],
+  "n_out": 12,
+  "out_runs": [
+   {
+    "abs_pt": 61.15,
+    "dy": -61.15,
+    "size": 14.0,
+    "text": "Front matter 2"
+   },
+   {
+    "abs_pt": 61.15,
+    "dy": -61.15,
+    "size": 14.0,
+    "text": "Front matter 3"
+   },
+   {
+    "abs_pt": 61.15,
+    "dy": -61.15,
+    "size": 14.0,
+    "text": "Body page 1"
+   },
+   {
+    "abs_pt": 61.15,
+    "dy": -61.15,
+    "size": 14.0,
+    "text": "Body page 2"
+   },
+   {
+    "abs_pt": 61.01,
+    "dy": -61.01,
+    "size": 11.0,
+    "text": "This is physical page 2 of the file."
+   },
+   {
+    "abs_pt": 61.01,
+    "dy": -61.01,
+    "size": 11.0,
+    "text": "This is physical page 3 of the file."
+   },
+   {
+    "abs_pt": 61.01,
+    "dy": -61.01,
+    "size": 11.0,
+    "text": "This is physical page 4 of the file."
+   },
+   {
+    "abs_pt": 61.0,
+    "dy": -61.0,
+    "size": 11.0,
+    "text": "This is physical page 5 of the file."
+   },
+   {
+    "abs_pt": 60.9,
+    "dy": -60.9,
+    "size": 11.0,
+    "text": "The PDF page labels give it a different,"
+   },
+   {
+    "abs_pt": 60.9,
+    "dy": -60.9,
+    "size": 11.0,
+    "text": "The PDF page labels give it a different,"
+   },
+   {
+    "abs_pt": 60.9,
+    "dy": -60.9,
+    "size": 11.0,
+    "text": "The PDF page labels give it a different,"
+   },
+   {
+    "abs_pt": 60.9,
+    "dy": -60.9,
+    "size": 11.0,
+    "text": "The PDF page labels give it a different,"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796255502"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796363578"
 }

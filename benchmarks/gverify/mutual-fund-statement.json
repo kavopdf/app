@@ -2,7 +2,7 @@
  "name": "mutual-fund-statement",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:25:50",
+ "at": "2026-12-04T06:34:40",
  "passed": 42,
  "total": 47,
  "failed": [
@@ -20,8 +20,271 @@
    0,
    1
   ],
-  "runs_matched": 256
+  "runs_matched": 256,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 164,
+    "n_out": 46,
+    "budget": 9,
+    "every_run_out": false,
+    "worst_pt": 4.29,
+    "worst_over_tolerance": 1.92
+   },
+   {
+    "page": 2,
+    "runs": 92,
+    "n_out": 92,
+    "budget": 5,
+    "every_run_out": true,
+    "worst_pt": 123.02,
+    "worst_over_tolerance": 50.21
+   }
+  ],
+  "n_out": 138,
+  "out_runs": [
+   {
+    "abs_pt": 123.02,
+    "dy": -123.02,
+    "size": 7.0,
+    "text": "Active"
+   },
+   {
+    "abs_pt": 104.62,
+    "dy": -104.62,
+    "size": 7.0,
+    "text": "10,000"
+   },
+   {
+    "abs_pt": 86.22,
+    "dy": -86.22,
+    "size": 7.0,
+    "text": "Active"
+   },
+   {
+    "abs_pt": 85.72,
+    "dy": -85.72,
+    "size": 7.0,
+    "text": "5,000"
+   },
+   {
+    "abs_pt": 50.33,
+    "dy": -50.33,
+    "size": 7.0,
+    "text": "More than 12 months"
+   },
+   {
+    "abs_pt": 50.33,
+    "dy": -50.33,
+    "size": 7.0,
+    "text": "2,46,000.00"
+   },
+   {
+    "abs_pt": 50.33,
+    "dy": -50.33,
+    "size": 7.0,
+    "text": "2,88,110.00"
+   },
+   {
+    "abs_pt": 50.33,
+    "dy": -50.33,
+    "size": 7.0,
+    "text": "42,110.00"
+   },
+   {
+    "abs_pt": 50.33,
+    "dy": -50.33,
+    "size": 7.0,
+    "text": "LTCG at 12.5 per cent above Rs 1.25 lakh"
+   },
+   {
+    "abs_pt": 49.42,
+    "dy": -49.42,
+    "size": 7.0,
+    "text": "Scheme"
+   },
+   {
+    "abs_pt": 49.42,
+    "dy": -49.42,
+    "size": 7.0,
+    "text": "Start date"
+   },
+   {
+    "abs_pt": 49.42,
+    "dy": -49.42,
+    "size": 7.0,
+    "text": "Amount (Rs)"
+   },
+   {
+    "abs_pt": 49.42,
+    "dy": -49.42,
+    "size": 7.0,
+    "text": "Debit date"
+   },
+   {
+    "abs_pt": 49.42,
+    "dy": -49.42,
+    "size": 7.0,
+    "text": "Status"
+   },
+   {
+    "abs_pt": 49.42,
+    "dy": -49.42,
+    "size": 7.0,
+    "text": "Instalments done"
+   },
+   {
+    "abs_pt": 49.42,
+    "dy": -49.42,
+    "size": 7.0,
+    "text": "Next debit"
+   },
+   {
+    "abs_pt": 49.42,
+    "dy": -49.42,
+    "size": 7.0,
+    "text": "Kaveri Balanced Advantage Fund"
+   },
+   {
+    "abs_pt": 49.42,
+    "dy": -49.42,
+    "size": 7.0,
+    "text": "05/05/2026"
+   },
+   {
+    "abs_pt": 49.42,
+    "dy": -49.42,
+    "size": 7.0,
+    "text": "7,500"
+   },
+   {
+    "abs_pt": 49.42,
+    "dy": -49.42,
+    "size": 7.0,
+    "text": "5th"
+   },
+   {
+    "abs_pt": 49.42,
+    "dy": -49.42,
+    "size": 7.0,
+    "text": "5"
+   },
+   {
+    "abs_pt": 49.42,
+    "dy": -49.42,
+    "size": 7.0,
+    "text": "05/10/2026"
+   },
+   {
+    "abs_pt": 49.42,
+    "dy": -49.42,
+    "size": 7.0,
+    "text": "Kaveri Bluechip Equity Fund"
+   },
+   {
+    "abs_pt": 49.42,
+    "dy": -49.42,
+    "size": 7.0,
+    "text": "12/04/2026"
+   },
+   {
+    "abs_pt": 49.42,
+    "dy": -49.42,
+    "size": 7.0,
+    "text": "12th"
+   },
+   {
+    "abs_pt": 49.42,
+    "dy": -49.42,
+    "size": 7.0,
+    "text": "6"
+   },
+   {
+    "abs_pt": 49.42,
+    "dy": -49.42,
+    "size": 7.0,
+    "text": "12/10/2026"
+   },
+   {
+    "abs_pt": 49.1,
+    "dy": -49.1,
+    "size": 10.5,
+    "text": "KAVERI ASSET MANAGEMENT COMPANY PVT. LTD"
+   },
+   {
+    "abs_pt": 49.1,
+    "dy": -49.1,
+    "size": 9.5,
+    "text": "ACCOUNT STATEMENT"
+   },
+   {
+    "abs_pt": 48.92,
+    "dy": -48.92,
+    "size": 7.0,
+    "text": "Kaveri Index Fund Nifty 50"
+   },
+   {
+    "abs_pt": 48.92,
+    "dy": -48.92,
+    "size": 7.0,
+    "text": "22/07/2026"
+   },
+   {
+    "abs_pt": 48.92,
+    "dy": -48.92,
+    "size": 7.0,
+    "text": "22nd"
+   },
+   {
+    "abs_pt": 48.92,
+    "dy": -48.92,
+    "size": 7.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 48.92,
+    "dy": -48.92,
+    "size": 7.0,
+    "text": "22/10/2026"
+   },
+   {
+    "abs_pt": 48.92,
+    "dy": -48.92,
+    "size": 7.0,
+    "text": "Kaveri Mid Cap Fund"
+   },
+   {
+    "abs_pt": 48.92,
+    "dy": -48.92,
+    "size": 7.0,
+    "text": "18/06/2026"
+   },
+   {
+    "abs_pt": 48.92,
+    "dy": -48.92,
+    "size": 7.0,
+    "text": "18th"
+   },
+   {
+    "abs_pt": 48.92,
+    "dy": -48.92,
+    "size": 7.0,
+    "text": "Active"
+   },
+   {
+    "abs_pt": 48.92,
+    "dy": -48.92,
+    "size": 7.0,
+    "text": "3"
+   },
+   {
+    "abs_pt": 48.92,
+    "dy": -48.92,
+    "size": 7.0,
+    "text": "18/10/2026"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796363578"
 }

@@ -2,7 +2,7 @@
  "name": "legal-pleading-us-02",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T03:22:42",
+ "at": "2026-12-04T06:34:25",
  "passed": 38,
  "total": 42,
  "failed": [
@@ -39,8 +39,251 @@
     "worst_pt": 75.33,
     "worst_over_tolerance": 21.52
    }
+  ],
+  "n_out": 43,
+  "out_runs": [
+   {
+    "abs_pt": 75.33,
+    "dy": -75.33,
+    "size": 10.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 75.33,
+    "dy": -75.33,
+    "size": 12.0,
+    "text": "VERIFICATION"
+   },
+   {
+    "abs_pt": 75.3,
+    "dy": -75.3,
+    "size": 10.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 75.1,
+    "dy": -75.1,
+    "size": 10.0,
+    "text": "3"
+   },
+   {
+    "abs_pt": 75.1,
+    "dy": -75.1,
+    "size": 12.0,
+    "text": "I, ANTHONY R. VELLA, declare under penal"
+   },
+   {
+    "abs_pt": 75.07,
+    "dy": -75.07,
+    "size": 10.0,
+    "text": "4"
+   },
+   {
+    "abs_pt": 74.86,
+    "dy": -74.86,
+    "size": 10.0,
+    "text": "5"
+   },
+   {
+    "abs_pt": 74.65,
+    "dy": -74.65,
+    "size": 10.0,
+    "text": "6"
+   },
+   {
+    "abs_pt": 74.45,
+    "dy": -74.45,
+    "size": 10.0,
+    "text": "7"
+   },
+   {
+    "abs_pt": 74.45,
+    "dy": -74.45,
+    "size": 12.0,
+    "text": "Executed on 11 March 2024, at Chicago, I"
+   },
+   {
+    "abs_pt": 74.42,
+    "dy": -74.42,
+    "size": 10.0,
+    "text": "8"
+   },
+   {
+    "abs_pt": 74.22,
+    "dy": -74.22,
+    "size": 10.0,
+    "text": "9"
+   },
+   {
+    "abs_pt": 74.22,
+    "dy": -74.22,
+    "size": 12.0,
+    "text": "_______________________________"
+   },
+   {
+    "abs_pt": 74.21,
+    "dy": -74.21,
+    "size": 12.0,
+    "text": "true and correct to the best of my knowl"
+   },
+   {
+    "abs_pt": 74.01,
+    "dy": -74.01,
+    "size": 10.0,
+    "text": "10"
+   },
+   {
+    "abs_pt": 74.01,
+    "dy": -74.01,
+    "size": 12.0,
+    "text": "alleged on information and belief, and a"
+   },
+   {
+    "abs_pt": 74.01,
+    "dy": -74.01,
+    "size": 12.0,
+    "text": "ANTHONY R. VELLA, Plaintiff"
+   },
+   {
+    "abs_pt": 73.81,
+    "dy": -73.81,
+    "size": 10.0,
+    "text": "11"
+   },
+   {
+    "abs_pt": 73.81,
+    "dy": -73.81,
+    "size": 12.0,
+    "text": "Declarant"
+   },
+   {
+    "abs_pt": 73.78,
+    "dy": -73.78,
+    "size": 10.0,
+    "text": "12"
+   },
+   {
+    "abs_pt": 73.75,
+    "dy": -73.75,
+    "size": 10.0,
+    "text": "13"
+   },
+   {
+    "abs_pt": 73.72,
+    "dy": -73.72,
+    "size": 10.0,
+    "text": "14"
+   },
+   {
+    "abs_pt": 73.69,
+    "dy": -73.69,
+    "size": 10.0,
+    "text": "15"
+   },
+   {
+    "abs_pt": 73.66,
+    "dy": -73.66,
+    "size": 10.0,
+    "text": "16"
+   },
+   {
+    "abs_pt": 73.63,
+    "dy": -73.63,
+    "size": 10.0,
+    "text": "17"
+   },
+   {
+    "abs_pt": 73.6,
+    "dy": -73.6,
+    "size": 10.0,
+    "text": "18"
+   },
+   {
+    "abs_pt": 73.57,
+    "dy": -73.57,
+    "size": 10.0,
+    "text": "19"
+   },
+   {
+    "abs_pt": 73.54,
+    "dy": -73.54,
+    "size": 10.0,
+    "text": "20"
+   },
+   {
+    "abs_pt": 73.51,
+    "dy": -73.51,
+    "size": 10.0,
+    "text": "21"
+   },
+   {
+    "abs_pt": 73.49,
+    "dy": -73.49,
+    "size": 10.0,
+    "text": "22"
+   },
+   {
+    "abs_pt": 73.46,
+    "dy": -73.46,
+    "size": 10.0,
+    "text": "23"
+   },
+   {
+    "abs_pt": 73.43,
+    "dy": -73.43,
+    "size": 10.0,
+    "text": "24"
+   },
+   {
+    "abs_pt": 73.4,
+    "dy": -73.4,
+    "size": 10.0,
+    "text": "25"
+   },
+   {
+    "abs_pt": 5.27,
+    "dy": 5.27,
+    "size": 12.0,
+    "text": "Point Logistics, Inc. from 4 April 2019 "
+   },
+   {
+    "abs_pt": 4.86,
+    "dy": 4.86,
+    "size": 12.0,
+    "text": "substantial part of the events giving ri"
+   },
+   {
+    "abs_pt": 4.45,
+    "dy": 4.45,
+    "size": 12.0,
+    "text": "the parties are citizens of different st"
+   },
+   {
+    "abs_pt": 4.42,
+    "dy": 4.42,
+    "size": 10.0,
+    "text": "25"
+   },
+   {
+    "abs_pt": 4.39,
+    "dy": 4.39,
+    "size": 10.0,
+    "text": "24"
+   },
+   {
+    "abs_pt": 4.39,
+    "dy": 4.39,
+    "size": 12.0,
+    "text": "3. Defendant DANA M. KESSLER served as C"
+   },
+   {
+    "abs_pt": 4.25,
+    "dy": 4.25,
+    "size": 12.0,
+    "text": "because the amount in controversy exceed"
+   }
   ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "391531-1796266945"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796363578"
 }
