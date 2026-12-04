@@ -1,20 +1,66 @@
-gverify run — 4 Dec 2026
+# Google verify - run report
 
-Stage: classify. 244 measured through Google, 236 scored, 8 refused on page count.
-LibreOffice passes every check offered on 102 of 236; Google on 68 of 236.
-Both halves sit on engine ffc0602ac3221d26 — Google 236 of 236 pairs, LibreOffice 236 of 236, so no document is waiting on a stale render.
+**Stage: classify, and it is now `fix`.** The capability table was stale against the store, so this run
+regenerated it, fixed the counting defect it exposed, committed and pushed. Stage advanced on the
+evidence, and `fix` is the fixer's, not this cron's.
 
-The capability table was regenerated from gverify.py --matrix and came out identical to the committed copy, so there was nothing new to commit this slot. It is current, not stale.
+## Where the corpus stands
 
-| check | Google fails | LibreOffice fails |
+| | |
+|:--|--:|
+| corpus | 244 documents |
+| measured through Google | 244 |
+| scored | 236 |
+| refused (page count) | 8 |
+| pass every check offered | 68 |
+| fail at least one | 168 |
+
+Every result carries the engine in the tree, `ffc0602ac3221d26`, on both halves: 236 of 236 pairs for
+Google and 236 of 236 for LibreOffice. Nothing here is a stale result.
+
+## What was wrong with the table
+
+`classify_google.py` counted a document as clean only when its record said `status: ok`. The store is
+written by two writer shapes, and the older one stamps no `status` key at all while still carrying a
+full verdict - `passed`, `total`, `failed`, `engine`. Every record of that shape with an empty `failed`
+list was dropped from the clean count, so the table's header disagreed with `gverify.py --report` over
+the same store. The LibreOffice line directly below the Google one already accepted a missing `status`,
+so the two halves of one table disagreed about what a record is.
+
+Fixed in the counting line only, no engine code touched, and the table now prints the report's number:
+68 of 244 in Google, 102 of 244 in LibreOffice. Every class row is still OPEN, ranked by gap.
+
+**Not fixed, and recorded in `BLOCKERS.md`:** `docs-rank.py` makes the same assumption twice - it keeps
+only `status: ok` records and only records with a `name` key, while those older records carry
+`document` instead. Its table therefore describes a smaller store than the one on disk. Repairing it
+moves the population, the tally and `--verify` together, so it is recorded rather than done in a
+measuring slot.
+
+## The pair that names a construct
+
+Both halves on the same engine, so a row where LibreOffice fails none and Google fails many names
+something Google drops. The top of that list:
+
+| check | LibreOffice fails | Google fails |
 |---|---:|---:|
-| 18\_displacement | 119 | 95 |
-| 04\_chars\_missing | 67 | 7 |
-| 59\_shape\_anchor | 54 | 41 |
-| 60\_text\_column\_right\_edge | 42 | 23 |
-| 47\_margins | 41 | 28 |
-| 17\_matched\_runs | 41 | 7 |
-| 45\_char\_accuracy | 40 | 2 |
-| 13\_text\_colours | 32 | 1 |
+| `18_displacement` | 95 | 119 |
+| `04_chars_missing` | 7 | 67 |
+| `59_shape_anchor` | 41 | 54 |
+| `60_text_column_right_edge` | 23 | 42 |
+| `47_margins` | 28 | 41 |
+| `17_matched_runs` | 7 | 41 |
+| `45_char_accuracy` | 2 | 40 |
+| `13_text_colours` | 1 | 32 |
+| `26_text_overlap` | 10 | 25 |
+| `44_header_footer` | 1 | 22 |
+| `32_stroke_lines` | 0 | 4 |
+| `61_blank_not_filled` | 0 | 3 |
+| `31_pages_lost_their_text` | 0 | 1 |
 
-Next: classify — 168 documents fail at least one check, and the class table is older than the results. That is the classifier cron's turn; this run measures and stops.
+The last three are the pure cases: LibreOffice honours every one, Google honours none. They are the
+constructs already named in `FINDINGS/` as anchored drawings, and they are not this cron's to change.
+
+## Next
+
+`fix` - one class at a time, smallest first, 168 documents still failing a check. This cron measures
+again the moment the engine moves; a result on a different engine is not a result.
