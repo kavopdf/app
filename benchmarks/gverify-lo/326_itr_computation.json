@@ -1,13 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/326_itr_computation.pdf",
-  "render": "/scratch/tmp/lo-one-jrjwef_h/326_itr_computation.pdf",
-  "passed": 45,
+  "render": "/scratch/tmp/lo-one-r1d2ludv/326_itr_computation.pdf",
+  "passed": 44,
   "total": 47,
   "failed": [
     "18_displacement",
+    "59_shape_anchor",
     "63_table_rows"
   ],
-  "engine": "ffc0602ac3221d26",
+  "engine": "070054f9fae91c57",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,8 +56,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 0.3,
-        "worst_dy": 3.0,
+        "med_dy": -1.0,
+        "worst_dy": 3.7,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -66,182 +67,116 @@
           {
             "page": 1,
             "runs": 74,
-            "n_out": 28,
+            "n_out": 17,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 3.0,
-            "worst_over_tolerance": 1.07
+            "worst_pt": 3.7,
+            "worst_over_tolerance": 1.57
           }
         ],
-        "n_out": 28,
+        "n_out": 17,
         "out_runs": [
           {
-            "abs_pt": 3.0,
-            "dy": 3.0,
+            "abs_pt": 3.7,
+            "dy": -3.7,
             "size": 8.0,
-            "text": "Slab"
+            "text": "Tax before cess"
           },
           {
-            "abs_pt": 3.0,
-            "dy": 3.0,
+            "abs_pt": 3.7,
+            "dy": -3.7,
             "size": 8.0,
-            "text": "Rate"
+            "text": "1,82,100"
           },
           {
-            "abs_pt": 3.0,
-            "dy": 3.0,
+            "abs_pt": 3.7,
+            "dy": -3.7,
             "size": 8.0,
-            "text": "Taxable amount"
+            "text": "Health and education cess @ 4%"
           },
           {
-            "abs_pt": 3.0,
-            "dy": 3.0,
+            "abs_pt": 3.7,
+            "dy": -3.7,
             "size": 8.0,
-            "text": "Tax"
+            "text": "7,284"
           },
           {
-            "abs_pt": 3.0,
-            "dy": 3.0,
+            "abs_pt": 3.7,
+            "dy": -3.7,
             "size": 8.0,
-            "text": "Up to 3,00,000"
+            "text": "Verification"
           },
           {
-            "abs_pt": 3.0,
-            "dy": 3.0,
-            "size": 8.0,
-            "text": "Nil"
+            "abs_pt": 3.7,
+            "dy": -3.7,
+            "size": 8.5,
+            "text": "I, ANANYA RAO, solemnly declare that to "
           },
           {
-            "abs_pt": 3.0,
-            "dy": 3.0,
+            "abs_pt": 3.7,
+            "dy": -3.7,
             "size": 8.0,
-            "text": "3,00,000"
+            "text": "Total tax payable"
           },
           {
-            "abs_pt": 3.0,
-            "dy": 3.0,
+            "abs_pt": 3.7,
+            "dy": -3.7,
             "size": 8.0,
-            "text": "0"
+            "text": "1,89,384"
           },
           {
-            "abs_pt": 3.0,
-            "dy": 3.0,
+            "abs_pt": 3.7,
+            "dy": -3.7,
             "size": 8.0,
-            "text": "3,00,001 to 6,00,000"
+            "text": "Total income"
           },
           {
-            "abs_pt": 3.0,
-            "dy": 3.0,
+            "abs_pt": 3.7,
+            "dy": -3.7,
             "size": 8.0,
-            "text": "5%"
+            "text": "16,07,000"
           },
           {
-            "abs_pt": 3.0,
-            "dy": 3.0,
+            "abs_pt": 3.7,
+            "dy": -3.7,
             "size": 8.0,
-            "text": "3,00,000"
+            "text": "TAX COMPUTATION (NEW REGIME, SECTION 115"
           },
           {
-            "abs_pt": 3.0,
-            "dy": 3.0,
-            "size": 8.0,
-            "text": "15,000"
+            "abs_pt": 3.67,
+            "dy": -3.67,
+            "size": 8.5,
+            "text": "and complete and that the amount of tota"
           },
           {
-            "abs_pt": 3.0,
-            "dy": 3.0,
-            "size": 8.0,
-            "text": "6,00,001 to 9,00,000"
+            "abs_pt": 3.65,
+            "dy": -3.65,
+            "size": 8.5,
+            "text": "Place: Bengaluru    Date: 18-03-2024"
           },
           {
-            "abs_pt": 3.0,
-            "dy": 3.0,
-            "size": 8.0,
-            "text": "10%"
+            "abs_pt": 3.65,
+            "dy": -3.65,
+            "size": 8.5,
+            "text": "ANANYA RAO"
           },
           {
-            "abs_pt": 3.0,
-            "dy": 3.0,
-            "size": 8.0,
-            "text": "3,00,000"
+            "abs_pt": 3.58,
+            "dy": -3.58,
+            "size": 6.5,
+            "text": "e-Filed under the Digital Signature of t"
           },
           {
-            "abs_pt": 3.0,
-            "dy": 3.0,
+            "abs_pt": 3.2,
+            "dy": -3.2,
             "size": 8.0,
-            "text": "30,000"
+            "text": "Total deductions"
           },
           {
-            "abs_pt": 3.0,
-            "dy": 3.0,
+            "abs_pt": 3.2,
+            "dy": -3.2,
             "size": 8.0,
-            "text": "9,00,001 to 12,00,000"
-          },
-          {
-            "abs_pt": 3.0,
-            "dy": 3.0,
-            "size": 8.0,
-            "text": "15%"
-          },
-          {
-            "abs_pt": 3.0,
-            "dy": 3.0,
-            "size": 8.0,
-            "text": "3,00,000"
-          },
-          {
-            "abs_pt": 3.0,
-            "dy": 3.0,
-            "size": 8.0,
-            "text": "45,000"
-          },
-          {
-            "abs_pt": 3.0,
-            "dy": 3.0,
-            "size": 8.0,
-            "text": "12,00,001 to 15,00,000"
-          },
-          {
-            "abs_pt": 3.0,
-            "dy": 3.0,
-            "size": 8.0,
-            "text": "20%"
-          },
-          {
-            "abs_pt": 3.0,
-            "dy": 3.0,
-            "size": 8.0,
-            "text": "3,00,000"
-          },
-          {
-            "abs_pt": 3.0,
-            "dy": 3.0,
-            "size": 8.0,
-            "text": "60,000"
-          },
-          {
-            "abs_pt": 3.0,
-            "dy": 3.0,
-            "size": 8.0,
-            "text": "Above 15,00,000"
-          },
-          {
-            "abs_pt": 3.0,
-            "dy": 3.0,
-            "size": 8.0,
-            "text": "30%"
-          },
-          {
-            "abs_pt": 3.0,
-            "dy": 3.0,
-            "size": 8.0,
-            "text": "1,07,000"
-          },
-          {
-            "abs_pt": 3.0,
-            "dy": 3.0,
-            "size": 8.0,
-            "text": "32,100"
+            "text": "2,35,000"
           }
         ]
       }
@@ -303,7 +238,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 23,
       "ok": true
     },
     "37_super_subscript": {
@@ -414,8 +349,8 @@
     },
     "59_shape_anchor": {
       "source": 59,
-      "render": 59,
-      "ok": true
+      "render": 53,
+      "ok": false
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -463,5 +398,5 @@
   },
   "document": "326_itr_computation",
   "source_file": "/scratch/work/p2w/corpus/326_itr_computation.pdf",
-  "render_file": "/scratch/tmp/lo-one-jrjwef_h/326_itr_computation.pdf"
+  "render_file": "/scratch/tmp/lo-one-r1d2ludv/326_itr_computation.pdf"
 }
