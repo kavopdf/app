@@ -2,14 +2,13 @@
  "name": "delivery-challan",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-04T05:16:05",
- "passed": 43,
+ "at": "2026-12-04T17:03:01",
+ "passed": 44,
  "total": 47,
  "failed": [
   "04_chars_missing",
   "13_text_colours",
-  "18_displacement",
-  "26_text_overlap"
+  "18_displacement"
  ],
  "displacement": {
   "med_dy": 0.7,
@@ -70,6 +69,6 @@
    }
   ]
  },
- "engine": "ffc0602ac3221d26",
- "checks": "403803-1796360417"
+ "engine": "070054f9fae91c57",
+ "checks": "409363-1796403067"
 }

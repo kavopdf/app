@@ -2,11 +2,10 @@
  "name": "gst-invoice-with-qr-code",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-04T06:01:23",
- "passed": 45,
+ "at": "2026-12-04T17:03:24",
+ "passed": 46,
  "total": 47,
  "failed": [
-  "26_text_overlap",
   "66_table_cell_width"
  ],
  "displacement": {
@@ -26,6 +25,6 @@
    }
   ]
  },
- "engine": "ffc0602ac3221d26",
- "checks": "403803-1796363578"
+ "engine": "070054f9fae91c57",
+ "checks": "409363-1796403067"
 }

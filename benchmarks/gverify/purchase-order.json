@@ -1,13 +1,11 @@
 {
  "name": "purchase-order",
  "status": "ok",
- "rc": 1,
- "at": "2026-12-04T05:16:58",
- "passed": 46,
+ "rc": 0,
+ "at": "2026-12-04T17:04:25",
+ "passed": 47,
  "total": 47,
- "failed": [
-  "26_text_overlap"
- ],
+ "failed": [],
  "displacement": {
   "med_dy": -0.7,
   "worst_dy": 3.3,
@@ -31,6 +29,6 @@
    }
   ]
  },
- "engine": "ffc0602ac3221d26",
- "checks": "403803-1796360417"
+ "engine": "070054f9fae91c57",
+ "checks": "409363-1796403067"
 }

@@ -1,265 +1,138 @@
 {
- "source": "/scratch/work/p2w/corpus/08_two_overlapping_stamps.pdf",
- "render": "google",
- "passed": 36,
+ "name": "08_two_overlapping_stamps",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-04T17:01:34",
+ "passed": 35,
  "total": 42,
  "failed": [
   "04_chars_missing",
   "13_text_colours",
   "17_matched_runs",
+  "18_displacement",
   "35_rotation",
   "45_char_accuracy",
-  "46_text_crossing_rule"
+  "59_shape_anchor"
  ],
- "engine": "ffc0602ac3221d26",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 38,
-   "ok": false
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 15,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 6,
-   "render": 5,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 6,
-   "render": 4,
-   "ok": false
-  },
-  "14_filled_shapes": {
-   "source": 17946,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 29,
-   "render": 25,
-   "ok": false
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "med_dy": 0.3,
-    "worst_dy": 1.8,
-    "med_dx": -0.1,
-    "bad_pages": [],
-    "runs_matched": 25,
-    "pages": [],
-    "n_out": 0,
-    "out_runs": []
+ "displacement": {
+  "med_dy": -3.3,
+  "worst_dy": 5.0,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 25,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 25,
+    "n_out": 16,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 5.01,
+    "worst_over_tolerance": 1.68
    }
-  },
-  "23_line_pitch": {
-   "source": 18.0,
-   "render": 18.8,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 6,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 3,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 4,
-   "render": 1,
-   "ok": false
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 8,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 15,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 4,
-   "render": 4,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 95,
-   "ok": false
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 2,
-   "ok": false
-  },
-  "47_margins": {
-   "source": 0.2,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 93717,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 16,
+  "out_runs": [
+   {
+    "abs_pt": 5.01,
+    "dy": -5.01,
+    "size": 8.5,
+    "text": "Cheque / NEFT details: Nagar Urban Co-op"
+   },
+   {
+    "abs_pt": 4.79,
+    "dy": -4.79,
+    "size": 9.0,
+    "text": "Less: Amount paid on 02-09-2025"
+   },
+   {
+    "abs_pt": 4.79,
+    "dy": -4.79,
+    "size": 9.0,
+    "text": "1,50,000.00"
+   },
+   {
+    "abs_pt": 4.79,
+    "dy": -4.79,
+    "size": 9.0,
+    "text": "Balance outstanding"
+   },
+   {
+    "abs_pt": 4.79,
+    "dy": -4.79,
+    "size": 9.0,
+    "text": "1,59,230.40"
+   },
+   {
+    "abs_pt": 4.22,
+    "dy": -4.22,
+    "size": 8.5,
+    "text": "Balance to be settled before 30-09-2025 "
+   },
+   {
+    "abs_pt": 4.04,
+    "dy": -4.04,
+    "size": 9.0,
+    "text": "Less: TDS u/s 194C @ 2%"
+   },
+   {
+    "abs_pt": 4.04,
+    "dy": -4.04,
+    "size": 9.0,
+    "text": "5,624.00"
+   },
+   {
+    "abs_pt": 3.44,
+    "dy": -3.44,
+    "size": 9.0,
+    "text": "Particulars"
+   },
+   {
+    "abs_pt": 3.44,
+    "dy": -3.44,
+    "size": 9.0,
+    "text": "Amount (Rs.)"
+   },
+   {
+    "abs_pt": 3.43,
+    "dy": -3.43,
+    "size": 8.5,
+    "text": "For SRI LAKSHMI FABRICS"
+   },
+   {
+    "abs_pt": 3.42,
+    "dy": -3.42,
+    "size": 8.0,
+    "text": "Accounts Manager"
+   },
+   {
+    "abs_pt": 3.29,
+    "dy": -3.29,
+    "size": 9.0,
+    "text": "Invoice value"
+   },
+   {
+    "abs_pt": 3.29,
+    "dy": -3.29,
+    "size": 9.0,
+    "text": "3,14,854.40"
+   },
+   {
+    "abs_pt": 3.23,
+    "dy": -3.23,
+    "size": 8.0,
+    "text": "Sri Lakshmi Fabrics  \u2022  Receipt SLF/PR/2"
+   },
+   {
+    "abs_pt": 3.23,
+    "dy": -3.23,
+    "size": 8.0,
+    "text": "Page 1"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 2,
-   "ok": true,
-   "detail": "source has no outline; render adds 2 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 15,
-   "render": 11,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.2,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "08_two_overlapping_stamps",
- "source_file": "/scratch/work/p2w/corpus/08_two_overlapping_stamps.pdf",
- "render_file": "/scratch/work/renders-gv60/08_two_overlapping_stamps.pdf"
+ "engine": "070054f9fae91c57",
+ "checks": "409363-1796403067"
 }

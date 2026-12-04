@@ -1,15 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/38_faux_bold_italic_synthesised.pdf",
-  "render": "/scratch/tmp/lo-one-gv63o0x8/38_faux_bold_italic_synthesised.pdf",
-  "passed": 38,
+  "render": "/scratch/tmp/lo-one-fan9pv1m/38_faux_bold_italic_synthesised.pdf",
+  "passed": 40,
   "total": 42,
   "failed": [
     "04_chars_missing",
-    "18_displacement",
-    "59_shape_anchor",
     "60_text_column_right_edge"
   ],
-  "engine": "ffc0602ac3221d26",
+  "engine": "070054f9fae91c57",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,179 +52,22 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": 4.1,
-        "worst_dy": 4.9,
+        "med_dy": -0.4,
+        "worst_dy": 1.4,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 44,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 44,
-            "n_out": 24,
-            "budget": 3,
-            "every_run_out": false,
-            "worst_pt": 4.91,
-            "worst_over_tolerance": 1.56
-          }
-        ],
-        "n_out": 24,
-        "out_runs": [
-          {
-            "abs_pt": 4.91,
-            "dy": 4.91,
-            "size": 9.0,
-            "text": "M4"
-          },
-          {
-            "abs_pt": 4.91,
-            "dy": 4.91,
-            "size": 9.0,
-            "text": "420"
-          },
-          {
-            "abs_pt": 4.91,
-            "dy": 4.91,
-            "size": 9.0,
-            "text": "570"
-          },
-          {
-            "abs_pt": 4.91,
-            "dy": 4.91,
-            "size": 9.0,
-            "text": "190"
-          },
-          {
-            "abs_pt": 4.91,
-            "dy": 4.91,
-            "size": 9.0,
-            "text": "186"
-          },
-          {
-            "abs_pt": 4.91,
-            "dy": 4.91,
-            "size": 9.0,
-            "text": "40.1"
-          },
-          {
-            "abs_pt": 4.11,
-            "dy": 4.11,
-            "size": 9.0,
-            "text": "M1"
-          },
-          {
-            "abs_pt": 4.11,
-            "dy": 4.11,
-            "size": 9.0,
-            "text": "420"
-          },
-          {
-            "abs_pt": 4.11,
-            "dy": 4.11,
-            "size": 9.0,
-            "text": "0"
-          },
-          {
-            "abs_pt": 4.11,
-            "dy": 4.11,
-            "size": 9.0,
-            "text": "760"
-          },
-          {
-            "abs_pt": 4.11,
-            "dy": 4.11,
-            "size": 9.0,
-            "text": "186"
-          },
-          {
-            "abs_pt": 4.11,
-            "dy": 4.11,
-            "size": 9.0,
-            "text": "38.4"
-          },
-          {
-            "abs_pt": 4.11,
-            "dy": 4.11,
-            "size": 9.0,
-            "text": "M2"
-          },
-          {
-            "abs_pt": 4.11,
-            "dy": 4.11,
-            "size": 9.0,
-            "text": "420"
-          },
-          {
-            "abs_pt": 4.11,
-            "dy": 4.11,
-            "size": 9.0,
-            "text": "190"
-          },
-          {
-            "abs_pt": 4.11,
-            "dy": 4.11,
-            "size": 9.0,
-            "text": "570"
-          },
-          {
-            "abs_pt": 4.11,
-            "dy": 4.11,
-            "size": 9.0,
-            "text": "186"
-          },
-          {
-            "abs_pt": 4.11,
-            "dy": 4.11,
-            "size": 9.0,
-            "text": "41.2"
-          },
-          {
-            "abs_pt": 4.11,
-            "dy": 4.11,
-            "size": 9.0,
-            "text": "M3"
-          },
-          {
-            "abs_pt": 4.11,
-            "dy": 4.11,
-            "size": 9.0,
-            "text": "420"
-          },
-          {
-            "abs_pt": 4.11,
-            "dy": 4.11,
-            "size": 9.0,
-            "text": "380"
-          },
-          {
-            "abs_pt": 4.11,
-            "dy": 4.11,
-            "size": 9.0,
-            "text": "380"
-          },
-          {
-            "abs_pt": 4.11,
-            "dy": 4.11,
-            "size": 9.0,
-            "text": "186"
-          },
-          {
-            "abs_pt": 4.11,
-            "dy": 4.11,
-            "size": 9.0,
-            "text": "43.8"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
       "source": 18.0,
-      "render": 18.0,
+      "render": 17.5,
       "ok": true
     },
     "25_invisible_text": {
@@ -281,7 +122,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 30,
+      "render": 6,
       "ok": true
     },
     "37_super_subscript": {
@@ -392,8 +233,8 @@
     },
     "59_shape_anchor": {
       "source": 30,
-      "render": 6,
-      "ok": false
+      "render": 30,
+      "ok": true
     },
     "60_text_column_right_edge": {
       "source": 1,
@@ -416,5 +257,5 @@
   },
   "document": "38_faux_bold_italic_synthesised",
   "source_file": "/scratch/work/p2w/corpus/38_faux_bold_italic_synthesised.pdf",
-  "render_file": "/scratch/tmp/lo-one-gv63o0x8/38_faux_bold_italic_synthesised.pdf"
+  "render_file": "/scratch/tmp/lo-one-fan9pv1m/38_faux_bold_italic_synthesised.pdf"
 }
