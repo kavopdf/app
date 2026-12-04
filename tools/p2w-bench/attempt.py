@@ -672,7 +672,14 @@ def add(args):
                   # way to know which three were the same idea. Taken from git rather than from a flag the run has
                   # to remember: the engine files it touched are the attempt.
                   "changed": _why_tried(),
-                  "moved": args.moved, "total": args.total})
+                  "moved": args.moved, "total": args.total,
+                  # COMPLETED, NOT ONLY MOVED. moved counts a document that got better; completed
+                  # counts one that reached zero failing checks. Measured 04 Dec: 176 documents fail,
+                  # 33 are one check from clean, and the ledger held no field that could tell a
+                  # document that finished from one that moved a step - so a run could report "moved"
+                  # for a year and the clean count never budge. Defaults to None (not recorded), never
+                  # to 0, so "not measured" stays distinguishable from "measured and none finished".
+                  "completed": args.completed})
     del _hist[:-20]                      # twenty attempts of memory is more than any class gets
     row["reason"] = args.reason or "(no reason recorded for this attempt)"
     # A VISIBLE DEVIATION. The default is to deploy two or three agents on a class before working
@@ -860,6 +867,10 @@ def main(argv):
     ap.add_argument("--class", dest="cls", default="")
     ap.add_argument("--outcome", default="")
     ap.add_argument("--moved", type=int, default=None)
+    ap.add_argument("--completed", type=int, default=None,
+                    help="documents that reached ZERO failing checks on this class. moved counts a "
+                         "document that got better; completed counts one that became usable. They are "
+                         "different numbers and only the second one moves the clean count")
     ap.add_argument("--best-drop", type=float, default=None,
                         help="largest single-document share@5 improvement in this attempt")
     ap.add_argument("--total", type=int, default=None)
