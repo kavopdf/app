@@ -67,7 +67,7 @@ verifier did, in `b8447c4a`, which also touched `verify_txt.py`.
 | 3 | `71_invoice_space_aligned_no_rules` | `t13_amount_columns` | 2 source columns, **2 preserved**, pass | 2 columns, **1 preserved**, FAIL | **REAL DAMAGE** — writer path `TxtWriter.java:802` `if (col <= end) col = end + 1;` (minimum-one-space guard) overrides the figure's column when the cell before it overruns; 1 of 10 amounts one character late |
 | 4 | `price-list-2col-dense-right-aligned` | `t13_amount_columns` | 4 source columns, **4 preserved**, pass | 4 columns, **1 preserved**, FAIL | **REAL DAMAGE** — same writer path; 11 of the page's 80 amounts lose their column by 2–8 characters |
 | 5 | `table-inside-two-column-page` | `t13_amount_columns` | 1 source column, **1 preserved**, pass | 1 column, **0 preserved**, FAIL | **REAL DAMAGE** — same writer path; 1 of 5 weights one character late |
-| 6 | `eq-mixed-06` | `t02_position` | 33 pairs, **91 %** good, pass | 39 pairs, **85 %** good, FAIL | **OVER-STRICT CHECK** — `verify_txt.py:1210-1224` + `:1231`, the cell split added to `_ruler` in `b8447c4a`; the `.txt` is byte-for-byte faithful where the check says it is not |
+| 6 | `eq-mixed-06` | `t02_position` | 33 pairs, **91 %** good, pass | 39 pairs, **85 %** good, FAIL | **OVER-STRICT CHECK** — `verify_txt.py:1210-1224` + `:1231`, the cell split added to `_ruler` in `b8447c4a`; at all six pairs the check calls bad the `.txt` places the run where the page draws it |
 
 Totals: **5 real damage, 1 over-strict check.**
 
