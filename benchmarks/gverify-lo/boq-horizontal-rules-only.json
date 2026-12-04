@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/boq-horizontal-rules-only.pdf",
-  "render": "/scratch/tmp/lo-one-y0i9b6uo/boq-horizontal-rules-only.pdf",
+  "render": "/scratch/tmp/lo-one-8n4cuo9f/boq-horizontal-rules-only.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "ffc0602ac3221d26",
+  "engine": "070054f9fae91c57",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -254,5 +254,5 @@
   },
   "document": "boq-horizontal-rules-only",
   "source_file": "/scratch/work/p2w/corpus/boq-horizontal-rules-only.pdf",
-  "render_file": "/scratch/tmp/lo-one-y0i9b6uo/boq-horizontal-rules-only.pdf"
+  "render_file": "/scratch/tmp/lo-one-8n4cuo9f/boq-horizontal-rules-only.pdf"
 }
