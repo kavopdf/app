@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 01:01 → running IST · 24 min**
+**05 Dec 2026 · slot 01:23 → running IST · 58 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -23,19 +23,19 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 7.1 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  220 clean of 236 in txt vs the stores say: ['today       69 clean of 236 scored in Google;  215 clean of 235 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 8.0 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  220 clean of 236 in txt vs the stores say: ['today       69 clean of 236 scored in Google;  220 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
-| Documents improved, round total | **44** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **-14.23%** — mean 6.71 → 7.67 |
-| Regressions | **79** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
+| Documents improved, round total | **47** of the 243 compared (corpus 244) |
+| Corpus improvement vs 15 Nov | **-14.01%** — mean 6.71 → 7.65 |
+| Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
 | **Fixed - Google, every applicable check** | **54** of the **177** re-measured on this engine - **59** of the 236 scored are still on an older engine, and **15** of those were clean on the engine they were measured with |
 | Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 59 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
-| Moved but still open | **31** — improved, not fixed |
+| Moved but still open | **34** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (61 still open), not a new class |
+| Working on | `-` - taken from the pending list (59 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
@@ -97,73 +97,25 @@
 
 | | |
 |:--|:--|
-| Measured | **7.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
-| Scored | **235** of 244 |
-| Clean - every applicable check passes | **215** (91.5%) |
-| Failing at least one check | **20** |
-| Moved since the last commit | **5** improved, 5 worse |
+| Measured | **8.0 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Scored | **236** of 244 |
+| Clean - every applicable check passes | **220** (93.2%) |
+| Failing at least one check | **16** |
+| Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 13 documents |
-
-
-## What this run did, and what it did not
-
-Three things were measured, in this order, and each one changed what the next step was.
-
-**1. The gate was not dead, it was blind, and re-scoring made it speak.** `regress.py --check` refused on a
-clean tree with `ENGINE CHANGED (txt): table measured on 6a6b1c4d50da1e4a, the tree is c14083d9f9959da4`.
-The .txt store was stamped on an engine the tree no longer contains, so every commit - including a
-documentation one - was refused for an unmeasured format. `txt_rank.py --all --rescore` re-scored the whole
-corpus on the tree's engine in **2 min 36 s** (236 documents). The refusal is now specific instead of
-structural: **7 named .txt regressions**, all of them engine work, not a missing stamp.
-
-**2. The worst .docx regression was root-caused to one line, independently.** `table-across-page-break-
-repeated-header` was better on 15 Nov (share5 9.41) and is 33.52 now, failing `18_displacement` with 251 of
-251 runs out. A sub-agent built the engine, converted the document, rendered it and measured every table
-row's baseline on both sides. The source draws a uniform **18.40 pt** row pitch; the .docx drifts
-**-0.50 pt per row**, monotonically, resetting at each page's header. The debit is
-`DocxWriter.java:6750` - `if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW) rowHeightTw -= 10`
-- applied to every pitch-bound row, unconditionally, accumulating. It arrived with `8fb4f503` on 27 Nov,
-which is after the baseline. Setting `ROW_RUNG_UNDER_TW = 0` makes the per-row dy series flat (+0.51 pt,
-max residual 0.91 pt) where HEAD ramps to -9.99 pt, and the pre-regression build `8fb4f503~1` measures
-identically to the patched one. **The local render cannot explain Google's magnitude** (median -39.1,
-worst 399.6 pt), and the same rung is what the Google-measured finding says lays 355-365 tw at 18.23 pt
-against the page's 18.40 - so the rung is not simply wrong, it is a constant standing in for a step
-function. That is why this was **not** landed on a LibreOffice measurement: the charter's first rule.
-
-**3. Two of the seven .txt regressions are an instrument asymmetry, not a document defect.** `5f025c38`
-taught the writer to read a widget's `/AP /N` **state dictionary** (`stateAppearanceOf`), so a ticked
-checkbox's tick now reaches the .txt. The instrument never learned it: `verify_txt.py:843` calls
-`_ap_stream_text`, which only resolves `/N N 0 R` and returns "" for a state dictionary - so the source
-side says the tick was never drawn, and `t12_word_invention` charges the writer for being right.
-`_ap_selected_xref()` already exists in the same file, ten lines of the resolver the writer has. That is
-the lead, with the line numbers, for the next run.
-
-## Why nothing was committed, in this run's own words
-
-The commit gate has no override and this run did not invent one. The engine change it would have needed is
-a `.docx`-scope change, and a `.docx`-scope change invalidates the .docx table, whose re-measurement is
-`score-slice.py` over 243 documents - **0 scored on this engine when the run started**, about 43 minutes.
-The slot did not hold both that pass and the change, so the change was measured on one document and left
-as a lead rather than half-landed. What *was* earned is that the next run's gate now names seven specific
-.txt rows instead of refusing for a stamp, and the .txt store describes the engine actually in the tree.
 
 ## Subagents
 
-One, run in-turn because an unattended slot has nobody to answer a later result. Given: the document
-`table-across-page-break-repeated-header`, the Google numbers to explain, and "measure, do not theorise".
-Returned: the per-row dy table (45 rows, both sides), the row-pitch arithmetic closing to 375.0 pt against
-the source's 386.4, the named line, the commit that introduced it, and two arms proving the patch on the
-document - plus the honest caveat that LibreOffice cannot reproduce Google's magnitude. Artifact:
-`row-baselines-table-across-page-break-repeated-header.csv`.
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 01:01 → running · 24 min |
+| Slot window | 01:23 → running · 58 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 27 |
-| Longest silence | **13.6 min** — from 01:06:50, after `corpus-slice: 91 of 91 converted` |
+| Tool beats | 150 |
+| Longest silence | **23.5 min** — from 01:23:46, after `pod-prep: corpus fetch check` |
 | Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
@@ -172,16 +124,17 @@ document - plus the honest caveat that LibreOffice cannot reproduce Google's mag
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `###` |
-| build - compiling the engine | **1 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `###############` |
-| report - the report and the chain | **2 min** | `##` |
-| other - not attributed to a tool | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| build - compiling the engine | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **48 min** | `##################` |
+| report - the report and the chain | **2 min** | `#` |
+| other - not attributed to a tool | **3 min** | `#` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 8 distinct beat(s) that matched no phase. They said:
 
-- `checking gate cost`
-- `writing the report`
+- `gate: installing and checking`
+- `score-slice: slice 1 starting, 243 to go`
+- `score-slice: slice 1 starting, 190 to go`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -199,3 +152,6 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

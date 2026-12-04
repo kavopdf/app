@@ -1,4 +1,3 @@
-| 01 Dec 15:49 | fixer | attempt 25_invisible_text -> lead (0/? moved) |
 | 01 Dec 15:49 | fixer | attempt 47_margins -> lead (0/? moved) |
 | 01 Dec 15:49 | fixer | attempt 60_text_column_right_edge -> lead (0/? moved) |
 | 01 Dec 16:52 | classifier | slot claimed - classifier running |
@@ -198,3 +197,4 @@
 | 04 Dec 23:42 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 05 Dec 00:25 | fixer | slot claimed - fixer running |
 | 05 Dec 00:57 | fixer | attempt t02_position -> lead (0/? moved) |
+| 05 Dec 01:23 | fixer | slot claimed - fixer running |
