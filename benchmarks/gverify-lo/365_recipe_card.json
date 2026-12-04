@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/365_recipe_card.pdf",
-  "render": "/scratch/tmp/lo-one-e1u83uay/365_recipe_card.pdf",
+  "render": "/scratch/tmp/lo-one-otb_cw32/365_recipe_card.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -59,7 +59,10 @@
         "worst_dy": 2.9,
         "med_dx": 0.1,
         "bad_pages": [],
-        "runs_matched": 45
+        "runs_matched": 45,
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -260,5 +263,5 @@
   },
   "document": "365_recipe_card",
   "source_file": "/scratch/work/p2w/corpus/365_recipe_card.pdf",
-  "render_file": "/scratch/tmp/lo-one-e1u83uay/365_recipe_card.pdf"
+  "render_file": "/scratch/tmp/lo-one-otb_cw32/365_recipe_card.pdf"
 }

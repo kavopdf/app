@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/07_stamp_over_table.pdf",
-  "render": "/scratch/tmp/lo-one-5q8cjffo/07_stamp_over_table.pdf",
+  "render": "/scratch/tmp/lo-one-ijvxte1k/07_stamp_over_table.pdf",
   "passed": 36,
   "total": 42,
   "failed": [
@@ -11,7 +11,7 @@
     "47_margins",
     "59_shape_anchor"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -65,7 +65,123 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 79
+        "runs_matched": 79,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 77,
+            "n_out": 17,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 5.71,
+            "worst_over_tolerance": 1.72
+          }
+        ],
+        "n_out": 17,
+        "out_runs": [
+          {
+            "abs_pt": 5.71,
+            "dy": 5.71,
+            "size": 9.5,
+            "text": "3,14,854.40"
+          },
+          {
+            "abs_pt": 4.41,
+            "dy": 4.41,
+            "size": 8.5,
+            "text": "16,867.20"
+          },
+          {
+            "abs_pt": 4.41,
+            "dy": 4.41,
+            "size": 9.0,
+            "text": "Grand Total"
+          },
+          {
+            "abs_pt": 4.26,
+            "dy": 4.26,
+            "size": 8.5,
+            "text": "8"
+          },
+          {
+            "abs_pt": 4.26,
+            "dy": 4.26,
+            "size": 8.5,
+            "text": "KT-4424"
+          },
+          {
+            "abs_pt": 4.26,
+            "dy": 4.26,
+            "size": 8.5,
+            "text": "Godown handling and loading charges"
+          },
+          {
+            "abs_pt": 4.26,
+            "dy": 4.26,
+            "size": 8.5,
+            "text": "1"
+          },
+          {
+            "abs_pt": 4.26,
+            "dy": 4.26,
+            "size": 8.5,
+            "text": "4,800.00"
+          },
+          {
+            "abs_pt": 4.26,
+            "dy": 4.26,
+            "size": 8.5,
+            "text": "4,800.00"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Sl"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Lot No."
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Description of Process"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Qty (m)"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Rate"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Amount"
+          },
+          {
+            "abs_pt": 3.21,
+            "dy": 3.21,
+            "size": 8.5,
+            "text": "16,867.20"
+          },
+          {
+            "abs_pt": 3.21,
+            "dy": 3.21,
+            "size": 8.5,
+            "text": "SGST @ 6%"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -271,5 +387,5 @@
   },
   "document": "07_stamp_over_table",
   "source_file": "/scratch/work/p2w/corpus/07_stamp_over_table.pdf",
-  "render_file": "/scratch/tmp/lo-one-5q8cjffo/07_stamp_over_table.pdf"
+  "render_file": "/scratch/tmp/lo-one-ijvxte1k/07_stamp_over_table.pdf"
 }

@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/305_vaccination_certificate.pdf",
-  "render": "/scratch/tmp/lo-one-zhg75h8b/305_vaccination_certificate.pdf",
+  "render": "/scratch/tmp/lo-one-ozslmoaf/305_vaccination_certificate.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "59_shape_anchor",
     "60_text_column_right_edge"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -59,7 +59,10 @@
         "worst_dy": 1.2,
         "med_dx": 0.1,
         "bad_pages": [],
-        "runs_matched": 82
+        "runs_matched": 82,
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -279,5 +282,5 @@
   },
   "document": "305_vaccination_certificate",
   "source_file": "/scratch/work/p2w/corpus/305_vaccination_certificate.pdf",
-  "render_file": "/scratch/tmp/lo-one-zhg75h8b/305_vaccination_certificate.pdf"
+  "render_file": "/scratch/tmp/lo-one-ozslmoaf/305_vaccination_certificate.pdf"
 }

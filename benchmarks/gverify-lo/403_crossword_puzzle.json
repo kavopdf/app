@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/403_crossword_puzzle.pdf",
-  "render": "/scratch/tmp/lo-one-p_rki7t5/403_crossword_puzzle.pdf",
+  "render": "/scratch/tmp/lo-one-jp6wzbjz/403_crossword_puzzle.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "14_filled_shapes"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -59,7 +59,22 @@
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 28,
-        "pages": []
+        "pages": [],
+        "n_out": 0,
+        "out_runs": [
+          {
+            "abs_pt": 5.1,
+            "dy": 5.1,
+            "size": 7.5,
+            "text": "ACROSS"
+          },
+          {
+            "abs_pt": 5.1,
+            "dy": 5.1,
+            "size": 7.5,
+            "text": "DOWN"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -254,5 +269,5 @@
   },
   "document": "403_crossword_puzzle",
   "source_file": "/scratch/work/p2w/corpus/403_crossword_puzzle.pdf",
-  "render_file": "/scratch/tmp/lo-one-p_rki7t5/403_crossword_puzzle.pdf"
+  "render_file": "/scratch/tmp/lo-one-jp6wzbjz/403_crossword_puzzle.pdf"
 }

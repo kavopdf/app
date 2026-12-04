@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/344_customs_declaration.pdf",
-  "render": "/scratch/tmp/lo-one-jj7p6_u8/344_customs_declaration.pdf",
+  "render": "/scratch/tmp/lo-one-mno6oq23/344_customs_declaration.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
     "60_text_column_right_edge"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -61,7 +61,99 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 65
+        "runs_matched": 65,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 64,
+            "n_out": 13,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 2.8,
+            "worst_over_tolerance": 1.44
+          }
+        ],
+        "n_out": 13,
+        "out_runs": [
+          {
+            "abs_pt": 2.8,
+            "dy": -2.8,
+            "size": 7.0,
+            "text": "4"
+          },
+          {
+            "abs_pt": 2.8,
+            "dy": -2.8,
+            "size": 7.0,
+            "text": "44152000"
+          },
+          {
+            "abs_pt": 2.8,
+            "dy": -2.8,
+            "size": 7.0,
+            "text": "Wooden pallets"
+          },
+          {
+            "abs_pt": 2.8,
+            "dy": -2.8,
+            "size": 7.0,
+            "text": "12"
+          },
+          {
+            "abs_pt": 2.8,
+            "dy": -2.8,
+            "size": 7.0,
+            "text": "NOS"
+          },
+          {
+            "abs_pt": 2.8,
+            "dy": -2.8,
+            "size": 7.0,
+            "text": "1,44,000"
+          },
+          {
+            "abs_pt": 2.8,
+            "dy": -2.8,
+            "size": 7.5,
+            "text": "Total FOB value: INR 18,13,200   |   Tot"
+          },
+          {
+            "abs_pt": 2.8,
+            "dy": -2.8,
+            "size": 7.0,
+            "text": "DECLARATION"
+          },
+          {
+            "abs_pt": 2.8,
+            "dy": -2.8,
+            "size": 7.0,
+            "text": "I/We declare that the contents of this s"
+          },
+          {
+            "abs_pt": 2.78,
+            "dy": -2.78,
+            "size": 5.5,
+            "text": "Assessing officer"
+          },
+          {
+            "abs_pt": 2.78,
+            "dy": -2.78,
+            "size": 5.5,
+            "text": "Exporter / authorised agent"
+          },
+          {
+            "abs_pt": 2.78,
+            "dy": -2.78,
+            "size": 6.0,
+            "text": "E-mail: customs@shreeji.example | Genera"
+          },
+          {
+            "abs_pt": 2.75,
+            "dy": -2.75,
+            "size": 7.0,
+            "text": "conform to the provisions of the Foreign"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -281,5 +373,5 @@
   },
   "document": "344_customs_declaration",
   "source_file": "/scratch/work/p2w/corpus/344_customs_declaration.pdf",
-  "render_file": "/scratch/tmp/lo-one-jj7p6_u8/344_customs_declaration.pdf"
+  "render_file": "/scratch/tmp/lo-one-mno6oq23/344_customs_declaration.pdf"
 }
