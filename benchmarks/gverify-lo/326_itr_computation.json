@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/326_itr_computation.pdf",
-  "render": "/scratch/tmp/lo-one-rn53f2e3/326_itr_computation.pdf",
+  "render": "/scratch/tmp/lo-one-jrjwef_h/326_itr_computation.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
     "63_table_rows"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -61,7 +61,189 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 74
+        "runs_matched": 74,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 74,
+            "n_out": 28,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 3.0,
+            "worst_over_tolerance": 1.07
+          }
+        ],
+        "n_out": 28,
+        "out_runs": [
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "Slab"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "Rate"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "Taxable amount"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "Tax"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "Up to 3,00,000"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "Nil"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "3,00,000"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "0"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "3,00,001 to 6,00,000"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "5%"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "3,00,000"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "15,000"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "6,00,001 to 9,00,000"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "10%"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "3,00,000"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "30,000"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "9,00,001 to 12,00,000"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "15%"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "3,00,000"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "45,000"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "12,00,001 to 15,00,000"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "20%"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "3,00,000"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "60,000"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "Above 15,00,000"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "30%"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "1,07,000"
+          },
+          {
+            "abs_pt": 3.0,
+            "dy": 3.0,
+            "size": 8.0,
+            "text": "32,100"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -281,5 +463,5 @@
   },
   "document": "326_itr_computation",
   "source_file": "/scratch/work/p2w/corpus/326_itr_computation.pdf",
-  "render_file": "/scratch/tmp/lo-one-rn53f2e3/326_itr_computation.pdf"
+  "render_file": "/scratch/tmp/lo-one-jrjwef_h/326_itr_computation.pdf"
 }

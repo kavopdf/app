@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/362_price_list_dense.pdf",
-  "render": "/scratch/tmp/lo-one-ofp7akcv/362_price_list_dense.pdf",
+  "render": "/scratch/tmp/lo-one-4hybl8b9/362_price_list_dense.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,39 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 258
+        "runs_matched": 258,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 258,
+            "n_out": 3,
+            "budget": 13,
+            "every_run_out": false,
+            "worst_pt": 5.2,
+            "worst_over_tolerance": 2.12
+          }
+        ],
+        "n_out": 3,
+        "out_runs": [
+          {
+            "abs_pt": 5.2,
+            "dy": 5.2,
+            "size": 7.0,
+            "text": "PACKAGING"
+          },
+          {
+            "abs_pt": 5.2,
+            "dy": 5.2,
+            "size": 7.0,
+            "text": "HANDLING"
+          },
+          {
+            "abs_pt": 5.2,
+            "dy": 5.2,
+            "size": 7.0,
+            "text": "SAFETY"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -255,5 +287,5 @@
   },
   "document": "362_price_list_dense",
   "source_file": "/scratch/work/p2w/corpus/362_price_list_dense.pdf",
-  "render_file": "/scratch/tmp/lo-one-ofp7akcv/362_price_list_dense.pdf"
+  "render_file": "/scratch/tmp/lo-one-4hybl8b9/362_price_list_dense.pdf"
 }

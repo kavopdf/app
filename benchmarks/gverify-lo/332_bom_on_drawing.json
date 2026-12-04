@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/332_bom_on_drawing.pdf",
-  "render": "/scratch/tmp/lo-one-wg3lij3c/332_bom_on_drawing.pdf",
+  "render": "/scratch/tmp/lo-one-jetjqlxh/332_bom_on_drawing.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,111 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 52
+        "runs_matched": 52,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 52,
+            "n_out": 15,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 2.69,
+            "worst_over_tolerance": 1.4
+          }
+        ],
+        "n_out": 15,
+        "out_runs": [
+          {
+            "abs_pt": 2.69,
+            "dy": -2.69,
+            "size": 6.0,
+            "text": "3"
+          },
+          {
+            "abs_pt": 2.69,
+            "dy": -2.69,
+            "size": 6.0,
+            "text": "1"
+          },
+          {
+            "abs_pt": 2.69,
+            "dy": -2.69,
+            "size": 6.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 2.69,
+            "dy": -2.69,
+            "size": 6.0,
+            "text": "4"
+          },
+          {
+            "abs_pt": 2.69,
+            "dy": -2.69,
+            "size": 6.0,
+            "text": "5"
+          },
+          {
+            "abs_pt": 2.69,
+            "dy": -2.69,
+            "size": 5.5,
+            "text": "WH/PUN/2024/044 rev A  |  sheet 1 of 1  "
+          },
+          {
+            "abs_pt": 2.66,
+            "dy": -2.66,
+            "size": 6.5,
+            "text": "6"
+          },
+          {
+            "abs_pt": 2.66,
+            "dy": -2.66,
+            "size": 6.5,
+            "text": "RF-2206"
+          },
+          {
+            "abs_pt": 2.66,
+            "dy": -2.66,
+            "size": 6.5,
+            "text": "Beam end connector"
+          },
+          {
+            "abs_pt": 2.66,
+            "dy": -2.66,
+            "size": 6.5,
+            "text": "MS 5 mm"
+          },
+          {
+            "abs_pt": 2.66,
+            "dy": -2.66,
+            "size": 6.5,
+            "text": "16"
+          },
+          {
+            "abs_pt": 2.66,
+            "dy": -2.66,
+            "size": 6.5,
+            "text": "0.62"
+          },
+          {
+            "abs_pt": 2.61,
+            "dy": -2.61,
+            "size": 6.5,
+            "text": "Total assembly weight: 148.6 kg (excludi"
+          },
+          {
+            "abs_pt": 2.61,
+            "dy": -2.61,
+            "size": 6.0,
+            "text": "Surface treatment: hot dip galvanised to"
+          },
+          {
+            "abs_pt": 2.61,
+            "dy": -2.61,
+            "size": 6.0,
+            "text": "Notes: 1. All welds 5 mm fillet unless n"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -280,5 +384,5 @@
   },
   "document": "332_bom_on_drawing",
   "source_file": "/scratch/work/p2w/corpus/332_bom_on_drawing.pdf",
-  "render_file": "/scratch/tmp/lo-one-wg3lij3c/332_bom_on_drawing.pdf"
+  "render_file": "/scratch/tmp/lo-one-jetjqlxh/332_bom_on_drawing.pdf"
 }

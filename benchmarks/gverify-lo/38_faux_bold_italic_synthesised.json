@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/38_faux_bold_italic_synthesised.pdf",
-  "render": "/scratch/tmp/lo-one-lefq_eov/38_faux_bold_italic_synthesised.pdf",
+  "render": "/scratch/tmp/lo-one-gv63o0x8/38_faux_bold_italic_synthesised.pdf",
   "passed": 38,
   "total": 42,
   "failed": [
@@ -9,7 +9,7 @@
     "59_shape_anchor",
     "60_text_column_right_edge"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -63,7 +63,165 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 44
+        "runs_matched": 44,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 44,
+            "n_out": 24,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 4.91,
+            "worst_over_tolerance": 1.56
+          }
+        ],
+        "n_out": 24,
+        "out_runs": [
+          {
+            "abs_pt": 4.91,
+            "dy": 4.91,
+            "size": 9.0,
+            "text": "M4"
+          },
+          {
+            "abs_pt": 4.91,
+            "dy": 4.91,
+            "size": 9.0,
+            "text": "420"
+          },
+          {
+            "abs_pt": 4.91,
+            "dy": 4.91,
+            "size": 9.0,
+            "text": "570"
+          },
+          {
+            "abs_pt": 4.91,
+            "dy": 4.91,
+            "size": 9.0,
+            "text": "190"
+          },
+          {
+            "abs_pt": 4.91,
+            "dy": 4.91,
+            "size": 9.0,
+            "text": "186"
+          },
+          {
+            "abs_pt": 4.91,
+            "dy": 4.91,
+            "size": 9.0,
+            "text": "40.1"
+          },
+          {
+            "abs_pt": 4.11,
+            "dy": 4.11,
+            "size": 9.0,
+            "text": "M1"
+          },
+          {
+            "abs_pt": 4.11,
+            "dy": 4.11,
+            "size": 9.0,
+            "text": "420"
+          },
+          {
+            "abs_pt": 4.11,
+            "dy": 4.11,
+            "size": 9.0,
+            "text": "0"
+          },
+          {
+            "abs_pt": 4.11,
+            "dy": 4.11,
+            "size": 9.0,
+            "text": "760"
+          },
+          {
+            "abs_pt": 4.11,
+            "dy": 4.11,
+            "size": 9.0,
+            "text": "186"
+          },
+          {
+            "abs_pt": 4.11,
+            "dy": 4.11,
+            "size": 9.0,
+            "text": "38.4"
+          },
+          {
+            "abs_pt": 4.11,
+            "dy": 4.11,
+            "size": 9.0,
+            "text": "M2"
+          },
+          {
+            "abs_pt": 4.11,
+            "dy": 4.11,
+            "size": 9.0,
+            "text": "420"
+          },
+          {
+            "abs_pt": 4.11,
+            "dy": 4.11,
+            "size": 9.0,
+            "text": "190"
+          },
+          {
+            "abs_pt": 4.11,
+            "dy": 4.11,
+            "size": 9.0,
+            "text": "570"
+          },
+          {
+            "abs_pt": 4.11,
+            "dy": 4.11,
+            "size": 9.0,
+            "text": "186"
+          },
+          {
+            "abs_pt": 4.11,
+            "dy": 4.11,
+            "size": 9.0,
+            "text": "41.2"
+          },
+          {
+            "abs_pt": 4.11,
+            "dy": 4.11,
+            "size": 9.0,
+            "text": "M3"
+          },
+          {
+            "abs_pt": 4.11,
+            "dy": 4.11,
+            "size": 9.0,
+            "text": "420"
+          },
+          {
+            "abs_pt": 4.11,
+            "dy": 4.11,
+            "size": 9.0,
+            "text": "380"
+          },
+          {
+            "abs_pt": 4.11,
+            "dy": 4.11,
+            "size": 9.0,
+            "text": "380"
+          },
+          {
+            "abs_pt": 4.11,
+            "dy": 4.11,
+            "size": 9.0,
+            "text": "186"
+          },
+          {
+            "abs_pt": 4.11,
+            "dy": 4.11,
+            "size": 9.0,
+            "text": "43.8"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -258,5 +416,5 @@
   },
   "document": "38_faux_bold_italic_synthesised",
   "source_file": "/scratch/work/p2w/corpus/38_faux_bold_italic_synthesised.pdf",
-  "render_file": "/scratch/tmp/lo-one-lefq_eov/38_faux_bold_italic_synthesised.pdf"
+  "render_file": "/scratch/tmp/lo-one-gv63o0x8/38_faux_bold_italic_synthesised.pdf"
 }

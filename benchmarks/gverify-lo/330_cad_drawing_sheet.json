@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/330_cad_drawing_sheet.pdf",
-  "render": "/scratch/tmp/lo-one-8xmmw1i4/330_cad_drawing_sheet.pdf",
+  "render": "/scratch/tmp/lo-one-3a_xummp/330_cad_drawing_sheet.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,213 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 40
+        "runs_matched": 40,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 40,
+            "n_out": 32,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 51.34,
+            "worst_over_tolerance": 26.67
+          }
+        ],
+        "n_out": 32,
+        "out_runs": [
+          {
+            "abs_pt": 51.34,
+            "dy": -51.34,
+            "size": 5.5,
+            "text": "SB"
+          },
+          {
+            "abs_pt": 39.34,
+            "dy": -39.34,
+            "size": 5.5,
+            "text": "Rev"
+          },
+          {
+            "abs_pt": 39.34,
+            "dy": -39.34,
+            "size": 5.5,
+            "text": "Date"
+          },
+          {
+            "abs_pt": 39.34,
+            "dy": -39.34,
+            "size": 5.5,
+            "text": "Description"
+          },
+          {
+            "abs_pt": 39.34,
+            "dy": -39.34,
+            "size": 5.5,
+            "text": "By"
+          },
+          {
+            "abs_pt": 39.34,
+            "dy": -39.34,
+            "size": 5.5,
+            "text": "A"
+          },
+          {
+            "abs_pt": 39.34,
+            "dy": -39.34,
+            "size": 5.5,
+            "text": "02-01-24"
+          },
+          {
+            "abs_pt": 39.34,
+            "dy": -39.34,
+            "size": 5.5,
+            "text": "Issued for review"
+          },
+          {
+            "abs_pt": 39.34,
+            "dy": -39.34,
+            "size": 5.5,
+            "text": "B"
+          },
+          {
+            "abs_pt": 39.34,
+            "dy": -39.34,
+            "size": 5.5,
+            "text": "14-02-24"
+          },
+          {
+            "abs_pt": 39.34,
+            "dy": -39.34,
+            "size": 5.5,
+            "text": "Column grid revised"
+          },
+          {
+            "abs_pt": 39.34,
+            "dy": -39.34,
+            "size": 5.5,
+            "text": "C"
+          },
+          {
+            "abs_pt": 39.34,
+            "dy": -39.34,
+            "size": 5.5,
+            "text": "18-03-24"
+          },
+          {
+            "abs_pt": 39.34,
+            "dy": -39.34,
+            "size": 5.5,
+            "text": "Racking layout updated"
+          },
+          {
+            "abs_pt": 39.34,
+            "dy": -39.34,
+            "size": 5.5,
+            "text": "RI"
+          },
+          {
+            "abs_pt": 27.34,
+            "dy": -27.34,
+            "size": 5.5,
+            "text": "SB"
+          },
+          {
+            "abs_pt": 2.89,
+            "dy": -2.89,
+            "size": 5.5,
+            "text": "PROJECT"
+          },
+          {
+            "abs_pt": 2.89,
+            "dy": -2.89,
+            "size": 6.5,
+            "text": "CHAKAN WAREHOUSE - PHASE II"
+          },
+          {
+            "abs_pt": 2.89,
+            "dy": -2.89,
+            "size": 5.5,
+            "text": "DRAWING TITLE"
+          },
+          {
+            "abs_pt": 2.89,
+            "dy": -2.89,
+            "size": 6.5,
+            "text": "GROUND FLOOR PLAN"
+          },
+          {
+            "abs_pt": 2.89,
+            "dy": -2.89,
+            "size": 5.5,
+            "text": "DRAWING NO."
+          },
+          {
+            "abs_pt": 2.89,
+            "dy": -2.89,
+            "size": 6.5,
+            "text": "WH/PUN/2024/011"
+          },
+          {
+            "abs_pt": 2.89,
+            "dy": -2.89,
+            "size": 5.5,
+            "text": "REVISION"
+          },
+          {
+            "abs_pt": 2.89,
+            "dy": -2.89,
+            "size": 6.5,
+            "text": "C"
+          },
+          {
+            "abs_pt": 2.89,
+            "dy": -2.89,
+            "size": 5.5,
+            "text": "SCALE"
+          },
+          {
+            "abs_pt": 2.89,
+            "dy": -2.89,
+            "size": 6.5,
+            "text": "1:200"
+          },
+          {
+            "abs_pt": 2.89,
+            "dy": -2.89,
+            "size": 5.5,
+            "text": "DATE"
+          },
+          {
+            "abs_pt": 2.89,
+            "dy": -2.89,
+            "size": 6.5,
+            "text": "18-03-2024"
+          },
+          {
+            "abs_pt": 2.89,
+            "dy": -2.89,
+            "size": 5.5,
+            "text": "DRAWN BY"
+          },
+          {
+            "abs_pt": 2.89,
+            "dy": -2.89,
+            "size": 6.5,
+            "text": "S. BOSE"
+          },
+          {
+            "abs_pt": 2.89,
+            "dy": -2.89,
+            "size": 5.5,
+            "text": "CHECKED BY"
+          },
+          {
+            "abs_pt": 2.89,
+            "dy": -2.89,
+            "size": 6.5,
+            "text": "R. IYER"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -280,5 +486,5 @@
   },
   "document": "330_cad_drawing_sheet",
   "source_file": "/scratch/work/p2w/corpus/330_cad_drawing_sheet.pdf",
-  "render_file": "/scratch/tmp/lo-one-8xmmw1i4/330_cad_drawing_sheet.pdf"
+  "render_file": "/scratch/tmp/lo-one-3a_xummp/330_cad_drawing_sheet.pdf"
 }

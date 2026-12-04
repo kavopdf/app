@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/33_sans_nondefault_body.pdf",
-  "render": "/scratch/tmp/lo-one-1caqv47d/33_sans_nondefault_body.pdf",
+  "render": "/scratch/tmp/lo-one-m778opwd/33_sans_nondefault_body.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,129 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 35
+        "runs_matched": 35,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 35,
+            "n_out": 18,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 4.41,
+            "worst_over_tolerance": 1.4
+          }
+        ],
+        "n_out": 18,
+        "out_runs": [
+          {
+            "abs_pt": 4.41,
+            "dy": 4.41,
+            "size": 9.0,
+            "text": "Failure to danger response"
+          },
+          {
+            "abs_pt": 4.41,
+            "dy": 4.41,
+            "size": 9.0,
+            "text": "not more than 0.5 s"
+          },
+          {
+            "abs_pt": 4.41,
+            "dy": 4.41,
+            "size": 9.0,
+            "text": "Power interruption test"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "Parameter"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "Requirement"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "Test method"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "Point detection to signal clearance"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "not less than 3.0 s"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "Stopwatch, 20 trials"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "Signal at danger to point release"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "not more than 1.5 s"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "Event logger"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "Track circuit response"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "not more than 0.8 s"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "Shunt test, 0.15 ohm"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "Indication lamp proving"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "continuous"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "Visual, 8 hour soak"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -255,5 +377,5 @@
   },
   "document": "33_sans_nondefault_body",
   "source_file": "/scratch/work/p2w/corpus/33_sans_nondefault_body.pdf",
-  "render_file": "/scratch/tmp/lo-one-1caqv47d/33_sans_nondefault_body.pdf"
+  "render_file": "/scratch/tmp/lo-one-m778opwd/33_sans_nondefault_body.pdf"
 }

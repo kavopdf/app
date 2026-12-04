@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/42_table_coloured_header_alternating_rows.pdf",
-  "render": "/scratch/tmp/lo-one-lyoyskqv/42_table_coloured_header_alternating_rows.pdf",
+  "render": "/scratch/tmp/lo-one-7j3y59za/42_table_coloured_header_alternating_rows.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -71,6 +71,249 @@
             "every_run_out": false,
             "worst_pt": 4.61,
             "worst_over_tolerance": 1.46
+          }
+        ],
+        "n_out": 42,
+        "out_runs": [
+          {
+            "abs_pt": 4.61,
+            "dy": 4.61,
+            "size": 9.0,
+            "text": "Oct 2025"
+          },
+          {
+            "abs_pt": 4.61,
+            "dy": 4.61,
+            "size": 9.0,
+            "text": "388"
+          },
+          {
+            "abs_pt": 4.61,
+            "dy": 4.61,
+            "size": 9.0,
+            "text": "130.00"
+          },
+          {
+            "abs_pt": 4.61,
+            "dy": 4.61,
+            "size": 9.0,
+            "text": "2,677.20"
+          },
+          {
+            "abs_pt": 4.61,
+            "dy": 4.61,
+            "size": 9.0,
+            "text": "139.90"
+          },
+          {
+            "abs_pt": 4.61,
+            "dy": 4.61,
+            "size": 9.0,
+            "text": "2,947.10"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "Apr 2025"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "412"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "130.00"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "2,842.80"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "148.64"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "3,121.44"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "May 2025"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "486"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "130.00"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "3,353.40"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "175.17"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "3,658.57"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "Jun 2025"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "508"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "130.00"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "3,505.20"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "183.18"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "3,818.38"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "Jul 2025"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "471"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "130.00"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "3,249.90"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "169.79"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "3,549.69"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "Aug 2025"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "438"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "130.00"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "3,022.20"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "158.16"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "3,310.36"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "Sep 2025"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "402"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "130.00"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "2,773.80"
           }
         ]
       }
@@ -267,5 +510,5 @@
   },
   "document": "42_table_coloured_header_alternating_rows",
   "source_file": "/scratch/work/p2w/corpus/42_table_coloured_header_alternating_rows.pdf",
-  "render_file": "/scratch/tmp/lo-one-lyoyskqv/42_table_coloured_header_alternating_rows.pdf"
+  "render_file": "/scratch/tmp/lo-one-7j3y59za/42_table_coloured_header_alternating_rows.pdf"
 }

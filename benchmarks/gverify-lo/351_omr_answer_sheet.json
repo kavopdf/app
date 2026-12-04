@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/351_omr_answer_sheet.pdf",
-  "render": "/scratch/tmp/lo-one-1chrpef1/351_omr_answer_sheet.pdf",
+  "render": "/scratch/tmp/lo-one-e889vy1i/351_omr_answer_sheet.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,261 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 66
+        "runs_matched": 66,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 66,
+            "n_out": 60,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 2.0,
+            "worst_over_tolerance": 1.04
+          }
+        ],
+        "n_out": 60,
+        "out_runs": [
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "1"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "2"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "3"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "4"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "5"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "6"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "7"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "8"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "9"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "10"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "11"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "12"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "13"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "14"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "15"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "16"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "17"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "18"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "19"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "20"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "21"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "22"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "23"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "24"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "25"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "26"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "27"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "28"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "29"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "30"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "31"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "32"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "33"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "34"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "35"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "36"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "37"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "38"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "39"
+          },
+          {
+            "abs_pt": 2.0,
+            "dy": 2.0,
+            "size": 5.5,
+            "text": "40"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -255,5 +509,5 @@
   },
   "document": "351_omr_answer_sheet",
   "source_file": "/scratch/work/p2w/corpus/351_omr_answer_sheet.pdf",
-  "render_file": "/scratch/tmp/lo-one-1chrpef1/351_omr_answer_sheet.pdf"
+  "render_file": "/scratch/tmp/lo-one-e889vy1i/351_omr_answer_sheet.pdf"
 }

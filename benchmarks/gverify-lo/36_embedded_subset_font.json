@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/36_embedded_subset_font.pdf",
-  "render": "/scratch/tmp/lo-one-1vekrini/36_embedded_subset_font.pdf",
+  "render": "/scratch/tmp/lo-one-g82maoi3/36_embedded_subset_font.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -61,7 +61,81 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 29
+        "runs_matched": 29,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 29,
+            "n_out": 10,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 4.66,
+            "worst_over_tolerance": 1.4
+          }
+        ],
+        "n_out": 10,
+        "out_runs": [
+          {
+            "abs_pt": 4.66,
+            "dy": 4.66,
+            "size": 9.5,
+            "text": "Invoice"
+          },
+          {
+            "abs_pt": 4.66,
+            "dy": 4.66,
+            "size": 9.5,
+            "text": "ME/INV/2025/0884 dated 05-09-2025"
+          },
+          {
+            "abs_pt": 3.86,
+            "dy": 3.86,
+            "size": 9.5,
+            "text": "Crop year"
+          },
+          {
+            "abs_pt": 3.86,
+            "dy": 3.86,
+            "size": 9.5,
+            "text": "2024-25"
+          },
+          {
+            "abs_pt": 3.86,
+            "dy": 3.86,
+            "size": 9.5,
+            "text": "Quantity"
+          },
+          {
+            "abs_pt": 3.86,
+            "dy": 3.86,
+            "size": 9.5,
+            "text": "1,240 bags of 60 kg each"
+          },
+          {
+            "abs_pt": 3.86,
+            "dy": 3.86,
+            "size": 9.5,
+            "text": "Grower"
+          },
+          {
+            "abs_pt": 3.86,
+            "dy": 3.86,
+            "size": 9.5,
+            "text": "Malnad Estates Private Limited"
+          },
+          {
+            "abs_pt": 3.86,
+            "dy": 3.86,
+            "size": 9.5,
+            "text": "Registration"
+          },
+          {
+            "abs_pt": 3.86,
+            "dy": 3.86,
+            "size": 9.5,
+            "text": "Coffee Board Reg. No. CB/KA/4471/2019"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -256,5 +330,5 @@
   },
   "document": "36_embedded_subset_font",
   "source_file": "/scratch/work/p2w/corpus/36_embedded_subset_font.pdf",
-  "render_file": "/scratch/tmp/lo-one-1vekrini/36_embedded_subset_font.pdf"
+  "render_file": "/scratch/tmp/lo-one-g82maoi3/36_embedded_subset_font.pdf"
 }

@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/363_warranty_card.pdf",
-  "render": "/scratch/tmp/lo-one-venv1v10/363_warranty_card.pdf",
+  "render": "/scratch/tmp/lo-one-r151m8jp/363_warranty_card.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -61,7 +61,87 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 30
+        "runs_matched": 30,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 30,
+            "n_out": 11,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 5.9,
+            "worst_over_tolerance": 1.98
+          }
+        ],
+        "n_out": 11,
+        "out_runs": [
+          {
+            "abs_pt": 5.9,
+            "dy": 5.9,
+            "size": 8.5,
+            "text": "MR-540 / SN-4471A91B"
+          },
+          {
+            "abs_pt": 5.9,
+            "dy": 5.9,
+            "size": 8.5,
+            "text": "18-03-2024"
+          },
+          {
+            "abs_pt": 5.9,
+            "dy": 5.9,
+            "size": 8.5,
+            "text": "Shreeji Electronics, Bengaluru"
+          },
+          {
+            "abs_pt": 5.9,
+            "dy": 5.9,
+            "size": 8.5,
+            "text": "SHE/2024/4471"
+          },
+          {
+            "abs_pt": 4.0,
+            "dy": 4.0,
+            "size": 7.0,
+            "text": "TERMS AND CONDITIONS"
+          },
+          {
+            "abs_pt": 4.0,
+            "dy": 4.0,
+            "size": 7.5,
+            "text": "1. This warranty is valid for 24 months "
+          },
+          {
+            "abs_pt": 3.98,
+            "dy": 3.98,
+            "size": 7.5,
+            "text": "2. Warranty is applicable only within th"
+          },
+          {
+            "abs_pt": 3.95,
+            "dy": 3.95,
+            "size": 7.5,
+            "text": "3. Damage caused by voltage fluctuation,"
+          },
+          {
+            "abs_pt": 3.93,
+            "dy": 3.93,
+            "size": 7.5,
+            "text": "4. The warranty card and the original in"
+          },
+          {
+            "abs_pt": 3.9,
+            "dy": 3.9,
+            "size": 7.5,
+            "text": "5. Consumables such as filters, lamps an"
+          },
+          {
+            "abs_pt": 3.88,
+            "dy": 3.88,
+            "size": 7.5,
+            "text": "6. The company's decision on any claim s"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -256,5 +336,5 @@
   },
   "document": "363_warranty_card",
   "source_file": "/scratch/work/p2w/corpus/363_warranty_card.pdf",
-  "render_file": "/scratch/tmp/lo-one-venv1v10/363_warranty_card.pdf"
+  "render_file": "/scratch/tmp/lo-one-r151m8jp/363_warranty_card.pdf"
 }

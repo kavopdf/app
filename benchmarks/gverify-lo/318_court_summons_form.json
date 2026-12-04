@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/318_court_summons_form.pdf",
-  "render": "/scratch/tmp/lo-one-hm1e7dvo/318_court_summons_form.pdf",
+  "render": "/scratch/tmp/lo-one-dum9yrbm/318_court_summons_form.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,10 @@
         "worst_dy": 0.7,
         "med_dx": 0.1,
         "bad_pages": [],
-        "runs_matched": 56
+        "runs_matched": 56,
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -276,5 +279,5 @@
   },
   "document": "318_court_summons_form",
   "source_file": "/scratch/work/p2w/corpus/318_court_summons_form.pdf",
-  "render_file": "/scratch/tmp/lo-one-hm1e7dvo/318_court_summons_form.pdf"
+  "render_file": "/scratch/tmp/lo-one-dum9yrbm/318_court_summons_form.pdf"
 }

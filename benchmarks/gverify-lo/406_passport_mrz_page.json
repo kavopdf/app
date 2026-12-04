@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/406_passport_mrz_page.pdf",
-  "render": "/scratch/tmp/lo-one-j1f0golo/406_passport_mrz_page.pdf",
+  "render": "/scratch/tmp/lo-one-c2mcgrtx/406_passport_mrz_page.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -71,6 +71,45 @@
             "every_run_out": false,
             "worst_pt": 6.1,
             "worst_over_tolerance": 2.05
+          }
+        ],
+        "n_out": 6,
+        "out_runs": [
+          {
+            "abs_pt": 6.1,
+            "dy": 6.1,
+            "size": 8.5,
+            "text": "04/05/2021"
+          },
+          {
+            "abs_pt": 6.1,
+            "dy": 6.1,
+            "size": 8.5,
+            "text": "03/05/2031"
+          },
+          {
+            "abs_pt": 6.1,
+            "dy": 6.1,
+            "size": 8.5,
+            "text": "Z4471820"
+          },
+          {
+            "abs_pt": 6.1,
+            "dy": 6.1,
+            "size": 8.5,
+            "text": "BENGALURU"
+          },
+          {
+            "abs_pt": 2.9,
+            "dy": 2.9,
+            "size": 6.0,
+            "text": "Sex"
+          },
+          {
+            "abs_pt": 2.9,
+            "dy": 2.9,
+            "size": 6.0,
+            "text": "Place of birth"
           }
         ]
       }
@@ -267,5 +306,5 @@
   },
   "document": "406_passport_mrz_page",
   "source_file": "/scratch/work/p2w/corpus/406_passport_mrz_page.pdf",
-  "render_file": "/scratch/tmp/lo-one-j1f0golo/406_passport_mrz_page.pdf"
+  "render_file": "/scratch/tmp/lo-one-c2mcgrtx/406_passport_mrz_page.pdf"
 }

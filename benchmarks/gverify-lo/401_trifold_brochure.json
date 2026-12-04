@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/401_trifold_brochure.pdf",
-  "render": "/scratch/tmp/lo-one-a9_d7f77/401_trifold_brochure.pdf",
+  "render": "/scratch/tmp/lo-one-l8zl1pih/401_trifold_brochure.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -70,6 +70,39 @@
             "every_run_out": false,
             "worst_pt": 7.51,
             "worst_over_tolerance": 1.95
+          }
+        ],
+        "n_out": 5,
+        "out_runs": [
+          {
+            "abs_pt": 7.51,
+            "dy": 7.51,
+            "size": 11.0,
+            "text": "CONTACT US"
+          },
+          {
+            "abs_pt": 5.41,
+            "dy": 5.41,
+            "size": 8.0,
+            "text": "Meridian Industrial Parks Pvt Ltd"
+          },
+          {
+            "abs_pt": 5.41,
+            "dy": 5.41,
+            "size": 8.0,
+            "text": "Survey 142/2, Chakan, Pune 410501"
+          },
+          {
+            "abs_pt": 5.41,
+            "dy": 5.41,
+            "size": 8.0,
+            "text": "leasing@meridian.example"
+          },
+          {
+            "abs_pt": 5.41,
+            "dy": 5.41,
+            "size": 8.0,
+            "text": "+91 20 4123 8890"
           }
         ]
       }
@@ -266,5 +299,5 @@
   },
   "document": "401_trifold_brochure",
   "source_file": "/scratch/work/p2w/corpus/401_trifold_brochure.pdf",
-  "render_file": "/scratch/tmp/lo-one-a9_d7f77/401_trifold_brochure.pdf"
+  "render_file": "/scratch/tmp/lo-one-l8zl1pih/401_trifold_brochure.pdf"
 }

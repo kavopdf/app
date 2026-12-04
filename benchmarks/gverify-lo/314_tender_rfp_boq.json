@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/314_tender_rfp_boq.pdf",
-  "render": "/scratch/tmp/lo-one-9xgqap8q/314_tender_rfp_boq.pdf",
+  "render": "/scratch/tmp/lo-one-6j96wqnr/314_tender_rfp_boq.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
     "63_table_rows"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -61,7 +61,261 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 79
+        "runs_matched": 79,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 79,
+            "n_out": 54,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 3.3,
+            "worst_over_tolerance": 1.26
+          }
+        ],
+        "n_out": 54,
+        "out_runs": [
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "Sl."
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "Description of work"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "Unit"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "Qty"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "Rate (INR)"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "Amount (INR)"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "1"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "Earthwork in excavation in ordinary soil"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "cum"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "12,400"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "285.00"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "35,34,000"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "6"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "Firefighting: hydrant, sprinkler, pump r"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "lot"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "1"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "1,42,00,000"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "1,42,00,000"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "7"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "Electrical: LT panels, cabling, lighting"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "lot"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "1"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "1,18,00,000"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "1,18,00,000"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "Sub-total"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "8,39,69,600"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "Grand total"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "9,90,84,128"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "GST @ 18%"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "1,51,14,528"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "2"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "PCC 1:4:8 below foundations"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "cum"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "1,180"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "5,420.00"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "63,95,600"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "3"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "RCC M25 in foundations and columns"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "cum"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "2,240"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -281,5 +535,5 @@
   },
   "document": "314_tender_rfp_boq",
   "source_file": "/scratch/work/p2w/corpus/314_tender_rfp_boq.pdf",
-  "render_file": "/scratch/tmp/lo-one-9xgqap8q/314_tender_rfp_boq.pdf"
+  "render_file": "/scratch/tmp/lo-one-6j96wqnr/314_tender_rfp_boq.pdf"
 }

@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/374_org_chart.pdf",
-  "render": "/scratch/tmp/lo-one-6xiw9ezn/374_org_chart.pdf",
+  "render": "/scratch/tmp/lo-one-wjclgvyk/374_org_chart.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -61,7 +61,87 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 22
+        "runs_matched": 22,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 22,
+            "n_out": 11,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 6.6,
+            "worst_over_tolerance": 3.43
+          }
+        ],
+        "n_out": 11,
+        "out_runs": [
+          {
+            "abs_pt": 6.6,
+            "dy": 6.6,
+            "size": 5.5,
+            "text": "24 staff"
+          },
+          {
+            "abs_pt": 6.6,
+            "dy": 6.6,
+            "size": 5.5,
+            "text": "31 staff"
+          },
+          {
+            "abs_pt": 6.6,
+            "dy": 6.6,
+            "size": 5.5,
+            "text": "8 staff"
+          },
+          {
+            "abs_pt": 6.3,
+            "dy": 6.3,
+            "size": 7.0,
+            "text": "INBOUND"
+          },
+          {
+            "abs_pt": 6.3,
+            "dy": 6.3,
+            "size": 7.0,
+            "text": "OUTBOUND"
+          },
+          {
+            "abs_pt": 6.3,
+            "dy": 6.3,
+            "size": 7.0,
+            "text": "MAINTENANCE"
+          },
+          {
+            "abs_pt": 4.7,
+            "dy": 4.7,
+            "size": 6.5,
+            "text": "P. NAIR"
+          },
+          {
+            "abs_pt": 4.7,
+            "dy": 4.7,
+            "size": 6.5,
+            "text": "S. BOSE"
+          },
+          {
+            "abs_pt": 4.7,
+            "dy": 4.7,
+            "size": 6.5,
+            "text": "T. RAO"
+          },
+          {
+            "abs_pt": 3.82,
+            "dy": 3.82,
+            "size": 7.5,
+            "text": "Total headcount: 68 permanent, 112 contr"
+          },
+          {
+            "abs_pt": 3.82,
+            "dy": 3.82,
+            "size": 7.5,
+            "text": "Vacancies: 2 (Inbound supervisor, Transp"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -256,5 +336,5 @@
   },
   "document": "374_org_chart",
   "source_file": "/scratch/work/p2w/corpus/374_org_chart.pdf",
-  "render_file": "/scratch/tmp/lo-one-6xiw9ezn/374_org_chart.pdf"
+  "render_file": "/scratch/tmp/lo-one-wjclgvyk/374_org_chart.pdf"
 }
