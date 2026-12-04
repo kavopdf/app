@@ -845,3 +845,15 @@ even with the stamp.
 `RANKING-TXT.csv` is committed after the engine, the deadlock is not real and the refusal above was
 something else. If `--apply` on a re-scored baseline reproduces the six as clean, the six are the
 instrument and not the engine.
+
+## The two-agent rule cannot be met when the first agent runs synchronously
+
+04 Dec 2026, fixer slot 00:25. `delegate_task(background=true)` returned inside the turn -
+"Ran inside this turn, not in the background (an unattended run has no one to answer later)" - and the
+first agent held the slot for **22 minutes of 90**. The second was not deployed, because deploying it on
+the same terms would have spent the rest of the slot waiting, which is the failure the brief names in its
+own agent section. `--release-fixer` refuses 1 agent as if the run had chosen not to deploy any.
+
+The guard's own text says to release with `--force` plus the reason; that is what this run did. The rule
+that needs the change is the tool, not the run: a cron cannot background a sub-agent here, so "two agents,
+never wait" and "never wait for an agent" are one rule only for an interactive session.

@@ -1,17 +1,6 @@
 {
  "agents": [
   {
-   "angle": "B",
-   "class": "18_displacement",
-   "deployed": "03:40",
-   "deployed_at": "2026-12-04T03:40",
-   "expected": "03:52",
-   "finding": "",
-   "id": "18_dB-06",
-   "question": "is 18_displacement a faithful predictor of Google on the 21 documents that fail only it",
-   "status": "running"
-  },
-  {
    "angle": "",
    "class": "18ramp / A / 2S96KFRGWH88XAQWHY286CYMZJ - per-row ramp refuted 3 ways",
    "deployed": "03:53",
@@ -278,6 +267,18 @@
    "finding": "FINDINGS/TXT-TABLE-REMEASURED-ON-c14083d9-AND-THE-GATE-DEADLOCK-04DEC-fixer.md",
    "deployed_at": "2026-12-05T00:22",
    "landed_at": "2026-12-05T00:22"
+  },
+  {
+   "id": "txt-A-01",
+   "class": "txt-six-regressions",
+   "angle": "A",
+   "question": "which of the six txt rows are writer damage and which are over-strict checks",
+   "expected": "00:35",
+   "deployed": "00:59",
+   "status": "landed",
+   "finding": "FINDINGS/txt-six-regressions-verdict-191944-cc34.md",
+   "deployed_at": "2026-12-05T00:59",
+   "landed_at": "2026-12-05T00:59"
   }
  ],
  "context": "60_text_column_right_edge is now measured to the bottom. The right edge is set by the FACE Google draws, and nothing else: w:jc (distribute and both), w:ind w:right, a right-aligned w:tabs tab stop and an embedded ECMA-376 font are all inert on import - the tab arrives as U+200B advancing like a space (3.06 pt where 260.06 was needed), and an embedded DejaVuSerif that LibreOffice draws exactly (539.85 pt vs source 538.63) Google draws as ArialMT at 477.66 pt with a byte-identical verdict to the same file with no font parts. Mechanism: Google has no DejaVu Serif and substitutes Arial, 1.151x narrower (fontTools). 58 documents fail 60, 5 are blocked by 60 alone, 29 are DejaVu-dominant. The candidate fix is BASE14 dejavuserif->Verdana: measured in Google it moves 313 from 82.66% to 94.32% share@5px and 321 from 83.18% to 95.17% (page-wide ink, not just the max edge), and it is metric-defensible (Verdana/Arial 1.157 vs DejaVuSerif/Arial 1.151). It is NOT committed because it costs check 53 (which passes the face Google destroys and fails the face Google reproduces) AND because this box has no Verdana: fc-match resolves it to Noto Sans, 8% narrower than DejaVu Serif, so the LibreOffice leg would get worse and regress.py refuses. One w:rFonts string cannot serve two renderers with disjoint font catalogues - that decision is the next run's, and non-negotiable 1 already says Google is the truth.",
@@ -386,14 +387,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 112 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named",
  "next_class": "",
  "notes": [
-  {
-   "at": "05:43",
-   "text": "attempt 226 on 18_displacement -> lead"
-  },
-  {
-   "at": "07:08",
-   "text": "attempt 227 on 18_displacement -> lead"
-  },
   {
    "at": "08:30",
    "text": "agent deployed: armc-txtleg / A - can scope.py prove a DocxWriter-only edit cannot move the .txt table, so regress"
@@ -625,6 +618,14 @@
   {
    "at": "00:57",
    "text": "attempt 4 on t02_position -> lead"
+  },
+  {
+   "at": "00:59",
+   "text": "agent deployed: txt-six-regressions / A - which of the six txt rows are writer damage and which are over-strict checks"
+  },
+  {
+   "at": "00:59",
+   "text": "agent landed: txt-six-regressions / A -> FINDINGS/txt-six-regressions-verdict-191944-cc34.md"
   }
  ],
  "plan": "",

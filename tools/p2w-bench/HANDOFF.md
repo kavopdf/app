@@ -36,7 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dB-06 | 18_displacement | B | is 18_displacement a faithful predictor of Google on the 21 documents  | 03:40 | 03:52 | running |  |
 | 18ra-01 | 18ramp / A / 2S96KFRGWH88XAQWHY286CYMZJ - per-row ramp refuted 3 ways |  |  | 03:53 |  | landed | FINDINGS/18ra-01-18-ROW-RAMP-REFUTED-THREE-WAYS-AND-THE-RESIDUAL-IS-ABOVE-THE-TABLE-04DEC-fixer.md |
 | 60ed-01 | 60edge / B / 2NH5PQR5PR8FVA9R3SBM5WEYT3 - 60 right edge root cause |  |  | 03:53 |  | landed | FINDINGS/60ed-01-60-DISTRIBUTE-IS-IGNORED-BY-GOOGLE-04DEC-fixer.md |
 | 60_tA-01 | 60_text_column_right_edge | A | does a right-aligned w:tabs tab stop move the drawn right edge in Goog | 04:35 | 04:20 | landed | FINDINGS/RIGHT-TAB-STOP-INERT-04DEC-agentA.md |
@@ -60,14 +59,13 @@ unfinished work, not as a result.
 | reseA-01 | research | A | which single construct finishes the most one-check documents | 23:37 | 22:31 | running |  |
 | reseB-01 | research | B | which commit caused the worst share5 regression and is reverting it sa | 23:37 | 22:40 | running |  |
 | eq-rA-01 | eq-regressions | A | root-cause the three equation regressions to a commit and method, repl | 00:22 | 00:05 | landed | FINDINGS/TXT-TABLE-REMEASURED-ON-c14083d9-AND-THE-GATE-DEADLOCK-04DEC-fixer.md |
+| txt-A-01 | txt-six-regressions | A | which of the six txt rows are writer damage and which are over-strict  | 00:59 | 00:35 | landed | FINDINGS/txt-six-regressions-verdict-191944-cc34.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `14:59` attempt 239 on 18_displacement -> lead (0/12 moved)
-- `15:41` agent deployed: 18_displacement / A - digest of the 15 built patches: what is proven, refused, refuted
 - `15:41` agent deployed: 18_displacement / B - locate the emitter line that compresses an empty spacer
 - `15:41` attempt 240 on 18_displacement -> lead
 - `16:23` attempt 241 on 18_displacement -> lead
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `00:22` agent deployed: eq-regressions / A - root-cause the three equation regressions to a commit and method, replay the fol
 - `00:22` agent landed: eq-regressions / A -> FINDINGS/TXT-TABLE-REMEASURED-ON-c14083d9-AND-THE-GATE-DEADLOCK-04DEC-fixer.md
 - `00:57` attempt 4 on t02_position -> lead
+- `00:59` agent deployed: txt-six-regressions / A - which of the six txt rows are writer damage and which are over-strict checks
+- `00:59` agent landed: txt-six-regressions / A -> FINDINGS/txt-six-regressions-verdict-191944-cc34.md
 
 ## Where the rest of the state lives
 
