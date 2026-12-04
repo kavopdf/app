@@ -2,7 +2,7 @@
  "name": "balance-sheet-two-columns-of-figures",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:14:17",
+ "at": "2026-12-04T05:14:05",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -16,8 +16,82 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 94
+  "runs_matched": 94,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 94,
+    "n_out": 10,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 4.03,
+    "worst_over_tolerance": 1.69
+   }
+  ],
+  "n_out": 10,
+  "out_runs": [
+   {
+    "abs_pt": 4.03,
+    "dy": 4.03,
+    "size": 6.8,
+    "text": "31.03.2026"
+   },
+   {
+    "abs_pt": 4.03,
+    "dy": 4.03,
+    "size": 6.8,
+    "text": "31.03.2025"
+   },
+   {
+    "abs_pt": 4.03,
+    "dy": 4.03,
+    "size": 6.8,
+    "text": "31.03.2026"
+   },
+   {
+    "abs_pt": 4.03,
+    "dy": 4.03,
+    "size": 6.8,
+    "text": "31.03.2025"
+   },
+   {
+    "abs_pt": 4.01,
+    "dy": 4.01,
+    "size": 7.4,
+    "text": "EQUITY AND LIABILITIES"
+   },
+   {
+    "abs_pt": 4.01,
+    "dy": 4.01,
+    "size": 7.4,
+    "text": "ASSETS"
+   },
+   {
+    "abs_pt": 2.9,
+    "dy": -2.9,
+    "size": 7.0,
+    "text": "As per our report of even date attached."
+   },
+   {
+    "abs_pt": 2.88,
+    "dy": -2.88,
+    "size": 6.8,
+    "text": "Significant accounting policies and note"
+   },
+   {
+    "abs_pt": 2.67,
+    "dy": -2.67,
+    "size": 7.4,
+    "text": "For R. Subramanian & Co."
+   },
+   {
+    "abs_pt": 2.67,
+    "dy": -2.67,
+    "size": 7.4,
+    "text": "For and on behalf of the Board"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796360417"
 }

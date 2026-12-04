@@ -2,7 +2,7 @@
  "name": "68_journal_wide_table_spanning",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T14:01:27",
+ "at": "2026-12-04T05:15:01",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -27,8 +27,251 @@
     "worst_pt": 35.5,
     "worst_over_tolerance": 13.16
    }
+  ],
+  "n_out": 61,
+  "out_runs": [
+   {
+    "abs_pt": 35.5,
+    "dy": -35.5,
+    "size": 8.0,
+    "text": "Table 1. Performance indicators of funct"
+   },
+   {
+    "abs_pt": 35.36,
+    "dy": -35.36,
+    "size": 8.8,
+    "text": "Procurement grew at a compound rate of 8"
+   },
+   {
+    "abs_pt": 35.36,
+    "dy": -35.36,
+    "size": 8.8,
+    "text": "Realisation per litre improved in every "
+   },
+   {
+    "abs_pt": 35.17,
+    "dy": -35.17,
+    "size": 8.8,
+    "text": "of the growth in membership, indicating "
+   },
+   {
+    "abs_pt": 35.17,
+    "dy": -35.17,
+    "size": 8.8,
+    "text": "reflecting both the revision of the proc"
+   },
+   {
+    "abs_pt": 34.99,
+    "dy": -34.99,
+    "size": 8.8,
+    "text": "average quantity supplied per member. Th"
+   },
+   {
+    "abs_pt": 34.99,
+    "dy": -34.99,
+    "size": 8.8,
+    "text": "change in the product mix towards cow mi"
+   },
+   {
+    "abs_pt": 34.8,
+    "dy": -34.8,
+    "size": 8.8,
+    "text": "in loss fell steadily, though nine socie"
+   },
+   {
+    "abs_pt": 34.8,
+    "dy": -34.8,
+    "size": 8.8,
+    "text": "both columns of the page."
+   },
+   {
+    "abs_pt": 34.78,
+    "dy": -34.78,
+    "size": 8.8,
+    "text": "consecutive years."
+   },
+   {
+    "abs_pt": 34.55,
+    "dy": -34.55,
+    "size": 7.5,
+    "text": "Karnataka Journal of Co-operation  \u2022  Vo"
+   },
+   {
+    "abs_pt": 34.55,
+    "dy": -34.55,
+    "size": 7.5,
+    "text": "Page 1"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "Indicator"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "2019-20"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "2020-21"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "2021-22"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "2022-23"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "2023-24"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "CAGR"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "Procurement (lakh litres)"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "318.4"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "341.2"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "362.8"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "402.1"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "434.2"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "8.1%"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "Functional societies"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "112"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "118"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "121"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "125"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "128"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "3.4%"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "Member producers"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "21,480"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "22,910"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "24,110"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "25,860"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "27,412"
+   },
+   {
+    "abs_pt": 32.56,
+    "dy": -32.56,
+    "size": 8.2,
+    "text": "6.3%"
+   }
   ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "393514-1796306098"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796360417"
 }

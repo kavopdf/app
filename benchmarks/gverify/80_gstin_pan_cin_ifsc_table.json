@@ -2,7 +2,7 @@
  "name": "80_gstin_pan_cin_ifsc_table",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:14:00",
+ "at": "2026-12-04T05:14:12",
  "passed": 35,
  "total": 42,
  "failed": [
@@ -21,8 +21,262 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 62
+  "runs_matched": 62,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 62,
+    "n_out": 54,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 24.58,
+    "worst_over_tolerance": 10.03
+   }
+  ],
+  "n_out": 54,
+  "out_runs": [
+   {
+    "abs_pt": 24.58,
+    "dy": -24.58,
+    "size": 7.0,
+    "text": "PAN"
+   },
+   {
+    "abs_pt": 24.58,
+    "dy": -24.58,
+    "size": 7.0,
+    "text": "Address"
+   },
+   {
+    "abs_pt": 24.05,
+    "dy": -24.05,
+    "size": 8.2,
+    "text": "Yeshwanthpur APMC Yard, Bengaluru 560 02"
+   },
+   {
+    "abs_pt": 24.03,
+    "dy": -24.03,
+    "size": 9.0,
+    "text": "AACFB2214J"
+   },
+   {
+    "abs_pt": 23.69,
+    "dy": -23.69,
+    "size": 8.5,
+    "text": "two identifiers on one line, and a mono "
+   },
+   {
+    "abs_pt": 23.68,
+    "dy": -23.68,
+    "size": 8.5,
+    "text": "Identifiers appear here as whole tokens "
+   },
+   {
+    "abs_pt": 23.68,
+    "dy": -23.68,
+    "size": 9.0,
+    "text": "Deputy Commissioner (Commercial Taxes), "
+   },
+   {
+    "abs_pt": 21.81,
+    "dy": -21.81,
+    "size": 9.0,
+    "text": "29AACFB2214J1ZM"
+   },
+   {
+    "abs_pt": 21.81,
+    "dy": -21.81,
+    "size": 9.0,
+    "text": "ICIC0000441"
+   },
+   {
+    "abs_pt": 21.76,
+    "dy": -21.76,
+    "size": 7.0,
+    "text": "GSTIN"
+   },
+   {
+    "abs_pt": 21.76,
+    "dy": -21.76,
+    "size": 7.0,
+    "text": "IFSC"
+   },
+   {
+    "abs_pt": 21.31,
+    "dy": -21.31,
+    "size": 9.0,
+    "text": "U51909KA2011PTC088412"
+   },
+   {
+    "abs_pt": 21.26,
+    "dy": -21.26,
+    "size": 7.0,
+    "text": "CIN"
+   },
+   {
+    "abs_pt": 19.81,
+    "dy": -19.81,
+    "size": 7.0,
+    "text": "PAN"
+   },
+   {
+    "abs_pt": 19.81,
+    "dy": -19.81,
+    "size": 7.0,
+    "text": "Address"
+   },
+   {
+    "abs_pt": 19.28,
+    "dy": -19.28,
+    "size": 8.2,
+    "text": "Perundurai Road, Erode 638 001"
+   },
+   {
+    "abs_pt": 19.27,
+    "dy": -19.27,
+    "size": 9.0,
+    "text": "AABCS1123R"
+   },
+   {
+    "abs_pt": 18.92,
+    "dy": -18.92,
+    "size": 7.5,
+    "text": "Status: VERIFIED"
+   },
+   {
+    "abs_pt": 17.04,
+    "dy": -17.04,
+    "size": 9.0,
+    "text": "33AABCS1123R1Z4"
+   },
+   {
+    "abs_pt": 17.04,
+    "dy": -17.04,
+    "size": 9.0,
+    "text": "NUCB0000189"
+   },
+   {
+    "abs_pt": 17.0,
+    "dy": -17.0,
+    "size": 7.0,
+    "text": "GSTIN"
+   },
+   {
+    "abs_pt": 17.0,
+    "dy": -17.0,
+    "size": 7.0,
+    "text": "IFSC"
+   },
+   {
+    "abs_pt": 16.54,
+    "dy": -16.54,
+    "size": 9.0,
+    "text": "\u2014"
+   },
+   {
+    "abs_pt": 16.5,
+    "dy": -16.5,
+    "size": 7.0,
+    "text": "CIN"
+   },
+   {
+    "abs_pt": 15.05,
+    "dy": -15.05,
+    "size": 7.0,
+    "text": "PAN"
+   },
+   {
+    "abs_pt": 15.05,
+    "dy": -15.05,
+    "size": 7.0,
+    "text": "Address"
+   },
+   {
+    "abs_pt": 14.52,
+    "dy": -14.52,
+    "size": 8.2,
+    "text": "Chikpet Market, Bengaluru 560 053"
+   },
+   {
+    "abs_pt": 14.51,
+    "dy": -14.51,
+    "size": 9.0,
+    "text": "AAGFA7712L"
+   },
+   {
+    "abs_pt": 14.15,
+    "dy": -14.15,
+    "size": 7.5,
+    "text": "Status: VERIFIED"
+   },
+   {
+    "abs_pt": 12.28,
+    "dy": -12.28,
+    "size": 9.0,
+    "text": "29AAGFA7712L1ZR"
+   },
+   {
+    "abs_pt": 12.28,
+    "dy": -12.28,
+    "size": 9.0,
+    "text": "HDFC0000512"
+   },
+   {
+    "abs_pt": 12.23,
+    "dy": -12.23,
+    "size": 7.0,
+    "text": "GSTIN"
+   },
+   {
+    "abs_pt": 12.23,
+    "dy": -12.23,
+    "size": 7.0,
+    "text": "IFSC"
+   },
+   {
+    "abs_pt": 11.78,
+    "dy": -11.78,
+    "size": 9.0,
+    "text": "\u2014"
+   },
+   {
+    "abs_pt": 11.73,
+    "dy": -11.73,
+    "size": 7.0,
+    "text": "CIN"
+   },
+   {
+    "abs_pt": 10.28,
+    "dy": -10.28,
+    "size": 7.0,
+    "text": "PAN"
+   },
+   {
+    "abs_pt": 10.28,
+    "dy": -10.28,
+    "size": 7.0,
+    "text": "Address"
+   },
+   {
+    "abs_pt": 9.75,
+    "dy": -9.75,
+    "size": 8.2,
+    "text": "Sarcarsamakulam, Coimbatore 641 107"
+   },
+   {
+    "abs_pt": 9.74,
+    "dy": -9.74,
+    "size": 9.0,
+    "text": "AAECK9921M"
+   },
+   {
+    "abs_pt": 9.39,
+    "dy": -9.39,
+    "size": 7.5,
+    "text": "Status: VERIFIED"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796360417"
 }

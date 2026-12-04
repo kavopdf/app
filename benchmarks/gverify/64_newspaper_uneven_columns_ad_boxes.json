@@ -2,7 +2,7 @@
  "name": "64_newspaper_uneven_columns_ad_boxes",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:13:23",
+ "at": "2026-12-04T05:15:10",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -17,8 +17,262 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 77
+  "runs_matched": 77,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 77,
+    "n_out": 68,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 58.59,
+    "worst_over_tolerance": 20.93
+   }
+  ],
+  "n_out": 68,
+  "out_runs": [
+   {
+    "abs_pt": 58.59,
+    "dy": -58.59,
+    "size": 8.0,
+    "text": "Continued on page 3"
+   },
+   {
+    "abs_pt": 56.33,
+    "dy": -56.33,
+    "size": 8.4,
+    "text": "instead."
+   },
+   {
+    "abs_pt": 56.33,
+    "dy": -56.33,
+    "size": 8.4,
+    "text": "panchayat's constitution."
+   },
+   {
+    "abs_pt": 54.16,
+    "dy": -54.16,
+    "size": 8.4,
+    "text": "alignment would follow the old drain"
+   },
+   {
+    "abs_pt": 54.16,
+    "dy": -54.16,
+    "size": 8.4,
+    "text": "October, the anniversary of the gram"
+   },
+   {
+    "abs_pt": 51.87,
+    "dy": -51.87,
+    "size": 8.4,
+    "text": "the main bazaar street, and that the"
+   },
+   {
+    "abs_pt": 51.87,
+    "dy": -51.87,
+    "size": 8.4,
+    "text": "would be formally inaugurated on 2"
+   },
+   {
+    "abs_pt": 49.58,
+    "dy": -49.58,
+    "size": 8.4,
+    "text": "without digging up the newly laid road o"
+   },
+   {
+    "abs_pt": 49.58,
+    "dy": -49.58,
+    "size": 8.4,
+    "text": "The executive officer said the scheme"
+   },
+   {
+    "abs_pt": 47.29,
+    "dy": -47.29,
+    "size": 8.4,
+    "text": "Officials said the work would be taken u"
+   },
+   {
+    "abs_pt": 47.29,
+    "dy": -47.29,
+    "size": 8.4,
+    "text": "panchayat office."
+   },
+   {
+    "abs_pt": 45.11,
+    "dy": -45.11,
+    "size": 8.4,
+    "text": "be paid in three instalments at the"
+   },
+   {
+    "abs_pt": 44.99,
+    "dy": -44.99,
+    "size": 8.4,
+    "text": "the ward."
+   },
+   {
+    "abs_pt": 42.82,
+    "dy": -42.82,
+    "size": 8.4,
+    "text": "length of 4.2 km and covers eight street"
+   },
+   {
+    "abs_pt": 42.82,
+    "dy": -42.82,
+    "size": 8.4,
+    "text": "the household connection, which may"
+   },
+   {
+    "abs_pt": 40.53,
+    "dy": -40.53,
+    "size": 8.4,
+    "text": "to the panchayat. The pipeline runs to a"
+   },
+   {
+    "abs_pt": 40.53,
+    "dy": -40.53,
+    "size": 8.4,
+    "text": "one time deposit of Rs. 1,500 towards"
+   },
+   {
+    "abs_pt": 40.1,
+    "dy": -40.1,
+    "size": 8.4,
+    "text": "June rains."
+   },
+   {
+    "abs_pt": 38.24,
+    "dy": -38.24,
+    "size": 8.4,
+    "text": "for which land has already been transfer"
+   },
+   {
+    "abs_pt": 38.24,
+    "dy": -38.24,
+    "size": 8.4,
+    "text": "Residents have been asked to pay a"
+   },
+   {
+    "abs_pt": 37.93,
+    "dy": -37.93,
+    "size": 8.4,
+    "text": "which was damaged during the"
+   },
+   {
+    "abs_pt": 35.95,
+    "dy": -35.95,
+    "size": 8.4,
+    "text": "overhead tank near the government school"
+   },
+   {
+    "abs_pt": 35.95,
+    "dy": -35.95,
+    "size": 8.4,
+    "text": "finance commission grant."
+   },
+   {
+    "abs_pt": 35.64,
+    "dy": -35.64,
+    "size": 8.4,
+    "text": "water drain on the main road,"
+   },
+   {
+    "abs_pt": 33.78,
+    "dy": -33.78,
+    "size": 8.4,
+    "text": "balance is to be met from the fifteenth"
+   },
+   {
+    "abs_pt": 33.66,
+    "dy": -33.66,
+    "size": 8.4,
+    "text": "The scheme provides for a 2.5 lakh litre"
+   },
+   {
+    "abs_pt": 33.35,
+    "dy": -33.35,
+    "size": 8.4,
+    "text": "taken up the repair of the storm"
+   },
+   {
+    "abs_pt": 31.49,
+    "dy": -31.49,
+    "size": 8.4,
+    "text": "the state share is sixty per cent and th"
+   },
+   {
+    "abs_pt": 31.37,
+    "dy": -31.37,
+    "size": 8.4,
+    "text": "2.5 lakh litres near the government scho"
+   },
+   {
+    "abs_pt": 31.06,
+    "dy": -31.06,
+    "size": 8.4,
+    "text": "The municipal council has also"
+   },
+   {
+    "abs_pt": 29.2,
+    "dy": -29.2,
+    "size": 8.4,
+    "text": "panchayat has proposed an overhead tank "
+   },
+   {
+    "abs_pt": 29.2,
+    "dy": -29.2,
+    "size": 8.4,
+    "text": "two crore ten lakh rupees, of which"
+   },
+   {
+    "abs_pt": 28.67,
+    "dy": -28.67,
+    "size": 7.2,
+    "text": "Brokers excuse."
+   },
+   {
+    "abs_pt": 26.91,
+    "dy": -26.91,
+    "size": 8.4,
+    "text": "than three hours a day in summer. The"
+   },
+   {
+    "abs_pt": 26.91,
+    "dy": -26.91,
+    "size": 8.4,
+    "text": "estimated cost of the second phase is"
+   },
+   {
+    "abs_pt": 26.37,
+    "dy": -26.37,
+    "size": 7.2,
+    "text": "for three years. Kunigal or Yediyur."
+   },
+   {
+    "abs_pt": 24.62,
+    "dy": -24.62,
+    "size": 8.4,
+    "text": "years. The borewell yields water for les"
+   },
+   {
+    "abs_pt": 24.62,
+    "dy": -24.62,
+    "size": 8.4,
+    "text": "project report by November. The"
+   },
+   {
+    "abs_pt": 23.72,
+    "dy": -23.72,
+    "size": 7.2,
+    "text": "Two acres of irrigated land on lease"
+   },
+   {
+    "abs_pt": 22.33,
+    "dy": -22.33,
+    "size": 8.4,
+    "text": "borewell behind the post office for six"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796360417"
 }

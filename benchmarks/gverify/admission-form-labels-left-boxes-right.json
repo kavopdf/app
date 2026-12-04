@@ -2,7 +2,7 @@
  "name": "admission-form-labels-left-boxes-right",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-03T01:14:07",
+ "at": "2026-12-04T05:14:23",
  "passed": 42,
  "total": 42,
  "failed": [],
@@ -11,8 +11,11 @@
   "worst_dy": 1.0,
   "med_dx": -0.7,
   "bad_pages": [],
-  "runs_matched": 34
+  "runs_matched": 34,
+  "pages": [],
+  "n_out": 0,
+  "out_runs": []
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796360417"
 }

@@ -2,7 +2,7 @@
  "name": "boq-horizontal-rules-only",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:14:30",
+ "at": "2026-12-04T05:15:19",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -16,8 +16,262 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 152
+  "runs_matched": 152,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 152,
+    "n_out": 114,
+    "budget": 8,
+    "every_run_out": false,
+    "worst_pt": 8.91,
+    "worst_over_tolerance": 3.98
+   }
+  ],
+  "n_out": 114,
+  "out_runs": [
+   {
+    "abs_pt": 8.91,
+    "dy": 8.91,
+    "size": 6.4,
+    "text": "Tender PWD/2026/118  \u00b7  Schedule B"
+   },
+   {
+    "abs_pt": 8.91,
+    "dy": 8.91,
+    "size": 6.4,
+    "text": "Page 1 of 1"
+   },
+   {
+    "abs_pt": 8.63,
+    "dy": 8.63,
+    "size": 7.2,
+    "text": "Total in words: Rupees Forty Lakh Sevent"
+   },
+   {
+    "abs_pt": 8.62,
+    "dy": 8.62,
+    "size": 7.0,
+    "text": "Signature of bidder: ___________________"
+   },
+   {
+    "abs_pt": 8.58,
+    "dy": 8.58,
+    "size": 7.0,
+    "text": "Total of schedule B"
+   },
+   {
+    "abs_pt": 8.58,
+    "dy": 8.58,
+    "size": 7.0,
+    "text": "40,75,170.00"
+   },
+   {
+    "abs_pt": 8.27,
+    "dy": 8.27,
+    "size": 7.0,
+    "text": "E.3"
+   },
+   {
+    "abs_pt": 8.27,
+    "dy": 8.27,
+    "size": 7.0,
+    "text": "CPVC water supply line, 25 mm, including"
+   },
+   {
+    "abs_pt": 8.27,
+    "dy": 8.27,
+    "size": 7.0,
+    "text": "Rmt"
+   },
+   {
+    "abs_pt": 8.27,
+    "dy": 8.27,
+    "size": 7.0,
+    "text": "210"
+   },
+   {
+    "abs_pt": 8.27,
+    "dy": 8.27,
+    "size": 7.0,
+    "text": "385.00"
+   },
+   {
+    "abs_pt": 8.27,
+    "dy": 8.27,
+    "size": 7.0,
+    "text": "80,850.00"
+   },
+   {
+    "abs_pt": 7.96,
+    "dy": 7.96,
+    "size": 7.0,
+    "text": "E.2"
+   },
+   {
+    "abs_pt": 7.96,
+    "dy": 7.96,
+    "size": 7.0,
+    "text": "Wash basin with pedestal, CP fittings, 5"
+   },
+   {
+    "abs_pt": 7.96,
+    "dy": 7.96,
+    "size": 7.0,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 7.96,
+    "dy": 7.96,
+    "size": 7.0,
+    "text": "14"
+   },
+   {
+    "abs_pt": 7.96,
+    "dy": 7.96,
+    "size": 7.0,
+    "text": "6,280.00"
+   },
+   {
+    "abs_pt": 7.96,
+    "dy": 7.96,
+    "size": 7.0,
+    "text": "87,920.00"
+   },
+   {
+    "abs_pt": 7.66,
+    "dy": 7.66,
+    "size": 7.0,
+    "text": "E.1"
+   },
+   {
+    "abs_pt": 7.66,
+    "dy": 7.66,
+    "size": 7.0,
+    "text": "Providing and fixing EWC with flush tank"
+   },
+   {
+    "abs_pt": 7.66,
+    "dy": 7.66,
+    "size": 7.0,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 7.66,
+    "dy": 7.66,
+    "size": 7.0,
+    "text": "12"
+   },
+   {
+    "abs_pt": 7.66,
+    "dy": 7.66,
+    "size": 7.0,
+    "text": "9,450.00"
+   },
+   {
+    "abs_pt": 7.66,
+    "dy": 7.66,
+    "size": 7.0,
+    "text": "1,13,400.00"
+   },
+   {
+    "abs_pt": 7.35,
+    "dy": 7.35,
+    "size": 7.0,
+    "text": "E"
+   },
+   {
+    "abs_pt": 7.35,
+    "dy": 7.35,
+    "size": 7.0,
+    "text": "Sanitary and plumbing"
+   },
+   {
+    "abs_pt": 7.05,
+    "dy": 7.05,
+    "size": 7.0,
+    "text": "D.4"
+   },
+   {
+    "abs_pt": 7.05,
+    "dy": 7.05,
+    "size": 7.0,
+    "text": "Distribution board, 8 way, with MCBs and"
+   },
+   {
+    "abs_pt": 7.05,
+    "dy": 7.05,
+    "size": 7.0,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 7.05,
+    "dy": 7.05,
+    "size": 7.0,
+    "text": "6"
+   },
+   {
+    "abs_pt": 7.05,
+    "dy": 7.05,
+    "size": 7.0,
+    "text": "8,450.00"
+   },
+   {
+    "abs_pt": 7.05,
+    "dy": 7.05,
+    "size": 7.0,
+    "text": "50,700.00"
+   },
+   {
+    "abs_pt": 6.74,
+    "dy": 6.74,
+    "size": 7.0,
+    "text": "D.3"
+   },
+   {
+    "abs_pt": 6.74,
+    "dy": 6.74,
+    "size": 7.0,
+    "text": "Copper armoured cable, 4 core, 16 sq mm,"
+   },
+   {
+    "abs_pt": 6.74,
+    "dy": 6.74,
+    "size": 7.0,
+    "text": "Rmt"
+   },
+   {
+    "abs_pt": 6.74,
+    "dy": 6.74,
+    "size": 7.0,
+    "text": "320"
+   },
+   {
+    "abs_pt": 6.74,
+    "dy": 6.74,
+    "size": 7.0,
+    "text": "745.00"
+   },
+   {
+    "abs_pt": 6.74,
+    "dy": 6.74,
+    "size": 7.0,
+    "text": "2,38,400.00"
+   },
+   {
+    "abs_pt": 6.44,
+    "dy": 6.44,
+    "size": 7.0,
+    "text": "D.2"
+   },
+   {
+    "abs_pt": 6.44,
+    "dy": 6.44,
+    "size": 7.0,
+    "text": "Providing and fixing LED high bay lights"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796360417"
 }

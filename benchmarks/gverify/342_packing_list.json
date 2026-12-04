@@ -2,7 +2,7 @@
  "name": "342_packing_list",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T00:37:37",
+ "at": "2026-12-04T05:15:04",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -15,8 +15,82 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 51
+  "runs_matched": 51,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 51,
+    "n_out": 10,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 3.02,
+    "worst_over_tolerance": 1.33
+   }
+  ],
+  "n_out": 10,
+  "out_runs": [
+   {
+    "abs_pt": 3.02,
+    "dy": 3.02,
+    "size": 6.5,
+    "text": "Authorised signatory"
+   },
+   {
+    "abs_pt": 2.74,
+    "dy": 2.74,
+    "size": 7.5,
+    "text": "For Shreeji Logistics Pvt Ltd"
+   },
+   {
+    "abs_pt": 2.68,
+    "dy": 2.68,
+    "size": 7.0,
+    "text": "MADE IN INDIA"
+   },
+   {
+    "abs_pt": 2.67,
+    "dy": 2.67,
+    "size": 7.0,
+    "text": "PUNE -> BENGALURU"
+   },
+   {
+    "abs_pt": 2.65,
+    "dy": 2.65,
+    "size": 7.0,
+    "text": "SHJ/4471/1-108"
+   },
+   {
+    "abs_pt": 2.64,
+    "dy": 2.64,
+    "size": 7.0,
+    "text": "material."
+   },
+   {
+    "abs_pt": 2.63,
+    "dy": 2.63,
+    "size": 7.0,
+    "text": "We hereby declare that the particulars g"
+   },
+   {
+    "abs_pt": 2.63,
+    "dy": 2.63,
+    "size": 7.0,
+    "text": "that the goods are of Indian origin. The"
+   },
+   {
+    "abs_pt": 2.56,
+    "dy": 2.56,
+    "size": 7.0,
+    "text": "MARKS AND NUMBERS"
+   },
+   {
+    "abs_pt": 2.56,
+    "dy": 2.56,
+    "size": 7.0,
+    "text": "DECLARATION"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796257457"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796360417"
 }

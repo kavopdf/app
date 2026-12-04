@@ -2,14 +2,13 @@
  "name": "381_incident_report_timeline",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T00:11:39",
- "passed": 43,
+ "at": "2026-12-04T05:16:08",
+ "passed": 44,
  "total": 47,
  "failed": [
   "04_chars_missing",
   "18_displacement",
-  "59_shape_anchor",
-  "60_text_column_right_edge"
+  "59_shape_anchor"
  ],
  "displacement": {
   "med_dy": 3.5,
@@ -18,8 +17,238 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 63
+  "runs_matched": 63,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 63,
+    "n_out": 36,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 8.0,
+    "worst_over_tolerance": 3.52
+   }
+  ],
+  "n_out": 36,
+  "out_runs": [
+   {
+    "abs_pt": 8.0,
+    "dy": 8.0,
+    "size": 6.5,
+    "text": "Distribution: Operations, Engineering, C"
+   },
+   {
+    "abs_pt": 6.99,
+    "dy": 6.99,
+    "size": 7.5,
+    "text": "3"
+   },
+   {
+    "abs_pt": 6.99,
+    "dy": 6.99,
+    "size": 7.5,
+    "text": "Alert on any batch abort within 2 minute"
+   },
+   {
+    "abs_pt": 6.99,
+    "dy": 6.99,
+    "size": 7.5,
+    "text": "T. Rao"
+   },
+   {
+    "abs_pt": 6.99,
+    "dy": 6.99,
+    "size": 7.5,
+    "text": "22-03-2024"
+   },
+   {
+    "abs_pt": 6.24,
+    "dy": 6.24,
+    "size": 7.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 6.24,
+    "dy": 6.24,
+    "size": 7.5,
+    "text": "Reject duplicate consignment ids at the "
+   },
+   {
+    "abs_pt": 6.24,
+    "dy": 6.24,
+    "size": 7.5,
+    "text": "A. Bose"
+   },
+   {
+    "abs_pt": 6.24,
+    "dy": 6.24,
+    "size": 7.5,
+    "text": "05-04-2024"
+   },
+   {
+    "abs_pt": 5.85,
+    "dy": 5.85,
+    "size": 7.0,
+    "text": "ACTION ITEMS"
+   },
+   {
+    "abs_pt": 5.83,
+    "dy": 5.83,
+    "size": 8.5,
+    "text": "the whole batch on the first conflict."
+   },
+   {
+    "abs_pt": 5.79,
+    "dy": 5.79,
+    "size": 8.5,
+    "text": "The upstream feed re-sent a consignment "
+   },
+   {
+    "abs_pt": 5.76,
+    "dy": 5.76,
+    "size": 7.0,
+    "text": "ROOT CAUSE"
+   },
+   {
+    "abs_pt": 5.49,
+    "dy": 5.49,
+    "size": 7.5,
+    "text": "1"
+   },
+   {
+    "abs_pt": 5.49,
+    "dy": 5.49,
+    "size": 7.5,
+    "text": "Add ON CONFLICT DO NOTHING to the pallet"
+   },
+   {
+    "abs_pt": 5.49,
+    "dy": 5.49,
+    "size": 7.5,
+    "text": "R. Iyer"
+   },
+   {
+    "abs_pt": 5.49,
+    "dy": 5.49,
+    "size": 7.5,
+    "text": "29-03-2024"
+   },
+   {
+    "abs_pt": 5.04,
+    "dy": 5.04,
+    "size": 7.5,
+    "text": "05:40"
+   },
+   {
+    "abs_pt": 5.04,
+    "dy": 5.04,
+    "size": 7.5,
+    "text": "Incident closed"
+   },
+   {
+    "abs_pt": 5.04,
+    "dy": 5.04,
+    "size": 7.5,
+    "text": "R. Iyer"
+   },
+   {
+    "abs_pt": 5.04,
+    "dy": 5.04,
+    "size": 7.5,
+    "text": "Post-incident review scheduled"
+   },
+   {
+    "abs_pt": 4.74,
+    "dy": 4.74,
+    "size": 7.5,
+    "text": "#"
+   },
+   {
+    "abs_pt": 4.74,
+    "dy": 4.74,
+    "size": 7.5,
+    "text": "Action"
+   },
+   {
+    "abs_pt": 4.74,
+    "dy": 4.74,
+    "size": 7.5,
+    "text": "Owner"
+   },
+   {
+    "abs_pt": 4.74,
+    "dy": 4.74,
+    "size": 7.5,
+    "text": "Due"
+   },
+   {
+    "abs_pt": 4.29,
+    "dy": 4.29,
+    "size": 7.5,
+    "text": "04:10"
+   },
+   {
+    "abs_pt": 4.29,
+    "dy": 4.29,
+    "size": 7.5,
+    "text": "Backlog dispatched"
+   },
+   {
+    "abs_pt": 4.29,
+    "dy": 4.29,
+    "size": 7.5,
+    "text": "S. Bose"
+   },
+   {
+    "abs_pt": 4.29,
+    "dy": 4.29,
+    "size": 7.5,
+    "text": "412 consignments released"
+   },
+   {
+    "abs_pt": 3.54,
+    "dy": 3.54,
+    "size": 7.5,
+    "text": "03:44"
+   },
+   {
+    "abs_pt": 3.54,
+    "dy": 3.54,
+    "size": 7.5,
+    "text": "Loader restarted"
+   },
+   {
+    "abs_pt": 3.54,
+    "dy": 3.54,
+    "size": 7.5,
+    "text": "R. Iyer"
+   },
+   {
+    "abs_pt": 3.54,
+    "dy": 3.54,
+    "size": 7.5,
+    "text": "Batch 7 completed: 412 rows"
+   },
+   {
+    "abs_pt": 2.79,
+    "dy": 2.79,
+    "size": 7.5,
+    "text": "03:41"
+   },
+   {
+    "abs_pt": 2.79,
+    "dy": 2.79,
+    "size": 7.5,
+    "text": "Conflicting rows cleared"
+   },
+   {
+    "abs_pt": 2.79,
+    "dy": 2.79,
+    "size": 7.5,
+    "text": "R. Iyer"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796255502"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796360417"
 }
