@@ -391,3 +391,56 @@ moved by automation. The exact calls, ids from HEALTH-BRIEF's table:
 Nothing this pass needed them, because no stage is stopped. This is a missing tool stated plainly, not a
 decision a person has to make - and it means the two faults `health.py` cannot see, a cron enabled but
 not firing and a cron left paused, are unobserved by this run every time it is the only thing watching.
+
+## 04 Dec 09:05 IST watchdog - measure-google reads stopped; the cause is an engine commit twelve minutes old, not a dead cron
+
+`health.py --stalled` exits 1 on one row. measure-google `stopped` 8 of 244 (age 12.0 h), matrix `done`
+244 of 244 with 0 on the engine in the tree (age 11.3 h), classify `waiting` (10.5 h), fix `moving` with
+6 attempts in 3 h (age 0.3 h), txt `moving` 220 clean and 16 failing (age 0.3 h). `round.py --phase` is
+`fix`.
+
+**What actually happened, from the commit log and the stamps.** The fixer landed an engine change at
+08:48 IST today (`89263eab`, "engine: bound a table's cumulative row excess, with a row-class ceiling").
+The engine fingerprint in the tree is now `ffc0602ac3221d26`. Of the 244 Google result files, 242 carry
+`e2e92d44fae74de4` and 2 carry `f4ce54f257d15f1c` - nothing carries the engine in the tree, and the 8
+that still count are page-count refusals, not measurements. That is why the engine-aware count fell from
+a complete corpus to 8 in one commit, and why `stage.py` now prints `measure-google`: 8 through Google,
+0 scored, 8 refused, next measure 20 more.
+
+**The stage was genuinely complete before that commit, so the 12-hour age is not a stalled run.** The
+corpus was finished on the then-current engine at 03 Dec 14:10 UTC ("244 of 244 measured through Google
+... on engine e2e92d44"), and the 06:04 IST pass recorded `done 244 of 244`. Nothing could move the
+Google column while the engine was stable, which is the same false-alarm shape `health.py` already
+documents for the classify and txt rows: it has no state for "complete, then the engine moved", so every
+engine commit turns this row red for up to one gverify cycle.
+
+**No gverify run has happened since the engine moved, and that is expected.** The last gverify beacon is
+19:30 IST on 03 Dec, when it had one document left. The :20 cron next fires at 09:20 IST, after this
+pass. So the row is red because the work reappeared twelve minutes ago, not because the cron died.
+
+**Nothing was released and nothing was reopened.** STEP 4 C does not apply: `round.py --phase` is `fix`,
+not a finished phase, so there is no `done` phase holding failing documents. STEP 4 D was not invoked:
+the fixer slot is claimed and the run is alive - 6 attempts inside 3 h, commits up to `e7fa1835` at
+03:22 UTC, and `status.py` reads SILENT at 15 minutes, below its own dead threshold. Claim age from a
+clone has been mistaken for a dead run four times in this repository; it was not done again.
+
+**What would overturn this.** If the 09:20 IST gverify fire leaves the count at 8 and no new result
+lands in `benchmarks/gverify/`, the :20 cron is not picking up the re-measure and measure-google is
+genuinely stopped - and txt goes stale behind it, since gverify is its only feeder. That is the test for
+the next pass, and the age to watch is the newest commit under `benchmarks/gverify/`.
+
+**The trend row did not move for the second day running, with the fixer's attempt count beside it.** 03
+Dec and 04 Dec are identical in every column: docx open 136, txt failing 16, google 236, google clean 60.
+02 Dec was 116, 3, 206, 52. The fixer recorded 6 attempts in the last 3 h and kept one (`18_displacement`,
+`da11ccfb`), so the slot is working; the corpus has not moved. One flat step is not the three-day signal
+the brief describes, so nothing is parked and STEP 5's 24-hour test is not met.
+
+**This watchdog has no `cron` tool** in its declared tool list, so a paused or zombie cron cannot be
+moved by automation. The exact calls, ids from HEALTH-BRIEF's table:
+
+    cron(action="list")
+    cron(action="pause",  cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+This pass needed none of them: no cron is known to be paused or wedged, and the one red row is explained
+by an engine commit. This is a missing tool stated plainly, not a decision a person has to make.
