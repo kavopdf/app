@@ -5761,3 +5761,17 @@
 {"t": 1796412580.404224, "ist": "00:59:40", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796412580.5650575, "ist": "00:59:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"at": "2026-12-04T19:30:08", "event": "release", "note": "fixer released by hand - the agent guard refused an honest one-agent release (see BLOCKERS.md)"}
+{"t": 1796415916.4816306, "ist": "01:55:16", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796415954.1729262, "ist": "01:55:54", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796415956.2660067, "ist": "01:55:56", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796415958.4630783, "ist": "01:55:58", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796416013.1568704, "ist": "01:56:53", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1796416015.8837888, "ist": "01:56:55", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1796416018.4680867, "ist": "01:56:58", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1796416020.8682206, "ist": "01:57:00", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1796416023.4767396, "ist": "01:57:03", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1796416071.3825004, "ist": "01:57:51", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
+{"t": 1796416088.9668758, "ist": "01:58:08", "ev": "beat", "d": "corpus-slice: 110 of 228 converted"}
+{"t": 1796416091.7704182, "ist": "01:58:11", "ev": "beat", "d": "corpus-slice: 120 of 228 converted"}
+{"t": 1796416094.461043, "ist": "01:58:14", "ev": "beat", "d": "corpus-slice: 130 of 228 converted"}
+{"t": 1796416097.7626913, "ist": "01:58:17", "ev": "beat", "d": "corpus-slice: 140 of 228 converted"}
