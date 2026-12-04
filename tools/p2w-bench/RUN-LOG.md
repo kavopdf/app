@@ -1,3 +1,5 @@
+| 30 Nov 14:14 | baseline | slot claimed - baseline running |
+| 30 Nov 14:17 | fixer | slot claimed - fixer running |
 | 30 Nov 15:08 | fixer | attempt 18_displacement -> lead (8/? moved) |
 | 30 Nov 15:23 | fixer | slot claimed - fixer running |
 | 30 Nov 16:44 | fixer | attempt 18_displacement -> lead (0/? moved) |
@@ -194,7 +196,5 @@
 | 04 Dec 05:32 | fixer | attempt 60_text_column_right_edge -> lead (0/? moved) |
 | 04 Dec 05:36 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 04 Dec 05:43 | fixer | attempt 18_displacement -> lead (0/? moved) |
-| 04 Dec 06:02 | fixer | slot claimed - fixer running |
-| 04 Dec 06:58 | fixer | attempt 18_displacement -> lead (1/? moved) |
-| 04 Dec 07:00 | fixer | attempt 18_displacement -> lead (0/? moved) |
-| 04 Dec 07:00 | fixer | attempt 18_displacement -> error (0/? moved) |
+| 04 Dec 06:22 | fixer | slot claimed - fixer running |
+| 04 Dec 07:08 | fixer | attempt 18_displacement -> lead (0/? moved) |

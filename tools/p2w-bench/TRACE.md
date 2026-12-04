@@ -6,8 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot || 30 Nov 03:29 | fixer | build-engine | started |
-| 01 Dec 19:37 | baseline | build-engine | started |
-| 01 Dec 19:37 | baseline | build-engine | engine built in 42s |
 | 01 Dec 19:45 | baseline | build-engine | started |
 | 01 Dec 19:46 | baseline | build-engine | engine built in 43s |
 | 01 Dec 19:53 | baseline | attempt | 18_displacement -> lead (0/? moved) |
@@ -390,19 +388,21 @@
 | 04 Dec 05:32 | fixer | attempt | 60_text_column_right_edge -> lead (0/? moved) |
 | 04 Dec 05:36 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 04 Dec 05:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 04 Dec 06:02 | fixer | claim | fixer claimed the slot |
-| 04 Dec 06:23 | fixer | build-engine | started |
-| 04 Dec 06:23 | fixer | build-engine | engine unchanged, compile skipped |
-| 04 Dec 06:28 | fixer | build-engine | started |
-| 04 Dec 06:28 | fixer | build-engine | engine unchanged, compile skipped |
-| 04 Dec 06:33 | fixer | build-engine | started |
-| 04 Dec 06:33 | fixer | build-engine | engine unchanged, compile skipped |
+| 04 Dec 06:22 | fixer | claim | fixer claimed the slot |
 | 04 Dec 06:38 | fixer | build-engine | started |
 | 04 Dec 06:38 | fixer | build-engine | engine unchanged, compile skipped |
-| 04 Dec 06:42 | fixer | build-engine | started |
-| 04 Dec 06:42 | fixer | build-engine | engine unchanged, compile skipped |
-| 04 Dec 06:47 | fixer | build-engine | started |
-| 04 Dec 06:47 | fixer | build-engine | engine unchanged, compile skipped |
-| 04 Dec 06:58 | fixer | attempt | 18_displacement -> lead (1/? moved) |
-| 04 Dec 07:00 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 04 Dec 07:00 | fixer | attempt | 18_displacement -> error (0/? moved) |
+| 04 Dec 06:43 | fixer | build-engine | started |
+| 04 Dec 06:43 | fixer | build-engine | engine unchanged, compile skipped |
+| 04 Dec 06:48 | fixer | build-engine | started |
+| 04 Dec 06:48 | fixer | build-engine | engine unchanged, compile skipped |
+| 04 Dec 06:48 | fixer | build-engine | started |
+| 04 Dec 06:48 | fixer | build-engine | engine unchanged, compile skipped |
+| 04 Dec 06:53 | fixer | build-engine | started |
+| 04 Dec 06:53 | fixer | build-engine | engine unchanged, compile skipped |
+| 04 Dec 06:57 | fixer | build-engine | started |
+| 04 Dec 06:57 | fixer | build-engine | engine unchanged, compile skipped |
+| 04 Dec 07:02 | fixer | build-engine | started |
+| 04 Dec 07:02 | fixer | build-engine | engine unchanged, compile skipped |
+| 04 Dec 07:05 | fixer | build-engine | started |
+| 04 Dec 07:05 | fixer | build-engine | engine unchanged, compile skipped |
+| 04 Dec 07:08 | fixer | attempt | 18_displacement -> lead (0/? moved) |
