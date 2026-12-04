@@ -388,10 +388,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "03:51",
-   "text": "attempt 37 on 60_text_column_right_edge -> lead"
-  },
-  {
    "at": "03:52",
    "text": "attempt 38 on 60_text_column_right_edge -> lead"
   },
@@ -626,6 +622,10 @@
   {
    "at": "17:45",
    "text": "attempt 28 on t01_word_accuracy -> lead"
+  },
+  {
+   "at": "18:30",
+   "text": "attempt 242 on 18_displacement -> lead"
   }
  ],
  "plan": "",

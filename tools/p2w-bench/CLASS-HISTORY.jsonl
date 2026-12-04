@@ -478,3 +478,4 @@
 {"at": "2026-12-04 17:22", "attempt": 26, "class": "t01_word_accuracy", "outcome": "lead", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-04 17:43", "attempt": 27, "class": "t01_word_accuracy", "outcome": "lead", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-04 17:45", "attempt": 28, "class": "t01_word_accuracy", "outcome": "lead", "requeues": 0, "round": 1, "status": null}
+{"at": "2026-12-04 18:30", "attempt": 242, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
