@@ -1,0 +1,95 @@
+--- /scratch/input/TxtWriter.java.orig	2026-12-04 21:05:39.930211000 +0000
++++ /scratch/input/TxtWriter.java.fix1	2026-12-04 21:05:39.793820000 +0000
+@@ -47,6 +47,12 @@
+     /** A monospace cell is about 0.6 of the point size. */
+     private static final float CELL_RATIO = 0.6f;
+ 
++    /** How many times a table's column edges may be raised before the writer settles for
++     *  what it has. Each pass can only move an edge RIGHT, so this terminates; three is
++     *  more than the measured tables need (see appendTable) and low enough that a
++     *  pathological table cannot cost more than three rewrites of its own rows. */
++    private static final int TABLE_EDGE_PASSES = 3;
++
+     /**
+      * How far two baselines may differ and still be the same ROW of the page, as a share of
+      * the larger of the two sizes.
+@@ -718,6 +724,46 @@
+                 }
+             }
+         }
++        // THE COLUMN EDGE IS DECIDED BY THE COLUMN, NOT BY A ROW.
++        //
++        // The row loop below can only keep one space between two cells by pushing the second
++        // one right, and on a dense table the first cell's .txt text is wider than the page
++        // drew it - the document-wide ruler is 0.6 em and these faces are 0.4-0.5 - so that
++        // push lands on ONE row of an amount column and not its neighbours. The figure then
++        // ends a column or two right of the rest of its column, and the column stops being a
++        // column (t13_amount_columns; 71_invoice_space_aligned_no_rules, price-list-2col-
++        // dense-right-aligned, table-inside-two-column-page). Raising the whole column to the
++        // edge the pushed row needed costs a few columns of padding on that column's other
++        // rows and keeps every figure in it ending on one edge, which is the property the
++        // .txt exists to carry. Raising a column can push the cell after it, so this repeats
++        // until no row is pushed; it is monotone (edges only move right) and converges in a
++        // couple of passes, with a hard stop so a pathological table cannot spin.
++        StringBuilder rows = new StringBuilder();
++        for (int attempt = 0; ; attempt++) {
++            int[] raise = new int[ncol];
++            rows.setLength(0);
++            appendTableRows(rows, t, charW, endCol, endSnap, raise);
++            boolean moved = false;
++            for (int ci = 0; ci < ncol; ci++) {
++                if (raise[ci] > endCol[ci]) {
++                    endCol[ci] = raise[ci];
++                    moved = true;
++                }
++            }
++            if (!moved || attempt >= TABLE_EDGE_PASSES) break;
++        }
++        sb.append(rows);
++        sb.append('\n');
++    }
++
++    /** One line per drawn line of every row of `t`, at the column edges in `endCol`.
++     *
++     *  `raise` is an out-parameter: when a numeric cell has to be pushed right of its own
++     *  column to keep one space between it and the cell before it, this records the end
++     *  column it then occupies, so the caller can move the whole column there instead of
++     *  letting one row drift. See the loop that calls this in {@link #appendTable}. */
++    private static void appendTableRows(StringBuilder sb, PdfToWord.Table t, float charW,
++                                   int[] endCol, int[] endSnap, int[] raise) {
+         for (int ri = 0; ri < t.rows.size(); ri++) {
+             List<String> row = t.rows.get(ri);
+             if (row == null) continue;
+@@ -799,7 +845,21 @@
+                     // amount column, which is a number the document does not contain. One
+                     // column of shift on that one row is the cheaper error, and the shift is
+                     // the ruler's, not the page's.
++                    int beforeGuard = col;
+                     if (col <= end) col = end + 1;
++                    // A COLUMN MOVES AS A COLUMN. The shift above is the ruler's, and it was applied to
++                    // the row it happened on: one row of a money column then ended a column right of its
++                    // neighbours and t13_amount_columns called the column broken, which is exactly what a
++                    // reader sees - 9.50 and 1,240.00 no longer ending on one edge. The page has no such
++                    // row: the overrun is this writer's ruler being wider than the face it measured
++                    // (space-aligned and dense price tables), and it is the same for every row of the
++                    // column, so the column's own right edge is what has to give. `raise` reports the end
++                    // column this row needed, the caller takes the widest over the column, and the whole
++                    // column is written again at that edge - see the convergence loop in appendTable.
++                    if (isNumeric(c) && col != beforeGuard) {
++                        int need = col + c.length();
++                        if (need > raise[ci]) raise[ci] = need;
++                    }
+                     for (int i = end; i < col; i++) line.append(' ');
+                     line.append(c);
+                     end = col + c.length();
+@@ -809,9 +869,9 @@
+                 if (line.length() > 0) sb.append(rtrim(line.toString())).append('\n');
+             }
+         }
+-        sb.append('\n');
+     }
+ 
++
+     private static float cellLeft(PdfToWord.Table t, int ri, int ci) {
+         // Where the page drew it, when the table pass had to move it. A right-to-left table's
+         // cellX is mirrored about the table's own extent, which is a Word column order and not

@@ -1,10 +1,10 @@
 {
- "scored": 236,
- "clean": 220,
- "failing": 16,
- "pct": 93.2,
+ "scored": 244,
+ "clean": 224,
+ "failing": 20,
+ "pct": 91.8,
  "docx_rank_sha": "7eef7ca9bf0e124d",
  "at": "2026-12-04 18:22",
  "docx_moved_during_txt": false,
- "engine": "6a6b1c4d50da1e4a"
+ "engine": "c14083d9f9959da4"
 }

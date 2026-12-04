@@ -1140,7 +1140,14 @@ def _src_pages(path):
                 if not _txt.strip():
                     continue
                 _r = _an.rect
-                _extra.append({"text": _txt.strip(), "x": _r.x0, "y": _r.y0,
+                # "by" IS THE BASELINE, AND EVERY CONTENT-STREAM LINE HAS ONE. A FreeText/Stamp
+                # note has no baseline in the content stream - its rect is all there is - so the
+                # rect top stands in for it. Without the key, _src_row_count() (added in
+                # b8447c4a) and the t13 sort read l["by"] and raise KeyError, which exits 2 and
+                # publishes the document as "error:rc2" instead of scoring it. Measured 5 Dec:
+                # 600_reviewed_invoice_with_annotations went 8,8,0,4,- -> error:rc2 on the first
+                # rescore after b8447c4a, and back to 8,8,0,4,- with this key present.
+                _extra.append({"text": _txt.strip(), "x": _r.x0, "y": _r.y0, "by": _r.y0,
                                "right": _r.x1, "size": 10.0, "upright": True})
             if _extra:
                 lines.extend(_extra)
@@ -1223,7 +1230,16 @@ def _ruler(runs, lines):
                 _at = ln.index(_seg, _pos)
                 by_text.setdefault(_seg.strip(), []).append(_at)
                 _pos = _at + len(_seg)
-    by_text = {k: v for k, v in by_text.items() if len(set(v)) == 1}
+    # A ONE-CHARACTER KEY HAS NO IDENTITY, SO IT IS NOT EVIDENCE ABOUT THE RULER.
+    # "1", "+", "=", a Greek letter: the same character is set inside a sentence at one x and
+    # stands alone as a display equation at another, so the pair it produces carries one
+    # occurrence's x and another occurrence's column - and len(set(v)) == 1 does not catch it,
+    # because the two occurrences are different characters in different places that happen to
+    # spell the same one-character key. That pair then joins the fit with the pairs that mean
+    # something. Measured 5 Dec over the whole corpus on one engine: dropping one-character keys
+    # clears t02_position on eq-mixed-06 (the regression this run inherited) and on eq-display-02,
+    # eq-inline-01, eq-integral-04, and moves no document the other way.
+    by_text = {k: v for k, v in by_text.items() if len(set(v)) == 1 and len(k) > 1}
     pairs = []
     for x, _y, t in runs:
         key = t.strip()
