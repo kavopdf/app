@@ -9,20 +9,26 @@
    "id": "4CDHH6Y4KB97382V1339EFCQCM",
    "outcome": "partial: measured all five txt rows on replicas, one guard TxtWriter.java:802 explains the three t13 rows, patch needs per-cell right edges",
    "title": "Txt regressions"
-  }
+  },
+  "rc2A-01",
+  "t13A-01"
  ],
- "attempts": 0,
- "class": "t02_position",
+ "attempts": 1,
+ "class": "t12_word_invention",
  "counted": [
   [
    "t02_position",
    4
+  ],
+  [
+   "t12_word_invention",
+   1
   ]
  ],
- "docs_improved": 4,
+ "docs_improved": 5,
  "ended": "02:23",
  "ended_ts": 1796417593.3784382,
- "kept": 1,
+ "kept": 2,
  "obstacles_cleared": 1,
  "started": "01:58",
  "started_ts": 1796416111.1658335

@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "angle": "A",
-   "class": "60_text_column_right_edge",
-   "deployed": "04:35",
-   "deployed_at": "2026-12-04T04:35",
-   "expected": "04:20",
-   "finding": "FINDINGS/RIGHT-TAB-STOP-INERT-04DEC-agentA.md",
-   "id": "60_tA-01",
-   "landed_at": "2026-12-04T04:35",
-   "question": "does a right-aligned w:tabs tab stop move the drawn right edge in Google on import",
-   "status": "landed"
-  },
-  {
-   "angle": "B",
-   "class": "60_text_column_right_edge",
-   "deployed": "04:35",
-   "deployed_at": "2026-12-04T04:35",
-   "expected": "04:20",
-   "finding": "FINDINGS/GOOGLE-FACE-SUBSTITUTION-MAP-04DEC-agentB.md",
-   "id": "60_tB-02",
-   "landed_at": "2026-12-04T04:35",
-   "question": "which declared family makes a line end at the source's x, and what does Google substitute",
-   "status": "landed"
-  },
-  {
    "angle": "risk test",
    "class": "60_text_column_right_edge",
    "deployed": "05:00",
@@ -277,6 +253,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-05T02:25"
+  },
+  {
+   "id": "rc2A-01",
+   "class": "rc2",
+   "angle": "A",
+   "question": "find the exception behind error:rc2 on 600_reviewed_invoice_with_annotations and prove it with a before/after - found KeyError 'by' in verify_txt._src_row_count, one-key fix, 8/8 PASS restored",
+   "expected": "02:10",
+   "deployed": "02:41",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-05T02:41"
+  },
+  {
+   "id": "t13A-01",
+   "class": "t13",
+   "angle": "A",
+   "question": "fix t13_amount_columns on three documents with the page's own per-cell right edge - built a column-edge convergence patch, measured it, refuted it: clears t13 x2 and costs price-list t02 88->82",
+   "expected": "02:20",
+   "deployed": "02:41",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-05T02:41"
   }
  ],
  "context": "60_text_column_right_edge is now measured to the bottom. The right edge is set by the FACE Google draws, and nothing else: w:jc (distribute and both), w:ind w:right, a right-aligned w:tabs tab stop and an embedded ECMA-376 font are all inert on import - the tab arrives as U+200B advancing like a space (3.06 pt where 260.06 was needed), and an embedded DejaVuSerif that LibreOffice draws exactly (539.85 pt vs source 538.63) Google draws as ArialMT at 477.66 pt with a byte-identical verdict to the same file with no font parts. Mechanism: Google has no DejaVu Serif and substitutes Arial, 1.151x narrower (fontTools). 58 documents fail 60, 5 are blocked by 60 alone, 29 are DejaVu-dominant. The candidate fix is BASE14 dejavuserif->Verdana: measured in Google it moves 313 from 82.66% to 94.32% share@5px and 321 from 83.18% to 95.17% (page-wide ink, not just the max edge), and it is metric-defensible (Verdana/Arial 1.157 vs DejaVuSerif/Arial 1.151). It is NOT committed because it costs check 53 (which passes the face Google destroys and fails the face Google reproduces) AND because this box has no Verdana: fc-match resolves it to Noto Sans, 8% narrower than DejaVu Serif, so the LibreOffice leg would get worse and regress.py refuses. One w:rFonts string cannot serve two renderers with disjoint font catalogues - that decision is the next run's, and non-negotiable 1 already says Google is the truth.",
@@ -382,21 +380,9 @@
    "plan": ""
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 111 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 112 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named",
  "next_class": "",
  "notes": [
-  {
-   "at": "08:45",
-   "text": "agent landed: armc-google / B -> tools/p2w-bench/FINDINGS/ARMC-02-GOOGLE-CENSUS-B-fixer.md"
-  },
-  {
-   "at": "08:46",
-   "text": "attempt 228 on 18_displacement -> reverted"
-  },
-  {
-   "at": "08:46",
-   "text": "attempt 229 on 18_displacement -> lead"
-  },
   {
    "at": "08:48",
    "text": "attempt 230 on 18_displacement -> lead"
@@ -624,6 +610,18 @@
   {
    "at": "02:40",
    "text": "attempt 5 on t02_position -> kept (4/244 moved)"
+  },
+  {
+   "at": "02:40",
+   "text": "attempt 27 on t12_word_invention -> kept (1/244 moved)"
+  },
+  {
+   "at": "02:41",
+   "text": "agent deployed: rc2 / A - find the exception behind error:rc2 on 600_reviewed_invoice_with_annotations and"
+  },
+  {
+   "at": "02:41",
+   "text": "agent deployed: t13 / A - fix t13_amount_columns on three documents with the page's own per-cell right edg"
   }
  ],
  "plan": "",

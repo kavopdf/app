@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 113 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 112 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 60_tA-01 | 60_text_column_right_edge | A | does a right-aligned w:tabs tab stop move the drawn right edge in Goog | 04:35 | 04:20 | landed | FINDINGS/RIGHT-TAB-STOP-INERT-04DEC-agentA.md |
-| 60_tB-02 | 60_text_column_right_edge | B | which declared family makes a line end at the source's x, and what doe | 04:35 | 04:20 | landed | FINDINGS/GOOGLE-FACE-SUBSTITUTION-MAP-04DEC-agentB.md |
 | face-01 | 60_text_column_right_edge | risk test | does declaring Verdana where the engine declares DejaVu Serif/Sans mak | 05:00 | a per-document table and a verdict | landed | FINDINGS/face-01-FACE-RENAME-TWELVE-DOCUMENTS-MEASURED-04DEC-agent.md |
 | 18rule-01 | 18_displacement | target census | which of the 21 solo-18 documents have alternating declared row height | 05:52 | a 21-row table | dead | FINDINGS/18rule-01-SUBAGENT-HAS-NO-CORPUS-AND-THE-HRULE-CAVEAT-04DEC-agent.md |
 | armcA-01 | armc-txtleg | A | can scope.py prove a DocxWriter-only edit cannot move the .txt table,  | 08:30 | 08:55 | landed | tools/p2w-bench/FINDINGS/armcA-01-TXT-LEG-SCOPE-AND-ORDERSTAMPS-04DEC-agentA.md |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | txt-A-01 | txt-six-regressions | A | which of the six txt rows are writer damage and which are over-strict  | 00:59 | 00:35 | landed | FINDINGS/txt-six-regressions-verdict-191944-cc34.md |
 | One--01 | One-check clusters: 36 docs fail exactly one check; 18_displacement holds 25 store-wide and 16 on the current engine, the only cluster with a measured Google 42/42 (6 docs); 61_blank_not_filled needs only a re-collect; do not open 60 or 47 |  |  | 02:25 |  | running |  |
 | Txt -01 | Txt regressions: all five rows measured; one guard TxtWriter.java:802 'if (col <= end) col = end + 1' produces the three t13 rows and is load-bearing, the fix needs per-cell right edges not a threshold; t12 is the widget /AP state text |  |  | 02:25 |  | running |  |
+| rc2A-01 | rc2 | A | find the exception behind error:rc2 on 600_reviewed_invoice_with_annot | 02:41 | 02:10 | running |  |
+| t13A-01 | t13 | A | fix t13_amount_columns on three documents with the page's own per-cell | 02:41 | 02:20 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `16:23` attempt 241 on 18_displacement -> lead
-- `16:37` agent deployed: regression-bisect / A - which engine commit raised share5 on the 66 regression documents, and the cheape
-- `16:37` agent deployed: one-check-docs / B - which single check finishes the most of the 33 documents that fail exactly one c
-- `16:37` agent landed: regression-bisect / A -> FINDINGS/04DEC-REGRESSION-LIST-IS-A-LIBREOFFICE-ARTIFACT-ELECTRICITY-BILL-47-47-1446-fixer.md
 - `16:37` agent landed: one-check-docs / B -> FINDINGS/PENDING-COUNTS-ONLY-WORK-AND-14-ROWS-CLOSED-BY-MEASUREMENT-1700-fixer.md
 - `17:22` attempt 26 on t01_word_accuracy -> lead
 - `17:43` attempt 27 on t01_word_accuracy -> lead
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `00:59` agent landed: txt-six-regressions / A -> FINDINGS/txt-six-regressions-verdict-191944-cc34.md
 - `02:25` agent deployed: One-check clusters: 36 docs fail exactly one check; 18_displacement holds 25 store-wide and 16 on the current engine, the only cluster with a measured Google 42/42 (6 docs); 61_blank_not_filled needs only a re-collect; do not open 60 or 47 /  - 
 - `02:25` agent deployed: Txt regressions: all five rows measured; one guard TxtWriter.java:802 'if (col <= end) col = end + 1' produces the three t13 rows and is load-bearing, the fix needs per-cell right edges not a threshold; t12 is the widget /AP state text /  - 
+- `02:40` attempt 5 on t02_position -> kept (4/244 moved)
+- `02:40` attempt 27 on t12_word_invention -> kept (1/244 moved)
+- `02:41` agent deployed: rc2 / A - find the exception behind error:rc2 on 600_reviewed_invoice_with_annotations and
+- `02:41` agent deployed: t13 / A - fix t13_amount_columns on three documents with the page's own per-cell right edg
 
 ## Where the rest of the state lives
 

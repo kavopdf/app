@@ -460,21 +460,9 @@
   ]
  },
  "18_displacement": {
-  "attempts": 248,
+  "attempts": 249,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-04 08:46",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "Arm B (bounded rung: trHeight 370->365 on the last four tall rows of table-with-no-header-row) reproduced from scratch on HEAD engine 6c932780c45671c4: control 46/47 n_out 28 med +0.7 worst 4.0; arm B",
-    "total": null
-   },
    {
     "at": "2026-12-04 08:48",
     "changed": {
@@ -702,6 +690,18 @@
     "outcome": "lead",
     "reason": "Read the row positions out of the Google render of the control: source row bottoms 98.8/117.2/135.6/154.0/172.4/190.8..., Google 97.9/116.3/134.7/153.6/172.0/190.9... - a drift of about +0.2 pt a row ",
     "total": 1
+   },
+   {
+    "at": "2026-12-04 23:40",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "TxtWriter: ek row ek line - 55.8% se 87.3%, aur blank lines 68% kam"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "Google probe of 341_shipping_manifest on the engine in the tree (ea8e0248): 46/47 FAIL, 18_displacement source=0 render=1. The store's 'one check from clean' verdict still holds on HEAD and the defect",
+    "total": 1
    }
   ],
   "last": null,
@@ -768,13 +768,14 @@
    "kept",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
   "parked_at": "02 Dec 10:27",
   "ratchet_at": "04 Dec 11:32",
   "ratchet_docs": 21,
-  "reason": "Read the row positions out of the Google render of the control: source row bottoms 98.8/117.2/135.6/154.0/172.4/190.8..., Google 97.9/116.3/134.7/153.6/172.0/190.9... - a drift of about +0.2 pt a row across 11 rows, and the document passes 47/47. So the declaration the engine already writes is inside tolerance on this table, and laidTw's prediction that the bucket at 375 is closer to a 380 pitch than the one at 390 does not hold in the renderer: choosing it accumulated drift the other way and cost the check. The staircase law describes the laid height but is not an optimiser to minimise against.",
+  "reason": "Google probe of 341_shipping_manifest on the engine in the tree (ea8e0248): 46/47 FAIL, 18_displacement source=0 render=1. The store's 'one check from clean' verdict still holds on HEAD and the defect is a single out-of-tolerance run, not a table-wide drift - so this document is the cheapest thing on the board and a per-run fix, not a row-height fix, is what finishes it.",
   "reasons": [
    "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
    "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
@@ -835,7 +836,8 @@
    "commit accfd263 (14:03 UTC, authored outside this run) makes the pitch rung a table-level decision. ATTEMPTS.json was empty: the change was committed and never recorded. Measured on this tree at release: report.py documents clean in Google 54 -> 57, matching the commit's own claim (+3 clean, 0 regressions), and regress.py --check PASS on the engine in the tree. Recorded because round.py --release-fixer refuses to release an engine that changed with no attempt behind it, and reverting another run's kept change is not an option.",
    "27nov pitch rung (8fb4f503) attributed by measurement across three engines; patch 0002 restores 4 docs (46.58->0.85, 41.48->0.69, 38.84->3.00, 36.69->0.52) but changes mobile-bill/electricity-bill layout and their Google verdict cannot be re-taken this slot; full-corpus re-measure does not fit",
    "Bucket rule (largest laid height at or under the declaration) measured both renderers: LibreOffice 46.58->37.59 on table-with-no-header-row, Google 47/47 PASS -> 46/47 FAIL, control and arm both exported in this slot. LO and Google move in opposite directions, so the arm is refuted and the engine is reverted. Patch kept at FINDINGS/BUCKET-RULE-04DEC-REVERTED.patch.",
-   "Read the row positions out of the Google render of the control: source row bottoms 98.8/117.2/135.6/154.0/172.4/190.8..., Google 97.9/116.3/134.7/153.6/172.0/190.9... - a drift of about +0.2 pt a row across 11 rows, and the document passes 47/47. So the declaration the engine already writes is inside tolerance on this table, and laidTw's prediction that the bucket at 375 is closer to a 380 pitch than the one at 390 does not hold in the renderer: choosing it accumulated drift the other way and cost the check. The staircase law describes the laid height but is not an optimiser to minimise against."
+   "Read the row positions out of the Google render of the control: source row bottoms 98.8/117.2/135.6/154.0/172.4/190.8..., Google 97.9/116.3/134.7/153.6/172.0/190.9... - a drift of about +0.2 pt a row across 11 rows, and the document passes 47/47. So the declaration the engine already writes is inside tolerance on this table, and laidTw's prediction that the bucket at 375 is closer to a 380 pitch than the one at 390 does not hold in the renderer: choosing it accumulated drift the other way and cost the check. The staircase law describes the laid height but is not an optimiser to minimise against.",
+   "Google probe of 341_shipping_manifest on the engine in the tree (ea8e0248): 46/47 FAIL, 18_displacement source=0 render=1. The store's 'one check from clean' verdict still holds on HEAD and the defect is a single out-of-tolerance run, not a table-wide drift - so this document is the cheapest thing on the board and a per-run fix, not a row-height fix, is what finishes it."
   ],
   "status": "PARKED"
  },
@@ -2385,7 +2387,7 @@
   ]
  },
  "t02_position": {
-  "attempts": 3,
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -2412,7 +2414,53 @@
     "outcome": "kept",
     "reason": "txt instrument: t02 ruler fitted by leverage-weighted least squares instead of a median that a (28,5) rounding cluster outvoted; t08 keyed on the baseline instead of the bbox top. 334_patent_document ",
     "total": null
+   },
+   {
+    "at": "05 Dec 00:57",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 4,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": null
+   },
+   {
+    "at": "2026-12-05 00:57",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "TxtWriter: ek row ek line - 55.8% se 87.3%, aur blank lines 68% kam"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "verify_txt._ruler: one-character keys dropped; measured 4 documents lose t02_position and 0 worse over 244 on this engine, but the change cannot be committed (the gate refuses on five pre-existing eng",
+    "total": null
+   },
+   {
+    "at": "2026-12-05 02:40",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "TxtWriter: ek row ek line - 55.8% se 87.3%, aur blank lines 68% kam"
+    },
+    "completed": 0,
+    "moved": 4,
+    "outcome": "kept",
+    "reason": "verify_txt.py _ruler(): a ONE-character key has no identity - the same character set in a sentence and standing alone as a display equation pairs one occurrence's x with another's column and joins the",
+    "total": 244
    }
+  ],
+  "last": null,
+  "last_engine": "b8447c4a",
+  "last_moved": 4,
+  "last_total": 244,
+  "outcomes": [
+   "lead",
+   "kept"
+  ],
+  "pending_moved": 4,
+  "reason": "verify_txt.py _ruler(): a ONE-character key has no identity - the same character set in a sentence and standing alone as a display equation pairs one occurrence's x with another's column and joins the least-squares fit. Dropped one-character keys. Whole corpus before/after (244 docs, before in a separate sandbox): t02_position failures 4 -> 0, documents failing anything 44 -> 40, 0 newly failing. Clears the inherited regression on eq-mixed-06 and also clears eq-display-02, eq-inline-01, eq-integral-04. eq-inline-01 now ABSTAINS on t02/t08 rather than passing them - fewer pairs, _ruler returns None; that is lost evidence, not a pass.",
+  "reasons": [
+   "verify_txt._ruler: one-character keys dropped; measured 4 documents lose t02_position and 0 worse over 244 on this engine, but the change cannot be committed (the gate refuses on five pre-existing engine regressions) so attempt.py refuses the moved count - the diffs are in the FINDINGS file",
+   "verify_txt.py _ruler(): a ONE-character key has no identity - the same character set in a sentence and standing alone as a display equation pairs one occurrence's x with another's column and joins the least-squares fit. Dropped one-character keys. Whole corpus before/after (244 docs, before in a separate sandbox): t02_position failures 4 -> 0, documents failing anything 44 -> 40, 0 newly failing. Clears the inherited regression on eq-mixed-06 and also clears eq-display-02, eq-inline-01, eq-integral-04. eq-inline-01 now ABSTAINS on t02/t08 rather than passing them - fewer pairs, _ruler returns None; that is lost evidence, not a pass."
   ]
  },
  "t06_encoding": {
