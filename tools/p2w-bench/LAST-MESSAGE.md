@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 17:54 → running IST · 38 min**
+**04 Dec 2026 · slot 17:54 → 18:34 IST · 40 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -23,8 +23,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1 |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 4 vs ATTEMPTS.json history 3 |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.44%** — mean 6.71 → 7.62 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -34,13 +34,15 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (55 still open), not a new class |
+| Working on | `18_displacement` - taken from the pending list (74 still open), not a new class |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 18:30 | **lead** | 0/None | w:trHeight bucket snap (laid=round(d/0.75+1)*0.75) cleans 303/325/71 in Google (47/47,47/47,42/42) but costs 72 in Google (share@5px 3.18->7.37), so it cannot land in this form. Next: table-level pre- |
+| 18:33 | **reverted** | 0/None | DejaVu Serif->Verdana rFonts rename: across 12 documents 0 gain a check and 7 lose one; 53_embedded_faces charges the declared name, and 3 of the 7 losses are on pixel-identical Google exports. Refute |
+| 18:34 | **reverted** | 0/None | variant with the !rungToPitch guard removed: 72 improves 7.37->5.47 but 303 falls 47/47->44/47. The guard is necessary; the full patch is the best form. |
 
 ## Why nothing moved, in this run's own words
 
@@ -107,7 +109,7 @@ bucket-snap without the table-level pre-pass (it costs `72`).
 
 | | |
 |:--|:--|
-| Measured | **10 min ago** |
+| Measured | **12 min ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -127,11 +129,11 @@ bucket-snap without the table-level pre-pass (it costs `72`).
 
 | | |
 |:--|:--|
-| Slot window | 17:54 → running · 38 min |
+| Slot window | 17:54 → 18:34 · 40 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 23 |
-| Longest silence | **22.7 min** — from 17:54:59, after `setup done, deploying agents, investigating 60_text_column_right_edge ` |
-| Silences over 2 min | 4 |
+| Tool beats | 45 |
+| Longest silence | **13.5 min** — from 17:54:59, after `setup done, deploying agents, investigating 60_text_column_right_edge ` |
+| Silences over 2 min | 6 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -139,14 +141,14 @@ bucket-snap without the table-level pre-pass (it costs `72`).
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
 | build - compiling the engine | **0 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **22 min** | `#############` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **13 min** | `#######` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| report - the report and the chain | **9 min** | `#####` |
 | other - not attributed to a tool | **12 min** | `#######` |
 
-The unattributed row is 7 distinct beat(s) that matched no phase. They said:
+The unattributed row is 11 distinct beat(s) that matched no phase. They said:
 
 - `setup done, deploying agents, investigating 60_text_column_right_edge + 18_displacement before-break`
 - `applying trheight bucket-snap patch, building engine`
@@ -163,7 +165,7 @@ The unattributed row is 7 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 70 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 88 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
