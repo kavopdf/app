@@ -750,3 +750,13 @@ is neither `docx`, `txt` nor `engine` - a change to the gate, so it needs its ow
 `ea8e0248` but **not committed** (it carries three regressions - see
 `FINDINGS/DOCX-CORPUS-REMEASURED-ON-ea8e0248-3-REGRESSIONS-04DEC-relay.md`), so `regress.py --check`
 still refuses, `benchmarks/RANKING.csv` is at `HEAD`, and `txt/ENGINE-STAMP.json` is at `HEAD`.
+
+## 2026-12-04, relay - `--release-fixer --force` cannot release a run that deployed no agent
+
+The guard needs a `| ` table row in this file carrying today's date and one of "broken build",
+"drive blocked", "no findings", "empty list". None of those is true of this run: the build worked, Drive
+was not used, the findings are in `FINDINGS/DOCX-CORPUS-REMEASURED-ON-ea8e0248-3-REGRESSIONS-04DEC-relay.md`.
+So the slot could not be released and the claim is left at 23:19 for the next run to reap as stale.
+The brief's own escape ("record it in BLOCKERS.md and release with --force plus the reason") does not
+work, because `--force` applies the same test. The fix is for the guard to accept `--reason` as the
+blocker text; that is a change to the gate, so it is recorded, not made.
