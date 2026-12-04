@@ -460,32 +460,9 @@
   ]
  },
  "18_displacement": {
-  "attempts": 246,
+  "attempts": 248,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-04 07:08",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "Excess bound implemented in the engine; table-with-no-header-row 47/47 in Google (control 46/47), but corpus ratchet refused on 4 rows (3 flat/better, 77_arabic max_pt 18.72->50.40), so nothing commit",
-    "total": null
-   },
-   {
-    "at": "2026-12-04 08:45",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "Arm C (cell-fill disabled) rendered in Google on the three documents that decide it: 362_price_list_dense 42/42 -> 41/42 and 16_right_aligned_amounts_txtpos 42/42 -> 41/42 (both 18_displacement), 74_b",
-    "total": null
-   },
    {
     "at": "2026-12-04 08:46",
     "changed": {
@@ -701,12 +678,36 @@
     "outcome": "lead",
     "reason": "27nov pitch rung (8fb4f503) attributed by measurement across three engines; patch 0002 restores 4 docs (46.58->0.85, 41.48->0.69, 38.84->3.00, 36.69->0.52) but changes mobile-bill/electricity-bill lay",
     "total": null
+   },
+   {
+    "at": "2026-12-04 23:35",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "TxtWriter: ek row ek line - 55.8% se 87.3%, aur blank lines 68% kam"
+    },
+    "completed": 0,
+    "moved": 1,
+    "outcome": "lead",
+    "reason": "Bucket rule (largest laid height at or under the declaration) measured both renderers: LibreOffice 46.58->37.59 on table-with-no-header-row, Google 47/47 PASS -> 46/47 FAIL, control and arm both expor",
+    "total": 9
+   },
+   {
+    "at": "2026-12-04 23:39",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "TxtWriter: ek row ek line - 55.8% se 87.3%, aur blank lines 68% kam"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "Read the row positions out of the Google render of the control: source row bottoms 98.8/117.2/135.6/154.0/172.4/190.8..., Google 97.9/116.3/134.7/153.6/172.0/190.9... - a drift of about +0.2 pt a row ",
+    "total": 1
    }
   ],
   "last": null,
-  "last_engine": "accfd263",
-  "last_moved": 3,
-  "last_total": 4,
+  "last_engine": "b8447c4a",
+  "last_moved": 0,
+  "last_total": 1,
   "outcomes": [
    "lead",
    "lead",
@@ -765,13 +766,15 @@
    "reverted",
    "kept",
    "kept",
+   "lead",
+   "lead",
    "lead"
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
   "parked_at": "02 Dec 10:27",
   "ratchet_at": "04 Dec 11:32",
   "ratchet_docs": 21,
-  "reason": "27nov pitch rung (8fb4f503) attributed by measurement across three engines; patch 0002 restores 4 docs (46.58->0.85, 41.48->0.69, 38.84->3.00, 36.69->0.52) but changes mobile-bill/electricity-bill layout and their Google verdict cannot be re-taken this slot; full-corpus re-measure does not fit",
+  "reason": "Read the row positions out of the Google render of the control: source row bottoms 98.8/117.2/135.6/154.0/172.4/190.8..., Google 97.9/116.3/134.7/153.6/172.0/190.9... - a drift of about +0.2 pt a row across 11 rows, and the document passes 47/47. So the declaration the engine already writes is inside tolerance on this table, and laidTw's prediction that the bucket at 375 is closer to a 380 pitch than the one at 390 does not hold in the renderer: choosing it accumulated drift the other way and cost the check. The staircase law describes the laid height but is not an optimiser to minimise against.",
   "reasons": [
    "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
    "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
@@ -830,7 +833,9 @@
    "variant with the !rungToPitch guard removed: 72 improves 7.37->5.47 but 303 falls 47/47->44/47. The guard is necessary; the full patch is the best form.",
    "",
    "commit accfd263 (14:03 UTC, authored outside this run) makes the pitch rung a table-level decision. ATTEMPTS.json was empty: the change was committed and never recorded. Measured on this tree at release: report.py documents clean in Google 54 -> 57, matching the commit's own claim (+3 clean, 0 regressions), and regress.py --check PASS on the engine in the tree. Recorded because round.py --release-fixer refuses to release an engine that changed with no attempt behind it, and reverting another run's kept change is not an option.",
-   "27nov pitch rung (8fb4f503) attributed by measurement across three engines; patch 0002 restores 4 docs (46.58->0.85, 41.48->0.69, 38.84->3.00, 36.69->0.52) but changes mobile-bill/electricity-bill layout and their Google verdict cannot be re-taken this slot; full-corpus re-measure does not fit"
+   "27nov pitch rung (8fb4f503) attributed by measurement across three engines; patch 0002 restores 4 docs (46.58->0.85, 41.48->0.69, 38.84->3.00, 36.69->0.52) but changes mobile-bill/electricity-bill layout and their Google verdict cannot be re-taken this slot; full-corpus re-measure does not fit",
+   "Bucket rule (largest laid height at or under the declaration) measured both renderers: LibreOffice 46.58->37.59 on table-with-no-header-row, Google 47/47 PASS -> 46/47 FAIL, control and arm both exported in this slot. LO and Google move in opposite directions, so the arm is refuted and the engine is reverted. Patch kept at FINDINGS/BUCKET-RULE-04DEC-REVERTED.patch.",
+   "Read the row positions out of the Google render of the control: source row bottoms 98.8/117.2/135.6/154.0/172.4/190.8..., Google 97.9/116.3/134.7/153.6/172.0/190.9... - a drift of about +0.2 pt a row across 11 rows, and the document passes 47/47. So the declaration the engine already writes is inside tolerance on this table, and laidTw's prediction that the bucket at 375 is closer to a 380 pitch than the one at 390 does not hold in the renderer: choosing it accumulated drift the other way and cost the check. The staircase law describes the laid height but is not an optimiser to minimise against."
   ],
   "status": "PARKED"
  },

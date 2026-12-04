@@ -386,10 +386,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "04:35",
-   "text": "agent landed: 60_tB-02 /  -> FINDINGS/GOOGLE-FACE-SUBSTITUTION-MAP-04DEC-agentB.md"
-  },
-  {
    "at": "04:36",
    "text": "attempt 39 on 60_text_column_right_edge -> lead (0/5 moved)"
   },
@@ -624,6 +620,10 @@
   {
    "at": "23:39",
    "text": "attempt 248 on 18_displacement -> lead (0/1 moved)"
+  },
+  {
+   "at": "23:40",
+   "text": "attempt 249 on 18_displacement -> lead (0/1 moved)"
   }
  ],
  "plan": "",

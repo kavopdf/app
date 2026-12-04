@@ -1,5 +1,3 @@
-
-| 28 Nov 09:28 | fixer | attempt t09_page_furniture -> lead (0/? moved) |
 | 01 Dec 14:09 | baseline | slot claimed - baseline running |
 | 01 Dec 14:39 | fixer | attempt 18_displacement -> lead (0/? moved) || 01 Dec 15:05 | fixer | slot claimed - fixer running |
 | 01 Dec 15:49 | fixer | attempt 17_matched_runs -> lead (0/? moved) |
@@ -198,3 +196,5 @@
 | 04 Dec 22:46 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 04 Dec 22:59 | fixer | slot claimed - fixer running |
 | 04 Dec 23:35 | fixer | attempt 18_displacement -> lead (1/9 moved) |
+| 04 Dec 23:39 | fixer | attempt 18_displacement -> lead (0/1 moved) |
+| 04 Dec 23:40 | fixer | attempt 18_displacement -> lead (0/1 moved) |

@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-04 22:59
+# Fixer report - 2026-12-04 23:39
 
 ```
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 22:59 → running IST · 38 min**
+**04 Dec 2026 · slot 23:39 → running IST · 2 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -26,8 +26,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 1 code commit(s) in this window, first: TxtWriter: ek row ek line - 55.8% se 87.3%, aur  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; subagents: 2 deployed vs no FINDINGS filename carries reseA-01, reseB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; run window: RUN.json says this run began at 23:39 vs TIMELINE.jsonl records the claim at 22:59, so the window was reset and the duration is short; subagents: 2 deployed vs no FINDINGS filename carries reseA-01, reseB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **44** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.23%** — mean 6.71 → 7.67 |
 | Regressions | **79** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -39,13 +39,13 @@
 | Moved but still open | **31** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | Working on | `18_displacement` - taken from the pending list (54 still open), not a new class |
-| Committed | **23** files in 2 commit(s) from `d2eb8df` — ...CHECK-CLUSTER-18_displacement-04DEC-research.md, ...DEC-REFUTED-LO-AND-GOOGLE-MOVE-OPPOSITE-WAYS.md, BUCKET-RULE-04DEC-REVERTED.patch, CAUSES-TXT.json, CENSUS-TXT.csv, DEFECT-CLASSES-GOOGLE.md, DEFECT-CLASSES-TXT.md,  |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 23:35 | **lead** | 1/9 | Bucket rule (largest laid height at or under the declaration) measured both renderers: LibreOffice 46.58->37.59 on table-with-no-header-row, Google 47/47 PASS -> 46/47 FAIL, control and arm both expor |
+| 23:39 | **lead** | 0/1 | Read the row positions out of the Google render of the control: source row bottoms 98.8/117.2/135.6/154.0/172.4/190.8..., Google 97.9/116.3/134.7/153.6/172.0/190.9... - a drift of about +0.2 pt a row |
+| 23:40 | **lead** | 0/1 | Google probe of 341_shipping_manifest on the engine in the tree (ea8e0248): 46/47 FAIL, 18_displacement source=0 render=1. The store's 'one check from clean' verdict still holds on HEAD and the defect |
 
 ## Why nothing moved, in this run's own words
 
@@ -79,50 +79,6 @@
 > carry a verdict from an older engine. That is `gverify.py --plan 176`, about 3 runs at 60 documents each,
 > and until it is done no engine change can be committed however well it measures.
 
-### The run before this one said
-
->
->
-> The slot went to the state machine and to the worst regression, and neither produced a landed change.
->
-> **1. The phase machine was sitting in `measure` with its work finished.** `measure_gate.py` printed
-> `READY - every document measured` (243 of 244 scored, 1 exempt, 0 blocking) while `ROUND.json` still
-> read `phase: measure`. `round.py --advance` was gate-proved and had simply never been called, so every
-> fixer run that reads `--phase` first and stops on "not fix" has been stopping in front of a finished
-> phase. Advanced measure -> classify this run. It is now the classifier's turn, and `classify_gate.py`
-> refuses: `DEFECT-CLASSES.md` covers 213 documents, `RANKING.csv` scores 243, and 30 scored documents
-> (the `checkbox-*` and `eq-display-*` families) are in no class at all. That is the next blocker and it
-> is a classifier job, not a fixer one.
->
-> **2. The worst regression is attributed and measured, and it is blocked by Google, not by LibreOffice.**
-> `table-with-no-header-row` 0.61 -> 46.58 is commit `8fb4f503` (27 Nov): 10 twips off every pitch-bound
-> table row. `FINDINGS/0002-revert-the-27nov-pitch-rung.patch` restores it to 0.85 and restores three more
-> of the top regressions (41.48 -> 0.69, 38.84 -> 3.00, 36.69 -> 0.52), measured on this pod against HEAD
-> on the same instrument that writes RANKING.csv. It is not landed because it changes the layout of
-> `mobile-bill` and `electricity-bill`, which are 47/47 in Google today on an older engine, and the Google
-> re-take cannot be run inside this slot. Landing it on proxy evidence would risk two clean documents to
-> fix four.
->
-> **3. The commit gate is right.** An engine change needs the corpus re-measured on the new engine:
-> pod-prep convert (~13 min) + `score-slice.py` until DONE (~43 min). That does not fit the remaining
-> slot, and the gate refuses the commit until it is done - correctly, because otherwise "no document got
-> worse" is a sentence rather than a measurement.
->
->
->
->
-> No document moved because no engine change was attempted: the slot went to the instrument that
-> chooses the work. `pending.py` was handing 38 documents to future runs as regressions whose Google
-> render had not lost a check - measured against the last verdict committed before `8fb4f503` (27 Nov),
-> the single commit that raised share5 on the documents at the top of the list. Working those 38 in
-> share5 order would have spent runs trading a Google number for a LibreOffice number, which is the
-> trade `regress.py` exists to refuse. The list went 90 -> 52, 67 regression rows -> 29, 0 promoted,
-> and every row that remains has lost at least one Google check.
->
-> Accounts share 12% of their significant words - a different account (the cut is 50%).
-
-Accounts share 21% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -145,11 +101,10 @@ Accounts share 21% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 22:59 → running · 38 min |
+| Slot window | 23:39 → running · 2 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 68 |
-| Longest silence | **11.0 min** — from 22:59:52, after `gaps.py: reading the timeline` |
-| Silences over 2 min | 4 |
+| Tool beats | 11 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -157,18 +112,7 @@ Accounts share 21% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| build - compiling the engine | **6 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **14 min** | `########` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| report - the report and the chain | **1 min** | `#` |
-| other - not attributed to a tool | **12 min** | `#######` |
-
-The unattributed row is 10 distinct beat(s) that matched no phase. They said:
-
-- `fetching corpus and building engine`
-- `regenerating class files`
-- `committing classrow fix, pre-commit runs regress`
+| report - the report and the chain | **1 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -181,7 +125,7 @@ The unattributed row is 10 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 108 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 109 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

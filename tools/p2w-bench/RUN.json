@@ -1,11 +1,15 @@
 {
- "agents": [],
- "attempts": 2,
+ "agents": [
+  "reseA-01",
+  "reseB-01"
+ ],
+ "attempts": 3,
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
  "started": "23:39",
  "started_ts": 1796407766.9912806,
- "window_for_claim": 1796407766.9912806
+ "window_for_claim": 1796407766.9912806,
+ "class": "18_displacement"
 }
