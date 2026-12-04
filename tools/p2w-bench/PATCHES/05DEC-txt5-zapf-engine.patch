@@ -1,0 +1,90 @@
+--- app/src/main/java/com/kavopdf/app/engine/PdfToWord.java	2026-12-04 22:05:17.583487435 +0000
++++ /scratch/input/PdfToWord.java	2026-12-04 22:02:50.438668000 +0000
+@@ -13,6 +13,8 @@
+ import com.tom_roush.pdfbox.pdmodel.PDResources;
+ import com.tom_roush.pdfbox.pdmodel.common.PDRectangle;
+ import com.tom_roush.pdfbox.pdmodel.font.PDFont;
++import com.tom_roush.pdfbox.pdmodel.font.encoding.GlyphList;
++import com.tom_roush.pdfbox.pdmodel.font.encoding.ZapfDingbatsEncoding;
+ import com.tom_roush.pdfbox.pdmodel.graphics.form.PDFormXObject;
+ import com.tom_roush.pdfbox.pdmodel.graphics.form.PDTransparencyGroup;
+ import com.tom_roush.pdfbox.pdmodel.graphics.color.PDColor;
+@@ -2167,6 +2169,44 @@
+             }
+         }
+ 
++        /**
++         * The text a ZapfDingbats glyph really draws, or null when this glyph is not one.
++         *
++         * <p>Null is the answer for every font that is not a ZapfDingbats face and for every
++         * ZapfDingbats face that carries a /ToUnicode - in both cases the extractor's own
++         * reading stands. See the call site for why the declaration cannot be trusted for the
++         * third case.
++         */
++        private static String zapfDingbatText(TextPosition tp, PDFont font) {
++            String base;
++            try {
++                base = String.valueOf(font.getName());
++            } catch (Throwable t) {
++                return null;
++            }
++            if (base == null) return null;
++            base = base.replaceFirst("^[A-Z]{6}\\+", "");
++            if (!base.toLowerCase(Locale.US).contains("zapfdingbats")) return null;
++            try {
++                if (font.getCOSObject() != null
++                        && font.getCOSObject().containsKey(COSName.TO_UNICODE)) {
++                    return null;
++                }
++            } catch (Throwable ignored) {
++                // A font dictionary that cannot be read has not said it has a ToUnicode.
++            }
++            int[] codes = tp.getCharacterCodes();
++            if (codes == null || codes.length == 0) return null;
++            StringBuilder b = new StringBuilder();
++            for (int code : codes) {
++                String name = ZapfDingbatsEncoding.INSTANCE.getName(code);
++                String uni = name == null ? null : GlyphList.getZapfDingbats().toUnicode(name);
++                if (uni == null || uni.isEmpty()) return null;   // never guess
++                b.append(uni);
++            }
++            return b.length() == 0 ? null : b.toString();
++        }
++
+         @Override
+         protected void processTextPosition(TextPosition tp) {
+             if (!onPage(tp)) return;
+@@ -2180,6 +2220,33 @@
+                 String again = decodeThroughFont(tp, f0);
+                 if (again != null && !isJunk(again)) u = again;
+             }
++            // A ZAPFDINGBATS CODE IS A MARK, NOT THE LETTER ITS DECLARATION SPELLS.
++            //
++            // A form's tick box draws its tick from a ZapfDingbats face, and the appearance
++            // stream in the corpus declares that face with /Encoding /WinAnsiEncoding - which
++            // is not an encoding ZapfDingbats has. WinAnsi reads code 0x33 as the digit "3", so
++            // the model received "3" for a glyph the page draws as U+2713, and 5f025c38 (which
++            // made a ticked widget's appearance reach the .txt at all) wrote it out:
++            //
++            //     601_fillable_admission_form  ->  "3 Class X marksheet"
++            //     Account_Opening_Form_Fillable_filled  ->  five of the same
++            //
++            // Neither document draws the digit there, so the .txt states a character the page
++            // does not contain, and t12_word_invention is right to charge it: the surplus on
++            // both documents is exactly this character, twice and five times.
++            //
++            // The face's own code table is the truth, and it is shipped: ZapfDingbatsEncoding
++            // gives the glyph name (0x33 -> a19) and PDFBox's ZapfDingbats glyph list gives its
++            // code point (a19 -> U+2713 CHECK MARK). Nothing is guessed and nothing is
++            // hard-coded here.
++            //
++            // ONLY WHEN THE FONT CANNOT NAME ITS OWN GLYPHS. A face with a /ToUnicode has
++            // already answered this question and is left alone; the declaration is consulted
++            // only where the font gives no answer at all, which is the case this exists for.
++            if (f0 != null) {
++                String mark = zapfDingbatText(tp, f0);
++                if (mark != null) u = mark;
++            }
+             if (u == null || u.isEmpty()) return;
+             Glyph g = new Glyph();
+             g.text = u;

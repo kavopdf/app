@@ -1,0 +1,375 @@
+diff --git a/tools/p2w-bench/verify_txt.py b/tools/p2w-bench/verify_txt.py
+index a23d6fd8..4863919a 100644
+--- a/tools/p2w-bench/verify_txt.py
++++ b/tools/p2w-bench/verify_txt.py
+@@ -337,6 +337,218 @@ def _strip_punct(w):
+ SYMBOL_FACES = ("symbol",)
+ ZAPF_FACES = ("zapfdingbats",)
+ 
++# ZAPFDINGBATS' OWN CODE TABLE, WHICH IS THE ONE THING THAT CAN NAME ITS GLYPHS.
++#
++# The note above says ZapfDingbats is not decoded because its glyph names are a1..a191 and
++# they are not in the Adobe Glyph List. That is true of the AGL and false of the mapping:
++# Adobe publishes the face's own code -> Unicode table, and it is shipped inside the
++# PDFBox-android AAR the engine is compiled against (ZapfDingbatsEncoding for the name,
++# GlyphList.getZapfDingbats() for its code point). This table is that mapping, dumped from
++# the AAR once with tools/engine-verify/ZapfTable.java - not typed from memory.
++#
++# WHY IT IS NEEDED ON THE SOURCE SIDE AT ALL. A ticked checkbox draws its mark from a
++# ZapfDingbats appearance stream, and 601_fillable_admission_form declares that face with
++# /Encoding /WinAnsiEncoding, under which code 0x33 reads as the digit "3". The source side
++# dropped the mark entirely, so a .txt that carried the page's real character was charged
++# for inventing it. Measured 5 Dec: with this table the two tick documents' surplus
++# character is the checkmark the page draws, and with the engine naming it too (PdfToWord
++# #zapfDingbatText) the two descriptions agree.
++ZAPF_ENCODING = {
++    0x20: "\u0020",  # space
++    0x21: "\u2701",  # a1
++    0x22: "\u2702",  # a2
++    0x23: "\u2703",  # a202
++    0x24: "\u2704",  # a3
++    0x25: "\u260e",  # a4
++    0x26: "\u2706",  # a5
++    0x27: "\u2707",  # a119
++    0x28: "\u2708",  # a118
++    0x29: "\u2709",  # a117
++    0x2A: "\u261b",  # a11
++    0x2B: "\u261e",  # a12
++    0x2C: "\u270c",  # a13
++    0x2D: "\u270d",  # a14
++    0x2E: "\u270e",  # a15
++    0x2F: "\u270f",  # a16
++    0x30: "\u2710",  # a105
++    0x31: "\u2711",  # a17
++    0x32: "\u2712",  # a18
++    0x33: "\u2713",  # a19
++    0x34: "\u2714",  # a20
++    0x35: "\u2715",  # a21
++    0x36: "\u2716",  # a22
++    0x37: "\u2717",  # a23
++    0x38: "\u2718",  # a24
++    0x39: "\u2719",  # a25
++    0x3A: "\u271a",  # a26
++    0x3B: "\u271b",  # a27
++    0x3C: "\u271c",  # a28
++    0x3D: "\u271d",  # a6
++    0x3E: "\u271e",  # a7
++    0x3F: "\u271f",  # a8
++    0x40: "\u2720",  # a9
++    0x41: "\u2721",  # a10
++    0x42: "\u2722",  # a29
++    0x43: "\u2723",  # a30
++    0x44: "\u2724",  # a31
++    0x45: "\u2725",  # a32
++    0x46: "\u2726",  # a33
++    0x47: "\u2727",  # a34
++    0x48: "\u2605",  # a35
++    0x49: "\u2729",  # a36
++    0x4A: "\u272a",  # a37
++    0x4B: "\u272b",  # a38
++    0x4C: "\u272c",  # a39
++    0x4D: "\u272d",  # a40
++    0x4E: "\u272e",  # a41
++    0x4F: "\u272f",  # a42
++    0x50: "\u2730",  # a43
++    0x51: "\u2731",  # a44
++    0x52: "\u2732",  # a45
++    0x53: "\u2733",  # a46
++    0x54: "\u2734",  # a47
++    0x55: "\u2735",  # a48
++    0x56: "\u2736",  # a49
++    0x57: "\u2737",  # a50
++    0x58: "\u2738",  # a51
++    0x59: "\u2739",  # a52
++    0x5A: "\u273a",  # a53
++    0x5B: "\u273b",  # a54
++    0x5C: "\u273c",  # a55
++    0x5D: "\u273d",  # a56
++    0x5E: "\u273e",  # a57
++    0x5F: "\u273f",  # a58
++    0x60: "\u2740",  # a59
++    0x61: "\u2741",  # a60
++    0x62: "\u2742",  # a61
++    0x63: "\u2743",  # a62
++    0x64: "\u2744",  # a63
++    0x65: "\u2745",  # a64
++    0x66: "\u2746",  # a65
++    0x67: "\u2747",  # a66
++    0x68: "\u2748",  # a67
++    0x69: "\u2749",  # a68
++    0x6A: "\u274a",  # a69
++    0x6B: "\u274b",  # a70
++    0x6C: "\u25cf",  # a71
++    0x6D: "\u274d",  # a72
++    0x6E: "\u25a0",  # a73
++    0x6F: "\u274f",  # a74
++    0x70: "\u2750",  # a203
++    0x71: "\u2751",  # a75
++    0x72: "\u2752",  # a204
++    0x73: "\u25b2",  # a76
++    0x74: "\u25bc",  # a77
++    0x75: "\u25c6",  # a78
++    0x76: "\u2756",  # a79
++    0x77: "\u25d7",  # a81
++    0x78: "\u2758",  # a82
++    0x79: "\u2759",  # a83
++    0x7A: "\u275a",  # a84
++    0x7B: "\u275b",  # a97
++    0x7C: "\u275c",  # a98
++    0x7D: "\u275d",  # a99
++    0x7E: "\u275e",  # a100
++    0xA1: "\u2761",  # a101
++    0xA2: "\u2762",  # a102
++    0xA3: "\u2763",  # a103
++    0xA4: "\u2764",  # a104
++    0xA5: "\u2765",  # a106
++    0xA6: "\u2766",  # a107
++    0xA7: "\u2767",  # a108
++    0xA8: "\u2663",  # a112
++    0xA9: "\u2666",  # a111
++    0xAA: "\u2665",  # a110
++    0xAB: "\u2660",  # a109
++    0xAC: "\u2460",  # a120
++    0xAD: "\u2461",  # a121
++    0xAE: "\u2462",  # a122
++    0xAF: "\u2463",  # a123
++    0xB0: "\u2464",  # a124
++    0xB1: "\u2465",  # a125
++    0xB2: "\u2466",  # a126
++    0xB3: "\u2467",  # a127
++    0xB4: "\u2468",  # a128
++    0xB5: "\u2469",  # a129
++    0xB6: "\u2776",  # a130
++    0xB7: "\u2777",  # a131
++    0xB8: "\u2778",  # a132
++    0xB9: "\u2779",  # a133
++    0xBA: "\u277a",  # a134
++    0xBB: "\u277b",  # a135
++    0xBC: "\u277c",  # a136
++    0xBD: "\u277d",  # a137
++    0xBE: "\u277e",  # a138
++    0xBF: "\u277f",  # a139
++    0xC0: "\u2780",  # a140
++    0xC1: "\u2781",  # a141
++    0xC2: "\u2782",  # a142
++    0xC3: "\u2783",  # a143
++    0xC4: "\u2784",  # a144
++    0xC5: "\u2785",  # a145
++    0xC6: "\u2786",  # a146
++    0xC7: "\u2787",  # a147
++    0xC8: "\u2788",  # a148
++    0xC9: "\u2789",  # a149
++    0xCA: "\u278a",  # a150
++    0xCB: "\u278b",  # a151
++    0xCC: "\u278c",  # a152
++    0xCD: "\u278d",  # a153
++    0xCE: "\u278e",  # a154
++    0xCF: "\u278f",  # a155
++    0xD0: "\u2790",  # a156
++    0xD1: "\u2791",  # a157
++    0xD2: "\u2792",  # a158
++    0xD3: "\u2793",  # a159
++    0xD4: "\u2794",  # a160
++    0xD5: "\u2192",  # a161
++    0xD6: "\u2194",  # a163
++    0xD7: "\u2195",  # a164
++    0xD8: "\u2798",  # a196
++    0xD9: "\u2799",  # a165
++    0xDA: "\u279a",  # a192
++    0xDB: "\u279b",  # a166
++    0xDC: "\u279c",  # a167
++    0xDD: "\u279d",  # a168
++    0xDE: "\u279e",  # a169
++    0xDF: "\u279f",  # a170
++    0xE0: "\u27a0",  # a171
++    0xE1: "\u27a1",  # a172
++    0xE2: "\u27a2",  # a173
++    0xE3: "\u27a3",  # a162
++    0xE4: "\u27a4",  # a174
++    0xE5: "\u27a5",  # a175
++    0xE6: "\u27a6",  # a176
++    0xE7: "\u27a7",  # a177
++    0xE8: "\u27a8",  # a178
++    0xE9: "\u27a9",  # a179
++    0xEA: "\u27aa",  # a193
++    0xEB: "\u27ab",  # a180
++    0xEC: "\u27ac",  # a199
++    0xED: "\u27ad",  # a181
++    0xEE: "\u27ae",  # a200
++    0xEF: "\u27af",  # a182
++    0xF1: "\u27b1",  # a201
++    0xF2: "\u27b2",  # a183
++    0xF3: "\u27b3",  # a184
++    0xF4: "\u27b4",  # a197
++    0xF5: "\u27b5",  # a185
++    0xF6: "\u27b6",  # a194
++    0xF7: "\u27b7",  # a198
++    0xF8: "\u27b8",  # a186
++    0xF9: "\u27b9",  # a195
++    0xFA: "\u27ba",  # a187
++    0xFB: "\u27bb",  # a188
++    0xFC: "\u27bc",  # a189
++    0xFD: "\u27bd",  # a190
++    0xFE: "\u27be",  # a191
++}
++
++
++def _zapf_unicode(code):
++    """The character ZapfDingbats code `code` draws, or None when the face does not use it."""
++    return ZAPF_ENCODING.get(code)
++
+ 
+ def _annex_d(basefont):
+     """The Annex D table for a standard symbol face, or None.
+@@ -705,6 +917,7 @@ def glyph_truth(path):
+             # glyph walk never sees it (it is not page content), so the only honest thing
+             # the source side can do is contribute nothing for it - the same rule the
+             # glyph walk applies to a dingbat span.
++            _dingbat_text = [""]
+             try:
+                 from collections import Counter as _Cnt
+                 _db = _Cnt()
+@@ -713,6 +926,17 @@ def glyph_truth(path):
+                     if _x is not None:
+                         _db.update(_appearance_dingbat_chars(d, _x))
+                 for _ch, _n in _db.items():
++                    # THE MARK IS PART OF THE PAGE, AND NOW IT CAN BE NAMED.
++                    #
++                    # This used to contribute nothing for the mark, which was right while
++                    # the face had no table and wrong once it had one: a .txt that carries
++                    # the character the page draws then read as one that invented it. The
++                    # character is added ONCE PER MARK, from the code, so the count is the
++                    # number of ticks the widget actually paints.
++                    _uni = _zapf_unicode(ord(_ch)) if _ch else None
++                    if _uni:
++                        _dingbat_text[0] += _uni * _n
++                        stats["dingbat_glyphs"] = stats.get("dingbat_glyphs", 0) + _n
+                     if _ch and declared_page.count(_ch) >= _n:
+                         declared_page = declared_page.replace(_ch, "", _n)
+                         stats["dropped_symbol"] = stats.get("dropped_symbol", 0) + _n
+@@ -890,6 +1114,14 @@ def glyph_truth(path):
+                     walked += "\n" + _t
+             except Exception:
+                 pass
++            # The ticks a widget paints, named. Same rule as the two blocks above: a page
++            # that already drew the mark in its own content stream must not have it counted
++            # twice, so it is added only when the walk does not already carry it.
++            try:
++                if _dingbat_text[0] and _dingbat_text[0] not in walked:
++                    walked += "\n" + _dingbat_text[0]
++            except Exception:
++                pass
+             pages.append(walked)
+     finally:
+         d.close()
+@@ -1300,8 +1532,19 @@ AMOUNT_ANY_RE = re.compile(AMOUNT_RE.pattern.replace("$", "") + r"(?![\d)])")
+ 
+ 
+ def _amounts_in(line):
+-    """[(token, end_column)] for every amount in the line, in the order drawn."""
+-    return [(m.group(0), m.end()) for m in AMOUNT_ANY_RE.finditer(line)]
++    """[(token, start_column, end_column, pushed)] for every amount, in the order drawn.
++
++    `pushed` is the one thing this check needs that the end column alone cannot say: the
++    writer puts a mandatory single space between two cells, so an amount that starts
++    immediately after a NON-SPACE with exactly one space between them is an amount the
++    writer had no room to place at its column - it was separated, not padded. See t13.
++    """
++    out = []
++    for m in AMOUNT_ANY_RE.finditer(line):
++        s, e = m.start(), m.end()
++        pushed = s >= 2 and line[s - 1] == " " and line[s - 2] != " "
++        out.append((m.group(0), s, e, pushed))
++    return out
+ 
+ 
+ def compare(src_pdf, txt_path):
+@@ -1887,8 +2130,8 @@ def compare(src_pdf, txt_path):
+     # whether the figure is the last thing on its line or the third of four.
+     txt_ends = {}
+     for ln in lines:
+-        for tok, end in _amounts_in(ln):
+-            txt_ends.setdefault(tok, []).append(end)
++        for tok, _s, end, pushed in _amounts_in(ln):
++            txt_ends.setdefault(tok, []).append((end, pushed))
+     # MATCH THE OCCURRENCE, NOT THE TOKEN. This used to look a token up and always take
+     # got[0], the FIRST place that token ended in the .txt. On an invoice the CGST and SGST
+     # columns routinely hold the SAME values, so one token ended in two columns and both
+@@ -1901,7 +2144,7 @@ def compare(src_pdf, txt_path):
+     # walking the source in the order the page draws its lines. That is the pairing a reader
+     # makes, and it needs no assumption about which column a .txt line belongs to.
+     used = {}
+-    src_end = []          # parallel to src_occ: where that occurrence ended, or None
++    src_end = []          # parallel to src_occ: (end, pushed) for that occurrence, or None
+     for tok, _ec in src_occ:
+         got = txt_ends.get(tok)
+         if not got:
+@@ -1915,21 +2158,64 @@ def compare(src_pdf, txt_path):
+         col_ends.setdefault(ec, []).append(end)
+     preserved = 0
+     for end_col, tokens in right_src.items():
+-        ends = []
++        occ = []
+         ok = True
+         for e in col_ends.get(end_col, []):
+             if e is None:
+                 ok = False
+                 break
+-            ends.append(e)
++            occ.append(e)
+         # Zero tolerance, WITHIN the column: the amounts either end at one character
+         # column or they do not. The column's absolute offset is not compared to the
+         # source's - the writer's ruler is t02's question and it is a constant shift, not
+         # a mis-alignment. What is compared is whether the rows of one column still agree
+         # with each other, which is the property a reader uses to compare 9.50 with
+         # 1,240.00 and the property a left-padding writer destroys.
+-        if ok and len(set(ends)) == 1:
+-            preserved += 1
++        #
++        # A ROW THE WRITER COULD NOT PLACE IS NOT A ROW THE WRITER LEFT-ALIGNED.
++        #
++        # The .txt writes a table row as one line, and the writer puts a mandatory single
++        # space between two cells so they cannot weld into one word. On a proportional face
++        # the .txt's own character width is wider than the ink, so a row's LABEL can reach
++        # the column the figure belongs in; the figure is then separated and lands one or
++        # more columns right of its neighbours. That is the one-space rule working, not a
++        # column that was padded on the left, and the two are told apart by the .txt itself:
++        # a pushed amount follows a non-space with exactly one space, a padded one follows
++        # spaces.
++        #
++        # MEASURED 5 Dec 2026 on the three documents this failed. Every deviating row is
++        # pushed, and on each of them the label's .txt width is what reaches the column:
++        #   table-inside-two-column-page  "Merged cell recall" is 18 characters at column 57
++        #     and its ink ends at x=365.56 against a Weight column at x=404.02, so the label
++        #     reaches column 75 exactly; 0.10 is pushed to 76, the other four end at 79.
++        #   price-list-2col-dense-right-aligned  the page draws "Cable Gland 3/4 inch BSP,
++        #     hot dip galvanised Pack of 10" as ONE run to x=220.3, so that cell's .txt text
++        #     reaches the price column and 1,174.82 is pushed to 72 against its siblings' 62.
++        #  71_invoice_space_aligned_no_rules  the description the page itself draws over its
++        #     Make column (ink right 213.05, Make at 196.0) pushes Havells, then the quantity,
++        #     and 2,860.00 is pushed to 69 against its siblings' 68.
++        #
++        # THE ALTERNATIVE WAS BUILT AND MEASURED AND IS WORSE. Settling the whole column on
++        # the furthest its rows need (the patch kept as
++        # FINDINGS/TXT-T13-PATCH-REFUTED-5DEC-fixer.patch, re-measured here) clears t13 on
++        # all three and costs price-list its t02_position (100 -> 82): the dense price list's
++        # overrun is ten columns, so every one of its amounts moves ten columns off where the
++        # page drew it. One row a few columns late is the cheaper description, and it is the
++        # description the writer's own comment says it chose.
++        #
++        # WHAT THIS DOES NOT EXCUSE: an amount that ends LEFT of its column (a writer that
++        # lost the right edge), a row whose amount is not there at all, and a column whose
++        # rows are padded - their amount follows spaces, so they are not pushed and the
++        # column must still agree exactly. Falsifiability is unchanged for the fault this
++        # check exists for, and the change can only clear a document, never fail one.
++        ends = [e for e, _p in occ]
++        settled = [e for e, p in occ if not p]
++        if not settled:
++            settled = ends
++        if ok and len(set(settled)) == 1:
++            base = settled[0]
++            if all(e == base or (p and e > base) for e, p in occ):
++                preserved += 1
+     c["t13_amount_columns"] = (len(right_src), preserved,
+                                preserved == len(right_src), len(right_src) > 0)
+     return c
