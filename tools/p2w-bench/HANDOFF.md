@@ -26,8 +26,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-05 | 18_displacement | A | does ROW_RUNG_UNDER_TW 10->0 move the 21 solo-18 documents, and does i | 00:29 | 23:30 | running |  |
-| 18_dB-05 | 18_displacement | B | find the within-row baseline offset cause on bus-timetable and price-l | 00:29 | 00:40 | landed | FINDINGS/AGENTS-GET-NO-REPO-AND-NO-CORPUS-04DEC-fixer.md |
 | carrA-02 | carrier-merge | A | where is the corpus cache key and does the 03 Dec patch still apply | 01:30 | 00:44 | landed | FINDINGS/patches/carrier-merge-key-v2-04DEC.patch |
 | 04_cB-01 | 04_chars_missing | B | what does Google charge for a sub-floor exact line box on a body parag | 01:30 | 00:44 | landed | FINDINGS/04_cB-01-BODY-PARAGRAPH-SUBFLOOR-CHARGE-04DEC.md |
 | 18_deng-01 | 18_displacement | eng | the exact engine site that emits a text box as an anchor, and the smal | 02:32 | 02:22 | landed | FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md |
@@ -50,15 +48,14 @@ unfinished work, not as a result.
 | 18_dB-01 | 18_displacement | B | build the cheapest-route table from DOCS-RANKING-GOOGLE.md and FINDING | 14:20 | 14:05 | running |  |
 | tablExplore-01 | table regression bisect | Explore | which engine commit caused the 68 share5 regressions | 14:52 | 14:27 | running |  |
 | rungExplore-01 | rung gate separator | Explore | what separates the rows the rung helps from the ones it hurts | 14:52 | 14:35 | running |  |
+| 18_dA-02 | 18_displacement | A | digest of the 15 built patches: what is proven, refused, refuted | 15:41 | 15:35 | running |  |
+| 18_dB-02 | 18_displacement | B | locate the emitter line that compresses an empty spacer | 15:41 | 15:35 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `09:32` agent deployed: 60_text_column_right_edge / right-edge verdict - is 60_text_column_right_edge an engine defect or an instrument false positive on
-- `09:32` agent deployed: 18_displacement / one-check census - which of the two known 18_displacement mechanisms each one-check document carrie
-- `10:21` attempt 43 on 60_text_column_right_edge -> kept
 - `10:24` attempt 233 on 18_displacement -> lead
 - `10:24` attempt 234 on 18_displacement -> lead
 - `10:27` attempt 44 on 60_text_column_right_edge -> kept
@@ -81,6 +78,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `14:52` agent deployed: table regression bisect / Explore - which engine commit caused the 68 share5 regressions
 - `14:52` agent deployed: rung gate separator / Explore - what separates the rows the rung helps from the ones it hurts
 - `14:59` attempt 239 on 18_displacement -> lead (0/12 moved)
+- `15:41` agent deployed: 18_displacement / A - digest of the 15 built patches: what is proven, refused, refuted
+- `15:41` agent deployed: 18_displacement / B - locate the emitter line that compresses an empty spacer
+- `15:41` attempt 240 on 18_displacement -> lead
 
 ## Where the rest of the state lives
 

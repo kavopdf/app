@@ -389,10 +389,6 @@
  "notes": [
   {
    "at": "02:32",
-   "text": "agent landed: 18_displacement / eng -> FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md"
-  },
-  {
-   "at": "02:32",
    "text": "agent landed: 18_displacement / census -> FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md"
   },
   {
@@ -626,6 +622,10 @@
   {
    "at": "15:41",
    "text": "agent deployed: 18_displacement / B - locate the emitter line that compresses an empty spacer"
+  },
+  {
+   "at": "15:41",
+   "text": "attempt 240 on 18_displacement -> lead"
   }
  ],
  "plan": "",
