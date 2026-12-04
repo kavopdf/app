@@ -4083,3 +4083,8 @@
 {"t": 1796348799.0890071, "ist": "07:16:39", "ev": "beat", "d": "corpus-slice: 50 of 62 converted"}
 {"t": 1796348799.2498677, "ist": "07:16:39", "ev": "beat", "d": "corpus-slice: 60 of 62 converted"}
 {"t": 1796348799.4055696, "ist": "07:16:39", "ev": "beat", "d": "corpus-slice: 62 of 62 converted"}
+{"t": 1796348930.38037, "ist": "07:18:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796348939.6340091, "ist": "07:18:59", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1796348939.7316933, "ist": "07:18:59", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796348939.8222322, "ist": "07:18:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796348940.37178, "ist": "07:19:00", "ev": "killed", "d": "dead claim cleared by force release"}
