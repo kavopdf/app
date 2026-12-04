@@ -94,6 +94,78 @@ def pdf_dir():
     return None
 
 
+ENGINE_SRC = os.path.join(ROOT, "app/src/main/java/com/kavopdf/app/engine")
+CLASSES = os.path.join(HERE, "..", "engine-verify", "out")
+BUILD_SH = os.path.join(HERE, "build-engine.sh")
+
+
+def _newest(root, suffix):
+    best = 0.0
+    for dp, _dn, fn in os.walk(root):
+        for f in fn:
+            if f.endswith(suffix):
+                try:
+                    best = max(best, os.path.getmtime(os.path.join(dp, f)))
+                except OSError:
+                    pass
+    return best
+
+
+def engine_classes_stale():
+    """True when the compiled engine is OLDER than the engine source it is supposed to be.
+
+    WHY THIS EXISTS, AND WHAT IT COST.
+    doc_fresh() decides "this .docx is this engine's output" from engine_now(), which is a hash
+    of the engine SOURCE text. It cannot see that the source was edited and the classes were
+    never recompiled, because a fingerprint of the text is not a fingerprint of the binary.
+
+    Measured on 05 Dec: a patch to PdfToWord.java was applied at 22:53; `regress.py --check`
+    converted all 244 documents and wrote a stamp claiming engine 80af8cbf at 23:00; and every
+    one of those .docx had been produced by classes compiled at 22:26, twenty-seven minutes
+    BEFORE the patch. 601_fillable_admission_form's .txt still read `3 Class X marksheet`. The
+    first measurement of that run reported "0 documents newly clean" for a patch that cleans
+    two, and the reason was not the patch - it was that nothing had rebuilt the engine.
+
+    That is the mechanical shape of this pipeline's "nothing ever moves" record: a fixer edits
+    the engine, asks the gate to measure, the gate re-converts the corpus with the previous
+    binary, stamps it with the new fingerprint, and the fixer concludes its change did nothing.
+    A stale binary also poisons every later run, because the stamp then claims a measurement
+    that never happened.
+
+    So: no corpus is converted, and no stamp is written, until the classes are newer than the
+    source. build-engine.sh is 34 s on this pod, which fits inside a 250 s slice.
+    """
+    src = _newest(ENGINE_SRC, ".java")
+    cls = _newest(CLASSES, ".class")
+    if not src:
+        return False          # no source tree here - nothing to compare, do not block
+    return cls < src
+
+
+def ensure_engine_built(quiet=False):
+    """Build the engine if the classes are older than the source. 0 ok, non-zero cannot build."""
+    if not engine_classes_stale():
+        return 0
+    if not quiet:
+        print("  engine classes are older than the engine source - rebuilding before converting")
+        print("  (a corpus converted now would be the PREVIOUS binary's output under THIS")
+        print("   fingerprint, and every measurement taken from it would describe the old engine)")
+    if not os.path.exists(BUILD_SH):
+        print("  no %s - cannot rebuild, and cannot measure a change it has not built" % BUILD_SH)
+        return 1
+    r = subprocess.run(["bash", BUILD_SH], capture_output=True, text=True)
+    if r.returncode != 0:
+        print("  build-engine.sh failed (%d):" % r.returncode)
+        print("   " + ((r.stderr or r.stdout or "").strip().splitlines() or ["no message"])[-1][:300])
+        return 1
+    if engine_classes_stale():
+        print("  the build reported success but the classes are STILL older than the source")
+        return 1
+    if not quiet:
+        print("  engine rebuilt")
+    return 0
+
+
 def engine_now():
     """The ENGINE SOURCES the corpus was built from, or 'unknown'.
 
@@ -552,7 +624,12 @@ def convert_shard(args):
         shutil.rmtree(shard, ignore_errors=True)
 
 
-def build(jobs, quiet=False, batch=10):
+def build(jobs, quiet=False, batch=10, force=False):
+    # THE BINARY BEFORE THE CORPUS. A .docx is only evidence about the engine that compiled it,
+    # and doc_fresh() can only ask the SOURCE whether that engine is still the one in the tree.
+    # See engine_classes_stale() for the 05 Dec measurement this guard is owed to.
+    if ensure_engine_built(quiet):
+        return 1
     d = pdf_dir()
     if not d:
         print("  no corpus PDFs found in %s" % ", ".join(PDF_DIRS))
@@ -581,7 +658,11 @@ def build(jobs, quiet=False, batch=10):
     # of two engines (measured 24 Nov, see corpus-slice.missing()). The progress file is still written
     # because it is the build's log, but nothing decides anything from it any more.
     eng = engine_now()
-    todo = [p for p in pdfs if not doc_fresh(os.path.basename(p)[:-4], p, eng)]
+    # --force MEANS FORCE. This read `todo = [p for p in pdfs if not doc_fresh(...)]` whatever
+    # the flag said, so `corpus-convert.py --force` and `--ensure` did exactly the same thing and
+    # a caller that had just rebuilt the engine could not ask for a re-conversion. Measured
+    # 05 Dec: --force printed "243/244 already converted ... - resuming" and converted nothing.
+    todo = [p for p in pdfs if force or not doc_fresh(os.path.basename(p)[:-4], p, eng)]
     _write_progress(eng)
     done = len(pdfs) - len(todo)
     if done and not quiet:
@@ -689,7 +770,7 @@ def main(argv):
     if a.status:
         return status()
     if a.force:
-        return build(a.jobs, a.quiet)
+        return build(a.jobs, a.quiet, force=True)
     if a.ensure:
         return ensure(a.jobs, a.quiet)
     print(__doc__.strip().split("\n\n")[0])

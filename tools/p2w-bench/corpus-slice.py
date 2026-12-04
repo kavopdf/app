@@ -171,6 +171,13 @@ def main(argv):
                     help="re-convert every document whose .txt predates the newest engine source")
     a = ap.parse_args(argv)
 
+    # THE BINARY BEFORE THE CORPUS - and before --status, which is the command a fixer runs to
+    # decide whether there is anything to do. A slice that converts with classes older than the
+    # source writes .docx from the previous binary under the new source's fingerprint; see
+    # corpus-convert.engine_classes_stale() for the 05 Dec measurement.
+    if not a.status and cc.ensure_engine_built():
+        return 1
+
     d = cc.pdf_dir()
     if not d:
         print("  no corpus PDFs found - run corpus-fetch.sh first")

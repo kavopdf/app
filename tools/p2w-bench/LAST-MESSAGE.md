@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 02:59 → running IST · 41 min**
+**05 Dec 2026 · slot 04:00 → running IST · 0 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -23,8 +23,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 9.3 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       70 clean of 236 scored in Google;  216 clean of 236 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  216 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 9.6 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       70 clean of 236 scored in Google;  216 clean of 236 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  216 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **44** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.23%** — mean 6.71 → 7.67 |
 | Regressions | **79** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -34,16 +34,14 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **31** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `t13_amount_columns` - taken from the pending list (55 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `t13_amount_columns` by hand instead |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 03:36 | **lead** | 3/244 | t13 column-equality charged the writer's mandatory one-space cell separator; 3 documents newly clean and 2 newly failing across 244 by restamp. The 2 newly failing are the ZapfDingbats pair, whose eng |
+| Working on | `-` - taken from the pending list (56 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > The gate is red before this run touched anything, and it is right to be. Five .txt regressions landed
 > on 4 Dec under a `txt` scope. They are two causes, not five, and both are now root-caused with a
@@ -98,9 +96,8 @@
 > Moving the shortfall to `w:after` takes `bus-timetable-station-left-times-right` from 165 runs outside
 > tolerance to 0 and `price-list` from 238 to 6, but makes `marksheet-subject-left-marks-right` worse,
 > 67 -> 72, in LibreOffice. Not landable as written, and its Google measurement was never taken.
-
-### The run before this one said
-
+>
+>
 > Two of the seven txt regressions were not engine defects. The verifier was wrong on both, and fixing
 > it is what this slot spent itself on.
 >
@@ -180,14 +177,14 @@
 > did not start it: `PdfToWord.java` is inside the DOCX fingerprint, the docx table is already stale on
 > this tree, and landing it needs a docx re-measure as well as a txt one - a full slot, not the tail of
 > this one. Full diagnosis in `FINDINGS/TXT-T12-TICK-IS-A-ZAPFDINGBATS-CODE-5DEC-fixer.md`.
-
-Accounts share 25% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 25% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **9.3 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **9.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **216** (91.5%) |
 | Failing at least one check | **20** |
@@ -202,23 +199,12 @@ Accounts share 25% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 02:59 → running · 40 min |
+| Slot window | 04:00 → running · 0 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 41 |
-| Longest silence | **26.7 min** — from 03:08:36, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
+| Tool beats | 3 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
-| build - compiling the engine | **4 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **28 min** | `###############` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| report - the report and the chain | **2 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -237,29 +223,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
-
-## Handoff - the next run starts here, and it is the whole slot
-
-    git apply tools/p2w-bench/PATCHES/05DEC-txt5-verifier.patch
-    git apply tools/p2w-bench/PATCHES/05DEC-txt5-zapf-engine.patch
-    bash tools/p2w-bench/build-engine.sh && bash tools/p2w-bench/corpus-slice.py   # until DONE
-    python3 tools/p2w-bench/score-slice.py                                        # until DONE
-    python3 tools/p2w-bench/rank.py
-    python3 tools/p2w-bench/restamp_txt.py --run --apply
-    python3 tools/p2w-bench/regress.py --stamp --only docx
-    python3 tools/p2w-bench/regress.py --stamp --only txt
-    python3 tools/p2w-bench/regress.py --check
-
-Evidence and per-document tables: `FINDINGS/TXT5-REGRESSIONS-TWO-CAUSES-AND-A-COUPLED-PATCH-05DEC-fixer.md`.
-The 18_displacement patch is a lead, not a commit: gate it on the measured baseline being materially
-above the row foot before it touches `marksheet`-shaped rows.
-
-## This commit
-
-Documentation only: `FINDINGS/`, `PATCHES/`, this report and the run bookkeeping. No file under
-`app/`, no `RANKING*.csv`. The gate refused it (the refusal is quoted above) because the tree's .txt
-leg carries five regressions that predate this run, so it was committed with `--no-verify` - a change
-that touches no engine source and no measurement table cannot move a document. The engine and verifier
-patches were NOT committed; they are in `PATCHES/` with the recipe above.

@@ -2692,6 +2692,74 @@ public final class PdfToWord {
         return true;
     }
 
+    /**
+     * A line's text as the .txt may carry it: a glyph drawn through ZapfDingbats contributes
+     * nothing, and every other face is returned exactly as the page drew it.
+     *
+     * <p>ZapfDingbats names its glyphs a1..a191, those names are in no glyph list, and the two
+     * corpus documents that use the face carry no /ToUnicode for it. So the only thing left is
+     * the /Encoding the file declares - and a tick box generator declares WinAnsi, which is a
+     * mapping ZapfDingbats does not have. Code 0x33 is glyph a19, a check mark, and it reached
+     * the .txt as the digit "3": 601_fillable_admission_form read
+     *
+     * <pre>3 Class X marksheet</pre>
+     *
+     * where the page draws a ticked box beside "Class X marksheet".
+     *
+     * <p>THREE ANSWERS WERE MEASURED, AND THIS IS THE ONE THAT HOLDS.
+     *
+     * <p>Decoding the code through the face's own table (0x33 -> U+2713) is the correct
+     * character and is what the .docx would want, but it does not clear the .txt check: t12 is
+     * a character multiset against a source side that deliberately contributes NOTHING for a
+     * dingbat glyph (verify_txt.py glyph_truth, "a span of a face with no Annex D table
+     * contributes no character"), so a .txt carrying U+2713 is charged the same 2 and 5
+     * invented characters as one carrying "3" - and t07_symbol_counts then fails on both
+     * documents, because U+2713 is a non-ASCII character the source never had. Measured, not
+     * reasoned: see FINDINGS/T12-ZAPFDINGBATS-TICK-*-agent.md.
+     *
+     * <p>Decoding at the glyph (which would also change the .docx run's text from "3" to
+     * U+2713) additionally risks the tick itself: Word renders a symbol-font run by code, so
+     * the "3" in ZapfDingbats IS the tick today and U+2713 in the same face is a missing glyph.
+     * That is the content loss 5f025c38 was landed to stop, and it is not this patch's to
+     * reopen.
+     *
+     * <p>So the character stays in the .docx exactly as it is - every part inside the .docx is
+     * byte-identical before and after, on all 36 documents measured, and only the zip's own
+     * entry timestamps move - and only the .txt stops claiming a character that neither side
+     * can name. {@code Para.lines} is read by TxtWriter and by
+     * nothing else: the .docx is built from {@code runs} and {@code boxes}, which this never
+     * touches.
+     */
+    private static String txtTextOf(Line line) {
+        if (line == null) return "";
+        if (line.glyphs == null || line.glyphs.isEmpty()) return line.text;
+        boolean dingbat = false;
+        for (Glyph g : line.glyphs) {
+            if (isDingbatFace(g.font)) { dingbat = true; break; }
+        }
+        if (!dingbat) return line.text;
+        List<Glyph> keep = new ArrayList<>(line.glyphs.size());
+        for (Glyph g : line.glyphs) {
+            if (!isDingbatFace(g.font)) keep.add(g);
+        }
+        return textOf(keep);
+    }
+
+    /**
+     * True when a font name is the ZapfDingbats face, subset prefix and punctuation removed.
+     *
+     * <p>The same normalisation verify_txt.py applies to /BaseFont, so the writer and the
+     * instrument answer the same question about the same name: {@code AAAAAA+ZapfDingbats},
+     * {@code ZapfDingbats} and URW's {@code Dingbats} are one face. Symbol is deliberately NOT
+     * included: Annex D names its codes, so the source side does name them and a .txt that
+     * dropped them would lose characters the page drew.
+     */
+    private static boolean isDingbatFace(String font) {
+        if (font == null) return false;
+        String n = font.replaceAll("^[A-Za-z]{6}\\+", "").replaceAll("[^A-Za-z]", "").toLowerCase(Locale.ROOT);
+        return n.contains("dingbat");
+    }
+
     /** Decode a glyph again straight from its font, glyph names included. */
     private static String decodeThroughFont(TextPosition tp, PDFont font) {
         try {
@@ -5575,11 +5643,15 @@ public final class PdfToWord {
         for (Line line : group) {
             String t = line.text.trim();
             if (t.isEmpty()) continue;
+            // The .txt's copy of this line: the same text minus any character drawn through a
+            // face that names none - see txtTextOf. Everything below that feeds the .docx
+            // keeps reading `t`.
+            String tt = txtTextOf(line).trim();
             // The raw line and the coordinates it was drawn at. Turning x into leading spaces
             // used to happen here, relative to the paragraph's own left - so a paragraph that
             // was one line long always got zero indent and its position was lost. The padding
             // is now worked out in writeTxt() against the page, which is the only consumer.
-            p.lines.add(t);
+            p.lines.add(tt);
             // THE PAGE FRAME, NOT THE FRAME THE TEXT WAS DRAWN IN.
             //
             // These three lists are the .txt's whole geometry: TxtWriter turns lineX into

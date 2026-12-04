@@ -1,57 +1,106 @@
-# Fixer report - 2026-12-05 01:58
+# Fixer report - 2026-12-05 04:00
 
 ```
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 01:58 → 02:45 IST · 46 min**
+**05 Dec 2026 · slot 04:00 → running IST · 0 min**
 
-> **eq-display-02** improved — 2.00 → 1.00. Corpus ratchet clean across 244 documents.
+> No change was kept this run. The numbers below say what was tried.
 
 ## Clean count
 
 | | |
 |---|---:|
-| **Documents clean in Google** | **70** |
+| **Documents clean in Google** | **71** |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **35** documents - one class fix finishes each outright |
+| **1 check from clean** | **34** documents - one class fix finishes each outright |
 | 2 checks from clean | 32 documents |
 | 3 or more | 99 documents |
 
 ## Progress
 
-| Check-instances passing | **8136** of 8638 (94.2%) on 199 documents |
-| Check-instances still failing | **502** |
-| Kept attempts vs documents clean | **8** classes with a kept attempt, **70** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **14** of those 70 were scored on the full 47-check set; the other 56 carry a verdict from an older, smaller set |
+| Check-instances passing | **9671** of 10283 (94.0%) on 236 documents |
+| Check-instances still failing | **612** |
+| Kept attempts vs documents clean | **8** classes with a kept attempt, **71** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **14** of those 71 were scored on the full 47-check set; the other 57 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 1 vs ATTEMPTS.json history 3; .txt age: measured 8.4 h ago vs nothing re-measures it on a schedule; subagents: 4 deployed vs no FINDINGS filename carries 6RNQVPVEAE92H973, 4CDHH6Y4KB97382V - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **5** — 3 attempt(s), 2 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 9.6 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       70 clean of 236 scored in Google;  216 clean of 236 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  216 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **44** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.23%** — mean 6.71 → 7.67 |
 | Regressions | **79** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **60** of the **199** re-measured on this engine - **37** of the 236 scored are still on an older engine, and **10** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 37 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **71** of the **236** re-measured on this engine - **0** of the 236 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **31** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `t13_amount_columns` - taken from the pending list (59 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `t13_amount_columns` by hand instead |
-| Committed | **10** files in 4 commit(s) from `5336438` — ...TE-DOCX-LEG-MEASURED-ON-EA8E0248-05DEC-fixer.md, HANDOFF.json, HANDOFF.md, LAST-MESSAGE.md, REPORT.md, ROUND.json, RUN-HISTORY.json, RUN-LOG.md, RUN.json, TRACE.md |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 02:40 | **kept** | 4/244 | verify_txt.py _ruler(): a ONE-character key has no identity - the same character set in a sentence and standing alone as a display equation pairs one occurrence's x with another's column and joins the |
-| 02:40 | **kept** | 1/244 | verify_txt.py _src_pages(): FreeText/Stamp annotation lines were appended without a 'by' key; b8447c4a's _src_row_count() sorts every line by l['by'] and raises KeyError, which exits 2 and publishes t |
-| 02:42 | **error** | 0/244 | Root cause found and measured, patch built, measured and REFUTED - do not apply. TxtWriter.java:802 pushes a numeric cell right by an amount that depends on the ROW; a patch that makes the displacemen |
+| Working on | `-` - taken from the pending list (56 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
 
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
+
+> The gate is red before this run touched anything, and it is right to be. Five .txt regressions landed
+> on 4 Dec under a `txt` scope. They are two causes, not five, and both are now root-caused with a
+> measured patch - but they are ONE change, and that change is docx-scope, so landing it needs 50 minutes
+> of measurement the slot did not have.
+>
+> 1. THREE DOCUMENTS ARE A VERIFIER DEFECT. `71_invoice_space_aligned_no_rules`,
+> `price-list-2col-dense-right-aligned` and `table-inside-two-column-page` fail `t13_amount_columns`,
+> which demands every amount in a column end at one character column. `TxtWriter.appendTable` enforces
+> `if (col <= end) col = end + 1` so two cells cannot weld; on a proportional face the .txt's character
+> width is wider than the ink, so a row's label can reach the column the figure belongs in and that one
+> figure is separated by exactly one space and lands 1-10 columns right of its siblings. Every deviating
+> row is separated by one space after a non-space; a padded row follows spaces. The predicate cannot tell
+> the writer's mandatory separator from a left-aligned column. Fix: `_amounts_in()` returns `pushed`, and
+> t13 accepts a shared column where every pushed row ends RIGHT of it; lost amounts, amounts ending left
+> of the column and padded columns still fail. `restamp_txt.py --run --report` over 244 documents:
+> 3 newly clean, 2 newly failing, 238 unchanged, `t02_position` stays 100 on all three. The writer
+> alternative - settle a column on its furthest row in four fixed-point passes - also clears t13 on all
+> three but costs `price-list` its t02, 100 -> 82, so it was reverted.
+>
+> 2. TWO DOCUMENTS ARE AN ENGINE DEFECT, and this is the pair that decides the slot. A ticked checkbox
+> draws its tick from a ZapfDingbats face whose appearance stream declares `/Encoding /WinAnsiEncoding` -
+> an encoding ZapfDingbats does not have. WinAnsi reads code 0x33 as "3" and `toUnicode(0x33)` is null, so
+> the model received "3" for a glyph the page draws as U+2713, and `5f025c38` - which made a ticked
+> widget's appearance ink reach the .txt at all - wrote it out: `601_fillable_admission_form` reads
+> `3 Class X marksheet`. The surplus is exactly that character: {'3': 2} on 601, {'3': 5} on the Account
+> form, and the page draws no digit there. t12 is right; the .txt is wrong. The face's own table ships in
+> the AAR: 0x33 -> a19 -> U+2713. Measured with the decode in `PdfToWord.processTextPosition`: 601
+> 6 passed 1 failed -> 9 passed 0 failed; Account form 7 passed 3 failed -> 8 passed 2 failed (t06 and
+> t09, which the baseline already had).
+>
+> THE VERIFIER HALF ALONE IS REFUTED, which is why the pair was not split. With the engine at HEAD, the
+> verifier change makes the same two documents fail MORE: t01_word_accuracy, t03_symbols and
+> t07_symbol_counts, because `glyph_truth()` correctly adds the tick to the SOURCE side while the .txt
+> still carries the WinAnsi "3". The two patches are one change.
+>
+> AND THE ONE CHANGE IS DOCX-SCOPE. `scope.py` says "change outside a known method, model file -> both"
+> for `PdfToWord.java`, so the gate also wants a docx re-measure: convert 244 (~7 min) + score-slice until
+> DONE (~43 min) + rank.py + a docx stamp, about 50 minutes, against 30 left when the pair was ready.
+> Recording `moved` without it is a claim the gate would refuse, so the attempt is a lead with 0 moved.
+>
+> THE SECOND HOLE, AND IT IS WHY A 20-LINE FIX NEEDS 50 MINUTES. `RANKING.csv` is stamped
+> `docx 070054f9fae91c57`; the tree is `ea8e0248e6d72c51`. `5f025c38` changed `PdfToWord.java` at 17:19
+> on 4 Dec and landed under a `txt` scope, so the docx fingerprint moved and nothing re-measured the docx
+> table. `regress.py --check` skips the docx stamp whenever `scope.py` returns `txt`, so it has been
+> invisible for three commits. Every future both-scope change inherits it.
+>
+> ALSO MEASURED, ALSO NOT LANDABLE. An agent root-caused `18_displacement` - worth 52.9 clean documents,
+> the largest class left - to `DocxWriter.java:7201-7205`: a short row's height shortfall is written into
+> `w:before`, which pins the baseline at the foot of the row instead of the page's own distance below the
+> row's top edge, a constant ~0.25 row-pitch error per row that is why it looks flat across the page.
+> Moving the shortfall to `w:after` takes `bus-timetable-station-left-times-right` from 165 runs outside
+> tolerance to 0 and `price-list` from 238 to 6, but makes `marksheet-subject-left-marks-right` worse,
+> 67 -> 72, in LibreOffice. Not landable as written, and its Google measurement was never taken.
+>
+>
 > Two of the seven txt regressions were not engine defects. The verifier was wrong on both, and fixing
 > it is what this slot spent itself on.
 >
@@ -90,9 +139,9 @@
 > THE GATE IS STILL REFUSING, AND THE REFUSAL IS NOW HONEST. Seven txt regressions became five, all
 > pre-existing engine damage from `b8447c4a` and `5f025c38`:
 >
->     t12_word_invention   601_fillable_admission_form, Account_Opening_Form_Fillable_filled
->     t13_amount_columns   71_invoice_space_aligned_no_rules, price-list-2col-dense-right-aligned,
->                          table-inside-two-column-page
+> t12_word_invention   601_fillable_admission_form, Account_Opening_Form_Fillable_filled
+> t13_amount_columns   71_invoice_space_aligned_no_rules, price-list-2col-dense-right-aligned,
+> table-inside-two-column-page
 >
 > The t12 surplus is the single character `3` - twice on 601, five times on Account - and both are
 > fillable forms, which points at `5f025c38` (widget appearance text into the .txt) and at the source
@@ -131,12 +180,14 @@
 > did not start it: `PdfToWord.java` is inside the DOCX fingerprint, the docx table is already stale on
 > this tree, and landing it needs a docx re-measure as well as a txt one - a full slot, not the tail of
 > this one. Full diagnosis in `FINDINGS/TXT-T12-TICK-IS-A-ZAPFDINGBATS-CODE-5DEC-fixer.md`.
+>
+> Accounts share 25% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **8.4 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **9.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **216** (91.5%) |
 | Failing at least one check | **20** |
@@ -145,29 +196,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `rc2A-01` | find the exception behind error:rc2 on 600_reviewed_ | 02:41 | - | - |
-| `t13A-01` | fix t13_amount_columns on three documents with the p | 02:41 | - | - |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 01:58 → 02:45 · 46 min |
+| Slot window | 04:00 → running · 0 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 32 |
+| Tool beats | 3 |
 | Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#######` |
-| record - attempt, handoff, class rows | **1 min** | `######` |
-| report - the report and the chain | **2 min** | `#########` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -180,7 +220,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 112 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 109 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

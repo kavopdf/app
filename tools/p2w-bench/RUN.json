@@ -1,35 +1,13 @@
 {
- "agents": [
-  {
-   "id": "6RNQVPVEAE92H973M02K1W2889",
-   "outcome": "completed: 36 one-check docs, 18_displacement holds 25 store-wide / 16 on current engine; 61_blank_not_filled needs only a re-collect",
-   "title": "One-check clusters"
-  },
-  {
-   "id": "4CDHH6Y4KB97382V1339EFCQCM",
-   "outcome": "partial: measured all five txt rows on replicas, one guard TxtWriter.java:802 explains the three t13 rows, patch needs per-cell right edges",
-   "title": "Txt regressions"
-  },
-  "rc2A-01",
-  "t13A-01"
- ],
- "attempts": 1,
- "class": "t13_amount_columns",
- "counted": [
-  [
-   "t02_position",
-   4
-  ],
-  [
-   "t12_word_invention",
-   1
-  ]
- ],
- "docs_improved": 5,
- "ended": "02:45",
- "ended_ts": 1796418906.7678366,
- "kept": 2,
- "obstacles_cleared": 1,
- "started": "01:58",
- "started_ts": 1796416111.1658335
+ "started_ts": 1796423440.9141476,
+ "started": "04:00",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
+ "kept": 0,
+ "docs_improved": 0,
+ "agents": [],
+ "obstacles_cleared": 0,
+ "needs_human": 0
 }

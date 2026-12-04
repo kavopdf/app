@@ -1,10 +1,10 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
-  "fixer_doing": "corpus-slice: 130 of 228 converted",
-  "fixer_doing_since": 1796423427.825864,
+  "fixer_doing": "committing t12 + engine-build guard",
+  "fixer_doing_since": 1796426010.434558,
   "fixer_engine_at_claim": "b8447c4a",
-  "fixer_last_beat": 1796412267.9480875,
+  "fixer_last_beat": 1796426010.4345586,
   "fixer_started": 1796423434.2475808,
   "history": [
     {
