@@ -4,12 +4,12 @@
   "share5-regression-root-cause: Explore, read-only, full git history. Asked to root-cause the worst share5 regressions and say whether the baseline row is the error. Returned: one commit 8fb4f503 (ROW_RUNG_UNDER_TW=10) owns all three; table-with-no-header-row is 47/47 in Google on this engine, so the row is closed by measurement, not work."
  ],
  "attempts": 3,
+ "class": "t01_word_accuracy",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
  "started": "17:22",
  "started_ts": 1796385135.3498785,
- "window_for_claim": 1796385135.3498785,
- "class": "t01_word_accuracy"
+ "window_for_claim": 1796385135.3498785
 }
