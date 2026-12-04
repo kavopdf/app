@@ -198,3 +198,4 @@
 | 04 Dec 11:32 | fixer | attempt 18_displacement -> partial (1/? moved) |
 | 04 Dec 12:18 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 04 Dec 12:24 | fixer | attempt 46_text_crossing_rule -> lead (0/? moved) |
+| 04 Dec 12:26 | fixer | slot FORCED released - see INCIDENTS.md for why |
