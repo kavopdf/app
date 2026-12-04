@@ -764,15 +764,42 @@ def _json_run():
 
 def _attempts_this_run():
     """How many attempt lines the trace holds since the last claim."""
+    n = 0
     path = os.path.join(HERE, "TRACE.md")
-    if not os.path.exists(path):
-        return 0
-    n, seen_claim = 0, False
-    for line in open(path, encoding="utf-8"):
-        if "| claim |" in line:
-            n, seen_claim = 0, True
-        elif seen_claim and "| attempt |" in line:
-            n += 1
+    if os.path.exists(path):
+        seen_claim = False
+        for line in open(path, encoding="utf-8"):
+            if "| claim |" in line:
+                n, seen_claim = 0, True
+            elif seen_claim and "| attempt |" in line:
+                n += 1
+    # THE LEDGER. This read TRACE.md only, so a run that recorded its attempts through attempt.py -
+    # which writes ATTEMPTS.json, the store every other tool reads - was told it had recorded none
+    # and could not release the slot. Measured 04 Dec: --release-fixer refused three times with
+    # "this run has recorded no attempt at all" while ATTEMPTS.json held two attempts for the run.
+    # The trace also only counts attempts that come AFTER a claim line, so a run that recorded them
+    # first is invisible too. Two stores describe one quantity; ask both and take the larger. A
+    # store nobody wrote is not evidence that nothing happened.
+    try:
+        import json as _j, time as _t
+        d = _j.load(open(os.path.join(HERE, "ATTEMPTS.json"), encoding="utf-8"))
+        cur = _j.load(open(os.path.join(HERE, "RUN.json"), encoding="utf-8"))
+        st = cur.get("started_ts") or 0
+        en = cur.get("ended_ts") or 9e18
+        k = 0
+        for rec in d.values():
+            if not isinstance(rec, dict):
+                continue
+            for x in (rec.get("history") or []):
+                try:
+                    ts = _t.mktime(_t.strptime(str(x.get("at") or ""), "%Y-%m-%d %H:%M")) - 19800
+                except Exception:
+                    continue
+                if st - 60 <= ts <= en + 60:
+                    k += 1
+        n = max(n, k)
+    except Exception:
+        pass
     return n
 
 
@@ -891,7 +918,9 @@ def release(name, force=False):
         # audit, which ran the command the error message recommends and watched it fail.
 
         if done < 3 and not force:
-            print("refused: this run has recorded no attempt at all.")
+            # NAME THE COUNT. "no attempt at all" printed for done=1 and done=2 as well, so a
+            # run holding two attempts was told it held none and went looking for the wrong fault.
+            print("refused: this run has recorded %d attempt(s); the release gate wants 3." % done)
             print("An attempt is a patch, a measurement and a line in ATTEMPTS.json - or an honest")
             print("'error' because the root cause was not found. Any of those counts.")
             print("Nothing recorded means the slot produced nothing. Go back to STEP 2, take an")
