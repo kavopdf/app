@@ -3831,3 +3831,8 @@
 {"t": 1796343321.7640197, "ist": "05:45:21", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796343322.1457815, "ist": "05:45:22", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796343324.2494118, "ist": "05:45:24", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796343341.3774981, "ist": "05:45:41", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796343344.0202298, "ist": "05:45:44", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796343346.4346313, "ist": "05:45:46", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796343346.848498, "ist": "05:45:46", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796343349.0159113, "ist": "05:45:49", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
