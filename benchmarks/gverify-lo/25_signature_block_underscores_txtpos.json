@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/25_signature_block_underscores_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-03b3t9hu/25_signature_block_underscores_txtpos.pdf",
+  "render": "/scratch/tmp/lo-one-a49iqy28/25_signature_block_underscores_txtpos.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,33 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 39
+        "runs_matched": 39,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 39,
+            "n_out": 2,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 6.71,
+            "worst_over_tolerance": 2.26
+          }
+        ],
+        "n_out": 2,
+        "out_runs": [
+          {
+            "abs_pt": 6.71,
+            "dy": 6.71,
+            "size": 8.5,
+            "text": "Authorised Signatory"
+          },
+          {
+            "abs_pt": 6.71,
+            "dy": 6.71,
+            "size": 8.5,
+            "text": "Authorised Signatory"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -255,5 +281,5 @@
   },
   "document": "25_signature_block_underscores_txtpos",
   "source_file": "/scratch/work/p2w/corpus/25_signature_block_underscores_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-03b3t9hu/25_signature_block_underscores_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-a49iqy28/25_signature_block_underscores_txtpos.pdf"
 }

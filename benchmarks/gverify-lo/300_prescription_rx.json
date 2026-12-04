@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/300_prescription_rx.pdf",
-  "render": "/scratch/tmp/lo-one-liph2fh6/300_prescription_rx.pdf",
+  "render": "/scratch/tmp/lo-one-_3yj367q/300_prescription_rx.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -61,7 +61,69 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 50
+        "runs_matched": 50,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 50,
+            "n_out": 8,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 4.7,
+            "worst_over_tolerance": 1.58
+          }
+        ],
+        "n_out": 8,
+        "out_runs": [
+          {
+            "abs_pt": 4.7,
+            "dy": 4.7,
+            "size": 8.5,
+            "text": "ANANYA RAO"
+          },
+          {
+            "abs_pt": 4.7,
+            "dy": 4.7,
+            "size": 8.5,
+            "text": "34 / F"
+          },
+          {
+            "abs_pt": 4.7,
+            "dy": 4.7,
+            "size": 8.5,
+            "text": "18-03-2024"
+          },
+          {
+            "abs_pt": 4.7,
+            "dy": 4.7,
+            "size": 8.5,
+            "text": "MRN-2024-008871"
+          },
+          {
+            "abs_pt": 2.7,
+            "dy": 2.7,
+            "size": 7.0,
+            "text": "NAME"
+          },
+          {
+            "abs_pt": 2.7,
+            "dy": 2.7,
+            "size": 7.0,
+            "text": "AGE / SEX"
+          },
+          {
+            "abs_pt": 2.7,
+            "dy": 2.7,
+            "size": 7.0,
+            "text": "DATE"
+          },
+          {
+            "abs_pt": 2.7,
+            "dy": 2.7,
+            "size": 7.0,
+            "text": "UHID"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -281,5 +343,5 @@
   },
   "document": "300_prescription_rx",
   "source_file": "/scratch/work/p2w/corpus/300_prescription_rx.pdf",
-  "render_file": "/scratch/tmp/lo-one-liph2fh6/300_prescription_rx.pdf"
+  "render_file": "/scratch/tmp/lo-one-_3yj367q/300_prescription_rx.pdf"
 }

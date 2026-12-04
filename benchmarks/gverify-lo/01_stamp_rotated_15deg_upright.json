@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/01_stamp_rotated_15deg_upright.pdf",
-  "render": "/scratch/tmp/lo-one-1y5haspm/01_stamp_rotated_15deg_upright.pdf",
+  "render": "/scratch/tmp/lo-one-w6n6xguw/01_stamp_rotated_15deg_upright.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -8,7 +8,7 @@
     "35_rotation",
     "59_shape_anchor"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -62,7 +62,201 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 83
+        "runs_matched": 83,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 81,
+            "n_out": 30,
+            "budget": 5,
+            "every_run_out": false,
+            "worst_pt": 4.06,
+            "worst_over_tolerance": 1.36
+          }
+        ],
+        "n_out": 30,
+        "out_runs": [
+          {
+            "abs_pt": 4.06,
+            "dy": 4.06,
+            "size": 8.5,
+            "text": "5"
+          },
+          {
+            "abs_pt": 4.06,
+            "dy": 4.06,
+            "size": 8.5,
+            "text": "Freight and handling \u2014 Bengaluru to Coim"
+          },
+          {
+            "abs_pt": 4.06,
+            "dy": 4.06,
+            "size": 8.5,
+            "text": "9965"
+          },
+          {
+            "abs_pt": 4.06,
+            "dy": 4.06,
+            "size": 8.5,
+            "text": "1"
+          },
+          {
+            "abs_pt": 4.06,
+            "dy": 4.06,
+            "size": 8.5,
+            "text": "640.00"
+          },
+          {
+            "abs_pt": 4.06,
+            "dy": 4.06,
+            "size": 8.5,
+            "text": "640.00"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "Sl"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "Description of Goods"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "HSN"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "Qty"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "Rate"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "Amount"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "2"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "Hex Nut M10, IS 1367 Cl. 8, HDG"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "7318"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "1,200"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "3.20"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "3,840.00"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "3"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "Spring Washer M10, IS 3063"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "7318"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "900"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "2.10"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "1,890.00"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "4"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "Plain Washer M10, IS 2016"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "7318"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "900"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "1.05"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": 3.26,
+            "size": 8.5,
+            "text": "945.00"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -257,5 +451,5 @@
   },
   "document": "01_stamp_rotated_15deg_upright",
   "source_file": "/scratch/work/p2w/corpus/01_stamp_rotated_15deg_upright.pdf",
-  "render_file": "/scratch/tmp/lo-one-1y5haspm/01_stamp_rotated_15deg_upright.pdf"
+  "render_file": "/scratch/tmp/lo-one-w6n6xguw/01_stamp_rotated_15deg_upright.pdf"
 }

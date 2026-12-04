@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/04_stamp_180deg_upside_down.pdf",
-  "render": "/scratch/tmp/lo-one-f6wuxzmp/04_stamp_180deg_upside_down.pdf",
+  "render": "/scratch/tmp/lo-one-c1o8hhei/04_stamp_180deg_upside_down.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -8,7 +8,7 @@
     "35_rotation",
     "59_shape_anchor"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -62,7 +62,123 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 50
+        "runs_matched": 50,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 50,
+            "n_out": 17,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 10.89,
+            "worst_over_tolerance": 2.42
+          }
+        ],
+        "n_out": 17,
+        "out_runs": [
+          {
+            "abs_pt": 10.89,
+            "dy": 10.89,
+            "size": 17.0,
+            "text": "DUPLICATE ISSUED"
+          },
+          {
+            "abs_pt": 10.84,
+            "dy": 10.84,
+            "size": 17.0,
+            "text": "CANCELLED"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": 3.51,
+            "size": 9.0,
+            "text": "1"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": 3.51,
+            "size": 9.0,
+            "text": "Tuition Fee \u2014 III Semester"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": 3.51,
+            "size": 9.0,
+            "text": "58,750.00"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": 3.51,
+            "size": 9.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": 3.51,
+            "size": 9.0,
+            "text": "University Fee (VTU)"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": 3.51,
+            "size": 9.0,
+            "text": "6,120.00"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": 3.51,
+            "size": 9.0,
+            "text": "3"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": 3.51,
+            "size": 9.0,
+            "text": "Laboratory and Library Fee"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": 3.51,
+            "size": 9.0,
+            "text": "8,400.00"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": 3.51,
+            "size": 9.0,
+            "text": "4"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": 3.51,
+            "size": 9.0,
+            "text": "Sports and Cultural Fee"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": 3.51,
+            "size": 9.0,
+            "text": "1,500.00"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": 3.51,
+            "size": 9.0,
+            "text": "5"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": 3.51,
+            "size": 9.0,
+            "text": "Examination Fee \u2014 CIE"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": 3.51,
+            "size": 9.0,
+            "text": "2,250.00"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -257,5 +373,5 @@
   },
   "document": "04_stamp_180deg_upside_down",
   "source_file": "/scratch/work/p2w/corpus/04_stamp_180deg_upside_down.pdf",
-  "render_file": "/scratch/tmp/lo-one-f6wuxzmp/04_stamp_180deg_upside_down.pdf"
+  "render_file": "/scratch/tmp/lo-one-c1o8hhei/04_stamp_180deg_upside_down.pdf"
 }

@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/22_invoice_four_columns_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-f3ap2mwb/22_invoice_four_columns_txtpos.pdf",
+  "render": "/scratch/tmp/lo-one-3sruy0xp/22_invoice_four_columns_txtpos.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,93 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 71
+        "runs_matched": 71,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 71,
+            "n_out": 12,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 4.01,
+            "worst_over_tolerance": 1.21
+          }
+        ],
+        "n_out": 12,
+        "out_runs": [
+          {
+            "abs_pt": 4.01,
+            "dy": 4.01,
+            "size": 9.5,
+            "text": "SGST @ 9%"
+          },
+          {
+            "abs_pt": 4.01,
+            "dy": 4.01,
+            "size": 9.5,
+            "text": "19,689.30"
+          },
+          {
+            "abs_pt": 4.01,
+            "dy": 4.01,
+            "size": 9.5,
+            "text": "CGST @ 9%"
+          },
+          {
+            "abs_pt": 4.01,
+            "dy": 4.01,
+            "size": 9.5,
+            "text": "19,689.30"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "Dust free chalk, box of fifty pieces"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "90"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "58.00"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "5,220.00"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "White board marker, assorted colours, pa"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "60"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "148.00"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "8,880.00"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -255,5 +341,5 @@
   },
   "document": "22_invoice_four_columns_txtpos",
   "source_file": "/scratch/work/p2w/corpus/22_invoice_four_columns_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-f3ap2mwb/22_invoice_four_columns_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-3sruy0xp/22_invoice_four_columns_txtpos.pdf"
 }

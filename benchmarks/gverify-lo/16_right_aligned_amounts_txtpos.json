@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/16_right_aligned_amounts_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-uilruvtf/16_right_aligned_amounts_txtpos.pdf",
+  "render": "/scratch/tmp/lo-one-8m4w12d0/16_right_aligned_amounts_txtpos.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,111 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 64
+        "runs_matched": 64,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 64,
+            "n_out": 15,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 3.71,
+            "worst_over_tolerance": 1.18
+          }
+        ],
+        "n_out": 15,
+        "out_runs": [
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "29-05-2025"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "RTGS received"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "90,000.00"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "55,404.95"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "01-04-2025"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "Opening balance b/f"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "84,210.55"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "12-04-2025"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "NEFT received UTR NUCB2524 1180"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "50,000.00"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "98,490.55"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "26-04-2025"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "Cheque 447102 cleared"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "35,000.00"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "85,330.55"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -255,5 +359,5 @@
   },
   "document": "16_right_aligned_amounts_txtpos",
   "source_file": "/scratch/work/p2w/corpus/16_right_aligned_amounts_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-uilruvtf/16_right_aligned_amounts_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-8m4w12d0/16_right_aligned_amounts_txtpos.pdf"
 }

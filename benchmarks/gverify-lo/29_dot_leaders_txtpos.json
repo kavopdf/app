@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/29_dot_leaders_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-b87d0gqg/29_dot_leaders_txtpos.pdf",
+  "render": "/scratch/tmp/lo-one-74smlyn5/29_dot_leaders_txtpos.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,23 @@
         "worst_dy": 3.9,
         "med_dx": 0.1,
         "bad_pages": [],
-        "runs_matched": 52
+        "runs_matched": 52,
+        "pages": [],
+        "n_out": 0,
+        "out_runs": [
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.5,
+            "text": "SGST @ 2.5%"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.5,
+            "text": "24.94"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -251,5 +267,5 @@
   },
   "document": "29_dot_leaders_txtpos",
   "source_file": "/scratch/work/p2w/corpus/29_dot_leaders_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-b87d0gqg/29_dot_leaders_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-74smlyn5/29_dot_leaders_txtpos.pdf"
 }

@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/10_stamp_as_image.pdf",
-  "render": "/scratch/tmp/lo-one-yt0_v1jq/10_stamp_as_image.pdf",
+  "render": "/scratch/tmp/lo-one-ll_xdr5q/10_stamp_as_image.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -61,7 +61,201 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 52
+        "runs_matched": 52,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 52,
+            "n_out": 30,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 4.26,
+            "worst_over_tolerance": 1.43
+          }
+        ],
+        "n_out": 30,
+        "out_runs": [
+          {
+            "abs_pt": 4.26,
+            "dy": 4.26,
+            "size": 8.5,
+            "text": "6"
+          },
+          {
+            "abs_pt": 4.26,
+            "dy": 4.26,
+            "size": 8.5,
+            "text": "Diesel storage tank 200 litres with stan"
+          },
+          {
+            "abs_pt": 4.26,
+            "dy": 4.26,
+            "size": 8.5,
+            "text": "2"
+          },
+          {
+            "abs_pt": 4.26,
+            "dy": 4.26,
+            "size": 8.5,
+            "text": "6,750.00"
+          },
+          {
+            "abs_pt": 4.26,
+            "dy": 4.26,
+            "size": 8.5,
+            "text": "13,500.00"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Sl"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Item description"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Qty"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Rate"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Amount"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "2"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Change-over switch 63A, 4-pole, manual"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "2"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "8,400.00"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "16,800.00"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "3"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Earthing kit with chemical earthing elec"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "4"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "4,250.00"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "17,000.00"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "4"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Installation and commissioning charges"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "1"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "12,000.00"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "12,000.00"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "5"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Annual maintenance contract, first year"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "1"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "9,600.00"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "9,600.00"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -256,5 +450,5 @@
   },
   "document": "10_stamp_as_image",
   "source_file": "/scratch/work/p2w/corpus/10_stamp_as_image.pdf",
-  "render_file": "/scratch/tmp/lo-one-yt0_v1jq/10_stamp_as_image.pdf"
+  "render_file": "/scratch/tmp/lo-one-ll_xdr5q/10_stamp_as_image.pdf"
 }

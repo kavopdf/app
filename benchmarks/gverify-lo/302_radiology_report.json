@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/302_radiology_report.pdf",
-  "render": "/scratch/tmp/lo-one-3iqp8s72/302_radiology_report.pdf",
+  "render": "/scratch/tmp/lo-one-5q31wdew/302_radiology_report.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,45 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 33
+        "runs_matched": 33,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 33,
+            "n_out": 4,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 3.9,
+            "worst_over_tolerance": 1.31
+          }
+        ],
+        "n_out": 4,
+        "out_runs": [
+          {
+            "abs_pt": 3.9,
+            "dy": 3.9,
+            "size": 8.5,
+            "text": "ANANYA RAO"
+          },
+          {
+            "abs_pt": 3.9,
+            "dy": 3.9,
+            "size": 8.5,
+            "text": "34 / F"
+          },
+          {
+            "abs_pt": 3.9,
+            "dy": 3.9,
+            "size": 8.5,
+            "text": "18-03-2024"
+          },
+          {
+            "abs_pt": 3.9,
+            "dy": 3.9,
+            "size": 8.5,
+            "text": "RAD-2024-1187"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -255,5 +293,5 @@
   },
   "document": "302_radiology_report",
   "source_file": "/scratch/work/p2w/corpus/302_radiology_report.pdf",
-  "render_file": "/scratch/tmp/lo-one-3iqp8s72/302_radiology_report.pdf"
+  "render_file": "/scratch/tmp/lo-one-5q31wdew/302_radiology_report.pdf"
 }

@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/14_stamp_chars_positioned_td.pdf",
-  "render": "/scratch/tmp/lo-one-9_5gvmwx/14_stamp_chars_positioned_td.pdf",
+  "render": "/scratch/tmp/lo-one-yntytjgi/14_stamp_chars_positioned_td.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -61,7 +61,201 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 51
+        "runs_matched": 51,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 49,
+            "n_out": 30,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 4.26,
+            "worst_over_tolerance": 1.43
+          }
+        ],
+        "n_out": 30,
+        "out_runs": [
+          {
+            "abs_pt": 4.26,
+            "dy": 4.26,
+            "size": 8.5,
+            "text": "6"
+          },
+          {
+            "abs_pt": 4.26,
+            "dy": 4.26,
+            "size": 8.5,
+            "text": "Salt spray corrosion"
+          },
+          {
+            "abs_pt": 4.26,
+            "dy": 4.26,
+            "size": 8.5,
+            "text": "96 hours, no red rust"
+          },
+          {
+            "abs_pt": 4.26,
+            "dy": 4.26,
+            "size": 8.5,
+            "text": "No red rust"
+          },
+          {
+            "abs_pt": 4.26,
+            "dy": 4.26,
+            "size": 8.5,
+            "text": "Pass"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "1"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Chemical composition (C, Mn, Si)"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "IS 1367 Part 3"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Within limits"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Pass"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "2"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Proof load test"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "8,300 N minimum"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "8,640 N"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Pass"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "3"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Hardness (HRB)"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "70 to 100"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "84"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Pass"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "4"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Zinc coating thickness"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "45 microns minimum"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "52 microns"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Pass"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "5"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Thread gauge \u2014 GO / NO-GO"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "IS 4218"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Accepted"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Pass"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -256,5 +450,5 @@
   },
   "document": "14_stamp_chars_positioned_td",
   "source_file": "/scratch/work/p2w/corpus/14_stamp_chars_positioned_td.pdf",
-  "render_file": "/scratch/tmp/lo-one-9_5gvmwx/14_stamp_chars_positioned_td.pdf"
+  "render_file": "/scratch/tmp/lo-one-yntytjgi/14_stamp_chars_positioned_td.pdf"
 }
