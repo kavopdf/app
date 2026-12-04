@@ -29,7 +29,6 @@
 * Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
 * Nothing needed moving.
 
-
 ## The one thing worth a second look
 
 The trend row did not move. 2026-12-04 is identical to 2026-12-03 in all four columns, and the fixer's
@@ -48,14 +47,14 @@ moved by automation, and the two faults health.py cannot see - a cron enabled bu
 left paused - go unobserved every time this is the only thing watching. The calls that would have been
 made, ids from the brief's table:
 
-    cron(action="list")
-    cron(action="pause",  cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
-    cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+* `cron(action="list")`
+* `cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")`
+* `cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")`
 
 Nothing this pass needed them, because no stage is stopped. This is a missing tool stated plainly, not a
 decision a person has to make.
 
 ## What was not touched
 
-No cron was recreated and no cron id changed. round.py --phase is fix, so the reopen had nothing to reopen. The fixer slot is held by a live run, so it was not released. No engine file, no
-verifier and no past trend row was edited.
+No cron was recreated and no cron id changed. round.py --phase is fix, so the reopen had nothing to reopen. The fixer slot is held by a live run, so
+it was not released. No engine file, no verifier and no past trend row was edited.
