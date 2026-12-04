@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 12:18 → running IST · 7 min**
+**04 Dec 2026 · slot 12:18 → 12:26 IST · 8 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -14,12 +14,13 @@ the ratchet holds it: 1 compared against its high-water mark, 0 fell. `rank.py` 
 `RANKING.csv` without a full per-document measurement (`dist2` is empty on this tree, ~43 min of
 `score-slice.py`), so the clean count above comes from the store, not from the published table.
 
-**The slot was held by a dead run for the first half of it.** `--claim-fixer` refused at 12:01, 12:11 and
-12:19 — "fixer busy, last activity 32/40/41 min ago (stale after 45)". Origin's `ROUND.json` carried
+**The slot was held by a dead run for the first half of this run.** `--claim-fixer` refused at 12:01, 12:11
+and 12:19 — "fixer busy, last activity 32/40/41 min ago (stale after 45)". Origin's `ROUND.json` carried
 `fixer_doing: "report"` and `fixer_last_beat` 11:39:05: the 11:32 run had written and pushed its report
 (`b3830406`) and died before `--release-fixer`, so its claim sat on the slot until the 45-minute window
-closed at 12:24. That is why the slot line above reads 11:32 and not this run's start, and why this run's
-work is measurements and findings rather than an engine change.
+closed at 12:24. The claim only landed at the end of this run, which is why the clock above starts at the
+release and not at this run's first tool call. That window is why the work below is measurements and
+findings rather than an engine change.
 
 **Two agents, deployed first, both returned inside the slot.**
 
@@ -72,7 +73,7 @@ same source PDFs. So "N documents fail exactly one check" is a count of rows, no
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; .txt age: measured 6.7 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 12:18 vs TIMELINE.jsonl records the claim at 10:54, so the window was reset and the duration is short |
+| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; .txt age: measured 6.7 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries 18_dcarrA-02 lan, 18_dsub-construc - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.44%** — mean 6.71 → 7.62 |
@@ -150,9 +151,9 @@ same source PDFs. So "N documents fail exactly one check" is a count of rows, no
 
 | | |
 |:--|:--|
-| Slot window | 12:18 → running · 7 min |
+| Slot window | 12:18 → 12:26 · 8 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 7 |
+| Tool beats | 13 |
 | Longest silence | **3.3 min** — from 12:19:26, after `lastmessage.py: running a tool for its numbers` |
 | Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
@@ -162,9 +163,9 @@ same source PDFs. So "N documents fail exactly one check" is a count of rows, no
 
 | Phase | Time | |
 |:--|--:|:--|
-| fix - diagnose and change the engine | **3 min** | `###########` |
+| fix - diagnose and change the engine | **3 min** | `##########` |
 | record - attempt, handoff, class rows | **2 min** | `#######` |
-| report - the report and the chain | **1 min** | `####` |
+| report - the report and the chain | **1 min** | `#####` |
 ## Best results this round
 
 | Document | Before | After | Change |
