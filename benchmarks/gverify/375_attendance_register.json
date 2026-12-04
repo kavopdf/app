@@ -2,7 +2,7 @@
  "name": "375_attendance_register",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-04T09:18:42",
+ "at": "2026-12-04T16:18:30",
  "passed": 43,
  "total": 47,
  "failed": [
@@ -274,6 +274,6 @@
    }
   ]
  },
- "engine": "ffc0602ac3221d26",
- "checks": "409363-1796374092"
+ "engine": "070054f9fae91c57",
+ "checks": "409363-1796400011"
 }

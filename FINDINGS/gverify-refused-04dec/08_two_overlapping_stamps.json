@@ -1,0 +1,138 @@
+{
+ "name": "08_two_overlapping_stamps",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-04T16:14:30",
+ "passed": 35,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "13_text_colours",
+  "17_matched_runs",
+  "18_displacement",
+  "35_rotation",
+  "45_char_accuracy",
+  "59_shape_anchor"
+ ],
+ "displacement": {
+  "med_dy": -3.3,
+  "worst_dy": 5.0,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 25,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 25,
+    "n_out": 16,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 5.01,
+    "worst_over_tolerance": 1.68
+   }
+  ],
+  "n_out": 16,
+  "out_runs": [
+   {
+    "abs_pt": 5.01,
+    "dy": -5.01,
+    "size": 8.5,
+    "text": "Cheque / NEFT details: Nagar Urban Co-op"
+   },
+   {
+    "abs_pt": 4.79,
+    "dy": -4.79,
+    "size": 9.0,
+    "text": "Less: Amount paid on 02-09-2025"
+   },
+   {
+    "abs_pt": 4.79,
+    "dy": -4.79,
+    "size": 9.0,
+    "text": "1,50,000.00"
+   },
+   {
+    "abs_pt": 4.79,
+    "dy": -4.79,
+    "size": 9.0,
+    "text": "Balance outstanding"
+   },
+   {
+    "abs_pt": 4.79,
+    "dy": -4.79,
+    "size": 9.0,
+    "text": "1,59,230.40"
+   },
+   {
+    "abs_pt": 4.22,
+    "dy": -4.22,
+    "size": 8.5,
+    "text": "Balance to be settled before 30-09-2025 "
+   },
+   {
+    "abs_pt": 4.04,
+    "dy": -4.04,
+    "size": 9.0,
+    "text": "Less: TDS u/s 194C @ 2%"
+   },
+   {
+    "abs_pt": 4.04,
+    "dy": -4.04,
+    "size": 9.0,
+    "text": "5,624.00"
+   },
+   {
+    "abs_pt": 3.44,
+    "dy": -3.44,
+    "size": 9.0,
+    "text": "Particulars"
+   },
+   {
+    "abs_pt": 3.44,
+    "dy": -3.44,
+    "size": 9.0,
+    "text": "Amount (Rs.)"
+   },
+   {
+    "abs_pt": 3.43,
+    "dy": -3.43,
+    "size": 8.5,
+    "text": "For SRI LAKSHMI FABRICS"
+   },
+   {
+    "abs_pt": 3.42,
+    "dy": -3.42,
+    "size": 8.0,
+    "text": "Accounts Manager"
+   },
+   {
+    "abs_pt": 3.29,
+    "dy": -3.29,
+    "size": 9.0,
+    "text": "Invoice value"
+   },
+   {
+    "abs_pt": 3.29,
+    "dy": -3.29,
+    "size": 9.0,
+    "text": "3,14,854.40"
+   },
+   {
+    "abs_pt": 3.23,
+    "dy": -3.23,
+    "size": 8.0,
+    "text": "Sri Lakshmi Fabrics  \u2022  Receipt SLF/PR/2"
+   },
+   {
+    "abs_pt": 3.23,
+    "dy": -3.23,
+    "size": 8.0,
+    "text": "Page 1"
+   }
+  ]
+ },
+ "engine": "070054f9fae91c57",
+ "checks": "409363-1796400011"
+}

@@ -1,13 +1,11 @@
 {
  "name": "407_id_card_front_back",
  "status": "ok",
- "rc": 1,
- "at": "2026-12-04T06:32:17",
- "passed": 41,
+ "rc": 0,
+ "at": "2026-12-04T16:21:04",
+ "passed": 42,
  "total": 42,
- "failed": [
-  "32_stroke_lines"
- ],
+ "failed": [],
  "displacement": {
   "med_dy": 0.2,
   "worst_dy": 0.5,
@@ -18,6 +16,6 @@
   "n_out": 0,
   "out_runs": []
  },
- "engine": "ffc0602ac3221d26",
- "checks": "403803-1796363578"
+ "engine": "070054f9fae91c57",
+ "checks": "409363-1796400011"
 }

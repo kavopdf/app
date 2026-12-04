@@ -2,15 +2,15 @@
  "name": "363_warranty_card",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-04T04:52:08",
+ "at": "2026-12-04T16:17:02",
  "passed": 41,
  "total": 42,
  "failed": [
   "18_displacement"
  ],
  "displacement": {
-  "med_dy": 0.4,
-  "worst_dy": 3.4,
+  "med_dy": 0.5,
+  "worst_dy": 5.1,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -23,80 +23,80 @@
     "n_out": 11,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 3.38,
-    "worst_over_tolerance": 1.34
+    "worst_pt": 5.14,
+    "worst_over_tolerance": 1.73
    }
   ],
   "n_out": 11,
   "out_runs": [
    {
-    "abs_pt": 3.38,
-    "dy": 3.38,
-    "size": 8.5,
-    "text": "MR-540 / SN-4471A91B"
-   },
-   {
-    "abs_pt": 3.38,
-    "dy": 3.38,
-    "size": 8.5,
-    "text": "18-03-2024"
-   },
-   {
-    "abs_pt": 3.38,
-    "dy": 3.38,
+    "abs_pt": 5.14,
+    "dy": 5.14,
     "size": 8.5,
     "text": "Shreeji Electronics, Bengaluru"
    },
    {
-    "abs_pt": 3.38,
-    "dy": 3.38,
+    "abs_pt": 5.14,
+    "dy": 5.14,
     "size": 8.5,
     "text": "SHE/2024/4471"
    },
    {
-    "abs_pt": 2.81,
-    "dy": -2.81,
+    "abs_pt": 4.88,
+    "dy": 4.88,
+    "size": 8.5,
+    "text": "MR-540 / SN-4471A91B"
+   },
+   {
+    "abs_pt": 4.88,
+    "dy": 4.88,
+    "size": 8.5,
+    "text": "18-03-2024"
+   },
+   {
+    "abs_pt": 3.32,
+    "dy": -3.32,
     "size": 6.0,
     "text": "AFFIX SERIAL NUMBER STICKER"
    },
    {
-    "abs_pt": 2.8,
-    "dy": -2.8,
+    "abs_pt": 3.31,
+    "dy": -3.31,
     "size": 7.0,
     "text": "Scan to register your product online and"
    },
    {
-    "abs_pt": 2.78,
-    "dy": -2.78,
+    "abs_pt": 3.3,
+    "dy": -3.3,
     "size": 7.0,
     "text": "activate the extended warranty."
    },
    {
-    "abs_pt": 2.77,
-    "dy": -2.77,
+    "abs_pt": 3.28,
+    "dy": -3.28,
     "size": 6.0,
     "text": "HERE"
    },
    {
-    "abs_pt": 2.75,
-    "dy": -2.75,
+    "abs_pt": 3.27,
+    "dy": -3.27,
     "size": 6.5,
     "text": "www.meridianappliances.example/register"
    },
    {
-    "abs_pt": 2.71,
-    "dy": -2.71,
+    "abs_pt": 3.22,
+    "dy": -3.22,
     "size": 6.5,
     "text": "Customer care: 1800-123-4471 (toll free)"
    },
    {
-    "abs_pt": 2.69,
-    "dy": -2.69,
+    "abs_pt": 3.2,
+    "dy": -3.2,
     "size": 6.5,
     "text": "Registered office: Plot 14, Peenya Indus"
    }
   ]
  },
- "engine": "ffc0602ac3221d26",
- "checks": "403803-1796359592"
+ "engine": "070054f9fae91c57",
+ "checks": "409363-1796400011"
 }
