@@ -1,9 +1,11 @@
 {
-  "baseline_started": 1796348757.9451175,
+  "baseline_started": 0,
   "classifier_started": 0,
+  "fixer_doing": "p2w.py: scoring Prakashan_Print_Fidelity_Han (6 in this pass)",
+  "fixer_doing_since": 1796348213.9851344,
   "fixer_engine_at_claim": "bfc81901",
-  "fixer_last_beat": 1796347699.5737424,
-  "fixer_started": 0,
+  "fixer_last_beat": 1796348213.985135,
+  "fixer_started": 1796345517.744644,
   "history": [
     {
       "at": "2026-12-01 15:58",
