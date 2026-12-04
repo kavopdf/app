@@ -5099,3 +5099,4 @@
 {"t": 1796385198.8688648, "ist": "17:23:18", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796385199.3272824, "ist": "17:23:19", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796385202.571678, "ist": "17:23:22", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796385486.0451012, "ist": "17:28:06", "ev": "beat", "d": "gverify classify: regenerating capability table from 244 Google + 244 LibreOffice results"}
