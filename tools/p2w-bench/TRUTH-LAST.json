@@ -1,6 +1,14 @@
 {
- "ok": false,
- "refused": "the store is being written right now - 49 record(s) have no timestamp or no status yet",
- "measured_newest": null,
- "at": null
+ "ok": true,
+ "clean": 68,
+ "scored": 236,
+ "failing": 168,
+ "engine": "ffc0602ac3221d26",
+ "records": 244,
+ "txt_clean": 220,
+ "txt_failing": 16,
+ "txt_measured": 236,
+ "txt_unavailable": false,
+ "measured_newest": "2026-12-04 09:18 UTC",
+ "at": "2026-12-04 09:18 UTC"
 }
