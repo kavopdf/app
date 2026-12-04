@@ -56,7 +56,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `03:52` attempt 38 on 60_text_column_right_edge -> lead
 - `03:53` agent deployed: 18ramp / A / 2S96KFRGWH88XAQWHY286CYMZJ - per-row ramp refuted 3 ways /  - 
 - `03:53` agent deployed: 60edge / B / 2NH5PQR5PR8FVA9R3SBM5WEYT3 - 60 right edge root cause /  - 
 - `03:53` agent landed: 18ra-01 /  -> FINDINGS/18ra-01-18-ROW-RAMP-REFUTED-THREE-WAYS-AND-THE-RESIDUAL-IS-ABOVE-THE-TABLE-04DEC-fixer.md
@@ -81,6 +80,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `09:28` attempt 42 on 60_text_column_right_edge -> kept
 - `09:32` agent deployed: 60_text_column_right_edge / right-edge verdict - is 60_text_column_right_edge an engine defect or an instrument false positive on
 - `09:32` agent deployed: 18_displacement / one-check census - which of the two known 18_displacement mechanisms each one-check document carrie
+- `10:21` attempt 43 on 60_text_column_right_edge -> kept
 
 ## Where the rest of the state lives
 

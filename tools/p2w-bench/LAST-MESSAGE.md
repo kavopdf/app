@@ -1,8 +1,8 @@
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 09:59 → running IST · 0 min**
+**04 Dec 2026 · slot 09:59 → running IST · 22 min**
 
-> No change was kept this run. The numbers below say what was tried.
+> **1 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Clean count
 
@@ -23,8 +23,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       64 clean of 236 scored in Google;  220 clean of 236 in txt vs the stores say: ['today       50 clean of 181 scored in Google;  220 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; charter: FIXER-BRIEF says: today       64 clean of 236 scored in Google;  220 clean of 236 in txt vs the stores say: ['today       50 clean of 181 scored in Google;  220 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **1** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.44%** — mean 6.71 → 7.62 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -35,18 +35,27 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (7 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `60_text_column_right_edge` - taken from the pending list (6 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `60_text_column_right_edge` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 10:21 | **kept** | 1/None | The guard's p10-p90 spread test read glyph mix and source justification as a wrap. Replaced with the widest line's own ratio against its face group's median (prediction still uses the median). 313_pow |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
+### The run before this one said
+
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **4.3 h ago** |
+| Measured | **4.6 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -61,12 +70,29 @@
 
 | | |
 |:--|:--|
-| Slot window | 09:59 → running · 0 min |
+| Slot window | 09:59 → running · 22 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 4 |
-| Silences over 2 min | 0 |
+| Tool beats | 30 |
+| Longest silence | **10.7 min** — from 09:59:56, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
+| build - compiling the engine | **2 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **15 min** | `###############` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| other - not attributed to a tool | **2 min** | `##` |
+
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+
+- `gate installed, starting regress check`
+- `guard changed; 313 42/42, 302 still 42/42; running tests`
+- `60_text_column_right_edge -> kept`
 ## Best results this round
 
 | Document | Before | After | Change |

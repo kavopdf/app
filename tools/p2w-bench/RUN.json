@@ -1,13 +1,19 @@
 {
  "agents": [],
- "attempts": 1,
- "class": "",
- "docs_improved": 0,
+ "attempts": 2,
+ "class": "60_text_column_right_edge",
+ "docs_improved": 1,
  "ended": null,
  "ended_ts": null,
- "kept": 0,
+ "kept": 1,
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "09:59",
- "started_ts": 1796358569.4657817
+ "started_ts": 1796358569.4657817,
+ "counted": [
+  [
+   "60_text_column_right_edge",
+   1
+  ]
+ ]
 }

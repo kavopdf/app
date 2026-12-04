@@ -2,22 +2,101 @@
  "name": "363_warranty_card",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-02T23:09:48",
- "passed": 40,
+ "at": "2026-12-04T04:52:08",
+ "passed": 41,
  "total": 42,
  "failed": [
-  "18_displacement",
-  "60_text_column_right_edge"
+  "18_displacement"
  ],
  "displacement": {
-  "med_dy": 0.5,
-  "worst_dy": 5.1,
+  "med_dy": 0.4,
+  "worst_dy": 3.4,
   "med_dx": -0.1,
   "bad_pages": [
    0
   ],
-  "runs_matched": 30
+  "runs_matched": 30,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 30,
+    "n_out": 11,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 3.38,
+    "worst_over_tolerance": 1.34
+   }
+  ],
+  "n_out": 11,
+  "out_runs": [
+   {
+    "abs_pt": 3.38,
+    "dy": 3.38,
+    "size": 8.5,
+    "text": "MR-540 / SN-4471A91B"
+   },
+   {
+    "abs_pt": 3.38,
+    "dy": 3.38,
+    "size": 8.5,
+    "text": "18-03-2024"
+   },
+   {
+    "abs_pt": 3.38,
+    "dy": 3.38,
+    "size": 8.5,
+    "text": "Shreeji Electronics, Bengaluru"
+   },
+   {
+    "abs_pt": 3.38,
+    "dy": 3.38,
+    "size": 8.5,
+    "text": "SHE/2024/4471"
+   },
+   {
+    "abs_pt": 2.81,
+    "dy": -2.81,
+    "size": 6.0,
+    "text": "AFFIX SERIAL NUMBER STICKER"
+   },
+   {
+    "abs_pt": 2.8,
+    "dy": -2.8,
+    "size": 7.0,
+    "text": "Scan to register your product online and"
+   },
+   {
+    "abs_pt": 2.78,
+    "dy": -2.78,
+    "size": 7.0,
+    "text": "activate the extended warranty."
+   },
+   {
+    "abs_pt": 2.77,
+    "dy": -2.77,
+    "size": 6.0,
+    "text": "HERE"
+   },
+   {
+    "abs_pt": 2.75,
+    "dy": -2.75,
+    "size": 6.5,
+    "text": "www.meridianappliances.example/register"
+   },
+   {
+    "abs_pt": 2.71,
+    "dy": -2.71,
+    "size": 6.5,
+    "text": "Customer care: 1800-123-4471 (toll free)"
+   },
+   {
+    "abs_pt": 2.69,
+    "dy": -2.69,
+    "size": 6.5,
+    "text": "Registered office: Plot 14, Peenya Indus"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796251995"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796359592"
 }

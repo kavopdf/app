@@ -391,10 +391,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "21:09",
-   "text": "attempt 214 on 18_displacement -> lead"
-  },
-  {
    "at": "22:56",
    "text": "attempt 215 on 18_displacement -> lead"
   },
@@ -629,6 +625,10 @@
   {
    "at": "09:32",
    "text": "agent deployed: 18_displacement / one-check census - which of the two known 18_displacement mechanisms each one-check document carrie"
+  },
+  {
+   "at": "10:21",
+   "text": "attempt 43 on 60_text_column_right_edge -> kept"
   }
  ],
  "plan": "",
