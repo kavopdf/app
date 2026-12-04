@@ -2164,7 +2164,7 @@
   ]
  },
  "t01_word_accuracy": {
-  "attempts": 25,
+  "attempts": 26,
   "first_seen": null,
   "history": [
    {
@@ -2323,7 +2323,28 @@
     "outcome": "kept",
     "reason": "txt instrument: a ZapfDingbats appearance has no Annex D table and the declaration reads code 0x33 as the digit 3; glyph_truth now contributes nothing for a character drawn through a face with no Anne",
     "total": 214
+   },
+   {
+    "at": "2026-12-04 17:22",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: bound a table's cumulative row excess, with a row-class ceiling"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "Censused the construct independently of the engine: 13 documents carry a zero-advance mark placed ahead of its successor, and 8 of the 16 failing .txt docs are among them (all 7 script-*, plus Prakash",
+    "total": null
    }
+  ],
+  "last": null,
+  "last_engine": "89263eab",
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "Censused the construct independently of the engine: 13 documents carry a zero-advance mark placed ahead of its successor, and 8 of the 16 failing .txt docs are among them (all 7 script-*, plus Prakashan). Instrumented toLines: the wideGap/overlap cut fires at those marks (gap +6.19 / -7.11 pt on script-tamil-01). Wrote the anchor guard (measure from the last advancing glyph, never cut at a zero-advance one), rebuilt, measured: script-tamil-01 t01 60.5 -> 59.7 - REFUTED, reverted, tree clean. The break is downstream of toLines. 18_displacement's standing lead also measured out: already in the tree at DocxWriter:6952-6988.",
+  "reasons": [
+   "Censused the construct independently of the engine: 13 documents carry a zero-advance mark placed ahead of its successor, and 8 of the 16 failing .txt docs are among them (all 7 script-*, plus Prakashan). Instrumented toLines: the wideGap/overlap cut fires at those marks (gap +6.19 / -7.11 pt on script-tamil-01). Wrote the anchor guard (measure from the last advancing glyph, never cut at a zero-advance one), rebuilt, measured: script-tamil-01 t01 60.5 -> 59.7 - REFUTED, reverted, tree clean. The break is downstream of toLines. 18_displacement's standing lead also measured out: already in the tree at DocxWriter:6952-6988."
   ]
  },
  "t02_position": {
