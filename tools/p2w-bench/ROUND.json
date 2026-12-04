@@ -1,11 +1,11 @@
 {
   "baseline_started": 1796402718.1592207,
   "classifier_started": 0,
-  "fixer_doing": "committing report and releasing",
-  "fixer_doing_since": 1796407717.3151278,
+  "fixer_doing": "google probe 341 on current engine",
+  "fixer_doing_since": 1796407772.6170127,
   "fixer_engine_at_claim": "5f025c38",
-  "fixer_last_beat": 1796407717.3151283,
-  "fixer_started": 1796407550.340281,
+  "fixer_last_beat": 1796407772.6170132,
+  "fixer_started": 1796407766.9912806,
   "history": [
     {
       "at": "2026-12-04 22:08",

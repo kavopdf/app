@@ -5703,3 +5703,9 @@
 {"t": 1796407709.133956, "ist": "23:38:29", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796407717.3147893, "ist": "23:38:37", "ev": "beat", "d": "committing report and releasing"}
 {"t": 1796407763.564794, "ist": "23:39:23", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796407766.9909298, "ist": "23:39:26", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1796407767.1024833, "ist": "23:39:27", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796407767.2008767, "ist": "23:39:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796407770.8826547, "ist": "23:39:30", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796407772.6166253, "ist": "23:39:32", "ev": "beat", "d": "google probe 341 on current engine"}
+{"t": 1796407800.5993712, "ist": "23:40:00", "ev": "beat", "d": "attempt.py: recording an attempt"}
