@@ -374,6 +374,130 @@ def _google_store():
     return gv
 
 
+# THE COMMIT THAT STARTED THE RISE, AND WHY IT IS A DATE AND NOT A CLASS.
+# Measured 04 Dec by two independent routes: `git log` on app/.../engine/ between the 15 Nov baseline
+# and HEAD, and a render of the target document at each candidate commit and its parent. Exactly one
+# engine commit raised share5 on the documents at the top of this list - 8fb4f503 (27 Nov), which
+# declares a pitch-bound table row 10 twips (0.5 pt) under its height. Everything between that commit
+# and HEAD moved the same documents by 0.0 to -0.5. So "the last Google verdict taken before 27 Nov
+# 02:13:46 UTC" is a well-defined reference point, and a document's Google verdict can be compared
+# against it without guessing which of 84 documents the rung moved.
+RUNG_CUT = "2026-11-27T02:13:46"
+_PRE_RUNG = None
+
+
+def _google_before_rung():
+    """document -> the last Google verdict committed BEFORE the rung landed.
+
+    WHY THIS EXISTS AND WHY THE EXISTING CHECK WAS NOT ENOUGH. `_google_store()` reads the store as
+    it stands, which holds only each document's LATEST verdict; the history is in git, because every
+    re-measurement rewrites the file. The regression branch above closes a row only when the document
+    is fully CLEAN in Google. That leaves every document that still fails something but has failed
+    nothing NEW: its share5 rose, so it sits at the top of this list, while the renderer the user
+    opens shows it exactly as good as it was before the rise.
+
+    Measured 04 Dec over the 73 share5 regressions: 45 have lost no Google check since the rung, 28
+    have. Cross-checked against an independent reading of the same history by a second agent, which
+    split the top 40 as 15 worse / 13 neutral / 12 better - the same 62% that lost nothing. Working
+    the 45 in share5 order spends a run trading a Google number for a proxy number, which is the
+    trade `regress.py` exists to refuse. So they are moved to the proxy rows, not deleted.
+
+    A ROW IS ONLY CLOSED WHEN THE VERDICT IS COMPARABLE. A check that was not offered cannot be lost,
+    so the reference must have been offered no MORE checks than today; where the universe shrank the
+    row stays work. Where the history cannot be read at all (a shallow clone, no git) this returns {}
+    and every row behaves exactly as it did before - the change can make the list more honest, never
+    blinder.
+    """
+    global _PRE_RUNG
+    if _PRE_RUNG is not None:
+        return _PRE_RUNG
+    _PRE_RUNG = {}
+    try:
+        import subprocess
+        root = os.path.join(HERE, "..", "..")
+        # ONE call for the whole history, date and file list together: a `git show -s` per commit is
+        # 76 more subprocesses and this runs on every pending.py, which many tools call.
+        log = subprocess.run(
+            ["git", "-C", root, "log", "--format=@@%H|%cI", "--name-only", "--",
+             "benchmarks/gverify"], capture_output=True, text=True, timeout=120).stdout
+        # document -> [commit sha, ...] newest first, from the pre-rung commits only
+        touched, cur = {}, None
+        for line in log.splitlines():
+            if line.startswith("@@"):
+                _sha, _, _when = line[2:].strip().partition("|")
+                cur = _sha if _when[:19] < RUNG_CUT else None
+            elif line.strip() and cur:
+                f = line.strip()
+                if f.startswith("benchmarks/gverify/") and f.endswith(".json"):
+                    touched.setdefault(os.path.basename(f)[:-5], []).append(cur)
+        # ONLY THE DOCUMENTS THE CALLER CAN USE. Resolving all 244 costs 244 blob reads for a list
+        # that asks about the share5 regressions; measured 04 Dec, 9.2 s for all of them against
+        # 3.1 s for the ones on this list, on a script several tools call.
+        _wanted = {r["doc"] for r in _regressions()}
+        # ONE blob read per document, not one per (commit, document) pair: take the newest pre-rung
+        # commit that touched the document and read that verdict; fall back only if it is unusable.
+        for doc, shas in touched.items():
+            if doc not in _wanted:
+                continue
+            for sha in shas:
+                blob = subprocess.run(["git", "-C", root, "show", "%s:benchmarks/gverify/%s.json"
+                                       % (sha, doc)], capture_output=True, text=True,
+                                      timeout=60).stdout
+                if not blob.strip():
+                    continue
+                try:
+                    j = json.loads(blob)
+                except Exception:
+                    continue
+                if isinstance(j.get("failed"), list) and (j.get("total") or 0) > 0:
+                    _PRE_RUNG[doc] = j
+                    break
+    except Exception:
+        _PRE_RUNG = {}
+    return _PRE_RUNG
+    _PRE_RUNG = {}
+    try:
+        import subprocess
+        root = os.path.join(HERE, "..", "..")
+        # ONE call for the whole history, date and file list together: a `git show -s` per commit is
+        # 76 more subprocesses and this function runs on every pending.py, which many tools call.
+        log = subprocess.run(
+            ["git", "-C", root, "log", "--format=@@%H|%cI", "--name-only", "--",
+             "benchmarks/gverify"], capture_output=True, text=True, timeout=120).stdout
+        commits, cur = [], None
+        for line in log.splitlines():
+            if line.startswith("@@"):
+                _sha, _, _when = line[2:].strip().partition("|")
+                cur = [_sha, _when, []]
+                commits.append(cur)
+            elif line.strip() and cur is not None:
+                cur[2].append(line.strip())
+        keep = []
+        for sha, when, files in commits:              # newest first
+            if when[:19] < RUNG_CUT:
+                keep.append((sha, files))
+        for sha, files in keep:                       # newest first: first hit wins
+            for f in files:
+                if not f.startswith("benchmarks/gverify/") or not f.endswith(".json"):
+                    continue
+                doc = os.path.basename(f)[:-5]
+                if doc in _PRE_RUNG:
+                    continue
+                blob = subprocess.run(["git", "-C", root, "show", "%s:%s" % (sha, f)],
+                                      capture_output=True, text=True, timeout=60).stdout
+                if not blob.strip():
+                    continue
+                try:
+                    j = json.loads(blob)
+                except Exception:
+                    continue
+                if isinstance(j.get("failed"), list) and (j.get("total") or 0) > 0:
+                    _PRE_RUNG[doc] = j
+    except Exception:
+        _PRE_RUNG = {}
+    return _PRE_RUNG
+
+
 def _page_count_refused():
     """The .docx documents gverify could not compare: the render drew the wrong number of pages.
 
@@ -501,7 +625,7 @@ def collect():
     #     worse. Restoring one is worth more than fixing a class that was never right, because it
     #     returns a document to a state it is known to have reached.
     _gvr = _google_store()
-    _clean_in_google, _dirty_in_google = [], []
+    _clean_in_google, _dirty_in_google, _proxy_since = [], [], []
     for _rg in _regressions():
         _g = _gvr.get(_rg["doc"]) or {}
         _failed = _g.get("failed")
@@ -529,6 +653,26 @@ def collect():
                     "why": "the rise is in the LibreOffice proxy, not in the renderer the user opens; "
                            "the row is closed by that measurement, not by a revert"})
                 continue
+            # NOT CLEAN, BUT HAS IT LOST ANYTHING? The row is the first work in the corpus only if
+            # the renderer the user opens got worse. Compare today's failing set with the last
+            # verdict committed before the rung; a check that passed then and fails now is a loss,
+            # and nothing else is. Measured 04 Dec: 28 of 73 lost a check, 45 lost none.
+            _pre = _google_before_rung().get(_rg["doc"]) or {}
+            if isinstance(_pre.get("failed"), list) and (_pre.get("total") or 0) <= (_total or 0):
+                _lost = sorted(set(_failed) - set(_pre["failed"]))
+                if not _lost:
+                    _proxy_since.append({
+                        "kind": "regression-proxy", "who": _rg["doc"],
+                        "what": "share5 %.2f -> %.2f (+%.2f), but GOOGLE lost no check: %s/%s now "
+                                "against %s/%s before the rung, failing the same or fewer. "
+                                "Do not restore the engine to bring share5 back."
+                                % (_rg["before"], _rg["after"], _rg["delta"],
+                                   _passed if _passed is not None else "?",
+                                   _total if _total is not None else "?",
+                                   _pre.get("passed"), _pre.get("total")),
+                        "why": "the rise is in the LibreOffice proxy, not in the renderer the user "
+                               "opens; the row is closed by that comparison, not by a revert"})
+                    continue
             _dirty_in_google.append({
                 "kind": "regression", "who": _rg["doc"],
                 "what": "share5 %.2f -> %.2f (+%.2f); Google on this engine %s/%s, failing %s"
@@ -547,6 +691,7 @@ def collect():
             "why": "this document was better on 15 Nov - a commit since then made it worse"})
     items.extend(_dirty_in_google)
     items.extend(_clean_in_google)
+    items.extend(_proxy_since)
 
     # 0b. THE .txt HALF'S OWN REGRESSIONS. Separate store, separate baseline, separate rows - a .txt
     #     regression and a .docx regression are fixed by different code, and one number covering both
