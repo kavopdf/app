@@ -1,9 +1,9 @@
 {
-  "baseline_started": 1796399336.7591352,
+  "baseline_started": 1796402678.448368,
   "classifier_started": 0,
-  "fixer_doing": "corpus-slice: 135 of 135 converted",
-  "fixer_doing_since": 1796401609.891301,
-  "fixer_last_beat": 1796401609.8913016,
+  "fixer_doing": "corpus-slice: 90 of 228 converted",
+  "fixer_doing_since": 1796402641.254877,
+  "fixer_last_beat": 1796402641.254878,
   "fixer_started": 1796398134.0542347,
   "history": [],
   "phase": "measure",
