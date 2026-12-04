@@ -1,10 +1,6 @@
 {
- "plan": "",
+ "plan": "18_displacement is now a MEASURED construct, not a mystery: on table-with-no-header-row the failing runs are the running footer (3.99 pt, tolerance 2.24) and the four lowest table rows (2.68-3.18, tolerance 2.59), because ten rows declared at 370 tw lay 18.98 against a page that draws 18.40 and the excess ACCUMULATES. Charging the lower 365-tw rung to four of the ten tall rows takes the document 46/47 -> 47/47 in Google with n_out 28 -> 0 and share@5px 94.31 -> 98.03 (independent metric). Implement that as an engine rule - bound the cumulative excess, do not shift it: when a table's declared heights alternate across >=8 rows and the accumulated excess over the page's own row edges passes ~1.5 pt, charge the lower rung to the next tall row. 320_balance_sheet_statutory is the same shape on two tables: 280 -> 270 tw takes n_out 54 -> 11 against a budget of 4, and the eleven survivors are the SECOND table (rows 16-20, which carry no w:trHeight at all) plus the signature block under it. 60 is CLOSED: the face rename is a regression (0 gain, 7 lose, check 53 reads the declared name), do not reopen it. Arms, numbers and repro: FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md",
  "notes": [
-  {
-   "at": "16:45",
-   "text": "agent deployed: 00_page_count / stamp - is the 08:49 corpus-stamp blocker real, and what does _docx_ok actually do with "
-  },
   {
    "at": "16:45",
    "text": "agent deployed: 18_displacement / census - which open documents are one check from clean, and what does that check measure?"
@@ -240,9 +236,13 @@
   {
    "at": "05:32",
    "text": "attempt 40 on 60_text_column_right_edge -> lead"
+  },
+  {
+   "at": "05:36",
+   "text": "attempt 225 on 18_displacement -> lead"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 2 item(s) you can close - run pending.py and take them in its order before the class below. DECIDE, do not re-measure: 60's mechanism is proven (FINDINGS/FACE-SUBSTITUTION-AND-60-04DEC-fixer.md). The only open question is whether a face change that gains 11.7 pts of share@5px in Google and loses 8% of width in the LibreOffice proxy is a regression at all. If the answer is no: add dejavuserif->Verdana to DocxWriter.BASE14 (DocxWriter.java:7600, two lines, same shape as the Liberation entries), add dejavuserif->verdana to verify_google.SAME_FACE (metric ratio 1.151 vs 1.157 measured), rebuild, probe 302/313/316/321/370 - the five documents blocked by 60 alone - then screen, ratchet, regress. Expect 5 clean documents. If the answer is yes, park 60 with these numbers and take 18_displacement instead: 21 documents are blocked by it alone, four times the leverage.",
+ "next": "18_displacement is a MEASURED construct now, not a mystery. On table-with-no-header-row the failing runs are the running footer (3.99 pt against a 2.24 tolerance) and the four lowest table rows (2.68-3.18 against 2.59), because ten rows declared at 370 tw lay 18.98 pt against a page that draws 18.40 and the excess ACCUMULATES down the table. Charging the lower 365-tw rung to four of the ten tall rows takes it 46/47 -> 47/47 in Google: n_out 28 -> 0, share@5px 94.31 -> 98.03 on the independent ink metric. Implement that as an engine rule - BOUND the cumulative excess, do not shift it: when a table's declared heights alternate across 8 or more rows and the accumulated excess over the page's own row edges passes about 1.5 pt, charge the lower rung to the next tall row. 320_balance_sheet_statutory is the same shape on two tables: 280 -> 270 tw takes n_out 54 -> 11 against a budget of 4, and the eleven survivors are the SECOND table (rows 16-20, which carry no w:trHeight at all) plus the signature block under it. 60 is CLOSED - the face rename is a regression (0 documents gain, 7 lose; check 53 reads the declared name, not the render) - do not reopen it. Arms, numbers and the exact repro: FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md",
  "agents": [
   {
    "id": "corp-01",
@@ -527,7 +527,7 @@
   }
  ],
  "run": {
-  "started": "04:59",
+  "started": "05:36",
   "ended": null,
   "ended_how": null
  },
@@ -633,6 +633,6 @@
    "plan": "18_displacement: build the w:after arm, score it in Google, refuse it on 362, revert, close the !cellPlaced carry-over"
   }
  ],
- "next_class": "",
+ "next_class": "table-with-no-header-row",
  "context": "60_text_column_right_edge is now measured to the bottom. The right edge is set by the FACE Google draws, and nothing else: w:jc (distribute and both), w:ind w:right, a right-aligned w:tabs tab stop and an embedded ECMA-376 font are all inert on import - the tab arrives as U+200B advancing like a space (3.06 pt where 260.06 was needed), and an embedded DejaVuSerif that LibreOffice draws exactly (539.85 pt vs source 538.63) Google draws as ArialMT at 477.66 pt with a byte-identical verdict to the same file with no font parts. Mechanism: Google has no DejaVu Serif and substitutes Arial, 1.151x narrower (fontTools). 58 documents fail 60, 5 are blocked by 60 alone, 29 are DejaVu-dominant. The candidate fix is BASE14 dejavuserif->Verdana: measured in Google it moves 313 from 82.66% to 94.32% share@5px and 321 from 83.18% to 95.17% (page-wide ink, not just the max edge), and it is metric-defensible (Verdana/Arial 1.157 vs DejaVuSerif/Arial 1.151). It is NOT committed because it costs check 53 (which passes the face Google destroys and fails the face Google reproduces) AND because this box has no Verdana: fc-match resolves it to Noto Sans, 8% narrower than DejaVu Serif, so the LibreOffice leg would get worse and regress.py refuses. One w:rFonts string cannot serve two renderers with disjoint font catalogues - that decision is the next run's, and non-negotiable 1 already says Google is the truth."
 }

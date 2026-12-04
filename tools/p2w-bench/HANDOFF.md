@@ -9,10 +9,10 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 04:59 |
+| started | 05:36 |
 | ended | still running |
 | how it ended | - |
-| plan | - |
+| plan | 18_displacement is now a MEASURED construct, not a mystery: on table-with-no-header-row the failing runs are the running footer (3.99 pt, tolerance 2.24) and the four lowest table rows (2.68-3.18, tolerance 2.59), because ten rows declared at 370 tw lay 18.98 against a page that draws 18.40 and the excess ACCUMULATES. Charging the lower 365-tw rung to four of the ten tall rows takes the document 46/47 -> 47/47 in Google with n_out 28 -> 0 and share@5px 94.31 -> 98.03 (independent metric). Implement that as an engine rule - bound the cumulative excess, do not shift it: when a table's declared heights alternate across >=8 rows and the accumulated excess over the page's own row edges passes ~1.5 pt, charge the lower rung to the next tall row. 320_balance_sheet_statutory is the same shape on two tables: 280 -> 270 tw takes n_out 54 -> 11 against a budget of 4, and the eleven survivors are the SECOND table (rows 16-20, which carry no w:trHeight at all) plus the signature block under it. 60 is CLOSED: the face rename is a regression (0 gain, 7 lose, check 53 reads the declared name), do not reopen it. Arms, numbers and repro: FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md |
 
 ## The picture, in the words of the run that left it
 
@@ -20,7 +20,7 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 2 item(s) you can close - run pending.py and take them in its order before the class below. DECIDE, do not re-measure: 60's mechanism is proven (FINDINGS/FACE-SUBSTITUTION-AND-60-04DEC-fixer.md). The only open question is whether a face change that gains 11.7 pts of share@5px in Google and loses 8% of width in the LibreOffice proxy is a regression at all. If the answer is no: add dejavuserif->Verdana to DocxWriter.BASE14 (DocxWriter.java:7600, two lines, same shape as the Liberation entries), add dejavuserif->verdana to verify_google.SAME_FACE (metric ratio 1.151 vs 1.157 measured), rebuild, probe 302/313/316/321/370 - the five documents blocked by 60 alone - then screen, ratchet, regress. Expect 5 clean documents. If the answer is yes, park 60 with these numbers and take 18_displacement instead: 21 documents are blocked by it alone, four times the leverage.
+> 18_displacement is a MEASURED construct now, not a mystery. On table-with-no-header-row the failing runs are the running footer (3.99 pt against a 2.24 tolerance) and the four lowest table rows (2.68-3.18 against 2.59), because ten rows declared at 370 tw lay 18.98 pt against a page that draws 18.40 and the excess ACCUMULATES down the table. Charging the lower 365-tw rung to four of the ten tall rows takes it 46/47 -> 47/47 in Google: n_out 28 -> 0, share@5px 94.31 -> 98.03 on the independent ink metric. Implement that as an engine rule - BOUND the cumulative excess, do not shift it: when a table's declared heights alternate across 8 or more rows and the accumulated excess over the page's own row edges passes about 1.5 pt, charge the lower rung to the next tall row. 320_balance_sheet_statutory is the same shape on two tables: 280 -> 270 tw takes n_out 54 -> 11 against a budget of 4, and the eleven survivors are the SECOND table (rows 16-20, which carry no w:trHeight at all) plus the signature block under it. 60 is CLOSED - the face rename is a regression (0 documents gain, 7 lose; check 53 reads the declared name, not the render) - do not reopen it. Arms, numbers and the exact repro: FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md
 
 ## Agents deployed and not yet accounted for
 
@@ -56,7 +56,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `01:30` agent landed: 04_chars_missing / B -> FINDINGS/ANCHORED-TEXT-BOX-TEXT-IS-INVISIBLE-TO-GOOGLE-04DEC-fixer.md
 - `02:32` attempt 221 on 18_displacement -> lead
 - `02:32` agent deployed: 18_displacement / eng - the exact engine site that emits a text box as an anchor, and the smallest patch
 - `02:32` agent deployed: 18_displacement / census - how many documents become CLEAN if the text-box construct is fixed, and what it 
@@ -81,6 +80,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:35` agent landed: 60_tB-02 /  -> FINDINGS/GOOGLE-FACE-SUBSTITUTION-MAP-04DEC-agentB.md
 - `04:36` attempt 39 on 60_text_column_right_edge -> lead (0/5 moved)
 - `05:32` attempt 40 on 60_text_column_right_edge -> lead
+- `05:36` attempt 225 on 18_displacement -> lead
 
 ## Where the rest of the state lives
 
