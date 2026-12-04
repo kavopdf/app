@@ -10,8 +10,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 05:36 |
-| ended | still running |
-| how it ended | - |
+| ended | 05:45 |
+| how it ended | released |
 | plan | 18_displacement is now a MEASURED construct, not a mystery: on table-with-no-header-row the failing runs are the running footer (3.99 pt, tolerance 2.24) and the four lowest table rows (2.68-3.18, tolerance 2.59), because ten rows declared at 370 tw lay 18.98 against a page that draws 18.40 and the excess ACCUMULATES. Charging the lower 365-tw rung to four of the ten tall rows takes the document 46/47 -> 47/47 in Google with n_out 28 -> 0 and share@5px 94.31 -> 98.03 (independent metric). Implement that as an engine rule - bound the cumulative excess, do not shift it: when a table's declared heights alternate across >=8 rows and the accumulated excess over the page's own row edges passes ~1.5 pt, charge the lower rung to the next tall row. 320_balance_sheet_statutory is the same shape on two tables: 280 -> 270 tw takes n_out 54 -> 11 against a budget of 4, and the eleven survivors are the SECOND table (rows 16-20, which carry no w:trHeight at all) plus the signature block under it. 60 is CLOSED: the face rename is a regression (0 gain, 7 lose, check 53 reads the declared name), do not reopen it. Arms, numbers and repro: FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md |
 
 ## The picture, in the words of the run that left it
