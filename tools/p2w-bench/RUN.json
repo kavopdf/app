@@ -3,12 +3,13 @@
   "tablExplore-01",
   "rungExplore-01"
  ],
- "attempts": 1,
+ "attempts": 2,
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
  "started": "14:24",
  "started_ts": 1796374451.3430579,
- "window_for_claim": 1796374451.3430579
+ "window_for_claim": 1796374451.3430579,
+ "class": "18_displacement"
 }

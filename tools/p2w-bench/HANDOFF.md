@@ -56,7 +56,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `09:28` attempt 42 on 60_text_column_right_edge -> kept
 - `09:32` agent deployed: 60_text_column_right_edge / right-edge verdict - is 60_text_column_right_edge an engine defect or an instrument false positive on
 - `09:32` agent deployed: 18_displacement / one-check census - which of the two known 18_displacement mechanisms each one-check document carrie
 - `10:21` attempt 43 on 60_text_column_right_edge -> kept
@@ -81,6 +80,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `14:20` agent landed: 18_displacement / B -> FINDINGS/AGENTS-GET-NO-REPO-AND-NO-CORPUS-04DEC-fixer.md
 - `14:52` agent deployed: table regression bisect / Explore - which engine commit caused the 68 share5 regressions
 - `14:52` agent deployed: rung gate separator / Explore - what separates the rows the rung helps from the ones it hurts
+- `14:59` attempt 239 on 18_displacement -> lead (0/12 moved)
 
 ## Where the rest of the state lives
 

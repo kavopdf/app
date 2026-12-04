@@ -390,10 +390,6 @@
  "notes": [
   {
    "at": "02:32",
-   "text": "attempt 221 on 18_displacement -> lead"
-  },
-  {
-   "at": "02:32",
    "text": "agent deployed: 18_displacement / eng - the exact engine site that emits a text box as an anchor, and the smallest patch"
   },
   {
@@ -627,6 +623,10 @@
   {
    "at": "14:52",
    "text": "agent deployed: rung gate separator / Explore - what separates the rows the rung helps from the ones it hurts"
+  },
+  {
+   "at": "14:59",
+   "text": "attempt 239 on 18_displacement -> lead (0/12 moved)"
   }
  ],
  "plan": "",
