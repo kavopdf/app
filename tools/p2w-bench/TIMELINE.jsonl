@@ -5672,3 +5672,5 @@
 {"t": 1796407510.9954293, "ist": "23:35:10", "ev": "beat", "d": "corpus-slice: 60 of 73 converted"}
 {"t": 1796407514.5106633, "ist": "23:35:14", "ev": "beat", "d": "corpus-slice: 70 of 73 converted"}
 {"t": 1796407514.6786816, "ist": "23:35:14", "ev": "beat", "d": "corpus-slice: 73 of 73 converted"}
+{"t": 1796407544.822899, "ist": "23:35:44", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796407546.9277601, "ist": "23:35:46", "ev": "beat", "d": "attempt.py: recording an attempt"}
