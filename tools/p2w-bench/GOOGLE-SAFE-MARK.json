@@ -1,20 +1,20 @@
 {
- "at": "recorded by google_safe.py --mark (re-based: 214 -> 243 documents)",
- "corpus_docs": 243,
+ "at": "recorded by google_safe.py --mark (re-based: 243 -> 244 documents)",
+ "corpus_docs": 244,
  "carriers": {
   "w:drawing": 228,
   "wp:anchor": 228,
-  "w:before-any": 243,
-  "w:before-first-para": 230,
-  "w:before-after-pagebreak": 22,
+  "w:before-any": 244,
+  "w:before-first-para": 231,
+  "w:before-after-pagebreak": 23,
   "w:spacing-letter": 26
  },
  "totals": {
   "w:drawing": 13983,
   "wp:anchor": 13983,
-  "w:before-any": 21602,
-  "w:before-first-para": 230,
-  "w:before-after-pagebreak": 58,
+  "w:before-any": 22595,
+  "w:before-first-para": 231,
+  "w:before-after-pagebreak": 357,
   "w:spacing-letter": 397
  }
 }
