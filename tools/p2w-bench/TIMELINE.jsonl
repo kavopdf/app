@@ -3713,3 +3713,37 @@
 {"t": 1796339562.4718432, "ist": "04:42:42", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796339562.8417003, "ist": "04:42:42", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796339564.9498684, "ist": "04:42:44", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796340567.3485215, "ist": "04:59:27", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796340567.5170147, "ist": "04:59:27", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796340567.5850172, "ist": "04:59:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796340569.4280596, "ist": "04:59:29", "ev": "beat", "d": "claimed, reading charter"}
+{"t": 1796340588.1328354, "ist": "04:59:48", "ev": "beat", "d": "checking gate + corpus"}
+{"t": 1796340699.9369748, "ist": "05:01:39", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796340734.9263124, "ist": "05:02:14", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796340737.0191035, "ist": "05:02:17", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796340739.117935, "ist": "05:02:19", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796340794.324785, "ist": "05:03:14", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1796340796.4164882, "ist": "05:03:16", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1796340798.723125, "ist": "05:03:18", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1796340800.8256574, "ist": "05:03:20", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1796340803.0364313, "ist": "05:03:23", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1796340844.8227897, "ist": "05:04:04", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
+{"t": 1796340862.4300244, "ist": "05:04:22", "ev": "beat", "d": "corpus-slice: 110 of 228 converted"}
+{"t": 1796340865.0368001, "ist": "05:04:25", "ev": "beat", "d": "corpus-slice: 120 of 228 converted"}
+{"t": 1796340867.729247, "ist": "05:04:27", "ev": "beat", "d": "corpus-slice: 130 of 228 converted"}
+{"t": 1796340870.626181, "ist": "05:04:30", "ev": "beat", "d": "corpus-slice: 140 of 228 converted"}
+{"t": 1796340991.2445204, "ist": "05:06:31", "ev": "beat", "d": "corpus-slice: 10 of 77 converted"}
+{"t": 1796340992.7381666, "ist": "05:06:32", "ev": "beat", "d": "corpus-slice: 20 of 77 converted"}
+{"t": 1796340994.032776, "ist": "05:06:34", "ev": "beat", "d": "corpus-slice: 30 of 77 converted"}
+{"t": 1796340995.4241114, "ist": "05:06:35", "ev": "beat", "d": "corpus-slice: 40 of 77 converted"}
+{"t": 1796341021.7322628, "ist": "05:07:01", "ev": "beat", "d": "corpus-slice: 50 of 77 converted"}
+{"t": 1796341038.3454428, "ist": "05:07:18", "ev": "beat", "d": "corpus-slice: 60 of 77 converted"}
+{"t": 1796341038.9514146, "ist": "05:07:18", "ev": "beat", "d": "corpus-slice: 70 of 77 converted"}
+{"t": 1796341039.121695, "ist": "05:07:19", "ev": "beat", "d": "corpus-slice: 77 of 77 converted"}
+{"t": 1796341049.376206, "ist": "05:07:29", "ev": "beat", "d": "gate passes, picking class"}
+{"t": 1796341049.7385013, "ist": "05:07:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796341052.1678562, "ist": "05:07:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796342504.0818114, "ist": "05:31:44", "ev": "beat", "d": "agent A: face rename costs 7 docs, converts 60 to 53"}
+{"t": 1796342514.1892388, "ist": "05:31:54", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796342516.251576, "ist": "05:31:56", "ev": "beat", "d": "recording 60 decision"}
+{"t": 1796342522.7774596, "ist": "05:32:02", "ev": "beat", "d": "attempt.py: recording an attempt"}

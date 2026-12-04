@@ -1,8 +1,10 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
+  "fixer_doing": "recording 60 decision",
+  "fixer_doing_since": 1796342516.2519271,
   "fixer_engine_at_claim": "bfc81901",
-  "fixer_last_beat": 1796339457.6575873,
+  "fixer_last_beat": 1796342516.2519279,
   "fixer_started": 1796340563.744778,
   "history": [
     {
