@@ -1,52 +1,8 @@
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 13:46 → running IST · 2 min**
+**04 Dec 2026 · slot 13:55 → running IST · 23 min**
 
 > No change was kept this run. The numbers below say what was tried.
-
-## What this run actually did
-
-**The slot went to `18_displacement` cause A, and it came back with a refutation instead of a change.**
-Twelve documents fail `18_displacement` and nothing else with out-runs 1.02–1.7× their own tolerance, so
-clearing one row finishes the document. Read for the first time this slot, those out-runs are not scattered
-lines: they are **one table row**, every cell at one identical `dy`.
-
-| document | arm | out / budget | worst pt | worst/tol | med dy | Google |
-|:--|:--|--:|--:|--:|--:|:--|
-| `marksheet-university-consolidated` | control, engine as it stands | 16 / 9 | 2.56 | 1.02 | −0.6 | 46/47 |
-| | `-Dp2w.lineRule=auto` | **112 / 9** | 4.8 | 1.90 | −3.0 | 46/47 |
-| `two-tables-stacked-with-no-gap` | control, engine as it stands | 5 / 4 | 2.95 | 1.14 | −1.2 | 46/47 |
-| | `-Dp2w.lineRule=auto` | **12 / 4** | 4.8 | 2.13 | −2.0 | 46/47 |
-
-**The construct the XML points at is refuted.** Every cell paragraph declares `w:line="10"` exact — a
-0.5 pt line box for 7 pt text — so the baseline is carried by `w:before` and the obvious reading is that
-Google clamps that box. The engine's own `auto` construct replaces it with `w:line="240" auto` and pays the
-difference back into `w:before`; it is **7× worse on one document and 2.4× worse on the other, in the same
-direction**. The exact cell box is load-bearing.
-
-**What the failing runs are.** `marksheet`: 8 header cells at −2.56, then 4 more at −2.54 — two header rows,
-and the document is **0.01 pt** over its own tolerance. `two-tables`: the 5 cells of one header row at
-−2.95, **one run** over budget. Both reproduced the store exactly, twice, so the store rows are current.
-
-**The lead, and it is cheap.** `DocxWriter.java:7103-7113` already computes `cellBaseY - rowTopPagePt` —
-the exact 2.5–3.0 pt this residual needs — for the multi-paragraph cell path. The single-paragraph path
-above it does not use it. Written up in
-`FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md` with the falsifier
-(`340_bill_of_lading` must not get worse, `checkbox-mixed-07` must stay at 0 out).
-
-**No engine change was committed, and the reason is the gate, not the slot.** A one-line change on the
-docx side stales all 244 keys and needs the full corpus conversion plus a 43-minute `score-slice.py` before
-`regress.py --check` will pass. That did not fit after the refutation landed; committing it unmeasured is
-the one thing the gate exists to refuse.
-
-**Two agents were deployed in the first ten minutes**, both returned inside the slot and both are in
-`HANDOFF.json`:
-
-| agent | asked | came back |
-|:--|:--|:--|
-| 18_displacement mechanism | is there one engine lever for the 24 solo-18 documents | **no** — three causes, 12 sub-tolerance tail / 8 whole-block offset / 4 ramp; the store holds 24 solo-18, not the 21 three write-ups quote; every prior lever's cost tabulated |
-| non-18 one-check documents | which of `47_margins`, `59_shape_anchor`, `60_text_column_right_edge`, `26_text_overlap` is one lever from clean | **none** — `380` needs a mono-face map that hands it `53_embedded_faces` (net zero, reverted); `purchase-order`'s store row is stale (45/47 fresh vs 46/47 stored, and then two checks away); `79` and `boq-tender` are closed families |
-
 
 ## Clean count
 
@@ -62,13 +18,13 @@ the one thing the gate exists to refuse.
 
 | Check-instances passing | **9648** of 10283 (93.8%) on 236 documents |
 | Check-instances still failing | **635** |
-| Kept attempts vs documents clean | **4** classes with a kept attempt, **53** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Kept attempts vs documents clean | **7** classes with a kept attempt, **53** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **10** of those 53 were scored on the full 47-check set; the other 43 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - .txt age: measured 8.1 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries non-B-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       52 clean of 186 scored in Google;  220 clean of 236 in txt vs the stores say: ['today       53 clean of 187 scored in Google;  220 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 8.6 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       52 clean of 186 scored in Google;  220 clean of 236 in txt vs the stores say: ['today       53 clean of 187 scored in Google;  220 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.44%** — mean 6.71 → 7.62 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -78,16 +34,118 @@ the one thing the gate exists to refuse.
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (1 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - taken from the pending list (1 still open), not a new class |
+
+**Outcome: one measured lead, no document cleaned, `app/` unchanged.** `18_displacement` — the class that
+holds 21 of the 29 documents failing exactly one check.
+
+## What was found
+
+The laid row height is not a continuous function of the declaration. It is a staircase, and the law is
+exact on four tables in three documents (measured from the exported Google PDF's own geometry, via
+`probe-docx.sh`):
+
+    laid_pt = ( round( declared_pt / 0.75 ) + 1 ) × 0.75
+
+Google rounds the declared `w:trHeight` to whole 96-dpi pixels and then charges one pixel of its own.
+That single sentence explains every "one rung under" measurement in the tree, and why each of them was
+right on some documents and wrong on others.
+
+The six-arm sweep on `320_balance_sheet_statutory` table 1 shows the buckets directly — 250 and 260 lay
+the same 13.50 pt, 280 and 290 lay the same 15.00 pt:
+
+| t0 declared | laid pt | passed | n_out | med dy |
+|--:|--:|:--|--:|--:|
+| 240 | 12.75 | 44/47 | 66 | −11.8 |
+| 250 | 13.50 | 45/47 | 62 | −6.3 |
+| 260 | 13.50 | 45/47 | 62 | −6.3 |
+| **270** | **14.25** | **46/47** | **7** | **+0.4** |
+| 280 | 15.00 | 46/47 | 54 | +7.2 |
+| 290 | 15.00 | 46/47 | 54 | +7.2 |
+
+Inverting the law reproduces, on the engine and with no hand editing, the two edits already known to take
+`320` clean (table 1 → 270 tw, table 2 → 240 tw).
+
+## Why it was not committed
+
+| document | control | with the snap | verdict |
+|:--|:--|:--|:--|
+| `320_balance_sheet_statutory` | 46/47, n_out 54 | 46/47, n_out 9 | big improvement, not clean |
+| `303_discharge_summary` | 46/47, 18 n_out 4 | 46/47, 18 n_out 0, `59_shape_anchor` 0→1 | swaps a check |
+| `341_shipping_manifest` | 46/47, n_out 194 | 46/47, n_out 302, worst 239 pt | much worse |
+
+`341` is the falsifier: a row shortened to 12.75 pt was shortened below what its own content needs, and
+the safety gate I wrote measures the gap under the lowest baseline rather than the content floor. A safe
+landing needs the content floor re-derived in laid pixels as well — a second change on the same loop.
+
+## What this settles
+
+`320`'s table 1 is drawn at 14.0 pt, which is **not a member of the staircase** (13.5 and 14.25 are). Its
+16 rows therefore carry an irreducible +0.25 pt each and the 9 remaining out-runs are exactly that. **No
+per-table constant can finish this document**; the remaining lever is mixing rungs down the table, which
+is the shape the existing `ROW_EXCESS_BUDGET_TW` block already has.
+
+## State
+
+| | |
+|---|---:|
+| Documents clean in Google | **53** |
+| 1 check from clean | **34** |
+| Check-instances passing | **9648** of 10283 |
+| Attempts this run | 2 recorded (1 lead, 0 kept) |
+| Engine | `ffc0602ac3221d26` — tree and engine identical, `measure_gate.py` READY |
+
+Committed: `FINDINGS/18-LAID-HEIGHT-IS-THE-DECLARATION-ROUNDED-TO-PIXELS-04DEC-fixer.md` and the refused
+patch as `FINDINGS/18-SNAP-TO-THE-LAID-RUNG-04DEC-fixer.patch`. Nothing under `app/` changed, so no
+regression is possible from this run; `regress.py --check` was started twice and exceeded the 280 s call
+ceiling both times (it rebuilds the corpus at 240 s a slice) — the gate was not what refused this run.
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 13:46 | **lead** | 0/2 | cause A out-runs are whole table rows (all cells one dy); exact cell line box refuted by p2w.lineRule=auto at 7x worse on marksheet (16->112) and 2.4x on two-tables (5->12); lead is the existing cellB |
+| 14:18 | **lead** | 0/None | measured the laid-height law exactly on four tables (laid_pt = (round(declared/0.75)+1)*0.75) and swept the declaration on 320 table 1 in six Google arms; the snap patch that inverts the law takes 320 |
 
 ## Why nothing moved, in this run's own words
+
+> # Why nothing moved
+>
+> Nothing became clean because the mechanism I found is real and exact, and the patch it implies is
+> unsafe in a way I could see in three arms and could not fix in the time left.
+>
+> I went at `18_displacement` — 21 of the 29 documents that fail exactly one check fail this one, and it is
+> worth 52.1 clean documents. The tree's whole trHeight family is a pile of measured refutations
+> (`18-ROW-RUNG-RUNGS-ARE-COARSE...`, `18-THE-DECLARED-ROW-HEIGHT-IS-NOT-THE-KNOB`,
+> `18-320-IS-TWO-HAND-EDITS...`) because every attempt has been a *constant*: 10 tw here, 30 tw there.
+>
+> So I stopped guessing at the constant and measured the function. Sweeping the declaration on
+> `320_balance_sheet_statutory` table 1 in six Google arms gave pairs of declarations with **identical**
+> render pitch — 250 and 260 both lay 13.50, 280 and 290 both lay 15.00. That is a staircase, and reading
+> the exported geometry of four tables on three documents gave the law exactly, four times over:
+>
+>     laid_pt = ( round( declared_pt / 0.75 ) + 1 ) × 0.75
+>
+> Google rounds the declaration to whole 96-dpi pixels and then charges one pixel. Inverting it gives the
+> declaration that lays any pitch — and for `320` it gives 270 and 240, which are precisely the two hand
+> edits that were already known to take that document clean.
+>
+> The inversion is a 12-line change and it works: `320` goes from `n_out` 54 to 9, `303`'s
+> `18_displacement` from 4 to 0. It also **breaks `341_shipping_manifest`** — 194 out-runs to 302, worst
+> displacement 239 pt — because a row shortened to 12.75 pt was shortened below what its own content needs,
+> and my safety gate measured the wrong thing: the gap under the lowest baseline, not the content floor.
+> On `303` it swaps one check for another (`59_shape_anchor` 0 → 1) as a rule moves 0.75 pt inside a table
+> whose total height did not move.
+>
+> So the answer to "if this works, which documents become CLEAN" is: **none, yet.** `320`'s own pitch,
+> 14.0 pt, is not a member of the staircase at all — the nearest are 13.5 and 14.25 — so its 16 rows carry
+> an irreducible +0.25 pt each, and the 9 out-runs left are exactly that. No per-table constant finishes
+> it; the lever is mixing rungs down the table, which is the shape the existing excess-budget block already
+> has. That is a bounded, arithmetic piece of work now, and it is in the finding.
+>
+> I did not commit the patch. It is saved as `FINDINGS/18-SNAP-TO-THE-LAID-RUNG-04DEC-fixer.patch`, and the
+> next run starts from an exact law instead of a twip to try.
+
+### The run before this one said
 
 > # Why nothing moved
 >
@@ -119,9 +177,8 @@ the one thing the gate exists to refuse.
 > full corpus conversion plus a 43-minute score-slice before the gate will pass, and this slot had 55
 > minutes left when the refutation landed. Committing it unmeasured is the one thing the gate exists to
 > refuse.
-
-### The run before this one said
-
+>
+>
 > Nothing moved because the one construct I could reach is worth exactly one document, and the rule that
 > would reach it cannot be written without a render in the loop.
 >
@@ -153,14 +210,16 @@ the one thing the gate exists to refuse.
 > true for the document and false for the rule, and the next run must not spend another slot re-deriving
 > 320's two numbers — it must design the two-pass pass, or leave `18_displacement` alone and work the 33
 > documents that fail exactly one check of a class that has a one-pass lever.
+>
+> Accounts share 16% of their significant words - a different account (the cut is 50%).
 
-Accounts share 16% of their significant words - a different account (the cut is 50%).
+Accounts share 24% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **8.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -169,19 +228,17 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dA-01` | is there one engine lever for the 24 solo-18 documen | 13:47 | - | not recorded |
-| `non-B-01` | which of 47_margins/59_shape_anchor/60_text_column_r | 13:47 | - | not recorded |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:46 → running · 2 min |
+| Slot window | 13:55 → running · 23 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 16 |
-| Silences over 2 min | 0 |
+| Tool beats | 41 |
+| Longest silence | **4.7 min** — from 14:03:40, after `instrument check: probe-docx on 320 control` |
+| Silences over 2 min | 4 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -189,8 +246,17 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `######` |
-| report - the report and the chain | **1 min** | `################` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `#####` |
+| build - compiling the engine | **5 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **1 min** | `##` |
+| report - the report and the chain | **0 min** | `#` |
+| other - not attributed to a tool | **10 min** | `##########` |
+
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+
+- `instrument check: probe-docx on 320 control`
+- `pitch model validation on 303 and 341`
+- `probing snap arm: 320 and 303`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -203,7 +269,7 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 2 item(s) you can close - run pending.py and take them in its order before the class below. Land nothing new before measuring what 60 now closes at corpus scale. The face-substitution guard in verify_google.py (commit a234812c) took 302, 316, 321 and 370 to CLEAN in Google and cleared 60 on 335, 340, 317, 343 as well - SEVEN documents, measured on the engine's own output, not a probe. It refuses 313 and 301 (their ArialMT groups span 0.803-1.091, not one ratio) and those two are the reason to believe it. NEXT: run the ratchet - attempt.py --class 60_text_column_right_edge --ratchet <docs> - because the guard has never been seen at corpus scale, and re-measure the remaining 60-failing documents (313, 301) plus any of the 227 rows still on the old engine that carry 60. CORRECTION TO THE PREVIOUS HANDOFF: it says '60 is CLOSED - the face rename is a regression - do not reopen it'. The RENAME is still a regression and still closed; the INSTRUMENT is not the rename, and the instrument was wrong: it charged the document for a typeface Google substituted. Do not revert the guard. Its refutation is also measured: word/fontTable.xml declaring DejaVuSerif (family roman, panose1) plus its content-type and rels entries renders the identical ArialMT face list and the identical -68.13 pt, so no .docx construct stops the substitution. SEE FINDINGS/60-FACE-SUBSTITUTION-NOT-COLUMN-MOVE-04DEC-fixer.md.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 2 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

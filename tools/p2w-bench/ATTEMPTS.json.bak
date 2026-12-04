@@ -460,20 +460,9 @@
   ]
  },
  "18_displacement": {
-  "attempts": 236,
+  "attempts": 237,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-03 23:35",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
-    },
-    "moved": 0,
-    "outcome": "error",
-    "reason": "slot mean PLUS ROW_RUNG_UNDER_TW 10->18: table-with-no-header-row declares uniform 350 tw and Google lays n_out 188 (worst 155.7) vs control 28; mobile-bill 96 vs clean. Replicates arm B's 188 exactly",
-    "total": null
-   },
    {
     "at": "2026-12-03 23:37",
     "changed": {
@@ -691,12 +680,24 @@
     "outcome": "lead",
     "reason": "320 is 47/47 with two hand row-height edits (arm D 280->270, arm F +260->240); reproduced control n_out 54 and arm F 47/47 on engine ffc0602. The one-pass rule that would land it is refuted: FOOT_ROOM",
     "total": null
+   },
+   {
+    "at": "2026-12-04 13:46",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: bound a table's cumulative row excess, with a row-class ceiling"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "cause A out-runs are whole table rows (all cells one dy); exact cell line box refuted by p2w.lineRule=auto at 7x worse on marksheet (16->112) and 2.4x on two-tables (5->12); lead is the existing cellB",
+    "total": 2
    }
   ],
   "last": null,
   "last_engine": "89263eab",
   "last_moved": 0,
-  "last_total": 122,
+  "last_total": 2,
   "outcomes": [
    "lead",
    "lead",
@@ -745,13 +746,14 @@
    "lead",
    "lead",
    "partial",
+   "lead",
    "lead"
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
   "parked_at": "02 Dec 10:27",
   "ratchet_at": "04 Dec 11:32",
   "ratchet_docs": 21,
-  "reason": "320 is 47/47 with two hand row-height edits (arm D 280->270, arm F +260->240); reproduced control n_out 54 and arm F 47/47 on engine ffc0602. The one-pass rule that would land it is refuted: FOOT_ROOM_MIN_TW 100->30 takes 303_discharge_summary 46/47 -> 44/47 (46_text_crossing_rule and 59_shape_anchor) and leaves 341 inert 194->194; no constant separates a 0.5 pt/row excess from a 1.0 pt/row excess without a render.",
+  "reason": "cause A out-runs are whole table rows (all cells one dy); exact cell line box refuted by p2w.lineRule=auto at 7x worse on marksheet (16->112) and 2.4x on two-tables (5->12); lead is the existing cellBaseY-rowTopPagePt measurement applied to the single-paragraph cell path",
   "reasons": [
    "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
    "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
@@ -800,7 +802,8 @@
    "The 03 Dec census's clipped-line-box model tested on 8 documents and refuted on three measured in Google: dy is a ramp in page position (303 +0.3->+5.9, 320 +0.2->+20.9, 341 +0.3->-13.0), not the constant 0.86*size offset the model predicts. Source pitch against render pitch: 303 15.00->15.75, 320 14.00->15.00, 341 13.00->13.50, and the drifting lines are table rows whose source pitch IS the trHeight the engine wrote.",
    "Two probe arms on 341 built from its own .docx and measured in Google: trHeight 260->250 and cell w:before 165->150. Both render 13.5 pt row pitch, unchanged from control. Neither knob moves the rendered row height - the row is content-driven in Google. Next knob: w:tblCellMar and the insideH border (sz=3).",
    "Re-measured all 21 documents that fail ONLY 18_displacement in Google on engine ffc0602 (the excess-bound rule 89263eab, never before measured at corpus scale). table-with-no-header-row went 46/47 -> 47/47 CLEAN; the other 20 still fail exactly 18_displacement and nothing else - no regression. Four probe arms on marksheet-university-consolidated show the declared w:trHeight is not the knob: the shipped 350/370 dither (span +4.42 pt) beats uniform 368 (+23.92), uniform 358 (+8.17) and a +8tw dither shift (+14.17).",
-   "320 is 47/47 with two hand row-height edits (arm D 280->270, arm F +260->240); reproduced control n_out 54 and arm F 47/47 on engine ffc0602. The one-pass rule that would land it is refuted: FOOT_ROOM_MIN_TW 100->30 takes 303_discharge_summary 46/47 -> 44/47 (46_text_crossing_rule and 59_shape_anchor) and leaves 341 inert 194->194; no constant separates a 0.5 pt/row excess from a 1.0 pt/row excess without a render."
+   "320 is 47/47 with two hand row-height edits (arm D 280->270, arm F +260->240); reproduced control n_out 54 and arm F 47/47 on engine ffc0602. The one-pass rule that would land it is refuted: FOOT_ROOM_MIN_TW 100->30 takes 303_discharge_summary 46/47 -> 44/47 (46_text_crossing_rule and 59_shape_anchor) and leaves 341 inert 194->194; no constant separates a 0.5 pt/row excess from a 1.0 pt/row excess without a render.",
+   "cause A out-runs are whole table rows (all cells one dy); exact cell line box refuted by p2w.lineRule=auto at 7x worse on marksheet (16->112) and 2.4x on two-tables (5->12); lead is the existing cellBaseY-rowTopPagePt measurement applied to the single-paragraph cell path"
   ],
   "status": "PARKED"
  },
@@ -881,7 +884,7 @@
   "status": "OPEN"
  },
  "32_stroke_lines": {
-  "attempts": 18,
+  "attempts": 19,
   "first_seen": 1794543973.3763752,
   "history": [
    {
@@ -1013,7 +1016,28 @@
     "outcome": "kept",
     "reason": "Google exports the 4.00pt accent strip as a 4.50pt image band; RULE_BAND_REN 4.25 dropped it. Width test made relative for picture bands only; 49_ 41/42 -> 42/42 in Google, other four 32-failures unch",
     "total": 1
+   },
+   {
+    "at": "2026-12-04 13:35",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: bound a table's cumulative row excess, with a row-class ceiling"
+    },
+    "completed": 1,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "A rule inside a rasterised shape is not a band. Google exports the two card boxes of 407 as 320x201 px images at (39.5,69.5)-(280.25,220.25) and (39.5,249.5)-(280.25,400.25); the pixmap is dark 21/255",
+    "total": null
    }
+  ],
+  "last": null,
+  "last_engine": "89263eab",
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "A rule inside a rasterised shape is not a band. Google exports the two card boxes of 407 as 320x201 px images at (39.5,69.5)-(280.25,220.25) and (39.5,249.5)-(280.25,400.25); the pixmap is dark 21/255 along y=70 and x=40 and all eight box sides were counted lost. Pixel fallback for rules the segment reader already called lost: ink within 1.5 pt of the rule's line over 80% of its length, sampled every 0.5 pt. 8 lost -> 0. 407 41/42 -> 42/42 PASS in Google.",
+  "reasons": [
+   "A rule inside a rasterised shape is not a band. Google exports the two card boxes of 407 as 320x201 px images at (39.5,69.5)-(280.25,220.25) and (39.5,249.5)-(280.25,400.25); the pixmap is dark 21/255 along y=70 and x=40 and all eight box sides were counted lost. Pixel fallback for rules the segment reader already called lost: ink within 1.5 pt of the rule's line over 80% of its length, sampled every 0.5 pt. 8 lost -> 0. 407 41/42 -> 42/42 PASS in Google."
   ]
  },
  "44_header_footer": {

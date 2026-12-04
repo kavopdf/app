@@ -6,8 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot || 30 Nov 03:29 | fixer | build-engine | started |
-| 01 Dec 23:24 | fixer | claim | fixer claimed the slot |
-| 01 Dec 23:54 | fixer | attempt | t01_word_accuracy -> kept (1/214 moved) |
 | 01 Dec 23:55 | fixer | attempt | t12_word_invention -> lead (0/214 moved) |
 | 02 Dec 02:01 | ? | attempt | 60_text_column_right_edge -> lead (0/? moved) |
 | 02 Dec 03:24 | fixer | attempt | 60_text_column_right_edge -> lead (0/213 moved) |
@@ -406,3 +404,5 @@
 | 04 Dec 12:18 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 04 Dec 12:24 | fixer | attempt | 46_text_crossing_rule -> lead (0/? moved) |
 | 04 Dec 13:46 | fixer | attempt | 18_displacement -> lead (0/2 moved) |
+| 04 Dec 13:55 | fixer | claim | fixer claimed the slot |
+| 04 Dec 14:18 | fixer | attempt | 18_displacement -> lead (0/? moved) |

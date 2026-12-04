@@ -392,10 +392,6 @@
  "notes": [
   {
    "at": "00:29",
-   "text": "agent deployed: 18_displacement / A - does ROW_RUNG_UNDER_TW 10->0 move the 21 solo-18 documents, and does it survive "
-  },
-  {
-   "at": "00:29",
    "text": "agent deployed: 18_displacement / B - find the within-row baseline offset cause on bus-timetable and price-list"
   },
   {
@@ -629,6 +625,10 @@
   {
    "at": "13:51",
    "text": "pending.py item 1 (18-ROW-RUNG-RUNGS-ARE-COARSE...04DEC-fixer.md) is carry-over from the 12:18 run and is still unlanded: it needs an engine change plus the full 244-key corpus pass (43 min score-slice) before the gate will pass. Not startable in this slot; released with --force for that reason, not for lack of work."
+  },
+  {
+   "at": "14:18",
+   "text": "attempt 238 on 18_displacement -> lead"
   }
  ],
  "plan": "",
