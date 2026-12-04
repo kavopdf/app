@@ -48,3 +48,21 @@ is newer than its inputs - current, not late), fix moving (4 attempts in 3 h, la
    `cron(action="pause", cron_id="<id>")` then `cron(action="resume", cron_id="<id>")`. None of that can run
    here. A stopped stage whose only repair is a cron move stays stopped until a tool that can move crons
    exists on this agent - that is a missing tool, not a decision for a person.
+
+## 04 Dec 2026 - `docs-rank.py` store count moved 244 -> 192 on an unchanged tree
+
+**Open. This one blocks the next run's class choice, not its work.**
+
+Two `docs-rank.py` runs in one slot, on the same tree, with only six `benchmarks/gverify/*.json`
+files rewritten in between, reported `documents in the store 244` and then `192`. The 52 records
+with no `status` field are the difference, and the count now equals `status == "ok"` plus
+`page_count_refused` (184 + 8). The clean headline moved 60 -> 46 with it.
+
+`benchmarks/DOCS-RANKING-GOOGLE.md` is therefore left at HEAD rather than regenerated: publishing
+a table whose population shrank by 52 for a reason this run could not establish is publishing a
+regression. `health.py` will call the table STALE until this is resolved, and that is the correct
+signal.
+
+**To clear it:** decide whether `docs-rank.py` should count all store files or only scored ones,
+write that decision down, then regenerate. `docs-rank.py --verify` passes either way, which is
+why the change went unnoticed.
