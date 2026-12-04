@@ -99,6 +99,12 @@ def describe(now, before):
     L.append("Failing   %d" % now["failing"])
     L.append("Refused   %d" % now["refused_page_count"])
     L.append("Engine    %s" % (now.get("engine", "") or "?")[:8])
+    # A NUMBER THE READER CANNOT RECONCILE IS A NUMBER THEY HAVE TO TRUST. `scored` counts only the
+    # documents on the engine named above; the rest are set aside and were, for one revision of this
+    # format, not printed at all - so the line said "232 scored" against a store that holds 236, and
+    # nothing on the page explained the four. Measured 04 Dec: set_aside_other_engine = 4.
+    if now.get("set_aside_other_engine"):
+        L.append("Set aside %d on another engine" % now["set_aside_other_engine"])
     L.append("Measured  %s (%s min ago)" % (_when, _age))
     if now.get("engine_matches_tree") is False:
         L.append("")
