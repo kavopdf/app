@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/table-with-no-header-row.pdf",
-  "render": "/scratch/tmp/lo-one-23l18dls/table-with-no-header-row.pdf",
+  "render": "/scratch/tmp/lo-one-71ghk7x4/table-with-no-header-row.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": -5.0,
-        "worst_dy": 101.5,
+        "worst_dy": 119.6,
         "med_dx": 0.6,
         "bad_pages": [
           0
@@ -68,8 +68,251 @@
             "n_out": 156,
             "budget": 11,
             "every_run_out": false,
-            "worst_pt": 101.51,
-            "worst_over_tolerance": 39.19
+            "worst_pt": 119.61,
+            "worst_over_tolerance": 46.18
+          }
+        ],
+        "n_out": 156,
+        "out_runs": [
+          {
+            "abs_pt": 119.61,
+            "dy": -119.61,
+            "size": 7.4,
+            "text": "Diesel"
+          },
+          {
+            "abs_pt": 30.61,
+            "dy": -30.61,
+            "size": 7.4,
+            "text": "312"
+          },
+          {
+            "abs_pt": 30.61,
+            "dy": -30.61,
+            "size": 7.4,
+            "text": "2,640"
+          },
+          {
+            "abs_pt": 29.41,
+            "dy": -29.41,
+            "size": 7.4,
+            "text": "164"
+          },
+          {
+            "abs_pt": 29.41,
+            "dy": -29.41,
+            "size": 7.4,
+            "text": "1,480"
+          },
+          {
+            "abs_pt": 28.41,
+            "dy": -28.41,
+            "size": 7.4,
+            "text": "112"
+          },
+          {
+            "abs_pt": 28.41,
+            "dy": -28.41,
+            "size": 7.4,
+            "text": "920"
+          },
+          {
+            "abs_pt": 13.01,
+            "dy": -13.01,
+            "size": 7.4,
+            "text": "30-10-2026"
+          },
+          {
+            "abs_pt": 13.01,
+            "dy": -13.01,
+            "size": 7.4,
+            "text": "Surat"
+          },
+          {
+            "abs_pt": 13.01,
+            "dy": -13.01,
+            "size": 7.4,
+            "text": "Chakan"
+          },
+          {
+            "abs_pt": 13.01,
+            "dy": -13.01,
+            "size": 7.4,
+            "text": "8,302"
+          },
+          {
+            "abs_pt": 13.01,
+            "dy": -13.01,
+            "size": 7.4,
+            "text": "13.6"
+          },
+          {
+            "abs_pt": 12.97,
+            "dy": -12.97,
+            "size": 6.4,
+            "text": "Vehicle log sheet  \u00b7  MH-12-KT-4471  \u00b7  "
+          },
+          {
+            "abs_pt": 12.97,
+            "dy": -12.97,
+            "size": 6.4,
+            "text": "Page 1 of 1"
+          },
+          {
+            "abs_pt": 12.91,
+            "dy": -12.91,
+            "size": 7.0,
+            "text": "Columns, in order: date, from, to, dista"
+          },
+          {
+            "abs_pt": 12.91,
+            "dy": -12.91,
+            "size": 7.4,
+            "text": "Total distance for the month: 3,890 km  "
+          },
+          {
+            "abs_pt": 12.21,
+            "dy": -12.21,
+            "size": 7.4,
+            "text": "29-10-2026"
+          },
+          {
+            "abs_pt": 12.21,
+            "dy": -12.21,
+            "size": 7.4,
+            "text": "Chakan"
+          },
+          {
+            "abs_pt": 12.21,
+            "dy": -12.21,
+            "size": 7.4,
+            "text": "Surat"
+          },
+          {
+            "abs_pt": 12.21,
+            "dy": -12.21,
+            "size": 7.4,
+            "text": "7,990"
+          },
+          {
+            "abs_pt": 12.21,
+            "dy": -12.21,
+            "size": 7.4,
+            "text": "13.4"
+          },
+          {
+            "abs_pt": 11.71,
+            "dy": -11.71,
+            "size": 7.4,
+            "text": "28-10-2026"
+          },
+          {
+            "abs_pt": 11.71,
+            "dy": -11.71,
+            "size": 7.4,
+            "text": "Mumbai"
+          },
+          {
+            "abs_pt": 11.71,
+            "dy": -11.71,
+            "size": 7.4,
+            "text": "Chakan"
+          },
+          {
+            "abs_pt": 11.71,
+            "dy": -11.71,
+            "size": 7.4,
+            "text": "7,678"
+          },
+          {
+            "abs_pt": 11.71,
+            "dy": -11.71,
+            "size": 7.4,
+            "text": "8.8"
+          },
+          {
+            "abs_pt": 11.01,
+            "dy": -11.01,
+            "size": 7.4,
+            "text": "27-10-2026"
+          },
+          {
+            "abs_pt": 11.01,
+            "dy": -11.01,
+            "size": 7.4,
+            "text": "Chakan"
+          },
+          {
+            "abs_pt": 11.01,
+            "dy": -11.01,
+            "size": 7.4,
+            "text": "Mumbai"
+          },
+          {
+            "abs_pt": 11.01,
+            "dy": -11.01,
+            "size": 7.4,
+            "text": "7,516"
+          },
+          {
+            "abs_pt": 11.01,
+            "dy": -11.01,
+            "size": 7.4,
+            "text": "8.6"
+          },
+          {
+            "abs_pt": 10.51,
+            "dy": -10.51,
+            "size": 7.4,
+            "text": "25-10-2026"
+          },
+          {
+            "abs_pt": 10.51,
+            "dy": -10.51,
+            "size": 7.4,
+            "text": "Ahmednagar"
+          },
+          {
+            "abs_pt": 10.51,
+            "dy": -10.51,
+            "size": 7.4,
+            "text": "Chakan"
+          },
+          {
+            "abs_pt": 10.51,
+            "dy": -10.51,
+            "size": 7.4,
+            "text": "7,354"
+          },
+          {
+            "abs_pt": 10.51,
+            "dy": -10.51,
+            "size": 7.4,
+            "text": "6.2"
+          },
+          {
+            "abs_pt": 10.01,
+            "dy": -10.01,
+            "size": 7.4,
+            "text": "24-10-2026"
+          },
+          {
+            "abs_pt": 10.01,
+            "dy": -10.01,
+            "size": 7.4,
+            "text": "Chakan"
+          },
+          {
+            "abs_pt": 10.01,
+            "dy": -10.01,
+            "size": 7.4,
+            "text": "Ahmednagar"
+          },
+          {
+            "abs_pt": 10.01,
+            "dy": -10.01,
+            "size": 7.4,
+            "text": "7,246"
           }
         ]
       }
@@ -291,5 +534,5 @@
   },
   "document": "table-with-no-header-row",
   "source_file": "/scratch/work/p2w/corpus/table-with-no-header-row.pdf",
-  "render_file": "/scratch/tmp/lo-one-23l18dls/table-with-no-header-row.pdf"
+  "render_file": "/scratch/tmp/lo-one-71ghk7x4/table-with-no-header-row.pdf"
 }

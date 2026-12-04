@@ -542,3 +542,25 @@ moved by automation. The exact calls, ids from HEALTH-BRIEF's table:
 This pass needed none of them, because no stage is stopped. It is a missing tool stated plainly, not a
 decision a person has to make - and it means a cron enabled but not firing, or one left paused, stays
 unobserved by any pass that has only this tool list.
+
+## 04 Dec 15:55 IST - the corpus cache can hold a truncated .docx, and it reads as a soffice fault
+
+Measured this pass. `benchmarks/gverify-lo/eq-matrix-05.json` would not refresh: `--lo-stale` reported
+`soffice produced nothing (exit 0: Error: source file could not be loaded)` on two separate passes.
+The cause was not soffice. `/scratch/work/p2w/out/eq-matrix-05.docx` was **656 bytes and not a zip**
+(`unzip -t`: "cannot find zipfile directory"), written by the parallel corpus build; every other .docx
+in that directory is 4 KB or larger.
+
+Re-converting the same PDF with the engine in the tree produced a valid 7174-byte .docx, and the
+LibreOffice half then measured clean on the first attempt. So the failure is a lost write in the
+4-worker build, not the engine and not the renderer.
+
+`corpus-convert.py --status` also read `state: COLD`, `.docx cached: 203` of 244 - the cache was a
+partial build, and 17 pairs could not be re-measured until `--ensure -j 4` finished it (244 in 2.6 min).
+`--lo-stale` iterates only documents whose .docx exists in the cache, so a partial cache silently caps
+the LibreOffice half; it prints `N of M documents` against that same subset and looks complete.
+
+What would overturn this: a cache build that passes `unzip -t` on every output, or a `--status` that
+reports COLD before any measurement rather than after. Neither exists, so the check to run before a
+LibreOffice pass is `corpus-convert.py --status`, and any document that fails to load is re-converted
+once before it is called a renderer fault.

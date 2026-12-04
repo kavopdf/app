@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/table-with-merged-cells.pdf",
-  "render": "/scratch/tmp/lo-one-kllycnzk/table-with-merged-cells.pdf",
+  "render": "/scratch/tmp/lo-one-spub0h3g/table-with-merged-cells.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -70,6 +70,45 @@
             "every_run_out": false,
             "worst_pt": 2.51,
             "worst_over_tolerance": 1.1
+          }
+        ],
+        "n_out": 6,
+        "out_runs": [
+          {
+            "abs_pt": 2.47,
+            "dy": -2.47,
+            "size": 6.4,
+            "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  man"
+          },
+          {
+            "abs_pt": 2.47,
+            "dy": -2.47,
+            "size": 6.4,
+            "text": "Page 1 of 1"
+          },
+          {
+            "abs_pt": 2.41,
+            "dy": -2.41,
+            "size": 6.8,
+            "text": "1.  Headcount includes contract labour d"
+          },
+          {
+            "abs_pt": 2.41,
+            "dy": -2.41,
+            "size": 6.8,
+            "text": "2.  Annual cost includes statutory contr"
+          },
+          {
+            "abs_pt": 2.41,
+            "dy": -2.41,
+            "size": 6.8,
+            "text": "3.  The Q4 figures assume the Chennai se"
+          },
+          {
+            "abs_pt": 2.41,
+            "dy": -2.41,
+            "size": 6.8,
+            "text": "4.  Region totals are merged cells and a"
           }
         ]
       }
@@ -291,5 +330,5 @@
   },
   "document": "table-with-merged-cells",
   "source_file": "/scratch/work/p2w/corpus/table-with-merged-cells.pdf",
-  "render_file": "/scratch/tmp/lo-one-kllycnzk/table-with-merged-cells.pdf"
+  "render_file": "/scratch/tmp/lo-one-spub0h3g/table-with-merged-cells.pdf"
 }

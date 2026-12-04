@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/eq-mixed-06.pdf",
-  "render": "/scratch/tmp/lo-one-766siylb/eq-mixed-06.pdf",
+  "render": "/scratch/tmp/lo-one-bnkvksn5/eq-mixed-06.pdf",
   "passed": 31,
   "total": 42,
   "failed": [
@@ -16,7 +16,7 @@
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -80,6 +80,57 @@
             "every_run_out": false,
             "worst_pt": 27.39,
             "worst_over_tolerance": 9.78
+          }
+        ],
+        "n_out": 8,
+        "out_runs": [
+          {
+            "abs_pt": 27.39,
+            "dy": 27.39,
+            "size": 8.0,
+            "text": "n"
+          },
+          {
+            "abs_pt": 26.12,
+            "dy": 26.12,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 22.96,
+            "dy": 22.96,
+            "size": 10.9,
+            "text": "x"
+          },
+          {
+            "abs_pt": 22.91,
+            "dy": 22.91,
+            "size": 8.0,
+            "text": "ij"
+          },
+          {
+            "abs_pt": 19.86,
+            "dy": 19.86,
+            "size": 10.9,
+            "text": ","
+          },
+          {
+            "abs_pt": 19.86,
+            "dy": 19.86,
+            "size": 10.9,
+            "text": "(5)"
+          },
+          {
+            "abs_pt": 9.33,
+            "dy": 9.33,
+            "size": 10.9,
+            "text": "\u02c6"
+          },
+          {
+            "abs_pt": 4.46,
+            "dy": -4.46,
+            "size": 8.0,
+            "text": "i"
           }
         ]
       }
@@ -287,5 +338,5 @@
   },
   "document": "eq-mixed-06",
   "source_file": "/scratch/work/p2w/corpus/eq-mixed-06.pdf",
-  "render_file": "/scratch/tmp/lo-one-766siylb/eq-mixed-06.pdf"
+  "render_file": "/scratch/tmp/lo-one-bnkvksn5/eq-mixed-06.pdf"
 }

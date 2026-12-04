@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/table-inside-two-column-page.pdf",
-  "render": "/scratch/tmp/lo-one-a45b01ci/table-inside-two-column-page.pdf",
+  "render": "/scratch/tmp/lo-one-z4ql9erh/table-inside-two-column-page.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -70,6 +70,249 @@
             "every_run_out": false,
             "worst_pt": 87.47,
             "worst_over_tolerance": 39.05
+          }
+        ],
+        "n_out": 46,
+        "out_runs": [
+          {
+            "abs_pt": 87.47,
+            "dy": -87.47,
+            "size": 6.4,
+            "text": "Technical note DEG/2026/14  \u00b7  page 1 of"
+          },
+          {
+            "abs_pt": 87.47,
+            "dy": -87.47,
+            "size": 6.4,
+            "text": "Page 1 of 1"
+          },
+          {
+            "abs_pt": 29.45,
+            "dy": -29.45,
+            "size": 7.2,
+            "text": "0.10"
+          },
+          {
+            "abs_pt": 11.55,
+            "dy": -11.55,
+            "size": 7.2,
+            "text": "Merged cell recall"
+          },
+          {
+            "abs_pt": 11.55,
+            "dy": -11.55,
+            "size": 7.2,
+            "text": "61.8"
+          },
+          {
+            "abs_pt": 11.55,
+            "dy": -11.55,
+            "size": 7.2,
+            "text": "72.4"
+          },
+          {
+            "abs_pt": 11.05,
+            "dy": -11.05,
+            "size": 7.2,
+            "text": "Header detection"
+          },
+          {
+            "abs_pt": 11.05,
+            "dy": -11.05,
+            "size": 7.2,
+            "text": "94.0"
+          },
+          {
+            "abs_pt": 11.05,
+            "dy": -11.05,
+            "size": 7.2,
+            "text": "95.5"
+          },
+          {
+            "abs_pt": 10.55,
+            "dy": -10.55,
+            "size": 7.2,
+            "text": "Row boundary"
+          },
+          {
+            "abs_pt": 10.55,
+            "dy": -10.55,
+            "size": 7.2,
+            "text": "0.20"
+          },
+          {
+            "abs_pt": 10.55,
+            "dy": -10.55,
+            "size": 7.2,
+            "text": "88.6"
+          },
+          {
+            "abs_pt": 10.55,
+            "dy": -10.55,
+            "size": 7.2,
+            "text": "93.2"
+          },
+          {
+            "abs_pt": 10.05,
+            "dy": -10.05,
+            "size": 7.2,
+            "text": "Cell position"
+          },
+          {
+            "abs_pt": 10.05,
+            "dy": -10.05,
+            "size": 7.2,
+            "text": "0.25"
+          },
+          {
+            "abs_pt": 10.05,
+            "dy": -10.05,
+            "size": 7.2,
+            "text": "91.2"
+          },
+          {
+            "abs_pt": 10.05,
+            "dy": -10.05,
+            "size": 7.2,
+            "text": "94.8"
+          },
+          {
+            "abs_pt": 9.25,
+            "dy": -9.25,
+            "size": 7.2,
+            "text": "Cell text exact"
+          },
+          {
+            "abs_pt": 9.25,
+            "dy": -9.25,
+            "size": 7.2,
+            "text": "0.35"
+          },
+          {
+            "abs_pt": 9.25,
+            "dy": -9.25,
+            "size": 7.2,
+            "text": "96.4"
+          },
+          {
+            "abs_pt": 9.25,
+            "dy": -9.25,
+            "size": 7.2,
+            "text": "97.1"
+          },
+          {
+            "abs_pt": 9.05,
+            "dy": -9.05,
+            "size": 7.2,
+            "text": "Metric"
+          },
+          {
+            "abs_pt": 9.05,
+            "dy": -9.05,
+            "size": 7.2,
+            "text": "Weight"
+          },
+          {
+            "abs_pt": 9.05,
+            "dy": -9.05,
+            "size": 7.2,
+            "text": "Baseline"
+          },
+          {
+            "abs_pt": 9.05,
+            "dy": -9.05,
+            "size": 7.2,
+            "text": "Current"
+          },
+          {
+            "abs_pt": 7.65,
+            "dy": -7.65,
+            "size": 8.9,
+            "text": "We therefore model the page as a sequenc"
+          },
+          {
+            "abs_pt": 7.65,
+            "dy": -7.65,
+            "size": 8.9,
+            "text": "detected independently; across bands, th"
+          },
+          {
+            "abs_pt": 7.65,
+            "dy": -7.65,
+            "size": 8.9,
+            "text": "Error analysis shows three recurring pat"
+          },
+          {
+            "abs_pt": 7.65,
+            "dy": -7.65,
+            "size": 8.9,
+            "text": "that is visually centred across the page"
+          },
+          {
+            "abs_pt": 7.65,
+            "dy": -7.65,
+            "size": 8.9,
+            "text": "text objects, one per column, which no g"
+          },
+          {
+            "abs_pt": 7.65,
+            "dy": -7.65,
+            "size": 8.9,
+            "text": "the full text width before it will cut a"
+          },
+          {
+            "abs_pt": 7.65,
+            "dy": -7.65,
+            "size": 8.9,
+            "text": "whose rule was drawn as a long thin rect"
+          },
+          {
+            "abs_pt": 7.65,
+            "dy": -7.65,
+            "size": 8.9,
+            "text": "have continued. In practice the detector"
+          },
+          {
+            "abs_pt": 7.65,
+            "dy": -7.65,
+            "size": 8.9,
+            "text": "which defeats the separator detection en"
+          },
+          {
+            "abs_pt": 7.65,
+            "dy": -7.65,
+            "size": 8.9,
+            "text": "The approach has an obvious cost: band b"
+          },
+          {
+            "abs_pt": 7.65,
+            "dy": -7.65,
+            "size": 8.9,
+            "text": "detected reliably, and a false boundary "
+          },
+          {
+            "abs_pt": 7.65,
+            "dy": -7.65,
+            "size": 8.9,
+            "text": "distinguish from ordinary body text. The"
+          },
+          {
+            "abs_pt": 7.65,
+            "dy": -7.65,
+            "size": 8.9,
+            "text": "beside rather than below its figure. The"
+          },
+          {
+            "abs_pt": 7.65,
+            "dy": -7.65,
+            "size": 8.9,
+            "text": "whitespace run of at least 2.4 times the"
+          },
+          {
+            "abs_pt": 7.65,
+            "dy": -7.65,
+            "size": 8.9,
+            "text": "positive rate under three per cent on ou"
           }
         ]
       }
@@ -291,5 +534,5 @@
   },
   "document": "table-inside-two-column-page",
   "source_file": "/scratch/work/p2w/corpus/table-inside-two-column-page.pdf",
-  "render_file": "/scratch/tmp/lo-one-a45b01ci/table-inside-two-column-page.pdf"
+  "render_file": "/scratch/tmp/lo-one-z4ql9erh/table-inside-two-column-page.pdf"
 }

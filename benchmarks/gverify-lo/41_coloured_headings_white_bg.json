@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/41_coloured_headings_white_bg.pdf",
-  "render": "/scratch/tmp/lo-one-chpairhp/41_coloured_headings_white_bg.pdf",
+  "render": "/scratch/tmp/lo-one-w1occ1wa/41_coloured_headings_white_bg.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -70,6 +70,33 @@
             "every_run_out": false,
             "worst_pt": 3.51,
             "worst_over_tolerance": 1.0
+          }
+        ],
+        "n_out": 4,
+        "out_runs": [
+          {
+            "abs_pt": 3.51,
+            "dy": 3.51,
+            "size": 10.0,
+            "text": "Finger millet (ragi), whole, 1 kg"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": 3.51,
+            "size": 10.0,
+            "text": "68.00"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": 3.51,
+            "size": 10.0,
+            "text": "Pearl millet (sajje), 1 kg"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": 3.51,
+            "size": 10.0,
+            "text": "62.00"
           }
         ]
       }
@@ -266,5 +293,5 @@
   },
   "document": "41_coloured_headings_white_bg",
   "source_file": "/scratch/work/p2w/corpus/41_coloured_headings_white_bg.pdf",
-  "render_file": "/scratch/tmp/lo-one-chpairhp/41_coloured_headings_white_bg.pdf"
+  "render_file": "/scratch/tmp/lo-one-w1occ1wa/41_coloured_headings_white_bg.pdf"
 }

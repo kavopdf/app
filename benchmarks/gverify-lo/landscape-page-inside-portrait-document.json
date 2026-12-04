@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/landscape-page-inside-portrait-document.pdf",
-  "render": "/scratch/tmp/lo-one-hgxlyi0f/landscape-page-inside-portrait-document.pdf",
+  "render": "/scratch/tmp/lo-one-oaytmp99/landscape-page-inside-portrait-document.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -70,6 +70,213 @@
             "every_run_out": false,
             "worst_pt": 4.5,
             "worst_over_tolerance": 1.84
+          }
+        ],
+        "n_out": 34,
+        "out_runs": [
+          {
+            "abs_pt": 4.5,
+            "dy": -4.5,
+            "size": 7.0,
+            "text": "Voltage drop is computed at full load on"
+          },
+          {
+            "abs_pt": 4.47,
+            "dy": -4.47,
+            "size": 7.4,
+            "text": "10"
+          },
+          {
+            "abs_pt": 4.47,
+            "dy": -4.47,
+            "size": 7.4,
+            "text": "DG back-up to main panel"
+          },
+          {
+            "abs_pt": 4.47,
+            "dy": -4.47,
+            "size": 7.4,
+            "text": "Incomer 2"
+          },
+          {
+            "abs_pt": 4.47,
+            "dy": -4.47,
+            "size": 7.4,
+            "text": "4C x 120 sq mm"
+          },
+          {
+            "abs_pt": 4.47,
+            "dy": -4.47,
+            "size": 7.4,
+            "text": "36"
+          },
+          {
+            "abs_pt": 4.47,
+            "dy": -4.47,
+            "size": 7.4,
+            "text": "1.4"
+          },
+          {
+            "abs_pt": 4.47,
+            "dy": -4.47,
+            "size": 7.4,
+            "text": "150"
+          },
+          {
+            "abs_pt": 4.47,
+            "dy": -4.47,
+            "size": 7.4,
+            "text": "Within limit"
+          },
+          {
+            "abs_pt": 4.44,
+            "dy": -4.44,
+            "size": 7.4,
+            "text": "2"
+          },
+          {
+            "abs_pt": 3.97,
+            "dy": -3.97,
+            "size": 7.4,
+            "text": "9"
+          },
+          {
+            "abs_pt": 3.97,
+            "dy": -3.97,
+            "size": 7.4,
+            "text": "Fire pump circuit"
+          },
+          {
+            "abs_pt": 3.97,
+            "dy": -3.97,
+            "size": 7.4,
+            "text": "Dedicated"
+          },
+          {
+            "abs_pt": 3.97,
+            "dy": -3.97,
+            "size": 7.4,
+            "text": "4C x 25 sq mm"
+          },
+          {
+            "abs_pt": 3.97,
+            "dy": -3.97,
+            "size": 7.4,
+            "text": "74"
+          },
+          {
+            "abs_pt": 3.97,
+            "dy": -3.97,
+            "size": 7.4,
+            "text": "2.0"
+          },
+          {
+            "abs_pt": 3.97,
+            "dy": -3.97,
+            "size": 7.4,
+            "text": "22"
+          },
+          {
+            "abs_pt": 3.97,
+            "dy": -3.97,
+            "size": 7.4,
+            "text": "Within limit"
+          },
+          {
+            "abs_pt": 3.47,
+            "dy": -3.47,
+            "size": 7.4,
+            "text": "8"
+          },
+          {
+            "abs_pt": 3.47,
+            "dy": -3.47,
+            "size": 7.4,
+            "text": "Yard lighting circuit"
+          },
+          {
+            "abs_pt": 3.47,
+            "dy": -3.47,
+            "size": 7.4,
+            "text": "Feeder 5"
+          },
+          {
+            "abs_pt": 3.47,
+            "dy": -3.47,
+            "size": 7.4,
+            "text": "3C x 10 sq mm"
+          },
+          {
+            "abs_pt": 3.47,
+            "dy": -3.47,
+            "size": 7.4,
+            "text": "210"
+          },
+          {
+            "abs_pt": 3.47,
+            "dy": -3.47,
+            "size": 7.4,
+            "text": "8.4"
+          },
+          {
+            "abs_pt": 3.47,
+            "dy": -3.47,
+            "size": 7.4,
+            "text": "6"
+          },
+          {
+            "abs_pt": 3.47,
+            "dy": -3.47,
+            "size": 7.4,
+            "text": "Replace cable"
+          },
+          {
+            "abs_pt": 2.97,
+            "dy": -2.97,
+            "size": 7.4,
+            "text": "7"
+          },
+          {
+            "abs_pt": 2.97,
+            "dy": -2.97,
+            "size": 7.4,
+            "text": "Admin block to canteen"
+          },
+          {
+            "abs_pt": 2.97,
+            "dy": -2.97,
+            "size": 7.4,
+            "text": "Sub-feeder 4A"
+          },
+          {
+            "abs_pt": 2.97,
+            "dy": -2.97,
+            "size": 7.4,
+            "text": "4C x 16 sq mm"
+          },
+          {
+            "abs_pt": 2.97,
+            "dy": -2.97,
+            "size": 7.4,
+            "text": "52"
+          },
+          {
+            "abs_pt": 2.97,
+            "dy": -2.97,
+            "size": 7.4,
+            "text": "2.6"
+          },
+          {
+            "abs_pt": 2.97,
+            "dy": -2.97,
+            "size": 7.4,
+            "text": "12"
+          },
+          {
+            "abs_pt": 2.97,
+            "dy": -2.97,
+            "size": 7.4,
+            "text": "Within limit"
           }
         ]
       }
@@ -291,5 +498,5 @@
   },
   "document": "landscape-page-inside-portrait-document",
   "source_file": "/scratch/work/p2w/corpus/landscape-page-inside-portrait-document.pdf",
-  "render_file": "/scratch/tmp/lo-one-hgxlyi0f/landscape-page-inside-portrait-document.pdf"
+  "render_file": "/scratch/tmp/lo-one-oaytmp99/landscape-page-inside-portrait-document.pdf"
 }

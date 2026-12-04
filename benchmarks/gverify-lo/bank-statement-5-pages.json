@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/bank-statement-5-pages.pdf",
-  "render": "/scratch/tmp/lo-one-a7muge0w/bank-statement-5-pages.pdf",
+  "render": "/scratch/tmp/lo-one-245knvua/bank-statement-5-pages.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": -5.0,
-        "worst_dy": 29.4,
+        "worst_dy": 30.1,
         "med_dx": 0.6,
         "bad_pages": [
           0,
@@ -72,8 +72,8 @@
             "n_out": 80,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 11.48,
-            "worst_over_tolerance": 5.13
+            "worst_pt": 12.18,
+            "worst_over_tolerance": 5.44
           },
           {
             "page": 2,
@@ -81,8 +81,8 @@
             "n_out": 80,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 11.48,
-            "worst_over_tolerance": 5.13
+            "worst_pt": 12.18,
+            "worst_over_tolerance": 5.44
           },
           {
             "page": 3,
@@ -90,8 +90,8 @@
             "n_out": 80,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 11.48,
-            "worst_over_tolerance": 5.13
+            "worst_pt": 12.18,
+            "worst_over_tolerance": 5.44
           },
           {
             "page": 4,
@@ -99,8 +99,8 @@
             "n_out": 80,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 11.48,
-            "worst_over_tolerance": 5.13
+            "worst_pt": 12.18,
+            "worst_over_tolerance": 5.44
           },
           {
             "page": 5,
@@ -108,8 +108,251 @@
             "n_out": 80,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 29.38,
-            "worst_over_tolerance": 12.34
+            "worst_pt": 30.08,
+            "worst_over_tolerance": 12.64
+          }
+        ],
+        "n_out": 400,
+        "out_runs": [
+          {
+            "abs_pt": 30.08,
+            "dy": -30.08,
+            "size": 6.8,
+            "text": "INT CR/SAVINGS ACCOUNT/QTRLY"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.8,
+            "text": "02/06/2026"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.8,
+            "text": "GST PAYMENT/CGST/JUL 2026/CHALLAN 4412"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.8,
+            "text": "1,62,636.78"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.8,
+            "text": "10,47,571.81"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 7.4,
+            "text": "Closing balance as on 31 August 2026: 10"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.4,
+            "text": "This is a computer generated statement. "
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.8,
+            "text": "11/05/2026"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.8,
+            "text": "IMPS/DR/RAJESH KUMAR/501002345"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.8,
+            "text": "4,16,801.84"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.8,
+            "text": "23,60,152.55"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 7.4,
+            "text": "Closing balance as on 31 August 2026: 10"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.4,
+            "text": "This is a computer generated statement. "
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.8,
+            "text": "19/07/2026"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.8,
+            "text": "UPI/DR/412345678901/SWIGGY/YESB"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.8,
+            "text": "77,499.18"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.8,
+            "text": "12,43,632.62"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 7.4,
+            "text": "Closing balance as on 31 August 2026: 10"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.4,
+            "text": "This is a computer generated statement. "
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.8,
+            "text": "12/04/2026"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.8,
+            "text": "IMPS/DR/RAJESH KUMAR/501002345"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.8,
+            "text": "69,586.96"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.8,
+            "text": "3,95,351.20"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 7.4,
+            "text": "Closing balance as on 31 August 2026: 10"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.4,
+            "text": "This is a computer generated statement. "
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.8,
+            "text": "27/05/2026"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.8,
+            "text": "1,38,753.55"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.8,
+            "text": "10,19,750.34"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 7.4,
+            "text": "Closing balance as on 31 August 2026: 10"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 6.4,
+            "text": "This is a computer generated statement. "
+          },
+          {
+            "abs_pt": 12.17,
+            "dy": -12.17,
+            "size": 6.4,
+            "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
+          },
+          {
+            "abs_pt": 12.17,
+            "dy": -12.17,
+            "size": 6.4,
+            "text": "Page 1 of 5"
+          },
+          {
+            "abs_pt": 12.17,
+            "dy": -12.17,
+            "size": 6.4,
+            "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
+          },
+          {
+            "abs_pt": 12.17,
+            "dy": -12.17,
+            "size": 6.4,
+            "text": "Page 2 of 5"
+          },
+          {
+            "abs_pt": 12.17,
+            "dy": -12.17,
+            "size": 6.4,
+            "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
+          },
+          {
+            "abs_pt": 12.17,
+            "dy": -12.17,
+            "size": 6.4,
+            "text": "Page 3 of 5"
+          },
+          {
+            "abs_pt": 12.17,
+            "dy": -12.17,
+            "size": 6.4,
+            "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
+          },
+          {
+            "abs_pt": 12.17,
+            "dy": -12.17,
+            "size": 6.4,
+            "text": "Page 4 of 5"
+          },
+          {
+            "abs_pt": 12.17,
+            "dy": -12.17,
+            "size": 6.4,
+            "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
+          },
+          {
+            "abs_pt": 12.17,
+            "dy": -12.17,
+            "size": 6.4,
+            "text": "Page 5 of 5"
           }
         ]
       }
@@ -282,7 +525,7 @@
     },
     "59_shape_anchor": {
       "source": 520,
-      "render": 440,
+      "render": 480,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -331,5 +574,5 @@
   },
   "document": "bank-statement-5-pages",
   "source_file": "/scratch/work/p2w/corpus/bank-statement-5-pages.pdf",
-  "render_file": "/scratch/tmp/lo-one-a7muge0w/bank-statement-5-pages.pdf"
+  "render_file": "/scratch/tmp/lo-one-245knvua/bank-statement-5-pages.pdf"
 }

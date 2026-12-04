@@ -2,32 +2,28 @@
 
 Same source PDF, same instrument. Only the renderer differs.
 
-    LibreOffice : 98 of 236 pass every check offered
-    Google Docs : 67 of 236 pass every check offered
+    LibreOffice : 102 of 236 pass every check offered
+    Google Docs : 68 of 236 pass every check offered
 
 ## Which engine each half was measured on
 
     engine in the tree : ffc0602ac3221d26
     Google on it       : 236 of 236 pairs
-    LibreOffice on it  : 192 of 236 pairs
-
-A pair whose two halves were measured on two engines is not a pair: the LibreOffice
-column describes the .docx an older engine wrote. Read a row as a construct Google
-drops only for the 192 pairs where both halves are on the engine above.
+    LibreOffice on it  : 236 of 236 pairs
 
 ## Where they disagree
 
 | check | LibreOffice fails | Google fails | who is stricter |
 |---|---:|---:|---|
 | `04_chars_missing` | 7 | 67 | **Google** |
+| `45_char_accuracy` | 2 | 40 | **Google** |
 | `17_matched_runs` | 7 | 41 | **Google** |
-| `45_char_accuracy` | 6 | 40 | **Google** |
 | `13_text_colours` | 1 | 32 | **Google** |
 | `18_displacement` | 95 | 119 | **Google** |
 | `44_header_footer` | 1 | 22 | **Google** |
 | `60_text_column_right_edge` | 23 | 42 | **Google** |
-| `26_text_overlap` | 10 | 27 | **Google** |
 | `27_text_off_page` | 2 | 19 | **Google** |
+| `26_text_overlap` | 10 | 25 | **Google** |
 | `59_shape_anchor` | 41 | 54 | **Google** |
 | `47_margins` | 28 | 41 | **Google** |
 | `46_text_crossing_rule` | 1 | 12 | **Google** |
@@ -67,3 +63,19 @@ drops only for the 192 pairs where both halves are on the engine above.
 
 * `14_filled_shapes` - 4 documents
 
+
+## What carries the checks where only LibreOffice is clean
+
+Both halves above are on the same engine, so a row where LibreOffice fails 0 and Google fails more
+names a construct Google drops. Three rows qualify:
+
+* `32_stroke_lines` - a rule is emitted as a floating `<w:drawing>`; Google drops the shape and keeps
+  the anchor. `FINDINGS/RULES-ARE-DRAWINGS-GOOGLE-DROPS-THEM.md`.
+* `61_blank_not_filled` - the same anchored shape, read as an unfilled box once the drawing is gone.
+* `31_pages_lost_their_text` - a page whose content is carried by anchored boxes, not by flow.
+
+`05_chars_extra` is the same anchor counted as a character; it now fails on both renderers (LibreOffice
+8, Google 13) because the anchor is written as text either way.
+
+Four constructs were tried and measured against Google and all four were worse or neutral:
+`FINDINGS/GOOGLE-LAYOUT-THREE-FIXES-TRIED.md`.

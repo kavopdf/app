@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/two-tables-stacked-with-no-gap.pdf",
-  "render": "/scratch/tmp/lo-one-a35hagj7/two-tables-stacked-with-no-gap.pdf",
+  "render": "/scratch/tmp/lo-one-afmfh_pt/two-tables-stacked-with-no-gap.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -70,6 +70,213 @@
             "every_run_out": false,
             "worst_pt": 5.51,
             "worst_over_tolerance": 2.44
+          }
+        ],
+        "n_out": 34,
+        "out_runs": [
+          {
+            "abs_pt": 5.51,
+            "dy": -5.51,
+            "size": 7.4,
+            "text": "1"
+          },
+          {
+            "abs_pt": 5.51,
+            "dy": -5.51,
+            "size": 7.4,
+            "text": "Wooden, ISPM 15"
+          },
+          {
+            "abs_pt": 5.51,
+            "dy": -5.51,
+            "size": 7.4,
+            "text": "1200 x 1000 x 900"
+          },
+          {
+            "abs_pt": 5.51,
+            "dy": -5.51,
+            "size": 7.4,
+            "text": "112.40"
+          },
+          {
+            "abs_pt": 5.51,
+            "dy": -5.51,
+            "size": 7.4,
+            "text": "LTL \u2014 class 70"
+          },
+          {
+            "abs_pt": 5.47,
+            "dy": -5.47,
+            "size": 6.4,
+            "text": "Packing list  \u00b7  invoice DPW/26-27/0418"
+          },
+          {
+            "abs_pt": 5.47,
+            "dy": -5.47,
+            "size": 6.4,
+            "text": "Page 1 of 1"
+          },
+          {
+            "abs_pt": 5.41,
+            "dy": -5.41,
+            "size": 7.0,
+            "text": "The two tables above are separated by tw"
+          },
+          {
+            "abs_pt": 5.41,
+            "dy": -5.41,
+            "size": 7.0,
+            "text": "Packing supervised by: S. Kulkarni  \u00b7  c"
+          },
+          {
+            "abs_pt": 4.61,
+            "dy": -4.61,
+            "size": 7.4,
+            "text": "Pallet count"
+          },
+          {
+            "abs_pt": 4.61,
+            "dy": -4.61,
+            "size": 7.4,
+            "text": "Pallet type"
+          },
+          {
+            "abs_pt": 4.61,
+            "dy": -4.61,
+            "size": 7.4,
+            "text": "Dimensions (mm)"
+          },
+          {
+            "abs_pt": 4.61,
+            "dy": -4.61,
+            "size": 7.4,
+            "text": "Chargeable weight (kg)"
+          },
+          {
+            "abs_pt": 4.61,
+            "dy": -4.61,
+            "size": 7.4,
+            "text": "Freight class"
+          },
+          {
+            "abs_pt": 4.51,
+            "dy": -4.51,
+            "size": 7.4,
+            "text": "8"
+          },
+          {
+            "abs_pt": 4.51,
+            "dy": -4.51,
+            "size": 7.4,
+            "text": "1,900"
+          },
+          {
+            "abs_pt": 4.51,
+            "dy": -4.51,
+            "size": 7.4,
+            "text": "97.55"
+          },
+          {
+            "abs_pt": 4.51,
+            "dy": -4.51,
+            "size": 7.4,
+            "text": "105.05"
+          },
+          {
+            "abs_pt": 4.51,
+            "dy": -4.51,
+            "size": 7.4,
+            "text": "112.40"
+          },
+          {
+            "abs_pt": 4.01,
+            "dy": -4.01,
+            "size": 7.4,
+            "text": "Total cartons"
+          },
+          {
+            "abs_pt": 4.01,
+            "dy": -4.01,
+            "size": 7.4,
+            "text": "Total quantity"
+          },
+          {
+            "abs_pt": 4.01,
+            "dy": -4.01,
+            "size": 7.4,
+            "text": "Net weight (kg)"
+          },
+          {
+            "abs_pt": 4.01,
+            "dy": -4.01,
+            "size": 7.4,
+            "text": "Gross weight (kg)"
+          },
+          {
+            "abs_pt": 4.01,
+            "dy": -4.01,
+            "size": 7.4,
+            "text": "Volumetric weight (kg)"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": -3.51,
+            "size": 7.4,
+            "text": "8"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": -3.51,
+            "size": 7.4,
+            "text": "Pressure Gauge 0-16 bar"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": -3.51,
+            "size": 7.4,
+            "text": "40"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": -3.51,
+            "size": 7.4,
+            "text": "10.80"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": -3.51,
+            "size": 7.4,
+            "text": "11.75"
+          },
+          {
+            "abs_pt": 3.01,
+            "dy": -3.01,
+            "size": 7.4,
+            "text": "7"
+          },
+          {
+            "abs_pt": 3.01,
+            "dy": -3.01,
+            "size": 7.4,
+            "text": "Hydraulic Hose 1/2 inch"
+          },
+          {
+            "abs_pt": 3.01,
+            "dy": -3.01,
+            "size": 7.4,
+            "text": "120"
+          },
+          {
+            "abs_pt": 3.01,
+            "dy": -3.01,
+            "size": 7.4,
+            "text": "11.40"
+          },
+          {
+            "abs_pt": 3.01,
+            "dy": -3.01,
+            "size": 7.4,
+            "text": "12.30"
           }
         ]
       }
@@ -291,5 +498,5 @@
   },
   "document": "two-tables-stacked-with-no-gap",
   "source_file": "/scratch/work/p2w/corpus/two-tables-stacked-with-no-gap.pdf",
-  "render_file": "/scratch/tmp/lo-one-a35hagj7/two-tables-stacked-with-no-gap.pdf"
+  "render_file": "/scratch/tmp/lo-one-afmfh_pt/two-tables-stacked-with-no-gap.pdf"
 }

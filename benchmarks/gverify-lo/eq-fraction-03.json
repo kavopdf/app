@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/eq-fraction-03.pdf",
-  "render": "/scratch/tmp/lo-one-o59b0v_2/eq-fraction-03.pdf",
+  "render": "/scratch/tmp/lo-one-4b64alk5/eq-fraction-03.pdf",
   "passed": 34,
   "total": 42,
   "failed": [
@@ -13,7 +13,7 @@
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -77,6 +77,249 @@
             "every_run_out": false,
             "worst_pt": 29.23,
             "worst_over_tolerance": 10.44
+          }
+        ],
+        "n_out": 40,
+        "out_runs": [
+          {
+            "abs_pt": 29.23,
+            "dy": 29.23,
+            "size": 8.0,
+            "text": "3"
+          },
+          {
+            "abs_pt": 28.4,
+            "dy": 28.4,
+            "size": 8.0,
+            "text": "3"
+          },
+          {
+            "abs_pt": 22.01,
+            "dy": 22.01,
+            "size": 10.9,
+            "text": "b"
+          },
+          {
+            "abs_pt": 20.9,
+            "dy": 20.9,
+            "size": 10.9,
+            "text": "bc"
+          },
+          {
+            "abs_pt": 14.38,
+            "dy": 14.38,
+            "size": 10.9,
+            "text": "Q"
+          },
+          {
+            "abs_pt": 14.34,
+            "dy": 14.34,
+            "size": 10.9,
+            "text": "P"
+          },
+          {
+            "abs_pt": 14.26,
+            "dy": 14.26,
+            "size": 10.9,
+            "text": "="
+          },
+          {
+            "abs_pt": 14.26,
+            "dy": 14.26,
+            "size": 10.9,
+            "text": "(5)"
+          },
+          {
+            "abs_pt": 14.19,
+            "dy": 14.19,
+            "size": 10.9,
+            "text": "="
+          },
+          {
+            "abs_pt": 14.19,
+            "dy": 14.19,
+            "size": 10.9,
+            "text": "(3)"
+          },
+          {
+            "abs_pt": 13.64,
+            "dy": 13.64,
+            "size": 8.0,
+            "text": "1"
+          },
+          {
+            "abs_pt": 13.61,
+            "dy": 13.61,
+            "size": 10.9,
+            "text": "b"
+          },
+          {
+            "abs_pt": 13.61,
+            "dy": 13.61,
+            "size": 10.9,
+            "text": "d"
+          },
+          {
+            "abs_pt": 13.59,
+            "dy": 13.59,
+            "size": 10.9,
+            "text": "\u00b7"
+          },
+          {
+            "abs_pt": 13.59,
+            "dy": 13.59,
+            "size": 10.9,
+            "text": "f"
+          },
+          {
+            "abs_pt": 13.58,
+            "dy": 13.58,
+            "size": 10.9,
+            "text": "b"
+          },
+          {
+            "abs_pt": 13.57,
+            "dy": 13.57,
+            "size": 10.9,
+            "text": "d"
+          },
+          {
+            "abs_pt": 13.57,
+            "dy": 13.57,
+            "size": 10.9,
+            "text": "a"
+          },
+          {
+            "abs_pt": 13.57,
+            "dy": 13.57,
+            "size": 10.9,
+            "text": "c"
+          },
+          {
+            "abs_pt": 13.57,
+            "dy": 13.57,
+            "size": 10.9,
+            "text": "bde"
+          },
+          {
+            "abs_pt": 13.57,
+            "dy": 13.57,
+            "size": 10.9,
+            "text": "b"
+          },
+          {
+            "abs_pt": 13.56,
+            "dy": 13.56,
+            "size": 10.9,
+            "text": "a"
+          },
+          {
+            "abs_pt": 13.56,
+            "dy": 13.56,
+            "size": 10.9,
+            "text": "a"
+          },
+          {
+            "abs_pt": 13.55,
+            "dy": 13.55,
+            "size": 10.9,
+            "text": "e"
+          },
+          {
+            "abs_pt": 13.55,
+            "dy": 13.55,
+            "size": 10.9,
+            "text": "="
+          },
+          {
+            "abs_pt": 13.55,
+            "dy": 13.55,
+            "size": 10.9,
+            "text": "(4)"
+          },
+          {
+            "abs_pt": 13.54,
+            "dy": 13.54,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 13.53,
+            "dy": 13.53,
+            "size": 10.9,
+            "text": "acf"
+          },
+          {
+            "abs_pt": 13.53,
+            "dy": 13.53,
+            "size": 10.9,
+            "text": "c"
+          },
+          {
+            "abs_pt": 13.52,
+            "dy": 13.52,
+            "size": 8.0,
+            "text": "0"
+          },
+          {
+            "abs_pt": 13.52,
+            "dy": 13.52,
+            "size": 8.0,
+            "text": "1"
+          },
+          {
+            "abs_pt": 13.47,
+            "dy": 13.47,
+            "size": 10.9,
+            "text": "a"
+          },
+          {
+            "abs_pt": 13.47,
+            "dy": 13.47,
+            "size": 10.9,
+            "text": "b"
+          },
+          {
+            "abs_pt": 13.45,
+            "dy": 13.45,
+            "size": 10.9,
+            "text": "a"
+          },
+          {
+            "abs_pt": 13.42,
+            "dy": 13.42,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 12.62,
+            "dy": 12.62,
+            "size": 10.9,
+            "text": " +"
+          },
+          {
+            "abs_pt": 12.52,
+            "dy": 12.52,
+            "size": 10.9,
+            "text": " +"
+          },
+          {
+            "abs_pt": 12.52,
+            "dy": 12.52,
+            "size": 10.9,
+            "text": " +"
+          },
+          {
+            "abs_pt": 8.47,
+            "dy": 8.47,
+            "size": 10.9,
+            "text": "a"
+          },
+          {
+            "abs_pt": 8.47,
+            "dy": 8.47,
+            "size": 10.9,
+            "text": "ad"
           }
         ]
       }
@@ -284,5 +527,5 @@
   },
   "document": "eq-fraction-03",
   "source_file": "/scratch/work/p2w/corpus/eq-fraction-03.pdf",
-  "render_file": "/scratch/tmp/lo-one-o59b0v_2/eq-fraction-03.pdf"
+  "render_file": "/scratch/tmp/lo-one-4b64alk5/eq-fraction-03.pdf"
 }
