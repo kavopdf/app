@@ -21,7 +21,7 @@ unfinished? - and the brief makes it a gate: while it lists something, that is t
 Exit 0  nothing pending - a new class may be taken
 Exit 1  pending - the items printed are the work, in the order they should be done
 """
-import json, os, sys, time, time
+import json, os, re, sys, time, time
 
 try:
     from beacon import beat
@@ -30,6 +30,10 @@ except Exception:
         pass
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# THE REPO ROOT. Findings are written to BOTH FINDINGS/ trees - tools/p2w-bench/FINDINGS/ has
+# 621 files and the repo-root FINDINGS/ has 182, and the newest, most important one (report 12,
+# the finding that took two documents to 47/47) was in the half nothing read. See _findings().
+ROOT = os.path.dirname(os.path.dirname(HERE))
 HANDOFF  = os.path.join(HERE, "HANDOFF.json")
 ATTEMPTS = os.path.join(HERE, "ATTEMPTS.json")
 BLOCKERS = os.path.join(HERE, "BLOCKERS.md")
@@ -61,10 +65,113 @@ def _load(p, default):
 
 
 def _findings():
-    try:
-        return [f for f in os.listdir(FINDINGS) if f.endswith(".md") and f != "README.md"]
-    except Exception:
-        return []
+    """Every finding .md, from BOTH trees.
+
+    THERE ARE TWO FINDINGS DIRECTORIES AND THIS READ ONE. Measured 04 Dec: report 12's
+    FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md - the finding that
+    took two documents to 47/47 in Google - sits in the REPO-ROOT FINDINGS/, while this function read
+    tools/p2w-bench/FINDINGS/ only. 621 files there, 182 here, and the newest and most important was
+    in the half nobody read. Returns (dir, name) so the caller can open the right file.
+    """
+    out = []
+    for _d in (FINDINGS, os.path.join(ROOT, "FINDINGS")):
+        try:
+            for f in os.listdir(_d):
+                if f.endswith(".md") and f != "README.md":
+                    out.append((_d, f))
+        except Exception:
+            continue
+    return out
+
+
+# A PROVEN FIX THAT WAS NEVER LANDED IS OUTSTANDING WORK, AND NOTHING COUNTED IT.
+#
+# Measured 04 Dec: FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md
+# records two documents taken to 47/47 in Google - table-with-no-header-row and
+# 320_balance_sheet_statutory - and says in its own fourth paragraph "Neither is landed in the engine
+# yet". pending.py printed "NOTHING PENDING", so the next run was free to take a new class while the
+# only measured, renderer-proven win on the board sat unlanded. The finding was in the tree and its
+# own text said it had not landed; nothing read it.
+#
+# The marker is explicit on purpose. A finding is only outstanding if it SAYS it did not land - four
+# of the 182 findings carry that phrase, so this cannot flood the queue, and a finding that never
+# mentions landing is not claimed either way.
+_UNLANDED = (
+    "is not landed", "is landed in the engine yet", "not landed in the engine",
+    "neither is landed", "nothing was landed",
+)
+
+
+# ONLY RECENT ONES. Measured 04 Dec: the phrase matches 18 findings, and the oldest is from 25 Nov -
+# a week in which the engine changed many times, so "not landed" in a 25 Nov finding says nothing about
+# today. An unfiltered list would print 18 items and tell every run "do not take a new class until it
+# is empty", which blocks the pipeline on stale notes. A finding is outstanding only if it is recent
+# enough that the engine it measured is still the engine in the tree.
+UNLANDED_MAX_AGE_H = 48
+
+
+def _unlanded_findings():
+    """Findings that say, in their own words, that their fix was not landed - recent ones only."""
+    out = []
+    _cut = time.time() - UNLANDED_MAX_AGE_H * 3600
+    _mon = {m: i + 1 for i, m in enumerate(
+        ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"))}
+    for _d, name in _findings():
+        _fp = os.path.join(_d, name)
+        # THE FILE'S mtime IS USELESS HERE - a fresh clone stamps every file with the checkout time,
+        # so a week-old finding and this morning's look identical. The finding's OWN NAME carries the
+        # date (25NOV, 02DEC, 04DEC), so the age is read from that. A name with no date is not
+        # surfaced: this item exists to catch a fix that is still fresh, and "unknown age" is not
+        # evidence that it is.
+        _m = re.search(r"(\d{2})([A-Za-z]{3})", name)
+        if not _m:
+            continue
+        _mo = _mon.get(_m.group(2).lower())
+        if not _mo:
+            continue
+        try:
+            _ts = time.mktime((time.localtime().tm_year, _mo, int(_m.group(1)),
+                               23, 59, 0, 0, 0, -1))
+            if _ts > time.time() + 86400:          # a December name read in January is last year
+                _ts = time.mktime((time.localtime().tm_year - 1, _mo, int(_m.group(1)),
+                                   23, 59, 0, 0, 0, -1))
+        except Exception:
+            continue
+        if _ts < _cut:
+            continue
+        try:
+            text = open(_fp, encoding="utf-8", errors="replace").read()
+        except Exception:
+            continue
+        low = text.lower()
+        hit = next((m for m in _UNLANDED if m in low), None)
+        if not hit:
+            continue
+        # the SENTENCE that carries the marker, so the item says what it means. A markdown heading
+        # ("## Why it is not landed") carries the words but not the meaning, so headings are skipped
+        # and the first real sentence after one is taken.
+        lines = text.splitlines()
+        line = ""
+        for _i, ln in enumerate(lines):
+            t = ln.strip()
+            if hit not in t.lower():
+                continue
+            if t and not t.startswith(("#", "|", ">")):
+                line = t
+                break
+            # the marker is in a heading or a table row: the meaning is in the lines under it
+            for _nx in lines[_i + 1:_i + 6]:
+                _t = _nx.strip()
+                if _t and not _t.startswith(("#", "|", ">", "-", "*", "```")):
+                    line = _t
+                    break
+            if line:
+                break
+        if not line:
+            line = "(the finding says it did not land; open it for the measurement)"
+        out.append({"file": name, "says": line[:240]})
+    out.sort(key=lambda d: d["file"])
+    return out
 
 
 def _finding_landed(a):
@@ -186,6 +293,14 @@ def _collapse_carry(text):
 def collect():
     items = []
     now = time.time()
+
+    # 0. A PROVEN FIX THAT NEVER LANDED OUTRANKS EVERYTHING. It is the only item on this list that
+    #    is already measured in the renderer the user opens, so landing it is the cheapest way to
+    #    move the clean count. See _unlanded_findings() for the measurement behind this.
+    for _uf in _unlanded_findings():
+        items.append({"kind": "unlanded-finding", "who": _uf["file"],
+                      "what": "land this before taking a new class - it is measured in Google, not a theory",
+                      "why": _uf["says"]})
 
     # 1. What the last run said to do first.
     h = _load(HANDOFF, {})
