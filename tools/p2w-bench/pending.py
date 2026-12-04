@@ -300,10 +300,16 @@ def _collapse_carry(text):
 # pending.py printed PENDING (1) and every run went looking for a new class while 84 documents sat
 # worse than they were on 15 Nov.
 #
-# The threshold is 1.0 share-point. Measured 04 Dec: 84 regressions total, 66 at >= 1.0, 50 at >= 2,
-# 27 at >= 5, 7 at >= 20. Below one point a re-measurement can move the number on its own, and this
-# list must not send a run chasing noise.
-REGRESSION_MIN = 1.0
+# EVERY RISE IS A REGRESSION. Measured 04 Dec: 84 documents sit worse than the 15 Nov baseline, and
+# the first cut of this list carried a 1.0 share-point floor, which silently dropped 18 of them - the
+# ones between 0.01 and 1.0. The user's rule: "documents improvement ho sakta hai lekin regression
+# nhi" - an improvement may be small and still be an improvement, but a regression is damage however
+# small, and a floor that hides the small ones is a floor that hides real damage.
+#
+# So the floor is gone: any rise at all is listed. The ordering still puts the worst first, so the
+# run spends its slot where the damage is largest, but every damaged document is on the list and none
+# is written off as noise.
+REGRESSION_MIN = 0.0
 RANKING = os.path.join(ROOT, "benchmarks", "RANKING.csv")
 BASELINE = os.path.join(ROOT, "benchmarks", "RANKING-BASELINE.csv")
 
@@ -328,7 +334,7 @@ def _regressions():
         if name not in base:
             continue
         b, c = _f(base[name].get("share5")), _f(cur[name].get("share5"))
-        if c - b >= REGRESSION_MIN:
+        if c - b > REGRESSION_MIN:      # strictly greater: unchanged is not a regression
             out.append({"doc": name, "before": b, "after": c, "delta": c - b})
     out.sort(key=lambda d: -d["delta"])
     return out
