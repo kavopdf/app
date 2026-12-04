@@ -1,3 +1,65 @@
+# 04 Dec, watchdog 15:05 - CLASSIFY IS STOPPED AND ITS OWNER CANNOT RUN IT. THE PHASE GATE IS THE HOLE.
+
+**What is stopped.** `health.py` has the classify row `stopped` at 16.5 h. Everything else is
+`done` or `moving`: measure-google done 244 of 244 at 0.3 h, matrix done 244 of 244 at 0.5 h, fix
+moving 8 attempt(s) in 3 h at 0.1 h, txt moving 220 clean 16 failing at 3.4 h.
+
+**The instrument agrees with health.py, and that is the point.** Three independent reads:
+
+    stage.py                 classify - 168 failing documents - the table is older than the results
+    classify_google.py --check   STALE, regenerate it - 37 rows
+    round.py --phase         fix   (since 1 Dec 16:56, round 1 of 3, 160 open classes)
+
+**The cause, from the commit log, not from a guess.** The classifier brief gates on `round.py --phase`
+and exits `not my turn - phase is fix`. The phase has been `fix` since 1 Dec 16:56 and stays `fix`
+until the round closes, so that gate can never open again this round - and the Google table is fed all
+round by `gverify.py`, which adds results every hour. The table was last regenerated 3 Dec 17:05 UTC,
+and the commit that did it (50e59e0a, 3 Dec 09:05) carries a *fixer* beacon, not a classifier one:
+
+    "fixer_doing": "gverify: stage classify - filling 1-doc LibreOffice backlog, then capability table"
+
+So the classify work was being carried by whichever fixer run had spare time, and it stopped being
+carried the moment the fixer went back to 18\_displacement. This is the same hole the baseline brief
+had and closed on 24 Nov with its section 0: a table regenerated only inside its own phase goes stale
+through a long fix phase. The classifier brief never got the equivalent.
+
+**What I did.** Added section 0 to `tools/p2w-bench/CLASSIFIER-BRIEF.md`, mirroring the baseline's:
+outside `classify`, run `classify_google.py --check`, and if it says stale, claim the classifier slot,
+regenerate the Google table, commit the table alone, release the slot, print `not my turn`. That is
+coordination - it opens a gate, it does not classify, does not measure, does not advance the stage.
+
+**What I could NOT do, and it is a missing tool, not a decision.** This watchdog has no `cron` tool.
+So a paused, wedged or zombie classifier cron cannot be moved by automation, and the platform prompt
+for that cron may still stop the run before it reads the brief - the brief is now correct, the prompt
+is not mine to edit. The exact calls a run with the tool must make:
+
+    cron(action="list")                          # is classifier 01M733RFR3D71C2E0T2TQ9PW0R enabled, and is next_fire_at in the past?
+    cron(action="runs", cron_id="01M733RFR3D71C2E0T2TQ9PW0R")   # is a run still `running` with ended_at null from before 3 Dec 17:05?
+    cron(action="pause",  cron_id="01M733RFR3D71C2E0T2TQ9PW0R") # stale next_fire_at
+    cron(action="resume", cron_id="01M733RFR3D71C2E0T2TQ9PW0R") # never leave it paused
+    cron(action="delete", cron_id="01M733RFR3D71C2E0T2TQ9PW0R") # only if a zombie run blocks it
+    cron(action="create", name=<same>, schedule=<same>, prompt=<same, with section 0 in it>)
+
+The id above is from HEALTH-BRIEF's table. If the cron is deleted and recreated the id changes and
+that table must be updated in the same run, or the next watchdog pauses a cron that does not exist.
+
+**Not done, deliberately.** I did not run `classify_google.py` - a watchdog that classifies is a
+watchdog that can no longer see that classification has stopped. I did not touch the fixer slot: it was
+claimed at 15:00 IST, 9 min before this pass, `status.py` says SILENT but the claim is inside its stale
+window, so it is a run inside a long step, not a dead slot. No force release.
+
+**The trend row, and why it is in here.** `progress.py` appended nothing - today already had a row -
+and the change since 3 Dec is zero on all four columns: docx open 136 -> 136, txt failing 16 -> 16,
+google 236 -> 236, google clean 60 -> 60. The fixer beside that row has 8 attempt(s) in 3 h, so this is
+not an idle pipeline; it is a pipeline working on classes whose table has not been rebuilt since 3 Dec
+17:05 UTC. One unchanged row is not a stall; the second one with the same four numbers should be read
+as the fixer rotating on a table nobody refreshed.
+
+**What would overturn this.** A classifier run that commits the table and still leaves it stale would
+mean the generator, not the gate, is at fault. A `cron` list showing the classifier firing every :40
+with a fresh `next_fire_at` and no run behind it would mean the platform, not the gate, is at fault.
+Either way the fix is the same call above, with `classify_google.py --print` read before the write.
+
 # 03 Dec, fixer 15:50 - THE 08:49 STAMP BLOCKER DOES NOT REPRODUCE. THE STAMP WRITES.
 
 The 08:49 entry below says `corpus-convert.py --force -j 8` converts 236 of 244 and writes **no stamp**,

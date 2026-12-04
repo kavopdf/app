@@ -7,8 +7,41 @@ already measured.
     cd /scratch/work/cls
     python3 tools/p2w-bench/round.py --phase
 
-If the phase is not `classify`, output exactly `not my turn - phase is <PHASE>` and STOP. Do not
-read anything else.
+If the phase is not `classify`, do the stale-table refresh in section 0 first, then output exactly
+`not my turn - phase is <PHASE>` and STOP. Do not read anything else.
+
+## 0. Outside `classify`: the Google table still has to be current
+
+Added 4 Dec by the watchdog, for the same reason the baseline brief grew its own section 0 on 24 Nov:
+a table regenerated only in `classify` cannot stay current through a long `fix` phase, and the Google
+measurements that feed it keep arriving all round - `gverify.py` adds them every hour.
+
+Measured 4 Dec 09:35 UTC. The phase had been `fix` since 1 Dec 16:56. `stage.py` printed `classify -
+168 failing documents - the table is older than the results`. `classify_google.py --check` printed
+`STALE, regenerate it - 37 rows`. `health.py` had the classify row `stopped` at 16.5 h. The table was
+last regenerated 3 Dec 17:05 UTC by a fixer run whose own beacon read *"gverify: stage classify -
+filling 1-doc LibreOffice backlog, then capability table"*: the classify work was being carried by
+whichever fixer run had spare time, and nothing refreshed it once the fixer went back to the engine.
+
+So, on any run whose phase is not `classify`, before you print `not my turn`:
+
+    python3 tools/p2w-bench/classify_google.py --check
+
+Exit 0 means the table is current - print `not my turn` and stop. Exit 1 means it is stale: claim the
+classifier slot, regenerate the table, commit the table alone, release the slot, then print
+`not my turn`.
+
+    python3 tools/p2w-bench/round.py --claim-classifier
+    python3 tools/p2w-bench/classify_google.py
+    python3 tools/p2w-bench/round.py --release-classifier
+    git add benchmarks/DEFECT-CLASSES-GOOGLE.md
+    git commit -m "classify: capability table regenerated outside the classify phase - the fixer cannot keep it current"
+
+**This is not a classify phase.** Do not run `round.py --advance`, do not write `RANKING.csv`, do not
+touch `app/`. Claim the slot before you start so two runs cannot write the table at once, and release
+it when you finish.
+
+## The classify phase proper
 
     python3 tools/p2w-bench/round.py --claim-classifier
 
