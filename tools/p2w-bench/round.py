@@ -1090,6 +1090,30 @@ def release(name, force=False):
                     print("been compared against the corpus - and on 17 Nov exactly this shipped a rule that")
                     print("regressed seventy documents. Either revert the engine, or record the attempt that")
                     print("measured it. If you genuinely must ship it unmeasured: --force.")
+                    # "IT DOES NOT FIT A SLOT" IS NOT A REASON, AND THIS MESSAGE USED TO IMPLY IT WAS.
+                    # Measured 04 Dec: a run declined the carrier-merge patch because "a full-corpus
+                    # re-measure is ~51 minutes of a 90-minute slot". The arithmetic is right and the
+                    # conclusion is wrong - corpus-slice.py says "A document already converted is never
+                    # re-converted" and score-slice.py says "run it repeatedly until it says DONE; it
+                    # never re-measures a document that already has a result". The measurement
+                    # ACCUMULATES across runs. Only changing P2W_ENGINE_SRC resets it. Print the
+                    # progress so the run can see it is partway through, not blocked.
+                    try:
+                        _root = os.path.dirname(os.path.dirname(HERE))
+                        _out = os.path.join(_root, "..", "p2w", "out")
+                        _dist = os.path.join(_root, "..", "p2w", "dist2")
+                        _nd = len([f for f in os.listdir(_out) if f.endswith(".docx")]) \
+                            if os.path.isdir(_out) else 0
+                        _ns = len([f for f in os.listdir(_dist) if f.endswith(".json")]) \
+                            if os.path.isdir(_dist) else 0
+                        if _nd or _ns:
+                            print("  this pod has %d converted and %d scored. The slice tools ACCUMULATE -"
+                                  % (_nd, _ns))
+                            print("  a document already converted is never re-converted, so the remaining")
+                            print("  work can be finished over several runs. Only changing")
+                            print("  P2W_ENGINE_SRC resets it.")
+                    except Exception:
+                        pass
                     return 1
                 return 1
         except Exception as exc:
