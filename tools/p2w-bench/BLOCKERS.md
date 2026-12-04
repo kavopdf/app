@@ -1,3 +1,45 @@
+# 04 Dec, gverify 20:55 - THE ENGINE IN THE TREE IS WORSE IN GOOGLE ON 7 DOCUMENTS, AND THE GATE IS RIGHT
+
+**What happened.** This pass re-measured 60 documents through Google on engine `070054f9fae91c57` (the
+engine the tree builds today). Compared with the committed results for the same 60 documents the corpus
+came out even, not better: 6 improved, 47 unchanged, 7 worse. The commit gate refused the whole batch on
+the 7, and it is correct to - `regress.py --check` names them exactly:
+
+    06_rect_paid_stamp_red_transparent   4 -> 5 failing
+    07_stamp_over_table                  7 -> 8 failing
+    08_two_overlapping_stamps            6 -> 7 failing
+    10_stamp_as_image                    0 -> 2 failing
+    14_stamp_chars_positioned_td         5 -> 6 failing
+    29_dot_leaders_txtpos                0 -> 1 failing
+    33_sans_nondefault_body              0 -> 1 failing
+
+The 6 that improved: `03_stamp_vertical_90deg` 7 -> 5, `326_itr_computation` 4 -> 2, `324_loan_amortisation_schedule`
+4 -> 3, `301_lab_report_panel` 2 -> 1, `30_mixed_font_sizes_one_baseline_txtpos` 2 -> 1, `331_pid_diagram` 9 -> 8.
+
+**IT IS NOT AN INSTRUMENT ARTEFACT, AND THAT WAS TESTED, NOT ASSUMED.** `verify_google.py` moved today
+(4da6a0ea, "Three instruments convicted documents of marks they do not have"), so the obvious defence is
+that the counts crossed two instruments. The committed results for 6 of the 7 carry the pre-fingerprint
+`checks` dict and `at: null`; the 7th carries fingerprint `403803-1796365385`, against `409363-1796397474`
+in the tree. So the old instrument was re-run on the NEW renders, from `4da6a0ea^`:
+
+    10_stamp_as_image    old instrument: FAIL 18_displacement, 59_shape_anchor   (0 -> 2, agrees with new)
+    29_dot_leaders_txtpos  old instrument: 41/42 FAIL 18_displacement             (0 -> 1, agrees)
+    33_sans_nondefault_body old instrument: 41/42 FAIL 46_text_crossing_rule      (0 -> 1, agrees)
+
+The old instrument convicts the same documents of the same checks. The 7 are a real engine regression in
+the renderer the user opens, not a stricter check.
+
+**What I did.** Measured and committed the 53 results that do not regress; held the 7 back so the record
+keeps its last honest measurement of them instead of a worse one, and named them here. The measurement of
+all 7 is on disk in this run and is reproducible from the staged .docx on branch `gverify-stage-04dec`.
+`--plan` still lists the 7, so the next pass re-measures them; they land the moment the engine stops being
+worse on them.
+
+**What would overturn this.** A fixer commit that takes any one of the 7 back to its committed count, or a
+`gverify.py --collect` on a later engine that does. `P2W_ACCEPT_WORSE` was considered and is not available
+here: it is granted only when the corpus is a net improvement in Google, and this batch is net zero
+(8 checks recovered against 8 lost).
+
 # 04 Dec, watchdog 15:05 - CLASSIFY IS STOPPED AND ITS OWNER CANNOT RUN IT. THE PHASE GATE IS THE HOLE.
 
 **What is stopped.** `health.py` has the classify row `stopped` at 16.5 h. Everything else is

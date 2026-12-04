@@ -2,7 +2,7 @@
  "name": "320_balance_sheet_statutory",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-04T05:58:41",
+ "at": "2026-12-04T15:22:31",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -271,6 +271,6 @@
    }
   ]
  },
- "engine": "ffc0602ac3221d26",
- "checks": "403803-1796361879"
+ "engine": "070054f9fae91c57",
+ "checks": "409363-1796397474"
 }

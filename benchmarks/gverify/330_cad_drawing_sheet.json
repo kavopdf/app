@@ -1,6 +1,8 @@
 {
- "source": "/scratch/work/p2w/corpus/330_cad_drawing_sheet.pdf",
- "render": "google",
+ "name": "330_cad_drawing_sheet",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-04T15:23:08",
  "passed": 43,
  "total": 47,
  "failed": [
@@ -9,491 +11,221 @@
   "45_char_accuracy",
   "47_margins"
  ],
- "engine": "ffc0602ac3221d26",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 65,
-   "ok": false
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 115,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 5,
-   "render": 5,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 4032,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 40,
-   "render": 38,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": -30.9,
-    "worst_dy": 82.6,
-    "med_dx": 0.8,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 38,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 38,
-      "n_out": 32,
-      "budget": 2,
-      "every_run_out": false,
-      "worst_pt": 82.57,
-      "worst_over_tolerance": 42.89
-     }
-    ],
+ "displacement": {
+  "med_dy": -32.4,
+  "worst_dy": 83.3,
+  "med_dx": 0.8,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 38,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 38,
     "n_out": 32,
-    "out_runs": [
-     {
-      "abs_pt": 82.57,
-      "dy": -82.57,
-      "size": 5.5,
-      "text": "SB"
-     },
-     {
-      "abs_pt": 71.32,
-      "dy": -71.32,
-      "size": 5.5,
-      "text": "Rev"
-     },
-     {
-      "abs_pt": 71.32,
-      "dy": -71.32,
-      "size": 5.5,
-      "text": "Date"
-     },
-     {
-      "abs_pt": 71.32,
-      "dy": -71.32,
-      "size": 5.5,
-      "text": "Description"
-     },
-     {
-      "abs_pt": 71.32,
-      "dy": -71.32,
-      "size": 5.5,
-      "text": "By"
-     },
-     {
-      "abs_pt": 70.57,
-      "dy": -70.57,
-      "size": 5.5,
-      "text": "A"
-     },
-     {
-      "abs_pt": 70.57,
-      "dy": -70.57,
-      "size": 5.5,
-      "text": "02-01-24"
-     },
-     {
-      "abs_pt": 70.57,
-      "dy": -70.57,
-      "size": 5.5,
-      "text": "Issued for review"
-     },
-     {
-      "abs_pt": 70.07,
-      "dy": -70.07,
-      "size": 5.5,
-      "text": "B"
-     },
-     {
-      "abs_pt": 70.07,
-      "dy": -70.07,
-      "size": 5.5,
-      "text": "14-02-24"
-     },
-     {
-      "abs_pt": 70.07,
-      "dy": -70.07,
-      "size": 5.5,
-      "text": "Column grid revised"
-     },
-     {
-      "abs_pt": 69.07,
-      "dy": -69.07,
-      "size": 5.5,
-      "text": "C"
-     },
-     {
-      "abs_pt": 69.07,
-      "dy": -69.07,
-      "size": 5.5,
-      "text": "18-03-24"
-     },
-     {
-      "abs_pt": 69.07,
-      "dy": -69.07,
-      "size": 5.5,
-      "text": "Racking layout updated"
-     },
-     {
-      "abs_pt": 69.07,
-      "dy": -69.07,
-      "size": 5.5,
-      "text": "RI"
-     },
-     {
-      "abs_pt": 58.07,
-      "dy": -58.07,
-      "size": 5.5,
-      "text": "SB"
-     },
-     {
-      "abs_pt": 31.4,
-      "dy": -31.4,
-      "size": 5.5,
-      "text": "PROJECT"
-     },
-     {
-      "abs_pt": 31.39,
-      "dy": -31.39,
-      "size": 6.5,
-      "text": "CHAKAN WAREHOUSE - PHASE II"
-     },
-     {
-      "abs_pt": 30.9,
-      "dy": -30.9,
-      "size": 5.5,
-      "text": "DRAWING TITLE"
-     },
-     {
-      "abs_pt": 30.89,
-      "dy": -30.89,
-      "size": 6.5,
-      "text": "GROUND FLOOR PLAN"
-     },
-     {
-      "abs_pt": 30.15,
-      "dy": -30.15,
-      "size": 5.5,
-      "text": "DRAWING NO."
-     },
-     {
-      "abs_pt": 30.14,
-      "dy": -30.14,
-      "size": 6.5,
-      "text": "WH/PUN/2024/011"
-     },
-     {
-      "abs_pt": 29.4,
-      "dy": -29.4,
-      "size": 5.5,
-      "text": "REVISION"
-     },
-     {
-      "abs_pt": 29.39,
-      "dy": -29.39,
-      "size": 6.5,
-      "text": "C"
-     },
-     {
-      "abs_pt": 28.65,
-      "dy": -28.65,
-      "size": 5.5,
-      "text": "SCALE"
-     },
-     {
-      "abs_pt": 28.64,
-      "dy": -28.64,
-      "size": 6.5,
-      "text": "1:200"
-     },
-     {
-      "abs_pt": 27.9,
-      "dy": -27.9,
-      "size": 5.5,
-      "text": "DATE"
-     },
-     {
-      "abs_pt": 27.89,
-      "dy": -27.89,
-      "size": 6.5,
-      "text": "18-03-2024"
-     },
-     {
-      "abs_pt": 27.15,
-      "dy": -27.15,
-      "size": 5.5,
-      "text": "DRAWN BY"
-     },
-     {
-      "abs_pt": 27.14,
-      "dy": -27.14,
-      "size": 6.5,
-      "text": "S. BOSE"
-     },
-     {
-      "abs_pt": 26.4,
-      "dy": -26.4,
-      "size": 5.5,
-      "text": "CHECKED BY"
-     },
-     {
-      "abs_pt": 26.39,
-      "dy": -26.39,
-      "size": 6.5,
-      "text": "R. IYER"
-     }
-    ]
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 83.32,
+    "worst_over_tolerance": 43.28
    }
-  },
-  "23_line_pitch": {
-   "source": 15.0,
-   "render": 15.8,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 3,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 115,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 8,
-   "render": 8,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 84,
-   "ok": false
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.9,
-   "render": 0,
-   "ok": false
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 870915,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 32,
+  "out_runs": [
+   {
+    "abs_pt": 83.32,
+    "dy": -83.32,
+    "size": 5.5,
+    "text": "SB"
+   },
+   {
+    "abs_pt": 71.32,
+    "dy": -71.32,
+    "size": 5.5,
+    "text": "Rev"
+   },
+   {
+    "abs_pt": 71.32,
+    "dy": -71.32,
+    "size": 5.5,
+    "text": "Date"
+   },
+   {
+    "abs_pt": 71.32,
+    "dy": -71.32,
+    "size": 5.5,
+    "text": "Description"
+   },
+   {
+    "abs_pt": 71.32,
+    "dy": -71.32,
+    "size": 5.5,
+    "text": "By"
+   },
+   {
+    "abs_pt": 71.32,
+    "dy": -71.32,
+    "size": 5.5,
+    "text": "A"
+   },
+   {
+    "abs_pt": 71.32,
+    "dy": -71.32,
+    "size": 5.5,
+    "text": "02-01-24"
+   },
+   {
+    "abs_pt": 71.32,
+    "dy": -71.32,
+    "size": 5.5,
+    "text": "Issued for review"
+   },
+   {
+    "abs_pt": 70.82,
+    "dy": -70.82,
+    "size": 5.5,
+    "text": "B"
+   },
+   {
+    "abs_pt": 70.82,
+    "dy": -70.82,
+    "size": 5.5,
+    "text": "14-02-24"
+   },
+   {
+    "abs_pt": 70.82,
+    "dy": -70.82,
+    "size": 5.5,
+    "text": "Column grid revised"
+   },
+   {
+    "abs_pt": 69.82,
+    "dy": -69.82,
+    "size": 5.5,
+    "text": "C"
+   },
+   {
+    "abs_pt": 69.82,
+    "dy": -69.82,
+    "size": 5.5,
+    "text": "18-03-24"
+   },
+   {
+    "abs_pt": 69.82,
+    "dy": -69.82,
+    "size": 5.5,
+    "text": "Racking layout updated"
+   },
+   {
+    "abs_pt": 69.82,
+    "dy": -69.82,
+    "size": 5.5,
+    "text": "RI"
+   },
+   {
+    "abs_pt": 58.82,
+    "dy": -58.82,
+    "size": 5.5,
+    "text": "SB"
+   },
+   {
+    "abs_pt": 32.9,
+    "dy": -32.9,
+    "size": 5.5,
+    "text": "PROJECT"
+   },
+   {
+    "abs_pt": 32.89,
+    "dy": -32.89,
+    "size": 6.5,
+    "text": "CHAKAN WAREHOUSE - PHASE II"
+   },
+   {
+    "abs_pt": 32.4,
+    "dy": -32.4,
+    "size": 5.5,
+    "text": "DRAWING TITLE"
+   },
+   {
+    "abs_pt": 32.4,
+    "dy": -32.4,
+    "size": 5.5,
+    "text": "DRAWING NO."
+   },
+   {
+    "abs_pt": 32.4,
+    "dy": -32.4,
+    "size": 5.5,
+    "text": "REVISION"
+   },
+   {
+    "abs_pt": 32.4,
+    "dy": -32.4,
+    "size": 5.5,
+    "text": "SCALE"
+   },
+   {
+    "abs_pt": 32.4,
+    "dy": -32.4,
+    "size": 5.5,
+    "text": "DATE"
+   },
+   {
+    "abs_pt": 32.4,
+    "dy": -32.4,
+    "size": 5.5,
+    "text": "DRAWN BY"
+   },
+   {
+    "abs_pt": 32.4,
+    "dy": -32.4,
+    "size": 5.5,
+    "text": "CHECKED BY"
+   },
+   {
+    "abs_pt": 32.39,
+    "dy": -32.39,
+    "size": 6.5,
+    "text": "GROUND FLOOR PLAN"
+   },
+   {
+    "abs_pt": 32.39,
+    "dy": -32.39,
+    "size": 6.5,
+    "text": "WH/PUN/2024/011"
+   },
+   {
+    "abs_pt": 32.39,
+    "dy": -32.39,
+    "size": 6.5,
+    "text": "C"
+   },
+   {
+    "abs_pt": 32.39,
+    "dy": -32.39,
+    "size": 6.5,
+    "text": "1:200"
+   },
+   {
+    "abs_pt": 32.39,
+    "dy": -32.39,
+    "size": 6.5,
+    "text": "18-03-2024"
+   },
+   {
+    "abs_pt": 32.39,
+    "dy": -32.39,
+    "size": 6.5,
+    "text": "S. BOSE"
+   },
+   {
+    "abs_pt": 32.39,
+    "dy": -32.39,
+    "size": 6.5,
+    "text": "R. IYER"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 2,
-   "ok": true,
-   "detail": "source has no outline; render adds 2 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    1,
-    0
-   ],
-   "render": [
-    1,
-    0
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 40,
-   "render": 37,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "62_table_columns": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "63_table_rows": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "64_table_span_across": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "65_table_span_down": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "66_table_cell_width": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.9,
-   "worst_unregistered": 0,
-   "margin_bad": [
-    {
-     "page": 1,
-     "source": 20,
-     "render": 24
-    }
-   ],
-   "indent_bad": []
-  }
- },
- "document": "330_cad_drawing_sheet",
- "source_file": "/scratch/work/p2w/corpus/330_cad_drawing_sheet.pdf",
- "render_file": "/scratch/work/renders-gv60/330_cad_drawing_sheet.pdf"
+ "engine": "070054f9fae91c57",
+ "checks": "409363-1796397474"
 }

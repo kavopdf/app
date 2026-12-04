@@ -1,461 +1,259 @@
 {
- "source": "/scratch/work/p2w/corpus/300_prescription_rx.pdf",
- "render": "google",
+ "name": "300_prescription_rx",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-04T15:20:55",
  "passed": 45,
  "total": 47,
  "failed": [
   "18_displacement",
   "59_shape_anchor"
  ],
- "engine": "ffc0602ac3221d26",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 1,
-   "render": 43,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 9,
-   "render": 9,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 3,
-   "render": 3,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 37305,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 50,
-   "render": 50,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": -3.0,
-    "worst_dy": 4.4,
-    "med_dx": -0.1,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 50,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 50,
-      "n_out": 27,
-      "budget": 3,
-      "every_run_out": false,
-      "worst_pt": 4.43,
-      "worst_over_tolerance": 1.58
-     }
-    ],
-    "n_out": 27,
-    "out_runs": [
-     {
-      "abs_pt": 4.43,
-      "dy": -4.43,
-      "size": 8.0,
-      "text": "#"
-     },
-     {
-      "abs_pt": 4.43,
-      "dy": -4.43,
-      "size": 8.0,
-      "text": "Medicine"
-     },
-     {
-      "abs_pt": 4.43,
-      "dy": -4.43,
-      "size": 8.0,
-      "text": "Strength"
-     },
-     {
-      "abs_pt": 4.43,
-      "dy": -4.43,
-      "size": 8.0,
-      "text": "Dosage"
-     },
-     {
-      "abs_pt": 4.43,
-      "dy": -4.43,
-      "size": 8.0,
-      "text": "Duration"
-     },
-     {
-      "abs_pt": 4.18,
-      "dy": -4.18,
-      "size": 8.0,
-      "text": "1"
-     },
-     {
-      "abs_pt": 4.18,
-      "dy": -4.18,
-      "size": 8.0,
-      "text": "Tab. Augmentin 625"
-     },
-     {
-      "abs_pt": 4.18,
-      "dy": -4.18,
-      "size": 8.0,
-      "text": "625 mg"
-     },
-     {
-      "abs_pt": 4.18,
-      "dy": -4.18,
-      "size": 8.0,
-      "text": "1-0-1 after food"
-     },
-     {
-      "abs_pt": 4.18,
-      "dy": -4.18,
-      "size": 8.0,
-      "text": "5 days"
-     },
-     {
-      "abs_pt": 3.93,
-      "dy": -3.93,
-      "size": 8.0,
-      "text": "2"
-     },
-     {
-      "abs_pt": 3.93,
-      "dy": -3.93,
-      "size": 8.0,
-      "text": "Tab. Paracetamol"
-     },
-     {
-      "abs_pt": 3.93,
-      "dy": -3.93,
-      "size": 8.0,
-      "text": "650 mg"
-     },
-     {
-      "abs_pt": 3.93,
-      "dy": -3.93,
-      "size": 8.0,
-      "text": "SOS max 3/day"
-     },
-     {
-      "abs_pt": 3.93,
-      "dy": -3.93,
-      "size": 8.0,
-      "text": "3 days"
-     },
-     {
-      "abs_pt": 3.68,
-      "dy": -3.68,
-      "size": 8.0,
-      "text": "3"
-     },
-     {
-      "abs_pt": 3.68,
-      "dy": -3.68,
-      "size": 8.0,
-      "text": "Syp. Ascoril LS"
-     },
-     {
-      "abs_pt": 3.68,
-      "dy": -3.68,
-      "size": 8.0,
-      "text": "5 ml"
-     },
-     {
-      "abs_pt": 3.68,
-      "dy": -3.68,
-      "size": 8.0,
-      "text": "1-1-1"
-     },
-     {
-      "abs_pt": 3.68,
-      "dy": -3.68,
-      "size": 8.0,
-      "text": "5 days"
-     },
-     {
-      "abs_pt": 3.43,
-      "dy": -3.43,
-      "size": 8.0,
-      "text": "4"
-     },
-     {
-      "abs_pt": 3.43,
-      "dy": -3.43,
-      "size": 8.0,
-      "text": "Cap. Pantoprazole"
-     },
-     {
-      "abs_pt": 3.43,
-      "dy": -3.43,
-      "size": 8.0,
-      "text": "40 mg"
-     },
-     {
-      "abs_pt": 3.43,
-      "dy": -3.43,
-      "size": 8.0,
-      "text": "1-0-0 before breakfast"
-     },
-     {
-      "abs_pt": 3.43,
-      "dy": -3.43,
-      "size": 8.0,
-      "text": "10 days"
-     },
-     {
-      "abs_pt": 2.45,
-      "dy": -2.45,
-      "size": 6.5,
-      "text": "MBBS, MD - Reg. KMC/44821/2009"
-     },
-     {
-      "abs_pt": 2.43,
-      "dy": -2.43,
-      "size": 6.5,
-      "text": "Not valid for medico-legal purposes. Ple"
-     }
-    ]
+ "displacement": {
+  "med_dy": -5.6,
+  "worst_dy": 6.6,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 49,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 49,
+    "n_out": 37,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 6.61,
+    "worst_over_tolerance": 2.36
    }
-  },
-  "23_line_pitch": {
-   "source": 17.0,
-   "render": 17.2,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 2,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 2,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 1,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 3,
-   "render": 3,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 6,
-   "render": 6,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.2,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 5720,
-   "render": 105204,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 37,
+  "out_runs": [
+   {
+    "abs_pt": 6.61,
+    "dy": -6.61,
+    "size": 8.0,
+    "text": "#"
+   },
+   {
+    "abs_pt": 6.61,
+    "dy": -6.61,
+    "size": 8.0,
+    "text": "Medicine"
+   },
+   {
+    "abs_pt": 6.61,
+    "dy": -6.61,
+    "size": 8.0,
+    "text": "Strength"
+   },
+   {
+    "abs_pt": 6.61,
+    "dy": -6.61,
+    "size": 8.0,
+    "text": "Dosage"
+   },
+   {
+    "abs_pt": 6.61,
+    "dy": -6.61,
+    "size": 8.0,
+    "text": "Duration"
+   },
+   {
+    "abs_pt": 6.36,
+    "dy": -6.36,
+    "size": 8.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 6.36,
+    "dy": -6.36,
+    "size": 8.0,
+    "text": "Tab. Augmentin 625"
+   },
+   {
+    "abs_pt": 6.36,
+    "dy": -6.36,
+    "size": 8.0,
+    "text": "625 mg"
+   },
+   {
+    "abs_pt": 6.36,
+    "dy": -6.36,
+    "size": 8.0,
+    "text": "1-0-1 after food"
+   },
+   {
+    "abs_pt": 6.36,
+    "dy": -6.36,
+    "size": 8.0,
+    "text": "5 days"
+   },
+   {
+    "abs_pt": 6.11,
+    "dy": -6.11,
+    "size": 8.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 6.11,
+    "dy": -6.11,
+    "size": 8.0,
+    "text": "Tab. Paracetamol"
+   },
+   {
+    "abs_pt": 6.11,
+    "dy": -6.11,
+    "size": 8.0,
+    "text": "650 mg"
+   },
+   {
+    "abs_pt": 6.11,
+    "dy": -6.11,
+    "size": 8.0,
+    "text": "SOS max 3/day"
+   },
+   {
+    "abs_pt": 6.11,
+    "dy": -6.11,
+    "size": 8.0,
+    "text": "3 days"
+   },
+   {
+    "abs_pt": 5.86,
+    "dy": -5.86,
+    "size": 8.0,
+    "text": "3"
+   },
+   {
+    "abs_pt": 5.86,
+    "dy": -5.86,
+    "size": 8.0,
+    "text": "Syp. Ascoril LS"
+   },
+   {
+    "abs_pt": 5.86,
+    "dy": -5.86,
+    "size": 8.0,
+    "text": "5 ml"
+   },
+   {
+    "abs_pt": 5.86,
+    "dy": -5.86,
+    "size": 8.0,
+    "text": "1-1-1"
+   },
+   {
+    "abs_pt": 5.86,
+    "dy": -5.86,
+    "size": 8.0,
+    "text": "5 days"
+   },
+   {
+    "abs_pt": 5.61,
+    "dy": -5.61,
+    "size": 8.0,
+    "text": "4"
+   },
+   {
+    "abs_pt": 5.61,
+    "dy": -5.61,
+    "size": 8.0,
+    "text": "Cap. Pantoprazole"
+   },
+   {
+    "abs_pt": 5.61,
+    "dy": -5.61,
+    "size": 8.0,
+    "text": "40 mg"
+   },
+   {
+    "abs_pt": 5.61,
+    "dy": -5.61,
+    "size": 8.0,
+    "text": "1-0-0 before breakfast"
+   },
+   {
+    "abs_pt": 5.61,
+    "dy": -5.61,
+    "size": 8.0,
+    "text": "10 days"
+   },
+   {
+    "abs_pt": 4.83,
+    "dy": -4.83,
+    "size": 8.5,
+    "text": "Advice:"
+   },
+   {
+    "abs_pt": 4.79,
+    "dy": -4.79,
+    "size": 8.0,
+    "text": "\u2022 Warm saline gargle thrice a day."
+   },
+   {
+    "abs_pt": 4.76,
+    "dy": -4.76,
+    "size": 8.0,
+    "text": "\u2022 Plenty of oral fluids; avoid cold beve"
+   },
+   {
+    "abs_pt": 4.72,
+    "dy": -4.72,
+    "size": 8.0,
+    "text": "\u2022 Review after 5 days or earlier if feve"
+   },
+   {
+    "abs_pt": 4.67,
+    "dy": -4.67,
+    "size": 8.0,
+    "text": "Dr. Meera Krishnan"
+   },
+   {
+    "abs_pt": 4.63,
+    "dy": -4.63,
+    "size": 6.5,
+    "text": "MBBS, MD - Reg. KMC/44821/2009"
+   },
+   {
+    "abs_pt": 4.6,
+    "dy": -4.6,
+    "size": 6.5,
+    "text": "Not valid for medico-legal purposes. Ple"
+   },
+   {
+    "abs_pt": 4.33,
+    "dy": -4.33,
+    "size": 6.5,
+    "text": "pharmacy along with a photo ID. Medicine"
+   },
+   {
+    "abs_pt": 4.27,
+    "dy": -4.27,
+    "size": 7.5,
+    "text": "Flat 402, Palm Meadows, Whitefield, Beng"
+   },
+   {
+    "abs_pt": 4.27,
+    "dy": -4.27,
+    "size": 7.5,
+    "text": "62 kg"
+   },
+   {
+    "abs_pt": 3.99,
+    "dy": -3.99,
+    "size": 6.0,
+    "text": "ADDRESS"
+   },
+   {
+    "abs_pt": 3.99,
+    "dy": -3.99,
+    "size": 6.0,
+    "text": "WEIGHT"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 5,
-   "ok": true,
-   "detail": "source has no outline; render adds 5 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 332,
-   "render": 332,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 39,
-   "render": 29,
-   "ok": false
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "62_table_columns": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "63_table_rows": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "64_table_span_across": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "65_table_span_down": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "66_table_cell_width": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.2,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "300_prescription_rx",
- "source_file": "/scratch/work/p2w/corpus/300_prescription_rx.pdf",
- "render_file": "/scratch/work/renders-gv60/300_prescription_rx.pdf"
+ "engine": "070054f9fae91c57",
+ "checks": "409363-1796397474"
 }
