@@ -1,11 +1,11 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
-  "fixer_doing": "probing 303_discharge_summary with hairline clamp removed",
-  "fixer_doing_since": 1796381553.217878,
+  "fixer_doing": "corpus-slice: 21 of 21 converted",
+  "fixer_doing_since": 1796382233.4183187,
   "fixer_engine_at_claim": "89263eab",
-  "fixer_last_beat": 1796381553.217879,
-  "fixer_started": 1796380512.2191408,
+  "fixer_last_beat": 1796382233.4183195,
+  "fixer_started": 1796381617.172665,
   "history": [
     {
       "at": "2026-12-01 15:58",
