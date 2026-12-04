@@ -9,7 +9,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 16:05 |
+| started | 16:37 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -26,8 +26,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| carrA-02 | carrier-merge | A | where is the corpus cache key and does the 03 Dec patch still apply | 01:30 | 00:44 | landed | FINDINGS/patches/carrier-merge-key-v2-04DEC.patch |
-| 04_cB-01 | 04_chars_missing | B | what does Google charge for a sub-floor exact line box on a body parag | 01:30 | 00:44 | landed | FINDINGS/04_cB-01-BODY-PARAGRAPH-SUBFLOOR-CHARGE-04DEC.md |
 | 18_deng-01 | 18_displacement | eng | the exact engine site that emits a text box as an anchor, and the smal | 02:32 | 02:22 | landed | FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md |
 | 18_dcensus-02 | 18_displacement | census | how many documents become CLEAN if the text-box construct is fixed, an | 02:32 | 02:22 | landed | FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md |
 | 18_dA-06 | 18_displacement | A | does the deficit raise fire on cells that are already placed, and is t | 03:40 | 03:37 | running |  |
@@ -50,16 +48,14 @@ unfinished work, not as a result.
 | rungExplore-01 | rung gate separator | Explore | what separates the rows the rung helps from the ones it hurts | 14:52 | 14:35 | running |  |
 | 18_dA-02 | 18_displacement | A | digest of the 15 built patches: what is proven, refused, refuted | 15:41 | 15:35 | running |  |
 | 18_dB-02 | 18_displacement | B | locate the emitter line that compresses an empty spacer | 15:41 | 15:35 | running |  |
+| regrA-01 | regression-bisect | A | which engine commit raised share5 on the 66 regression documents, and  | 16:37 | 16:12 | landed | FINDINGS/04DEC-REGRESSION-LIST-IS-A-LIBREOFFICE-ARTIFACT-ELECTRICITY-BILL-47-47-1446-fixer.md |
+| one-B-01 | one-check-docs | B | which single check finishes the most of the 33 documents that fail exa | 16:37 | 16:15 | landed | FINDINGS/PENDING-COUNTS-ONLY-WORK-AND-14-ROWS-CLOSED-BY-MEASUREMENT-1700-fixer.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `10:24` attempt 234 on 18_displacement -> lead
-- `10:27` attempt 44 on 60_text_column_right_edge -> kept
-- `11:32` attempt 235 on 18_displacement -> partial
-- `12:18` attempt 236 on 18_displacement -> lead
 - `12:21` agent deployed: 18_displacement / carrA-02 landing plan - what does the carrier-merge patch change, and which corpus documents become CLEA
 - `12:21` agent deployed: 18_displacement / sub-construct split - split the 119-document 18 population into sub-constructs, each with a lever and 
 - `12:21` agent landed: 18_displacement / carrA-02 landing plan -> carrA-02-LANDS-ZERO-CLEAN-DOCUMENTS-04DEC-agent.md
@@ -81,6 +77,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `15:41` agent deployed: 18_displacement / B - locate the emitter line that compresses an empty spacer
 - `15:41` attempt 240 on 18_displacement -> lead
 - `16:23` attempt 241 on 18_displacement -> lead
+- `16:37` agent deployed: regression-bisect / A - which engine commit raised share5 on the 66 regression documents, and the cheape
+- `16:37` agent deployed: one-check-docs / B - which single check finishes the most of the 33 documents that fail exactly one c
+- `16:37` agent landed: regression-bisect / A -> FINDINGS/04DEC-REGRESSION-LIST-IS-A-LIBREOFFICE-ARTIFACT-ELECTRICITY-BILL-47-47-1446-fixer.md
+- `16:37` agent landed: one-check-docs / B -> FINDINGS/PENDING-COUNTS-ONLY-WORK-AND-14-ROWS-CLOSED-BY-MEASUREMENT-1700-fixer.md
 
 ## Where the rest of the state lives
 
