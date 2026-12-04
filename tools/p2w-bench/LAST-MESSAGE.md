@@ -1,74 +1,12 @@
+# Fixer report - 2026-12-04 15:23
+
+```
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 14:24 → running IST · 34 min**
+**04 Dec 2026 · slot 15:23 → running IST · 17 min**
 
-> No engine change was kept this run. Two things were: a Google measurement that refutes the
-> regression list's top items, and the instrument change that stops the next run chasing them.
+> No change was kept this run. The numbers below say what was tried.
 
-## What this run actually did
-
-**The slot.** Free on origin. The first `--claim-fixer` was refused twice on a dirty tree - the
-heartbeat had touched `TIMELINE.jsonl`, which `round.py` commits neither - and the third attempt hit a
-rebase conflict on `ROUND.json` against a release commit that had landed while I was reading. Reset to
-origin, claimed at 14:24, on origin.
-
-**Two agents in the first ten minutes**, both returned inside the slot:
-
-| agent | asked | came back |
-|:--|:--|:--|
-| table regression bisect | which commit caused 68 share5 regressions | **`8fb4f503`** (27 Nov) - `ROW_RUNG_UNDER_TW = 10` at `DocxWriter.java:54`, gate at `:6608-6626`. Bisected in-repo: `table-with-no-header-row` measures 0.61 at `ee5a00d6` and 47.48 at `8fb4f503`; rung off at HEAD returns it to 0.61. Also: rung=0 measured **4 better, 63 worse, 146 unchanged** - the rung is a global pitch change, not a clean revert |
-| rung gate separator | what separates the rows it helps from the rows it hurts | **nothing, in the proxy.** Google quantises up (47/47) while LibreOffice honours the 0.5 pt exactly. The narrowest defensible predicate is worth **+2 documents** |
-
-**The measurement the list has never had.** `pending.py` ranks 66 regressions by `share5`, a LibreOffice
-number, against the 15 Nov baseline. 18 of those documents carried a Google verdict from a *different*
-engine, so nobody knew whether the regression was real where the user opens the document. Twelve were
-measured in Google on this engine's own output:
-
-| document | share5 15 Nov -> HEAD | Google, this engine |
-|:--|--:|:--|
-| `electricity-bill` | 16.24 -> 36.78 (**+20.54**) | **47/47** |
-| `mobile-bill` | 18.48 -> 30.09 (+11.61) | **47/47** |
-| `invoice-line-items-qty-rate-amount` | +7.16 | **47/47** |
-| `insurance-policy-schedule` | +9.37 | **47/47** |
-| `very-long-single-column-table` | 6.87 -> 38.84 (+31.97) | 43/47 |
-| `table-across-page-break-repeated-header` | 9.41 -> 33.52 (+24.11) | 42/47 |
-| `gst-invoice-multipage-item-table` | +? | 43/47 |
-| `bank-statement-5-pages` | +? | 42/47 |
-| `mutual-fund-statement` | 12.05 -> 27.80 (+15.75) | 42/47 |
-| `price-list-right-aligned-amounts` | +? | 40/42 |
-| `payslip-label-left-amount-right` | +? | 39/42 |
-| `375_attendance_register` | +? | 43/47 |
-
-**A +20.5 share5 rise and 47/47 in Google are compatible.** That is the finding, and it is not one
-document: `table-with-no-header-row`, the list's number one at **+45.97**, is in the store's Clean table
-at 47/47. Seven of the 66 regressions are clean in Google on the full 47-check set; the other 59 now
-carry their real Google failure list.
-
-**The change, and what it is worth.** `pending.py` now reads the committed gverify store and sorts a
-share5 rise that Google scores 47/47 to the END of the list, annotated, instead of first. Instrument
-only - no engine change, 0 documents moved, so `regress.py --check` is untouched and still PASSES.
-Verified independently of the change by re-deriving the split from `RANKING.csv`, `RANKING-BASELINE.csv`
-and `benchmarks/gverify/*.json` in a separate script: 66 regressions, 7 clean in Google, 0 false
-positives. The list now leads with `boq-tender-bill-of-quantities` (46/47, `60_text_column_right_edge`)
-instead of a document that is already clean.
-
-**Also fixed:** the charter's own numbers were stale against the stores (52 clean against the store's 54), one of report.py's three self-check disagreements. `charter.py --write` run and committed.
-
-**`attempt.py` refused the record**: `--class regression-list-triage` is not a known class, and this
-work moved no document, so there is nothing to record as an attempt. The work is in the two commits.
-
-
-
-## The txt
-
-| | |
-|:--|:--|
-| Measured | **9.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
-| Scored | **236** of 244 |
-| Clean - every applicable check passes | **220** (93.2%) |
-| Failing at least one check | **16** |
-| Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t01_word_accuracy` - 13 documents |
 ## Clean count
 
 | | |
@@ -79,17 +17,122 @@ work moved no document, so there is nothing to record as an attempt. The work is
 | 2 checks from clean | 27 documents |
 | 3 or more | 73 documents |
 
-The headline moved **53 -> 54** while four documents were measured 47/47 this slot, three of which had
-no verdict on this engine before. I have not reconciled why the headline moved by one rather than four,
-and I am flagging that rather than claiming the larger number: the store's clean count (54 of the 195 documents in the store) and
-report.py's differ in which engine's verdict they admit, and that is the next run's first question.
+## Progress
 
-## What the next run should do
+| Check-instances passing | **9650** of 10283 (93.8%) on 236 documents |
+| Check-instances still failing | **633** |
+| Kept attempts vs documents clean | **7** classes with a kept attempt, **54** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **11** of those 54 were scored on the full 47-check set; the other 43 carry a verdict from an older, smaller set |
+| Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
+| | |
+|:--|:--|
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 9.9 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Documents improved, round total | **43** of the 243 compared (corpus 244) |
+| Corpus improvement vs 15 Nov | **-13.44%** — mean 6.71 → 7.62 |
+| Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
+| Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
+| **Fixed - Google, every applicable check** | **68** of the **236** re-measured on this engine - **0** of the 236 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
+| Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
+| Moved but still open | **30** — improved, not fixed |
+| Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
+| Working on | `-` - taken from the pending list (71 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-1. **`18_displacement` is worth 52.2 clean documents** (`classpick.py --leverage`) and now has a real
-   failure list on 59 documents instead of a share5 delta. It is the only class worth taking.
-2. **Do not revert `8fb4f503`.** Three independent Google measurements say the rung is not damage where
-   the user opens the document. The 59 remaining regressions need a Google column each, not a restore.
-3. **The Google loop works and is fast**: `upload` -> `CREATE_FILE` -> `EXPORT` -> `DOWNLOAD` ->
-   `gverify.py --collect`, four documents in one `asyncio.gather` batch in about 90 s. Twelve measured
-   this slot; 49 corpus documents still have no verdict on this engine.
+## What this run actually did
+
+**The slot.** Free on origin, claimed at 15:23 on origin, first attempt. `--phase` said `fix`.
+
+**Two agents in the first ten minutes**, both returned inside the slot: one digested the 15
+`18_displacement` patches already built (9 refused by a gate, 3 refuted in Google), the other located the
+emitter line that compresses an empty spacer - `DocxWriter.java:6191`, `SPACER_SPEND_FRAC = 0.70`, which
+puts 70 % of a pre-table gap in `w:before` and 30 % in `w:line`, which Google lays at 6.5 %, so the reader
+draws 0.765 of the gap.
+
+**The measurement.** 17 of the 24 documents that fail `18_displacement` and nothing else carry a split
+spacer; their gaps are 81-813 tw, so the shortfall is 0.9-9.5 pt on the documents that are one check from
+clean. I built `spend = min(want, max(0.70*want, room))` - the whole gap where the page's own ink leaves
+the room, never less than the fraction the 27 Nov sweep measured clean - converted six documents and
+measured five in Google (the sixth export id was mistyped and was not re-fetched inside the slot):
+
+| document | before | after | change in worst |
+|:--|:--|:--|--:|
+| `403_crossword_puzzle` | 41/42, n_out 14, worst 10.57 pt | 41/42, n_out 14, worst 8.44 pt | -2.13 pt |
+| `eway-bill` | 46/47 | 46/47 | 0 |
+| `343_air_waybill` | 41/42 | 41/42 | 0 |
+| `marksheet-university-consolidated` | 46/47 | 46/47 | 0 |
+| `320_balance_sheet_statutory` | 46/47 | 46/47 | 0 |
+
+Nothing got worse; nothing became clean. `roomTw` binds: `403`'s spacer took 55 tw of the 349 it wanted
+because the page had 55 tw of room, and `marksheet`'s three spacers could not move at all.
+
+**The gate refused it.** `regress.py --check` printed `REFUSED - a construct Google ignores has spread:
+w:before-any: 21614 instances, the mark is 21602`. The change moves twips from `w:line` into `w:before`,
+which is on the `google_safe.py` list. No override was attempted; the engine change and the five store
+rows stamped with the patched build were reverted, so HEAD stays `ffc0602ac3221d26`.
+
+**One lead closed as already-done.** The previous slot's lead - "apply `cellBaseY - rowTopPagePt` to the
+single-paragraph cell path" - is already implemented at `DocxWriter.java:6952-6985` with the same
+`wantPt >= LINE_BASE * size` bound the multi-paragraph path uses at `:7098-7106`. That lead is exhausted,
+not open.
+
+The work is in
+`tools/p2w-bench/FINDINGS/18-SPACER-SPEND-IS-A-REAL-2PT-LEVER-AND-THE-GATE-REFUSES-IT-04DEC-fixer.md`.
+
+## The txt
+
+| | |
+|:--|:--|
+| Measured | **9.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Scored | **236** of 244 |
+| Clean - every applicable check passes | **220** (93.2%) |
+| Failing at least one check | **16** |
+| Moved since the last commit | **none** - nothing changed |
+| Most common failure | `t01_word_accuracy` - 13 documents |
+
+## Subagents
+
+*None deployed this run.*
+
+## Timing
+
+| | |
+|:--|:--|
+| Slot window | 15:23 → running · 17 min |
+| Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
+| Tool beats | 30 |
+| Longest silence | **6.2 min** — from 15:23:52, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
+
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| build - compiling the engine | **9 min** | `############` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `########` |
+| report - the report and the chain | **1 min** | `##` |
+## Best results this round
+
+| Document | Before | After | Change |
+|:--|--:|--:|--:|
+| `415_inline_images` | 89.04 | 0.00 | -89.04 |
+| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 |
+| `itr-computation-with-slab-table` | 68.82 | 38.48 | -30.34 |
+| `report-2col-table-spanning-both-columns` | 22.58 | 1.18 | -21.40 |
+| `600_reviewed_invoice_with_annotations` | 63.08 | 51.25 | -11.83 |
+
+## Next run
+
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 70 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
+
+---
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+```
+
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
