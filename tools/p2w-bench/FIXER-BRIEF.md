@@ -290,6 +290,40 @@ one you looked at.** Check the shapes:
 Checks that always travel together share a cause. One fix clears all of them; fixing one of five has done a
 fifth of the work and reported a success.
 
+**THE WORTH TABLE IS NOT PERMISSION TO TAKE A CLASS.** `--leverage` answers "what is a check WORTH",
+not "which class next", and until 04 Dec nothing on that path said so. Measured: eleven of twenty
+consecutive runs took `18_displacement` because it tops the table at 51.8, and that class has landed
+nothing in 200+ attempts while `45_char_accuracy` returned four documents per run. The same command
+now prints, at the end, the class the rotation would take and why - read that line, and remember
+worth is not return: `ATTEMPTS.json` carries `moved / attempts` per class.
+
+## 2b. Land what is already proven, before you probe anything new
+
+    python3 tools/p2w-bench/pending.py
+
+**Item 0 is now `[unlanded-finding]`.** A finding that says in its own words that its fix did not
+land ("Neither is landed in the engine yet", "nothing was landed") is outstanding work, and the gate
+will not hand you a new class until those are cleared. This exists because on 04 Dec a finding sat in
+the tree recording two documents taken to **47/47 in Google** - `table-with-no-header-row` and
+`320_balance_sheet_statutory` - while `pending.py` printed "NOTHING PENDING" and every run went
+looking for a new idea. That finding was also invisible for a second reason: it lived in the
+repo-root `FINDINGS/`, and the tool read `tools/p2w-bench/FINDINGS/` only. Both trees are read now.
+
+**Landing beats probing, and it is cheaper.** An unlanded finding already carries its measurement, so
+the work left is the engine change plus a regression - not another probe.
+
+## 2c. Two things that are proxy-only, and say so
+
+* **`attempt.py --ratchet` is the LibreOffice ratchet.** `compute()` returns `kept` from it directly.
+  If you have the Google number, pass `--google <n>`; if you do not, the record now prints a NOTE
+  saying the kept rests on the proxy alone. It does not refuse - but the rotation counts a `kept` as
+  landed, and the proxy over-reports this measurement six-fold on `marksheet` (95 against Google's 16)
+  and gets `72_bank`'s median sign wrong.
+* **A full-corpus regression ACCUMULATES across runs.** `corpus-slice.py`: "A document already
+  converted is never re-converted." `score-slice.py`: "run it repeatedly until it says DONE." The
+  release gate now prints how many documents this pod has converted and scored, so "it does not fit a
+  slot" is not a reason to decline a landing - only changing `P2W_ENGINE_SRC` resets the pass.
+
 ## 3. Three places a defect can live, and they need different fixes
 
 * **The engine is wrong** - it emits something the page did not draw, or the wrong number. Fix the engine.
