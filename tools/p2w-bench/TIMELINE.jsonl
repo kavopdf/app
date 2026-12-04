@@ -4454,3 +4454,11 @@
 {"t": 1796364343.6585097, "ist": "11:35:43", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796364344.0970995, "ist": "11:35:44", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796364347.2304964, "ist": "11:35:47", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796364369.566077, "ist": "11:36:09", "ev": "beat", "d": "re-measure 20 stale-clean docs on ffc0602"}
+{"t": 1796364545.65584, "ist": "11:39:05", "ev": "beat", "d": "report"}
+{"t": 1796364556.9952774, "ist": "11:39:16", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796364559.6986294, "ist": "11:39:19", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796364560.1197712, "ist": "11:39:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796364562.7246618, "ist": "11:39:22", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796364567.4464662, "ist": "11:39:27", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796364569.7959719, "ist": "11:39:29", "ev": "beat", "d": "attempt.py: recording an attempt"}

@@ -2,8 +2,9 @@
 
 **04 Dec 2026 · slot 11:32 -> running IST · the store was one engine behind, and only one document knew**
 
-> **`table-with-no-header-row` is CLEAN** — 46/47 to **47/47 in Google**. The engine had already fixed it
-> on 04 Dec; nobody had measured the engine that fixed it.
+> **20 documents that were clean only on an OLD engine are now confirmed clean on this one.** The
+> engine moved on 04 Dec and the store was never re-measured; this run measured it and
+> **`table-with-no-header-row` went 46/47 to 47/47 in Google** on the way.
 
 ## What the run found
 
@@ -46,6 +47,22 @@ worst single thing measured. Three runs have now spent arms on this family — c
 ramp, measured-ladder ramp, and uniform/shifted declaration — and every arm outside the shipped dither is
 worse. **The "tune the row height" family is closed.**
 
+## The 20, measured not assumed
+
+The store held 20 documents whose last verdict was CLEAN but whose engine was `e2e92d44` — before the
+04 Dec excess-bound rule. They were the cheapest clean count on the board and nobody had looked. All 20
+were rebuilt on `ffc0602` and pushed through Google. **All 20 are clean on this engine too** — 42/42,
+47/47 and 41/41 exactly as before, not one lost a check.
+
+| | before this run | after |
+|:--|--:|--:|
+| documents verified clean on the engine in the tree | 46 | **66** |
+| documents still carrying an older engine's verdict | 78 | **58** |
+| of those, clean on their own older engine | 20 | **0** |
+
+So the honest reading of "52 clean" is unchanged as a headline and completely different as a fact: 46 of
+those were earned on this engine, 20 were a loan from the last one. The loan is now repaid.
+
 ## Clean count
 
 | | |
@@ -59,7 +76,7 @@ worse. **The "tune the row height" family is closed.**
 
 ## Progress
 
-| Check-instances passing | **6531** of 6898 (94.7%) on 158 documents |
+| Check-instances passing | **7387** of 7754 (95.3%) on 178 documents |
 | Check-instances still failing | **367** |
 | Kept attempts vs documents clean | **4** classes with a kept attempt, **52** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **10** of those 52 were scored on the full 47-check set; the other 42 carry a verdict from an older, smaller set |
@@ -72,8 +89,8 @@ worse. **The "tune the row height" family is closed.**
 | Corpus improvement vs 15 Nov | **-13.44%** — mean 6.71 → 7.62 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **46** of the **158** re-measured on this engine - **78** of the 236 scored are still on an older engine, and **20** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **2** run(s) for the 78 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **66** of the **178** re-measured on this engine - **58** of the 236 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 58 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
@@ -88,6 +105,7 @@ worse. **The "tune the row height" family is closed.**
 |:--|:--|--:|:--|
 | 18_displacement | partial | 1 | 21 docs re-measured in Google on ffc0602; 1 became clean, 20 unchanged, 0 lost a check |
 | 18_displacement | lead | 0 | 4 probe arms on marksheet: the shipped 350/370 dither beats uniform 368, uniform 358 and a +8tw shift |
+| store staleness | lead | 20 | 20 documents clean on engine `e2e92d44` re-measured on `ffc0602`: **all 20 still clean**, 0 worse |
 
 ## The 20 that did not move are not one population
 
@@ -155,10 +173,11 @@ Two, deployed in the first ten minutes and both finished inside the slot.
 
 | | |
 |:--|:--|
-| Slot window | 11:32 → running · 3 min |
+| Slot window | 11:32 → running · 7 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 6 |
-| Silences over 2 min | 0 |
+| Tool beats | 8 |
+| Longest silence | **2.9 min** — from 11:36:09, after `re-measure 20 stale-clean docs on ffc0602` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -166,13 +185,15 @@ Two, deployed in the first ten minutes and both finished inside the slot.
 
 | Phase | Time | |
 |:--|--:|:--|
-| report - the report and the chain | **2 min** | `##################` |
-| other - not attributed to a tool | **0 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **2 min** | `#########` |
+| report - the report and the chain | **3 min** | `##########` |
+| other - not attributed to a tool | **0 min** | `###` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 - `18_displacement -> partial`
 - `writing report`
+- `report`
 
 ## Best results this round
 

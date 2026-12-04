@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 11:32 → running IST · 3 min**
+**04 Dec 2026 · slot 11:32 → running IST · 7 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -19,7 +19,7 @@
 
 ## Progress
 
-| Check-instances passing | **6531** of 6898 (94.7%) on 158 documents |
+| Check-instances passing | **7387** of 7754 (95.3%) on 178 documents |
 | Check-instances still failing | **367** |
 | Kept attempts vs documents clean | **4** classes with a kept attempt, **52** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **10** of those 52 were scored on the full 47-check set; the other 42 carry a verdict from an older, smaller set |
@@ -32,8 +32,8 @@
 | Corpus improvement vs 15 Nov | **-13.44%** — mean 6.71 → 7.62 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **46** of the **158** re-measured on this engine - **78** of the 236 scored are still on an older engine, and **20** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **2** run(s) for the 78 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **66** of the **178** re-measured on this engine - **58** of the 236 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 58 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
@@ -80,10 +80,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 11:32 → running · 3 min |
+| Slot window | 11:32 → running · 7 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 6 |
-| Silences over 2 min | 0 |
+| Tool beats | 8 |
+| Longest silence | **2.9 min** — from 11:36:09, after `re-measure 20 stale-clean docs on ffc0602` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -91,13 +92,15 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| report - the report and the chain | **2 min** | `##################` |
-| other - not attributed to a tool | **0 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **2 min** | `#########` |
+| report - the report and the chain | **3 min** | `##########` |
+| other - not attributed to a tool | **0 min** | `###` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 - `18_displacement -> partial`
 - `writing report`
+- `report`
 ## Best results this round
 
 | Document | Before | After | Change |

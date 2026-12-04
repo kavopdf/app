@@ -2,7 +2,7 @@
  "name": "41_coloured_headings_white_bg",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-03T00:18:54",
+ "at": "2026-12-04T06:07:19",
  "passed": 42,
  "total": 42,
  "failed": [],
@@ -11,8 +11,11 @@
   "worst_dy": 3.1,
   "med_dx": -0.1,
   "bad_pages": [],
-  "runs_matched": 36
+  "runs_matched": 36,
+  "pages": [],
+  "n_out": 0,
+  "out_runs": []
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796255502"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796361879"
 }
