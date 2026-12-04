@@ -80,8 +80,17 @@ def google():
             d = json.load(open(f, encoding="utf-8"))
         except Exception:
             continue
-        names.add(d.get("name") or os.path.basename(f)[:-5])
-        if d.get("status") != "ok":
+        names.add(d.get("name") or d.get("document") or os.path.basename(f)[:-5])
+        # TWO RECORD SCHEMAS, ONE STORE. 49 of the 244 records key the document as "document" and
+        # carry "ok": true/false with no "status" key at all; this test read them as REFUSED and
+        # dropped them from both halves of the line every run reads first. Measured 04 Dec: the
+        # charter said 57 clean of 187 scored while the store held 71 clean of 236 scored - 14
+        # documents that pass every check they were offered, reported as missing data. Same defect,
+        # same fix, as report.py's _scored().
+        if d.get("status") == "page_count_refused":
+            refused += 1
+            continue
+        if not isinstance(d.get("failed"), list):
             refused += 1
             continue
         scored += 1

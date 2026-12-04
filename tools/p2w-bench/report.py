@@ -57,6 +57,32 @@ def _json(p, default):
         return default
 
 
+def _scored(rec):
+    """True when this gverify record holds a real score for its document.
+
+    TWO RECORD SCHEMAS LIVE IN benchmarks/gverify/, AND EVERY COUNT HERE READ ONLY ONE.
+
+    The current schema keys the document as "name" and carries "status": "ok". 49 of the 244
+    records are the older one: they key it as "document", carry "ok": true/false, and have no
+    "status" key at all. Both hold the same thing - a check set, `passed`, `total`, a `failed`
+    list and the engine - and both were written by the same round trip through Google Docs.
+
+    The four gates below tested `rec.get("status") != "ok"` and so skipped all 49. 14 of those 49
+    have an empty `failed` list, which is the definition of clean, so the report's headline has
+    been undercounting by exactly 14 documents: 57 printed against 71 real, measured 04 Dec.
+    The distance-to-clean table was short by the same records.
+
+    So the test is "was this document scored", not "which key names it". A refused record is not
+    scored (page count did not match, nothing to compare), and a record with no `failed` list is
+    not scored either - SKIPPED on a rate limit is never a PASS.
+    """
+    if not isinstance(rec, dict):
+        return False
+    if rec.get("status") == "page_count_refused":
+        return False
+    return isinstance(rec.get("failed"), list)
+
+
 def classes():
     """Count CLASSES, not document rows.
 
@@ -1630,7 +1656,7 @@ def main(argv):
                 _r_h = json.load(open(os.path.join(_gd_h, _fn_h), encoding="utf-8"))
             except Exception:
                 continue
-            if _r_h.get("status") != "ok":
+            if not _scored(_r_h):
                 continue
             if not (_r_h.get("failed") or []):
                 _clean_now += 1
@@ -1656,7 +1682,7 @@ def main(argv):
                     _r_h = json.load(open(os.path.join(_gd_h, _fn_h), encoding="utf-8"))
                 except Exception:
                     continue
-                if _r_h.get("status") != "ok":
+                if not _scored(_r_h):
                     continue
                 _nf = len(_r_h.get("failed") or [])
                 if _nf:
@@ -1727,7 +1753,7 @@ def main(argv):
             if not _n.endswith(".json"):
                 continue
             _r = json.load(open(os.path.join(_gd, _n), encoding="utf-8"))
-            if _r.get("status") != "ok":
+            if not _scored(_r):
                 continue
             _t = _r.get("total")
             if isinstance(_t, int):
@@ -1740,7 +1766,7 @@ def main(argv):
             if not _n.endswith(".json"):
                 continue
             _r = json.load(open(os.path.join(_gd, _n), encoding="utf-8"))
-            if _r.get("status") != "ok" or _r.get("total") != _full_total:
+            if not _scored(_r) or _r.get("total") != _full_total:
                 continue
             if not (_r.get("failed") or []):
                 _cl_full += 1
