@@ -334,6 +334,32 @@ def _regressions():
     return out
 
 
+def _google_store():
+    """Every gverify verdict in the committed store, keyed by document name.
+
+    WHY THE REGRESSION LIST NEEDS THIS. `_regressions()` compares `share5`, which is a LibreOffice
+    measurement, against the 15 Nov baseline. Google is the truth (FIXER-BRIEF, rule 1), and the two
+    disagree: measured 04 Dec, `electricity-bill` rose 16.24 -> 36.78 in the proxy and scored 47/47 in
+    Google, and `table-with-no-header-row` - the list's own number one at +45.97 - is in the store's
+    Clean table. A run that "restores" one of those to its baseline value trades a Google-clean
+    document for a proxy number, which is the trade `regress.py` exists to refuse.
+
+    So the verdict is read here and the row is moved to the end of the list, not deleted: the share5
+    debt is real and still has to be paid down, but it is not the first work in the corpus.
+    """
+    import glob as _glob
+    gv = {}
+    try:
+        for _f in _glob.glob(os.path.join(HERE, "..", "..", "benchmarks", "gverify", "*.json")):
+            _j = json.load(open(_f, encoding="utf-8"))
+            if _j.get("status") == "page_count_refused":
+                continue
+            gv[os.path.basename(_f)[:-5]] = _j
+    except Exception:
+        pass
+    return gv
+
+
 def collect():
     items = []
     now = time.time()
@@ -341,12 +367,42 @@ def collect():
     # 0a. REGRESSIONS FIRST. These documents were better on 15 Nov and a change since then made them
     #     worse. Restoring one is worth more than fixing a class that was never right, because it
     #     returns a document to a state it is known to have reached.
+    _gvr = _google_store()
+    _clean_in_google, _dirty_in_google = [], []
     for _rg in _regressions():
-        items.append({
+        _g = _gvr.get(_rg["doc"]) or {}
+        _failed = _g.get("failed")
+        _passed, _total = _g.get("passed"), _g.get("total")
+        if isinstance(_failed, list) and _g:
+            if not _failed and (_total or 0) >= 47:
+                _clean_in_google.append({
+                    "kind": "regression-proxy", "who": _rg["doc"],
+                    "what": "share5 %.2f -> %.2f (+%.2f), but GOOGLE scores it %s/%s CLEAN on this "
+                            "engine. Do not restore the engine to bring share5 back."
+                            % (_rg["before"], _rg["after"], _rg["delta"],
+                               _passed if _passed is not None else "all",
+                               _total if _total is not None else "all"),
+                    "why": "the rise is in the LibreOffice proxy, not in the renderer the user opens; "
+                           "the row is closed by that measurement, not by a revert"})
+                continue
+            _dirty_in_google.append({
+                "kind": "regression", "who": _rg["doc"],
+                "what": "share5 %.2f -> %.2f (+%.2f); Google on this engine %s/%s, failing %s"
+                        % (_rg["before"], _rg["after"], _rg["delta"],
+                           _passed if _passed is not None else "?",
+                           _total if _total is not None else "?",
+                           ", ".join(_failed[:4]) if _failed else
+                           "nothing, but only %s checks were offered - re-measure on the full set"
+                           % (_total if _total is not None else "?")),
+                "why": "this document was better on 15 Nov - a commit since then made it worse"})
+            continue
+        _dirty_in_google.append({
             "kind": "regression", "who": _rg["doc"],
             "what": "share5 %.2f -> %.2f (+%.2f). Restore it to baseline, or prove the rise is the "
                     "baseline's error." % (_rg["before"], _rg["after"], _rg["delta"]),
             "why": "this document was better on 15 Nov - a commit since then made it worse"})
+    items.extend(_dirty_in_google)
+    items.extend(_clean_in_google)
 
     # 0. A PROVEN FIX THAT NEVER LANDED OUTRANKS EVERYTHING. It is the only item on this list that
     #    is already measured in the renderer the user opens, so landing it is the cheapest way to
