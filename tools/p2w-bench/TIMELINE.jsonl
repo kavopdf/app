@@ -5628,3 +5628,47 @@
 {"t": 1796406151.3135495, "ist": "23:12:31", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1796406177.933409, "ist": "23:12:57", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1796406193.9799335, "ist": "23:13:13", "ev": "beat", "d": "committing classrow fix, pre-commit runs regress"}
+{"t": 1796406206.882197, "ist": "23:13:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796406210.8199837, "ist": "23:13:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796406214.795126, "ist": "23:13:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796406218.6997566, "ist": "23:13:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796406222.3454216, "ist": "23:13:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796406227.8446522, "ist": "23:13:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796406281.754119, "ist": "23:14:41", "ev": "beat", "d": "building residual ramp"}
+{"t": 1796406508.8363533, "ist": "23:18:28", "ev": "beat", "d": "measuring bucket rule on 18disp docs"}
+{"t": 1796406680.1087806, "ist": "23:21:20", "ev": "beat", "d": "p2w.py: scoring 341_shipping_manifest (2 in this pass)"}
+{"t": 1796406804.1628122, "ist": "23:23:24", "ev": "beat", "d": "p2w.py: scoring table-with-no-header-row (2 in this pass)"}
+{"t": 1796406809.6982405, "ist": "23:23:29", "ev": "beat", "d": "screening the 17 one-check 18disp docs"}
+{"t": 1796406849.390315, "ist": "23:24:09", "ev": "beat", "d": "p2w.py: scoring 306_clinical_protocol_synops (2 in this pass)"}
+{"t": 1796406853.9907224, "ist": "23:24:13", "ev": "beat", "d": "p2w.py: scoring 335_msds_safety_data_sheet (4 in this pass)"}
+{"t": 1796406858.633211, "ist": "23:24:18", "ev": "beat", "d": "p2w.py: scoring 342_packing_list (6 in this pass)"}
+{"t": 1796406911.7367394, "ist": "23:25:11", "ev": "beat", "d": "re-screening 9 docs with declaration target"}
+{"t": 1796406964.355032, "ist": "23:26:04", "ev": "beat", "d": "p2w.py: scoring 306_clinical_protocol_synops (2 in this pass)"}
+{"t": 1796406968.8885458, "ist": "23:26:08", "ev": "beat", "d": "p2w.py: scoring 320_balance_sheet_statutory (4 in this pass)"}
+{"t": 1796406973.586995, "ist": "23:26:13", "ev": "beat", "d": "p2w.py: scoring 340_bill_of_lading (6 in this pass)"}
+{"t": 1796406978.4811122, "ist": "23:26:18", "ev": "beat", "d": "p2w.py: scoring 342_packing_list (8 in this pass)"}
+{"t": 1796407002.9248815, "ist": "23:26:42", "ev": "beat", "d": "google verify table-with-no-header-row"}
+{"t": 1796407095.0202003, "ist": "23:28:15", "ev": "beat", "d": "running regress gate before commit"}
+{"t": 1796407138.7952638, "ist": "23:28:58", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796407177.8839371, "ist": "23:29:37", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796407180.0855246, "ist": "23:29:40", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796407182.2807596, "ist": "23:29:42", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796407239.8912663, "ist": "23:30:39", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1796407242.6014884, "ist": "23:30:42", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1796407245.5857656, "ist": "23:30:45", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1796407248.279546, "ist": "23:30:48", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1796407250.7874718, "ist": "23:30:50", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1796407296.698599, "ist": "23:31:36", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
+{"t": 1796407315.9837902, "ist": "23:31:55", "ev": "beat", "d": "corpus-slice: 110 of 228 converted"}
+{"t": 1796407318.7967844, "ist": "23:31:58", "ev": "beat", "d": "corpus-slice: 120 of 228 converted"}
+{"t": 1796407322.0819764, "ist": "23:32:02", "ev": "beat", "d": "corpus-slice: 130 of 228 converted"}
+{"t": 1796407325.307567, "ist": "23:32:05", "ev": "beat", "d": "corpus-slice: 140 of 228 converted"}
+{"t": 1796407361.494245, "ist": "23:32:41", "ev": "beat", "d": "corpus-slice: 150 of 228 converted"}
+{"t": 1796407427.1903555, "ist": "23:33:47", "ev": "beat", "d": "corpus-slice: 10 of 73 converted"}
+{"t": 1796407463.0778291, "ist": "23:34:23", "ev": "beat", "d": "corpus-slice: 20 of 73 converted"}
+{"t": 1796407465.091233, "ist": "23:34:25", "ev": "beat", "d": "corpus-slice: 30 of 73 converted"}
+{"t": 1796407474.3782737, "ist": "23:34:34", "ev": "beat", "d": "corpus-slice: 40 of 73 converted"}
+{"t": 1796407498.699258, "ist": "23:34:58", "ev": "beat", "d": "corpus-slice: 50 of 73 converted"}
+{"t": 1796407510.9954293, "ist": "23:35:10", "ev": "beat", "d": "corpus-slice: 60 of 73 converted"}
+{"t": 1796407514.5106633, "ist": "23:35:14", "ev": "beat", "d": "corpus-slice: 70 of 73 converted"}
+{"t": 1796407514.6786816, "ist": "23:35:14", "ev": "beat", "d": "corpus-slice: 73 of 73 converted"}

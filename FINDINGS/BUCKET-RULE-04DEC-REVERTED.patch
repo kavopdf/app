@@ -1,0 +1,45 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 74604528..57d3161d 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -6747,7 +6747,39 @@ public final class DocxWriter {
+                     }
+                 }
+             }
+-            if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW) rowHeightTw -= ROW_RUNG_UNDER_TW;
++            // ONE BUCKET UNDER THE PITCH'S FLOOR, NOT TEN TWIPS UNDER THE PITCH.
++            //
++            // ROW_RUNG_UNDER_TW is a fixed 10 twips, which is the right amount only when the
++            // page's pitch is itself a multiple of the 15-twip bucket. Measured 04 Dec on
++            // table-with-no-header-row, read out of the converted .docx: the page's pitch
++            // ALTERNATES 360 tw and 380 tw (18.0 / 19.0 pt - the whole-point quantisation the
++            // 03 Dec agent finding named). 360 is a bucket, 380 is not: 380/15 = 25.33, so no
++            // declaration lays 380. The staircase offers 375 (-5) and 390 (+10), and declaring
++            // pitch-10 = 370 picks 390 - the FARTHER one, and the taller one. Every tall row
++            // is +10 tw, the excess accumulates down the table, and by the foot of the table
++            // it is past the 2.24 pt tolerance (18_displacement, n_out 28).
++            //
++            // The rule that is right at every pitch is the staircase one: the largest laid
++            // height that does not exceed the pitch. laidTw(d) = (round(d/15)+1)*15, so with
++            // j = floor(pitch/15) - 1 the declaration 15*j lays j+1 buckets, which is the
++            // bucket at or just under the pitch. 380 -> 360 lays 375, and the cell's own
++            // content+rule (380 here) floors the row back to the page's pitch exactly. 360 ->
++            // 345 lays 360, which is the same answer the fixed rung gave. Nothing can be laid
++            // under the row's content: the renderer takes max(trHeight, content + rule), so a
++            // short declaration costs no height and cannot pull a rule through text.
++            if (pitchBinds && footRoom && rowHeightTw > 0) {
++                // THE TARGET IS THE ROW'S OWN DECLARATION, NEVER THE PAGE'S PITCH.
++                // Using the pitch here was measured and is wrong: pitchTwHere and rowHeightTw
++                // are not the same number for every row (a content floor, a cap and a squeeze
++                // each break the tie their own way), and where the pitch stood above the
++                // declaration this RAISED the row - 30_mixed_font_sizes_one_baseline_txtpos
++                // 0.00 -> 4.44, 306_clinical_protocol_synopsis 1.11 -> 4.87 and
++                // 342_packing_list 0.00 -> 2.08, all clean documents made dirty. Against the
++                // declaration the chosen bucket is always at or below it (15*floor(d/15) <= d,
++                // less one bucket), so no row can ever be declared taller than it already was.
++                int bucketJ = (int) Math.floor(rowHeightTw / 15.0) - 1;
++                if (bucketJ >= 1) rowHeightTw = 15 * bucketJ;
++            }
+             // BOUND THE CUMULATIVE ROW EXCESS - DO NOT SHIFT IT.
+             //
+             // A table whose declared heights alternate between two rungs lays every tall row a
