@@ -2,7 +2,7 @@
  "name": "30_mixed_font_sizes_one_baseline_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-04T15:21:18",
+ "at": "2026-12-04T17:37:46",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -49,6 +49,6 @@
    }
   ]
  },
- "engine": "070054f9fae91c57",
- "checks": "409363-1796397474"
+ "engine": "ea8e0248e6d72c51",
+ "checks": "409363-1796403067"
 }
