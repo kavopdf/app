@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "60_tright-edge verdict-01",
+  "18_done-check census-01"
+ ],
  "attempts": 6,
  "class": "60_text_column_right_edge",
  "counted": [
@@ -13,8 +16,8 @@
   ]
  ],
  "docs_improved": 8,
- "ended": null,
- "ended_ts": null,
+ "ended": "09:32",
+ "ended_ts": 1796356952.9126854,
  "kept": 2,
  "started": "08:48",
  "started_ts": 1796354334.0184188,
