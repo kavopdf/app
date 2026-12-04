@@ -483,6 +483,20 @@ def collect():
     items = []
     now = time.time()
 
+    # 0. A PROVEN FIX THAT NEVER LANDED OUTRANKS EVERYTHING, AND IT NOW SITS WHERE THAT SENTENCE SAYS.
+    #    It is the only item on this list already measured in the renderer the user opens, so landing
+    #    it is the cheapest way to move the clean count - no engine work, no re-measure, just a commit.
+    #
+    #    IT USED TO BE LAST. The regressions, the .txt regressions and the two unmeasured sets were
+    #    added above it, and each insertion pushed the cheapest work further down the list: measured
+    #    04 Dec, the two unlanded findings sat at item 102 and 103 of 86 items while the comment above
+    #    them still claimed they outranked everything. A comment that disagrees with the order is
+    #    worse than no comment, because the run reads the order.
+    for _uf in _unlanded_findings():
+        items.append({"kind": "unlanded-finding", "who": _uf["file"],
+                      "what": "land this before taking a new class - it is measured in Google, not a theory",
+                      "why": _uf["says"]})
+
     # 0a. REGRESSIONS FIRST. These documents were better on 15 Nov and a change since then made them
     #     worse. Restoring one is worth more than fixing a class that was never right, because it
     #     returns a document to a state it is known to have reached.
@@ -572,14 +586,6 @@ def collect():
                     "compared. It is not clean and not failing; it is unmeasured.",
             "why": "a scanned page has no text layer, and the .txt half cannot score what it cannot "
                    "read. OCR, then re-measure."})
-
-    # 0. A PROVEN FIX THAT NEVER LANDED OUTRANKS EVERYTHING. It is the only item on this list that
-    #    is already measured in the renderer the user opens, so landing it is the cheapest way to
-    #    move the clean count. See _unlanded_findings() for the measurement behind this.
-    for _uf in _unlanded_findings():
-        items.append({"kind": "unlanded-finding", "who": _uf["file"],
-                      "what": "land this before taking a new class - it is measured in Google, not a theory",
-                      "why": _uf["says"]})
 
     # 1. What the last run said to do first.
     h = _load(HANDOFF, {})
