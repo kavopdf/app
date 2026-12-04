@@ -2387,7 +2387,7 @@
   ]
  },
  "t02_position": {
-  "attempts": 4,
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -2434,17 +2434,33 @@
     "outcome": "lead",
     "reason": "verify_txt._ruler: one-character keys dropped; measured 4 documents lose t02_position and 0 worse over 244 on this engine, but the change cannot be committed (the gate refuses on five pre-existing eng",
     "total": null
+   },
+   {
+    "at": "2026-12-05 02:40",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "TxtWriter: ek row ek line - 55.8% se 87.3%, aur blank lines 68% kam"
+    },
+    "completed": 0,
+    "moved": 4,
+    "outcome": "kept",
+    "reason": "verify_txt.py _ruler(): a ONE-character key has no identity - the same character set in a sentence and standing alone as a display equation pairs one occurrence's x with another's column and joins the",
+    "total": 244
    }
   ],
   "last": null,
   "last_engine": "b8447c4a",
+  "last_moved": 4,
+  "last_total": 244,
   "outcomes": [
-   "lead"
+   "lead",
+   "kept"
   ],
   "pending_moved": 4,
-  "reason": "verify_txt._ruler: one-character keys dropped; measured 4 documents lose t02_position and 0 worse over 244 on this engine, but the change cannot be committed (the gate refuses on five pre-existing engine regressions) so attempt.py refuses the moved count - the diffs are in the FINDINGS file",
+  "reason": "verify_txt.py _ruler(): a ONE-character key has no identity - the same character set in a sentence and standing alone as a display equation pairs one occurrence's x with another's column and joins the least-squares fit. Dropped one-character keys. Whole corpus before/after (244 docs, before in a separate sandbox): t02_position failures 4 -> 0, documents failing anything 44 -> 40, 0 newly failing. Clears the inherited regression on eq-mixed-06 and also clears eq-display-02, eq-inline-01, eq-integral-04. eq-inline-01 now ABSTAINS on t02/t08 rather than passing them - fewer pairs, _ruler returns None; that is lost evidence, not a pass.",
   "reasons": [
-   "verify_txt._ruler: one-character keys dropped; measured 4 documents lose t02_position and 0 worse over 244 on this engine, but the change cannot be committed (the gate refuses on five pre-existing engine regressions) so attempt.py refuses the moved count - the diffs are in the FINDINGS file"
+   "verify_txt._ruler: one-character keys dropped; measured 4 documents lose t02_position and 0 worse over 244 on this engine, but the change cannot be committed (the gate refuses on five pre-existing engine regressions) so attempt.py refuses the moved count - the diffs are in the FINDINGS file",
+   "verify_txt.py _ruler(): a ONE-character key has no identity - the same character set in a sentence and standing alone as a display equation pairs one occurrence's x with another's column and joins the least-squares fit. Dropped one-character keys. Whole corpus before/after (244 docs, before in a separate sandbox): t02_position failures 4 -> 0, documents failing anything 44 -> 40, 0 newly failing. Clears the inherited regression on eq-mixed-06 and also clears eq-display-02, eq-inline-01, eq-integral-04. eq-inline-01 now ABSTAINS on t02/t08 rather than passing them - fewer pairs, _ruler returns None; that is lost evidence, not a pass."
   ]
  },
  "t06_encoding": {

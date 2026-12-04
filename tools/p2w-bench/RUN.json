@@ -1,22 +1,22 @@
 {
- "started": "01:58",
- "started_ts": 1796416111.1658335,
- "ended": "02:23",
- "ended_ts": 1796417593.3784382,
- "attempts": 0,
- "kept": 0,
  "agents": [
   {
    "id": "6RNQVPVEAE92H973M02K1W2889",
-   "title": "One-check clusters",
-   "outcome": "completed: 36 one-check docs, 18_displacement holds 25 store-wide / 16 on current engine; 61_blank_not_filled needs only a re-collect"
+   "outcome": "completed: 36 one-check docs, 18_displacement holds 25 store-wide / 16 on current engine; 61_blank_not_filled needs only a re-collect",
+   "title": "One-check clusters"
   },
   {
    "id": "4CDHH6Y4KB97382V1339EFCQCM",
-   "title": "Txt regressions",
-   "outcome": "partial: measured all five txt rows on replicas, one guard TxtWriter.java:802 explains the three t13 rows, patch needs per-cell right edges"
+   "outcome": "partial: measured all five txt rows on replicas, one guard TxtWriter.java:802 explains the three t13 rows, patch needs per-cell right edges",
+   "title": "Txt regressions"
   }
  ],
+ "attempts": 0,
  "docs_improved": 0,
- "obstacles_cleared": 1
+ "ended": "02:23",
+ "ended_ts": 1796417593.3784382,
+ "kept": 0,
+ "obstacles_cleared": 1,
+ "started": "01:58",
+ "started_ts": 1796416111.1658335
 }
