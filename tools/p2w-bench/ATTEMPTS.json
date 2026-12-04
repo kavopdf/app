@@ -680,7 +680,7 @@
     },
     "moved": 0,
     "outcome": "lead",
-    "reason": "table-with-no-header-row measured 47/47 in Google (n_out 28->0, share@5px 94.31->98.03) by charging the lower 365-tw rung to 4 of 10 tall rows; 320_balance_sheet_statutory 280->270 tw cuts n_out 54->1",
+    "reason": "table-with-no-header-row 46/47 -> 47/47 in Google: n_out 28 -> 0, share@5px 94.31 -> 98.03, by charging the lower 365-tw rung to 4 of the 10 tall rows (bound the cumulative excess, do not shift it). 320_balance_sheet_statutory 46/47 -> 47/47: first table 280 -> 270 tw, second table's five atLeast rows at exact 240 tw; n_out 54 -> 11 -> 7 -> 0, share@5px 91.08 -> 99.58. bus-timetable control 155/177 out confirms the same ramp. Not landed: the arms are XML edits on built .docx; the engine rule needs a corpus-wide regression pass. Arms and repro: FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md",
     "total": null
    }
   ],
