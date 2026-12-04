@@ -49,8 +49,21 @@ so a column that also moved sideways is not excused by a width ratio.
 | `316_contract_with_schedules` | 46/47 FAIL | **47/47 PASS** |
 | `313_power_of_attorney` | 41/42 FAIL | 41/42 FAIL — **the guard refuses**: its ArialMT group spans 0.803–1.091, which is not one ratio, so something other than the face moved there |
 
-Three documents are CLEAN on this engine that were not, and `313` is the control that shows the guard
-is not a blanket excuse.
+Then the blast radius, six more documents that failed 60, measured the same way on the engine's own
+output:
+
+| document | before | after |
+|---|---|---|
+| `321_auditors_report` | 41/42 FAIL | **42/42 PASS — CLEAN** |
+| `335_msds_safety_data_sheet` | 45/47 (18+60) | 46/47 — 60 clears, `18_displacement` stays |
+| `340_bill_of_lading` | 45/47 (18+60) | 41/42 — 60 clears, `18_displacement` stays |
+| `317_rti_response` | 45/47 (47+60) | 41/42 — 60 clears, `47_margins` stays |
+| `343_air_waybill` | 45/47 (18+60) | 41/42 — 60 clears, `18_displacement` stays |
+| `301_lab_report_panel` | 45/47 (18+60) | 45/47 — **unchanged**, the guard refuses |
+
+Seven documents pass 60 that did not, four of them clean outright: `302`, `316`, `321`, `370`. Two
+documents refuse the guard — `313` (ArialMT spread 0.288) and `301` — and both are the reason to
+believe it is measuring the face rather than waving documents through.
 
 **The controls I ran, and what each one rules out.**
 
