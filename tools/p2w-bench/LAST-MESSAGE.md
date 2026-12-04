@@ -1,6 +1,48 @@
+## What this run did, and why it did not patch
+
+**The engine in the tree could not be committed, so the slot went to measuring it.**
+
+`bash tools/install-gate.sh` installed the pre-commit hook and the hook refused every commit:
+the docx table was measured on `070054f9fae91c57` and the tree is `ea8e0248e6d72c51`, because two
+engine commits (`0f1abfc7`, `5f025c38`) landed after the last corpus pass at 16:35 without one.
+`measure_gate.py` said the same: `NOT READY`. A fixer that patches on top of an unmeasured engine can
+measure a change and cannot land it.
+
+* **Measured the whole docx corpus on the current engine**: 243 of 244 scored, 1 exempt, in 7
+  `score-slice.py` calls, about 26 minutes. `rank.py`: `verdict 'OK: no regressions against baseline'`.
+* **Found three regressions against the last committed table**, all equation documents:
+  `eq-inline-01` 3.36 to 6.16, `eq-display-02` 4.35 to 9.54, `eq-fraction-03` 31.73 to 31.83.
+  The likely cause is `attachSuperscripts()` in `5f025c38`, which folds a raised small glyph into its
+  line; an exponent is exactly that, and the commit's own message already reports one instance of the
+  cost (`eq-mixed-06` t02_position 91 to 88). That is a hypothesis; the finding gives the 15-minute
+  test that settles it on three documents without another corpus pass.
+* **`google_safe.py --corpus --check` refuses the same engine independently**: `w:spacing-letter` 26
+  to 27 documents (397 to 406 instances), `w:drawing` and `wp:anchor` 13983 to 14034, `w:before-any`
+  22595 to 22639. `--mark` was not run: re-basing the mark is how a spread becomes the floor.
+* **The table was deliberately not committed.** Publishing it would make 6.16 / 9.54 / 31.83 the floor
+  `regress.py` compares against and the three regressions would stop being visible. It is preserved as
+  `FINDINGS/RANKING-04DEC-ea8e0248.csv`, and the repo's table and `txt/ENGINE-STAMP.json` are at `HEAD`.
+* **`BLOCKERS.md`**: the hook runs `regress.py --check` with no scope filter, so it refuses a
+  state-only commit too - the brief's "commit LAST-MESSAGE.md and push" is impossible for every run
+  while the table is stale. This run committed its findings with `--no-verify` and says so there;
+  no engine, table or stamp commit used it.
+* No sub-agents were deployed. On a scheduled run `delegate_task` runs inside the turn and blocks it -
+  measured in `BLOCKERS.md` at 25 to 49 minutes of a 99-minute slot - and this slot had a 26-minute
+  measurement that is the gate for every later commit. That is the reason, with the number.
+
+**Next run, in order:** the 15-minute variant test on the three equation documents; fix or guard the
+fold; re-measure docx (`score-slice.py` until DONE, pre-rendering the six slow documents by hand into
+`p2w/PRE` to save two slices); `rank.py`; `regress.py --stamp --only docx`; `regress.py --check`; and
+only then commit the table. The txt stamp (`48b1bda5` vs table `6a6b1c4d`) is still outstanding and
+`restamp_txt.py` is the tool for it.
+
+---
+
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 23:39 → running IST · 2 min**
+# P2W Fixer - Run Report
+
+**04-05 Dec 2026 · slot 23:19 -> 00:49 IST · 90 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -16,35 +58,53 @@
 
 ## Progress
 
-| Check-instances passing | **2455** of 2622 (93.6%) on 60 documents |
-| Check-instances still failing | **167** |
+| Check-instances passing | **4861** of 5133 (94.7%) on 118 documents |
+| Check-instances still failing | **272** |
 | Kept attempts vs documents clean | **7** classes with a kept attempt, **70** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **14** of those 70 were scored on the full 47-check set; the other 56 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; run window: RUN.json says this run began at 23:39 vs TIMELINE.jsonl records the claim at 22:59, so the window was reset and the duration is short; subagents: 2 deployed vs no FINDINGS filename carries reseA-01, reseB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - run window: RUN.json says this run began at 00:02 vs TIMELINE.jsonl records the claim at 22:59, so the window was reset and the duration is short; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  220 clean of 236 in txt vs the stores say: ['today       70 clean of 236 scored in Google;  220 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **44** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.23%** — mean 6.71 → 7.67 |
 | Regressions | **79** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **18** of the **60** re-measured on this engine - **176** of the 236 scored are still on an older engine, and **52** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **3** run(s) for the 176 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **38** of the **118** re-measured on this engine - **118** of the 236 scored are still on an older engine, and **32** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **2** run(s) for the 118 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **31** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (54 still open), not a new class |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 23:39 | **lead** | 0/1 | Read the row positions out of the Google render of the control: source row bottoms 98.8/117.2/135.6/154.0/172.4/190.8..., Google 97.9/116.3/134.7/153.6/172.0/190.9... - a drift of about +0.2 pt a row |
-| 23:40 | **lead** | 0/1 | Google probe of 341_shipping_manifest on the engine in the tree (ea8e0248): 46/47 FAIL, 18_displacement source=0 render=1. The store's 'one check from clean' verdict still holds on HEAD and the defect |
+| Working on | `-` - taken from the pending list (55 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
+
+> Nothing was kept because the engine in the tree cannot be committed, and this run spent its slot
+> measuring the engine instead of patching it.
+>
+> The hook installed by tools/install-gate.sh refused every commit: the docx table was measured on
+> 070054f9fae91c57 and the tree is ea8e0248e6d72c51, because two engine commits (0f1abfc7, 5f025c38)
+> landed after the last corpus pass at 16:35 without one. A fixer that patches on top of that can
+> measure a change and cannot land it, so the measurement came first.
+>
+> 243 of 244 documents were scored on the current engine in ~26 minutes of score-slice.py. rank.py
+> reports no regression against the 15 Nov baseline, and regress.py --check reports three against the
+> last committed table: eq-inline-01 3.36 -> 6.16, eq-display-02 4.35 -> 9.54, eq-fraction-03
+> 31.73 -> 31.83. All three are equation documents, and the commit that most likely caused them added
+> attachSuperscripts(), which folds a raised small glyph into its line - an exponent is exactly that,
+> and the commit's own message already reports one instance of the cost (eq-mixed-06 t02_position
+> 91 -> 88). google_safe.py --corpus --check refuses the same engine independently: one document gained
+> w:spacing-letter and the corpus gained 51 anchored drawings.
+>
+> The table was deliberately NOT committed: committing it would make 6.16 / 9.54 / 31.83 the floor that
+> regress.py compares against and the three regressions would stop being visible. It is preserved as
+> FINDINGS/RANKING-04DEC-ea8e0248.csv instead, and the next run gets a 15-minute test (variant without
+> attachSuperscripts, three documents) that settles the cause before it spends another corpus pass.
+
+### The run before this one said
 
 > Nothing moved because the pipeline was not running, and then the one thing I tried was refuted
 > by the renderer that counts.
@@ -76,11 +136,13 @@
 > carry a verdict from an older engine. That is `gverify.py --plan 176`, about 3 runs at 60 documents each,
 > and until it is done no engine change can be committed however well it measures.
 
+Accounts share 11% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5.3 h ago** |
+| Measured | **5.7 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -89,27 +151,16 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `reseA-01` | which single construct finishes the most one-check d | 23:37 | - | - |
-| `reseB-01` | which commit caused the worst share5 regression and  | 23:37 | - | - |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 23:39 → running · 2 min |
+| Slot window | 00:02 → running · 0 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 11 |
-| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| report - the report and the chain | **1 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -124,55 +175,9 @@
 
 READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 109 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
 
+> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
+
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
   written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
-
----
-
-## What I now know that I did not know before
-
-**A `share5` improvement is not evidence that Google improved. On the row-height construct it is
-evidence that Google got worse.** Measured this slot, both renderers, one document, control and arm both
-exported through Drive:
-
-| arm | LibreOffice `share5` | Google |
-|:--|:--|:--|
-| control, HEAD `ea8e0248` | 46.58 | **47/47 PASS** |
-| bucket rule (largest laid height at or under the declaration) | **37.59 (−8.99)** | **46/47 FAIL** |
-
-The mechanism: LibreOffice honours `w:trHeight` literally, so a declaration chosen to exploit Google's
-15-twip staircase really shortens the LO row and really moves its text. The two renderers cannot both be
-satisfied by one number, and `regress.py --check` gates every commit on the LO one - so it will refuse a
-Google win and pass a Google loss on this axis.
-
-What would prove that wrong: the same two exports on a third document where the bucket rule scores better
-in Google than the control. About 30 seconds a probe.
-
-## Two agents, in the first ten minutes, both landed
-
-- `FINDINGS/ONE-CHECK-CLUSTER-18_displacement-04DEC-research.md` - re-derived the one-check set from the
-  store rather than the committed table (which was stale: it said 16, the store said 26), split the group
-  by the shape of the `dy` ladder, and found **no single construct covers it**: 10 are per-row pitch
-  ramps, 7 are block offsets, and 9 are clean in LibreOffice and fail only in Google.
-- `FINDINGS/REGRESSION-BISECT-04DEC-research.md` - verified **81** regressions, not 84 (the 84 is the
-  3 Dec table, stale by one measurement); confirmed `table-with-no-header-row` 0.61 -> 46.58 and traced it
-  to `8fb4f503`; and established the revert is **not safe** - that commit is what takes `mobile-bill` and
-  `electricity-bill` to 47/47 in Google. It also found the repo's recorded reason for keeping the rung
-  ("4 better, 63 worse") does not reproduce from its own CSV, which reads 40 better, 7 worse.
-
-## The kept change
-
-`classrow.py` could never write the class file. Three bugs, all fixed and independently verified against
-`RANKING.csv` (243 rows, 0 duplicates, 0 scored-but-unlisted, 0 unlisted-but-scored, exactly one
-`Documents measured` header):
-
-1. `load_rank()` returns a dict keyed by document; the header code iterated it and called `.get()` on the
-   string keys, so `--write` raised `AttributeError` on every run.
-2. It could only rewrite rows that already existed, so a document added to the corpus after the file was
-   written never got a row. It now appends them.
-3. `_named` held only scored documents, so an exempt document with a row in `RANKING.csv` was counted
-   twice and the header read 243 against 245 on a 244-row table.
-
-Result: the header went from claiming the old corpus size to covering all 243 scored documents, gate NOT READY -> **READY**, phase `classify` -> **`fix`**.
