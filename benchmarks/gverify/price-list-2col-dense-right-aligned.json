@@ -2,7 +2,7 @@
  "name": "price-list-2col-dense-right-aligned",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:26:15",
+ "at": "2026-12-04T06:01:59",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -15,8 +15,262 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 253
+  "runs_matched": 253,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 253,
+    "n_out": 218,
+    "budget": 13,
+    "every_run_out": false,
+    "worst_pt": 8.76,
+    "worst_over_tolerance": 3.38
+   }
+  ],
+  "n_out": 218,
+  "out_runs": [
+   {
+    "abs_pt": 8.76,
+    "dy": 8.76,
+    "size": 7.4,
+    "text": "Pack of 10"
+   },
+   {
+    "abs_pt": 8.76,
+    "dy": 8.76,
+    "size": 8.0,
+    "text": "621.09"
+   },
+   {
+    "abs_pt": 8.76,
+    "dy": 8.76,
+    "size": 7.4,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 8.76,
+    "dy": 8.76,
+    "size": 8.0,
+    "text": "3,626.31"
+   },
+   {
+    "abs_pt": 8.73,
+    "dy": 8.73,
+    "size": 7.8,
+    "text": "Hose Clamp M6 x 25mm, nylon"
+   },
+   {
+    "abs_pt": 8.73,
+    "dy": 8.73,
+    "size": 7.8,
+    "text": "V-Belt B-52, zinc plated"
+   },
+   {
+    "abs_pt": 8.66,
+    "dy": 8.66,
+    "size": 7.4,
+    "text": "Pack of 25"
+   },
+   {
+    "abs_pt": 8.66,
+    "dy": 8.66,
+    "size": 8.0,
+    "text": "1,692.63"
+   },
+   {
+    "abs_pt": 8.66,
+    "dy": 8.66,
+    "size": 7.4,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 8.66,
+    "dy": 8.66,
+    "size": 8.0,
+    "text": "1,861.68"
+   },
+   {
+    "abs_pt": 8.63,
+    "dy": 8.63,
+    "size": 7.8,
+    "text": "Hose Clamp BS 3692, nylon"
+   },
+   {
+    "abs_pt": 8.63,
+    "dy": 8.63,
+    "size": 7.8,
+    "text": "V-Belt A-42, zinc plated"
+   },
+   {
+    "abs_pt": 8.56,
+    "dy": 8.56,
+    "size": 7.4,
+    "text": "Pack of 25"
+   },
+   {
+    "abs_pt": 8.56,
+    "dy": 8.56,
+    "size": 8.0,
+    "text": "105.51"
+   },
+   {
+    "abs_pt": 8.56,
+    "dy": 8.56,
+    "size": 7.4,
+    "text": "Pack of 25"
+   },
+   {
+    "abs_pt": 8.56,
+    "dy": 8.56,
+    "size": 8.0,
+    "text": "3,239.67"
+   },
+   {
+    "abs_pt": 8.53,
+    "dy": 8.53,
+    "size": 7.8,
+    "text": "Hex Nut 32mm ID, black oxide"
+   },
+   {
+    "abs_pt": 8.53,
+    "dy": 8.53,
+    "size": 7.8,
+    "text": "V-Belt A-38, zinc plated"
+   },
+   {
+    "abs_pt": 8.46,
+    "dy": 8.46,
+    "size": 7.4,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 8.46,
+    "dy": 8.46,
+    "size": 8.0,
+    "text": "1,410.35"
+   },
+   {
+    "abs_pt": 8.46,
+    "dy": 8.46,
+    "size": 7.4,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 8.46,
+    "dy": 8.46,
+    "size": 8.0,
+    "text": "3,611.09"
+   },
+   {
+    "abs_pt": 8.43,
+    "dy": 8.43,
+    "size": 7.8,
+    "text": "Hex Nut 25mm ID, black oxide"
+   },
+   {
+    "abs_pt": 8.43,
+    "dy": 8.43,
+    "size": 7.8,
+    "text": "Timing Belt SS 304, black oxide"
+   },
+   {
+    "abs_pt": 8.26,
+    "dy": 8.26,
+    "size": 7.4,
+    "text": "Pack of 25"
+   },
+   {
+    "abs_pt": 8.26,
+    "dy": 8.26,
+    "size": 8.0,
+    "text": "25.02"
+   },
+   {
+    "abs_pt": 8.26,
+    "dy": 8.26,
+    "size": 7.4,
+    "text": "Box of 100"
+   },
+   {
+    "abs_pt": 8.26,
+    "dy": 8.26,
+    "size": 8.0,
+    "text": "4,163.43"
+   },
+   {
+    "abs_pt": 8.23,
+    "dy": 8.23,
+    "size": 7.8,
+    "text": "Hex Bolt M8 x 40mm, zinc plated"
+   },
+   {
+    "abs_pt": 8.23,
+    "dy": 8.23,
+    "size": 7.8,
+    "text": "Timing Belt 6308 2RS, black oxide"
+   },
+   {
+    "abs_pt": 8.16,
+    "dy": 8.16,
+    "size": 7.4,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 8.16,
+    "dy": 8.16,
+    "size": 8.0,
+    "text": "1,081.40"
+   },
+   {
+    "abs_pt": 8.16,
+    "dy": 8.16,
+    "size": 7.4,
+    "text": "Pack of 10"
+   },
+   {
+    "abs_pt": 8.16,
+    "dy": 8.16,
+    "size": 8.0,
+    "text": "1,761.34"
+   },
+   {
+    "abs_pt": 8.13,
+    "dy": 8.13,
+    "size": 7.8,
+    "text": "Hex Bolt M6 x 25mm, zinc plated"
+   },
+   {
+    "abs_pt": 8.13,
+    "dy": 8.13,
+    "size": 7.8,
+    "text": "Terminal Block SS 316, zinc plated"
+   },
+   {
+    "abs_pt": 8.06,
+    "dy": 8.06,
+    "size": 7.4,
+    "text": "Pack of 25"
+   },
+   {
+    "abs_pt": 8.06,
+    "dy": 8.06,
+    "size": 8.0,
+    "text": "431.27"
+   },
+   {
+    "abs_pt": 8.06,
+    "dy": 8.06,
+    "size": 7.4,
+    "text": "Mtr"
+   },
+   {
+    "abs_pt": 8.06,
+    "dy": 8.06,
+    "size": 8.0,
+    "text": "758.39"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796363578"
 }

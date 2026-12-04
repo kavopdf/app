@@ -2,7 +2,7 @@
  "name": "electricity-bill",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-03T01:14:44",
+ "at": "2026-12-04T06:01:11",
  "passed": 47,
  "total": 47,
  "failed": [],
@@ -11,8 +11,42 @@
   "worst_dy": 2.8,
   "med_dx": -0.0,
   "bad_pages": [],
-  "runs_matched": 125
+  "runs_matched": 125,
+  "pages": [],
+  "n_out": 0,
+  "out_runs": [
+   {
+    "abs_pt": 2.82,
+    "dy": 2.82,
+    "size": 6.4,
+    "text": "MSEDCL  \u00b7  consumer 4411882004  \u00b7  bill "
+   },
+   {
+    "abs_pt": 2.82,
+    "dy": 2.82,
+    "size": 6.4,
+    "text": "Page 1 of 1"
+   },
+   {
+    "abs_pt": 2.56,
+    "dy": 2.56,
+    "size": 6.8,
+    "text": "Pay online at mahadiscom.in or through a"
+   },
+   {
+    "abs_pt": 2.56,
+    "dy": 2.56,
+    "size": 6.6,
+    "text": "If unpaid after the due date, a delayed "
+   },
+   {
+    "abs_pt": 2.55,
+    "dy": 2.55,
+    "size": 7.2,
+    "text": "Amount in words: Rupees Five Thousand Th"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796363578"
 }

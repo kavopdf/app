@@ -2,7 +2,7 @@
  "name": "gst-invoice-multipage-item-table",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:14:59",
+ "at": "2026-12-04T06:01:20",
  "passed": 42,
  "total": 47,
  "failed": [
@@ -21,8 +21,280 @@
    2,
    3
   ],
-  "runs_matched": 373
+  "runs_matched": 373,
+  "pages": [
+   {
+    "page": 2,
+    "runs": 110,
+    "n_out": 110,
+    "budget": 6,
+    "every_run_out": true,
+    "worst_pt": 164.64,
+    "worst_over_tolerance": 69.18
+   },
+   {
+    "page": 3,
+    "runs": 110,
+    "n_out": 109,
+    "budget": 6,
+    "every_run_out": false,
+    "worst_pt": 109.44,
+    "worst_over_tolerance": 45.98
+   },
+   {
+    "page": 4,
+    "runs": 37,
+    "n_out": 37,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 54.24,
+    "worst_over_tolerance": 23.68
+   }
+  ],
+  "n_out": 256,
+  "out_runs": [
+   {
+    "abs_pt": 164.64,
+    "dy": -164.64,
+    "size": 6.8,
+    "text": "100"
+   },
+   {
+    "abs_pt": 145.24,
+    "dy": -145.24,
+    "size": 6.8,
+    "text": "250"
+   },
+   {
+    "abs_pt": 109.44,
+    "dy": -109.44,
+    "size": 6.8,
+    "text": "400"
+   },
+   {
+    "abs_pt": 108.44,
+    "dy": -108.44,
+    "size": 6.8,
+    "text": "150"
+   },
+   {
+    "abs_pt": 90.04,
+    "dy": -90.04,
+    "size": 6.8,
+    "text": "7318"
+   },
+   {
+    "abs_pt": 72.64,
+    "dy": -72.64,
+    "size": 6.8,
+    "text": "200"
+   },
+   {
+    "abs_pt": 72.14,
+    "dy": -72.14,
+    "size": 6.8,
+    "text": "250"
+   },
+   {
+    "abs_pt": 71.64,
+    "dy": -71.64,
+    "size": 6.8,
+    "text": "8536"
+   },
+   {
+    "abs_pt": 71.14,
+    "dy": -71.14,
+    "size": 6.8,
+    "text": "150"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "#"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "Description of goods"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "HSN"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "Qty"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "Rate"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "Taxable value"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "CGST 9%"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "SGST 9%"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "12"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "Copper Lug 25 sq mm, crimping"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "8536"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "2,021.56"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "2,02,156.00"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "18,194.04"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "18,194.04"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "13"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "Anti-vibration Mount, M8"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "4016"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "391.81"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "78,362.00"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "7,052.58"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "7,052.58"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "#"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "Description of goods"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "HSN"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "Qty"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "Rate"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "Taxable value"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "CGST 9%"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "SGST 9%"
+   },
+   {
+    "abs_pt": 54.24,
+    "dy": -54.24,
+    "size": 6.8,
+    "text": "23"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796363578"
 }

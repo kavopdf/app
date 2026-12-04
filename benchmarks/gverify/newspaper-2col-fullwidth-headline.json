@@ -2,7 +2,7 @@
  "name": "newspaper-2col-fullwidth-headline",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:26:02",
+ "at": "2026-12-04T06:01:55",
  "passed": 38,
  "total": 42,
  "failed": [
@@ -18,8 +18,262 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 61
+  "runs_matched": 61,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 61,
+    "n_out": 55,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 5.13,
+    "worst_over_tolerance": 2.09
+   }
+  ],
+  "n_out": 55,
+  "out_runs": [
+   {
+    "abs_pt": 5.13,
+    "dy": 5.13,
+    "size": 7.0,
+    "text": "The Morning Ledger  \u00b7  Mumbai"
+   },
+   {
+    "abs_pt": 5.13,
+    "dy": 5.13,
+    "size": 8.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 4.94,
+    "dy": 4.94,
+    "size": 9.0,
+    "text": "month, with a completion window of 42 mo"
+   },
+   {
+    "abs_pt": 4.92,
+    "dy": 4.92,
+    "size": 9.0,
+    "text": "expects to float the first civil tender "
+   },
+   {
+    "abs_pt": 4.9,
+    "dy": 4.9,
+    "size": 9.0,
+    "text": "commercial floor space has been sanction"
+   },
+   {
+    "abs_pt": 4.88,
+    "dy": 4.88,
+    "size": 9.0,
+    "text": "to the transit oriented development plan"
+   },
+   {
+    "abs_pt": 4.88,
+    "dy": 4.88,
+    "size": 9.0,
+    "text": "would be notified in the interim."
+   },
+   {
+    "abs_pt": 4.86,
+    "dy": 4.86,
+    "size": 9.0,
+    "text": "from the National Bank for Infrastructur"
+   },
+   {
+    "abs_pt": 4.86,
+    "dy": 4.86,
+    "size": 9.0,
+    "text": "only after the base corridor has run for"
+   },
+   {
+    "abs_pt": 4.84,
+    "dy": 4.84,
+    "size": 9.0,
+    "text": "Funding will come from a mix of state bu"
+   },
+   {
+    "abs_pt": 4.84,
+    "dy": 4.84,
+    "size": 9.0,
+    "text": "ridership study. Officials said the exte"
+   },
+   {
+    "abs_pt": 4.82,
+    "dy": 4.82,
+    "size": 9.0,
+    "text": "8,760 crore."
+   },
+   {
+    "abs_pt": 4.82,
+    "dy": 4.82,
+    "size": 9.0,
+    "text": "kilometres towards the ring road has bee"
+   },
+   {
+    "abs_pt": 4.8,
+    "dy": 4.8,
+    "size": 9.0,
+    "text": "an estimated 340 crore. The revised proj"
+   },
+   {
+    "abs_pt": 4.8,
+    "dy": 4.8,
+    "size": 9.0,
+    "text": "A separate proposal to extend the corrid"
+   },
+   {
+    "abs_pt": 4.78,
+    "dy": 4.78,
+    "size": 9.0,
+    "text": "deployed on the western line, which shou"
+   },
+   {
+    "abs_pt": 4.78,
+    "dy": 4.78,
+    "size": 9.0,
+    "text": "willing to answer on record."
+   },
+   {
+    "abs_pt": 4.76,
+    "dy": 4.76,
+    "size": 9.0,
+    "text": "underground section will use a tunnel bo"
+   },
+   {
+    "abs_pt": 4.76,
+    "dy": 4.76,
+    "size": 9.0,
+    "text": "first year of operation is the question "
+   },
+   {
+    "abs_pt": 4.73,
+    "dy": 4.73,
+    "size": 9.0,
+    "text": "it passes beneath the heritage precinct."
+   },
+   {
+    "abs_pt": 4.73,
+    "dy": 4.73,
+    "size": 9.0,
+    "text": "central interchange. Whether that number"
+   },
+   {
+    "abs_pt": 4.71,
+    "dy": 4.71,
+    "size": 9.0,
+    "text": "kilometres and underground for the remai"
+   },
+   {
+    "abs_pt": 4.71,
+    "dy": 4.71,
+    "size": 9.0,
+    "text": "projected to do the same trip in twenty-"
+   },
+   {
+    "abs_pt": 4.69,
+    "dy": 4.69,
+    "size": 9.0,
+    "text": "The corridor is being built on an elevat"
+   },
+   {
+    "abs_pt": 4.69,
+    "dy": 4.69,
+    "size": 9.0,
+    "text": "between seventy and ninety minutes in pe"
+   },
+   {
+    "abs_pt": 4.67,
+    "dy": 4.67,
+    "size": 9.0,
+    "text": "surveyed."
+   },
+   {
+    "abs_pt": 4.67,
+    "dy": 4.67,
+    "size": 9.0,
+    "text": "the city each day, the arithmetic is sim"
+   },
+   {
+    "abs_pt": 4.65,
+    "dy": 4.65,
+    "size": 9.0,
+    "text": "rehabilitation package for 214 stalls, o"
+   },
+   {
+    "abs_pt": 4.65,
+    "dy": 4.65,
+    "size": 9.0,
+    "text": "For the 38,000 people who commute from t"
+   },
+   {
+    "abs_pt": 4.63,
+    "dy": 4.63,
+    "size": 9.0,
+    "text": "shopkeeper near the old bus depot. The c"
+   },
+   {
+    "abs_pt": 4.63,
+    "dy": 4.63,
+    "size": 9.0,
+    "text": "cannot begin until the plan is notified."
+   },
+   {
+    "abs_pt": 4.61,
+    "dy": 4.61,
+    "size": 9.0,
+    "text": "be a service road, but nobody has shown "
+   },
+   {
+    "abs_pt": 4.61,
+    "dy": 4.61,
+    "size": 9.0,
+    "text": "and objections will be accepted until th"
+   },
+   {
+    "abs_pt": 4.59,
+    "dy": 4.59,
+    "size": 9.0,
+    "text": "construction window will hit footfall. \u201c"
+   },
+   {
+    "abs_pt": 4.59,
+    "dy": 4.59,
+    "size": 9.0,
+    "text": "A public consultation is scheduled for t"
+   },
+   {
+    "abs_pt": 4.57,
+    "dy": 4.57,
+    "size": 9.0,
+    "text": "clearance, though traders along the mark"
+   },
+   {
+    "abs_pt": 4.57,
+    "dy": 4.57,
+    "size": 9.0,
+    "text": "on the market road and the temporary rel"
+   },
+   {
+    "abs_pt": 4.55,
+    "dy": 4.55,
+    "size": 9.0,
+    "text": "Residents of the affected wards have bro"
+   },
+   {
+    "abs_pt": 4.55,
+    "dy": 4.55,
+    "size": 9.0,
+    "text": "management plan for the construction per"
+   },
+   {
+    "abs_pt": 4.53,
+    "dy": 4.53,
+    "size": 9.0,
+    "text": "by land acquisition disputes at two inte"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796363578"
 }

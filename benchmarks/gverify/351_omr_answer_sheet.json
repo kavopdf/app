@@ -2,7 +2,7 @@
  "name": "351_omr_answer_sheet",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-02T23:09:43",
+ "at": "2026-12-04T06:00:49",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -16,8 +16,262 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 66
+  "runs_matched": 66,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 66,
+    "n_out": 63,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 5.6,
+    "worst_over_tolerance": 2.91
+   }
+  ],
+  "n_out": 63,
+  "out_runs": [
+   {
+    "abs_pt": 5.6,
+    "dy": 5.6,
+    "size": 5.5,
+    "text": "15"
+   },
+   {
+    "abs_pt": 5.6,
+    "dy": 5.6,
+    "size": 5.5,
+    "text": "30"
+   },
+   {
+    "abs_pt": 5.6,
+    "dy": 5.6,
+    "size": 5.5,
+    "text": "45"
+   },
+   {
+    "abs_pt": 5.6,
+    "dy": 5.6,
+    "size": 5.5,
+    "text": "60"
+   },
+   {
+    "abs_pt": 5.35,
+    "dy": 5.35,
+    "size": 5.5,
+    "text": "14"
+   },
+   {
+    "abs_pt": 5.35,
+    "dy": 5.35,
+    "size": 5.5,
+    "text": "29"
+   },
+   {
+    "abs_pt": 5.35,
+    "dy": 5.35,
+    "size": 5.5,
+    "text": "44"
+   },
+   {
+    "abs_pt": 5.35,
+    "dy": 5.35,
+    "size": 5.5,
+    "text": "59"
+   },
+   {
+    "abs_pt": 5.1,
+    "dy": 5.1,
+    "size": 5.5,
+    "text": "13"
+   },
+   {
+    "abs_pt": 5.1,
+    "dy": 5.1,
+    "size": 5.5,
+    "text": "28"
+   },
+   {
+    "abs_pt": 5.1,
+    "dy": 5.1,
+    "size": 5.5,
+    "text": "43"
+   },
+   {
+    "abs_pt": 5.1,
+    "dy": 5.1,
+    "size": 5.5,
+    "text": "58"
+   },
+   {
+    "abs_pt": 4.85,
+    "dy": 4.85,
+    "size": 5.5,
+    "text": "12"
+   },
+   {
+    "abs_pt": 4.85,
+    "dy": 4.85,
+    "size": 5.5,
+    "text": "27"
+   },
+   {
+    "abs_pt": 4.85,
+    "dy": 4.85,
+    "size": 5.5,
+    "text": "42"
+   },
+   {
+    "abs_pt": 4.85,
+    "dy": 4.85,
+    "size": 5.5,
+    "text": "57"
+   },
+   {
+    "abs_pt": 4.6,
+    "dy": 4.6,
+    "size": 5.5,
+    "text": "11"
+   },
+   {
+    "abs_pt": 4.6,
+    "dy": 4.6,
+    "size": 5.5,
+    "text": "26"
+   },
+   {
+    "abs_pt": 4.6,
+    "dy": 4.6,
+    "size": 5.5,
+    "text": "41"
+   },
+   {
+    "abs_pt": 4.6,
+    "dy": 4.6,
+    "size": 5.5,
+    "text": "56"
+   },
+   {
+    "abs_pt": 4.35,
+    "dy": 4.35,
+    "size": 5.5,
+    "text": "10"
+   },
+   {
+    "abs_pt": 4.35,
+    "dy": 4.35,
+    "size": 5.5,
+    "text": "25"
+   },
+   {
+    "abs_pt": 4.35,
+    "dy": 4.35,
+    "size": 5.5,
+    "text": "40"
+   },
+   {
+    "abs_pt": 4.35,
+    "dy": 4.35,
+    "size": 5.5,
+    "text": "55"
+   },
+   {
+    "abs_pt": 4.1,
+    "dy": 4.1,
+    "size": 5.5,
+    "text": "9"
+   },
+   {
+    "abs_pt": 4.1,
+    "dy": 4.1,
+    "size": 5.5,
+    "text": "24"
+   },
+   {
+    "abs_pt": 4.1,
+    "dy": 4.1,
+    "size": 5.5,
+    "text": "39"
+   },
+   {
+    "abs_pt": 4.1,
+    "dy": 4.1,
+    "size": 5.5,
+    "text": "54"
+   },
+   {
+    "abs_pt": 3.85,
+    "dy": 3.85,
+    "size": 5.5,
+    "text": "8"
+   },
+   {
+    "abs_pt": 3.85,
+    "dy": 3.85,
+    "size": 5.5,
+    "text": "23"
+   },
+   {
+    "abs_pt": 3.85,
+    "dy": 3.85,
+    "size": 5.5,
+    "text": "38"
+   },
+   {
+    "abs_pt": 3.85,
+    "dy": 3.85,
+    "size": 5.5,
+    "text": "53"
+   },
+   {
+    "abs_pt": 3.78,
+    "dy": 3.78,
+    "size": 7.0,
+    "text": "OMR/2024/CS401/4471"
+   },
+   {
+    "abs_pt": 3.6,
+    "dy": 3.6,
+    "size": 5.5,
+    "text": "7"
+   },
+   {
+    "abs_pt": 3.6,
+    "dy": 3.6,
+    "size": 5.5,
+    "text": "22"
+   },
+   {
+    "abs_pt": 3.6,
+    "dy": 3.6,
+    "size": 5.5,
+    "text": "37"
+   },
+   {
+    "abs_pt": 3.6,
+    "dy": 3.6,
+    "size": 5.5,
+    "text": "52"
+   },
+   {
+    "abs_pt": 3.43,
+    "dy": 3.43,
+    "size": 6.0,
+    "text": "Signature of candidate"
+   },
+   {
+    "abs_pt": 3.43,
+    "dy": 3.43,
+    "size": 6.0,
+    "text": "Signature of invigilator"
+   },
+   {
+    "abs_pt": 3.35,
+    "dy": 3.35,
+    "size": 5.5,
+    "text": "6"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796251995"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796363578"
 }

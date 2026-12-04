@@ -2,7 +2,7 @@
  "name": "353_admit_card",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-02T23:09:22",
+ "at": "2026-12-04T06:00:52",
  "passed": 42,
  "total": 47,
  "failed": [
@@ -19,8 +19,160 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 44
+  "runs_matched": 44,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 44,
+    "n_out": 23,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 5.64,
+    "worst_over_tolerance": 2.3
+   }
+  ],
+  "n_out": 23,
+  "out_runs": [
+   {
+    "abs_pt": 5.64,
+    "dy": -5.64,
+    "size": 7.0,
+    "text": "Paper"
+   },
+   {
+    "abs_pt": 5.64,
+    "dy": -5.64,
+    "size": 7.0,
+    "text": "Date"
+   },
+   {
+    "abs_pt": 5.64,
+    "dy": -5.64,
+    "size": 7.0,
+    "text": "Session"
+   },
+   {
+    "abs_pt": 5.64,
+    "dy": -5.64,
+    "size": 7.0,
+    "text": "Reporting time"
+   },
+   {
+    "abs_pt": 5.64,
+    "dy": -5.64,
+    "size": 7.0,
+    "text": "Venue code"
+   },
+   {
+    "abs_pt": 5.14,
+    "dy": -5.14,
+    "size": 7.0,
+    "text": "Paper I - General Studies"
+   },
+   {
+    "abs_pt": 5.14,
+    "dy": -5.14,
+    "size": 7.0,
+    "text": "21-04-2024"
+   },
+   {
+    "abs_pt": 5.14,
+    "dy": -5.14,
+    "size": 7.0,
+    "text": "10:00 - 12:00"
+   },
+   {
+    "abs_pt": 5.14,
+    "dy": -5.14,
+    "size": 7.0,
+    "text": "09:00"
+   },
+   {
+    "abs_pt": 5.14,
+    "dy": -5.14,
+    "size": 7.0,
+    "text": "BLR-0441"
+   },
+   {
+    "abs_pt": 4.64,
+    "dy": -4.64,
+    "size": 7.0,
+    "text": "Paper II - Civil Engineering"
+   },
+   {
+    "abs_pt": 4.64,
+    "dy": -4.64,
+    "size": 7.0,
+    "text": "21-04-2024"
+   },
+   {
+    "abs_pt": 4.64,
+    "dy": -4.64,
+    "size": 7.0,
+    "text": "14:00 - 16:00"
+   },
+   {
+    "abs_pt": 4.64,
+    "dy": -4.64,
+    "size": 7.0,
+    "text": "13:00"
+   },
+   {
+    "abs_pt": 4.64,
+    "dy": -4.64,
+    "size": 7.0,
+    "text": "BLR-0441"
+   },
+   {
+    "abs_pt": 3.62,
+    "dy": -3.62,
+    "size": 6.5,
+    "text": "VENUE"
+   },
+   {
+    "abs_pt": 3.6,
+    "dy": -3.6,
+    "size": 8.0,
+    "text": "Government Engineering College, K R Circ"
+   },
+   {
+    "abs_pt": 3.56,
+    "dy": -3.56,
+    "size": 6.5,
+    "text": "INSTRUCTIONS TO CANDIDATES"
+   },
+   {
+    "abs_pt": 3.56,
+    "dy": -3.56,
+    "size": 7.0,
+    "text": "1. Carry this admit card and a photo ID "
+   },
+   {
+    "abs_pt": 3.55,
+    "dy": -3.55,
+    "size": 7.0,
+    "text": "2. Reach the venue at least 60 minutes b"
+   },
+   {
+    "abs_pt": 3.53,
+    "dy": -3.53,
+    "size": 7.0,
+    "text": "3. Mobile phones, smart watches and calc"
+   },
+   {
+    "abs_pt": 3.52,
+    "dy": -3.52,
+    "size": 7.0,
+    "text": "4. Do not deface or fold this admit card"
+   },
+   {
+    "abs_pt": 3.49,
+    "dy": -3.49,
+    "size": 7.0,
+    "text": "AE2024447182"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796251995"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796363578"
 }

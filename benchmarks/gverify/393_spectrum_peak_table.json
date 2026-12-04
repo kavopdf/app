@@ -2,7 +2,7 @@
  "name": "393_spectrum_peak_table",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T00:13:57",
+ "at": "2026-12-04T06:01:03",
  "passed": 45,
  "total": 47,
  "failed": [
@@ -16,8 +16,52 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 24
+  "runs_matched": 24,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 24,
+    "n_out": 5,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 3.31,
+    "worst_over_tolerance": 1.26
+   }
+  ],
+  "n_out": 5,
+  "out_runs": [
+   {
+    "abs_pt": 3.31,
+    "dy": -3.31,
+    "size": 7.5,
+    "text": "Peak"
+   },
+   {
+    "abs_pt": 3.31,
+    "dy": -3.31,
+    "size": 7.5,
+    "text": "Wavelength (nm)"
+   },
+   {
+    "abs_pt": 3.31,
+    "dy": -3.31,
+    "size": 7.5,
+    "text": "Absorbance"
+   },
+   {
+    "abs_pt": 3.31,
+    "dy": -3.31,
+    "size": 7.5,
+    "text": "Width (nm)"
+   },
+   {
+    "abs_pt": 3.31,
+    "dy": -3.31,
+    "size": 7.5,
+    "text": "Assignment"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796255502"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796363578"
 }

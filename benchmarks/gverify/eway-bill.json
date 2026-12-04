@@ -2,7 +2,7 @@
  "name": "eway-bill",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T15:33:49",
+ "at": "2026-12-04T06:01:14",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -26,8 +26,251 @@
     "worst_pt": 4.68,
     "worst_over_tolerance": 1.86
    }
+  ],
+  "n_out": 67,
+  "out_runs": [
+   {
+    "abs_pt": 4.68,
+    "dy": -4.68,
+    "size": 7.2,
+    "text": "Field"
+   },
+   {
+    "abs_pt": 4.68,
+    "dy": -4.68,
+    "size": 7.2,
+    "text": "Value"
+   },
+   {
+    "abs_pt": 4.68,
+    "dy": -4.68,
+    "size": 7.2,
+    "text": "Field"
+   },
+   {
+    "abs_pt": 4.68,
+    "dy": -4.68,
+    "size": 7.2,
+    "text": "Value"
+   },
+   {
+    "abs_pt": 4.68,
+    "dy": -4.68,
+    "size": 7.2,
+    "text": "Document type"
+   },
+   {
+    "abs_pt": 4.68,
+    "dy": -4.68,
+    "size": 7.2,
+    "text": "Tax invoice"
+   },
+   {
+    "abs_pt": 4.68,
+    "dy": -4.68,
+    "size": 7.2,
+    "text": "Document no."
+   },
+   {
+    "abs_pt": 4.68,
+    "dy": -4.68,
+    "size": 7.2,
+    "text": "DPW/26-27/0418"
+   },
+   {
+    "abs_pt": 4.68,
+    "dy": -4.68,
+    "size": 7.2,
+    "text": "Document date"
+   },
+   {
+    "abs_pt": 4.68,
+    "dy": -4.68,
+    "size": 7.2,
+    "text": "14/10/2026"
+   },
+   {
+    "abs_pt": 4.68,
+    "dy": -4.68,
+    "size": 7.2,
+    "text": "Transaction type"
+   },
+   {
+    "abs_pt": 4.68,
+    "dy": -4.68,
+    "size": 7.2,
+    "text": "Regular"
+   },
+   {
+    "abs_pt": 4.18,
+    "dy": -4.18,
+    "size": 7.2,
+    "text": "Taxable value"
+   },
+   {
+    "abs_pt": 4.18,
+    "dy": -4.18,
+    "size": 7.2,
+    "text": "1,87,450.00"
+   },
+   {
+    "abs_pt": 4.18,
+    "dy": -4.18,
+    "size": 7.2,
+    "text": "CGST"
+   },
+   {
+    "abs_pt": 4.18,
+    "dy": -4.18,
+    "size": 7.2,
+    "text": "8,435.25"
+   },
+   {
+    "abs_pt": 4.18,
+    "dy": -4.18,
+    "size": 7.2,
+    "text": "Value of goods"
+   },
+   {
+    "abs_pt": 4.18,
+    "dy": -4.18,
+    "size": 7.2,
+    "text": "1,87,450.00"
+   },
+   {
+    "abs_pt": 4.18,
+    "dy": -4.18,
+    "size": 7.2,
+    "text": "HSN code"
+   },
+   {
+    "abs_pt": 4.18,
+    "dy": -4.18,
+    "size": 7.2,
+    "text": "7318, 8482, 4010"
+   },
+   {
+    "abs_pt": 3.9,
+    "dy": -3.9,
+    "size": 7.2,
+    "text": "Plot 22, MIDC Bhosari, Pune 411026"
+   },
+   {
+    "abs_pt": 3.9,
+    "dy": -3.9,
+    "size": 7.2,
+    "text": "Unit 7, Sector 14, Industrial Estate"
+   },
+   {
+    "abs_pt": 3.9,
+    "dy": -3.9,
+    "size": 6.8,
+    "text": "Table 1. Consignment particulars"
+   },
+   {
+    "abs_pt": 3.7,
+    "dy": -3.7,
+    "size": 7.2,
+    "text": "Deccan Precision Works LLP"
+   },
+   {
+    "abs_pt": 3.7,
+    "dy": -3.7,
+    "size": 7.2,
+    "text": "Sunrise Industrial Fasteners Pvt. Ltd."
+   },
+   {
+    "abs_pt": 3.68,
+    "dy": -3.68,
+    "size": 7.2,
+    "text": "SGST"
+   },
+   {
+    "abs_pt": 3.68,
+    "dy": -3.68,
+    "size": 7.2,
+    "text": "8,435.25"
+   },
+   {
+    "abs_pt": 3.68,
+    "dy": -3.68,
+    "size": 7.2,
+    "text": "IGST"
+   },
+   {
+    "abs_pt": 3.68,
+    "dy": -3.68,
+    "size": 7.2,
+    "text": "0.00"
+   },
+   {
+    "abs_pt": 3.68,
+    "dy": -3.68,
+    "size": 7.2,
+    "text": "Cess"
+   },
+   {
+    "abs_pt": 3.68,
+    "dy": -3.68,
+    "size": 7.2,
+    "text": "0.00"
+   },
+   {
+    "abs_pt": 3.68,
+    "dy": -3.68,
+    "size": 7.2,
+    "text": "Total invoice value"
+   },
+   {
+    "abs_pt": 3.68,
+    "dy": -3.68,
+    "size": 7.2,
+    "text": "2,04,320.50"
+   },
+   {
+    "abs_pt": 3.68,
+    "dy": -3.68,
+    "size": 7.2,
+    "text": "Transporter"
+   },
+   {
+    "abs_pt": 3.68,
+    "dy": -3.68,
+    "size": 7.2,
+    "text": "Vasudha Transport"
+   },
+   {
+    "abs_pt": 3.68,
+    "dy": -3.68,
+    "size": 7.2,
+    "text": "Transporter ID"
+   },
+   {
+    "abs_pt": 3.68,
+    "dy": -3.68,
+    "size": 7.2,
+    "text": "27AAFCV1122G1Z9"
+   },
+   {
+    "abs_pt": 3.18,
+    "dy": -3.18,
+    "size": 7.2,
+    "text": "Vehicle no."
+   },
+   {
+    "abs_pt": 3.18,
+    "dy": -3.18,
+    "size": 7.2,
+    "text": "MH-12-KT-4471"
+   },
+   {
+    "abs_pt": 3.18,
+    "dy": -3.18,
+    "size": 7.2,
+    "text": "Vehicle type"
+   }
   ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "393514-1796309400"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796363578"
 }
