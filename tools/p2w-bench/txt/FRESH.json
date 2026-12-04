@@ -1,6 +1,6 @@
 {
- "txt_engine": "bbedb95f00e6c2d2",
+ "txt_engine": "c14083d9f9959da4",
  "documents": 244,
- "row_integrity": "TXT ROW INTEGRITY: 5317 of 9528 rows survive as one line (55.8%)",
- "at": "2026-12-04T17:23:22"
+ "row_integrity": "TXT ROW INTEGRITY: 8320 of 9528 rows survive as one line (87.3%)",
+ "at": "2026-12-04T18:18:40"
 }
