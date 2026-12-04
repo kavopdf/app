@@ -460,20 +460,9 @@
   ]
  },
  "18_displacement": {
-  "attempts": 227,
+  "attempts": 228,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-03 12:37",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "anchor compensation refuted in three arms: rule applied exactly (2888 anchors, 12/12 docs, delta = pgMar top) but 3.7x-20x worse than guarded-only on 4 documents measured with p2w.measure_doc; page-re",
-    "total": null
-   },
    {
     "at": "2026-12-03 12:44",
     "changed": {
@@ -682,6 +671,18 @@
     "outcome": "lead",
     "reason": "Excess bound implemented in the engine; table-with-no-header-row 47/47 in Google (control 46/47), but corpus ratchet refused on 4 rows (3 flat/better, 77_arabic max_pt 18.72->50.40), so nothing commit",
     "total": null
+   },
+   {
+    "at": "2026-12-04 08:45",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "Arm C (cell-fill disabled) rendered in Google on the three documents that decide it: 362_price_list_dense 42/42 -> 41/42 and 16_right_aligned_amounts_txtpos 42/42 -> 41/42 (both 18_displacement), 74_b",
+    "total": null
    }
   ],
   "last": null,
@@ -727,11 +728,12 @@
    "lead",
    "lead",
    "lead",
-   "lead"
+   "lead",
+   "reverted"
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
   "parked_at": "02 Dec 10:27",
-  "reason": "Excess bound implemented in the engine; table-with-no-header-row 47/47 in Google (control 46/47), but corpus ratchet refused on 4 rows (3 flat/better, 77_arabic max_pt 18.72->50.40), so nothing committed. Patch and constants in FINDINGS/18-EXCESS-BOUND-IN-THE-ENGINE-MEASURED-CLEAN-BUT-RATCHET-REFUSED-04DEC-fixer.md",
+  "reason": "Arm C (cell-fill disabled) rendered in Google on the three documents that decide it: 362_price_list_dense 42/42 -> 41/42 and 16_right_aligned_amounts_txtpos 42/42 -> 41/42 (both 18_displacement), 74_balance_sheet_indented_subitems 41/42 -> 42/42. Net -1 clean document against a LibreOffice table claiming +23 and debt 84->31. Not landed; tree reverted and rebuilt to HEAD.",
   "reasons": [
    "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
    "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
@@ -771,7 +773,8 @@
    "Attempt 3: read both arms and the source with PyMuPDF on 362_price_list_dense. The row pitch is identical in all three (8.4 pt) but the whole table block sits 4.29 pt too high on the committed engine and 5.91 pt too high with the w:after arm - so the deficit raise is not placing text, it is compensating 1.6 pt of a 4.3 pt block offset by accident, and that 1.6 pt is the entire difference between 42/42 and 41/42. Re-measured the before arm in Google first: 42/42 PASS confirmed, arm 41/42. The defect to chase is the stack above the table (headings at -3.48 and -3.12), not a predicate on the cell.",
    "table-with-no-header-row measured 47/47 in Google (n_out 28->0, share@5px 94.31->98.03) by charging the lower 365-tw rung to 4 of 10 tall rows; 320_balance_sheet_statutory 280->270 tw cuts n_out 54->11 against a budget of 4. Not landed: needs an engine rule bounding the cumulative row excess. Arms and repro in FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md",
    "bus-timetable-station-left-times-right: control measured in Google at 155 of 177 runs out against a budget of 11 (med +4.2, worst 5.9) - the same accumulating pitch as the two clean documents, but the ramp starts at the top of the table, so the row set to charge is the whole table and not its foot. No arm run: the shape is the same, the row set is not, and the slot had no room to find it. Recorded so the next run does not read the number as a different mechanism. Section 7 of FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md",
-   "Excess bound implemented in the engine; table-with-no-header-row 47/47 in Google (control 46/47), but corpus ratchet refused on 4 rows (3 flat/better, 77_arabic max_pt 18.72->50.40), so nothing committed. Patch and constants in FINDINGS/18-EXCESS-BOUND-IN-THE-ENGINE-MEASURED-CLEAN-BUT-RATCHET-REFUSED-04DEC-fixer.md"
+   "Excess bound implemented in the engine; table-with-no-header-row 47/47 in Google (control 46/47), but corpus ratchet refused on 4 rows (3 flat/better, 77_arabic max_pt 18.72->50.40), so nothing committed. Patch and constants in FINDINGS/18-EXCESS-BOUND-IN-THE-ENGINE-MEASURED-CLEAN-BUT-RATCHET-REFUSED-04DEC-fixer.md",
+   "Arm C (cell-fill disabled) rendered in Google on the three documents that decide it: 362_price_list_dense 42/42 -> 41/42 and 16_right_aligned_amounts_txtpos 42/42 -> 41/42 (both 18_displacement), 74_balance_sheet_indented_subitems 41/42 -> 42/42. Net -1 clean document against a LibreOffice table claiming +23 and debt 84->31. Not landed; tree reverted and rebuilt to HEAD."
   ],
   "status": "PARKED"
  },

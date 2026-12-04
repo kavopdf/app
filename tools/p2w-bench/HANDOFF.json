@@ -2,22 +2,6 @@
  "plan": "",
  "notes": [
   {
-   "at": "16:45",
-   "text": "agent landed: 18_dcensus-01 /  -> FINDINGS/18_dcensus-01-ONE-CHECK-AWAY-CENSUS-03DEC-fixer.md"
-  },
-  {
-   "at": "18:05",
-   "text": "attempt 210 on 18_displacement -> lead"
-  },
-  {
-   "at": "18:07",
-   "text": "agent deployed: 18_displacement / A - root-cause the table-cell row-fill raise; Google-measure the patch on 3 docs"
-  },
-  {
-   "at": "18:07",
-   "text": "agent deployed: 18_displacement / B - prove or refute the Google upload loop; deliver a reusable Drive verify driver"
-  },
-  {
    "at": "18:07",
    "text": "attempt 211 on 18_displacement -> lead"
   },
@@ -240,34 +224,26 @@
   {
    "at": "07:08",
    "text": "attempt 227 on 18_displacement -> lead"
+  },
+  {
+   "at": "08:30",
+   "text": "agent deployed: armc-txtleg / A - can scope.py prove a DocxWriter-only edit cannot move the .txt table, so regress"
+  },
+  {
+   "at": "08:30",
+   "text": "agent deployed: armc-google / B - which of the 33 one-check-from-clean documents would Arm C (cell-fill disabled) "
+  },
+  {
+   "at": "08:45",
+   "text": "agent landed: armc-txtleg / A -> tools/p2w-bench/FINDINGS/ARMC-01-TXT-LEG-SCOPE-A-fixer.md"
+  },
+  {
+   "at": "08:45",
+   "text": "agent landed: armc-google / B -> tools/p2w-bench/FINDINGS/ARMC-02-GOOGLE-CENSUS-B-fixer.md"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 5 item(s) you can close - run pending.py and take them in its order before the class below. 18_displacement is a MEASURED construct now, not a mystery. On table-with-no-header-row the failing runs are the running footer (3.99 pt against a 2.24 tolerance) and the four lowest table rows (2.68-3.18 against 2.59), because ten rows declared at 370 tw lay 18.98 pt against a page that draws 18.40 and the excess ACCUMULATES down the table. Charging the lower 365-tw rung to four of the ten tall rows takes it 46/47 -> 47/47 in Google: n_out 28 -> 0, share@5px 94.31 -> 98.03 on the independent ink metric. Implement that as an engine rule - BOUND the cumulative excess, do not shift it: when a table's declared heights alternate across 8 or more rows and the accumulated excess over the page's own row edges passes about 1.5 pt, charge the lower rung to the next tall row. 320_balance_sheet_statutory went clean too, on the same construct: first table 280 -> 270 tw, its second table's five atLeast rows at exact 250 and then exact 240 - n_out 54 -> 11 -> 7 -> 0, 47/47, share@5px 91.08 -> 99.58. NOTE: w:hRule decides whether a row moves at all - atLeast makes the declared value a floor, so the rule must only touch rows the engine emits exact (FINDINGS/18rule-01-SUBAGENT-HAS-NO-CORPUS-AND-THE-HRULE-CAVEAT-04DEC-agent.md). 60 is CLOSED - the face rename is a regression (0 documents gain, 7 lose; check 53 reads the declared name, not the render) - do not reopen it. Arms, numbers and the exact repro: FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 4 item(s) you can close - run pending.py and take them in its order before the class below. 18_displacement is a MEASURED construct now, not a mystery. On table-with-no-header-row the failing runs are the running footer (3.99 pt against a 2.24 tolerance) and the four lowest table rows (2.68-3.18 against 2.59), because ten rows declared at 370 tw lay 18.98 pt against a page that draws 18.40 and the excess ACCUMULATES down the table. Charging the lower 365-tw rung to four of the ten tall rows takes it 46/47 -> 47/47 in Google: n_out 28 -> 0, share@5px 94.31 -> 98.03 on the independent ink metric. Implement that as an engine rule - BOUND the cumulative excess, do not shift it: when a table's declared heights alternate across 8 or more rows and the accumulated excess over the page's own row edges passes about 1.5 pt, charge the lower rung to the next tall row. 320_balance_sheet_statutory went clean too, on the same construct: first table 280 -> 270 tw, its second table's five atLeast rows at exact 250 and then exact 240 - n_out 54 -> 11 -> 7 -> 0, 47/47, share@5px 91.08 -> 99.58. NOTE: w:hRule decides whether a row moves at all - atLeast makes the declared value a floor, so the rule must only touch rows the engine emits exact (FINDINGS/18rule-01-SUBAGENT-HAS-NO-CORPUS-AND-THE-HRULE-CAVEAT-04DEC-agent.md). 60 is CLOSED - the face rename is a regression (0 documents gain, 7 lose; check 53 reads the declared name, not the render) - do not reopen it. Arms, numbers and the exact repro: FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md",
  "agents": [
-  {
-   "id": "00_pstamp-01",
-   "class": "00_page_count",
-   "angle": "stamp",
-   "question": "is the 08:49 corpus-stamp blocker real, and what does _docx_ok actually do with the eight image-only documents?",
-   "expected": "a stamp written on a cold pod, or a proven cause",
-   "deployed": "16:45",
-   "status": "landed",
-   "finding": "FINDINGS/00_pstamp-01-STAMP-BLOCKER-DOES-NOT-REPRODUCE-03DEC-fixer.md",
-   "deployed_at": "2026-12-03T16:45",
-   "landed_at": "2026-12-03T16:45"
-  },
-  {
-   "id": "18_dcensus-01",
-   "class": "18_displacement",
-   "angle": "census",
-   "question": "which open documents are one check from clean, and what does that check measure?",
-   "expected": "a signature table with counts and code line references",
-   "deployed": "16:45",
-   "status": "landed",
-   "finding": "FINDINGS/18_dcensus-01-ONE-CHECK-AWAY-CENSUS-03DEC-fixer.md",
-   "deployed_at": "2026-12-03T16:45",
-   "landed_at": "2026-12-03T16:45"
-  },
   {
    "id": "18_dA-02",
    "class": "18_displacement",
@@ -526,12 +502,36 @@
    "deployed_at": "2026-12-04T05:52:00",
    "landed_at": "2026-12-04T05:54:00",
    "finding": "FINDINGS/18rule-01-SUBAGENT-HAS-NO-CORPUS-AND-THE-HRULE-CAVEAT-04DEC-agent.md"
+  },
+  {
+   "id": "armcA-01",
+   "class": "armc-txtleg",
+   "angle": "A",
+   "question": "can scope.py prove a DocxWriter-only edit cannot move the .txt table, so regress.py --check stops refusing the txt leg",
+   "expected": "08:55",
+   "deployed": "08:30",
+   "status": "landed",
+   "finding": "tools/p2w-bench/FINDINGS/ARMC-01-TXT-LEG-SCOPE-A-fixer.md",
+   "deployed_at": "2026-12-04T08:30",
+   "landed_at": "2026-12-04T08:45"
+  },
+  {
+   "id": "armcB-01",
+   "class": "armc-google",
+   "angle": "B",
+   "question": "which of the 33 one-check-from-clean documents would Arm C (cell-fill disabled) flip, and which Google check each still needs",
+   "expected": "08:55",
+   "deployed": "08:30",
+   "status": "landed",
+   "finding": "tools/p2w-bench/FINDINGS/ARMC-02-GOOGLE-CENSUS-B-fixer.md",
+   "deployed_at": "2026-12-04T08:30",
+   "landed_at": "2026-12-04T08:45"
   }
  ],
  "run": {
-  "started": "06:22",
-  "ended": "07:18",
-  "ended_how": "forced"
+  "started": "08:25",
+  "ended": null,
+  "ended_how": null
  },
  "history": [
   {
