@@ -1,20 +1,22 @@
 {
   "source": "/scratch/work/p2w/corpus/eq-display-02.pdf",
-  "render": "/scratch/tmp/lo-one-zx1yxyhk/eq-display-02.pdf",
-  "passed": 33,
+  "render": "/scratch/tmp/lo-one-w5vi64jo/eq-display-02.pdf",
+  "passed": 31,
   "total": 42,
   "failed": [
     "05_chars_extra",
+    "17_matched_runs",
     "18_displacement",
     "26_text_overlap",
     "34c_span_weight_match",
     "37_super_subscript",
     "42_justification_edges",
+    "43_within_10pt_x",
     "46_text_crossing_rule",
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "ffc0602ac3221d26",
+  "engine": "ea8e0248e6d72c51",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +56,8 @@
     },
     "17_matched_runs": {
       "source": 204,
-      "render": 197,
-      "ok": true
+      "render": 175,
+      "ok": false
     },
     "18_displacement": {
       "source": 0,
@@ -63,180 +65,180 @@
       "ok": false,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 4.6,
+        "worst_dy": 19.0,
         "med_dx": 0.1,
         "bad_pages": [
           0
         ],
-        "runs_matched": 197,
+        "runs_matched": 175,
         "pages": [
           {
             "page": 1,
-            "runs": 197,
+            "runs": 175,
             "n_out": 26,
-            "budget": 10,
+            "budget": 9,
             "every_run_out": false,
-            "worst_pt": 4.56,
-            "worst_over_tolerance": 1.61
+            "worst_pt": 19.01,
+            "worst_over_tolerance": 6.79
           }
         ],
         "n_out": 26,
         "out_runs": [
           {
-            "abs_pt": 4.56,
-            "dy": 4.56,
-            "size": 10.9,
-            "text": "E"
+            "abs_pt": 19.01,
+            "dy": 19.01,
+            "size": 8.0,
+            "text": "e"
           },
           {
-            "abs_pt": 4.54,
-            "dy": 4.54,
+            "abs_pt": 17.24,
+            "dy": 17.24,
+            "size": 8.0,
+            "text": "0"
+          },
+          {
+            "abs_pt": 17.23,
+            "dy": 17.23,
+            "size": 10.9,
+            "text": "r"
+          },
+          {
+            "abs_pt": 17.19,
+            "dy": 17.19,
+            "size": 8.0,
+            "text": "n"
+          },
+          {
+            "abs_pt": 13.26,
+            "dy": 13.26,
+            "size": 10.9,
+            "text": " \u2212"
+          },
+          {
+            "abs_pt": 13.26,
+            "dy": 13.26,
+            "size": 10.9,
+            "text": "\u00b7"
+          },
+          {
+            "abs_pt": 13.26,
+            "dy": 13.26,
+            "size": 10.9,
+            "text": "(4)"
+          },
+          {
+            "abs_pt": 11.63,
+            "dy": 11.63,
+            "size": 8.0,
+            "text": "n"
+          },
+          {
+            "abs_pt": 7.54,
+            "dy": 7.54,
             "size": 10.9,
             "text": "m"
           },
           {
-            "abs_pt": 4.54,
-            "dy": 4.54,
+            "abs_pt": 7.54,
+            "dy": 7.54,
             "size": 10.9,
             "text": "e"
           },
           {
-            "abs_pt": 4.54,
-            "dy": 4.54,
+            "abs_pt": 7.54,
+            "dy": 7.54,
             "size": 10.9,
             "text": "1"
           },
           {
-            "abs_pt": 4.53,
-            "dy": 4.53,
-            "size": 10.9,
-            "text": "is"
+            "abs_pt": 4.79,
+            "dy": 4.79,
+            "size": 8.0,
+            "text": "2"
           },
           {
             "abs_pt": 4.53,
             "dy": 4.53,
-            "size": 10.9,
-            "text": "the"
-          },
-          {
-            "abs_pt": 4.53,
-            "dy": 4.53,
-            "size": 10.9,
-            "text": "permittivity"
-          },
-          {
-            "abs_pt": 4.53,
-            "dy": 4.53,
-            "size": 10.9,
-            "text": "of"
-          },
-          {
-            "abs_pt": 4.53,
-            "dy": 4.53,
-            "size": 10.9,
-            "text": "free"
-          },
-          {
-            "abs_pt": 4.53,
-            "dy": 4.53,
-            "size": 10.9,
-            "text": "space."
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": 4.51,
-            "size": 10.9,
-            "text": "The"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": 4.51,
-            "size": 10.9,
-            "text": "energy"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": 4.51,
-            "size": 10.9,
-            "text": "of"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": 4.51,
-            "size": 10.9,
-            "text": "the"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": 4.51,
-            "size": 10.9,
-            "text": "n"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": 4.51,
-            "size": 10.9,
-            "text": "-th"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": 4.51,
-            "size": 10.9,
-            "text": "level"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": 4.51,
-            "size": 10.9,
-            "text": "of"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": 4.51,
-            "size": 10.9,
-            "text": "the"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": 4.51,
-            "size": 10.9,
-            "text": "hydrogen"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": 4.51,
-            "size": 10.9,
-            "text": "atom"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": 4.51,
-            "size": 10.9,
-            "text": "follows"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": 4.51,
-            "size": 10.9,
-            "text": "from"
+            "size": 8.0,
+            "text": "2"
           },
           {
             "abs_pt": 4.5,
             "dy": 4.5,
             "size": 8.0,
-            "text": "4"
+            "text": "2"
           },
           {
-            "abs_pt": 2.93,
-            "dy": 2.93,
+            "abs_pt": 3.99,
+            "dy": 3.99,
             "size": 8.0,
-            "text": "n"
+            "text": "\u2212"
           },
           {
-            "abs_pt": 2.91,
-            "dy": 2.91,
+            "abs_pt": 3.99,
+            "dy": 3.99,
             "size": 8.0,
-            "text": "e"
+            "text": "11"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 8.0,
+            "text": "3"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 8.0,
+            "text": "\u2212"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 8.0,
+            "text": "1"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 8.0,
+            "text": "\u2212"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 3.95,
+            "dy": 3.95,
+            "size": 8.0,
+            "text": "8"
+          },
+          {
+            "abs_pt": 3.95,
+            "dy": 3.95,
+            "size": 8.0,
+            "text": "\u2212"
+          },
+          {
+            "abs_pt": 3.95,
+            "dy": 3.95,
+            "size": 8.0,
+            "text": "1"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 3.13,
+            "dy": 3.13,
+            "size": 8.0,
+            "text": "2"
           }
         ]
       }
@@ -253,10 +255,10 @@
     },
     "26_text_overlap": {
       "source": 4,
-      "render": 18,
+      "render": 10,
       "ok": false,
       "detail": {
-        "wrap": 12,
+        "wrap": 4,
         "line_on_line": 6,
         "anchored": 0
       }
@@ -283,7 +285,7 @@
     },
     "34a_span_size_match": {
       "source": 100,
-      "render": 98,
+      "render": 99,
       "ok": true
     },
     "34b_span_colour_match": {
@@ -293,7 +295,7 @@
     },
     "34c_span_weight_match": {
       "source": 100,
-      "render": 77,
+      "render": 78,
       "ok": false
     },
     "35_rotation": {
@@ -303,7 +305,7 @@
     },
     "36_underline_rules": {
       "source": 2,
-      "render": 9,
+      "render": 3,
       "ok": true
     },
     "37_super_subscript": {
@@ -336,8 +338,8 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 90,
-      "ok": true
+      "render": 86,
+      "ok": false
     },
     "44_header_footer": {
       "source": 1,
@@ -355,8 +357,8 @@
       "ok": false
     },
     "47_margins": {
-      "source": 1.8,
-      "render": 96,
+      "source": 2.6,
+      "render": 105,
       "ok": false
     },
     "48_image_area": {
@@ -430,13 +432,13 @@
   },
   "detail": {
     "47_margins": {
-      "worst_median_pt": 1.8,
-      "worst_unregistered": 96,
+      "worst_median_pt": 2.6,
+      "worst_unregistered": 105,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 96,
+          "unregistered": 105,
           "worst_pt": 36.2
         }
       ]
@@ -444,5 +446,5 @@
   },
   "document": "eq-display-02",
   "source_file": "/scratch/work/p2w/corpus/eq-display-02.pdf",
-  "render_file": "/scratch/tmp/lo-one-zx1yxyhk/eq-display-02.pdf"
+  "render_file": "/scratch/tmp/lo-one-w5vi64jo/eq-display-02.pdf"
 }
