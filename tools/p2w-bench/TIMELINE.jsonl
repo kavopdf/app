@@ -4284,3 +4284,37 @@
 {"t": 1796356952.1356392, "ist": "09:32:32", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796356952.2372856, "ist": "09:32:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796356952.9115024, "ist": "09:32:32", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1796358395.7644756, "ist": "09:56:35", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 228 converted"}
+{"t": 1796358432.368453, "ist": "09:57:12", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 228 converted"}
+{"t": 1796358434.7518153, "ist": "09:57:14", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 228 converted"}
+{"t": 1796358437.2512171, "ist": "09:57:17", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 228 converted"}
+{"t": 1796358492.7783093, "ist": "09:58:12", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 50 of 228 converted"}
+{"t": 1796358495.0690503, "ist": "09:58:15", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 60 of 228 converted"}
+{"t": 1796358498.0663347, "ist": "09:58:18", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 70 of 228 converted"}
+{"t": 1796358500.778684, "ist": "09:58:20", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 80 of 228 converted"}
+{"t": 1796358503.5623596, "ist": "09:58:23", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 90 of 228 converted"}
+{"t": 1796358551.9748216, "ist": "09:59:11", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 100 of 228 converted"}
+{"t": 1796358568.5017188, "ist": "09:59:28", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796358568.704546, "ist": "09:59:28", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796358568.8029783, "ist": "09:59:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796358582.7930334, "ist": "09:59:42", "ev": "beat", "d": "gate installed, starting regress check"}
+{"t": 1796358588.2532675, "ist": "09:59:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796358589.2663965, "ist": "09:59:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796358589.9950678, "ist": "09:59:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796358590.6769319, "ist": "09:59:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796358591.4885066, "ist": "09:59:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796358596.1627955, "ist": "09:59:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796359235.9778743, "ist": "10:10:35", "ev": "beat", "d": "agents returned; reading DocxWriter spacing"}
+{"t": 1796359312.7191858, "ist": "10:11:52", "ev": "beat", "d": "staging 341 to Google for before-measurement"}
+{"t": 1796359530.064556, "ist": "10:15:30", "ev": "beat", "d": "probes refuted row-height knobs; rendering 60-class set"}
+{"t": 1796359614.0645945, "ist": "10:16:54", "ev": "beat", "d": "guard changed; 313 42/42, 302 still 42/42; running tests"}
+{"t": 1796359751.6546268, "ist": "10:19:11", "ev": "beat", "d": "corpus-slice: 10 of 90 converted"}
+{"t": 1796359822.4930573, "ist": "10:20:22", "ev": "beat", "d": "corpus-slice: 20 of 90 converted"}
+{"t": 1796359823.272951, "ist": "10:20:23", "ev": "beat", "d": "corpus-slice: 30 of 90 converted"}
+{"t": 1796359824.155206, "ist": "10:20:24", "ev": "beat", "d": "corpus-slice: 40 of 90 converted"}
+{"t": 1796359824.875449, "ist": "10:20:24", "ev": "beat", "d": "corpus-slice: 50 of 90 converted"}
+{"t": 1796359825.658042, "ist": "10:20:25", "ev": "beat", "d": "corpus-slice: 60 of 90 converted"}
+{"t": 1796359835.2703302, "ist": "10:20:35", "ev": "beat", "d": "corpus-slice: 70 of 90 converted"}
+{"t": 1796359838.0691023, "ist": "10:20:38", "ev": "beat", "d": "corpus-slice: 80 of 90 converted"}
+{"t": 1796359838.2524273, "ist": "10:20:38", "ev": "beat", "d": "corpus-slice: 90 of 90 converted"}
+{"t": 1796359873.4514842, "ist": "10:21:13", "ev": "beat", "d": "attempt.py: recording an attempt"}

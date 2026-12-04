@@ -3052,16 +3052,40 @@ def extra_checks2(src, gd, docx_path=None):
         med = rr[len(rr) // 2]
         lo = rr[int(0.1 * (len(rr) - 1))]
         hi = rr[int(0.9 * (len(rr) - 1))]
-        if med >= SUBST_RATIO or hi - lo > SUBST_SPREAD:
+        # THE WIDEST LINE'S OWN RATIO AGAINST ITS FACE GROUP'S MEDIAN, NOT THE GROUP'S p10-p90.
+        #
+        # MEASURED 04 Dec 2026 on 313_power_of_attorney. Its DejaVuSerif group of 27 lines has a
+        # p10-p90 spread of 0.287 (0.804 - 1.091), so the old spread test refused the guard and
+        # the document was convicted of a column 61.11 pt too narrow. The spread is not a wrap
+        # signature: two sources inflate it, neither of them the column.
+        #   - glyph mix. ArialMT against DejaVuSerif runs 0.69 for i,l,r,t and 1.11 for `_`, so
+        #     a line's ratio is a function of WHICH GLYPHS it carries. `1. ______` reads 1.091,
+        #     `written.` reads 0.803, and both are the same substitution.
+        #   - the SOURCE's own justification. 7 of the 27 lines are word-space-stretched in the
+        #     source by 1.5-9.0 %, which inflates the denominator and drags the ratio down.
+        # What the clause actually needs is that the widest line is where ONE ratio puts it, and
+        # that ratio is the group's median - a robust centre over 27 lines. A column that moved
+        # AND re-broke loses its text pairs, and the pairs that survive scatter: |r0 - med| is
+        # then large and the guard still refuses. So the spread is checked where it means
+        # something - on the line the verdict is about - and not across a population whose
+        # spread is dominated by glyph choice.
+        #
+        # The independent renderer is the control that this reads the face and not the column:
+        # 313's .docx through LibreOffice, which HAS DejaVu Serif, puts the widest line's right
+        # edge at 539.85 pt against the source's 538.63 (+1.22 pt, inside one word); Google's
+        # export draws ArialMT and puts it at 480.14. The column never moved.
+        r0 = (gb0[2] - gb0[0]) / (sb0[2] - sb0[0])
+        if med >= SUBST_RATIO or abs(r0 - med) > SUBST_SPREAD:
             return False
         predicted = gb0[0] + (rs - sb0[0]) * med
         if rg >= predicted - RIGHT_UNDERRUN - slack:
             print("60_text_column_right_edge: %.2f pt short, but the render draws %s where the "
                   ".docx declares %s - %d of %d lines in this column are a substituted face, "
-                  "and the widest line's own face scales by %.3f (p10-p90 %.3f over %d lines), "
-                  "which puts the edge at %.2f pt against %.2f. The typeface moved, not the "
-                  "column" % (rs - rg, face0 or "?", "/".join(sorted(declared))[:60],
-                              sub, len(gcol), med, hi - lo, len(grp), predicted, rg),
+                  "and the widest line's own face scales by %.3f (widest line %.3f against the "
+                  "group's median over %d lines, p10-p90 %.3f), which puts the edge at %.2f pt "
+                  "against %.2f. The typeface moved, not the column"
+                  % (rs - rg, face0 or "?", "/".join(sorted(declared))[:60],
+                     sub, len(gcol), med, r0, len(grp), hi - lo, predicted, rg),
                   file=sys.stderr)
             return True
         return False

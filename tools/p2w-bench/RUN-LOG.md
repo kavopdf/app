@@ -1,4 +1,3 @@
-| 30 Nov 18:01 | fixer | slot claimed - fixer running |
 | 30 Nov 18:14 | fixer | attempt content-missing-partly-replaced -> lead (0/1 moved) |
 | 30 Nov 18:34 | fixer | attempt 60_text_column_right_edge -> lead (0/? moved) |
 | 30 Nov 18:36 | fixer | slot FORCED released - see INCIDENTS.md for why |
@@ -199,3 +198,4 @@
 | 04 Dec 09:24 | fixer | attempt 60_text_column_right_edge -> kept (3/? moved) |
 | 04 Dec 09:28 | fixer | attempt 60_text_column_right_edge -> kept (5/? moved) |
 | 04 Dec 09:32 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 04 Dec 09:59 | fixer | slot claimed - fixer running |

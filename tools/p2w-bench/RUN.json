@@ -1,25 +1,13 @@
 {
- "agents": [
-  "60_tright-edge verdict-01",
-  "18_done-check census-01"
- ],
- "attempts": 6,
- "class": "60_text_column_right_edge",
- "counted": [
-  [
-   "60_text_column_right_edge",
-   3
-  ],
-  [
-   "60_text_column_right_edge",
-   5
-  ]
- ],
- "docs_improved": 8,
- "ended": "09:32",
- "ended_ts": 1796356952.9126854,
- "kept": 2,
- "started": "08:48",
- "started_ts": 1796354334.0184188,
- "window_for_claim": 1796354334.0184188
+ "started_ts": 1796358569.4657817,
+ "started": "09:59",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
+ "kept": 0,
+ "docs_improved": 0,
+ "agents": [],
+ "obstacles_cleared": 0,
+ "needs_human": 0
 }
