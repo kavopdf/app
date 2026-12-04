@@ -2,15 +2,15 @@
  "name": "303_discharge_summary",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-04T04:52:16",
+ "at": "2026-12-04T05:58:35",
  "passed": 46,
  "total": 47,
  "failed": [
   "18_displacement"
  ],
  "displacement": {
-  "med_dy": 1.8,
-  "worst_dy": 5.8,
+  "med_dy": 0.9,
+  "worst_dy": 3.1,
   "med_dx": -0.4,
   "bad_pages": [
    0
@@ -20,119 +20,41 @@
    {
     "page": 1,
     "runs": 45,
-    "n_out": 17,
+    "n_out": 4,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 5.83,
-    "worst_over_tolerance": 2.38
+    "worst_pt": 3.05,
+    "worst_over_tolerance": 1.24
    }
   ],
-  "n_out": 17,
+  "n_out": 4,
   "out_runs": [
    {
-    "abs_pt": 5.83,
-    "dy": 5.83,
+    "abs_pt": 3.05,
+    "dy": 3.05,
     "size": 7.0,
     "text": "Resident Medical Officer"
    },
    {
-    "abs_pt": 5.83,
-    "dy": 5.83,
+    "abs_pt": 3.05,
+    "dy": 3.05,
     "size": 7.0,
     "text": "Dr. Meera Krishnan, Consultant"
    },
    {
-    "abs_pt": 5.6,
-    "dy": 5.6,
+    "abs_pt": 2.82,
+    "dy": 2.82,
     "size": 8.0,
     "text": "WARNING SIGNS: return immediately if bre"
    },
    {
-    "abs_pt": 5.56,
-    "dy": 5.56,
-    "size": 8.5,
-    "text": "Review in chest medicine OPD on 25-03-20"
-   },
-   {
-    "abs_pt": 5.51,
-    "dy": 5.51,
+    "abs_pt": 2.73,
+    "dy": 2.73,
     "size": 7.0,
     "text": "FOLLOW UP"
-   },
-   {
-    "abs_pt": 4.77,
-    "dy": 4.77,
-    "size": 8.0,
-    "text": "Tab. Prednisolone"
-   },
-   {
-    "abs_pt": 4.77,
-    "dy": 4.77,
-    "size": 8.0,
-    "text": "20 mg"
-   },
-   {
-    "abs_pt": 4.77,
-    "dy": 4.77,
-    "size": 8.0,
-    "text": "1-0-0 tapering"
-   },
-   {
-    "abs_pt": 4.77,
-    "dy": 4.77,
-    "size": 8.0,
-    "text": "5 days"
-   },
-   {
-    "abs_pt": 4.02,
-    "dy": 4.02,
-    "size": 8.0,
-    "text": "Tab. Azithromycin"
-   },
-   {
-    "abs_pt": 4.02,
-    "dy": 4.02,
-    "size": 8.0,
-    "text": "500 mg"
-   },
-   {
-    "abs_pt": 4.02,
-    "dy": 4.02,
-    "size": 8.0,
-    "text": "1-0-0"
-   },
-   {
-    "abs_pt": 4.02,
-    "dy": 4.02,
-    "size": 8.0,
-    "text": "3 days"
-   },
-   {
-    "abs_pt": 3.27,
-    "dy": 3.27,
-    "size": 8.0,
-    "text": "Tab. Montelukast + Levocetirizine"
-   },
-   {
-    "abs_pt": 3.27,
-    "dy": 3.27,
-    "size": 8.0,
-    "text": "10/5 mg"
-   },
-   {
-    "abs_pt": 3.27,
-    "dy": 3.27,
-    "size": 8.0,
-    "text": "0-0-1"
-   },
-   {
-    "abs_pt": 3.27,
-    "dy": 3.27,
-    "size": 8.0,
-    "text": "15 days"
    }
   ]
  },
  "engine": "ffc0602ac3221d26",
- "checks": "403803-1796359592"
+ "checks": "403803-1796361879"
 }

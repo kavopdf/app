@@ -2,7 +2,7 @@
  "name": "two-tables-stacked-with-no-gap",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:26:58",
+ "at": "2026-12-04T05:59:33",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -15,8 +15,52 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 72
+  "runs_matched": 72,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 72,
+    "n_out": 5,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 2.95,
+    "worst_over_tolerance": 1.14
+   }
+  ],
+  "n_out": 5,
+  "out_runs": [
+   {
+    "abs_pt": 2.95,
+    "dy": -2.95,
+    "size": 7.4,
+    "text": "Carton"
+   },
+   {
+    "abs_pt": 2.95,
+    "dy": -2.95,
+    "size": 7.4,
+    "text": "Contents"
+   },
+   {
+    "abs_pt": 2.95,
+    "dy": -2.95,
+    "size": 7.4,
+    "text": "Qty"
+   },
+   {
+    "abs_pt": 2.95,
+    "dy": -2.95,
+    "size": 7.4,
+    "text": "Net weight (kg)"
+   },
+   {
+    "abs_pt": 2.95,
+    "dy": -2.95,
+    "size": 7.4,
+    "text": "Gross weight (kg)"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796361879"
 }

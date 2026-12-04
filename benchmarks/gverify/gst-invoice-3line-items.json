@@ -2,7 +2,7 @@
  "name": "gst-invoice-3line-items",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:14:52",
+ "at": "2026-12-04T05:59:15",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -15,8 +15,262 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 106
+  "runs_matched": 106,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 106,
+    "n_out": 53,
+    "budget": 6,
+    "every_run_out": false,
+    "worst_pt": 2.91,
+    "worst_over_tolerance": 1.26
+   }
+  ],
+  "n_out": 53,
+  "out_runs": [
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "#"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "Description of goods"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "HSN"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "Qty"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "Unit"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "Rate"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "Taxable value"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "CGST 9%"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "SGST 9%"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "Total"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "1"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "MS Hex Bolt M10 x 60mm, zinc plated"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "7318"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "1,500"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "18.50"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "27,750.00"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "2,497.50"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "2,497.50"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "32,745.00"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "2"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "SS Washer 12mm, SS 304, DIN 125"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "7318"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "1,500"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "4.25"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "6,375.00"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "573.75"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "573.75"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": -2.91,
+    "size": 6.6,
+    "text": "7,522.50"
+   },
+   {
+    "abs_pt": 2.59,
+    "dy": 2.59,
+    "size": 6.4,
+    "text": "SUPPLIER"
+   },
+   {
+    "abs_pt": 2.59,
+    "dy": 2.59,
+    "size": 6.4,
+    "text": "BILLED TO"
+   },
+   {
+    "abs_pt": 2.59,
+    "dy": 2.59,
+    "size": 6.4,
+    "text": "SHIPPED TO"
+   },
+   {
+    "abs_pt": 2.41,
+    "dy": -2.41,
+    "size": 6.6,
+    "text": "3"
+   },
+   {
+    "abs_pt": 2.41,
+    "dy": -2.41,
+    "size": 6.6,
+    "text": "Hex Nut M10, galvanised, IS 1363"
+   },
+   {
+    "abs_pt": 2.41,
+    "dy": -2.41,
+    "size": 6.6,
+    "text": "7318"
+   },
+   {
+    "abs_pt": 2.41,
+    "dy": -2.41,
+    "size": 6.6,
+    "text": "1,500"
+   },
+   {
+    "abs_pt": 2.41,
+    "dy": -2.41,
+    "size": 6.6,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 2.41,
+    "dy": -2.41,
+    "size": 6.6,
+    "text": "7.80"
+   },
+   {
+    "abs_pt": 2.41,
+    "dy": -2.41,
+    "size": 6.6,
+    "text": "11,700.00"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796361879"
 }

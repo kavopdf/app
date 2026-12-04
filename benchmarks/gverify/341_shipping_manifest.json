@@ -2,15 +2,15 @@
  "name": "341_shipping_manifest",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-04T04:52:13",
+ "at": "2026-12-04T05:58:50",
  "passed": 46,
  "total": 47,
  "failed": [
   "18_displacement"
  ],
  "displacement": {
-  "med_dy": -5.8,
-  "worst_dy": 221.3,
+  "med_dy": 2.4,
+  "worst_dy": 21.4,
   "med_dx": 0.2,
   "bad_pages": [
    0
@@ -20,257 +20,257 @@
    {
     "page": 1,
     "runs": 304,
-    "n_out": 273,
+    "n_out": 194,
     "budget": 16,
     "every_run_out": false,
-    "worst_pt": 221.33,
-    "worst_over_tolerance": 102.0
+    "worst_pt": 21.35,
+    "worst_over_tolerance": 9.84
    }
   ],
-  "n_out": 273,
+  "n_out": 194,
   "out_runs": [
    {
-    "abs_pt": 221.33,
-    "dy": -221.33,
+    "abs_pt": 21.35,
+    "dy": 21.35,
+    "size": 6.2,
+    "text": "Machine parts"
+   },
+   {
+    "abs_pt": 21.35,
+    "dy": 21.35,
     "size": 6.2,
     "text": "INNSA"
    },
    {
-    "abs_pt": 221.33,
-    "dy": -221.33,
+    "abs_pt": 21.35,
+    "dy": 21.35,
     "size": 6.2,
     "text": "LKCMB"
    },
    {
-    "abs_pt": 143.33,
-    "dy": -143.33,
+    "abs_pt": 9.16,
+    "dy": 9.16,
+    "size": 6.0,
+    "text": "This manifest is generated from the vess"
+   },
+   {
+    "abs_pt": 8.88,
+    "dy": 8.88,
+    "size": 7.0,
+    "text": "Total packages: 4,412   |   Total gross "
+   },
+   {
+    "abs_pt": 8.35,
+    "dy": 8.35,
+    "size": 6.2,
+    "text": "24"
+   },
+   {
+    "abs_pt": 8.35,
+    "dy": 8.35,
+    "size": 6.2,
+    "text": "SHJ4471024"
+   },
+   {
+    "abs_pt": 8.35,
+    "dy": 8.35,
     "size": 6.2,
     "text": "20'"
    },
    {
-    "abs_pt": 34.83,
-    "dy": -34.83,
-    "size": 6.2,
-    "text": "GP"
-   },
-   {
-    "abs_pt": 33.83,
-    "dy": -33.83,
-    "size": 6.2,
-    "text": "40'"
-   },
-   {
-    "abs_pt": 32.33,
-    "dy": -32.33,
-    "size": 6.2,
-    "text": "20'"
-   },
-   {
-    "abs_pt": 26.33,
-    "dy": -26.33,
-    "size": 6.2,
-    "text": "Corrugated cartons"
-   },
-   {
-    "abs_pt": 24.83,
-    "dy": -24.83,
-    "size": 6.2,
-    "text": "Cotton textiles"
-   },
-   {
-    "abs_pt": 19.83,
-    "dy": -19.83,
+    "abs_pt": 8.35,
+    "dy": 8.35,
     "size": 6.2,
     "text": "RF"
    },
    {
-    "abs_pt": 16.67,
-    "dy": 16.67,
+    "abs_pt": 8.35,
+    "dy": 8.35,
     "size": 6.2,
-    "text": "20'"
+    "text": "SL71024"
    },
    {
-    "abs_pt": 15.17,
-    "dy": 15.17,
+    "abs_pt": 8.35,
+    "dy": 8.35,
     "size": 6.2,
-    "text": "20'"
+    "text": "SHJ/2024/0824"
    },
    {
-    "abs_pt": 13.83,
-    "dy": -13.83,
+    "abs_pt": 8.35,
+    "dy": 8.35,
     "size": 6.2,
-    "text": "S.No"
+    "text": "40"
    },
    {
-    "abs_pt": 13.83,
-    "dy": -13.83,
+    "abs_pt": 8.35,
+    "dy": 8.35,
     "size": 6.2,
-    "text": "Container no."
+    "text": "21,898"
    },
    {
-    "abs_pt": 13.83,
-    "dy": -13.83,
+    "abs_pt": 8.35,
+    "dy": 8.35,
     "size": 6.2,
-    "text": "Size"
+    "text": "35.44"
    },
    {
-    "abs_pt": 13.83,
-    "dy": -13.83,
+    "abs_pt": 7.85,
+    "dy": 7.85,
     "size": 6.2,
-    "text": "Type"
+    "text": "23"
    },
    {
-    "abs_pt": 13.83,
-    "dy": -13.83,
+    "abs_pt": 7.85,
+    "dy": 7.85,
     "size": 6.2,
-    "text": "Seal no."
+    "text": "SHJ4471023"
    },
    {
-    "abs_pt": 13.83,
-    "dy": -13.83,
+    "abs_pt": 7.85,
+    "dy": 7.85,
     "size": 6.2,
-    "text": "B/L no."
+    "text": "40'"
    },
    {
-    "abs_pt": 13.83,
-    "dy": -13.83,
-    "size": 6.2,
-    "text": "Packages"
-   },
-   {
-    "abs_pt": 13.83,
-    "dy": -13.83,
-    "size": 6.2,
-    "text": "Gross wt"
-   },
-   {
-    "abs_pt": 13.83,
-    "dy": -13.83,
-    "size": 6.2,
-    "text": "CBM"
-   },
-   {
-    "abs_pt": 13.83,
-    "dy": -13.83,
-    "size": 6.2,
-    "text": "Commodity"
-   },
-   {
-    "abs_pt": 13.83,
-    "dy": -13.83,
-    "size": 6.2,
-    "text": "POL"
-   },
-   {
-    "abs_pt": 13.83,
-    "dy": -13.83,
-    "size": 6.2,
-    "text": "POD"
-   },
-   {
-    "abs_pt": 13.33,
-    "dy": -13.33,
-    "size": 6.2,
-    "text": "1"
-   },
-   {
-    "abs_pt": 13.33,
-    "dy": -13.33,
-    "size": 6.2,
-    "text": "SHJ4471001"
-   },
-   {
-    "abs_pt": 13.33,
-    "dy": -13.33,
-    "size": 6.2,
-    "text": "HC"
-   },
-   {
-    "abs_pt": 13.33,
-    "dy": -13.33,
-    "size": 6.2,
-    "text": "SL71001"
-   },
-   {
-    "abs_pt": 13.33,
-    "dy": -13.33,
-    "size": 6.2,
-    "text": "SHJ/2024/0801"
-   },
-   {
-    "abs_pt": 13.33,
-    "dy": -13.33,
-    "size": 6.2,
-    "text": "72"
-   },
-   {
-    "abs_pt": 13.33,
-    "dy": -13.33,
-    "size": 6.2,
-    "text": "16,978"
-   },
-   {
-    "abs_pt": 13.33,
-    "dy": -13.33,
-    "size": 6.2,
-    "text": "34.73"
-   },
-   {
-    "abs_pt": 12.83,
-    "dy": -12.83,
-    "size": 6.2,
-    "text": "2"
-   },
-   {
-    "abs_pt": 12.83,
-    "dy": -12.83,
-    "size": 6.2,
-    "text": "SHJ4471002"
-   },
-   {
-    "abs_pt": 12.83,
-    "dy": -12.83,
+    "abs_pt": 7.85,
+    "dy": 7.85,
     "size": 6.2,
     "text": "GP"
    },
    {
-    "abs_pt": 12.83,
-    "dy": -12.83,
+    "abs_pt": 7.85,
+    "dy": 7.85,
     "size": 6.2,
-    "text": "SL71002"
+    "text": "SL71023"
    },
    {
-    "abs_pt": 12.83,
-    "dy": -12.83,
+    "abs_pt": 7.85,
+    "dy": 7.85,
     "size": 6.2,
-    "text": "SHJ/2024/0802"
+    "text": "SHJ/2024/0823"
    },
    {
-    "abs_pt": 12.83,
-    "dy": -12.83,
+    "abs_pt": 7.85,
+    "dy": 7.85,
     "size": 6.2,
-    "text": "225"
+    "text": "78"
    },
    {
-    "abs_pt": 12.83,
-    "dy": -12.83,
+    "abs_pt": 7.85,
+    "dy": 7.85,
     "size": 6.2,
-    "text": "22,002"
+    "text": "5,944"
    },
    {
-    "abs_pt": 12.83,
-    "dy": -12.83,
+    "abs_pt": 7.85,
+    "dy": 7.85,
     "size": 6.2,
-    "text": "61.08"
+    "text": "9.73"
    },
    {
-    "abs_pt": 12.33,
-    "dy": -12.33,
+    "abs_pt": 7.35,
+    "dy": 7.35,
     "size": 6.2,
-    "text": "3"
+    "text": "22"
+   },
+   {
+    "abs_pt": 7.35,
+    "dy": 7.35,
+    "size": 6.2,
+    "text": "SHJ4471022"
+   },
+   {
+    "abs_pt": 7.35,
+    "dy": 7.35,
+    "size": 6.2,
+    "text": "40'"
+   },
+   {
+    "abs_pt": 7.35,
+    "dy": 7.35,
+    "size": 6.2,
+    "text": "HC"
+   },
+   {
+    "abs_pt": 7.35,
+    "dy": 7.35,
+    "size": 6.2,
+    "text": "SL71022"
+   },
+   {
+    "abs_pt": 7.35,
+    "dy": 7.35,
+    "size": 6.2,
+    "text": "SHJ/2024/0822"
+   },
+   {
+    "abs_pt": 7.35,
+    "dy": 7.35,
+    "size": 6.2,
+    "text": "168"
+   },
+   {
+    "abs_pt": 7.35,
+    "dy": 7.35,
+    "size": 6.2,
+    "text": "22,725"
+   },
+   {
+    "abs_pt": 7.35,
+    "dy": 7.35,
+    "size": 6.2,
+    "text": "11.83"
+   },
+   {
+    "abs_pt": 7.35,
+    "dy": 7.35,
+    "size": 6.2,
+    "text": "Machine parts"
+   },
+   {
+    "abs_pt": 7.35,
+    "dy": 7.35,
+    "size": 6.2,
+    "text": "INNSA"
+   },
+   {
+    "abs_pt": 7.35,
+    "dy": 7.35,
+    "size": 6.2,
+    "text": "LKCMB"
+   },
+   {
+    "abs_pt": 6.85,
+    "dy": 6.85,
+    "size": 6.2,
+    "text": "21"
+   },
+   {
+    "abs_pt": 6.85,
+    "dy": 6.85,
+    "size": 6.2,
+    "text": "SHJ4471021"
+   },
+   {
+    "abs_pt": 6.85,
+    "dy": 6.85,
+    "size": 6.2,
+    "text": "40'"
+   },
+   {
+    "abs_pt": 6.85,
+    "dy": 6.85,
+    "size": 6.2,
+    "text": "RF"
+   },
+   {
+    "abs_pt": 6.85,
+    "dy": 6.85,
+    "size": 6.2,
+    "text": "SL71021"
    }
   ]
  },
  "engine": "ffc0602ac3221d26",
- "checks": "403803-1796359592"
+ "checks": "403803-1796361879"
 }

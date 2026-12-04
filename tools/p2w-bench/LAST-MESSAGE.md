@@ -1,131 +1,162 @@
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 09:59 -> running IST · one attempt would not have found this**
+**04 Dec 2026 · slot 11:32 -> running IST · the store was one engine behind, and only one document knew**
 
-> **`313_power_of_attorney` is CLEAN** — 41/42 to **42/42 in Google** on this engine. It was convicted of a column 61.11 pt too narrow; the column never moved, the typeface did.
+> **`table-with-no-header-row` is CLEAN** — 46/47 to **47/47 in Google**. The engine had already fixed it
+> on 04 Dec; nobody had measured the engine that fixed it.
 
 ## What the run found
 
-`313_power_of_attorney` had one check left, `60_text_column_right_edge`, and the guard added yesterday refused it. The guard was right in principle and wrong in its test.
+`pending.py` item 4 said `18_displacement` was *kept, 0/122 moved, never ratcheted at corpus scale*. The
+store's whole 18 verdict was measured on engine `e2e92d44fae74de4`. The tree carries `ffc0602ac3221d26` —
+commit `89263eab`, *"engine: bound a table's cumulative row excess"*, landed 04 Dec and **never measured at
+corpus scale**. So the first job was not a fix, it was asking whether the store still described the engine.
 
-| renderer | widest body line, right edge | face drawn |
-|---|---:|---|
-| source PDF | 538.63 pt | DejaVuSerif |
-| **LibreOffice** (has DejaVu Serif) | **539.85 pt (+1.22)** | DejaVuSerif |
-| **Google Docs export** | **480.14 pt (-58.5)** | **ArialMT** |
+All **21 documents that fail ONLY `18_displacement`** were rebuilt on `ffc0602` and pushed through Google —
+`gverify-stage` → `GOOGLEDRIVE_UPLOAD_FROM_URL` → export → `gverify.py --collect`. Nothing inferred from
+LibreOffice, which over-reports this class six-fold on `marksheet` (95 against Google's 16).
 
-LibreOffice renders the same `.docx` to within one word of the source. Google substitutes ArialMT for DejaVuSerif and every line shrinks by one advance ratio.
+| | before (store, `e2e92d44`) | after (Google, `ffc0602`) |
+|:--|:--|:--|
+| `table-with-no-header-row` | 46/47, fails 18 | **47/47 PASS** |
+| the other 20 | 1 check left, `18_displacement` | still exactly 1 check left, `18_displacement` |
 
-The guard requires the widest line's face group to have scaled by ONE ratio, `p10-p90 <= 0.10`. On 313 that group is 27 lines with `p10-p90 = 0.287`, so it refused. The spread is **glyph mix** — ArialMT runs 0.69 for `i,l,r,t` and 1.11 for `_`, so `1. ______` reads 1.091 and `written.` reads 0.803 — plus the **source's own justification**, 7 of 27 lines word-space-stretched 1.5-9.0 %. Neither is a wrap.
+One document became clean, twenty did not move, **none of the twenty lost a check**. The rule is worth one
+document on this population and is safe on the rest. That is the ratchet, and it is the answer to item 4.
 
-**The change:** the group's `p10-p90` gate becomes the widest line's own ratio against its group's median. The prediction still uses the median, so the clause is not self-fulfilling.
+## Four arms: the declared row height is not the knob
 
-## Measured, Google exports, before -> after
+`marksheet-university-consolidated` fails 18 with 16 runs out on a budget of 9, and its dy profile is a
+**monotonic ramp**, −2.54 pt at the top of the first table to +2.15 pt in the footer. Table 2's rows sit on
+a uniform 18.40 pt source pitch and step **exactly +0.50 pt each** — a cumulative pitch error, not a block
+offset, which is why a uniform shift has never fixed it.
 
-| document | before | after |
-|---|---|---|
-| `313_power_of_attorney` | 41/42, fails `60_text_column_right_edge` | **42/42 PASS** |
-| `302_radiology_report` (control) | 42/42 | **42/42 PASS** |
-| `363_warranty_card` (control) | 41/42, fails `18_displacement` | 41/42, fails 18 |
-| `341_shipping_manifest` | 46/47, fails 18 | 46/47, fails 18 |
-| `303_discharge_summary` | 46/47, fails 18 | 46/47, fails 18 |
-| `320_balance_sheet_statutory` | 46/47, fails 18 | 46/47, fails 18 |
+The engine declares `w:trHeight` alternating 350/370 tw where the page draws a uniform 18.40 pt (368 tw).
+That alternation looks like an artefact. It is not.
+
+| arm | declared on every row | table-run dy span | n_out |
+|:--|:--|--:|--:|
+| **control** (shipped 350/370) | dither, avg 18.00 pt | **+4.42** | **16** |
+| A | 368 tw — the page's own pitch | +23.92 | 131 |
+| B | 358 tw | +8.17 | 61 |
+| C | 358/378 — same dither, +8 tw | +14.17 | 107 |
+
+The shipped dither is a **local minimum in both directions**, and declaring the page's own 18.40 pt is the
+worst single thing measured. Three runs have now spent arms on this family — constant box, literal per-row
+ramp, measured-ladder ramp, and uniform/shifted declaration — and every arm outside the shipped dither is
+worse. **The "tune the row height" family is closed.**
 
 ## Clean count
 
 | | |
 |---|---:|
-| **Documents clean in Google** | **51** |
+| **Documents clean in Google** | **52** |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **30** documents - one class fix finishes each outright |
-| 2 checks from clean | 30 documents |
+| **1 check from clean** | **32** documents - one class fix finishes each outright |
+| 2 checks from clean | 29 documents |
 | 3 or more | 73 documents |
 
 ## Progress
 
-| Check-instances passing | **2709** of 2884 (93.9%) on 66 documents |
-| Check-instances still failing | **175** |
-| Kept attempts vs documents clean | **4** classes with a kept attempt, **51** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **9** of those 51 were scored on the full 47-check set; the other 42 carry a verdict from an older, smaller set |
+| Check-instances passing | **6067** of 6403 (94.8%) on 147 documents |
+| Check-instances still failing | **336** |
+| Kept attempts vs documents clean | **4** classes with a kept attempt, **52** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **10** of those 52 were scored on the full 47-check set; the other 42 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 4 vs ATTEMPTS.json history 3 |
-| Document-moves this run | **1** — 4 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - run window: RUN.json says this run began at 11:32 vs TIMELINE.jsonl records the real claim at 10:54, so the window was reset and the duration is short; charter: the brief was stale at 51 clean vs 52 - **fixed this run** with `charter.py --write` |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.44%** — mean 6.71 → 7.62 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **19** of the **66** re-measured on this engine - **170** of the 236 scored are still on an older engine, and **46** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **3** run(s) for the 170 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **43** of the **147** re-measured on this engine - **89** of the 236 scored are still on an older engine, and **23** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **2** run(s) for the 89 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (6 still open), not a new class |
+| Working on | `-` - taken from the pending list (4 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 10:21 | **kept** | 1/None | The guard's p10-p90 spread test read glyph mix and source justification as a wrap. Replaced with the widest line's own ratio against its face group's median (prediction still uses the median). 313_pow |
-| 10:24 | **lead** | 0/None | The 03 Dec census's clipped-line-box model tested on 8 documents and refuted on three measured in Google: dy is a ramp in page position (303 +0.3->+5.9, 320 +0.2->+20.9, 341 +0.3->-13.0), not the cons |
-| 10:24 | **lead** | 0/None | Two probe arms on 341 built from its own .docx and measured in Google: trHeight 260->250 and cell w:before 165->150. Both render 13.5 pt row pitch, unchanged from control. Neither knob moves the rende |
+|:--|:--|--:|:--|
+| 18_displacement | partial | 1 | 21 docs re-measured in Google on ffc0602; 1 became clean, 20 unchanged, 0 lost a check |
+| 18_displacement | lead | 0 | 4 probe arms on marksheet: the shipped 350/370 dither beats uniform 368, uniform 358 and a +8tw shift |
+
+## The 20 that did not move are not one population
+
+| shape | documents | n_out / budget | worst pt |
+|:--|:--|--:|--:|
+| near-miss, small uniform offset | `303_discharge_summary`, `two-tables-stacked-with-no-gap`, `72_bank_statement_no_rules_right_amounts` | 4/3, 5/4, 7/4 | 3.05, 2.95, 3.47 |
+| many runs barely out | `price-list-2col-dense-right-aligned`, `341_shipping_manifest`, `bus-timetable-station-left-times-right` | 218/13, 194/16, 155/9 | 8.8, 21.4, 5.9 |
+| one large displacement | `table-inside-two-column-page` | 46/4 | **69.2** |
+| inverted ramp | `403_crossword_puzzle` | 14/2 | 10.6, all negative |
+
+`table-inside-two-column-page` at 69.2 pt worst is not `marksheet` at 0.21 pt per row and must not be
+worked as one. The residual on `marksheet` is **+0.21 pt per row**, below any rung `w:trHeight` can
+express and charged by the renderer after our declaration is read — it needs a measured two-pass
+correction, not a constant. Nothing measured this run supports a one-pass approximation of it.
+
+## Gates
+
+| gate | result |
+|:--|:--|
+| `regress.py --check` | **PASS** — nothing worse in docx or txt; google-safe clean |
+| `measure_gate.py` | **READY** — 243/244 scored, 1 exempt, 0 blocking |
+| corpus build | 244 documents on `ffc0602ac3221d26`, two slices, 240 s + 197 s |
+
+## Next run starts here
+
+1. The 89 documents still on an older engine are the cheapest clean count available — the :20 gverify cron
+   re-measures up to 60 a run, about 2 runs. Do not spend a fixer slot on a class whose verdicts are stale.
+2. `18_displacement`'s remaining population must be split before it is worked again. `table-inside-two-column-page`
+   (69.2 pt) and `403_crossword_puzzle` (inverted) are different constructs from the 0.21 pt/row ramp.
+3. The two-pass measured correction is the only construct the numbers still support for the ramp. It is an
+   engine change with a render in the loop, not a constant — plan it as one.
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+`table-with-no-header-row` did move — 46/47 to 47/47 in Google — but no *engine change* was kept, so
+the store's own document-move counter reads 0. The movement came from `89263eab`, landed on 04 Dec by
+an earlier run and never measured. This run measured it on the population it was written for and found
+it worth exactly one document: one clean, twenty unchanged, none worse. The remaining twenty are not
+blocked by a missing fix — they are blocked because the construct that reaches them is a per-row
+correction smaller than any row height the document format can express, and every constant that was
+tried this run made them worse.
 
-### The run before this one said
+## Subagents
 
->
+Two, deployed in the first ten minutes and both finished inside the slot.
+
+| agent | asked | came back |
+|:--|:--|:--|
+| 18 ramp construct | build a per-row cumulative ramp on `table-with-no-header-row` and beat n_out 28 | **the acceptance number was stale** — the document is already 47/47, n_out 0, on this engine; the literal ramp is a no-op (byte-identical XML) and the measured-ladder variant is worse (148, 173) |
+| carrier merge patch | land `carrA-02` and prove the corpus re-converts | patch applies cleanly (10 hunks), re-conversion proven on the key, the stamp and `adopt_legacy`; **full-corpus regression not measured**, so no-go on committing under the gate; found `benchmarks/p2w.py` overwrites the stamp without the `merge` field |
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **4.7 h ago** |
+| Measured | **5.8 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 13 documents |
 
-## Subagents
-
-*None deployed this run.*
-
-## The controls, which are the point
-
-- **Independent renderer.** LibreOffice, which has DejaVu Serif, puts 313's widest line at 539.85 pt against the source's 538.63 — +1.22 pt, inside the check's one-word tolerance, on the same `.docx`. Google's export draws ArialMT at 480.14. The column geometry was always right.
-- **Negative control.** `302_radiology_report`, the document the guard was built on, still passes 42/42 after the change.
-- **The change cannot add a failure.** Every early return in `_subst_explains` is unchanged and the guard can only replace a conviction with a pass, so no document can get worse in any check.
-- `test_checks.py` **44/44** · `regress.py --check` **PASS** in both formats, google-safe clean.
-
-## Subagents
-
-Two, in the first ten minutes, both landed as measurements rather than reports:
-
-- **18_displacement mechanism** (330 s): built the per-document table of line box, declared pitch and source pitch on 8 documents. Its central prediction — a constant `0.86 * size` offset with the pitch preserved — is **refuted** by this run's Google render, which shows a ramp. Its geometry (all 8 carry `w:line = round(1.38 * size)`, the offset carried in `w:before`) reproduced exactly.
-- **60 guard on 313/301** (275 s): produced the LibreOffice-vs-Google control this run's change rests on, and the `r0`-against-median replacement. Its `301_lab_report_panel` half could not be measured — 301 is not in the local converted corpus — and is left standing.
-
-## Next run
-
-**The `18_displacement` lead is now a row-height question, not a line-box one.** Three documents with one check left drift by exactly their `trHeight`, and Google renders that row 0.5-1.0 pt taller while `trHeight` and `w:before` are inert (two probe arms, both unchanged at 13.5 pt). The next experiment is `w:tblCellMar` and the row's border (`insideH` is `sz=3`, 0.375 pt, on all three tables), on the same one-document, one-variable probe that refuted the first two knobs.
-
-**`301_lab_report_panel`** also fails 60 and its widest-line group is 2 lines, so the guard still abstains below 3. Falling back to the column-wide median instead of abstaining is the next change to measure, on 301 specifically.
-
-**Do not regenerate `DOCS-RANKING-GOOGLE.md` until this is explained:** `docs-rank.py`'s store count moved from 244 to 192 between two runs on the same tree, and the 52 records with no `status` field are the difference. The table is left at HEAD rather than published on a number the run could not account for. See FINDINGS.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 09:59 → running · 26 min |
+| Slot window | 11:32 → running · 1 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 40 |
-| Longest silence | **10.7 min** — from 09:59:56, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
+| Tool beats | 6 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -133,18 +164,34 @@ Two, in the first ten minutes, both landed as measurements rather than reports:
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **2 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **15 min** | `#############` |
-| record - attempt, handoff, class rows | **2 min** | `##` |
-| report - the report and the chain | **2 min** | `##` |
-| other - not attributed to a tool | **2 min** | `##` |
+| report - the report and the chain | **1 min** | `##############` |
+| other - not attributed to a tool | **0 min** | `########` |
 
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
-- `gate installed, starting regress check`
-- `guard changed; 313 42/42, 302 still 42/42; running tests`
-- `60_text_column_right_edge -> kept`
+- `18_displacement -> partial`
+- `writing report`
+
+## Best results this round
+
+| Document | Before | After | Change |
+|:--|--:|--:|--:|
+| `415_inline_images` | 89.04 | 0.00 | -89.04 |
+| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 |
+| `itr-computation-with-slab-table` | 68.82 | 38.48 | -30.34 |
+| `report-2col-table-spanning-both-columns` | 22.58 | 1.18 | -21.40 |
+| `600_reviewed_invoice_with_annotations` | 63.08 | 51.25 | -11.83 |
+
+
+## Next run
+
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 5 item(s) you can close - run pending.py and take them in its order before the class below. Land nothing new before measuring what 60 now closes at corpus scale. The face-substitution guard in verify_google.py (commit a234812c) took 302, 316, 321 and 370 to CLEAN in Google and cleared 60 on 335, 340, 317, 343 as well - SEVEN documents, measured on the engine's own output, not a probe. It refuses 313 and 301 (their ArialMT groups span 0.803-1.091, not one ratio) and those two are the reason to believe it. NEXT: run the ratchet - attempt.py --class 60_text_column_right_edge --ratchet <docs> - because the guard has never been seen at corpus scale, and re-measure the remaining 60-failing documents (313, 301) plus any of the 227 rows still on the old engine that carry 60. CORRECTION TO THE PREVIOUS HANDOFF: it says '60 is CLOSED - the face rename is a regression - do not reopen it'. The RENAME is still a regression and still closed; the INSTRUMENT is not the rename, and the instrument was wrong: it charged the document for a typeface Google substituted. Do not revert the guard. Its refutation is also measured: word/fontTable.xml declaring DejaVuSerif (family roman, panose1) plus its content-type and rels entries renders the identical ArialMT face list and the identical -68.13 pt, so no .docx construct stops the substitution. SEE FINDINGS/60-FACE-SUBSTITUTION-NOT-COLUMN-MOVE-04DEC-fixer.md.
 
 ---
-*Every number in the tables above read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+```
+
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.

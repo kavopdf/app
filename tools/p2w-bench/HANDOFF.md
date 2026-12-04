@@ -9,7 +9,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 09:59 |
+| started | 10:54 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -56,7 +56,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `03:53` agent landed: 60ed-01 /  -> FINDINGS/60ed-01-60-DISTRIBUTE-IS-IGNORED-BY-GOOGLE-04DEC-fixer.md
 - `04:35` agent deployed: 60_text_column_right_edge / A - does a right-aligned w:tabs tab stop move the drawn right edge in Google on impo
 - `04:35` agent deployed: 60_text_column_right_edge / B - which declared family makes a line end at the source's x, and what does Google s
 - `04:35` agent landed: 60_tA-01 /  -> FINDINGS/RIGHT-TAB-STOP-INERT-04DEC-agentA.md
@@ -81,6 +80,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `10:24` attempt 233 on 18_displacement -> lead
 - `10:24` attempt 234 on 18_displacement -> lead
 - `10:27` attempt 44 on 60_text_column_right_edge -> kept
+- `11:32` attempt 235 on 18_displacement -> partial
 
 ## Where the rest of the state lives
 

@@ -2,7 +2,7 @@
  "name": "table-inside-two-column-page",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:26:43",
+ "at": "2026-12-04T05:59:31",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -15,8 +15,262 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 64
+  "runs_matched": 64,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 64,
+    "n_out": 46,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 69.23,
+    "worst_over_tolerance": 30.91
+   }
+  ],
+  "n_out": 46,
+  "out_runs": [
+   {
+    "abs_pt": 69.23,
+    "dy": -69.23,
+    "size": 6.4,
+    "text": "Technical note DEG/2026/14  \u00b7  page 1 of"
+   },
+   {
+    "abs_pt": 69.23,
+    "dy": -69.23,
+    "size": 6.4,
+    "text": "Page 1 of 1"
+   },
+   {
+    "abs_pt": 10.17,
+    "dy": 10.17,
+    "size": 6.8,
+    "text": "Weights sum to 1.00. Baseline is the bui"
+   },
+   {
+    "abs_pt": 10.13,
+    "dy": 10.13,
+    "size": 8.9,
+    "text": "We therefore model the page as a sequenc"
+   },
+   {
+    "abs_pt": 10.12,
+    "dy": 10.12,
+    "size": 8.9,
+    "text": "rather than a single column structure. W"
+   },
+   {
+    "abs_pt": 10.1,
+    "dy": 10.1,
+    "size": 8.9,
+    "text": "detected independently; across bands, th"
+   },
+   {
+    "abs_pt": 10.09,
+    "dy": 10.09,
+    "size": 8.9,
+    "text": "natural top-to-bottom order of the bands"
+   },
+   {
+    "abs_pt": 10.08,
+    "dy": 10.08,
+    "size": 8.9,
+    "text": "element simply terminates the current ba"
+   },
+   {
+    "abs_pt": 10.06,
+    "dy": 10.06,
+    "size": 8.9,
+    "text": "which is exactly how a human reader reso"
+   },
+   {
+    "abs_pt": 10.05,
+    "dy": 10.05,
+    "size": 8.9,
+    "text": "Error analysis shows three recurring pat"
+   },
+   {
+    "abs_pt": 10.04,
+    "dy": 10.04,
+    "size": 8.9,
+    "text": "that is visually centred across the page"
+   },
+   {
+    "abs_pt": 10.02,
+    "dy": 10.02,
+    "size": 8.9,
+    "text": "text objects, one per column, which no g"
+   },
+   {
+    "abs_pt": 10.01,
+    "dy": 10.01,
+    "size": 8.9,
+    "text": "distinguish from ordinary body text. The"
+   },
+   {
+    "abs_pt": 10.0,
+    "dy": 10.0,
+    "size": 8.9,
+    "text": "beside rather than below its figure. The"
+   },
+   {
+    "abs_pt": 9.98,
+    "dy": 9.98,
+    "size": 8.9,
+    "text": "whose rule was drawn as a long thin rect"
+   },
+   {
+    "abs_pt": 9.97,
+    "dy": 9.97,
+    "size": 8.9,
+    "text": "which defeats the separator detection en"
+   },
+   {
+    "abs_pt": 9.96,
+    "dy": 9.96,
+    "size": 8.9,
+    "text": "The approach has an obvious cost: band b"
+   },
+   {
+    "abs_pt": 9.94,
+    "dy": 9.94,
+    "size": 8.9,
+    "text": "detected reliably, and a false boundary "
+   },
+   {
+    "abs_pt": 9.93,
+    "dy": 9.93,
+    "size": 8.9,
+    "text": "have continued. In practice the detector"
+   },
+   {
+    "abs_pt": 9.92,
+    "dy": 9.92,
+    "size": 8.9,
+    "text": "whitespace run of at least 2.4 times the"
+   },
+   {
+    "abs_pt": 9.9,
+    "dy": 9.9,
+    "size": 8.9,
+    "text": "the full text width before it will cut a"
+   },
+   {
+    "abs_pt": 9.89,
+    "dy": 9.89,
+    "size": 8.9,
+    "text": "positive rate under three per cent on ou"
+   },
+   {
+    "abs_pt": 8.24,
+    "dy": 8.24,
+    "size": 7.2,
+    "text": "Row boundary"
+   },
+   {
+    "abs_pt": 8.24,
+    "dy": 8.24,
+    "size": 7.2,
+    "text": "0.20"
+   },
+   {
+    "abs_pt": 8.24,
+    "dy": 8.24,
+    "size": 7.2,
+    "text": "88.6"
+   },
+   {
+    "abs_pt": 8.24,
+    "dy": 8.24,
+    "size": 7.2,
+    "text": "93.2"
+   },
+   {
+    "abs_pt": 8.24,
+    "dy": 8.24,
+    "size": 7.2,
+    "text": "Header detection"
+   },
+   {
+    "abs_pt": 8.24,
+    "dy": 8.24,
+    "size": 7.2,
+    "text": "0.10"
+   },
+   {
+    "abs_pt": 8.24,
+    "dy": 8.24,
+    "size": 7.2,
+    "text": "94.0"
+   },
+   {
+    "abs_pt": 8.24,
+    "dy": 8.24,
+    "size": 7.2,
+    "text": "95.5"
+   },
+   {
+    "abs_pt": 8.24,
+    "dy": 8.24,
+    "size": 7.2,
+    "text": "Merged cell recall"
+   },
+   {
+    "abs_pt": 8.24,
+    "dy": 8.24,
+    "size": 7.2,
+    "text": "0.10"
+   },
+   {
+    "abs_pt": 8.24,
+    "dy": 8.24,
+    "size": 7.2,
+    "text": "61.8"
+   },
+   {
+    "abs_pt": 8.24,
+    "dy": 8.24,
+    "size": 7.2,
+    "text": "72.4"
+   },
+   {
+    "abs_pt": 7.74,
+    "dy": 7.74,
+    "size": 7.2,
+    "text": "Cell text exact"
+   },
+   {
+    "abs_pt": 7.74,
+    "dy": 7.74,
+    "size": 7.2,
+    "text": "0.35"
+   },
+   {
+    "abs_pt": 7.74,
+    "dy": 7.74,
+    "size": 7.2,
+    "text": "96.4"
+   },
+   {
+    "abs_pt": 7.74,
+    "dy": 7.74,
+    "size": 7.2,
+    "text": "97.1"
+   },
+   {
+    "abs_pt": 7.74,
+    "dy": 7.74,
+    "size": 7.2,
+    "text": "Cell position"
+   },
+   {
+    "abs_pt": 7.74,
+    "dy": 7.74,
+    "size": 7.2,
+    "text": "0.25"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796361879"
 }

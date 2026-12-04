@@ -2,7 +2,7 @@
  "name": "landscape-page-inside-portrait-document",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:15:13",
+ "at": "2026-12-04T05:59:18",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -15,8 +15,166 @@
   "bad_pages": [
    1
   ],
-  "runs_matched": 124
+  "runs_matched": 124,
+  "pages": [
+   {
+    "page": 2,
+    "runs": 92,
+    "n_out": 24,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 3.09,
+    "worst_over_tolerance": 1.19
+   }
+  ],
+  "n_out": 24,
+  "out_runs": [
+   {
+    "abs_pt": 3.09,
+    "dy": -3.09,
+    "size": 7.4,
+    "text": "Sl."
+   },
+   {
+    "abs_pt": 3.09,
+    "dy": -3.09,
+    "size": 7.4,
+    "text": "Location"
+   },
+   {
+    "abs_pt": 3.09,
+    "dy": -3.09,
+    "size": 7.4,
+    "text": "Circuit"
+   },
+   {
+    "abs_pt": 3.09,
+    "dy": -3.09,
+    "size": 7.4,
+    "text": "Cable size"
+   },
+   {
+    "abs_pt": 3.09,
+    "dy": -3.09,
+    "size": 7.4,
+    "text": "Length (m)"
+   },
+   {
+    "abs_pt": 3.09,
+    "dy": -3.09,
+    "size": 7.4,
+    "text": "Voltage drop (V)"
+   },
+   {
+    "abs_pt": 3.09,
+    "dy": -3.09,
+    "size": 7.4,
+    "text": "Load (kW)"
+   },
+   {
+    "abs_pt": 3.09,
+    "dy": -3.09,
+    "size": 7.4,
+    "text": "Remarks"
+   },
+   {
+    "abs_pt": 2.59,
+    "dy": -2.59,
+    "size": 7.4,
+    "text": "1"
+   },
+   {
+    "abs_pt": 2.59,
+    "dy": -2.59,
+    "size": 7.4,
+    "text": "Main panel to LT room"
+   },
+   {
+    "abs_pt": 2.59,
+    "dy": -2.59,
+    "size": 7.4,
+    "text": "Incomer 1"
+   },
+   {
+    "abs_pt": 2.59,
+    "dy": -2.59,
+    "size": 7.4,
+    "text": "4C x 95 sq mm"
+   },
+   {
+    "abs_pt": 2.59,
+    "dy": -2.59,
+    "size": 7.4,
+    "text": "42"
+   },
+   {
+    "abs_pt": 2.59,
+    "dy": -2.59,
+    "size": 7.4,
+    "text": "1.8"
+   },
+   {
+    "abs_pt": 2.59,
+    "dy": -2.59,
+    "size": 7.4,
+    "text": "120"
+   },
+   {
+    "abs_pt": 2.59,
+    "dy": -2.59,
+    "size": 7.4,
+    "text": "Within limit"
+   },
+   {
+    "abs_pt": 2.59,
+    "dy": -2.59,
+    "size": 7.4,
+    "text": "2"
+   },
+   {
+    "abs_pt": 2.59,
+    "dy": -2.59,
+    "size": 7.4,
+    "text": "LT room to press shop"
+   },
+   {
+    "abs_pt": 2.59,
+    "dy": -2.59,
+    "size": 7.4,
+    "text": "Feeder 2"
+   },
+   {
+    "abs_pt": 2.59,
+    "dy": -2.59,
+    "size": 7.4,
+    "text": "4C x 70 sq mm"
+   },
+   {
+    "abs_pt": 2.59,
+    "dy": -2.59,
+    "size": 7.4,
+    "text": "86"
+   },
+   {
+    "abs_pt": 2.59,
+    "dy": -2.59,
+    "size": 7.4,
+    "text": "3.4"
+   },
+   {
+    "abs_pt": 2.59,
+    "dy": -2.59,
+    "size": 7.4,
+    "text": "85"
+   },
+   {
+    "abs_pt": 2.59,
+    "dy": -2.59,
+    "size": 7.4,
+    "text": "Within limit"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796361879"
 }

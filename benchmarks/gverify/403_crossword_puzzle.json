@@ -2,7 +2,7 @@
  "name": "403_crossword_puzzle",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T00:16:00",
+ "at": "2026-12-04T05:58:56",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -15,8 +15,106 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 27
+  "runs_matched": 27,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 27,
+    "n_out": 14,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 10.57,
+    "worst_over_tolerance": 4.65
+   }
+  ],
+  "n_out": 14,
+  "out_runs": [
+   {
+    "abs_pt": 10.57,
+    "dy": -10.57,
+    "size": 6.5,
+    "text": "Solutions in tomorrow's edition. Clue 9 "
+   },
+   {
+    "abs_pt": 10.52,
+    "dy": -10.52,
+    "size": 7.0,
+    "text": "1. Warehouse worker's complaint (8)"
+   },
+   {
+    "abs_pt": 10.0,
+    "dy": -10.0,
+    "size": 7.0,
+    "text": "4. Pallet measure, briefly (4)"
+   },
+   {
+    "abs_pt": 10.0,
+    "dy": -10.0,
+    "size": 7.0,
+    "text": "2. Freight charge (6)"
+   },
+   {
+    "abs_pt": 9.75,
+    "dy": -9.75,
+    "size": 7.0,
+    "text": "6. Despatch document (7)"
+   },
+   {
+    "abs_pt": 9.75,
+    "dy": -9.75,
+    "size": 7.0,
+    "text": "3. Stock count (9)"
+   },
+   {
+    "abs_pt": 9.5,
+    "dy": -9.5,
+    "size": 7.0,
+    "text": "8. Storage charge (4)"
+   },
+   {
+    "abs_pt": 9.5,
+    "dy": -9.5,
+    "size": 7.0,
+    "text": "5. Consignment (8)"
+   },
+   {
+    "abs_pt": 9.25,
+    "dy": -9.25,
+    "size": 7.0,
+    "text": "9. Not in stock (3,2,5)"
+   },
+   {
+    "abs_pt": 9.25,
+    "dy": -9.25,
+    "size": 7.0,
+    "text": "7. Shelf (4)"
+   },
+   {
+    "abs_pt": 9.0,
+    "dy": -9.0,
+    "size": 7.0,
+    "text": "11. Loading bay (4)"
+   },
+   {
+    "abs_pt": 9.0,
+    "dy": -9.0,
+    "size": 7.0,
+    "text": "10. Vehicle (3)"
+   },
+   {
+    "abs_pt": 7.74,
+    "dy": -7.74,
+    "size": 7.5,
+    "text": "ACROSS"
+   },
+   {
+    "abs_pt": 7.74,
+    "dy": -7.74,
+    "size": 7.5,
+    "text": "DOWN"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796255502"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796361879"
 }
