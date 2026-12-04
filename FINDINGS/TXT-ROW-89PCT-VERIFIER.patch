@@ -1,0 +1,150 @@
+diff --git a/tools/p2w-bench/verify_txt.py b/tools/p2w-bench/verify_txt.py
+index 8d6ae78..8dc5eb7 100644
+--- a/tools/p2w-bench/verify_txt.py
++++ b/tools/p2w-bench/verify_txt.py
+@@ -979,23 +979,52 @@ def _src_runs(path):
+     return runs
+ 
+ 
+-def _src_line_count(path):
+-    """How many text lines the page drew - the object the .txt writes one line each.
++# Two baselines closer than this are the same drawn line - the same tolerance the writer
++# groups a row's cells with (TxtWriter.BASELINE_TOL).
++ROW_TOL_PT = 2.0
++
+ 
+-    A drawn line, not a baseline. Eight cells drawn across one baseline are eight lines
+-    here and eight lines in the .txt, so counting baselines instead would read a
+-    faithful transcription as eight times too many lines.
++def _src_line_count(path):
++    """How many ROWS the page drew - the object the .txt writes one line each.
++
++    A ROW, NOT A LINE OBJECT. This counted PyMuPDF line objects, and for a table a line
++    object is ONE CELL: the page draws "(a) Equity share capital", "3", "180.00" and
++    "180.00" as four line objects across one baseline. The .txt used to write one line per
++    cell, so the reference and the defect had the same shape and the check could not see
++    the defect it was built to catch - on 76_devanagari_table it read 43 drawn lines for 21
++    real rows, and the four-cell-per-row .txt read 43 too.
++
++    Measured, not assumed: the row is the unit the .txt now writes one line each, so the
++    reference has to be the row. The page's own rows are the distinct baselines it drew its
++    text on, which is the same definition txt-rows.py measures row integrity with.
+     """
+     import fitz
+     d = fitz.open(path)
+     n = 0
+     for pg in d:
++        # THE WHOLE PAGE, NOT ONE BLOCK AT A TIME. A row is the words that share one
++        # baseline, and that is a property of the PAGE, not of the block PyMuPDF happened
++        # to cut: a three-column brochure is three blocks to the dict and one row to the
++        # reader. Counting per block made every multi-column page read as three times too
++        # many rows and newly failed 11 documents whose .txt is right; counting per page
++        # fails none of them. It is also the definition txt-rows.py measures row integrity
++        # with, so the two numbers can be read against each other.
++        ys = []
+         for blk in pg.get_text("dict")["blocks"]:
+             if blk.get("type") != 0:
+                 continue
+             for ln in blk.get("lines", []):
+-                if "".join(sp.get("text", "") for sp in ln.get("spans", [])).strip():
+-                    n += 1
++                if not "".join(sp.get("text", "") for sp in ln.get("spans", [])).strip():
++                    continue
++                # The baseline, not the bbox top: two pieces of one drawn line can have
++                # bbox tops 12 pt apart when their sizes differ (see _src_pages).
++                y = ln["bbox"][1]
++                org = [sp["origin"][1] for sp in ln.get("spans", []) if "origin" in sp]
++                if org:
++                    y = max(org)
++                ys.append(y)
++        ys.sort()
++        n += sum(1 for i, y in enumerate(ys) if i == 0 or y - ys[i - 1] > ROW_TOL_PT)
+     d.close()
+     return n
+ 
+@@ -1228,6 +1257,39 @@ def _amount_at_end(line):
+     return (m.start(), m.end()) if m else None
+ 
+ 
++# AN AMOUNT IS WHERE THE MONEY IS, NOT WHERE THE LINE ENDS.
++#
++# In a one-cell-per-line .txt every amount was the last thing on its line, so "the amount
++# a line ends with" and "the amount on the line" were the same set. In a one-ROW-per-line
++# .txt only the rightmost amount of a row is at the end of anything: on
++# 76_devanagari_table the row "1 12 300.00 3,600.00" carries three amounts and this check
++# could see one, so a document whose amount columns are all present and all right-aligned
++# reported 0 of 1 columns preserved. The question the check asks - do the amounts of one
++# column end at one character column - is asked of EVERY amount on the line.
++#
++# The same enumeration runs on both sides, so the two lists are in the same order (source:
++# drawn lines in reading order, left to right within a line; .txt: lines in order, left to
++# right within a line) and the k-th occurrence of a token still pairs with the k-th.
++# `(?<![\d.,])` keeps "2.0.27" from being read as the amount "0.27".
++# A PARENTHESISED FIGURE IS ONE TOKEN, "(" AND ")" INCLUDED. The writer right-aligns on
++# the ")", so "(5,000.00)" and "84,250.00" end at the same column; a token that stopped
++# at the "0" put one amount of the column one character left of the other four and
++# charged legal-lineno-table-04 a column that is in fact aligned.
++AMOUNT_ANY_RE = re.compile(
++    r"(?<![\d.,(])"
++    r"(?:\(\s*)?"
++    r"(?:[\u20b9$\u20ac\u00a3\u00a5]\s*)?"
++    r"(?:\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3}|\d+)"
++    r"\.\d{2}"
++    r"(?:\s*\))?"
++    r"(?!\d)")
++
++
++def _amounts_in_line(line):
++    """[(start, end)] of every amount the line carries, left to right."""
++    return [(m.start(), m.end()) for m in AMOUNT_ANY_RE.finditer(line)]
++
++
+ def compare(src_pdf, txt_path):
+     """Every check, as {id: (source_value, txt_value, passed, applicable)}."""
+     truth_text, truth_stats = glyph_truth(src_pdf)
+@@ -1554,7 +1616,19 @@ def compare(src_pdf, txt_path):
+     # so this can never turn a pass into a fail.
+     elements = {k: v for k, v in element_pages.items()
+                 if len(v) >= FURNITURE_MIN_PAGES and any(ch.isalpha() for ch in k)}
+-    txt_furniture = Counter(_furniture_key(ln.strip()) for ln in lines)
++    # A RUNNING HEAD IS COUNTED WHEREVER IT IS ON THE LINE, NOT ONLY WHEN IT IS THE LINE.
++    # In a one-ROW-per-line .txt a head drawn beside something else - a masthead beside
++    # the edition, a footer beside the page number - is a piece of a line, and a Counter
++    # over whole lines stopped seeing it: measured on Prakashan_Print_Fidelity_Handbook,
++    # owed 26, present 8, on a .txt that carries all 26. A line that IS the head still
++    # counts one, so this is the old count plus the copies the row format puts on a line
++    # with company.
++    txt_furniture = Counter()
++    _folded = [_furniture_key(ln.strip()) for ln in lines]
++    for _k in elements:
++        for _ln in _folded:
++            if _k in _ln:
++                txt_furniture[_k] += _ln.count(_k)
+     owed = 0
+     present = 0
+     for key, pgs in elements.items():
+@@ -1734,11 +1808,9 @@ def compare(src_pdf, txt_path):
+             for ln in pg["lines"]:
+                 if not ln.get("upright", True):
+                     continue
+-                span = _amount_at_end(ln["text"])
+-                if not span:
+-                    continue
+-                token = ln["text"][span[0]:span[1]]
+-                src_occ.append((token, round(ln["x"] / mid) + span[1]))
++                for span in _amounts_in_line(ln["text"]):
++                    token = ln["text"][span[0]:span[1]]
++                    src_occ.append((token, round(ln["x"] / mid) + span[1]))
+     src_cols = {}
+     for token, end_col in src_occ:
+         src_cols.setdefault(end_col, []).append(token)
+@@ -1749,8 +1821,7 @@ def compare(src_pdf, txt_path):
+     # and reports every column as unaligned.
+     txt_ends = {}
+     for ln in lines:
+-        span = _amount_at_end(ln)
+-        if span:
++        for span in _amounts_in_line(ln):
+             txt_ends.setdefault(ln[span[0]:span[1]], []).append(span[1])
+     # MATCH THE OCCURRENCE, NOT THE TOKEN. This used to look a token up and always take
+     # got[0], the FIRST place that token ended in the .txt. On an invoice the CGST and SGST

@@ -1,0 +1,302 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+index 22ed4ea..509a33f 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+@@ -4,6 +4,7 @@ import java.io.File;
+ import java.io.IOException;
+ import java.util.ArrayList;
+ import java.util.Collections;
++import java.util.Comparator;
+ import java.util.List;
+ import java.util.Map;
+ import java.util.TreeMap;
+@@ -548,6 +549,23 @@ public final class TxtWriter {
+             sb.append(rtrim(para.text())).append('\n');
+             return lastY;
+         }
++        // ONE LINE PER BASELINE, NOT ONE LINE PER Para LINE.
++        //
++        // A Para's lines are not always one below the other. A row the page drew as two
++        // pieces - a numbered item's "1." in its own column and the sentence beside it -
++        // arrives here as two lines with the SAME lineY, and this loop wrote them as two
++        // .txt lines. Measured on 31_times_body_arial_headings: "1. To receive, consider
++        // and adopt ..." is one drawn row at y = 234 and the .txt has "1." alone on a line
++        // and the sentence on the next one, so the row is not in the file at all - the
++        // same fault appendTable had, in the other writer.
++        //
++        // So the lines of a paragraph are grouped by the baseline they were drawn on, and
++        // each group is written as one line, every piece padded to its own column. A
++        // paragraph whose lines are one under the other - nearly every paragraph - has one
++        // baseline per line and writes exactly the lines it wrote before.
++        StringBuilder cur = new StringBuilder();
++        int curPos = 0;
++        float curY = Float.NaN;
+         for (int li = 0; li < para.lines.size(); li++) {
+             if (only != null && !inOnly(only, li)) continue;
+             String ln = para.lines.get(li);
+@@ -556,6 +574,17 @@ public final class TxtWriter {
+             if (trimmed.isEmpty()) continue;
+             float ly = li < para.lineY.size() ? para.lineY.get(li) : 0f;
+             float lx = li < para.lineX.size() ? para.lineX.get(li) : 0f;
++            // A LINE WITH NO BASELINE IS ITS OWN LINE. ly is 0 when the paragraph carries
++            // no lineY at all, and treating 0 as "the same baseline as the line before"
++            // would weld a whole paragraph - a seal, a signature block - onto one line.
++            boolean sameRow = cur.length() > 0 && ly > 0f && curY > 0f
++                    && Math.abs(ly - curY) <= BASELINE_TOL;
++            if (cur.length() > 0 && !sameRow) {
++                sb.append(rtrim(cur.toString())).append('\n');
++                cur.setLength(0);
++                curPos = 0;
++                curY = Float.NaN;
++            }
+             if (lastY >= 0f && ly > lastY && pitch > 0f) {
+                 int blanks = Math.round((ly - lastY) / pitch) - 1;
+                 if (blanks > MAX_BLANK_LINES) blanks = MAX_BLANK_LINES;
+@@ -583,8 +612,16 @@ public final class TxtWriter {
+                 int e = pad + trimmed.length();
+                 if (e < snap.length && snap[e] > e) pad += snap[e] - e;
+             }
+-            for (int i = 0; i < pad; i++) sb.append(' ');
+-            sb.append(trimmed).append('\n');
++            // The group's baseline is the baseline of the first piece that actually lands
++            // on it: a piece skipped above is not on this line at all.
++            if (Float.isNaN(curY)) curY = ly;
++            // EVERY PIECE KEEPS ITS OWN COLUMN, AND TWO PIECES NEVER TOUCH: a piece whose
++            // column the piece before it has already reached keeps one space, no more.
++            int start = pad;
++            if (curPos > 0 && start < curPos + 1) start = curPos + 1;
++            for (int i = curPos; i < start; i++) cur.append(' ');
++            cur.append(trimmed);
++            curPos = start + trimmed.length();
+             if (last != null) {
+                 last.text = trimmed;
+                 last.x = lx;
+@@ -597,13 +634,17 @@ public final class TxtWriter {
+             // the file from 30 blanks to 37, where the page drew a three-line gap.
+             if (ly > 0f) lastY = ly;
+         }
++        if (cur.length() > 0) sb.append(rtrim(cur.toString())).append('\n');
+         return lastY;
+     }
+ 
+     /**
+-     * One cell per line, which is what a reader searching the text expects: every line the
+-     * PDF drew stays a line of its own. A row glued back together with padding would put
+-     * words on a line that appears nowhere in the file.
++     * One ROW per line, cells padded to their columns.
++     *
++     * <p>The row, not the cell, is the unit the page drew and the unit a .txt is read for:
++     * "(a) Equity share capital 3 180.00 180.00" is one row on one baseline, and it is one
++     * line here. See the note inside for how a row taller than one baseline is handled -
++     * it becomes one line per baseline, which is the same rule.
+      */
+     private static void appendTable(StringBuilder sb, PdfToWord.Table t, float charW,
+                                     int[] endSnap) {
+@@ -655,16 +696,41 @@ public final class TxtWriter {
+                 }
+             }
+         }
++        // ONE LINE PER ROW, NOT ONE LINE PER CELL.
++        //
++        // This loop used to be `for row -> for cell -> append(cell).append('\n')`: one
++        // cell, one line, by construction. Measured on the 244-document corpus, 4,211 of
++        // the 9,528 rows the pages draw arrive in the .txt split across several lines, and
++        // only 19 documents keep every row. A row is the words that share one baseline -
++        // "(a) Equity share capital 3 180.00 180.00" is ONE row the page drew on one
++        // baseline - so the split format is not a formatting choice, it is a lost row.
++        //
++        // The column of every cell part is already computed above and is NOT touched
++        // here: a part is placed at exactly the character column it was placed at when it
++        // had a line to itself. What changes is where the newline goes - at the end of the
++        // ROW instead of at the end of the cell.
++        //
++        // A CELL THAT HOLDS SEVERAL DRAWN LINES IS NOT ONE LINE OF THE PAGE. The model's
++        // row is a table row, and a table row can be taller than one baseline: on
++        // 76_devanagari_table the cell "\u0905\u0928\u0941\u0935\u093e\u0926 \u0936\u0941\u0932\u094d\u0915" is drawn on two baselines while the
++        // other four cells of that row sit on the first one. Gluing all of it onto one line
++        // would put "\u0915\u0928\u094d\u0928\u0921\u093c \u0938\u0947 \u0939\u093f\u0902\u0926\u0940" on the same line as "\u0967\u0968 \u0969\u0966\u0966.\u0966\u0966", which is a row
++        // the page never drew. So the parts of a row are grouped BY BASELINE and each
++        // group becomes one line: a row one baseline tall - nearly every row in the corpus
++        // - becomes exactly one line, and a two-baseline row becomes two.
+         for (int ri = 0; ri < t.rows.size(); ri++) {
+             List<String> row = t.rows.get(ri);
+             if (row == null) continue;
++            List<RowPart> parts = new ArrayList<>();
+             for (int ci = 0; ci < row.size(); ci++) {
+                 String cell = row.get(ci);
+                 if (cell == null) continue;
+                 int baseCol = column(cellLeft(t, ri, ci), charW);
+-                String[] parts = cell.split("\n");
+-                for (int pi = 0; pi < parts.length; pi++) {
+-                    String c = parts[pi].trim();
++                float y0 = cellY(t, ri, ci);
++                String[] cellParts = cell.split("\n");
++                float prevY = Float.NaN;
++                for (int pi = 0; pi < cellParts.length; pi++) {
++                    String c = cellParts[pi].trim();
+                     if (c.isEmpty()) continue;
+                     int col = baseCol;
+                     // A number the page drew flush against a cell's right edge belongs at
+@@ -683,7 +749,7 @@ public final class TxtWriter {
+                         // `target` is never less than this line's own base + length, because
+                         // the two passes above counted this cell into it, so nothing moves
+                         // left of where the page drew it.
+-                        int nbase = column(cellPartX(t, ri, ci, pi, parts.length,
++                        int nbase = column(cellPartX(t, ri, ci, pi, cellParts.length,
+                                 cellLeft(t, ri, ci)), charW);
+                         col = nbase;
+                         // THE PAGE'S COLUMN, NOT THIS TABLE'S. endCol[ci] is what this one
+@@ -691,7 +757,7 @@ public final class TxtWriter {
+                         // ends on this page column measured, and the two disagree exactly
+                         // when a column is covered by more than one table. See tableEndSnap.
+                         int target = endCol[ci] > 0 ? endCol[ci] : 0;
+-                        float right = cellPartRight(t, ri, ci, pi, parts.length,
++                        float right = cellPartRight(t, ri, ci, pi, cellParts.length,
+                                 cellRight(t, ri, ci));
+                         if (!Float.isNaN(right)) {
+                             int pooled = tableEndFor(endSnap, column(right, charW));
+@@ -702,14 +768,142 @@ public final class TxtWriter {
+                             if (startCol > col) col = startCol;
+                         }
+                     }
+-                    for (int i = 0; i < col; i++) sb.append(' ');
+-                    sb.append(c).append('\n');
++                    // WHERE THE PAGE DREW THIS PART, so the parts of one row can be put
++                    // back on the lines the page drew them on. Falls back to the cell's own
++                    // first baseline for a part the table pass did not record, and to the
++                    // part above it inside the same cell after that: a part with no y of
++                    // its own belongs with the one before it, never on a line of its own.
++                    float y = cellPartY(t, ri, ci, pi, cellParts.length,
++                            pi == 0 ? y0 : prevY);
++                    prevY = y;
++                    parts.add(new RowPart(col, c, y));
++                }
++            }
++            for (List<RowPart> line : baselineLines(parts)) {
++                StringBuilder ln = new StringBuilder();
++                int pos = 0;
++                for (int i = 0; i < line.size(); i++) {
++                    RowPart p = line.get(i);
++                    int start = p.col;
++                    // NEVER WELD TWO CELLS INTO ONE WORD. A part whose column the part
++                    // before it has already reached keeps one space of separation, and
++                    // moves no further right than that. Nothing else moves: a part whose
++                    // column is free is padded to exactly the column it had on its own.
++                    if (pos > 0 && start < pos + 1) start = pos + 1;
++                    for (int s = pos; s < start; s++) ln.append(' ');
++                    ln.append(p.text);
++                    pos = start + p.text.length();
+                 }
++                sb.append(rtrim(ln.toString())).append('\n');
+             }
+         }
+         sb.append('\n');
+     }
+ 
++    /** One drawn piece of a table row: the column it starts at, what it says, and the
++     *  baseline the page drew it on - {@link Float#NaN} when the pass did not record one. */
++    private static final class RowPart {
++        final int col;
++        final String text;
++        final float y;
++
++        RowPart(int col, String text, float y) {
++            this.col = col;
++            this.text = text;
++            this.y = y;
++        }
++    }
++
++    /** Two baselines closer than this are the same drawn line.
++     *
++     *  Cells sharing a baseline report the same y to a fraction of a point; two real lines
++     *  of one cell are a whole leading apart. On the corpus the smallest leading any table
++     *  is set at is 5.7 pt, so 2 pt separates "the same line" from "two lines" with room
++     *  on both sides, and a 3 pt bucket - which is what the row-integrity measure uses -
++     *  would still put them in one bucket. */
++    private static final float BASELINE_TOL = 2.0f;
++
++    /** The parts of one table row, split into the lines the page drew them on, each in x
++     *  order.
++     *
++     *  A row that is one baseline tall - nearly every row - comes back as ONE list, so the
++     *  caller writes one line. A row whose cells stack two lines comes back as two, so the
++     *  caller writes two: a row is the words that share a baseline, and a table row that
++     *  is two baselines tall is two of those, not one. */
++    private static List<List<RowPart>> baselineLines(List<RowPart> parts) {
++        List<Float> ys = new ArrayList<>();
++        for (int i = 0; i < parts.size(); i++) {
++            if (knownBaseline(parts.get(i).y)) ys.add(parts.get(i).y);
++        }
++        Collections.sort(ys);
++        List<float[]> clusters = new ArrayList<>();
++        for (int i = 0; i < ys.size(); i++) {
++            float y = ys.get(i);
++            if (!clusters.isEmpty() && y - clusters.get(clusters.size() - 1)[1] <= BASELINE_TOL) {
++                clusters.get(clusters.size() - 1)[1] = y;
++            } else {
++                clusters.add(new float[]{y, y});
++            }
++        }
++        int n = Math.max(1, clusters.size());
++        List<List<RowPart>> lines = new ArrayList<>();
++        for (int i = 0; i < n; i++) lines.add(new ArrayList<RowPart>());
++        for (int i = 0; i < parts.size(); i++) {
++            RowPart p = parts.get(i);
++            int g = 0;
++            if (knownBaseline(p.y)) {
++                for (int k = 0; k < clusters.size(); k++) {
++                    float[] c = clusters.get(k);
++                    if (p.y >= c[0] - BASELINE_TOL && p.y <= c[1] + BASELINE_TOL) {
++                        g = k;
++                        break;
++                    }
++                }
++            }
++            lines.get(g).add(p);
++        }
++        // X ORDER INSIDE THE LINE, ALWAYS. A table whose cellX arrives out of order - a
++        // reversed table, a cell recorded after the one to its right - must still read
++        // left to right, because the line is read left to right.
++        for (int i = 0; i < lines.size(); i++) {
++            Collections.sort(lines.get(i), new Comparator<RowPart>() {
++                @Override
++                public int compare(RowPart a, RowPart b) {
++                    if (a.col == b.col) return 0;
++                    return a.col < b.col ? -1 : 1;
++                }
++            });
++        }
++        List<List<RowPart>> out = new ArrayList<>();
++        for (int i = 0; i < lines.size(); i++) {
++            if (!lines.get(i).isEmpty()) out.add(lines.get(i));
++        }
++        return out;
++    }
++
++    /** A recorded baseline. NaN is "not measured" and so is a y of 0, which is what a
++     *  paragraph with no lineY at all reports - neither is a place on the page. */
++    private static boolean knownBaseline(float y) {
++        return !Float.isNaN(y) && y > 0f;
++    }
++
++    /** The baseline a cell part was drawn on, or `fallback`. Same reasoning as cellPartX. */
++    private static float cellPartY(PdfToWord.Table t, int ri, int ci, int pi, int nparts,
++                                   float fallback) {
++        PdfToWord.Table.CellPara cp = cellPart(t, ri, ci, pi, nparts);
++        if (cp == null || Float.isNaN(cp.baseY)) return fallback;
++        return cp.baseY;
++    }
++
++    /** The baseline the page drew a cell's first line on, or NaN when it was not measured. */
++    private static float cellY(PdfToWord.Table t, int ri, int ci) {
++        if (t.cellY == null || ri >= t.cellY.size()) return Float.NaN;
++        List<Float> row = t.cellY.get(ri);
++        if (row == null || ci >= row.size()) return Float.NaN;
++        Float v = row.get(ci);
++        return v == null ? Float.NaN : v;
++    }
++
+     private static float cellLeft(PdfToWord.Table t, int ri, int ci) {
+         // Where the page drew it, when the table pass had to move it. A right-to-left table's
+         // cellX is mirrored about the table's own extent, which is a Word column order and not
