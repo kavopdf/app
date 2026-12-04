@@ -45,12 +45,25 @@ def fingerprint(d):
     """What makes two answers different enough to speak about."""
     if not d.get("ok"):
         return {"refused": d.get("refused") or d.get("why") or "refused"}
+    # THE .txt HALF IS PART OF THE ANSWER, so it is part of the fingerprint. Without this a run that
+    # moved .txt and nothing else printed nothing, and the change was invisible - which is exactly
+    # the silence the user asked this cron not to keep.
+    t = d.get("txt") or {}
     return {
         "clean": d.get("clean"),
         "scored": d.get("scored"),
         "failing": d.get("failing"),
         "engine": d.get("engine"),
         "records": d.get("records"),
+        # THE SAVED STATE IS FLAT AND THE LIVE ANSWER IS NESTED, so read both shapes. The state file
+        # stores these as top-level keys (txt_clean, ...); truth.py --json nests them under "txt".
+        # Reading only the nested form made t == {} for every saved state, so all four came back
+        # None, the fingerprint never matched, and the cron spoke on every run - the exact spam this
+        # script exists to prevent. Found 04 Dec by running it three times and watching run 2 speak.
+        "txt_clean": t.get("clean") if t else d.get("txt_clean"),
+        "txt_failing": t.get("failing") if t else d.get("txt_failing"),
+        "txt_measured": t.get("measured") if t else d.get("txt_measured"),
+        "txt_unavailable": bool(t.get("unavailable")) if t else bool(d.get("txt_unavailable")),
     }
 
 
@@ -77,6 +90,17 @@ def describe(now, before):
     if now.get("engine_matches_tree") is False:
         L.append("  WARNING: the tree builds %s - this store is from an older engine"
                  % now.get("tree_engine", ""))
+    t = now.get("txt") or {}
+    if t.get("unavailable"):
+        L.append("  txt: no answer - %s" % t["unavailable"])
+    elif t.get("clean") is not None:
+        _tdelta = ""
+        if before and before.get("ok") and before.get("txt_clean") is not None:
+            _d = t["clean"] - before["txt_clean"]
+            if _d:
+                _tdelta = "  (%s%d)" % ("+" if _d > 0 else "", _d)
+        L.append("  txt: %d clean of %d measured%s"
+                 % (t["clean"], t["measured"], _tdelta))
     top = now.get("top_failing_checks") or []
     if top:
         L.append("  worst: %s" % ", ".join("%s %d" % (c, n) for c, n in top[:3]))

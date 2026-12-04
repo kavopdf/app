@@ -78,6 +78,86 @@ def read_store():
     return rows, problems
 
 
+TXT_CSV = os.path.join(HERE, "txt", "RANKING-TXT.csv")
+TXT_STATE = os.path.join(HERE, "txt", "STATE-TXT.json")
+
+
+def read_txt():
+    """The .txt half, from the per-document table. Returns (payload, problems).
+
+    WHY THE CSV AND NOT STATE-TXT.json's clean COUNT. Measured 04 Dec: STATE-TXT.json said 228 clean
+    while the per-document table said 220. The difference is exactly the 8 documents whose
+    `applicable` is 0 - no check applied to them, so nothing was measured, and STATE counts them as
+    clean because their `failed` is 0. A document nothing was asked of is not a document that
+    passed. This reader counts those separately and never as clean, and it says so out loud when the
+    two disagree.
+    """
+    if not os.path.exists(TXT_CSV):
+        return None, ["no .txt table at tools/p2w-bench/txt/RANKING-TXT.csv"]
+    import csv
+    try:
+        rows = list(csv.DictReader(open(TXT_CSV, encoding="utf-8")))
+    except Exception as e:
+        return None, ["the .txt table could not be read: %s" % e.__class__.__name__]
+    if not rows:
+        return None, ["the .txt table is empty"]
+
+    measured, unmeasured, clean, failing = 0, [], [], []
+    per_check = collections.Counter()
+    for r in rows:
+        name = (r.get("document") or "").strip()
+        try:
+            applicable = int(r.get("applicable") or 0)
+            failed = int(r.get("failed") or 0)
+        except Exception:
+            continue
+        if applicable <= 0:
+            unmeasured.append(name)      # nothing was asked of it - NOT clean
+            continue
+        measured += 1
+        if failed == 0:
+            clean.append(name)
+        else:
+            failing.append(name)
+            # THE IDS ARE SPACE-SEPARATED, NOT COMMA-SEPARATED. Measured 04 Dec: every one of the 15
+            # failing rows carries "t06_encoding t09_page_furniture" - spaces. Splitting on commas
+            # only left the whole string as one label, so the "worst checks" line read
+            # "t01_word_accuracy t07_symbol_counts 5" instead of naming either check.
+            for c in (r.get("failed_ids") or "").replace(",", " ").replace(";", " ").split():
+                c = c.strip()
+                if c and c != "-":
+                    per_check[c] += 1
+
+    # the timestamp and engine come from STATE-TXT.json, which the .txt half writes
+    at, engine, state_clean = "", "", None
+    try:
+        st = json.load(open(TXT_STATE, encoding="utf-8"))
+        at = st.get("at") or ""
+        engine = st.get("engine") or ""
+        state_clean = st.get("clean")
+    except Exception:
+        pass
+
+    payload = {
+        "records": len(rows),
+        "measured": measured,
+        "clean": len(clean),
+        "failing": len(failing),
+        "not_measured": len(unmeasured),
+        "measured_at": at,
+        "engine": engine,
+        "top_failing_checks": per_check.most_common(5),
+        "source": "tools/p2w-bench/txt/RANKING-TXT.csv",
+    }
+    # STATE's own clean count is a different number when anything went unmeasured - say so.
+    if state_clean is not None and int(state_clean) != len(clean):
+        payload["disagrees_with_state"] = (
+            "STATE-TXT.json says %s clean; the per-document table says %d. The gap is the %d "
+            "document(s) with no applicable check - nothing was measured on them, so they are not "
+            "clean." % (state_clean, len(clean), len(unmeasured)))
+    return payload, []
+
+
 def answer(rows):
     """The answer, or a refusal. Returns (ok, payload) where payload carries why when ok is False."""
     # RULE 1 - a half-written store is not a smaller store.
@@ -138,6 +218,12 @@ def answer(rows):
             per_check[c] += 1
 
     full_set = [r for r in clean if (r.get("total") or 0) >= 47]
+
+    # THE .txt HALF. A failure here must not hide the .docx answer, so it is carried separately and
+    # the reader is told when it is missing.
+    _txt_payload, _txt_problems = read_txt()
+    if _txt_problems:
+        _txt_payload = {"unavailable": _txt_problems[0]}
     dist = collections.Counter(len(r.get("failed") or []) for r in failing)
 
     return True, {
@@ -157,6 +243,7 @@ def answer(rows):
         "distance_to_clean": dict(sorted(dist.items())),
         "top_failing_checks": per_check.most_common(10),
         "source": "benchmarks/gverify/*.json only",
+        "txt": _txt_payload,
     }
 
 
@@ -196,6 +283,34 @@ def render(p):
             L.append("    %-32s %d" % (c, n))
         L.append("")
     L.append("  source     %s" % p["source"])
+
+    # THE .txt HALF. Its own block, its own numbers, and its own warnings - so a reader never has to
+    # guess which half a number belongs to.
+    t = p.get("txt") or {}
+    L.append("")
+    if t.get("unavailable"):
+        L.append("CLEAN IN TXT: no answer - %s" % t["unavailable"])
+    else:
+        L.append("CLEAN IN TXT: %d of %d measured" % (t["clean"], t["measured"]))
+        L.append("")
+        if t.get("measured_at"):
+            L.append("  measured   %s (as the .txt half recorded it)" % t["measured_at"])
+        if t.get("engine"):
+            L.append("  engine     %s" % t["engine"])
+        L.append("  records    %d" % t["records"])
+        L.append("  measured   %d" % t["measured"])
+        L.append("  failing    %d" % t["failing"])
+        L.append("  not measured %d   (no check applied - NOT clean)" % t["not_measured"])
+        if t.get("disagrees_with_state"):
+            L.append("")
+            L.append("  WARNING    %s" % t["disagrees_with_state"])
+        if t.get("top_failing_checks"):
+            L.append("")
+            L.append("  checks that fail most in .txt:")
+            for c, n in t["top_failing_checks"]:
+                L.append("    %-32s %d" % (c, n))
+        L.append("")
+        L.append("  source     %s" % t["source"])
     return "\n".join(L)
 
 
