@@ -5291,3 +5291,5 @@
 {"t": 1796392916.4509547, "ist": "19:31:56", "ev": "beat", "d": "corpus-slice: 70 of 77 converted"}
 {"t": 1796392916.6680045, "ist": "19:31:56", "ev": "beat", "d": "corpus-slice: 77 of 77 converted"}
 {"t": 1796392923.1612399, "ist": "19:32:03", "ev": "beat", "d": "stamping regression table on new engine"}
+{"t": 1796393048.9511101, "ist": "19:34:08", "ev": "beat", "d": "committed attempt 1; recording"}
+{"t": 1796393049.3534012, "ist": "19:34:09", "ev": "beat", "d": "attempt.py: recording an attempt"}
