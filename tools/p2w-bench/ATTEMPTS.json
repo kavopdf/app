@@ -460,20 +460,9 @@
   ]
  },
  "18_displacement": {
-  "attempts": 242,
+  "attempts": 243,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-04 03:41",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
-    },
-    "moved": null,
-    "outcome": "error",
-    "reason": "Arm 2: scope the w:after fill on cellPlaced. Built, converted the same four documents, and the resulting document.xml is BYTE-IDENTICAL to arm 1 on all four - the cells it was meant to exclude are cel",
-    "total": null
-   },
    {
     "at": "2026-12-04 03:42",
     "changed": {
@@ -697,6 +686,18 @@
     "outcome": "lead",
     "reason": "w:trHeight bucket snap (laid=round(d/0.75+1)*0.75) cleans 303/325/71 in Google (47/47,47/47,42/42) but costs 72 in Google (share@5px 3.18->7.37), so it cannot land in this form. Next: table-level pre-",
     "total": null
+   },
+   {
+    "at": "2026-12-04 18:34",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: bound a table's cumulative row excess, with a row-class ceiling"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "variant with the !rungToPitch guard removed: 72 improves 7.37->5.47 but 303 falls 47/47->44/47. The guard is necessary; the full patch is the best form.",
+    "total": null
    }
   ],
   "last": null,
@@ -757,13 +758,14 @@
    "lead",
    "lead",
    "lead",
-   "lead"
+   "lead",
+   "reverted"
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
   "parked_at": "02 Dec 10:27",
   "ratchet_at": "04 Dec 11:32",
   "ratchet_docs": 21,
-  "reason": "w:trHeight bucket snap (laid=round(d/0.75+1)*0.75) cleans 303/325/71 in Google (47/47,47/47,42/42) but costs 72 in Google (share@5px 3.18->7.37), so it cannot land in this form. Next: table-level pre-pass, take the pitch rung only where the table has more than one pitch-bound row.",
+  "reason": "variant with the !rungToPitch guard removed: 72 improves 7.37->5.47 but 303 falls 47/47->44/47. The guard is necessary; the full patch is the best form.",
   "reasons": [
    "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
    "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
@@ -818,7 +820,8 @@
    "12 documents that had no Google verdict on this engine were measured: 4 came back 47/47 (electricity-bill +20.5 share5, mobile-bill, invoice-line-items-qty-rate-amount, insurance-policy-schedule) and 8 fail, 18_displacement in 7 of the 8. No engine lever applied, so 0 moved - the measurement says the share5 regression list is a LibreOffice artifact and pending.py now sorts a Google-clean rise last.",
    "spacer spend = min(want, max(0.70*want, room)) measured in Google on 5 solo-18 documents: 403 worst 10.57->8.44 pt (-2.13), four unchanged; refused by the w:before-any construct gate at 21614 vs mark 21602, reverted",
    "Sub-floor hairline unclamp refuted in Google on 303_discharge_summary: n_out 4/worst 3.05 -> 4/3.04. The residual is a 3.04 pt block (signature line), not the 0.069 em drift. Finding 04_cB-02 committed.",
-   "w:trHeight bucket snap (laid=round(d/0.75+1)*0.75) cleans 303/325/71 in Google (47/47,47/47,42/42) but costs 72 in Google (share@5px 3.18->7.37), so it cannot land in this form. Next: table-level pre-pass, take the pitch rung only where the table has more than one pitch-bound row."
+   "w:trHeight bucket snap (laid=round(d/0.75+1)*0.75) cleans 303/325/71 in Google (47/47,47/47,42/42) but costs 72 in Google (share@5px 3.18->7.37), so it cannot land in this form. Next: table-level pre-pass, take the pitch rung only where the table has more than one pitch-bound row.",
+   "variant with the !rungToPitch guard removed: 72 improves 7.37->5.47 but 303 falls 47/47->44/47. The guard is necessary; the full patch is the best form."
   ],
   "status": "PARKED"
  },
