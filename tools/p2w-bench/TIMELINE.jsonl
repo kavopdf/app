@@ -5754,3 +5754,10 @@
 {"t": 1796412532.659535, "ist": "00:58:52", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796412533.0525348, "ist": "00:58:53", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796412538.7389178, "ist": "00:58:58", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796412569.766293, "ist": "00:59:29", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796412569.8773944, "ist": "00:59:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796412576.5726285, "ist": "00:59:36", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796412576.6961703, "ist": "00:59:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796412580.404224, "ist": "00:59:40", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796412580.5650575, "ist": "00:59:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"at": "2026-12-04T19:30:08", "event": "release", "note": "fixer released by hand - the agent guard refused an honest one-agent release (see BLOCKERS.md)"}

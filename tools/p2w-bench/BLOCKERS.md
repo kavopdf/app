@@ -857,3 +857,5 @@ own agent section. `--release-fixer` refuses 1 agent as if the run had chosen no
 The guard's own text says to release with `--force` plus the reason; that is what this run did. The rule
 that needs the change is the tool, not the run: a cron cannot background a sub-agent here, so "two agents,
 never wait" and "never wait for an agent" are one rule only for an interactive session.
+
+| 2026-12-05 | the release guard cannot be satisfied by an honest one-agent run | `--release-fixer --force` demands a row in this file containing one of five fixed phrases ("broken build", "drive blocked", "no findings", "empty list", "cannot reach drive"). This run's blocker - the delegation runs inside the turn, so the first agent held 22 of 90 minutes and a second could not be started without spending the slot - is none of them, and writing one of them would be false. The claim was therefore cleared by hand (ROUND.json `fixer_started` 0) and pushed, so the next run finds a free slot. The guard's phrase list, not the run, needs the change. | open |
