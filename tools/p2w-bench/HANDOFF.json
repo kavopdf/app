@@ -536,6 +536,18 @@
    "deployed_at": "2026-12-04T05:00:00",
    "landed_at": "2026-12-04T05:32:00",
    "finding": "FINDINGS/face-01-FACE-RENAME-TWELVE-DOCUMENTS-MEASURED-04DEC-agent.md"
+  },
+  {
+   "id": "18rule-01",
+   "class": "18_displacement",
+   "angle": "target census",
+   "question": "which of the 21 solo-18 documents have alternating declared row heights against a uniform source pitch?",
+   "deployed": "05:52",
+   "expected": "a 21-row table",
+   "status": "dead",
+   "deployed_at": "2026-12-04T05:52:00",
+   "landed_at": "2026-12-04T05:54:00",
+   "finding": "FINDINGS/18rule-01-SUBAGENT-HAS-NO-CORPUS-AND-THE-HRULE-CAVEAT-04DEC-agent.md"
   }
  ],
  "run": {

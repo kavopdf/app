@@ -10,6 +10,10 @@
   {
    "id": "face-01",
    "class": "60_text_column_right_edge"
+  },
+  {
+   "id": "18rule-01",
+   "class": "18_displacement"
   }
  ],
  "docs_improved": 0,

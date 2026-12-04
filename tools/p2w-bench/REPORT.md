@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 04:59 → running IST · 41 min**
+**04 Dec 2026 · slot 04:59 → running IST · 43 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -91,12 +91,13 @@
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
 | `face-01` | does declaring Verdana where the engine declares Dej | 05:00 | 05:32 | 32 min |
+| `18rule-01` | which of the 21 solo-18 documents have alternating d | 05:52 | 05:54 | 2 min |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:59 → running · 41 min |
+| Slot window | 04:59 → running · 43 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 63 |
 | Longest silence | **24.2 min** — from 05:07:32, after `pending.py: reading the pending gate` |
@@ -110,10 +111,10 @@
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **1 min** | `#` |
 | build - compiling the engine | **5 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **24 min** | `#############` |
+| measure or build - a conversion, screen or compile writes no beacon | **24 min** | `############` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **1 min** | `#` |
-| other - not attributed to a tool | **8 min** | `#####` |
+| report - the report and the chain | **3 min** | `##` |
+| other - not attributed to a tool | **8 min** | `####` |
 
 The unattributed row is 16 distinct beat(s) that matched no phase. They said:
 
