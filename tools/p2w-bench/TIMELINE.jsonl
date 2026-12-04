@@ -3818,3 +3818,8 @@
 {"t": 1796343243.8955417, "ist": "05:44:03", "ev": "beat", "d": "txt: scoring the .txt table, pass 1"}
 {"t": 1796343259.728408, "ist": "05:44:19", "ev": "beat", "d": "txt: full re-score"}
 {"t": 1796343261.774783, "ist": "05:44:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796343276.370882, "ist": "05:44:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796343280.8355978, "ist": "05:44:40", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796343282.8399198, "ist": "05:44:42", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796343283.1787734, "ist": "05:44:43", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796343285.219608, "ist": "05:44:45", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}

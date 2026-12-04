@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-04 04:59
+# Fixer report - 2026-12-04 05:43
 
 ```
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 04:59 → running IST · 44 min**
+**04 Dec 2026 · slot 05:43 → running IST · 0 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -16,8 +16,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - run window: RUN.json says this run began at 05:43 vs TIMELINE.jsonl records the claim at 04:59, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -27,14 +27,13 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (1 still open), not a new class |
+| Working on | `-` - the pending list is empty, so this is a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 05:32 | **lead** | 0/None | carry-over decision made: the Verdana rename converts 60 into 53 on the 5 blocked docs (41/42 either way) and costs a check on 7 docs that pass today; check 53 compares the declared family, not the re |
-| 05:36 | **lead** | 0/None | table-with-no-header-row 46/47 -> 47/47 in Google: n_out 28 -> 0, share@5px 94.31 -> 98.03, by charging the lower 365-tw rung to 4 of the 10 tall rows (bound the cumulative excess, do not shift it). 320_balance_sheet_statutory 46/47 -> 47/47: first table 280 -> 270 tw, second table's five atLeast ro |
 | 05:43 | **lead** | 0/None | bus-timetable-station-left-times-right: control measured in Google at 155 of 177 runs out against a budget of 11 (med +4.2, worst 5.9) - the same accumulating pitch as the two clean documents, but the |
 
 ## Why nothing moved, in this run's own words
@@ -80,7 +79,7 @@
 
 | | |
 |:--|:--|
-| Measured | **3.1 h ago** |
+| Measured | **0 min ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -89,39 +88,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `face-01` | does declaring Verdana where the engine declares Dej | 05:00 | 05:32 | 32 min |
-| `18rule-01` | which of the 21 solo-18 documents have alternating d | 05:52 | 05:54 | 2 min |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:59 → running · 44 min |
+| Slot window | 05:43 → running · 0 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 68 |
-| Longest silence | **24.2 min** — from 05:07:32, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
+| Tool beats | 11 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **5 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **24 min** | `############` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **3 min** | `##` |
-| other - not attributed to a tool | **8 min** | `####` |
-
-The unattributed row is 16 distinct beat(s) that matched no phase. They said:
-
-- `checking gate + corpus`
-- `gate passes, picking class`
-- `recording 60 decision`
 ## Best results this round
 
 | Document | Before | After | Change |
