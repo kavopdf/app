@@ -384,6 +384,9 @@ def _google_store():
 # against it without guessing which of 84 documents the rung moved.
 RUNG_CUT = "2026-11-27T02:13:46"
 _PRE_RUNG = None
+# True when the git history this list needs could not be read, so the proxy split did not run. The
+# reader is told, because the alternative is a number that is quietly 37 rows too big.
+_RUNG_UNAVAILABLE = False
 
 
 def _google_before_rung():
@@ -412,6 +415,7 @@ def _google_before_rung():
     if _PRE_RUNG is not None:
         return _PRE_RUNG
     _PRE_RUNG = {}
+    global _RUNG_UNAVAILABLE
     try:
         import subprocess
         root = os.path.join(HERE, "..", "..")
@@ -420,6 +424,7 @@ def _google_before_rung():
         log = subprocess.run(
             ["git", "-C", root, "log", "--format=@@%H|%cI", "--name-only", "--",
              "benchmarks/gverify"], capture_output=True, text=True, timeout=120).stdout
+        global _RUNG_UNAVAILABLE
         # document -> [commit sha, ...] newest first, from the pre-rung commits only
         touched, cur = {}, None
         for line in log.splitlines():
@@ -434,6 +439,16 @@ def _google_before_rung():
         # that asks about the share5 regressions; measured 04 Dec, 9.2 s for all of them against
         # 3.1 s for the ones on this list, on a script several tools call.
         _wanted = {r["doc"] for r in _regressions()}
+        # A SHALLOW CLONE HAS NO HISTORY TO READ, AND THAT USED TO BE SILENT.
+        #
+        # `--depth 1` gives exactly one commit - today's - so nothing before the 27 Nov rung is
+        # reachable and `touched` comes back empty while 60-odd rows still need classifying. That is
+        # not "nothing to do", it is "cannot tell". Measured 04 Dec on the same tree: a shallow clone
+        # printed PENDING (88), a full clone printed PENDING (51). The 37-row difference is rows the
+        # tool could not classify, not damage, and a run reading the bigger number goes hunting for
+        # regressions that do not exist.
+        if _wanted and not touched:
+            _RUNG_UNAVAILABLE = True
         # ONE blob read per document, not one per (commit, document) pair: take the newest pre-rung
         # commit that touched the document and read that verdict; fall back only if it is unusable.
         for doc, shas in touched.items():
@@ -1170,6 +1185,13 @@ def main(argv):
     # nothing wrong with it. Measured 04 Dec: 12 of 66.
     _proxy = [i for i in items if i.get("kind") == "regression-proxy"]
     print("PENDING (%d) - this is the work. Do not take a new class until it is empty." % (len(items) - len(_proxy)))
+    if _RUNG_UNAVAILABLE:
+        # NEVER LET THE COUNT LOOK COMPLETE WHEN PART OF IT COULD NOT BE CLASSIFIED.
+        print("")
+        print("  NOTE - git history is not readable in this clone, so the proxy split did not run.")
+        print("         %d share5 rows are listed as work without checking whether Google lost a"
+              % len([i for i in items if i.get("kind") == "regression"]))
+        print("         check. Clone without --depth (the fixer cron does) for the real list.")
     # THE LIVE "YOU CAN CLOSE" COUNT, so no reader has to trust a number frozen inside a carried note.
     # Same rule classpick.py's _pending() applies: a blocker whose own "can I fix it" says no needs a
     # person, not a patch, so it is counted but does not hold the gate.
