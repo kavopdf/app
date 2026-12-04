@@ -184,10 +184,11 @@ def answer(rows):
              if not _scored(r) and not _refused(r)]
     if blank:
         return False, {
-            "refused": "the store is being written right now - %d record(s) have no timestamp or "
-                       "no status yet" % len(blank),
-            "why": "a record with no status has not been measured, not failed. Counting it as "
-                   "not-clean is what produced a false '53' on 04 Dec while the true figure was 67.",
+            "refused": "the store is being written right now - %d record(s) carry no verdict yet: "
+                       "no `failed` list and no `total`" % len(blank),
+            "why": "a record with neither a failed list nor a total has not been measured, not "
+                   "failed. Counting it as not-clean is what produced a false '53' on 04 Dec while "
+                   "the true figure was 67.",
             "examples": sorted(blank)[:5],
             "what_to_do": "wait for the gverify run to finish, then ask again. This tool will not "
                           "print a number that is about to change.",
