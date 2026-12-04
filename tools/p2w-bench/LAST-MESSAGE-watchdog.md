@@ -1,35 +1,53 @@
-# P2W Watchdog - Run Report
+# Watchdog - run report
 
-**04 Dec 2026 · 09:13 IST**
-
-> **1 stage(s) stopped: measure-google**
-
-## Stages
-
+**Nothing is stopped. The pipeline is moving.**
 
 | stage | state | progress | age |
-|:--|:--|--:|--:|
-| measure-google | **stopped** | 8 of 244 | 12.1 h |
-| matrix | done | 244 of 244 (0 on the engine in the tree) | 11.4 h |
-| classify | waiting |  | 10.6 h |
-| fix | moving | 6 attempt(s) in 3 h | 0.4 h |
-| txt | moving | 220 clean, 16 failing | 0.4 h |
+|---|---|---|---|
+| measure-google | moving | 226 of 244 | 0.1 h |
+| matrix | done | 244 of 244 | 0.3 h |
+| classify | waiting | - | 13.6 h |
+| fix | moving | 7 attempt(s) in 3 h | 0.6 h |
+| txt | moving | 220 clean, 16 failing | 0.5 h |
 
-## Trend
+health.py --stalled exits 0. classify is waiting on measure-google, and waiting is not stopped. matrix
+carries 131 of 244 results on the engine in the tree; the rest are re-measured by the stale pass.
 
-| | 2026-12-03 | 2026-12-04 | |
-|:--|--:|--:|:--|
-| .docx open | 136 | **136** | no change |
-| .txt failing | 16 | **16** | no change |
-| Google measured | 236 | **236** | no change |
-| Google clean | 60 | **60** | no change |
+## The trend, and the one thing it says
 
-## What this pass did
+Today's row against yesterday's: docx open 136 to 136, txt failing 16 to 16, google 236 to 236, google
+clean 60 to 60. That is a second consecutive flat row, and the fixer's 7 attempts in the last 3 h sit
+beside it, so the slot is working while the corpus stands still.
 
-* Read health.py, health.py --stalled, stage.py, progress.py, round.py --phase and status.py.
-* **measure-google is the one red row, and the commit log explains it.** The fixer landed an engine change at 08:48 IST (89263eab). The engine in the tree is now ffc0602ac3221d26; every Google result file but two carries e2e92d44fae74de4, and the 8 that still count are page-count refusals, not measurements. stage.py now prints measure-google: 8 through Google, 0 scored, next measure more.
-* **The stage was complete before that commit, so the 12.0 h age is not a stalled run.** The corpus finished on the previous engine at 03 Dec 14:10 UTC ("244 of 244 measured through Google"), and the 06:04 IST pass recorded done 244 of 244. Nothing could move the Google column while the engine was stable.
-* **No gverify run has happened since the engine moved, and that is expected.** Its last beacon is 19:30 IST on 03 Dec with one document left; the hourly gverify cron next fires at 09:20 IST, after this pass. The row is red because the work reappeared twelve minutes ago.
-* **Nothing was released and nothing was reopened.** round.py --phase is fix, not a finished phase, so STEP 4 C has nothing to reopen. The fixer slot is claimed by a live run - 6 attempts in 3 h, commits at 03:22 UTC, status.py reading SILENT below its own dead threshold - so STEP 4 D was not invoked.
-* **The trend row did not move.** 03 Dec and 04 Dec are identical in every column: docx open 136, txt failing 16, google 236, google clean 60. The fixer recorded 6 attempts in 3 h and kept one, so the slot is working and the corpus has not moved.
-* **This watchdog has no cron tool**, so a paused or zombie cron cannot be moved by automation. The exact calls it would have made are in BLOCKERS.md. No cron was known to need one: the single red row is explained by an engine commit, and the test for the next pass is whether the 09:20 IST fire starts producing results again.
+The Google column underneath is alive: measure-google has climbed to 226 of 244 since the engine
+commit, and progress.py reads google clean 66 now against the 60 the row was written with. The flat
+columns are one day old, not the multi-day dead stall that needs a decision.
+
+round.py --phase prints fix, and it is the first round of three.
+
+## What I acted on
+
+Step four A and B were not run. This watchdog has no cron tool, so a paused or zombie cron cannot be
+moved by automation. The calls I would have made for any stage the platform showed as stopped:
+cron(action="list"), then cron(action="runs", cron_id=...). No stage is stopped, so neither was needed
+this pass.
+
+Step four C does not apply. round.py --phase is fix, not a finished phase, so no done phase is holding
+failing documents.
+
+Step four D was not invoked. The fixer slot is claimed by a run that started this hour with its attempts
+recorded, and status.py reads SILENT only because it is inside its report step. The claim is younger
+than the window round.py gates the slot on, and the ten-past relay is the mechanism that takes a wedged fifty-past
+run. Releasing here would have taken the slot from a live run, which is a mistake this repository has
+recorded before.
+
+Step five: no stall older than a day that nothing moved. The previous pass left one test - if the
+gverify fire had left measure-google at its floor, the cron was dead. It did not: the row now reads 226
+of 244 at 0.1 h. Nothing parked, no class exhausted.
+
+## Blockers
+
+One is recorded in BLOCKERS.md: the missing cron tool, stated plainly, not a decision a person has to
+make. The other is a watch item, not a blocker - docx open 136 and txt failing 16 unchanged for a second
+day while the fixer keeps landing attempts. If the next row is flat again, that is the signal the brief
+describes and it gets a decision, not another note.
