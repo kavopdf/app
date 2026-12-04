@@ -1,11 +1,11 @@
-# Fixer report - 2026-12-04 13:32
+# Fixer report - 2026-12-04 13:46
 
 ```
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 13:32 → running IST · 3 min**
+**04 Dec 2026 · slot 13:46 → running IST · 2 min**
 
-> **1 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
+> No change was kept this run. The numbers below say what was tried.
 
 ## Clean count
 
@@ -21,13 +21,13 @@
 
 | Check-instances passing | **9648** of 10283 (93.8%) on 236 documents |
 | Check-instances still failing | **635** |
-| Kept attempts vs documents clean | **7** classes with a kept attempt, **53** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Kept attempts vs documents clean | **4** classes with a kept attempt, **53** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **10** of those 53 were scored on the full 47-check set; the other 43 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; .txt age: measured 7.9 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 13:32 vs TIMELINE.jsonl records the claim at 13:00, so the window was reset and the duration is short |
-| Document-moves this run | **1** — 3 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - .txt age: measured 8.1 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries non-B-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       52 clean of 186 scored in Google;  220 clean of 236 in txt vs the stores say: ['today       53 clean of 187 scored in Google;  220 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.44%** — mean 6.71 → 7.62 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -37,24 +37,50 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `32_stroke_lines` - taken from the pending list (1 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `32_stroke_lines` by hand instead |
+| Working on | `-` - taken from the pending list (1 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 13:32 | **kept** | 2/None | A fill that IS the page is not a fill OVER the page. Google's PDF export puts one white 596x842 pt rectangle on every page (coverage 0.999, measured on two clean documents); 61 only convicts when the |
-| 13:35 | **kept** | 1/None | A rule inside a rasterised shape is not a band. Google exports the two card boxes of 407 as 320x201 px images at (39.5,69.5)-(280.25,220.25) and (39.5,249.5)-(280.25,400.25); the pixmap is dark 21/255 |
+| 13:46 | **lead** | 0/2 | cause A out-runs are whole table rows (all cells one dy); exact cell line box refuted by p2w.lineRule=auto at 7x worse on marksheet (16->112) and 2.4x on two-tables (5->12); lead is the existing cellB |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> # Why nothing moved
+>
+> Nothing moved because the only lever this slot could reach was refuted, and the refutation is worth more
+> than the change would have been.
+>
+> The slot went to `18_displacement` cause A: 12 documents whose out-runs are 1.02-1.7x their own tolerance,
+> where clearing one row finishes the document outright.
+>
+> What I found is that the failing runs are not scattered lines. They are one table ROW - every cell at one
+> identical dy, on both documents I opened the `out_runs` for. `marksheet-university-consolidated` fails on
+> 16 runs, all 16 in two header rows at -2.56 and -2.54 pt, and it is 0.01 pt over its own tolerance.
+> `two-tables-stacked-with-no-gap` fails on 5 runs, all 5 the header row at -2.95, one run over budget.
+>
+> What I then refuted is the construct the XML points at. Every cell paragraph declares `w:line="10"` exact -
+> 0.5 pt of line box for 7 pt text - so the baseline is carried almost entirely by `w:before`, and the
+> obvious reading is "Google clamps that box and the clamp is the residual". The engine has a flag that
+> answers it: `p2w.lineRule=auto` replaces the exact box with `w:line="240" auto` and pays the difference
+> back into `w:before`. Measured in Google on both documents: `marksheet` goes 16 out-runs to 112, worst
+> 2.56 to 4.8, median -0.6 to -3.0. `two-tables` goes 5 to 12, worst 2.95 to 4.8. Same direction, 7x and
+> 2.4x. The exact box is load-bearing and must not be relaxed.
+>
+> So the slot ends with a measured refutation, a documented shape (whole rows, not lines), and one lead the
+> next run can pick up in ten minutes: `DocxWriter.java:7103-7113` already computes `cellBaseY -
+> rowTopPagePt` - exactly the 2.5-3.0 pt this residual needs - for the multi-paragraph cell path, and the
+> single-paragraph path above it does not use it.
+>
+> I did not commit an engine change. A one-line change on the docx side stales all 244 keys and needs the
+> full corpus conversion plus a 43-minute score-slice before the gate will pass, and this slot had 55
+> minutes left when the refutation landed. Committing it unmeasured is the one thing the gate exists to
+> refuse.
 
 ### The run before this one said
 
->
->
 > Nothing moved because the one construct I could reach is worth exactly one document, and the rule that
 > would reach it cannot be written without a render in the loop.
 >
@@ -87,11 +113,13 @@
 > 320's two numbers — it must design the two-pass pass, or leave `18_displacement` alone and work the 33
 > documents that fail exactly one check of a class that has a one-pass lever.
 
+Accounts share 16% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **7.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -100,15 +128,18 @@
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-01` | is there one engine lever for the 24 solo-18 documen | 13:47 | - | not recorded |
+| `non-B-01` | which of 47_margins/59_shape_anchor/60_text_column_r | 13:47 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:32 → running · 3 min |
+| Slot window | 13:46 → running · 2 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 13 |
+| Tool beats | 16 |
 | Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
@@ -117,14 +148,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| record - attempt, handoff, class rows | **1 min** | `######` |
-| other - not attributed to a tool | **2 min** | `################` |
-
-The unattributed row is 5 distinct beat(s) that matched no phase. They said:
-
-- `61_blank_not_filled -> kept`
-- `probing 407 stroke_lines and 79 shape_anchor`
-- `measuring 32 pixel fallback on 407`
+| setup - claim, housekeeping, reading the gate | **0 min** | `######` |
+| report - the report and the chain | **1 min** | `################` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -137,7 +162,7 @@ The unattributed row is 5 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 1 item(s) you can close - run pending.py and take them in its order before the class below. Land nothing new before measuring what 60 now closes at corpus scale. The face-substitution guard in verify_google.py (commit a234812c) took 302, 316, 321 and 370 to CLEAN in Google and cleared 60 on 335, 340, 317, 343 as well - SEVEN documents, measured on the engine's own output, not a probe. It refuses 313 and 301 (their ArialMT groups span 0.803-1.091, not one ratio) and those two are the reason to believe it. NEXT: run the ratchet - attempt.py --class 60_text_column_right_edge --ratchet <docs> - because the guard has never been seen at corpus scale, and re-measure the remaining 60-failing documents (313, 301) plus any of the 227 rows still on the old engine that carry 60. CORRECTION TO THE PREVIOUS HANDOFF: it says '60 is CLOSED - the face rename is a regression - do not reopen it'. The RENAME is still a regression and still closed; the INSTRUMENT is not the rename, and the instrument was wrong: it charged the document for a typeface Google substituted. Do not revert the guard. Its refutation is also measured: word/fontTable.xml declaring DejaVuSerif (family roman, panose1) plus its content-type and rels entries renders the identical ArialMT face list and the identical -68.13 pt, so no .docx construct stops the substitution. SEE FINDINGS/60-FACE-SUBSTITUTION-NOT-COLUMN-MOVE-04DEC-fixer.md.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 2 item(s) you can close - run pending.py and take them in its order before the class below. Land nothing new before measuring what 60 now closes at corpus scale. The face-substitution guard in verify_google.py (commit a234812c) took 302, 316, 321 and 370 to CLEAN in Google and cleared 60 on 335, 340, 317, 343 as well - SEVEN documents, measured on the engine's own output, not a probe. It refuses 313 and 301 (their ArialMT groups span 0.803-1.091, not one ratio) and those two are the reason to believe it. NEXT: run the ratchet - attempt.py --class 60_text_column_right_edge --ratchet <docs> - because the guard has never been seen at corpus scale, and re-measure the remaining 60-failing documents (313, 301) plus any of the 227 rows still on the old engine that carry 60. CORRECTION TO THE PREVIOUS HANDOFF: it says '60 is CLOSED - the face rename is a regression - do not reopen it'. The RENAME is still a regression and still closed; the INSTRUMENT is not the rename, and the instrument was wrong: it charged the document for a typeface Google substituted. Do not revert the guard. Its refutation is also measured: word/fontTable.xml declaring DejaVuSerif (family roman, panose1) plus its content-type and rels entries renders the identical ArialMT face list and the identical -68.13 pt, so no .docx construct stops the substitution. SEE FINDINGS/60-FACE-SUBSTITUTION-NOT-COLUMN-MOVE-04DEC-fixer.md.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

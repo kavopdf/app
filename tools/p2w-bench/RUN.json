@@ -1,11 +1,14 @@
 {
- "agents": [],
- "attempts": 1,
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1796372201.2331362,
+ "started": "13:46",
+ "window_for_claim": 1796372201.2331362,
  "ended_ts": null,
+ "ended": null,
+ "attempts": 1,
  "kept": 0,
- "started": "13:19",
- "started_ts": 1796370562.287125,
- "window_for_claim": 1796370562.287125
+ "agents": [
+  "18_dA-01",
+  "non-B-01"
+ ],
+ "docs_improved": 0
 }
