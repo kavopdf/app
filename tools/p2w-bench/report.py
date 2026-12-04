@@ -1641,6 +1641,34 @@ def main(argv):
         L.append("| **Documents clean in Google** | **%d** |" % _clean_now)
         L.append("| Why this line exists | a probe that refutes a patch is measurement, not progress - "
                  "this is the number that says whether a document became usable |")
+        # DISTANCE TO CLEAN. The clean count alone cannot show a run getting closer: 176 documents
+        # fail, and a fix that takes one from four failures to three moves nothing in the number
+        # above. Measured 04 Dec: 33 documents are ONE check from clean and 41 are two away. Those
+        # 33 are the cheapest work on the board - one class fix finishes each of them outright - and
+        # nothing printed them. As classes clear, documents move down this table (2 -> 1), which is
+        # the only visible sign that a fix made the next fix easier.
+        try:
+            _dist = {}
+            for _fn_h in os.listdir(_gd_h):
+                if not _fn_h.endswith(".json"):
+                    continue
+                try:
+                    _r_h = json.load(open(os.path.join(_gd_h, _fn_h), encoding="utf-8"))
+                except Exception:
+                    continue
+                if _r_h.get("status") != "ok":
+                    continue
+                _nf = len(_r_h.get("failed") or [])
+                if _nf:
+                    _dist[_nf] = _dist.get(_nf, 0) + 1
+            if _dist:
+                L.append("| **1 check from clean** | **%d** documents - one class fix finishes each "
+                         "outright |" % _dist.get(1, 0))
+                L.append("| 2 checks from clean | %d documents |" % _dist.get(2, 0))
+                _far = sum(v for k, v in _dist.items() if k >= 3)
+                L.append("| 3 or more | %d documents |" % _far)
+        except Exception:
+            pass
         L.append("")
     except Exception:
         pass
