@@ -734,6 +734,22 @@ def main(argv):
             print()
             print("  Checks that always travel together are ONE CONSTRUCT. One fix clears all of them;")
             print("  fixing one of five has done a fifth of the work.")
+        # THE WORTH TABLE IS NOT THE CHOICE, AND THIS BRANCH NEVER SAID SO. Measured 04 Dec: a run
+        # read this table, saw 18_displacement at 51.8, and took it - for the eleventh time in twenty
+        # runs, on a class that has landed nothing in 200+ attempts, while 45_char_accuracy returned
+        # 4 documents per run. The table answers "what is a check worth", not "which class next", and
+        # nothing on this path said that out loud. Print the class the rotation would take, here, so
+        # the two readings cannot be confused.
+        try:
+            _c, _w, _s = decide()
+            if _c:
+                print()
+                print("  the class the rotation would take: %s" % _c)
+                print("  why: %s" % (str(_w or "no reason recorded")[:220]))
+                print("  the table above says what a check is WORTH. It is not permission to take it.")
+                print("  worth is not return: ATTEMPTS.json carries moved/attempts per class.")
+        except Exception:
+            pass
         return 3 if _np > 0 else 0   # same exit code the plain path uses when the gate is shut
 
     # IT ADVISES. IT DOES NOT DECIDE.
