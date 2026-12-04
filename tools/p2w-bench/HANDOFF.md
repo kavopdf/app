@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `16:37` agent landed: one-check-docs / B -> FINDINGS/PENDING-COUNTS-ONLY-WORK-AND-14-ROWS-CLOSED-BY-MEASUREMENT-1700-fixer.md
 - `17:22` attempt 26 on t01_word_accuracy -> lead
 - `17:43` attempt 27 on t01_word_accuracy -> lead
 - `17:45` attempt 28 on t01_word_accuracy -> lead
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `02:40` attempt 27 on t12_word_invention -> kept (1/244 moved)
 - `02:41` agent deployed: rc2 / A - find the exception behind error:rc2 on 600_reviewed_invoice_with_annotations and
 - `02:41` agent deployed: t13 / A - fix t13_amount_columns on three documents with the page's own per-cell right edg
+- `02:42` attempt 9 on t13_amount_columns -> error (0/244 moved)
 
 ## Where the rest of the state lives
 

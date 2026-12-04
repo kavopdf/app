@@ -384,10 +384,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "08:48",
-   "text": "attempt 230 on 18_displacement -> lead"
-  },
-  {
    "at": "09:24",
    "text": "attempt 41 on 60_text_column_right_edge -> kept"
   },
@@ -622,6 +618,10 @@
   {
    "at": "02:41",
    "text": "agent deployed: t13 / A - fix t13_amount_columns on three documents with the page's own per-cell right edg"
+  },
+  {
+   "at": "02:42",
+   "text": "attempt 9 on t13_amount_columns -> error (0/244 moved)"
   }
  ],
  "plan": "",

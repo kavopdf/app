@@ -135,7 +135,7 @@ document,applicable,passed,failed,abstained,failed_ids,cause,baseline_failed
 58_header_rule_footer_rule,10,10,0,2,,clean,0
 59_landscape_mixed_portrait,10,10,0,2,,clean,0
 600_reviewed_invoice_with_annotations,8,8,0,4,,clean,0
-601_fillable_admission_form,7,7,0,5,,clean,0
+601_fillable_admission_form,7,6,1,5,t12_word_invention,t12_word_invention,0
 602_bookmarked_annual_report,9,9,0,3,,clean,0
 60_page_border,9,9,0,3,,clean,0
 61_two_col_abstract_spanning,9,9,0,3,,clean,0
@@ -148,7 +148,7 @@ document,applicable,passed,failed,abstained,failed_ids,cause,baseline_failed
 68_journal_wide_table_spanning,9,9,0,3,,clean,0
 69_two_col_legal_numbered_clauses,9,9,0,3,,clean,0
 70_magazine_drop_cap_photo_caption,9,9,0,3,,clean,0
-71_invoice_space_aligned_no_rules,10,10,0,2,,clean,0
+71_invoice_space_aligned_no_rules,10,9,1,2,t13_amount_columns,t13_amount_columns,0
 72_bank_statement_no_rules_right_amounts,10,10,0,2,,clean,0
 73_marksheet_subject_marks_grade,9,9,0,3,,clean,0
 74_balance_sheet_indented_subitems,10,10,0,2,,clean,0
@@ -158,7 +158,7 @@ document,applicable,passed,failed,abstained,failed_ids,cause,baseline_failed
 78_mixed_english_devanagari_line,9,9,0,3,,clean,0
 79_inr_indian_digit_grouping_table,10,10,0,2,,clean,0
 80_gstin_pan_cin_ifsc_table,9,9,0,3,,clean,0
-Account_Opening_Form_Fillable_filled,10,8,2,2,t06_encoding t09_page_furniture,t06_encoding + t09_page_furniture,2
+Account_Opening_Form_Fillable_filled,10,7,3,2,t06_encoding t09_page_furniture t12_word_invention,3 checks,2
 Prakashan_Print_Fidelity_Handbook,11,7,4,1,t01_word_accuracy t03_symbols t07_symbol_counts t12_word_invention,4 checks,4
 academic-paper-ieee-2col-abstract,10,10,0,2,,clean,0
 admission-form-labels-left-boxes-right,9,9,0,3,,clean,0
@@ -166,7 +166,7 @@ admit-card,9,9,0,3,,clean,0
 annual-review-2col-uneven-columns,9,9,0,3,,clean,0
 balance-sheet-and-profit-loss,11,11,0,1,,clean,0
 balance-sheet-two-columns-of-figures,10,10,0,2,,clean,0
-bank-statement-5-pages,12,12,0,0,,clean,0
+bank-statement-5-pages,11,11,0,1,,clean,0
 bank-statement-horizontal-rules-only,10,10,0,2,,clean,0
 boq-horizontal-rules-only,10,10,0,2,,clean,0
 boq-tender-bill-of-quantities,10,10,0,2,,clean,0
@@ -178,12 +178,12 @@ checkbox-mixed-07,9,9,0,3,,clean,0
 checkbox-ticked-06,9,9,0,3,,clean,0
 delivery-challan,10,10,0,2,,clean,0
 electricity-bill,10,10,0,2,,clean,0
-eq-display-02,9,6,3,3,t01_word_accuracy t02_position t04_structure,3 checks,3
+eq-display-02,9,8,1,3,t01_word_accuracy,t01_word_accuracy,3
 eq-fraction-03,9,9,0,3,,clean,0
-eq-inline-01,8,3,5,4,t01_word_accuracy t02_position t04_structure t07_symbol_counts t12_word_invention,5 checks,5
-eq-integral-04,9,4,5,3,t01_word_accuracy t02_position t07_symbol_counts t08_line_order t12_word_invention,5 checks,5
+eq-inline-01,7,4,3,5,t01_word_accuracy t07_symbol_counts t12_word_invention,3 checks,5
+eq-integral-04,9,6,3,3,t01_word_accuracy t07_symbol_counts t12_word_invention,3 checks,5
 eq-matrix-05,9,6,3,3,t01_word_accuracy t07_symbol_counts t12_word_invention,3 checks,3
-eq-mixed-06,9,5,4,3,t01_word_accuracy t04_structure t07_symbol_counts t12_word_invention,4 checks,4
+eq-mixed-06,9,6,3,3,t01_word_accuracy t07_symbol_counts t12_word_invention,3 checks,4
 eway-bill,10,10,0,2,,clean,0
 form16-part-b,11,11,0,1,,clean,0
 gst-invoice-3line-items,10,10,0,2,,clean,0
@@ -206,10 +206,10 @@ mobile-bill,10,10,0,2,,clean,0
 mutual-fund-statement,11,11,0,1,,clean,0
 newsletter-3col-header-footer,9,9,0,3,,clean,0
 newspaper-2col-fullwidth-headline,9,9,0,3,,clean,0
-one-page-rotated-180-degrees,10,10,0,2,,clean,0
+one-page-rotated-180-degrees,9,9,0,3,,clean,0
 payslip-label-left-amount-right,10,10,0,2,,clean,0
 policy-2col-spanning-section-heading,9,9,0,3,,clean,0
-price-list-2col-dense-right-aligned,10,10,0,2,,clean,0
+price-list-2col-dense-right-aligned,10,9,1,2,t13_amount_columns,t13_amount_columns,0
 price-list-right-aligned-amounts,10,10,0,2,,clean,0
 product-catalogue-code-left-price-right,9,9,0,3,,clean,0
 property-tax-receipt,10,10,0,2,,clean,0
@@ -221,17 +221,17 @@ salary-slip-factory-wages,10,10,0,2,,clean,0
 script-bengali-02,9,7,2,3,t01_word_accuracy t07_symbol_counts,t01_word_accuracy + t07_symbol_counts,2
 script-devanagari-heavy-08,9,7,2,3,t01_word_accuracy t07_symbol_counts,t01_word_accuracy + t07_symbol_counts,2
 script-gujarati-04,10,8,2,2,t01_word_accuracy t07_symbol_counts,t01_word_accuracy + t07_symbol_counts,2
-script-kannada-05,8,6,2,4,t01_word_accuracy t07_symbol_counts,t01_word_accuracy + t07_symbol_counts,2
-script-malayalam-06,8,5,3,4,t01_word_accuracy t04_structure t07_symbol_counts,3 checks,3
+script-kannada-05,9,7,2,3,t01_word_accuracy t07_symbol_counts,t01_word_accuracy + t07_symbol_counts,2
+script-malayalam-06,9,7,2,3,t01_word_accuracy t07_symbol_counts,t01_word_accuracy + t07_symbol_counts,3
 script-mixed-indian-07,9,9,0,3,,clean,0
 script-tamil-01,9,7,2,3,t01_word_accuracy t07_symbol_counts,t01_word_accuracy + t07_symbol_counts,2
-script-telugu-03,8,4,4,4,t01_word_accuracy t02_position t07_symbol_counts t12_word_invention,4 checks,4
-table-across-page-break-repeated-header,12,12,0,0,,clean,0
-table-inside-two-column-page,10,10,0,2,,clean,0
+script-telugu-03,9,6,3,3,t01_word_accuracy t07_symbol_counts t12_word_invention,3 checks,4
+table-across-page-break-repeated-header,11,11,0,1,,clean,0
+table-inside-two-column-page,10,9,1,2,t13_amount_columns,t13_amount_columns,0
 table-of-contents-dot-leaders,9,9,0,3,,clean,0
 table-with-merged-cells,9,9,0,3,,clean,0
 table-with-no-header-row,9,9,0,3,,clean,0
-table-with-rotated-header,10,10,0,2,,clean,0
-text-held-twice-shadow-text,10,10,0,2,,clean,0
+table-with-rotated-header,9,9,0,3,,clean,0
+text-held-twice-shadow-text,9,9,0,3,,clean,0
 two-tables-stacked-with-no-gap,10,10,0,2,,clean,0
-very-long-single-column-table,11,11,0,1,,clean,0
+very-long-single-column-table,10,10,0,2,,clean,0

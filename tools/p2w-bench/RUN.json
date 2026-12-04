@@ -13,8 +13,8 @@
   "rc2A-01",
   "t13A-01"
  ],
- "attempts": 0,
- "class": "t12_word_invention",
+ "attempts": 1,
+ "class": "t13_amount_columns",
  "counted": [
   [
    "t02_position",
