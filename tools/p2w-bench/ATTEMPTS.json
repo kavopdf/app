@@ -2387,7 +2387,7 @@
   ]
  },
  "t02_position": {
-  "attempts": 3,
+  "attempts": 4,
   "first_seen": null,
   "history": [
    {
@@ -2414,7 +2414,37 @@
     "outcome": "kept",
     "reason": "txt instrument: t02 ruler fitted by leverage-weighted least squares instead of a median that a (28,5) rounding cluster outvoted; t08 keyed on the baseline instead of the bbox top. 334_patent_document ",
     "total": null
+   },
+   {
+    "at": "05 Dec 00:57",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 4,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": null
+   },
+   {
+    "at": "2026-12-05 00:57",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "TxtWriter: ek row ek line - 55.8% se 87.3%, aur blank lines 68% kam"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "verify_txt._ruler: one-character keys dropped; measured 4 documents lose t02_position and 0 worse over 244 on this engine, but the change cannot be committed (the gate refuses on five pre-existing eng",
+    "total": null
    }
+  ],
+  "last": null,
+  "last_engine": "b8447c4a",
+  "outcomes": [
+   "lead"
+  ],
+  "pending_moved": 4,
+  "reason": "verify_txt._ruler: one-character keys dropped; measured 4 documents lose t02_position and 0 worse over 244 on this engine, but the change cannot be committed (the gate refuses on five pre-existing engine regressions) so attempt.py refuses the moved count - the diffs are in the FINDINGS file",
+  "reasons": [
+   "verify_txt._ruler: one-character keys dropped; measured 4 documents lose t02_position and 0 worse over 244 on this engine, but the change cannot be committed (the gate refuses on five pre-existing engine regressions) so attempt.py refuses the moved count - the diffs are in the FINDINGS file"
   ]
  },
  "t06_encoding": {

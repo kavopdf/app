@@ -5715,3 +5715,26 @@
 {"t": 1796410386.30551, "ist": "00:23:06", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796410386.6588488, "ist": "00:23:06", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796410392.2633936, "ist": "00:23:12", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796410502.7121427, "ist": "00:25:02", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796410502.883371, "ist": "00:25:02", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796410502.9807026, "ist": "00:25:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796410519.487757, "ist": "00:25:19", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796410521.6641183, "ist": "00:25:21", "ev": "beat", "d": "relay: pod-prep (corpus fetch, jdk, engine compile)"}
+{"t": 1796410625.9618344, "ist": "00:27:05", "ev": "beat", "d": "corpus-slice: 10 of 87 converted"}
+{"t": 1796410677.5494523, "ist": "00:27:57", "ev": "beat", "d": "corpus-slice: 20 of 87 converted"}
+{"t": 1796410679.0474033, "ist": "00:27:59", "ev": "beat", "d": "corpus-slice: 30 of 87 converted"}
+{"t": 1796410681.1384377, "ist": "00:28:01", "ev": "beat", "d": "corpus-slice: 40 of 87 converted"}
+{"t": 1796410682.9493606, "ist": "00:28:02", "ev": "beat", "d": "corpus-slice: 50 of 87 converted"}
+{"t": 1796410684.9672568, "ist": "00:28:04", "ev": "beat", "d": "corpus-slice: 60 of 87 converted"}
+{"t": 1796410715.9510536, "ist": "00:28:35", "ev": "beat", "d": "corpus-slice: 70 of 87 converted"}
+{"t": 1796410716.1041563, "ist": "00:28:36", "ev": "beat", "d": "corpus-slice: 80 of 87 converted"}
+{"t": 1796410716.2653873, "ist": "00:28:36", "ev": "beat", "d": "corpus-slice: 87 of 87 converted"}
+{"t": 1796412105.0589845, "ist": "00:51:45", "ev": "beat", "d": "relay: txt table re-measure on the tree, before/after the t02 pairing fix"}
+{"t": 1796412267.9476423, "ist": "00:54:27", "ev": "beat", "d": "relay: txt table apply + stamp after converting 416"}
+{"t": 1796412388.907925, "ist": "00:56:28", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796412422.56949, "ist": "00:57:02", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796412428.2168386, "ist": "00:57:08", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796412428.592264, "ist": "00:57:08", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796412434.062394, "ist": "00:57:14", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796412442.799298, "ist": "00:57:22", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796412444.8886387, "ist": "00:57:24", "ev": "beat", "d": "attempt.py: recording an attempt"}
