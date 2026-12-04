@@ -383,6 +383,18 @@ def add(args):
     outcome = args.outcome or compute(args.moved, args.total, ratchet=args.ratchet is not None,
                          best_drop=getattr(args, "best_drop", None))
 
+    # THE RATCHET IS THE PROXY. A kept that rests on it alone has never been seen by the renderer the
+    # user opens, and the rotation counts a kept as landed. Measured 04 Dec: 200+ attempts on
+    # 18_displacement were steered by the LibreOffice out-run count, which over-reports six-fold on
+    # marksheet (95 against Google's 16) and gets 72_bank's median sign wrong; the class landed
+    # nothing. This does not refuse the record - the ratchet is real evidence and the run may have had
+    # no Google slot - but it says so at the moment the record is written, not three reports later.
+    if args.ratchet is not None and args.google is None and outcome == "kept":
+        print("  NOTE: kept rests on the LibreOffice ratchet alone (%d documents). Google has not "
+              "confirmed this class." % args.ratchet)
+        print("        pass --google <n> when you have the Google number; the proxy over-reports "
+              "this measurement.")
+
     # A KEPT FIX THAT MOVED NOTHING IS A COMMIT, NOT A FIX. compute() already refuses this -
     # `moved <= 0` returns "reverted" before the ratchet branch is reached - so a "kept" with
     # moved 0 can only arrive as an explicit --outcome, and content-present-partly-displaced
@@ -856,6 +868,10 @@ def main(argv):
     ap.add_argument("--reason", default="")
     ap.add_argument("--ratchet", type=int, default=None,
                     help="documents in the corpus-wide ratchet that just passed")
+    ap.add_argument("--google", type=int, default=None,
+                    help="documents that moved in GOOGLE for this class. The ratchet is the "
+                         "LibreOffice proxy; a kept that rests on it alone has not been seen by the "
+                         "renderer the user opens")
     ap.add_argument("--show", action="store_true")
     a = ap.parse_args(argv[1:])
     if not a.engine:
