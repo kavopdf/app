@@ -1,15 +1,11 @@
 {
- "agents": [
-  "18_dcarrA-02 landing plan-01",
-  "18_dsub-construct split-01"
- ],
- "attempts": 3,
+ "agents": [],
+ "attempts": 1,
  "docs_improved": 0,
- "ended": "12:26",
- "ended_ts": 1796367374.893311,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
- "started": "12:18",
- "started_ts": 1796366890.3225484,
- "window_for_claim": 1796366890.3225484,
- "class": "46_text_crossing_rule"
+ "started": "13:19",
+ "started_ts": 1796370562.287125,
+ "window_for_claim": 1796370562.287125
 }

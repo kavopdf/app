@@ -4567,3 +4567,43 @@
 {"t": 1796371611.9698734, "ist": "13:36:51", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796371612.4808428, "ist": "13:36:52", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796371615.763925, "ist": "13:36:55", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796370577.4761295, "ist": "13:19:37", "ev": "beat", "d": "relay: reading gaps/status/report"}
+{"t": 1796370577.679569, "ist": "13:19:37", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796370584.620353, "ist": "13:19:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796370585.7908862, "ist": "13:19:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796370586.6713302, "ist": "13:19:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796370587.5511022, "ist": "13:19:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796370588.400211, "ist": "13:19:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796370592.1423647, "ist": "13:19:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796370593.0304234, "ist": "13:19:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796370594.0726671, "ist": "13:19:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796370595.0440478, "ist": "13:19:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796371078.07281, "ist": "13:27:58", "ev": "beat", "d": "relay: install gate"}
+{"t": 1796371223.049002, "ist": "13:30:23", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796371273.27766, "ist": "13:31:13", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796371275.3384128, "ist": "13:31:15", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796371277.58809, "ist": "13:31:17", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796371330.11988, "ist": "13:32:10", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1796371333.3839386, "ist": "13:32:13", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1796371336.00902, "ist": "13:32:16", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1796371338.688787, "ist": "13:32:18", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1796371349.463669, "ist": "13:32:29", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1796371507.9702845, "ist": "13:35:07", "ev": "beat", "d": "relay: pod-prep (corpus+jdk+engine)"}
+{"t": 1796371618.4523485, "ist": "13:36:58", "ev": "beat", "d": "corpus-slice: 10 of 119 converted"}
+{"t": 1796371621.1519952, "ist": "13:37:01", "ev": "beat", "d": "corpus-slice: 20 of 119 converted"}
+{"t": 1796371623.5673969, "ist": "13:37:03", "ev": "beat", "d": "corpus-slice: 30 of 119 converted"}
+{"t": 1796371626.3543546, "ist": "13:37:06", "ev": "beat", "d": "corpus-slice: 40 of 119 converted"}
+{"t": 1796371653.7002642, "ist": "13:37:33", "ev": "beat", "d": "corpus-slice: 50 of 119 converted"}
+{"t": 1796371696.0468385, "ist": "13:38:16", "ev": "beat", "d": "corpus-slice: 60 of 119 converted"}
+{"t": 1796371698.1455147, "ist": "13:38:18", "ev": "beat", "d": "corpus-slice: 70 of 119 converted"}
+{"t": 1796371721.743435, "ist": "13:38:41", "ev": "beat", "d": "corpus-slice: 80 of 119 converted"}
+{"t": 1796371722.9492035, "ist": "13:38:42", "ev": "beat", "d": "corpus-slice: 90 of 119 converted"}
+{"t": 1796371723.597647, "ist": "13:38:43", "ev": "beat", "d": "corpus-slice: 100 of 119 converted"}
+{"t": 1796371724.1485162, "ist": "13:38:44", "ev": "beat", "d": "corpus-slice: 110 of 119 converted"}
+{"t": 1796371740.6073935, "ist": "13:39:00", "ev": "beat", "d": "corpus-slice: 119 of 119 converted"}
+{"t": 1796371816.9182687, "ist": "13:40:16", "ev": "beat", "d": "relay: google arms, cause-A control (2 docs)"}
+{"t": 1796371938.8433363, "ist": "13:42:18", "ev": "beat", "d": "relay: google arm - lineRule=auto on 2 cause-A docs"}
+{"t": 1796372131.1032486, "ist": "13:45:31", "ev": "beat", "d": "relay: google arm - lineRule=auto on 2 cause-A docs"}
+{"t": 1796372176.884303, "ist": "13:46:16", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796372195.8910754, "ist": "13:46:35", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796372198.435939, "ist": "13:46:38", "ev": "beat", "d": "attempt.py: recording an attempt"}
