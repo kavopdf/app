@@ -1,0 +1,447 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+index 22ed4ea..267f375 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+@@ -90,19 +90,21 @@ public final class TxtWriter {
+                 if (page == null || page.blocks == null) continue;
+                 float pitch = pagePitch(page, docPitch);
+                 int[] snap = paraEndSnap(page, charW, endSnap);
+-                float lastY = -1f;
+                 LastLine lastLine = new LastLine();
++                Rows rows = new Rows(sb, charW, pitch, columnGutter(page), lastLine);
+                 for (Object block : pageOrder(page)) {
+                     if (block instanceof PdfToWord.Table) {
++                        rows.flush();
+                         if (sb.length() > 0 && sb.charAt(sb.length() - 1) != '\n') sb.append('\n');
+-                        appendTable(sb, (PdfToWord.Table) block, charW, endSnap);
++                        appendTable(rows, (PdfToWord.Table) block, charW, endSnap);
+                     } else if (block instanceof Piece) {
+                         Piece pc = (Piece) block;
+-                        lastY = appendPara(sb, pc.para, charW, pitch, lastY, pc.lines, snap, lastLine);
++                        appendPara(rows, pc.para, charW, pc.lines, snap);
+                     } else if (block instanceof PdfToWord.Para) {
+-                        lastY = appendPara(sb, (PdfToWord.Para) block, charW, pitch, lastY, null, snap, lastLine);
++                        appendPara(rows, (PdfToWord.Para) block, charW, null, snap);
+                     }
+                 }
++                rows.flush();
+             }
+         }
+         if (sb.length() > 0 && sb.charAt(sb.length() - 1) != '\n') sb.append('\n');
+@@ -221,14 +223,14 @@ public final class TxtWriter {
+      * contiguously and has no y of its own here, so there is nothing to sort it against, and
+      * guessing would risk the pages that are right today.
+      */
+-    private static List<Object> pageOrderByColumn(PdfToWord.Page page) {
++    private static float columnGutter(PdfToWord.Page page) {
+         List<Object> natural = page.blocks;
+         List<PdfToWord.Para> paras = new ArrayList<>();
+         for (Object b : natural) {
+-            if (b instanceof PdfToWord.Table) return natural;
++            if (b instanceof PdfToWord.Table) return Float.NaN;
+             if (b instanceof PdfToWord.Para) paras.add((PdfToWord.Para) b);
+         }
+-        if (paras.size() < 6) return natural;
++        if (paras.size() < 6) return Float.NaN;
+ 
+         List<Float> xs = new ArrayList<>();
+         float minX = Float.MAX_VALUE, maxX = -1f, minY = Float.MAX_VALUE, maxY = -1f;
+@@ -249,7 +251,7 @@ public final class TxtWriter {
+                 if (top > maxY) maxY = top;
+             }
+         }
+-        if (xs.size() < 6 || maxX - minX < 1f || maxY - minY < 1f) return natural;
++        if (xs.size() < 6 || maxX - minX < 1f || maxY - minY < 1f) return Float.NaN;
+ 
+         List<Float> uniq = new ArrayList<>(new java.util.TreeSet<>(xs));
+         float gap = 0f, gutter = 0f;
+@@ -260,7 +262,7 @@ public final class TxtWriter {
+                 gutter = (uniq.get(i - 1) + uniq.get(i)) / 2f;
+             }
+         }
+-        if (gap < 0.25f * (maxX - minX)) return natural;
++        if (gap < 0.25f * (maxX - minX)) return Float.NaN;
+ 
+         int rightParas = 0, sameEdge = 0;
+         float edge = Float.NaN, rMinY = Float.MAX_VALUE, rMaxY = -1f;
+@@ -278,11 +280,11 @@ public final class TxtWriter {
+                 if (y > rMaxY) rMaxY = y;
+             }
+         }
+-        if (rightParas < 3) return natural;
++        if (rightParas < 3) return Float.NaN;
+         // A column has one left margin. A table's cells do not.
+-        if (sameEdge < 0.8f * rightParas) return natural;
++        if (sameEdge < 0.8f * rightParas) return Float.NaN;
+         // A column runs down the page. A title does not.
+-        if (rMaxY - rMinY < 0.15f * (maxY - minY)) return natural;
++        if (rMaxY - rMinY < 0.15f * (maxY - minY)) return Float.NaN;
+         // A grid is not two columns. In a table the right-hand cells sit on the SAME
+         // baselines as the left-hand ones - that is what makes them rows - while two
+         // columns are two independent flows and share almost none. Without this test a
+@@ -299,8 +301,18 @@ public final class TxtWriter {
+                 if (hasLeftBaseline(paras, gutter, y)) aligned++;
+             }
+         }
+-        if (rightLines == 0 || aligned > 0.5f * rightLines) return natural;
++        if (rightLines == 0 || aligned > 0.5f * rightLines) return Float.NaN;
++        return gutter;
++    }
+ 
++    private static List<Object> pageOrderByColumn(PdfToWord.Page page) {
++        List<Object> natural = page.blocks;
++        float gutter = columnGutter(page);
++        if (Float.isNaN(gutter)) return natural;
++        List<PdfToWord.Para> paras = new ArrayList<>();
++        for (Object b : natural) {
++            if (b instanceof PdfToWord.Para) paras.add((PdfToWord.Para) b);
++        }
+         // The whole left column in model order, then the whole right column. Splitting the
+         // left column around the sidebar's top edge instead would write intro, sidebar,
+         // body - which alternates just as badly as the input did, one run further along.
+@@ -538,15 +550,184 @@ public final class TxtWriter {
+         return snap;
+     }
+ 
+-    /** Writes one paragraph, opening blank lines for the gap the page left above it. */
+-    private static float appendPara(StringBuilder sb, PdfToWord.Para para, float charW,
+-                                    float pitch, float lastY, int[] only, int[] snap,
+-                                    LastLine last) {
+-        if (only == null && para.text().trim().isEmpty()) return lastY;
++    /**
++     * The page's rows, as they are written: ONE LINE PER BASELINE THE PAGE DREW, not one
++     * line per fragment the model happened to hand over.
++     *
++     * <p>THE FAULT THIS REPLACES. Both writers of text here - {@code appendPara} and
++     * {@code appendTable} - used to end every fragment with a newline: a paragraph's drawn
++     * line, a table cell's drawn line. A row of a table is several cells drawn on one
++     * baseline, and the model knew it (every cell of a row carries the same {@code baseY});
++     * the .txt did not say so. Measured on 114 documents of this repository's own corpus:
++     * 657 rows whose words all lie on ONE model baseline arrive on two or more .txt lines,
++     * 151 of them table rows and 492 of them lines of a paragraph cut into segments by
++     * {@code PdfToWord.toLines}. Each carried the correct leading spaces, which is why the
++     * columns looked right and the row was gone.
++     *
++     * <p>SO THE UNIT OF OUTPUT IS THE BASELINE. Fragments whose baselines agree to the
++     * tolerance the model itself uses to put them on one line ({@code max(0.9, 0.18 * size)}
++     * pt - {@code PdfToWord.toLines}'s own clustering rule) are written on one line, each at
++     * its own column, in x order. Nothing else about a fragment moves: its column is still
++     * {@code column(x, charW)}, so a row's second cell still starts where the page drew it.
++     *
++     * <p>AND NOT ACROSS A COLUMN GUTTER. A two-column page draws a body line and a sidebar
++     * line on one baseline; {@link #pageOrderByColumn} deliberately writes those as two
++     * lines, one per column, and joining them here would undo it and put two unrelated
++     * columns on one line. The gutter is the page's own, measured once in
++     * {@link #columnGutter}, and a fragment that begins on the far side of it from the one
++     * already on the line starts a new line.
++     *
++     * <p>A FRAGMENT IS NEVER SPLIT. Only whole drawn lines are joined, so no word is moved,
++     * dropped or reordered: the line is the leftmost fragment's column followed by each
++     * later fragment at its own column, with at least one space between neighbours that
++     * would otherwise touch.
++     */
++    private static final class Rows {
++        private final StringBuilder sb;
++        private final float charW;
++        private final float pitch;
++        /** The page's column gutter in points, or NaN when the page is one column. */
++        private final float gutter;
++        private final LastLine last;
++        /** The baseline of the last row written, for the blank lines the page left. */
++        private float lastY = -1f;
++        /** The row being built: each drawn line of it, with the column it starts at. */
++        private final List<Frag> row = new ArrayList<>();
++        private float y = Float.NaN, x = Float.NaN, xEnd = Float.NaN, size = Float.NaN;
++
++        /** One drawn line of the page as it will sit in a row: a column and the text. */
++        private static final class Frag {
++            final int col;
++            final String text;
++            Frag(int col, String text) {
++                this.col = col;
++                this.text = text;
++            }
++        }
++
++        Rows(StringBuilder sb, float charW, float pitch, float gutter, LastLine last) {
++            this.sb = sb;
++            this.charW = charW;
++            this.pitch = pitch;
++            this.gutter = gutter;
++            this.last = last;
++        }
++
++        /**
++         * One drawn line of the page.
++         *
++         * @param fy    the baseline it was drawn on, NaN when the model did not record one
++         *              (an OCR block): such a line is written on a line of its own and sets
++         *              no flow, exactly as before.
++         * @param fx    where its first character was drawn, in points
++         * @param col   the .txt column that x becomes
++         * @param text  its text, already trimmed
++         * @param fsize its type size in points, 0 when unknown
++         */
++        void frag(float fy, float fx, int col, String text, float fsize) {
++            if (text == null || text.isEmpty()) return;
++            if (!row.isEmpty() && sameRow(fy, fsize) && !acrossGutter(fx)) {
++                row.add(new Frag(col < 0 ? 0 : col, text));
++                if (fx < x) x = fx;
++                if (fx + text.length() * charW > xEnd) xEnd = fx + text.length() * charW;
++                if (fsize > 0f) size = fsize;
++                return;
++            }
++            flush();
++            row.add(new Frag(col < 0 ? 0 : col, text));
++            y = fy;
++            x = fx;
++            xEnd = fx + text.length() * charW;
++            size = fsize;
++        }
++
++        /** True when the model put these two on one line - the same tolerance it clusters
++         *  glyphs with, so the writer cannot disagree with it about what a baseline is. */
++        private boolean sameRow(float fy, float fsize) {
++            if (Float.isNaN(fy) || Float.isNaN(y)) return false;
++            float a = size > 0f ? size : 0f;
++            float b = fsize > 0f ? fsize : 0f;
++            float tol = Math.max(0.9f, 0.18f * Math.max(a, b));
++            return Math.abs(fy - y) <= tol;
++        }
++
++        /** True when this fragment and the row so far sit on opposite sides of the gutter. */
++        private boolean acrossGutter(float fx) {
++            if (Float.isNaN(gutter) || gutter <= 0f || Float.isNaN(xEnd)) return false;
++            return (xEnd <= gutter && fx >= gutter) || (fx <= gutter && xEnd >= gutter);
++        }
++
++        /** Writes the row being built, with the blank lines the page left above it.
++         *
++         *  <p>THE ROW IS LAID OUT IN COLUMN ORDER, not in the order the fragments arrived.
++         *  Two fragments on one baseline can reach the writer in either order - the model
++         *  orders lines by y and a baseline is one y, so the tie is broken by the model's
++         *  own run order, not by x - and appending them in arrival order put a right-hand
++         *  field before a left-hand one. Measured on Prakashan_Print_Fidelity_Handbook: the
++         *  page's "DOCUMENT ID" at column 70 and "PFS-2026-ED1" at column 85 arrived the
++         *  other way round and were written "PFS-2026-ED1 DOCUMENT ID". Sorting by column
++         *  is the page's own reading order along the baseline, which is what a row is. */
++        void flush() {
++            if (row.isEmpty()) return;
++            List<Frag> ordered = new ArrayList<>(row);
++            java.util.Collections.sort(ordered, new java.util.Comparator<Frag>() {
++                @Override
++                public int compare(Frag a, Frag b) {
++                    return a.col < b.col ? -1 : (a.col > b.col ? 1 : 0);
++                }
++            });
++            StringBuilder line = new StringBuilder(64);
++            for (Frag f : ordered) {
++                if (line.length() == 0) {
++                    for (int i = 0; i < f.col; i++) line.append(' ');
++                } else if (f.col > line.length()) {
++                    while (line.length() < f.col) line.append(' ');
++                } else {
++                    // The fragment to the right starts left of where this one ends: the two
++                    // would touch. One space is the least that keeps them two words.
++                    line.append(' ');
++                }
++                line.append(f.text);
++            }
++            String text = rtrim(line.toString());
++            if (!text.isEmpty()
++                    && (last == null || !(text.equals(last.text)
++                        && Math.abs(x - last.x) <= 0.01f && Math.abs(y - last.y) <= 0.01f))) {
++                if (!Float.isNaN(y) && lastY >= 0f && y > lastY && pitch > 0f) {
++                    int blanks = Math.round((y - lastY) / pitch) - 1;
++                    if (blanks > MAX_BLANK_LINES) blanks = MAX_BLANK_LINES;
++                    for (int b = 0; b < blanks; b++) sb.append('\n');
++                }
++                sb.append(text).append('\n');
++                if (last != null) {
++                    last.text = text;
++                    last.x = x;
++                    last.y = y;
++                }
++                if (!Float.isNaN(y) && y > 0f) lastY = y;
++            }
++            row.clear();
++            y = x = xEnd = Float.NaN;
++            size = Float.NaN;
++        }
++
++        /** Ends the block: the row in hand, then the blank line the caller asked for. */
++        void blank() {
++            flush();
++            sb.append('\n');
++        }
++    }
++
++    /** Writes one paragraph: its drawn lines, each fed to the page's row assembler. */
++    private static void appendPara(Rows rows, PdfToWord.Para para, float charW,
++                                   int[] only, int[] snap) {
++        if (only == null && para.text().trim().isEmpty()) return;
+         if (para.lines == null || para.lines.isEmpty()) {
+-            if (only != null) return lastY;
+-            sb.append(rtrim(para.text())).append('\n');
+-            return lastY;
++            if (only != null) return;
++            // No drawn line to place it by. Written on its own line with no leading spaces,
++            // as it always was: there is no x and no y to put it at.
++            rows.frag(Float.NaN, 0f, 0, rtrim(para.text()), 0f);
++            return;
+         }
+         for (int li = 0; li < para.lines.size(); li++) {
+             if (only != null && !inOnly(only, li)) continue;
+@@ -556,16 +737,7 @@ public final class TxtWriter {
+             if (trimmed.isEmpty()) continue;
+             float ly = li < para.lineY.size() ? para.lineY.get(li) : 0f;
+             float lx = li < para.lineX.size() ? para.lineX.get(li) : 0f;
+-            if (lastY >= 0f && ly > lastY && pitch > 0f) {
+-                int blanks = Math.round((ly - lastY) / pitch) - 1;
+-                if (blanks > MAX_BLANK_LINES) blanks = MAX_BLANK_LINES;
+-                for (int b = 0; b < blanks; b++) sb.append('\n');
+-            }
+-            // ONE LINE, NOT THREE. See LastLine: a doubled draw is one line to a reader.
+-            if (last != null && trimmed.equals(last.text)
+-                    && Math.abs(lx - last.x) <= 0.01f && Math.abs(ly - last.y) <= 0.01f) {
+-                continue;
+-            }
++            float lsz = li < para.lineSize.size() ? para.lineSize.get(li) : 0f;
+             int pad = column(lx, charW);
+             // A PAGE COLUMN OF FIGURES IS ONE COLUMN IN THE .txt, EVEN WHEN ROUNDING SPLITS IT.
+             //
+@@ -583,29 +755,29 @@ public final class TxtWriter {
+                 int e = pad + trimmed.length();
+                 if (e < snap.length && snap[e] > e) pad += snap[e] - e;
+             }
+-            for (int i = 0; i < pad; i++) sb.append(' ');
+-            sb.append(trimmed).append('\n');
+-            if (last != null) {
+-                last.text = trimmed;
+-                last.x = lx;
+-                last.y = ly;
+-            }
+-            // A LINE WITH NO BASELINE DOES NOT SET THE FLOW'S Y. ly is 0 when the paragraph
+-            // carries no lineY at all (the seal case), and letting that 0 become lastY tells
+-            // the next paragraph the flow is at the top of the page: measured, hoisting the
+-            // seal without this guard inserted ten blank lines before "Verify online" and took
+-            // the file from 30 blanks to 37, where the page drew a three-line gap.
+-            if (ly > 0f) lastY = ly;
++            rows.frag(ly, lx, pad, trimmed, lsz);
+         }
+-        return lastY;
+     }
+ 
+     /**
+-     * One cell per line, which is what a reader searching the text expects: every line the
+-     * PDF drew stays a line of its own. A row glued back together with padding would put
+-     * words on a line that appears nowhere in the file.
++     * A table, written as the page's rows.
++     *
++     * <p>THIS USED TO WRITE ONE CELL PER LINE, and said so: "one cell per line, which is
++     * what a reader searching the text expects". It is not. A row is one baseline carrying
++     * several cells, and a reader searching for the row - "(a) Equity share capital 3
++     * 180.00 180.00", a GST line item, a fee schedule line - finds the four fragments on
++     * four lines and nothing joins them. The model had already grouped the cells: every cell
++     * of one row carries the same {@code baseY}, and {@code Table.paras} carries each drawn
++     * line's own baseline. The writer threw that away by ending each cell with a newline.
++     *
++     * <p>So a row's drawn lines are collected, ordered by the baseline the page drew them on
++     * and then by x - which is the page's own order, and which for a cell of several lines
++     * keeps each of those lines on a line of its own - and handed to {@link Rows}, which
++     * joins the ones that share a baseline. A cell's column arithmetic is unchanged: a
++     * numeric cell is still right-aligned to its column's measured end, so a column of
++     * figures still ends in one column.
+      */
+-    private static void appendTable(StringBuilder sb, PdfToWord.Table t, float charW,
++    private static void appendTable(Rows rows, PdfToWord.Table t, float charW,
+                                     int[] endSnap) {
+         if (t.rows == null) return;
+         // ONE END COLUMN PER TABLE COLUMN, NOT ONE PER CELL.
+@@ -658,6 +830,12 @@ public final class TxtWriter {
+         for (int ri = 0; ri < t.rows.size(); ri++) {
+             List<String> row = t.rows.get(ri);
+             if (row == null) continue;
++            // EVERY DRAWN LINE OF THIS ROW, IN THE ORDER THE PAGE DREW IT: top to bottom
++            // within the row, left to right along a baseline. Collected first because a cell
++            // that holds two lines would otherwise be written before the cell beside it, and
++            // its second line would land after a fragment drawn on the row's first baseline.
++            List<float[]> at = new ArrayList<>();   // {y, x, col, size, part index, text}
++            List<String> texts = new ArrayList<>();
+             for (int ci = 0; ci < row.size(); ci++) {
+                 String cell = row.get(ci);
+                 if (cell == null) continue;
+@@ -702,12 +880,40 @@ public final class TxtWriter {
+                             if (startCol > col) col = startCol;
+                         }
+                     }
+-                    for (int i = 0; i < col; i++) sb.append(' ');
+-                    sb.append(c).append('\n');
++                    float py = cellPartY(t, ri, ci, pi, parts.length);
++                    float px = cellPartX(t, ri, ci, pi, parts.length, cellLeft(t, ri, ci));
++                    at.add(new float[]{py, px, col,
++                            cellPartSize(t, ri, ci, pi, parts.length), pi, texts.size()});
++                    texts.add(c);
+                 }
+             }
++            if (texts.isEmpty()) continue;
++            // A cell whose baseline the pass did not record is placed by its part index: a
++            // cell's own parts are drawn top to bottom, so the index is their vertical order
++            // when the number is missing. Only used when NO part of the row has a baseline,
++            // which is the single-line cell - nearly every cell in the corpus - where every
++            // part index is 0 and the row is one baseline by construction.
++            boolean anyY = false;
++            for (float[] a : at) if (!Float.isNaN(a[0])) { anyY = true; break; }
++            if (anyY) {
++                float rowY = Float.MAX_VALUE;
++                for (float[] a : at) if (!Float.isNaN(a[0]) && a[0] < rowY) rowY = a[0];
++                for (float[] a : at) if (Float.isNaN(a[0])) a[0] = rowY;
++            } else {
++                for (float[] a : at) a[0] = a[4];
++            }
++            java.util.Collections.sort(at, new java.util.Comparator<float[]>() {
++                @Override
++                public int compare(float[] a, float[] b) {
++                    int c = Float.compare(a[0], b[0]);
++                    return c != 0 ? c : Float.compare(a[1], b[1]);
++                }
++            });
++            for (float[] a : at) {
++                rows.frag(a[0], a[1], (int) a[2], texts.get((int) a[5]), a[3]);
++            }
+         }
+-        sb.append('\n');
++        rows.blank();
+     }
+ 
+     private static float cellLeft(PdfToWord.Table t, int ri, int ci) {
+@@ -766,6 +972,29 @@ public final class TxtWriter {
+         return cp.x;
+     }
+ 
++    /** The baseline this line of a cell was drawn on, or the cell's first line's baseline
++     *  when the table pass did not record the cell's paragraphs. NaN when neither is known -
++     *  see the note where a row's parts are ordered. */
++    private static float cellPartY(PdfToWord.Table t, int ri, int ci, int pi, int nparts) {
++        PdfToWord.Table.CellPara cp = cellPart(t, ri, ci, pi, nparts);
++        if (cp != null && !Float.isNaN(cp.baseY)) return cp.baseY;
++        if (t.cellY != null && ri < t.cellY.size()) {
++            List<Float> row = t.cellY.get(ri);
++            if (row != null && ci < row.size()) {
++                Float v = row.get(ci);
++                if (v != null && !Float.isNaN(v)) return v;
++            }
++        }
++        return Float.NaN;
++    }
++
++    /** The type size this line of a cell was drawn at, 0 when the table pass did not record
++     *  it. Only the row tolerance reads it. */
++    private static float cellPartSize(PdfToWord.Table t, int ri, int ci, int pi, int nparts) {
++        PdfToWord.Table.CellPara cp = cellPart(t, ri, ci, pi, nparts);
++        return cp == null || Float.isNaN(cp.size) || cp.size <= 0f ? 0f : cp.size;
++    }
++
+     /** Where this line of the cell ENDED, or `fallback` - the same reasoning as cellPartX. */
+     private static float cellPartRight(PdfToWord.Table t, int ri, int ci, int pi, int nparts,
+                                        float fallback) {

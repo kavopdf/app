@@ -1,0 +1,94 @@
+diff --git a/tools/p2w-bench/verify_txt.py b/tools/p2w-bench/verify_txt.py
+index 8d6ae78..5190b6a 100644
+--- a/tools/p2w-bench/verify_txt.py
++++ b/tools/p2w-bench/verify_txt.py
+@@ -980,22 +980,56 @@ def _src_runs(path):
+ 
+ 
+ def _src_line_count(path):
+-    """How many text lines the page drew - the object the .txt writes one line each.
+-
+-    A drawn line, not a baseline. Eight cells drawn across one baseline are eight lines
+-    here and eight lines in the .txt, so counting baselines instead would read a
+-    faithful transcription as eight times too many lines.
++    """How many rows the page drew - the object the .txt writes one line each.
++
++    A ROW, not a drawn line: the baselines. This used to count PyMuPDF's drawn lines and
++    to say why - "eight cells drawn across one baseline are eight lines here and eight
++    lines in the .txt". That is the OLD format's answer. The .txt spec is "rows on one
++    line, columns aligned by spaces" (tools/p2w-bench/txt-rows.py, which measures exactly
++    that), and a writer that keeps a row on one line necessarily writes fewer lines than
++    the page drew. Counting drawn lines then reads a correct row as a collapse.
++
++    Measured 04 Dec over the 114 documents of this repository's corpus that PyMuPDF can
++    open: with the drawn-line source the writer's own output before the row change scores
++    drift 1.08 overall and fails t04 on 15 documents; with the baseline source the SAME
++    file fails 39 (it writes 1.8x the rows the page has), and the row-per-line writer
++    fails 3. The unit has to be the one the format promises, or the check charges the
++    writer for obeying the spec.
++
++    FALSIFIABILITY IS UNCHANGED. A collapse - twenty rows glued onto one line - is 20
++    baselines against 1 line, drift 0.05, and still fails. The two torture fixtures that
++    write one line for a 40-row page fail here for that reason.
++
++    Two drawn lines are one row when their baselines agree to max(0.9, 0.18 * size) pt,
++    which is the tolerance PdfToWord.toLines clusters glyphs with and the one TxtWriter
++    joins fragments with. All three have to answer "what is one line" the same way.
+     """
+     import fitz
+     d = fitz.open(path)
+     n = 0
+     for pg in d:
++        rows = []
+         for blk in pg.get_text("dict")["blocks"]:
+             if blk.get("type") != 0:
+                 continue
+             for ln in blk.get("lines", []):
+-                if "".join(sp.get("text", "") for sp in ln.get("spans", [])).strip():
+-                    n += 1
++                if not "".join(sp.get("text", "") for sp in ln.get("spans", [])).strip():
++                    continue
++                _by = ln["bbox"][1]
++                _org = [sp["origin"][1] for sp in ln.get("spans", []) if "origin" in sp]
++                if _org:
++                    _by = max(_org)
++                _sz = ln["spans"][0]["size"] if ln.get("spans") else 10.0
++                rows.append((_by, _sz))
++        rows.sort()
++        cur = None
++        sz = 10.0
++        for by, size in rows:
++            tol = max(0.9, 0.18 * max(sz, size))
++            if cur is None or abs(by - cur) > tol:
++                n += 1
++                cur = by
++                sz = size
+     d.close()
+     return n
+ 
+@@ -1554,7 +1588,24 @@ def compare(src_pdf, txt_path):
+     # so this can never turn a pass into a fail.
+     elements = {k: v for k, v in element_pages.items()
+                 if len(v) >= FURNITURE_MIN_PAGES and any(ch.isalpha() for ch in k)}
+-    txt_furniture = Counter(_furniture_key(ln.strip()) for ln in lines)
++    # A FURNITURE ELEMENT IS A FRAGMENT OF A LINE NOW, NOT A WHOLE LINE.
++    #
++    # This counted whole .txt lines whose folded text equalled the element's. A writer that
++    # keeps a row on one line puts the running head and the section title on ONE line -
++    # "PRAKASHAN PRESS ·PRINT FIDELITY HANDBOOK        Contents and summary" - and the
++    # whole-line key then matches nothing: measured on Prakashan_Print_Fidelity_Handbook,
++    # 18 of 18 owed copies were present in the file and this check reported 0. So the
++    # element is looked for INSIDE a line, on the line's whitespace-collapsed form (the key
++    # is collapsed, and the page's own spacing is not). One copy per line still counts one,
++    # so a writer that duplicates a head is still charged, and a writer that drops one is
++    # still charged: this changes what a copy may sit beside, not how many copies there are.
++    # The line is folded the same way the element is - digits to "#", runs of space to
++    # one - so an element whose key carries a folded page number is still found inside a
++    # line that carries the number itself.
++    _txt_collapsed = [_furniture_key(ln) for ln in lines]
++    txt_furniture = Counter()
++    for _k in elements:
++        txt_furniture[_k] = sum(1 for _c in _txt_collapsed if _k in _c)
+     owed = 0
+     present = 0
+     for key, pgs in elements.items():

@@ -1,0 +1,47 @@
+diff --git a/tools/p2w-bench/verify_txt.py b/tools/p2w-bench/verify_txt.py
+index 8d6ae78..10492ba 100644
+--- a/tools/p2w-bench/verify_txt.py
++++ b/tools/p2w-bench/verify_txt.py
+@@ -698,26 +698,23 @@ def glyph_truth(path):
+             # where it was. Applied only when the page's own glyph walk found exactly as
+             # many drawn glyphs carrying that code as the text holds that character - a
+             # count that disagrees leaves the page alone rather than guessing.
+-            # A SYMBOL APPEARANCE DRAWS A CHARACTER THE DECLARATION CANNOT NAME.
++            # A SYMBOL APPEARANCE DRAWS A CHARACTER THE DECLARATION CAN NAME.
+             #
+-            # get_text() paints every annotation's appearance into the page text, so a
+-            # checkbox tick arrives as the WinAnsi reading of its ZapfDingbats code. The
+-            # glyph walk never sees it (it is not page content), so the only honest thing
+-            # the source side can do is contribute nothing for it - the same rule the
+-            # glyph walk applies to a dingbat span.
+-            try:
+-                from collections import Counter as _Cnt
+-                _db = _Cnt()
+-                for _w in pg.widgets():
+-                    _x = _ap_selected_xref(d, _w.xref)
+-                    if _x is not None:
+-                        _db.update(_appearance_dingbat_chars(d, _x))
+-                for _ch, _n in _db.items():
+-                    if _ch and declared_page.count(_ch) >= _n:
+-                        declared_page = declared_page.replace(_ch, "", _n)
+-                        stats["dropped_symbol"] = stats.get("dropped_symbol", 0) + _n
+-            except Exception:
+-                pass
++            # Until 04 Dec this block DELETED those characters from the source side, on the
++            # stated premise that "the glyph walk never sees it (it is not page content), so
++            # the only honest thing the source side can do is contribute nothing for it".
++            # That premise was true of the writer, not of the page: the writer skipped every
++            # widget (`if (ann.isHidden() || ann instanceof PDAnnotationWidget) continue;`)
++            # and never asked a state dictionary for the stream /AS selects, so the tick was
++            # missing from the .txt and the source was trimmed to match a defect.
++            #
++            # The engine now reads that stream (PdfToWord.readAnnotationAppearances ->
++            # stateAppearance) and writes the character the declaration gives for it. The
++            # two sides therefore agree on the character, and the trimming has to go with the
++            # engine change or the .txt's own tick is scored as invented - measured on
++            # 601_fillable_admission_form, t12 read source=560 txt=2 the moment the writer
++            # started carrying them. A tick the writer does NOT carry is now reported, which
++            # is the point of the check.
+             if unnamed_by:
+                 unnameable = set()
+                 for s in unnamed_by.values():

@@ -1,0 +1,449 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+index 22ed4ea9..5d82eea9 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+@@ -47,6 +47,18 @@ public final class TxtWriter {
+     /** A monospace cell is about 0.6 of the point size. */
+     private static final float CELL_RATIO = 0.6f;
+ 
++    /**
++     * How far two baselines may differ and still be the same ROW of the page, as a share of
++     * the larger of the two sizes.
++     *
++     * <p>A page draws a row's cells at one y, so the honest value here is 0 - but a list's
++     * number and its text are one row drawn 1.06 pt apart (31_times_body_arial_headings,
++     * "1." at y=244.00 and its sentence at y=245.06, both 10.5 pt), and a leading is 12 pt.
++     * Half the size therefore joins what a reader sees as one row and cannot join two rows
++     * of the same table, which a page separates by at least one leading.
++     */
++    private static final float ROW_TOL = 0.5f;
++
+     /** Leading a page at a given size uses when no line pair can be measured. */
+     private static final float PITCH_RATIO = 1.2f;
+ 
+@@ -548,6 +560,26 @@ public final class TxtWriter {
+             sb.append(rtrim(para.text())).append('\n');
+             return lastY;
+         }
++        // A ROW IS A BASELINE, NOT A PARA LINE.
++        //
++        // Para.lines holds the lines the page DREW, and on a page with cells it holds one
++        // entry per CELL: 601_fillable_admission_form block 19 is two lines, "Signature of
++        // applicant" at x=48 y=516.00 and "Date" at x=348 y=516.00 - one row of the page,
++        // drawn on one baseline, 300 pt apart horizontally. Writing one output line per
++        // entry put each cell of every such row on a line of its own: measured over the 238
++        // documents the model dump covers, 1,424 rows in 185 of them arrive that way, and on
++        // a bank statement it detaches every amount from its own narration.
++        //
++        // So the lines are collected into ROWS first and each row is written once. A line
++        // joins the open row when its baseline is the row's baseline (within ROW_TOL of the
++        // line's own size - a list's "1." and its text sit 1.06 pt apart, a leading is 12)
++        // AND its column starts to the right of the row's last character. A line that
++        // starts left of it, or that shares no baseline, is a new row: two cells that
++        // overlap horizontally are not a row and must never be welded together.
++        StringBuilder row = new StringBuilder();
++        int rowEnd = 0;
++        float rowY = Float.NaN;
++        float rowSize = 0f;
+         for (int li = 0; li < para.lines.size(); li++) {
+             if (only != null && !inOnly(only, li)) continue;
+             String ln = para.lines.get(li);
+@@ -556,11 +588,7 @@ public final class TxtWriter {
+             if (trimmed.isEmpty()) continue;
+             float ly = li < para.lineY.size() ? para.lineY.get(li) : 0f;
+             float lx = li < para.lineX.size() ? para.lineX.get(li) : 0f;
+-            if (lastY >= 0f && ly > lastY && pitch > 0f) {
+-                int blanks = Math.round((ly - lastY) / pitch) - 1;
+-                if (blanks > MAX_BLANK_LINES) blanks = MAX_BLANK_LINES;
+-                for (int b = 0; b < blanks; b++) sb.append('\n');
+-            }
++            float lsize = li < para.lineSize.size() ? para.lineSize.get(li) : 0f;
+             // ONE LINE, NOT THREE. See LastLine: a doubled draw is one line to a reader.
+             if (last != null && trimmed.equals(last.text)
+                     && Math.abs(lx - last.x) <= 0.01f && Math.abs(ly - last.y) <= 0.01f) {
+@@ -583,27 +611,56 @@ public final class TxtWriter {
+                 int e = pad + trimmed.length();
+                 if (e < snap.length && snap[e] > e) pad += snap[e] - e;
+             }
+-            for (int i = 0; i < pad; i++) sb.append(' ');
+-            sb.append(trimmed).append('\n');
++            boolean sameRow = !Float.isNaN(rowY)
++                    && Math.abs(ly - rowY) <= ROW_TOL * Math.max(rowSize, lsize)
++                    && pad > rowEnd;
++            if (!sameRow) {
++                if (row.length() > 0) sb.append(rtrim(row.toString())).append('\n');
++                row.setLength(0);
++                rowEnd = 0;
++                if (lastY >= 0f && ly > lastY && pitch > 0f) {
++                    int blanks = Math.round((ly - lastY) / pitch) - 1;
++                    if (blanks > MAX_BLANK_LINES) blanks = MAX_BLANK_LINES;
++                    for (int b = 0; b < blanks; b++) sb.append('\n');
++                }
++                rowY = ly;
++                rowSize = lsize;
++                // A LINE WITH NO BASELINE DOES NOT SET THE FLOW'S Y. ly is 0 when the
++                // paragraph carries no lineY at all (the seal case), and letting that 0 become
++                // lastY tells the next paragraph the flow is at the top of the page: measured,
++                // hoisting the seal without this guard inserted ten blank lines before "Verify
++                // online" and took the file from 30 blanks to 37, where the page drew a
++                // three-line gap.
++                if (ly > 0f) lastY = ly;
++            }
++            for (int i = rowEnd; i < pad; i++) row.append(' ');
++            row.append(trimmed);
++            rowEnd = pad + trimmed.length();
+             if (last != null) {
+                 last.text = trimmed;
+                 last.x = lx;
+                 last.y = ly;
+             }
+-            // A LINE WITH NO BASELINE DOES NOT SET THE FLOW'S Y. ly is 0 when the paragraph
+-            // carries no lineY at all (the seal case), and letting that 0 become lastY tells
+-            // the next paragraph the flow is at the top of the page: measured, hoisting the
+-            // seal without this guard inserted ten blank lines before "Verify online" and took
+-            // the file from 30 blanks to 37, where the page drew a three-line gap.
+-            if (ly > 0f) lastY = ly;
+         }
++        if (row.length() > 0) sb.append(rtrim(row.toString())).append('\n');
+         return lastY;
+     }
+ 
+     /**
+-     * One cell per line, which is what a reader searching the text expects: every line the
+-     * PDF drew stays a line of its own. A row glued back together with padding would put
+-     * words on a line that appears nowhere in the file.
++     * One line per ROW, with the cells held in their own columns by padding.
++     *
++     * <p>This used to be one line per CELL - "every line the PDF drew stays a line of its
++     * own". A cell is not a line the page drew: a row of the page is the set of cells on ONE
++     * baseline, and writing them one under the other is what detaches a bank statement's
++     * amount from its narration. Measured over the 238 documents the model dump covers,
++     * 2,327 table rows in 134 of them arrived as one line per cell, which is 62 % of the
++     * 3,751 rows the .txt broke. The row is what the reader sees and what the .docx carries
++     * (the same Result writes both: bank-statement-5-pages is a 5-column table row in the
++     * .docx and five lines in the .txt), so the row is what the .txt must carry too.
++     *
++     * <p>A cell the page drew more than one line in still writes more than one line: its
++     * second paragraph joins the row's second line, in its own column. Nothing is welded
++     * horizontally that the page did not put on one baseline.
+      */
+     private static void appendTable(StringBuilder sb, PdfToWord.Table t, float charW,
+                                     int[] endSnap) {
+@@ -658,14 +715,24 @@ public final class TxtWriter {
+         for (int ri = 0; ri < t.rows.size(); ri++) {
+             List<String> row = t.rows.get(ri);
+             if (row == null) continue;
++            // The cell's own paragraphs, so that a cell holding two lines keeps them and a
++            // row writes one output line per line the page drew IN THE ROW.
++            String[][] parts = new String[row.size()][];
++            int npart = 1;
+             for (int ci = 0; ci < row.size(); ci++) {
+                 String cell = row.get(ci);
+-                if (cell == null) continue;
+-                int baseCol = column(cellLeft(t, ri, ci), charW);
+-                String[] parts = cell.split("\n");
+-                for (int pi = 0; pi < parts.length; pi++) {
+-                    String c = parts[pi].trim();
++                parts[ci] = cell == null ? new String[]{""} : cell.split("\n");
++                if (parts[ci].length > npart) npart = parts[ci].length;
++            }
++            for (int pi = 0; pi < npart; pi++) {
++                StringBuilder line = new StringBuilder();
++                int end = 0;
++                float prevRight = Float.NaN;
++                for (int ci = 0; ci < row.size(); ci++) {
++                    if (pi >= parts[ci].length) continue;
++                    String c = parts[ci][pi].trim();
+                     if (c.isEmpty()) continue;
++                    int baseCol = column(cellLeft(t, ri, ci), charW);
+                     int col = baseCol;
+                     // A number the page drew flush against a cell's right edge belongs at
+                     // that edge. Without this every amount sat at the cell's left edge and
+@@ -683,7 +750,7 @@ public final class TxtWriter {
+                         // `target` is never less than this line's own base + length, because
+                         // the two passes above counted this cell into it, so nothing moves
+                         // left of where the page drew it.
+-                        int nbase = column(cellPartX(t, ri, ci, pi, parts.length,
++                        int nbase = column(cellPartX(t, ri, ci, pi, parts[ci].length,
+                                 cellLeft(t, ri, ci)), charW);
+                         col = nbase;
+                         // THE PAGE'S COLUMN, NOT THIS TABLE'S. endCol[ci] is what this one
+@@ -691,7 +758,7 @@ public final class TxtWriter {
+                         // ends on this page column measured, and the two disagree exactly
+                         // when a column is covered by more than one table. See tableEndSnap.
+                         int target = endCol[ci] > 0 ? endCol[ci] : 0;
+-                        float right = cellPartRight(t, ri, ci, pi, parts.length,
++                        float right = cellPartRight(t, ri, ci, pi, parts[ci].length,
+                                 cellRight(t, ri, ci));
+                         if (!Float.isNaN(right)) {
+                             int pooled = tableEndFor(endSnap, column(right, charW));
+@@ -702,9 +769,38 @@ public final class TxtWriter {
+                             if (startCol > col) col = startCol;
+                         }
+                     }
+-                    for (int i = 0; i < col; i++) sb.append(' ');
+-                    sb.append(c).append('\n');
++                    // NEVER WELD TWO CELLS TOGETHER. col is where this cell's own column
++                    // starts; if the cell before it already reached past that column, the two
++                    // must still be separated. The ruler is one width for the whole document
++                    // (0.6 em of the median size), so on a face wider than the ruler - every
++                    // Devanagari table, measured on 76_devanagari_table where a cell overran
++                    // its column by a third - the text runs past the next cell's column and
++                    // the two would be welded into one word. The page's own measured right
++                    // edge is the true boundary, so it is used when the table recorded one.
++                    if (!Float.isNaN(prevRight)) {
++                        int pr = column(prevRight, charW) + 1;
++                        if (col < pr) col = pr;
++                    }
++                    // ONE SPACE IS THE MINIMUM. Two cells the page drew apart are two tokens,
++                    // and a .txt that welds them invents a word: 76_devanagari_table's
++                    // "अनुवाद शुल्क —" overruns its ruler column (the document-wide ruler is
++                    // 0.6 em of the median size and this face is 0.42 em), so the next cell's
++                    // own column lands inside it and "—" met "१२" with no separator at all.
++                    // A FIGURE IS NOT EXEMPT FROM THE SEPARATOR. Letting a figure keep its
++                    // column when the cell before it reaches it welded a quantity onto an
++                    // amount: 71_invoice_space_aligned_no_rules reads "Havells 82,860.00"
++                    // where the page drew "8" in the quantity column and "2,860.00" in the
++                    // amount column, which is a number the document does not contain. One
++                    // column of shift on that one row is the cheaper error, and the shift is
++                    // the ruler's, not the page's.
++                    if (col <= end) col = end + 1;
++                    for (int i = end; i < col; i++) line.append(' ');
++                    line.append(c);
++                    end = col + c.length();
++                    prevRight = cellPartRight(t, ri, ci, pi, parts[ci].length,
++                            cellRight(t, ri, ci));
+                 }
++                if (line.length() > 0) sb.append(rtrim(line.toString())).append('\n');
+             }
+         }
+         sb.append('\n');
+diff --git a/tools/p2w-bench/verify_txt.py b/tools/p2w-bench/verify_txt.py
+index 8d6ae78b..b5a6246f 100644
+--- a/tools/p2w-bench/verify_txt.py
++++ b/tools/p2w-bench/verify_txt.py
+@@ -979,13 +979,42 @@ def _src_runs(path):
+     return runs
+ 
+ 
+-def _src_line_count(path):
+-    """How many text lines the page drew - the object the .txt writes one line each.
+-
+-    A drawn line, not a baseline. Eight cells drawn across one baseline are eight lines
+-    here and eight lines in the .txt, so counting baselines instead would read a
+-    faithful transcription as eight times too many lines.
++def _src_row_count(pages):
++    """How many ROWS the page drew - the object the .txt writes one line each.
++
++    A row is the set of lines drawn on ONE baseline: a table's cells, an invoice's label
++    and its amount, a running foot and its page number. TxtWriter writes one line per ROW
++    (appendTable and appendPara both join a baseline), so the row is what a .txt is judged
++    against.
++
++    This used to be _src_line_count, which counted DRAWN SEGMENTS - "eight cells drawn
++    across one baseline are eight lines here and eight lines in the .txt". That was true of
++    the old one-cell-per-line format and it is false of the row format: a faithful .txt now
++    writes 8 cells as 1 line, and a segment count would read it as 8x too few. The fault
++    this check exists for is unchanged - twenty rows glued onto one line still collapses
++    the ratio, because twenty ROWS become one line.
++
++    The tolerance mirrors TxtWriter.ROW_TOL: half the line's own size. A row's cells share
++    one baseline, and a list's "1." and its text are one row drawn 1.06 pt apart.
+     """
++    n = 0
++    for pg in pages:
++        cur = None
++        cur_size = 0.0
++        for ln in sorted(pg["lines"], key=lambda l: (l["by"], l["x"])):
++            tol = max(0.5 * max(cur_size, ln.get("size") or 0.0), 0.5)
++            if cur is None or abs(ln["by"] - cur) > tol:
++                n += 1
++                cur = ln["by"]
++                cur_size = ln.get("size") or 0.0
++            else:
++                cur_size = max(cur_size, ln.get("size") or 0.0)
++    return n
++
++
++def _src_line_count(path):
++    """How many text lines (DRAWN SEGMENTS) the page drew. Not what t04 compares any more:
++    see _src_row_count, which is the object the row format writes."""
+     import fitz
+     d = fitz.open(path)
+     n = 0
+@@ -1178,6 +1207,22 @@ def _ruler(runs, lines):
+         if not _k:
+             continue
+         by_text.setdefault(_k, []).append(_column(ln))
++    # A LINE THAT CARRIES SEVERAL CELLS STILL SAYS WHERE EACH CELL SITS.
++    # A row is written as its cells, two or more spaces apart, so a source line that is the
++    # second cell of a row no longer starts its own .txt line - and the whole-line map above
++    # cannot see it at all. Reading each cell's own column from the row restores the pairs:
++    # without this, joining rows cut t02's population on checkbox-acroform-08 from 32 pairs
++    # to 12 and the two bad pairs it had always had crossed the 10 % bar. The column of a
++    # cell is where its text starts in the line, which is the same quantity t02 asks about.
++    for ln in lines:
++        if "  " not in ln:
++            continue
++        _pos = 0
++        for _seg in re.split(r"(?: {2,})", ln):
++            if _seg.strip():
++                _at = ln.index(_seg, _pos)
++                by_text.setdefault(_seg.strip(), []).append(_at)
++                _pos = _at + len(_seg)
+     by_text = {k: v for k, v in by_text.items() if len(set(v)) == 1}
+     pairs = []
+     for x, _y, t in runs:
+@@ -1228,6 +1273,21 @@ def _amount_at_end(line):
+     return (m.start(), m.end()) if m else None
+ 
+ 
++# The same amount, anywhere in a line: the row format puts a figure in the middle of its
++# line, because the column to its right follows it on the same line.
++# The same figure, anywhere in the line - but NOT when a character follows it that says the
++# figure is not finished: "(117.00)" is a negative in parentheses and "117.00)" is not an
++# amount that ends a column. Without the lookahead the parenthesised form matched as an
++# extra occurrence of "117.00" and shifted the k-th-occurrence pairing, which then judged a
++# correct column against the wrong row (salary-slip-factory-wages).
++AMOUNT_ANY_RE = re.compile(AMOUNT_RE.pattern.replace("$", "") + r"(?![\d)])")
++
++
++def _amounts_in(line):
++    """[(token, end_column)] for every amount in the line, in the order drawn."""
++    return [(m.group(0), m.end()) for m in AMOUNT_ANY_RE.finditer(line)]
++
++
+ def compare(src_pdf, txt_path):
+     """Every check, as {id: (source_value, txt_value, passed, applicable)}."""
+     truth_text, truth_stats = glyph_truth(src_pdf)
+@@ -1355,11 +1415,27 @@ def compare(src_pdf, txt_path):
+     # reported as a check and not as the verdict.
+     # An empty .txt is t10's finding, not this one: a file with no lines has no structure
+     # to compare, and restating the emptiness here would put two ids on one fault.
+-    src_lines = _src_line_count(src_pdf)
+-    if src_lines and lines:
+-        drift = round(len(lines) / src_lines, 2)
+-        c["t04_structure"] = (src_lines, len(lines),
+-                              1.0 / MAX_LINE_DRIFT <= drift <= MAX_LINE_DRIFT, True)
++    pages = _src_pages(src_pdf)
++    src_lines = _src_row_count(pages)
++    src_segs = _src_line_count(src_pdf)
++    # TWO BOUNDS, EACH FROM A QUANTITY THE PAGE ACTUALLY HAS.
++    #
++    # The .txt must not carry FEWER lines than the page's rows (that is a collapse: rows
++    # glued together), and must not carry MORE than its drawn segments (that is an
++    # explosion: one line broken into several). Both bounds are measured from the page, and
++    # the slack on each is the same MAX_LINE_DRIFT the check always used.
++    #
++    # The band used to be symmetric about the SEGMENT count, because the format wrote one
++    # line per segment. The format now writes one line per ROW, and a row can hold 20
++    # segments, so a segment-anchored band charged a faithful row-per-line file 8x too few
++    # lines: measured on the 244-document corpus, 126 documents failed t04 after the writer
++    # joined rows and 0 of them had lost a row. Anchoring the floor on rows and the ceiling
++    # on segments says the same thing the check always said - nothing collapsed, nothing
++    # exploded - without asserting which of the two the writer chose.
++    if src_lines and src_segs and lines:
++        ok = (len(lines) >= src_lines / MAX_LINE_DRIFT
++              and len(lines) <= src_segs * MAX_LINE_DRIFT)
++        c["t04_structure"] = (src_lines, len(lines), ok, True)
+     else:
+         c["t04_structure"] = (src_lines, len(lines), True, False)
+ 
+@@ -1438,7 +1514,7 @@ def compare(src_pdf, txt_path):
+     # is t01's, and counting it here would put two ids on one fault. Only pairs that ARE
+     # present are ordered, which is why source counts partners rather than source lines.
+     src_seq = []
+-    for pg in _src_pages(src_pdf):
++    for pg in pages:
+         # MEASURED 21 Nov: this check was reading PyMuPDF's CONTENT-STREAM order - the order
+         # the page painted its glyph runs - and calling it line order. A page that paints a
+         # chart axis bottom-up, or a table from its last row, therefore scored as broken even
+@@ -1534,7 +1610,6 @@ def compare(src_pdf, txt_path):
+     # Furniture is identified by POSITION as well as repetition: it lives in the top or
+     # bottom band of the page. A heading that repeats on four pages is a heading, and
+     # this check must not count it.
+-    pages = _src_pages(src_pdf)
+     element_pages = {}
+     for pg in pages:
+         h = pg["height"] or 1.0
+@@ -1554,7 +1629,41 @@ def compare(src_pdf, txt_path):
+     # so this can never turn a pass into a fail.
+     elements = {k: v for k, v in element_pages.items()
+                 if len(v) >= FURNITURE_MIN_PAGES and any(ch.isalpha() for ch in k)}
+-    txt_furniture = Counter(_furniture_key(ln.strip()) for ln in lines)
++    # THE ELEMENT IS FOUND INSIDE A LINE, NOT ONLY AS A WHOLE LINE.
++    # A running foot and its page number are drawn on ONE baseline, so the row format
++    # writes them on one line: "United Coffee Estates Company Limited  ·  Notice of AGM
++    # 2025     Page 1". Matching the element against the whole stripped line missed it and
++    # charged 9 documents for furniture they carry - bank-statement-5-pages, 324_loan_
++    # amortisation_schedule, gst-invoice-multipage-item-table and 6 others. The element's
++    # identity is still its folded text; what changed is that the text may sit inside a
++    # longer line, which is what the page drew.
++    txt_furniture = Counter()
++    for ln in lines:
++        _f = " " + _furniture_key(ln) + " "
++        # ON WORD BOUNDARIES, OR A TWO-LETTER HEAD MATCHES EVERY LINE THAT BEGINS WITH ITS
++        # LETTERS. Measured on gst-invoice-multipage-item-table: the element "BH" (a logo's
++        # initials, drawn in the top band of all 4 pages) matched 11 lines because
++        # "BHL/2025-26/041" contains it, and the check reported 50 present against 43 owed
++        # for furniture the file carries exactly once each.
++        #
++        # AND ONLY THE LONGEST MATCH, WHERE ONE ELEMENT SITS INSIDE ANOTHER. A page whose
++        # foot reads "Page 1 of 3 · 24 records · single column layout" also draws the
++        # element "Page 1 of 3", so the short key matched that line too and every such page
++        # counted twice: measured on very-long-single-column-table, 3 owed against 6 present
++        # for a foot the file carries once per page. Two elements drawn SIDE BY SIDE on one
++        # row still both count, because neither span contains the other.
++        _spans = []
++        for _k in elements:
++            if not _k:
++                continue
++            _at = _f.find(" " + _k + " ")
++            if _at >= 0:
++                _spans.append((_at, _at + len(_k) + 2, _k))
++        for _a, _b, _k in _spans:
++            if any(_a2 <= _a and _b <= _b2 and (_a2, _b2) != (_a, _b)
++                   for _a2, _b2, _k2 in _spans):
++                continue
++            txt_furniture[_k] += 1
+     owed = 0
+     present = 0
+     for key, pgs in elements.items():
+@@ -1730,8 +1839,14 @@ def compare(src_pdf, txt_path):
+     # matters and it did not used to be kept: see the occurrence match below.
+     src_occ = []          # [(token, end_col)] in source reading order
+     if mid:
+-        for pg in _src_pages(src_pdf):
+-            for ln in pg["lines"]:
++        for pg in pages:
++            # ROW-MAJOR, BECAUSE THAT IS THE ORDER THE .txt CARRIES THEM IN.
++            # The k-th occurrence of a figure in the source is paired with the k-th in the
++            # .txt, so the two sides must be read in the same order. A page with cells used
++            # to reach the .txt one cell after another - down the left column, then down the
++            # next - and the source's own line order agreed with that by accident. The row
++            # format writes a row at a time, so the source is read a row at a time too.
++            for ln in sorted(pg["lines"], key=lambda l: (l["by"], l["x"])):
+                 if not ln.get("upright", True):
+                     continue
+                 span = _amount_at_end(ln["text"])
+@@ -1747,11 +1862,17 @@ def compare(src_pdf, txt_path):
+     # because the source's line carries characters the .txt does not - the declaration
+     # puts U+0000 in front of a table cell - and a lookup by line text then finds nothing
+     # and reports every column as unaligned.
++    # EVERY AMOUNT ON THE LINE, IN ORDER - not only the one that ends it.
++    # A row of a ledger is one line now: "04-04-2025  Invoice ...  64,280.00   1,48,490.55".
++    # The Debit figure is no longer at the end of its line because the Balance column is,
++    # so _amount_at_end found 2 of the 4 amount columns on 16_right_aligned_amounts_txtpos
++    # and the check condemned a ledger whose columns are exactly right. What t13 asks is
++    # whether the rows of ONE column agree with each other, and that question is the same
++    # whether the figure is the last thing on its line or the third of four.
+     txt_ends = {}
+     for ln in lines:
+-        span = _amount_at_end(ln)
+-        if span:
+-            txt_ends.setdefault(ln[span[0]:span[1]], []).append(span[1])
++        for tok, end in _amounts_in(ln):
++            txt_ends.setdefault(tok, []).append(end)
+     # MATCH THE OCCURRENCE, NOT THE TOKEN. This used to look a token up and always take
+     # got[0], the FIRST place that token ended in the .txt. On an invoice the CGST and SGST
+     # columns routinely hold the SAME values, so one token ended in two columns and both

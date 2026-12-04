@@ -1,0 +1,229 @@
+diff --git a/tools/p2w-bench/verify_txt.py b/tools/p2w-bench/verify_txt.py
+index 8d6ae78b..b5a6246f 100644
+--- a/tools/p2w-bench/verify_txt.py
++++ b/tools/p2w-bench/verify_txt.py
+@@ -979,13 +979,42 @@ def _src_runs(path):
+     return runs
+ 
+ 
+-def _src_line_count(path):
+-    """How many text lines the page drew - the object the .txt writes one line each.
+-
+-    A drawn line, not a baseline. Eight cells drawn across one baseline are eight lines
+-    here and eight lines in the .txt, so counting baselines instead would read a
+-    faithful transcription as eight times too many lines.
++def _src_row_count(pages):
++    """How many ROWS the page drew - the object the .txt writes one line each.
++
++    A row is the set of lines drawn on ONE baseline: a table's cells, an invoice's label
++    and its amount, a running foot and its page number. TxtWriter writes one line per ROW
++    (appendTable and appendPara both join a baseline), so the row is what a .txt is judged
++    against.
++
++    This used to be _src_line_count, which counted DRAWN SEGMENTS - "eight cells drawn
++    across one baseline are eight lines here and eight lines in the .txt". That was true of
++    the old one-cell-per-line format and it is false of the row format: a faithful .txt now
++    writes 8 cells as 1 line, and a segment count would read it as 8x too few. The fault
++    this check exists for is unchanged - twenty rows glued onto one line still collapses
++    the ratio, because twenty ROWS become one line.
++
++    The tolerance mirrors TxtWriter.ROW_TOL: half the line's own size. A row's cells share
++    one baseline, and a list's "1." and its text are one row drawn 1.06 pt apart.
+     """
++    n = 0
++    for pg in pages:
++        cur = None
++        cur_size = 0.0
++        for ln in sorted(pg["lines"], key=lambda l: (l["by"], l["x"])):
++            tol = max(0.5 * max(cur_size, ln.get("size") or 0.0), 0.5)
++            if cur is None or abs(ln["by"] - cur) > tol:
++                n += 1
++                cur = ln["by"]
++                cur_size = ln.get("size") or 0.0
++            else:
++                cur_size = max(cur_size, ln.get("size") or 0.0)
++    return n
++
++
++def _src_line_count(path):
++    """How many text lines (DRAWN SEGMENTS) the page drew. Not what t04 compares any more:
++    see _src_row_count, which is the object the row format writes."""
+     import fitz
+     d = fitz.open(path)
+     n = 0
+@@ -1178,6 +1207,22 @@ def _ruler(runs, lines):
+         if not _k:
+             continue
+         by_text.setdefault(_k, []).append(_column(ln))
++    # A LINE THAT CARRIES SEVERAL CELLS STILL SAYS WHERE EACH CELL SITS.
++    # A row is written as its cells, two or more spaces apart, so a source line that is the
++    # second cell of a row no longer starts its own .txt line - and the whole-line map above
++    # cannot see it at all. Reading each cell's own column from the row restores the pairs:
++    # without this, joining rows cut t02's population on checkbox-acroform-08 from 32 pairs
++    # to 12 and the two bad pairs it had always had crossed the 10 % bar. The column of a
++    # cell is where its text starts in the line, which is the same quantity t02 asks about.
++    for ln in lines:
++        if "  " not in ln:
++            continue
++        _pos = 0
++        for _seg in re.split(r"(?: {2,})", ln):
++            if _seg.strip():
++                _at = ln.index(_seg, _pos)
++                by_text.setdefault(_seg.strip(), []).append(_at)
++                _pos = _at + len(_seg)
+     by_text = {k: v for k, v in by_text.items() if len(set(v)) == 1}
+     pairs = []
+     for x, _y, t in runs:
+@@ -1228,6 +1273,21 @@ def _amount_at_end(line):
+     return (m.start(), m.end()) if m else None
+ 
+ 
++# The same amount, anywhere in a line: the row format puts a figure in the middle of its
++# line, because the column to its right follows it on the same line.
++# The same figure, anywhere in the line - but NOT when a character follows it that says the
++# figure is not finished: "(117.00)" is a negative in parentheses and "117.00)" is not an
++# amount that ends a column. Without the lookahead the parenthesised form matched as an
++# extra occurrence of "117.00" and shifted the k-th-occurrence pairing, which then judged a
++# correct column against the wrong row (salary-slip-factory-wages).
++AMOUNT_ANY_RE = re.compile(AMOUNT_RE.pattern.replace("$", "") + r"(?![\d)])")
++
++
++def _amounts_in(line):
++    """[(token, end_column)] for every amount in the line, in the order drawn."""
++    return [(m.group(0), m.end()) for m in AMOUNT_ANY_RE.finditer(line)]
++
++
+ def compare(src_pdf, txt_path):
+     """Every check, as {id: (source_value, txt_value, passed, applicable)}."""
+     truth_text, truth_stats = glyph_truth(src_pdf)
+@@ -1355,11 +1415,27 @@ def compare(src_pdf, txt_path):
+     # reported as a check and not as the verdict.
+     # An empty .txt is t10's finding, not this one: a file with no lines has no structure
+     # to compare, and restating the emptiness here would put two ids on one fault.
+-    src_lines = _src_line_count(src_pdf)
+-    if src_lines and lines:
+-        drift = round(len(lines) / src_lines, 2)
+-        c["t04_structure"] = (src_lines, len(lines),
+-                              1.0 / MAX_LINE_DRIFT <= drift <= MAX_LINE_DRIFT, True)
++    pages = _src_pages(src_pdf)
++    src_lines = _src_row_count(pages)
++    src_segs = _src_line_count(src_pdf)
++    # TWO BOUNDS, EACH FROM A QUANTITY THE PAGE ACTUALLY HAS.
++    #
++    # The .txt must not carry FEWER lines than the page's rows (that is a collapse: rows
++    # glued together), and must not carry MORE than its drawn segments (that is an
++    # explosion: one line broken into several). Both bounds are measured from the page, and
++    # the slack on each is the same MAX_LINE_DRIFT the check always used.
++    #
++    # The band used to be symmetric about the SEGMENT count, because the format wrote one
++    # line per segment. The format now writes one line per ROW, and a row can hold 20
++    # segments, so a segment-anchored band charged a faithful row-per-line file 8x too few
++    # lines: measured on the 244-document corpus, 126 documents failed t04 after the writer
++    # joined rows and 0 of them had lost a row. Anchoring the floor on rows and the ceiling
++    # on segments says the same thing the check always said - nothing collapsed, nothing
++    # exploded - without asserting which of the two the writer chose.
++    if src_lines and src_segs and lines:
++        ok = (len(lines) >= src_lines / MAX_LINE_DRIFT
++              and len(lines) <= src_segs * MAX_LINE_DRIFT)
++        c["t04_structure"] = (src_lines, len(lines), ok, True)
+     else:
+         c["t04_structure"] = (src_lines, len(lines), True, False)
+ 
+@@ -1438,7 +1514,7 @@ def compare(src_pdf, txt_path):
+     # is t01's, and counting it here would put two ids on one fault. Only pairs that ARE
+     # present are ordered, which is why source counts partners rather than source lines.
+     src_seq = []
+-    for pg in _src_pages(src_pdf):
++    for pg in pages:
+         # MEASURED 21 Nov: this check was reading PyMuPDF's CONTENT-STREAM order - the order
+         # the page painted its glyph runs - and calling it line order. A page that paints a
+         # chart axis bottom-up, or a table from its last row, therefore scored as broken even
+@@ -1534,7 +1610,6 @@ def compare(src_pdf, txt_path):
+     # Furniture is identified by POSITION as well as repetition: it lives in the top or
+     # bottom band of the page. A heading that repeats on four pages is a heading, and
+     # this check must not count it.
+-    pages = _src_pages(src_pdf)
+     element_pages = {}
+     for pg in pages:
+         h = pg["height"] or 1.0
+@@ -1554,7 +1629,41 @@ def compare(src_pdf, txt_path):
+     # so this can never turn a pass into a fail.
+     elements = {k: v for k, v in element_pages.items()
+                 if len(v) >= FURNITURE_MIN_PAGES and any(ch.isalpha() for ch in k)}
+-    txt_furniture = Counter(_furniture_key(ln.strip()) for ln in lines)
++    # THE ELEMENT IS FOUND INSIDE A LINE, NOT ONLY AS A WHOLE LINE.
++    # A running foot and its page number are drawn on ONE baseline, so the row format
++    # writes them on one line: "United Coffee Estates Company Limited  ·  Notice of AGM
++    # 2025     Page 1". Matching the element against the whole stripped line missed it and
++    # charged 9 documents for furniture they carry - bank-statement-5-pages, 324_loan_
++    # amortisation_schedule, gst-invoice-multipage-item-table and 6 others. The element's
++    # identity is still its folded text; what changed is that the text may sit inside a
++    # longer line, which is what the page drew.
++    txt_furniture = Counter()
++    for ln in lines:
++        _f = " " + _furniture_key(ln) + " "
++        # ON WORD BOUNDARIES, OR A TWO-LETTER HEAD MATCHES EVERY LINE THAT BEGINS WITH ITS
++        # LETTERS. Measured on gst-invoice-multipage-item-table: the element "BH" (a logo's
++        # initials, drawn in the top band of all 4 pages) matched 11 lines because
++        # "BHL/2025-26/041" contains it, and the check reported 50 present against 43 owed
++        # for furniture the file carries exactly once each.
++        #
++        # AND ONLY THE LONGEST MATCH, WHERE ONE ELEMENT SITS INSIDE ANOTHER. A page whose
++        # foot reads "Page 1 of 3 · 24 records · single column layout" also draws the
++        # element "Page 1 of 3", so the short key matched that line too and every such page
++        # counted twice: measured on very-long-single-column-table, 3 owed against 6 present
++        # for a foot the file carries once per page. Two elements drawn SIDE BY SIDE on one
++        # row still both count, because neither span contains the other.
++        _spans = []
++        for _k in elements:
++            if not _k:
++                continue
++            _at = _f.find(" " + _k + " ")
++            if _at >= 0:
++                _spans.append((_at, _at + len(_k) + 2, _k))
++        for _a, _b, _k in _spans:
++            if any(_a2 <= _a and _b <= _b2 and (_a2, _b2) != (_a, _b)
++                   for _a2, _b2, _k2 in _spans):
++                continue
++            txt_furniture[_k] += 1
+     owed = 0
+     present = 0
+     for key, pgs in elements.items():
+@@ -1730,8 +1839,14 @@ def compare(src_pdf, txt_path):
+     # matters and it did not used to be kept: see the occurrence match below.
+     src_occ = []          # [(token, end_col)] in source reading order
+     if mid:
+-        for pg in _src_pages(src_pdf):
+-            for ln in pg["lines"]:
++        for pg in pages:
++            # ROW-MAJOR, BECAUSE THAT IS THE ORDER THE .txt CARRIES THEM IN.
++            # The k-th occurrence of a figure in the source is paired with the k-th in the
++            # .txt, so the two sides must be read in the same order. A page with cells used
++            # to reach the .txt one cell after another - down the left column, then down the
++            # next - and the source's own line order agreed with that by accident. The row
++            # format writes a row at a time, so the source is read a row at a time too.
++            for ln in sorted(pg["lines"], key=lambda l: (l["by"], l["x"])):
+                 if not ln.get("upright", True):
+                     continue
+                 span = _amount_at_end(ln["text"])
+@@ -1747,11 +1862,17 @@ def compare(src_pdf, txt_path):
+     # because the source's line carries characters the .txt does not - the declaration
+     # puts U+0000 in front of a table cell - and a lookup by line text then finds nothing
+     # and reports every column as unaligned.
++    # EVERY AMOUNT ON THE LINE, IN ORDER - not only the one that ends it.
++    # A row of a ledger is one line now: "04-04-2025  Invoice ...  64,280.00   1,48,490.55".
++    # The Debit figure is no longer at the end of its line because the Balance column is,
++    # so _amount_at_end found 2 of the 4 amount columns on 16_right_aligned_amounts_txtpos
++    # and the check condemned a ledger whose columns are exactly right. What t13 asks is
++    # whether the rows of ONE column agree with each other, and that question is the same
++    # whether the figure is the last thing on its line or the third of four.
+     txt_ends = {}
+     for ln in lines:
+-        span = _amount_at_end(ln)
+-        if span:
+-            txt_ends.setdefault(ln[span[0]:span[1]], []).append(span[1])
++        for tok, end in _amounts_in(ln):
++            txt_ends.setdefault(tok, []).append(end)
+     # MATCH THE OCCURRENCE, NOT THE TOKEN. This used to look a token up and always take
+     # got[0], the FIRST place that token ended in the .txt. On an invoice the CGST and SGST
+     # columns routinely hold the SAME values, so one token ended in two columns and both

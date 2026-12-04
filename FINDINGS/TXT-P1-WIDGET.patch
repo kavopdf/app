@@ -1,0 +1,122 @@
+--- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
++++ b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+@@ -2321,14 +2321,34 @@
+         for (PDAnnotation ann : anns) {
+             if (ann == null) continue;
+             try {
+-                // A widget's appearance is the field's /V, and that is already painted onto
+-                // the page by paintField; reading it again would draw the answer twice.
+-                if (ann.isHidden() || ann instanceof PDAnnotationWidget) continue;
++                if (ann.isHidden()) continue;
++                // A widget's appearance is not always the field's /V.
++                //
++                // A TEXT field's appearance draws the value, and that value is already read
++                // out of /V as a paragraph by formValuesOf - reading the appearance too would
++                // put the answer on the page twice. A TICK BOX is the other case and it was
++                // the one being skipped: its /V is a state NAME ("Yes"/"Off"), widgetValue
++                // returns null for it on purpose (a state name is form structure, not text),
++                // and the mark a reader actually sees is drawn ONLY by the /AP /N stream the
++                // /AS state selects. Measured on 601_fillable_admission_form: the page's own
++                // /Resources holds /hebo and /helv and nothing else; the ZapfDingbats face is
++                // reached only from the widget's /AP /N, so the glyph walk never saw the two
++                // ticks and the .txt lost them. Every row they sit on then read "Class X
++                // marksheet" where the page draws "3 Class X marksheet" - the row is not
++                // split and not moved, its mark is gone.
++                //
++                // So a widget is read here exactly when its normal appearance is a STATE
++                // DICTIONARY - the case whose ink no other path can reach - and is left to
++                // the /V path when it is a stream.
++                boolean widget = ann instanceof PDAnnotationWidget;
+                 PDAppearanceDictionary apd = ann.getAppearance();
+                 if (apd == null) continue;
+                 PDAppearanceEntry entry = apd.getNormalAppearance();
+-                if (entry == null || !entry.isStream()) continue;   // a state dictionary
+-                PDAppearanceStream ap = entry.getAppearanceStream();
++                if (entry == null) continue;
++                if (widget && entry.isStream()) continue;   // its /V is read as a paragraph
++                PDAppearanceStream ap = entry.isStream()
++                        ? entry.getAppearanceStream()
++                        : stateAppearance(entry, ann);
+                 if (ap == null) continue;
+                 PDRectangle rect = ann.getRectangle();
+                 if (rect == null) continue;
+@@ -2419,6 +2439,35 @@
+     }
+ 
+     /**
++     * The appearance stream a state dictionary selects.
++     *
++     * <p>A tick box's /AP /N is not a stream but a dictionary of states -
++     * {@code <</Off 56 0 R /Yes 57 0 R>>} - and the state the reader paints is the one
++     * /AS names. Asking for {@code entry.getAppearanceStream()} on it returns null, which is
++     * why a checkbox's mark was never read: the 01 Dec instrument finding describes the same
++     * shape from the reading side ("_ap_stream_text returned "" for every checkbox in the
++     * corpus because it looks for /N N 0 R and not for the keyed form").
++     *
++     * <p>Falls back to /Yes when /AS names a state the dictionary does not hold, because a
++     * box that is on is the only state that draws anything; /Off draws an empty stream and
++     * contributes no glyph either way.
++     */
++    private static PDAppearanceStream stateAppearance(PDAppearanceEntry entry, PDAnnotation ann) {
++        try {
++            Map<COSName, PDAppearanceStream> states = entry.getSubDictionary();
++            if (states == null || states.isEmpty()) return null;
++            String as = ann.getCOSObject().getNameAsString(COSName.AS);
++            if (as != null && !as.isEmpty()) {
++                PDAppearanceStream ap = states.get(COSName.getPDFName(as));
++                if (ap != null) return ap;
++            }
++            return states.get(COSName.getPDFName("Yes"));
++        } catch (Throwable t) {
++            return null;
++        }
++    }
++
++    /**
+      * True when an appearance stream already drew these words, character for character.
+      *
+      * <p>Case matters here and nowhere else in this file: 600's stamp carries /Contents
+@@ -3925,7 +3974,19 @@
+                 // order, so on 350_question_paper the marks column "[08]" (x=551.9) came
+                 // first and the question (x=50) second, the gap read -520, the positive test
+                 // saw nothing, and the two became one line reading "[08] Write SQL queries".
+-                boolean wideGap = prev != null && gapPts > outlier;
++                // A GAP MEASURED FROM A GLYPH WITH NO ADVANCE IS NOT A GAP.
++                //
++                // PDFBox reports width 0 for a ZapfDingbats glyph reached through
++                // /WinAnsiEncoding: the code names "three", that name does not exist in the
++                // face, and getWidth returns 0 with toUnicode null. The tick a checkbox
++                // appearance draws is exactly that glyph, so the step from it to the label
++                // beside it reads as the full 11.1 pt instead of the 4.5 pt the 6.63 pt
++                // advance leaves - over the 6 pt floor, and the row "3 Class X marksheet"
++                // came apart into "3" and "Class X marksheet" on two lines. Where the
++                // advance is unknown the gap is unknown, so no cut is taken on it; a gutter
++                // or an overlap still cuts, because neither depends on that width.
++                boolean wideGap = prev != null && (prev.width > 0.01f || combiningMark(prev))
++                        && gapPts > outlier;
+                 // THE SAME ROW, BY THE TEST THAT PUT THESE TWO ON ONE LINE.
+                 //
+                 // This cut used to ask "are the two within half a point of one another?" - a
+@@ -4405,7 +4466,21 @@
+                 // apart. The threshold decides where a word ENDS, which is a coarser question
+                 // than how tall the glyph is; rounding it keeps the grouping stable.
+                 float gs = g.sizePt > 0f ? g.sizePt : Math.max(1f, Math.round(g.size));
+-                boolean prevAdvances = prev.width > prev.size * 0.05f;
++                // A GLYPH WITH NO ADVANCE DOES NOT ALWAYS WELD. It welds when the next glyph
++                // is close behind it - a Devanagari vowel sign drawn back over its consonant,
++                // 0.217 em - and it does NOT weld when there is a full em of daylight, which
++                // is a word gap whatever the mark's own advance says. Measured on
++                // 601_fillable_admission_form: the checkbox tick's advance is 0 through the
++                // face's declared /WinAnsiEncoding, so "3" and the label its field names 11.1
++                // pt (1.39 em) away came out as "3Class X marksheet" - one word the page never
++                // drew. The distance decides, not the mark.
++                // ... AND A COMBINING MARK IS NOT A CHARACTER WITH NO ADVANCE. An Indic vowel
++                // sign is a zero-width mark by design and welds to its consonant however far
++                // the next glyph stands (a broken font can leave a whole em); the tick is an
++                // ordinary character whose face simply declared no metric. The Unicode
++                // category tells the two apart.
++                boolean prevAdvances = prev.width > prev.size * 0.05f
++                        || (gap > gs && !combiningMark(prev));
+                 if (prevAdvances
+                         && (gap > gs * 0.18f || gap < -gs * 0.6f)
+                         && !endsWithSpace(sb)) {

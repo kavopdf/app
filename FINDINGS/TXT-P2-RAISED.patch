@@ -1,0 +1,162 @@
+--- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
++++ b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+@@ -3845,6 +3845,128 @@
+         return true;
+     }
+ 
++    /**
++     * Joins a raised script fragment back onto the line it belongs to.
++     *
++     * <p>See the call site in {@link #toLines}: a superscript drawn with {@code Ts} has a
++     * baseline of its own and lands outside the cluster tolerance, so it becomes a Line, is
++     * ordered above its host because it sits higher on the page, and the .txt carries the
++     * footnote marker on a line by itself. Nothing about the glyphs changes here - only which
++     * line owns them - so the character the page drew is still the character written.
++     *
++     * <p>The predicate is deliberately narrow, and every part of it was measured on the
++     * 37-document bench in {@code benchmarks/}. {@code frag} is the upper line and
++     * {@code host} the one below it, and all of these have to hold:
++     * <ul>
++     *   <li>the fragment is ONE glyph - a marker, not a word;</li>
++     *   <li>the host is a line of at least 12 glyphs - a line of text, not a cell of a
++     *       matrix or a lone label;</li>
++     *   <li>the fragment sits ABOVE the host's baseline by no more than 0.55 of the host's
++     *       size - a script, not the line above (a real line is a full leading away);</li>
++     *   <li>it is attached to the host's run - inside its span, or standing just before it
++     *       with no advance of its own - and not in a column of its own;</li>
++     *   <li>inside the span, it follows sentence punctuation, because a raised digit after a
++     *       LETTER is an exponent and an index on "πr" is arithmetic, not a note;</li>
++     *   <li>and it is not set larger than the host.</li>
++     * </ul>
++     */
++    private static List<Line> mergeRaisedFragments(List<Line> in) {
++        List<Line> out = new ArrayList<>(in.size());
++        for (int i = 0; i < in.size(); i++) {
++            Line l = in.get(i);
++            // FORWARD, NOT BACKWARD. The fragment sits ABOVE the line it belongs to, so it
++            // is the line that comes NEXT in y order that owns it - the previous line is the
++            // body line above, seven points up on this page.
++            if (i + 1 < in.size() && isRaisedFragment(l, in.get(i + 1))) {
++                // INSERTED WHERE IT STANDS, NOT APPENDED. The host is a baseline cluster that
++                // may already hold more than one run - on the journal it holds BOTH columns -
++                // and a fragment appended to the end of that list arrives after the right-hand
++                // column. The split pass then reads the step back to the marker as a negative
++                // gap, which is not a cut, and the marker was written at the end of the wrong
++                // column: measured, "... requires training data that is 1".
++                List<Glyph> host = in.get(i + 1).glyphs;
++                int at = host.size();
++                for (int k = 0; k < host.size(); k++) {
++                    if (host.get(k).x > l.glyphs.get(0).x) { at = k; break; }
++                }
++                host.addAll(at, l.glyphs);
++                continue;
++            }
++            out.add(l);
++        }
++        return out;
++    }
++
++    /** Whether {@code frag} is a script fragment belonging to the line {@code host}. */
++    private static boolean isRaisedFragment(Line frag, Line host) {
++        if (frag == null || host == null || frag.glyphs.isEmpty() || host.glyphs.isEmpty()) {
++            return false;
++        }
++        // A footnote marker is ONE glyph. A run of several is a word - "జిల్లా" on
++        // script-telugu-03 ends in a zero-advance vowel sign and its last glyph alone would
++        // otherwise look like a fragment - and a long run set smaller above a bigger line is
++        // a real line: a caption, a footnote row, a cell of a matrix.
++        if (frag.glyphs.size() != 1) return false;
++        if (host.glyphs.size() < 12) return false;
++        float fs = 0f, hs = 0f;
++        float fminx = Float.MAX_VALUE, fmaxx = -Float.MAX_VALUE;
++        float hminx = Float.MAX_VALUE, hmaxx = -Float.MAX_VALUE;
++        for (Glyph g : frag.glyphs) {
++            fs += g.size;
++            fminx = Math.min(fminx, g.x);
++            fmaxx = Math.max(fmaxx, g.x + g.width);
++        }
++        for (Glyph g : host.glyphs) {
++            hs += g.size;
++            hminx = Math.min(hminx, g.x);
++            hmaxx = Math.max(hmaxx, g.x + g.width);
++        }
++        fs /= frag.glyphs.size();
++        hs /= host.glyphs.size();
++        // The fragment sits on the host's row: above it, and by less than half a line. A real
++        // line above is a full leading away - 11.5 pt on the journal, 20 pt on the form - so
++        // this bound cannot reach it.
++        // 0.55 em and not 0.5: a 4.45 pt rise on an 8.9 pt body IS 0.5 em, and an exact
++        // bound is decided by the last bit of a float - measured, dy read 4.4500 against a
++        // limit of 4.4500 and one of the three markers merged while two did not.
++        float dy = host.glyphs.get(0).y - frag.glyphs.get(0).y;
++        if (dy <= 0f || dy > hs * 0.55f) return false;
++        // Horizontally attached: inside the host's own run, or standing just before it with
++        // NO ADVANCE OF ITS OWN. That second shape is the tick box - PDFBox reports width 0
++        // for a ZapfDingbats glyph reached through /WinAnsiEncoding (see the note in the
++        // split loop), so the mark's left edge at x 48.9 is the only position it has, beside
++        // the label its field names at x 60. A bullet that starts a heading also stands
++        // before it, but a bullet has an advance and is not part of the line it labels:
++        // measured, an unrestricted version moved script-bengali-02's "· সাংস্কৃতিক কমিটি"
++        // from column 18 to column 13.
++        boolean inside = fminx >= hminx - 1f && fminx <= hmaxx + hs;
++        boolean before = fmaxx <= fminx + 0.01f
++                && fminx >= hminx - 2f * hs && fmaxx <= hminx + hs;
++        if (!inside && !before) return false;
++        // AND IT FOLLOWS A FULL STOP. A footnote marker is raised text attached to the end
++        // of a sentence; a superscript attached to a LETTER or a DIGIT is an exponent, and
++        // an index on "πr" is arithmetic, not a note. The two are the same shape - smaller,
++        // raised, adjacent - and only what stands immediately to their left tells them apart.
++        //
++        // This is what keeps the merge off the equation fixtures. Measured on the
++        // 37-document bench: a purely geometric version of this merge changed eq-display-02,
++        // eq-inline-01, eq-integral-04, eq-matrix-05 and eq-mixed-06 - "4πr" + "2" became
++        // "4πr2", and three lines moved - where the marker it was written for is "cent." + "1".
++        if (inside) {
++            Glyph left = null;
++            for (Glyph g : host.glyphs) {
++                if (g.x + g.width <= fminx + 0.6f && (left == null || g.x > left.x)) left = g;
++            }
++            if (left == null || left.text == null || left.text.isEmpty()) return false;
++            char last = left.text.charAt(left.text.length() - 1);
++            if (".:;?!)]}’”".indexOf(last) < 0) return false;
++        }
++        // A script is set smaller than its body; a tick box is not (the mark is drawn at 9 pt
++        // on an 8 pt label), so size is recorded but only used to keep a LARGER short run
++        // from being swallowed by a smaller line it does not belong to.
++        return fs <= hs * 1.25f;
++    }
++
+     private static List<Line> toLines(List<Glyph> glyphs, List<float[]> gutters) {
+         return toLines(glyphs, gutters, false);
+     }
+@@ -3922,6 +4044,30 @@
+         // A line is not the same as a baseline: two columns sit on the same baseline, and
+         // joining them produces "Left column starts here. Read this Right column starts at".
+         // Any gap wide enough to be a gutter rather than a space starts a new segment.
++        // A RAISED FRAGMENT IS NOT A LINE OF ITS OWN.
++        //
++        // The clustering above asks whether two glyphs share a BASELINE, and a superscript's
++        // baseline is not its host's - the page lifts it with Ts. On
++        // journal-2col-with-footnotes the page draws "71.4 per cent." at y 177.80 and the
++        // footnote marker "1" with "4.45 Ts" at 7.12 pt, whose baseline lands 3.09 pt higher
++        // and 1.78 pt away from the cluster tolerance at that size (max(0.9, 7.12*0.18) =
++        // 1.28). So the marker became a line of its own, ordered BEFORE the sentence it
++        // belongs to because it sits higher on the page, and the .txt carried
++        //
++        //             1
++        //     accuracy fell from 96.1 per cent to 71.4 per cent.
++        //
++        // instead of "... to 71.4 per cent.1". The row the page draws - the reference's
++        // words for that baseline are the single token "cent.1" - does not survive as a line,
++        // and the same is true of "incorrectly.2" and "hard.3" on the same page. The text is
++        // not lost; the ROW is, which is what txt-rows.py measures.
++        //
++        // The merge is geometric and narrow: a SHORT run on a SMALLER face, raised above the
++        // next line by less than half that line's size, and horizontally on top of it. Two
++        // ordinary lines cannot satisfy it - equal faces are excluded outright, and a smaller
++        // line half a size above another is a script marker, not a line of text.
++        lines = mergeRaisedFragments(lines);
++
+         List<Line> split = new ArrayList<>();
+         for (Line raw : lines) {
+             orderRuns(raw.glyphs);

@@ -1,0 +1,68 @@
+--- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
++++ b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+@@ -4085,9 +4085,28 @@
+             // mirrored line's every step is backward.
+             boolean backwardLine = !raw.glyphs.isEmpty() && raw.glyphs.get(0).mirror;
+             java.util.List<Float> gaps = new java.util.ArrayList<>();
++            // THE WORD GAPS, SEPARATELY FROM THE LETTER GAPS.
++            //
++            // A justified line sets its word gaps with Tw, so on journal-2col-with-footnotes
++            // the line "two annotators working independently, with disagreements" is drawn
++            // with "6.071291 Tw" and every one of its five word gaps is exactly 8.30 pt while
++            // every other line on the page has 2.22 pt. The floor below is 6 pt, so 8.30
++            // cleared it at every word and the line came out as six lines, one word each:
++            //
++            //     two / annotators / working / independently, / with / disagreements
++            //
++            // The rule this replaces was written to find an OUTLIER - "the gap that separates
++            // two real fields is far wider than the gaps between the words around it" - but
++            // the median it took was over ALL glyph gaps, and on any line most glyph pairs
++            // are adjacent, so that median is ~0 and the 6 pt floor is the only term that
++            // ever decides. A justified line has no outlier gap: it has a uniformly wide one.
++            java.util.List<Float> wordGaps = new java.util.ArrayList<>();
+             for (int k = 1; k < raw.glyphs.size(); k++) {
+                 Glyph a = raw.glyphs.get(k - 1), b = raw.glyphs.get(k);
+-                gaps.add(b.x - (a.x + a.width));
++                float gp = b.x - (a.x + a.width);
++                gaps.add(gp);
++                // Wider than letter spacing at this size: a word gap, not a kern.
++                if (gp > Math.max(0.6f, a.size * 0.18f)) wordGaps.add(gp);
+             }
+             java.util.Collections.sort(gaps);
+             float median = gaps.isEmpty() ? 0f : gaps.get(gaps.size() / 2);
+@@ -4095,6 +4114,35 @@
+             // The best of five settings tried on the full corpus. A split costs one space and
+             // gains a line break, so the line metrics rise faster than char volume falls.
+             float outlier = Math.max(6f, median * 0.85f);
++            // A LINE WHOSE WORD GAPS ARE ALL THE SAME WIDE GAP HAS NO OUTLIER GAP.
++            //
++            // The floor above is a fixed 6 pt and a justified line's word gap is 8.30 pt, so
++            // the floor alone cut every word of it onto its own line. Where the line holds
++            // enough word gaps to describe its own spacing, the floor is raised to well above
++            // that spacing: a gap has to be more than twice the line's own word gap to be a
++            // field boundary. Measured on the same page, the ordinary lines have a 2.22 pt
++            // word gap, so their floor is unchanged at 6 pt and every cell boundary and every
++            // gutter in the corpus still clears it.
++            //
++            // Three is the smallest count that can describe a spacing at all, and below it
++            // the old rule stands: a row like "Signature of applicant ..... Date" holds ONE
++            // word gap of 177 pt, and its own median is that gap, so trusting it would keep
++            // the two fields welded.
++            if (wordGaps.size() >= 3) {
++                java.util.Collections.sort(wordGaps);
++                float wordMedian = wordGaps.get(wordGaps.size() / 2);
++                // ONLY WHEN THEY ARE ALL THE SAME GAP. That is what a justified line looks
++                // like - Tw adds one identical amount to every space - and it is what a row of
++                // fields does NOT look like: an equation, a table row and a label/value pair
++                // all have word gaps of several different widths, and there the old rule must
++                // stand unchanged. Measured on the 37-document bench: without this test the
++                // six equation fixtures changed, because "=" and the operators beside it give
++                // a line three or more word gaps whose median is wide.
++                float wordMax = wordGaps.get(wordGaps.size() - 1);
++                if (wordMax <= wordMedian * 1.15f) {
++                    outlier = Math.max(outlier, wordMedian * 1.8f);
++                }
++            }
+             boolean splitBefore = false;
+             for (Glyph g : raw.glyphs) {
+                 gi++;
