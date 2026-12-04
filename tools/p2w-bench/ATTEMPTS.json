@@ -2849,7 +2849,7 @@
   ]
  },
  "t13_amount_columns": {
-  "attempts": 8,
+  "attempts": 9,
   "first_seen": null,
   "history": [
    {
@@ -2907,7 +2907,30 @@
     "outcome": "kept",
     "reason": "KEPT - the class is CLOSED, not parked: 0 of 213 documents fail t13_amount_columns (was 1). itr-computation-with-slab-table was not table geometry as the previous run concluded, it was a WELDED CELL: ",
     "total": 0
+   },
+   {
+    "at": "2026-12-05 02:42",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "TxtWriter: ek row ek line - 55.8% se 87.3%, aur blank lines 68% kam"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "error",
+    "reason": "Root cause found and measured, patch built, measured and REFUTED - do not apply. TxtWriter.java:802 pushes a numeric cell right by an amount that depends on the ROW; a patch that makes the displacemen",
+    "total": 244
    }
+  ],
+  "last": null,
+  "last_engine": "b8447c4a",
+  "last_moved": 0,
+  "last_total": 244,
+  "outcomes": [
+   "error"
+  ],
+  "reason": "Root cause found and measured, patch built, measured and REFUTED - do not apply. TxtWriter.java:802 pushes a numeric cell right by an amount that depends on the ROW; a patch that makes the displacement a property of the COLUMN clears t13 on 71_invoice_space_aligned_no_rules and table-inside-two-column-page but costs price-list-2col-dense-right-aligned its t02_position, 88 to 82 against a 90 pct bar. Patch and measurement in FINDINGS/TXT-T13-PATCH-REFUTED-5DEC-fixer.md and .patch. Next: shrink the preceding cell's padding, upstream of the guard.",
+  "reasons": [
+   "Root cause found and measured, patch built, measured and REFUTED - do not apply. TxtWriter.java:802 pushes a numeric cell right by an amount that depends on the ROW; a patch that makes the displacement a property of the COLUMN clears t13 on 71_invoice_space_aligned_no_rules and table-inside-two-column-page but costs price-list-2col-dense-right-aligned its t02_position, 88 to 82 against a 90 pct bar. Patch and measurement in FINDINGS/TXT-T13-PATCH-REFUTED-5DEC-fixer.md and .patch. Next: shrink the preceding cell's padding, upstream of the guard."
   ]
  }
 }
