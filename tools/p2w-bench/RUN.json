@@ -6,6 +6,19 @@
  "ended": null,
  "attempts": 1,
  "kept": 0,
- "agents": [],
+ "agents": [
+  {
+   "title": "Draft cumulative-excess patch",
+   "delegation": "6PQRH3R6KZ97XST78HHKCKJMAK",
+   "result": "completed",
+   "note": "drafted the rule; found that a 1.5 pt budget charges 9 of 10 tall rows (arm A shape), and that the content floor blocks the charge"
+  },
+  {
+   "title": "Adversarial patch review",
+   "delegation": "5PGQH7HFKK8VWAJ724ERF57AH2",
+   "result": "completed",
+   "note": "proved the 30/5 constants reproduce arm A; identified the squeeze-pass and ruleTwHere floors; traced the only two w:trHeight write sites"
+  }
+ ],
  "docs_improved": 0
 }
