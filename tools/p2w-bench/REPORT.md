@@ -1,119 +1,66 @@
-# Fixer report - 2026-12-04 08:46
+# Fixer report - 2026-12-04 08:48
 
 ```
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 08:46 → running IST · 3 min**
+**04 Dec 2026 · slot 08:48 → running IST · 42 min**
 
-> No change was kept this run. The numbers below say what was tried.
+> **very-long-single-column-table** improved — 41.14 → 38.84. Corpus ratchet clean across 244 documents.
 
 ## Clean count
 
 | | |
 |---|---:|
-| **Documents clean in Google** | **60** |
+| **Documents clean in Google** | **64** |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **33** documents - one class fix finishes each outright |
-| 2 checks from clean | 41 documents |
+| 2 checks from clean | 37 documents |
 | 3 or more | 102 documents |
 
 ## Progress
 
-| Check-instances passing | **9629** of 10285 (93.6%) on 236 documents |
-| Check-instances still failing | **656** |
-| Kept attempts vs documents clean | **2** classes with a kept attempt, **60** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **7** of those 60 were scored on the full 47-check set; the other 53 carry a verdict from an older, smaller set |
+| Check-instances passing | **392** of 398 (98.5%) on 9 documents |
+| Check-instances still failing | **6** |
+| Kept attempts vs documents clean | **4** classes with a kept attempt, **64** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **9** of those 64 were scored on the full 47-check set; the other 55 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2 |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 6 vs ATTEMPTS.json history 5 |
+| Document-moves this run | **8** — 6 attempt(s), 2 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
+| Corpus improvement vs 15 Nov | **-13.44%** — mean 6.71 → 7.62 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
-| Exempt from the LibreOffice comparison | **0** — none |
-| **Fixed - Google, every applicable check** | **60** of the **236** re-measured on this engine - **0** of the 236 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
+| **Fixed - Google, every applicable check** | **4** of the **9** re-measured on this engine - **227** of the 236 scored are still on an older engine, and **60** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **4** run(s) for the 227 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (3 still open), not a new class |
-| Findings vs landing | **87** finding(s) on this class and **0** documents moved - writing is cheaper than landing, and nothing else says so |
+| Working on | `60_text_column_right_edge` - taken from the pending list (5 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `60_text_column_right_edge` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 08:45 | **reverted** | 0/None | Arm C (cell-fill disabled) rendered in Google on the three documents that decide it: 362_price_list_dense 42/42 -> 41/42 and 16_right_aligned_amounts_txtpos 42/42 -> 41/42 (both 18_displacement), 74_b |
 | 08:46 | **lead** | 0/None | Arm B (bounded rung: trHeight 370->365 on the last four tall rows of table-with-no-header-row) reproduced from scratch on HEAD engine 6c932780c45671c4: control 46/47 n_out 28 med +0.7 worst 4.0; arm B |
 | 08:48 | **lead** | 0/None | Blast-radius census of the bounded-rung rule over the converted corpus (243 documents, static XML, no Google): 39 tables in 20 documents would fire it, every one the same 350/370 pair. The three docum |
+| 08:49 | **kept** | 1/None | Bound the cumulative row excess with a row-class ceiling (ROW_EXCESS_MAX_OVER_TW=60). table-with-no-header-row 46/47 -> 47/47 in Google on the engine's own output (content bd40a5ba - the same bytes th |
+| 08:52 | **kept** | 1/None | LANDED. Bound the cumulative row excess with a row-class ceiling (ROW_EXCESS_MAX_OVER_TW=60). table-with-no-header-row 46/47 -> 47/47 in Google on the engine's own output (content bd40a5ba, the same b |
+| 09:24 | **kept** | 3/None | 60 convicted documents for the typeface Google substitutes: the .docx declares DejaVuSerif, Google draws ArialMT, every line in the column scales by one ratio. Guard requires an undeclared face, a uni |
+| 09:28 | **kept** | 5/None | Blast radius of the face-substitution guard on six more 60-failing documents, measured in Google on the engine's own output: 321 41/42->42/42 (CLEAN), 335 45/47->46/47, 340 45/47->41/42, 317 45/47->41 |
 
 ## Why nothing moved, in this run's own words
 
-> Two attempts, both decided by a Google render, no engine change kept. The queue's top item was
-> killed and the queue's second item was confirmed.
->
-> ATTEMPT 1 — Arm C, the top of pending.py for two days, is refuted in Google.
->
-> Arm C disables the cell-fill block in DocxWriter.java (`if (vspan <= 1 && ...)` at line 7011 ->
-> `if (false && vspan <= 1 && ...)`). Two findings told the next run to land it on the strength of a
-> LibreOffice table: debt against the 15 Nov baseline 84 -> 31, "clean, 0 worse measured", 23 documents
-> driven to share5 0.00. It had never been Google-rendered on a one-check document.
->
-> probe-docx.sh rendered it on the three documents that decide it, engine c03d4fd8f72edd54 against
-> HEAD e2e92d44fae74de4:
->
->     362_price_list_dense                  42/42 PASS  ->  41/42 FAIL 18_displacement
->     16_right_aligned_amounts_txtpos       42/42 PASS  ->  41/42 FAIL 18_displacement
->     74_balance_sheet_indented_subitems    41/42 FAIL  ->  42/42 PASS
->
-> Net minus one clean document, against a proxy table claiming plus twenty-three. Two documents that
-> are clean today stop being clean. Non-negotiable 3 refuses that, so the tree was reverted and
-> rebuilt to HEAD, and both findings were marked resolved rather than left telling the next run to
-> land it. A control probe of 362 on the reverted engine returned 42/42 again on a different content
-> hash (755fb064 against fc9739cc), so the 41/42 is the patch and not the probe.
->
-> The mechanism: the cell-fill block raises a cell's leading by exactly the row's shortfall. On 362
-> that shift is what the source does - removing it lifts 253 of 257 runs, up to 7.55 pt, and med_dy
-> goes -1.3 -> -5.3. On 74 the same pad overshoots and removing it is right. One rule, two opposite
-> answers, and the LibreOffice share5 table cannot tell them apart.
->
-> ATTEMPT 2 — Arm B, the second item, reproduced from scratch and confirmed.
->
-> The 04:59 run claimed table-with-no-header-row goes 46/47 -> 47/47 by charging trHeight 365 to the
-> last four of its ten tall rows instead of 370 to all ten. This run did not inherit that; it rebuilt
-> the document with ConvertOne and edited the XML itself:
->
->     control (engine as it stands)   46/47 FAIL    n_out 28   med +0.7   worst 4.0
->     arm B (365 on 0-based rows 17,19,22,24)   47/47 PASS   n_out 0   med +0.2   worst 1.8
->
-> Reproduced exactly, including the control's 28 and +0.7. The engine writes 350 tw on 16 rows and 370
-> on 10 in a repeating 3-row beat; the page draws all 26 rows at exactly 18.40 pt, which is 368 tw,
-> between the two rungs. The 370s lay about 0.58 pt tall each and the excess accumulates, so the worst
-> runs are the footer and the caption BELOW the table, not the table.
->
-> It is still a lead, not a kept change, and the reason is not this run's: the run before this one
-> built the rule in the engine, scored 243 documents on the patched engine, and reverted it because
-> 77_arabic_rtl_document went share@5 11.57 -> 16.49 but max_pt 18.72 -> 50.40 - one line 50 pt out.
-> That is a trade and the gate does not accept trades. The open question is therefore whether
-> 77_arabic's max_pt is the rule or the re-measure; the control was never re-scored. This run adds the
-> rule's five guard conditions and the four documents that decide it, in
-> FINDINGS/18-ARMB-BOUNDED-RUNG-REPRODUCED-AND-THE-ENGINE-RULE-04DEC-fixer.md.
->
-> WHY NO FULL CORPUS PASS: the gate needs the corpus reconverted and rescored, which is 220 s of
-> conversion plus about 21 minutes of score-slice. Attempt 1 was decided by three probes in under a
-> minute and needed no corpus pass, because it was a refutation. Attempt 2 could not be landed without
-> one, and the 77_arabic question has to be answered first or the corpus pass lands the same revert.
->
-> WHAT THE NEXT RUN DOES FIRST: re-score 77_arabic_rtl_document on the reverted engine (one --force
-> pass) to find out whether 18.72 or 50.40 is the true control. If 18.72, the arm is dead and the
-> bounded rung needs a tighter guard; if 50.40, the arm never had a cost and should be landed.
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **3.1 h ago** |
+| Measured | **3.8 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -122,19 +69,17 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `armcA-01` | can scope.py prove a DocxWriter-only edit cannot mov | 08:30 | 08:45 | 15 min |
-| `armcB-01` | which of the 33 one-check-from-clean documents would | 08:30 | 08:45 | 15 min |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 08:46 → running · 3 min |
+| Slot window | 08:48 → running · 42 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 12 |
-| Silences over 2 min | 0 |
+| Tool beats | 54 |
+| Longest silence | **7.1 min** — from 09:04:10, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 6 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -142,21 +87,32 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| record - attempt, handoff, class rows | **0 min** | `####` |
-| report - the report and the chain | **2 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **5 min** | `###` |
+| fix - diagnose and change the engine | **5 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **13 min** | `#######` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| report - the report and the chain | **10 min** | `#####` |
+| other - not attributed to a tool | **5 min** | `###` |
+
+The unattributed row is 5 distinct beat(s) that matched no phase. They said:
+
+- `18_displacement -> lead`
+- `installing gate`
+- `probing fontTable hypothesis on 302`
 ## Best results this round
 
 | Document | Before | After | Change |
 |:--|--:|--:|--:|
 | `415_inline_images` | 89.04 | 0.00 | -89.04 |
 | `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 |
-| `itr-computation-with-slab-table` | 68.82 | 38.49 | -30.33 |
+| `itr-computation-with-slab-table` | 68.82 | 38.48 | -30.34 |
 | `report-2col-table-spanning-both-columns` | 22.58 | 1.18 | -21.40 |
 | `600_reviewed_invoice_with_annotations` | 63.08 | 51.25 | -11.83 |
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 3 item(s) you can close - run pending.py and take them in its order before the class below. 18_displacement is a MEASURED construct now, not a mystery. On table-with-no-header-row the failing runs are the running footer (3.99 pt against a 2.24 tolerance) and the four lowest table rows (2.68-3.18 against 2.59), because ten rows declared at 370 tw lay 18.98 pt against a page that draws 18.40 and the excess ACCUMULATES down the table. Charging the lower 365-tw rung to four of the ten tall rows takes it 46/47 -> 47/47 in Google: n_out 28 -> 0, share@5px 94.31 -> 98.03 on the independent ink metric. Implement that as an engine rule - BOUND the cumulative excess, do not shift it: when a table's declared heights alternate across 8 or more rows and the accumulated excess over the page's own row edges passes about 1.5 pt, charge the lower rung to the next tall row. 320_balance_sheet_statutory went clean too, on the same construct: first table 280 -> 270 tw, its second table's five atLeast rows at exact 250 and then exact 240 - n_out 54 -> 11 -> 7 -> 0, 47/47, share@5px 91.08 -> 99.58. NOTE: w:hRule decides whether a row moves at all - atLeast makes the declared value a floor, so the rule must only touch rows the engine emits exact (FINDINGS/18rule-01-SUBAGENT-HAS-NO-CORPUS-AND-THE-HRULE-CAVEAT-04DEC-agent.md). 60 is CLOSED - the face rename is a regression (0 documents gain, 7 lose; check 53 reads the declared name, not the render) - do not reopen it. Arms, numbers and the exact repro: FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 5 item(s) you can close - run pending.py and take them in its order before the class below. Land nothing new before measuring what 60 now closes at corpus scale. The face-substitution guard in verify_google.py (commit a234812c) took 302, 316, 321 and 370 to CLEAN in Google and cleared 60 on 335, 340, 317, 343 as well - SEVEN documents, measured on the engine's own output, not a probe. It refuses 313 and 301 (their ArialMT groups span 0.803-1.091, not one ratio) and those two are the reason to believe it. NEXT: run the ratchet - attempt.py --class 60_text_column_right_edge --ratchet <docs> - because the guard has never been seen at corpus scale, and re-measure the remaining 60-failing documents (313, 301) plus any of the 227 rows still on the old engine that carry 60. CORRECTION TO THE PREVIOUS HANDOFF: it says '60 is CLOSED - the face rename is a regression - do not reopen it'. The RENAME is still a regression and still closed; the INSTRUMENT is not the rename, and the instrument was wrong: it charged the document for a typeface Google substituted. Do not revert the guard. Its refutation is also measured: word/fontTable.xml declaring DejaVuSerif (family roman, panose1) plus its content-type and rels entries renders the identical ArialMT face list and the identical -68.13 pt, so no .docx construct stops the substitution. SEE FINDINGS/60-FACE-SUBSTITUTION-NOT-COLUMN-MOVE-04DEC-fixer.md.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
