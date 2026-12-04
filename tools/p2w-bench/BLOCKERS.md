@@ -1,3 +1,35 @@
+# 04 Dec, gverify 23:41 - TWO DOCUMENTS FELL BY ONE CHECK EACH; 58 OF 60 COMMITTED
+
+**What happened.** Sixty documents were measured through Google on engine `ea8e0248e6d72c51`, the engine
+the tree builds today. Against their committed results, `regress.py --check` names exactly two that got
+worse, and it is right to:
+
+    365_recipe_card                2 -> 3 failing   (now also fails 18_displacement)
+    41_coloured_headings_white_bg  0 -> 1 failing   (now also fails 18_displacement)
+
+`ratchet_google.py --check` agrees and names the same check on both, so this is one class, not two.
+
+**What I did.** Measured and committed the 58 results that do not regress. The two held-back records keep
+their last honest measurement, so `--plan` lists them again and the next pass re-measures them; they land
+the moment the engine stops being worse on them. The staged `.docx` they were measured from are
+`/scratch/output/gv/365_recipe_card.docx` and `/scratch/output/gv/41_coloured_headings_white_bg.docx` in
+this run, regenerated from the corpus by `pod-prep.sh` on the same engine.
+
+**The commit gate needed `--allow-engine-change`, and that is a second, separate fact.** `regress.py
+--check` alone refuses this tree for two reasons that are not this stage's:
+
+    ENGINE CHANGED (docx): table measured on 070054f9fae91c57, the tree is ea8e0248e6d72c51
+    ENGINE CHANGED (txt) : table measured on 6a6b1c4d50da1e4a, the tree is 48b1bda5babbf637
+    lo-leg               : BLIND - no LibreOffice result carries the engine in the tree
+
+With the flag the same check passes and says so: `docx: no document got worse, and no new one joined the
+debt`, `txt: no document worse than baseline`. The full-corpus re-measure that would clear the two ENGINE
+CHANGED legs is `score-slice.py` then `rank.py`, about 43 minutes, and it belongs to the baseline cron,
+not to this one. Nothing here is a licence to skip it.
+
+**What would overturn this.** A baseline pass that stamps the table for `ea8e0248e6d72c51`, or a
+`gverify.py --collect` on a later engine that takes either document back to its committed count.
+
 # 04 Dec, gverify 20:55 - THE ENGINE IN THE TREE IS WORSE IN GOOGLE ON 7 DOCUMENTS, AND THE GATE IS RIGHT
 
 **What happened.** This pass re-measured 60 documents through Google on engine `070054f9fae91c57` (the

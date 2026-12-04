@@ -1,18 +1,241 @@
 {
   "counts": {
-    "compared": 1,
-    "fell": 0,
-    "held": 1,
-    "new": 0,
-    "not_compared": 0,
+    "compared": 189,
+    "fell": 34,
+    "held": 63,
+    "new": 47,
+    "not_compared": 8,
     "records": 244,
-    "rose": 0
+    "rose": 92
   },
-  "fell": [],
-  "not_compared": {},
+  "fell": [
+    {
+      "checks": [
+        "46_text_crossing_rule"
+      ],
+      "doc": "02_stamp_rotated_15deg_upleft"
+    },
+    {
+      "checks": [
+        "60_text_column_right_edge"
+      ],
+      "doc": "04_stamp_180deg_upside_down"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "59_shape_anchor"
+      ],
+      "doc": "06_rect_paid_stamp_red_transparent"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "59_shape_anchor"
+      ],
+      "doc": "07_stamp_over_table"
+    },
+    {
+      "checks": [
+        "59_shape_anchor"
+      ],
+      "doc": "08_two_overlapping_stamps"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "59_shape_anchor"
+      ],
+      "doc": "10_stamp_as_image"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "59_shape_anchor"
+      ],
+      "doc": "14_stamp_chars_positioned_td"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "46_text_crossing_rule"
+      ],
+      "doc": "22_invoice_four_columns_txtpos"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "29_dot_leaders_txtpos"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "318_court_summons_form"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "335_msds_safety_data_sheet"
+    },
+    {
+      "checks": [
+        "46_text_crossing_rule"
+      ],
+      "doc": "33_sans_nondefault_body"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "59_shape_anchor"
+      ],
+      "doc": "35_four_typefaces_one_page"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "364_event_ticket"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "365_recipe_card"
+    },
+    {
+      "checks": [
+        "59_shape_anchor"
+      ],
+      "doc": "374_org_chart"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "59_shape_anchor"
+      ],
+      "doc": "38_faux_bold_italic_synthesised"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "393_spectrum_peak_table"
+    },
+    {
+      "checks": [
+        "59_shape_anchor"
+      ],
+      "doc": "406_passport_mrz_page"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "41_coloured_headings_white_bg"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "52_one_cm_margin_wide_body"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "59_shape_anchor"
+      ],
+      "doc": "59_landscape_mixed_portrait"
+    },
+    {
+      "checks": [
+        "50_annotation_text",
+        "59_shape_anchor"
+      ],
+      "doc": "600_reviewed_invoice_with_annotations"
+    },
+    {
+      "checks": [
+        "59_shape_anchor"
+      ],
+      "doc": "68_journal_wide_table_spanning"
+    },
+    {
+      "checks": [
+        "60_text_column_right_edge"
+      ],
+      "doc": "69_two_col_legal_numbered_clauses"
+    },
+    {
+      "checks": [
+        "60_text_column_right_edge"
+      ],
+      "doc": "78_mixed_english_devanagari_line"
+    },
+    {
+      "checks": [
+        "59_shape_anchor"
+      ],
+      "doc": "79_inr_indian_digit_grouping_table"
+    },
+    {
+      "checks": [
+        "23_line_pitch"
+      ],
+      "doc": "80_gstin_pan_cin_ifsc_table"
+    },
+    {
+      "checks": [
+        "60_text_column_right_edge"
+      ],
+      "doc": "balance-sheet-two-columns-of-figures"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "journal-2col-with-footnotes"
+    },
+    {
+      "checks": [
+        "26_text_overlap"
+      ],
+      "doc": "newsletter-3col-header-footer"
+    },
+    {
+      "checks": [
+        "46_text_crossing_rule"
+      ],
+      "doc": "payslip-label-left-amount-right"
+    },
+    {
+      "checks": [
+        "44_header_footer"
+      ],
+      "doc": "table-across-page-break-repeated-header"
+    },
+    {
+      "checks": [
+        "60_text_column_right_edge"
+      ],
+      "doc": "table-of-contents-dot-leaders"
+    }
+  ],
+  "not_compared": {
+    "041122-Account_Opening_Form": "status page_count_refused",
+    "05_round_company_seal_curved_text": "status page_count_refused",
+    "350_question_paper": "status page_count_refused",
+    "401_trifold_brochure": "status page_count_refused",
+    "60_page_border": "status page_count_refused",
+    "Account_Opening_Form_Fillable_filled": "status page_count_refused",
+    "Prakashan_Print_Fidelity_Handbook": "status page_count_refused",
+    "itr-computation-with-slab-table": "status page_count_refused"
+  },
   "reason": "",
   "store": "benchmarks/gverify",
-  "verdict": "PASS",
+  "verdict": "FAIL",
   "waived": false,
-  "written_at": "2026-12-04T12:24:30+05:30"
+  "written_at": "2026-12-04T23:40:23+05:30"
 }

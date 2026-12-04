@@ -2,7 +2,7 @@
  "name": "37_font_not_embedded_substitution",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-04T16:18:32",
+ "at": "2026-12-04T18:07:26",
  "passed": 42,
  "total": 42,
  "failed": [],
@@ -16,6 +16,6 @@
   "n_out": 0,
   "out_runs": []
  },
- "engine": "070054f9fae91c57",
- "checks": "409363-1796400011"
+ "engine": "ea8e0248e6d72c51",
+ "checks": "409363-1796406670"
 }
