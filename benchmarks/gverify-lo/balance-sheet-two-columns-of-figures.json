@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/balance-sheet-two-columns-of-figures.pdf",
-  "render": "/scratch/tmp/lo-one-2u8zy_yh/balance-sheet-two-columns-of-figures.pdf",
+  "render": "/scratch/tmp/lo-one-iy7_iizx/balance-sheet-two-columns-of-figures.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "60_text_column_right_edge"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -71,6 +71,45 @@
             "every_run_out": false,
             "worst_pt": 6.65,
             "worst_over_tolerance": 2.79
+          }
+        ],
+        "n_out": 6,
+        "out_runs": [
+          {
+            "abs_pt": 6.65,
+            "dy": 6.65,
+            "size": 7.4,
+            "text": "EQUITY AND LIABILITIES"
+          },
+          {
+            "abs_pt": 6.65,
+            "dy": 6.65,
+            "size": 6.8,
+            "text": "31.03.2026"
+          },
+          {
+            "abs_pt": 6.65,
+            "dy": 6.65,
+            "size": 6.8,
+            "text": "31.03.2025"
+          },
+          {
+            "abs_pt": 6.65,
+            "dy": 6.65,
+            "size": 7.4,
+            "text": "ASSETS"
+          },
+          {
+            "abs_pt": 6.65,
+            "dy": 6.65,
+            "size": 6.8,
+            "text": "31.03.2026"
+          },
+          {
+            "abs_pt": 6.65,
+            "dy": 6.65,
+            "size": 6.8,
+            "text": "31.03.2025"
           }
         ]
       }
@@ -267,5 +306,5 @@
   },
   "document": "balance-sheet-two-columns-of-figures",
   "source_file": "/scratch/work/p2w/corpus/balance-sheet-two-columns-of-figures.pdf",
-  "render_file": "/scratch/tmp/lo-one-2u8zy_yh/balance-sheet-two-columns-of-figures.pdf"
+  "render_file": "/scratch/tmp/lo-one-iy7_iizx/balance-sheet-two-columns-of-figures.pdf"
 }

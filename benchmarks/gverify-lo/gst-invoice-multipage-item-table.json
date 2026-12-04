@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/gst-invoice-multipage-item-table.pdf",
-  "render": "/scratch/tmp/lo-one-2qwfh2w7/gst-invoice-multipage-item-table.pdf",
+  "render": "/scratch/tmp/lo-one-zewppdhz/gst-invoice-multipage-item-table.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -90,6 +90,249 @@
             "every_run_out": false,
             "worst_pt": 5.48,
             "worst_over_tolerance": 2.44
+          }
+        ],
+        "n_out": 159,
+        "out_runs": [
+          {
+            "abs_pt": 5.48,
+            "dy": -5.48,
+            "size": 6.8,
+            "text": "Carried forward"
+          },
+          {
+            "abs_pt": 5.48,
+            "dy": -5.48,
+            "size": 6.8,
+            "text": "37,12,291.80"
+          },
+          {
+            "abs_pt": 5.48,
+            "dy": -5.48,
+            "size": 6.8,
+            "text": "Carried forward"
+          },
+          {
+            "abs_pt": 5.48,
+            "dy": -5.48,
+            "size": 6.8,
+            "text": "69,48,973.10"
+          },
+          {
+            "abs_pt": 5.48,
+            "dy": -5.48,
+            "size": 6.8,
+            "text": "Continued on page 2"
+          },
+          {
+            "abs_pt": 5.48,
+            "dy": -5.48,
+            "size": 6.8,
+            "text": "Carried forward"
+          },
+          {
+            "abs_pt": 5.48,
+            "dy": -5.48,
+            "size": 6.8,
+            "text": "23,02,790.50"
+          },
+          {
+            "abs_pt": 5.48,
+            "dy": -5.48,
+            "size": 6.8,
+            "text": "Continued on page 3"
+          },
+          {
+            "abs_pt": 5.48,
+            "dy": -5.48,
+            "size": 6.8,
+            "text": "Continued on page 4"
+          },
+          {
+            "abs_pt": 5.47,
+            "dy": -5.47,
+            "size": 6.4,
+            "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  GST"
+          },
+          {
+            "abs_pt": 5.47,
+            "dy": -5.47,
+            "size": 6.4,
+            "text": "Page 1 of 4"
+          },
+          {
+            "abs_pt": 5.47,
+            "dy": -5.47,
+            "size": 6.4,
+            "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  GST"
+          },
+          {
+            "abs_pt": 5.47,
+            "dy": -5.47,
+            "size": 6.4,
+            "text": "Page 2 of 4"
+          },
+          {
+            "abs_pt": 5.47,
+            "dy": -5.47,
+            "size": 6.4,
+            "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  GST"
+          },
+          {
+            "abs_pt": 5.47,
+            "dy": -5.47,
+            "size": 6.4,
+            "text": "Page 3 of 4"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "11"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "MCB 32A, single pole, C-curve"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "8536"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "100"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "867.58"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "86,758.00"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "7,808.22"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "7,808.22"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "22"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "Gear Oil EP-90, 5 litre pack"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "2710"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "250"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "604.14"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "1,51,035.00"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "13,593.15"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "13,593.15"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "33"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "MS Hex Bolt M10 x 60mm, zinc plated"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "7318"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "250"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "1,644.81"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "4,11,202.50"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "37,008.22"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "37,008.22"
+          },
+          {
+            "abs_pt": 4.48,
+            "dy": -4.48,
+            "size": 6.8,
+            "text": "10"
           }
         ]
       }
@@ -311,5 +554,5 @@
   },
   "document": "gst-invoice-multipage-item-table",
   "source_file": "/scratch/work/p2w/corpus/gst-invoice-multipage-item-table.pdf",
-  "render_file": "/scratch/tmp/lo-one-2qwfh2w7/gst-invoice-multipage-item-table.pdf"
+  "render_file": "/scratch/tmp/lo-one-zewppdhz/gst-invoice-multipage-item-table.pdf"
 }

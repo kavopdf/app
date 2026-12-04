@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/71_invoice_space_aligned_no_rules.pdf",
-  "render": "/scratch/tmp/lo-one-pjxjmdvm/71_invoice_space_aligned_no_rules.pdf",
+  "render": "/scratch/tmp/lo-one-s2s4se7z/71_invoice_space_aligned_no_rules.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -70,6 +70,249 @@
             "every_run_out": false,
             "worst_pt": 28.51,
             "worst_over_tolerance": 9.05
+          }
+        ],
+        "n_out": 62,
+        "out_runs": [
+          {
+            "abs_pt": 28.51,
+            "dy": 28.51,
+            "size": 9.0,
+            "text": "35,831.52"
+          },
+          {
+            "abs_pt": 14.01,
+            "dy": 14.01,
+            "size": 9.0,
+            "text": "Junction Box 4-way, IP65, PVC"
+          },
+          {
+            "abs_pt": 14.01,
+            "dy": 14.01,
+            "size": 9.0,
+            "text": "Legrand"
+          },
+          {
+            "abs_pt": 14.01,
+            "dy": 14.01,
+            "size": 9.0,
+            "text": "36"
+          },
+          {
+            "abs_pt": 14.01,
+            "dy": 14.01,
+            "size": 9.0,
+            "text": "384.00"
+          },
+          {
+            "abs_pt": 14.01,
+            "dy": 14.01,
+            "size": 9.0,
+            "text": "13,824.00"
+          },
+          {
+            "abs_pt": 12.51,
+            "dy": 12.51,
+            "size": 9.0,
+            "text": "CGST @ 9%"
+          },
+          {
+            "abs_pt": 12.51,
+            "dy": 12.51,
+            "size": 9.0,
+            "text": "SGST @ 9%"
+          },
+          {
+            "abs_pt": 12.31,
+            "dy": 12.31,
+            "size": 9.0,
+            "text": "Cable Gland 25 mm brass, nickel platedCo"
+          },
+          {
+            "abs_pt": 12.31,
+            "dy": 12.31,
+            "size": 9.0,
+            "text": "60"
+          },
+          {
+            "abs_pt": 12.31,
+            "dy": 12.31,
+            "size": 9.0,
+            "text": "142.00"
+          },
+          {
+            "abs_pt": 12.31,
+            "dy": 12.31,
+            "size": 9.0,
+            "text": "8,520.00"
+          },
+          {
+            "abs_pt": 12.31,
+            "dy": 12.31,
+            "size": 9.0,
+            "text": "GI Pipe 25 mm, class B, 6 m length"
+          },
+          {
+            "abs_pt": 12.31,
+            "dy": 12.31,
+            "size": 9.0,
+            "text": "Tata"
+          },
+          {
+            "abs_pt": 12.31,
+            "dy": 12.31,
+            "size": 9.0,
+            "text": "24"
+          },
+          {
+            "abs_pt": 12.31,
+            "dy": 12.31,
+            "size": 9.0,
+            "text": "1,186.00"
+          },
+          {
+            "abs_pt": 12.31,
+            "dy": 12.31,
+            "size": 9.0,
+            "text": "28,464.00"
+          },
+          {
+            "abs_pt": 11.01,
+            "dy": 11.01,
+            "size": 9.0,
+            "text": "Taxable value"
+          },
+          {
+            "abs_pt": 11.01,
+            "dy": 11.01,
+            "size": 9.0,
+            "text": "3,98,128.00"
+          },
+          {
+            "abs_pt": 11.01,
+            "dy": 11.01,
+            "size": 9.0,
+            "text": "Total"
+          },
+          {
+            "abs_pt": 11.01,
+            "dy": 11.01,
+            "size": 9.0,
+            "text": "4,69,791.04"
+          },
+          {
+            "abs_pt": 10.51,
+            "dy": 10.51,
+            "size": 8.0,
+            "text": " ---------------------------------------"
+          },
+          {
+            "abs_pt": 9.41,
+            "dy": 9.41,
+            "size": 8.0,
+            "text": "Anand Traders  \u2022  Invoice AT/2025/1188  "
+          },
+          {
+            "abs_pt": 9.41,
+            "dy": 9.41,
+            "size": 8.0,
+            "text": "Page 1"
+          },
+          {
+            "abs_pt": 9.41,
+            "dy": 9.41,
+            "size": 8.5,
+            "text": "and a .txt conversion must reproduce the"
+          },
+          {
+            "abs_pt": 9.41,
+            "dy": 9.41,
+            "size": 8.5,
+            "text": "Note: this table has no drawn rules. The"
+          },
+          {
+            "abs_pt": 9.41,
+            "dy": 9.41,
+            "size": 9.0,
+            "text": "For ANAND TRADERS"
+          },
+          {
+            "abs_pt": 9.41,
+            "dy": 9.41,
+            "size": 8.5,
+            "text": "Authorised Signatory"
+          },
+          {
+            "abs_pt": 5.01,
+            "dy": 5.01,
+            "size": 9.0,
+            "text": "MCB DP 32A, 10 kA, C-curve"
+          },
+          {
+            "abs_pt": 5.01,
+            "dy": 5.01,
+            "size": 9.0,
+            "text": "Havells"
+          },
+          {
+            "abs_pt": 5.01,
+            "dy": 5.01,
+            "size": 9.0,
+            "text": "40"
+          },
+          {
+            "abs_pt": 5.01,
+            "dy": 5.01,
+            "size": 9.0,
+            "text": "742.00"
+          },
+          {
+            "abs_pt": 5.01,
+            "dy": 5.01,
+            "size": 9.0,
+            "text": "29,680.00"
+          },
+          {
+            "abs_pt": 3.49,
+            "dy": -3.49,
+            "size": 9.0,
+            "text": "35,831.52"
+          },
+          {
+            "abs_pt": 3.31,
+            "dy": 3.31,
+            "size": 9.0,
+            "text": "Distribution Board 8-way SPN, IP43"
+          },
+          {
+            "abs_pt": 3.31,
+            "dy": 3.31,
+            "size": 9.0,
+            "text": "Legrand"
+          },
+          {
+            "abs_pt": 3.31,
+            "dy": 3.31,
+            "size": 9.0,
+            "text": "12"
+          },
+          {
+            "abs_pt": 3.31,
+            "dy": 3.31,
+            "size": 9.0,
+            "text": "3,180.00"
+          },
+          {
+            "abs_pt": 3.31,
+            "dy": 3.31,
+            "size": 9.0,
+            "text": "38,160.00"
+          },
+          {
+            "abs_pt": 3.31,
+            "dy": 3.31,
+            "size": 9.0,
+            "text": "PVC Conduit 25 mm ISI, 3 m length"
           }
         ]
       }
@@ -266,5 +509,5 @@
   },
   "document": "71_invoice_space_aligned_no_rules",
   "source_file": "/scratch/work/p2w/corpus/71_invoice_space_aligned_no_rules.pdf",
-  "render_file": "/scratch/tmp/lo-one-pjxjmdvm/71_invoice_space_aligned_no_rules.pdf"
+  "render_file": "/scratch/tmp/lo-one-s2s4se7z/71_invoice_space_aligned_no_rules.pdf"
 }

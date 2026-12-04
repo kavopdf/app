@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/gst-invoice-with-qr-code.pdf",
-  "render": "/scratch/tmp/lo-one-dsy71ono/gst-invoice-with-qr-code.pdf",
+  "render": "/scratch/tmp/lo-one-o30nscuo/gst-invoice-with-qr-code.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
     "66_table_cell_width"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -71,6 +71,141 @@
             "every_run_out": false,
             "worst_pt": 2.98,
             "worst_over_tolerance": 1.33
+          }
+        ],
+        "n_out": 22,
+        "out_runs": [
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.2,
+            "text": "Amount in words: Rupees Ten Lakh Ninety "
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 6.8,
+            "text": "IGST is payable as inter-state supply. R"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 6.6,
+            "text": "Total"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 6.6,
+            "text": "9,24,240.00"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 6.6,
+            "text": "1,66,363.20"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 6.6,
+            "text": "10,90,603.20"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.0,
+            "text": "Bank: State Bank of India, Ankleshwar  \u00b7"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 6.8,
+            "text": "Terms: 45 days. Goods once sold will not"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.0,
+            "text": "For Trinetra Chemicals Pvt. Ltd."
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.2,
+            "text": "S. Iyer"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 6.8,
+            "text": "Authorised signatory"
+          },
+          {
+            "abs_pt": 2.97,
+            "dy": -2.97,
+            "size": 6.4,
+            "text": "Trinetra Chemicals Pvt. Ltd.  \u00b7  GSTIN 2"
+          },
+          {
+            "abs_pt": 2.97,
+            "dy": -2.97,
+            "size": 6.4,
+            "text": "Page 1 of 1"
+          },
+          {
+            "abs_pt": 2.48,
+            "dy": -2.48,
+            "size": 6.6,
+            "text": "6"
+          },
+          {
+            "abs_pt": 2.48,
+            "dy": -2.48,
+            "size": 6.6,
+            "text": "Caustic potash flakes 90%"
+          },
+          {
+            "abs_pt": 2.48,
+            "dy": -2.48,
+            "size": 6.6,
+            "text": "2815"
+          },
+          {
+            "abs_pt": 2.48,
+            "dy": -2.48,
+            "size": 6.6,
+            "text": "CPF/2610/11"
+          },
+          {
+            "abs_pt": 2.48,
+            "dy": -2.48,
+            "size": 6.6,
+            "text": "2,000"
+          },
+          {
+            "abs_pt": 2.48,
+            "dy": -2.48,
+            "size": 6.6,
+            "text": "138.39"
+          },
+          {
+            "abs_pt": 2.48,
+            "dy": -2.48,
+            "size": 6.6,
+            "text": "2,76,780.00"
+          },
+          {
+            "abs_pt": 2.48,
+            "dy": -2.48,
+            "size": 6.6,
+            "text": "49,820.40"
+          },
+          {
+            "abs_pt": 2.48,
+            "dy": -2.48,
+            "size": 6.6,
+            "text": "3,26,600.40"
           }
         ]
       }
@@ -292,5 +427,5 @@
   },
   "document": "gst-invoice-with-qr-code",
   "source_file": "/scratch/work/p2w/corpus/gst-invoice-with-qr-code.pdf",
-  "render_file": "/scratch/tmp/lo-one-dsy71ono/gst-invoice-with-qr-code.pdf"
+  "render_file": "/scratch/tmp/lo-one-o30nscuo/gst-invoice-with-qr-code.pdf"
 }

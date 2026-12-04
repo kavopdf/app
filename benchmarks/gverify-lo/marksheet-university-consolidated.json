@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/marksheet-university-consolidated.pdf",
-  "render": "/scratch/tmp/lo-one-x0y26yz_/marksheet-university-consolidated.pdf",
+  "render": "/scratch/tmp/lo-one-rwwgkif6/marksheet-university-consolidated.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -70,6 +70,249 @@
             "every_run_out": false,
             "worst_pt": 7.48,
             "worst_over_tolerance": 3.33
+          }
+        ],
+        "n_out": 95,
+        "out_runs": [
+          {
+            "abs_pt": 7.48,
+            "dy": -7.48,
+            "size": 7.2,
+            "text": "ME408"
+          },
+          {
+            "abs_pt": 7.48,
+            "dy": -7.48,
+            "size": 7.2,
+            "text": "Industrial visit and report"
+          },
+          {
+            "abs_pt": 7.48,
+            "dy": -7.48,
+            "size": 7.2,
+            "text": "2"
+          },
+          {
+            "abs_pt": 7.48,
+            "dy": -7.48,
+            "size": 7.2,
+            "text": "50"
+          },
+          {
+            "abs_pt": 7.48,
+            "dy": -7.48,
+            "size": 7.2,
+            "text": "42"
+          },
+          {
+            "abs_pt": 7.48,
+            "dy": -7.48,
+            "size": 7.2,
+            "text": "A"
+          },
+          {
+            "abs_pt": 7.48,
+            "dy": -7.48,
+            "size": 7.2,
+            "text": "9"
+          },
+          {
+            "abs_pt": 7.48,
+            "dy": -7.48,
+            "size": 7.6,
+            "text": "Final result: PASS  \u00b7  Class: FIRST CLAS"
+          },
+          {
+            "abs_pt": 7.48,
+            "dy": -7.48,
+            "size": 6.6,
+            "text": "This statement is issued provisionally. "
+          },
+          {
+            "abs_pt": 7.47,
+            "dy": -7.47,
+            "size": 6.4,
+            "text": "Consolidated statement of marks  \u00b7  Seat"
+          },
+          {
+            "abs_pt": 7.47,
+            "dy": -7.47,
+            "size": 6.4,
+            "text": "Page 1 of 1"
+          },
+          {
+            "abs_pt": 7.46,
+            "dy": -7.46,
+            "size": 7.0,
+            "text": "For Savitribai Phule Pune University"
+          },
+          {
+            "abs_pt": 7.46,
+            "dy": -7.46,
+            "size": 7.2,
+            "text": "Dr. S. Bhosale"
+          },
+          {
+            "abs_pt": 7.46,
+            "dy": -7.46,
+            "size": 6.8,
+            "text": "Controller of examinations"
+          },
+          {
+            "abs_pt": 6.98,
+            "dy": -6.98,
+            "size": 7.2,
+            "text": "ME407"
+          },
+          {
+            "abs_pt": 6.98,
+            "dy": -6.98,
+            "size": 7.2,
+            "text": "Project and seminar"
+          },
+          {
+            "abs_pt": 6.98,
+            "dy": -6.98,
+            "size": 7.2,
+            "text": "4"
+          },
+          {
+            "abs_pt": 6.98,
+            "dy": -6.98,
+            "size": 7.2,
+            "text": "100"
+          },
+          {
+            "abs_pt": 6.98,
+            "dy": -6.98,
+            "size": 7.2,
+            "text": "87"
+          },
+          {
+            "abs_pt": 6.98,
+            "dy": -6.98,
+            "size": 7.2,
+            "text": "A"
+          },
+          {
+            "abs_pt": 6.98,
+            "dy": -6.98,
+            "size": 7.2,
+            "text": "9"
+          },
+          {
+            "abs_pt": 6.48,
+            "dy": -6.48,
+            "size": 7.2,
+            "text": "ME406"
+          },
+          {
+            "abs_pt": 6.48,
+            "dy": -6.48,
+            "size": 7.2,
+            "text": "Automobile Laboratory"
+          },
+          {
+            "abs_pt": 6.48,
+            "dy": -6.48,
+            "size": 7.2,
+            "text": "2"
+          },
+          {
+            "abs_pt": 6.48,
+            "dy": -6.48,
+            "size": 7.2,
+            "text": "50"
+          },
+          {
+            "abs_pt": 6.48,
+            "dy": -6.48,
+            "size": 7.2,
+            "text": "44"
+          },
+          {
+            "abs_pt": 6.48,
+            "dy": -6.48,
+            "size": 7.2,
+            "text": "A"
+          },
+          {
+            "abs_pt": 6.48,
+            "dy": -6.48,
+            "size": 7.2,
+            "text": "9"
+          },
+          {
+            "abs_pt": 5.98,
+            "dy": -5.98,
+            "size": 7.2,
+            "text": "ME405"
+          },
+          {
+            "abs_pt": 5.98,
+            "dy": -5.98,
+            "size": 7.2,
+            "text": "Refrigeration Laboratory"
+          },
+          {
+            "abs_pt": 5.98,
+            "dy": -5.98,
+            "size": 7.2,
+            "text": "2"
+          },
+          {
+            "abs_pt": 5.98,
+            "dy": -5.98,
+            "size": 7.2,
+            "text": "50"
+          },
+          {
+            "abs_pt": 5.98,
+            "dy": -5.98,
+            "size": 7.2,
+            "text": "46"
+          },
+          {
+            "abs_pt": 5.98,
+            "dy": -5.98,
+            "size": 7.2,
+            "text": "A+"
+          },
+          {
+            "abs_pt": 5.98,
+            "dy": -5.98,
+            "size": 7.2,
+            "text": "10"
+          },
+          {
+            "abs_pt": 5.48,
+            "dy": -5.48,
+            "size": 7.2,
+            "text": "ME404"
+          },
+          {
+            "abs_pt": 5.48,
+            "dy": -5.48,
+            "size": 7.2,
+            "text": "Robotics and Automation"
+          },
+          {
+            "abs_pt": 5.48,
+            "dy": -5.48,
+            "size": 7.2,
+            "text": "3"
+          },
+          {
+            "abs_pt": 5.48,
+            "dy": -5.48,
+            "size": 7.2,
+            "text": "100"
+          },
+          {
+            "abs_pt": 5.48,
+            "dy": -5.48,
+            "size": 7.2,
+            "text": "88"
           }
         ]
       }
@@ -291,5 +534,5 @@
   },
   "document": "marksheet-university-consolidated",
   "source_file": "/scratch/work/p2w/corpus/marksheet-university-consolidated.pdf",
-  "render_file": "/scratch/tmp/lo-one-x0y26yz_/marksheet-university-consolidated.pdf"
+  "render_file": "/scratch/tmp/lo-one-rwwgkif6/marksheet-university-consolidated.pdf"
 }

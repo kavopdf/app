@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/76_devanagari_table.pdf",
-  "render": "/scratch/tmp/lo-one-bp4czubz/76_devanagari_table.pdf",
+  "render": "/scratch/tmp/lo-one-s3gs93yn/76_devanagari_table.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "34a_span_size_match",
     "47_margins"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,22 @@
         "med_dx": 0.6,
         "bad_pages": [],
         "runs_matched": 65,
-        "pages": []
+        "pages": [],
+        "n_out": 0,
+        "out_runs": [
+          {
+            "abs_pt": 3.7,
+            "dy": 3.7,
+            "size": 10.0,
+            "text": "."
+          },
+          {
+            "abs_pt": 3.7,
+            "dy": 3.7,
+            "size": 10.0,
+            "text": "."
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -286,5 +301,5 @@
   },
   "document": "76_devanagari_table",
   "source_file": "/scratch/work/p2w/corpus/76_devanagari_table.pdf",
-  "render_file": "/scratch/tmp/lo-one-bp4czubz/76_devanagari_table.pdf"
+  "render_file": "/scratch/tmp/lo-one-s3gs93yn/76_devanagari_table.pdf"
 }

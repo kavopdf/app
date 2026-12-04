@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/79_inr_indian_digit_grouping_table.pdf",
-  "render": "/scratch/tmp/lo-one-dt7_uk9m/79_inr_indian_digit_grouping_table.pdf",
+  "render": "/scratch/tmp/lo-one-i7d5n6b8/79_inr_indian_digit_grouping_table.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -71,6 +71,213 @@
             "every_run_out": false,
             "worst_pt": 4.61,
             "worst_over_tolerance": 1.57
+          }
+        ],
+        "n_out": 34,
+        "out_runs": [
+          {
+            "abs_pt": 4.61,
+            "dy": 4.61,
+            "size": 8.4,
+            "text": "Total"
+          },
+          {
+            "abs_pt": 4.61,
+            "dy": 4.61,
+            "size": 8.4,
+            "text": "56"
+          },
+          {
+            "abs_pt": 4.61,
+            "dy": 4.61,
+            "size": 8.4,
+            "text": "5,55,580"
+          },
+          {
+            "abs_pt": 4.61,
+            "dy": 4.61,
+            "size": 8.4,
+            "text": "\u2014"
+          },
+          {
+            "abs_pt": 4.61,
+            "dy": 4.61,
+            "size": 8.4,
+            "text": "\u0000 35,55,712.00"
+          },
+          {
+            "abs_pt": 4.61,
+            "dy": 4.61,
+            "size": 8.4,
+            "text": "\u0000 4,26,685.44"
+          },
+          {
+            "abs_pt": 4.61,
+            "dy": 4.61,
+            "size": 8.4,
+            "text": "\u0000 39,82,397.44"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 8.4,
+            "text": "April 2025"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 8.4,
+            "text": "18"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 8.4,
+            "text": "1,84,240"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 8.4,
+            "text": "\u0000 6.40"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 8.4,
+            "text": "\u0000 11,79,136.00"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 8.4,
+            "text": "\u0000 1,41,496.32"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 8.4,
+            "text": "\u0000 13,20,632.32"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 8.4,
+            "text": "May 2025"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 8.4,
+            "text": "22"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 8.4,
+            "text": "2,08,460"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 8.4,
+            "text": "\u0000 6.40"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 8.4,
+            "text": "\u0000 13,34,144.00"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 8.4,
+            "text": "\u0000 1,60,097.28"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 8.4,
+            "text": "\u0000 14,94,241.28"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 8.4,
+            "text": "June 2025"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 8.4,
+            "text": "16"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 8.4,
+            "text": "1,62,880"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 8.4,
+            "text": "\u0000 6.40"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 8.4,
+            "text": "\u0000 10,42,432.00"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 8.4,
+            "text": "\u0000 1,25,091.84"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 8.4,
+            "text": "\u0000 11,67,523.84"
+          },
+          {
+            "abs_pt": 3.01,
+            "dy": 3.01,
+            "size": 8.4,
+            "text": "Month"
+          },
+          {
+            "abs_pt": 3.01,
+            "dy": 3.01,
+            "size": 8.4,
+            "text": "Lots"
+          },
+          {
+            "abs_pt": 3.01,
+            "dy": 3.01,
+            "size": 8.4,
+            "text": "Metres processed"
+          },
+          {
+            "abs_pt": 3.01,
+            "dy": 3.01,
+            "size": 8.4,
+            "text": "Amount"
+          },
+          {
+            "abs_pt": 3.01,
+            "dy": 3.01,
+            "size": 8.4,
+            "text": "GST @ 12%"
+          },
+          {
+            "abs_pt": 3.01,
+            "dy": 3.01,
+            "size": 8.4,
+            "text": "Invoice value"
           }
         ]
       }
@@ -267,5 +474,5 @@
   },
   "document": "79_inr_indian_digit_grouping_table",
   "source_file": "/scratch/work/p2w/corpus/79_inr_indian_digit_grouping_table.pdf",
-  "render_file": "/scratch/tmp/lo-one-dt7_uk9m/79_inr_indian_digit_grouping_table.pdf"
+  "render_file": "/scratch/tmp/lo-one-i7d5n6b8/79_inr_indian_digit_grouping_table.pdf"
 }

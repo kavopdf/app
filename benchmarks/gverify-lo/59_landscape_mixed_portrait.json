@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/59_landscape_mixed_portrait.pdf",
-  "render": "/scratch/tmp/lo-one-brdensnd/59_landscape_mixed_portrait.pdf",
+  "render": "/scratch/tmp/lo-one-77siwaqq/59_landscape_mixed_portrait.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -71,6 +71,159 @@
             "every_run_out": false,
             "worst_pt": 4.24,
             "worst_over_tolerance": 1.43
+          }
+        ],
+        "n_out": 25,
+        "out_runs": [
+          {
+            "abs_pt": 4.24,
+            "dy": 4.24,
+            "size": 8.5,
+            "text": "Sludge drying bed"
+          },
+          {
+            "abs_pt": 4.24,
+            "dy": 4.24,
+            "size": 8.5,
+            "text": "6.0 m x 4.0 m (4 beds)"
+          },
+          {
+            "abs_pt": 4.24,
+            "dy": 4.24,
+            "size": 8.5,
+            "text": "\u2014"
+          },
+          {
+            "abs_pt": 4.24,
+            "dy": 4.24,
+            "size": 8.5,
+            "text": "\u2014"
+          },
+          {
+            "abs_pt": 4.24,
+            "dy": 4.24,
+            "size": 8.5,
+            "text": "\u2014"
+          },
+          {
+            "abs_pt": 3.44,
+            "dy": 3.44,
+            "size": 8.5,
+            "text": "Inlet chamber"
+          },
+          {
+            "abs_pt": 3.44,
+            "dy": 3.44,
+            "size": 8.5,
+            "text": "2.4 m x 1.8 m x 2.1 m"
+          },
+          {
+            "abs_pt": 3.44,
+            "dy": 3.44,
+            "size": 8.5,
+            "text": "18 min"
+          },
+          {
+            "abs_pt": 3.44,
+            "dy": 3.44,
+            "size": 8.5,
+            "text": "15 min"
+          },
+          {
+            "abs_pt": 3.44,
+            "dy": 3.44,
+            "size": 8.5,
+            "text": "17 min"
+          },
+          {
+            "abs_pt": 3.44,
+            "dy": 3.44,
+            "size": 8.5,
+            "text": "Equalisation tank"
+          },
+          {
+            "abs_pt": 3.44,
+            "dy": 3.44,
+            "size": 8.5,
+            "text": "9.0 m x 6.0 m x 3.5 m"
+          },
+          {
+            "abs_pt": 3.44,
+            "dy": 3.44,
+            "size": 8.5,
+            "text": "7.6 h"
+          },
+          {
+            "abs_pt": 3.44,
+            "dy": 3.44,
+            "size": 8.5,
+            "text": "8 h"
+          },
+          {
+            "abs_pt": 3.44,
+            "dy": 3.44,
+            "size": 8.5,
+            "text": "7.4 h"
+          },
+          {
+            "abs_pt": 3.44,
+            "dy": 3.44,
+            "size": 8.5,
+            "text": "SBR basin 1"
+          },
+          {
+            "abs_pt": 3.44,
+            "dy": 3.44,
+            "size": 8.5,
+            "text": "12.0 m x 8.0 m x 4.5 m"
+          },
+          {
+            "abs_pt": 3.44,
+            "dy": 3.44,
+            "size": 8.5,
+            "text": "11.2 h"
+          },
+          {
+            "abs_pt": 3.44,
+            "dy": 3.44,
+            "size": 8.5,
+            "text": "10 h"
+          },
+          {
+            "abs_pt": 3.44,
+            "dy": 3.44,
+            "size": 8.5,
+            "text": "11.0 h"
+          },
+          {
+            "abs_pt": 3.44,
+            "dy": 3.44,
+            "size": 8.5,
+            "text": "SBR basin 2"
+          },
+          {
+            "abs_pt": 3.44,
+            "dy": 3.44,
+            "size": 8.5,
+            "text": "12.0 m x 8.0 m x 4.5 m"
+          },
+          {
+            "abs_pt": 3.44,
+            "dy": 3.44,
+            "size": 8.5,
+            "text": "11.2 h"
+          },
+          {
+            "abs_pt": 3.44,
+            "dy": 3.44,
+            "size": 8.5,
+            "text": "10 h"
+          },
+          {
+            "abs_pt": 3.44,
+            "dy": 3.44,
+            "size": 8.5,
+            "text": "11.4 h"
           }
         ]
       }
@@ -267,5 +420,5 @@
   },
   "document": "59_landscape_mixed_portrait",
   "source_file": "/scratch/work/p2w/corpus/59_landscape_mixed_portrait.pdf",
-  "render_file": "/scratch/tmp/lo-one-brdensnd/59_landscape_mixed_portrait.pdf"
+  "render_file": "/scratch/tmp/lo-one-77siwaqq/59_landscape_mixed_portrait.pdf"
 }

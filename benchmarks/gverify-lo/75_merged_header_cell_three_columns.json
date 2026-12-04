@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/75_merged_header_cell_three_columns.pdf",
-  "render": "/scratch/tmp/lo-one-5qrjytig/75_merged_header_cell_three_columns.pdf",
+  "render": "/scratch/tmp/lo-one-o6llh9zv/75_merged_header_cell_three_columns.pdf",
   "passed": 43,
   "total": 47,
   "failed": [
@@ -9,7 +9,7 @@
     "64_table_span_across",
     "65_table_span_down"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -73,6 +73,249 @@
             "every_run_out": false,
             "worst_pt": 11.41,
             "worst_over_tolerance": 4.07
+          }
+        ],
+        "n_out": 46,
+        "out_runs": [
+          {
+            "abs_pt": 11.41,
+            "dy": 11.41,
+            "size": 8.0,
+            "text": "Breakdowns"
+          },
+          {
+            "abs_pt": 8.41,
+            "dy": 8.41,
+            "size": 8.5,
+            "text": "Banashankari"
+          },
+          {
+            "abs_pt": 8.41,
+            "dy": 8.41,
+            "size": 8.5,
+            "text": "1,142"
+          },
+          {
+            "abs_pt": 8.41,
+            "dy": 8.41,
+            "size": 8.5,
+            "text": "3,88,460"
+          },
+          {
+            "abs_pt": 8.41,
+            "dy": 8.41,
+            "size": 8.5,
+            "text": "762.18"
+          },
+          {
+            "abs_pt": 8.41,
+            "dy": 8.41,
+            "size": 8.5,
+            "text": "112"
+          },
+          {
+            "abs_pt": 8.41,
+            "dy": 8.41,
+            "size": 8.5,
+            "text": "29"
+          },
+          {
+            "abs_pt": 7.91,
+            "dy": 7.91,
+            "size": 8.5,
+            "text": "Hebbal"
+          },
+          {
+            "abs_pt": 7.91,
+            "dy": 7.91,
+            "size": 8.5,
+            "text": "1,318"
+          },
+          {
+            "abs_pt": 7.91,
+            "dy": 7.91,
+            "size": 8.5,
+            "text": "4,48,120"
+          },
+          {
+            "abs_pt": 7.91,
+            "dy": 7.91,
+            "size": 8.5,
+            "text": "884.62"
+          },
+          {
+            "abs_pt": 7.91,
+            "dy": 7.91,
+            "size": 8.5,
+            "text": "126"
+          },
+          {
+            "abs_pt": 7.91,
+            "dy": 7.91,
+            "size": 8.5,
+            "text": "47"
+          },
+          {
+            "abs_pt": 7.41,
+            "dy": 7.41,
+            "size": 8.5,
+            "text": "Kengeri"
+          },
+          {
+            "abs_pt": 7.41,
+            "dy": 7.41,
+            "size": 8.5,
+            "text": "1,206"
+          },
+          {
+            "abs_pt": 7.41,
+            "dy": 7.41,
+            "size": 8.5,
+            "text": "4,12,880"
+          },
+          {
+            "abs_pt": 7.41,
+            "dy": 7.41,
+            "size": 8.5,
+            "text": "812.36"
+          },
+          {
+            "abs_pt": 7.41,
+            "dy": 7.41,
+            "size": 8.5,
+            "text": "118"
+          },
+          {
+            "abs_pt": 7.41,
+            "dy": 7.41,
+            "size": 8.5,
+            "text": "34"
+          },
+          {
+            "abs_pt": 6.91,
+            "dy": 6.91,
+            "size": 8.5,
+            "text": "Shanthinagar"
+          },
+          {
+            "abs_pt": 6.91,
+            "dy": 6.91,
+            "size": 8.5,
+            "text": "1,484"
+          },
+          {
+            "abs_pt": 6.91,
+            "dy": 6.91,
+            "size": 8.5,
+            "text": "4,98,640"
+          },
+          {
+            "abs_pt": 6.91,
+            "dy": 6.91,
+            "size": 8.5,
+            "text": "986.44"
+          },
+          {
+            "abs_pt": 6.91,
+            "dy": 6.91,
+            "size": 8.5,
+            "text": "142"
+          },
+          {
+            "abs_pt": 6.91,
+            "dy": 6.91,
+            "size": 8.5,
+            "text": "51"
+          },
+          {
+            "abs_pt": 6.41,
+            "dy": 6.41,
+            "size": 8.5,
+            "text": "Jayanagar"
+          },
+          {
+            "abs_pt": 6.41,
+            "dy": 6.41,
+            "size": 8.5,
+            "text": "1,610"
+          },
+          {
+            "abs_pt": 6.41,
+            "dy": 6.41,
+            "size": 8.5,
+            "text": "5,48,220"
+          },
+          {
+            "abs_pt": 6.41,
+            "dy": 6.41,
+            "size": 8.5,
+            "text": "1,092.18"
+          },
+          {
+            "abs_pt": 6.41,
+            "dy": 6.41,
+            "size": 8.5,
+            "text": "156"
+          },
+          {
+            "abs_pt": 6.41,
+            "dy": 6.41,
+            "size": 8.5,
+            "text": "38"
+          },
+          {
+            "abs_pt": 5.91,
+            "dy": 5.91,
+            "size": 8.5,
+            "text": "Yeshwanthpur"
+          },
+          {
+            "abs_pt": 5.91,
+            "dy": 5.91,
+            "size": 8.5,
+            "text": "1,842"
+          },
+          {
+            "abs_pt": 5.91,
+            "dy": 5.91,
+            "size": 8.5,
+            "text": "6,42,180"
+          },
+          {
+            "abs_pt": 5.91,
+            "dy": 5.91,
+            "size": 8.5,
+            "text": "1,284.42"
+          },
+          {
+            "abs_pt": 5.91,
+            "dy": 5.91,
+            "size": 8.5,
+            "text": "184"
+          },
+          {
+            "abs_pt": 5.91,
+            "dy": 5.91,
+            "size": 8.5,
+            "text": "42"
+          },
+          {
+            "abs_pt": 5.31,
+            "dy": 5.31,
+            "size": 8.5,
+            "text": "The header cell marked SCHEDULED spans t"
+          },
+          {
+            "abs_pt": 5.31,
+            "dy": 5.31,
+            "size": 9.0,
+            "text": "Chief Traffic Manager"
+          },
+          {
+            "abs_pt": 5.31,
+            "dy": 5.31,
+            "size": 8.5,
+            "text": "are merged vertically across the two hea"
           }
         ]
       }
@@ -294,5 +537,5 @@
   },
   "document": "75_merged_header_cell_three_columns",
   "source_file": "/scratch/work/p2w/corpus/75_merged_header_cell_three_columns.pdf",
-  "render_file": "/scratch/tmp/lo-one-5qrjytig/75_merged_header_cell_three_columns.pdf"
+  "render_file": "/scratch/tmp/lo-one-o6llh9zv/75_merged_header_cell_three_columns.pdf"
 }

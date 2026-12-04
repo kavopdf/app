@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/50_invoice_coloured_total_row.pdf",
-  "render": "/scratch/tmp/lo-one-o_uwlcu5/50_invoice_coloured_total_row.pdf",
+  "render": "/scratch/tmp/lo-one-3pzqrn5y/50_invoice_coloured_total_row.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -8,7 +8,7 @@
     "59_shape_anchor",
     "60_text_column_right_edge"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -72,6 +72,99 @@
             "every_run_out": false,
             "worst_pt": 3.91,
             "worst_over_tolerance": 1.24
+          }
+        ],
+        "n_out": 15,
+        "out_runs": [
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "Sl"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "Description"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "Qty"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "Rate"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "Amount"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "3"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "Ball point pen, blue, pack of ten"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "90"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "95.00"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "8,550.00"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "4"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "White board marker, pack of four"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "40"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "148.00"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "5,920.00"
           }
         ]
       }
@@ -268,5 +361,5 @@
   },
   "document": "50_invoice_coloured_total_row",
   "source_file": "/scratch/work/p2w/corpus/50_invoice_coloured_total_row.pdf",
-  "render_file": "/scratch/tmp/lo-one-o_uwlcu5/50_invoice_coloured_total_row.pdf"
+  "render_file": "/scratch/tmp/lo-one-3pzqrn5y/50_invoice_coloured_total_row.pdf"
 }

@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/68_journal_wide_table_spanning.pdf",
-  "render": "/scratch/tmp/lo-one-97sdtm5y/68_journal_wide_table_spanning.pdf",
+  "render": "/scratch/tmp/lo-one-9kyqrvpo/68_journal_wide_table_spanning.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -70,6 +70,81 @@
             "every_run_out": false,
             "worst_pt": 3.32,
             "worst_over_tolerance": 1.25
+          }
+        ],
+        "n_out": 12,
+        "out_runs": [
+          {
+            "abs_pt": 3.32,
+            "dy": -3.32,
+            "size": 8.8,
+            "text": "consecutive years."
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": -3.3,
+            "size": 8.8,
+            "text": "in loss fell steadily, though nine socie"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": -3.3,
+            "size": 8.8,
+            "text": "both columns of the page."
+          },
+          {
+            "abs_pt": 3.29,
+            "dy": -3.29,
+            "size": 8.0,
+            "text": "Table 1. Performance indicators of funct"
+          },
+          {
+            "abs_pt": 3.29,
+            "dy": -3.29,
+            "size": 7.5,
+            "text": "Karnataka Journal of Co-operation  \u2022  Vo"
+          },
+          {
+            "abs_pt": 3.29,
+            "dy": -3.29,
+            "size": 7.5,
+            "text": "Page 1"
+          },
+          {
+            "abs_pt": 3.28,
+            "dy": -3.28,
+            "size": 8.8,
+            "text": "average quantity supplied per member. Th"
+          },
+          {
+            "abs_pt": 3.28,
+            "dy": -3.28,
+            "size": 8.8,
+            "text": "change in the product mix towards cow mi"
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": -3.26,
+            "size": 8.8,
+            "text": "of the growth in membership, indicating "
+          },
+          {
+            "abs_pt": 3.26,
+            "dy": -3.26,
+            "size": 8.8,
+            "text": "reflecting both the revision of the proc"
+          },
+          {
+            "abs_pt": 3.24,
+            "dy": -3.24,
+            "size": 8.8,
+            "text": "Procurement grew at a compound rate of 8"
+          },
+          {
+            "abs_pt": 3.24,
+            "dy": -3.24,
+            "size": 8.8,
+            "text": "Realisation per litre improved in every "
           }
         ]
       }
@@ -266,5 +341,5 @@
   },
   "document": "68_journal_wide_table_spanning",
   "source_file": "/scratch/work/p2w/corpus/68_journal_wide_table_spanning.pdf",
-  "render_file": "/scratch/tmp/lo-one-97sdtm5y/68_journal_wide_table_spanning.pdf"
+  "render_file": "/scratch/tmp/lo-one-9kyqrvpo/68_journal_wide_table_spanning.pdf"
 }

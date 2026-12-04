@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/72_bank_statement_no_rules_right_amounts.pdf",
-  "render": "/scratch/tmp/lo-one-cwah6hbb/72_bank_statement_no_rules_right_amounts.pdf",
+  "render": "/scratch/tmp/lo-one-_wyk0dql/72_bank_statement_no_rules_right_amounts.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -70,6 +70,39 @@
             "every_run_out": false,
             "worst_pt": 4.31,
             "worst_over_tolerance": 1.45
+          }
+        ],
+        "n_out": 5,
+        "out_runs": [
+          {
+            "abs_pt": 4.31,
+            "dy": 4.31,
+            "size": 8.5,
+            "text": "Date"
+          },
+          {
+            "abs_pt": 4.31,
+            "dy": 4.31,
+            "size": 8.5,
+            "text": "Particulars"
+          },
+          {
+            "abs_pt": 4.31,
+            "dy": 4.31,
+            "size": 8.5,
+            "text": "Debit"
+          },
+          {
+            "abs_pt": 4.31,
+            "dy": 4.31,
+            "size": 8.5,
+            "text": "Credit"
+          },
+          {
+            "abs_pt": 4.31,
+            "dy": 4.31,
+            "size": 8.5,
+            "text": "Balance"
           }
         ]
       }
@@ -266,5 +299,5 @@
   },
   "document": "72_bank_statement_no_rules_right_amounts",
   "source_file": "/scratch/work/p2w/corpus/72_bank_statement_no_rules_right_amounts.pdf",
-  "render_file": "/scratch/tmp/lo-one-cwah6hbb/72_bank_statement_no_rules_right_amounts.pdf"
+  "render_file": "/scratch/tmp/lo-one-_wyk0dql/72_bank_statement_no_rules_right_amounts.pdf"
 }

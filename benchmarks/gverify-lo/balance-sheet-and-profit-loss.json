@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/balance-sheet-and-profit-loss.pdf",
-  "render": "/scratch/tmp/lo-one-mkjxetxo/balance-sheet-and-profit-loss.pdf",
+  "render": "/scratch/tmp/lo-one-swm9w45w/balance-sheet-and-profit-loss.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": -5.0,
-        "worst_dy": 11.5,
+        "worst_dy": 12.3,
         "med_dx": 0.6,
         "bad_pages": [
           0,
@@ -69,8 +69,8 @@
             "n_out": 61,
             "budget": 5,
             "every_run_out": false,
-            "worst_pt": 11.51,
-            "worst_over_tolerance": 5.12
+            "worst_pt": 12.27,
+            "worst_over_tolerance": 5.48
           },
           {
             "page": 2,
@@ -78,8 +78,251 @@
             "n_out": 59,
             "budget": 5,
             "every_run_out": false,
-            "worst_pt": 10.01,
-            "worst_over_tolerance": 4.45
+            "worst_pt": 10.51,
+            "worst_over_tolerance": 4.67
+          }
+        ],
+        "n_out": 120,
+        "out_runs": [
+          {
+            "abs_pt": 12.27,
+            "dy": -12.27,
+            "size": 6.4,
+            "text": "Orbit Polymers Pvt. Ltd.  \u00b7  Annual repo"
+          },
+          {
+            "abs_pt": 12.27,
+            "dy": -12.27,
+            "size": 6.4,
+            "text": "Page 1 of 2"
+          },
+          {
+            "abs_pt": 12.21,
+            "dy": -12.21,
+            "size": 7.2,
+            "text": "    Total"
+          },
+          {
+            "abs_pt": 12.21,
+            "dy": -12.21,
+            "size": 7.2,
+            "text": "5,398.33"
+          },
+          {
+            "abs_pt": 12.21,
+            "dy": -12.21,
+            "size": 7.2,
+            "text": "5,077.19"
+          },
+          {
+            "abs_pt": 12.21,
+            "dy": -12.21,
+            "size": 6.6,
+            "text": "Significant accounting policies and note"
+          },
+          {
+            "abs_pt": 11.71,
+            "dy": -11.71,
+            "size": 7.2,
+            "text": "    (d) Other current assets"
+          },
+          {
+            "abs_pt": 11.71,
+            "dy": -11.71,
+            "size": 7.2,
+            "text": "16"
+          },
+          {
+            "abs_pt": 11.71,
+            "dy": -11.71,
+            "size": 7.2,
+            "text": "94.38"
+          },
+          {
+            "abs_pt": 11.71,
+            "dy": -11.71,
+            "size": 7.2,
+            "text": "90.95"
+          },
+          {
+            "abs_pt": 11.01,
+            "dy": -11.01,
+            "size": 7.2,
+            "text": "    (c) Cash and cash equivalents"
+          },
+          {
+            "abs_pt": 11.01,
+            "dy": -11.01,
+            "size": 7.2,
+            "text": "15"
+          },
+          {
+            "abs_pt": 11.01,
+            "dy": -11.01,
+            "size": 7.2,
+            "text": "192.55"
+          },
+          {
+            "abs_pt": 11.01,
+            "dy": -11.01,
+            "size": 7.2,
+            "text": "174.28"
+          },
+          {
+            "abs_pt": 10.51,
+            "dy": -10.51,
+            "size": 7.2,
+            "text": "    (b) Trade receivables"
+          },
+          {
+            "abs_pt": 10.51,
+            "dy": -10.51,
+            "size": 7.2,
+            "text": "14"
+          },
+          {
+            "abs_pt": 10.51,
+            "dy": -10.51,
+            "size": 7.2,
+            "text": "1,268.40"
+          },
+          {
+            "abs_pt": 10.51,
+            "dy": -10.51,
+            "size": 7.2,
+            "text": "1,051.06"
+          },
+          {
+            "abs_pt": 10.51,
+            "dy": -10.51,
+            "size": 7.2,
+            "text": "X.  Earnings per equity share (Rs)"
+          },
+          {
+            "abs_pt": 10.51,
+            "dy": -10.51,
+            "size": 7.2,
+            "text": "24"
+          },
+          {
+            "abs_pt": 10.51,
+            "dy": -10.51,
+            "size": 7.2,
+            "text": "32.87"
+          },
+          {
+            "abs_pt": 10.51,
+            "dy": -10.51,
+            "size": 7.2,
+            "text": "18.41"
+          },
+          {
+            "abs_pt": 10.51,
+            "dy": -10.51,
+            "size": 6.6,
+            "text": "The accompanying notes are an integral p"
+          },
+          {
+            "abs_pt": 10.51,
+            "dy": -10.51,
+            "size": 6.8,
+            "text": "As per our report of even date attached."
+          },
+          {
+            "abs_pt": 10.51,
+            "dy": -10.51,
+            "size": 7.0,
+            "text": "For S. Krishnan & Associates"
+          },
+          {
+            "abs_pt": 10.51,
+            "dy": -10.51,
+            "size": 7.0,
+            "text": "For and on behalf of the Board"
+          },
+          {
+            "abs_pt": 10.51,
+            "dy": -10.51,
+            "size": 6.6,
+            "text": "Chartered Accountants  \u00b7  ICAI Reg. no. "
+          },
+          {
+            "abs_pt": 10.51,
+            "dy": -10.51,
+            "size": 6.6,
+            "text": "A. Kulkarni, Managing Director  \u00b7  S. De"
+          },
+          {
+            "abs_pt": 10.47,
+            "dy": -10.47,
+            "size": 6.4,
+            "text": "Orbit Polymers Pvt. Ltd.  \u00b7  Annual repo"
+          },
+          {
+            "abs_pt": 10.47,
+            "dy": -10.47,
+            "size": 6.4,
+            "text": "Page 2 of 2"
+          },
+          {
+            "abs_pt": 10.01,
+            "dy": -10.01,
+            "size": 7.2,
+            "text": "    (a) Inventories"
+          },
+          {
+            "abs_pt": 10.01,
+            "dy": -10.01,
+            "size": 7.2,
+            "text": "13"
+          },
+          {
+            "abs_pt": 10.01,
+            "dy": -10.01,
+            "size": 7.2,
+            "text": "1,486.16"
+          },
+          {
+            "abs_pt": 10.01,
+            "dy": -10.01,
+            "size": 7.2,
+            "text": "1,301.44"
+          },
+          {
+            "abs_pt": 10.01,
+            "dy": -10.01,
+            "size": 7.2,
+            "text": "IX.  Total comprehensive income"
+          },
+          {
+            "abs_pt": 10.01,
+            "dy": -10.01,
+            "size": 7.2,
+            "text": "604.06"
+          },
+          {
+            "abs_pt": 10.01,
+            "dy": -10.01,
+            "size": 7.2,
+            "text": "323.22"
+          },
+          {
+            "abs_pt": 9.21,
+            "dy": -9.21,
+            "size": 7.2,
+            "text": "2.  Current assets"
+          },
+          {
+            "abs_pt": 9.21,
+            "dy": -9.21,
+            "size": 7.2,
+            "text": "VIII.  Other comprehensive income"
+          },
+          {
+            "abs_pt": 9.21,
+            "dy": -9.21,
+            "size": 7.2,
+            "text": "12.44"
           }
         ]
       }
@@ -301,5 +544,5 @@
   },
   "document": "balance-sheet-and-profit-loss",
   "source_file": "/scratch/work/p2w/corpus/balance-sheet-and-profit-loss.pdf",
-  "render_file": "/scratch/tmp/lo-one-mkjxetxo/balance-sheet-and-profit-loss.pdf"
+  "render_file": "/scratch/tmp/lo-one-swm9w45w/balance-sheet-and-profit-loss.pdf"
 }
