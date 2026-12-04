@@ -1,5 +1,3 @@
-| 01 Dec 09:42 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 01 Dec 09:10 | baseline | slot claimed - baseline running |
 | 01 Dec 11:04 | fixer | attempt t12_word_invention -> kept (1/? moved) |
 | 01 Dec 11:05 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 01 Dec 11:21 | fixer | slot claimed - fixer running |
@@ -198,3 +196,6 @@
 | 04 Dec 17:10 | baseline | slot claimed - baseline running |
 | 04 Dec 17:54 | fixer | slot claimed - fixer running |
 | 04 Dec 18:30 | fixer | attempt 18_displacement -> lead (0/? moved) |
+| 04 Dec 18:33 | fixer | attempt 60_text_column_right_edge -> reverted (0/? moved) |
+| 04 Dec 18:34 | fixer | attempt 18_displacement -> reverted (0/? moved) |
+| 04 Dec 18:34 | fixer | slot FORCED released - see INCIDENTS.md for why |

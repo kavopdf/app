@@ -460,20 +460,9 @@
   ]
  },
  "18_displacement": {
-  "attempts": 241,
+  "attempts": 242,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-04 03:40",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "Two engine arms built and scored in Google via probe-docx.sh. Arm 1 (shortfall in w:after, text on the page's own baseline) fixes 18_displacement on bus-timetable in Google (18 fails -> passes) but ex",
-    "total": null
-   },
    {
     "at": "2026-12-04 03:41",
     "changed": {
@@ -696,6 +685,18 @@
     "outcome": "lead",
     "reason": "Sub-floor hairline unclamp refuted in Google on 303_discharge_summary: n_out 4/worst 3.05 -> 4/3.04. The residual is a 3.04 pt block (signature line), not the 0.069 em drift. Finding 04_cB-02 committe",
     "total": null
+   },
+   {
+    "at": "2026-12-04 18:30",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: bound a table's cumulative row excess, with a row-class ceiling"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "w:trHeight bucket snap (laid=round(d/0.75+1)*0.75) cleans 303/325/71 in Google (47/47,47/47,42/42) but costs 72 in Google (share@5px 3.18->7.37), so it cannot land in this form. Next: table-level pre-",
+    "total": null
    }
   ],
   "last": null,
@@ -755,13 +756,14 @@
    "lead",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
   "parked_at": "02 Dec 10:27",
   "ratchet_at": "04 Dec 11:32",
   "ratchet_docs": 21,
-  "reason": "Sub-floor hairline unclamp refuted in Google on 303_discharge_summary: n_out 4/worst 3.05 -> 4/3.04. The residual is a 3.04 pt block (signature line), not the 0.069 em drift. Finding 04_cB-02 committed.",
+  "reason": "w:trHeight bucket snap (laid=round(d/0.75+1)*0.75) cleans 303/325/71 in Google (47/47,47/47,42/42) but costs 72 in Google (share@5px 3.18->7.37), so it cannot land in this form. Next: table-level pre-pass, take the pitch rung only where the table has more than one pitch-bound row.",
   "reasons": [
    "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
    "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
@@ -815,7 +817,8 @@
    "measured the laid-height law exactly on four tables (laid_pt = (round(declared/0.75)+1)*0.75) and swept the declaration on 320 table 1 in six Google arms; the snap patch that inverts the law takes 320 from n_out 54 to 9 and 303's 18_displacement to 0 but breaks 341 (194 -> 302, worst 239 pt) and swaps 59_shape_anchor on 303, so it was refused and saved as a .patch; 320's pitch 14.0 is not on the 0.75 grid, so no per-table constant can finish it",
    "12 documents that had no Google verdict on this engine were measured: 4 came back 47/47 (electricity-bill +20.5 share5, mobile-bill, invoice-line-items-qty-rate-amount, insurance-policy-schedule) and 8 fail, 18_displacement in 7 of the 8. No engine lever applied, so 0 moved - the measurement says the share5 regression list is a LibreOffice artifact and pending.py now sorts a Google-clean rise last.",
    "spacer spend = min(want, max(0.70*want, room)) measured in Google on 5 solo-18 documents: 403 worst 10.57->8.44 pt (-2.13), four unchanged; refused by the w:before-any construct gate at 21614 vs mark 21602, reverted",
-   "Sub-floor hairline unclamp refuted in Google on 303_discharge_summary: n_out 4/worst 3.05 -> 4/3.04. The residual is a 3.04 pt block (signature line), not the 0.069 em drift. Finding 04_cB-02 committed."
+   "Sub-floor hairline unclamp refuted in Google on 303_discharge_summary: n_out 4/worst 3.05 -> 4/3.04. The residual is a 3.04 pt block (signature line), not the 0.069 em drift. Finding 04_cB-02 committed.",
+   "w:trHeight bucket snap (laid=round(d/0.75+1)*0.75) cleans 303/325/71 in Google (47/47,47/47,42/42) but costs 72 in Google (share@5px 3.18->7.37), so it cannot land in this form. Next: table-level pre-pass, take the pitch rung only where the table has more than one pitch-bound row."
   ],
   "status": "PARKED"
  },
@@ -1411,20 +1414,9 @@
   ]
  },
  "60_text_column_right_edge": {
-  "attempts": 44,
+  "attempts": 45,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-29 18:12",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "release: fixer frees the slot"
-    },
-    "moved": null,
-    "outcome": "error",
-    "reason": "Right-tab pin (w:tab w:val=right at source edge) REFUTED in Google on 302_radiology_report: 41/42->39/42, body-col edge 478.1->440.4 pt (wrong way), 17 U+200B spans, last word wraps; 17_matched_runs 3",
-    "total": null
-   },
    {
     "at": "2026-11-30 18:34",
     "changed": {
@@ -1641,6 +1633,18 @@
     "outcome": "kept",
     "reason": "Corpus ratchet with the widened guard in the tree: regress.py --check compared all 243 converted documents in both formats and reported no document worse and no new debt, google-safe clean. The guard ",
     "total": null
+   },
+   {
+    "at": "2026-12-04 18:33",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: bound a table's cumulative row excess, with a row-class ceiling"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "DejaVu Serif->Verdana rFonts rename: across 12 documents 0 gain a check and 7 lose one; 53_embedded_faces charges the declared name, and 3 of the 7 losses are on pixel-identical Google exports. Refute",
+    "total": null
    }
   ],
   "last": null,
@@ -1659,11 +1663,12 @@
    "kept",
    "kept",
    "kept",
-   "kept"
+   "kept",
+   "reverted"
   ],
   "ratchet_at": "04 Dec 10:27",
   "ratchet_docs": 243,
-  "reason": "Corpus ratchet with the widened guard in the tree: regress.py --check compared all 243 converted documents in both formats and reported no document worse and no new debt, google-safe clean. The guard can only replace a 60 conviction with a pass, so the ratchet cannot hide a regression in it.",
+  "reason": "DejaVu Serif->Verdana rFonts rename: across 12 documents 0 gain a check and 7 lose one; 53_embedded_faces charges the declared name, and 3 of the 7 losses are on pixel-identical Google exports. Refuted in Google, not blocked.",
   "reasons": [
    "68 of 214 source PDFs are set in DejaVu faces Google Docs does not carry; the .docx declares DejaVuSerif faithfully and Google substitutes ArialMT, rendering the same words with the same breaks 15.2% narrower (313_power_of_attorney: source max right 538.6 pt vs Google 480.1 pt, 30 of 30 line texts identical). 60_text_column_right_edge is therefore RIGHT, not a false positive, and 29 of its 48 corpus-wide failures are inside the 68. The w:spacing compensation was built and measured in Google and is byte-identically ignored (480.1 before and after; google_safe.py:78 already lists w:spacing-letter). Next: one-document test of a metric-twin face, then embedded font. See FINDINGS/DEJAVU-FACE-GOOGLE-SUBSTITUTES-02DEC-relay.md",
    "Rebuilt the uncommitted 01 Dec dejavuserif->Libre Baskerville rename; measured live in Google on 313 and 321, both 41/42 -> 42/42 (max right edge 480.1 -> 544.8 / 538.7 pt, 30/30 and 34/34 line texts identical). Not committed: benchmarks/p2w.py scores an engine built from /scratch/work/p2w/repo, a stale clone, so the docx score table cannot be earned on the patched tree. Fix identified: P2W_ENGINE_SRC=/scratch/work/CS. Patch at PATCHES/DEJAVU-SERIF-LIBRE-BASKERVILLE-02DEC.patch.",
@@ -1676,7 +1681,8 @@
    "60 convicted documents for the typeface Google substitutes: the .docx declares DejaVuSerif, Google draws ArialMT, every line in the column scales by one ratio. Guard requires an undeclared face, a uniform per-face ratio and the widest line where that ratio puts it. 302 41/42->42/42, 370 46/47->47/47, 316 46/47->47/47 in Google; 313 still fails on a 0.288 spread.",
    "Blast radius of the face-substitution guard on six more 60-failing documents, measured in Google on the engine's own output: 321 41/42->42/42 (CLEAN), 335 45/47->46/47, 340 45/47->41/42, 317 45/47->41/42, 343 45/47->41/42, 301 unchanged (guard refused - 60 still fails there, as it does on 313). Seven documents now pass 60 that did not; four of them are clean outright.",
    "The guard's p10-p90 spread test read glyph mix and source justification as a wrap. Replaced with the widest line's own ratio against its face group's median (prediction still uses the median). 313_power_of_attorney 41/42 -> 42/42 in Google on the engine's own output; 302 control stays 42/42; 363/341/303/320 unchanged. LibreOffice renders 313 at +1.22 pt from source, so the column never moved - Google substitutes ArialMT for DejaVuSerif.",
-   "Corpus ratchet with the widened guard in the tree: regress.py --check compared all 243 converted documents in both formats and reported no document worse and no new debt, google-safe clean. The guard can only replace a 60 conviction with a pass, so the ratchet cannot hide a regression in it."
+   "Corpus ratchet with the widened guard in the tree: regress.py --check compared all 243 converted documents in both formats and reported no document worse and no new debt, google-safe clean. The guard can only replace a 60 conviction with a pass, so the ratchet cannot hide a regression in it.",
+   "DejaVu Serif->Verdana rFonts rename: across 12 documents 0 gain a check and 7 lose one; 53_embedded_faces charges the declared name, and 3 of the 7 losses are on pixel-identical Google exports. Refuted in Google, not blocked."
   ]
  },
  "61_blank_not_filled": {

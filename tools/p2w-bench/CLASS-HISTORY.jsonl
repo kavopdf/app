@@ -479,3 +479,5 @@
 {"at": "2026-12-04 17:43", "attempt": 27, "class": "t01_word_accuracy", "outcome": "lead", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-04 17:45", "attempt": 28, "class": "t01_word_accuracy", "outcome": "lead", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-04 18:30", "attempt": 242, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
+{"at": "2026-12-04 18:33", "attempt": 45, "class": "60_text_column_right_edge", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
+{"at": "2026-12-04 18:34", "attempt": 243, "class": "18_displacement", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
