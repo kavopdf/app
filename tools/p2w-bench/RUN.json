@@ -1,10 +1,17 @@
 {
  "agents": [],
- "attempts": 4,
- "docs_improved": 0,
+ "attempts": 5,
+ "class": "60_text_column_right_edge",
+ "counted": [
+  [
+   "60_text_column_right_edge",
+   3
+  ]
+ ],
+ "docs_improved": 3,
  "ended": null,
  "ended_ts": null,
- "kept": 0,
+ "kept": 1,
  "started": "08:48",
  "started_ts": 1796354334.0184188,
  "window_for_claim": 1796354334.0184188

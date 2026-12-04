@@ -4239,3 +4239,8 @@
 {"t": 1796356457.6601636, "ist": "09:24:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796356467.8001397, "ist": "09:24:27", "ev": "beat", "d": "committing the check-60 face-substitution guard"}
 {"t": 1796356477.8170729, "ist": "09:24:37", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796356480.690753, "ist": "09:24:40", "ev": "attempt", "d": "60_text_column_right_edge -> kept"}
+{"t": 1796356480.8144221, "ist": "09:24:40", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796356480.9065838, "ist": "09:24:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796356481.5849404, "ist": "09:24:41", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796356681.040703, "ist": "09:28:01", "ev": "beat", "d": "attempt.py: recording an attempt"}
