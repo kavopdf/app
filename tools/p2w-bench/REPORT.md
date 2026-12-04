@@ -49,6 +49,10 @@
 
 ## Why nothing moved, in this run's own words
 
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
+
 > No document moved because no engine change was attempted: the slot went to the instrument that
 > chooses the work. `pending.py` was handing 38 documents to future runs as regressions whose Google
 > render had not lost a check - measured against the last verdict committed before `8fb4f503` (27 Nov),
@@ -78,9 +82,9 @@
 |:--|:--|
 | Slot window | 19:15 → 20:13 · 58 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 83 |
-| Longest silence | **22.0 min** — from 19:34:09, after `attempt.py: recording an attempt` |
-| Silences over 2 min | 6 |
+| Tool beats | 208 |
+| Longest silence | **4.9 min** — from 19:26:57, after `corpus-slice: 130 of 228 converted` |
+| Silences over 2 min | 7 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -88,12 +92,14 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **23 min** | `#########` |
+| build - compiling the engine | **22 min** | `########` |
+| fix - diagnose and change the engine | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **19 min** | `#######` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **30 min** | `############` |
-| other - not attributed to a tool | **3 min** | `#` |
+| report - the report and the chain | **7 min** | `###` |
+| other - not attributed to a tool | **5 min** | `##` |
 
-The unattributed row is 6 distinct beat(s) that matched no phase. They said:
+The unattributed row is 8 distinct beat(s) that matched no phase. They said:
 
 - `corpus rebuild slice (new engine)`
 - `stamping regression table on new engine`
@@ -110,7 +116,7 @@ The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 105 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 106 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

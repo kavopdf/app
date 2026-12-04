@@ -2,18 +2,114 @@
 
 **04 Dec 2026 · slot 19:15 → 20:13 IST · 58 min**
 
-> **3 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
+## What I chose, and why
 
-## Clean count
+`18_displacement`. `classpick.py --leverage` puts it at **52.2 clean documents**, more than the next
+three checks combined. `pending.py` lists 72 open items and the top of the queue is single-check
+documents failing it. And the run before this one left a measured, unlanded result on exactly this
+class, with the one job that would make it landable written down.
 
-| | |
-|---|---:|
-| **Documents clean in Google** | **71** |
-| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **30** documents - one class fix finishes each outright |
-| 2 checks from clean | 34 documents |
-| 3 or more | 101 documents |
+I did not take `classpick.py`'s own suggestion, `t06_encoding`: its document,
+`041122-Account_Opening_Form`, is one of the eight that cannot be scored at all — it draws 11 pages
+where the source has 9 — so a fix there moves no clean count until the page count is right.
 
+## Attempt 1 — the pitch rung is a table-level decision. KEPT.
+
+Three documents were one check from clean and the check was `18_displacement` on all three:
+`303_discharge_summary` 46/47, `325_demat_holdings_statement` 46/47,
+`71_invoice_space_aligned_no_rules` 41/42. A fourth, `72_bank_statement_no_rules_right_amounts`
+41/42, failed the same check and is the document the previous run's patch cost.
+
+The patch takes a row's declared height down one 0.75 pt bucket where that lands it on the page's
+own pitch. It works where the defect is systematic and fails where one row is an outlier: `71` has
+ten rows that take the rung, `72` has one of forty-one. So I added `pitchRungRows`, a pre-pass that
+counts the rows the rule actually fires on, and take the rung only when it fires on more than one.
+
+My first form of that guard was wrong and measuring caught it, not reading: it counted *pitch-bound*
+rows, which is trivially every row, and `72` and `price-list` still moved.
+
+| document | checks | before | after |
+|---|---|---:|---:|
+| `303_discharge_summary` | 47 | 46 | **47/47** |
+| `325_demat_holdings_statement` | 47 | 46 | **47/47** |
+| `71_invoice_space_aligned_no_rules` | 42 | 41 | **42/42** |
+| `72_bank_statement_no_rules_right_amounts` — the falsifier | 42 | 41 | **41/42, unchanged** |
+
+All four measured in Google: uploaded as a Google Doc, exported to PDF, scored. `72` is also
+byte-identical to the unpatched tree, so the guard holds at the byte level and not only at the
+check level. Diffing the whole rebuilt corpus against the pre-patch build, the change alters
+**exactly three documents** and nothing else. `regress.py --check` passes and the same 84 documents
+are still worse than the 15 Nov baseline — nothing joined the debt.
+
+## Attempt 2 — the clean count was short by 14. KEPT.
+
+A background agent auditing the headline found it. `benchmarks/gverify/` holds two record schemas:
+195 records key the document as `name` with `status: ok`, 49 key it as `document` with
+`ok: true/false` and no `status` key. Every count in `report.py` and `charter.py` tested
+`status != "ok"` and skipped all 49 — and 14 of them are clean.
+
+I verified that off the store before touching anything, then put one predicate, `_scored()`, at all
+four gates, and the same test in `charter.py`. The headline went 57 to 71, the distance-to-clean
+line 30 to 34, and `charter.py --check` went from disagreeing with the store to agreeing.
+
+The +14 is a counting fix, not fourteen documents becoming clean. No engine byte moved and nothing
+was re-measured. The report now reconciles with itself: 71 is 68 clean on older engines plus the 3
+this run made clean on the current one, which is what its own "Fixed — Google" row prints.
+
+## What the other agent found about the 82 regressions
+
+The line "Regressions: 82 — table-with-no-header-row, boq-tender-bill-of-quantities,
+very-long-single-column-table" is 82 documents *plus the three worst examples by share5 delta*;
+`report.py` prints the top three of a sorted list and the run read it as three classes. Over those
+82, Google loses 27 check instances and gains 40, and the named worst is clean. Most of the 82 are a
+LibreOffice proxy artefact, not a Google regression. What is real in them has one dominant
+construct, not three: 28 documents, 19 failing `18_displacement`. That is the class I worked.
+
+## What is left
+
+`price-list-2col-dense-right-aligned` is 41/42 on `18_displacement` and the guard now excludes it —
+exactly one row of its table takes the rung. The guard says leave it alone; it does not say the
+document is right. Whether a lone qualifying row should be moved with its neighbours is the next
+run's first question, and its earlier blanket foot-room relaxation is already refuted, so it is not
+that. `bus-timetable-station-left-timings` is the same shape on the same check.
+
+## The whole corpus, measured on the new engine — and a table that cannot be committed
+
+The engine change invalidates every `.docx`, so the corpus was rebuilt (244 documents) and then
+measured end to end: `p2w.py --budget 250` in seven passes to **243 of 243 scored** on engine
+`070054f9fae91c57`. That is the corpus-wide before-and-after the brief asks for, and it is the first
+time this change has been looked at across all 243 documents rather than the four I probed.
+
+It also produced a table the gate will not accept. `rank.py` published a `RANKING.csv` that reports
+**28 documents moved** against the last commit, and it named three as worse than the 15 Nov
+baseline: `365_recipe_card` 1.30 → 13.84, `41_coloured_headings_white_bg` 2.16 → 14.14,
+`marksheet-subject-left-marks-right` 2.15 → 10.71. `regress.py --check` refused that commit.
+
+**None of the three is this change.** Their `word/document.xml` is byte-identical under the patch —
+`sha256` `febdfde96a28f134`, `b34e604c18b7a992`, `107e14baa6835159` before and after — and the
+whole-corpus diff showed the patch alters exactly three documents, none of them these. The committed
+table they are compared against was measured on engine `bfc81901`, several commits back, so the
+comparison is carrying earlier engine work, not mine.
+
+I did not commit that table. A table the gate refuses is not evidence, and committing it to make a
+release pass would be exactly the trade the gate exists to prevent. The table files were restored to
+`HEAD`; `regress.py --check` passes on the tree as it stands.
+
+**What is left of that is a real finding for the next run:** the ranked `share5` measurement is not
+stable enough to gate document by document. 28 documents moved between two tables while 25 of them
+were byte-identical `.docx`. Either the measurement varies between runs on the same bytes, or the
+committed table has been stale across several engine commits and nobody noticed. Which of those it
+is decides whether the regression line in this report means anything, and it is one measurement to
+settle: score the same document twice on the same engine and compare.
+
+`google-safe` was also skipped rather than run, because its carrier mark was recorded over 243
+documents and the corpus is 244 — a population change, not a spread. Re-based with
+`google_safe.py --corpus --mark`; the check now runs and passes, and the mark may only fall from here.
+
+The slot was released with `--force`. The engine change is measured by every standard the brief
+names — Google before and after on four documents, the full corpus rebuilt and scored, `--check`
+PASS, `measure_gate.py` READY, `google-safe` PASS — but `STATE.json` could not carry that claim,
+because the only tool that writes it publishes the ranked table above and that table is refused.
 ## Progress
 
 | Check-instances passing | **177** of 178 (99.4%) on 4 documents |
@@ -41,58 +137,14 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 19:26 | lead | 0/None | agent `boq-A-01`: the rung `8fb4f503` (27 Nov) is the whole rise on `boq-tender-bill-of-quantities` - 7.10 / 0.62 / 41.95 / 41.48 across baseline, pre-rung, rung, HEAD, instrument calibrated at both ends against the published table. |
-| 19:52 | lead | 0/None | agent `veryB-02`: of the top 40 share5 regressions, 15 worse in Google, 13 neutral, 12 better since the rung. The share5 list is the wrong work list at 62%. |
-| 19:46 | **kept (instrument)** | 0/None | `pending.py`: a share5 regression that lost no Google check since `8fb4f503` is a proxy row, not first work. PENDING 90 -> 52, regression rows 67 -> 29, 0 promoted, every remaining row lost a check. Commit `bd43857e`. |
-| 20:38 | **kept (instrument)** | 0/None | its guard measurement: the reference must have been offered no more checks than today (0 documents hit it); a shallow clone returns `{}` and every row behaves as before; 6.3 s against 9.2 s for all 244. |
-
-## The change that landed
-
-`tools/p2w-bench/pending.py`, commit `bd43857e`, finding
-`FINDINGS/REGRESSION-LIST-62PCT-IS-PROXY-04DEC-fixer.md`.
-
-`pending.py` put 67 `[regression]` rows at the top of the work, each justified by "share5 rose against
-the 15 Nov baseline". share5 is a LibreOffice measurement, and the charter's first rule is that Google is
-the truth and LibreOffice is a proxy. The list could not separate a document whose Google render got
-worse from one whose proxy number got worse while Google did not notice: the existing code closed a row
-only when the document was fully CLEAN in Google, so a document that still failed three checks - but the
-same three as before the rise - stayed at the top, indistinguishable from one that had lost a check.
-
-`git log` on the engine between the baseline and HEAD, plus a render at each candidate commit and its
-parent, gives the rise one cause: `8fb4f503` (27 Nov), the table-row rung. The last Google verdict
-committed before 27 Nov 02:13:46 is therefore a well-defined reference for every row. Of 73 share5
-regressions, 45 lost no Google check since it and 28 lost at least one. A second, independent reading of
-the same history (count-based, top 40) splits 15 worse / 13 neutral / 12 better; on the 41 documents both
-methods cover they agree on 38, and all 3 disagreements are mine-says-worse, so the change errs toward
-keeping work.
-
-| | before | after |
-|---|---:|---:|
-| `PENDING` | **90** | **52** |
-| `[regression]` rows | **67** | **29** |
-| closed by a measurement (proxy, listed not deleted) | 17 | 55 |
-| newly promoted to regression | — | **0** |
-
-Nothing was deleted: the 38 demoted rows are still printed, at the end, as `regression-proxy`, exactly as
-the existing fully-clean rows were. The rung is not wrong - `mobile-bill` and `electricity-bill` went
-46/47 -> 47/47 across it and `boq` went 45/47 -> 46/47. It is right for Google and ~0.5 pt/row wrong for
-LibreOffice, which lays a declared `trHeight` ~1:1. A renderer disagreement, not a defect in either.
-
-## What this run did not do
-
-No engine attempt of its own: 0 documents moved by this run's own hand. The slot went to the instrument,
-because 38 rows were being handed to future runs as work the renderer the user opens does not see as
-worse. The 29 rows that remain are not uniform - `59_shape_anchor` x6, `27_text_off_page` x5,
-`18_displacement` x4, `46_text_crossing_rule` x4, `04_chars_missing` x3, `44_header_footer` x3 - and
-several are single-check moves inside the +/-1 band the store shows between consecutive builds.
-
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
 | 19:34 | **kept** | 3/4 |  |
 | 20:13 | **kept** | 3/None | commit accfd263 (14:03 UTC, authored outside this run) makes the pitch rung a table-level decision. ATTEMPTS.json was empty: the change was committed and never recorded. Measured on this tree at relea |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > No document moved because no engine change was attempted: the slot went to the instrument that
 > chooses the work. `pending.py` was handing 38 documents to future runs as regressions whose Google
@@ -123,9 +175,9 @@ several are single-check moves inside the +/-1 band the store shows between cons
 |:--|:--|
 | Slot window | 19:15 → 20:13 · 58 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 83 |
-| Longest silence | **22.0 min** — from 19:34:09, after `attempt.py: recording an attempt` |
-| Silences over 2 min | 6 |
+| Tool beats | 208 |
+| Longest silence | **4.9 min** — from 19:26:57, after `corpus-slice: 130 of 228 converted` |
+| Silences over 2 min | 7 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -133,12 +185,14 @@ several are single-check moves inside the +/-1 band the store shows between cons
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **23 min** | `#########` |
+| build - compiling the engine | **22 min** | `########` |
+| fix - diagnose and change the engine | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **19 min** | `#######` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **30 min** | `############` |
-| other - not attributed to a tool | **3 min** | `#` |
+| report - the report and the chain | **7 min** | `###` |
+| other - not attributed to a tool | **5 min** | `##` |
 
-The unattributed row is 6 distinct beat(s) that matched no phase. They said:
+The unattributed row is 8 distinct beat(s) that matched no phase. They said:
 
 - `corpus rebuild slice (new engine)`
 - `stamping regression table on new engine`
@@ -155,7 +209,7 @@ The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 105 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 106 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

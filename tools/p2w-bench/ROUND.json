@@ -1,43 +1,8 @@
 {
-  "baseline_started": 0,
-  "classifier_started": 0,
-  "fixer": {
-    "agents": [
-      {
-        "angle": "A",
-        "class": "60_text_column_right_edge",
-        "finding": "FINDINGS/60-FACE-RENAME-IS-A-MEASURED-NET-LOSS-04DEC-fixer.md",
-        "id": "face-rename-01",
-        "question": "can the DejaVu Serif -> Verdana rename land without the LibreOffice proxy regressing",
-        "status": "landed"
-      },
-      {
-        "angle": "B",
-        "class": "18_displacement",
-        "finding": "FINDINGS/18-TRHEIGHT-BUCKET-SNAP-CLEANS-THREE-AND-COSTS-ONE-04DEC-fixer.md",
-        "id": "18_trh-02",
-        "question": "which single construct fails 18_displacement on the 24 documents where it is the only check",
-        "status": "landed"
-      }
-    ]
-  },
-  "fixer_engine_at_claim": "89263eab",
-  "fixer_last_beat": 1796395336.641297,
   "fixer_started": 0,
-  "history": [
-    {
-      "at": "2026-12-01 15:58",
-      "phase": "measure",
-      "round": 1
-    },
-    {
-      "at": "2026-12-01 16:56",
-      "phase": "classify",
-      "round": 1
-    }
-  ],
-  "phase": "fix",
+  "history": [],
+  "phase": "measure",
   "round": 1,
   "rounds_total": 3,
-  "started": 1796114376.326362
+  "started": 1796395645.3263934
 }
