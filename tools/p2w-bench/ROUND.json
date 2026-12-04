@@ -1,25 +1,45 @@
 {
-  "baseline_started": 0,
-  "classifier_started": 0,
-  "fixer_doing": "corpus-slice: 10 of 228 converted",
-  "fixer_doing_since": 1796389203.0740268,
-  "fixer_engine_at_claim": "89263eab",
-  "fixer_last_beat": 1796389203.0740283,
-  "fixer_started": 1796389245.0936089,
-  "history": [
-    {
-      "at": "2026-12-01 15:58",
-      "phase": "measure",
-      "round": 1
-    },
-    {
-      "at": "2026-12-01 16:56",
-      "phase": "classify",
-      "round": 1
-    }
-  ],
-  "phase": "fix",
-  "round": 1,
-  "rounds_total": 3,
-  "started": 1796114376.326362
+ "baseline_started": 0,
+ "classifier_started": 0,
+ "fixer_doing": "corpus-slice: 10 of 228 converted",
+ "fixer_doing_since": 1796389203.0740268,
+ "fixer_engine_at_claim": "89263eab",
+ "fixer_last_beat": 1796389203.0740283,
+ "fixer_started": 1796389245.0936089,
+ "history": [
+  {
+   "at": "2026-12-01 15:58",
+   "phase": "measure",
+   "round": 1
+  },
+  {
+   "at": "2026-12-01 16:56",
+   "phase": "classify",
+   "round": 1
+  }
+ ],
+ "phase": "fix",
+ "round": 1,
+ "rounds_total": 3,
+ "started": 1796114376.326362,
+ "fixer": {
+  "agents": [
+   {
+    "id": "face-rename-01",
+    "class": "60_text_column_right_edge",
+    "angle": "A",
+    "status": "landed",
+    "question": "can the DejaVu Serif -> Verdana rename land without the LibreOffice proxy regressing",
+    "finding": "FINDINGS/60-FACE-RENAME-IS-A-MEASURED-NET-LOSS-04DEC-fixer.md"
+   },
+   {
+    "id": "18_trh-02",
+    "class": "18_displacement",
+    "angle": "B",
+    "status": "landed",
+    "question": "which single construct fails 18_displacement on the 24 documents where it is the only check",
+    "finding": "FINDINGS/18-TRHEIGHT-BUCKET-SNAP-CLEANS-THREE-AND-COSTS-ONE-04DEC-fixer.md"
+   }
+  ]
+ }
 }

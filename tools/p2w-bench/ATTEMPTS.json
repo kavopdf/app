@@ -1414,20 +1414,9 @@
   ]
  },
  "60_text_column_right_edge": {
-  "attempts": 44,
+  "attempts": 45,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-29 18:12",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "release: fixer frees the slot"
-    },
-    "moved": null,
-    "outcome": "error",
-    "reason": "Right-tab pin (w:tab w:val=right at source edge) REFUTED in Google on 302_radiology_report: 41/42->39/42, body-col edge 478.1->440.4 pt (wrong way), 17 U+200B spans, last word wraps; 17_matched_runs 3",
-    "total": null
-   },
    {
     "at": "2026-11-30 18:34",
     "changed": {
@@ -1644,6 +1633,18 @@
     "outcome": "kept",
     "reason": "Corpus ratchet with the widened guard in the tree: regress.py --check compared all 243 converted documents in both formats and reported no document worse and no new debt, google-safe clean. The guard ",
     "total": null
+   },
+   {
+    "at": "2026-12-04 18:33",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: bound a table's cumulative row excess, with a row-class ceiling"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "DejaVu Serif->Verdana rFonts rename: across 12 documents 0 gain a check and 7 lose one; 53_embedded_faces charges the declared name, and 3 of the 7 losses are on pixel-identical Google exports. Refute",
+    "total": null
    }
   ],
   "last": null,
@@ -1662,11 +1663,12 @@
    "kept",
    "kept",
    "kept",
-   "kept"
+   "kept",
+   "reverted"
   ],
   "ratchet_at": "04 Dec 10:27",
   "ratchet_docs": 243,
-  "reason": "Corpus ratchet with the widened guard in the tree: regress.py --check compared all 243 converted documents in both formats and reported no document worse and no new debt, google-safe clean. The guard can only replace a 60 conviction with a pass, so the ratchet cannot hide a regression in it.",
+  "reason": "DejaVu Serif->Verdana rFonts rename: across 12 documents 0 gain a check and 7 lose one; 53_embedded_faces charges the declared name, and 3 of the 7 losses are on pixel-identical Google exports. Refuted in Google, not blocked.",
   "reasons": [
    "68 of 214 source PDFs are set in DejaVu faces Google Docs does not carry; the .docx declares DejaVuSerif faithfully and Google substitutes ArialMT, rendering the same words with the same breaks 15.2% narrower (313_power_of_attorney: source max right 538.6 pt vs Google 480.1 pt, 30 of 30 line texts identical). 60_text_column_right_edge is therefore RIGHT, not a false positive, and 29 of its 48 corpus-wide failures are inside the 68. The w:spacing compensation was built and measured in Google and is byte-identically ignored (480.1 before and after; google_safe.py:78 already lists w:spacing-letter). Next: one-document test of a metric-twin face, then embedded font. See FINDINGS/DEJAVU-FACE-GOOGLE-SUBSTITUTES-02DEC-relay.md",
    "Rebuilt the uncommitted 01 Dec dejavuserif->Libre Baskerville rename; measured live in Google on 313 and 321, both 41/42 -> 42/42 (max right edge 480.1 -> 544.8 / 538.7 pt, 30/30 and 34/34 line texts identical). Not committed: benchmarks/p2w.py scores an engine built from /scratch/work/p2w/repo, a stale clone, so the docx score table cannot be earned on the patched tree. Fix identified: P2W_ENGINE_SRC=/scratch/work/CS. Patch at PATCHES/DEJAVU-SERIF-LIBRE-BASKERVILLE-02DEC.patch.",
@@ -1679,7 +1681,8 @@
    "60 convicted documents for the typeface Google substitutes: the .docx declares DejaVuSerif, Google draws ArialMT, every line in the column scales by one ratio. Guard requires an undeclared face, a uniform per-face ratio and the widest line where that ratio puts it. 302 41/42->42/42, 370 46/47->47/47, 316 46/47->47/47 in Google; 313 still fails on a 0.288 spread.",
    "Blast radius of the face-substitution guard on six more 60-failing documents, measured in Google on the engine's own output: 321 41/42->42/42 (CLEAN), 335 45/47->46/47, 340 45/47->41/42, 317 45/47->41/42, 343 45/47->41/42, 301 unchanged (guard refused - 60 still fails there, as it does on 313). Seven documents now pass 60 that did not; four of them are clean outright.",
    "The guard's p10-p90 spread test read glyph mix and source justification as a wrap. Replaced with the widest line's own ratio against its face group's median (prediction still uses the median). 313_power_of_attorney 41/42 -> 42/42 in Google on the engine's own output; 302 control stays 42/42; 363/341/303/320 unchanged. LibreOffice renders 313 at +1.22 pt from source, so the column never moved - Google substitutes ArialMT for DejaVuSerif.",
-   "Corpus ratchet with the widened guard in the tree: regress.py --check compared all 243 converted documents in both formats and reported no document worse and no new debt, google-safe clean. The guard can only replace a 60 conviction with a pass, so the ratchet cannot hide a regression in it."
+   "Corpus ratchet with the widened guard in the tree: regress.py --check compared all 243 converted documents in both formats and reported no document worse and no new debt, google-safe clean. The guard can only replace a 60 conviction with a pass, so the ratchet cannot hide a regression in it.",
+   "DejaVu Serif->Verdana rFonts rename: across 12 documents 0 gain a check and 7 lose one; 53_embedded_faces charges the declared name, and 3 of the 7 losses are on pixel-identical Google exports. Refuted in Google, not blocked."
   ]
  },
  "61_blank_not_filled": {
