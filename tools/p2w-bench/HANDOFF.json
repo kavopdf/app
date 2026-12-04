@@ -3,10 +3,6 @@
  "notes": [
   {
    "at": "16:45",
-   "text": "agent deployed: 18_displacement / census - which open documents are one check from clean, and what does that check measure?"
-  },
-  {
-   "at": "16:45",
    "text": "agent landed: 00_pstamp-01 /  -> FINDINGS/00_pstamp-01-STAMP-BLOCKER-DOES-NOT-REPRODUCE-03DEC-fixer.md"
   },
   {
@@ -240,32 +236,14 @@
   {
    "at": "05:36",
    "text": "attempt 225 on 18_displacement -> lead"
+  },
+  {
+   "at": "05:43",
+   "text": "attempt 226 on 18_displacement -> lead"
   }
  ],
- "next": "18_displacement is a MEASURED construct now, not a mystery. On table-with-no-header-row the failing runs are the running footer (3.99 pt against a 2.24 tolerance) and the four lowest table rows (2.68-3.18 against 2.59), because ten rows declared at 370 tw lay 18.98 pt against a page that draws 18.40 and the excess ACCUMULATES down the table. Charging the lower 365-tw rung to four of the ten tall rows takes it 46/47 -> 47/47 in Google: n_out 28 -> 0, share@5px 94.31 -> 98.03 on the independent ink metric. Implement that as an engine rule - BOUND the cumulative excess, do not shift it: when a table's declared heights alternate across 8 or more rows and the accumulated excess over the page's own row edges passes about 1.5 pt, charge the lower rung to the next tall row. 320_balance_sheet_statutory is the same shape on two tables: 280 -> 270 tw takes n_out 54 -> 11 against a budget of 4, and the eleven survivors are the SECOND table (rows 16-20, which carry no w:trHeight at all) plus the signature block under it. 60 is CLOSED - the face rename is a regression (0 documents gain, 7 lose; check 53 reads the declared name, not the render) - do not reopen it. Arms, numbers and the exact repro: FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 1 item(s) you can close - run pending.py and take them in its order before the class below. 18_displacement is a MEASURED construct now, not a mystery. On table-with-no-header-row the failing runs are the running footer (3.99 pt against a 2.24 tolerance) and the four lowest table rows (2.68-3.18 against 2.59), because ten rows declared at 370 tw lay 18.98 pt against a page that draws 18.40 and the excess ACCUMULATES down the table. Charging the lower 365-tw rung to four of the ten tall rows takes it 46/47 -> 47/47 in Google: n_out 28 -> 0, share@5px 94.31 -> 98.03 on the independent ink metric. Implement that as an engine rule - BOUND the cumulative excess, do not shift it: when a table's declared heights alternate across 8 or more rows and the accumulated excess over the page's own row edges passes about 1.5 pt, charge the lower rung to the next tall row. 320_balance_sheet_statutory is the same shape on two tables: 280 -> 270 tw takes n_out 54 -> 11 against a budget of 4, and the eleven survivors are the SECOND table (rows 16-20, which carry no w:trHeight at all) plus the signature block under it. 60 is CLOSED - the face rename is a regression (0 documents gain, 7 lose; check 53 reads the declared name, not the render) - do not reopen it. Arms, numbers and the exact repro: FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md",
  "agents": [
-  {
-   "id": "corp-01",
-   "class": "corpus stamp / _docx_ok",
-   "angle": "",
-   "question": "",
-   "expected": "",
-   "deployed": "16:45",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-03T16:45"
-  },
-  {
-   "id": "one--01",
-   "class": "one-check-away census",
-   "angle": "",
-   "question": "",
-   "expected": "",
-   "deployed": "16:45",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-03T16:45"
-  },
   {
    "id": "00_pstamp-01",
    "class": "00_page_count",

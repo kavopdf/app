@@ -1,11 +1,11 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
-  "fixer_doing": "18: two documents measured clean, writing report",
-  "fixer_doing_since": 1796343068.1661956,
+  "fixer_doing": "txt: full re-score",
+  "fixer_doing_since": 1796343259.72879,
   "fixer_engine_at_claim": "bfc81901",
-  "fixer_last_beat": 1796343068.1661966,
-  "fixer_started": 1796340567.3485215,
+  "fixer_last_beat": 1796343259.7287908,
+  "fixer_started": 1796343225.7209153,
   "history": [
     {
       "at": "2026-12-01 15:58",

@@ -6,7 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot || 30 Nov 03:29 | fixer | build-engine | started |
-| 01 Dec 13:40 | fixer | attempt | 18_displacement -> reverted (0/? moved) |
 | 01 Dec 14:09 | baseline | claim | baseline claimed the slot |
 | 01 Dec 15:05 | fixer | claim | fixer claimed the slot |
 | 01 Dec 15:49 | fixer | attempt | 17_matched_runs -> lead (0/? moved) |
@@ -406,3 +405,4 @@
 | 04 Dec 04:59 | fixer | claim | fixer claimed the slot |
 | 04 Dec 05:32 | fixer | attempt | 60_text_column_right_edge -> lead (0/? moved) |
 | 04 Dec 05:36 | fixer | attempt | 18_displacement -> lead (0/? moved) |
+| 04 Dec 05:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
