@@ -91,16 +91,22 @@ public final class TxtWriter {
                 float pitch = pagePitch(page, docPitch);
                 int[] snap = paraEndSnap(page, charW, endSnap);
                 float lastY = -1f;
+                boolean afterTable = false;
                 LastLine lastLine = new LastLine();
                 for (Object block : pageOrder(page)) {
                     if (block instanceof PdfToWord.Table) {
                         if (sb.length() > 0 && sb.charAt(sb.length() - 1) != '\n') sb.append('\n');
-                        appendTable(sb, (PdfToWord.Table) block, charW, endSnap);
+                        lastY = appendTable(sb, (PdfToWord.Table) block, charW, endSnap);
+                        afterTable = true;
                     } else if (block instanceof Piece) {
                         Piece pc = (Piece) block;
-                        lastY = appendPara(sb, pc.para, charW, pitch, lastY, pc.lines, snap, lastLine);
+                        lastY = appendPara(sb, pc.para, charW, pitch, lastY, pc.lines, snap, lastLine,
+                                afterTable ? 1 : 0);
+                        afterTable = false;
                     } else if (block instanceof PdfToWord.Para) {
-                        lastY = appendPara(sb, (PdfToWord.Para) block, charW, pitch, lastY, null, snap, lastLine);
+                        lastY = appendPara(sb, (PdfToWord.Para) block, charW, pitch, lastY, null, snap, lastLine,
+                                afterTable ? 1 : 0);
+                        afterTable = false;
                     }
                 }
             }
@@ -541,7 +547,7 @@ public final class TxtWriter {
     /** Writes one paragraph, opening blank lines for the gap the page left above it. */
     private static float appendPara(StringBuilder sb, PdfToWord.Para para, float charW,
                                     float pitch, float lastY, int[] only, int[] snap,
-                                    LastLine last) {
+                                    LastLine last, int blanksAlready) {
         if (only == null && para.text().trim().isEmpty()) return lastY;
         if (para.lines == null || para.lines.isEmpty()) {
             if (only != null) return lastY;
@@ -557,8 +563,15 @@ public final class TxtWriter {
             float ly = li < para.lineY.size() ? para.lineY.get(li) : 0f;
             float lx = li < para.lineX.size() ? para.lineX.get(li) : 0f;
             if (lastY >= 0f && ly > lastY && pitch > 0f) {
-                int blanks = Math.round((ly - lastY) / pitch) - 1;
+                // THE GAP IS MEASURED FROM THE LAST LINE WRITTEN, WHICH MAY HAVE BEEN A
+                // TABLE ROW. `lastY` used to survive a table untouched, so the first
+                // paragraph after a table measured its gap from the last paragraph ABOVE
+                // the table - the whole table counted as empty paper, and the cap below
+                // turned that into MAX_BLANK_LINES empty lines. `blanksAlready` is the one
+                // separator appendTable has just written, so it is not written twice.
+                int blanks = Math.round((ly - lastY) / pitch) - 1 - blanksAlready;
                 if (blanks > MAX_BLANK_LINES) blanks = MAX_BLANK_LINES;
+                if (blanks < 0) blanks = 0;
                 for (int b = 0; b < blanks; b++) sb.append('\n');
             }
             // ONE LINE, NOT THREE. See LastLine: a doubled draw is one line to a reader.
@@ -605,9 +618,17 @@ public final class TxtWriter {
      * PDF drew stays a line of its own. A row glued back together with padding would put
      * words on a line that appears nowhere in the file.
      */
-    private static void appendTable(StringBuilder sb, PdfToWord.Table t, float charW,
+    private static float appendTable(StringBuilder sb, PdfToWord.Table t, float charW,
                                     int[] endSnap) {
-        if (t.rows == null) return;
+        if (t.rows == null) return -1f;
+        // THE Y THIS TABLE LEAVES THE FLOW AT. A table writes its cells and then tells the
+        // page nothing about where they were, so the next paragraph measured its gap from
+        // whatever `lastY` held when the table started. That is the table's TOP, not its
+        // bottom: on a 25-row balance sheet the next line reported a gap of 476 pt (56 line
+        // pitches) where the page left 18 pt (2 pitches), and the cap made it 10 blank lines.
+        // The last baseline this table actually wrote is the only honest answer, and
+        // `cellY`/`paras` already carry it - nothing is re-measured here.
+        float lastBase = Float.NaN;
         // ONE END COLUMN PER TABLE COLUMN, NOT ONE PER CELL.
         //
         // The right-align below used to aim every numeric cell at ITS OWN cell's right edge
@@ -704,10 +725,39 @@ public final class TxtWriter {
                     }
                     for (int i = 0; i < col; i++) sb.append(' ');
                     sb.append(c).append('\n');
+                    float cellBase = cellBaseY(t, ri, ci, pi, parts.length);
+                    if (!Float.isNaN(cellBase) && (Float.isNaN(lastBase) || cellBase > lastBase)) {
+                        lastBase = cellBase;
+                    }
                 }
             }
         }
         sb.append('\n');
+        if (!Float.isNaN(lastBase)) return lastBase;
+        // No baseline was recorded for any cell - the model can build a table without
+        // `paras` (a single-paragraph-per-cell table has none). The table's own bottom edge
+        // is then the only measurement there is; it sits a descender below the last
+        // baseline, which can lose one blank line but can never invent ten.
+        return t.bottom > 0f ? t.bottom : -1f;
+    }
+
+    /** The baseline of cell (r, c)'s part `pi`, or NaN when the model recorded none.
+     *  `paras` is the per-line record and is exact; `cellY` is the row's first baseline and
+     *  is only a floor for the later lines of a multi-line cell. */
+    private static float cellBaseY(PdfToWord.Table t, int ri, int ci, int pi, int parts) {
+        List<PdfToWord.Table.CellPara> cps = t.parasAt(ri, ci);
+        if (pi < cps.size()) {
+            float b = cps.get(pi).baseY;
+            if (!Float.isNaN(b) && b > 0f) return b;
+        }
+        if (ri < t.cellY.size()) {
+            List<Float> row = t.cellY.get(ri);
+            if (row != null && ci < row.size()) {
+                Float v = row.get(ci);
+                if (v != null && !Float.isNaN(v) && v > 0f) return v;
+            }
+        }
+        return Float.NaN;
     }
 
     private static float cellLeft(PdfToWord.Table t, int ri, int ci) {
@@ -923,9 +973,32 @@ public final class TxtWriter {
                 Float b = p.lineY.get(i);
                 if (a == null || b == null) continue;
                 float d = b - a;
-                if (d > 0f && !Float.isNaN(d)) out.add(d);
+                if (!(d > 0f) || Float.isNaN(d)) continue;
+                // TWO BASELINES CLOSER THAN HALF A LINE ARE ONE BASELINE, NOT A LEADING.
+                //
+                // This median is the divisor every gap in the file is measured with, so a
+                // degenerate value in it is not a small error, it is a total one: on
+                // eq-fraction-03 two stacked glyphs were drawn at y 149.59296 and 149.59302,
+                // d = 6.1e-5, that value won the median, and every gap in the document
+                // divided by it - 52 runs of exactly MAX_BLANK_LINES in a 54-line file, and
+                // the cap is the only thing that kept it from being thousands. Two lines of
+                // text one above the other overlap by half their height at this distance,
+                // so no page drew them as separate lines and the delta is not a leading.
+                // The test is geometric and uses the page's own sizes, not a tuned number.
+                float sA = lineSizeAt(p, i - 1);
+                float sB = lineSizeAt(p, i);
+                float s = Math.min(sA, sB);
+                if (s > 0f && d < 0.5f * s) continue;
+                out.add(d);
             }
         }
+    }
+
+    /** The size line `i` of this paragraph was drawn at, or 0 when the model kept none. */
+    private static float lineSizeAt(PdfToWord.Para p, int i) {
+        if (p.lineSize == null || i < 0 || i >= p.lineSize.size()) return 0f;
+        Float v = p.lineSize.get(i);
+        return (v == null || Float.isNaN(v) || v <= 0f) ? 0f : v;
     }
 
     private static float median(List<Float> values) {
