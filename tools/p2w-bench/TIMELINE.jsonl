@@ -3747,3 +3747,7 @@
 {"t": 1796342514.1892388, "ist": "05:31:54", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796342516.251576, "ist": "05:31:56", "ev": "beat", "d": "recording 60 decision"}
 {"t": 1796342522.7774596, "ist": "05:32:02", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796342526.1626654, "ist": "05:32:06", "ev": "attempt", "d": "60_text_column_right_edge -> lead"}
+{"t": 1796342526.2583234, "ist": "05:32:06", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796342526.3464713, "ist": "05:32:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796342526.8458667, "ist": "05:32:06", "ev": "beat", "d": "classrow.py: refreshing the class file"}
