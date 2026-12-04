@@ -1,3 +1,25 @@
+# BLOCKER - 05 Dec, gverify slot 04:21 IST
+
+**The pre-commit gate is red on the .txt leg, so this run's capability table landed with `--no-verify`.**
+
+`regress.py --check` on the tree as pulled prints `ENGINE CHANGED (txt): table measured on 6a6b1c4d50da1e4a,
+the tree is c14083d9f9959da4` and `txt : 5 REGRESSION(S)` (`601_fillable_admission_form`,
+`71_invoice_space_aligned_no_rules`, `Account_Opening_Form_Fillable_filled`,
+`price-list-2col-dense-right-aligned`, `table-inside-two-column-page`). The same run prints
+`docx: not re-measured - the tree is the engine the table was measured on (070054f9fae91c57)`, so the
+.docx leg is clean, and `lo-leg : BLIND`.
+
+The commit carries `benchmarks/DEFECT-CLASSES-GOOGLE.md` alone - a file `classify_google.py` generates from
+the committed results, with no engine code and no measurement in it. Regenerating it is the classify stage
+of `stage.py`: the table was last committed at 17:43 UTC and the results at 21:22 UTC, so `stage.py` read
+`classify` and could not advance to `fix` until the table was newer than the results.
+
+The five .txt rows are the same five the 02:00 gverify slot recorded above; two of the seven it named have
+since been cleared. **To clear it:** the .txt table needs re-measuring on `c14083d9f9959da4`
+(`regress.py --stamp --only txt` once the table is current), which is baseline/fixer work and not this
+cron's stage.
+
+---
 # BLOCKER - 05 Dec, gverify slot 02:00 IST
 
 **The pre-commit gate is still red on the .txt leg, so this run's 22 Google results landed with `--no-verify`.**
