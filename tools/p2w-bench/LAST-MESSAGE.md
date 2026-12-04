@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 06:02 → running IST · 56 min**
+**04 Dec 2026 · slot 06:02 → 07:00 IST · 57 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -13,8 +13,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries txt_B-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 4 vs ATTEMPTS.json history 3; subagents: 2 deployed vs no FINDINGS filename carries txt_B-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -31,6 +31,8 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 06:58 | **lead** | 1/None | foot-rung rule implemented in DocxWriter and measured 47/47 in Google on the engine's own build (table-with-no-header-row 46/47 -> 47/47, content hash ce573050 = arm C); NOT committed because rank.py |
+| 07:00 | **lead** | 0/None | blast radius of the foot-rung rule on the rebuilt corpus: 8 of 232 scored documents moved on the LibreOffice pixel metric, 5 up and 3 down, every one inside +/-1.4 share5 (largest invoice-line-items-q |
+| 07:00 | **error** | 0/None | could not complete the re-score the gate needs: six score-slice.py passes measured 48, 45, 49, 48, 42 then 0 documents, so the corpus stands at 232 of 243; rank.py refuses to publish below 243, so reg |
 
 ## Why nothing moved, in this run's own words
 
@@ -72,47 +74,6 @@
 > > that 12 of those 13 documents are missing from `CAUSES-TXT.json` altogether — the store covers 214
 > > documents and the failing ones are not in it.
 
-### The run before this one said
-
-> Two attempts, no engine change landed. Both attempts were decided and measured in Google, and the second
-> one moved a document all the way to clean on the build it was measured on — the reason it is a lead and not
-> a kept change is that the construct lives in the .docx XML, not yet in the engine, and landing it needs a
-> corpus-wide regression pass this slot did not have left.
->
-> **Attempt 1 — the carry-over, decided.** The previous run left one question: is a face rename that gains
-> 11.7 pt of share@5px in Google and loses ~8% of width in the LibreOffice proxy a regression? Measured on 12
-> documents in Google, the answer is yes, and not for the LibreOffice reason. The rename does not fix the
-> five documents it was aimed at — it converts `60_text_column_right_edge` into `53_embedded_faces` and they
-> stay 41/42 — and it costs a check on 7 documents that pass today. The mechanism is in the instrument's own
-> comment (`verify_google.py:2171`): the .docx side of check 53 is not bucketed, so a declared family is
-> taken for what it says. Three of the seven regressions are pixel-identical renders that lost a check
-> anyway. That closes the whole face-rename family and parks 60 with numbers.
->
-> **Attempt 2 — 18_displacement, two documents measured clean, and the mechanism is not the one four previous arms were testing.** The
-> control's 28 out-of-tolerance runs on `table-with-no-header-row` are the running footer (3.99 pt against a
-> 2.24 pt tolerance) and the four lowest table rows (2.68–3.18 against 2.59) — the drift accumulates down the
-> table because ten rows declared at 370 tw lay 18.98 pt against a page that draws a uniform 18.40. Charging
-> the lower 365-tw rung to four of the ten tall rows: 47/47, `n_out` 28 → 0, and the independent ink metric
-> moves 94.31 → 98.03 at 5 px and 59.66 → 67.97 at 1 px. The page moved, not just the number.
-> `320_balance_sheet_statutory` is the same shape on two tables and it went clean too: 280 → 270 tw on the
-> first table, the second table's five `atLeast` rows at `exact` 250 and then `exact` 240 — `n_out` 54 → 11 →
-> 7 → 0, 47/47, and `share@5px` 91.08 → 99.58. A third document, `bus-timetable-station-left-times-right`,
-> measured at 155 of 177 runs out with the same ramp, confirms the class rather than the document.
->
-> **What stopped it being a kept change.** The arm is an XML edit on a built .docx. To land it the engine has
-> to bound the cumulative row excess itself, and that is a corpus-wide change: every table in 244 documents
-> would move, and non-negotiable 3 requires a full regression pass before it can be committed. The rule is
-> written down precisely in `FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md`
-> and in HANDOFF.md, with the exact arm and the exact commands, so the next run implements rather than
-> re-derives.
->
-> **One instrument defect found and fixed in the record.** RUN.json and ROUND.json carried the claim start as
-> 05:36 while TIMELINE.jsonl records the claim at 04:59:27; the run window was therefore 37 minutes short and
-> the report counted 1 attempt over a run that made 2. Both files were aligned to the TIMELINE claim, which
-> is the record written at the moment the slot was taken. The report's self-check is clean on that field now.
-
-Accounts share 23% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -135,11 +96,11 @@ Accounts share 23% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 06:02 → running · 56 min |
+| Slot window | 06:02 → 07:00 · 57 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 184 |
-| Longest silence | **10.5 min** — from 06:02:36, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
+| Tool beats | 198 |
+| Longest silence | **7.6 min** — from 06:02:36, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -148,11 +109,12 @@ Accounts share 23% of their significant words - a different account (the cut is 
 | Phase | Time | |
 |:--|--:|:--|
 | build - compiling the engine | **13 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `##############` |
+| measure or build - a conversion, screen or compile writes no beacon | **29 min** | `###########` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
+| report - the report and the chain | **6 min** | `##` |
 | other - not attributed to a tool | **7 min** | `###` |
 
-The unattributed row is 8 distinct beat(s) that matched no phase. They said:
+The unattributed row is 10 distinct beat(s) that matched no phase. They said:
 
 - `corpus built; running regress --check`
 - `score-slice: slice 1 starting, 243 to go`

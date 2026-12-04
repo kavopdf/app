@@ -10,8 +10,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 06:02 |
-| ended | still running |
-| how it ended | - |
+| ended | 07:00 |
+| how it ended | released |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -56,8 +56,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `02:32` agent landed: 18_displacement / census -> FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md
-- `03:40` attempt 222 on 18_displacement -> lead
 - `03:40` agent deployed: 18_displacement / A - does the deficit raise fire on cells that are already placed, and is the !cellPl
 - `03:40` agent deployed: 18_displacement / B - is 18_displacement a faithful predictor of Google on the 21 documents that fail 
 - `03:40` agent landed: 18_displacement / A -> FINDINGS/18_displacement-ROW-FILL-SPENT-BELOW-THE-TEXT-04DEC-fixer.md
@@ -81,6 +79,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `06:58` attempt 227 on 18_displacement -> lead
 - `06:59` agent deployed: 18_displacement / A - write the bounded-foot engine patch against DocxWriter and argue its guards; del
 - `06:59` agent deployed: txt_t01 / B - root-cause t01_word_accuracy from the stored txt table and the writer source
+- `07:00` attempt 228 on 18_displacement -> lead
+- `07:00` attempt 229 on 18_displacement -> error
 
 ## Where the rest of the state lives
 
