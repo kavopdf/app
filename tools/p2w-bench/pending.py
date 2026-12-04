@@ -374,14 +374,25 @@ def collect():
         _failed = _g.get("failed")
         _passed, _total = _g.get("passed"), _g.get("total")
         if isinstance(_failed, list) and _g:
-            if not _failed and (_total or 0) >= 47:
+            # WHY THE THRESHOLD IS 42 AND NOT 47. A verdict's `total` is the number of checks the
+            # document was OFFERED, and the sets in the store are 41 / 42 / 44 / 47: the table
+            # checks 62-66 are not offered on a document with no page grid under a table, and the
+            # eight hand-note scans are offered 41. A row that failed nothing failed every check it
+            # was given, and a check that is not offered cannot fail. Requiring 47 here sent five
+            # documents that are clean on every check they were offered back into the work list as
+            # "regressions" (measured 04 Dec: 12 of the 66 share5 regressions are clean in Google on
+            # this engine, 7 of them on the 47-set and 5 on the 42-set). The charter's rule is to
+            # judge a document by the checks it was actually given, so the row is closed on that
+            # basis and the total is printed, so nobody has to trust it silently.
+            if not _failed and (_total or 0) >= 42:
                 _clean_in_google.append({
                     "kind": "regression-proxy", "who": _rg["doc"],
-                    "what": "share5 %.2f -> %.2f (+%.2f), but GOOGLE scores it %s/%s CLEAN on this "
-                            "engine. Do not restore the engine to bring share5 back."
+                    "what": "share5 %.2f -> %.2f (+%.2f), but GOOGLE scores it %s/%s CLEAN on engine "
+                            "%s. Do not restore the engine to bring share5 back."
                             % (_rg["before"], _rg["after"], _rg["delta"],
                                _passed if _passed is not None else "all",
-                               _total if _total is not None else "all"),
+                               _total if _total is not None else "all",
+                               str(_g.get("engine") or "?")[:8]),
                     "why": "the rise is in the LibreOffice proxy, not in the renderer the user opens; "
                            "the row is closed by that measurement, not by a revert"})
                 continue
@@ -828,13 +839,20 @@ def main(argv):
         print("unratcheted and no blocker is open. Go to STEP 2 and pick the biggest OPEN class.")
         return 0
 
-    print("PENDING (%d) - this is the work. Do not take a new class until it is empty." % len(items))
+    # A regression-proxy row is CLOSED BY A MEASUREMENT, not by a fixer: the document is clean in
+    # the renderer the user opens and only the LibreOffice number rose. It stays in the list so the
+    # evidence is visible, but counting it as work is how a run goes looking for a document that has
+    # nothing wrong with it. Measured 04 Dec: 12 of 66.
+    _proxy = [i for i in items if i.get("kind") == "regression-proxy"]
+    print("PENDING (%d) - this is the work. Do not take a new class until it is empty." % (len(items) - len(_proxy)))
     # THE LIVE "YOU CAN CLOSE" COUNT, so no reader has to trust a number frozen inside a carried note.
     # Same rule classpick.py's _pending() applies: a blocker whose own "can I fix it" says no needs a
     # person, not a patch, so it is counted but does not hold the gate.
     _dec = [i for i in items
             if i.get("kind") == "blocker" and not fixer_can(i)]
-    print("%d a fixer can close; %d need a decision (pending.py --decisions)." % (len(items) - len(_dec), len(_dec)))
+    print("%d a fixer can close; %d need a decision (pending.py --decisions); %d closed by a "
+          "measurement (regression-proxy, listed below, not work)."
+          % (len(items) - len(_dec) - len(_proxy), len(_dec), len(_proxy)))
     print("")
     for n, it in enumerate(items, 1):
         print("%d. [%s] %s" % (n, it["kind"], it["who"]))

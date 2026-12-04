@@ -1,4 +1,4 @@
-# The sub-floor hairline is not 303's residual — the unclamp moves nothing
+# The sub-floor hairline unclamp is refuted where it is live - 70_magazine goes 6 -> 17 runs out
 
 **04 Dec 2026, fixer slot 16:05. Class: `18_displacement` (taken from `pending.py`'s 33 one-check
 documents, where 24 fail this check alone). Engine control `ffc0602ac3221d26`; probe `6eab15c3ed6d4ea2`.
@@ -17,7 +17,13 @@ Prediction (`/tmp/prediction.md`, committed beside this file): removing the clam
 to zero, and `303_discharge_summary` — n_out 4 against a budget of 3, worst run 3.05 pt against a
 1.81 pt tolerance, i.e. **one run over** — clears to 47/47.
 
-## 2. The measurement
+## 2. The measurement, and the error in this run's own first reading
+
+**Correction, same slot, 16:44.** The 303 probe below is *inert*: every run on that page is 7-9.5 pt,
+and the clamp only binds above `0.6485 / 0.069 = 9.4 pt`, so both the clamped and the unclamped box
+round to the same `w:line` (13 tw). The 0.01 pt move is the patch not being reachable on that
+document, not the law being wrong. 303 was the wrong document to price this on. Two documents where
+the patch is live were measured immediately afterwards, and they are the real result.
 
 | `303_discharge_summary` | control (store, 05:58) | unclamped (17:06) |
 |:--|--:|--:|
@@ -31,18 +37,32 @@ to zero, and `303_discharge_summary` — n_out 4 against a budget of 3, worst ru
 The engine emitted a different `document.xml` (content hash `ab2f638a` on the probe, versus the store's
 build) and Google scored it: the change is real, it is not inert, and it moves the page by **0.01 pt**.
 
+## 2b. The valid test — two documents where the box actually changes
+
+| document | run sizes | store (control) | unclamped probe | verdict |
+|:--|:--|:--|:--|:--|
+| `57_centred_title_page_left_body_pages` | 10-18 pt, `w:line` 14/25 tw | 39/42, med_dy −34.0, worst 69.4, n_out 15 | 39/42, med_dy −34.3, worst 69.3, n_out 15 | unchanged |
+| `70_magazine_drop_cap_photo_caption` | drop caps, `w:line` to 21 tw | 41/42, med_dy +2.9, worst 3.1, **n_out 6** | 41/42, med_dy **+7.7**, worst 7.9, **n_out 17** | **WORSE - 2.8x the runs out** |
+
+`70` is the decisive one: the patch is live (its `w:line` rises to the charge), the page moves, and it
+moves the wrong way — the runs out go 6 → 17 and the median displacement 2.9 → 7.7 pt. The clamp is
+**load-bearing**, exactly as its own comment argues: above the floor Google charges the box
+quadratically, so declaring the full charge makes large type run long.
+
 ## 3. What is now true
 
-**The sub-floor charge is not the mechanism of `18_displacement` on this document, and the residual is
-not a drift.** A drift of +0.0415 pt/line over 45 lines would have moved the whole page 1.9 pt; the
-page moved 0.01 pt, so either the clamp was not being charged the way the law says on this page, or
-the four out-runs are a local block and the rest of the page is compensating. `med_dy` of +0.8 says
-most of the page is within 1 pt and the failure is concentrated in the last block of the sheet.
+**The clamp stays.** `70_magazine_drop_cap_photo_caption` is 2.8x worse without it, so `hairlinePt()`
+must not be unclamped to the 0.069 em charge, and the price the clamp pays (0.0415 pt/line at 10 pt)
+is the cheaper error. **And the sub-floor charge is not `18_displacement`'s mechanism on these
+documents**: on 303, whose runs are all ≤ 9.5 pt, the whole-page drift the law predicts is under
+0.01 pt per line and the four out-runs sit in one block at +3.04 pt with `med_dy` +0.8 - the failure
+is concentrated, not accumulated.
 
 The 0.069 em law stands as measured in `04_cB-01` (7 documents, 100+ line pairs, 41 exact). What this
 run adds is its **ceiling**: on a page whose runs are 7-10 pt, the whole-page drift it predicts is
 under 2 pt, and the documents that fail `18_displacement` by 3 pt are failing by a block, not by a
-drift. **Do not spend another run unclamping the hairline to fix `18_displacement`.**
+drift. **Do not spend another run unclamping the hairline to fix `18_displacement`** - it is refuted on a
+document where it is live, not merely on one where it is inert.
 
 ## 4. The lead this leaves, and it is the same one two other findings point at
 
