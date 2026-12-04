@@ -1,0 +1,84 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index efbc4cd1..0574ea58 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -52,6 +52,28 @@ public final class DocxWriter {
+     private static final double TWIPS_PER_PT = 20.0;
+     /** How far under a pitch-bound row's own pitch w:trHeight is declared (see the row loop). */
+     private static final int ROW_RUNG_UNDER_TW = 10;
++    /**
++     * THE LOWER RUNG, AND THE BOUND THAT KEEPS IT FROM BEING SPENT EVERYWHERE.
++     *
++     * <p>{@link #ROW_RUNG_UNDER_TW} is charged to every row whose pitch binds, and on a table whose
++     * rows alternate between two declared heights that leaves the TALL member one rung too high -
++     * 380 tw declares 370 after the charge and lays 18.98 pt against a page that draws 18.40. The
++     * excess is cumulative, so it is the furniture at the FOOT of the table that carries it: on
++     * table-with-no-header-row the running footer sat 3.99 pt out against a 2.24 pt tolerance and
++     * the two captions under the table 3.73 and 3.72 pt against 2.59.
++     *
++     * <p>Taking one more rung (5 tw) off the tall rows nearest the foot closes it, and the count is
++     * what matters: measured in Google on that document's own build, charging the last 2, 3 or 5 of
++     * its 10 tall rows gives 47/47, while charging 8 or all 10 gives 46/47 - the page moves up past
++     * the source. So the charge is BOUNDED: walk up from the foot, charge the tall rows passed, and
++     * stop as soon as the excess they carry reaches {@link #ROW_EXCESS_BOUND_TW}. It is the excess
++     * that is bounded, never shifted uniformly onto the whole table.
++     */
++    private static final int ROW_RUNG_LOWER_TW = 5;
++    /** The accumulated excess, in twips, at which the foot of a tall-row table is charged one more rung. */
++    private static final int ROW_EXCESS_BOUND_TW = 30;
++    /** A table needs at least this many rows at its modal pitch before its foot is treated as a ramp. */
++    private static final int ROW_EXCESS_MIN_ROWS = 8;
+     /** A row gives up a rung only when its own text leaves at least this much below it. */
+     private static final int FOOT_ROOM_MIN_TW = 100;
+     /** The share of a table gap moved from w:line (Google draws 21.6 %) into w:before (1:1). */
+@@ -6451,6 +6473,36 @@ public final class DocxWriter {
+         // are stacked from the table's own top, so row 2 starts one WRITTEN row below row 1.
+         float recutTopPt = Float.NaN;
+         float rowTopPagePtHere = Float.NaN;
++        // WHICH ROWS AT THE FOOT OF THIS TABLE CARRY THE ACCUMULATED EXCESS - see ROW_RUNG_LOWER_TW.
++        // Decided before the loop because it is a property of the table, not of a row: the modal
++        // declared pitch is what every tall row is measured against, and the walk starts at the foot.
++        int[] rungTailTw = null;
++        if (exactRows && rowEdge != null && keepRows >= ROW_EXCESS_MIN_ROWS) {
++            int[] declTw = new int[keepRows];
++            java.util.HashMap<Integer, Integer> hist = new java.util.HashMap<>();
++            for (int r = 0; r < keepRows; r++) {
++                float pitchPtR = rowEdge[r + 1] - rowEdge[r];
++                declTw[r] = pitchPtR > 0.5f && pitchPtR < 2000f
++                        ? (int) Math.round(pitchPtR * TWIPS_PER_PT) : rowTw;
++                if (declTw[r] > 0) hist.merge(declTw[r], 1, Integer::sum);
++            }
++            int modal = 0, modalCount = 0;
++            for (java.util.Map.Entry<Integer, Integer> e : hist.entrySet()) {
++                if (e.getValue() > modalCount || (e.getValue() == modalCount && e.getKey() < modal)) {
++                    modalCount = e.getValue();
++                    modal = e.getKey();
++                }
++            }
++            if (modalCount >= ROW_EXCESS_MIN_ROWS && modal > 0) {
++                int acc = 0;
++                rungTailTw = new int[keepRows];
++                for (int r = keepRows - 1; r >= 0 && acc < ROW_EXCESS_BOUND_TW; r--) {
++                    if (declTw[r] <= modal) continue;
++                    rungTailTw[r] = ROW_RUNG_LOWER_TW;
++                    acc += declTw[r] - modal;
++                }
++            }
++        }
+         for (int r = 0; r < keepRows; r++) {
+             List<String> row = t.rows.get(r);
+             // This row's own pitch. A ruled table's rule lies inside the row's box, so it comes
+@@ -6599,6 +6651,13 @@ public final class DocxWriter {
+                 }
+             }
+             if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW) rowHeightTw -= ROW_RUNG_UNDER_TW;
++            // ...and the foot of a tall-row table one rung further, on the rows the pre-pass named.
++            // Same two guards as the rung above: the pitch must bind and the row's own text must
++            // leave a rung under it, so a row is never charged more than its own slack allows.
++            if (rungTailTw != null && rungTailTw[r] > 0 && pitchBinds && footRoom
++                    && rowHeightTw > ROW_RUNG_UNDER_TW + rungTailTw[r]) {
++                rowHeightTw -= rungTailTw[r];
++            }
+             // The budget is charged what the renderer will LAY OUT, which is the content plus
+             // the rule - not the content alone. Charging the content alone under-measures every
+             // ruled table by one rule a row, and this is the number the flow after the table is

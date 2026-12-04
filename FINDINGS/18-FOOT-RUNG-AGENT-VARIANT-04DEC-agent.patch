@@ -1,0 +1,130 @@
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java	2026-12-04 00:35:33.848348698 +0000
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java	2026-12-04 00:35:43.838701936 +0000
+@@ -54,6 +54,42 @@
+     private static final int ROW_RUNG_UNDER_TW = 10;
+     /** A row gives up a rung only when its own text leaves at least this much below it. */
+     private static final int FOOT_ROOM_MIN_TW = 100;
++    /**
++     * The bound on a table's CUMULATIVE row excess, in twips: 30 = 1.5 pt.
++     *
++     * <p>The number is the threshold the fixer run measured by hand (FINDINGS/
++     * 18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md section 5): charge
++     * the lower rung to a tall row once the accumulated excess over the page's own row edges
++     * has crossed ~1.5 pt. It is a BOUND, not an offset: a uniform shift of the same rungs was
++     * measured on the same document and made the page worse (out-of-tolerance runs 28 -> 64,
++     * median dy +0.7 -> -2.1 pt), because it moves the error from the foot of the table to its
++     * head instead of holding it.
++     */
++    private static final int ROW_EXCESS_BOUND_TW = 30;
++    /** A table needs this many rows before an alternating pair counts as a pattern. */
++    private static final int ROW_EXCESS_MIN_ROWS = 8;
++    /**
++     * What one declared twip of excess costs the laid row.
++     *
++     * <p>A renderer does not lay a declared {@code w:trHeight} at its face value: Google Docs
++     * lays a declaration about 1.5x its own change (measured over four declarations on one
++     * document - see the note above the rung guard in {@code table()}), so a row declared 2
++     * twips over its page pitch is laid ~3 twips over it. The bound above is a rendered
++     * quantity, so the accumulation is carried through this gain to be comparable with it.
++     *
++     * <p>1.5 is the only figure the engine has a measurement for, and it is a LOWER bound on
++     * the document this rule was built from, where 370 tw over an 18.40 pt (368 tw) pitch is
++     * laid 0.58 pt (11.6 tw) tall - a gain of ~5.8. So this constant under-fires there. It is
++     * a calibration knob, not a derived number; see BOUNDED-ROW-EXCESS.md.
++     */
++    private static final float ROW_EXCESS_LAYOUT_GAIN = 1.5f;
++    /**
++     * Off unless asked for, because the rule cannot be validated without a corpus and the
++     * guards that would keep it honest could not all be verified from the source - see
++     * BOUNDED-ROW-EXCESS.md for the two blocking facts.
++     */
++    private static final boolean ROW_EXCESS_BOUNDED =
++            !"0".equals(System.getProperty("p2w.rowbound", "0"));
+     /** The share of a table gap moved from w:line (Google draws 21.6 %) into w:before (1:1). */
+     private static final float SPACER_SPEND_FRAC = 0.70f;
+ 
+@@ -6451,6 +6487,14 @@
+         // are stacked from the table's own top, so row 2 starts one WRITTEN row below row 1.
+         float recutTopPt = Float.NaN;
+         float rowTopPagePtHere = Float.NaN;
++        // THE CUMULATIVE ROW EXCESS, carried down the table (see the charge in the loop).
++        // Armed only where the page's own row edges were measured: the excess is a distance
++        // from those edges, so without them there is nothing to measure it against and the
++        // rule is a no-op (a whitespace-pass table carries baselines, not edges).
++        boolean rowExcessArmed = ROW_EXCESS_BOUNDED && exactRows
++                && t.rows.size() >= ROW_EXCESS_MIN_ROWS;
++        int rowExcessTw = 0;        // rendered excess over the page's edges, in twips, so far
++        int prevRowHeightTw = -1;   // the height declared for the row above, to see the pair
+         for (int r = 0; r < keepRows; r++) {
+             List<String> row = t.rows.get(r);
+             // This row's own pitch. A ruled table's rule lies inside the row's box, so it comes
+@@ -6644,6 +6688,69 @@
+                 // (see the note above on 404_sudoku_grid).
+                 rowHeightTw = Math.max(rowHeightTw, paraContentTw + ruleTwHere);
+             }
++            // BOUND THE CUMULATIVE ROW EXCESS - DO NOT SHIFT IT.
++            //
++            // A table's rows are declared at two values that alternate (350 tw on 16 rows and
++            // 370 tw on 10, on the document this was measured from) while the page draws every
++            // row at one pitch. The higher declaration's excess over the page's own edges adds
++            // up down the table, so the error is small at the head and every row past the
++            // fifth tall row is out of tolerance; the furniture below the table is the worst
++            // of it. Charging the lower rung to a tall row only when the accumulation has
++            // crossed ROW_EXCESS_BOUND_TW holds the error inside the bound instead of letting
++            // it run - and it is what took that document from 28 out-of-tolerance runs to 0
++            // (share@5px 94.31 -> 98.03) when it was applied by hand to 4 of the 10 tall rows.
++            //
++            // The charge is one rung, the same rung the guard above uses, and never below the
++            // page's own edge for the row: 370 -> 360, which the finding measures as
++            // byte-identical to the 365 the hand arm used (355/360/365 lay alike; 370 is the
++            // next rung up).
++            //
++            // WHAT IT CANNOT DO, and why it is off by default: at this site rowHeightTw is
++            // max(rowTwHere, rowLineTw), so a row is only ever declared ABOVE its page pitch
++            // when its own content is taller than that pitch - and for such a row w:trHeight
++            // is a FLOOR the content already exceeds (see the notes above and at 6413/6563),
++            // so lowering the declaration moves nothing in Word or LibreOffice. The measured
++            // arm worked because Google lays the declaration, not the floor. That, and the
++            // gain above, are the two facts BOUNDED-ROW-EXCESS.md cannot settle from source.
++            if (rowExcessArmed && r + 1 < rowEdge.length) {
++                float pitchPtEx = rowEdge[r + 1] - rowEdge[r];
++                if (pitchPtEx > 0.5f && pitchPtEx < 2000f) {
++                    int pitchTwEx = (int) Math.round(pitchPtEx * TWIPS_PER_PT);
++                    // A row the page merged DOWN shares its height with the row above it: it
++                    // is not a row of the alternation, and shortening it would break the
++                    // merge rather than the table.
++                    boolean vContRow = false;
++                    for (int q = 0; q < row.size() && q < cols; q++) {
++                        if (vMergeContinues(t, r, q)) { vContRow = true; break; }
++                    }
++                    // The alternation, read as the step from the row above. A table whose
++                    // rows are all declared alike never takes this branch, so the rule cannot
++                    // fire on an evenly declared table at all.
++                    boolean alternates = prevRowHeightTw > 0
++                            && Math.abs(rowHeightTw - prevRowHeightTw) >= ROW_RUNG_UNDER_TW;
++                    // The tall row of the pair: the one declared above the page's own edge.
++                    boolean tallRow = rowHeightTw > pitchTwEx;
++                    // A re-cut grid's row, or one whose height the content raised, is not
++                    // declared geometry: its height comes from what it holds, and lowering
++                    // that is lowering the content.
++                    boolean contentDriven = t.recut || paraContentTw > 0;
++                    // The row cut at the paper's bottom edge is not the page's row either.
++                    boolean cutRow = rowCapTw >= 0;
++                    // A row whose text sits at its foot has no height to give: the measured
++                    // cost of shortening one is 46_text_crossing_rule 0 -> 2.
++                    if (!contentDriven && !cutRow && !vContRow && r > 0
++                            && alternates && tallRow && footRoom
++                            && rowExcessTw > ROW_EXCESS_BOUND_TW) {
++                        int lowerTw = Math.max(pitchTwEx, rowHeightTw - ROW_RUNG_UNDER_TW);
++                        rowExcessTw -= (int) Math.round(
++                                (rowHeightTw - lowerTw) * ROW_EXCESS_LAYOUT_GAIN);
++                        rowHeightTw = lowerTw;
++                    }
++                    rowExcessTw += (int) Math.round(
++                            (rowHeightTw - pitchTwEx) * ROW_EXCESS_LAYOUT_GAIN);
++                    prevRowHeightTw = rowHeightTw;
++                }
++            }
+             // WHERE THIS ROW REALLY STARTS. A re-cut table's rows are stacked from its own top
+             // edge, so the second row starts one WRITTEN row below the first - not at the rule
+             // the page drew, which is 44 pt down on 64_newspaper_uneven_columns_ad_boxes while

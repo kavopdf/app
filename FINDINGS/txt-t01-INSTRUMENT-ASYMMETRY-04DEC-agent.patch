@@ -1,0 +1,32 @@
+diff --git a/tools/p2w-bench/verify_txt.py b/tools/p2w-bench/verify_txt.py
+index 8d6ae78..57626f3 100644
+--- a/tools/p2w-bench/verify_txt.py
++++ b/tools/p2w-bench/verify_txt.py
+@@ -1268,8 +1268,25 @@ def compare(src_pdf, txt_path):
+         # case test_txt_checks.py's "a word is missing" fixture exercises. A .txt that carries
+         # the characters but scrambles their order is t08's finding, and a .txt that carries
+         # them twice is t12's. This can only LOWER a lost count, so no document can regress.
+-        src_c = Counter(ch for ch in src_text if not ch.isspace())
+-        txt_c = Counter(ch for ch in txt_text if not ch.isspace())
++        # THE GUARD IS NORMALISED THE WAY THE TOKENISER ABOVE IT IS, AND IT WAS NOT.
++        #
++        # _words() runs _CTL over BOTH sides before it cuts tokens, so a control character
++        # is a separator to the token list. This count read the RAW strings instead, so a
++        # control character the page declares - and that no .txt can carry, because
++        # TxtWriter.write() maps the same ranges to a space (TxtWriter.java:119) - sat in
++        # src_c with no counterpart in txt_c and made `src_c - txt_c` non-empty BY
++        # CONSTRUCTION. The escape hatch was therefore dead for exactly the documents whose
++        # welded tokens the _CTL split had just repaired: their tokens are now correct, and
++        # the guard that would forgive a pure regrouping can never fire on them.
++        #
++        # The same substitution on both sides, so the deficit asks the question the token
++        # list asks: did a CHARACTER go missing, not did a declaration put a byte in it.
++        # _CTL already folds U+000C, which the writer keeps as the page separator, so the
++        # two sides agree about that byte too. This can only LOWER a lost count - it removes
++        # characters from src_c and adds none - so no document can regress, by the same
++        # argument the paragraph above makes for the token split.
++        src_c = Counter(ch for ch in _CTL.sub(" ", src_text) if not ch.isspace())
++        txt_c = Counter(ch for ch in _CTL.sub(" ", txt_text) if not ch.isspace())
+         if not (src_c - txt_c):
+             lost = 0
+         acc = round(100.0 * (len(sw) - lost) / len(sw), 1)
