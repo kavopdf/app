@@ -1,11 +1,11 @@
-# Fixer report - 2026-12-04 18:58
+# Fixer report - 2026-12-04 19:15
 
 ```
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 18:58 → running IST · 1h 04m**
+**04 Dec 2026 · slot 19:15 → 20:13 IST · 58 min**
 
-> No change was kept this run. The numbers below say what was tried.
+> **3 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Clean count
 
@@ -26,8 +26,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2 |
+| Document-moves this run | **3** — 3 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.44%** — mean 6.71 → 7.62 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -38,14 +38,14 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (50 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - taken from the pending list (50 still open), not a new class |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 19:34 | **kept** | 3/4 |  |
+| 20:13 | **kept** | 3/None | commit accfd263 (14:03 UTC, authored outside this run) makes the pitch rung a table-level decision. ATTEMPTS.json was empty: the change was committed and never recorded. Measured on this tree at relea |
 
 ## Why nothing moved, in this run's own words
 
@@ -57,75 +57,11 @@
 > trade `regress.py` exists to refuse. The list went 90 -> 52, 67 regression rows -> 29, 0 promoted,
 > and every row that remains has lost at least one Google check.
 
-### The run before this one said
-
->
->
-> Three documents DID become clean in Google this run — `303_discharge_summary` 46/47 -> 47/47,
-> `325_demat_holdings_statement` 46/47 -> 47/47, `71_invoice_space_aligned_no_rules` 41/42 -> 42/42 — on a
-> single bounded engine change. The reason the clean count does not show it is that the same change makes a
-> fourth document worse, and non-negotiable 3 forbids landing it in that form.
->
-> **The construct.** Google does not lay a declared `w:trHeight`; it lays a staircase,
-> `laid_pt = (round(declared_pt / 0.75) + 1) * 0.75`. A row declared at the page's own pitch is laid one
-> 0.75 pt bucket too tall and every row below inherits the excess. `DocxWriter` already owns the rung
-> (`ROW_RUNG_UNDER_TW = 10`) but refuses it under an absolute 5 pt `footRoom` test, and on
-> `303_discharge_summary` the page itself leaves only 4.11 pt under its own baseline, so the honest rung is
-> refused by 0.89 pt. The patch adds a second way to take it: where the rung lands the row on the page's own
-> pitch and the text still fits inside that pitch, take it.
->
-> **Blast radius, measured not predicted.** Seven documents converted on the same tree with and without the
-> patch, `word/document.xml` diffed: five change (12, 18, 118, 12 and 14 differing characters), two controls
-> (`306_clinical_protocol_synopsis`, `340_bill_of_lading`) are byte-identical, and the `.txt` is identical on
-> all seven. This is the tightest blast radius any engine change in this tree has had.
->
-> **Why it is not committed.** `72_bank_statement_no_rules_right_amounts` gets worse in Google — share@5px
-> 3.18 % -> 7.37 % — with its check count unchanged at 41/42. A variant with the `!rungToPitch` guard removed
-> was built and measured to find out where the regression lives: 72 goes to 5.47 %, so the guard accounts for
-> 1.90 points and the rung itself for 2.29. The guard cannot simply be dropped either — without it
-> `303_discharge_summary` falls to 44/47. So the full patch is the best form of this idea and it still costs
-> one document.
->
-> **What separates the documents that land from the one that does not, and it is not the numbers.** `71` and
-> `72` are the *same* change, 360 -> 350 twips. `71` has 10 pitch-bound rows and all take the rung: 42/42
-> PASS. `72` has 1 pitch-bound row out of 41 and one row takes the rung: worse. The construct is table-level,
-> not row-level — a table whose rows are systematically declared one bucket too tall. Where only one row
-> qualifies it is an outlier, and moving it alone shifts the remainder under it with nothing to compensate.
->
-> **The next run's one job.** Count the pitch-bound rows before the row loop and take the pitch rung only
-> when the table has more than one. Predicted on the five: 303, 325 and 71 unchanged (all their rows
-> qualify), 72 and price-list unchanged (1 row each, excluded). That is +3 clean, 0 regressions — the only
-> shape non-negotiable 3 accepts. The patch is saved at
-> `PATCHES/18-TRHEIGHT-BUCKET-SNAP-04DEC.patch` with every number in
-> `FINDINGS/18-TRHEIGHT-BUCKET-SNAP-CLEANS-THREE-AND-COSTS-ONE-04DEC-fixer.md`.
->
-> **Second result: the standing `60_text_column_right_edge` lead is now refuted, not blocked.** The carried
-> lead was the DejaVu Serif -> Verdana rename, held back on two stated objections. The proxy objection is
-> answerable in five minutes with a fontconfig alias (Verdana -> DejaVu Serif, measured: identical geometry).
-> The other is not answerable at all: `53_embedded_faces` charges the *declared name*, and its own comment
-> says the .docx side "is NOT grouped — a name is taken for what it says". Across the 12 documents the
-> previous run measured, the rename gains **0 checks and loses 7**, and three of the seven losses are on
-> Google exports that are pixel-identical before and after. It buys share@5px and buys zero passed checks
-> while costing two documents their clean verdict. Recorded in
-> `FINDINGS/60-FACE-RENAME-IS-A-MEASURED-NET-LOSS-04DEC-fixer.md`; the patch is kept, uncommitted.
->
-> **What this run also corrected.** `FIXER-BRIEF.md` names `w:before`-after-a-page-break as one of the two
-> `18_displacement` constructs. It is real but it touches **none** of the 24 documents that fail
-> `18_displacement` and nothing else: 22 of them are single-page, `303` has zero `w:type="page"`, zero
-> `lastRenderedPageBreak` and one `sectPr`, and the one hard break in the set is followed by a table, not a
-> paragraph. That mechanism must not be spent a slot on for this population.
->
-> **What the next run should not do:** re-probe the face rename (refuted in Google with a pixel-identical
-> control), re-derive the bucket law (measured exact on four tables in three documents), or land the
-> bucket-snap without the table-level pre-pass (it costs `72`).
-
-Accounts share 9% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.7 h ago** |
+| Measured | **1.9 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -140,9 +76,9 @@ Accounts share 9% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 18:58 → running · 1h 04m |
+| Slot window | 19:15 → 20:13 · 58 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 49 |
+| Tool beats | 83 |
 | Longest silence | **22.0 min** — from 19:34:09, after `attempt.py: recording an attempt` |
 | Silences over 2 min | 6 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
@@ -152,15 +88,16 @@ Accounts share 9% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **20 min** | `########` |
-| report - the report and the chain | **29 min** | `############` |
-| other - not attributed to a tool | **3 min** | `##` |
+| build - compiling the engine | **23 min** | `#########` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| report - the report and the chain | **30 min** | `############` |
+| other - not attributed to a tool | **3 min** | `#` |
 
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 
-- `guard verified locally; starting Google loop`
 - `corpus rebuild slice (new engine)`
 - `stamping regression table on new engine`
+- `committed attempt 1; recording`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -173,7 +110,7 @@ The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 88 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 105 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
