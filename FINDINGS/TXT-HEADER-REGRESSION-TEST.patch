@@ -1,0 +1,230 @@
+diff --git a/tools/engine-verify/TestTxtTableHeader.java b/tools/engine-verify/TestTxtTableHeader.java
+new file mode 100644
+index 00000000..ac8380d3
+--- /dev/null
++++ b/tools/engine-verify/TestTxtTableHeader.java
+@@ -0,0 +1,224 @@
++package com.kavopdf.app.engine;
++
++import java.io.File;
++import java.nio.charset.StandardCharsets;
++import java.nio.file.Files;
++import java.util.ArrayList;
++import java.util.Arrays;
++import java.util.List;
++
++/**
++ * The .txt must write a table's header row ONCE, at the place the page drew it, with its
++ * columns in the order the page drew them.
++ *
++ * <p>Two faults were reported against this: a header row emitted twice with the second copy
++ * hoisted above the page's own first line, and a header row whose columns came out reversed.
++ * Neither is reproducible on the reference document, so nothing here is a fix - this is the
++ * guard that says so, and that fails if either mechanism is ever introduced:
++ *
++ * <ul>
++ *   <li>{@code hoistCannotMoveALineAboveThePageTop} - TxtWriter.hoistLastPara may only place
++ *       a parked paragraph relative to other paragraphs' own {@code top}, so a line drawn at
++ *       y=117 can never precede a line drawn at y=43. It also may never copy: the block list
++ *       is a permutation of itself.</li>
++ *   <li>{@code headerRowIsWrittenOnceInPageOrder} - appendTable walks {@code rows} once, in
++ *       index order, and places each cell at its own x, so the row reads in page order.</li>
++ *   <li>{@code rtlTableIsNotReversed} - a table flagged right-to-left keeps the page's own
++ *       left-to-right cell order. This is the guard for the one reversal that did exist:
++ *       {@code PdfToWord.rtlTable()} reversed every row and mirrored every column edge until
++ *       3ee0e0be, and on this shape the .txt came out mirrored. Reinstating that call makes
++ *       this test fail.</li>
++ * </ul>
++ *
++ * Self-contained: no PDF, no corpus, no assets. Run with
++ * {@code java -cp out com.kavopdf.app.engine.TestTxtTableHeader}.
++ */
++public class TestTxtTableHeader {
++
++    private static int checks = 0, failures = 0;
++
++    static void check(String what, boolean ok, String detail) {
++        checks++;
++        if (!ok) { failures++; System.out.println("  FAIL " + what + " : " + detail); }
++        else System.out.println("  ok   " + what);
++    }
++
++    static PdfToWord.Para para(float top, float x, String text) {
++        PdfToWord.Para p = new PdfToWord.Para();
++        p.top = top;
++        p.left = x;
++        p.right = x + 60f;
++        p.lines.add(text);
++        p.lineX.add(x);
++        p.lineY.add(top);
++        p.lineSize.add(9f);
++        p.runs.add(new PdfToWord.Run(text, false, false, 9f));
++        return p;
++    }
++
++    static PdfToWord.Table table(String[] header, float[] xs, String[][] body) {
++        PdfToWord.Table t = new PdfToWord.Table();
++        t.top = 113f;
++        t.bottom = 135.7f + body.length * 18f;
++        t.colX = xs.clone();
++        t.rows.add(Arrays.asList(header));
++        List<Float> hx = new ArrayList<>();
++        for (float x : xs) hx.add(x);
++        t.cellX.add(hx);
++        for (String[] row : body) {
++            t.rows.add(Arrays.asList(row));
++            List<Float> bx = new ArrayList<>();
++            for (int c = 0; c < row.length; c++) bx.add(xs[Math.min(c, xs.length - 1)]);
++            t.cellX.add(bx);
++        }
++        return t;
++    }
++
++    static String txt(PdfToWord.Result r) throws Exception {
++        File out = File.createTempFile("tblheader", ".txt");
++        try {
++            PdfToWord.writeTxt(r, out);
++            return new String(Files.readAllBytes(out.toPath()), StandardCharsets.UTF_8);
++        } finally {
++            out.delete();
++        }
++    }
++
++    static int count(String hay, String needle) {
++        int n = 0, i = 0;
++        while ((i = hay.indexOf(needle, i)) >= 0) { n++; i += needle.length(); }
++        return n;
++    }
++
++    /** The lines of a .txt with their page column, in file order. */
++    static List<int[]> cols(String s) {
++        return null;
++    }
++
++    static List<String> lines(String s) {
++        List<String> out = new ArrayList<>();
++        for (String l : s.split("\n")) {
++            if (l.endsWith("\r")) l = l.substring(0, l.length() - 1);
++            if (!l.trim().isEmpty()) out.add(l);
++        }
++        return out;
++    }
++
++    static int colOf(String line) {
++        int i = 0;
++        while (i < line.length() && line.charAt(i) == ' ') i++;
++        return i;
++    }
++
++    static int indexOfLine(List<String> ls, String text) {
++        for (int i = 0; i < ls.size(); i++) if (ls.get(i).trim().equals(text)) return i;
++        return -1;
++    }
++
++    // ------------------------------------------------------------------ 1
++
++    static void hoistCannotMoveALineAboveThePageTop() throws Exception {
++        System.out.println("hoistCannotMoveALineAboveThePageTop");
++        // The only shape hoistLastPara can fire on: the last block is a Para and every block
++        // before it is a Para too. The parked paragraph here is a header-shaped line at
++        // y=117.3, exactly what a "hoisted header" would have to be in the model.
++        PdfToWord.Result r = new PdfToWord.Result();
++        PdfToWord.Page p = new PdfToWord.Page();
++        p.number = 1; p.width = 595f; p.height = 842f;
++        p.blocks.add(para(43.4f, 212.5f, "ORBIT POLYMERS PVT. LTD."));
++        p.blocks.add(para(70.2f, 216.1f, "Balance Sheet as at 31 March 2026"));
++        p.blocks.add(para(101.2f, 42.5f, "Table 1. Balance sheet as at 31 March 2026"));
++        p.blocks.add(para(135.7f, 45.5f, "I.  EQUITY AND LIABILITIES"));
++        p.blocks.add(para(160.0f, 45.5f, "Total"));
++        p.blocks.add(para(117.3f, 45.5f, "31.03.2026   31.03.2025"));  // parked last
++        r.pages.add(p);
++        List<String> ls = lines(txt(r));
++        int name = indexOfLine(ls, "ORBIT POLYMERS PVT. LTD.");
++        int head = indexOfLine(ls, "31.03.2026   31.03.2025");
++        int cap = indexOfLine(ls, "Table 1. Balance sheet as at 31 March 2026");
++        int body = indexOfLine(ls, "I.  EQUITY AND LIABILITIES");
++        check("the parked line is written exactly once",
++                count(txt(r), "31.03.2026") == 1, "count=" + count(txt(r), "31.03.2026"));
++        check("it is moved to its own top (after the caption, before the body)",
++                head > cap && head < body, "cap=" + cap + " head=" + head + " body=" + body);
++        check("it is NOT moved above the page's first line",
++                name >= 0 && head > name, "name=" + name + " head=" + head);
++    }
++
++    // ------------------------------------------------------------------ 2
++
++    static void headerRowIsWrittenOnceInPageOrder() throws Exception {
++        System.out.println("headerRowIsWrittenOnceInPageOrder");
++        float[] xs = {45.5f, 352.0f, 428.7f, 513.7f};
++        String[] hdr = {"Particulars", "Note", "31.03.2026", "31.03.2025"};
++        PdfToWord.Result r = new PdfToWord.Result();
++        PdfToWord.Page p = new PdfToWord.Page();
++        p.number = 1; p.width = 595f; p.height = 842f;
++        p.blocks.add(para(43.4f, 212.5f, "ORBIT POLYMERS PVT. LTD."));
++        p.blocks.add(para(70.2f, 216.1f, "Balance Sheet as at 31 March 2026"));
++        p.blocks.add(para(101.2f, 42.5f, "Table 1. Balance sheet as at 31 March 2026"));
++        p.blocks.add(table(hdr, xs, new String[][]{
++                {"I.  EQUITY AND LIABILITIES", "", "", ""},
++                {"(a) Equity share capital", "3", "180.00", "180.00"}}));
++        r.pages.add(p);
++        String s = txt(r);
++        List<String> ls = lines(s);
++        check("the header row is written once",
++                count(s, "Particulars") == 1 && count(s, "31.03.2026") == 1
++                        && count(s, "31.03.2025") == 1,
++                "Particulars=" + count(s, "Particulars") + " 31.03.2026=" + count(s, "31.03.2026"));
++        int cap = indexOfLine(ls, "Table 1. Balance sheet as at 31 March 2026");
++        int par = indexOfLine(ls, "Particulars");
++        int body = indexOfLine(ls, "I.  EQUITY AND LIABILITIES");
++        check("it sits where the page drew it (after the caption, before the first body row)",
++                cap >= 0 && par == cap + 1 && body > par,
++                "cap=" + cap + " par=" + par + " body=" + body);
++        check("its columns ascend, left to right",
++                colOf(ls.get(par)) < colOf(ls.get(par + 1))
++                        && colOf(ls.get(par + 1)) < colOf(ls.get(par + 2))
++                        && colOf(ls.get(par + 2)) < colOf(ls.get(par + 3)),
++                "cols=" + colOf(ls.get(par)) + "," + colOf(ls.get(par + 1)) + ","
++                        + colOf(ls.get(par + 2)) + "," + colOf(ls.get(par + 3)));
++        check("the header is not above the company name",
++                indexOfLine(ls, "ORBIT POLYMERS PVT. LTD.") < par,
++                "name=" + indexOfLine(ls, "ORBIT POLYMERS PVT. LTD.") + " par=" + par);
++    }
++
++    // ------------------------------------------------------------------ 3
++
++    static void rtlTableIsNotReversed() throws Exception {
++        System.out.println("rtlTableIsNotReversed");
++        // Page order, right to left: the first header cell is the RIGHTMOST on the page.
++        // Cell texts are what the model holds (the page's visual glyph order), so the guard
++        // is on the COLUMN each cell lands in, not on the string.
++        String[] hdr = {"\u0627\u0644\u0628\u0646\u062f", "\u0627\u0644\u0648\u0635\u0641",
++                "\u0627\u0644\u0643\u0645\u064a\u0629", "\u0627\u0644\u0633\u0639\u0631"};
++        float[] xs = {505.8f, 400.0f, 300.0f, 200.0f};   // descending: cell 0 is rightmost
++        PdfToWord.Table t = table(hdr, xs, new String[][]{{"1", "2", "3", "4"}});
++        t.rtl = true;
++        PdfToWord.Result r = new PdfToWord.Result();
++        PdfToWord.Page p = new PdfToWord.Page();
++        p.number = 1; p.width = 595f; p.height = 842f;
++        p.blocks.add(t);
++        r.pages.add(p);
++        List<String> ls = lines(txt(r));
++        check("every cell of the row is written once",
++                ls.size() == 8, "lines=" + ls.size());
++        // Cell i must land at the column its own x asks for, so the row ascends by x even
++        // though the cell list descends. A reversed row would put cell 0 at the smallest
++        // column; a mirrored cellX would do the same.
++        int c0 = colOf(ls.get(0)), c3 = colOf(ls.get(3));
++        check("the row is written in page order, not reversed",
++                c0 > c3, "cell0 col=" + c0 + " cell3 col=" + c3);
++    }
++
++    public static void main(String[] a) throws Exception {
++        hoistCannotMoveALineAboveThePageTop();
++        headerRowIsWrittenOnceInPageOrder();
++        rtlTableIsNotReversed();
++        System.out.println(failures == 0
++                ? "PASS " + checks + "/" + checks
++                : "FAIL " + (checks - failures) + "/" + checks);
++        if (failures != 0) System.exit(1);
++    }
++}

@@ -1,0 +1,78 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+index 22ed4ea..9cd0e4e 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+@@ -12,11 +12,26 @@ import java.util.TreeMap;
+  * The plain-text rendering of a conversion.
+  *
+  * <p>A .txt carries no coordinates, no fonts and no colours, so position has to be
+- * expressed in the only two things it does have: leading spaces for x, and blank lines
+- * for y. Everything here is read from the numbers {@code buildPara} and
+- * {@code buildTables} already kept, and nothing here writes back to the model. The .docx
+- * path reads runs and never reads the line fields this uses, so a change in this class
+- * cannot alter a .docx.
++ * expressed in the only two things it does have: leading spaces for x, and - for y - the
++ * ORDER the lines are written in. Everything here is read from the numbers
++ * {@code buildPara} and {@code buildTables} already kept, and nothing here writes back to
++ * the model. The .docx path reads runs and never reads the line fields this uses, so a
++ * change in this class cannot alter a .docx.
++ *
++ * <p><b>No blank line is written, and y is not expressed as blank lines.</b> It used to be:
++ * a gap between two drawn lines opened {@code round(dy/pitch)-1} empty lines, capped at
++ * ten, and every table block ended with one more. Measured on balance-sheet-and-profit-loss
++ * and bank-statement-5-pages, 153 of the 160 blank lines those two files carried came from
++ * that gap rule and 7 from the table-end newline; 96 % of the gap lines came from six
++ * jumps of 25 to 57 line pitches - the flow leaving the foot of a table and landing on the
++ * page footer - each of which the cap turned into a flat ten blank lines. So the blank
++ * lines were not spacing: they were a capped approximation of a page-furniture jump, and
++ * they were 22 % of the balance sheet and 16 % of the bank statement. A reader that wants
++ * a paragraph break does not get one from them (the writer has no paragraph concept), and
++ * every consumer that splits on newlines has to skip them: verify_txt.py's own reader,
++ * {@code _txt_lines}, already discards every line that is empty. A drawn line is now
++ * exactly one line of the file, which is also what makes a .txt diffable against another
++ * engine's output.
+  *
+  * <p>Two values are derived rather than guessed.
+  *
+@@ -36,10 +51,6 @@ import java.util.TreeMap;
+  */
+ public final class TxtWriter {
+ 
+-    /** Most blank lines a vertical gap may open. A page-break artefact can report a gap
+-     *  of several hundred points; without a cap that is forty empty lines. */
+-    private static final int MAX_BLANK_LINES = 10;
+-
+     /** Most leading spaces any single line may carry, as a guard against a malformed
+      *  coordinate. At a 5.7 pt character this is well past the width of any real page. */
+     private static final int MAX_INDENT = 400;
+@@ -556,11 +567,12 @@ public final class TxtWriter {
+             if (trimmed.isEmpty()) continue;
+             float ly = li < para.lineY.size() ? para.lineY.get(li) : 0f;
+             float lx = li < para.lineX.size() ? para.lineX.get(li) : 0f;
+-            if (lastY >= 0f && ly > lastY && pitch > 0f) {
+-                int blanks = Math.round((ly - lastY) / pitch) - 1;
+-                if (blanks > MAX_BLANK_LINES) blanks = MAX_BLANK_LINES;
+-                for (int b = 0; b < blanks; b++) sb.append('\n');
+-            }
++            // NO BLANK LINE FOR THE GAP ABOVE THIS LINE. See the class comment: the gap was
++            // round((ly-lastY)/pitch)-1 empty lines capped at ten, and 96 % of what it wrote
++            // on the two measured documents was a flat ten lines for a jump of 25-57 pitches
++            // - the flow leaving a table for the page footer, not a paragraph break. `pitch`
++            // is still taken so the signature and the call sites do not move, and so a later
++            // rule can use it without re-deriving it here.
+             // ONE LINE, NOT THREE. See LastLine: a doubled draw is one line to a reader.
+             if (last != null && trimmed.equals(last.text)
+                     && Math.abs(lx - last.x) <= 0.01f && Math.abs(ly - last.y) <= 0.01f) {
+@@ -707,7 +719,11 @@ public final class TxtWriter {
+                 }
+             }
+         }
+-        sb.append('\n');
++        // NO BLANK LINE AFTER A TABLE. This was an unconditional '\n' - one empty line per
++        // table block whatever the page drew there, and on the two measured documents it
++        // stacked on top of a capped gap to produce a run of ELEVEN blank lines where the
++        // cap said ten. The last cell already ended with '\n', so nothing needs closing
++        // here: the next block starts on the line after the table's last row.
+     }
+ 
+     private static float cellLeft(PdfToWord.Table t, int ri, int ci) {

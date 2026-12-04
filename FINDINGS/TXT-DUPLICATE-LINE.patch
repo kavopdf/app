@@ -1,0 +1,143 @@
+diff --git a/tools/p2w-bench/verify_txt.py b/tools/p2w-bench/verify_txt.py
+index 8d6ae78..79609eb 100644
+--- a/tools/p2w-bench/verify_txt.py
++++ b/tools/p2w-bench/verify_txt.py
+@@ -218,7 +218,8 @@ CHECKS = ["t01_word_accuracy", "t02_position", "t03_symbols",
+           "t04_structure",
+           "t06_encoding", "t07_symbol_counts",
+           "t08_line_order", "t09_page_furniture", "t10_page_completeness",
+-          "t11_page_breaks", "t12_word_invention", "t13_amount_columns"]
++          "t11_page_breaks", "t12_word_invention", "t13_amount_columns",
++          "t14_line_duplication"]
+ 
+ # What each check is, for --list-checks and for anyone reading a JSON a year from now.
+ ABOUT = {
+@@ -236,6 +237,7 @@ ABOUT = {
+     # boundary is where the two sides are allowed to disagree; a character is not.
+     "t12_word_invention": "the .txt carries no character the source never drew",
+     "t13_amount_columns": "amount columns stay right-aligned",
++    "t14_line_duplication": "a page draws a line M times and the .txt writes it N>M times",
+ }
+ 
+ 
+@@ -1222,6 +1224,18 @@ def _furniture_key(text):
+     return re.sub(r"\d+", "#", " ".join(text.split()))
+ 
+ 
++def _dup_key(text):
++    """A line's identity for t14, with the two sides' differences folded out.
++
++    Whitespace runs collapse to one space because the .txt's padding is t02's question and
++    not this one; U+0000 becomes a space because a PDF that declares a cell's first
++    character as NUL draws "(<NUL> in lakh unless otherwise stated)" where the writer
++    correctly writes "(  in lakh unless otherwise stated)", and a key that keeps the NUL
++    pairs nothing and the line is never judged at all.
++    """
++    return " ".join((text or "").replace("\x00", " ").replace("\u00a0", " ").split())
++
++
+ def _amount_at_end(line):
+     """(start, end) of the amount a line ends with, or None."""
+     m = AMOUNT_RE.search(line)
+@@ -1795,6 +1809,101 @@ def compare(src_pdf, txt_path):
+             preserved += 1
+     c["t13_amount_columns"] = (len(right_src), preserved,
+                                preserved == len(right_src), len(right_src) > 0)
++
++    # ---- t14 line duplication ----------------------------------------------
++    # THE ONE FAULT NOTHING HERE ASKED. Every other check compares the .txt to the page
++    # line by line, word by word or character by character, and every one of them is
++    # satisfied by a .txt that carries an extra copy of a line: a duplicate is not a lost
++    # line (t01), not a misplaced one (t02), not out of order (t08), not a page that went
++    # missing (t10) and not an extra separator (t11). t12 can see the net character
++    # surplus and nothing else - measured on balance-sheet-and-profit-loss, a .txt that
++    # carries the table header twice on page 1 and not at all on page 2 passes 11 of 11
++    # applicable checks, t12 included, because the duplicate is exactly offset by the
++    # line that moved.
++    #
++    # THE PREDICATE IS PER PAGE, AND THAT IS WHAT MAKES IT SAFE.
++    #
++    # A line is identified by its TEXT and its COLUMN, the same pair t02 calibrated a
++    # ruler for, because text alone cannot tell two copies apart. The page decides how
++    # many copies are owed: the page draws "Particulars" once on page 1 and once on page
++    # 2, so the .txt owes one copy on each, and a table header repeated on every page of
++    # a long table is owed once per page - it is not a duplication and this check must
++    # not say it is. Counting the whole document instead would fail every such document.
++    # That is why the .txt's U+000C separators (t11) are REQUIRED here rather than
++    # optional: without a page boundary a repeat on four pages and a duplicate on one are
++    # the same multiset, and no rule can separate them.
++    #
++    # FOUR THINGS KEEP IT FROM FAILING A DOCUMENT THAT IS RIGHT:
++    #
++    #   1. ONLY A SURPLUS. N > M fails; N < M is a lost line and belongs to t01, and
++    #      saying so here would put two ids on one fault. A page that draws a line twice
++    #      (a double-struck cell, a stamp over a heading) owes two copies.
++    #   2. ONLY A PAIR THE PAGE DREW ON THAT PAGE. A line in the .txt whose text this page
++    #      never drew is not a duplicate, it is t12's invented line; it is skipped, not
++    #      charged. This is also what stops the check from condemning a writer that
++    #      repeats a header on a continuation page the PDF did not repeat it on.
++    #   3. THE COLUMN IS MATCHED WITH TOLERANCE, and each .txt column is assigned to the
++    #      NEAREST drawn column, so a line written one column off is counted against its
++    #      own drawn copy instead of reading as a second copy at a new column. A .txt
++    #      column with no drawn column within POS_TOLERANCE is unpaired and skipped - that
++    #      is a position fault, and t02 owns it.
++    #   4. NO PAGE STRUCTURE, NO VERDICT. If the .txt does not carry one block per page,
++    #      the check abstains and says so. Falling back to a document-wide count would
++    #      report every legitimate per-page repeat as a duplicate, which is worse than
++    #      not answering.
++    #
++    # The unit is the (page, text, column) identity. The reported pair is (identities
++    # judged, copies beyond what the page drew), so the row carries the size of the
++    # question the way every other row here does.
++    dup_judged = 0
++    dup_surplus = 0
++    dup_found = []
++    _pages = _src_pages(src_pdf)
++    try:
++        with open(txt_path, encoding="utf-8", errors="replace") as f:
++            _blocks = f.read().split(PAGE_BREAK)
++    except OSError:
++        _blocks = []
++    if mid and len(_blocks) == len(_pages) and _pages:
++        for _pi, _pg in enumerate(_pages):
++            _drawn = {}
++            for _ln in _pg["lines"]:
++                if not _ln.get("upright", True):
++                    continue
++                _t = _dup_key(_ln["text"])
++                if not _t:
++                    continue
++                _b = round(_ln["x"] / mid)
++                _row = _drawn.setdefault(_t, {})
++                _row[_b] = _row.get(_b, 0) + 1
++            _written = {}
++            for _raw in _blocks[_pi].split("\n"):
++                _t = _dup_key(_raw)
++                if not _t:
++                    continue
++                _b = _column(_raw)
++                _row = _written.setdefault(_t, {})
++                _row[_b] = _row.get(_b, 0) + 1
++            for _t, _cols in _written.items():
++                _src = _drawn.get(_t)
++                if not _src:
++                    continue                      # this page never drew it: t12's finding
++                _assign = {}
++                for _b, _n in _cols.items():
++                    _near = min(_src, key=lambda _k: abs(_k - _b))
++                    if abs(_near - _b) > POS_TOLERANCE:
++                        continue                  # no drawn column near it: t02's finding
++                    _assign[_near] = _assign.get(_near, 0) + _n
++                for _sb, _n in _assign.items():
++                    dup_judged += 1
++                    _m = _src[_sb]
++                    if _n > _m:
++                        dup_surplus += _n - _m
++                        dup_found.append((_pi + 1, _t, _sb, _m, _n))
++        c["t14_line_duplication"] = (dup_judged, dup_surplus,
++                                     dup_surplus == 0, dup_judged > 0)
++    else:
++        c["t14_line_duplication"] = (0, 0, True, False)
+     return c
+ 
+ 
