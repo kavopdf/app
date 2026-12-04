@@ -19,8 +19,8 @@
    "best_ids": "-"
   },
   "041122-Account_Opening_Form": {
-   "best_failed": 3,
-   "best_ids": "t06_encoding t09_page_furniture t12_word_invention"
+   "best_failed": 2,
+   "best_ids": "t06_encoding t09_page_furniture"
   },
   "04_stamp_180deg_upside_down": {
    "best_failed": 0,
@@ -643,8 +643,8 @@
    "best_ids": ""
   },
   "Account_Opening_Form_Fillable_filled": {
-   "best_failed": 3,
-   "best_ids": "t06_encoding t09_page_furniture t12_word_invention"
+   "best_failed": 2,
+   "best_ids": "t06_encoding t09_page_furniture"
   },
   "Prakashan_Print_Fidelity_Handbook": {
    "best_failed": 4,

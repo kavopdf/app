@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-02T22:27:31",
- "engine": "49afd2ea+773a720b1e",
+ "ran_at": "2026-12-04T03:14:07",
+ "engine": "bfc81901+33e61f4bfa",
  "layers": {
   "ground_truth": {
    "status": "not-run",
@@ -8,8 +8,8 @@
   },
   "measurement": {
    "status": "ok",
-   "docs_with_result": 213,
-   "of": 212,
+   "docs_with_result": 243,
+   "of": 243,
    "complete": true
   },
   "txt_checks": {
@@ -20,19 +20,34 @@
  "round": 1,
  "ratchet": {
   "status": "compared",
-  "baseline_docs": 213,
-  "current_docs": 213,
+  "baseline_docs": 244,
+  "current_docs": 243,
   "regressions": [],
   "improvements": [],
-  "within_noise": [],
+  "within_noise": [
+   {
+    "document": "very-long-single-column-table",
+    "was": 41.14,
+    "now": 38.84,
+    "delta": -2.3
+   },
+   {
+    "document": "table-with-no-header-row",
+    "was": 47.48,
+    "now": 46.58,
+    "delta": -0.9
+   }
+  ],
   "noise_floor": 6.8,
   "new_documents": [],
-  "disappeared": []
+  "disappeared": [
+   "416_many_tiny_pages"
+  ]
  },
  "verdict": "OK: no regressions against baseline",
  "published_by": "tools/p2w-bench/rank.py",
  "publish_notes": [
   "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
-  "corpus stamp engine e2e92d44fae74de4 == tree e2e92d44fae74de4"
+  "corpus stamp engine ffc0602ac3221d26 == tree ffc0602ac3221d26"
  ]
 }

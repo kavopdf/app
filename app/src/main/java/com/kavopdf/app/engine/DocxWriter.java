@@ -54,6 +54,26 @@ public final class DocxWriter {
     private static final int ROW_RUNG_UNDER_TW = 10;
     /** A row gives up a rung only when its own text leaves at least this much below it. */
     private static final int FOOT_ROOM_MIN_TW = 100;
+    /**
+     * How much declared height one table may carry over its own short rung before a tall row is
+     * charged the lower rung - 120 twips is 6 pt (see "BOUND THE CUMULATIVE ROW EXCESS").
+     */
+    private static final int ROW_EXCESS_BUDGET_TW = 120;
+    /** The rung a charged row comes down by, and the amount credited back to the excess. */
+    private static final int ROW_RUNG_DOWN_TW = 5;
+    /** How many rows of one table must stand off its short rung before the rule may charge one. */
+    private static final int ROW_EXCESS_MIN_ROWS = 4;
+    /**
+     * The furthest a row may stand over the table's short rung and still be the table's ALTERNATION
+     * rather than a different row class. Measured, not guessed: on table-with-no-header-row the two
+     * rungs are 350 and 370 (20 tw apart) and the rule must see them; on 77_arabic_rtl_document the
+     * declarations are 370, 750, 750, 750, 390 and a 750-twip row is 380 tw over the base - 19
+     * rungs, a spanning or content-height row, not drift. Without this ceiling that document was
+     * charged one 5-twip rung on its last row and the charge moved a line 31.7 pt in the renderer
+     * (max_pt 18.72 -> 50.40), which is a page-break reflow caused by 0.25 pt of shrink. 60 tw is
+     * 3 rungs: clear of the 20-tw alternation, clear of the 380-tw different class.
+     */
+    private static final int ROW_EXCESS_MAX_OVER_TW = 60;
     /** The share of a table gap moved from w:line (Google draws 21.6 %) into w:before (1:1). */
     private static final float SPACER_SPEND_FRAC = 0.70f;
 
@@ -6451,6 +6471,11 @@ public final class DocxWriter {
         // are stacked from the table's own top, so row 2 starts one WRITTEN row below row 1.
         float recutTopPt = Float.NaN;
         float rowTopPagePtHere = Float.NaN;
+        // THE TABLE'S SHORT RUNG, AND THE EXCESS ITS TALL ROWS HAVE DECLARED OVER IT SO FAR.
+        // Carried across the rows of ONE table; a new table starts them again.
+        int rowRungBaseTw = -1;
+        int rowExcessTw = 0;
+        int rowOffBase = 0;
         for (int r = 0; r < keepRows; r++) {
             List<String> row = t.rows.get(r);
             // This row's own pitch. A ruled table's rule lies inside the row's box, so it comes
@@ -6599,6 +6624,48 @@ public final class DocxWriter {
                 }
             }
             if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW) rowHeightTw -= ROW_RUNG_UNDER_TW;
+            // BOUND THE CUMULATIVE ROW EXCESS - DO NOT SHIFT IT.
+            //
+            // A table whose declared heights alternate between two rungs lays every tall row a
+            // little over the page's own pitch, and those excesses ACCUMULATE down the table:
+            // nothing crosses tolerance until several tall rows have gone by, and from there to
+            // the foot of the page every row is out, with the running footer below the table the
+            // worst of them (18_displacement, measured in Google on table-with-no-header-row:
+            // 3.99 pt at size 6.4 against a tolerance of 2.24 pt).
+            //
+            // Moving the tall rows together does not fix it - that shifts the error from the foot
+            // of the table to its head (measured, 8 of 10 tall rows moved: n_out 28 -> 64, median
+            // dy +0.7 -> -2.1). Charging the lower rung to a tall row only once the accumulated
+            // excess has crossed a budget does: 4 of the 10 tall rows, n_out 28 -> 0, 46/47 ->
+            // 47/47, and the independent ink metric moved with it (share@5px 94.31 -> 98.03).
+            //
+            // The reference is the table's own SHORT rung - the lowest declaration any eligible
+            // row of this table has written - not a constant, because the rungs are quantised and
+            // the page's pitch lies between two of them. A row is spoken for only when the pitch
+            // binds it and nothing else raised it: a content floor, a paper cap or a squeeze makes
+            // the declaration the content's business, where a rung is not a rung at all.
+            boolean rowExcessEligible = pitchBinds && footRoom && rowCapTw <= 0
+                    && ctx.squeeze == 1f && rowHeightTw > 0;
+            if (rowExcessEligible) {
+                if (rowRungBaseTw < 0 || rowHeightTw < rowRungBaseTw) rowRungBaseTw = rowHeightTw;
+                int overTw = rowHeightTw - rowRungBaseTw;
+                if (overTw > 0 && overTw <= ROW_EXCESS_MAX_OVER_TW) {
+                    rowOffBase++;
+                    rowExcessTw += overTw;
+                    if (rowOffBase >= ROW_EXCESS_MIN_ROWS
+                            && rowExcessTw > ROW_EXCESS_BUDGET_TW
+                            && rowHeightTw - ROW_RUNG_DOWN_TW >= rowRungBaseTw) {
+                        // Over budget: charge this tall row the lower rung and credit the same rung
+                        // back, so the next tall rows start from what is left and not from the
+                        // top again. Two floors keep the charge honest: never below the table's
+                        // short rung, and never below the row's own content - a row is laid at
+                        // max(trHeight, content + rule), so a rung under its content would buy
+                        // nothing and would only pull the rule up through the text.
+                        rowHeightTw -= ROW_RUNG_DOWN_TW;
+                        rowExcessTw -= ROW_RUNG_DOWN_TW;
+                    }
+                }
+            }
             // The budget is charged what the renderer will LAY OUT, which is the content plus
             // the rule - not the content alone. Charging the content alone under-measures every
             // ruled table by one rule a row, and this is the number the flow after the table is
