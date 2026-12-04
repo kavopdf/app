@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/one-page-rotated-180-degrees.pdf",
-  "render": "/scratch/tmp/lo-one-786h3xmk/one-page-rotated-180-degrees.pdf",
+  "render": "/scratch/tmp/lo-one-76ck0lj7/one-page-rotated-180-degrees.pdf",
   "passed": 41,
   "total": 47,
   "failed": [
@@ -11,7 +11,7 @@
     "62_table_columns",
     "63_table_rows"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -75,6 +75,147 @@
             "every_run_out": false,
             "worst_pt": 4.51,
             "worst_over_tolerance": 2.0
+          }
+        ],
+        "n_out": 23,
+        "out_runs": [
+          {
+            "abs_pt": 4.51,
+            "dy": -4.51,
+            "size": 7.0,
+            "text": "Auditor: S. Kulkarni, internal audit  \u00b7 "
+          },
+          {
+            "abs_pt": 4.47,
+            "dy": -4.47,
+            "size": 6.4,
+            "text": "IA/2026/07  \u00b7  page 1 of 2"
+          },
+          {
+            "abs_pt": 4.47,
+            "dy": -4.47,
+            "size": 6.4,
+            "text": "Page 1 of 2"
+          },
+          {
+            "abs_pt": 4.45,
+            "dy": -4.45,
+            "size": 7.4,
+            "text": "10"
+          },
+          {
+            "abs_pt": 4.45,
+            "dy": -4.45,
+            "size": 7.4,
+            "text": "Housekeeping and aisle clearance"
+          },
+          {
+            "abs_pt": 4.45,
+            "dy": -4.45,
+            "size": 7.4,
+            "text": "SOP-09.3"
+          },
+          {
+            "abs_pt": 4.45,
+            "dy": -4.45,
+            "size": 7.4,
+            "text": "Compliant"
+          },
+          {
+            "abs_pt": 4.45,
+            "dy": -4.45,
+            "size": 7.4,
+            "text": "OK"
+          },
+          {
+            "abs_pt": 3.95,
+            "dy": -3.95,
+            "size": 7.4,
+            "text": "9"
+          },
+          {
+            "abs_pt": 3.95,
+            "dy": -3.95,
+            "size": 7.4,
+            "text": "Fire extinguishers within validity"
+          },
+          {
+            "abs_pt": 3.95,
+            "dy": -3.95,
+            "size": 7.4,
+            "text": "SOP-09.1"
+          },
+          {
+            "abs_pt": 3.95,
+            "dy": -3.95,
+            "size": 7.4,
+            "text": "Two expired"
+          },
+          {
+            "abs_pt": 3.95,
+            "dy": -3.95,
+            "size": 7.4,
+            "text": "Major"
+          },
+          {
+            "abs_pt": 3.45,
+            "dy": -3.45,
+            "size": 7.4,
+            "text": "8"
+          },
+          {
+            "abs_pt": 3.45,
+            "dy": -3.45,
+            "size": 7.4,
+            "text": "E-way bill generated before dispatch"
+          },
+          {
+            "abs_pt": 3.45,
+            "dy": -3.45,
+            "size": 7.4,
+            "text": "SOP-07.6"
+          },
+          {
+            "abs_pt": 3.45,
+            "dy": -3.45,
+            "size": 7.4,
+            "text": "Compliant"
+          },
+          {
+            "abs_pt": 3.45,
+            "dy": -3.45,
+            "size": 7.4,
+            "text": "OK"
+          },
+          {
+            "abs_pt": 2.95,
+            "dy": -2.95,
+            "size": 7.4,
+            "text": "7"
+          },
+          {
+            "abs_pt": 2.95,
+            "dy": -2.95,
+            "size": 7.4,
+            "text": "Vehicle hygiene checklist filled"
+          },
+          {
+            "abs_pt": 2.95,
+            "dy": -2.95,
+            "size": 7.4,
+            "text": "SOP-07.4"
+          },
+          {
+            "abs_pt": 2.95,
+            "dy": -2.95,
+            "size": 7.4,
+            "text": "Not filled for 4 loads"
+          },
+          {
+            "abs_pt": 2.95,
+            "dy": -2.95,
+            "size": 7.4,
+            "text": "Minor"
           }
         ]
       }
@@ -296,5 +437,5 @@
   },
   "document": "one-page-rotated-180-degrees",
   "source_file": "/scratch/work/p2w/corpus/one-page-rotated-180-degrees.pdf",
-  "render_file": "/scratch/tmp/lo-one-786h3xmk/one-page-rotated-180-degrees.pdf"
+  "render_file": "/scratch/tmp/lo-one-76ck0lj7/one-page-rotated-180-degrees.pdf"
 }

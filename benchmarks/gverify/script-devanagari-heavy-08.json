@@ -2,7 +2,7 @@
  "name": "script-devanagari-heavy-08",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T03:23:34",
+ "at": "2026-12-04T07:08:55",
  "passed": 41,
  "total": 47,
  "failed": [
@@ -19,8 +19,10 @@
   "med_dx": 0.0,
   "bad_pages": [],
   "runs_matched": 38,
-  "pages": []
+  "pages": [],
+  "n_out": 0,
+  "out_runs": []
  },
- "engine": "e2e92d44fae74de4",
- "checks": "391531-1796266945"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796367320"
 }

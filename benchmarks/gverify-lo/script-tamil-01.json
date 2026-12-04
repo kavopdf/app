@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/script-tamil-01.pdf",
-  "render": "/scratch/tmp/lo-one-df_2vv__/script-tamil-01.pdf",
+  "render": "/scratch/tmp/lo-one-krghuad6/script-tamil-01.pdf",
   "passed": 40,
   "total": 47,
   "failed": [
@@ -12,7 +12,7 @@
     "53_embedded_faces",
     "60_text_column_right_edge"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -66,7 +66,27 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 61
+        "runs_matched": 61,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 61,
+            "n_out": 1,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 280.4,
+            "worst_over_tolerance": 72.83
+          }
+        ],
+        "n_out": 1,
+        "out_runs": [
+          {
+            "abs_pt": 280.4,
+            "dy": 280.4,
+            "size": 11.0,
+            "text": " \u0bb5\u0b95\u0bc1\u0baa\u0bcd\u0baa\u0bc1 "
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -297,5 +317,5 @@
   },
   "document": "script-tamil-01",
   "source_file": "/scratch/work/p2w/corpus/script-tamil-01.pdf",
-  "render_file": "/scratch/tmp/lo-one-df_2vv__/script-tamil-01.pdf"
+  "render_file": "/scratch/tmp/lo-one-krghuad6/script-tamil-01.pdf"
 }

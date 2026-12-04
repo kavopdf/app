@@ -2,7 +2,7 @@
  "name": "script-bengali-02",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T03:23:21",
+ "at": "2026-12-04T07:08:52",
  "passed": 37,
  "total": 42,
  "failed": [
@@ -30,8 +30,53 @@
     "worst_pt": 5.74,
     "worst_over_tolerance": 1.56
    }
+  ],
+  "n_out": 7,
+  "out_runs": [
+   {
+    "abs_pt": 5.74,
+    "dy": 5.74,
+    "size": 11.0,
+    "text": "\u09a8\u09c7\u09a4\u09be\u099c\u09bf \u09ac\u09bf\u09a6\u09cd\u09af\u09be\u09aa\u09c0\u09a0"
+   },
+   {
+    "abs_pt": 5.74,
+    "dy": 5.74,
+    "size": 10.5,
+    "text": ", "
+   },
+   {
+    "abs_pt": 5.74,
+    "dy": 5.74,
+    "size": 11.0,
+    "text": "\u0995\u09b2\u0995\u09be\u09a4\u09be \u09ed\u09e6\u09e6 \u09e6\u09e6\u09ec"
+   },
+   {
+    "abs_pt": 5.34,
+    "dy": 5.34,
+    "size": 11.0,
+    "text": "\u09aa\u09cd\u09b0\u09a7\u09be\u09a8 \u09b6\u09bf\u0995\u09cd\u09b7\u0995"
+   },
+   {
+    "abs_pt": 4.93,
+    "dy": 4.93,
+    "size": 11.0,
+    "text": "\u09b8\u09cd\u09ac\u09be\u0995\u09cd\u09b7\u09b0\u09bf\u09a4"
+   },
+   {
+    "abs_pt": 4.53,
+    "dy": 4.53,
+    "size": 11.0,
+    "text": "\u0995\u09b0\u09c7 \u0986\u09af\u09bc\u09cb\u099c\u09a8\u09c7\u09b0 \u09b8\u09bf\u09a6\u09cd\u09a7\u09be\u09a8\u09cd\u09a4 \u09a8\u09c7\u0993\u09af\u09bc\u09be \u09b9\u09af\u09bc\u09c7\u099b\u09c7\u0964"
+   },
+   {
+    "abs_pt": 4.13,
+    "dy": 4.13,
+    "size": 11.0,
+    "text": "\u0985\u09a8\u09c1\u09b7\u09cd\u09a0\u09be\u09a8\u09c7\u09b0 \u09b6\u09c7\u09b7\u09c7 \u09aa\u09c1\u09b0\u09b8\u09cd\u0995\u09be\u09b0 \u09ac\u09bf\u09a4\u09b0\u09a3 \u0995\u09b0\u09be \u09b9\u09af\u09bc \u098f"
+   }
   ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "391531-1796266945"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796367320"
 }

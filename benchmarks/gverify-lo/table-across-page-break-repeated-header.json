@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/table-across-page-break-repeated-header.pdf",
-  "render": "/scratch/tmp/lo-one-057fsb44/table-across-page-break-repeated-header.pdf",
+  "render": "/scratch/tmp/lo-one-q9_tnt7y/table-across-page-break-repeated-header.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": -4.0,
-        "worst_dy": 9.5,
+        "worst_dy": 27.6,
         "med_dx": 0.6,
         "bad_pages": [
           0,
@@ -69,8 +69,8 @@
             "n_out": 152,
             "budget": 11,
             "every_run_out": false,
-            "worst_pt": 9.48,
-            "worst_over_tolerance": 4.23
+            "worst_pt": 27.58,
+            "worst_over_tolerance": 11.59
           },
           {
             "page": 2,
@@ -78,8 +78,251 @@
             "n_out": 152,
             "budget": 11,
             "every_run_out": false,
-            "worst_pt": 9.48,
-            "worst_over_tolerance": 4.23
+            "worst_pt": 27.58,
+            "worst_over_tolerance": 11.59
+          }
+        ],
+        "n_out": 304,
+        "out_runs": [
+          {
+            "abs_pt": 27.58,
+            "dy": -27.58,
+            "size": 6.8,
+            "text": "Nos"
+          },
+          {
+            "abs_pt": 27.58,
+            "dy": -27.58,
+            "size": 6.8,
+            "text": "Nos"
+          },
+          {
+            "abs_pt": 9.98,
+            "dy": -9.98,
+            "size": 6.8,
+            "text": "40"
+          },
+          {
+            "abs_pt": 9.98,
+            "dy": -9.98,
+            "size": 6.8,
+            "text": "NPI-1039"
+          },
+          {
+            "abs_pt": 9.98,
+            "dy": -9.98,
+            "size": 6.8,
+            "text": "Stretch film 23 micron"
+          },
+          {
+            "abs_pt": 9.98,
+            "dy": -9.98,
+            "size": 6.8,
+            "text": "280"
+          },
+          {
+            "abs_pt": 9.98,
+            "dy": -9.98,
+            "size": 6.8,
+            "text": "173"
+          },
+          {
+            "abs_pt": 9.98,
+            "dy": -9.98,
+            "size": 6.8,
+            "text": "855"
+          },
+          {
+            "abs_pt": 9.98,
+            "dy": -9.98,
+            "size": 6.8,
+            "text": "-402"
+          },
+          {
+            "abs_pt": 9.98,
+            "dy": -9.98,
+            "size": 6.8,
+            "text": "406.54"
+          },
+          {
+            "abs_pt": 9.98,
+            "dy": -9.98,
+            "size": 6.8,
+            "text": "-1,63,429.08"
+          },
+          {
+            "abs_pt": 9.98,
+            "dy": -9.98,
+            "size": 6.8,
+            "text": "20"
+          },
+          {
+            "abs_pt": 9.98,
+            "dy": -9.98,
+            "size": 6.8,
+            "text": "NPI-1019"
+          },
+          {
+            "abs_pt": 9.98,
+            "dy": -9.98,
+            "size": 6.8,
+            "text": "Stitching wire 2.5 mm"
+          },
+          {
+            "abs_pt": 9.98,
+            "dy": -9.98,
+            "size": 6.8,
+            "text": "2,476"
+          },
+          {
+            "abs_pt": 9.98,
+            "dy": -9.98,
+            "size": 6.8,
+            "text": "1,429"
+          },
+          {
+            "abs_pt": 9.98,
+            "dy": -9.98,
+            "size": 6.8,
+            "text": "1,815"
+          },
+          {
+            "abs_pt": 9.98,
+            "dy": -9.98,
+            "size": 6.8,
+            "text": "2,090"
+          },
+          {
+            "abs_pt": 9.98,
+            "dy": -9.98,
+            "size": 6.8,
+            "text": "156.74"
+          },
+          {
+            "abs_pt": 9.98,
+            "dy": -9.98,
+            "size": 6.8,
+            "text": "3,27,586.60"
+          },
+          {
+            "abs_pt": 9.97,
+            "dy": -9.97,
+            "size": 6.4,
+            "text": "Nirvaan Packaging Industries  \u00b7  stock r"
+          },
+          {
+            "abs_pt": 9.97,
+            "dy": -9.97,
+            "size": 6.4,
+            "text": "Page 1 of 3"
+          },
+          {
+            "abs_pt": 9.97,
+            "dy": -9.97,
+            "size": 6.4,
+            "text": "Nirvaan Packaging Industries  \u00b7  stock r"
+          },
+          {
+            "abs_pt": 9.97,
+            "dy": -9.97,
+            "size": 6.4,
+            "text": "Page 2 of 3"
+          },
+          {
+            "abs_pt": 9.18,
+            "dy": -9.18,
+            "size": 6.8,
+            "text": "19"
+          },
+          {
+            "abs_pt": 9.18,
+            "dy": -9.18,
+            "size": 6.8,
+            "text": "NPI-1018"
+          },
+          {
+            "abs_pt": 9.18,
+            "dy": -9.18,
+            "size": 6.8,
+            "text": "Gum adhesive 25 kg"
+          },
+          {
+            "abs_pt": 9.18,
+            "dy": -9.18,
+            "size": 6.8,
+            "text": "1,617"
+          },
+          {
+            "abs_pt": 9.18,
+            "dy": -9.18,
+            "size": 6.8,
+            "text": "1,431"
+          },
+          {
+            "abs_pt": 9.18,
+            "dy": -9.18,
+            "size": 6.8,
+            "text": "838"
+          },
+          {
+            "abs_pt": 9.18,
+            "dy": -9.18,
+            "size": 6.8,
+            "text": "2,210"
+          },
+          {
+            "abs_pt": 9.18,
+            "dy": -9.18,
+            "size": 6.8,
+            "text": "81.54"
+          },
+          {
+            "abs_pt": 9.18,
+            "dy": -9.18,
+            "size": 6.8,
+            "text": "1,80,203.40"
+          },
+          {
+            "abs_pt": 9.18,
+            "dy": -9.18,
+            "size": 6.8,
+            "text": "39"
+          },
+          {
+            "abs_pt": 9.18,
+            "dy": -9.18,
+            "size": 6.8,
+            "text": "NPI-1038"
+          },
+          {
+            "abs_pt": 9.18,
+            "dy": -9.18,
+            "size": 6.8,
+            "text": "BOPP tape 48 mm"
+          },
+          {
+            "abs_pt": 9.18,
+            "dy": -9.18,
+            "size": 6.8,
+            "text": "3,432"
+          },
+          {
+            "abs_pt": 9.18,
+            "dy": -9.18,
+            "size": 6.8,
+            "text": "959"
+          },
+          {
+            "abs_pt": 9.18,
+            "dy": -9.18,
+            "size": 6.8,
+            "text": "169"
+          },
+          {
+            "abs_pt": 9.18,
+            "dy": -9.18,
+            "size": 6.8,
+            "text": "4,222"
           }
         ]
       }
@@ -301,5 +544,5 @@
   },
   "document": "table-across-page-break-repeated-header",
   "source_file": "/scratch/work/p2w/corpus/table-across-page-break-repeated-header.pdf",
-  "render_file": "/scratch/tmp/lo-one-057fsb44/table-across-page-break-repeated-header.pdf"
+  "render_file": "/scratch/tmp/lo-one-q9_tnt7y/table-across-page-break-repeated-header.pdf"
 }

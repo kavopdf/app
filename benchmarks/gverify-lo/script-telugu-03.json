@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/script-telugu-03.pdf",
-  "render": "/scratch/tmp/lo-one-ydqi5vfx/script-telugu-03.pdf",
+  "render": "/scratch/tmp/lo-one-2xbuvcyg/script-telugu-03.pdf",
   "passed": 38,
   "total": 42,
   "failed": [
@@ -9,7 +9,7 @@
     "43_within_10pt_x",
     "47_margins"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -61,7 +61,10 @@
         "worst_dy": 0.7,
         "med_dx": 0.1,
         "bad_pages": [],
-        "runs_matched": 38
+        "runs_matched": 38,
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -262,5 +265,5 @@
   },
   "document": "script-telugu-03",
   "source_file": "/scratch/work/p2w/corpus/script-telugu-03.pdf",
-  "render_file": "/scratch/tmp/lo-one-ydqi5vfx/script-telugu-03.pdf"
+  "render_file": "/scratch/tmp/lo-one-2xbuvcyg/script-telugu-03.pdf"
 }

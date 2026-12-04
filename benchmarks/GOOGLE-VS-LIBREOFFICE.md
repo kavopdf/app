@@ -2,43 +2,43 @@
 
 Same source PDF, same instrument. Only the renderer differs.
 
-    LibreOffice : 94 of 236 pass every check offered
-    Google Docs : 60 of 236 pass every check offered
+    LibreOffice : 96 of 236 pass every check offered
+    Google Docs : 67 of 236 pass every check offered
 
 ## Which engine each half was measured on
 
-    engine in the tree : e2e92d44fae74de4
+    engine in the tree : ffc0602ac3221d26
     Google on it       : 236 of 236 pairs
-    LibreOffice on it  : 235 of 236 pairs
+    LibreOffice on it  : 177 of 236 pairs
 
 A pair whose two halves were measured on two engines is not a pair: the LibreOffice
 column describes the .docx an older engine wrote. Read a row as a construct Google
-drops only for the 235 pairs where both halves are on the engine above.
+drops only for the 177 pairs where both halves are on the engine above.
 
 ## Where they disagree
 
 | check | LibreOffice fails | Google fails | who is stricter |
 |---|---:|---:|---|
 | `04_chars_missing` | 7 | 67 | **Google** |
-| `60_text_column_right_edge` | 23 | 58 | **Google** |
 | `17_matched_runs` | 7 | 41 | **Google** |
-| `45_char_accuracy` | 10 | 42 | **Google** |
+| `45_char_accuracy` | 8 | 40 | **Google** |
 | `13_text_colours` | 1 | 32 | **Google** |
-| `18_displacement` | 95 | 122 | **Google** |
+| `18_displacement` | 95 | 119 | **Google** |
 | `44_header_footer` | 1 | 22 | **Google** |
+| `60_text_column_right_edge` | 23 | 42 | **Google** |
 | `26_text_overlap` | 10 | 27 | **Google** |
 | `27_text_off_page` | 2 | 19 | **Google** |
 | `59_shape_anchor` | 41 | 54 | **Google** |
 | `47_margins` | 28 | 41 | **Google** |
-| `46_text_crossing_rule` | 1 | 13 | **Google** |
+| `46_text_crossing_rule` | 1 | 12 | **Google** |
 | `43_within_10pt_x` | 16 | 23 | **Google** |
 | `10_font_sizes` | 2 | 8 | **Google** |
 | `05_chars_extra` | 8 | 13 | **Google** |
 | `23_line_pitch` | 1 | 6 | **Google** |
 | `32_stroke_lines` | 0 | 4 | **Google** |
 | `25_invisible_text` | 1 | 4 | **Google** |
+| `61_blank_not_filled` | 0 | 3 | **Google** |
 | `38_list_markers` | 2 | 4 | **Google** |
-| `61_blank_not_filled` | 0 | 2 | **Google** |
 | `31_pages_lost_their_text` | 0 | 1 | **Google** |
 | `35_rotation` | 12 | 12 | same |
 | `34c_span_weight_match` | 6 | 6 | same |
@@ -60,7 +60,7 @@ drops only for the 235 pairs where both halves are on the engine above.
 ## Constructs LibreOffice honours and Google does not
 
 * `32_stroke_lines` - 4 documents
-* `61_blank_not_filled` - 2 documents
+* `61_blank_not_filled` - 3 documents
 * `31_pages_lost_their_text` - 1 documents
 
 ## Constructs Google honours and LibreOffice does not

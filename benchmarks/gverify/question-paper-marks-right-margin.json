@@ -2,7 +2,7 @@
  "name": "question-paper-marks-right-margin",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:26:28",
+ "at": "2026-12-04T07:08:48",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -16,8 +16,148 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 65
+  "runs_matched": 65,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 65,
+    "n_out": 21,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 4.93,
+    "worst_over_tolerance": 1.83
+   }
+  ],
+  "n_out": 21,
+  "out_runs": [
+   {
+    "abs_pt": 4.93,
+    "dy": 4.93,
+    "size": 9.0,
+    "text": "9."
+   },
+   {
+    "abs_pt": 4.93,
+    "dy": 4.93,
+    "size": 9.0,
+    "text": "Explain the concept of group technology."
+   },
+   {
+    "abs_pt": 4.93,
+    "dy": 4.93,
+    "size": 9.0,
+    "text": "(8)"
+   },
+   {
+    "abs_pt": 4.88,
+    "dy": 4.88,
+    "size": 7.6,
+    "text": "*** End of question paper ***"
+   },
+   {
+    "abs_pt": 4.88,
+    "dy": 4.88,
+    "size": 7.6,
+    "text": "Total: 100 marks"
+   },
+   {
+    "abs_pt": 4.64,
+    "dy": 4.64,
+    "size": 9.0,
+    "text": "Calculate the total time and the time pe"
+   },
+   {
+    "abs_pt": 4.58,
+    "dy": 4.58,
+    "size": 9.0,
+    "text": "(d) Six sigma in a machine shop"
+   },
+   {
+    "abs_pt": 4.58,
+    "dy": 4.58,
+    "size": 9.0,
+    "text": "(3)"
+   },
+   {
+    "abs_pt": 4.57,
+    "dy": 4.57,
+    "size": 9.0,
+    "text": "10."
+   },
+   {
+    "abs_pt": 4.57,
+    "dy": 4.57,
+    "size": 9.0,
+    "text": "A batch of 500 components is to be produ"
+   },
+   {
+    "abs_pt": 4.57,
+    "dy": 4.57,
+    "size": 9.0,
+    "text": "(7)"
+   },
+   {
+    "abs_pt": 4.42,
+    "dy": 4.42,
+    "size": 9.0,
+    "text": "consequences for work-in-progress invent"
+   },
+   {
+    "abs_pt": 4.23,
+    "dy": 4.23,
+    "size": 9.0,
+    "text": "(c) Tool signature and its significance"
+   },
+   {
+    "abs_pt": 4.23,
+    "dy": 4.23,
+    "size": 9.0,
+    "text": "(3)"
+   },
+   {
+    "abs_pt": 3.88,
+    "dy": 3.88,
+    "size": 9.0,
+    "text": "(b) Electro-chemical honing"
+   },
+   {
+    "abs_pt": 3.88,
+    "dy": 3.88,
+    "size": 9.0,
+    "text": "(3)"
+   },
+   {
+    "abs_pt": 3.53,
+    "dy": 3.53,
+    "size": 9.0,
+    "text": "(a) Abrasive jet machining"
+   },
+   {
+    "abs_pt": 3.53,
+    "dy": 3.53,
+    "size": 9.0,
+    "text": "(3)"
+   },
+   {
+    "abs_pt": 3.18,
+    "dy": 3.18,
+    "size": 9.0,
+    "text": "8."
+   },
+   {
+    "abs_pt": 3.18,
+    "dy": 3.18,
+    "size": 9.0,
+    "text": "Write short notes on any three of the fo"
+   },
+   {
+    "abs_pt": 3.18,
+    "dy": 3.18,
+    "size": 9.0,
+    "text": "(9)"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796367320"
 }

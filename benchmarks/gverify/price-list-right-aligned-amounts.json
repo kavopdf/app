@@ -2,7 +2,7 @@
  "name": "price-list-right-aligned-amounts",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:26:18",
+ "at": "2026-12-04T07:08:44",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -16,8 +16,262 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 201
+  "runs_matched": 201,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 201,
+    "n_out": 149,
+    "budget": 11,
+    "every_run_out": false,
+    "worst_pt": 8.08,
+    "worst_over_tolerance": 3.1
+   }
+  ],
+  "n_out": 149,
+  "out_runs": [
+   {
+    "abs_pt": 8.08,
+    "dy": 8.08,
+    "size": 8.3,
+    "text": "Skimmer, 30 cm, SS 304"
+   },
+   {
+    "abs_pt": 8.06,
+    "dy": 8.06,
+    "size": 8.1,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 8.06,
+    "dy": 8.06,
+    "size": 8.8,
+    "text": "175.00"
+   },
+   {
+    "abs_pt": 8.04,
+    "dy": 8.04,
+    "size": 7.4,
+    "text": "KAS-SK-30"
+   },
+   {
+    "abs_pt": 8.03,
+    "dy": 8.03,
+    "size": 8.4,
+    "text": "12"
+   },
+   {
+    "abs_pt": 7.93,
+    "dy": 7.93,
+    "size": 8.3,
+    "text": "Rolling pin, 40 cm, SS 304"
+   },
+   {
+    "abs_pt": 7.91,
+    "dy": 7.91,
+    "size": 8.1,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 7.91,
+    "dy": 7.91,
+    "size": 8.8,
+    "text": "210.00"
+   },
+   {
+    "abs_pt": 7.89,
+    "dy": 7.89,
+    "size": 7.4,
+    "text": "KAS-RP-40"
+   },
+   {
+    "abs_pt": 7.88,
+    "dy": 7.88,
+    "size": 8.4,
+    "text": "12"
+   },
+   {
+    "abs_pt": 7.63,
+    "dy": 7.63,
+    "size": 8.3,
+    "text": "Serving tray, 35 x 25 cm, SS 304"
+   },
+   {
+    "abs_pt": 7.61,
+    "dy": 7.61,
+    "size": 8.1,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 7.61,
+    "dy": 7.61,
+    "size": 8.8,
+    "text": "620.00"
+   },
+   {
+    "abs_pt": 7.59,
+    "dy": 7.59,
+    "size": 7.4,
+    "text": "KAS-ST-35"
+   },
+   {
+    "abs_pt": 7.58,
+    "dy": 7.58,
+    "size": 8.4,
+    "text": "6"
+   },
+   {
+    "abs_pt": 7.48,
+    "dy": 7.48,
+    "size": 8.3,
+    "text": "Steel tumbler, 300 ml, set of 6"
+   },
+   {
+    "abs_pt": 7.46,
+    "dy": 7.46,
+    "size": 8.1,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 7.46,
+    "dy": 7.46,
+    "size": 8.8,
+    "text": "540.00"
+   },
+   {
+    "abs_pt": 7.44,
+    "dy": 7.44,
+    "size": 7.4,
+    "text": "KAS-TB-30"
+   },
+   {
+    "abs_pt": 7.43,
+    "dy": 7.43,
+    "size": 8.4,
+    "text": "6"
+   },
+   {
+    "abs_pt": 6.73,
+    "dy": 6.73,
+    "size": 8.3,
+    "text": "Colander, 24 cm, perforated, SS 304"
+   },
+   {
+    "abs_pt": 6.71,
+    "dy": 6.71,
+    "size": 8.1,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 6.71,
+    "dy": 6.71,
+    "size": 8.8,
+    "text": "445.00"
+   },
+   {
+    "abs_pt": 6.69,
+    "dy": 6.69,
+    "size": 7.4,
+    "text": "KAS-CL-24"
+   },
+   {
+    "abs_pt": 6.68,
+    "dy": 6.68,
+    "size": 8.4,
+    "text": "6"
+   },
+   {
+    "abs_pt": 6.58,
+    "dy": 6.58,
+    "size": 8.3,
+    "text": "Scissors, kitchen, 21 cm, forged"
+   },
+   {
+    "abs_pt": 6.56,
+    "dy": 6.56,
+    "size": 8.1,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 6.56,
+    "dy": 6.56,
+    "size": 8.8,
+    "text": "320.00"
+   },
+   {
+    "abs_pt": 6.54,
+    "dy": 6.54,
+    "size": 7.4,
+    "text": "KAS-SC-21"
+   },
+   {
+    "abs_pt": 6.53,
+    "dy": 6.53,
+    "size": 8.4,
+    "text": "12"
+   },
+   {
+    "abs_pt": 6.28,
+    "dy": 6.28,
+    "size": 8.3,
+    "text": "Cutting board, 40 x 28 cm, acacia"
+   },
+   {
+    "abs_pt": 6.26,
+    "dy": 6.26,
+    "size": 8.1,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 6.26,
+    "dy": 6.26,
+    "size": 8.8,
+    "text": "875.00"
+   },
+   {
+    "abs_pt": 6.24,
+    "dy": 6.24,
+    "size": 7.4,
+    "text": "KAS-CB-40"
+   },
+   {
+    "abs_pt": 6.23,
+    "dy": 6.23,
+    "size": 8.4,
+    "text": "4"
+   },
+   {
+    "abs_pt": 5.93,
+    "dy": 5.93,
+    "size": 7.0,
+    "text": "For orders: sales@kastura.in  \u00b7  +91 20 "
+   },
+   {
+    "abs_pt": 5.83,
+    "dy": 5.83,
+    "size": 8.3,
+    "text": "Water bottle, 1 litre, single wall"
+   },
+   {
+    "abs_pt": 5.81,
+    "dy": 5.81,
+    "size": 8.1,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 5.81,
+    "dy": 5.81,
+    "size": 8.8,
+    "text": "560.00"
+   },
+   {
+    "abs_pt": 5.79,
+    "dy": 5.79,
+    "size": 7.4,
+    "text": "KAS-WB-10"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796367320"
 }

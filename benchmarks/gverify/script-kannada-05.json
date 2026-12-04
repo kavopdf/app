@@ -2,7 +2,7 @@
  "name": "script-kannada-05",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T03:00:20",
+ "at": "2026-12-04T07:09:02",
  "passed": 35,
  "total": 42,
  "failed": [
@@ -21,8 +21,40 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 33
+  "runs_matched": 33,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 33,
+    "n_out": 3,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 4.85,
+    "worst_over_tolerance": 1.39
+   }
+  ],
+  "n_out": 3,
+  "out_runs": [
+   {
+    "abs_pt": 4.85,
+    "dy": 4.85,
+    "size": 10.0,
+    "text": ", "
+   },
+   {
+    "abs_pt": 4.85,
+    "dy": 4.85,
+    "size": 11.0,
+    "text": "\u0cac\u0cc6\u0c82\u0c97\u0cb3\u0cc2\u0cb0\u0cc1 "
+   },
+   {
+    "abs_pt": 4.85,
+    "dy": 4.85,
+    "size": 10.0,
+    "text": "560041"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796266363"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796367320"
 }

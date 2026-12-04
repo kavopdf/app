@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/price-list-right-aligned-amounts.pdf",
-  "render": "/scratch/tmp/lo-one-9gwxgihc/price-list-right-aligned-amounts.pdf",
+  "render": "/scratch/tmp/lo-one-l_lndgbp/price-list-right-aligned-amounts.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "53_embedded_faces"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -71,6 +71,249 @@
             "every_run_out": false,
             "worst_pt": 3.08,
             "worst_over_tolerance": 1.19
+          }
+        ],
+        "n_out": 88,
+        "out_runs": [
+          {
+            "abs_pt": 3.08,
+            "dy": 3.08,
+            "size": 7.4,
+            "text": "KAS-SK-30"
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": 3.08,
+            "size": 7.4,
+            "text": "KAS-DP-22"
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": 3.08,
+            "size": 7.4,
+            "text": "KAS-CL-24"
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": 3.08,
+            "size": 7.4,
+            "text": "KAS-TB-30"
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": 3.08,
+            "size": 7.4,
+            "text": "KAS-ST-35"
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": 3.08,
+            "size": 7.4,
+            "text": "KAS-MC-04"
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": 3.08,
+            "size": 7.4,
+            "text": "KAS-OD-05"
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": 3.08,
+            "size": 7.4,
+            "text": "KAS-TG-24"
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": 3.08,
+            "size": 7.4,
+            "text": "KAS-SS-30"
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": 3.08,
+            "size": 7.4,
+            "text": "KAS-SC-13"
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": 3.08,
+            "size": 7.4,
+            "text": "KAS-SC-23"
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": 3.08,
+            "size": 7.4,
+            "text": "KAS-MB-07"
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": 3.08,
+            "size": 7.4,
+            "text": "KAS-CB-22"
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": 3.08,
+            "size": 7.4,
+            "text": "KAS-GR-04"
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": 3.08,
+            "size": 7.4,
+            "text": "KAS-PL-01"
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": 3.08,
+            "size": 7.4,
+            "text": "KAS-WH-25"
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": 3.08,
+            "size": 7.4,
+            "text": "KAS-WB-10"
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": 3.08,
+            "size": 7.4,
+            "text": "KAS-CB-40"
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": 3.08,
+            "size": 7.4,
+            "text": "KAS-SC-21"
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": 3.08,
+            "size": 7.4,
+            "text": "KAS-TW-26"
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": 3.08,
+            "size": 7.4,
+            "text": "KAS-CP-20"
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": 3.08,
+            "size": 7.4,
+            "text": "KAS-RP-40"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": 2.98,
+            "size": 8.3,
+            "text": "Dhokla plate, perforated, 22 cm"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": 2.98,
+            "size": 8.4,
+            "text": "6"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": 2.98,
+            "size": 8.1,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": 2.98,
+            "size": 8.3,
+            "text": "Colander, 24 cm, perforated, SS 304"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": 2.98,
+            "size": 8.4,
+            "text": "6"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": 2.98,
+            "size": 8.1,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": 2.98,
+            "size": 8.3,
+            "text": "Steel tumbler, 300 ml, set of 6"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": 2.98,
+            "size": 8.4,
+            "text": "6"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": 2.98,
+            "size": 8.1,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": 2.98,
+            "size": 8.3,
+            "text": "Serving tray, 35 x 25 cm, SS 304"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": 2.98,
+            "size": 8.4,
+            "text": "6"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": 2.98,
+            "size": 8.1,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": 2.98,
+            "size": 8.3,
+            "text": "Rolling pin, 40 cm, SS 304"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": 2.98,
+            "size": 8.4,
+            "text": "12"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": 2.98,
+            "size": 8.1,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": 2.98,
+            "size": 8.3,
+            "text": "Skimmer, 30 cm, SS 304"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": 2.98,
+            "size": 8.4,
+            "text": "12"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": 2.98,
+            "size": 8.1,
+            "text": "\u20b9"
           }
         ]
       }
@@ -267,5 +510,5 @@
   },
   "document": "price-list-right-aligned-amounts",
   "source_file": "/scratch/work/p2w/corpus/price-list-right-aligned-amounts.pdf",
-  "render_file": "/scratch/tmp/lo-one-9gwxgihc/price-list-right-aligned-amounts.pdf"
+  "render_file": "/scratch/tmp/lo-one-l_lndgbp/price-list-right-aligned-amounts.pdf"
 }

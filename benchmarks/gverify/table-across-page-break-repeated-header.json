@@ -2,7 +2,7 @@
  "name": "table-across-page-break-repeated-header",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:26:40",
+ "at": "2026-12-04T07:09:22",
  "passed": 42,
  "total": 47,
  "failed": [
@@ -13,15 +13,278 @@
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": -38.4,
+  "med_dy": -39.1,
   "worst_dy": 399.6,
   "med_dx": 0.3,
   "bad_pages": [
    1,
    2
   ],
-  "runs_matched": 466
+  "runs_matched": 466,
+  "pages": [
+   {
+    "page": 2,
+    "runs": 215,
+    "n_out": 215,
+    "budget": 11,
+    "every_run_out": true,
+    "worst_pt": 399.55,
+    "worst_over_tolerance": 167.88
+   },
+   {
+    "page": 3,
+    "runs": 36,
+    "n_out": 36,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 68.35,
+    "worst_over_tolerance": 28.72
+   }
+  ],
+  "n_out": 251,
+  "out_runs": [
+   {
+    "abs_pt": 399.55,
+    "dy": -399.55,
+    "size": 6.8,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 362.75,
+    "dy": -362.75,
+    "size": 6.8,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 325.45,
+    "dy": -325.45,
+    "size": 6.8,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 68.35,
+    "dy": -68.35,
+    "size": 6.8,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "22"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "NPI-1021"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "Void fill paper 70 GSM"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "2,927"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "2,065"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "798"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "4,194"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "247.22"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "10,36,840.68"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "42"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "NPI-1041"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "Poly bag 12x16"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "3,040"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "2,437"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "1,042"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "4,435"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "276.05"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "12,24,281.75"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "Sl."
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "Item code"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "Description"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "UOM"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "Opening qty"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "Received"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "Issued"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "Closing qty"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "Rate (Rs)"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "Value (Rs)"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "21"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "NPI-1020"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "Strapping roll 12 mm"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "1,011"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "2,405"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "664"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "2,752"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": -49.95,
+    "size": 6.8,
+    "text": "24.08"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796367320"
 }

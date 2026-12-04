@@ -2,7 +2,7 @@
  "name": "payslip-label-left-amount-right",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:26:07",
+ "at": "2026-12-04T07:08:40",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -17,8 +17,118 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 116
+  "runs_matched": 116,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 116,
+    "n_out": 16,
+    "budget": 6,
+    "every_run_out": false,
+    "worst_pt": 2.99,
+    "worst_over_tolerance": 1.14
+   }
+  ],
+  "n_out": 16,
+  "out_runs": [
+   {
+    "abs_pt": 2.99,
+    "dy": -2.99,
+    "size": 8.0,
+    "text": "Basic salary"
+   },
+   {
+    "abs_pt": 2.99,
+    "dy": -2.99,
+    "size": 7.5,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 2.99,
+    "dy": -2.99,
+    "size": 8.2,
+    "text": "21,500.00"
+   },
+   {
+    "abs_pt": 2.99,
+    "dy": -2.99,
+    "size": 8.0,
+    "text": "Provident fund (employee)"
+   },
+   {
+    "abs_pt": 2.99,
+    "dy": -2.99,
+    "size": 7.5,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 2.99,
+    "dy": -2.99,
+    "size": 8.2,
+    "text": "2,580.00"
+   },
+   {
+    "abs_pt": 2.89,
+    "dy": -2.89,
+    "size": 8.0,
+    "text": "House rent allowance"
+   },
+   {
+    "abs_pt": 2.89,
+    "dy": -2.89,
+    "size": 7.5,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 2.89,
+    "dy": -2.89,
+    "size": 8.2,
+    "text": "8,600.00"
+   },
+   {
+    "abs_pt": 2.89,
+    "dy": -2.89,
+    "size": 8.0,
+    "text": "Provident fund (employer)"
+   },
+   {
+    "abs_pt": 2.89,
+    "dy": -2.89,
+    "size": 7.5,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 2.89,
+    "dy": -2.89,
+    "size": 8.2,
+    "text": "2,580.00"
+   },
+   {
+    "abs_pt": 2.79,
+    "dy": -2.79,
+    "size": 7.5,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 2.79,
+    "dy": -2.79,
+    "size": 7.5,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 2.69,
+    "dy": -2.69,
+    "size": 7.5,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 2.69,
+    "dy": -2.69,
+    "size": 7.5,
+    "text": "\u20b9"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796367320"
 }
