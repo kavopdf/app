@@ -47,6 +47,6 @@ Where the two renderers disagree, on the same source and the same instrument: `0
 
 ## Stage and what is next
 
-Stage is `measure-google`, computed by `stage.py` from the results on disk: 72 of 244 measured, so the stage is not finished. Next run measures the next 20 smallest .docx, then the capability table and the class table move to the classifier. Sixty took this run well inside the slot, so 60 remains the batch size.
+Stage is `measure-google`, computed by `stage.py` from the results on disk: 72 of 244 measured, so the stage is not finished. `stage.py` asks for 20 more; 60 fitted this run inside the slot with time to spare, so the next run takes 60 again. When the corpus is fully measured the work moves to the capability table.
 
 One document went the wrong way and is worth the fixer's attention: `324\_loan\_amortisation\_schedule` fails one more check in Google than its committed result, on the same engine. The commit gate accepted it by name because the batch was a net improvement in Google.
