@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/41_coloured_headings_white_bg.pdf",
-  "render": "/scratch/tmp/lo-one-w1occ1wa/41_coloured_headings_white_bg.pdf",
+  "render": "/scratch/tmp/lo-one-_pms5bhs/41_coloured_headings_white_bg.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "ffc0602ac3221d26",
+  "engine": "ea8e0248e6d72c51",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +54,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 1.8,
-        "worst_dy": 3.5,
+        "med_dy": -2.2,
+        "worst_dy": 4.6,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -65,45 +65,75 @@
           {
             "page": 1,
             "runs": 36,
-            "n_out": 4,
+            "n_out": 9,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 3.51,
-            "worst_over_tolerance": 1.0
+            "worst_pt": 4.59,
+            "worst_over_tolerance": 1.64
           }
         ],
-        "n_out": 4,
+        "n_out": 9,
         "out_runs": [
           {
-            "abs_pt": 3.51,
-            "dy": 3.51,
-            "size": 10.0,
-            "text": "Finger millet (ragi), whole, 1 kg"
+            "abs_pt": 4.59,
+            "dy": -4.59,
+            "size": 8.0,
+            "text": "Prakriti Organic Farms  \u2022  Price list 20"
           },
           {
-            "abs_pt": 3.51,
-            "dy": 3.51,
-            "size": 10.0,
-            "text": "68.00"
+            "abs_pt": 4.59,
+            "dy": -4.59,
+            "size": 8.0,
+            "text": "Page 1"
           },
           {
-            "abs_pt": 3.51,
-            "dy": 3.51,
+            "abs_pt": 4.49,
+            "dy": -4.49,
             "size": 10.0,
-            "text": "Pearl millet (sajje), 1 kg"
+            "text": "Turmeric powder, Salem variety, 250 g"
           },
           {
-            "abs_pt": 3.51,
-            "dy": 3.51,
+            "abs_pt": 4.49,
+            "dy": -4.49,
             "size": 10.0,
-            "text": "62.00"
+            "text": "145.00"
+          },
+          {
+            "abs_pt": 4.49,
+            "dy": -4.49,
+            "size": 9.0,
+            "text": "All prices are inclusive of GST. Minimum"
+          },
+          {
+            "abs_pt": 4.49,
+            "dy": -4.49,
+            "size": 9.0,
+            "text": "is free of charge\u037e outside the district,"
+          },
+          {
+            "abs_pt": 4.49,
+            "dy": -4.49,
+            "size": 9.0,
+            "text": "Write to us at orders@prakritifarms.exam"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 10.0,
+            "text": "Moringa leaf powder, 250 g"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 10.0,
+            "text": "210.00"
           }
         ]
       }
     },
     "23_line_pitch": {
       "source": 18.0,
-      "render": 18.0,
+      "render": 17.5,
       "ok": true
     },
     "25_invisible_text": {
@@ -293,5 +323,5 @@
   },
   "document": "41_coloured_headings_white_bg",
   "source_file": "/scratch/work/p2w/corpus/41_coloured_headings_white_bg.pdf",
-  "render_file": "/scratch/tmp/lo-one-w1occ1wa/41_coloured_headings_white_bg.pdf"
+  "render_file": "/scratch/tmp/lo-one-_pms5bhs/41_coloured_headings_white_bg.pdf"
 }
