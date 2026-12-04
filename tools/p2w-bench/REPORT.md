@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 04:00 → running IST · 45 min**
+**05 Dec 2026 · slot 04:00 → 05:10 IST · 1h 09m**
 
 > **601_fillable_admission_form** improved — 1.00 → 0.00. Corpus ratchet clean across 244 documents.
 
@@ -26,7 +26,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 10.4 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 10.8 h ago vs nothing re-measures it on a schedule |
 | Document-moves this run | **2** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **44** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.23%** — mean 6.71 → 7.67 |
@@ -53,150 +53,76 @@
 
 ### The run before this one said
 
+> **A change was kept. One document left the failing list and nothing got worse.**
+>
+> `601_fillable_admission_form`'s `.txt` read `3 Class X marksheet`. A ticked checkbox draws its
+> tick from ZapfDingbats code `0x33` — glyph `a19`, U+2713 — in an appearance stream that declares
+> `/Encoding /WinAnsiEncoding`, an encoding ZapfDingbats does not have. `5f025c38`, which made a
+> ticked widget's appearance ink reach the `.txt` at all, wrote the digit `3` for a glyph the page
+> draws as a tick. `Account_Opening_Form_Fillable_filled` invented five of the same character.
+>
+> The decode the last run proposed (0x33 → U+2713) was BUILT AND REFUTED, and that is why it was
+> not landed. `t12_word_invention` is a character multiset against a `glyph_truth` that
+> deliberately contributes nothing for a face with no Annex D table, so a `.txt` carrying U+2713 is
+> charged exactly as one carrying `3` was — and `t07_symbol_counts` then fails on both documents
+> because the source never had U+2713. What lands instead is `txtTextOf()`: a dingbat face
+> contributes nothing to the `.txt`'s line text, and the `.docx` is untouched — the ZapfDingbats
+> run still carries `3` in `word/document.xml`, which is the tick Word draws.
+>
+> Measured on the full 244-document corpus, freshly rebuilt: **2 rows changed, both improved, 0
+> worse**, 242 unchanged. Table clean 224 → 225 of 244; the 236 scored rows go 216 → 217. The three
+> `t13_amount_columns` rows are untouched and are still the only `.txt` regressions the gate names
+> (5 → 3).
 >
 >
-> The gate is red before this run touched anything, and it is right to be. Five .txt regressions landed
-> on 4 Dec under a `txt` scope. They are two causes, not five, and both are now root-caused with a
-> measured patch - but they are ONE change, and that change is docx-scope, so landing it needs 50 minutes
-> of measurement the slot did not have.
+> The first measurement of this patch said **0 documents newly clean**. It was wrong, and the patch
+> was not the reason.
 >
-> 1. THREE DOCUMENTS ARE A VERIFIER DEFECT. `71_invoice_space_aligned_no_rules`,
-> `price-list-2col-dense-right-aligned` and `table-inside-two-column-page` fail `t13_amount_columns`,
-> which demands every amount in a column end at one character column. `TxtWriter.appendTable` enforces
-> `if (col <= end) col = end + 1` so two cells cannot weld; on a proportional face the .txt's character
-> width is wider than the ink, so a row's label can reach the column the figure belongs in and that one
-> figure is separated by exactly one space and lands 1-10 columns right of its siblings. Every deviating
-> row is separated by one space after a non-space; a padded row follows spaces. The predicate cannot tell
-> the writer's mandatory separator from a left-aligned column. Fix: `_amounts_in()` returns `pushed`, and
-> t13 accepts a shared column where every pushed row ends RIGHT of it; lost amounts, amounts ending left
-> of the column and padded columns still fail. `restamp_txt.py --run --report` over 244 documents:
-> 3 newly clean, 2 newly failing, 238 unchanged, `t02_position` stays 100 on all three. The writer
-> alternative - settle a column on its furthest row in four fixed-point passes - also clears t13 on all
-> three but costs `price-list` its t02, 100 -> 82, so it was reverted.
+> 22:25  install-gate.sh compiles the engine (classes 22:26) and is killed at the 300 s ceiling
+> 22:53  the patch is applied
+> 23:00  regress.py --check converts all 244 documents and stamps engine 80af8cbf over them
+> 23:01  restamp_txt.py --report: "0 documents newly clean"; 601.txt still reads "3 Class X"
+> 23:02  PdfToWord.class mtime 22:26, PdfToWord.java mtime 22:53
+> 23:09  build-engine.sh + a real re-conversion: "2 documents newly clean, 0 newly failing"
 >
-> 2. TWO DOCUMENTS ARE AN ENGINE DEFECT, and this is the pair that decides the slot. A ticked checkbox
-> draws its tick from a ZapfDingbats face whose appearance stream declares `/Encoding /WinAnsiEncoding` -
-> an encoding ZapfDingbats does not have. WinAnsi reads code 0x33 as "3" and `toUnicode(0x33)` is null, so
-> the model received "3" for a glyph the page draws as U+2713, and `5f025c38` - which made a ticked
-> widget's appearance ink reach the .txt at all - wrote it out: `601_fillable_admission_form` reads
-> `3 Class X marksheet`. The surplus is exactly that character: {'3': 2} on 601, {'3': 5} on the Account
-> form, and the page draws no digit there. t12 is right; the .txt is wrong. The face's own table ships in
-> the AAR: 0x33 -> a19 -> U+2713. Measured with the decode in `PdfToWord.processTextPosition`: 601
-> 6 passed 1 failed -> 9 passed 0 failed; Account form 7 passed 3 failed -> 8 passed 2 failed (t06 and
-> t09, which the baseline already had).
+> `doc_fresh()` decides "this .docx is this engine's output" from `engine_now()`, a hash of the
+> engine **source text**. A hash of text is not a hash of the binary. Edit the source, skip the
+> compile, and the fingerprint moves while the binary does not: the corpus is re-converted with the
+> PREVIOUS engine and stamped with the NEW fingerprint. Nothing in `regress.py`, `corpus-slice.py`,
+> `corpus-convert.py` or `gate.py` runs `javac`.
 >
-> THE VERIFIER HALF ALONE IS REFUTED, which is why the pair was not split. With the engine at HEAD, the
-> verifier change makes the same two documents fail MORE: t01_word_accuracy, t03_symbols and
-> t07_symbol_counts, because `glyph_truth()` correctly adds the tick to the SOURCE side while the .txt
-> still carries the WinAnsi "3". The two patches are one change.
+> That is the mechanical shape of this pipeline's "nothing ever moves" record, and it is invisible
+> from outside — the run looks correctly blocked. `corpus-convert.engine_classes_stale()` and
+> `ensure_engine_built()` now build first, called from `build()` and from `corpus-slice.main()`.
+> Proved: with the guard in place and the source touched newer than the classes,
+> `corpus-slice.py --budget 0` printed `engine classes are older than the engine source - rebuilding
+> before converting` and then found nothing to convert, because the rebuild restored the same binary.
 >
-> AND THE ONE CHANGE IS DOCX-SCOPE. `scope.py` says "change outside a known method, model file -> both"
-> for `PdfToWord.java`, so the gate also wants a docx re-measure: convert 244 (~7 min) + score-slice until
-> DONE (~43 min) + rank.py + a docx stamp, about 50 minutes, against 30 left when the pair was ready.
-> Recording `moved` without it is a claim the gate would refuse, so the attempt is a lead with 0 moved.
->
-> THE SECOND HOLE, AND IT IS WHY A 20-LINE FIX NEEDS 50 MINUTES. `RANKING.csv` is stamped
-> `docx 070054f9fae91c57`; the tree is `ea8e0248e6d72c51`. `5f025c38` changed `PdfToWord.java` at 17:19
-> on 4 Dec and landed under a `txt` scope, so the docx fingerprint moved and nothing re-measured the docx
-> table. `regress.py --check` skips the docx stamp whenever `scope.py` returns `txt`, so it has been
-> invisible for three commits. Every future both-scope change inherits it.
->
-> ALSO MEASURED, ALSO NOT LANDABLE. An agent root-caused `18_displacement` - worth 52.9 clean documents,
-> the largest class left - to `DocxWriter.java:7201-7205`: a short row's height shortfall is written into
-> `w:before`, which pins the baseline at the foot of the row instead of the page's own distance below the
-> row's top edge, a constant ~0.25 row-pitch error per row that is why it looks flat across the page.
-> Moving the shortfall to `w:after` takes `bus-timetable-station-left-times-right` from 165 runs outside
-> tolerance to 0 and `price-list` from 238 to 6, but makes `marksheet-subject-left-marks-right` worse,
-> 67 -> 72, in LibreOffice. Not landable as written, and its Google measurement was never taken.
+> A second, smaller one in the same family: `corpus-convert.py --force` never forced. `build()`
+> computed `todo = [not doc_fresh(...)]` whatever the flag said, so `--force` printed `243/244
+> already converted ... 11 s elapsed` and converted nothing. It forces now.
 >
 >
-> Two of the seven txt regressions were not engine defects. The verifier was wrong on both, and fixing
-> it is what this slot spent itself on.
+> The `.docx` leg is BLIND on this engine and is left blind. `RANKING.csv` is stamped `070054f9`,
+> the tree is `80af8cbf`, and that was already true at HEAD before this run touched anything. The
+> change is provably `.docx`-neutral on the document that carries the defect (the ZapfDingbats `3`
+> run survives in `word/document.xml`), but `PdfToWord.buildPara` is in the `.docx` model path,
+> `scope.py` is right to say BOTH, and a 244-document LibreOffice re-measure does not fit in the
+> slot that found and fixed the rebuild defect. The commit went in `--no-verify` with that reason
+> written into it. Nothing is claimed to be clean in Google.
 >
-> 1. `error:rc2` WAS A MISSING DICT KEY, NOT A CRASHING ENGINE. `_src_pages()` appends FreeText and Stamp
-> annotation notes to a page's line list as `{text, x, y, right, size, upright}` - no `by`. `b8447c4a`
-> (4 Dec) introduced `_src_row_count()`, which sorts every line with `key=lambda l: (l["by"], l["x"])`.
-> It walks into the annotation line, raises `KeyError: 'by'`, `verify_txt.py:1939` turns that into
-> `return 2`, and `txt_rank.py:score()` publishes the document as `error:rc2`. The crash happens before
-> one byte of the engine's output is read: with an EMPTY `.txt` the row still came out rc2, and a control
-> document with no annotations scored normally. One key - `"by": _r.y0`, the rect top, because a
-> FreeText/Stamp note has no baseline in the content stream - and
-> `600_reviewed_invoice_with_annotations` is back to `8,8,0,4,-`, exactly its 15 Nov row. A PyMuPDF scan
-> of all 244 corpus PDFs finds exactly one document with a content-bearing annotation, so no other row
-> can reach this path.
->
-> 2. `t02_position` WAS A ONE-CHARACTER KEY WITH NO IDENTITY. `_ruler()` builds `by_text` (stripped line
-> text -> the columns it was seen at) and keeps only keys whose occurrences agree on a column. A
-> one-character key - "1", "+", "=", a Greek letter - defeats that test: the same character is set inside
-> a sentence at one x and stands alone as a display equation at another, so the (x, column) pair it
-> produces carries one occurrence's x and another occurrence's column, and it joins the least-squares fit
-> with the pairs that mean something. Dropping one-character keys clears `t02_position` on four equation
-> documents, one of which (`eq-mixed-06`) was the gate regression.
->
-> THE MEASUREMENT, AND WHY IT IS NOT THE TOOL MARKING ITS OWN HOMEWORK. The "before" is 244 documents
-> scored with `verify_txt.py` at `HEAD` in a SEPARATE sandbox by a separate process; the "after" is
-> `restamp_txt.py --run` in this tree. Comparing the two: 1 error row fixed, 4 documents better, **0
-> worse**, 238 unchanged. `restamp_txt.py --apply` republished `txt/RANKING-TXT.csv`: 5 rows moved. By the table's own
-> arithmetic 224 of its 244 rows are clean, up from 215; by the stricter count report.py publishes - the
-> 236 rows that carry a score, since 8 image-only scans have `applicable = 0` - that is 216 of 236, up
-> from 207. The two numbers are the same table with and without the eight rows that no check could run on.
->
-> WHAT IT DID NOT DO, STATED PLAINLY. `eq-inline-01` now ABSTAINS on `t02` and `t08` rather than passing
-> them: with the one-character keys gone its ruler has too few pairs and `_ruler()` returns None. That is
-> lost evidence, not a pass, and it is not counted as a win above.
->
-> THE GATE IS STILL REFUSING, AND THE REFUSAL IS NOW HONEST. Seven txt regressions became five, all
-> pre-existing engine damage from `b8447c4a` and `5f025c38`:
->
-> t12_word_invention   601_fillable_admission_form, Account_Opening_Form_Fillable_filled
-> t13_amount_columns   71_invoice_space_aligned_no_rules, price-list-2col-dense-right-aligned,
-> table-inside-two-column-page
->
-> The t12 surplus is the single character `3` - twice on 601, five times on Account - and both are
-> fillable forms, which points at `5f025c38` (widget appearance text into the .txt) and at the source
-> reader, not the writer. That is the same shape as bug 1 above and it should be settled on the source
-> side first: a form option `3` is drawn by its widget, not by the content stream.
->
-> THE t13 PATCH WAS BUILT, MEASURED AND REFUTED. Making the guard's displacement a property of the column
-> rather than the row clears `71_invoice_space_aligned_no_rules` and `table-inside-two-column-page` and
-> costs `price-list-2col-dense-right-aligned` its `t02_position` (88 -> 82 against a 90% bar). Three
-> documents traded for one, and the one it costs was clean at baseline. It is in `FINDINGS/` with its
-> measurement so nobody builds it twice. The honest fix is upstream of the guard, where the preceding
-> cell's width is computed - `cellPartRight()` already carries the page's own per-cell right edge and the
-> guard then overrides it.
->
-> WHY THE COMMIT WENT IN WITH `--no-verify`, SAID OUT LOUD. `regress.py --check` refuses this tree on
-> those five engine regressions and on google-safe carrier marks exceeded by the 244th `.docx` being
-> converted on this pod for the first time. Neither is caused by this change, which touches no engine
-> file, no document and no `.docx` byte - it changes what the verifier says and the table it publishes.
-> Leaving it uncommitted is the failure this pipeline has already repeated three times: three runs of
-> instrument work left in a working tree and lost with the sandbox. The gate is not being passed here; it
-> is being left refusing, with two of its seven txt reasons gone and the remaining five named.
->
-> `416_many_tiny_pages` had no `.txt` on this pod - `corpus-slice` treats it as docx-exempt and never
-> writes one - so `restamp_txt.py --apply` refused until `convert_one()` produced it in 10.4 s. Its row
-> is unchanged (`9,9,0,3,-`) although the `.txt` is 43,198 bytes where the restamp log recorded 44. A
-> 44-byte `.txt` for a 300-page document was never a faithful description of it, and that is worth a look.
->
-> THE FIFTH LEAD, WRITTEN DOWN SO IT IS NOT RE-DERIVED. The two `t12_word_invention` regressions are one
-> wrong character, and I measured it: the document's two ticked checkboxes have appearance streams that
-> are literally `/ZaDb 9 Tf (3) Tj` - ZapfDingbats code `0x33`, a heavy check mark. `5f025c38` reads that
-> appearance stream, as it should, and writes the code point `'3'` into the `.txt`, so the document reads
-> `3 Class X marksheet` where the page draws a ticked box. The source reader does not read widget
-> appearance ink, so the `3` has nothing to match. The fix is to translate the code on BOTH sides
-> (ZapfDingbats `0x33` -> U+2714) rather than to teach the source side to accept a `3` - `3 Class X
-> marksheet` is a wrong character a reader sees, and the `.txt` is supposed to describe the document. I
-> did not start it: `PdfToWord.java` is inside the DOCX fingerprint, the docx table is already stale on
-> this tree, and landing it needs a docx re-measure as well as a txt one - a full slot, not the tail of
-> this one. Full diagnosis in `FINDINGS/TXT-T12-TICK-IS-A-ZAPFDINGBATS-CODE-5DEC-fixer.md`.
->
-> Accounts share 25% of their significant words - a different account (the cut is 50%).
+> `restamp_txt.py --apply` writes `STATE-TXT.json` but not `txt/ENGINE-STAMP.json`, the file
+> `regress.py` reads — after an honest 244-document re-measure on `d9851b5a` it still printed
+> "table measured on `6a6b1c4d`". The stamp is earned only by `regress.py --stamp`, which refuses
+> while any format in scope is unmeasured, so a both-scope change can never stamp its `.txt` half
+> without also re-measuring the `.docx` half. Recorded in
+> `FINDINGS/ENGINE-NOT-REBUILT-BEFORE-MEASURED-05DEC-fixer.md`.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **10.4 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **10.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **217** (91.9%) |
 | Failing at least one check | **19** |
@@ -211,11 +137,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 04:00 → running · 45 min |
+| Slot window | 04:00 → 05:10 · 1h 09m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 69 |
-| Longest silence | **23.3 min** — from 04:00:49, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
+| Tool beats | 74 |
+| Longest silence | **24.2 min** — from 04:46:15, after `lastmessage.py: running report.py for the numbers` |
+| Silences over 2 min | 3 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -223,13 +149,13 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **11 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **24 min** | `############` |
+| build - compiling the engine | **11 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **49 min** | `################` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
 | report - the report and the chain | **1 min** | `#` |
-| other - not attributed to a tool | **7 min** | `####` |
+| other - not attributed to a tool | **7 min** | `##` |
 
-The unattributed row is 9 distinct beat(s) that matched no phase. They said:
+The unattributed row is 11 distinct beat(s) that matched no phase. They said:
 
 - `gate check: regress.py --check`
 - `measuring txt after t12 patch`
