@@ -1,25 +1,23 @@
 {
-  "baseline_started": 1796402718.1592207,
-  "classifier_started": 0,
-  "fixer_doing": "regress.py --check after publishing the txt table on c14083d9",
-  "fixer_doing_since": 1796410170.194989,
-  "fixer_engine_at_claim": "5f025c38",
-  "fixer_last_beat": 1796410170.19499,
-  "fixer_started": 1796406586.7173617,
-  "history": [
-    {
-      "at": "2026-12-04 22:08",
-      "phase": "measure",
-      "round": 1
-    },
-    {
-      "at": "2026-12-04 23:13",
-      "phase": "classify",
-      "round": 1
-    }
-  ],
-  "phase": "fix",
-  "round": 1,
-  "rounds_total": 3,
-  "started": 1796395645.3263934
+ "baseline_started": 1796402718.1592207,
+ "classifier_started": 0,
+ "fixer_engine_at_claim": "5f025c38",
+ "fixer_last_beat": 1796410170.19499,
+ "fixer_started": 0,
+ "history": [
+  {
+   "at": "2026-12-04 22:08",
+   "phase": "measure",
+   "round": 1
+  },
+  {
+   "at": "2026-12-04 23:13",
+   "phase": "classify",
+   "round": 1
+  }
+ ],
+ "phase": "fix",
+ "round": 1,
+ "rounds_total": 3,
+ "started": 1796395645.3263934
 }
