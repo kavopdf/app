@@ -4644,3 +4644,40 @@
 {"t": 1796372462.0557485, "ist": "13:51:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796372463.1340618, "ist": "13:51:03", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796372463.2924705, "ist": "13:51:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796372713.663828, "ist": "13:55:13", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796372713.8253148, "ist": "13:55:13", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796372713.921981, "ist": "13:55:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796372831.7015903, "ist": "13:57:11", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796372876.7859595, "ist": "13:57:56", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796372878.798966, "ist": "13:57:58", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796372881.2783957, "ist": "13:58:01", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796372932.692295, "ist": "13:58:52", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1796372935.3899558, "ist": "13:58:55", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1796372938.1390755, "ist": "13:58:58", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1796372940.278619, "ist": "13:59:00", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1796372942.683932, "ist": "13:59:02", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1796372986.5949254, "ist": "13:59:46", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
+{"t": 1796373000.9870994, "ist": "14:00:00", "ev": "beat", "d": "corpus-slice: 110 of 228 converted"}
+{"t": 1796373004.0023186, "ist": "14:00:04", "ev": "beat", "d": "corpus-slice: 120 of 228 converted"}
+{"t": 1796373006.7119215, "ist": "14:00:06", "ev": "beat", "d": "corpus-slice: 130 of 228 converted"}
+{"t": 1796373009.797352, "ist": "14:00:09", "ev": "beat", "d": "corpus-slice: 140 of 228 converted"}
+{"t": 1796373044.3150337, "ist": "14:00:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796373045.247957, "ist": "14:00:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796373045.929247, "ist": "14:00:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796373046.6379905, "ist": "14:00:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796373047.353147, "ist": "14:00:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796373050.8383121, "ist": "14:00:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796373220.5253103, "ist": "14:03:40", "ev": "beat", "d": "instrument check: probe-docx on 320 control"}
+{"t": 1796373501.6201105, "ist": "14:08:21", "ev": "beat", "d": "pitch model validation on 303 and 341"}
+{"t": 1796373714.0563922, "ist": "14:11:54", "ev": "beat", "d": "probing snap arm: 320 and 303"}
+{"t": 1796373851.9849932, "ist": "14:14:11", "ev": "beat", "d": "running the gate: regress + measure_gate"}
+{"t": 1796373966.4936035, "ist": "14:16:06", "ev": "beat", "d": "corpus-slice: 10 of 88 converted"}
+{"t": 1796373985.5984328, "ist": "14:16:25", "ev": "beat", "d": "corpus-slice: 20 of 88 converted"}
+{"t": 1796373988.4764943, "ist": "14:16:28", "ev": "beat", "d": "corpus-slice: 30 of 88 converted"}
+{"t": 1796373991.0928288, "ist": "14:16:31", "ev": "beat", "d": "corpus-slice: 40 of 88 converted"}
+{"t": 1796374074.2874327, "ist": "14:17:54", "ev": "beat", "d": "corpus-slice: 10 of 32 converted"}
+{"t": 1796374074.7136767, "ist": "14:17:54", "ev": "beat", "d": "corpus-slice: 20 of 32 converted"}
+{"t": 1796374075.141463, "ist": "14:17:55", "ev": "beat", "d": "corpus-slice: 30 of 32 converted"}
+{"t": 1796374075.3297024, "ist": "14:17:55", "ev": "beat", "d": "corpus-slice: 32 of 32 converted"}
+{"t": 1796374079.7446847, "ist": "14:17:59", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796374083.596918, "ist": "14:18:03", "ev": "beat", "d": "attempt.py: recording an attempt"}
