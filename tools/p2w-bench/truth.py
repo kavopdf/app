@@ -82,6 +82,97 @@ TXT_CSV = os.path.join(HERE, "txt", "RANKING-TXT.csv")
 TXT_STATE = os.path.join(HERE, "txt", "STATE-TXT.json")
 
 
+RANKING = os.path.join(ROOT, "benchmarks", "RANKING.csv")
+BASELINE = os.path.join(ROOT, "benchmarks", "RANKING-BASELINE.csv")
+
+
+def _regressions_docx():
+    """Documents whose share5 rose against the 15 Nov baseline. Any rise counts.
+
+    share5 is the fraction of text pixels more than 5 pt from where the source put them, so a RISE is
+    damage. Measured 04 Dec: 84 documents are worse than the baseline, from +0.01 to +45.97. There is
+    no floor: an improvement may be small and still be an improvement, a regression is damage
+    however small.
+    """
+    import csv
+    try:
+        cur = {r.get("document"): r for r in csv.DictReader(open(RANKING, encoding="utf-8"))}
+        base = {r.get("document"): r for r in csv.DictReader(open(BASELINE, encoding="utf-8"))}
+    except Exception:
+        return None
+
+    def _f(x):
+        try:
+            return float(x or 0)
+        except Exception:
+            return 0.0
+
+    out = []
+    for n in cur:
+        if n not in base:
+            continue
+        b, c = _f(base[n].get("share5")), _f(cur[n].get("share5"))
+        if c - b > 0:
+            out.append({"doc": n, "before": round(b, 2), "after": round(c, 2),
+                        "delta": round(c - b, 2)})
+    out.sort(key=lambda d: -d["delta"])
+    return out
+
+
+def _regressions_txt():
+    """(state, rows) for the .txt half. state is "real", "missing" or "mirror".
+
+    A MIRROR BASELINE CANNOT MEASURE A REGRESSION. restamp_txt.py used to write the same rows to
+    RANKING-TXT.csv and RANKING-TXT-BASELINE.csv, so the two are byte-identical and the baseline has
+    one commit in its history - it never held an older measurement. Comparing it always says zero.
+    The writer is fixed; this reports the state rather than a false zero.
+    """
+    import csv
+    if not os.path.exists(TXT_CSV) or not os.path.exists(TXT_STATE.replace("STATE-TXT.json",
+                                                                          "RANKING-TXT-BASELINE.csv")):
+        return "missing", []
+    try:
+        base_path = TXT_STATE.replace("STATE-TXT.json", "RANKING-TXT-BASELINE.csv")
+        if open(TXT_CSV, "rb").read() == open(base_path, "rb").read():
+            return "mirror", []
+        cur = {r.get("document"): r for r in csv.DictReader(open(TXT_CSV, encoding="utf-8"))}
+        base = {r.get("document"): r for r in csv.DictReader(open(base_path, encoding="utf-8"))}
+    except Exception:
+        return "missing", []
+
+    def _i(x):
+        try:
+            return int(x or 0)
+        except Exception:
+            return 0
+
+    out = []
+    for n in cur:
+        if n not in base:
+            continue
+        b, c = _i(base[n].get("failed")), _i(cur[n].get("failed"))
+        if c > b:
+            out.append({"doc": n, "before": b, "after": c, "delta": c - b})
+    out.sort(key=lambda d: -d["delta"])
+    return "real", out
+
+
+# THE TWO HALVES STAMP IN DIFFERENT TIMEZONES. Measured 04 Dec: gverify writes ISO UTC
+# ("2026-12-04T09:18:42") and the .txt half writes IST with no marker ("2026-12-04 18:22"). Parsing
+# the .txt stamp as UTC put it five and a half hours in the future and this tool printed an age of
+# -294 minutes - a negative age, which is the kind of number a reader has to notice is wrong before
+# they can trust anything else on the line.
+TXT_UTC_OFFSET_S = 5.5 * 3600
+
+
+def _txt_age(at):
+    """Minutes since the .txt table was written. Its stamp is IST, so it is shifted to UTC first."""
+    t = _epoch(at)
+    if not t:
+        return None
+    return round((time.time() - (t - TXT_UTC_OFFSET_S)) / 60.0, 1)
+
+
 def read_txt():
     """The .txt half, from the per-document table. Returns (payload, problems).
 
@@ -138,6 +229,26 @@ def read_txt():
     except Exception:
         pass
 
+    # THE .txt ENGINE WAS NEVER COMPARED TO THE TREE. The .docx half has said "tree matches" since
+    # it was written; the .txt half printed an engine hash and left the reader to work out whether it
+    # was the one in the tree. Measured 04 Dec: it was (6a6b1c4d50da1e4a), but nothing said so, so a
+    # stale .txt store would have looked identical to a current one.
+    txt_tree = ""
+    try:
+        import regress as _rg2
+        txt_tree = _rg2.engine_fingerprint("txt") or ""
+    except Exception:
+        txt_tree = ""
+
+    # the same distance-to-clean the .docx half carries, computed from the per-document failed counts
+    tdist = collections.Counter()
+    for r in rows:
+        try:
+            if int(r.get("applicable") or 0) > 0 and int(r.get("failed") or 0) > 0:
+                tdist[int(r.get("failed") or 0)] += 1
+        except Exception:
+            continue
+
     payload = {
         "records": len(rows),
         "measured": measured,
@@ -145,10 +256,17 @@ def read_txt():
         "failing": len(failing),
         "not_measured": len(unmeasured),
         "measured_at": at,
+        "age_minutes": _txt_age(at),
         "engine": engine,
+        "tree_engine": txt_tree,
+        "engine_matches_tree": (engine == txt_tree) if (engine and txt_tree) else None,
+        "distance_to_clean": dict(sorted(tdist.items())),
         "top_failing_checks": per_check.most_common(5),
         "source": "tools/p2w-bench/txt/RANKING-TXT.csv",
     }
+    _ts, _trg = _regressions_txt()
+    payload["regressions_state"] = _ts
+    payload["regressions"] = _trg if _ts == "real" else None
     # STATE's own clean count is a different number when anything went unmeasured - say so.
     if state_clean is not None and int(state_clean) != len(clean):
         payload["disagrees_with_state"] = (
@@ -261,6 +379,8 @@ def answer(rows):
         "distance_to_clean": dict(sorted(dist.items())),
         "top_failing_checks": per_check.most_common(10),
         "source": "benchmarks/gverify/*.json only",
+        "regressions": _regressions_docx(),
+        "regressions_against": "benchmarks/RANKING-BASELINE.csv (15 Nov), share5",
         "txt": _txt_payload,
     }
 
@@ -301,6 +421,15 @@ def render(p):
             L.append("    %-32s %d" % (c, n))
         L.append("")
     L.append("  source     %s" % p["source"])
+    _rg = p.get("regressions")
+    if _rg is None:
+        L.append("  regressions unknown - the baseline table could not be read")
+    elif _rg:
+        L.append("  regressions %d against %s" % (len(_rg), p.get("regressions_against", "")))
+        L.append("    worst: %s  %.2f -> %.2f (+%.2f)"
+                 % (_rg[0]["doc"], _rg[0]["before"], _rg[0]["after"], _rg[0]["delta"]))
+    else:
+        L.append("  regressions 0 against %s" % p.get("regressions_against", ""))
 
     # THE .txt HALF. Its own block, its own numbers, and its own warnings - so a reader never has to
     # guess which half a number belongs to.
@@ -312,9 +441,19 @@ def render(p):
         L.append("CLEAN IN TXT: %d of %d measured" % (t["clean"], t["measured"]))
         L.append("")
         if t.get("measured_at"):
-            L.append("  measured   %s (as the .txt half recorded it)" % t["measured_at"])
+            L.append("  measured   %s IST (%s min ago)"
+                     % (t["measured_at"],
+                        ("%.0f" % t["age_minutes"]) if t.get("age_minutes") is not None else "?"))
         if t.get("engine"):
             L.append("  engine     %s" % t["engine"])
+        if t.get("engine_matches_tree") is False:
+            L.append("  WARNING    the tree builds %s - this .txt store is from an older engine"
+                     % t.get("tree_engine", ""))
+        elif t.get("engine_matches_tree") is True:
+            L.append("  tree       matches - these .txt verdicts are about the engine in the tree")
+        if t.get("distance_to_clean"):
+            L.append("  checks left: %s"
+                     % ", ".join("%d=%d" % (k, v) for k, v in t["distance_to_clean"].items()))
         L.append("  records    %d" % t["records"])
         L.append("  measured   %d" % t["measured"])
         L.append("  failing    %d" % t["failing"])
@@ -327,6 +466,20 @@ def render(p):
             L.append("  checks that fail most in .txt:")
             for c, n in t["top_failing_checks"]:
                 L.append("    %-32s %d" % (c, n))
+        _trs = t.get("regressions_state")
+        if _trs == "mirror":
+            L.append("  regressions unknown - the .txt baseline is a mirror of the current table, "
+                     "not a reference")
+        elif _trs == "missing":
+            L.append("  regressions unknown - no .txt baseline table")
+        elif _trs == "real":
+            _tr = t.get("regressions") or []
+            if _tr:
+                L.append("  regressions %d against the .txt baseline" % len(_tr))
+                L.append("    worst: %s  %d -> %d failed"
+                         % (_tr[0]["doc"], _tr[0]["before"], _tr[0]["after"]))
+            else:
+                L.append("  regressions 0 against the .txt baseline")
         L.append("")
         L.append("  source     %s" % t["source"])
     return "\n".join(L)
