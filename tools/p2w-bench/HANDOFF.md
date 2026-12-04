@@ -48,15 +48,14 @@ unfinished work, not as a result.
 | 60_tB-02 | 60_text_column_right_edge | B | which declared family makes a line end at the source's x, and what doe | 04:35 | 04:20 | landed | FINDINGS/GOOGLE-FACE-SUBSTITUTION-MAP-04DEC-agentB.md |
 | face-01 | 60_text_column_right_edge | risk test | does declaring Verdana where the engine declares DejaVu Serif/Sans mak | 05:00 | a per-document table and a verdict | landed | FINDINGS/face-01-FACE-RENAME-TWELVE-DOCUMENTS-MEASURED-04DEC-agent.md |
 | 18rule-01 | 18_displacement | target census | which of the 21 solo-18 documents have alternating declared row height | 05:52 | a 21-row table | dead | FINDINGS/18rule-01-SUBAGENT-HAS-NO-CORPUS-AND-THE-HRULE-CAVEAT-04DEC-agent.md |
-| armcA-01 | armc-txtleg | A | can scope.py prove a DocxWriter-only edit cannot move the .txt table,  | 08:30 | 08:55 | landed | tools/p2w-bench/FINDINGS/ARMC-01-TXT-LEG-SCOPE-A-fixer.md |
-| armcB-01 | armc-google | B | which of the 33 one-check-from-clean documents would Arm C (cell-fill  | 08:30 | 08:55 | landed | tools/p2w-bench/FINDINGS/ARMC-02-GOOGLE-CENSUS-B-fixer.md |
+| armcA-01 | armc-txtleg | A | can scope.py prove a DocxWriter-only edit cannot move the .txt table,  | 08:30 | 08:55 | landed | tools/p2w-bench/FINDINGS/armcA-01-TXT-LEG-SCOPE-AND-ORDERSTAMPS-04DEC-agentA.md |
+| armcB-01 | armc-google | B | which of the 33 one-check-from-clean documents would Arm C (cell-fill  | 08:30 | 08:55 | landed | tools/p2w-bench/FINDINGS/armcB-01-GOOGLE-CENSUS-OF-ARMC-04DEC-agentB.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `03:40` agent landed: 18_displacement / A -> FINDINGS/18_displacement-ROW-FILL-SPENT-BELOW-THE-TEXT-04DEC-fixer.md
 - `03:40` agent landed: 18_displacement / B -> FINDINGS/18_displacement-THE-21-SOLO-DOCUMENTS-MEASURED-IN-GOOGLE-04DEC-fixer.md
 - `03:41` attempt 223 on 18_displacement -> error
 - `03:42` attempt 224 on 18_displacement -> lead
@@ -81,6 +80,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `08:45` agent landed: armc-google / B -> tools/p2w-bench/FINDINGS/ARMC-02-GOOGLE-CENSUS-B-fixer.md
 - `08:46` attempt 228 on 18_displacement -> reverted
 - `08:46` attempt 229 on 18_displacement -> lead
+- `08:48` attempt 230 on 18_displacement -> lead
 
 ## Where the rest of the state lives
 

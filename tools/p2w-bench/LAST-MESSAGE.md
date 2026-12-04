@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 08:46 → running IST · 1 min**
+**04 Dec 2026 · slot 08:46 → running IST · 3 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -23,8 +23,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2 |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -34,8 +34,8 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (3 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - taken from the pending list (3 still open), not a new class |
+| Findings vs landing | **87** finding(s) on this class and **0** documents moved - writing is cheaper than landing, and nothing else says so |
 
 ## What was tried
 
@@ -43,6 +43,7 @@
 |--:|:--|--:|:--|
 | 08:45 | **reverted** | 0/None | Arm C (cell-fill disabled) rendered in Google on the three documents that decide it: 362_price_list_dense 42/42 -> 41/42 and 16_right_aligned_amounts_txtpos 42/42 -> 41/42 (both 18_displacement), 74_b |
 | 08:46 | **lead** | 0/None | Arm B (bounded rung: trHeight 370->365 on the last four tall rows of table-with-no-header-row) reproduced from scratch on HEAD engine 6c932780c45671c4: control 46/47 n_out 28 med +0.7 worst 4.0; arm B |
+| 08:48 | **lead** | 0/None | Blast-radius census of the bounded-rung rule over the converted corpus (243 documents, static XML, no Google): 39 tables in 20 documents would fire it, every one the same 350/370 pair. The three docum |
 
 ## Why nothing moved, in this run's own words
 
@@ -118,15 +119,18 @@
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `armcA-01` | can scope.py prove a DocxWriter-only edit cannot mov | 08:30 | 08:45 | 15 min |
+| `armcB-01` | which of the 33 one-check-from-clean documents would | 08:30 | 08:45 | 15 min |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 08:46 → running · 1 min |
+| Slot window | 08:46 → running · 3 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 7 |
+| Tool beats | 12 |
 | Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
@@ -135,7 +139,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| report - the report and the chain | **1 min** | `######################` |
+| record - attempt, handoff, class rows | **0 min** | `####` |
+| report - the report and the chain | **2 min** | `##################` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -158,19 +163,26 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 | file | what it holds |
 |:--|:--|
 | `FINDINGS/ARMC-REFUTED-IN-GOOGLE-TWO-CLEAN-DOCUMENTS-REGRESS-04DEC-fixer.md` | Arm C refuted in Google, with the three-probe table and the control |
-| `FINDINGS/18-ARMB-BOUNDED-RUNG-REPRODUCED-AND-THE-ENGINE-RULE-04DEC-fixer.md` | Arm B reproduced, the emitted trHeight sequence, the rule and its five guard conditions, and 77_arabic's control |
+| `FINDINGS/18-ARMB-BOUNDED-RUNG-REPRODUCED-AND-THE-ENGINE-RULE-04DEC-fixer.md` | Arm B reproduced, the emitted trHeight sequence, the rule, its five guard conditions, 77_arabic's control and the static blast-radius census |
 | `FINDINGS/armcA-01-TXT-LEG-SCOPE-AND-ORDERSTAMPS-04DEC-agentA.md` | agent A: the txt leg fingerprints all 11 engine files; a file-level exclusion is unsafe because `orderStamps` was measured to move .txt files |
 | `FINDINGS/armcB-01-GOOGLE-CENSUS-OF-ARMC-04DEC-agentB.md` | agent B: of Arm C's 23 claimed share5-0.00 documents, 7 are already clean, 13 are two or more checks away, 3 are one check away |
 
 Pending went from 6 to 4: the two debt-paydown findings now say what Google measured and must not be
-landed. The two that remain are the 18_displacement construct findings, and this run's second attempt
-is the reproduction and the guard conditions for the first of them.
+landed. The two that remain are the 18_displacement construct findings, and this run's second and
+third attempts are the reproduction, the guard conditions and the blast radius for the first of them.
 
-## One more measurement after the commit
+## The three attempts after the refutation
 
-`77_arabic_rtl_document` was the document that killed the previous run's engine rule, and its control
-was never re-scored. It is measured now at HEAD: 40/47, `18_displacement` med_dy +11.1 and worst
-34.27 pt on a budget of 2, plus `17_matched_runs` 44 vs 22 and `26_text_overlap` 135. The control the
-revert was compared against was 18.72, which is not this engine's number. The arm's cost is therefore
-about +16 pt on one line, not +31.7, on a document that is seven checks from clean for RTL reasons.
-The remaining objection is one probe: land the rule only when `77_arabic`'s `n_out` stays at 12.
+1. **`77_arabic_rtl_document`'s control, re-scored.** The previous run reverted its engine rule
+   against a control of max_pt 18.72 that was never re-measured. At HEAD it is 40/47, `18_displacement`
+   med_dy +11.1 and worst 34.27 on a budget of 2, plus `17_matched_runs` 44 vs 22 and
+   `26_text_overlap` 135. The arm's cost was about +16 pt on one line, not +31.7, on a document that is
+   seven checks from clean for RTL reasons.
+2. **The blast radius, measured statically over all 243 converted documents.** 39 tables in 20
+   documents would fire the bounded-rung rule, every one the same 350/370 pair. The rule cannot reach
+   the documents it would be judged on: `77_arabic_rtl_document` has one five-row table of
+   370/390/750, `362_price_list_dense` is 168/240 below the alternation bar, and
+   `16_right_aligned_amounts_txtpos` is a uniform 380.
+3. **The rule is not landed, and the only thing left is the corpus pass** — reconvert and rescore
+   before the commit gate. The guard removes the blocker by construction; it does not remove the need
+   to measure.

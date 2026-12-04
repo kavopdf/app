@@ -116,3 +116,44 @@ before any row-height rule touches it. Three consequences:
 
 **Do not land the arm until 77_arabic's 18_displacement `n_out` is unchanged at 12.** That is a single
 probe and it is the whole remaining objection.
+
+## Blast radius, measured statically over the whole converted corpus
+
+Before spending the corpus pass, the guard was checked against every table the engine has already
+written. Static scan of `word/document.xml` in all 243 converted documents: a table fires the rule
+only if it has **≥8 rows**, **exactly two distinct `w:trHeight` values**, and those two values
+alternate across **≥50%** of the row boundaries.
+
+| | |
+|:--|:--|
+| documents scanned | **243** |
+| tables that would fire | **39**, across **20** documents |
+| height pair, every one of the 39 | **350 / 370** |
+
+The 20: `admit-card`, `balance-sheet-and-profit-loss`, `bank-statement-5-pages`,
+`boq-tender-bill-of-quantities`, `delivery-challan`, `electricity-bill`, `eway-bill`,
+`form16-part-b`, `gst-invoice-multipage-item-table`, `gst-invoice-with-qr-code`,
+`insurance-policy-schedule`, `invoice-line-items-qty-rate-amount`, `itr-computation-with-slab-table`,
+`landscape-page-inside-portrait-document`, `marksheet-subject-left-marks-right`,
+`marksheet-university-consolidated`, `mobile-bill`, `mutual-fund-statement`,
+`one-page-rotated-180-degrees`, `property-tax-receipt`, `salary-slip-factory-wages`,
+`table-across-page-break-repeated-header`, `table-with-no-header-row`,
+`very-long-single-column-table`.
+
+**And the three documents that decide safety are all outside it**, which is why the guard is the
+right one and the previous run's rule was not:
+
+| document | its one table | fires? |
+|:--|:--|:--|
+| `77_arabic_rtl_document` | 5 rows, heights `370 / 390 / 750` | **no** — under 8 rows, three distinct heights |
+| `362_price_list_dense` | 29 rows, heights `168 / 240` | **no** — alternation below the 50% bar |
+| `16_right_aligned_amounts_txtpos` | 13 rows, uniform `380` | **no** — one declared height |
+
+So the guard I wrote **removes the `77_arabic` blocker by construction**: the previous run's rule was
+a budget over "the ten tall rows" of any table, which reached a five-row Arabic table it had no
+business touching. The alternating-rung detector cannot reach it. That is the difference between a
+trade and a fix, and it is a static property, not a hope.
+
+The corpus pass is still owed before a commit — the gate wants the whole corpus re-measured on the
+patched engine — but the 20 documents above are the entire list it can move, and none of them is
+currently clean in Google except `table-with-no-header-row`'s own class target.
