@@ -71,6 +71,7 @@ Same class, same document family, measured because the 21-solo census puts it at
 | control | 280 tw (14.0 pt) on 16 rows | 46/47 | **54** | 4 | +7.2 | 16.2 |
 | C | 260 tw (13.0 pt) | 45/47 (also breaks 25_invisible_text) | 62 | 4 | −6.3 | 10.9 |
 | **D** | **270 tw (13.5 pt)** | 46/47 | **11** | 4 | +0.4 | 7.9 |
+| **E** | D **+** the second table's five `atLeast` rows at `exact` 250 tw | 46/47 | **7** | 4 | +0.4 | 4.2 |
 
 The control's dy is a clean ramp: −3.6 at the head of the table, +11.4 at its foot, **+1.0 pt per row**,
 while the page draws its rows 14.0 pt apart. Declaring 270 tw flattens the ramp (med +7.2 → +0.4) and cuts
@@ -85,8 +86,13 @@ and the fix is the same knob on the second one.
   table's declared heights alternate across ≥8 rows and the accumulated excess over the page's own row
   edges exceeds ~1.5 pt, charge the lower rung to the next tall row. Arm B is that rule applied by hand.
   **One document, measured clean, ready to implement.**
-* `320_balance_sheet_statutory`: 270 tw on the first table plus the same treatment on the second (which
-  needs a `w:trHeight` it does not currently emit). Two knobs, both measured in the right direction.
+* `320_balance_sheet_statutory`: 270 tw on the first table plus the second table's five `atLeast` rows at
+  `exact` 250 tw takes `n_out` 54 → 11 → **7** against a budget of 4. The seven survivors are one block —
+  the signature lines, `Sd/- CA R. Iyer, Partner` and its five neighbours, at +3.6 to +4.2 — i.e. a
+  **constant 3.6 pt gap between the second table and the block under it**, not a per-row pitch. The
+  second table's own rows are inside tolerance at arm E. That gap is the one remaining knob on this
+  document: the paragraph between the second table and the signatures carries ~72 tw of spacing the page
+  does not draw.
 * Nothing was landed: no engine change was made this run, so no corpus number moved. Both arms are
   XML-level probes against the shipped `.docx`, exactly reproducible with the commands below.
 

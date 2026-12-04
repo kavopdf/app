@@ -1,10 +1,10 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
-  "fixer_doing": "18: 320 arm 270 tw",
-  "fixer_doing_since": 1796342772.4414423,
+  "fixer_doing": "18: 320 arm E, second table exact 250",
+  "fixer_doing_since": 1796342850.4421902,
   "fixer_engine_at_claim": "bfc81901",
-  "fixer_last_beat": 1796342772.441443,
+  "fixer_last_beat": 1796342850.442191,
   "fixer_started": 1796342810.080702,
   "history": [
     {

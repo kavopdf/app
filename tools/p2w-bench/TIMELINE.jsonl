@@ -3772,3 +3772,4 @@
 {"t": 1796342822.9771502, "ist": "05:37:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796342828.0677242, "ist": "05:37:08", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796342828.2445538, "ist": "05:37:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796342850.4415557, "ist": "05:37:30", "ev": "beat", "d": "18: 320 arm E, second table exact 250"}
