@@ -1,35 +1,42 @@
-# P2W Watchdog - Run Report
+## Pipeline is moving - nothing stopped
 
-**04 Dec 2026 · 18:09 IST**
-
-Nothing is stopped. health.py --stalled reports no stopped stage, and no stage needed moving this pass.
-
-## Stages
+`health.py --stalled` exits 0. Corpus 244 documents.
 
 | stage | state | progress | age |
-|:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 3.3 h |
-| matrix | done | 244 of 244 | 2.1 h |
-| classify | superseded |  | 0.7 h |
-| fix | moving | 5 attempt(s) in 3 h | 0.4 h |
-| txt | moving | 220 clean, 16 failing | 6.4 h |
+|---|---|---|---|
+| measure-google | moving | 65 of 244 | 0.1 h |
+| matrix | done | 244 of 244 | 5.0 h |
+| classify | waiting | - | 1.3 h |
+| fix | moving | 5 attempt(s) in 3 h | 0.9 h |
+| txt | moving | 220 clean, 16 failing | 9.3 h |
 
-The round phase is fix.
+## The trend row did not move, and the fixer's attempts sit beside it
 
-## The trend: flat, and the corpus explains it
+`progress.py` appended nothing - today already has a row. Against 03 Dec every column is unchanged:
+docx open 136, txt failing 16, google 236, google clean 60. The fixer logged 5 attempts in the last 3 h,
+so the slot is working while the two docx-side columns stand still.
 
-03 Dec and 04 Dec read the same in every committed column: .docx open 136, .txt failing 16, Google measured 236, Google clean 60. The fixer logged 5 attempt(s) in 3 h beside those columns, so the slot is working while they stand still.
+The row is not the whole picture. `progress.py --json` reads google clean 71 right now, so eleven
+documents have gone clean on the Google side since the 04 Dec row was committed; `progress.py` does not
+rewrite a row it already wrote.
 
-The step up happened on 03 Dec, not across the last two days: a corpus commit added thirty new documents in one go, and every column rose with them at once. A column that jumps by an ingestion and then holds for a day is the new work being measured, not a wall.
+## Round
 
-The live data has also moved under the row: progress.py --json reads Google clean 68 against the 60 the committed row carries, so that column is moving in the right direction since the row was written.
+`round.py --phase` prints measure, round 1 of 3. A new round opened
+since the previous pass, which is why measure-google reads moving rather than done and classify reads
+waiting - the stage machine working, not a stall.
 
-## What this pass did
+## What I did
 
-Nothing was released and nothing was reopened. The phase is fix, so a reopen would be refused. The fixer slot's last beat sits inside round.py's stale window, so the slot belongs to a live run and force-releasing it would take work from a pass that is running.
+Regenerated benchmarks/DOCS-RANKING-GOOGLE.md, which `health.py` flagged STALE and `docs-rank.py --check`
+confirmed with exit 1; it now passes that check. It is a build product read from the Google store, and a
+stale one is a wrong map for the fixer. Committed.
 
-This watchdog has no cron tool in its declared tool list, so a paused or zombie cron cannot be moved by automation. The calls it would need are cron(action="list"), then cron(action="pause") and cron(action="resume") against the fixer id in HEALTH-BRIEF's table. This pass needed none of them, because no stage is stopped. It is a missing tool stated plainly, not a decision a person has to make, and it means a cron enabled but not firing, or one left paused, stays unobserved by any pass holding only this tool list.
+No slot released, nothing reopened: the phase is measure, not a finished phase, so `--reopen` would be
+refused, and the fixer slot shows a beat inside the stale window, so it belongs to a live run.
 
-## Recorded
-
-BLOCKERS.md carries this pass and what would overturn the reading. If the next daily row still reads .docx open 136 and .txt failing 16 after a full day of fixer attempts, the ingestion explanation is spent and the flatness is a real wall. The decision then is class exhaustion or an approach change on the docx side, recorded there, not another note.
+No cron was recreated or moved. This watchdog has no cron tool in its declared tool list, so a paused or
+zombie cron cannot be moved by automation - the calls it would make are cron(action="list"), then pause
+and resume on the id in HEALTH-BRIEF's table. Nothing needed them this pass, because no stage is
+stopped. It does mean a cron enabled but not firing, or one left paused, stays unobserved by any pass
+holding only this tool list.

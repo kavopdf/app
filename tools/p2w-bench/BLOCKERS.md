@@ -646,3 +646,49 @@ unobserved by any pass that has only this tool list.
 failing 16 after the fixer has logged attempts across a full day, the ingestion explanation is spent and
 the flatness is a real wall - then the decision is a class exhaustion via `classpick.py --exhaust` or an
 approach change on the docx side, recorded here, not another note.
+
+## 04 Dec 21:03 IST watchdog - nothing stopped; a new round is measuring, the docx columns are flat
+
+`health.py --stalled` exits 0. measure-google moving 65 of 244 at 0.1 h; matrix done 244 of 244 at
+5.0 h; classify waiting at 1.3 h; fix moving 5 attempts in 3 h at 0.9 h; txt moving 220 clean and 16
+failing at 9.3 h. `round.py --phase` prints measure, round 1 of 3, 243 of 244 scored, 160 open classes.
+
+**The phase moved from fix to measure since the 18:08 pass, and that explains the Google row.** A new
+round opened and measure-google is re-measuring (65 of 244) instead of reading done, so classify sitting
+at waiting is the stage machine working, not a stall.
+
+**The trend row did not move, and the fixer's attempt count sits beside it.** 03 Dec and 04 Dec both
+read docx open 136, txt failing 16, google 236, google clean 60, while the fixer logged 5 attempts in
+the last 3 h. The row is not the whole picture: `progress.py --json` reads google clean 71 right now, so
+eleven documents have gone clean on the Google side since the 04 Dec row was written. `progress.py` does
+not rewrite a row it already wrote, so the committed row holds 60 until tomorrow's row is appended.
+
+**Instrument repaired, not measurement.** `health.py` reported DOCS-RANKING-GOOGLE.md STALE and
+`docs-rank.py --check` exited 1. Regenerated it from the store with `docs-rank.py`; `--check` now exits
+0 and the regenerated table is committed. The table had been misreporting every document's distance to
+clean, which is what a fixer reads to choose work.
+
+**STEP 4 C not invoked.** The phase is measure, not a finished phase, so `--reopen` would be refused.
+**STEP 4 D not invoked.** ROUND.json carries a fixer beat inside the stale window, so the slot belongs
+to a live run; force-releasing it would take the slot from work in progress, the mistake this file
+records twice on 03 Dec.
+
+**This watchdog has no `cron` tool**, so a paused or zombie cron cannot be moved by automation. The
+exact calls, ids from HEALTH-BRIEF's table:
+
+    cron(action="list")
+    cron(action="pause",  cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+Nothing needed them this pass because no stage is stopped. It is a missing tool stated plainly, not a
+decision a person has to make. It does mean a cron enabled but not firing, or one left paused, stays
+unobserved by any pass holding only this tool list.
+
+**STEP 5 is not due.** The condition set at 18:08 was the next daily row still reading docx open 136 and
+txt failing 16 after a full day of fixer attempts. One row separates them, and the Google column moved
+in between, so the ingestion explanation is not yet spent.
+
+**What would overturn this reading.** If the 05 Dec row still reads docx open 136 and txt failing 16
+after another day of logged attempts, the ingestion explanation is spent and the flatness is a real
+wall: then the decision is a class exhaustion via `classpick.py --exhaust` or a named change of approach
+on the docx side, recorded here, not another note.

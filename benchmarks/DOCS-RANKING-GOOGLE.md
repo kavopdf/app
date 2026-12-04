@@ -4,13 +4,13 @@
 
 Every number here is read out of the store at generation time. `docs-rank.py --verify` re-derives all of it and compares this file against that derivation line by line.
 
-    documents in the store   195
-    clean, every check       54
-    failing at least one     129
+    documents in the store   238
+    clean, every check       50
+    failing at least one     123
     not scored (page count)  8
-    on another engine        4   <- their verdict is not this engine's
-    of which clean           3   <- no failing check on their own engine
-        303_discharge_summary, 325_demat_holdings_statement, 71_invoice_space_aligned_no_rules
+    on another engine        57   <- their verdict is not this engine's
+    of which clean           19   <- no failing check on their own engine
+        16_right_aligned_amounts_txtpos, 17_three_column_widths_txtpos, 18_centred_heading_left_body_txtpos, 19_hanging_indent_txtpos, 24_address_block_indents_txtpos, 26_footnote_marker_bottom_note_txtpos, 27_two_column_left_short_txtpos, 302_radiology_report, 303_discharge_summary, 304_package_insert_small_print, 313_power_of_attorney, 315_gazette_notification
     engine                   ffc0602ac3221d26
 
 ## Distance to clean
@@ -19,8 +19,8 @@ A document with one check left is finished outright by one class fix. This is th
 
 | checks left | documents |
 |---:|---:|
-| 1 | 29 |
-| 2 | 27 |
+| 1 | 24 |
+| 2 | 26 |
 | 3 | 18 |
 | 4 | 21 |
 | 5 | 10 |
@@ -36,11 +36,6 @@ A document with one check left is finished outright by one class fix. This is th
 
 | document | checks left | which checks |
 |---|---:|---|
-| `306_clinical_protocol_synopsis` | **1** | `18_displacement` |
-| `317_rti_response` | **1** | `47_margins` |
-| `320_balance_sheet_statutory` | **1** | `18_displacement` |
-| `335_msds_safety_data_sheet` | **1** | `18_displacement` |
-| `340_bill_of_lading` | **1** | `18_displacement` |
 | `341_shipping_manifest` | **1** | `18_displacement` |
 | `342_packing_list` | **1** | `18_displacement` |
 | `343_air_waybill` | **1** | `18_displacement` |
@@ -65,7 +60,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `purchase-order` | **1** | `26_text_overlap` |
 | `table-inside-two-column-page` | **1** | `18_displacement` |
 | `two-tables-stacked-with-no-gap` | **1** | `18_displacement` |
-| `301_lab_report_panel` | **2** | `18_displacement`, `60_text_column_right_edge` |
 | `351_omr_answer_sheet` | **2** | `18_displacement`, `59_shape_anchor` |
 | `35_four_typefaces_one_page` | **2** | `18_displacement`, `59_shape_anchor` |
 | `365_recipe_card` | **2** | `47_margins`, `60_text_column_right_edge` |
@@ -170,10 +164,6 @@ A document with one check left is finished outright by one class fix. This is th
 
 | document |
 |---|
-| `302_radiology_report` |
-| `313_power_of_attorney` |
-| `316_contract_with_schedules` |
-| `321_auditors_report` |
 | `33_sans_nondefault_body` |
 | `34_monospace_document` |
 | `361_product_catalogue_grid` |
@@ -244,8 +234,61 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 
 | document | engine |
 |---|---|
+| `01_stamp_rotated_15deg_upright` | `070054f9fae91c57` |
+| `02_stamp_rotated_15deg_upleft` | `070054f9fae91c57` |
+| `03_stamp_vertical_90deg` | `070054f9fae91c57` |
+| `04_stamp_180deg_upside_down` | `070054f9fae91c57` |
+| `09_stamp_font_not_embedded` | `070054f9fae91c57` |
+| `11_stamp_with_signature_image` | `070054f9fae91c57` |
+| `12_stamp_across_page_break` | `070054f9fae91c57` |
+| `13_stamp_non_english` | `070054f9fae91c57` |
+| `15_stamp_on_scanned_page` | `070054f9fae91c57` |
+| `16_right_aligned_amounts_txtpos` | `070054f9fae91c57` |
+| `17_three_column_widths_txtpos` | `070054f9fae91c57` |
+| `18_centred_heading_left_body_txtpos` | `070054f9fae91c57` |
+| `19_hanging_indent_txtpos` | `070054f9fae91c57` |
+| `20_numbered_list_separate_column_txtpos` | `070054f9fae91c57` |
+| `21_form_labels_x60_values_x300_txtpos` | `070054f9fae91c57` |
+| `22_invoice_four_columns_txtpos` | `070054f9fae91c57` |
+| `23_timetable_grid_txtpos` | `070054f9fae91c57` |
+| `24_address_block_indents_txtpos` | `070054f9fae91c57` |
+| `25_signature_block_underscores_txtpos` | `070054f9fae91c57` |
+| `26_footnote_marker_bottom_note_txtpos` | `070054f9fae91c57` |
+| `27_two_column_left_short_txtpos` | `070054f9fae91c57` |
+| `28_value_overflows_cell_txtpos` | `070054f9fae91c57` |
+| `300_prescription_rx` | `070054f9fae91c57` |
+| `301_lab_report_panel` | `070054f9fae91c57` |
+| `302_radiology_report` | `070054f9fae91c57` |
 | `303_discharge_summary` | `070054f9fae91c57` |
+| `304_package_insert_small_print` | `070054f9fae91c57` |
+| `305_vaccination_certificate` | `070054f9fae91c57` |
+| `306_clinical_protocol_synopsis` | `070054f9fae91c57` |
+| `30_mixed_font_sizes_one_baseline_txtpos` | `070054f9fae91c57` |
+| `310_court_judgment` | `070054f9fae91c57` |
+| `311_fir_police_form` | `070054f9fae91c57` |
+| `312_affidavit_stamp_paper` | `070054f9fae91c57` |
+| `313_power_of_attorney` | `070054f9fae91c57` |
+| `314_tender_rfp_boq` | `070054f9fae91c57` |
+| `315_gazette_notification` | `070054f9fae91c57` |
+| `316_contract_with_schedules` | `070054f9fae91c57` |
+| `317_rti_response` | `070054f9fae91c57` |
+| `318_court_summons_form` | `070054f9fae91c57` |
+| `31_times_body_arial_headings` | `070054f9fae91c57` |
+| `320_balance_sheet_statutory` | `070054f9fae91c57` |
+| `321_auditors_report` | `070054f9fae91c57` |
+| `322_mutual_fund_factsheet` | `070054f9fae91c57` |
+| `323_credit_card_statement` | `070054f9fae91c57` |
+| `324_loan_amortisation_schedule` | `070054f9fae91c57` |
 | `325_demat_holdings_statement` | `070054f9fae91c57` |
+| `326_itr_computation` | `070054f9fae91c57` |
+| `32_serif_nondefault_body` | `070054f9fae91c57` |
+| `330_cad_drawing_sheet` | `070054f9fae91c57` |
+| `331_pid_diagram` | `070054f9fae91c57` |
+| `332_bom_on_drawing` | `070054f9fae91c57` |
+| `333_datasheet_spec_tables` | `070054f9fae91c57` |
+| `334_patent_document` | `070054f9fae91c57` |
+| `335_msds_safety_data_sheet` | `070054f9fae91c57` |
+| `340_bill_of_lading` | `070054f9fae91c57` |
 | `71_invoice_space_aligned_no_rules` | `070054f9fae91c57` |
 | `72_bank_statement_no_rules_right_amounts` | `070054f9fae91c57` |
 
