@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-04 19:15
+# Fixer report - 2026-12-04 18:58
 
 ```
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 19:15 → running IST · 26 min**
+**04 Dec 2026 · slot 18:58 → running IST · 1h 04m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -38,7 +38,7 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (87 still open), not a new class |
+| Working on | `-` - taken from the pending list (50 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
@@ -49,10 +49,18 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> No document moved because no engine change was attempted: the slot went to the instrument that
+> chooses the work. `pending.py` was handing 38 documents to future runs as regressions whose Google
+> render had not lost a check - measured against the last verdict committed before `8fb4f503` (27 Nov),
+> the single commit that raised share5 on the documents at the top of the list. Working those 38 in
+> share5 order would have spent runs trading a Google number for a LibreOffice number, which is the
+> trade `regress.py` exists to refuse. The list went 90 -> 52, 67 regression rows -> 29, 0 promoted,
+> and every row that remains has lost at least one Google check.
 
 ### The run before this one said
 
+>
+>
 > Three documents DID become clean in Google this run — `303_discharge_summary` 46/47 -> 47/47,
 > `325_demat_holdings_statement` 46/47 -> 47/47, `71_invoice_space_aligned_no_rules` 41/42 -> 42/42 — on a
 > single bounded engine change. The reason the clean count does not show it is that the same change makes a
@@ -111,11 +119,13 @@
 > control), re-derive the bucket law (measured exact on four tables in three documents), or land the
 > bucket-snap without the table-level pre-pass (it costs `72`).
 
+Accounts share 9% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.3 h ago** |
+| Measured | **1.7 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -130,11 +140,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 19:15 → running · 26 min |
+| Slot window | 18:58 → running · 1h 04m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 50 |
-| Longest silence | **4.9 min** — from 19:26:57, after `corpus-slice: 130 of 228 converted` |
-| Silences over 2 min | 5 |
+| Tool beats | 49 |
+| Longest silence | **22.0 min** — from 19:34:09, after `attempt.py: recording an attempt` |
+| Silences over 2 min | 6 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -142,16 +152,15 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **15 min** | `#############` |
-| fix - diagnose and change the engine | **2 min** | `##` |
-| report - the report and the chain | **2 min** | `##` |
-| other - not attributed to a tool | **5 min** | `####` |
+| build - compiling the engine | **20 min** | `########` |
+| report - the report and the chain | **29 min** | `############` |
+| other - not attributed to a tool | **3 min** | `##` |
 
 The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
+- `guard verified locally; starting Google loop`
 - `corpus rebuild slice (new engine)`
 - `stamping regression table on new engine`
-- `committed attempt 1; recording`
 ## Best results this round
 
 | Document | Before | After | Change |
