@@ -29,7 +29,21 @@ missing or stale, merges inside `adopt_legacy()` before keying, and merges whate
 disk however the JVM call ended.
 
 **Why it is not landed:** it invalidates all 244 keys, so it owes a full corpus conversion plus
-`regress.py --check`. That is one run's work. Two open documents' page counts depend on it.
+`regress.py --check`. Two open documents' page counts depend on it.
+
+**"IT DOES NOT FIT A SLOT" IS NOT A REASON - BOTH SLICE TOOLS ACCUMULATE.** A run on 04 Dec
+declined this item because *"a full-corpus re-measure is corpus-slice.py (~8 min) plus
+score-slice.py to DONE (~43 min) - ~51 minutes of a 90-minute slot before a single commit can
+land"*. That arithmetic is right and the conclusion is wrong. Read the tools:
+
+* `corpus-slice.py`: *"Nothing is deleted. A document already converted is never re-converted."*
+* `score-slice.py`: *"run it repeatedly until it says DONE; it deletes nothing, and it never
+  re-measures a document that already has a result."*
+
+So the 51 minutes is **spreadable across runs**, not a wall. Convert one slice this run, score a
+slice, commit; the next run picks up where this one stopped. The one thing that resets it is
+changing `P2W_ENGINE_SRC` between calls, which does `rm -rf DOCX DIST PRE`. Land the patch first,
+then let the measurement accumulate behind it - do not let a fourth run decline this item.
 
 ---
 
