@@ -116,3 +116,16 @@ bash tools/p2w-bench/probe-docx.sh 320_balance_sheet_statutory --docx /scratch/w
 
 `rowheight.py` rewrites only the named table's `w:trHeight` values inside `word/document.xml` and re-zips
 every member unchanged. 18 s an arm, Drive Doc kept, nothing deleted.
+
+## 7. One store row that does not reproduce, found on the way
+
+`benchmarks/gverify/purchase-order.json` records 46/47 on engine `ffc0602ac3221d26`, failing only
+`26_text_overlap`. Re-measured this slot on the engine's own output, the same document is **45/47** and
+fails two checks: `26_text_overlap` (4 anchored overlaps) and `46_text_crossing_rule` (2 render against 1
+source). Same engine, same source PDF, same corpus build the baseline cron made 20 minutes earlier.
+
+So the store carries at least one row that a fresh Google measurement on the same engine does not
+reproduce. It is one document and it is not evidence that the store is broken — but it is the reason
+"one check from clean" is a count of rows and not a count of documents, and why the 33 is a starting
+point rather than a promise. `26_text_overlap`'s 4 are `anchored`, not wrap or line-on-line, so they are
+the anchored-box family and not a cheap arm.
