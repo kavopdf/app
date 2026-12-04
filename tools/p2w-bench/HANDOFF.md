@@ -20,14 +20,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 68 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 69 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-04 | 18_displacement | A | is r<keepRows the bug in the row-pitch guard and what does rowTw cover | 23:36 | 23:20 | landed | FINDINGS/AGENTS-GET-NO-REPO-AND-NO-CORPUS-04DEC-fixer.md |
-| 18_dB-04 | 18_displacement | B | what the Google store holds for the 14 docs failing only 18_displaceme | 23:36 | 23:20 | landed | FINDINGS/18_displacement-THE-21-SOLO-DOCUMENTS-MEASURED-IN-GOOGLE-04DEC-fixer.md |
 | 18_dA-05 | 18_displacement | A | does ROW_RUNG_UNDER_TW 10->0 move the 21 solo-18 documents, and does i | 00:29 | 23:30 | running |  |
 | 18_dB-05 | 18_displacement | B | find the within-row baseline offset cause on bus-timetable and price-l | 00:29 | 00:40 | landed | FINDINGS/AGENTS-GET-NO-REPO-AND-NO-CORPUS-04DEC-fixer.md |
 | carrA-02 | carrier-merge | A | where is the corpus cache key and does the 03 Dec patch still apply | 01:30 | 00:44 | landed | FINDINGS/patches/carrier-merge-key-v2-04DEC.patch |
@@ -50,14 +48,14 @@ unfinished work, not as a result.
 | 18_dsub-construct split-01 | 18_displacement | sub-construct split | split the 119-document 18 population into sub-constructs, each with a  | 12:21 | a ranked lever table naming the next document to attempt | landed | 18-FAILING-DOCUMENTS-CENSUS-119-04DEC-agent.md |
 | 18_dA-01 | 18_displacement | A | design the two-pass trHeight landing from the 18-* findings and DocxWr | 14:20 | 14:05 | running |  |
 | 18_dB-01 | 18_displacement | B | build the cheapest-route table from DOCS-RANKING-GOOGLE.md and FINDING | 14:20 | 14:05 | running |  |
+| tablExplore-01 | table regression bisect | Explore | which engine commit caused the 68 share5 regressions | 14:52 | 14:27 | running |  |
+| rungExplore-01 | rung gate separator | Explore | what separates the rows the rung helps from the ones it hurts | 14:52 | 14:35 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:48` attempt 230 on 18_displacement -> lead
-- `09:24` attempt 41 on 60_text_column_right_edge -> kept
 - `09:28` attempt 42 on 60_text_column_right_edge -> kept
 - `09:32` agent deployed: 60_text_column_right_edge / right-edge verdict - is 60_text_column_right_edge an engine defect or an instrument false positive on
 - `09:32` agent deployed: 18_displacement / one-check census - which of the two known 18_displacement mechanisms each one-check document carrie
@@ -81,6 +79,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `14:20` agent deployed: 18_displacement / B - build the cheapest-route table from DOCS-RANKING-GOOGLE.md and FINDINGS/
 - `14:20` agent landed: 18_displacement / A -> FINDINGS/AGENTS-GET-NO-REPO-AND-NO-CORPUS-04DEC-fixer.md
 - `14:20` agent landed: 18_displacement / B -> FINDINGS/AGENTS-GET-NO-REPO-AND-NO-CORPUS-04DEC-fixer.md
+- `14:52` agent deployed: table regression bisect / Explore - which engine commit caused the 68 share5 regressions
+- `14:52` agent deployed: rung gate separator / Explore - what separates the rows the rung helps from the ones it hurts
 
 ## Where the rest of the state lives
 

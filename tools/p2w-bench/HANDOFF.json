@@ -3,30 +3,6 @@
   {
    "angle": "A",
    "class": "18_displacement",
-   "deployed": "23:36",
-   "deployed_at": "2026-12-03T23:36",
-   "expected": "23:20",
-   "finding": "FINDINGS/AGENTS-GET-NO-REPO-AND-NO-CORPUS-04DEC-fixer.md",
-   "id": "18_dA-04",
-   "question": "is r<keepRows the bug in the row-pitch guard and what does rowTw cover",
-   "status": "landed",
-   "landed_at": "2026-12-04T14:20"
-  },
-  {
-   "angle": "B",
-   "class": "18_displacement",
-   "deployed": "23:36",
-   "deployed_at": "2026-12-03T23:36",
-   "expected": "23:20",
-   "finding": "FINDINGS/18_displacement-THE-21-SOLO-DOCUMENTS-MEASURED-IN-GOOGLE-04DEC-fixer.md",
-   "id": "18_dB-04",
-   "landed_at": "2026-12-04T03:40",
-   "question": "what the Google store holds for the 14 docs failing only 18_displacement",
-   "status": "landed"
-  },
-  {
-   "angle": "A",
-   "class": "18_displacement",
    "deployed": "00:29",
    "deployed_at": "2026-12-04T00:29",
    "expected": "23:30",
@@ -282,6 +258,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-04T14:20"
+  },
+  {
+   "id": "tablExplore-01",
+   "class": "table regression bisect",
+   "angle": "Explore",
+   "question": "which engine commit caused the 68 share5 regressions",
+   "expected": "14:27",
+   "deployed": "14:52",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-04T14:52"
+  },
+  {
+   "id": "rungExplore-01",
+   "class": "rung gate separator",
+   "angle": "Explore",
+   "question": "what separates the rows the rung helps from the ones it hurts",
+   "expected": "14:35",
+   "deployed": "14:52",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-04T14:52"
   }
  ],
  "context": "60_text_column_right_edge is now measured to the bottom. The right edge is set by the FACE Google draws, and nothing else: w:jc (distribute and both), w:ind w:right, a right-aligned w:tabs tab stop and an embedded ECMA-376 font are all inert on import - the tab arrives as U+200B advancing like a space (3.06 pt where 260.06 was needed), and an embedded DejaVuSerif that LibreOffice draws exactly (539.85 pt vs source 538.63) Google draws as ArialMT at 477.66 pt with a byte-identical verdict to the same file with no font parts. Mechanism: Google has no DejaVu Serif and substitutes Arial, 1.151x narrower (fontTools). 58 documents fail 60, 5 are blocked by 60 alone, 29 are DejaVu-dominant. The candidate fix is BASE14 dejavuserif->Verdana: measured in Google it moves 313 from 82.66% to 94.32% share@5px and 321 from 83.18% to 95.17% (page-wide ink, not just the max edge), and it is metric-defensible (Verdana/Arial 1.157 vs DejaVuSerif/Arial 1.151). It is NOT committed because it costs check 53 (which passes the face Google destroys and fails the face Google reproduces) AND because this box has no Verdana: fc-match resolves it to Noto Sans, 8% narrower than DejaVu Serif, so the LibreOffice leg would get worse and regress.py refuses. One w:rFonts string cannot serve two renderers with disjoint font catalogues - that decision is the next run's, and non-negotiable 1 already says Google is the truth.",
@@ -387,17 +385,9 @@
    "plan": ""
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 68 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 69 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named",
  "next_class": "",
  "notes": [
-  {
-   "at": "01:30",
-   "text": "agent landed: carrier-merge / A -> FINDINGS/patches/carrier-merge-key-v2-04DEC.patch"
-  },
-  {
-   "at": "01:30",
-   "text": "agent landed: 04_chars_missing / B -> FINDINGS/ANCHORED-TEXT-BOX-TEXT-IS-INVISIBLE-TO-GOOGLE-04DEC-fixer.md"
-  },
   {
    "at": "02:32",
    "text": "attempt 221 on 18_displacement -> lead"
@@ -629,6 +619,14 @@
   {
    "at": "14:20",
    "text": "agent landed: 18_displacement / B -> FINDINGS/AGENTS-GET-NO-REPO-AND-NO-CORPUS-04DEC-fixer.md"
+  },
+  {
+   "at": "14:52",
+   "text": "agent deployed: table regression bisect / Explore - which engine commit caused the 68 share5 regressions"
+  },
+  {
+   "at": "14:52",
+   "text": "agent deployed: rung gate separator / Explore - what separates the rows the rung helps from the ones it hurts"
   }
  ],
  "plan": "",
