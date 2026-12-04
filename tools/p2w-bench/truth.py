@@ -333,6 +333,24 @@ def answer(rows):
     clean = [r for r in current if not (r.get("failed") or [])]
     failing = [r for r in current if (r.get("failed") or [])]
 
+    # THE HEADLINE UNDERSTATED THE CORPUS BY EVERY DOCUMENT ON THE OTHER ENGINE.
+    #
+    # `current` is only the majority engine's rows, so while a re-measurement is in flight the
+    # headline silently drops the documents already scored on the NEW build - which are exactly the
+    # ones a fixer run just made clean. Measured 04 Dec: 179 rows on ffc0602a (52 clean) and 57 on
+    # 070054f9 (19 clean). The headline printed "52 of 179"; the corpus holds 71 clean of 236. The
+    # run report said 71 and this tool said 52, and both were reading the same store.
+    #
+    # So the total across every engine is carried beside the majority-engine figure, and the split is
+    # named. The majority number is kept because it is the only one that describes a single build;
+    # the total is what the user actually asks for.
+    _all_clean = [r for r in scored if not (r.get("failed") or [])]
+    _by_engine = {}
+    for _e in stamps:
+        _rows = [r for r in scored if (r.get("engine") or "").strip() == _e]
+        _by_engine[_e[:8]] = {"scored": len(_rows),
+                              "clean": len([r for r in _rows if not (r.get("failed") or [])])}
+
     # the measurement window - RULE 2, a number without its time is not a number
     times = [t for t in (_epoch(r.get("at")) for r in current) if t]
     newest = max(times) if times else None
@@ -372,6 +390,9 @@ def answer(rows):
         "records": len(rows),
         "scored": len(current),
         "clean": len(clean),
+        "clean_all_engines": len(_all_clean),
+        "scored_all_engines": len(scored),
+        "by_engine": _by_engine,
         "failing": len(failing),
         "refused_page_count": len(refused),
         "set_aside_other_engine": other,
@@ -388,7 +409,16 @@ def answer(rows):
 def render(p):
     """The human answer. Every line names what it is about, so nothing has to be inferred."""
     L = []
-    L.append("CLEAN IN GOOGLE: %d of %d scored" % (p["clean"], p["scored"]))
+    if p.get("clean_all_engines") is not None and p.get("clean_all_engines") != p["clean"]:
+        L.append("CLEAN IN GOOGLE: %d of %d scored" % (p["clean_all_engines"], p["scored_all_engines"]))
+        L.append("")
+        L.append("  the corpus is mid re-measurement, so this splits by engine:")
+        for _e, _v in sorted(p.get("by_engine", {}).items()):
+            L.append("    %s  %d clean of %d" % (_e, _v["clean"], _v["scored"]))
+        L.append("")
+        L.append("  %d of %d on %s alone" % (p["clean"], p["scored"], p["engine"][:8]))
+    else:
+        L.append("CLEAN IN GOOGLE: %d of %d scored" % (p["clean"], p["scored"]))
     L.append("")
     L.append("  measured   %s   (%s min ago)"
              % (p["measured_newest"], ("%.0f" % p["age_minutes"]) if p["age_minutes"] is not None else "?"))
