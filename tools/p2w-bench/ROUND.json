@@ -1,10 +1,10 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
-  "fixer_doing": "gverify classify stage: lo-stale 40 then matrix",
-  "fixer_doing_since": 1796375283.3995247,
+  "fixer_doing": "relay: collecting 8 google probes",
+  "fixer_doing_since": 1796375885.5092509,
   "fixer_engine_at_claim": "89263eab",
-  "fixer_last_beat": 1796375283.3995254,
+  "fixer_last_beat": 1796375885.5092514,
   "fixer_started": 1796374451.3430579,
   "history": [
     {
