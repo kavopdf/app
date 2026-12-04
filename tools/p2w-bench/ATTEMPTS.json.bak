@@ -460,20 +460,9 @@
   ]
  },
  "18_displacement": {
-  "attempts": 240,
+  "attempts": 241,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-04 02:32",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "four arms measured in Google on table-with-no-header-row: 350+before-10tw reproduces the 3 Dec arm B exactly (n_out 188, worst 137.6) so a 10-tw box change is inert; box +-5pt gives n_out 92/100 vs co",
-    "total": null
-   },
    {
     "at": "2026-12-04 03:40",
     "changed": {
@@ -695,6 +684,18 @@
     "outcome": "lead",
     "reason": "spacer spend = min(want, max(0.70*want, room)) measured in Google on 5 solo-18 documents: 403 worst 10.57->8.44 pt (-2.13), four unchanged; refused by the w:before-any construct gate at 21614 vs mark ",
     "total": null
+   },
+   {
+    "at": "2026-12-04 16:23",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: bound a table's cumulative row excess, with a row-class ceiling"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "Sub-floor hairline unclamp refuted in Google on 303_discharge_summary: n_out 4/worst 3.05 -> 4/3.04. The residual is a 3.04 pt block (signature line), not the 0.069 em drift. Finding 04_cB-02 committe",
+    "total": null
    }
   ],
   "last": null,
@@ -753,13 +754,14 @@
    "lead",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
   "parked_at": "02 Dec 10:27",
   "ratchet_at": "04 Dec 11:32",
   "ratchet_docs": 21,
-  "reason": "spacer spend = min(want, max(0.70*want, room)) measured in Google on 5 solo-18 documents: 403 worst 10.57->8.44 pt (-2.13), four unchanged; refused by the w:before-any construct gate at 21614 vs mark 21602, reverted",
+  "reason": "Sub-floor hairline unclamp refuted in Google on 303_discharge_summary: n_out 4/worst 3.05 -> 4/3.04. The residual is a 3.04 pt block (signature line), not the 0.069 em drift. Finding 04_cB-02 committed.",
   "reasons": [
    "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
    "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
@@ -812,7 +814,8 @@
    "cause A out-runs are whole table rows (all cells one dy); exact cell line box refuted by p2w.lineRule=auto at 7x worse on marksheet (16->112) and 2.4x on two-tables (5->12); lead is the existing cellBaseY-rowTopPagePt measurement applied to the single-paragraph cell path",
    "measured the laid-height law exactly on four tables (laid_pt = (round(declared/0.75)+1)*0.75) and swept the declaration on 320 table 1 in six Google arms; the snap patch that inverts the law takes 320 from n_out 54 to 9 and 303's 18_displacement to 0 but breaks 341 (194 -> 302, worst 239 pt) and swaps 59_shape_anchor on 303, so it was refused and saved as a .patch; 320's pitch 14.0 is not on the 0.75 grid, so no per-table constant can finish it",
    "12 documents that had no Google verdict on this engine were measured: 4 came back 47/47 (electricity-bill +20.5 share5, mobile-bill, invoice-line-items-qty-rate-amount, insurance-policy-schedule) and 8 fail, 18_displacement in 7 of the 8. No engine lever applied, so 0 moved - the measurement says the share5 regression list is a LibreOffice artifact and pending.py now sorts a Google-clean rise last.",
-   "spacer spend = min(want, max(0.70*want, room)) measured in Google on 5 solo-18 documents: 403 worst 10.57->8.44 pt (-2.13), four unchanged; refused by the w:before-any construct gate at 21614 vs mark 21602, reverted"
+   "spacer spend = min(want, max(0.70*want, room)) measured in Google on 5 solo-18 documents: 403 worst 10.57->8.44 pt (-2.13), four unchanged; refused by the w:before-any construct gate at 21614 vs mark 21602, reverted",
+   "Sub-floor hairline unclamp refuted in Google on 303_discharge_summary: n_out 4/worst 3.05 -> 4/3.04. The residual is a 3.04 pt block (signature line), not the 0.069 em drift. Finding 04_cB-02 committed."
   ],
   "status": "PARKED"
  },
