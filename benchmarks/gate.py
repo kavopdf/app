@@ -265,6 +265,32 @@ def _expected_docs():
     return n + (0 if _from_manifest else real) - exempt
 
 
+def _committed_rows(dest):
+    """{document: row} from the version of `dest` that HEAD carries.
+
+    An exempt document this run did not measure has no row in the new table, and the only honest
+    source for its row is the last published one. Read it out of git rather than out of the working
+    tree, because by the time publish_ranking() runs the working tree copy IS the new table.
+    """
+    import io as _io
+    import subprocess
+    try:
+        rel = os.path.relpath(os.path.abspath(dest), os.path.abspath(os.path.join(HERE, "..")))
+        r = subprocess.run(["git", "show", "HEAD:%s" % rel], cwd=os.path.join(HERE, ".."),
+                           capture_output=True, text=True, timeout=60)
+        if r.returncode != 0 or not r.stdout.strip():
+            return {}
+        out = {}
+        for row in csv.DictReader(_io.StringIO(r.stdout)):
+            d = (row.get("document") or "").strip()
+            if d:
+                out[d] = row
+        return out
+    except Exception as e:
+        log("could not read the committed table: %s" % str(e)[:120])
+        return {}
+
+
 def publish_ranking(src=None, dest=None):
     """Copy a COMPLETED measurement into the repository, re-applying EXEMPT.json.
 
@@ -305,13 +331,46 @@ def publish_ranking(src=None, dest=None):
             rows = list(csv.DictReader(open(dest, encoding="utf-8")))
             if rows:
                 fields = list(rows[0].keys())
+                present = set()
                 for r in rows:
                     if r.get("document") in exempt:
+                        present.add(r["document"])
                         for k in ("share1", "share2", "share3", "share5", "share10",
                                   "median_pt", "p90_pt", "max_pt", "text_recall"):
                             if k in r:
                                 r[k] = ""
                         r["problem"] = "exempt"
+                        n += 1
+                # AN EXEMPT DOCUMENT IS ABSENT FROM THE MEASUREMENT, NOT FROM THE CORPUS.
+                #
+                # The rule above blanks a row that is there. When p2w.py never emitted a row at
+                # all - which is what happens to a document it could not measure inside the budget,
+                # exactly 416_many_tiny_pages - there is nothing to blank, and the document silently
+                # leaves the published table. regress.py then reports it as 'disappeared' and
+                # measure_gate.py counts 243 where the corpus has 244: an exemption that turned into
+                # a deletion, which is the one thing the pipeline may never do.
+                #
+                # So carry the row from the committed table, blanked, and say why it is blank.
+                # The committed table is the authority for a document this run did not touch.
+                missing = sorted(exempt - present)
+                if missing:
+                    committed = _committed_rows(dest)
+                    for name in missing:
+                        src_row = committed.get(name)
+                        row = {k: "" for k in fields}
+                        if src_row:
+                            for k in fields:
+                                if k in src_row:
+                                    row[k] = src_row[k]
+                        row["document"] = name
+                        for k in ("share1", "share2", "share3", "share5", "share10",
+                                  "median_pt", "p90_pt", "max_pt", "text_recall"):
+                            if k in row:
+                                row[k] = ""
+                        row["problem"] = "exempt"
+                        if not row.get("rank"):
+                            row["rank"] = str(len(rows) + 1)
+                        rows.append(row)
                         n += 1
                 import io as _io
                 buf = _io.StringIO()
