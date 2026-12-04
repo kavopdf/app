@@ -3,9 +3,9 @@
 ```
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 01:58 → 02:23 IST · 24 min**
+**05 Dec 2026 · slot 01:58 → 02:45 IST · 46 min**
 
-> **5 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
+> **eq-display-02** improved — 2.00 → 1.00. Corpus ratchet clean across 244 documents.
 
 ## Clean count
 
@@ -26,8 +26,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 1 vs ATTEMPTS.json history 0; .txt age: measured 8.4 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 01:58 vs TIMELINE.jsonl records the claim at 00:25, so the window was reset and the duration is short |
-| Document-moves this run | **5** — 1 attempt(s), 2 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 1 vs ATTEMPTS.json history 3; .txt age: measured 8.4 h ago vs nothing re-measures it on a schedule; subagents: 4 deployed vs no FINDINGS filename carries 6RNQVPVEAE92H973, 4CDHH6Y4KB97382V - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **5** — 3 attempt(s), 2 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **44** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.23%** — mean 6.71 → 7.67 |
 | Regressions | **79** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -40,7 +40,15 @@
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | Working on | `t13_amount_columns` - taken from the pending list (59 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `t13_amount_columns` by hand instead |
-| Committed | **9** files in 3 commit(s) from `f861d97` — ...TE-DOCX-LEG-MEASURED-ON-EA8E0248-05DEC-fixer.md, HANDOFF.json, HANDOFF.md, LAST-MESSAGE.md, ROUND.json, RUN-HISTORY.json, RUN-LOG.md, RUN.json, TRACE.md |
+| Committed | **10** files in 4 commit(s) from `5336438` — ...TE-DOCX-LEG-MEASURED-ON-EA8E0248-05DEC-fixer.md, HANDOFF.json, HANDOFF.md, LAST-MESSAGE.md, REPORT.md, ROUND.json, RUN-HISTORY.json, RUN-LOG.md, RUN.json, TRACE.md |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 02:40 | **kept** | 4/244 | verify_txt.py _ruler(): a ONE-character key has no identity - the same character set in a sentence and standing alone as a display equation pairs one occurrence's x with another's column and joins the |
+| 02:40 | **kept** | 1/244 | verify_txt.py _src_pages(): FreeText/Stamp annotation lines were appended without a 'by' key; b8447c4a's _src_row_count() sorts every line by l['by'] and raises KeyError, which exits 2 and publishes t |
+| 02:42 | **error** | 0/244 | Root cause found and measured, patch built, measured and REFUTED - do not apply. TxtWriter.java:802 pushes a numeric cell right by an amount that depends on the ROW; a patch that makes the displacemen |
 
 ## Why nothing moved, in this run's own words
 
@@ -70,8 +78,10 @@
 > THE MEASUREMENT, AND WHY IT IS NOT THE TOOL MARKING ITS OWN HOMEWORK. The "before" is 244 documents
 > scored with `verify_txt.py` at `HEAD` in a SEPARATE sandbox by a separate process; the "after" is
 > `restamp_txt.py --run` in this tree. Comparing the two: 1 error row fixed, 4 documents better, **0
-> worse**, 238 unchanged. `restamp_txt.py --apply` republished `txt/RANKING-TXT.csv`: 5 rows moved, 224
-> of 244 clean, from 215.
+> worse**, 238 unchanged. `restamp_txt.py --apply` republished `txt/RANKING-TXT.csv`: 5 rows moved. By the table's own
+> arithmetic 224 of its 244 rows are clean, up from 215; by the stricter count report.py publishes - the
+> 236 rows that carry a score, since 8 image-only scans have `applicable = 0` - that is 216 of 236, up
+> from 207. The two numbers are the same table with and without the eight rows that no check could run on.
 >
 > WHAT IT DID NOT DO, STATED PLAINLY. `eq-inline-01` now ABSTAINS on `t02` and `t08` rather than passing
 > them: with the one-character keys gone its ruler has too few pairs and `_ruler()` returns None. That is
@@ -144,10 +154,20 @@
 
 | | |
 |:--|:--|
-| Slot window | 01:58 → 02:23 · 24 min |
+| Slot window | 01:58 → 02:45 · 46 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
+| Tool beats | 32 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **1 min** | `#######` |
+| record - attempt, handoff, class rows | **1 min** | `######` |
+| report - the report and the chain | **2 min** | `#########` |
 ## Best results this round
 
 | Document | Before | After | Change |

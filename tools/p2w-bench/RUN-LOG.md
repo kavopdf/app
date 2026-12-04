@@ -198,3 +198,4 @@
 | 05 Dec 02:40 | fixer | attempt t02_position -> kept (4/244 moved) |
 | 05 Dec 02:40 | fixer | attempt t12_word_invention -> kept (1/244 moved) |
 | 05 Dec 02:42 | fixer | attempt t13_amount_columns -> error (0/244 moved) |
+| 05 Dec 02:45 | fixer | slot FORCED released - see INCIDENTS.md for why |
