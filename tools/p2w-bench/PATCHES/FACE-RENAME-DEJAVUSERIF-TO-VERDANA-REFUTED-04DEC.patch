@@ -1,0 +1,27 @@
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -7682,6 +7682,24 @@
+         BASE14.put("liberation serif", "Times New Roman");
+         BASE14.put("liberationmono", "Courier New");
+         BASE14.put("liberation mono", "Courier New");
++        // DejaVu Serif -> Verdana, for the corpus PDFs that are DRAWN in DejaVu Serif.
++        //
++        // WHY. Google Docs has no DejaVu Serif: declared, it is drawn as ArialMT, which is
++        // 1.151x narrower on the advance sum, so every justified body line ends short and
++        // 60_text_column_right_edge fails. Verdana is 1.157x Arial - the width the page
++        // actually has - and is a real Docs family, so the line lands where the PDF drew it
++        // (313_power_of_attorney: 538.63 pt against the source's 538.63 pt; the DejaVu Serif
++        // build ends at 480.14).
++        //
++        // WHY IT IS NOT COMMITTED. 53_embedded_faces reads the .docx and asks whether each
++        // source family still carries its share of characters (SHARE_FLOOR = 0.25); a rename
++        // zeroes the `dejavuserif` bucket by construction, whatever Google then draws. Measured
++        // in Google on 12 documents, 04 Dec: 0 gain a check, 7 lose one (5 swap 60 for 53 at an
++        // identical passed count, 2 that were 42/42 clean drop to 41/42), and 3 of the losses
++        // are on renders that are pixel-identical before and after. This entry is the exact
++        // candidate that measurement refuses; it must not be committed as it stands.
++        BASE14.put("dejavuserif", "Verdana");
++        BASE14.put("dejavu serif", "Verdana");
+     }
+ 
+     /** Points to whole twips, the unit every w:* length uses. */

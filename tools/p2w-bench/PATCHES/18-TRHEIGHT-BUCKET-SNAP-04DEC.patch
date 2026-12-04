@@ -1,0 +1,78 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 9aa5cd4..38cd3a3 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -52,6 +52,23 @@ public final class DocxWriter {
+     private static final double TWIPS_PER_PT = 20.0;
+     /** How far under a pitch-bound row's own pitch w:trHeight is declared (see the row loop). */
+     private static final int ROW_RUNG_UNDER_TW = 10;
++    /**
++     * THE HEIGHT GOOGLE LAYS A DECLARED {@code w:trHeight} AT, in twips.
++     *
++     * <p>Measured on four tables in three documents and exact to 0.00 pt
++     * (FINDINGS/18-LAID-HEIGHT-IS-THE-DECLARATION-ROUNDED-TO-PIXELS-04DEC-fixer.md):
++     * {@code laid_pt = (round(declared_pt / 0.75) + 1) * 0.75}. The laid height is a
++     * STAIRCASE in the declaration, not a continuous function of it, so a declaration is a
++     * member of a 0.75 pt bucket and not a value. On {@code 303_discharge_summary} table 1
++     * the page's own pitch is 15.00 pt (five baselines 15.00 pt apart) and the engine
++     * declares 300 tw = 15.0 pt, which Google lays at 15.75 - one pixel over, every row,
++     * for as long as the table runs.
++     *
++     * <p>Fifteen twips is one pixel, which is why the buckets are 15 tw wide.
++     */
++    private static int laidTw(int declaredTw) {
++        return (Math.round(declaredTw / 15f) + 1) * 15;
++    }
+     /** A row gives up a rung only when its own text leaves at least this much below it. */
+     private static final int FOOT_ROOM_MIN_TW = 100;
+     /**
+@@ -6606,6 +6623,13 @@ public final class DocxWriter {
+             // rung cost a check (41/42 -> 40/42, 46_text_crossing_rule 0 -> 2). The row is
+             // shortened only when its own lowest baseline still leaves a rung of space under it.
+             boolean footRoom = true;
++            // Set when the rung was taken because it lands the row on the PAGE'S OWN pitch.
++            // The cell's own box must then be left exactly as the page measured it: the
++            // deficit-fill rule further down exists to make Google lay a row at its height
++            // when it was believed to ignore w:trHeight, and where the rung has already put
++            // the laid height on the pitch, filling the cell would only push the text down
++            // inside a row that is now the right height.
++            boolean rungToPitch = false;
+             if (exactRows && rowEdge != null && r + 1 < rowEdge.length) {
+                 float topPtHere = rowEdge[r];
+                 if (!t.ruled) {
+@@ -6621,6 +6645,26 @@ public final class DocxWriter {
+                     footRoom = (lowest - topPtHere)
+                             <= rowHeightTw / (float) TWIPS_PER_PT
+                                - FOOT_ROOM_MIN_TW / (float) TWIPS_PER_PT;
++                    // ...OR WHERE THE RUNG LANDS THE ROW ON THE PAGE'S OWN PITCH AND THE
++                    // TEXT STILL FITS INSIDE THAT PITCH.
++                    //
++                    // FOOT_ROOM_MIN_TW is an absolute 5 pt of white below the lowest
++                    // baseline, and it is measured against the DECLARATION. Where the
++                    // declaration is one bucket too tall that is the wrong row to test: the
++                    // page itself leaves less than 5 pt under the text (303: 4.11 pt), and
++                    // the row is one rung from being laid at the pitch the page drew. Here
++                    // the test becomes the honest one - does the text fit inside the row's
++                    // OWN pitch - and the rung is taken only when the resulting LAID height
++                    // is no taller than that pitch, so the rule lands where the page drew
++                    // it and cannot cross the text (which is what 46_text_crossing_rule
++                    // punishes, and what refused the blanket foot-room relaxation on
++                    // price-list-2col-dense-right-aligned).
++                    if (!footRoom && pitchTwHere > 0
++                            && laidTw(rowHeightTw - ROW_RUNG_UNDER_TW) <= pitchTwHere
++                            && (lowest - topPtHere) <= pitchTwHere / (float) TWIPS_PER_PT) {
++                        footRoom = true;
++                        rungToPitch = true;
++                    }
+                 }
+             }
+             if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW) rowHeightTw -= ROW_RUNG_UNDER_TW;
+@@ -7076,7 +7120,7 @@ public final class DocxWriter {
+                 // scope was first written for. So the bound is the shortfall's share of the row.
+                 int deficitTw = rowHeightTw - cellBeforeTw - cellBoxTw;
+                 if (vspan <= 1 && !cell.isEmpty() && rowTwHere > 0 && cellBoxTw > 0
+-                        && deficitTw > 0 && deficitTw * 4 <= rowHeightTw) {
++                        && !rungToPitch && deficitTw > 0 && deficitTw * 4 <= rowHeightTw) {
+                     cellBeforeTw = rowHeightTw - cellBoxTw;
+                 }
+                 if (cell.isEmpty() && rowTwHere > 0) {
