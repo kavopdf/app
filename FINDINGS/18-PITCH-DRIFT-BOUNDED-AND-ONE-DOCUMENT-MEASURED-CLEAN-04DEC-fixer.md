@@ -6,7 +6,10 @@ see `FINDINGS/60-FACE-RENAME-IS-A-REGRESSION-AND-53-READS-THE-NAME-04DEC-fixer.m
 
 **Result: two documents taken to 47/47 in Google** - `table-with-no-header-row` (`n_out` 28 -> 0, share@5px
 94.31 -> 98.03) and `320_balance_sheet_statutory` (`n_out` 54 -> 0, share@5px 91.08 -> 99.58) - by one
-construct: bound the cumulative row excess, do not shift it. Neither is landed in the engine yet.
+construct: bound the cumulative row excess, do not shift it. **Both arms were probes on the shipped
+`.docx` at the time of writing; the bound landed later the same day, commit `89263eab`
+(`ROW_EXCESS_MAX_OVER_TW=60`), and `table-with-no-header-row` was then re-measured 47/47 in Google on
+the engine's own output - see `18-EXCESS-BOUND-LANDED-WITH-ROW-CLASS-CEILING-04DEC-fixer.md`.**
 
 ---
 
@@ -96,8 +99,9 @@ and the fix is the same knob on the second one.
   and `share@5px` **91.08 → 99.58** on the independent ink metric. The 250 arm left one block — the six
   signature lines — at +3.6 to +4.2, which is the second table's own inflation accumulating into the spacer
   beneath it; taking the rows to 240 closes it. Two tables, two knobs, both the same construct.
-* Nothing was landed: no engine change was made this run, so no corpus number moved. Both arms are
-  XML-level probes against the shipped `.docx`, exactly reproducible with the commands below.
+* No engine change was made in that run, so no corpus number moved then; the landing came afterwards,
+  in `89263eab`. Both arms below are XML-level probes against the shipped `.docx`, exactly reproducible
+  with the commands below.
 
 ## 6. Reproduce
 

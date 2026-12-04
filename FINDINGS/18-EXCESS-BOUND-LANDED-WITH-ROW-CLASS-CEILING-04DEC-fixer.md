@@ -28,7 +28,7 @@ Two corrections to the previous finding, both from that diff:
   were hand edits to `w:trHeight` *and* `w:hRule` (`atLeast` → `exact`) on two tables. The rule as
   patched emits `document.xml` **identical to control** on that document, because its first table is 16
   rows all at 280 tw - `overTw` is 0 on every row, so the rule cannot fire. Its clean result belongs to
-  the `.hRule` construct, which is not landed and is not this patch. The headline "two documents taken
+  the `.hRule` construct, which is a separate patch and not this one. The headline "two documents taken
   to 47/47" overstated the patch by one document.
 * The engine's charged set **is** arm B. The 0-based/1-based difference was the whole of the doubt.
 
