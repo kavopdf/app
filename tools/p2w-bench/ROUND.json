@@ -1,19 +1,17 @@
 {
- "baseline_started": 1796402718.1592207,
- "classifier_started": 0,
- "fixer_doing": "P2 full revert of the 27nov rung: convert+score 7 docs",
- "fixer_doing_since": 1796404328.4594576,
- "fixer_last_beat": 1796404328.4594584,
- "fixer_started": 1796398134.0542347,
- "history": [
-  {
-   "at": "2026-12-04 22:08",
-   "phase": "measure",
-   "round": 1
-  }
- ],
- "phase": "classify",
- "round": 1,
- "rounds_total": 3,
- "started": 1796395645.3263934
+  "baseline_started": 1796402718.1592207,
+  "classifier_started": 0,
+  "fixer_last_beat": 1796404328.4594584,
+  "fixer_started": 0,
+  "history": [
+    {
+      "at": "2026-12-04 22:08",
+      "phase": "measure",
+      "round": 1
+    }
+  ],
+  "phase": "classify",
+  "round": 1,
+  "rounds_total": 3,
+  "started": 1796395645.3263934
 }
