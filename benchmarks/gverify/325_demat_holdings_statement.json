@@ -1,276 +1,28 @@
 {
  "name": "325_demat_holdings_statement",
  "status": "ok",
- "rc": 1,
- "at": "2026-12-04T05:58:44",
- "passed": 46,
+ "rc": 0,
+ "at": "2026-12-04T14:02:51",
+ "passed": 47,
  "total": 47,
- "failed": [
-  "18_displacement"
- ],
+ "failed": [],
  "displacement": {
-  "med_dy": 2.2,
-  "worst_dy": 7.9,
+  "med_dy": -1.5,
+  "worst_dy": 2.4,
   "med_dx": 0.1,
-  "bad_pages": [
-   0
-  ],
+  "bad_pages": [],
   "runs_matched": 84,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 84,
-    "n_out": 40,
-    "budget": 5,
-    "every_run_out": false,
-    "worst_pt": 7.89,
-    "worst_over_tolerance": 3.47
-   }
-  ],
-  "n_out": 40,
+  "pages": [],
+  "n_out": 0,
   "out_runs": [
    {
-    "abs_pt": 7.89,
-    "dy": 7.89,
+    "abs_pt": 2.39,
+    "dy": 2.39,
     "size": 6.5,
     "text": "This statement is generated electronical"
-   },
-   {
-    "abs_pt": 6.6,
-    "dy": 6.6,
-    "size": 7.2,
-    "text": "15-03-2024"
-   },
-   {
-    "abs_pt": 6.6,
-    "dy": 6.6,
-    "size": 7.2,
-    "text": "INE009A01021"
-   },
-   {
-    "abs_pt": 6.6,
-    "dy": 6.6,
-    "size": 7.2,
-    "text": "BUY"
-   },
-   {
-    "abs_pt": 6.6,
-    "dy": 6.6,
-    "size": 7.2,
-    "text": "50"
-   },
-   {
-    "abs_pt": 6.6,
-    "dy": 6.6,
-    "size": 7.2,
-    "text": "1,498.00"
-   },
-   {
-    "abs_pt": 6.6,
-    "dy": 6.6,
-    "size": 7.2,
-    "text": "Settlement T+1"
-   },
-   {
-    "abs_pt": 5.6,
-    "dy": 5.6,
-    "size": 7.2,
-    "text": "28-02-2024"
-   },
-   {
-    "abs_pt": 5.6,
-    "dy": 5.6,
-    "size": 7.2,
-    "text": "INE669E01016"
-   },
-   {
-    "abs_pt": 5.6,
-    "dy": 5.6,
-    "size": 7.2,
-    "text": "SELL"
-   },
-   {
-    "abs_pt": 5.6,
-    "dy": 5.6,
-    "size": 7.2,
-    "text": "800"
-   },
-   {
-    "abs_pt": 5.6,
-    "dy": 5.6,
-    "size": 7.2,
-    "text": "14.10"
-   },
-   {
-    "abs_pt": 5.6,
-    "dy": 5.6,
-    "size": 7.2,
-    "text": "Settlement T+1"
-   },
-   {
-    "abs_pt": 4.68,
-    "dy": 4.68,
-    "size": 8.0,
-    "text": "TRANSACTIONS DURING THE PERIOD"
-   },
-   {
-    "abs_pt": 4.6,
-    "dy": 4.6,
-    "size": 7.2,
-    "text": "12-01-2024"
-   },
-   {
-    "abs_pt": 4.6,
-    "dy": 4.6,
-    "size": 7.2,
-    "text": "INE040A01034"
-   },
-   {
-    "abs_pt": 4.6,
-    "dy": 4.6,
-    "size": 7.2,
-    "text": "BUY"
-   },
-   {
-    "abs_pt": 4.6,
-    "dy": 4.6,
-    "size": 7.2,
-    "text": "40"
-   },
-   {
-    "abs_pt": 4.6,
-    "dy": 4.6,
-    "size": 7.2,
-    "text": "1,412.00"
-   },
-   {
-    "abs_pt": 4.6,
-    "dy": 4.6,
-    "size": 7.2,
-    "text": "Settlement T+1"
-   },
-   {
-    "abs_pt": 4.58,
-    "dy": 4.58,
-    "size": 9.0,
-    "text": "Total portfolio value"
-   },
-   {
-    "abs_pt": 4.58,
-    "dy": 4.58,
-    "size": 9.0,
-    "text": "11,60,285.00"
-   },
-   {
-    "abs_pt": 3.71,
-    "dy": 3.71,
-    "size": 7.2,
-    "text": "INE669E01016"
-   },
-   {
-    "abs_pt": 3.71,
-    "dy": 3.71,
-    "size": 7.2,
-    "text": "Vodafone Idea"
-   },
-   {
-    "abs_pt": 3.71,
-    "dy": 3.71,
-    "size": 7.2,
-    "text": "1,200"
-   },
-   {
-    "abs_pt": 3.71,
-    "dy": 3.71,
-    "size": 7.2,
-    "text": "10.00"
-   },
-   {
-    "abs_pt": 3.71,
-    "dy": 3.71,
-    "size": 7.2,
-    "text": "13.42"
-   },
-   {
-    "abs_pt": 3.71,
-    "dy": 3.71,
-    "size": 7.2,
-    "text": "16,104.00"
-   },
-   {
-    "abs_pt": 3.6,
-    "dy": 3.6,
-    "size": 7.2,
-    "text": "Date"
-   },
-   {
-    "abs_pt": 3.6,
-    "dy": 3.6,
-    "size": 7.2,
-    "text": "ISIN"
-   },
-   {
-    "abs_pt": 3.6,
-    "dy": 3.6,
-    "size": 7.2,
-    "text": "Type"
-   },
-   {
-    "abs_pt": 3.6,
-    "dy": 3.6,
-    "size": 7.2,
-    "text": "Qty"
-   },
-   {
-    "abs_pt": 3.6,
-    "dy": 3.6,
-    "size": 7.2,
-    "text": "Rate"
-   },
-   {
-    "abs_pt": 3.6,
-    "dy": 3.6,
-    "size": 7.2,
-    "text": "Remarks"
-   },
-   {
-    "abs_pt": 2.96,
-    "dy": 2.96,
-    "size": 7.2,
-    "text": "INE154A01025"
-   },
-   {
-    "abs_pt": 2.96,
-    "dy": 2.96,
-    "size": 7.2,
-    "text": "ITC Ltd"
-   },
-   {
-    "abs_pt": 2.96,
-    "dy": 2.96,
-    "size": 7.2,
-    "text": "300"
-   },
-   {
-    "abs_pt": 2.96,
-    "dy": 2.96,
-    "size": 7.2,
-    "text": "1.00"
-   },
-   {
-    "abs_pt": 2.96,
-    "dy": 2.96,
-    "size": 7.2,
-    "text": "428.60"
-   },
-   {
-    "abs_pt": 2.96,
-    "dy": 2.96,
-    "size": 7.2,
-    "text": "1,28,580.00"
    }
   ]
  },
- "engine": "ffc0602ac3221d26",
- "checks": "403803-1796361879"
+ "engine": "070054f9fae91c57",
+ "checks": "409363-1796390609"
 }

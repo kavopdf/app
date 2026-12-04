@@ -1,60 +1,21 @@
 {
  "name": "303_discharge_summary",
  "status": "ok",
- "rc": 1,
- "at": "2026-12-04T05:58:35",
- "passed": 46,
+ "rc": 0,
+ "at": "2026-12-04T14:02:20",
+ "passed": 47,
  "total": 47,
- "failed": [
-  "18_displacement"
- ],
+ "failed": [],
  "displacement": {
-  "med_dy": 0.9,
-  "worst_dy": 3.1,
+  "med_dy": -0.4,
+  "worst_dy": 1.6,
   "med_dx": -0.4,
-  "bad_pages": [
-   0
-  ],
+  "bad_pages": [],
   "runs_matched": 45,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 45,
-    "n_out": 4,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 3.05,
-    "worst_over_tolerance": 1.24
-   }
-  ],
-  "n_out": 4,
-  "out_runs": [
-   {
-    "abs_pt": 3.05,
-    "dy": 3.05,
-    "size": 7.0,
-    "text": "Resident Medical Officer"
-   },
-   {
-    "abs_pt": 3.05,
-    "dy": 3.05,
-    "size": 7.0,
-    "text": "Dr. Meera Krishnan, Consultant"
-   },
-   {
-    "abs_pt": 2.82,
-    "dy": 2.82,
-    "size": 8.0,
-    "text": "WARNING SIGNS: return immediately if bre"
-   },
-   {
-    "abs_pt": 2.73,
-    "dy": 2.73,
-    "size": 7.0,
-    "text": "FOLLOW UP"
-   }
-  ]
+  "pages": [],
+  "n_out": 0,
+  "out_runs": []
  },
- "engine": "ffc0602ac3221d26",
- "checks": "403803-1796361879"
+ "engine": "070054f9fae91c57",
+ "checks": "409363-1796390609"
 }

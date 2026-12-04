@@ -52,6 +52,23 @@ public final class DocxWriter {
     private static final double TWIPS_PER_PT = 20.0;
     /** How far under a pitch-bound row's own pitch w:trHeight is declared (see the row loop). */
     private static final int ROW_RUNG_UNDER_TW = 10;
+    /**
+     * THE HEIGHT GOOGLE LAYS A DECLARED {@code w:trHeight} AT, in twips.
+     *
+     * <p>Measured on four tables in three documents and exact to 0.00 pt
+     * (FINDINGS/18-LAID-HEIGHT-IS-THE-DECLARATION-ROUNDED-TO-PIXELS-04DEC-fixer.md):
+     * {@code laid_pt = (round(declared_pt / 0.75) + 1) * 0.75}. The laid height is a
+     * STAIRCASE in the declaration, not a continuous function of it, so a declaration is a
+     * member of a 0.75 pt bucket and not a value. On {@code 303_discharge_summary} table 1
+     * the page's own pitch is 15.00 pt (five baselines 15.00 pt apart) and the engine
+     * declares 300 tw = 15.0 pt, which Google lays at 15.75 - one pixel over, every row,
+     * for as long as the table runs.
+     *
+     * <p>Fifteen twips is one pixel, which is why the buckets are 15 tw wide.
+     */
+    private static int laidTw(int declaredTw) {
+        return (Math.round(declaredTw / 15f) + 1) * 15;
+    }
     /** A row gives up a rung only when its own text leaves at least this much below it. */
     private static final int FOOT_ROOM_MIN_TW = 100;
     /**
@@ -6476,6 +6493,86 @@ public final class DocxWriter {
         int rowRungBaseTw = -1;
         int rowExcessTw = 0;
         int rowOffBase = 0;
+        // HOW MANY ROWS OF THIS TABLE THE PITCH RUNG FIRES ON.
+        //
+        // The pitch rung below is taken per row, but the defect it answers is a TABLE's, not a
+        // row's: a table whose rows are systematically declared one 0.75 pt bucket too tall, so
+        // that every row of it is laid one bucket low. Where ten rows take the rung the table
+        // lands on the page's own staircase and the document finishes
+        // (71_invoice_space_aligned_no_rules, 41/42 -> 42/42 on this tree). Where ONE row of
+        // forty-one takes it, that row is an outlier: moving it alone shifts every row under it
+        // with nothing above to compensate, and the document gets worse
+        // (72_bank_statement_no_rules_right_amounts, 41/42, share@5px 3.18 -> 7.37 %).
+        //
+        // 71 and 72 are the same change - 360 twips to 350 - on tables that differ only in this
+        // count, so the rung is a TABLE-level decision and this is the count it turns on.
+        //
+        // THE COUNT IS OF THE RULE FIRING, NOT OF ROWS BEING PITCH-BOUND, and the first form of
+        // this guard was the second thing and did not discriminate at all: a row's base line is
+        // its own content, which is pitch minus rule and therefore always inside the pitch, so
+        // "pitch-bound" counted every row of every table and the guard never bit. Measured, 04
+        // Dec: with that count in place 72 and price-list-2col-dense-right-aligned still moved
+        // (360 -> 350, 240 -> 230), so the guard was false and the patch was unguarded.
+        //
+        // So this pre-pass evaluates the same test the row loop applies and counts only the rows
+        // it fires on: the absolute foot-room test fails, and the rung would land the row on the
+        // page's own pitch with the text still inside it.
+        int pitchRungRows = 0;
+        if (exactRows && keepRows > 1) {
+            for (int r0 = 0; r0 < keepRows; r0++) {
+                float p0 = rowEdge[r0 + 1] - rowEdge[r0];
+                if (!(p0 > 0.5f) || !(p0 < 2000f)) continue;
+                int rowTw0 = (int) Math.round(p0 * TWIPS_PER_PT);
+                if (rowTw0 <= 0) continue;
+                int szA0 = r0 == 0 ? szRuleTop : szRuleInside;
+                int szB0 = r0 == keepRows - 1 ? szRuleBottom : szRuleInside;
+                int ruleTw0 = (int) Math.round((szA0 + szB0) * TWIPS_PER_PT / 16.0);
+                int contentTw0 = ruleTw0 > 0 ? Math.max(1, rowTw0 - ruleTw0) : rowTw0;
+                int cellLine0 = contentTw0 > 0 ? contentTw0 : 200;
+                int naturalLine0 = contentTw0 > 0 ? Math.min(contentTw0, 200) : 200;
+                List<String> row0 = t.rows.get(r0);
+                int parts0 = 1;
+                for (int q0 = 0; q0 < row0.size() && q0 < cols; q0++) {
+                    String cv0 = row0.get(q0);
+                    if (cv0 == null) continue;
+                    int n0 = 1;
+                    for (int i0 = 0; i0 < cv0.length(); i0++) if (cv0.charAt(i0) == '\n') n0++;
+                    int w0 = wrapsAt(cv0, q0, r0, t, colTw, cols);
+                    parts0 = Math.max(parts0, Math.max(n0, w0));
+                }
+                int line0 = parts0 > 1 ? naturalLine0 : cellLine0;
+                for (int q0 = 0; q0 < row0.size() && q0 < cols; q0++) {
+                    float sz0 = r0 < t.sizes.size() && q0 < t.sizes.get(r0).size()
+                            && t.sizes.get(r0).get(q0) != null ? t.sizes.get(r0).get(q0) : 0f;
+                    if (sz0 > 0f) line0 = Math.max(line0, (int) Math.round(sz0 * 1.25f * TWIPS_PER_PT));
+                }
+                int floor0 = line0;
+                if (ctx.squeeze != 1f) line0 = Math.max(floor0, twScale(line0, ctx.squeeze));
+                int rowH0 = Math.max(rowTw0, line0);
+                boolean binds0 = line0 <= rowTw0;
+                if (!binds0 || rowH0 <= ROW_RUNG_UNDER_TW) continue;
+                // The absolute foot-room test, exactly as the row loop reads it.
+                float topPt0 = rowEdge[r0];
+                if (!t.ruled) {
+                    float pHere0 = rowEdge[r0 + 1] - rowEdge[r0];
+                    if (pHere0 > 0.5f && pHere0 < 2000f) topPt0 -= LINE_BASE * pHere0;
+                }
+                float lowest0 = Float.NaN;
+                for (int q0 = 0; q0 < row0.size() && q0 < cols; q0++) {
+                    float by0 = yOf(t, r0, q0);
+                    if (!Float.isNaN(by0) && (Float.isNaN(lowest0) || by0 > lowest0)) lowest0 = by0;
+                }
+                if (Float.isNaN(lowest0)) continue;
+                boolean foot0 = (lowest0 - topPt0)
+                        <= rowH0 / (float) TWIPS_PER_PT - FOOT_ROOM_MIN_TW / (float) TWIPS_PER_PT;
+                if (foot0) continue;   // the old path takes this row; this count is of the new one
+                if (rowTw0 > 0
+                        && laidTw(rowH0 - ROW_RUNG_UNDER_TW) <= rowTw0
+                        && (lowest0 - topPt0) <= rowTw0 / (float) TWIPS_PER_PT) {
+                    pitchRungRows++;
+                }
+            }
+        }
         for (int r = 0; r < keepRows; r++) {
             List<String> row = t.rows.get(r);
             // This row's own pitch. A ruled table's rule lies inside the row's box, so it comes
@@ -6606,6 +6703,13 @@ public final class DocxWriter {
             // rung cost a check (41/42 -> 40/42, 46_text_crossing_rule 0 -> 2). The row is
             // shortened only when its own lowest baseline still leaves a rung of space under it.
             boolean footRoom = true;
+            // Set when the rung was taken because it lands the row on the PAGE'S OWN pitch.
+            // The cell's own box must then be left exactly as the page measured it: the
+            // deficit-fill rule further down exists to make Google lay a row at its height
+            // when it was believed to ignore w:trHeight, and where the rung has already put
+            // the laid height on the pitch, filling the cell would only push the text down
+            // inside a row that is now the right height.
+            boolean rungToPitch = false;
             if (exactRows && rowEdge != null && r + 1 < rowEdge.length) {
                 float topPtHere = rowEdge[r];
                 if (!t.ruled) {
@@ -6621,6 +6725,26 @@ public final class DocxWriter {
                     footRoom = (lowest - topPtHere)
                             <= rowHeightTw / (float) TWIPS_PER_PT
                                - FOOT_ROOM_MIN_TW / (float) TWIPS_PER_PT;
+                    // ...OR WHERE THE RUNG LANDS THE ROW ON THE PAGE'S OWN PITCH AND THE
+                    // TEXT STILL FITS INSIDE THAT PITCH.
+                    //
+                    // FOOT_ROOM_MIN_TW is an absolute 5 pt of white below the lowest
+                    // baseline, and it is measured against the DECLARATION. Where the
+                    // declaration is one bucket too tall that is the wrong row to test: the
+                    // page itself leaves less than 5 pt under the text (303: 4.11 pt), and
+                    // the row is one rung from being laid at the pitch the page drew. Here
+                    // the test becomes the honest one - does the text fit inside the row's
+                    // OWN pitch - and the rung is taken only when the resulting LAID height
+                    // is no taller than that pitch, so the rule lands where the page drew
+                    // it and cannot cross the text (which is what 46_text_crossing_rule
+                    // punishes, and what refused the blanket foot-room relaxation on
+                    // price-list-2col-dense-right-aligned).
+                    if (!footRoom && pitchRungRows > 1 && pitchTwHere > 0
+                            && laidTw(rowHeightTw - ROW_RUNG_UNDER_TW) <= pitchTwHere
+                            && (lowest - topPtHere) <= pitchTwHere / (float) TWIPS_PER_PT) {
+                        footRoom = true;
+                        rungToPitch = true;
+                    }
                 }
             }
             if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW) rowHeightTw -= ROW_RUNG_UNDER_TW;
@@ -7076,7 +7200,7 @@ public final class DocxWriter {
                 // scope was first written for. So the bound is the shortfall's share of the row.
                 int deficitTw = rowHeightTw - cellBeforeTw - cellBoxTw;
                 if (vspan <= 1 && !cell.isEmpty() && rowTwHere > 0 && cellBoxTw > 0
-                        && deficitTw > 0 && deficitTw * 4 <= rowHeightTw) {
+                        && !rungToPitch && deficitTw > 0 && deficitTw * 4 <= rowHeightTw) {
                     cellBeforeTw = rowHeightTw - cellBoxTw;
                 }
                 if (cell.isEmpty() && rowTwHere > 0) {
