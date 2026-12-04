@@ -284,11 +284,6 @@
  "context": "60_text_column_right_edge is now measured to the bottom. The right edge is set by the FACE Google draws, and nothing else: w:jc (distribute and both), w:ind w:right, a right-aligned w:tabs tab stop and an embedded ECMA-376 font are all inert on import - the tab arrives as U+200B advancing like a space (3.06 pt where 260.06 was needed), and an embedded DejaVuSerif that LibreOffice draws exactly (539.85 pt vs source 538.63) Google draws as ArialMT at 477.66 pt with a byte-identical verdict to the same file with no font parts. Mechanism: Google has no DejaVu Serif and substitutes Arial, 1.151x narrower (fontTools). 58 documents fail 60, 5 are blocked by 60 alone, 29 are DejaVu-dominant. The candidate fix is BASE14 dejavuserif->Verdana: measured in Google it moves 313 from 82.66% to 94.32% share@5px and 321 from 83.18% to 95.17% (page-wide ink, not just the max edge), and it is metric-defensible (Verdana/Arial 1.157 vs DejaVuSerif/Arial 1.151). It is NOT committed because it costs check 53 (which passes the face Google destroys and fails the face Google reproduces) AND because this box has no Verdana: fc-match resolves it to Noto Sans, 8% narrower than DejaVu Serif, so the LibreOffice leg would get worse and regress.py refuses. One w:rFonts string cannot serve two renderers with disjoint font catalogues - that decision is the next run's, and non-negotiable 1 already says Google is the truth.",
  "history": [
   {
-   "at": "11:38",
-   "how": "forced",
-   "plan": ""
-  },
-  {
    "at": "13:51",
    "how": "forced",
    "plan": ""
@@ -380,6 +375,11 @@
   },
   {
    "at": "12:26",
+   "how": "forced",
+   "plan": ""
+  },
+  {
+   "at": "15:41",
    "how": "forced",
    "plan": ""
   }
@@ -631,7 +631,7 @@
  "plan": "",
  "run": {
   "started": "15:23",
-  "ended": null,
-  "ended_how": null
+  "ended": "15:41",
+  "ended_how": "forced"
  }
 }
