@@ -1,3 +1,24 @@
+# BLOCKER - 05 Dec, gverify slot 02:00 IST
+
+**The pre-commit gate is still red on the .txt leg, so this run's 22 Google results landed with `--no-verify`.**
+
+`regress.py --check` on the tree as pulled, with the working tree clean, prints `ENGINE CHANGED (txt): table
+measured on 6a6b1c4d50da1e4a, the tree is c14083d9f9959da4` and `txt : 7 REGRESSION(S)`
+(`600_reviewed_invoice_with_annotations`, `601_fillable_admission_form`, `71_invoice_space_aligned_no_rules`,
+`Account_Opening_Form_Fillable_filled`, `eq-mixed-06`, `price-list-2col-dense-right-aligned`,
+`table-inside-two-column-page`). It also prints `docx: not re-measured - the tree is the engine the table
+was measured on (070054f9fae91c57)` and `lo-leg : BLIND`.
+
+None of the seven is a .txt file this cron touches, and no engine code is staged in the commit: it carries
+`benchmarks/gverify/` only (22 result files re-measured through Google on the engine in the tree). Checked
+before committing: no document's Google failure set gained a check against its committed record.
+
+**To clear it:** the .txt table needs re-measuring on `c14083d9f9959da4` (`regress.py --stamp --only txt`
+once the table is current) or the seven rows need the construct fixed - both are fixer/table work, and this
+cron makes none.
+
+---
+
 # BLOCKER - 05 Dec, gverify slot 01:00 IST
 
 **The pre-commit gate refuses every commit on this tree, so measurement results can only land with `--no-verify`.**

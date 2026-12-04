@@ -2,17 +2,16 @@
  "name": "journal-2col-with-footnotes",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-04T05:16:02",
- "passed": 39,
+ "at": "2026-12-04T20:14:52",
+ "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
-  "26_text_overlap",
   "37_super_subscript"
  ],
  "displacement": {
   "med_dy": 2.6,
-  "worst_dy": 2.8,
+  "worst_dy": 7.2,
   "med_dx": -0.6,
   "bad_pages": [
    0
@@ -22,47 +21,53 @@
    {
     "page": 1,
     "runs": 71,
-    "n_out": 5,
+    "n_out": 6,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 2.84,
-    "worst_over_tolerance": 1.1
+    "worst_pt": 7.21,
+    "worst_over_tolerance": 2.9
    }
   ],
-  "n_out": 5,
+  "n_out": 6,
   "out_runs": [
    {
-    "abs_pt": 2.74,
-    "dy": 2.74,
-    "size": 7.1,
-    "text": "2"
-   },
-   {
-    "abs_pt": 2.74,
-    "dy": 2.74,
+    "abs_pt": 7.21,
+    "dy": 7.21,
     "size": 7.1,
     "text": "3"
    },
    {
-    "abs_pt": 2.54,
-    "dy": 2.54,
+    "abs_pt": 7.2,
+    "dy": 7.2,
+    "size": 7.1,
+    "text": "2"
+   },
+   {
+    "abs_pt": 6.26,
+    "dy": 6.26,
+    "size": 7.1,
+    "text": "1"
+   },
+   {
+    "abs_pt": 2.59,
+    "dy": 2.59,
     "size": 6.6,
     "text": "2"
    },
    {
-    "abs_pt": 2.54,
-    "dy": 2.54,
+    "abs_pt": 2.59,
+    "dy": 2.59,
     "size": 6.6,
     "text": "1"
    },
    {
-    "abs_pt": 2.54,
-    "dy": 2.54,
+    "abs_pt": 2.59,
+    "dy": 2.59,
     "size": 6.6,
     "text": "3"
    }
   ]
  },
- "engine": "ffc0602ac3221d26",
- "checks": "403803-1796360417"
+ "engine": "ea8e0248e6d72c51",
+ "checks": "409363-1796414354"
 }

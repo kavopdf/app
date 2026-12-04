@@ -2,7 +2,7 @@
  "name": "scan-receipt-07",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-04T17:04:49",
+ "at": "2026-12-04T20:15:50",
  "passed": 41,
  "total": 41,
  "failed": [],
@@ -16,6 +16,6 @@
   "n_out": 0,
   "out_runs": []
  },
- "engine": "070054f9fae91c57",
- "checks": "409363-1796403067"
+ "engine": "ea8e0248e6d72c51",
+ "checks": "409363-1796414354"
 }
