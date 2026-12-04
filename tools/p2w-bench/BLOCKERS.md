@@ -564,3 +564,43 @@ What would overturn this: a cache build that passes `unzip -t` on every output, 
 reports COLD before any measurement rather than after. Neither exists, so the check to run before a
 LibreOffice pass is `corpus-convert.py --status`, and any document that fails to load is re-converted
 once before it is called a renderer fault.
+
+## 04 Dec 18:08 IST watchdog - nothing stopped; the flat row is one day old and the corpus grew under it
+
+`health.py --stalled` exits 0. measure-google done 244 of 244 at 3.3 h, matrix done 244 of 244 at
+2.0 h with 244 of 244 on the engine in the tree, classify superseded at 0.6 h, fix moving with 5
+attempts in 3 h at 0.4 h, txt moving 220 clean and 16 failing at 6.4 h. `round.py --phase` prints fix,
+round 1 of 3, 243 of 244 scored, 160 open classes.
+
+**The trend row did not move, and the fixer's attempt count sits beside it.** 03 Dec and 04 Dec read
+identically: docx open 136, txt failing 16, google 236, google clean 60. The fixer logged 5 attempts in
+the last 3 h, so the slot is working while the two docx-side columns stand still.
+
+**The jump on 03 Dec is the corpus, not a regression, and that is what the two flat days are.**
+Commit 4685fb77 added 30 new documents in one step. The same row went google 206 to 236, docx open 116
+to 136 and txt failing 3 to 16 - the new documents landing in every column at once. A column that
+steps up by the size of an ingestion and then holds for a day is not a stall; it is the new work being
+measured. `progress.py --json` also reads google clean 68 against the 60 the row was written with, so
+the live Google column has moved eight documents clean since the row was committed.
+
+**Nothing was released and nothing was reopened.** STEP 4 C does not apply: `round.py --phase` is fix,
+not a finished phase, so `--reopen` would be refused anyway. STEP 4 D was not invoked: ROUND.json
+carries fixer last beat 17:43:31 IST, twenty-five minutes before this pass and inside
+`CLAIM_STALE_MIN["fixer"]` of 45, so the slot belongs to a live run. Force-releasing it would take the
+slot from work in progress and is the exact mistake this file records twice on 03 Dec.
+
+**This watchdog has no `cron` tool** in its declared tool list, so a paused or zombie cron cannot be
+moved by automation. The exact calls, ids from HEALTH-BRIEF's table:
+
+    cron(action="list")
+    cron(action="pause",  cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+This pass needed none of them, because no stage is stopped. It is a missing tool stated plainly, not a
+decision a person has to make - and it means a cron enabled but not firing, or one left paused, stays
+unobserved by any pass that has only this tool list.
+
+**What would overturn the reading above.** If the next daily row still reads docx open 136 and txt
+failing 16 after the fixer has logged attempts across a full day, the ingestion explanation is spent and
+the flatness is a real wall - then the decision is a class exhaustion via `classpick.py --exhaust` or an
+approach change on the docx side, recorded here, not another note.
