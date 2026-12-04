@@ -917,6 +917,27 @@ def release(name, force=False):
         # next run lost its first ten minutes to a slot nobody was using. Found by the final
         # audit, which ran the command the error message recommends and watched it fail.
 
+        # THE NUMBER THAT SAYS WHETHER THE RUN DID ANYTHING. The gate counts attempts and agents, and
+        # a run that probes, measures and refutes satisfies both while the clean count does not move.
+        # Measured 04 Dec: 24 hours, 9+ attempts, 60 clean before and after. This does not refuse on
+        # it - a run that honestly measured and landed nothing is legitimate work - but the number is
+        # printed at the release, where the run is deciding whether to call the slot productive.
+        try:
+            _gv = os.path.join(os.path.dirname(os.path.dirname(HERE)), "benchmarks", "gverify")
+            _clean = 0
+            for _fn in os.listdir(_gv):
+                if not _fn.endswith(".json"):
+                    continue
+                try:
+                    _r = json.load(open(os.path.join(_gv, _fn), encoding="utf-8"))
+                except Exception:
+                    continue
+                if _r.get("status") == "ok" and not (_r.get("failed") or []):
+                    _clean += 1
+            print("  documents clean in Google: %d   (attempts this run: %d)" % (_clean, done))
+        except Exception:
+            pass
+
         if done < 3 and not force:
             # NAME THE COUNT. "no attempt at all" printed for done=1 and done=2 as well, so a
             # run holding two attempts was told it held none and went looking for the wrong fault.
