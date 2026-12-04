@@ -131,8 +131,8 @@ correction, not a constant. Nothing measured this run supports a one-pass approx
 
 ## Next run starts here
 
-1. The 89 documents still on an older engine are the cheapest clean count available — the :20 gverify cron
-   re-measures up to 60 a run, about 2 runs. Do not spend a fixer slot on a class whose verdicts are stale.
+1. The 58 documents still on an older engine are the cheapest clean count available — the :20 gverify cron
+   re-measures up to 60 a run, about 1 run. Do not spend a fixer slot on a class whose verdicts are stale.
 2. `18_displacement`'s remaining population must be split before it is worked again. `table-inside-two-column-page`
    (69.2 pt) and `403_crossword_puzzle` (inverted) are different constructs from the 0.21 pt/row ramp.
 3. The two-pass measured correction is the only construct the numbers still support for the ramp. It is an
