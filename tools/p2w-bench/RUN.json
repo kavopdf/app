@@ -1,39 +1,13 @@
 {
- "agents": [
-  {
-   "agent": "Research",
-   "at": "2026-12-04T10:00+05:30",
-   "id": "6JHNB9ST8W8KQSBZ3H5GQ3NJE5",
-   "outcome": "landed as a measurement: the geometry (all 8 carry w:line = round(1.38*size) exact, offset in w:before) reproduced exactly; its central prediction, a constant 0.86*size offset with the pitch preserved, was REFUTED by this run's Google render, which ramps with page position.",
-   "seconds": 330,
-   "task": "Find the one engine construct behind 18_displacement on 8 documents that fail it alone; propose the change and the per-document predicted displacement.",
-   "title": "18_displacement mechanism"
-  },
-  {
-   "agent": "Research",
-   "at": "2026-12-04T10:05+05:30",
-   "id": "2N7J7TXBC88A4SK887V22A3H7Q",
-   "outcome": "landed: produced the LibreOffice-vs-Google control this run's change rests on (313 +1.22 pt in LO, -58.5 pt in Google) and the widest-line-ratio-against-median replacement, which took 313 to 42/42 CLEAN. Its 301 half could not be measured - 301 is not in the local converted corpus.",
-   "seconds": 275,
-   "task": "Explain why check 60's face-substitution guard still convicts 313_power_of_attorney and 301_lab_report_panel, and decide whether the conviction is true or false.",
-   "title": "60 guard on 313/301"
-  }
- ],
- "attempts": 5,
- "class": "60_text_column_right_edge",
- "counted": [
-  [
-   "60_text_column_right_edge",
-   1
-  ]
- ],
- "docs_improved": 1,
+ "agents": [],
+ "attempts": 1,
+ "class": "",
+ "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
- "kept": 2,
+ "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "09:59",
- "started_ts": 1796358569.4657817,
- "ratchets": 1
+ "started": "10:54",
+ "started_ts": 1796361886.9337564
 }
