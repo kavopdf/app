@@ -1,11 +1,26 @@
 {
- "started_ts": 1796354166.1294606,
- "started": "08:46",
- "window_for_claim": 1796354166.1294606,
- "ended_ts": null,
+ "agents": [
+  {
+   "angle": "A",
+   "finding": "tools/p2w-bench/FINDINGS/armcA-01-TXT-LEG-SCOPE-AND-ORDERSTAMPS-04DEC-agentA.md",
+   "id": "armcA-01",
+   "question": "can scope.py prove a DocxWriter-only edit cannot move the .txt table",
+   "status": "landed"
+  },
+  {
+   "angle": "B",
+   "finding": "tools/p2w-bench/FINDINGS/armcB-01-GOOGLE-CENSUS-OF-ARMC-04DEC-agentB.md",
+   "id": "armcB-01",
+   "question": "which of the 33 one-check-from-clean documents would Arm C flip",
+   "status": "landed"
+  }
+ ],
+ "attempts": 2,
+ "docs_improved": 0,
  "ended": null,
- "attempts": 1,
+ "ended_ts": null,
  "kept": 0,
- "agents": [],
- "docs_improved": 0
+ "started": "08:46",
+ "started_ts": 1796354166.1294606,
+ "window_for_claim": 1796354166.1294606
 }

@@ -460,20 +460,9 @@
   ]
  },
  "18_displacement": {
-  "attempts": 229,
+  "attempts": 230,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-03 18:05",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
-    },
-    "moved": 1,
-    "outcome": "lead",
-    "reason": "Table-cell row-fill raise moved from w:before to w:after. Measured IN GOOGLE: 74_balance_sheet_indented_subitems 41/42 -> 42/42 CLEAN, bus-timetable 18_displacement n_out 165 -> 0, price-list n_out 23",
-    "total": null
-   },
    {
     "at": "2026-12-03 18:07",
     "changed": {
@@ -684,6 +673,18 @@
     "outcome": "lead",
     "reason": "Arm B (bounded rung: trHeight 370->365 on the last four tall rows of table-with-no-header-row) reproduced from scratch on HEAD engine 6c932780c45671c4: control 46/47 n_out 28 med +0.7 worst 4.0; arm B",
     "total": null
+   },
+   {
+    "at": "2026-12-04 08:48",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "Blast-radius census of the bounded-rung rule over the converted corpus (243 documents, static XML, no Google): 39 tables in 20 documents would fire it, every one the same 350/370 pair. The three docum",
+    "total": null
    }
   ],
   "last": null,
@@ -731,11 +732,12 @@
    "lead",
    "lead",
    "reverted",
+   "lead",
    "lead"
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
   "parked_at": "02 Dec 10:27",
-  "reason": "Arm B (bounded rung: trHeight 370->365 on the last four tall rows of table-with-no-header-row) reproduced from scratch on HEAD engine 6c932780c45671c4: control 46/47 n_out 28 med +0.7 worst 4.0; arm B 47/47 n_out 0 med +0.2 worst 1.8. Engine writes 350x16 / 370x10 against a page pitch of 368 tw, and the 370s accumulate. The previous run already built this in the engine and reverted it on 77_arabic_rtl_document max_pt 18.72 -> 50.40; that is the open question, not the mechanism. Rule and its five guard conditions written up in FINDINGS/18-ARMB-BOUNDED-RUNG-REPRODUCED-AND-THE-ENGINE-RULE-04DEC-fixer.md.",
+  "reason": "Blast-radius census of the bounded-rung rule over the converted corpus (243 documents, static XML, no Google): 39 tables in 20 documents would fire it, every one the same 350/370 pair. The three documents that decide safety are all OUTSIDE that radius - 77_arabic_rtl_document has one 5-row table (370/390/750, fewer than 8 rows), 362_price_list_dense is 168/240 with alternation below the 50% bar, 16_right_aligned_amounts_txtpos is a uniform 380. So the guard I wrote removes the 77_arabic blocker that killed the previous run's broader budgeted rule. Rule still not landed: needs the corpus re-score the slot did not have.",
   "reasons": [
    "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
    "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
@@ -777,7 +779,8 @@
    "bus-timetable-station-left-times-right: control measured in Google at 155 of 177 runs out against a budget of 11 (med +4.2, worst 5.9) - the same accumulating pitch as the two clean documents, but the ramp starts at the top of the table, so the row set to charge is the whole table and not its foot. No arm run: the shape is the same, the row set is not, and the slot had no room to find it. Recorded so the next run does not read the number as a different mechanism. Section 7 of FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md",
    "Excess bound implemented in the engine; table-with-no-header-row 47/47 in Google (control 46/47), but corpus ratchet refused on 4 rows (3 flat/better, 77_arabic max_pt 18.72->50.40), so nothing committed. Patch and constants in FINDINGS/18-EXCESS-BOUND-IN-THE-ENGINE-MEASURED-CLEAN-BUT-RATCHET-REFUSED-04DEC-fixer.md",
    "Arm C (cell-fill disabled) rendered in Google on the three documents that decide it: 362_price_list_dense 42/42 -> 41/42 and 16_right_aligned_amounts_txtpos 42/42 -> 41/42 (both 18_displacement), 74_balance_sheet_indented_subitems 41/42 -> 42/42. Net -1 clean document against a LibreOffice table claiming +23 and debt 84->31. Not landed; tree reverted and rebuilt to HEAD.",
-   "Arm B (bounded rung: trHeight 370->365 on the last four tall rows of table-with-no-header-row) reproduced from scratch on HEAD engine 6c932780c45671c4: control 46/47 n_out 28 med +0.7 worst 4.0; arm B 47/47 n_out 0 med +0.2 worst 1.8. Engine writes 350x16 / 370x10 against a page pitch of 368 tw, and the 370s accumulate. The previous run already built this in the engine and reverted it on 77_arabic_rtl_document max_pt 18.72 -> 50.40; that is the open question, not the mechanism. Rule and its five guard conditions written up in FINDINGS/18-ARMB-BOUNDED-RUNG-REPRODUCED-AND-THE-ENGINE-RULE-04DEC-fixer.md."
+   "Arm B (bounded rung: trHeight 370->365 on the last four tall rows of table-with-no-header-row) reproduced from scratch on HEAD engine 6c932780c45671c4: control 46/47 n_out 28 med +0.7 worst 4.0; arm B 47/47 n_out 0 med +0.2 worst 1.8. Engine writes 350x16 / 370x10 against a page pitch of 368 tw, and the 370s accumulate. The previous run already built this in the engine and reverted it on 77_arabic_rtl_document max_pt 18.72 -> 50.40; that is the open question, not the mechanism. Rule and its five guard conditions written up in FINDINGS/18-ARMB-BOUNDED-RUNG-REPRODUCED-AND-THE-ENGINE-RULE-04DEC-fixer.md.",
+   "Blast-radius census of the bounded-rung rule over the converted corpus (243 documents, static XML, no Google): 39 tables in 20 documents would fire it, every one the same 350/370 pair. The three documents that decide safety are all OUTSIDE that radius - 77_arabic_rtl_document has one 5-row table (370/390/750, fewer than 8 rows), 362_price_list_dense is 168/240 with alternation below the 50% bar, 16_right_aligned_amounts_txtpos is a uniform 380. So the guard I wrote removes the 77_arabic blocker that killed the previous run's broader budgeted rule. Rule still not landed: needs the corpus re-score the slot did not have."
   ],
   "status": "PARKED"
  },
