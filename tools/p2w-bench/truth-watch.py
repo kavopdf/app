@@ -81,15 +81,29 @@ def describe(now, before):
             L.append("TRUTH: %d clean of %d scored  (%s%d)"
                      % (now["clean"], now["scored"], "+" if delta > 0 else "", delta))
         else:
-            L.append("TRUTH: %d clean of %d scored  (clean unchanged)" % (now["clean"], now["scored"]))
-    L.append("  measured %s (%s min ago)"
-             % (now.get("measured_newest", "?"),
-                ("%.0f" % now["age_minutes"]) if now.get("age_minutes") is not None else "?"))
-    L.append("  failing %d | refused %d | engine %s"
-             % (now["failing"], now["refused_page_count"], now.get("engine", "")))
+            L.append("TRUTH: %d clean of %d scored" % (now["clean"], now["scored"]))
+    # ONE SHORT LINE PER FACT, BECAUSE THIS IS READ ON A PHONE.
+    #
+    # The old form packed three facts into one pipe-separated line with the full 16-character engine
+    # hash: "failing 168 | refused 8 | engine ffc0602ac3221d26". On a phone that wraps mid-token and
+    # the reader loses which number belongs to which label. Measured 04 Dec: the user reported the
+    # layout as broken. So each fact gets its own line, the hash is shortened to the 8 characters the
+    # reports already use, and there are no separators to wrap against.
+    _when = now.get("measured_newest", "?")
+    # "2026-12-04 09:18 UTC" -> "09:18 UTC", because the date is in the age beside it
+    if " " in _when:
+        _when = _when.split(" ", 1)[1]
+    _age = ("%.0f" % now["age_minutes"]) if now.get("age_minutes") is not None else "?"
+    L.append("")
+    L.append("Clean     %d of %d" % (now["clean"], now["scored"]))
+    L.append("Failing   %d" % now["failing"])
+    L.append("Refused   %d" % now["refused_page_count"])
+    L.append("Engine    %s" % (now.get("engine", "") or "?")[:8])
+    L.append("Measured  %s (%s min ago)" % (_when, _age))
     if now.get("engine_matches_tree") is False:
-        L.append("  WARNING: the tree builds %s - this store is from an older engine"
-                 % now.get("tree_engine", ""))
+        L.append("")
+        L.append("WARNING   the tree builds %s" % (now.get("tree_engine", "") or "?")[:8])
+        L.append("          this store is from an older engine")
     t = now.get("txt") or {}
     if t.get("unavailable"):
         L.append("  txt: no answer - %s" % t["unavailable"])
@@ -99,11 +113,17 @@ def describe(now, before):
             _d = t["clean"] - before["txt_clean"]
             if _d:
                 _tdelta = "  (%s%d)" % ("+" if _d > 0 else "", _d)
-        L.append("  txt: %d clean of %d measured%s"
-                 % (t["clean"], t["measured"], _tdelta))
+        L.append("")
+        L.append("TXT")
+        L.append("Clean     %d of %d measured%s" % (t["clean"], t["measured"], _tdelta))
+        if t.get("failing") is not None:
+            L.append("Failing   %d" % t["failing"])
     top = now.get("top_failing_checks") or []
     if top:
-        L.append("  worst: %s" % ", ".join("%s %d" % (c, n) for c, n in top[:3]))
+        L.append("")
+        L.append("Worst checks")
+        for _c, _n in top[:3]:
+            L.append("  %s  %d" % (_c, _n))
     return L
 
 
