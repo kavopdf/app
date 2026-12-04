@@ -4209,3 +4209,33 @@
 {"t": 1796355906.9105124, "ist": "09:15:06", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796355907.1092727, "ist": "09:15:07", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796355963.3924973, "ist": "09:16:03", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796354831.8152118, "ist": "08:57:11", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796354875.807578, "ist": "08:57:55", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796354877.3283167, "ist": "08:57:57", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796354879.0968263, "ist": "08:57:59", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796354927.0855207, "ist": "08:58:47", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1796354929.5163345, "ist": "08:58:49", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1796354931.8776193, "ist": "08:58:51", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1796354934.0801954, "ist": "08:58:54", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1796354936.7081122, "ist": "08:58:56", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1796354986.2726007, "ist": "08:59:46", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
+{"t": 1796355002.7916393, "ist": "09:00:02", "ev": "beat", "d": "corpus-slice: 110 of 228 converted"}
+{"t": 1796355005.2680326, "ist": "09:00:05", "ev": "beat", "d": "corpus-slice: 120 of 228 converted"}
+{"t": 1796355025.0395122, "ist": "09:00:25", "ev": "beat", "d": "installing gate"}
+{"t": 1796355137.776007, "ist": "09:02:17", "ev": "beat", "d": "corpus-slice: 10 of 89 converted"}
+{"t": 1796355154.6761854, "ist": "09:02:34", "ev": "beat", "d": "corpus-slice: 20 of 89 converted"}
+{"t": 1796355156.9828067, "ist": "09:02:36", "ev": "beat", "d": "corpus-slice: 30 of 89 converted"}
+{"t": 1796355159.587434, "ist": "09:02:39", "ev": "beat", "d": "corpus-slice: 40 of 89 converted"}
+{"t": 1796355162.3720896, "ist": "09:02:42", "ev": "beat", "d": "corpus-slice: 50 of 89 converted"}
+{"t": 1796355225.4739692, "ist": "09:03:45", "ev": "beat", "d": "corpus-slice: 60 of 89 converted"}
+{"t": 1796355225.620293, "ist": "09:03:45", "ev": "beat", "d": "corpus-slice: 70 of 89 converted"}
+{"t": 1796355225.7976825, "ist": "09:03:45", "ev": "beat", "d": "corpus-slice: 80 of 89 converted"}
+{"t": 1796355225.9674447, "ist": "09:03:45", "ev": "beat", "d": "corpus-slice: 89 of 89 converted"}
+{"t": 1796355250.0222216, "ist": "09:04:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796356202.1736157, "ist": "09:20:02", "ev": "beat", "d": "probing fontTable hypothesis on 302"}
+{"t": 1796356389.663559, "ist": "09:23:09", "ev": "beat", "d": "check 60 guard measured on 302 (41->42/42); measuring 370/313/316 in Google"}
+{"t": 1796356457.3837855, "ist": "09:24:17", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796356457.5718133, "ist": "09:24:17", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796356457.6601636, "ist": "09:24:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796356467.8001397, "ist": "09:24:27", "ev": "beat", "d": "committing the check-60 face-substitution guard"}
+{"t": 1796356477.8170729, "ist": "09:24:37", "ev": "beat", "d": "attempt.py: recording an attempt"}
