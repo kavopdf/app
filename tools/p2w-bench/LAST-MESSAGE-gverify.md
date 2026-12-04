@@ -1,35 +1,25 @@
-# P2W Google Verify - Run Report
+**gverify — stage `classify`**
 
-**04 Dec 2026 · 12:47 IST · stage classify**
+The Google measurement is complete: 244 of 244 documents measured, 236 scored, 8 refused on page count. 67 pass every check offered; 169 fail at least one. The capability table is regenerated from the committed results and pushed.
 
-> 244 of 244 measured in Google (236 scored, 8 refused on page count). Google passes every check on 67 of the 236 scored; LibreOffice on 96 of the 236 pairs measured on the same engine.
+**Google, the five checks that cost the most documents**
 
-This run finished the Google side: it converted the eighteen documents that had no measurement, uploaded each to Drive as a Doc, exported the render and collected it, then regenerated the capability table and committed both halves. It also closed part of the LibreOffice backlog so more of the pairs describe the same engine. The Google measurement is now complete and the table is committed - the classifier cron picks it up from here.
+| check | Google fails | LibreOffice fails |
+|---|---:|---:|
+| `18_displacement` | 119 | 95 |
+| `04_chars_missing` | 67 | 7 |
+| `59_shape_anchor` | 54 | 41 |
+| `60_text_column_right_edge` | 42 | 23 |
+| `47_margins` | 41 | 28 |
 
-| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **75 of 236** |
-## Measured
+**Both renderers, same engine `ffc0602ac3221d26`**
 
-| | |
-|:--|--:|
-| scored | **236** |
-| refused on page count | **8** |
-| clean in Google | **67** |
-| of those, clean against the full current set | **10** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **96** of 236 |
+LibreOffice passes 98 of 236, Google 67 of 236. Engine coverage is 236 of 236 pairs for Google and 192 of 236 for LibreOffice, so the table states its own limit: read a row as a construct Google drops only over the 192 pairs where both halves are on the engine in the tree.
 
-## Checks Google fails and LibreOffice does not
+**What this run did**
 
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `04\_chars\_missing` | **67** | 7 |
-| `17\_matched\_runs` | **41** | 7 |
-| `45\_char\_accuracy` | **40** | 8 |
-| `13\_text\_colours` | **32** | 1 |
-| `18\_displacement` | **119** | 95 |
-| `44\_header\_footer` | **22** | 1 |
-| `60\_text\_column\_right\_edge` | **42** | 23 |
-| `26\_text\_overlap` | **27** | 10 |
+Filled the LibreOffice backlog with `--lo-stale`: 3 stale documents re-measured, 0 left stale. Committed `benchmarks/gverify-lo/` and `benchmarks/GOOGLE-VS-LIBREOFFICE.md`.
 
-The first row is the class to take: `04\_chars\_missing`, 67 documents in Google against 7 in LibreOffice.
+**Next**
 
+`classify` — the classifier cron groups the 169 failing documents into classes. No engine code touched.
