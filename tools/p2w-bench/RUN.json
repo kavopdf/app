@@ -3,7 +3,7 @@
   "18-displacement-patch-spec: Explore, read-only. Asked for a code-level patch spec for the cellBaseY-rowTopPagePt lead with its falsifiers and probe document. Returned: the lead is a null diff, already in the tree at DocxWriter.java:6952-6988; !cellPlaced refused three times; 11 of 20 solo-18 documents already within 0.02 pt of the page.",
   "share5-regression-root-cause: Explore, read-only, full git history. Asked to root-cause the worst share5 regressions and say whether the baseline row is the error. Returned: one commit 8fb4f503 (ROW_RUNG_UNDER_TW=10) owns all three; table-with-no-header-row is 47/47 in Google on this engine, so the row is closed by measurement, not work."
  ],
- "attempts": 3,
+ "attempts": 4,
  "class": "t01_word_accuracy",
  "docs_improved": 0,
  "ended": null,

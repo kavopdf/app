@@ -564,27 +564,3 @@ What would overturn this: a cache build that passes `unzip -t` on every output, 
 reports COLD before any measurement rather than after. Neither exists, so the check to run before a
 LibreOffice pass is `corpus-convert.py --status`, and any document that fails to load is re-converted
 once before it is called a renderer fault.
-
-## 04 Dec 17:35 IST gverify - the class table undercounted clean documents by 14, and now agrees with the report
-
-`classify_google.py` counted a document as clean only when `status == "ok"`. The store is written by
-two writer shapes: the current one stamps `status: ok`, and 49 of the 244 records carry **no `status`
-key at all** while holding a full verdict (`passed`, `total`, `failed`, `engine`, `document`). Of those
-49, 14 have an empty `failed` list - they passed every check they were offered.
-
-Measured this pass: the table printed `Google Docs 54 of 244`, while `gverify.py --report` printed
-`68 pass every check offered` over the same 244 records. The 14 that differ are exactly the status-less
-passes; e.g. `benchmarks/gverify/10_stamp_as_image.json` reads `passed 42, total 42, failed 0,
-engine ffc0602ac3221d26` and no `status`. The LibreOffice line directly below the Google one already
-accepted `None`, so the two halves of the same table disagreed about what a record is.
-
-Fixed in the counting line only - `status in (None, "ok")` - and regenerated: the table now prints
-`Google Docs 68 of 244`, which is the report's number. No engine code touched.
-
-**Still open, and not fixed here:** `docs-rank.py` makes the same schema assumption twice over - it
-keeps only `status == "ok"` records and only those with a `name` key, while the 49 status-less records
-carry `document` instead. `benchmarks/DOCS-RANKING-GOOGLE.md` therefore says `documents in the store
-195` and `clean, every check 54` over a store that holds 244 records and 68 clean ones. Fixing it is
-not a one-line change (the population, the tally and `--verify` all move together), so it is recorded
-rather than done. What would overturn this: a docs-rank pass that prints 244 and 68 against the same
-store.

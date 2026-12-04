@@ -143,16 +143,8 @@ def counts():
     # this read 68 clean while the corpus has 60 - the extra 8 are exactly the page_count_refused set,
     # which this same function classifies one screen up (g_refused, PAGE_CLASS). The same defect was
     # fixed in report.py the same day; both counts must say 60.
-    # A RESULT WITH NO `status` KEY IS NOT A FAILED ONE. The store is written by two gverify writer
-    # shapes: the current one stamps `status: ok`, and 49 results carry no `status` key at all while
-    # still holding a full verdict (`passed`, `total`, `failed`, `engine`). This line demanded
-    # `== "ok"`, so the 14 status-less results whose `failed` is empty were dropped from the clean
-    # count: measured 04 Dec, this printed 54 clean while `gverify.py --report` printed 68 over the
-    # same 244 documents, and the 14 that differ are exactly the status-less passes. The LibreOffice
-    # line directly below already accepts None for the same reason; both counts must agree with the
-    # report, which is the number the run's message copies.
     clean_g = sum(1 for n in paired
-                  if g[n].get("status") in (None, "ok") and not (g[n].get("failed") or []))
+                  if g[n].get("status") == "ok" and not (g[n].get("failed") or []))
     clean_l = sum(1 for n in paired
                   if l[n].get("status") in (None, "ok") and not (l[n].get("failed") or []))
     rows = []
