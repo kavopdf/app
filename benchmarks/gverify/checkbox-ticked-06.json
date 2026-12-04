@@ -2,7 +2,7 @@
  "name": "checkbox-ticked-06",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T03:24:11",
+ "at": "2026-12-04T06:33:15",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -27,8 +27,71 @@
     "worst_pt": 6.57,
     "worst_over_tolerance": 2.45
    }
+  ],
+  "n_out": 10,
+  "out_runs": [
+   {
+    "abs_pt": 6.57,
+    "dy": 6.57,
+    "size": 10.5,
+    "text": "Date: 09 May 2024"
+   },
+   {
+    "abs_pt": 6.44,
+    "dy": 6.44,
+    "size": 7.5,
+    "text": "Verified by"
+   },
+   {
+    "abs_pt": 6.44,
+    "dy": 6.44,
+    "size": 7.5,
+    "text": "Remarks"
+   },
+   {
+    "abs_pt": 6.13,
+    "dy": 6.13,
+    "size": 7.5,
+    "text": "Received by"
+   },
+   {
+    "abs_pt": 6.13,
+    "dy": 6.13,
+    "size": 7.5,
+    "text": "Date of receipt"
+   },
+   {
+    "abs_pt": 5.93,
+    "dy": 5.93,
+    "size": 8.5,
+    "text": "For office use only"
+   },
+   {
+    "abs_pt": 5.85,
+    "dy": 5.85,
+    "size": 10.5,
+    "text": "Signature of applicant: ________________"
+   },
+   {
+    "abs_pt": 5.79,
+    "dy": 5.79,
+    "size": 9.5,
+    "text": "I declare that the information furnished"
+   },
+   {
+    "abs_pt": 5.74,
+    "dy": 5.74,
+    "size": 10.5,
+    "text": "Yes"
+   },
+   {
+    "abs_pt": 5.74,
+    "dy": 5.74,
+    "size": 10.5,
+    "text": "No"
+   }
   ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "391531-1796266945"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796363578"
 }

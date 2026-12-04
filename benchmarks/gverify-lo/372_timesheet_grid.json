@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/372_timesheet_grid.pdf",
-  "render": "/scratch/tmp/lo-one-80ifqff8/372_timesheet_grid.pdf",
+  "render": "/scratch/tmp/lo-one-jsc3ulwz/372_timesheet_grid.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,17 @@
         "worst_dy": 2.7,
         "med_dx": 0.4,
         "bad_pages": [],
-        "runs_matched": 68
+        "runs_matched": 68,
+        "pages": [],
+        "n_out": 0,
+        "out_runs": [
+          {
+            "abs_pt": 2.61,
+            "dy": -2.61,
+            "size": 7.0,
+            "text": "Note: hours are to be entered in increme"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -276,5 +286,5 @@
   },
   "document": "372_timesheet_grid",
   "source_file": "/scratch/work/p2w/corpus/372_timesheet_grid.pdf",
-  "render_file": "/scratch/tmp/lo-one-80ifqff8/372_timesheet_grid.pdf"
+  "render_file": "/scratch/tmp/lo-one-jsc3ulwz/372_timesheet_grid.pdf"
 }

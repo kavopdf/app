@@ -2,7 +2,7 @@
  "name": "77_arabic_rtl_document",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:13:53",
+ "at": "2026-12-04T06:32:51",
  "passed": 40,
  "total": 47,
  "failed": [
@@ -21,8 +21,94 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 22
+  "runs_matched": 22,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 22,
+    "n_out": 12,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 34.27,
+    "worst_over_tolerance": 9.77
+   }
+  ],
+  "n_out": 12,
+  "out_runs": [
+   {
+    "abs_pt": 34.27,
+    "dy": 34.27,
+    "size": 11.0,
+    "text": "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a"
+   },
+   {
+    "abs_pt": 34.21,
+    "dy": 34.21,
+    "size": 10.0,
+    "text": "4"
+   },
+   {
+    "abs_pt": 34.21,
+    "dy": 34.21,
+    "size": 10.0,
+    "text": "1880000"
+   },
+   {
+    "abs_pt": 22.45,
+    "dy": 22.45,
+    "size": 10.0,
+    "text": "3"
+   },
+   {
+    "abs_pt": 22.45,
+    "dy": 22.45,
+    "size": 10.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 22.45,
+    "dy": 22.45,
+    "size": 10.0,
+    "text": "64000"
+   },
+   {
+    "abs_pt": 22.45,
+    "dy": 22.45,
+    "size": 10.0,
+    "text": "64000"
+   },
+   {
+    "abs_pt": 20.06,
+    "dy": 20.06,
+    "size": 11.0,
+    "text": "15"
+   },
+   {
+    "abs_pt": 11.13,
+    "dy": 11.13,
+    "size": 10.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 11.13,
+    "dy": 11.13,
+    "size": 10.0,
+    "text": "20"
+   },
+   {
+    "abs_pt": 11.13,
+    "dy": 11.13,
+    "size": 10.0,
+    "text": "21800"
+   },
+   {
+    "abs_pt": 11.13,
+    "dy": 11.13,
+    "size": 10.0,
+    "text": "436000"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796363578"
 }

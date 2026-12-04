@@ -2,24 +2,49 @@
  "name": "admit-card",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:14:09",
- "passed": 43,
+ "at": "2026-12-04T06:32:57",
+ "passed": 44,
  "total": 47,
  "failed": [
   "04_chars_missing",
   "13_text_colours",
-  "18_displacement",
   "45_char_accuracy"
  ],
  "displacement": {
-  "med_dy": 1.7,
-  "worst_dy": 3.8,
+  "med_dy": 0.8,
+  "worst_dy": 3.0,
   "med_dx": 0.1,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 70
+  "bad_pages": [],
+  "runs_matched": 70,
+  "pages": [],
+  "n_out": 0,
+  "out_runs": [
+   {
+    "abs_pt": 2.98,
+    "dy": 2.98,
+    "size": 6.4,
+    "text": "Admit card  \u00b7  B190402117  \u00b7  November 2"
+   },
+   {
+    "abs_pt": 2.98,
+    "dy": 2.98,
+    "size": 6.4,
+    "text": "Page 1 of 1"
+   },
+   {
+    "abs_pt": 2.64,
+    "dy": 2.64,
+    "size": 6.6,
+    "text": "Signature of candidate"
+   },
+   {
+    "abs_pt": 2.64,
+    "dy": 2.64,
+    "size": 6.8,
+    "text": "Controller of examinations"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796363578"
 }

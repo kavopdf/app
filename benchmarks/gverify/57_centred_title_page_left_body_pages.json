@@ -2,7 +2,7 @@
  "name": "57_centred_title_page_left_body_pages",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:12:59",
+ "at": "2026-12-04T06:32:31",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -17,8 +17,112 @@
   "bad_pages": [
    1
   ],
-  "runs_matched": 30
+  "runs_matched": 30,
+  "pages": [
+   {
+    "page": 2,
+    "runs": 15,
+    "n_out": 15,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 69.38,
+    "worst_over_tolerance": 24.42
+   }
+  ],
+  "n_out": 15,
+  "out_runs": [
+   {
+    "abs_pt": 69.38,
+    "dy": -69.38,
+    "size": 12.0,
+    "text": "ABSTRACT"
+   },
+   {
+    "abs_pt": 69.29,
+    "dy": -69.29,
+    "size": 10.5,
+    "text": "Utility bills issued by state electricit"
+   },
+   {
+    "abs_pt": 69.22,
+    "dy": -69.22,
+    "size": 10.5,
+    "text": "administrative practice, and among the h"
+   },
+   {
+    "abs_pt": 69.16,
+    "dy": -69.16,
+    "size": 10.5,
+    "text": "borderless schedules, place right aligne"
+   },
+   {
+    "abs_pt": 69.08,
+    "dy": -69.08,
+    "size": 10.5,
+    "text": "over the printed text. This report measu"
+   },
+   {
+    "abs_pt": 69.01,
+    "dy": -69.01,
+    "size": 10.5,
+    "text": "before it must be replaced by a layout a"
+   },
+   {
+    "abs_pt": 68.92,
+    "dy": -68.92,
+    "size": 10.5,
+    "text": "A corpus of one hundred and twenty bills"
+   },
+   {
+    "abs_pt": 68.85,
+    "dy": -68.85,
+    "size": 10.5,
+    "text": "Nadu. Each bill was processed by three e"
+   },
+   {
+    "abs_pt": 68.78,
+    "dy": -68.78,
+    "size": 10.5,
+    "text": "independently from the PDF text layer. T"
+   },
+   {
+    "abs_pt": 68.71,
+    "dy": -68.71,
+    "size": 10.5,
+    "text": "a document may score ninety eight per ce"
+   },
+   {
+    "abs_pt": 68.62,
+    "dy": -68.62,
+    "size": 10.5,
+    "text": "The report concludes that position fidel"
+   },
+   {
+    "abs_pt": 68.55,
+    "dy": -68.55,
+    "size": 10.5,
+    "text": "usefulness, and proposes a position awar"
+   },
+   {
+    "abs_pt": 68.55,
+    "dy": -68.55,
+    "size": 9.0,
+    "text": "Page 1 is centred throughout\u037e page 2 is "
+   },
+   {
+    "abs_pt": 68.39,
+    "dy": -68.39,
+    "size": 8.0,
+    "text": "Project report  \u2022  Abstract  \u2022  Page 2 o"
+   },
+   {
+    "abs_pt": 68.39,
+    "dy": -68.39,
+    "size": 8.0,
+    "text": "Page 2"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796363578"
 }

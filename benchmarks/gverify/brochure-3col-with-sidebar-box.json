@@ -2,7 +2,7 @@
  "name": "brochure-3col-with-sidebar-box",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:14:36",
+ "at": "2026-12-04T06:33:13",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -16,8 +16,100 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 87
+  "runs_matched": 87,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 87,
+    "n_out": 13,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 4.07,
+    "worst_over_tolerance": 1.76
+   }
+  ],
+  "n_out": 13,
+  "out_runs": [
+   {
+    "abs_pt": 4.07,
+    "dy": 4.07,
+    "size": 6.6,
+    "text": "Kastura Home Products Pvt. Ltd.  \u00b7  Gat "
+   },
+   {
+    "abs_pt": 4.07,
+    "dy": 4.07,
+    "size": 8.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 3.88,
+    "dy": 3.88,
+    "size": 6.4,
+    "text": "Prices ex-works Pune, exclusive of GST."
+   },
+   {
+    "abs_pt": 3.82,
+    "dy": 3.82,
+    "size": 7.0,
+    "text": "Turnover"
+   },
+   {
+    "abs_pt": 3.82,
+    "dy": 3.82,
+    "size": 7.0,
+    "text": "Rs 124 cr"
+   },
+   {
+    "abs_pt": 3.52,
+    "dy": 3.52,
+    "size": 7.0,
+    "text": "Employees"
+   },
+   {
+    "abs_pt": 3.52,
+    "dy": 3.52,
+    "size": 7.0,
+    "text": "340"
+   },
+   {
+    "abs_pt": 3.21,
+    "dy": 3.21,
+    "size": 7.0,
+    "text": "Exports to"
+   },
+   {
+    "abs_pt": 3.21,
+    "dy": 3.21,
+    "size": 7.0,
+    "text": "9 countries"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": 2.91,
+    "size": 7.0,
+    "text": "Trade partners"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": 2.91,
+    "size": 7.0,
+    "text": "612"
+   },
+   {
+    "abs_pt": 2.6,
+    "dy": 2.6,
+    "size": 7.0,
+    "text": "Warranty rate"
+   },
+   {
+    "abs_pt": 2.6,
+    "dy": 2.6,
+    "size": 7.0,
+    "text": "0.4% of units"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796363578"
 }

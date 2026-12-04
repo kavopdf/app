@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/352_certificate_ornate_border.pdf",
-  "render": "/scratch/tmp/lo-one-7mrenkf_/352_certificate_ornate_border.pdf",
+  "render": "/scratch/tmp/lo-one-z6d7wckr/352_certificate_ornate_border.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,10 @@
         "worst_dy": 0.7,
         "med_dx": 0.1,
         "bad_pages": [],
-        "runs_matched": 39
+        "runs_matched": 39,
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -251,5 +254,5 @@
   },
   "document": "352_certificate_ornate_border",
   "source_file": "/scratch/work/p2w/corpus/352_certificate_ornate_border.pdf",
-  "render_file": "/scratch/tmp/lo-one-7mrenkf_/352_certificate_ornate_border.pdf"
+  "render_file": "/scratch/tmp/lo-one-z6d7wckr/352_certificate_ornate_border.pdf"
 }

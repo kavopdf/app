@@ -444,3 +444,39 @@ moved by automation. The exact calls, ids from HEALTH-BRIEF's table:
 
 This pass needed none of them: no cron is known to be paused or wedged, and the one red row is explained
 by an engine commit. This is a missing tool stated plainly, not a decision a person has to make.
+
+## 04 Dec 12:10 IST watchdog - nothing is stopped; the flat row is a second one, and the missing cron tool stands
+
+health.py --stalled exits 0. measure-google moving 226 of 244 (0.1 h), matrix done 244 of 244 with 131
+of 244 on the engine in the tree (0.3 h), classify waiting (13.6 h), fix moving with 7 attempts in 3 h
+(0.6 h), txt moving 220 clean and 16 failing (0.5 h). round.py --phase prints fix, first round of three.
+
+**The previous pass's test resolved in favour of the cron.** That pass predicted that if the gverify
+fire left measure-google at its floor, the :20 cron was not picking up the re-measure. It did pick it
+up: the row reads 226 of 244 at 0.1 h against a floor at the previous pass. measure-google is not
+stopped, and the red row was the engine-commit false alarm it was diagnosed as.
+
+**The trend row did not move for the second day, with the fixer's attempt count beside it.** 03 Dec and
+04 Dec are identical in every column: docx open 136, txt failing 16, google 236, google clean 60. The
+fixer recorded 7 attempts in the last 3 h, so the slot is working and the corpus is not moving. The
+live Google column did move under the row - progress.py --json reads google clean 66 now, against the
+60 the row was written with - so the flat columns are docx open and txt failing only. Two flat rows is
+not the multi-day stall STEP 5 describes; if the next row is flat again the decision is a class
+exhaustion or an approach change, recorded here, not another note.
+
+**Nothing was released and nothing was reopened.** STEP 4 C does not apply: round.py --phase is fix, not
+a finished phase. STEP 4 D was not invoked: the fixer slot's claim is younger than the window round.py
+gates it on, the run started this hour and is inside its report step, and status.py's SILENT is the
+known false-alarm shape for that step. The :10 relay is the mechanism that takes a wedged :50 run, so a
+force-release here would take the slot from a live run.
+
+**This watchdog has no `cron` tool** in its declared tool list, so a paused or zombie cron cannot be
+moved by automation. The exact calls, ids from HEALTH-BRIEF's table:
+
+    cron(action="list")
+    cron(action="pause",  cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+This pass needed none of them, because no stage is stopped. It is a missing tool stated plainly, not a
+decision a person has to make - and it means a cron enabled but not firing, or one left paused, stays
+unobserved by any pass that has only this tool list.

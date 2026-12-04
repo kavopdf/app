@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/371_experience_certificate.pdf",
-  "render": "/scratch/tmp/lo-one-ebb5mjr2/371_experience_certificate.pdf",
+  "render": "/scratch/tmp/lo-one-l0l2pjop/371_experience_certificate.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "17_matched_runs"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -58,7 +58,10 @@
         "worst_dy": 0.1,
         "med_dx": 0.1,
         "bad_pages": [],
-        "runs_matched": 39
+        "runs_matched": 39,
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -253,5 +256,5 @@
   },
   "document": "371_experience_certificate",
   "source_file": "/scratch/work/p2w/corpus/371_experience_certificate.pdf",
-  "render_file": "/scratch/tmp/lo-one-ebb5mjr2/371_experience_certificate.pdf"
+  "render_file": "/scratch/tmp/lo-one-l0l2pjop/371_experience_certificate.pdf"
 }

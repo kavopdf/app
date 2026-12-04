@@ -2,7 +2,7 @@
  "name": "375_attendance_register",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T00:11:32",
+ "at": "2026-12-04T06:31:59",
  "passed": 43,
  "total": 47,
  "failed": [
@@ -18,8 +18,262 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 459
+  "runs_matched": 459,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 459,
+    "n_out": 177,
+    "budget": 23,
+    "every_run_out": false,
+    "worst_pt": 4.04,
+    "worst_over_tolerance": 1.67
+   }
+  ],
+  "n_out": 177,
+  "out_runs": [
+   {
+    "abs_pt": 4.04,
+    "dy": 4.04,
+    "size": 7.0,
+    "text": "Verified by: ____________________   Ware"
+   },
+   {
+    "abs_pt": 3.81,
+    "dy": 3.81,
+    "size": 6.5,
+    "text": "P = present, A = absent, L = leave, W = "
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "Employee"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "1"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "2"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "3"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "4"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "5"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "6"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "7"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "8"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "9"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "10"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "11"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "12"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "13"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "14"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "15"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "16"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "17"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "18"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "19"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "20"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "21"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "22"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "23"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "24"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "25"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "26"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "27"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "28"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "29"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "30"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "31"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "A"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": -3.17,
+    "size": 5.6,
+    "text": "L"
+   },
+   {
+    "abs_pt": 2.83,
+    "dy": 2.83,
+    "size": 5.6,
+    "text": "H. Kaur"
+   },
+   {
+    "abs_pt": 2.83,
+    "dy": 2.83,
+    "size": 5.6,
+    "text": "W"
+   },
+   {
+    "abs_pt": 2.83,
+    "dy": 2.83,
+    "size": 5.6,
+    "text": "L"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796255502"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796363578"
 }

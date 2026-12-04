@@ -2,7 +2,7 @@
  "name": "bank-statement-5-pages",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:14:25",
+ "at": "2026-12-04T06:33:05",
  "passed": 42,
  "total": 47,
  "failed": [
@@ -13,18 +13,298 @@
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": -54.1,
+  "med_dy": -54.6,
   "worst_dy": 350.0,
   "med_dx": 0.1,
   "bad_pages": [
-   0,
    1,
    2,
    3,
    4
   ],
-  "runs_matched": 585
+  "runs_matched": 585,
+  "pages": [
+   {
+    "page": 2,
+    "runs": 117,
+    "n_out": 116,
+    "budget": 6,
+    "every_run_out": false,
+    "worst_pt": 258.47,
+    "worst_over_tolerance": 108.6
+   },
+   {
+    "page": 3,
+    "runs": 117,
+    "n_out": 116,
+    "budget": 6,
+    "every_run_out": false,
+    "worst_pt": 146.32,
+    "worst_over_tolerance": 61.48
+   },
+   {
+    "page": 4,
+    "runs": 117,
+    "n_out": 114,
+    "budget": 6,
+    "every_run_out": false,
+    "worst_pt": 349.97,
+    "worst_over_tolerance": 147.05
+   },
+   {
+    "page": 5,
+    "runs": 117,
+    "n_out": 114,
+    "budget": 6,
+    "every_run_out": false,
+    "worst_pt": 241.07,
+    "worst_over_tolerance": 101.29
+   }
+  ],
+  "n_out": 460,
+  "out_runs": [
+   {
+    "abs_pt": 349.97,
+    "dy": -349.97,
+    "size": 6.8,
+    "text": "IMPS/DR/RAJESH KUMAR/501002345"
+   },
+   {
+    "abs_pt": 258.47,
+    "dy": -258.47,
+    "size": 6.8,
+    "text": "CHQ PAID 441122/SUNRISE FASTENERS"
+   },
+   {
+    "abs_pt": 241.07,
+    "dy": -241.07,
+    "size": 6.8,
+    "text": "GST PAYMENT/CGST/JUL 2026/CHALLAN 4412"
+   },
+   {
+    "abs_pt": 239.07,
+    "dy": -239.07,
+    "size": 6.8,
+    "text": "IMPS CR/MERIDIAN TEXTILES/INV 0907"
+   },
+   {
+    "abs_pt": 149.07,
+    "dy": -149.07,
+    "size": 6.8,
+    "text": "UPI/CR/987654321012/AMAZON PAY/UTIB"
+   },
+   {
+    "abs_pt": 146.57,
+    "dy": -146.57,
+    "size": 6.8,
+    "text": "NEFT DR/EPFO/PF CONTRIBUTION"
+   },
+   {
+    "abs_pt": 146.32,
+    "dy": -146.32,
+    "size": 6.8,
+    "text": "ACH DR/HDFC LIFE INSURANCE/PREM"
+   },
+   {
+    "abs_pt": 130.17,
+    "dy": -130.17,
+    "size": 6.8,
+    "text": "ATM CASH WDL/MUMBAI BANDRA/4412"
+   },
+   {
+    "abs_pt": 128.67,
+    "dy": -128.67,
+    "size": 6.8,
+    "text": "RTGS DR/TRINETRA CHEMICALS/INV 0311"
+   },
+   {
+    "abs_pt": 128.17,
+    "dy": -128.17,
+    "size": 6.8,
+    "text": "INT CR/SAVINGS ACCOUNT/QTRLY"
+   },
+   {
+    "abs_pt": 128.17,
+    "dy": -128.17,
+    "size": 6.8,
+    "text": "NEFT DR/EPFO/PF CONTRIBUTION"
+   },
+   {
+    "abs_pt": 127.67,
+    "dy": -127.67,
+    "size": 6.8,
+    "text": "IMPS CR/MERIDIAN TEXTILES/INV 0907"
+   },
+   {
+    "abs_pt": 127.67,
+    "dy": -127.67,
+    "size": 6.8,
+    "text": "UPI/CR/987654321012/AMAZON PAY/UTIB"
+   },
+   {
+    "abs_pt": 109.77,
+    "dy": -109.77,
+    "size": 6.8,
+    "text": "IMPS/DR/RAJESH KUMAR/501002345"
+   },
+   {
+    "abs_pt": 93.87,
+    "dy": -93.87,
+    "size": 6.8,
+    "text": "23/07/2026"
+   },
+   {
+    "abs_pt": 93.37,
+    "dy": -93.37,
+    "size": 6.8,
+    "text": "UPI/CR/987654321012/AMAZON PAY/UTIB"
+   },
+   {
+    "abs_pt": 92.87,
+    "dy": -92.87,
+    "size": 6.8,
+    "text": "ACH DR/HDFC LIFE INSURANCE/PREM"
+   },
+   {
+    "abs_pt": 75.47,
+    "dy": -75.47,
+    "size": 6.8,
+    "text": "UPI/DR/112233445566/JIO RECHARGE"
+   },
+   {
+    "abs_pt": 73.97,
+    "dy": -73.97,
+    "size": 6.8,
+    "text": "UPI/DR/412345678901/SWIGGY/YESB"
+   },
+   {
+    "abs_pt": 57.07,
+    "dy": -57.07,
+    "size": 6.8,
+    "text": "Date"
+   },
+   {
+    "abs_pt": 57.07,
+    "dy": -57.07,
+    "size": 6.8,
+    "text": "Narration"
+   },
+   {
+    "abs_pt": 57.07,
+    "dy": -57.07,
+    "size": 6.8,
+    "text": "Withdrawal (Dr)"
+   },
+   {
+    "abs_pt": 57.07,
+    "dy": -57.07,
+    "size": 6.8,
+    "text": "Deposit (Cr)"
+   },
+   {
+    "abs_pt": 57.07,
+    "dy": -57.07,
+    "size": 6.8,
+    "text": "Balance"
+   },
+   {
+    "abs_pt": 57.07,
+    "dy": -57.07,
+    "size": 6.8,
+    "text": "26/07/2026"
+   },
+   {
+    "abs_pt": 57.07,
+    "dy": -57.07,
+    "size": 6.8,
+    "text": "1,79,012.31"
+   },
+   {
+    "abs_pt": 57.07,
+    "dy": -57.07,
+    "size": 6.8,
+    "text": "8,68,559.50"
+   },
+   {
+    "abs_pt": 57.07,
+    "dy": -57.07,
+    "size": 6.8,
+    "text": "03/05/2026"
+   },
+   {
+    "abs_pt": 57.07,
+    "dy": -57.07,
+    "size": 6.8,
+    "text": "UPI/DR/412345678901/SWIGGY/YESB"
+   },
+   {
+    "abs_pt": 57.07,
+    "dy": -57.07,
+    "size": 6.8,
+    "text": "3,46,814.32"
+   },
+   {
+    "abs_pt": 57.07,
+    "dy": -57.07,
+    "size": 6.8,
+    "text": "12,15,373.82"
+   },
+   {
+    "abs_pt": 57.07,
+    "dy": -57.07,
+    "size": 6.8,
+    "text": "Date"
+   },
+   {
+    "abs_pt": 57.07,
+    "dy": -57.07,
+    "size": 6.8,
+    "text": "Narration"
+   },
+   {
+    "abs_pt": 57.07,
+    "dy": -57.07,
+    "size": 6.8,
+    "text": "Withdrawal (Dr)"
+   },
+   {
+    "abs_pt": 57.07,
+    "dy": -57.07,
+    "size": 6.8,
+    "text": "Deposit (Cr)"
+   },
+   {
+    "abs_pt": 57.07,
+    "dy": -57.07,
+    "size": 6.8,
+    "text": "Balance"
+   },
+   {
+    "abs_pt": 57.07,
+    "dy": -57.07,
+    "size": 6.8,
+    "text": "UPI/CR/987654321012/AMAZON PAY/UTIB"
+   },
+   {
+    "abs_pt": 57.07,
+    "dy": -57.07,
+    "size": 6.8,
+    "text": "3,43,648.44"
+   },
+   {
+    "abs_pt": 57.07,
+    "dy": -57.07,
+    "size": 6.8,
+    "text": "27,03,800.99"
+   },
+   {
+    "abs_pt": 57.07,
+    "dy": -57.07,
+    "size": 6.8,
+    "text": "12/06/2026"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796363578"
 }

@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/311_fir_police_form.pdf",
-  "render": "/scratch/tmp/lo-one-7so3y9d9/311_fir_police_form.pdf",
+  "render": "/scratch/tmp/lo-one-lmg544_c/311_fir_police_form.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,171 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 72
+        "runs_matched": 72,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 72,
+            "n_out": 25,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 4.0,
+            "worst_over_tolerance": 1.71
+          }
+        ],
+        "n_out": 25,
+        "out_runs": [
+          {
+            "abs_pt": 4.0,
+            "dy": -4.0,
+            "size": 8.0,
+            "text": "7. Brief facts of the case"
+          },
+          {
+            "abs_pt": 4.0,
+            "dy": -4.0,
+            "size": 8.0,
+            "text": "The complainant states that on 17/03/202"
+          },
+          {
+            "abs_pt": 4.0,
+            "dy": -4.0,
+            "size": 8.0,
+            "text": "morning he found the shutter lock broken"
+          },
+          {
+            "abs_pt": 4.0,
+            "dy": -4.0,
+            "size": 8.0,
+            "text": "available for the period."
+          },
+          {
+            "abs_pt": 3.95,
+            "dy": -3.95,
+            "size": 7.5,
+            "text": "3"
+          },
+          {
+            "abs_pt": 3.95,
+            "dy": -3.95,
+            "size": 7.5,
+            "text": "Cash"
+          },
+          {
+            "abs_pt": 3.95,
+            "dy": -3.95,
+            "size": 7.5,
+            "text": "-"
+          },
+          {
+            "abs_pt": 3.95,
+            "dy": -3.95,
+            "size": 7.5,
+            "text": "-"
+          },
+          {
+            "abs_pt": 3.95,
+            "dy": -3.95,
+            "size": 7.5,
+            "text": "12,500"
+          },
+          {
+            "abs_pt": 3.9,
+            "dy": -3.9,
+            "size": 6.5,
+            "text": "Signature / thumb impression of informan"
+          },
+          {
+            "abs_pt": 3.45,
+            "dy": -3.45,
+            "size": 7.5,
+            "text": "2"
+          },
+          {
+            "abs_pt": 3.45,
+            "dy": -3.45,
+            "size": 7.5,
+            "text": "Mobile phone"
+          },
+          {
+            "abs_pt": 3.45,
+            "dy": -3.45,
+            "size": 7.5,
+            "text": "Samsung S23"
+          },
+          {
+            "abs_pt": 3.45,
+            "dy": -3.45,
+            "size": 7.5,
+            "text": "IMEI 351234567890123"
+          },
+          {
+            "abs_pt": 3.45,
+            "dy": -3.45,
+            "size": 7.5,
+            "text": "62,000"
+          },
+          {
+            "abs_pt": 2.95,
+            "dy": -2.95,
+            "size": 7.5,
+            "text": "1"
+          },
+          {
+            "abs_pt": 2.95,
+            "dy": -2.95,
+            "size": 7.5,
+            "text": "Laptop"
+          },
+          {
+            "abs_pt": 2.95,
+            "dy": -2.95,
+            "size": 7.5,
+            "text": "Dell Latitude 5440"
+          },
+          {
+            "abs_pt": 2.95,
+            "dy": -2.95,
+            "size": 7.5,
+            "text": "SN-4471A91B"
+          },
+          {
+            "abs_pt": 2.95,
+            "dy": -2.95,
+            "size": 7.5,
+            "text": "78,000"
+          },
+          {
+            "abs_pt": 2.8,
+            "dy": -2.8,
+            "size": 8.0,
+            "text": "6. Details of property stolen"
+          },
+          {
+            "abs_pt": 2.75,
+            "dy": -2.75,
+            "size": 7.5,
+            "text": "ID document"
+          },
+          {
+            "abs_pt": 2.75,
+            "dy": -2.75,
+            "size": 7.5,
+            "text": "Aadhaar ending 4471"
+          },
+          {
+            "abs_pt": 2.75,
+            "dy": -2.75,
+            "size": 7.5,
+            "text": "Passport No."
+          },
+          {
+            "abs_pt": 2.75,
+            "dy": -2.75,
+            "size": 7.5,
+            "text": "-"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -280,5 +444,5 @@
   },
   "document": "311_fir_police_form",
   "source_file": "/scratch/work/p2w/corpus/311_fir_police_form.pdf",
-  "render_file": "/scratch/tmp/lo-one-7so3y9d9/311_fir_police_form.pdf"
+  "render_file": "/scratch/tmp/lo-one-lmg544_c/311_fir_police_form.pdf"
 }

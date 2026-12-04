@@ -2,7 +2,7 @@
  "name": "legal-indian-court-03",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T03:22:28",
+ "at": "2026-12-04T06:34:21",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -38,8 +38,251 @@
     "worst_pt": 41.21,
     "worst_over_tolerance": 13.74
    }
+  ],
+  "n_out": 59,
+  "out_runs": [
+   {
+    "abs_pt": 41.21,
+    "dy": -41.21,
+    "size": 13.0,
+    "text": "IN THE HIGH COURT OF DELHI AT NEW DELHI"
+   },
+   {
+    "abs_pt": 41.05,
+    "dy": -41.05,
+    "size": 11.5,
+    "text": "ORDINARY ORIGINAL CIVIL JURISDICTION"
+   },
+   {
+    "abs_pt": 40.91,
+    "dy": -40.91,
+    "size": 11.5,
+    "text": "CS(OS) No. 1284 of 2024"
+   },
+   {
+    "abs_pt": 40.88,
+    "dy": -40.88,
+    "size": 8.5,
+    "text": "1"
+   },
+   {
+    "abs_pt": 40.75,
+    "dy": -40.75,
+    "size": 8.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 40.62,
+    "dy": -40.62,
+    "size": 8.5,
+    "text": "3"
+   },
+   {
+    "abs_pt": 40.37,
+    "dy": -40.37,
+    "size": 8.5,
+    "text": "4"
+   },
+   {
+    "abs_pt": 40.37,
+    "dy": -40.37,
+    "size": 11.5,
+    "text": "(a) decree the suit in favour of the Pla"
+   },
+   {
+    "abs_pt": 40.33,
+    "dy": -40.33,
+    "size": 8.5,
+    "text": "5"
+   },
+   {
+    "abs_pt": 40.13,
+    "dy": -40.13,
+    "size": 11.5,
+    "text": "subject matter is pending between the pa"
+   },
+   {
+    "abs_pt": 40.08,
+    "dy": -40.08,
+    "size": 8.5,
+    "text": "6"
+   },
+   {
+    "abs_pt": 40.08,
+    "dy": -40.08,
+    "size": 11.5,
+    "text": "(b) award costs of the suit; and"
+   },
+   {
+    "abs_pt": 40.0,
+    "dy": -40.0,
+    "size": 11.5,
+    "text": "PRAYER"
+   },
+   {
+    "abs_pt": 39.92,
+    "dy": -39.92,
+    "size": 8.5,
+    "text": "7"
+   },
+   {
+    "abs_pt": 39.92,
+    "dy": -39.92,
+    "size": 11.5,
+    "text": "(c) pass such further or other orders as"
+   },
+   {
+    "abs_pt": 39.88,
+    "dy": -39.88,
+    "size": 8.5,
+    "text": "8"
+   },
+   {
+    "abs_pt": 39.87,
+    "dy": -39.87,
+    "size": 11.5,
+    "text": "In the premises aforesaid, it is most re"
+   },
+   {
+    "abs_pt": 39.78,
+    "dy": -39.78,
+    "size": 8.5,
+    "text": "9"
+   },
+   {
+    "abs_pt": 39.78,
+    "dy": -39.78,
+    "size": 11.5,
+    "text": "Plaintiff"
+   },
+   {
+    "abs_pt": 39.58,
+    "dy": -39.58,
+    "size": 11.5,
+    "text": "together with pendente lite and future i"
+   },
+   {
+    "abs_pt": 39.57,
+    "dy": -39.57,
+    "size": 8.5,
+    "text": "32"
+   },
+   {
+    "abs_pt": 39.56,
+    "dy": -39.56,
+    "size": 8.5,
+    "text": "31"
+   },
+   {
+    "abs_pt": 39.55,
+    "dy": -39.55,
+    "size": 8.5,
+    "text": "30"
+   },
+   {
+    "abs_pt": 39.53,
+    "dy": -39.53,
+    "size": 8.5,
+    "text": "29"
+   },
+   {
+    "abs_pt": 39.52,
+    "dy": -39.52,
+    "size": 8.5,
+    "text": "28"
+   },
+   {
+    "abs_pt": 39.51,
+    "dy": -39.51,
+    "size": 8.5,
+    "text": "27"
+   },
+   {
+    "abs_pt": 39.49,
+    "dy": -39.49,
+    "size": 8.5,
+    "text": "26"
+   },
+   {
+    "abs_pt": 39.48,
+    "dy": -39.48,
+    "size": 8.5,
+    "text": "10"
+   },
+   {
+    "abs_pt": 39.48,
+    "dy": -39.48,
+    "size": 8.5,
+    "text": "25"
+   },
+   {
+    "abs_pt": 39.48,
+    "dy": -39.48,
+    "size": 11.5,
+    "text": "Through Counsel"
+   },
+   {
+    "abs_pt": 39.47,
+    "dy": -39.47,
+    "size": 8.5,
+    "text": "24"
+   },
+   {
+    "abs_pt": 39.45,
+    "dy": -39.45,
+    "size": 8.5,
+    "text": "23"
+   },
+   {
+    "abs_pt": 39.44,
+    "dy": -39.44,
+    "size": 8.5,
+    "text": "22"
+   },
+   {
+    "abs_pt": 39.42,
+    "dy": -39.42,
+    "size": 8.5,
+    "text": "33"
+   },
+   {
+    "abs_pt": 39.42,
+    "dy": -39.42,
+    "size": 8.5,
+    "text": "21"
+   },
+   {
+    "abs_pt": 39.41,
+    "dy": -39.41,
+    "size": 8.5,
+    "text": "20"
+   },
+   {
+    "abs_pt": 39.4,
+    "dy": -39.4,
+    "size": 8.5,
+    "text": "19"
+   },
+   {
+    "abs_pt": 39.38,
+    "dy": -39.38,
+    "size": 8.5,
+    "text": "18"
+   },
+   {
+    "abs_pt": 39.37,
+    "dy": -39.37,
+    "size": 8.5,
+    "text": "17"
+   },
+   {
+    "abs_pt": 39.36,
+    "dy": -39.36,
+    "size": 8.5,
+    "text": "16"
+   }
   ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "391531-1796266945"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796363578"
 }

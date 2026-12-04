@@ -2,7 +2,7 @@
  "name": "404_sudoku_grid",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T00:16:03",
+ "at": "2026-12-04T06:32:14",
  "passed": 43,
  "total": 47,
  "failed": [
@@ -18,8 +18,112 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 33
+  "runs_matched": 33,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 33,
+    "n_out": 15,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 8.92,
+    "worst_over_tolerance": 3.64
+   }
+  ],
+  "n_out": 15,
+  "out_runs": [
+   {
+    "abs_pt": 8.92,
+    "dy": 8.92,
+    "size": 7.0,
+    "text": "Difficulty: medium | Puzzle no. 4471 | A"
+   },
+   {
+    "abs_pt": 7.03,
+    "dy": -7.03,
+    "size": 18.0,
+    "text": "5"
+   },
+   {
+    "abs_pt": 7.03,
+    "dy": -7.03,
+    "size": 18.0,
+    "text": "3"
+   },
+   {
+    "abs_pt": 7.03,
+    "dy": -7.03,
+    "size": 18.0,
+    "text": "7"
+   },
+   {
+    "abs_pt": 6.97,
+    "dy": 6.97,
+    "size": 18.0,
+    "text": "8"
+   },
+   {
+    "abs_pt": 6.97,
+    "dy": 6.97,
+    "size": 18.0,
+    "text": "7"
+   },
+   {
+    "abs_pt": 6.97,
+    "dy": 6.97,
+    "size": 18.0,
+    "text": "9"
+   },
+   {
+    "abs_pt": 5.28,
+    "dy": -5.28,
+    "size": 18.0,
+    "text": "6"
+   },
+   {
+    "abs_pt": 5.28,
+    "dy": -5.28,
+    "size": 18.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 5.28,
+    "dy": -5.28,
+    "size": 18.0,
+    "text": "9"
+   },
+   {
+    "abs_pt": 5.28,
+    "dy": -5.28,
+    "size": 18.0,
+    "text": "5"
+   },
+   {
+    "abs_pt": 5.22,
+    "dy": 5.22,
+    "size": 18.0,
+    "text": "4"
+   },
+   {
+    "abs_pt": 5.22,
+    "dy": 5.22,
+    "size": 18.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 5.22,
+    "dy": 5.22,
+    "size": 18.0,
+    "text": "9"
+   },
+   {
+    "abs_pt": 5.22,
+    "dy": 5.22,
+    "size": 18.0,
+    "text": "5"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796255502"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796363578"
 }
