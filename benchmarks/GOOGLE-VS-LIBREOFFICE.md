@@ -60,18 +60,3 @@ Same source PDF, same instrument. Only the renderer differs.
 
 * `14_filled_shapes` - 4 documents
 
-## What carries the checks where only one renderer is clean
-
-Both halves above are on the same engine, so a row where one renderer fails 0 and the
-other fails more names a construct that renderer drops. The table gives one row in each
-direction:
-
-* `31_pages_lost_their_text` - LibreOffice 0, Google 1. A construct LibreOffice honours and Google drops.
-* `14_filled_shapes` - LibreOffice 4, Google 0. The reverse: Google honours it, LibreOffice does not.
-
-Every other check in the table is failed by at least one renderer or by both, and the count
-is the count in the row - nothing here is inferred from a single document.
-
-This table is the instrument, not the fix. Every number in it is printed by
-`python3 tools/p2w-bench/gverify.py --matrix` from the committed results in
-`benchmarks/gverify/` and `benchmarks/gverify-lo/`; the prose sections are derived from those rows.
