@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/eq-fraction-03.pdf",
-  "render": "/scratch/tmp/lo-one-4b64alk5/eq-fraction-03.pdf",
+  "render": "/scratch/tmp/lo-one-8mlgefn6/eq-fraction-03.pdf",
   "passed": 34,
   "total": 42,
   "failed": [
@@ -13,7 +13,7 @@
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "ffc0602ac3221d26",
+  "engine": "ea8e0248e6d72c51",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -62,7 +62,7 @@
       "ok": false,
       "detail": {
         "med_dy": 0.1,
-        "worst_dy": 29.2,
+        "worst_dy": 61.5,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -72,24 +72,18 @@
           {
             "page": 1,
             "runs": 137,
-            "n_out": 40,
+            "n_out": 41,
             "budget": 7,
             "every_run_out": false,
-            "worst_pt": 29.23,
-            "worst_over_tolerance": 10.44
+            "worst_pt": 61.5,
+            "worst_over_tolerance": 21.96
           }
         ],
-        "n_out": 40,
+        "n_out": 41,
         "out_runs": [
           {
-            "abs_pt": 29.23,
-            "dy": 29.23,
-            "size": 8.0,
-            "text": "3"
-          },
-          {
-            "abs_pt": 28.4,
-            "dy": 28.4,
+            "abs_pt": 61.5,
+            "dy": 61.5,
             "size": 8.0,
             "text": "3"
           },
@@ -142,10 +136,22 @@
             "text": "(3)"
           },
           {
+            "abs_pt": 13.66,
+            "dy": 13.66,
+            "size": 10.9,
+            "text": "a"
+          },
+          {
             "abs_pt": 13.64,
             "dy": 13.64,
             "size": 8.0,
             "text": "1"
+          },
+          {
+            "abs_pt": 13.62,
+            "dy": 13.62,
+            "size": 8.0,
+            "text": "0"
           },
           {
             "abs_pt": 13.61,
@@ -208,14 +214,20 @@
             "text": "b"
           },
           {
+            "abs_pt": 13.57,
+            "dy": 13.57,
+            "size": 10.9,
+            "text": "b"
+          },
+          {
             "abs_pt": 13.56,
             "dy": 13.56,
             "size": 10.9,
             "text": "a"
           },
           {
-            "abs_pt": 13.56,
-            "dy": 13.56,
+            "abs_pt": 13.55,
+            "dy": 13.55,
             "size": 10.9,
             "text": "a"
           },
@@ -241,6 +253,12 @@
             "abs_pt": 13.54,
             "dy": 13.54,
             "size": 8.0,
+            "text": "3"
+          },
+          {
+            "abs_pt": 13.54,
+            "dy": 13.54,
+            "size": 8.0,
             "text": "2"
           },
           {
@@ -259,37 +277,25 @@
             "abs_pt": 13.52,
             "dy": 13.52,
             "size": 8.0,
-            "text": "0"
+            "text": "1"
           },
           {
             "abs_pt": 13.52,
             "dy": 13.52,
             "size": 8.0,
-            "text": "1"
-          },
-          {
-            "abs_pt": 13.47,
-            "dy": 13.47,
-            "size": 10.9,
-            "text": "a"
-          },
-          {
-            "abs_pt": 13.47,
-            "dy": 13.47,
-            "size": 10.9,
-            "text": "b"
-          },
-          {
-            "abs_pt": 13.45,
-            "dy": 13.45,
-            "size": 10.9,
-            "text": "a"
-          },
-          {
-            "abs_pt": 13.42,
-            "dy": 13.42,
-            "size": 8.0,
             "text": "2"
+          },
+          {
+            "abs_pt": 13.47,
+            "dy": 13.47,
+            "size": 10.9,
+            "text": "a"
+          },
+          {
+            "abs_pt": 12.62,
+            "dy": 12.62,
+            "size": 10.9,
+            "text": " +"
           },
           {
             "abs_pt": 12.62,
@@ -304,22 +310,16 @@
             "text": " +"
           },
           {
-            "abs_pt": 12.52,
-            "dy": 12.52,
-            "size": 10.9,
-            "text": " +"
+            "abs_pt": 12.27,
+            "dy": -12.27,
+            "size": 8.0,
+            "text": "3"
           },
           {
             "abs_pt": 8.47,
             "dy": 8.47,
             "size": 10.9,
             "text": "a"
-          },
-          {
-            "abs_pt": 8.47,
-            "dy": 8.47,
-            "size": 10.9,
-            "text": "ad"
           }
         ]
       }
@@ -419,7 +419,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 93,
+      "render": 91,
       "ok": true
     },
     "44_header_footer": {
@@ -439,7 +439,7 @@
     },
     "47_margins": {
       "source": 0.2,
-      "render": 47,
+      "render": 49,
       "ok": false
     },
     "48_image_area": {
@@ -514,12 +514,12 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.2,
-      "worst_unregistered": 47,
+      "worst_unregistered": 49,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 47,
+          "unregistered": 49,
           "worst_pt": 234.0
         }
       ]
@@ -527,5 +527,5 @@
   },
   "document": "eq-fraction-03",
   "source_file": "/scratch/work/p2w/corpus/eq-fraction-03.pdf",
-  "render_file": "/scratch/tmp/lo-one-4b64alk5/eq-fraction-03.pdf"
+  "render_file": "/scratch/tmp/lo-one-8mlgefn6/eq-fraction-03.pdf"
 }

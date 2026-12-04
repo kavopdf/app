@@ -1,19 +1,22 @@
 {
   "source": "/scratch/work/p2w/corpus/eq-inline-01.pdf",
-  "render": "/scratch/tmp/lo-one-4vz746jk/eq-inline-01.pdf",
-  "passed": 34,
+  "render": "/scratch/tmp/lo-one-qapttxbv/eq-inline-01.pdf",
+  "passed": 31,
   "total": 42,
   "failed": [
     "04_chars_missing",
     "05_chars_extra",
+    "17_matched_runs",
+    "18_displacement",
     "26_text_overlap",
     "34c_span_weight_match",
+    "36_underline_rules",
     "37_super_subscript",
     "43_within_10pt_x",
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "070054f9fae91c57",
+  "engine": "ea8e0248e6d72c51",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -23,7 +26,7 @@
     },
     "04_chars_missing": {
       "source": 0,
-      "render": 1,
+      "render": 28,
       "ok": false
     },
     "05_chars_extra": {
@@ -53,22 +56,113 @@
     },
     "17_matched_runs": {
       "source": 252,
-      "render": 228,
-      "ok": true
+      "render": 220,
+      "ok": false
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.1,
-        "worst_dy": 0.8,
+        "med_dy": 0.0,
+        "worst_dy": 5.2,
         "med_dx": 0.1,
-        "bad_pages": [],
-        "runs_matched": 228,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "bad_pages": [
+          0
+        ],
+        "runs_matched": 220,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 220,
+            "n_out": 13,
+            "budget": 11,
+            "every_run_out": false,
+            "worst_pt": 5.24,
+            "worst_over_tolerance": 1.87
+          }
+        ],
+        "n_out": 13,
+        "out_runs": [
+          {
+            "abs_pt": 5.24,
+            "dy": 5.24,
+            "size": 8.0,
+            "text": "3"
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": 4.98,
+            "size": 8.0,
+            "text": "4"
+          },
+          {
+            "abs_pt": 4.96,
+            "dy": 4.96,
+            "size": 8.0,
+            "text": "1"
+          },
+          {
+            "abs_pt": 4.93,
+            "dy": 4.93,
+            "size": 8.0,
+            "text": "1"
+          },
+          {
+            "abs_pt": 4.63,
+            "dy": 4.63,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 4.63,
+            "dy": 4.63,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 4.56,
+            "dy": 4.56,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 4.3,
+            "dy": 4.3,
+            "size": 8.0,
+            "text": "1"
+          },
+          {
+            "abs_pt": 4.0,
+            "dy": 4.0,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 8.0,
+            "text": "\u2212"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 8.0,
+            "text": "2"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -83,12 +177,12 @@
     },
     "26_text_overlap": {
       "source": 2,
-      "render": 12,
+      "render": 9,
       "ok": false,
       "detail": {
         "wrap": 2,
-        "line_on_line": 6,
-        "anchored": 4
+        "line_on_line": 7,
+        "anchored": 0
       }
     },
     "27_text_off_page": {
@@ -133,8 +227,8 @@
     },
     "36_underline_rules": {
       "source": 4,
-      "render": 5,
-      "ok": true
+      "render": 1,
+      "ok": false
     },
     "37_super_subscript": {
       "source": [
@@ -166,7 +260,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 88,
+      "render": 86,
       "ok": false
     },
     "44_header_footer": {
@@ -176,7 +270,7 @@
     },
     "45_char_accuracy": {
       "source": 100,
-      "render": 100,
+      "render": 97,
       "ok": true
     },
     "46_text_crossing_rule": {
@@ -185,8 +279,8 @@
       "ok": true
     },
     "47_margins": {
-      "source": 3.1,
-      "render": 133,
+      "source": 3.5,
+      "render": 138,
       "ok": false
     },
     "48_image_area": {
@@ -260,19 +354,19 @@
   },
   "detail": {
     "47_margins": {
-      "worst_median_pt": 3.1,
-      "worst_unregistered": 133,
+      "worst_median_pt": 3.5,
+      "worst_unregistered": 138,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 133,
-          "worst_pt": 166.9
+          "unregistered": 138,
+          "worst_pt": 169.8
         }
       ]
     }
   },
   "document": "eq-inline-01",
   "source_file": "/scratch/work/p2w/corpus/eq-inline-01.pdf",
-  "render_file": "/scratch/tmp/lo-one-4vz746jk/eq-inline-01.pdf"
+  "render_file": "/scratch/tmp/lo-one-qapttxbv/eq-inline-01.pdf"
 }

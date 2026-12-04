@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/Account_Opening_Form_Fillable_filled.pdf",
-  "render": "/scratch/tmp/lo-one-itibivws/Account_Opening_Form_Fillable_filled.pdf",
+  "render": "/scratch/tmp/lo-one-3pt4mufx/Account_Opening_Form_Fillable_filled.pdf",
   "passed": 21,
   "total": 47,
   "failed": [
@@ -31,7 +31,7 @@
     "65_table_span_down",
     "66_table_cell_width"
   ],
-  "engine": "ffc0602ac3221d26",
+  "engine": "ea8e0248e6d72c51",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -41,12 +41,12 @@
     },
     "04_chars_missing": {
       "source": 0,
-      "render": 131,
+      "render": 127,
       "ok": false
     },
     "05_chars_extra": {
       "source": 0,
-      "render": 2580,
+      "render": 2581,
       "ok": false
     },
     "08_image_count": {
@@ -71,7 +71,7 @@
     },
     "17_matched_runs": {
       "source": 1358,
-      "render": 273,
+      "render": 278,
       "ok": false
     },
     "18_displacement": {
@@ -93,16 +93,16 @@
           7,
           8
         ],
-        "runs_matched": 273,
+        "runs_matched": 278,
         "pages": [
           {
             "page": 1,
-            "runs": 206,
-            "n_out": 205,
+            "runs": 211,
+            "n_out": 210,
             "budget": 11,
             "every_run_out": false,
-            "worst_pt": 501.03,
-            "worst_over_tolerance": 238.59
+            "worst_pt": 500.93,
+            "worst_over_tolerance": 238.54
           },
           {
             "page": 2,
@@ -159,7 +159,7 @@
             "worst_over_tolerance": 3.14
           }
         ],
-        "n_out": 271,
+        "n_out": 276,
         "out_runs": [
           {
             "abs_pt": 676.38,
@@ -222,8 +222,8 @@
             "text": "1.   "
           },
           {
-            "abs_pt": 501.03,
-            "dy": 501.03,
+            "abs_pt": 500.93,
+            "dy": 500.93,
             "size": 6.0,
             "text": "Others"
           },
@@ -282,86 +282,98 @@
             "text": "D"
           },
           {
-            "abs_pt": 322.03,
-            "dy": 322.03,
+            "abs_pt": 322.14,
+            "dy": 322.14,
+            "size": 10.4,
+            "text": "3"
+          },
+          {
+            "abs_pt": 321.93,
+            "dy": 321.93,
             "size": 6.0,
             "text": "E"
           },
           {
-            "abs_pt": 304.11,
-            "dy": 304.11,
+            "abs_pt": 317.55,
+            "dy": 317.55,
+            "size": 10.4,
+            "text": "3"
+          },
+          {
+            "abs_pt": 304.01,
+            "dy": 304.01,
             "size": 6.0,
             "text": "N"
           },
           {
-            "abs_pt": 304.11,
-            "dy": 304.11,
+            "abs_pt": 304.01,
+            "dy": 304.01,
             "size": 6.0,
             "text": "E"
           },
           {
-            "abs_pt": 285.93,
-            "dy": 285.93,
+            "abs_pt": 285.83,
+            "dy": 285.83,
             "size": 6.0,
             "text": "M"
           },
           {
-            "abs_pt": 285.93,
-            "dy": 285.93,
+            "abs_pt": 285.83,
+            "dy": 285.83,
             "size": 6.0,
             "text": "A"
           },
           {
-            "abs_pt": 285.93,
-            "dy": 285.93,
+            "abs_pt": 285.83,
+            "dy": 285.83,
             "size": 6.0,
             "text": "S"
           },
           {
-            "abs_pt": 285.93,
-            "dy": 285.93,
+            "abs_pt": 285.83,
+            "dy": 285.83,
             "size": 6.0,
             "text": "T"
           },
           {
-            "abs_pt": 285.93,
-            "dy": 285.93,
+            "abs_pt": 285.83,
+            "dy": 285.83,
             "size": 6.0,
             "text": "N"
           },
           {
-            "abs_pt": 285.93,
-            "dy": 285.93,
+            "abs_pt": 285.83,
+            "dy": 285.83,
             "size": 6.0,
             "text": "A"
           },
           {
-            "abs_pt": 285.78,
-            "dy": 285.78,
+            "abs_pt": 285.68,
+            "dy": 285.68,
             "size": 6.0,
             "text": "Others"
           },
           {
-            "abs_pt": 278.31,
-            "dy": 278.31,
+            "abs_pt": 278.21,
+            "dy": 278.21,
             "size": 6.0,
             "text": "M"
           },
           {
-            "abs_pt": 260.13,
-            "dy": 260.13,
+            "abs_pt": 260.03,
+            "dy": 260.03,
             "size": 6.0,
             "text": "F"
           },
           {
-            "abs_pt": 260.13,
-            "dy": 260.13,
+            "abs_pt": 260.03,
+            "dy": 260.03,
             "size": 6.0,
             "text": "E"
           },
           {
-            "abs_pt": 260.13,
-            "dy": 260.13,
+            "abs_pt": 260.03,
+            "dy": 260.03,
             "size": 6.0,
             "text": "E"
           },
@@ -378,8 +390,8 @@
             "text": "M"
           },
           {
-            "abs_pt": 216.48,
-            "dy": 216.48,
+            "abs_pt": 216.38,
+            "dy": 216.38,
             "size": 6.0,
             "text": "A"
           },
@@ -388,18 +400,6 @@
             "dy": 209.48,
             "size": 10.0,
             "text": "4 "
-          },
-          {
-            "abs_pt": 207.88,
-            "dy": 207.88,
-            "size": 10.0,
-            "text": "3 "
-          },
-          {
-            "abs_pt": 206.38,
-            "dy": 206.38,
-            "size": 10.0,
-            "text": "2 "
           }
         ]
       }
@@ -441,7 +441,7 @@
     },
     "34a_span_size_match": {
       "source": 100,
-      "render": 3,
+      "render": 5,
       "ok": false
     },
     "34b_span_colour_match": {
@@ -451,7 +451,7 @@
     },
     "34c_span_weight_match": {
       "source": 100,
-      "render": 90,
+      "render": 91,
       "ok": true
     },
     "35_rotation": {
@@ -461,7 +461,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 45,
+      "render": 40,
       "ok": true
     },
     "37_super_subscript": {
@@ -514,7 +514,7 @@
     },
     "47_margins": {
       "source": 92.6,
-      "render": 61,
+      "render": 65,
       "ok": false
     },
     "48_image_area": {
@@ -545,13 +545,13 @@
     },
     "52_outline": {
       "source": 0,
-      "render": 9,
+      "render": 14,
       "ok": true,
-      "detail": "source has no outline; render adds 9 entries (not scored)"
+      "detail": "source has no outline; render adds 14 entries (not scored)"
     },
     "53_embedded_faces": {
       "source": 5,
-      "render": 3,
+      "render": 4,
       "ok": false
     },
     "54_image_dpi": {
@@ -614,7 +614,7 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 92.6,
-      "worst_unregistered": 61,
+      "worst_unregistered": 65,
       "margin_bad": [
         {
           "page": 9,
@@ -625,7 +625,7 @@
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 61,
+          "unregistered": 65,
           "worst_pt": 444.4
         },
         {
@@ -658,5 +658,5 @@
   },
   "document": "Account_Opening_Form_Fillable_filled",
   "source_file": "/scratch/work/p2w/corpus/Account_Opening_Form_Fillable_filled.pdf",
-  "render_file": "/scratch/tmp/lo-one-itibivws/Account_Opening_Form_Fillable_filled.pdf"
+  "render_file": "/scratch/tmp/lo-one-3pt4mufx/Account_Opening_Form_Fillable_filled.pdf"
 }

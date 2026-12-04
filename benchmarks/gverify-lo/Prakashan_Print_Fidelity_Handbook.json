@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
-  "render": "/scratch/tmp/lo-one-ijcjvjs9/Prakashan_Print_Fidelity_Handbook.pdf",
+  "render": "/scratch/tmp/lo-one-me83578l/Prakashan_Print_Fidelity_Handbook.pdf",
   "passed": 26,
   "total": 47,
   "failed": [
@@ -26,7 +26,7 @@
     "59_shape_anchor",
     "60_text_column_right_edge"
   ],
-  "engine": "ffc0602ac3221d26",
+  "engine": "ea8e0248e6d72c51",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -66,7 +66,7 @@
     },
     "17_matched_runs": {
       "source": 1110,
-      "render": 808,
+      "render": 810,
       "ok": false
     },
     "18_displacement": {
@@ -87,7 +87,7 @@
           8,
           9
         ],
-        "runs_matched": 808,
+        "runs_matched": 810,
         "pages": [
           {
             "page": 1,
@@ -410,11 +410,11 @@
     },
     "26_text_overlap": {
       "source": 35,
-      "render": 67,
+      "render": 63,
       "ok": false,
       "detail": {
-        "wrap": 4,
-        "line_on_line": 54,
+        "wrap": 3,
+        "line_on_line": 51,
         "anchored": 9
       }
     },
@@ -460,7 +460,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 16,
+      "render": 11,
       "ok": true
     },
     "37_super_subscript": {
@@ -544,9 +544,9 @@
     },
     "52_outline": {
       "source": 39,
-      "render": 79,
+      "render": 78,
       "ok": false,
-      "detail": "structure differs: 39 -> 79 entries; missing [(1, 'Print FidelityHandbook'), (2, 'Contents'), (2, 'At a glance'), (2, 'Executive summary')]; added [(1, 'This volume exists to be read and to be tested. Every page'), (1, 'PFS-2026-ED1'), (1, 'carries the elements a real printed document needs \u2014'), (1, 'running heads, folios, multi-column text, a merged table,')]"
+      "detail": "structure differs: 39 -> 78 entries; missing [(1, 'Print FidelityHandbook'), (2, 'Contents'), (2, 'At a glance'), (2, 'Executive summary')]; added [(1, 'This volume exists to be read and to be tested. Every page'), (1, 'PFS-2026-ED1'), (1, 'carries the elements a real printed document needs \u2014'), (1, 'running heads, folios, multi-column text, a merged table,')]"
     },
     "53_embedded_faces": {
       "source": 27,
@@ -634,7 +634,7 @@
         },
         {
           "page": 3,
-          "unregistered": 9,
+          "unregistered": 10,
           "worst_pt": 35.0
         },
         {
@@ -652,5 +652,5 @@
   },
   "document": "Prakashan_Print_Fidelity_Handbook",
   "source_file": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
-  "render_file": "/scratch/tmp/lo-one-ijcjvjs9/Prakashan_Print_Fidelity_Handbook.pdf"
+  "render_file": "/scratch/tmp/lo-one-me83578l/Prakashan_Print_Fidelity_Handbook.pdf"
 }
