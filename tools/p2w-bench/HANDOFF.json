@@ -2,18 +2,6 @@
  "plan": "",
  "notes": [
   {
-   "at": "16:45",
-   "text": "agent landed: 00_pstamp-01 /  -> FINDINGS/00_pstamp-01-STAMP-BLOCKER-DOES-NOT-REPRODUCE-03DEC-fixer.md"
-  },
-  {
-   "at": "16:45",
-   "text": "agent landed: 18_dcensus-01 /  -> FINDINGS/18_dcensus-01-ONE-CHECK-AWAY-CENSUS-03DEC-fixer.md"
-  },
-  {
-   "at": "18:05",
-   "text": "attempt 210 on 18_displacement -> lead"
-  },
-  {
    "at": "18:07",
    "text": "agent deployed: 18_displacement / A - root-cause the table-cell row-fill raise; Google-measure the patch on 3 docs"
   },
@@ -240,34 +228,22 @@
   {
    "at": "05:43",
    "text": "attempt 226 on 18_displacement -> lead"
+  },
+  {
+   "at": "06:58",
+   "text": "attempt 227 on 18_displacement -> lead"
+  },
+  {
+   "at": "06:59",
+   "text": "agent deployed: 18_displacement / A - write the bounded-foot engine patch against DocxWriter and argue its guards; del"
+  },
+  {
+   "at": "06:59",
+   "text": "agent deployed: txt_t01 / B - root-cause t01_word_accuracy from the stored txt table and the writer source"
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 1 item(s) you can close - run pending.py and take them in its order before the class below. 18_displacement is a MEASURED construct now, not a mystery. On table-with-no-header-row the failing runs are the running footer (3.99 pt against a 2.24 tolerance) and the four lowest table rows (2.68-3.18 against 2.59), because ten rows declared at 370 tw lay 18.98 pt against a page that draws 18.40 and the excess ACCUMULATES down the table. Charging the lower 365-tw rung to four of the ten tall rows takes it 46/47 -> 47/47 in Google: n_out 28 -> 0, share@5px 94.31 -> 98.03 on the independent ink metric. Implement that as an engine rule - BOUND the cumulative excess, do not shift it: when a table's declared heights alternate across 8 or more rows and the accumulated excess over the page's own row edges passes about 1.5 pt, charge the lower rung to the next tall row. 320_balance_sheet_statutory went clean too, on the same construct: first table 280 -> 270 tw, its second table's five atLeast rows at exact 250 and then exact 240 - n_out 54 -> 11 -> 7 -> 0, 47/47, share@5px 91.08 -> 99.58. NOTE: w:hRule decides whether a row moves at all - atLeast makes the declared value a floor, so the rule must only touch rows the engine emits exact (FINDINGS/18rule-01-SUBAGENT-HAS-NO-CORPUS-AND-THE-HRULE-CAVEAT-04DEC-agent.md). 60 is CLOSED - the face rename is a regression (0 documents gain, 7 lose; check 53 reads the declared name, not the render) - do not reopen it. Arms, numbers and the exact repro: FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md",
  "agents": [
-  {
-   "id": "00_pstamp-01",
-   "class": "00_page_count",
-   "angle": "stamp",
-   "question": "is the 08:49 corpus-stamp blocker real, and what does _docx_ok actually do with the eight image-only documents?",
-   "expected": "a stamp written on a cold pod, or a proven cause",
-   "deployed": "16:45",
-   "status": "landed",
-   "finding": "FINDINGS/00_pstamp-01-STAMP-BLOCKER-DOES-NOT-REPRODUCE-03DEC-fixer.md",
-   "deployed_at": "2026-12-03T16:45",
-   "landed_at": "2026-12-03T16:45"
-  },
-  {
-   "id": "18_dcensus-01",
-   "class": "18_displacement",
-   "angle": "census",
-   "question": "which open documents are one check from clean, and what does that check measure?",
-   "expected": "a signature table with counts and code line references",
-   "deployed": "16:45",
-   "status": "landed",
-   "finding": "FINDINGS/18_dcensus-01-ONE-CHECK-AWAY-CENSUS-03DEC-fixer.md",
-   "deployed_at": "2026-12-03T16:45",
-   "landed_at": "2026-12-03T16:45"
-  },
   {
    "id": "18_dA-02",
    "class": "18_displacement",
@@ -526,6 +502,28 @@
    "deployed_at": "2026-12-04T05:52:00",
    "landed_at": "2026-12-04T05:54:00",
    "finding": "FINDINGS/18rule-01-SUBAGENT-HAS-NO-CORPUS-AND-THE-HRULE-CAVEAT-04DEC-agent.md"
+  },
+  {
+   "id": "18_dA-01",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "write the bounded-foot engine patch against DocxWriter and argue its guards; deliver a git-apply patch",
+   "expected": "06:14",
+   "deployed": "06:59",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-04T06:59"
+  },
+  {
+   "id": "txt_B-01",
+   "class": "txt_t01",
+   "angle": "B",
+   "question": "root-cause t01_word_accuracy from the stored txt table and the writer source",
+   "expected": "06:14",
+   "deployed": "06:59",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-04T06:59"
   }
  ],
  "run": {

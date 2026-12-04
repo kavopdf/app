@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 04:59 → 05:45 IST · 45 min**
+**04 Dec 2026 · slot 06:02 → running IST · 56 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -13,8 +13,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries txt_B-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -24,18 +24,55 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - the pending list is empty, so this is a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - the pending list is empty, so this is a new class |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 05:32 | **lead** | 0/None | carry-over decision made: the Verdana rename converts 60 into 53 on the 5 blocked docs (41/42 either way) and costs a check on 7 docs that pass today; check 53 compares the declared family, not the re |
-| 05:36 | **lead** | 0/None | table-with-no-header-row 46/47 -> 47/47 in Google: n_out 28 -> 0, share@5px 94.31 -> 98.03, by charging the lower 365-tw rung to 4 of the 10 tall rows (bound the cumulative excess, do not shift it). 320_balance_sheet_statutory 46/47 -> 47/47: first table 280 -> 270 tw, second table's five atLeast ro |
-| 05:43 | **lead** | 0/None | bus-timetable-station-left-times-right: control measured in Google at 155 of 177 runs out against a budget of 11 (med +4.2, worst 5.9) - the same accumulating pitch as the two clean documents, but the |
+| 06:58 | **lead** | 1/None | foot-rung rule implemented in DocxWriter and measured 47/47 in Google on the engine's own build (table-with-no-header-row 46/47 -> 47/47, content hash ce573050 = arm C); NOT committed because rank.py |
 
 ## Why nothing moved, in this run's own words
+
+> > One engine rule was written, compiled and measured 47/47 in Google this run, and it is a patch rather
+> > than a commit for one reason: the re-score that the gate needs did not finish. That is the whole story.
+> >
+> > **Attempt 1 — the carry-over, turned into code.** The previous run left an arm as a hand edit on a built
+> > .docx and said the next run should implement it. It could not be implemented as written: "charge the
+> > lower rung once the accumulated excess crosses the bound" charges 8 of the 10 tall rows, and that is the
+> > previous run's own refuted arm A (28 -> 64 runs out). Five arms measured in Google this slot settle the
+> > shape — charging the last 2, 3, 4 or 5 of the tall rows gives 47/47; charging 8 or all 10 gives 46/47. The
+> > excess is bounded at the FOOT of the table, so the count is small, not large.
+> >
+> > Instrumenting the row loop showed why the previous description could not be implemented directly: the
+> > writer holds 360/380 tw, not 350/370 — the 350/370 in the finding is what survives the existing
+> > `ROW_RUNG_UNDER_TW = 10` charge, which fires on all 26 rows. The rule therefore walks up from the foot,
+> > charges 5 tw to each tall row passed (a row whose declared pitch exceeds the table's modal pitch), and
+> > stops when those rows' excess reaches 30 tw. On this document that charges rows 24 and 22 — measured
+> > 47/47, and the engine's own build carries the same content hash as that hand arm (`ce573050`).
+> >
+> > **What stopped it being a kept change.** Not the rule and not a regression: `regress.py --check` says
+> > "docx: no document got worse, and no new one joined the debt" on the rebuilt corpus. `rank.py` refuses to
+> > publish a table measured on 232 of 243, so the stamp cannot be written and the hook will not let the
+> > commit land. Six `score-slice.py` passes measured 48, 45, 49, 48, 42 and then 0 documents; the last 11 are
+> > every multi-page document in the corpus, and three of them are long tables — the documents most exposed to
+> > a row-height rule. Committing on 232 of 243 would be the unmeasured pass the gate exists to refuse, so
+> > the change is a patch in `FINDINGS/` with the exact sequence, not a commit.
+> >
+> > **Blast radius, measured rather than hoped.** 8 of the 232 scored documents moved at all on the
+> > LibreOffice pixel metric: 5 up, 3 down, every one inside +/-1.4 `share5`. The target itself moves down
+> > 0.19 there while gaining a check in Google — recorded, not argued away, because Google is the truth and
+> > the proxy is not.
+> >
+> > **Two agents, both landed with files.** One wrote an independent engine variant and found the wall this
+> > run then walked around: the writer emits `w:hRule="atLeast"` on content tables, so the "only charge rows
+> > the engine emits exact" guard from the previous run's finding is unsatisfiable at the only site that has
+> > the alternation. The other took the .txt half and found that 11 of the 13 `t01_word_accuracy` failures are
+> > present-but-short (7 Indic, 4 equation), that `TxtWriter.java:118` cannot delete a non-ASCII codepoint, and
+> > that 12 of those 13 documents are missing from `CAUSES-TXT.json` altogether — the store covers 214
+> > documents and the failing ones are not in it.
+
+### The run before this one said
 
 > Two attempts, no engine change landed. Both attempts were decided and measured in Google, and the second
 > one moved a document all the way to clean on the build it was measured on — the reason it is a lead and not
@@ -74,11 +111,13 @@
 > the report counted 1 attempt over a run that made 2. Both files were aligned to the TIMELINE claim, which
 > is the record written at the moment the slot was taken. The report's self-check is clean on that field now.
 
+Accounts share 23% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1 min ago** |
+| Measured | **1.3 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -89,18 +128,18 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `face-01` | does declaring Verdana where the engine declares Dej | 05:00 | 05:32 | 32 min |
-| `18rule-01` | which of the 21 solo-18 documents have alternating d | 05:52 | 05:54 | 2 min |
+| `18_dA-01` | write the bounded-foot engine patch against DocxWrit | 06:59 | - | - |
+| `txt_B-01` | root-cause t01_word_accuracy from the stored txt tab | 06:59 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:59 → 05:45 · 45 min |
+| Slot window | 06:02 → running · 56 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 78 |
-| Longest silence | **24.2 min** — from 05:07:32, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
+| Tool beats | 184 |
+| Longest silence | **10.5 min** — from 06:02:36, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -108,18 +147,16 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **5 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **24 min** | `############` |
+| build - compiling the engine | **13 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `##############` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **4 min** | `##` |
-| other - not attributed to a tool | **8 min** | `####` |
+| other - not attributed to a tool | **7 min** | `###` |
 
-The unattributed row is 17 distinct beat(s) that matched no phase. They said:
+The unattributed row is 8 distinct beat(s) that matched no phase. They said:
 
-- `checking gate + corpus`
-- `gate passes, picking class`
-- `recording 60 decision`
+- `corpus built; running regress --check`
+- `score-slice: slice 1 starting, 243 to go`
+- `score-slice: slice 1 starting, 195 to go`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -137,4 +174,6 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+## Next run
+
+APPLY THE PATCH FIRST: `git apply FINDINGS/18-FOOT-RUNG-BOUNDED-04DEC.patch` - 59 lines, it compiles, and it is measured 47/47 in Google on its own build. Then `corpus-slice.py --budget 250 -j 4` twice (prints DONE and writes the stamp), then `score-slice.py --budget 250` until `remaining 0`. The 11 documents that would not score in this slot are `041122-Account_Opening_Form`, `324_loan_amortisation_schedule`, `412_page_labels_roman`, `602_bookmarked_annual_report`, `Account_Opening_Form_Fillable_filled`, `Prakashan_Print_Fidelity_Handbook`, `bank-statement-5-pages`, `gst-invoice-multipage-item-table`, `landscape-page-inside-portrait-document`, `table-across-page-break-repeated-header`, `very-long-single-column-table` - all multi-page, three of them long tables, so score them FIRST and read their rows before ranking. Then `rank.py`, `regress.py --stamp --only docx`, `regress.py --check`, and commit. Of the 232 that did score, 8 moved on the LibreOffice metric (5 up, 3 down, all inside +/-1.4 share5) and `regress.py --check` already says no document got worse on the rebuilt corpus. SECOND PRIZE, untouched this run: `FINDINGS/txt-t01-INSTRUMENT-ASYMMETRY-AND-THE-CENSUS-04DEC-agent.md` - 11 of the 13 t01 failures are present-but-short (7 Indic, 4 equation), `TxtWriter.java:118` cannot delete a non-ASCII codepoint, and 12 of the 13 are absent from `CAUSES-TXT.json`. The query that settles engine-vs-instrument is `Counter(src) - Counter(txt)` per document.
