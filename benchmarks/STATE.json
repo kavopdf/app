@@ -1,10 +1,13 @@
 {
- "ran_at": "2026-12-04T03:14:07",
- "engine": "bfc81901+33e61f4bfa",
+ "ran_at": "2026-12-04T16:30:02",
+ "engine": "accfd263",
  "layers": {
   "ground_truth": {
-   "status": "not-run",
-   "reason": "rank.py publishes a measurement; it does not re-validate the instrument (gate.py:241 runs p2w.py --validate). The measurement it publishes was made by p2w.py, whose ground truth is layer 1 of that run."
+   "status": "pass",
+   "exit": 0,
+   "tail": [
+    "  warnings.warn("
+   ]
   },
   "measurement": {
    "status": "ok",
@@ -13,41 +16,185 @@
    "complete": true
   },
   "txt_checks": {
-   "status": "not-run",
-   "reason": "not a .txt measurement; see regress.py txt_regressions"
+   "status": "available",
+   "exit": 0,
+   "note": "named semantic checks; advisory, not a size"
+  },
+  "census": {
+   "status": "ok",
+   "summary": [
+    "  images-mostly-missing    1",
+    "  rules-not-tables         3",
+    "  text-missing             13",
+    "  annotations-present      1",
+    "  none-identified          118",
+    "  warnings.warn("
+   ]
   }
  },
+ "signatures": [
+  "[16:32:03]   content-loss    17 docs  median share@1px  44.4%",
+  "[16:32:03]   displacement   103 docs  median share@1px  28.1%",
+  "[16:32:03]   clean          109 docs  median share@1px   2.6%"
+ ],
  "round": 1,
  "ratchet": {
   "status": "compared",
-  "baseline_docs": 244,
+  "baseline_docs": 243,
   "current_docs": 243,
-  "regressions": [],
-  "improvements": [],
-  "within_noise": [
+  "regressions": [
    {
-    "document": "very-long-single-column-table",
-    "was": 41.14,
-    "now": 38.84,
-    "delta": -2.3
+    "document": "365_recipe_card",
+    "was": 1.3,
+    "now": 13.84,
+    "delta": 12.54
    },
    {
-    "document": "table-with-no-header-row",
-    "was": 47.48,
-    "now": 46.58,
-    "delta": -0.9
+    "document": "41_coloured_headings_white_bg",
+    "was": 2.16,
+    "now": 14.14,
+    "delta": 11.98
+   },
+   {
+    "document": "marksheet-subject-left-marks-right",
+    "was": 2.15,
+    "now": 10.71,
+    "delta": 8.56
+   }
+  ],
+  "improvements": [
+   {
+    "document": "71_invoice_space_aligned_no_rules",
+    "was": 26.99,
+    "now": 14.32,
+    "delta": -12.67
+   },
+   {
+    "document": "03_stamp_vertical_90deg",
+    "was": 34.38,
+    "now": 23.28,
+    "delta": -11.1
+   }
+  ],
+  "within_noise": [
+   {
+    "document": "406_passport_mrz_page",
+    "was": 6.79,
+    "now": 2.03,
+    "delta": -4.76
+   },
+   {
+    "document": "301_lab_report_panel",
+    "was": 0.02,
+    "now": 3.96,
+    "delta": 3.94
+   },
+   {
+    "document": "56_table_indented_from_margin",
+    "was": 4.13,
+    "now": 7.82,
+    "delta": 3.69
+   },
+   {
+    "document": "06_rect_paid_stamp_red_transparent",
+    "was": 6.9,
+    "now": 10.54,
+    "delta": 3.64
+   },
+   {
+    "document": "59_landscape_mixed_portrait",
+    "was": 3.47,
+    "now": 0.01,
+    "delta": -3.46
+   },
+   {
+    "document": "330_cad_drawing_sheet",
+    "was": 4.91,
+    "now": 7.63,
+    "delta": 2.72
+   },
+   {
+    "document": "30_mixed_font_sizes_one_baseline_txtpos",
+    "was": 1.9,
+    "now": 0.0,
+    "delta": -1.9
+   },
+   {
+    "document": "76_devanagari_table",
+    "was": 6.25,
+    "now": 8.1,
+    "delta": 1.85
+   },
+   {
+    "document": "38_faux_bold_italic_synthesised",
+    "was": 1.86,
+    "now": 0.01,
+    "delta": -1.85
+   },
+   {
+    "document": "381_incident_report_timeline",
+    "was": 0.0,
+    "now": 1.79,
+    "delta": 1.79
+   },
+   {
+    "document": "10_stamp_as_image",
+    "was": 4.68,
+    "now": 5.9,
+    "delta": 1.22
+   },
+   {
+    "document": "22_invoice_four_columns_txtpos",
+    "was": 3.49,
+    "now": 2.27,
+    "delta": -1.22
+   },
+   {
+    "document": "40_devanagari_shaping_font",
+    "was": 11.23,
+    "now": 10.09,
+    "delta": -1.14
+   },
+   {
+    "document": "326_itr_computation",
+    "was": 1.36,
+    "now": 2.38,
+    "delta": 1.02
+   },
+   {
+    "document": "08_two_overlapping_stamps",
+    "was": 1.12,
+    "now": 0.11,
+    "delta": -1.01
+   },
+   {
+    "document": "04_stamp_180deg_upside_down",
+    "was": 0.96,
+    "now": 0.0,
+    "delta": -0.96
+   },
+   {
+    "document": "314_tender_rfp_boq",
+    "was": 1.59,
+    "now": 2.53,
+    "delta": 0.94
+   },
+   {
+    "document": "29_dot_leaders_txtpos",
+    "was": 0.89,
+    "now": 0.0,
+    "delta": -0.89
+   },
+   {
+    "document": "325_demat_holdings_statement",
+    "was": 0.0,
+    "now": 0.53,
+    "delta": 0.53
    }
   ],
   "noise_floor": 6.8,
   "new_documents": [],
-  "disappeared": [
-   "416_many_tiny_pages"
-  ]
+  "disappeared": []
  },
- "verdict": "OK: no regressions against baseline",
- "published_by": "tools/p2w-bench/rank.py",
- "publish_notes": [
-  "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
-  "corpus stamp engine ffc0602ac3221d26 == tree ffc0602ac3221d26"
- ]
+ "verdict": "REGRESSION: 3 document(s) worse than baseline"
 }
