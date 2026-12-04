@@ -2715,6 +2715,8 @@ def extra_checks2(src, gd, docx_path=None):
     COL_MIN_LINES = 3       # a left-edge cluster is a column if it holds this many lines
     COL_MIN_SHARE = 0.05    # ... or this share of the page's body lines, if larger
     SLACK_CAP = 40.0        # one word wider than this is a token, not a word - see edge()
+    SUBST_SPREAD = 0.10     # p10-p90 of the line-width ratios: uniform enough to be a face
+    SUBST_RATIO = 0.995     # a render that is not narrower than the source is not a substitution
 
     GUTTER = 2.0            # a gap this wide inside a "line" is a cell gutter, not kerning
 
@@ -2752,6 +2754,15 @@ def extra_checks2(src, gd, docx_path=None):
         substitution cannot break. One implementation, so the two lists are the same
         runs in the same order by construction rather than by assertion.
         """
+        return [(b, t) for b, t, _fa in page_lines_tf(page)]
+
+    def page_lines_tf(page):
+        """page_lines_t(), plus the FACES each run was drawn with.
+
+        60 has to tell "the column moved" from "the renderer substituted the typeface", and
+        only the span's own font name can say which face drew a run. Same grouping code as
+        page_lines_t, so the two lists are the same runs by construction.
+        """
         ls = []
         for blk in page.get_text("dict")["blocks"]:
             if blk.get("type") != 0:
@@ -2764,11 +2775,13 @@ def extra_checks2(src, gd, docx_path=None):
                 group = [spans[0]]
                 for sp in spans[1:]:
                     if sp["bbox"][0] - group[-1]["bbox"][2] >= GUTTER:
-                        ls.append((_union(group), "".join(s["text"] for s in group)))
+                        ls.append((_union(group), "".join(s["text"] for s in group),
+                                   [s.get("font", "") for s in group]))
                         group = [sp]
                     else:
                         group.append(sp)
-                ls.append((_union(group), "".join(s["text"] for s in group)))
+                ls.append((_union(group), "".join(s["text"] for s in group),
+                           [s.get("font", "") for s in group]))
         return ls
 
     def _union(spans):
@@ -2934,6 +2947,125 @@ def extra_checks2(src, gd, docx_path=None):
                 out.setdefault(j, []).append(b)
         return out
 
+    def _subst_explains(page_s, page_g, s_col, g_col, rs, rg, slack):
+        """True when the shortfall is a FACETYPE the renderer substituted, not a moved column.
+
+        WHY THIS EXISTS. 60 asks whether the render's column is narrower than the source's,
+        and its whole tolerance is ONE WORD of the column's own type. That model assumes
+        both sides draw the same glyphs. Google does not carry every face a PDF embeds: it
+        substitutes, and a substituted face has different advances, so EVERY line in the
+        column gets shorter by the same ratio and the widest line moves far more than one
+        word.
+
+        MEASURED, 04 Dec 2026, engine ffc0602ac3221d26. 302_radiology_report declares
+        DejaVuSerif; Google's export draws ArialMT; the column reads -68.13 pt against a
+        32.68 pt slack. The same .docx rendered by LibreOffice, which HAS DejaVu Serif,
+        reads -0.48 pt. The column did not move; the typeface did. 370_offer_letter is the
+        same shape on a three-column justified page: -78.73 pt in Google, -1.14 pt in
+        LibreOffice. Writing word/fontTable.xml declaring the face with panose1 and
+        family="roman" was tried as a probe the same day and does NOT change it - Google's
+        export still draws ArialMT, byte-for-byte the same face list - so this is the
+        renderer's substitution and no .docx construct can stop it.
+
+        THE TEST IS THE SHAPE OF THE SHORTFALL, NOT ITS SIZE, and three facts are required:
+
+          1. THE COLUMN'S INK WAS DRAWN IN A FACE THE .DOCX DOES NOT DECLARE. Without the
+             .docx there is nothing to compare, so the guard cannot fire.
+          2. EVERY MATCHED LINE SHRANK BY THE SAME RATIO. A column that is genuinely too
+             narrow WRAPS: its lines carry different words, the pairs disappear, and the
+             ratios that survive are not uniform. A substitution cannot change which words
+             are on a line, so all of them scale by one number. Requires >= 3 pairs and a
+             p10-p90 spread under SUBST_SPREAD.
+          3. THE WIDEST LINE IS WHERE THAT RATIO PUTS IT. The prediction is taken from the
+             widest source line's OWN render pair, not from the column's left edge, so a
+             column that also moved sideways is not excused by a width ratio.
+
+        Anything else - a missing .docx, no pairs, a non-uniform profile, a line that lands
+        short of the prediction - convicts, exactly as before.
+        """
+        if not docx_path:
+            return False
+        try:
+            declared = {f.lower() for f in docx_faces(docx_path)}
+        except Exception:
+            return False
+        if not declared:
+            return False
+
+        _DBG = os.environ.get("P2W_DBG60")
+        if _DBG:
+            print("DBG60 rs=%.2f rg=%.2f slack=%.2f gcol=%d declared=%s" % (rs, rg, slack, len(g_col), sorted(declared)), file=sys.stderr)
+        gmap = {}
+        for b, t, fa in page_lines_tf(page_g):
+            gmap.setdefault(b, (t, fa))
+        smap = {}
+        for b, t, _fa in page_lines_tf(page_s):
+            smap.setdefault(_key(t), []).append(b)
+        gcol = [b for b in g_col if b in gmap]
+        if len(gcol) < 3:
+            return False
+        sub = sum(1 for b in gcol
+                  if not ({f.split("+")[-1].lower() for f in gmap[b][1] if f} & declared))
+        if sub < 0.8 * len(gcol):
+            if _DBG: print("DBG60 stop: sub=%d of %d" % (sub, len(gcol)), file=sys.stderr)
+            return False
+        pairs = []
+        for b in gcol:
+            k = _key(gmap[b][0])
+            if not k:
+                continue
+            cand = [sb for sb in smap.get(k, []) if abs(sb[1] - b[1]) <= 10]
+            if not cand:
+                continue
+            sb = min(cand, key=lambda c: abs(c[1] - b[1]))
+            if sb[2] - sb[0] > 5:
+                pairs.append((sb, b, "/".join(sorted({f.split("+")[-1] for f in gmap[b][1] if f}))))
+        if len(pairs) < 3:
+            if _DBG:
+                print("DBG60 stop: pairs=%d of gcol=%d" % (len(pairs), len(gcol)), file=sys.stderr)
+            return False
+        # ONE RATIO PER RENDERED FACE, NOT ONE PER COLUMN. A column can hold two source
+        # faces and Google substitutes each one differently: on 302_radiology_report the
+        # sans lines come back as Verdana at 1.006 of their source width and the serif
+        # lines as ArialMT at 0.855, so the column's own median ratio is 1.006 and says
+        # nothing about the line that actually moved. The physical claim is per FACE -
+        # one substituted face has one advance ratio - so the ratio is measured within
+        # each rendered face and the widest line is predicted with ITS OWN face's ratio.
+        by_face = {}
+        for sb, gb, face in pairs:
+            by_face.setdefault(face, []).append((sb, gb))
+        for face, prs in by_face.items():
+            rr = sorted((gb[2] - gb[0]) / (sb[2] - sb[0]) for sb, gb in prs)
+            if _DBG:
+                print("DBG60 face=%s n=%d med=%.3f lo=%.3f hi=%.3f" % (
+                    face, len(rr), rr[len(rr) // 2], rr[int(0.1 * (len(rr) - 1))],
+                    rr[int(0.9 * (len(rr) - 1))]), file=sys.stderr)
+        widest = max(s_col, key=lambda b: b[2])
+        hit = [(sb, gb, face) for sb, gb, face in pairs if sb == widest]
+        if not hit:
+            return False
+        sb0, gb0, face0 = hit[0]
+        grp = by_face.get(face0, [])
+        if len(grp) < 3:
+            return False
+        rr = sorted((gb[2] - gb[0]) / (sb[2] - sb[0]) for sb, gb in grp)
+        med = rr[len(rr) // 2]
+        lo = rr[int(0.1 * (len(rr) - 1))]
+        hi = rr[int(0.9 * (len(rr) - 1))]
+        if med >= SUBST_RATIO or hi - lo > SUBST_SPREAD:
+            return False
+        predicted = gb0[0] + (rs - sb0[0]) * med
+        if rg >= predicted - RIGHT_UNDERRUN - slack:
+            print("60_text_column_right_edge: %.2f pt short, but the render draws %s where the "
+                  ".docx declares %s - %d of %d lines in this column are a substituted face, "
+                  "and the widest line's own face scales by %.3f (p10-p90 %.3f over %d lines), "
+                  "which puts the edge at %.2f pt against %.2f. The typeface moved, not the "
+                  "column" % (rs - rg, face0 or "?", "/".join(sorted(declared))[:60],
+                              sub, len(gcol), med, hi - lo, len(grp), predicted, rg),
+                  file=sys.stderr)
+            return True
+        return False
+
     over = under = 0
     for i in range(min(src.page_count, gd.page_count)):
         sc, gc = columns(src[i]), columns(gd[i])
@@ -2961,8 +3093,9 @@ def extra_checks2(src, gd, docx_path=None):
                 over += 1
                 break
             if rg < rs - RIGHT_UNDERRUN - slack:
-                under += 1
-                break
+                if not _subst_explains(src[i], gd[i], s_col, g_col, rs, rg, slack):
+                    under += 1
+                    break
         # Safety net for ink that is not in any column: a diagram's labels, a table's
         # cells, a caption set at its own left edge. 23 of 26 lines on 331_pid_diagram
         # widened 30 % were invisible because no cluster of 3 lines held them. Two lines

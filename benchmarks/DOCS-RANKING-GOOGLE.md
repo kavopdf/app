@@ -6,8 +6,9 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       60
-    failing at least one     176
+    failing at least one     173
     not scored (page count)  8
+    on another engine        3   <- their verdict is not this engine's
     engine                   e2e92d44fae74de4
 
 ## Distance to clean
@@ -16,7 +17,7 @@ A document with one check left is finished outright by one class fix. This is th
 
 | checks left | documents |
 |---:|---:|
-| 1 | 33 |
+| 1 | 30 |
 | 2 | 41 |
 | 3 | 20 |
 | 4 | 30 |
@@ -33,18 +34,15 @@ A document with one check left is finished outright by one class fix. This is th
 
 | document | checks left | which checks |
 |---|---:|---|
-| `302_radiology_report` | **1** | `60_text_column_right_edge` |
 | `303_discharge_summary` | **1** | `18_displacement` |
 | `306_clinical_protocol_synopsis` | **1** | `18_displacement` |
 | `313_power_of_attorney` | **1** | `60_text_column_right_edge` |
-| `316_contract_with_schedules` | **1** | `60_text_column_right_edge` |
 | `320_balance_sheet_statutory` | **1** | `18_displacement` |
 | `321_auditors_report` | **1** | `60_text_column_right_edge` |
 | `325_demat_holdings_statement` | **1** | `18_displacement` |
 | `33_sans_nondefault_body` | **1** | `46_text_crossing_rule` |
 | `341_shipping_manifest` | **1** | `18_displacement` |
 | `342_packing_list` | **1** | `18_displacement` |
-| `370_offer_letter` | **1** | `60_text_column_right_edge` |
 | `380_runbook_terminal_output` | **1** | `47_margins` |
 | `392_statistical_console_output` | **1** | `47_margins` |
 | `403_crossword_puzzle` | **1** | `18_displacement` |
@@ -289,4 +287,12 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | `Account_Opening_Form_Fillable_filled` |
 | `itr-computation-with-slab-table` |
 | `Prakashan_Print_Fidelity_Handbook` |
+
+## On another engine — do not read as this engine's
+
+| document | engine |
+|---|---|
+| `302_radiology_report` | `ffc0602ac3221d26` |
+| `316_contract_with_schedules` | `ffc0602ac3221d26` |
+| `370_offer_letter` | `ffc0602ac3221d26` |
 
