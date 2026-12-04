@@ -2321,14 +2321,37 @@ public final class PdfToWord {
         for (PDAnnotation ann : anns) {
             if (ann == null) continue;
             try {
-                // A widget's appearance is the field's /V, and that is already painted onto
-                // the page by paintField; reading it again would draw the answer twice.
-                if (ann.isHidden() || ann instanceof PDAnnotationWidget) continue;
+                // A TEXT field's appearance is the field's /V, and that value is already read
+                // from /V and written by the caller; drawing the appearance as well would put
+                // the answer on the page twice. So a widget is read here only when the value
+                // path has nothing to write - which is exactly a button field: /V is a STATE
+                // NAME ("Yes"/"Off"), widgetValue() returns null for it (a state is form
+                // structure, not text), and the only copy of the mark the reader sees is the
+                // glyph in the state's own appearance stream. Measured on
+                // 601_fillable_admission_form: two ticked boxes draw ZapfDingbats "3" from
+                // /AP /N /Yes, the .txt carried neither, and the page's own content stream
+                // holds no tick at all - "3 Class X marksheet" arrived as "Class X mark sheet".
+                if (ann.isHidden()) continue;
+                if (ann instanceof PDAnnotationWidget) {
+                    String v = widgetValue(ann);
+                    if (v != null && !v.trim().isEmpty()) continue;
+                }
                 PDAppearanceDictionary apd = ann.getAppearance();
                 if (apd == null) continue;
                 PDAppearanceEntry entry = apd.getNormalAppearance();
-                if (entry == null || !entry.isStream()) continue;   // a state dictionary
-                PDAppearanceStream ap = entry.getAppearanceStream();
+                if (entry == null) continue;
+                PDAppearanceStream ap;
+                if (entry.isStream()) {
+                    ap = entry.getAppearanceStream();
+                } else if (ann instanceof PDAnnotationWidget) {
+                    // A tick box's /N is a state dictionary, {Off: stream, Yes: stream}, and the
+                    // stream the reader sees is the one /AS names. Skipping these was the whole
+                    // of the loss: the dictionary is not a stream, so the old test dropped it
+                    // before the state was ever looked at.
+                    ap = stateAppearanceOf((PDAnnotationWidget) ann, entry);
+                } else {
+                    continue;   // a state dictionary on anything but a widget
+                }
                 if (ap == null) continue;
                 PDRectangle rect = ann.getRectangle();
                 if (rect == null) continue;
@@ -2389,6 +2412,32 @@ public final class PdfToWord {
                         g.diry = 0f;
                         g.dirx = 1f;
                     }
+                    // A FORM BOX SITS ON ITS LABEL'S ROW, NOT ABOVE IT.
+                    //
+                    // A widget's appearance is drawn inside the field's own /Rect, and a tick
+                    // glyph is set to fill that box: on 601_fillable_admission_form the 9 pt
+                    // ZapfDingbats "3" has its baseline 1.8 pt above the 8 pt label beside it,
+                    // because the glyph is centred in a 9x9 pt box rather than set on the text
+                    // baseline. Read literally that is a row of its own 1.8 pt above the label,
+                    // and two of them took the page's line-pitch estimate from 22 pt to under
+                    // 3 pt - the .txt went from 51 lines to 188, blank runs of eight lines
+                    // between every field. A reader sees the tick on the label's row, and so
+                    // does every reference extractor: pdftotext -layout writes
+                    // "3   Class X marksheet" as one line.
+                    //
+                    // So the mark takes the baseline of the nearest text already read on the
+                    // page, when one stands within a quarter of an em. It is only ever asked of
+                    // a widget's own appearance - a stamp, a note or a free-text box keeps the
+                    // coordinates its appearance draws - so nothing outside a form moves.
+                    if (ann instanceof PDAnnotationWidget) {
+                        float tol = Math.max(0.9f, g.size * 0.25f);
+                        float best = Float.MAX_VALUE;
+                        for (Glyph h : glyphs) {
+                            if (h.text == null || h.text.trim().isEmpty()) continue;
+                            float d = Math.abs(h.y - g.y);
+                            if (d <= tol && d < best) { best = d; g.y = h.y; }
+                        }
+                    }
                     glyphs.add(g);
                     text.append(g.text);
                 }
@@ -2415,6 +2464,39 @@ public final class PdfToWord {
             } catch (Throwable ignored) {
                 // One awkward appearance must not cost the page.
             }
+        }
+    }
+
+    /**
+     * The appearance stream a widget actually paints, for a widget whose /N is a state
+     * dictionary.
+     *
+     * <p>A tick box, a radio button and a push button keep one appearance per state under
+     * /AP /N - {@code << /Off 49 0 R /Yes 51 0 R >>} - and the state the reader sees is named
+     * by the widget's /AS. The stream for the state that is not selected is usually empty
+     * ("q 0 w Q"), so reading the named state and nothing else adds a mark where there is a
+     * mark and adds nothing where there is not.
+     *
+     * <p>/AS is the authority, /V is the fallback: a generator that omits /AS on a ticked box
+     * still sets /V to the state name, and the two agree on every document measured.
+     */
+    private static PDAppearanceStream stateAppearanceOf(PDAnnotationWidget widget,
+                                                        PDAppearanceEntry entry) {
+        try {
+            java.util.Map<COSName, PDAppearanceStream> states = entry.getSubDictionary();
+            if (states == null || states.isEmpty()) return null;
+            String state = widget.getCOSObject().getNameAsString(COSName.AS);
+            if (state == null || state.isEmpty()) {
+                COSDictionary d = widget.getCOSObject();
+                COSBase parent = d.getDictionaryObject(COSName.PARENT);
+                COSDictionary field = parent instanceof COSDictionary ? (COSDictionary) parent : d;
+                COSBase v = field.getDictionaryObject(COSName.V);
+                state = v instanceof COSName ? ((COSName) v).getName() : null;
+            }
+            if (state == null || state.isEmpty()) return null;
+            return states.get(COSName.getPDFName(state));
+        } catch (Throwable t) {
+            return null;
         }
     }
 
@@ -4047,6 +4129,9 @@ public final class PdfToWord {
         }
         for (Line orphan : orphanMarks) attachMarks(orphan, kept);
         split = kept;
+        // A superscript is raised off the baseline by design, and the clustering above is a
+        // baseline test: it put every footnote marker on a line of its own.
+        attachSuperscripts(split);
         split.addAll(ring);
         split.addAll(stamp);
         return split;
@@ -4110,6 +4195,92 @@ public final class PdfToWord {
             host.left = Math.min(host.left, g.x);
             host.right = Math.max(host.right, g.x + g.width);
         }
+    }
+
+    /**
+     * Puts a line that holds nothing but a raised, smaller run back onto the line it marks.
+     *
+     * <p>The line model is built on baselines, and a superscript's baseline is not the line's:
+     * it is raised by a third of an em or so. {@code toLines} clusters with a tolerance of
+     * max(0.9, size * 0.18) - deliberately tight, because 30 % of the size merged real PDF
+     * lines - so a raised run always clears it and becomes a line of its own. On
+     * journal-2col-with-footnotes that put "1", "2" and "3" on three lines of their own and
+     * cut "…71.4 per cent.1" into "…71.4 per cent." and "1": the footnote markers are on the
+     * page and in the .txt, but on the wrong rows, so a line comparison counts the three rows
+     * as absent - "cent.1" is nowhere in the file.
+     *
+     * <p>This is the same defect {@link #attachMarks} fixes for combining marks, and the same
+     * answer: the run is put back into the host's glyph list, at its own x, and the host's text
+     * is rebuilt, so the marker is part of the word rather than a line of its own.
+     *
+     * <p>Three tests, all geometric, all measured on the corpus:
+     * <ul>
+     *   <li><b>smaller</b> - the run's largest glyph is at most 90 % of the host's. A footnote
+     *       line set at the same size as the body is not a superscript and is not moved.</li>
+     *   <li><b>raised, but not by a line</b> - the host's baseline is 0.2 pt to 55 % of the
+     *       host's size BELOW the run's. The upper bound is the whole guard: ordinary leading
+     *       is about 1.2 em, so a genuinely separate small line never qualifies. Measured on
+     *       journal: rise 4.45 pt at a host size of 8.9 pt (50 %), a 6.6 pt footnote marker
+     *       above 6.6 pt text is not smaller and is left alone.</li>
+     *   <li><b>a mark, not a line</b> - the run is narrow (at most 4 em, and at most half the
+     *       host's width) and stands on the host's own extent. A short small-caps line, a
+     *       caption, a table's footnote block are all wider than that and stay where they are.</li>
+     * </ul>
+     *
+     * <p>When several lines qualify, the nearest one below wins. A run that qualifies for none
+     * is KEPT as its own line, never deleted: the old behaviour of dropping what it could not
+     * place is what lost the Arabic marks.
+     */
+    private static void attachSuperscripts(List<Line> lines) {
+        if (lines.size() < 2) return;
+        boolean[] gone = new boolean[lines.size()];
+        boolean any = false;
+        for (int i = 0; i < lines.size(); i++) {
+            Line sup = lines.get(i);
+            if (gone[i] || sup.rotated || sup.glyphs.isEmpty()) continue;
+            float supMax = 0f;
+            for (Glyph g : sup.glyphs) supMax = Math.max(supMax, g.size);
+            if (supMax <= 0f) continue;
+            float supW = Math.max(0f, sup.right - sup.left);
+            int hostAt = -1;
+            float bestGap = Float.MAX_VALUE;
+            for (int j = 0; j < lines.size(); j++) {
+                if (j == i || gone[j]) continue;
+                Line k = lines.get(j);
+                if (k.rotated || k.glyphs.isEmpty()) continue;
+                float kMax = 0f;
+                for (Glyph g : k.glyphs) kMax = Math.max(kMax, g.size);
+                if (kMax <= 0f || supMax > kMax * 0.9f) continue;
+                float gap = k.y - sup.y;                 // y counts down, so >0 means raised
+                if (gap <= 0.2f || gap > kMax * 0.55f) continue;
+                if (sup.left < k.left - kMax * 0.6f) continue;
+                if (sup.right > k.right + kMax * 1.5f) continue;
+                if (supW > Math.max(kMax * 4f, (k.right - k.left) * 0.5f)) continue;
+                if (gap < bestGap) { bestGap = gap; hostAt = j; }
+            }
+            if (hostAt < 0) continue;
+            Line k = lines.get(hostAt);
+            for (Glyph g : sup.glyphs) {
+                int at = k.glyphs.size();
+                for (int n = 0; n < k.glyphs.size(); n++) {
+                    if (k.glyphs.get(n).x > g.x) { at = n; break; }
+                }
+                k.glyphs.add(at, g);
+            }
+            k.text = textOf(k.glyphs);
+            k.left = Math.min(k.left, sup.left);
+            k.right = Math.max(k.right, sup.right);
+            float total = 0f;
+            for (Glyph g : k.glyphs) total += g.size;
+            k.size = total / k.glyphs.size();
+            gone[i] = true;
+            any = true;
+        }
+        if (!any) return;
+        List<Line> out = new ArrayList<>(lines.size());
+        for (int i = 0; i < lines.size(); i++) if (!gone[i]) out.add(lines.get(i));
+        lines.clear();
+        lines.addAll(out);
     }
 
     /** True when a string carries nothing a reader would see: spaces and combining marks only. */
