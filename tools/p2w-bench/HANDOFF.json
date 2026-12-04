@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "angle": "",
-   "class": "18ramp / A / 2S96KFRGWH88XAQWHY286CYMZJ - per-row ramp refuted 3 ways",
-   "deployed": "03:53",
-   "deployed_at": "2026-12-04T03:53",
-   "expected": "",
-   "finding": "FINDINGS/18ra-01-18-ROW-RAMP-REFUTED-THREE-WAYS-AND-THE-RESIDUAL-IS-ABOVE-THE-TABLE-04DEC-fixer.md",
-   "id": "18ra-01",
-   "landed_at": "2026-12-04T03:53",
-   "question": "",
-   "status": "landed"
-  },
-  {
-   "angle": "",
-   "class": "60edge / B / 2NH5PQR5PR8FVA9R3SBM5WEYT3 - 60 right edge root cause",
-   "deployed": "03:53",
-   "deployed_at": "2026-12-04T03:53",
-   "expected": "",
-   "finding": "FINDINGS/60ed-01-60-DISTRIBUTE-IS-IGNORED-BY-GOOGLE-04DEC-fixer.md",
-   "id": "60ed-01",
-   "landed_at": "2026-12-04T03:53",
-   "question": "",
-   "status": "landed"
-  },
-  {
    "angle": "A",
    "class": "60_text_column_right_edge",
    "deployed": "04:35",
@@ -279,6 +255,28 @@
    "finding": "FINDINGS/txt-six-regressions-verdict-191944-cc34.md",
    "deployed_at": "2026-12-05T00:59",
    "landed_at": "2026-12-05T00:59"
+  },
+  {
+   "id": "One--01",
+   "class": "One-check clusters: 36 docs fail exactly one check; 18_displacement holds 25 store-wide and 16 on the current engine, the only cluster with a measured Google 42/42 (6 docs); 61_blank_not_filled needs only a re-collect; do not open 60 or 47",
+   "angle": "",
+   "question": "",
+   "expected": "",
+   "deployed": "02:25",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-05T02:25"
+  },
+  {
+   "id": "Txt -01",
+   "class": "Txt regressions: all five rows measured; one guard TxtWriter.java:802 'if (col <= end) col = end + 1' produces the three t13 rows and is load-bearing, the fix needs per-cell right edges not a threshold; t12 is the widget /AP state text",
+   "angle": "",
+   "question": "",
+   "expected": "",
+   "deployed": "02:25",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-05T02:25"
   }
  ],
  "context": "60_text_column_right_edge is now measured to the bottom. The right edge is set by the FACE Google draws, and nothing else: w:jc (distribute and both), w:ind w:right, a right-aligned w:tabs tab stop and an embedded ECMA-376 font are all inert on import - the tab arrives as U+200B advancing like a space (3.06 pt where 260.06 was needed), and an embedded DejaVuSerif that LibreOffice draws exactly (539.85 pt vs source 538.63) Google draws as ArialMT at 477.66 pt with a byte-identical verdict to the same file with no font parts. Mechanism: Google has no DejaVu Serif and substitutes Arial, 1.151x narrower (fontTools). 58 documents fail 60, 5 are blocked by 60 alone, 29 are DejaVu-dominant. The candidate fix is BASE14 dejavuserif->Verdana: measured in Google it moves 313 from 82.66% to 94.32% share@5px and 321 from 83.18% to 95.17% (page-wide ink, not just the max edge), and it is metric-defensible (Verdana/Arial 1.157 vs DejaVuSerif/Arial 1.151). It is NOT committed because it costs check 53 (which passes the face Google destroys and fails the face Google reproduces) AND because this box has no Verdana: fc-match resolves it to Noto Sans, 8% narrower than DejaVu Serif, so the LibreOffice leg would get worse and regress.py refuses. One w:rFonts string cannot serve two renderers with disjoint font catalogues - that decision is the next run's, and non-negotiable 1 already says Google is the truth.",
@@ -384,17 +382,9 @@
    "plan": ""
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 109 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 113 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named",
  "next_class": "",
  "notes": [
-  {
-   "at": "08:30",
-   "text": "agent deployed: armc-txtleg / A - can scope.py prove a DocxWriter-only edit cannot move the .txt table, so regress"
-  },
-  {
-   "at": "08:30",
-   "text": "agent deployed: armc-google / B - which of the 33 one-check-from-clean documents would Arm C (cell-fill disabled) "
-  },
   {
    "at": "08:45",
    "text": "agent landed: armc-txtleg / A -> tools/p2w-bench/FINDINGS/ARMC-01-TXT-LEG-SCOPE-A-fixer.md"
@@ -626,6 +616,14 @@
   {
    "at": "00:59",
    "text": "agent landed: txt-six-regressions / A -> FINDINGS/txt-six-regressions-verdict-191944-cc34.md"
+  },
+  {
+   "at": "02:25",
+   "text": "agent deployed: One-check clusters: 36 docs fail exactly one check; 18_displacement holds 25 store-wide and 16 on the current engine, the only cluster with a measured Google 42/42 (6 docs); 61_blank_not_filled needs only a re-collect; do not open 60 or 47 /  - "
+  },
+  {
+   "at": "02:25",
+   "text": "agent deployed: Txt regressions: all five rows measured; one guard TxtWriter.java:802 'if (col <= end) col = end + 1' produces the three t13 rows and is load-bearing, the fix needs per-cell right edges not a threshold; t12 is the widget /AP state text /  - "
   }
  ],
  "plan": "",
