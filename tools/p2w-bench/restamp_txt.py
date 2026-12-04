@@ -322,7 +322,20 @@ def apply():
                        "abstained": max(0, (r.get("total") or (r["applicable"] + r.get("abstained", 0)))
                                         - r["applicable"]),
                      "failed_ids": r["failed_ids"]})
+    # THE BASELINE IS A REFERENCE, NOT A MIRROR. This loop wrote the same rows to both files, so
+    # every --apply overwrote the baseline with the current table. Measured 04 Dec: the two files
+    # were byte-identical (same md5, same size, same mtime) and the baseline had exactly ONE commit
+    # in its history - it had never held an older measurement. A "regression vs baseline" computed
+    # from it can only ever say zero, because the thing it compares against moves with the thing it
+    # compares.
+    #
+    # So the baseline is bootstrapped once and then left alone. A missing baseline is created from
+    # this run; an existing one is never rewritten. To deliberately re-base - which throws away the
+    # reference and must be a decision, not a side effect - delete the file and run --apply again.
     for path, tag in ((RANK, "RANKING-TXT.csv"), (BASELINE, "RANKING-TXT-BASELINE.csv")):
+        if tag == "RANKING-TXT-BASELINE.csv" and os.path.exists(path):
+            print("  kept %s (a baseline is a reference - delete it to re-base)" % tag)
+            continue
         # Write to a temp beside the target and replace, so a crash mid-write cannot leave an
         # EMPTY table where the baseline used to be. That is not hypothetical: a NameError in
         # this function truncated both CSVs to zero bytes on 19 Nov, and the next --apply then

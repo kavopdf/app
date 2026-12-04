@@ -352,12 +352,65 @@ def _google_store():
     try:
         for _f in _glob.glob(os.path.join(HERE, "..", "..", "benchmarks", "gverify", "*.json")):
             _j = json.load(open(_f, encoding="utf-8"))
-            if _j.get("status") == "page_count_refused":
+            # AN INCOMPLETE RECORD IS NOT A VERDICT. Measured 04 Dec: 10_stamp_as_image and
+            # 16_right_aligned_amounts_txtpos carry passed 42/42 and failed [] but `status` and `at`
+            # are both null - the record was half-written. Reading `failed: []` alone closed them as
+            # clean and took two documents off the work list on a file that had not finished being
+            # written. A refusal and a half-written row are both "no verdict", and these dicts only
+            # carry verdicts.
+            if _j.get("status") != "ok" or not _j.get("at"):
                 continue
             gv[os.path.basename(_f)[:-5]] = _j
     except Exception:
         pass
     return gv
+
+
+TXT_RANK = os.path.join(HERE, "txt", "RANKING-TXT.csv")
+TXT_BASE = os.path.join(HERE, "txt", "RANKING-TXT-BASELINE.csv")
+
+
+def _txt_regressions():
+    """(state, rows) for the .txt half. state is "real", "missing" or "mirror".
+
+    THE .txt HALF HAD NO REGRESSION CHECK AT ALL, which is how a run escaped the docx list by taking
+    a .txt class. Measured 04 Dec: the fixer's 17:22 run took t01_word_accuracy and worked the .txt
+    side while 52 docx regressions sat at item 1.
+
+    AND THE BASELINE IT WOULD COMPARE AGAINST WAS A MIRROR. restamp_txt.py wrote the same rows to
+    RANKING-TXT.csv and RANKING-TXT-BASELINE.csv, so the two were byte-identical and the baseline had
+    one commit in its history - it had never held an older measurement. Comparing it can only ever say
+    zero. That writer is fixed, but the baseline on disk is still the mirror, so this function reports
+    the state instead of a false zero, and only lists rows once a real baseline exists.
+    """
+    import csv
+    if not os.path.exists(TXT_BASE):
+        return "missing", []
+    if not os.path.exists(TXT_RANK):
+        return "missing", []
+    try:
+        if open(TXT_RANK, "rb").read() == open(TXT_BASE, "rb").read():
+            return "mirror", []
+        cur = {r.get("document"): r for r in csv.DictReader(open(TXT_RANK, encoding="utf-8"))}
+        base = {r.get("document"): r for r in csv.DictReader(open(TXT_BASE, encoding="utf-8"))}
+    except Exception:
+        return "missing", []
+
+    def _i(x):
+        try:
+            return int(x or 0)
+        except Exception:
+            return 0
+
+    out = []
+    for name in cur:
+        if name not in base:
+            continue
+        b, c = _i(base[name].get("failed")), _i(cur[name].get("failed"))
+        if c > b:
+            out.append({"doc": name, "before": b, "after": c, "delta": c - b})
+    out.sort(key=lambda d: -d["delta"])
+    return "real", out
 
 
 def collect():
@@ -414,6 +467,26 @@ def collect():
             "why": "this document was better on 15 Nov - a commit since then made it worse"})
     items.extend(_dirty_in_google)
     items.extend(_clean_in_google)
+
+    # 0b. THE .txt HALF'S OWN REGRESSIONS. Separate store, separate baseline, separate rows - a .txt
+    #     regression and a .docx regression are fixed by different code, and one number covering both
+    #     lets either hide behind the other.
+    _ts, _treg = _txt_regressions()
+    if _ts == "real":
+        for _rg in _treg:
+            items.append({
+                "kind": "regression-txt", "who": _rg["doc"],
+                "what": "failed checks %d -> %d (+%d). Restore it to the .txt baseline."
+                        % (_rg["before"], _rg["after"], _rg["delta"]),
+                "why": "this .txt was better on the baseline - a change since then made it worse"})
+    elif _ts == "mirror":
+        items.append({
+            "kind": "txt-baseline", "who": "RANKING-TXT-BASELINE.csv",
+            "what": "the .txt baseline is byte-identical to the current table, so it is a mirror, "
+                    "not a reference. A .txt regression check cannot be computed until a real "
+                    "baseline exists.",
+            "why": "restamp_txt.py used to write both files; the writer is fixed, but this baseline "
+                   "on disk was overwritten and no older .txt measurement survives to restore it"})
 
     # 0. A PROVEN FIX THAT NEVER LANDED OUTRANKS EVERYTHING. It is the only item on this list that
     #    is already measured in the renderer the user opens, so landing it is the cheapest way to
@@ -510,7 +583,13 @@ def collect():
         import glob as _glob
         for _f in _glob.glob(os.path.join(HERE, "..", "..", "benchmarks", "gverify", "*.json")):
             _j = json.load(open(_f, encoding="utf-8"))
-            if _j.get("status") == "page_count_refused":
+            # AN INCOMPLETE RECORD IS NOT A VERDICT. Measured 04 Dec: 10_stamp_as_image and
+            # 16_right_aligned_amounts_txtpos carry passed 42/42 and failed [] but `status` and `at`
+            # are both null - the record was half-written. Reading `failed: []` alone closed them as
+            # clean and took two documents off the work list on a file that had not finished being
+            # written. A refusal and a half-written row are both "no verdict", and these dicts only
+            # carry verdicts.
+            if _j.get("status") != "ok" or not _j.get("at"):
                 continue
             _gv[os.path.basename(_f)[:-5]] = _j
     except Exception:
@@ -693,7 +772,13 @@ def collect():
         import glob as _g2
         for _f in _g2.glob(os.path.join(HERE, "..", "..", "benchmarks", "gverify", "*.json")):
             _j = json.load(open(_f, encoding="utf-8"))
-            if _j.get("status") == "page_count_refused":
+            # AN INCOMPLETE RECORD IS NOT A VERDICT. Measured 04 Dec: 10_stamp_as_image and
+            # 16_right_aligned_amounts_txtpos carry passed 42/42 and failed [] but `status` and `at`
+            # are both null - the record was half-written. Reading `failed: []` alone closed them as
+            # clean and took two documents off the work list on a file that had not finished being
+            # written. A refusal and a half-written row are both "no verdict", and these dicts only
+            # carry verdicts.
+            if _j.get("status") != "ok" or not _j.get("at"):
                 continue
             _gv[os.path.basename(_f)[:-5]] = _j
     except Exception:
