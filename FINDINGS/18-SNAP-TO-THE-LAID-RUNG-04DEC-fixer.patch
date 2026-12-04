@@ -1,0 +1,65 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 9aa5cd4d..0fdca26a 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -54,6 +54,12 @@ public final class DocxWriter {
+     private static final int ROW_RUNG_UNDER_TW = 10;
+     /** A row gives up a rung only when its own text leaves at least this much below it. */
+     private static final int FOOT_ROOM_MIN_TW = 100;
++    /**
++     * A pitch-bound row whose text leaves no {@link #FOOT_ROOM_MIN_TW} still comes down to the
++     * rung the renderer lays it at, provided its own measured clearance covers the drop plus this
++     * much (1 pt). See "SNAP THE DECLARATION TO THE RUNG THE RENDERER ACTUALLY LAYS".
++     */
++    private static final int ROW_SNAP_MIN_CLEAR_TW = 20;
+     /**
+      * How much declared height one table may carry over its own short rung before a tall row is
+      * charged the lower rung - 120 twips is 6 pt (see "BOUND THE CUMULATIVE ROW EXCESS").
+@@ -6606,6 +6612,7 @@ public final class DocxWriter {
+             // rung cost a check (41/42 -> 40/42, 46_text_crossing_rule 0 -> 2). The row is
+             // shortened only when its own lowest baseline still leaves a rung of space under it.
+             boolean footRoom = true;
++            float clearanceTw = Float.NaN;
+             if (exactRows && rowEdge != null && r + 1 < rowEdge.length) {
+                 float topPtHere = rowEdge[r];
+                 if (!t.ruled) {
+@@ -6618,12 +6625,39 @@ public final class DocxWriter {
+                     if (!Float.isNaN(by) && (Float.isNaN(lowest) || by > lowest)) lowest = by;
+                 }
+                 if (!Float.isNaN(lowest)) {
++                    clearanceTw = rowHeightTw - (lowest - topPtHere) * (float) TWIPS_PER_PT;
+                     footRoom = (lowest - topPtHere)
+                             <= rowHeightTw / (float) TWIPS_PER_PT
+                                - FOOT_ROOM_MIN_TW / (float) TWIPS_PER_PT;
+                 }
+             }
+             if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW) rowHeightTw -= ROW_RUNG_UNDER_TW;
++            // AND WHERE IT CANNOT, SNAP THE DECLARATION TO THE RUNG THE RENDERER ACTUALLY LAYS.
++            //
++            // The rung above is a fixed 0.5 pt. The renderer's laid height is not a continuous
++            // function of the declaration at all: it is the declaration rounded to whole PIXELS
++            // and then charged one pixel of its own - laid_pt = (round(declared_pt / 0.75) + 1)
++            // x 0.75. Measured in Google on four tables this slot, declared -> laid:
++            //   320 table 1  280 (14.0) -> 15.00    320 table 2  260 (13.0) -> 13.50
++            //   303          300 (15.0) -> 15.75    341          260 (13.0) -> 13.50
++            // So a row declared AT the page's pitch is laid one to 1.5 px TOO TALL, and the excess
++            // accumulates down the table until the foot of the page is out of tolerance - which is
++            // 18_displacement. Inverting the law, the declaration that lays a pitch P is 15*(k-1)
++            // twips with k = round(P/0.75) = round(rowHeightTw/15): 320 table 1 -> 270 and table 2
++            // -> 240, which is exactly the two hand edits measured to take that document 47/47.
++            //
++            // IT IS TAKEN ONLY WHERE THE ROW'S OWN TEXT LEAVES THE HEIGHT TO GIVE. The same 0.75 pt
++            // taken off a row whose text sits at its foot pulls the bottom rule up through the
++            // text: 303_discharge_summary's rows leave less than the 0.75 px it would give back,
++            // and there the snap does not fire (it is already at its own bucket's top). The
++            // clearance is measured, not assumed, and a row with no measured clearance is left
++            // exactly as it was.
++            else if (pitchBinds && !footRoom && !Float.isNaN(clearanceTw)) {
++                int kSnap = Math.round(rowHeightTw / 15.0f);
++                int snapTw = 15 * (kSnap - 1);
++                int dropTw = rowHeightTw - snapTw;
++                if (dropTw > 0 && clearanceTw >= dropTw + ROW_SNAP_MIN_CLEAR_TW) rowHeightTw = snapTw;
++            }
+             // BOUND THE CUMULATIVE ROW EXCESS - DO NOT SHIFT IT.
+             //
+             // A table whose declared heights alternate between two rungs lays every tall row a
