@@ -1,20 +1,36 @@
-gverify run — 4 Dec 2026
+# P2W Google Verify - Run Report
 
-Stage: classify. 244 measured through Google, 236 scored, 8 refused on page count.
-LibreOffice passes every check offered on 102 of 236; Google on 68 of 236.
-Both halves sit on engine ffc0602ac3221d26 — Google 236 of 236 pairs, LibreOffice 236 of 236, so no document is waiting on a stale render.
+**04 Dec 2026 · 21:23 IST · stage measure-google**
 
-The capability table was regenerated from gverify.py --matrix and came out identical to the committed copy, so there was nothing new to commit this slot. It is current, not stale.
+> 65 of 244 measured in Google (57 scored, 8 refused on page count). Google passes every check on 19 of the 57 scored; LibreOffice on 29 of the 55 pairs measured on the same engine.
 
-| check | Google fails | LibreOffice fails |
-|---|---:|---:|
-| 18\_displacement | 119 | 95 |
-| 04\_chars\_missing | 67 | 7 |
-| 59\_shape\_anchor | 54 | 41 |
-| 60\_text\_column\_right\_edge | 42 | 23 |
-| 47\_margins | 41 | 28 |
-| 17\_matched\_runs | 41 | 7 |
-| 45\_char\_accuracy | 40 | 2 |
-| 13\_text\_colours | 32 | 1 |
 
-Next: classify — 168 documents fail at least one check, and the class table is older than the results. That is the classifier cron's turn; this run measures and stops.
+The batch this pass measured came out even rather than better: a few documents improved in Google, most did not move, and a handful got worse. The commit gate refused those, so the older instrument was re-run on the same renders to make sure the extra failures were not the check code moving - it convicts the same documents, so they are real. They are named in BLOCKERS.md with their counts and are held back, so the record keeps its last honest measurement of them; the LibreOffice half is being filled behind them.
+
+| checks applied | **42, 44, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **20 of 57** |
+## Measured
+
+| | |
+|:--|--:|
+| scored | **57** |
+| refused on page count | **8** |
+| clean in Google | **19** |
+| of those, clean against the full current set | **3** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **29** of 55 |
+
+## Checks Google fails and LibreOffice does not
+
+| check | Google | LibreOffice |
+|:--|--:|--:|
+| `04\_chars\_missing` | **18** | 0 |
+| `13\_text\_colours` | **14** | 0 |
+| `45\_char\_accuracy` | **12** | 0 |
+| `17\_matched\_runs` | **10** | 0 |
+| `60\_text\_column\_right\_edge` | **9** | 3 |
+| `47\_margins` | **8** | 2 |
+| `18\_displacement` | **22** | 18 |
+| `44\_header\_footer` | **4** | 0 |
+
+The first row is the class to take: `04\_chars\_missing`, 18 documents in Google against 0 in LibreOffice.
+
