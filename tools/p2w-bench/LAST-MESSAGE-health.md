@@ -1,60 +1,46 @@
-# P2W Watchdog - Run Report
+## Pipeline: moving, with one stage stopped and its owner unable to start it
 
-**04 Dec 2026 · 06:09 IST**
+Corpus 244 documents. From health.py:
 
-> Nothing is stopped.
+- measure-google — done, 244 of 244, 0.3 h
+- matrix — done, 244 of 244, 0.5 h
+- classify — **stopped, 16.5 h**
+- fix — moving, 8 attempt(s) in 3 h, 0.1 h
+- txt — moving, 220 clean, 16 failing, 3.4 h
 
-## Stages
+round.py --phase: fix.
 
+## The trend row
 
-| stage | state | progress | age |
-|:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 9.0 h |
-| matrix | done | 244 of 244 (241 on the engine in the tree) | 8.3 h |
-| classify | superseded |  | 7.6 h |
-| fix | moving | 9 attempt(s) in 3 h | 0.4 h |
-| txt | moving | 220 clean, 16 failing | 0.4 h |
+progress.py appended nothing today — today already had a row — and the change since yesterday is zero
+on every column: docx open 136, txt failing 16, google 236, google clean 60, all unchanged. The fixer
+beside that row has 8 attempts in 3 h, so the pipeline is working; it is working on a class table that
+nothing has rebuilt since 3 Dec 17:05 UTC.
 
-## Trend
+## What is stopped, and why it is not a person's decision
 
-| | 2026-12-03 | 2026-12-04 | |
-|:--|--:|--:|:--|
-| .docx open | 136 | **136** | no change |
-| .txt failing | 16 | **16** | no change |
-| Google measured | 236 | **236** | no change |
-| Google clean | 60 | **60** | no change |
+The classifier's brief gates on round.py --phase and exits "not my turn" while the phase is fix. The
+phase has been fix since 1 Dec and stays fix until the round closes, so that gate cannot open again this
+round — while gverify keeps adding Google results every hour, which is exactly what makes the class
+table stale. stage.py and classify\_google.py --check both call the table stale. The commit that last
+regenerated it carries a fixer beacon, so a fixer run was carrying the classify work and stopped
+carrying it when it went back to the engine.
 
-## What this pass did
+This is the hole the baseline brief closed on 24 Nov with its section 0. I added the same section to
+the classifier brief: outside classify, check the table, and if it is stale regenerate it, commit the
+table alone, release the slot, print not my turn. Committed and pushed as 1379e57e, with the entry in
+BLOCKERS.md.
 
-* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
-* Nothing needed moving.
+I did not run the generator myself — a watchdog that classifies can no longer see that classification
+has stopped.
 
-## The one thing worth a second look
+## The missing tool
 
-The trend row did not move. 2026-12-04 is identical to 2026-12-03 in all four columns, and the fixer's
-attempt count beside it is 9 in 3 h. That is one flat day, not the three-day signal the brief treats as a
-stall, so nothing was parked and no approach was replaced - but it is now written into BLOCKERS.md so
-that a second and third flat row are read as a trend rather than a coincidence.
+This watchdog has no cron tool. A paused, wedged or zombie classifier cron cannot be moved by
+automation, and the platform prompt for that cron may still stop the run before it reads the brief: the
+brief is now correct, the prompt is not mine to edit. BLOCKERS.md records the exact calls a run with the
+tool must make, against classifier 01M733RFR3D71C2E0T2TQ9PW0R, and the rule that a recreated cron
+changes its id and the table must be updated in the same run.
 
-The flat row is not a wedged slot. The fixer claimed the slot at 00:32 UTC, minutes before this pass, and
-its last beat was 00:14 UTC. Claim age read from a clone has been mistaken for a dead run three times in
-this repository, so no slot was released and nothing was recreated.
-
-## This watchdog has no cron tool
-
-The declared tool list for this run contains no cron tool. A paused or zombie cron therefore cannot be
-moved by automation, and the two faults health.py cannot see - a cron enabled but not firing, and a cron
-left paused - go unobserved every time this is the only thing watching. The calls that would have been
-made, ids from the brief's table:
-
-* `cron(action="list")`
-* `cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")`
-* `cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")`
-
-Nothing this pass needed them, because no stage is stopped. This is a missing tool stated plainly, not a
-decision a person has to make.
-
-## What was not touched
-
-No cron was recreated and no cron id changed. round.py --phase is fix, so the reopen had nothing to reopen. The fixer slot is held by a live run, so
-it was not released. No engine file, no verifier and no past trend row was edited.
+No cron was recreated by this pass. The fixer slot was not touched: claimed at 15:00 IST, inside its
+stale window, a run inside a long step rather than a dead slot.
