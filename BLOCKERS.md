@@ -1,3 +1,23 @@
+# BLOCKER - 04 Dec, gverify slot 22:07 IST
+
+**The Google ratchet refuses a re-measurement on a new engine, so those documents can never be committed.**
+
+Measured this run: 60 documents were measured through Google. `regress.py --check` refused 10 of them
+("fail MORE of Google's 42 checks than the committed results"), because the committed record for each was
+written on engine `ffc0602a` and the tree is `070054f9`. The counts are compared across engines, so an
+engine that got worse in Google and an engine that was never measured look identical to the gate.
+
+Handled as on 27 Nov: the 10 committed files were left at HEAD and the fresh results are in
+`FINDINGS/gverify-refused-04dec/`. **Consequence: `--plan` still lists these 10 as unmeasured** (their
+committed record carries no current-engine stamp), so every gverify run will measure them again and be
+refused again, at the cost of 10 of its 60 slots.
+
+**To clear it:** the fixer re-measures these 10 on the engine in the tree through both renderers and
+finds the construct that moved between `ffc0602a` and `070054f9`; or `regress.py` compares Google counts
+only between results carrying the same engine. Either is a code change and this cron makes none.
+
+---
+
 # BLOCKER - 03 Dec, fixer slot 08:49
 
 **REFUTED 03 Dec 15:50 - does not reproduce; see `FINDINGS/00_pstamp-01-STAMP-BLOCKER-DOES-NOT-REPRODUCE-03DEC-fixer.md`. Do not spend a slot on `_docx_ok`.**
