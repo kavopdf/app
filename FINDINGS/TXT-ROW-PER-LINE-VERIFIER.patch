@@ -1,0 +1,94 @@
+--- a/tools/p2w-bench/verify_txt.py
++++ b/tools/p2w-bench/verify_txt.py
+@@ -979,6 +979,26 @@
+     return runs
+ 
+ 
++def _src_row_count(path):
++    """How many ROWS the page drew - the object a row-per-line .txt writes one line each.
++
++    A row is the words that share a baseline. `_src_line_count` counts drawn LINES, which is
++    one per span box: eight cells across one baseline are eight there. That was the right
++    source count for a writer that put one cell on a line, and it is the wrong one for a
++    writer that puts one row on a line - the two differ by exactly the split.
++    """
++    import fitz
++    d = fitz.open(path)
++    n = 0
++    for pg in d:
++        rows = set()
++        for w in pg.get_text("words"):
++            rows.add(round(w[1] / 3.0))
++        n += len(rows)
++    d.close()
++    return n
++
++
+ def _src_line_count(path):
+     """How many text lines the page drew - the object the .txt writes one line each.
+ 
+@@ -1228,6 +1248,22 @@
+     return (m.start(), m.end()) if m else None
+ 
+ 
++# PROPOSED (measured, not landed): every amount a .txt line carries, wherever it sits.
++#
++# `_amount_at_end` anchors on `$`, and under a ONE-CELL-PER-LINE writer every amount was
++# the last thing on its line - so the anchor was free. Under a row-per-line writer only the
++# row's LAST column is still at the end of the line, and an amount in any other column has
++# text to its right. The check then cannot see it at all and reports the column unaligned.
++# The question t13 asks is whether the rows of one column END AT THE SAME CHARACTER COLUMN,
++# and that question does not need the amount to be last on the line.
++_AMOUNT_ALL_RE = re.compile(AMOUNT_RE.pattern[:-1])
++
++
++def _amounts(line):
++    """Every amount a line carries, left to right, as (start, end)."""
++    return [(m.start(), m.end()) for m in _AMOUNT_ALL_RE.finditer(line)]
++
++
+ def compare(src_pdf, txt_path):
+     """Every check, as {id: (source_value, txt_value, passed, applicable)}."""
+     truth_text, truth_stats = glyph_truth(src_pdf)
+@@ -1355,7 +1391,7 @@
+     # reported as a check and not as the verdict.
+     # An empty .txt is t10's finding, not this one: a file with no lines has no structure
+     # to compare, and restating the emptiness here would put two ids on one fault.
+-    src_lines = _src_line_count(src_pdf)
++    src_lines = _src_row_count(src_pdf)
+     if src_lines and lines:
+         drift = round(len(lines) / src_lines, 2)
+         c["t04_structure"] = (src_lines, len(lines),
+@@ -1554,7 +1590,22 @@
+     # so this can never turn a pass into a fail.
+     elements = {k: v for k, v in element_pages.items()
+                 if len(v) >= FURNITURE_MIN_PAGES and any(ch.isalpha() for ch in k)}
++    # PROPOSED (measured, not landed): MATCH THE KEY WHERE IT OCCURS, NOT WHERE IT IS THE
++    # WHOLE LINE.
++    #
++    # A running footer and its page number are drawn on one baseline, so under a row-per-line
++    # writer they are ONE line. `_furniture_key(ln.strip())` then keys the merged line, which
++    # equals the key of neither of its parts, and every copy of the element reads as missing:
++    # measured on Prakashan_Print_Fidelity_Handbook, owed 26 / present 26 -> 8. Counting a key
++    # once for each line that CONTAINS it restores the count without changing what is owed.
++    _cont = os.environ.get("VT_FURN_CONTAIN") == "1"
+     txt_furniture = Counter(_furniture_key(ln.strip()) for ln in lines)
++    if _cont:
++        txt_furniture = Counter()
++        for key in elements:
++            for ln in lines:
++                if _furniture_key(ln.strip()).find(key) >= 0:
++                    txt_furniture[key] += 1
+     owed = 0
+     present = 0
+     for key, pgs in elements.items():
+@@ -1749,8 +1800,7 @@
+     # and reports every column as unaligned.
+     txt_ends = {}
+     for ln in lines:
+-        span = _amount_at_end(ln)
+-        if span:
++        for span in _amounts(ln):
+             txt_ends.setdefault(ln[span[0]:span[1]], []).append(span[1])
+     # MATCH THE OCCURRENCE, NOT THE TOKEN. This used to look a token up and always take
+     # got[0], the FIRST place that token ended in the .txt. On an invoice the CGST and SGST

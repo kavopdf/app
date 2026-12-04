@@ -1,0 +1,437 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+index 22ed4ea..00dde71 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+@@ -538,6 +538,23 @@ public final class TxtWriter {
+         return snap;
+     }
+ 
++    /**
++     * Two boxes the page drew within this many points of one another are ONE line.
++     *
++     * <p>The model hands over one box per span, and a row's cells are separate boxes, so the
++     * same baseline arrives at two slightly different y values: on
++     * 31_times_body_arial_headings the item number sits at 244.00 and its text at 245.06,
++     * because the two runs have different heights and the extractor reports each box's own
++     * top.
++     *
++     * <p>The value is measured, not fitted. On that document 1.0 pt is too tight - the three
++     * numbered items stop merging and it scores 22 of 25 rows instead of 25 of 25 - and 2.0
++     * is what keeps them. Raising the floor from 1.0 to 2.0 across the 128-document sweep
++     * moves 9 rows of 8,674 and no words at all, so the constant is not load-bearing in
++     * either direction: any value in that range writes the same text.
++     */
++    private static final float ROW_TOL = 2.0f;
++
+     /** Writes one paragraph, opening blank lines for the gap the page left above it. */
+     private static float appendPara(StringBuilder sb, PdfToWord.Para para, float charW,
+                                     float pitch, float lastY, int[] only, int[] snap,
+@@ -548,62 +565,150 @@ public final class TxtWriter {
+             sb.append(rtrim(para.text())).append('\n');
+             return lastY;
+         }
++        // ONE LINE PER ROW - THE SAME RULE AS appendTable, ON THE OTHER EMITTER.
++        //
++        // The table is not the only place the model hands over a row as separate pieces.
++        // `Para.lines` is one entry per BOX, so a paragraph whose two boxes share a
++        // baseline - a numbered item's "1." beside its text, a form's "Signature of
++        // applicant" beside its "Date", a running footer beside its page number - arrives
++        // as two lines and used to be written as two lines. That is the same defect the
++        // table path had, measured on the same corpus: on 31_times_body_arial_headings it
++        // is four of the twenty-five rows and on 601_fillable_admission_form three of
++        // twenty. Boxes that share a baseline are a ROW, and a row is one line.
++        //
++        // Grouping is confined to ONE PIECE. A piece is what the column splitter cut for a
++        // two-column page, and two boxes in two different columns must not be merged - they
++        // are two lines of two independent flows, which is exactly what the splitter decided.
++        List<Integer> idx = new ArrayList<>();
+         for (int li = 0; li < para.lines.size(); li++) {
+             if (only != null && !inOnly(only, li)) continue;
+-            String ln = para.lines.get(li);
+-            if (ln == null) continue;
+-            String trimmed = rtrim(ln);
+-            if (trimmed.isEmpty()) continue;
+-            float ly = li < para.lineY.size() ? para.lineY.get(li) : 0f;
+-            float lx = li < para.lineX.size() ? para.lineX.get(li) : 0f;
+-            if (lastY >= 0f && ly > lastY && pitch > 0f) {
+-                int blanks = Math.round((ly - lastY) / pitch) - 1;
++            idx.add(li);
++        }
++        int at = 0;
++        while (at < idx.size()) {
++            int stop = at + 1;
++            float rowY = paraLineY(para, idx.get(at));
++            while (stop < idx.size()) {
++                float y = paraLineY(para, idx.get(stop));
++                // A LINE WITH NO BASELINE CANNOT BE PROVEN TO SHARE ONE, so it stands alone.
++                if (Float.isNaN(rowY) || Float.isNaN(y) || Math.abs(y - rowY) > ROW_TOL) break;
++                if (y < rowY) rowY = y;
++                stop++;
++            }
++            List<Cell> cells = new ArrayList<>();
++            float firstX = 0f;
++            float rowBottom = rowY;
++            for (int k = at; k < stop; k++) {
++                int li = idx.get(k);
++                String ln = para.lines.get(li);
++                if (ln == null) continue;
++                String trimmed = rtrim(ln);
++                if (trimmed.isEmpty()) continue;
++                float ly = paraLineY(para, li);
++                float lx = li < para.lineX.size() ? para.lineX.get(li) : 0f;
++                if (cells.isEmpty()) firstX = lx;
++                int pad = column(lx, charW);
++                // A PAGE COLUMN OF FIGURES IS ONE COLUMN IN THE .txt, EVEN WHEN ROUNDING
++                // SPLITS IT.
++                //
++                // The paragraph path has no right edge - Para carries lineX/lineY/lineSize
++                // and nothing else - so a numeric line ends at column(lineX) + length, and
++                // the whole estimate of its right edge is that ruler. The ruler (0.6 em of
++                // the document's median size) over-estimates a small numeric face, and it
++                // rounds: two amounts right-aligned on the page end one character column
++                // apart in the .txt. Measured on 29_dot_leaders_txtpos, 91 eleven times and
++                // 92 five times; on 74_balance_sheet_indented_subitems, 87/88 and 107/108.
++                // `snap` is built from this page's own numeric paragraph lines and merges
++                // values exactly one column apart, so those amounts end at one column again.
++                // It only ever pads - a cell never moves left - and it cannot change a line
++                // count.
++                int target = 0;
++                if (snap != null && isNumeric(trimmed)) {
++                    int e = pad + trimmed.length();
++                    if (e < snap.length && snap[e] > e) target = snap[e];
++                }
++                cells.add(new Cell(trimmed, pad, target));
++                if (!Float.isNaN(ly) && ly > rowBottom) rowBottom = ly;
++            }
++            at = stop;
++            if (cells.isEmpty()) continue;
++            if (lastY >= 0f && rowY > lastY && pitch > 0f) {
++                int blanks = Math.round((rowY - lastY) / pitch) - 1;
+                 if (blanks > MAX_BLANK_LINES) blanks = MAX_BLANK_LINES;
+                 for (int b = 0; b < blanks; b++) sb.append('\n');
+             }
+             // ONE LINE, NOT THREE. See LastLine: a doubled draw is one line to a reader.
+-            if (last != null && trimmed.equals(last.text)
+-                    && Math.abs(lx - last.x) <= 0.01f && Math.abs(ly - last.y) <= 0.01f) {
+-                continue;
++            StringBuilder rowText = new StringBuilder();
++            for (int k = 0; k < cells.size(); k++) {
++                if (k > 0) rowText.append(' ');
++                rowText.append(cells.get(k).text);
+             }
+-            int pad = column(lx, charW);
+-            // A PAGE COLUMN OF FIGURES IS ONE COLUMN IN THE .txt, EVEN WHEN ROUNDING SPLITS IT.
+-            //
+-            // The paragraph path has no right edge - Para carries lineX/lineY/lineSize and
+-            // nothing else - so a numeric line ends at column(lineX) + length, and the whole
+-            // estimate of its right edge is that ruler. The ruler (0.6 em of the document's
+-            // median size) over-estimates a small numeric face, and it rounds: two amounts
+-            // right-aligned on the page end one character column apart in the .txt. Measured
+-            // on 29_dot_leaders_txtpos, 91 eleven times and 92 five times; on
+-            // 74_balance_sheet_indented_subitems, 87/88 and 107/108. `snap` is built from this
+-            // page's own numeric paragraph lines and merges values exactly one column apart,
+-            // so those amounts end at one column again. It only ever pads - a line never moves
+-            // left - and it cannot change a line count.
+-            if (snap != null && isNumeric(trimmed)) {
+-                int e = pad + trimmed.length();
+-                if (e < snap.length && snap[e] > e) pad += snap[e] - e;
++            String rowStr = rowText.toString();
++            if (last != null && rowStr.equals(last.text)
++                    && Math.abs(firstX - last.x) <= 0.01f
++                    && Math.abs(rowY - last.y) <= 0.01f) {
++                continue;
+             }
+-            for (int i = 0; i < pad; i++) sb.append(' ');
+-            sb.append(trimmed).append('\n');
++            emitRow(sb, cells);
+             if (last != null) {
+-                last.text = trimmed;
+-                last.x = lx;
+-                last.y = ly;
++                last.text = rowStr;
++                last.x = firstX;
++                last.y = rowY;
+             }
+             // A LINE WITH NO BASELINE DOES NOT SET THE FLOW'S Y. ly is 0 when the paragraph
+             // carries no lineY at all (the seal case), and letting that 0 become lastY tells
+             // the next paragraph the flow is at the top of the page: measured, hoisting the
+-            // seal without this guard inserted ten blank lines before "Verify online" and took
+-            // the file from 30 blanks to 37, where the page drew a three-line gap.
+-            if (ly > 0f) lastY = ly;
++            // seal without this guard inserted ten blank lines before "Verify online" and
++            // took the file from 30 blanks to 37, where the page drew a three-line gap.
++            if (rowBottom > 0f) lastY = rowBottom;
+         }
++
+         return lastY;
+     }
+ 
++    /** A paragraph line's baseline, or NaN when the paragraph carries none. */
++    private static float paraLineY(PdfToWord.Para para, int li) {
++        if (para.lineY == null || li >= para.lineY.size()) return Float.NaN;
++        Float y = para.lineY.get(li);
++        return y == null ? Float.NaN : y;
++    }
++
+     /**
+-     * One cell per line, which is what a reader searching the text expects: every line the
+-     * PDF drew stays a line of its own. A row glued back together with padding would put
+-     * words on a line that appears nowhere in the file.
++     * ONE ROW PER LINE - the row model the .docx writer already uses, expressed in a format
++     * that has no cells.
++     *
++     * <p>THE DEFECT THIS REPLACES. This method used to walk {@code for row -> for cell ->
++     * append(cell + '\n')}, so every CELL of a row became a line of the .txt. A .docx table
++     * row is one row holding cells; a .txt row was a column of cells. Measured on the
++     * 244-document corpus, 04 Dec: 9,528 PDF rows, 5,317 intact (55.8 %), 4,211 split, and
++     * only 19 documents with every row whole.
++     *
++     * <p>WHAT IS BORROWED FROM {@code DocxWriter.table()}. Three things, and each has an
++     * exact counterpart here:
++     *
++     * <ul>
++     *   <li><b>The row is the unit, and a cell is placed inside it.</b> The .docx writer
++     *       emits one {@code w:tr} per row and puts each cell in its own {@code w:tc} at the
++     *       column's grid edge ({@code edgeTw[c]}). Here the row is one line and the column
++     *       edge is leading spaces.
++     *   <li><b>The gutter.</b> Two cells in a .docx are separated by a cell boundary; there
++     *       is no way for one cell's text to reach into the next. In a .txt the equivalent
++     *       is a floor: a cell may not start at or before the column where the previous
++     *       cell's text ended, so it is pushed to one past it. Without that floor a cell
++     *       that overruns its column would weld its last word to the next cell's first word,
++     *       and a welded word is a LOST word to every reader that splits on whitespace.
++     *       {@code DocxWriter} answers the same overrun by widening the cell over its
++     *       neighbours ({@code w:gridSpan}); a .txt has no width to widen, so it moves the
++     *       neighbour right instead. Nothing moves left, so no cell loses its column.
++     *   <li><b>Wrap handling.</b> A cell the page drew in two lines is two paragraphs in a
++     *       {@code w:tc} - the .docx stacks them VERTICALLY inside the cell. A .txt has no
++     *       second dimension, so the stack is transposed: part 0 of every cell on the row's
++     *       first line, part 1 of every cell on its second. That is the only arrangement
++     *       that keeps the page's own baselines, and it is why the line count does not
++     *       move: a row that occupied two baselines on the page still occupies two lines.
++     *       The part index is read from the part's own {@code baseY} when the model
++     *       recorded one, so a cell that starts on the row's second line starts there.
++     * </ul>
+      */
+     private static void appendTable(StringBuilder sb, PdfToWord.Table t, float charW,
+                                     int[] endSnap) {
+@@ -657,55 +762,183 @@ public final class TxtWriter {
+         }
+         for (int ri = 0; ri < t.rows.size(); ri++) {
+             List<String> row = t.rows.get(ri);
+-            if (row == null) continue;
++            if (row == null || row.isEmpty()) continue;
++            // HOW MANY PAGE LINES THIS ROW OCCUPIES, and which line each part belongs to.
++            // One cell the page drew three lines in makes the row three lines tall; every
++            // other cell of that row writes on the first of them, which is where the page
++            // drew it. slot[ci][pi] is the line index of that part.
++            int nlines = 1;
++            int[][] slot = new int[row.size()][];
+             for (int ci = 0; ci < row.size(); ci++) {
+                 String cell = row.get(ci);
+-                if (cell == null) continue;
+-                int baseCol = column(cellLeft(t, ri, ci), charW);
+-                String[] parts = cell.split("\n");
+-                for (int pi = 0; pi < parts.length; pi++) {
+-                    String c = parts[pi].trim();
+-                    if (c.isEmpty()) continue;
+-                    int col = baseCol;
+-                    // A number the page drew flush against a cell's right edge belongs at
+-                    // that edge. Without this every amount sat at the cell's left edge and
+-                    // a column of figures stopped being a column.
+-                    if (isNumeric(c)) {
+-                        // The figure is measured from its OWN line, the same way the two
+-                        // passes above measured it, so the column it is padded to and the
+-                        // column it was counted in are the same column.
+-                        // The figure starts where ITS OWN line started, not where the cell
+-                        // box starts. Taking the box as the floor keeps a figure welded under
+-                        // a running head at the head's x: on itr-computation-with-slab-table
+-                        // the box is column 123 and the figure's own line column 120, so a
+-                        // target of 130 asked for a start of 121, the guard kept 123, and the
+-                        // figure ended at 132 while the six others in its column ended at 130.
+-                        // `target` is never less than this line's own base + length, because
+-                        // the two passes above counted this cell into it, so nothing moves
+-                        // left of where the page drew it.
+-                        int nbase = column(cellPartX(t, ri, ci, pi, parts.length,
+-                                cellLeft(t, ri, ci)), charW);
+-                        col = nbase;
++                int nparts = cell == null ? 0 : cell.split("\n").length;
++                slot[ci] = new int[Math.max(nparts, 0)];
++                for (int pi = 0; pi < nparts; pi++) slot[ci][pi] = pi;
++                if (nparts > nlines) nlines = nparts;
++            }
++            if (nlines > 1) {
++                // THE PAGE'S OWN BASELINES, WHEN THE MODEL RECORDED THEM. `paras` is filled
++                // only for a cell the page drew two or more lines in, so a row where any
++                // part lacks a baseY falls back to the part index - the arrangement above,
++                // which is what the model's own cell-major order means.
++                List<Float> ys = new ArrayList<>();
++                boolean all = true;
++                for (int ci = 0; ci < row.size() && all; ci++) {
++                    String cell = row.get(ci);
++                    if (cell == null) continue;
++                    String[] parts = cell.split("\n");
++                    for (int pi = 0; pi < parts.length; pi++) {
++                        PdfToWord.Table.CellPara cp = cellPart(t, ri, ci, pi, parts.length);
++                        if (cp == null || Float.isNaN(cp.baseY)) { all = false; break; }
++                        ys.add(cp.baseY);
++                    }
++                }
++                if (all && !ys.isEmpty()) {
++                    List<Float> uniq = new ArrayList<>(new java.util.TreeSet<>(ys));
++                    for (int ci = 0; ci < row.size(); ci++) {
++                        String cell = row.get(ci);
++                        if (cell == null) continue;
++                        String[] parts = cell.split("\n");
++                        for (int pi = 0; pi < parts.length; pi++) {
++                            PdfToWord.Table.CellPara cp = cellPart(t, ri, ci, pi, parts.length);
++                            slot[ci][pi] = nearestSlot(uniq, cp.baseY);
++                        }
++                    }
++                    int top = 0;
++                    for (int ci = 0; ci < row.size(); ci++)
++                        for (int pi = 0; pi < slot[ci].length; pi++)
++                            if (slot[ci][pi] + 1 > top) top = slot[ci][pi] + 1;
++                    if (top > 0) nlines = top;
++                }
++            }
++            for (int li = 0; li < nlines; li++) {
++                List<Cell> cells = new ArrayList<>();
++                for (int ci = 0; ci < row.size(); ci++) {
++                    String cell = row.get(ci);
++                    if (cell == null) continue;
++                    String[] parts = cell.split("\n");
++                    String text = null;
++                    float x = Float.NaN, right = Float.NaN;
++                    for (int pi = 0; pi < parts.length; pi++) {
++                        if (slot[ci][pi] != li) continue;
++                        String c = parts[pi].trim();
++                        if (c.isEmpty()) continue;
++                        // The figure is measured from its OWN line, the same way the pass
++                        // above measured it, so the column it is padded to and the column it
++                        // was counted in are the same column. A cell's box is the x of its
++                        // FIRST line; on itr-computation-with-slab-table the figure sits at
++                        // 502.66 while the box starts at 517.18, and measuring it from the
++                        // box put one figure three columns right of the six others in its
++                        // own column.
++                        text = c;
++                        x = cellPartX(t, ri, ci, pi, parts.length, cellLeft(t, ri, ci));
++                        right = cellPartRight(t, ri, ci, pi, parts.length,
++                                cellRight(t, ri, ci));
++                        break;
++                    }
++                    if (text == null) continue;
++                    int col = column(x, charW);
++                    int target = 0;
++                    if (isNumeric(text)) {
+                         // THE PAGE'S COLUMN, NOT THIS TABLE'S. endCol[ci] is what this one
+                         // table measured; endSnap is what every table in the document that
+                         // ends on this page column measured, and the two disagree exactly
+                         // when a column is covered by more than one table. See tableEndSnap.
+-                        int target = endCol[ci] > 0 ? endCol[ci] : 0;
+-                        float right = cellPartRight(t, ri, ci, pi, parts.length,
+-                                cellRight(t, ri, ci));
++                        target = endCol[ci] > 0 ? endCol[ci] : 0;
+                         if (!Float.isNaN(right)) {
+                             int pooled = tableEndFor(endSnap, column(right, charW));
+                             if (pooled > target) target = pooled;
+                         }
+-                        if (target > 0) {
+-                            int startCol = target - c.length();
+-                            if (startCol > col) col = startCol;
+-                        }
+                     }
+-                    for (int i = 0; i < col; i++) sb.append(' ');
+-                    sb.append(c).append('\n');
++                    cells.add(new Cell(text, col, target));
+                 }
++                emitRow(sb, cells);
++            }
++        }
++        sb.append('\n');
++    }
++
++    /** The index in an ascending, distinct list of y values nearest to {@code y}. */
++    private static int nearestSlot(List<Float> ys, float y) {
++        int best = 0;
++        float bestD = Float.MAX_VALUE;
++        for (int i = 0; i < ys.size(); i++) {
++            float d = Math.abs(ys.get(i) - y);
++            if (d < bestD) { bestD = d; best = i; }
++        }
++        return best;
++    }
++
++    /** One thing the page drew on a line: its text, the column it started at, and the
++     *  column a figure has to END at when the page right-aligned it (0 = not a figure). */
++    private static final class Cell {
++        final String text;
++        final int col;
++        final int endCol;
++
++        Cell(String text, int col, int endCol) {
++            this.text = text;
++            this.col = col;
++            this.endCol = endCol;
++        }
++    }
++
++    /**
++     * The fewest spaces two cells on one line may be separated by.
++     *
++     * <p>One, and it is not cosmetic. A .docx cell boundary is a wall: no cell's text can
++     * reach into the next cell. A .txt has no wall, so the boundary has to be a character.
++     * With zero, a cell that overruns its column welds its last word onto the next cell's
++     * first word - "Total1,400.00" - and the two words the page drew become one token, which
++     * is a LOST word to every reader that splits on whitespace (t01 counts exactly that).
++     * So one space is the minimum, and the cell that would have collided moves right by it.
++     */
++    private static final int CELL_GUTTER = 1;
++
++    /**
++     * ONE LINE, MANY CELLS - the whole of the .txt row model.
++     *
++     * <p>Cells are placed left to right at the column the page drew each of them at, and a
++     * cell is only ever moved RIGHT: to the column its figure has to end at (right-align),
++     * and to one past the end of the cell before it (the gutter). Nothing moves left, so a
++     * cell never leaves the column the page put it in, and no cell can overwrite another.
++     * The order is the page's own x order, which is also the reading order for a
++     * right-to-left table - its {@code cellXPage} is a page x, not Word's column order.
++     */
++    private static void emitRow(StringBuilder sb, List<Cell> cells) {
++        if (cells == null || cells.isEmpty()) return;
++        Collections.sort(cells, new java.util.Comparator<Cell>() {
++            @Override
++            public int compare(Cell a, Cell b) {
++                return Integer.compare(a.col, b.col);
++            }
++        });
++        int cursor = -1;          // one past the last character written on this line
++        // NO CELL IS EVER DROPPED. A cell that repeats the text of the cell before it at the
++        // same column looks like the faux-bold doubled draw, and de-duplicating it was
++        // MEASURED to be wrong: on 041122-Account_Opening_Form the eight date boxes are eight
++        // cells the page really drew at one x, so the row read "D M Y" instead of
++        // "D D M M Y Y Y Y" and five words the page drew were gone (t01 133 -> 176 lost).
++        // A doubled draw of a whole PARAGRAPH is still collapsed, by LastLine, which is where
++        // it was collapsed before this change. The row is the unit here, so the row carries
++        // every cell it has - and a cell that shares its column with the cell before it is
++        // moved right by the gutter instead of being thrown away.
++        for (int i = 0; i < cells.size(); i++) {
++            Cell c = cells.get(i);
++            int col = c.col;
++            if (c.endCol > 0) {
++                int start = c.endCol - c.text.length();
++                if (start > col) col = start;
+             }
++            if (cursor >= 0 && col <= cursor) col = cursor + CELL_GUTTER;
++            // PAD TO THE COLUMN, NOT BY IT. `col` is an absolute column and the line already
++            // carries the cells to its left, so the count is what is missing, not the column
++            // itself. Padding by `col` put every cell at (what is already written + col) and
++            // turned a five-column row into a staircase - measured on
++            // 76_devanagari_table, whose columns 9/24/38/52/66 came out 9/37/80/138/206.
++            for (int k = (cursor < 0 ? 0 : cursor); k < col; k++) sb.append(' ');
++            sb.append(c.text);
++            cursor = col + c.text.length();
+         }
+         sb.append('\n');
+     }
