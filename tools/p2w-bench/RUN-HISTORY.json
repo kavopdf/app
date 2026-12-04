@@ -1,17 +1,5 @@
 [
  {
-  "started": "05:30",
-  "started_ts": 1796256056.08498,
-  "ended": "(never)",
-  "ended_ts": 1796256059.1550055,
-  "attempts": 0,
-  "kept": 0,
-  "agents": [],
-  "docs_improved": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat"
- },
- {
   "agents": [
    "18_dA:measured-history-01",
    "18_dB:guard-predicate-01"
@@ -846,5 +834,36 @@
   "docs_improved": 0,
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat"
+ },
+ {
+  "agents": [
+   {
+    "role": "general-purpose",
+    "task": "t12 ZapfDingbats tick: measured refutation of the 0x33->U+2713 decode, returned the txtTextOf patch, 36-doc blast radius 0 worse",
+    "at": "2026-12-05T04:03"
+   },
+   {
+    "role": "general-purpose",
+    "task": "t13 amount columns: upstream writer reflow (placeRow) clears 71_invoice_space_aligned_no_rules and table-inside-two-column-page, t02 held, price-list unchanged-not-worse, corpus-wide unmeasured",
+    "at": "2026-12-05T04:50"
+   }
+  ],
+  "attempts": 2,
+  "class": "t12_word_invention",
+  "docs_improved": 2,
+  "ended": "(never)",
+  "ended_ts": null,
+  "kept": 1,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "04:00",
+  "started_ts": 1796423440.9141476,
+  "counted": [
+   [
+    "t12_word_invention",
+    2
+   ]
+  ],
+  "ended_how": "killed - slot cleared by a force release"
  }
 ]

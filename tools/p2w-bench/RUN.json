@@ -1,10 +1,21 @@
 {
- "agents": [],
+ "agents": [
+  {
+   "role": "general-purpose",
+   "task": "t12 ZapfDingbats tick: measured refutation of the 0x33->U+2713 decode, returned the txtTextOf patch, 36-doc blast radius 0 worse",
+   "at": "2026-12-05T04:03"
+  },
+  {
+   "role": "general-purpose",
+   "task": "t13 amount columns: upstream writer reflow (placeRow) clears 71_invoice_space_aligned_no_rules and table-inside-two-column-page, t02 held, price-list unchanged-not-worse, corpus-wide unmeasured",
+   "at": "2026-12-05T04:50"
+  }
+ ],
  "attempts": 2,
  "class": "t12_word_invention",
  "docs_improved": 2,
- "ended": null,
- "ended_ts": null,
+ "ended": "05:10",
+ "ended_ts": 1796427635.9664936,
  "kept": 1,
  "needs_human": 0,
  "obstacles_cleared": 0,
