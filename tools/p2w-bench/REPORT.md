@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-04 16:57
+# Fixer report - 2026-12-04 17:22
 
 ```
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 16:57 → running IST · 25 min**
+**04 Dec 2026 · slot 17:22 → running IST · 22 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -26,8 +26,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 11.7 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; .txt age: measured 12.0 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 17:22 vs TIMELINE.jsonl records the claim at 16:57, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.44%** — mean 6.71 → 7.62 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -37,7 +37,7 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `t01_word_accuracy` - taken from the pending list (55 still open), not a new class |
+| Working on | `t01_word_accuracy` - taken from the pending list (57 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `t01_word_accuracy` by hand instead |
 
 ## What was tried
@@ -45,8 +45,31 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 17:22 | **lead** | 0/None | Censused the construct independently of the engine: 13 documents carry a zero-advance mark placed ahead of its successor, and 8 of the 16 failing .txt docs are among them (all 7 script-*, plus Prakash |
+| 17:43 | **lead** | 1/None | The zero-advance-mark guard, corrected and measured. script-tamil-01 t01_word_accuracy 60.5 -> 73.6, paragraphs 41 -> 16; the .txt now reads பள்ளி விழா அறிக்கை, சென்னை, இன்று as single words. Patch sa |
 
 ## Why nothing moved, in this run's own words
+
+> No document became clean, and the reason is **not** the gate. `regress.py --check` **PASSES** on every commit this run made, `pod-prep.sh` is warm (244 PDFs, JDK, libs, stubs, engine), and the gate is fast now that the corpus is converted. What stopped the landing is arithmetic: the change I found works feeds the `.docx` as well as the `.txt`, and the `.docx` rescore is 43 minutes.
+>
+> **The class and why.** `classpick.py --leverage` prices `18_displacement` at **52.2 clean documents**, the largest prize on the board, and the rotation names it. I overrode it, twice over. **One:** its standing lead is already in the tree - `DocxWriter.java:6952-6988` places the single-paragraph cell from `cellBaseY - rowTopPagePt`, bounded by `wantPt >= LINE_BASE * cellSz`; the finding that spawned the lead says that path "does not use them" and is stale. Its `!cellPlaced` variant is refused three times, and three independent measurements put the engine's own cell baseline within 0.1 pt of the page on 1655 of 1753 cells. **Two:** the `.txt` leg had never been censused and is cheap to measure. 16 `.txt` documents fail; seven are the `script-*` family failing the same two checks.
+>
+> **The construct, censused without the engine.** PyMuPDF over all 244 PDFs: **13 documents carry a zero-advance mark placed ahead of its successor**, and **8 of the 16 failing `.txt` documents are among them** - all seven `script-*` plus `Prakashan_Print_Fidelity_Handbook`. On `script-tamil-01`, **34 of the 46 missing word-kinds contain one**.
+>
+> **The mechanism, instrumented.** PDFBox reports a zero-advance mark at the position of the mark's **ink**, not where the pen had reached: the virama of `பள்ளி` comes back at x=68.59 with width 0 while the pen had reached 74.86. Two tests read that as structure - `gap=+6.193` clears the 6 pt outlier floor and cuts the line; `gap=-7.106` clears `gap < -gs*0.6` and inserts a space inside the word (`சென ்னை`). The rule is already written in the same file for the space *after* a mark - *"a glyph with no advance of its own is not a word boundary"* - and never for the space before one, nor for the line cut at all.
+>
+> **The patch, and the mistake I made measuring it.** First version: 60.5 → **59.7**. I called it a refutation and reverted it. It was not - it wrote `ref = gAdvances ? prev : anchor`, which still measured from the mark exactly when the next glyph advanced, the common case. Corrected to `ref = anchor`: **60.5 → 73.6**, paragraphs 41 → 16, and `பள்ளி விழா அறிக்கை`, `சென்னை`, `இன்று` all read as single words. **A refutation is not a refutation until the patch has been re-read against the case that motivated it.**
+>
+> **Why it is not landed.** `toLines` feeds the `.docx` **and** the `.txt` - `ConvertOne` writes both from one `Result`. The change moves docx paragraph structure on 13+ documents, so it needs `score-slice.py` to DONE (~43 min) before the gate will take it. The patch started working with about ten minutes left. Landing it unmeasured is the one thing the gate exists to refuse, so it is saved instead: `FINDINGS/TXT-INDIC-CLUSTER-SPLIT-04DEC-fixer.patch`.
+>
+> **What the next run does, in one line.** Apply the patch, run `score-slice.py --until-done`, `rank.py`, then `regress.py --stamp --only docx && regress.py --check`. If it passes, `script-*` t01 rises on all seven documents.
+>
+> **What is still open after it.** t01 needs 99 %; at 73.6 the remaining gap is the **source's own line-broken words** - the page draws `நடை` / `பெ` / `ற்ற` on three lines and the `.txt` now correctly rejoins them to `நடைபெற்ற`, which the check counts as an error. That is a check-side question and needs its own finding.
+>
+> **Third lead, also measured out.** The three worst `share5` regressions are one commit, `8fb4f503` (`ROW_RUNG_UNDER_TW = 10`), and `table-with-no-header-row` - the worst at 0.61 → 46.58 - is **47/47 in Google on this engine**. `pending.py` already files it as `regression-proxy`. Reverting the rung to restore share5 would trade a Google-clean document for a LibreOffice number.
+>
+> **What the next run should not do:** re-probe the `toLines` cut without the saved patch, land the `cellBaseY` lead, or restore a `share5` rise whose Google verdict is clean.
+
+### The run before this one said
 
 > No document became clean, and the reason is not the gate. `regress.py --check` **PASSES** on both commits, `pod-prep.sh` is warm (244 PDFs, JDK, libs, stubs, engine), and 89 documents converted in 218 s at 17:20. The gate is not what refused this run.
 >
@@ -65,9 +88,8 @@
 > **What the next run should do:** open `script-tamil-01`'s `Result` and settle Para-vs-Para. **What it should not do:** re-probe the `toLines` cut, land the `cellBaseY` lead, or restore a `share5` rise whose Google verdict is clean.
 >
 > **The one honest gap in this run's coverage:** the `lo-leg` reports **BLIND**. `pod-prep.sh` re-converted 89 documents at 17:20 and nothing scored them, so the proxy leg rests on the previous engine's numbers rather than this one's. `score-slice.py` closes it in about 43 minutes and is the right first job for a run that inherits a cold pod.
-
-### The run before this one said
-
+>
+>
 >
 >
 > **No document was made clean, and the reason is not the gate.** Two things were priced in Google this slot, and one of them was priced wrongly by this run before it was priced right.
@@ -78,14 +100,16 @@
 >
 > **What the next run should not do:** unclamp the hairline (refuted on a live document), or restore a `share5` rise whose Google verdict is clean (14 rows). **What it should do:** the 18-displacement lead `pending.py` now names first in its Next-run block - the bounded `cellBaseY - rowTopPagePt` change on the single-paragraph cell path, which has two falsifiers already named and 24 documents failing that check alone.
 >
+>
+> Accounts share 16% of their significant words - a different account (the cut is 50%).
 
-Accounts share 16% of their significant words - a different account (the cut is 50%).
+Accounts share 43% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **11.7 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **12.0 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -100,11 +124,11 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 16:57 → running · 25 min |
+| Slot window | 17:22 → running · 22 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 46 |
-| Longest silence | **8.8 min** — from 17:02:52, after `reading charter` |
-| Silences over 2 min | 4 |
+| Tool beats | 45 |
+| Longest silence | **5.1 min** — from 17:33:03, after `txt rescore slice 1` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -112,19 +136,17 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `###` |
-| build - compiling the engine | **7 min** | `######` |
-| fix - diagnose and change the engine | **3 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `########` |
+| build - compiling the engine | **11 min** | `############` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `######` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **0 min** | `#` |
-| other - not attributed to a tool | **0 min** | `#` |
+| report - the report and the chain | **2 min** | `##` |
+| other - not attributed to a tool | **1 min** | `##` |
 
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
-- `surveying txt leg`
-- `measuring tamil split mechanism`
-- `instrumenting toLines cut`
+- `t01_word_accuracy -> lead`
+- `probing Para/lineY structure`
+- `txt rescore slice 1`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -137,7 +159,7 @@ The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 69 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 70 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

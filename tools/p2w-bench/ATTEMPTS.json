@@ -2164,16 +2164,9 @@
   ]
  },
  "t01_word_accuracy": {
-  "attempts": 26,
+  "attempts": 27,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-20 23:16",
-    "moved": 2,
-    "outcome": "kept",
-    "reason": "SOURCE-SIDE HONESTY for a code the font itself cannot name. The two bank forms fail 7 of 10 checks each; 4 of those 7 were the same fault counted four times. pymupdf's /ToUnicode fallback prints the C",
-    "total": 7
-   },
    {
     "at": "2026-11-20 23:23",
     "moved": 0,
@@ -2335,16 +2328,30 @@
     "outcome": "lead",
     "reason": "Censused the construct independently of the engine: 13 documents carry a zero-advance mark placed ahead of its successor, and 8 of the 16 failing .txt docs are among them (all 7 script-*, plus Prakash",
     "total": null
+   },
+   {
+    "at": "2026-12-04 17:43",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: bound a table's cumulative row excess, with a row-class ceiling"
+    },
+    "completed": 0,
+    "moved": 1,
+    "outcome": "lead",
+    "reason": "The zero-advance-mark guard, corrected and measured. script-tamil-01 t01_word_accuracy 60.5 -> 73.6, paragraphs 41 -> 16; the .txt now reads \u0baa\u0bb3\u0bcd\u0bb3\u0bbf \u0bb5\u0bbf\u0bb4\u0bbe \u0b85\u0bb1\u0bbf\u0b95\u0bcd\u0b95\u0bc8, \u0b9a\u0bc6\u0ba9\u0bcd\u0ba9\u0bc8, \u0b87\u0ba9\u0bcd\u0bb1\u0bc1 as single words. Patch sa",
+    "total": null
    }
   ],
   "last": null,
   "last_engine": "89263eab",
   "outcomes": [
+   "lead",
    "lead"
   ],
-  "reason": "Censused the construct independently of the engine: 13 documents carry a zero-advance mark placed ahead of its successor, and 8 of the 16 failing .txt docs are among them (all 7 script-*, plus Prakashan). Instrumented toLines: the wideGap/overlap cut fires at those marks (gap +6.19 / -7.11 pt on script-tamil-01). Wrote the anchor guard (measure from the last advancing glyph, never cut at a zero-advance one), rebuilt, measured: script-tamil-01 t01 60.5 -> 59.7 - REFUTED, reverted, tree clean. The break is downstream of toLines. 18_displacement's standing lead also measured out: already in the tree at DocxWriter:6952-6988.",
+  "reason": "The zero-advance-mark guard, corrected and measured. script-tamil-01 t01_word_accuracy 60.5 -> 73.6, paragraphs 41 -> 16; the .txt now reads \u0baa\u0bb3\u0bcd\u0bb3\u0bbf \u0bb5\u0bbf\u0bb4\u0bbe \u0b85\u0bb1\u0bbf\u0b95\u0bcd\u0b95\u0bc8, \u0b9a\u0bc6\u0ba9\u0bcd\u0ba9\u0bc8, \u0b87\u0ba9\u0bcd\u0bb1\u0bc1 as single words. Patch saved at FINDINGS/TXT-INDIC-CLUSTER-SPLIT-04DEC-fixer.patch. NOT LANDED: toLines feeds the .docx as well as the .txt, so it needs the ~43 min corpus rescore this slot did not have. The first version of the same patch measured 59.7 and was called a refutation - it was an inverted ref (gAdvances ? prev : anchor), corrected to anchor, and the finding says so.",
   "reasons": [
-   "Censused the construct independently of the engine: 13 documents carry a zero-advance mark placed ahead of its successor, and 8 of the 16 failing .txt docs are among them (all 7 script-*, plus Prakashan). Instrumented toLines: the wideGap/overlap cut fires at those marks (gap +6.19 / -7.11 pt on script-tamil-01). Wrote the anchor guard (measure from the last advancing glyph, never cut at a zero-advance one), rebuilt, measured: script-tamil-01 t01 60.5 -> 59.7 - REFUTED, reverted, tree clean. The break is downstream of toLines. 18_displacement's standing lead also measured out: already in the tree at DocxWriter:6952-6988."
+   "Censused the construct independently of the engine: 13 documents carry a zero-advance mark placed ahead of its successor, and 8 of the 16 failing .txt docs are among them (all 7 script-*, plus Prakashan). Instrumented toLines: the wideGap/overlap cut fires at those marks (gap +6.19 / -7.11 pt on script-tamil-01). Wrote the anchor guard (measure from the last advancing glyph, never cut at a zero-advance one), rebuilt, measured: script-tamil-01 t01 60.5 -> 59.7 - REFUTED, reverted, tree clean. The break is downstream of toLines. 18_displacement's standing lead also measured out: already in the tree at DocxWriter:6952-6988.",
+   "The zero-advance-mark guard, corrected and measured. script-tamil-01 t01_word_accuracy 60.5 -> 73.6, paragraphs 41 -> 16; the .txt now reads \u0baa\u0bb3\u0bcd\u0bb3\u0bbf \u0bb5\u0bbf\u0bb4\u0bbe \u0b85\u0bb1\u0bbf\u0b95\u0bcd\u0b95\u0bc8, \u0b9a\u0bc6\u0ba9\u0bcd\u0ba9\u0bc8, \u0b87\u0ba9\u0bcd\u0bb1\u0bc1 as single words. Patch saved at FINDINGS/TXT-INDIC-CLUSTER-SPLIT-04DEC-fixer.patch. NOT LANDED: toLines feeds the .docx as well as the .txt, so it needs the ~43 min corpus rescore this slot did not have. The first version of the same patch measured 59.7 and was called a refutation - it was an inverted ref (gAdvances ? prev : anchor), corrected to anchor, and the finding says so."
   ]
  },
  "t02_position": {
