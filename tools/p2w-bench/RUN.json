@@ -1,20 +1,13 @@
 {
- "started_ts": 1796340567.3485215,
- "started": "04:59",
- "window_for_claim": 1796340567.3485215,
- "ended_ts": 1796343315.03522,
- "ended": "05:45",
- "attempts": 3,
+ "agents": [],
+ "attempts": 1,
+ "class": "",
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
- "agents": [
-  {
-   "id": "face-01",
-   "class": "60_text_column_right_edge"
-  },
-  {
-   "id": "18rule-01",
-   "class": "18_displacement"
-  }
- ],
- "docs_improved": 0
+ "needs_human": 0,
+ "obstacles_cleared": 0,
+ "started": "06:02",
+ "started_ts": 1796344356.6038687
 }
