@@ -1,17 +1,6 @@
 {
  "agents": [
   {
-   "angle": "A",
-   "class": "18_displacement",
-   "deployed": "03:40",
-   "deployed_at": "2026-12-04T03:40",
-   "expected": "03:37",
-   "finding": "",
-   "id": "18_dA-06",
-   "question": "does the deficit raise fire on cells that are already placed, and is the !cellPlaced guard safe",
-   "status": "running"
-  },
-  {
    "angle": "B",
    "class": "18_displacement",
    "deployed": "03:40",
@@ -277,6 +266,18 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-04T23:37"
+  },
+  {
+   "id": "eq-rA-01",
+   "class": "eq-regressions",
+   "angle": "A",
+   "question": "root-cause the three equation regressions to a commit and method, replay the fold predicates over the source PDFs",
+   "expected": "00:05",
+   "deployed": "00:22",
+   "status": "landed",
+   "finding": "FINDINGS/TXT-TABLE-REMEASURED-ON-c14083d9-AND-THE-GATE-DEADLOCK-04DEC-fixer.md",
+   "deployed_at": "2026-12-05T00:22",
+   "landed_at": "2026-12-05T00:22"
   }
  ],
  "context": "60_text_column_right_edge is now measured to the bottom. The right edge is set by the FACE Google draws, and nothing else: w:jc (distribute and both), w:ind w:right, a right-aligned w:tabs tab stop and an embedded ECMA-376 font are all inert on import - the tab arrives as U+200B advancing like a space (3.06 pt where 260.06 was needed), and an embedded DejaVuSerif that LibreOffice draws exactly (539.85 pt vs source 538.63) Google draws as ArialMT at 477.66 pt with a byte-identical verdict to the same file with no font parts. Mechanism: Google has no DejaVu Serif and substitutes Arial, 1.151x narrower (fontTools). 58 documents fail 60, 5 are blocked by 60 alone, 29 are DejaVu-dominant. The candidate fix is BASE14 dejavuserif->Verdana: measured in Google it moves 313 from 82.66% to 94.32% share@5px and 321 from 83.18% to 95.17% (page-wide ink, not just the max edge), and it is metric-defensible (Verdana/Arial 1.157 vs DejaVuSerif/Arial 1.151). It is NOT committed because it costs check 53 (which passes the face Google destroys and fails the face Google reproduces) AND because this box has no Verdana: fc-match resolves it to Noto Sans, 8% narrower than DejaVu Serif, so the LibreOffice leg would get worse and regress.py refuses. One w:rFonts string cannot serve two renderers with disjoint font catalogues - that decision is the next run's, and non-negotiable 1 already says Google is the truth.",
@@ -382,17 +383,9 @@
    "plan": ""
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 109 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 114 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named",
  "next_class": "",
  "notes": [
-  {
-   "at": "04:36",
-   "text": "attempt 39 on 60_text_column_right_edge -> lead (0/5 moved)"
-  },
-  {
-   "at": "05:32",
-   "text": "attempt 40 on 60_text_column_right_edge -> lead"
-  },
   {
    "at": "05:36",
    "text": "attempt 225 on 18_displacement -> lead"
@@ -624,6 +617,14 @@
   {
    "at": "23:40",
    "text": "attempt 249 on 18_displacement -> lead (0/1 moved)"
+  },
+  {
+   "at": "00:22",
+   "text": "agent deployed: eq-regressions / A - root-cause the three equation regressions to a commit and method, replay the fol"
+  },
+  {
+   "at": "00:22",
+   "text": "agent landed: eq-regressions / A -> FINDINGS/TXT-TABLE-REMEASURED-ON-c14083d9-AND-THE-GATE-DEADLOCK-04DEC-fixer.md"
   }
  ],
  "plan": "",

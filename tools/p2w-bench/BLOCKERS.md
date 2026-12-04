@@ -724,3 +724,26 @@ in between, so the ingestion explanation is not yet spent.
 after another day of logged attempts, the ingestion explanation is spent and the flatness is a real
 wall: then the decision is a class exhaustion via `classpick.py --exhaust` or a named change of approach
 on the docx side, recorded here, not another note.
+
+## 2026-12-04, relay - the txt leg of the gate cannot be stamped, so no txt commit can land
+
+`regress.py --stamp --only txt` refuses because `RANKING-TXT.csv` is not committed after the last
+engine change; the pre-commit hook refuses that commit because the stamp does not match the tree.
+`stamp()` has an escape from this shape - `_measured_on_this_tree()` - and it reads
+`benchmarks/STATE.json`, the DOCX measurement. `restamp_txt.py --apply` writes
+`txt/STATE-TXT.json` with the engine it scored (this run: `c14083d9f9959da4`, 244 scored, 224 clean)
+and nothing in `regress.py` reads it. A txt-scoped engine change is therefore unstampable and
+uncommittable, in either order, and every commit on this tree - state, report, claim - is refused with
+it. This is a missing reader, not a decision a person has to make; the two-line change is described in
+`FINDINGS/TXT-TABLE-REMEASURED-ON-c14083d9-AND-THE-GATE-DEADLOCK-04DEC-fixer.md` and was not made here
+because a change to the gate needs its own measurement and the slot had none left.
+
+Second, independent refusal on the same tree: `txt : 6 REGRESSION(S)` against
+`RANKING-TXT-BASELINE.csv` - five from the 19 Nov tightening of `t12_word_invention` /
+`t13_amount_columns`, plus `eq-mixed-06` (`t02_position`). Until those six are decided, no commit lands
+even with the stamp.
+
+**What would overturn this reading.** If a run stamps txt successfully on a tree whose
+`RANKING-TXT.csv` is committed after the engine, the deadlock is not real and the refusal above was
+something else. If `--apply` on a re-scored baseline reproduces the six as clean, the six are the
+instrument and not the engine.

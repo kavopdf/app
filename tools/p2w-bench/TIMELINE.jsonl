@@ -5649,3 +5649,53 @@
 {"t": 1796407925.0387065, "ist": "23:42:05", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796407925.358197, "ist": "23:42:05", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796407925.784287, "ist": "23:42:05", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796409130.6200855, "ist": "00:02:10", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796409172.9976804, "ist": "00:02:52", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796409174.5193937, "ist": "00:02:54", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796409176.539334, "ist": "00:02:56", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796409231.212684, "ist": "00:03:51", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1796409233.8277643, "ist": "00:03:53", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1796409236.0250757, "ist": "00:03:56", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1796409238.5147893, "ist": "00:03:58", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1796409241.603167, "ist": "00:04:01", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1796409288.5177433, "ist": "00:04:48", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
+{"t": 1796409299.016907, "ist": "00:04:59", "ev": "beat", "d": "corpus-slice: 110 of 228 converted"}
+{"t": 1796409301.3174067, "ist": "00:05:01", "ev": "beat", "d": "corpus-slice: 120 of 228 converted"}
+{"t": 1796409421.515762, "ist": "00:07:01", "ev": "beat", "d": "corpus-slice: 10 of 90 converted"}
+{"t": 1796409505.7472043, "ist": "00:08:25", "ev": "beat", "d": "corpus-slice: 20 of 90 converted"}
+{"t": 1796409507.0308576, "ist": "00:08:27", "ev": "beat", "d": "corpus-slice: 30 of 90 converted"}
+{"t": 1796409508.2715325, "ist": "00:08:28", "ev": "beat", "d": "corpus-slice: 40 of 90 converted"}
+{"t": 1796409509.5346467, "ist": "00:08:29", "ev": "beat", "d": "corpus-slice: 50 of 90 converted"}
+{"t": 1796409510.869283, "ist": "00:08:30", "ev": "beat", "d": "corpus-slice: 60 of 90 converted"}
+{"t": 1796409529.2229557, "ist": "00:08:49", "ev": "beat", "d": "corpus-slice: 70 of 90 converted"}
+{"t": 1796409531.668825, "ist": "00:08:51", "ev": "beat", "d": "corpus-slice: 80 of 90 converted"}
+{"t": 1796409531.962175, "ist": "00:08:51", "ev": "beat", "d": "corpus-slice: 90 of 90 converted"}
+{"t": 1796409614.4463935, "ist": "00:10:14", "ev": "beat", "d": "gate wedged: txt table measured on older engine, checking re-measure state"}
+{"t": 1796409925.9949846, "ist": "00:15:25", "ev": "beat", "d": "restamp_txt: re-measuring the txt table on c14083d9 (the gate's blocked leg)"}
+{"t": 1796409995.4122345, "ist": "00:16:35", "ev": "beat", "d": "converting 416_many_tiny_pages so the txt table can be completed"}
+{"t": 1796410013.8968394, "ist": "00:16:53", "ev": "beat", "d": "converting 416_many_tiny_pages via convert_one (300 pages) to complete the txt table"}
+{"t": 1796410170.1945078, "ist": "00:19:30", "ev": "beat", "d": "regress.py --check after publishing the txt table on c14083d9"}
+{"t": 1796410235.4133835, "ist": "00:20:35", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796410241.141105, "ist": "00:20:41", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796410241.5276399, "ist": "00:20:41", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796410247.125408, "ist": "00:20:47", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796410271.027124, "ist": "00:21:11", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796410277.607914, "ist": "00:21:17", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796410278.054757, "ist": "00:21:18", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796410284.4102664, "ist": "00:21:24", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796410314.9115133, "ist": "00:21:54", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796410320.9974942, "ist": "00:22:00", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796410321.4282265, "ist": "00:22:01", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796410327.2728376, "ist": "00:22:07", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796410344.3321383, "ist": "00:22:24", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796410350.070681, "ist": "00:22:30", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796410350.4474173, "ist": "00:22:30", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796410356.3379722, "ist": "00:22:36", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796410365.3021605, "ist": "00:22:45", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796410365.4343607, "ist": "00:22:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796410369.1327317, "ist": "00:22:49", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796410369.2633593, "ist": "00:22:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796410380.319, "ist": "00:23:00", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796410386.30551, "ist": "00:23:06", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796410386.6588488, "ist": "00:23:06", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796410392.2633936, "ist": "00:23:12", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
