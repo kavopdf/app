@@ -1,0 +1,6 @@
+{
+ "ok": false,
+ "refused": "the store is being written right now - 49 record(s) have no timestamp or no status yet",
+ "measured_newest": null,
+ "at": null
+}
