@@ -460,20 +460,9 @@
   ]
  },
  "18_displacement": {
-  "attempts": 244,
+  "attempts": 245,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-04 05:36",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "table-with-no-header-row 46/47 -> 47/47 in Google: n_out 28 -> 0, share@5px 94.31 -> 98.03, by charging the lower 365-tw rung to 4 of the 10 tall rows (bound the cumulative excess, do not shift it). 320_balance_sheet_statutory 46/47 -> 47/47: first table 280 -> 270 tw, second table's five atLeast rows at exact 240 tw; n_out 54 -> 11 -> 7 -> 0, share@5px 91.08 -> 99.58. bus-timetable control 155/177 out confirms the same ramp. Not landed: the arms are XML edits on built .docx; the engine rule needs a corpus-wide regression pass. Arms and repro: FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md",
-    "total": null
-   },
    {
     "at": "2026-12-04 05:43",
     "changed": {
@@ -699,10 +688,22 @@
     "outcome": "kept",
     "reason": "",
     "total": 4
+   },
+   {
+    "at": "2026-12-04 20:13",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the pitch rung is a table-level decision (+3 clean, 0 regressions)"
+    },
+    "completed": 3,
+    "moved": 3,
+    "outcome": "kept",
+    "reason": "commit accfd263 (14:03 UTC, authored outside this run) makes the pitch rung a table-level decision. ATTEMPTS.json was empty: the change was committed and never recorded. Measured on this tree at relea",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "8641fd52",
+  "last_engine": "accfd263",
   "last_moved": 3,
   "last_total": 4,
   "outcomes": [
@@ -761,13 +762,14 @@
    "lead",
    "lead",
    "reverted",
+   "kept",
    "kept"
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
   "parked_at": "02 Dec 10:27",
   "ratchet_at": "04 Dec 11:32",
   "ratchet_docs": 21,
-  "reason": "(no reason recorded for this attempt)",
+  "reason": "commit accfd263 (14:03 UTC, authored outside this run) makes the pitch rung a table-level decision. ATTEMPTS.json was empty: the change was committed and never recorded. Measured on this tree at release: report.py documents clean in Google 54 -> 57, matching the commit's own claim (+3 clean, 0 regressions), and regress.py --check PASS on the engine in the tree. Recorded because round.py --release-fixer refuses to release an engine that changed with no attempt behind it, and reverting another run's kept change is not an option.",
   "reasons": [
    "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
    "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
@@ -824,7 +826,8 @@
    "Sub-floor hairline unclamp refuted in Google on 303_discharge_summary: n_out 4/worst 3.05 -> 4/3.04. The residual is a 3.04 pt block (signature line), not the 0.069 em drift. Finding 04_cB-02 committed.",
    "w:trHeight bucket snap (laid=round(d/0.75+1)*0.75) cleans 303/325/71 in Google (47/47,47/47,42/42) but costs 72 in Google (share@5px 3.18->7.37), so it cannot land in this form. Next: table-level pre-pass, take the pitch rung only where the table has more than one pitch-bound row.",
    "variant with the !rungToPitch guard removed: 72 improves 7.37->5.47 but 303 falls 47/47->44/47. The guard is necessary; the full patch is the best form.",
-   ""
+   "",
+   "commit accfd263 (14:03 UTC, authored outside this run) makes the pitch rung a table-level decision. ATTEMPTS.json was empty: the change was committed and never recorded. Measured on this tree at release: report.py documents clean in Google 54 -> 57, matching the commit's own claim (+3 clean, 0 regressions), and regress.py --check PASS on the engine in the tree. Recorded because round.py --release-fixer refuses to release an engine that changed with no attempt behind it, and reverting another run's kept change is not an option."
   ],
   "status": "PARKED"
  },

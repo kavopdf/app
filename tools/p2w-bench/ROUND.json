@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
  "baseline_started": 1796399336.7591352,
  "classifier_started": 1796401734.5797572,
  "fixer_doing": "P2 full revert of the 27nov rung: convert+score 7 docs",
@@ -16,4 +17,23 @@
  "round": 1,
  "rounds_total": 3,
  "started": 1796395645.3263934
+=======
+  "baseline_started": 1796399336.7591352,
+  "classifier_started": 1796401734.5797572,
+  "fixer_doing": "writing the report",
+  "fixer_doing_since": 1796404576.3944225,
+  "fixer_last_beat": 1796404576.3944232,
+  "fixer_started": 1796404568.5815752,
+  "history": [
+    {
+      "at": "2026-12-04 22:08",
+      "phase": "measure",
+      "round": 1
+    }
+  ],
+  "phase": "classify",
+  "round": 1,
+  "rounds_total": 3,
+  "started": 1796395645.3263934
+>>>>>>> 4e51daea (report: 04dec fixer - phase unblocked measure->classify, worst regression attributed to 8fb4f503, lead not kept)
 }

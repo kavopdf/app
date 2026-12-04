@@ -5604,3 +5604,16 @@
 {"t": 1796404328.4589334, "ist": "22:42:08", "ev": "beat", "d": "P2 full revert of the 27nov rung: convert+score 7 docs"}
 {"t": 1796404546.9915764, "ist": "22:45:46", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796404565.8767455, "ist": "22:46:05", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796404568.5811007, "ist": "22:46:08", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1796404568.7036011, "ist": "22:46:08", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796404568.8158216, "ist": "22:46:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796404573.303416, "ist": "22:46:13", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796404576.3940415, "ist": "22:46:16", "ev": "beat", "d": "writing the report"}
+{"t": 1796404601.9052777, "ist": "22:46:41", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796404608.907002, "ist": "22:46:48", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796404609.5039737, "ist": "22:46:49", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796404616.263761, "ist": "22:46:56", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796404662.2747064, "ist": "22:47:42", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796404669.4094956, "ist": "22:47:49", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796404669.854816, "ist": "22:47:49", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796404676.5953915, "ist": "22:47:56", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
