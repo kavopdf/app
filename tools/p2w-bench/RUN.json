@@ -1,21 +1,21 @@
 {
- "started_ts": 1796340567.3485215,
- "started": "04:59",
- "window_for_claim": 1796340567.3485215,
- "ended_ts": null,
- "ended": null,
- "attempts": 2,
- "kept": 0,
  "agents": [
   {
-   "id": "face-01",
-   "class": "60_text_column_right_edge"
+   "class": "60_text_column_right_edge",
+   "id": "face-01"
   },
   {
-   "id": "18rule-01",
-   "class": "18_displacement"
+   "class": "18_displacement",
+   "id": "18rule-01"
   }
  ],
+ "attempts": 3,
+ "class": "18_displacement",
  "docs_improved": 0,
- "class": "18_displacement"
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
+ "started": "04:59",
+ "started_ts": 1796340567.3485215,
+ "window_for_claim": 1796340567.3485215
 }
