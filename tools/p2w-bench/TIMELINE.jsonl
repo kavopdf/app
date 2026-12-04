@@ -4109,3 +4109,4 @@
 {"t": 1796352142.9096844, "ist": "08:12:22", "ev": "beat", "d": "corpus-slice: 100 of 120 converted"}
 {"t": 1796352143.0834794, "ist": "08:12:23", "ev": "beat", "d": "corpus-slice: 110 of 120 converted"}
 {"t": 1796352143.2567146, "ist": "08:12:23", "ev": "beat", "d": "corpus-slice: 120 of 120 converted"}
+{"t": 1796352184.0020213, "ist": "08:13:04", "ev": "claim", "d": "baseline claimed the slot"}
