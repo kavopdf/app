@@ -4474,3 +4474,6 @@
 {"t": 1796366924.183202, "ist": "12:18:44", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796366924.3803778, "ist": "12:18:44", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796366966.2279298, "ist": "12:19:26", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796367161.4299135, "ist": "12:22:41", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796367273.5270665, "ist": "12:24:33", "ev": "beat", "d": "rank.py after collecting 33 into the store"}
+{"t": 1796367279.160109, "ist": "12:24:39", "ev": "beat", "d": "attempt.py: recording an attempt"}

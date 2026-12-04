@@ -1061,6 +1061,35 @@
   "requeues": 0,
   "status": "OPEN"
  },
+ "46_text_crossing_rule": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-04 12:24",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: bound a table's cumulative row excess, with a row-class ceiling"
+    },
+    "completed": 1,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "33_sans_nondefault_body measured twice in Google this slot (control and a +10 tw arm): 42/42 PASS both times on engine ffc0602, while the store recorded 41/42 failing 46_text_crossing_rule. The docume",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "89263eab",
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "33_sans_nondefault_body measured twice in Google this slot (control and a +10 tw arm): 42/42 PASS both times on engine ffc0602, while the store recorded 41/42 failing 46_text_crossing_rule. The document was already clean and the row was wrong; collected the render into benchmarks/gverify and the ratchet holds it (1 compared, 0 fell). purchase-order is the opposite: store 46/47, measured 45/47.",
+  "reasons": [
+   "33_sans_nondefault_body measured twice in Google this slot (control and a +10 tw arm): 42/42 PASS both times on engine ffc0602, while the store recorded 41/42 failing 46_text_crossing_rule. The document was already clean and the row was wrong; collected the render into benchmarks/gverify and the ratchet holds it (1 compared, 0 fell). purchase-order is the opposite: store 46/47, measured 45/47."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "47_margins": {
   "attempts": 28,
   "first_seen": 1794518680.890611,
