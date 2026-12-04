@@ -106,6 +106,18 @@
 > writes one - so `restamp_txt.py --apply` refused until `convert_one()` produced it in 10.4 s. Its row
 > is unchanged (`9,9,0,3,-`) although the `.txt` is 43,198 bytes where the restamp log recorded 44. A
 > 44-byte `.txt` for a 300-page document was never a faithful description of it, and that is worth a look.
+>
+> THE FIFTH LEAD, WRITTEN DOWN SO IT IS NOT RE-DERIVED. The two `t12_word_invention` regressions are one
+> wrong character, and I measured it: the document's two ticked checkboxes have appearance streams that
+> are literally `/ZaDb 9 Tf (3) Tj` - ZapfDingbats code `0x33`, a heavy check mark. `5f025c38` reads that
+> appearance stream, as it should, and writes the code point `'3'` into the `.txt`, so the document reads
+> `3 Class X marksheet` where the page draws a ticked box. The source reader does not read widget
+> appearance ink, so the `3` has nothing to match. The fix is to translate the code on BOTH sides
+> (ZapfDingbats `0x33` -> U+2714) rather than to teach the source side to accept a `3` - `3 Class X
+> marksheet` is a wrong character a reader sees, and the `.txt` is supposed to describe the document. I
+> did not start it: `PdfToWord.java` is inside the DOCX fingerprint, the docx table is already stale on
+> this tree, and landing it needs a docx re-measure as well as a txt one - a full slot, not the tail of
+> this one. Full diagnosis in `FINDINGS/TXT-T12-TICK-IS-A-ZAPFDINGBATS-CODE-5DEC-fixer.md`.
 
 ## The txt
 
