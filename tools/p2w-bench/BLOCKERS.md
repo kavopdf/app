@@ -876,3 +876,35 @@ that needs the change is the tool, not the run: a cron cannot background a sub-a
 never wait" and "never wait for an agent" are one rule only for an interactive session.
 
 | 2026-12-05 | the release guard cannot be satisfied by an honest one-agent run | `--release-fixer --force` demands a row in this file containing one of five fixed phrases ("broken build", "drive blocked", "no findings", "empty list", "cannot reach drive"). This run's blocker - the delegation runs inside the turn, so the first agent held 22 of 90 minutes and a second could not be started without spending the slot - is none of them, and writing one of them would be false. The claim was therefore cleared by hand (ROUND.json `fixer_started` 0) and pushed, so the next run finds a free slot. The guard's phrase list, not the run, needs the change. | open |
+
+# 05 Dec, health watchdog 03:11 IST - nothing stopped, but three things this run cannot do itself
+
+**1. This watchdog has no `cron` tool.** The prompt's STEP 3 and STEP 4 A and B cannot run. A paused,
+stale or zombie cron cannot be moved by this automation, and no run of it should ever claim otherwise.
+The exact calls it would have made, had the tool been present:
+
+    cron(action="list")
+    cron(action="runs", cron_id="<id read from HEALTH-BRIEF's table>")
+    # zombie:  cron(action="delete", cron_id="<id>")  then  cron(action="create", name=<same>, schedule=<same>, prompt=<same>)
+    # stale:   cron(action="pause", cron_id="<id>"); cron(action="resume", cron_id="<id>")
+
+This is a missing tool, not a decision a person has to make. Nothing is stopped right now, so no call was
+due this run; the gap is recorded so the next run does not discover it while a stage is dead.
+
+**2. The PROGRESS row did not move, and the committed row disagrees with the tool.** `progress.py` prints
+`today already has a row - nothing appended`; the last two rows in `benchmarks/PROGRESS.md` are identical
+at docx open 136 and txt failing 16. `progress.py --json` now computes docx_open 134, txt_failing 20,
+google 236, google_clean 71. So the store has moved since that row was written - docx open down 2, google
+clean up 11 - while txt failing is up 4. The fixer's attempt count beside it is 4 attempts in 3 h
+(`health.py`). No row was edited and no row was appended: the tool owns the append, and editing a past row
+is not allowed. What would re-open this: a run where `progress.py` appends a row, or a `progress.py` that
+rewrites today's row when the computed numbers differ from the committed ones.
+
+**3. The fixer slot is held by a live run, not a dead one.** `ROUND.json` `fixer_started` is 12 minutes old
+at the time of this check and `git log` shows `claim: fixer takes the slot` as HEAD. `--release-fixer` was
+therefore not called: releasing here would have killed a working run. The two-fixer pair (:50 and :10) is
+intact in the brief and was not touched.
+
+**Instrument repaired.** `health.py` flagged the documents table STALE and `docs-rank.py --check` exited 1.
+Regenerated from the gverify store: 165 failing, 71 clean, 8 refused; `--check` now exits 0. The table is
+what the fixer reads to choose the cheapest document, so a stale one aims it at the wrong work.

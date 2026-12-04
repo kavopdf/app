@@ -1,42 +1,15 @@
-## Pipeline is moving - nothing stopped
+## Watchdog - 05 Dec 03:11 IST
 
-`health.py --stalled` exits 0. Corpus 244 documents.
+**Pipeline is moving. Nothing is stopped.** Five rows from health.py: measure-google done, 244 of 244, 0.3 h. matrix done, 244 of 244, 0.3 h, with 178 of 244 results carrying the engine in the tree. classify moving, 4.0 h. fix moving, 4 attempts in 3 h, 0.5 h. txt moving, 216 clean and 20 failing, 0.5 h. health.py --stalled exits 0.
 
-| stage | state | progress | age |
-|---|---|---|---|
-| measure-google | moving | 65 of 244 | 0.1 h |
-| matrix | done | 244 of 244 | 5.0 h |
-| classify | waiting | - | 1.3 h |
-| fix | moving | 5 attempt(s) in 3 h | 0.9 h |
-| txt | moving | 220 clean, 16 failing | 9.3 h |
+**The trend row did not move.** progress.py reports today already has a row, so it appended nothing. Against the previous row: docx open 136 to 136, txt failing 16 to 16, google 236 to 236, google clean 60 to 60. That flat row sits beside the fixer's 4 attempts in 3 h. Recorded in BLOCKERS.md. The same tool now computes docx_open 134, txt_failing 20, google 236, google_clean 71, so the committed row is behind the store; no row was edited, because the tool owns the append.
 
-## The trend row did not move, and the fixer's attempts sit beside it
+**Round phase is fix.** round.py --phase prints fix and nothing else.
 
-`progress.py` appended nothing - today already has a row. Against 03 Dec every column is unchanged:
-docx open 136, txt failing 16, google 236, google clean 60. The fixer logged 5 attempts in the last 3 h,
-so the slot is working while the two docx-side columns stand still.
+**No cron was recreated and no cron was moved, because this watchdog has no cron tool.** STEP 3 and STEP 4 A and B could not run. The exact calls are written into BLOCKERS.md. This is a missing tool, not a decision left to a person.
 
-The row is not the whole picture. `progress.py --json` reads google clean 71 right now, so eleven
-documents have gone clean on the Google side since the 04 Dec row was committed; `progress.py` does not
-rewrite a row it already wrote.
+**Slot is live, not dead.** ROUND.json fixer_started is 12 minutes old and the HEAD commit is claim: fixer takes the slot, so --release-fixer was not called and the two-fixer pair was left alone.
 
-## Round
+**Instrument repaired.** health.py flagged the documents table STALE and docs-rank.py --check exited 1. Regenerated from the gverify store; --check now exits 0.
 
-`round.py --phase` prints measure, round 1 of 3. A new round opened
-since the previous pass, which is why measure-google reads moving rather than done and classify reads
-waiting - the stage machine working, not a stall.
-
-## What I did
-
-Regenerated benchmarks/DOCS-RANKING-GOOGLE.md, which `health.py` flagged STALE and `docs-rank.py --check`
-confirmed with exit 1; it now passes that check. It is a build product read from the Google store, and a
-stale one is a wrong map for the fixer. Committed.
-
-No slot released, nothing reopened: the phase is measure, not a finished phase, so `--reopen` would be
-refused, and the fixer slot shows a beat inside the stale window, so it belongs to a live run.
-
-No cron was recreated or moved. This watchdog has no cron tool in its declared tool list, so a paused or
-zombie cron cannot be moved by automation - the calls it would make are cron(action="list"), then pause
-and resume on the id in HEALTH-BRIEF's table. Nothing needed them this pass, because no stage is
-stopped. It does mean a cron enabled but not firing, or one left paused, stays unobserved by any pass
-holding only this tool list.
+**No park decision.** No stage has sat unmoved with the class work producing nothing: on the live numbers google clean reads 71 against the committed row's 60, so the work is still landing.
