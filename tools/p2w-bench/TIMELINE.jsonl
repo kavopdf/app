@@ -5174,3 +5174,22 @@
 {"t": 1796388162.4924235, "ist": "18:12:42", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796388162.6385841, "ist": "18:12:42", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796388199.9002385, "ist": "18:13:19", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796387050.2600174, "ist": "17:54:10", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796387050.4505088, "ist": "17:54:10", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796387050.5827, "ist": "17:54:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796387058.8876379, "ist": "17:54:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796387068.922946, "ist": "17:54:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796387084.0296016, "ist": "17:54:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796387085.3014777, "ist": "17:54:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796387086.3511167, "ist": "17:54:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796387087.5127025, "ist": "17:54:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796387088.5046005, "ist": "17:54:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796387099.4025621, "ist": "17:54:59", "ev": "beat", "d": "setup done, deploying agents, investigating 60_text_column_right_edge + 18_displacement before-break"}
+{"t": 1796388463.1897547, "ist": "18:17:43", "ev": "beat", "d": "applying trheight bucket-snap patch, building engine"}
+{"t": 1796388467.133527, "ist": "18:17:47", "ev": "beat", "d": "building engine (trheight patch)"}
+{"t": 1796388538.2020361, "ist": "18:18:58", "ev": "beat", "d": "fetching corpus"}
+{"t": 1796388746.4147258, "ist": "18:22:26", "ev": "beat", "d": "measuring 303 patched in Google via probe.py"}
+{"t": 1796388973.3954523, "ist": "18:26:13", "ev": "beat", "d": "measuring BEFORE state of the 2 docs that did not go clean"}
+{"t": 1796389203.0606017, "ist": "18:30:03", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796389235.4030058, "ist": "18:30:35", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796389240.7600613, "ist": "18:30:40", "ev": "beat", "d": "attempt.py: recording an attempt"}
