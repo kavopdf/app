@@ -374,6 +374,64 @@ def _google_store():
     return gv
 
 
+def _page_count_refused():
+    """The .docx documents gverify could not compare: the render drew the wrong number of pages.
+
+    A REFUSAL IS A DEFECT, NOT A PASS. These documents are excluded from every clean count, so they
+    are invisible in the one number the pipeline steers by. Measured 04 Dec: 8 documents, and the
+    fixer's own finding (00_pA-01-PAGECOUNT-8-FOUR-MECHANISMS-01DEC.md) identified four mechanisms
+    and predicted five would re-render at the source page count - but nothing under app/ was changed
+    and no engine build was made, so the prediction was never measured. The attempt was recorded as
+    `lead` and a lead is tracked by nothing, which is how 8 documents sat unmeasured for days while
+    every run took a class instead.
+    """
+    out = []
+    # NO glob HERE. This module does not import it, and the bare `except` below swallowed the
+    # NameError and returned an empty list - so the function looked like it had found no refused
+    # documents while eight sat in the store. os.listdir is one line and cannot fail that way.
+    _gv = os.path.join(ROOT, "benchmarks", "gverify")
+    try:
+        _files = [os.path.join(_gv, f) for f in os.listdir(_gv) if f.endswith(".json")]
+    except Exception:
+        return []
+    try:
+        for f in _files:
+            try:
+                r = json.load(open(f, encoding="utf-8"))
+            except Exception:
+                continue
+            if (r.get("status") or "") != "page_count_refused":
+                continue
+            out.append({"doc": r.get("name") or os.path.basename(f)[:-5],
+                        "at": (r.get("at") or "")[:16]})
+    except Exception:
+        return []
+    out.sort(key=lambda d: d["at"] or "")
+    return out
+
+
+def _txt_unmeasured():
+    """The .txt documents nothing was asked of: `applicable` is 0, so no check ran.
+
+    THESE ARE NOT CLEAN AND NOT FAILING - THEY WERE NEVER MEASURED. Measured 04 Dec: 8 documents, all
+    scanned pages with no text layer (hand-note-*, scan-*). The .txt half cannot score them because
+    there is no text to compare, and the OCR that would produce it is not in this path.
+    """
+    import csv
+    out = []
+    try:
+        for r in csv.DictReader(open(TXT_RANK, encoding="utf-8")):
+            try:
+                if int(r.get("applicable") or 0) == 0:
+                    out.append({"doc": r.get("document") or ""})
+            except Exception:
+                continue
+    except Exception:
+        return []
+    out.sort(key=lambda d: d["doc"])
+    return out
+
+
 TXT_RANK = os.path.join(HERE, "txt", "RANKING-TXT.csv")
 TXT_BASE = os.path.join(HERE, "txt", "RANKING-TXT-BASELINE.csv")
 
@@ -495,6 +553,25 @@ def collect():
                     "baseline exists.",
             "why": "restamp_txt.py used to write both files; the writer is fixed, but this baseline "
                    "on disk was overwritten and no older .txt measurement survives to restore it"})
+
+    # 0c. THE DOCUMENTS NOBODY CAN SEE. A page-count refusal is excluded from every clean count, so
+    #     it is invisible in the one number the pipeline steers by; a .txt with no applicable check is
+    #     the same. Together they are 16 documents that no other section of this list reaches.
+    for _pc in _page_count_refused():
+        items.append({
+            "kind": "page-count", "who": _pc["doc"],
+            "what": "the render drew the wrong number of pages, so it was never compared line by "
+                    "line and it is excluded from every clean count. Re-measure it, or fix the page "
+                    "count in the engine.",
+            "why": "refused on %s - a refusal is a defect, not a pass, and it is invisible in the "
+                   "clean count" % (_pc["at"] or "an unrecorded date")})
+    for _tu in _txt_unmeasured():
+        items.append({
+            "kind": "txt-unmeasured", "who": _tu["doc"],
+            "what": "no .txt check was applied - `applicable` is 0, so nothing ran and nothing was "
+                    "compared. It is not clean and not failing; it is unmeasured.",
+            "why": "a scanned page has no text layer, and the .txt half cannot score what it cannot "
+                   "read. OCR, then re-measure."})
 
     # 0. A PROVEN FIX THAT NEVER LANDED OUTRANKS EVERYTHING. It is the only item on this list that
     #    is already measured in the renderer the user opens, so landing it is the cheapest way to
