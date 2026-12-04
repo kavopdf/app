@@ -5581,3 +5581,26 @@
 {"t": 1796401715.5856273, "ist": "21:58:35", "ev": "release", "d": "classifier released"}
 {"t": 1796401747.2139022, "ist": "21:59:07", "ev": "claim", "d": "classifier claimed the slot"}
 {"t": 1796401799.4900336, "ist": "21:59:59", "ev": "release", "d": "classifier released"}
+{"t": 1796401924.0765786, "ist": "22:02:04", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796401964.887053, "ist": "22:02:44", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796401967.1477988, "ist": "22:02:47", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796401969.3727937, "ist": "22:02:49", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796402025.657481, "ist": "22:03:45", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1796402028.2682903, "ist": "22:03:48", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1796402030.7663991, "ist": "22:03:50", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1796402033.7681117, "ist": "22:03:53", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1796402036.795376, "ist": "22:03:56", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1796402088.0591533, "ist": "22:04:48", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
+{"t": 1796402242.9688776, "ist": "22:07:22", "ev": "beat", "d": "corpus-slice: 10 of 98 converted"}
+{"t": 1796402245.6227815, "ist": "22:07:25", "ev": "beat", "d": "corpus-slice: 20 of 98 converted"}
+{"t": 1796403723.2678454, "ist": "22:32:03", "ev": "beat", "d": "pod-prep: corpus+jdk+engine compile, then measure the pitch-rung patch"}
+{"t": 1796403792.9513931, "ist": "22:33:12", "ev": "beat", "d": "corpus-slice: 10 of 44 converted"}
+{"t": 1796403794.8888414, "ist": "22:33:14", "ev": "beat", "d": "corpus-slice: 20 of 44 converted"}
+{"t": 1796403867.6873403, "ist": "22:34:27", "ev": "beat", "d": "corpus-slice: 30 of 44 converted"}
+{"t": 1796403867.8701212, "ist": "22:34:27", "ev": "beat", "d": "corpus-slice: 40 of 44 converted"}
+{"t": 1796403868.015422, "ist": "22:34:28", "ev": "beat", "d": "corpus-slice: 44 of 44 converted"}
+{"t": 1796403892.0518715, "ist": "22:34:52", "ev": "beat", "d": "measuring 7 docs on HEAD (harness check vs RANKING.csv)"}
+{"t": 1796404100.8049252, "ist": "22:38:20", "ev": "beat", "d": "P1 narrow rung guard: convert+score 7 docs"}
+{"t": 1796404328.4589334, "ist": "22:42:08", "ev": "beat", "d": "P2 full revert of the 27nov rung: convert+score 7 docs"}
+{"t": 1796404546.9915764, "ist": "22:45:46", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796404565.8767455, "ist": "22:46:05", "ev": "beat", "d": "attempt.py: recording an attempt"}
