@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/73_marksheet_subject_marks_grade.pdf",
-  "render": "/scratch/tmp/lo-one-nxmg6irp/73_marksheet_subject_marks_grade.pdf",
+  "render": "/scratch/tmp/lo-one-ygq78wm5/73_marksheet_subject_marks_grade.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -70,6 +70,249 @@
             "every_run_out": false,
             "worst_pt": 3.71,
             "worst_over_tolerance": 1.18
+          }
+        ],
+        "n_out": 48,
+        "out_runs": [
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "BCO-408"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "Value Education (compulsory)"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "50"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "41"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "B+"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "PASS"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "BCO-407"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "Environmental Studies (compulsory)"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "50"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "34"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "C"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "PASS"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "BCO-401"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "Corporate Accounting"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "100"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "72"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "B+"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "PASS"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "BCO-402"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "Business Statistics"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "100"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "64"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "B"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "PASS"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "BCO-403"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "Income Tax Law and Practice"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "100"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "58"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "C"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "PASS"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "BCO-404"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "Cost and Management Accounting"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "100"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "81"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "A"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "PASS"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "BCO-405"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "Business Law"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "100"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.0,
+            "text": "47"
           }
         ]
       }
@@ -266,5 +509,5 @@
   },
   "document": "73_marksheet_subject_marks_grade",
   "source_file": "/scratch/work/p2w/corpus/73_marksheet_subject_marks_grade.pdf",
-  "render_file": "/scratch/tmp/lo-one-nxmg6irp/73_marksheet_subject_marks_grade.pdf"
+  "render_file": "/scratch/tmp/lo-one-ygq78wm5/73_marksheet_subject_marks_grade.pdf"
 }

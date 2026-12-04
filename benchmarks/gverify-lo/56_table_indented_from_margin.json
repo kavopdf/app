@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/56_table_indented_from_margin.pdf",
-  "render": "/scratch/tmp/lo-one-1af_p05z/56_table_indented_from_margin.pdf",
+  "render": "/scratch/tmp/lo-one-nw2nfknz/56_table_indented_from_margin.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -71,6 +71,177 @@
             "every_run_out": false,
             "worst_pt": 4.26,
             "worst_over_tolerance": 1.43
+          }
+        ],
+        "n_out": 28,
+        "out_runs": [
+          {
+            "abs_pt": 4.26,
+            "dy": 4.26,
+            "size": 8.5,
+            "text": "Shrinkage and fastness testing"
+          },
+          {
+            "abs_pt": 4.26,
+            "dy": 4.26,
+            "size": 8.5,
+            "text": "per test"
+          },
+          {
+            "abs_pt": 4.26,
+            "dy": 4.26,
+            "size": 8.5,
+            "text": "640.00"
+          },
+          {
+            "abs_pt": 4.26,
+            "dy": 4.26,
+            "size": 8.5,
+            "text": "NABL report extra"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Desizing and scouring"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "per metre"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "2.40"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Minimum lot 12,000 m"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Reactive dyeing, medium shade"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "per metre"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "8.60"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Includes soaping"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Reactive dyeing, dark shade"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "per metre"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "9.85"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Two wash offs"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Pigment printing"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "per metre"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "11.40"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Up to six colours"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Stentering and finishing"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "per metre"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "1.85"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Width 63 inch"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "Calendering and rolling"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "per metre"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "0.95"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": 3.46,
+            "size": 8.5,
+            "text": "\u2014"
           }
         ]
       }
@@ -267,5 +438,5 @@
   },
   "document": "56_table_indented_from_margin",
   "source_file": "/scratch/work/p2w/corpus/56_table_indented_from_margin.pdf",
-  "render_file": "/scratch/tmp/lo-one-1af_p05z/56_table_indented_from_margin.pdf"
+  "render_file": "/scratch/tmp/lo-one-nw2nfknz/56_table_indented_from_margin.pdf"
 }

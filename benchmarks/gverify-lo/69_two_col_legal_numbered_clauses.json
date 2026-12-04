@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/69_two_col_legal_numbered_clauses.pdf",
-  "render": "/scratch/tmp/lo-one-bax4poai/69_two_col_legal_numbered_clauses.pdf",
+  "render": "/scratch/tmp/lo-one-fij637bz/69_two_col_legal_numbered_clauses.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,16 @@
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 52,
-        "pages": []
+        "pages": [],
+        "n_out": 0,
+        "out_runs": [
+          {
+            "abs_pt": 3.47,
+            "dy": 3.47,
+            "size": 8.5,
+            "text": "The job worker shall carry out the proce"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -261,5 +270,5 @@
   },
   "document": "69_two_col_legal_numbered_clauses",
   "source_file": "/scratch/work/p2w/corpus/69_two_col_legal_numbered_clauses.pdf",
-  "render_file": "/scratch/tmp/lo-one-bax4poai/69_two_col_legal_numbered_clauses.pdf"
+  "render_file": "/scratch/tmp/lo-one-fij637bz/69_two_col_legal_numbered_clauses.pdf"
 }

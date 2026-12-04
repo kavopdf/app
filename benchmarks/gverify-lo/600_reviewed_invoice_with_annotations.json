@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/600_reviewed_invoice_with_annotations.pdf",
-  "render": "/scratch/tmp/lo-one-vorfvya5/600_reviewed_invoice_with_annotations.pdf",
+  "render": "/scratch/tmp/lo-one-tt_yz80a/600_reviewed_invoice_with_annotations.pdf",
   "passed": 39,
   "total": 44,
   "failed": [
@@ -10,7 +10,7 @@
     "59_shape_anchor",
     "62_table_columns"
   ],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -74,6 +74,249 @@
             "every_run_out": true,
             "worst_pt": 62.06,
             "worst_over_tolerance": 22.16
+          }
+        ],
+        "n_out": 56,
+        "out_runs": [
+          {
+            "abs_pt": 62.06,
+            "dy": 62.06,
+            "size": 8.0,
+            "text": "4,680.00"
+          },
+          {
+            "abs_pt": 53.06,
+            "dy": 53.06,
+            "size": 8.0,
+            "text": "3,510.00"
+          },
+          {
+            "abs_pt": 46.46,
+            "dy": 46.46,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 46.46,
+            "dy": 46.46,
+            "size": 8.0,
+            "text": "PVC conduit 25 mm, ISI marked"
+          },
+          {
+            "abs_pt": 46.46,
+            "dy": 46.46,
+            "size": 8.0,
+            "text": "3917"
+          },
+          {
+            "abs_pt": 46.46,
+            "dy": 46.46,
+            "size": 8.0,
+            "text": "40"
+          },
+          {
+            "abs_pt": 46.46,
+            "dy": 46.46,
+            "size": 8.0,
+            "text": "96.50"
+          },
+          {
+            "abs_pt": 46.46,
+            "dy": 46.46,
+            "size": 8.0,
+            "text": "3,860.00"
+          },
+          {
+            "abs_pt": 46.36,
+            "dy": 46.36,
+            "size": 8.0,
+            "text": "3"
+          },
+          {
+            "abs_pt": 46.36,
+            "dy": 46.36,
+            "size": 8.0,
+            "text": "Modular switch 6 A, white"
+          },
+          {
+            "abs_pt": 46.36,
+            "dy": 46.36,
+            "size": 8.0,
+            "text": "8536"
+          },
+          {
+            "abs_pt": 46.36,
+            "dy": 46.36,
+            "size": 8.0,
+            "text": "25"
+          },
+          {
+            "abs_pt": 46.36,
+            "dy": 46.36,
+            "size": 8.0,
+            "text": "142.00"
+          },
+          {
+            "abs_pt": 46.36,
+            "dy": 46.36,
+            "size": 8.0,
+            "text": "3,550.00"
+          },
+          {
+            "abs_pt": 46.16,
+            "dy": 46.16,
+            "size": 8.0,
+            "text": "4"
+          },
+          {
+            "abs_pt": 46.16,
+            "dy": 46.16,
+            "size": 8.0,
+            "text": "Distribution board 8 way"
+          },
+          {
+            "abs_pt": 46.16,
+            "dy": 46.16,
+            "size": 8.0,
+            "text": "8537"
+          },
+          {
+            "abs_pt": 46.16,
+            "dy": 46.16,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 46.16,
+            "dy": 46.16,
+            "size": 8.0,
+            "text": "2,340.00"
+          },
+          {
+            "abs_pt": 46.06,
+            "dy": 46.06,
+            "size": 8.0,
+            "text": "5"
+          },
+          {
+            "abs_pt": 46.06,
+            "dy": 46.06,
+            "size": 8.0,
+            "text": "Earthing electrode, 1 m"
+          },
+          {
+            "abs_pt": 46.06,
+            "dy": 46.06,
+            "size": 8.0,
+            "text": "8538"
+          },
+          {
+            "abs_pt": 46.06,
+            "dy": 46.06,
+            "size": 8.0,
+            "text": "6"
+          },
+          {
+            "abs_pt": 46.06,
+            "dy": 46.06,
+            "size": 8.0,
+            "text": "780.00"
+          },
+          {
+            "abs_pt": 39.06,
+            "dy": 39.06,
+            "size": 8.0,
+            "text": "Taxable Value"
+          },
+          {
+            "abs_pt": 39.06,
+            "dy": 39.06,
+            "size": 8.0,
+            "text": "39,000.00"
+          },
+          {
+            "abs_pt": 39.06,
+            "dy": 39.06,
+            "size": 8.0,
+            "text": "CGST 9%"
+          },
+          {
+            "abs_pt": 39.06,
+            "dy": 39.06,
+            "size": 8.0,
+            "text": "SGST 9%"
+          },
+          {
+            "abs_pt": 39.06,
+            "dy": 39.06,
+            "size": 9.0,
+            "text": "Total"
+          },
+          {
+            "abs_pt": 39.06,
+            "dy": 39.06,
+            "size": 9.0,
+            "text": "46,020.00"
+          },
+          {
+            "abs_pt": 38.66,
+            "dy": 38.66,
+            "size": 8.0,
+            "text": "#"
+          },
+          {
+            "abs_pt": 38.66,
+            "dy": 38.66,
+            "size": 8.0,
+            "text": "Description of Goods"
+          },
+          {
+            "abs_pt": 38.66,
+            "dy": 38.66,
+            "size": 8.0,
+            "text": "HSN"
+          },
+          {
+            "abs_pt": 38.66,
+            "dy": 38.66,
+            "size": 8.0,
+            "text": "Qty"
+          },
+          {
+            "abs_pt": 38.66,
+            "dy": 38.66,
+            "size": 8.0,
+            "text": "Rate"
+          },
+          {
+            "abs_pt": 38.66,
+            "dy": 38.66,
+            "size": 8.0,
+            "text": "Amount"
+          },
+          {
+            "abs_pt": 36.96,
+            "dy": 36.96,
+            "size": 8.0,
+            "text": "1"
+          },
+          {
+            "abs_pt": 36.96,
+            "dy": 36.96,
+            "size": 8.0,
+            "text": "Copper wire 2.5 sq mm, 90 m coil"
+          },
+          {
+            "abs_pt": 36.96,
+            "dy": 36.96,
+            "size": 8.0,
+            "text": "8544"
+          },
+          {
+            "abs_pt": 36.96,
+            "dy": 36.96,
+            "size": 8.0,
+            "text": "12"
           }
         ]
       }
@@ -280,5 +523,5 @@
   },
   "document": "600_reviewed_invoice_with_annotations",
   "source_file": "/scratch/work/p2w/corpus/600_reviewed_invoice_with_annotations.pdf",
-  "render_file": "/scratch/tmp/lo-one-vorfvya5/600_reviewed_invoice_with_annotations.pdf"
+  "render_file": "/scratch/tmp/lo-one-tt_yz80a/600_reviewed_invoice_with_annotations.pdf"
 }

@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/417_rotate180_and_mirrored.pdf",
-  "render": "/scratch/tmp/lo-one-5oz83fsv/417_rotate180_and_mirrored.pdf",
+  "render": "/scratch/tmp/lo-one-fv5acp3d/417_rotate180_and_mirrored.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "e2e92d44fae74de4",
+  "engine": "ffc0602ac3221d26",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -57,7 +57,9 @@
         "med_dx": 1.6,
         "bad_pages": [],
         "runs_matched": 8,
-        "pages": []
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -252,5 +254,5 @@
   },
   "document": "417_rotate180_and_mirrored",
   "source_file": "/scratch/work/p2w/corpus/417_rotate180_and_mirrored.pdf",
-  "render_file": "/scratch/tmp/lo-one-5oz83fsv/417_rotate180_and_mirrored.pdf"
+  "render_file": "/scratch/tmp/lo-one-fv5acp3d/417_rotate180_and_mirrored.pdf"
 }

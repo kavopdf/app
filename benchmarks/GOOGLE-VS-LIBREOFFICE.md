@@ -2,18 +2,18 @@
 
 Same source PDF, same instrument. Only the renderer differs.
 
-    LibreOffice : 96 of 236 pass every check offered
+    LibreOffice : 98 of 236 pass every check offered
     Google Docs : 67 of 236 pass every check offered
 
 ## Which engine each half was measured on
 
     engine in the tree : ffc0602ac3221d26
     Google on it       : 236 of 236 pairs
-    LibreOffice on it  : 177 of 236 pairs
+    LibreOffice on it  : 192 of 236 pairs
 
 A pair whose two halves were measured on two engines is not a pair: the LibreOffice
 column describes the .docx an older engine wrote. Read a row as a construct Google
-drops only for the 177 pairs where both halves are on the engine above.
+drops only for the 192 pairs where both halves are on the engine above.
 
 ## Where they disagree
 
@@ -21,7 +21,7 @@ drops only for the 177 pairs where both halves are on the engine above.
 |---|---:|---:|---|
 | `04_chars_missing` | 7 | 67 | **Google** |
 | `17_matched_runs` | 7 | 41 | **Google** |
-| `45_char_accuracy` | 8 | 40 | **Google** |
+| `45_char_accuracy` | 6 | 40 | **Google** |
 | `13_text_colours` | 1 | 32 | **Google** |
 | `18_displacement` | 95 | 119 | **Google** |
 | `44_header_footer` | 1 | 22 | **Google** |
