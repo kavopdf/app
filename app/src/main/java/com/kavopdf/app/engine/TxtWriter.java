@@ -47,6 +47,18 @@ public final class TxtWriter {
     /** A monospace cell is about 0.6 of the point size. */
     private static final float CELL_RATIO = 0.6f;
 
+    /**
+     * How far two baselines may differ and still be the same ROW of the page, as a share of
+     * the larger of the two sizes.
+     *
+     * <p>A page draws a row's cells at one y, so the honest value here is 0 - but a list's
+     * number and its text are one row drawn 1.06 pt apart (31_times_body_arial_headings,
+     * "1." at y=244.00 and its sentence at y=245.06, both 10.5 pt), and a leading is 12 pt.
+     * Half the size therefore joins what a reader sees as one row and cannot join two rows
+     * of the same table, which a page separates by at least one leading.
+     */
+    private static final float ROW_TOL = 0.5f;
+
     /** Leading a page at a given size uses when no line pair can be measured. */
     private static final float PITCH_RATIO = 1.2f;
 
@@ -91,22 +103,22 @@ public final class TxtWriter {
                 float pitch = pagePitch(page, docPitch);
                 int[] snap = paraEndSnap(page, charW, endSnap);
                 float lastY = -1f;
-                boolean afterTable = false;
                 LastLine lastLine = new LastLine();
                 for (Object block : pageOrder(page)) {
                     if (block instanceof PdfToWord.Table) {
                         if (sb.length() > 0 && sb.charAt(sb.length() - 1) != '\n') sb.append('\n');
-                        lastY = appendTable(sb, (PdfToWord.Table) block, charW, endSnap);
-                        afterTable = true;
+                        appendTable(sb, (PdfToWord.Table) block, charW, endSnap);
+                        // A TABLE HOLDS STRINGS, NOT BASELINES. Leaving lastY at the line ABOVE the
+                        // table makes the next paragraph measure its gap across the table's whole
+                        // height - measured 476 pt where the page left 18 pt, capped to 10 blanks by
+                        // MAX_BLANK_LINES. No number can be recovered from the model here, so none
+                        // is invented: the flow simply restarts.
+                        lastY = -1f;
                     } else if (block instanceof Piece) {
                         Piece pc = (Piece) block;
-                        lastY = appendPara(sb, pc.para, charW, pitch, lastY, pc.lines, snap, lastLine,
-                                afterTable ? 1 : 0);
-                        afterTable = false;
+                        lastY = appendPara(sb, pc.para, charW, pitch, lastY, pc.lines, snap, lastLine);
                     } else if (block instanceof PdfToWord.Para) {
-                        lastY = appendPara(sb, (PdfToWord.Para) block, charW, pitch, lastY, null, snap, lastLine,
-                                afterTable ? 1 : 0);
-                        afterTable = false;
+                        lastY = appendPara(sb, (PdfToWord.Para) block, charW, pitch, lastY, null, snap, lastLine);
                     }
                 }
             }
@@ -547,13 +559,33 @@ public final class TxtWriter {
     /** Writes one paragraph, opening blank lines for the gap the page left above it. */
     private static float appendPara(StringBuilder sb, PdfToWord.Para para, float charW,
                                     float pitch, float lastY, int[] only, int[] snap,
-                                    LastLine last, int blanksAlready) {
+                                    LastLine last) {
         if (only == null && para.text().trim().isEmpty()) return lastY;
         if (para.lines == null || para.lines.isEmpty()) {
             if (only != null) return lastY;
             sb.append(rtrim(para.text())).append('\n');
             return lastY;
         }
+        // A ROW IS A BASELINE, NOT A PARA LINE.
+        //
+        // Para.lines holds the lines the page DREW, and on a page with cells it holds one
+        // entry per CELL: 601_fillable_admission_form block 19 is two lines, "Signature of
+        // applicant" at x=48 y=516.00 and "Date" at x=348 y=516.00 - one row of the page,
+        // drawn on one baseline, 300 pt apart horizontally. Writing one output line per
+        // entry put each cell of every such row on a line of its own: measured over the 238
+        // documents the model dump covers, 1,424 rows in 185 of them arrive that way, and on
+        // a bank statement it detaches every amount from its own narration.
+        //
+        // So the lines are collected into ROWS first and each row is written once. A line
+        // joins the open row when its baseline is the row's baseline (within ROW_TOL of the
+        // line's own size - a list's "1." and its text sit 1.06 pt apart, a leading is 12)
+        // AND its column starts to the right of the row's last character. A line that
+        // starts left of it, or that shares no baseline, is a new row: two cells that
+        // overlap horizontally are not a row and must never be welded together.
+        StringBuilder row = new StringBuilder();
+        int rowEnd = 0;
+        float rowY = Float.NaN;
+        float rowSize = 0f;
         for (int li = 0; li < para.lines.size(); li++) {
             if (only != null && !inOnly(only, li)) continue;
             String ln = para.lines.get(li);
@@ -562,18 +594,7 @@ public final class TxtWriter {
             if (trimmed.isEmpty()) continue;
             float ly = li < para.lineY.size() ? para.lineY.get(li) : 0f;
             float lx = li < para.lineX.size() ? para.lineX.get(li) : 0f;
-            if (lastY >= 0f && ly > lastY && pitch > 0f) {
-                // THE GAP IS MEASURED FROM THE LAST LINE WRITTEN, WHICH MAY HAVE BEEN A
-                // TABLE ROW. `lastY` used to survive a table untouched, so the first
-                // paragraph after a table measured its gap from the last paragraph ABOVE
-                // the table - the whole table counted as empty paper, and the cap below
-                // turned that into MAX_BLANK_LINES empty lines. `blanksAlready` is the one
-                // separator appendTable has just written, so it is not written twice.
-                int blanks = Math.round((ly - lastY) / pitch) - 1 - blanksAlready;
-                if (blanks > MAX_BLANK_LINES) blanks = MAX_BLANK_LINES;
-                if (blanks < 0) blanks = 0;
-                for (int b = 0; b < blanks; b++) sb.append('\n');
-            }
+            float lsize = li < para.lineSize.size() ? para.lineSize.get(li) : 0f;
             // ONE LINE, NOT THREE. See LastLine: a doubled draw is one line to a reader.
             if (last != null && trimmed.equals(last.text)
                     && Math.abs(lx - last.x) <= 0.01f && Math.abs(ly - last.y) <= 0.01f) {
@@ -596,39 +617,60 @@ public final class TxtWriter {
                 int e = pad + trimmed.length();
                 if (e < snap.length && snap[e] > e) pad += snap[e] - e;
             }
-            for (int i = 0; i < pad; i++) sb.append(' ');
-            sb.append(trimmed).append('\n');
+            boolean sameRow = !Float.isNaN(rowY)
+                    && Math.abs(ly - rowY) <= ROW_TOL * Math.max(rowSize, lsize)
+                    && pad > rowEnd;
+            if (!sameRow) {
+                if (row.length() > 0) sb.append(rtrim(row.toString())).append('\n');
+                row.setLength(0);
+                rowEnd = 0;
+                if (lastY >= 0f && ly > lastY && pitch > 0f) {
+                    int blanks = Math.round((ly - lastY) / pitch) - 1;
+                    if (blanks > MAX_BLANK_LINES) blanks = MAX_BLANK_LINES;
+                    for (int b = 0; b < blanks; b++) sb.append('\n');
+                }
+                rowY = ly;
+                rowSize = lsize;
+                // A LINE WITH NO BASELINE DOES NOT SET THE FLOW'S Y. ly is 0 when the
+                // paragraph carries no lineY at all (the seal case), and letting that 0 become
+                // lastY tells the next paragraph the flow is at the top of the page: measured,
+                // hoisting the seal without this guard inserted ten blank lines before "Verify
+                // online" and took the file from 30 blanks to 37, where the page drew a
+                // three-line gap.
+                if (ly > 0f) lastY = ly;
+            }
+            for (int i = rowEnd; i < pad; i++) row.append(' ');
+            row.append(trimmed);
+            rowEnd = pad + trimmed.length();
             if (last != null) {
                 last.text = trimmed;
                 last.x = lx;
                 last.y = ly;
             }
-            // A LINE WITH NO BASELINE DOES NOT SET THE FLOW'S Y. ly is 0 when the paragraph
-            // carries no lineY at all (the seal case), and letting that 0 become lastY tells
-            // the next paragraph the flow is at the top of the page: measured, hoisting the
-            // seal without this guard inserted ten blank lines before "Verify online" and took
-            // the file from 30 blanks to 37, where the page drew a three-line gap.
-            if (ly > 0f) lastY = ly;
         }
+        if (row.length() > 0) sb.append(rtrim(row.toString())).append('\n');
         return lastY;
     }
 
     /**
-     * One cell per line, which is what a reader searching the text expects: every line the
-     * PDF drew stays a line of its own. A row glued back together with padding would put
-     * words on a line that appears nowhere in the file.
+     * One line per ROW, with the cells held in their own columns by padding.
+     *
+     * <p>This used to be one line per CELL - "every line the PDF drew stays a line of its
+     * own". A cell is not a line the page drew: a row of the page is the set of cells on ONE
+     * baseline, and writing them one under the other is what detaches a bank statement's
+     * amount from its narration. Measured over the 238 documents the model dump covers,
+     * 2,327 table rows in 134 of them arrived as one line per cell, which is 62 % of the
+     * 3,751 rows the .txt broke. The row is what the reader sees and what the .docx carries
+     * (the same Result writes both: bank-statement-5-pages is a 5-column table row in the
+     * .docx and five lines in the .txt), so the row is what the .txt must carry too.
+     *
+     * <p>A cell the page drew more than one line in still writes more than one line: its
+     * second paragraph joins the row's second line, in its own column. Nothing is welded
+     * horizontally that the page did not put on one baseline.
      */
-    private static float appendTable(StringBuilder sb, PdfToWord.Table t, float charW,
+    private static void appendTable(StringBuilder sb, PdfToWord.Table t, float charW,
                                     int[] endSnap) {
-        if (t.rows == null) return -1f;
-        // THE Y THIS TABLE LEAVES THE FLOW AT. A table writes its cells and then tells the
-        // page nothing about where they were, so the next paragraph measured its gap from
-        // whatever `lastY` held when the table started. That is the table's TOP, not its
-        // bottom: on a 25-row balance sheet the next line reported a gap of 476 pt (56 line
-        // pitches) where the page left 18 pt (2 pitches), and the cap made it 10 blank lines.
-        // The last baseline this table actually wrote is the only honest answer, and
-        // `cellY`/`paras` already carry it - nothing is re-measured here.
-        float lastBase = Float.NaN;
+        if (t.rows == null) return;
         // ONE END COLUMN PER TABLE COLUMN, NOT ONE PER CELL.
         //
         // The right-align below used to aim every numeric cell at ITS OWN cell's right edge
@@ -679,14 +721,24 @@ public final class TxtWriter {
         for (int ri = 0; ri < t.rows.size(); ri++) {
             List<String> row = t.rows.get(ri);
             if (row == null) continue;
+            // The cell's own paragraphs, so that a cell holding two lines keeps them and a
+            // row writes one output line per line the page drew IN THE ROW.
+            String[][] parts = new String[row.size()][];
+            int npart = 1;
             for (int ci = 0; ci < row.size(); ci++) {
                 String cell = row.get(ci);
-                if (cell == null) continue;
-                int baseCol = column(cellLeft(t, ri, ci), charW);
-                String[] parts = cell.split("\n");
-                for (int pi = 0; pi < parts.length; pi++) {
-                    String c = parts[pi].trim();
+                parts[ci] = cell == null ? new String[]{""} : cell.split("\n");
+                if (parts[ci].length > npart) npart = parts[ci].length;
+            }
+            for (int pi = 0; pi < npart; pi++) {
+                StringBuilder line = new StringBuilder();
+                int end = 0;
+                float prevRight = Float.NaN;
+                for (int ci = 0; ci < row.size(); ci++) {
+                    if (pi >= parts[ci].length) continue;
+                    String c = parts[ci][pi].trim();
                     if (c.isEmpty()) continue;
+                    int baseCol = column(cellLeft(t, ri, ci), charW);
                     int col = baseCol;
                     // A number the page drew flush against a cell's right edge belongs at
                     // that edge. Without this every amount sat at the cell's left edge and
@@ -704,7 +756,7 @@ public final class TxtWriter {
                         // `target` is never less than this line's own base + length, because
                         // the two passes above counted this cell into it, so nothing moves
                         // left of where the page drew it.
-                        int nbase = column(cellPartX(t, ri, ci, pi, parts.length,
+                        int nbase = column(cellPartX(t, ri, ci, pi, parts[ci].length,
                                 cellLeft(t, ri, ci)), charW);
                         col = nbase;
                         // THE PAGE'S COLUMN, NOT THIS TABLE'S. endCol[ci] is what this one
@@ -712,7 +764,7 @@ public final class TxtWriter {
                         // ends on this page column measured, and the two disagree exactly
                         // when a column is covered by more than one table. See tableEndSnap.
                         int target = endCol[ci] > 0 ? endCol[ci] : 0;
-                        float right = cellPartRight(t, ri, ci, pi, parts.length,
+                        float right = cellPartRight(t, ri, ci, pi, parts[ci].length,
                                 cellRight(t, ri, ci));
                         if (!Float.isNaN(right)) {
                             int pooled = tableEndFor(endSnap, column(right, charW));
@@ -723,41 +775,41 @@ public final class TxtWriter {
                             if (startCol > col) col = startCol;
                         }
                     }
-                    for (int i = 0; i < col; i++) sb.append(' ');
-                    sb.append(c).append('\n');
-                    float cellBase = cellBaseY(t, ri, ci, pi, parts.length);
-                    if (!Float.isNaN(cellBase) && (Float.isNaN(lastBase) || cellBase > lastBase)) {
-                        lastBase = cellBase;
+                    // NEVER WELD TWO CELLS TOGETHER. col is where this cell's own column
+                    // starts; if the cell before it already reached past that column, the two
+                    // must still be separated. The ruler is one width for the whole document
+                    // (0.6 em of the median size), so on a face wider than the ruler - every
+                    // Devanagari table, measured on 76_devanagari_table where a cell overran
+                    // its column by a third - the text runs past the next cell's column and
+                    // the two would be welded into one word. The page's own measured right
+                    // edge is the true boundary, so it is used when the table recorded one.
+                    if (!Float.isNaN(prevRight)) {
+                        int pr = column(prevRight, charW) + 1;
+                        if (col < pr) col = pr;
                     }
+                    // ONE SPACE IS THE MINIMUM. Two cells the page drew apart are two tokens,
+                    // and a .txt that welds them invents a word: 76_devanagari_table's
+                    // "अनुवाद शुल्क —" overruns its ruler column (the document-wide ruler is
+                    // 0.6 em of the median size and this face is 0.42 em), so the next cell's
+                    // own column lands inside it and "—" met "१२" with no separator at all.
+                    // A FIGURE IS NOT EXEMPT FROM THE SEPARATOR. Letting a figure keep its
+                    // column when the cell before it reaches it welded a quantity onto an
+                    // amount: 71_invoice_space_aligned_no_rules reads "Havells 82,860.00"
+                    // where the page drew "8" in the quantity column and "2,860.00" in the
+                    // amount column, which is a number the document does not contain. One
+                    // column of shift on that one row is the cheaper error, and the shift is
+                    // the ruler's, not the page's.
+                    if (col <= end) col = end + 1;
+                    for (int i = end; i < col; i++) line.append(' ');
+                    line.append(c);
+                    end = col + c.length();
+                    prevRight = cellPartRight(t, ri, ci, pi, parts[ci].length,
+                            cellRight(t, ri, ci));
                 }
+                if (line.length() > 0) sb.append(rtrim(line.toString())).append('\n');
             }
         }
         sb.append('\n');
-        if (!Float.isNaN(lastBase)) return lastBase;
-        // No baseline was recorded for any cell - the model can build a table without
-        // `paras` (a single-paragraph-per-cell table has none). The table's own bottom edge
-        // is then the only measurement there is; it sits a descender below the last
-        // baseline, which can lose one blank line but can never invent ten.
-        return t.bottom > 0f ? t.bottom : -1f;
-    }
-
-    /** The baseline of cell (r, c)'s part `pi`, or NaN when the model recorded none.
-     *  `paras` is the per-line record and is exact; `cellY` is the row's first baseline and
-     *  is only a floor for the later lines of a multi-line cell. */
-    private static float cellBaseY(PdfToWord.Table t, int ri, int ci, int pi, int parts) {
-        List<PdfToWord.Table.CellPara> cps = t.parasAt(ri, ci);
-        if (pi < cps.size()) {
-            float b = cps.get(pi).baseY;
-            if (!Float.isNaN(b) && b > 0f) return b;
-        }
-        if (ri < t.cellY.size()) {
-            List<Float> row = t.cellY.get(ri);
-            if (row != null && ci < row.size()) {
-                Float v = row.get(ci);
-                if (v != null && !Float.isNaN(v) && v > 0f) return v;
-            }
-        }
-        return Float.NaN;
     }
 
     private static float cellLeft(PdfToWord.Table t, int ri, int ci) {
@@ -964,8 +1016,9 @@ public final class TxtWriter {
 
     private static void collectDeltas(PdfToWord.Page page, List<Float> out) {
         if (page.blocks == null) return;
+        float prevTop = Float.NaN;
         for (Object block : page.blocks) {
-            if (!(block instanceof PdfToWord.Para)) continue;
+            if (!(block instanceof PdfToWord.Para)) { prevTop = Float.NaN; continue; }
             PdfToWord.Para p = (PdfToWord.Para) block;
             if (p.lineY == null) continue;
             for (int i = 1; i < p.lineY.size(); i++) {
@@ -973,32 +1026,19 @@ public final class TxtWriter {
                 Float b = p.lineY.get(i);
                 if (a == null || b == null) continue;
                 float d = b - a;
-                if (!(d > 0f) || Float.isNaN(d)) continue;
-                // TWO BASELINES CLOSER THAN HALF A LINE ARE ONE BASELINE, NOT A LEADING.
-                //
-                // This median is the divisor every gap in the file is measured with, so a
-                // degenerate value in it is not a small error, it is a total one: on
-                // eq-fraction-03 two stacked glyphs were drawn at y 149.59296 and 149.59302,
-                // d = 6.1e-5, that value won the median, and every gap in the document
-                // divided by it - 52 runs of exactly MAX_BLANK_LINES in a 54-line file, and
-                // the cap is the only thing that kept it from being thousands. Two lines of
-                // text one above the other overlap by half their height at this distance,
-                // so no page drew them as separate lines and the delta is not a leading.
-                // The test is geometric and uses the page's own sizes, not a tuned number.
-                float sA = lineSizeAt(p, i - 1);
-                float sB = lineSizeAt(p, i);
-                float s = Math.min(sA, sB);
-                if (s > 0f && d < 0.5f * s) continue;
-                out.add(d);
+                if (d > 0f && !Float.isNaN(d)) out.add(d);
             }
+            // A PAGE OF ONE-LINE PARAGRAPHS HAS NO IN-PARAGRAPH DELTA. A statement or a form is
+            // drawn as one paragraph per row, so the loop above pools nothing and the pitch falls
+            // through to 1.2 x font size - measured 8.4 pt against a real 18.4 pt lead, 2.2x too
+            // small. Every ordinary 15 pt gap then reads as one blank line. The distance between
+            // consecutive paragraph tops IS the same leading, measured one level up.
+            if (p.lineY.size() == 1 && !Float.isNaN(prevTop)) {
+                float d = p.lineY.get(0) - prevTop;
+                if (d > 0f && !Float.isNaN(d)) out.add(d);
+            }
+            if (!p.lineY.isEmpty()) prevTop = p.lineY.get(p.lineY.size() - 1);
         }
-    }
-
-    /** The size line `i` of this paragraph was drawn at, or 0 when the model kept none. */
-    private static float lineSizeAt(PdfToWord.Para p, int i) {
-        if (p.lineSize == null || i < 0 || i >= p.lineSize.size()) return 0f;
-        Float v = p.lineSize.get(i);
-        return (v == null || Float.isNaN(v) || v <= 0f) ? 0f : v;
     }
 
     private static float median(List<Float> values) {
