@@ -902,3 +902,11 @@
 {"_list": "agents", "_entry": {"id": "corp-01", "class": "corpus stamp / _docx_ok", "angle": "", "question": "", "expected": "", "deployed": "16:45", "status": "running", "finding": "", "deployed_at": "2026-12-03T16:45"}}
 {"_list": "agents", "_entry": {"id": "one--01", "class": "one-check-away census", "angle": "", "question": "", "expected": "", "deployed": "16:45", "status": "running", "finding": "", "deployed_at": "2026-12-03T16:45"}}
 {"_list": "notes", "_entry": {"at": "16:45", "text": "agent landed: 00_pstamp-01 /  -> FINDINGS/00_pstamp-01-STAMP-BLOCKER-DOES-NOT-REPRODUCE-03DEC-fixer.md"}}
+{"_list": "notes", "_entry": {"at": "16:45", "text": "agent landed: 18_dcensus-01 /  -> FINDINGS/18_dcensus-01-ONE-CHECK-AWAY-CENSUS-03DEC-fixer.md"}}
+{"_list": "agents", "_entry": {"id": "00_pstamp-01", "class": "00_page_count", "angle": "stamp", "question": "is the 08:49 corpus-stamp blocker real, and what does _docx_ok actually do with the eight image-only documents?", "expected": "a stamp written on a cold pod, or a proven cause", "deployed": "16:45", "status": "landed", "finding": "FINDINGS/00_pstamp-01-STAMP-BLOCKER-DOES-NOT-REPRODUCE-03DEC-fixer.md", "deployed_at": "2026-12-03T16:45", "landed_at": "2026-12-03T16:45"}}
+{"_list": "notes", "_entry": {"at": "18:05", "text": "attempt 210 on 18_displacement -> lead"}}
+{"_list": "agents", "_entry": {"id": "18_dcensus-01", "class": "18_displacement", "angle": "census", "question": "which open documents are one check from clean, and what does that check measure?", "expected": "a signature table with counts and code line references", "deployed": "16:45", "status": "landed", "finding": "FINDINGS/18_dcensus-01-ONE-CHECK-AWAY-CENSUS-03DEC-fixer.md", "deployed_at": "2026-12-03T16:45", "landed_at": "2026-12-03T16:45"}}
+{"_list": "notes", "_entry": {"at": "18:07", "text": "agent deployed: 18_displacement / A - root-cause the table-cell row-fill raise; Google-measure the patch on 3 docs"}}
+{"_list": "notes", "_entry": {"at": "18:07", "text": "agent deployed: 18_displacement / B - prove or refute the Google upload loop; deliver a reusable Drive verify driver"}}
+{"_list": "notes", "_entry": {"at": "18:07", "text": "attempt 211 on 18_displacement -> lead"}}
+{"_list": "notes", "_entry": {"at": "19:22", "text": "attempt 212 on 18_displacement -> lead"}}

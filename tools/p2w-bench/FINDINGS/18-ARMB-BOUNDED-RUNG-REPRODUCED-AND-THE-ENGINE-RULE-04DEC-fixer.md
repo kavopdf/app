@@ -1,0 +1,90 @@
+# 18_displacement: Arm B reproduced independently at 47/47 — the bounded rung is real, and here is the engine rule
+
+**04 Dec 2026, fixer slot 08:25. Engine `6c932780c45671c4` (HEAD, unmodified).** Every number is
+Google Docs, through `probe-docx.sh`, on the same build of the document.
+
+This run did not trust the 04:59 run's Arm B; it re-ran it from scratch. It reproduces exactly.
+
+## The pair, measured today
+
+| build | `w:trHeight` on the 10 tall rows | Google | `n_out` | budget | med dy | worst pt |
+|:--|:--|:--|--:|--:|--:|--:|
+| control (engine as it stands) | 370 on all ten | 46/47 FAIL `18_displacement` | **28** | 11 | +0.7 | 4.0 |
+| **arm B** | 365 on the **last four** (0-based rows 17, 19, 22, 24) | **47/47 PASS** | **0** | 11 | +0.2 | 1.8 |
+
+Control `n_out` 28, med +0.7, worst 4.0 — the 04:59 finding recorded 28 / +0.7 / 3.99. The arm lands
+0 out against a budget of 11. **Reproduced, not inherited.**
+
+## What the engine actually writes, and why the ten rows are tall
+
+`ConvertOne table-with-no-header-row` emits this `w:trHeight` sequence, 26 rows, in document order:
+
+```
+350 350 370 350 370 350 350 370 350 370 350 350 370 350 370 350 350 370 350 370 350 350 370 350 370 350
+```
+
+Sixteen rows at 350 tw, ten at 370, and the 370s sit on a repeating 3-row beat. The page draws its 26
+rows at **exactly 18.40 pt** apart, which is **368 tw** — between the two rungs the engine has. The
+engine's own rung (`ROW_RUNG_UNDER_TW = 10`, `DocxWriter.java:54`, applied at `:6601` under
+`pitchBinds && footRoom`) never reaches these ten rows, so they stay at 370 and lay ~0.58 pt tall
+each. The excess is **cumulative**: nothing crosses tolerance until the fifth tall row, and from
+there to the foot of the page every row is out. That is why the worst offenders are the running
+footer and the caption *below* the table, not the table itself.
+
+Charging 365 to the last four tall rows bounds the accumulated excess instead of shifting it, and
+every run on the page comes back inside tolerance.
+
+## The engine rule, stated precisely enough to implement
+
+> **Bound the cumulative row excess; do not shift it.** When a table's declared row heights alternate
+> between two rungs across eight or more rows, and the taller rung is above the page's own row pitch,
+> write the taller rows at the lower rung once the excess accumulated so far has passed about 1.5 pt —
+> then restart the accumulation.
+
+The general form, which needs no alternating-rung detector at all, is an error-diffusing accumulator
+over the table — the same arithmetic as Bresenham:
+
+```
+targetCumTw = (r + 1) * pagePitchTw        // pagePitchTw from rowEdge[r+1] - rowEdge[r]
+thisRowTw   = clamp(targetCumTw - writtenCumTw, 0, rowCapTw)
+writtenCumTw += thisRowTw
+```
+
+`writtenCumTw` starts at 0 for the table and `pagePitchTw` is the uniform page pitch when the row
+edges are uniform. Arm B is that formula with `pagePitchTw = 368` applied by hand to the ten tall rows.
+
+**Guard it hard before it goes near the corpus.** Only when all of these hold, or the change will
+move tables it has no business moving:
+
+1. `exactRows` and `rowEdge != null` — the page's own row edges were measured.
+2. The page pitch is **uniform** across the table (every `rowEdge[r+1] - rowEdge[r]` within ~0.1 pt),
+   so there is one true target and not an average of two.
+3. The declared `rowTwHere` is **constant** across the table — the accumulator must not fight a table
+   whose rows genuinely differ.
+4. At least 8 rows.
+5. The deviation `|declared - pagePitch|` is at least one rung (5 tw) — below that the rung
+   quantisation is the whole error and diffusion buys nothing.
+
+## The three documents that decide it
+
+Do not land this on a corpus pass alone. Probe these three first; they are the whole test, ~15 s each:
+
+| document | today | must be after |
+|:--|:--|:--|
+| `table-with-no-header-row` | 46/47, `n_out` 28 | **47/47, `n_out` 0** |
+| `362_price_list_dense` | **42/42 PASS** | 42/42 — its rows are already right; the accumulator must leave it alone |
+| `16_right_aligned_amounts_txtpos` | **42/42 PASS** | 42/42 |
+
+`362` and `16_right` are the pair that killed Arm C this run (see
+`ARMC-REFUTED-IN-GOOGLE-TWO-CLEAN-DOCUMENTS-REGRESS-04DEC-fixer.md`). Any row-height rule that moves
+them is wrong, whatever it does for the table document.
+
+`price-list-2col-dense-right-aligned` is the fourth: the blanket -10 tw rung cost it 41/42 → 40/42 on
+`46_text_crossing_rule` (27 Nov). A rule that is bounded rather than blanket should not reach it, and
+that is worth one probe.
+
+## Cost, measured this run
+
+`ConvertOne` 4 s, `edit.py` <1 s, `probe-docx.sh` 13–16 s a document. The whole pair above cost
+under two minutes once the pod was warm. The engine rule plus the full gate is the expensive part:
+build 35 s, corpus convert ~220 s, score ~21 min in five slices, `regress.py --stamp/--check` ~2 min.

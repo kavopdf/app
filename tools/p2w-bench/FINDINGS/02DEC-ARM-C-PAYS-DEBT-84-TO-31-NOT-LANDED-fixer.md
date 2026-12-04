@@ -30,7 +30,22 @@ Patch: `02DEC-ARM-C-CELLFILL-DISABLED.patch` (5 comment lines and `if (false && 
 Arm C also clears whole other classes, which is why it is worth more than its row count: the ten
 stamp documents (`01_`..`10_`, 1.27/3.68/0.96/6.90/4.68 share5 -> 0.00) and the `_txtpos` set.
 
-## Why it is not landed
+## RESOLVED 04 Dec: refuted in Google. This arm must NOT be landed.
+
+`probe-docx.sh` rendered it on the documents that decide it, and Arm C takes two documents that are
+**clean today** to 41/42 on `18_displacement`:
+
+| document | HEAD | Arm C |
+|:--|:--|:--|
+| `362_price_list_dense` | **42/42 PASS** | 41/42 FAIL |
+| `16_right_aligned_amounts_txtpos` | **42/42 PASS** | 41/42 FAIL |
+| `74_balance_sheet_indented_subitems` | 41/42 FAIL | **42/42 PASS** |
+
+Net **−1 clean document** in Google, against a LibreOffice table claiming +23. The debt 84 → 31 is a
+proxy artefact: most of it is paid on documents that are already 42/42 in Google, where it cannot
+help. See `ARMC-REFUTED-IN-GOOGLE-TWO-CLEAN-DOCUMENTS-REGRESS-04DEC-fixer.md`.
+
+## The gate refusal, for the record
 
 `regress.py --check` refused on two legs, and both are instrument, not engine:
 

@@ -79,7 +79,6 @@
 | 02 Dec 03:46 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 02 Dec 04:24 | fixer | slot claimed - fixer running |
 | 02 Dec 05:47 | fixer | attempt 18_displacement -> lead (0/? moved) |
-| 02 Dec 05:47 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 02 Dec 05:59 | fixer | slot claimed - fixer running |
 | 02 Dec 06:58 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 02 Dec 08:33 | fixer | attempt 18_displacement -> lead (0/? moved) |
@@ -150,7 +149,6 @@
 | 03 Dec 15:39 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 03 Dec 15:50 | fixer | slot claimed - fixer running |
 | 03 Dec 16:41 | fixer | attempt 00_page_count -> lead (0/? moved) |
-| 03 Dec 16:41 | fixer | attempt 00_page_count -> lead (0/? moved) |
 | 03 Dec 16:51 | fixer | slot claimed - fixer running |
 | 03 Dec 18:05 | fixer | attempt 18_displacement -> lead (1/? moved) |
 | 03 Dec 18:07 | fixer | attempt 18_displacement -> lead (1/? moved) |
@@ -199,3 +197,6 @@
 | 04 Dec 07:08 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 04 Dec 07:19 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 04 Dec 08:13 | baseline | slot claimed - baseline running |
+| 04 Dec 08:25 | fixer | slot claimed - fixer running |
+| 04 Dec 08:46 | fixer | attempt 18_displacement -> reverted (0/? moved) |
+| 04 Dec 08:46 | fixer | attempt 18_displacement -> lead (0/? moved) |

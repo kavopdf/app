@@ -51,7 +51,15 @@ Two facts here are stronger than the study anticipated:
   the corpus as a whole improves 42 % against the reference.
 - **No document is left in the debt.** The list is empty, not merely shorter.
 
-## Why it is not landed
+## RESOLVED 04 Dec: refuted in Google. Do not land this revert.
+
+The joint revert contains the Arm C hunk, and Arm C was rendered by Google on 04 Dec: it takes
+`362_price_list_dense` and `16_right_aligned_amounts_txtpos` from **42/42 PASS** to 41/42 FAIL on
+`18_displacement`, while gaining only `74_balance_sheet_indented_subitems`. Net −1 clean document.
+The 8-document LibreOffice table below and the 8-document Google table in this finding's own body
+both refuse it. See `ARMC-REFUTED-IN-GOOGLE-TWO-CLEAN-DOCUMENTS-REGRESS-04DEC-fixer.md`.
+
+## The gate refusal, for the record
 
 `regress.py --check` refuses it, with 8 documents:
 
