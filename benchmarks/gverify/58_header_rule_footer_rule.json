@@ -2,7 +2,7 @@
  "name": "58_header_rule_footer_rule",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-04T17:02:06",
+ "at": "2026-12-04T19:13:09",
  "passed": 38,
  "total": 42,
  "failed": [
@@ -88,6 +88,6 @@
    }
   ]
  },
- "engine": "070054f9fae91c57",
- "checks": "409363-1796403067"
+ "engine": "ea8e0248e6d72c51",
+ "checks": "409363-1796410642"
 }

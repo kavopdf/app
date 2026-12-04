@@ -2,7 +2,7 @@
  "name": "56_table_indented_from_margin",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-04T05:13:01",
+ "at": "2026-12-04T19:13:05",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -10,8 +10,8 @@
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": -7.0,
-  "worst_dy": 9.9,
+  "med_dy": -13.5,
+  "worst_dy": 119.2,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -21,257 +21,257 @@
    {
     "page": 1,
     "runs": 51,
-    "n_out": 45,
+    "n_out": 44,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 9.92,
-    "worst_over_tolerance": 3.33
+    "worst_pt": 119.24,
+    "worst_over_tolerance": 40.08
    }
   ],
-  "n_out": 45,
+  "n_out": 44,
   "out_runs": [
    {
-    "abs_pt": 9.92,
-    "dy": -9.92,
-    "size": 8.5,
-    "text": "Process"
-   },
-   {
-    "abs_pt": 9.92,
-    "dy": -9.92,
-    "size": 8.5,
-    "text": "Unit"
-   },
-   {
-    "abs_pt": 9.92,
-    "dy": -9.92,
-    "size": 8.5,
-    "text": "Rate (Rs.)"
-   },
-   {
-    "abs_pt": 9.92,
-    "dy": -9.92,
-    "size": 8.5,
-    "text": "Remarks"
-   },
-   {
-    "abs_pt": 9.92,
-    "dy": -9.92,
-    "size": 8.5,
-    "text": "Reactive dyeing, light shade"
-   },
-   {
-    "abs_pt": 9.92,
-    "dy": -9.92,
+    "abs_pt": 119.24,
+    "dy": -119.24,
     "size": 8.5,
     "text": "per metre"
    },
    {
-    "abs_pt": 9.92,
-    "dy": -9.92,
-    "size": 8.5,
-    "text": "7.20"
-   },
-   {
-    "abs_pt": 9.92,
-    "dy": -9.92,
-    "size": 8.5,
-    "text": "Shade card to be approved"
-   },
-   {
-    "abs_pt": 9.71,
-    "dy": -9.71,
+    "abs_pt": 15.96,
+    "dy": -15.96,
     "size": 9.5,
     "text": "The table above is indented forty four p"
    },
    {
-    "abs_pt": 9.68,
-    "dy": -9.68,
+    "abs_pt": 15.93,
+    "dy": -15.93,
     "size": 9.5,
     "text": "and the table must not be re-aligned to "
    },
    {
-    "abs_pt": 9.64,
-    "dy": -9.64,
+    "abs_pt": 15.89,
+    "dy": -15.89,
     "size": 9.5,
     "text": "worker shall give thirty days notice of "
    },
    {
-    "abs_pt": 9.51,
-    "dy": -9.51,
+    "abs_pt": 15.76,
+    "dy": -15.76,
     "size": 9.0,
     "text": "For SRI LAKSHMI FABRICS"
    },
    {
-    "abs_pt": 9.51,
-    "dy": -9.51,
+    "abs_pt": 15.76,
+    "dy": -15.76,
     "size": 9.0,
     "text": "For KAVERI TEXTILES"
    },
    {
-    "abs_pt": 9.3,
-    "dy": -9.3,
+    "abs_pt": 15.74,
+    "dy": -15.74,
     "size": 8.5,
-    "text": "Partner"
+    "text": "Shrinkage and fastness testing"
    },
    {
-    "abs_pt": 9.3,
-    "dy": -9.3,
+    "abs_pt": 15.74,
+    "dy": -15.74,
     "size": 8.5,
-    "text": "Partner"
+    "text": "per test"
    },
    {
-    "abs_pt": 9.05,
-    "dy": -9.05,
-    "size": 8.0,
-    "text": "Sri Lakshmi Fabrics  \u2022  Schedule of rate"
-   },
-   {
-    "abs_pt": 9.05,
-    "dy": -9.05,
-    "size": 8.0,
-    "text": "Page 1"
-   },
-   {
-    "abs_pt": 6.99,
-    "dy": -6.99,
+    "abs_pt": 15.74,
+    "dy": -15.74,
     "size": 8.5,
-    "text": "Pigment printing"
+    "text": "640.00"
    },
    {
-    "abs_pt": 6.99,
-    "dy": -6.99,
+    "abs_pt": 15.74,
+    "dy": -15.74,
     "size": 8.5,
-    "text": "per metre"
+    "text": "NABL report extra"
    },
    {
-    "abs_pt": 6.99,
-    "dy": -6.99,
-    "size": 8.5,
-    "text": "11.40"
-   },
-   {
-    "abs_pt": 6.99,
-    "dy": -6.99,
-    "size": 8.5,
-    "text": "Up to six colours"
-   },
-   {
-    "abs_pt": 6.99,
-    "dy": -6.99,
-    "size": 8.5,
-    "text": "Stentering and finishing"
-   },
-   {
-    "abs_pt": 6.99,
-    "dy": -6.99,
-    "size": 8.5,
-    "text": "per metre"
-   },
-   {
-    "abs_pt": 6.99,
-    "dy": -6.99,
-    "size": 8.5,
-    "text": "1.85"
-   },
-   {
-    "abs_pt": 6.99,
-    "dy": -6.99,
-    "size": 8.5,
-    "text": "Width 63 inch"
-   },
-   {
-    "abs_pt": 6.99,
-    "dy": -6.99,
+    "abs_pt": 15.74,
+    "dy": -15.74,
     "size": 8.5,
     "text": "Calendering and rolling"
    },
    {
-    "abs_pt": 6.99,
-    "dy": -6.99,
-    "size": 8.5,
-    "text": "per metre"
-   },
-   {
-    "abs_pt": 6.99,
-    "dy": -6.99,
+    "abs_pt": 15.74,
+    "dy": -15.74,
     "size": 8.5,
     "text": "0.95"
    },
    {
-    "abs_pt": 6.99,
-    "dy": -6.99,
+    "abs_pt": 15.74,
+    "dy": -15.74,
     "size": 8.5,
     "text": "\u2014"
    },
    {
-    "abs_pt": 6.99,
-    "dy": -6.99,
+    "abs_pt": 15.55,
+    "dy": -15.55,
     "size": 8.5,
-    "text": "Desizing and scouring"
+    "text": "Partner"
    },
    {
-    "abs_pt": 6.99,
-    "dy": -6.99,
+    "abs_pt": 15.55,
+    "dy": -15.55,
     "size": 8.5,
-    "text": "per metre"
+    "text": "Partner"
    },
    {
-    "abs_pt": 6.99,
-    "dy": -6.99,
-    "size": 8.5,
-    "text": "2.40"
+    "abs_pt": 15.3,
+    "dy": -15.3,
+    "size": 8.0,
+    "text": "Sri Lakshmi Fabrics  \u2022  Schedule of rate"
    },
    {
-    "abs_pt": 6.99,
-    "dy": -6.99,
-    "size": 8.5,
-    "text": "Minimum lot 12,000 m"
+    "abs_pt": 15.3,
+    "dy": -15.3,
+    "size": 8.0,
+    "text": "Page 1"
    },
    {
-    "abs_pt": 6.99,
-    "dy": -6.99,
+    "abs_pt": 14.99,
+    "dy": -14.99,
     "size": 8.5,
-    "text": "Reactive dyeing, medium shade"
+    "text": "Stentering and finishing"
    },
    {
-    "abs_pt": 6.99,
-    "dy": -6.99,
+    "abs_pt": 14.99,
+    "dy": -14.99,
     "size": 8.5,
-    "text": "per metre"
+    "text": "1.85"
    },
    {
-    "abs_pt": 6.99,
-    "dy": -6.99,
+    "abs_pt": 14.99,
+    "dy": -14.99,
     "size": 8.5,
-    "text": "8.60"
+    "text": "Width 63 inch"
    },
    {
-    "abs_pt": 6.99,
-    "dy": -6.99,
+    "abs_pt": 14.24,
+    "dy": -14.24,
     "size": 8.5,
-    "text": "Includes soaping"
+    "text": "Pigment printing"
    },
    {
-    "abs_pt": 6.99,
-    "dy": -6.99,
+    "abs_pt": 14.24,
+    "dy": -14.24,
+    "size": 8.5,
+    "text": "11.40"
+   },
+   {
+    "abs_pt": 14.24,
+    "dy": -14.24,
+    "size": 8.5,
+    "text": "Up to six colours"
+   },
+   {
+    "abs_pt": 13.49,
+    "dy": -13.49,
     "size": 8.5,
     "text": "Reactive dyeing, dark shade"
    },
    {
-    "abs_pt": 6.99,
-    "dy": -6.99,
-    "size": 8.5,
-    "text": "per metre"
-   },
-   {
-    "abs_pt": 6.99,
-    "dy": -6.99,
+    "abs_pt": 13.49,
+    "dy": -13.49,
     "size": 8.5,
     "text": "9.85"
+   },
+   {
+    "abs_pt": 13.49,
+    "dy": -13.49,
+    "size": 8.5,
+    "text": "Two wash offs"
+   },
+   {
+    "abs_pt": 13.22,
+    "dy": -13.22,
+    "size": 8.5,
+    "text": "Reactive dyeing, light shade"
+   },
+   {
+    "abs_pt": 13.22,
+    "dy": -13.22,
+    "size": 8.5,
+    "text": "7.20"
+   },
+   {
+    "abs_pt": 13.22,
+    "dy": -13.22,
+    "size": 8.5,
+    "text": "Shade card to be approved"
+   },
+   {
+    "abs_pt": 12.74,
+    "dy": -12.74,
+    "size": 8.5,
+    "text": "Reactive dyeing, medium shade"
+   },
+   {
+    "abs_pt": 12.74,
+    "dy": -12.74,
+    "size": 8.5,
+    "text": "8.60"
+   },
+   {
+    "abs_pt": 12.74,
+    "dy": -12.74,
+    "size": 8.5,
+    "text": "Includes soaping"
+   },
+   {
+    "abs_pt": 11.72,
+    "dy": -11.72,
+    "size": 8.5,
+    "text": "Process"
+   },
+   {
+    "abs_pt": 11.72,
+    "dy": -11.72,
+    "size": 8.5,
+    "text": "Unit"
+   },
+   {
+    "abs_pt": 11.72,
+    "dy": -11.72,
+    "size": 8.5,
+    "text": "Rate (Rs.)"
+   },
+   {
+    "abs_pt": 11.72,
+    "dy": -11.72,
+    "size": 8.5,
+    "text": "Remarks"
+   },
+   {
+    "abs_pt": 11.24,
+    "dy": -11.24,
+    "size": 8.5,
+    "text": "Desizing and scouring"
+   },
+   {
+    "abs_pt": 11.24,
+    "dy": -11.24,
+    "size": 8.5,
+    "text": "2.40"
+   },
+   {
+    "abs_pt": 11.24,
+    "dy": -11.24,
+    "size": 8.5,
+    "text": "Minimum lot 12,000 m"
+   },
+   {
+    "abs_pt": 5.26,
+    "dy": 5.26,
+    "size": 8.5,
+    "text": "per metre"
    }
   ]
  },
- "engine": "ffc0602ac3221d26",
- "checks": "403803-1796360417"
+ "engine": "ea8e0248e6d72c51",
+ "checks": "409363-1796410642"
 }

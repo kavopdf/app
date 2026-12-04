@@ -2,8 +2,8 @@
  "name": "eq-mixed-06",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-04T06:33:28",
- "passed": 30,
+ "at": "2026-12-04T19:15:10",
+ "passed": 31,
  "total": 42,
  "failed": [
   "04_chars_missing",
@@ -15,273 +15,272 @@
   "37_super_subscript",
   "43_within_10pt_x",
   "45_char_accuracy",
-  "46_text_crossing_rule",
   "47_margins",
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 3.1,
-  "worst_dy": 309.2,
+  "med_dy": 3.9,
+  "worst_dy": 309.1,
   "med_dx": -0.5,
   "bad_pages": [
    0
   ],
-  "runs_matched": 187,
+  "runs_matched": 194,
   "pages": [
    {
     "page": 1,
-    "runs": 187,
-    "n_out": 89,
+    "runs": 194,
+    "n_out": 100,
     "budget": 10,
     "every_run_out": false,
-    "worst_pt": 309.18,
-    "worst_over_tolerance": 81.04
+    "worst_pt": 309.05,
+    "worst_over_tolerance": 81.01
    }
   ],
-  "n_out": 89,
+  "n_out": 100,
   "out_runs": [
    {
-    "abs_pt": 309.18,
-    "dy": 309.18,
+    "abs_pt": 309.05,
+    "dy": 309.05,
     "size": 10.9,
     "text": "="
    },
    {
-    "abs_pt": 79.61,
-    "dy": -79.61,
+    "abs_pt": 145.38,
+    "dy": 145.38,
+    "size": 10.9,
+    "text": "="
+   },
+   {
+    "abs_pt": 84.1,
+    "dy": 84.1,
     "size": 10.9,
     "text": " ="
    },
    {
-    "abs_pt": 72.34,
-    "dy": -72.34,
-    "size": 10.9,
-    "text": "="
-   },
-   {
-    "abs_pt": 34.23,
-    "dy": 34.23,
-    "size": 8.0,
-    "text": "n"
-   },
-   {
-    "abs_pt": 32.98,
-    "dy": 32.98,
-    "size": 8.0,
-    "text": "2"
-   },
-   {
-    "abs_pt": 30.17,
-    "dy": 30.17,
-    "size": 8.0,
-    "text": "i"
-   },
-   {
-    "abs_pt": 30.17,
-    "dy": 30.17,
+    "abs_pt": 22.82,
+    "dy": 22.82,
     "size": 8.0,
     "text": "=1"
    },
    {
-    "abs_pt": 30.14,
-    "dy": 30.14,
-    "size": 8.0,
-    "text": "ij"
-   },
-   {
-    "abs_pt": 29.95,
-    "dy": 29.95,
-    "size": 10.9,
-    "text": "x"
-   },
-   {
-    "abs_pt": 26.73,
-    "dy": 26.73,
-    "size": 10.9,
-    "text": "\u03b2"
-   },
-   {
-    "abs_pt": 26.73,
-    "dy": 26.73,
-    "size": 10.9,
-    "text": ","
-   },
-   {
-    "abs_pt": 26.68,
-    "dy": 26.68,
-    "size": 10.9,
-    "text": "(5)"
-   },
-   {
-    "abs_pt": 16.01,
-    "dy": 16.01,
-    "size": 10.9,
-    "text": "\u02c6"
-   },
-   {
-    "abs_pt": 7.51,
-    "dy": 7.51,
-    "size": 10.9,
-    "text": "\uf8f0"
-   },
-   {
-    "abs_pt": 7.51,
-    "dy": 7.51,
-    "size": 10.9,
-    "text": "\uf8fb"
-   },
-   {
-    "abs_pt": 7.49,
-    "dy": 7.49,
-    "size": 8.0,
-    "text": "33"
-   },
-   {
-    "abs_pt": 7.42,
-    "dy": 7.42,
-    "size": 10.9,
-    "text": "\u03b8"
-   },
-   {
-    "abs_pt": 6.93,
-    "dy": 6.93,
-    "size": 8.0,
-    "text": "32"
-   },
-   {
-    "abs_pt": 6.82,
-    "dy": 6.82,
-    "size": 10.9,
-    "text": "x"
-   },
-   {
-    "abs_pt": 6.69,
-    "dy": 6.69,
-    "size": 8.0,
-    "text": "n"
-   },
-   {
-    "abs_pt": 6.64,
-    "dy": 6.64,
-    "size": 10.9,
-    "text": "\u03b8"
-   },
-   {
-    "abs_pt": 6.59,
-    "dy": 6.59,
+    "abs_pt": 12.87,
+    "dy": 12.87,
     "size": 8.0,
     "text": "i"
    },
    {
-    "abs_pt": 6.55,
-    "dy": 6.55,
-    "size": 10.9,
-    "text": "Subscripts"
+    "abs_pt": 11.28,
+    "dy": 11.28,
+    "size": 8.0,
+    "text": "i"
    },
    {
-    "abs_pt": 6.55,
-    "dy": 6.55,
-    "size": 10.9,
-    "text": "and"
+    "abs_pt": 10.31,
+    "dy": 10.31,
+    "size": 8.0,
+    "text": "2"
    },
    {
-    "abs_pt": 6.55,
-    "dy": 6.55,
-    "size": 10.9,
-    "text": "superscripts"
+    "abs_pt": 8.36,
+    "dy": 8.36,
+    "size": 8.0,
+    "text": "k"
    },
    {
-    "abs_pt": 6.55,
-    "dy": 6.55,
-    "size": 10.9,
-    "text": "appear"
+    "abs_pt": 7.65,
+    "dy": 7.65,
+    "size": 8.0,
+    "text": "i"
    },
    {
-    "abs_pt": 6.55,
-    "dy": 6.55,
-    "size": 10.9,
-    "text": "together"
+    "abs_pt": 7.62,
+    "dy": 7.62,
+    "size": 8.0,
+    "text": "ij"
    },
    {
-    "abs_pt": 6.55,
-    "dy": 6.55,
-    "size": 10.9,
-    "text": "\u03b1"
+    "abs_pt": 7.51,
+    "dy": 7.51,
+    "size": 8.0,
+    "text": "N"
    },
    {
-    "abs_pt": 6.55,
-    "dy": 6.55,
+    "abs_pt": 7.43,
+    "dy": 7.43,
     "size": 10.9,
-    "text": "and"
+    "text": "x"
    },
    {
-    "abs_pt": 6.55,
-    "dy": 6.55,
+    "abs_pt": 7.38,
+    "dy": 7.38,
     "size": 10.9,
-    "text": "in"
+    "text": "\uf8f0"
    },
    {
-    "abs_pt": 6.55,
-    "dy": 6.55,
+    "abs_pt": 7.38,
+    "dy": 7.38,
     "size": 10.9,
-    "text": "the"
+    "text": "\uf8fb"
+   },
+   {
+    "abs_pt": 7.35,
+    "dy": 7.35,
+    "size": 8.0,
+    "text": "33"
+   },
+   {
+    "abs_pt": 7.28,
+    "dy": 7.28,
+    "size": 10.9,
+    "text": "\u03b8"
+   },
+   {
+    "abs_pt": 7.25,
+    "dy": 7.25,
+    "size": 8.0,
+    "text": "j"
+   },
+   {
+    "abs_pt": 7.03,
+    "dy": 7.03,
+    "size": 10.9,
+    "text": "\u03b2"
+   },
+   {
+    "abs_pt": 7.03,
+    "dy": 7.03,
+    "size": 10.9,
+    "text": "="
+   },
+   {
+    "abs_pt": 7.03,
+    "dy": 7.03,
+    "size": 10.9,
+    "text": ","
+   },
+   {
+    "abs_pt": 7.03,
+    "dy": 7.03,
+    "size": 10.9,
+    "text": "j"
+   },
+   {
+    "abs_pt": 7.03,
+    "dy": 7.03,
+    "size": 10.9,
+    "text": "= 1"
+   },
+   {
+    "abs_pt": 7.03,
+    "dy": 7.03,
+    "size": 10.9,
+    "text": ", . . . , p."
+   },
+   {
+    "abs_pt": 7.03,
+    "dy": 7.03,
+    "size": 10.9,
+    "text": "(5)"
+   },
+   {
+    "abs_pt": 6.86,
+    "dy": 6.86,
+    "size": 10.9,
+    "text": "\u02c6"
+   },
+   {
+    "abs_pt": 6.8,
+    "dy": 6.8,
+    "size": 8.0,
+    "text": "32"
+   },
+   {
+    "abs_pt": 6.74,
+    "dy": 6.74,
+    "size": 8.0,
+    "text": "ij"
+   },
+   {
+    "abs_pt": 6.62,
+    "dy": 6.62,
+    "size": 10.9,
+    "text": "x"
+   },
+   {
+    "abs_pt": 6.5,
+    "dy": 6.5,
+    "size": 10.9,
+    "text": "\u03b8"
+   },
+   {
+    "abs_pt": 6.5,
+    "dy": 6.5,
+    "size": 8.0,
+    "text": "n"
    },
    {
     "abs_pt": 6.4,
     "dy": 6.4,
     "size": 8.0,
-    "text": "2"
+    "text": "i"
    },
    {
-    "abs_pt": 6.39,
-    "dy": 6.39,
+    "abs_pt": 6.36,
+    "dy": 6.36,
     "size": 10.9,
-    "text": "\u03c3"
+    "text": "Subscripts"
    },
    {
-    "abs_pt": 6.37,
-    "dy": 6.37,
-    "size": 8.0,
-    "text": "31"
-   },
-   {
-    "abs_pt": 6.31,
-    "dy": 6.31,
-    "size": 8.0,
-    "text": "22"
-   },
-   {
-    "abs_pt": 5.93,
-    "dy": 5.93,
-    "size": 8.0,
-    "text": "13"
-   },
-   {
-    "abs_pt": 5.86,
-    "dy": 5.86,
+    "abs_pt": 6.36,
+    "dy": 6.36,
     "size": 10.9,
-    "text": "\u03b8"
+    "text": "and"
    },
    {
-    "abs_pt": 5.76,
-    "dy": 5.76,
-    "size": 8.0,
-    "text": "21"
-   },
-   {
-    "abs_pt": 5.71,
-    "dy": 5.71,
+    "abs_pt": 6.36,
+    "dy": 6.36,
     "size": 10.9,
-    "text": "\u03c3"
+    "text": "superscripts"
    },
    {
-    "abs_pt": 5.63,
-    "dy": 5.63,
-    "size": 8.0,
-    "text": "12"
+    "abs_pt": 6.36,
+    "dy": 6.36,
+    "size": 10.9,
+    "text": "appear"
+   },
+   {
+    "abs_pt": 6.36,
+    "dy": 6.36,
+    "size": 10.9,
+    "text": "together"
+   },
+   {
+    "abs_pt": 6.36,
+    "dy": 6.36,
+    "size": 10.9,
+    "text": "\u03b1"
+   },
+   {
+    "abs_pt": 6.36,
+    "dy": 6.36,
+    "size": 10.9,
+    "text": "and"
+   },
+   {
+    "abs_pt": 6.36,
+    "dy": 6.36,
+    "size": 10.9,
+    "text": "in"
+   },
+   {
+    "abs_pt": 6.36,
+    "dy": 6.36,
+    "size": 10.9,
+    "text": "the"
    }
   ]
  },
- "engine": "ffc0602ac3221d26",
- "checks": "403803-1796363578"
+ "engine": "ea8e0248e6d72c51",
+ "checks": "409363-1796410642"
 }

@@ -2,14 +2,13 @@
  "name": "eq-display-02",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-04T06:33:18",
- "passed": 32,
+ "at": "2026-12-04T19:14:58",
+ "passed": 33,
  "total": 42,
  "failed": [
   "04_chars_missing",
   "17_matched_runs",
   "18_displacement",
-  "26_text_overlap",
   "34c_span_weight_match",
   "37_super_subscript",
   "43_within_10pt_x",
@@ -18,202 +17,268 @@
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 1.7,
-  "worst_dy": 78.2,
-  "med_dx": -1.9,
+  "med_dy": 1.5,
+  "worst_dy": 23.7,
+  "med_dx": -0.9,
   "bad_pages": [
    0
   ],
-  "runs_matched": 138,
+  "runs_matched": 142,
   "pages": [
    {
     "page": 1,
-    "runs": 138,
-    "n_out": 29,
-    "budget": 7,
+    "runs": 142,
+    "n_out": 45,
+    "budget": 8,
     "every_run_out": false,
-    "worst_pt": 78.21,
-    "worst_over_tolerance": 20.5
+    "worst_pt": 23.69,
+    "worst_over_tolerance": 7.68
    }
   ],
-  "n_out": 29,
+  "n_out": 45,
   "out_runs": [
    {
-    "abs_pt": 78.21,
-    "dy": -78.21,
+    "abs_pt": 23.69,
+    "dy": 23.69,
+    "size": 10.9,
+    "text": "8"
+   },
+   {
+    "abs_pt": 23.69,
+    "dy": 23.69,
     "size": 10.9,
     "text": "\u03b5"
    },
    {
-    "abs_pt": 7.98,
-    "dy": 7.98,
+    "abs_pt": 21.52,
+    "dy": 21.52,
     "size": 10.9,
-    "text": "E"
+    "text": "r"
    },
    {
-    "abs_pt": 7.98,
-    "dy": 7.98,
+    "abs_pt": 21.51,
+    "dy": 21.51,
     "size": 8.0,
     "text": "n"
    },
    {
-    "abs_pt": 7.81,
-    "dy": 7.81,
+    "abs_pt": 21.37,
+    "dy": 21.37,
     "size": 10.9,
-    "text": "m"
+    "text": "\u03b5"
    },
    {
-    "abs_pt": 7.81,
-    "dy": 7.81,
+    "abs_pt": 21.37,
+    "dy": 21.37,
     "size": 10.9,
-    "text": "e"
+    "text": "h"
    },
    {
-    "abs_pt": 7.81,
-    "dy": 7.81,
-    "size": 10.9,
-    "text": "1"
-   },
-   {
-    "abs_pt": 7.68,
-    "dy": 7.68,
-    "size": 8.0,
-    "text": "4"
-   },
-   {
-    "abs_pt": 7.64,
-    "dy": 7.64,
-    "size": 10.9,
-    "text": "The"
-   },
-   {
-    "abs_pt": 7.64,
-    "dy": 7.64,
-    "size": 10.9,
-    "text": "energy"
-   },
-   {
-    "abs_pt": 7.64,
-    "dy": 7.64,
-    "size": 10.9,
-    "text": "of"
-   },
-   {
-    "abs_pt": 7.64,
-    "dy": 7.64,
-    "size": 10.9,
-    "text": "the"
-   },
-   {
-    "abs_pt": 7.64,
-    "dy": 7.64,
-    "size": 10.9,
-    "text": "n"
-   },
-   {
-    "abs_pt": 7.64,
-    "dy": 7.64,
-    "size": 10.9,
-    "text": "-th"
-   },
-   {
-    "abs_pt": 7.64,
-    "dy": 7.64,
-    "size": 10.9,
-    "text": "level"
-   },
-   {
-    "abs_pt": 7.64,
-    "dy": 7.64,
-    "size": 10.9,
-    "text": "of"
-   },
-   {
-    "abs_pt": 7.64,
-    "dy": 7.64,
-    "size": 10.9,
-    "text": "the"
-   },
-   {
-    "abs_pt": 7.64,
-    "dy": 7.64,
-    "size": 10.9,
-    "text": "hydrogen"
-   },
-   {
-    "abs_pt": 7.64,
-    "dy": 7.64,
-    "size": 10.9,
-    "text": "atom"
-   },
-   {
-    "abs_pt": 7.64,
-    "dy": 7.64,
-    "size": 10.9,
-    "text": "follows"
-   },
-   {
-    "abs_pt": 7.53,
-    "dy": 7.53,
-    "size": 10.9,
-    "text": "is"
-   },
-   {
-    "abs_pt": 7.53,
-    "dy": 7.53,
-    "size": 10.9,
-    "text": "the"
-   },
-   {
-    "abs_pt": 7.53,
-    "dy": 7.53,
-    "size": 10.9,
-    "text": "permittivity"
-   },
-   {
-    "abs_pt": 7.53,
-    "dy": 7.53,
-    "size": 10.9,
-    "text": "of"
-   },
-   {
-    "abs_pt": 7.53,
-    "dy": 7.53,
-    "size": 10.9,
-    "text": "free"
-   },
-   {
-    "abs_pt": 6.18,
-    "dy": 6.18,
-    "size": 8.0,
-    "text": "e"
-   },
-   {
-    "abs_pt": 5.18,
-    "dy": 5.18,
+    "abs_pt": 21.16,
+    "dy": 21.16,
     "size": 8.0,
     "text": "0"
    },
    {
-    "abs_pt": 5.16,
-    "dy": 5.16,
-    "size": 10.9,
-    "text": "where"
+    "abs_pt": 17.64,
+    "dy": 17.64,
+    "size": 8.0,
+    "text": "e"
    },
    {
-    "abs_pt": 5.16,
-    "dy": 5.16,
-    "size": 10.9,
-    "text": "\u03b5"
+    "abs_pt": 15.34,
+    "dy": 15.34,
+    "size": 8.0,
+    "text": "n"
    },
    {
-    "abs_pt": 5.05,
-    "dy": 5.05,
+    "abs_pt": 12.79,
+    "dy": 12.79,
     "size": 10.9,
-    "text": "r"
+    "text": "\u00b7"
+   },
+   {
+    "abs_pt": 12.79,
+    "dy": 12.79,
+    "size": 10.9,
+    "text": "(4)"
+   },
+   {
+    "abs_pt": 7.18,
+    "dy": 7.18,
+    "size": 8.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 6.97,
+    "dy": 6.97,
+    "size": 10.9,
+    "text": "m"
+   },
+   {
+    "abs_pt": 6.97,
+    "dy": 6.97,
+    "size": 10.9,
+    "text": "e"
+   },
+   {
+    "abs_pt": 6.97,
+    "dy": 6.97,
+    "size": 10.9,
+    "text": "1"
+   },
+   {
+    "abs_pt": 5.5,
+    "dy": 5.5,
+    "size": 8.0,
+    "text": "\u2212"
+   },
+   {
+    "abs_pt": 5.5,
+    "dy": 5.5,
+    "size": 8.0,
+    "text": "11"
+   },
+   {
+    "abs_pt": 5.5,
+    "dy": 5.5,
+    "size": 8.0,
+    "text": "3"
+   },
+   {
+    "abs_pt": 5.5,
+    "dy": 5.5,
+    "size": 8.0,
+    "text": "\u2212"
+   },
+   {
+    "abs_pt": 5.5,
+    "dy": 5.5,
+    "size": 8.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 5.5,
+    "dy": 5.5,
+    "size": 8.0,
+    "text": "\u2212"
+   },
+   {
+    "abs_pt": 5.5,
+    "dy": 5.5,
+    "size": 8.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 5.12,
+    "dy": 5.12,
+    "size": 8.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 4.98,
+    "dy": 4.98,
+    "size": 10.9,
+    "text": "The"
+   },
+   {
+    "abs_pt": 4.98,
+    "dy": 4.98,
+    "size": 10.9,
+    "text": "energy"
+   },
+   {
+    "abs_pt": 4.98,
+    "dy": 4.98,
+    "size": 10.9,
+    "text": "of"
+   },
+   {
+    "abs_pt": 4.98,
+    "dy": 4.98,
+    "size": 10.9,
+    "text": "the"
+   },
+   {
+    "abs_pt": 4.98,
+    "dy": 4.98,
+    "size": 10.9,
+    "text": "n"
+   },
+   {
+    "abs_pt": 4.98,
+    "dy": 4.98,
+    "size": 10.9,
+    "text": "-th"
+   },
+   {
+    "abs_pt": 4.98,
+    "dy": 4.98,
+    "size": 10.9,
+    "text": "level"
+   },
+   {
+    "abs_pt": 4.98,
+    "dy": 4.98,
+    "size": 10.9,
+    "text": "of"
+   },
+   {
+    "abs_pt": 4.98,
+    "dy": 4.98,
+    "size": 10.9,
+    "text": "the"
+   },
+   {
+    "abs_pt": 4.98,
+    "dy": 4.98,
+    "size": 10.9,
+    "text": "hydrogen"
+   },
+   {
+    "abs_pt": 4.98,
+    "dy": 4.98,
+    "size": 10.9,
+    "text": "atom"
+   },
+   {
+    "abs_pt": 4.98,
+    "dy": 4.98,
+    "size": 10.9,
+    "text": "follows"
+   },
+   {
+    "abs_pt": 4.87,
+    "dy": 4.87,
+    "size": 10.9,
+    "text": "is"
+   },
+   {
+    "abs_pt": 4.87,
+    "dy": 4.87,
+    "size": 10.9,
+    "text": "the"
+   },
+   {
+    "abs_pt": 4.87,
+    "dy": 4.87,
+    "size": 10.9,
+    "text": "permittivity"
+   },
+   {
+    "abs_pt": 4.87,
+    "dy": 4.87,
+    "size": 10.9,
+    "text": "of"
+   },
+   {
+    "abs_pt": 4.87,
+    "dy": 4.87,
+    "size": 10.9,
+    "text": "free"
    }
   ]
  },
- "engine": "ffc0602ac3221d26",
- "checks": "403803-1796363578"
+ "engine": "ea8e0248e6d72c51",
+ "checks": "409363-1796410642"
 }

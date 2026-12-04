@@ -2,285 +2,117 @@
  "name": "eq-inline-01",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-04T17:03:07",
+ "at": "2026-12-04T19:15:03",
  "passed": 31,
  "total": 42,
  "failed": [
   "04_chars_missing",
-  "05_chars_extra",
   "17_matched_runs",
   "18_displacement",
   "26_text_overlap",
   "34c_span_weight_match",
+  "36_underline_rules",
   "37_super_subscript",
   "43_within_10pt_x",
-  "46_text_crossing_rule",
+  "45_char_accuracy",
   "47_margins",
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 2.6,
-  "worst_dy": 9.7,
-  "med_dx": -6.5,
+  "med_dy": 1.7,
+  "worst_dy": 7.5,
+  "med_dx": -7.8,
   "bad_pages": [
    0
   ],
-  "runs_matched": 203,
+  "runs_matched": 150,
   "pages": [
    {
     "page": 1,
-    "runs": 203,
-    "n_out": 41,
-    "budget": 11,
+    "runs": 150,
+    "n_out": 12,
+    "budget": 8,
     "every_run_out": false,
-    "worst_pt": 9.7,
-    "worst_over_tolerance": 2.54
+    "worst_pt": 7.51,
+    "worst_over_tolerance": 2.68
    }
   ],
-  "n_out": 41,
+  "n_out": 12,
   "out_runs": [
    {
-    "abs_pt": 9.7,
-    "dy": -9.7,
-    "size": 10.9,
-    "text": "in"
+    "abs_pt": 7.51,
+    "dy": 7.51,
+    "size": 8.0,
+    "text": "1"
    },
    {
-    "abs_pt": 9.24,
-    "dy": -9.24,
-    "size": 10.9,
-    "text": "the"
-   },
-   {
-    "abs_pt": 9.24,
-    "dy": -9.24,
-    "size": 10.9,
-    "text": "period"
-   },
-   {
-    "abs_pt": 9.24,
-    "dy": -9.24,
-    "size": 10.9,
-    "text": "a"
-   },
-   {
-    "abs_pt": 9.24,
-    "dy": -9.24,
-    "size": 10.9,
-    "text": "mass"
-   },
-   {
-    "abs_pt": 5.73,
-    "dy": 5.73,
-    "size": 10.9,
-    "text": " + 2"
-   },
-   {
-    "abs_pt": 4.89,
-    "dy": 4.89,
-    "size": 10.9,
-    "text": "Substituting"
-   },
-   {
-    "abs_pt": 4.89,
-    "dy": 4.89,
-    "size": 10.9,
-    "text": "numbers"
-   },
-   {
-    "abs_pt": 4.63,
-    "dy": 4.63,
-    "size": 10.9,
-    "text": "r"
-   },
-   {
-    "abs_pt": 4.63,
-    "dy": 4.63,
-    "size": 10.9,
-    "text": "is"
-   },
-   {
-    "abs_pt": 4.63,
-    "dy": 4.63,
-    "size": 10.9,
-    "text": "a"
-   },
-   {
-    "abs_pt": 4.63,
-    "dy": 4.63,
-    "size": 10.9,
-    "text": "t"
-   },
-   {
-    "abs_pt": 4.63,
-    "dy": 4.63,
-    "size": 10.9,
-    "text": "a"
-   },
-   {
-    "abs_pt": 4.39,
-    "dy": 4.39,
-    "size": 10.9,
-    "text": "corresponding"
-   },
-   {
-    "abs_pt": 4.39,
-    "dy": 4.39,
-    "size": 10.9,
-    "text": "SI"
-   },
-   {
-    "abs_pt": 4.31,
-    "dy": 4.31,
-    "size": 10.9,
-    "text": "kx"
-   },
-   {
-    "abs_pt": 4.31,
-    "dy": 4.31,
-    "size": 10.9,
-    "text": "."
-   },
-   {
-    "abs_pt": 4.31,
-    "dy": 4.31,
-    "size": 10.9,
-    "text": "T"
-   },
-   {
-    "abs_pt": 4.31,
-    "dy": 4.31,
-    "size": 10.9,
-    "text": "= 2"
-   },
-   {
-    "abs_pt": 4.12,
-    "dy": 4.12,
-    "size": 10.9,
-    "text": "m"
-   },
-   {
-    "abs_pt": 4.12,
-    "dy": 4.12,
-    "size": 10.9,
-    "text": "a"
-   },
-   {
-    "abs_pt": 4.12,
-    "dy": 4.12,
-    "size": 10.9,
-    "text": "v"
-   },
-   {
-    "abs_pt": 4.12,
-    "dy": 4.12,
-    "size": 10.9,
-    "text": "a"
-   },
-   {
-    "abs_pt": 4.12,
-    "dy": 4.12,
-    "size": 10.9,
-    "text": "SI"
-   },
-   {
-    "abs_pt": 4.12,
-    "dy": 4.12,
-    "size": 10.9,
-    "text": "units"
-   },
-   {
-    "abs_pt": 4.12,
-    "dy": 4.12,
-    "size": 10.9,
-    "text": "gives"
-   },
-   {
-    "abs_pt": 4.12,
-    "dy": 4.12,
-    "size": 10.9,
-    "text": "results"
-   },
-   {
-    "abs_pt": 4.12,
-    "dy": 4.12,
-    "size": 10.9,
-    "text": "in"
-   },
-   {
-    "abs_pt": 3.85,
-    "dy": 3.85,
-    "size": 10.9,
-    "text": "In"
-   },
-   {
-    "abs_pt": 3.85,
-    "dy": 3.85,
-    "size": 10.9,
-    "text": "each"
-   },
-   {
-    "abs_pt": 3.85,
-    "dy": 3.85,
-    "size": 10.9,
-    "text": "of"
-   },
-   {
-    "abs_pt": 3.85,
-    "dy": 3.85,
-    "size": 10.9,
-    "text": "these"
-   },
-   {
-    "abs_pt": 3.85,
-    "dy": 3.85,
-    "size": 10.9,
-    "text": "expressions"
-   },
-   {
-    "abs_pt": 3.85,
-    "dy": 3.85,
-    "size": 10.9,
-    "text": "the"
-   },
-   {
-    "abs_pt": 3.85,
-    "dy": 3.85,
-    "size": 10.9,
-    "text": "symbols"
-   },
-   {
-    "abs_pt": 3.85,
-    "dy": 3.85,
-    "size": 10.9,
-    "text": "keep"
-   },
-   {
-    "abs_pt": 3.85,
-    "dy": 3.85,
-    "size": 10.9,
-    "text": "usual"
-   },
-   {
-    "abs_pt": 3.69,
-    "dy": 3.69,
+    "abs_pt": 6.43,
+    "dy": 6.43,
     "size": 8.0,
     "text": "2"
    },
    {
-    "abs_pt": 3.66,
-    "dy": 3.66,
-    "size": 8.0,
-    "text": "s"
-   },
-   {
-    "abs_pt": 3.35,
-    "dy": 3.35,
+    "abs_pt": 6.41,
+    "dy": 6.41,
     "size": 8.0,
     "text": "1"
+   },
+   {
+    "abs_pt": 6.21,
+    "dy": 6.21,
+    "size": 8.0,
+    "text": "3"
+   },
+   {
+    "abs_pt": 6.08,
+    "dy": 6.08,
+    "size": 8.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 6.08,
+    "dy": 6.08,
+    "size": 8.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 5.99,
+    "dy": 5.99,
+    "size": 8.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 5.91,
+    "dy": 5.91,
+    "size": 8.0,
+    "text": "\u2212"
+   },
+   {
+    "abs_pt": 5.91,
+    "dy": 5.91,
+    "size": 8.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 5.77,
+    "dy": 5.77,
+    "size": 8.0,
+    "text": "4"
+   },
+   {
+    "abs_pt": 5.05,
+    "dy": 5.05,
+    "size": 8.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 4.37,
+    "dy": 4.37,
+    "size": 8.0,
+    "text": "2"
    }
   ]
  },
- "engine": "070054f9fae91c57",
- "checks": "409363-1796403067"
+ "engine": "ea8e0248e6d72c51",
+ "checks": "409363-1796410642"
 }

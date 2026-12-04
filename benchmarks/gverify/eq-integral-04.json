@@ -2,8 +2,8 @@
  "name": "eq-integral-04",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-04T17:03:09",
- "passed": 30,
+ "at": "2026-12-04T19:15:05",
+ "passed": 31,
  "total": 42,
  "failed": [
   "04_chars_missing",
@@ -11,7 +11,6 @@
   "10_font_sizes",
   "17_matched_runs",
   "18_displacement",
-  "26_text_overlap",
   "34c_span_weight_match",
   "37_super_subscript",
   "43_within_10pt_x",
@@ -21,8 +20,8 @@
  ],
  "displacement": {
   "med_dy": 3.1,
-  "worst_dy": 5.8,
-  "med_dx": -0.6,
+  "worst_dy": 9.0,
+  "med_dx": -0.7,
   "bad_pages": [
    0
   ],
@@ -31,257 +30,257 @@
    {
     "page": 1,
     "runs": 161,
-    "n_out": 67,
+    "n_out": 66,
     "budget": 9,
     "every_run_out": false,
-    "worst_pt": 5.83,
-    "worst_over_tolerance": 1.89
+    "worst_pt": 8.96,
+    "worst_over_tolerance": 4.27
    }
   ],
-  "n_out": 67,
+  "n_out": 66,
   "out_runs": [
    {
-    "abs_pt": 5.83,
-    "dy": 5.83,
-    "size": 10.9,
-    "text": "="
+    "abs_pt": 8.96,
+    "dy": 8.96,
+    "size": 6.0,
+    "text": "2"
    },
    {
-    "abs_pt": 5.83,
-    "dy": 5.83,
-    "size": 10.9,
-    "text": "f"
-   },
-   {
-    "abs_pt": 5.83,
-    "dy": 5.83,
-    "size": 10.9,
-    "text": "("
-   },
-   {
-    "abs_pt": 5.83,
-    "dy": 5.83,
-    "size": 10.9,
-    "text": "x"
-   },
-   {
-    "abs_pt": 5.83,
-    "dy": 5.83,
-    "size": 10.9,
-    "text": ") cos("
-   },
-   {
-    "abs_pt": 5.83,
-    "dy": 5.83,
-    "size": 10.9,
-    "text": "nx"
-   },
-   {
-    "abs_pt": 5.83,
-    "dy": 5.83,
-    "size": 10.9,
-    "text": ") d"
-   },
-   {
-    "abs_pt": 5.43,
-    "dy": 5.43,
-    "size": 10.9,
-    "text": "In"
-   },
-   {
-    "abs_pt": 5.43,
-    "dy": 5.43,
-    "size": 10.9,
-    "text": "every"
-   },
-   {
-    "abs_pt": 5.43,
-    "dy": 5.43,
-    "size": 10.9,
-    "text": "case"
-   },
-   {
-    "abs_pt": 5.43,
-    "dy": 5.43,
-    "size": 10.9,
-    "text": "the"
-   },
-   {
-    "abs_pt": 5.43,
-    "dy": 5.43,
-    "size": 10.9,
-    "text": "limits"
-   },
-   {
-    "abs_pt": 5.43,
-    "dy": 5.43,
-    "size": 10.9,
-    "text": "are"
-   },
-   {
-    "abs_pt": 5.43,
-    "dy": 5.43,
-    "size": 10.9,
-    "text": "typeset"
-   },
-   {
-    "abs_pt": 5.43,
-    "dy": 5.43,
-    "size": 10.9,
-    "text": "above"
-   },
-   {
-    "abs_pt": 5.43,
-    "dy": 5.43,
-    "size": 10.9,
-    "text": "and"
-   },
-   {
-    "abs_pt": 5.43,
-    "dy": 5.43,
-    "size": 10.9,
-    "text": "below"
-   },
-   {
-    "abs_pt": 5.43,
-    "dy": 5.43,
-    "size": 10.9,
-    "text": "the"
-   },
-   {
-    "abs_pt": 5.43,
-    "dy": 5.43,
-    "size": 10.9,
-    "text": "operator,"
-   },
-   {
-    "abs_pt": 5.43,
-    "dy": 5.43,
-    "size": 10.9,
-    "text": "not"
-   },
-   {
-    "abs_pt": 5.29,
-    "dy": 5.29,
-    "size": 8.0,
-    "text": "\u2212"
-   },
-   {
-    "abs_pt": 5.29,
-    "dy": 5.29,
-    "size": 8.0,
-    "text": "\u03c0"
-   },
-   {
-    "abs_pt": 5.27,
-    "dy": 5.27,
-    "size": 10.9,
-    "text": "\u03c0"
-   },
-   {
-    "abs_pt": 5.18,
-    "dy": 5.18,
-    "size": 8.0,
-    "text": "n"
-   },
-   {
-    "abs_pt": 5.02,
-    "dy": 5.02,
-    "size": 10.9,
-    "text": "a"
-   },
-   {
-    "abs_pt": 5.02,
-    "dy": 5.02,
-    "size": 10.9,
-    "text": "(6)"
-   },
-   {
-    "abs_pt": 4.86,
-    "dy": 4.86,
-    "size": 10.9,
-    "text": "1"
-   },
-   {
-    "abs_pt": 4.73,
-    "dy": 4.73,
-    "size": 8.0,
-    "text": "\u03c0"
-   },
-   {
-    "abs_pt": 4.6,
-    "dy": 4.6,
-    "size": 10.9,
-    "text": "A"
-   },
-   {
-    "abs_pt": 4.6,
-    "dy": 4.6,
-    "size": 10.9,
-    "text": "sum"
-   },
-   {
-    "abs_pt": 4.6,
-    "dy": 4.6,
-    "size": 10.9,
-    "text": "nested"
-   },
-   {
-    "abs_pt": 4.6,
-    "dy": 4.6,
-    "size": 10.9,
-    "text": "inside"
-   },
-   {
-    "abs_pt": 4.6,
-    "dy": 4.6,
-    "size": 10.9,
-    "text": "an"
-   },
-   {
-    "abs_pt": 4.6,
-    "dy": 4.6,
-    "size": 10.9,
-    "text": "integral"
-   },
-   {
-    "abs_pt": 4.6,
-    "dy": 4.6,
-    "size": 10.9,
-    "text": "appears"
-   },
-   {
-    "abs_pt": 4.6,
-    "dy": 4.6,
-    "size": 10.9,
-    "text": "the"
-   },
-   {
-    "abs_pt": 4.6,
-    "dy": 4.6,
-    "size": 10.9,
-    "text": "Fourier"
-   },
-   {
-    "abs_pt": 4.53,
-    "dy": 4.53,
+    "abs_pt": 8.72,
+    "dy": 8.72,
     "size": 8.0,
     "text": "k"
    },
    {
-    "abs_pt": 4.53,
-    "dy": 4.53,
+    "abs_pt": 8.02,
+    "dy": 8.02,
     "size": 8.0,
-    "text": "=0"
+    "text": "2"
    },
    {
-    "abs_pt": 4.5,
-    "dy": 4.5,
+    "abs_pt": 7.18,
+    "dy": 7.18,
+    "size": 8.0,
+    "text": "\u221e"
+   },
+   {
+    "abs_pt": 6.48,
+    "dy": 6.48,
+    "size": 8.0,
+    "text": "N"
+   },
+   {
+    "abs_pt": 6.15,
+    "dy": 6.15,
+    "size": 8.0,
+    "text": "\u2212"
+   },
+   {
+    "abs_pt": 5.71,
+    "dy": 5.71,
+    "size": 10.9,
+    "text": "="
+   },
+   {
+    "abs_pt": 5.71,
+    "dy": 5.71,
+    "size": 10.9,
+    "text": "f"
+   },
+   {
+    "abs_pt": 5.71,
+    "dy": 5.71,
+    "size": 10.9,
+    "text": "("
+   },
+   {
+    "abs_pt": 5.71,
+    "dy": 5.71,
+    "size": 10.9,
+    "text": "x"
+   },
+   {
+    "abs_pt": 5.71,
+    "dy": 5.71,
+    "size": 10.9,
+    "text": ") cos("
+   },
+   {
+    "abs_pt": 5.71,
+    "dy": 5.71,
+    "size": 10.9,
+    "text": "nx"
+   },
+   {
+    "abs_pt": 5.71,
+    "dy": 5.71,
+    "size": 10.9,
+    "text": ") d"
+   },
+   {
+    "abs_pt": 5.69,
+    "dy": 5.69,
+    "size": 8.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 5.31,
+    "dy": 5.31,
+    "size": 10.9,
+    "text": "In"
+   },
+   {
+    "abs_pt": 5.31,
+    "dy": 5.31,
+    "size": 10.9,
+    "text": "every"
+   },
+   {
+    "abs_pt": 5.31,
+    "dy": 5.31,
+    "size": 10.9,
+    "text": "case"
+   },
+   {
+    "abs_pt": 5.31,
+    "dy": 5.31,
+    "size": 10.9,
+    "text": "the"
+   },
+   {
+    "abs_pt": 5.31,
+    "dy": 5.31,
+    "size": 10.9,
+    "text": "limits"
+   },
+   {
+    "abs_pt": 5.31,
+    "dy": 5.31,
+    "size": 10.9,
+    "text": "are"
+   },
+   {
+    "abs_pt": 5.31,
+    "dy": 5.31,
+    "size": 10.9,
+    "text": "typeset"
+   },
+   {
+    "abs_pt": 5.31,
+    "dy": 5.31,
+    "size": 10.9,
+    "text": "above"
+   },
+   {
+    "abs_pt": 5.31,
+    "dy": 5.31,
+    "size": 10.9,
+    "text": "and"
+   },
+   {
+    "abs_pt": 5.31,
+    "dy": 5.31,
+    "size": 10.9,
+    "text": "below"
+   },
+   {
+    "abs_pt": 5.31,
+    "dy": 5.31,
+    "size": 10.9,
+    "text": "the"
+   },
+   {
+    "abs_pt": 5.31,
+    "dy": 5.31,
+    "size": 10.9,
+    "text": "operator,"
+   },
+   {
+    "abs_pt": 5.31,
+    "dy": 5.31,
+    "size": 10.9,
+    "text": "not"
+   },
+   {
+    "abs_pt": 5.17,
+    "dy": 5.17,
+    "size": 8.0,
+    "text": "\u2212"
+   },
+   {
+    "abs_pt": 5.17,
+    "dy": 5.17,
+    "size": 8.0,
+    "text": "\u03c0"
+   },
+   {
+    "abs_pt": 5.15,
+    "dy": 5.15,
+    "size": 10.9,
+    "text": "\u03c0"
+   },
+   {
+    "abs_pt": 5.06,
+    "dy": 5.06,
+    "size": 8.0,
+    "text": "n"
+   },
+   {
+    "abs_pt": 5.04,
+    "dy": 5.04,
+    "size": 8.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 5.04,
+    "dy": 5.04,
+    "size": 8.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 4.9,
+    "dy": 4.9,
+    "size": 10.9,
+    "text": "a"
+   },
+   {
+    "abs_pt": 4.9,
+    "dy": 4.9,
+    "size": 10.9,
+    "text": "(6)"
+   },
+   {
+    "abs_pt": 4.74,
+    "dy": 4.74,
     "size": 10.9,
     "text": "1"
+   },
+   {
+    "abs_pt": 4.61,
+    "dy": 4.61,
+    "size": 8.0,
+    "text": "\u03c0"
+   },
+   {
+    "abs_pt": 4.48,
+    "dy": 4.48,
+    "size": 10.9,
+    "text": "A"
+   },
+   {
+    "abs_pt": 4.48,
+    "dy": 4.48,
+    "size": 10.9,
+    "text": "sum"
+   },
+   {
+    "abs_pt": 4.48,
+    "dy": 4.48,
+    "size": 10.9,
+    "text": "nested"
    }
   ]
  },
- "engine": "070054f9fae91c57",
- "checks": "409363-1796403067"
+ "engine": "ea8e0248e6d72c51",
+ "checks": "409363-1796410642"
 }

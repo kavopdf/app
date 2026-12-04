@@ -2,23 +2,241 @@
  "name": "365_recipe_card",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-04T06:31:41",
- "passed": 40,
+ "at": "2026-12-04T19:11:32",
+ "passed": 39,
  "total": 42,
  "failed": [
+  "18_displacement",
   "47_margins",
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 2.0,
-  "worst_dy": 2.9,
+  "med_dy": -6.5,
+  "worst_dy": 23.0,
   "med_dx": -0.6,
-  "bad_pages": [],
+  "bad_pages": [
+   0
+  ],
   "runs_matched": 45,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
+  "pages": [
+   {
+    "page": 1,
+    "runs": 45,
+    "n_out": 34,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 23.01,
+    "worst_over_tolerance": 7.73
+   }
+  ],
+  "n_out": 34,
+  "out_runs": [
+   {
+    "abs_pt": 23.01,
+    "dy": -23.01,
+    "size": 8.5,
+    "text": "1 tsp"
+   },
+   {
+    "abs_pt": 8.99,
+    "dy": -8.99,
+    "size": 8.0,
+    "text": "METHOD"
+   },
+   {
+    "abs_pt": 8.97,
+    "dy": -8.97,
+    "size": 8.5,
+    "text": "1."
+   },
+   {
+    "abs_pt": 8.97,
+    "dy": -8.97,
+    "size": 8.5,
+    "text": "Mix the grated paneer, mashed potato, co"
+   },
+   {
+    "abs_pt": 8.93,
+    "dy": -8.93,
+    "size": 8.5,
+    "text": "ginger-garlic paste. Knead into a soft d"
+   },
+   {
+    "abs_pt": 8.88,
+    "dy": -8.88,
+    "size": 8.5,
+    "text": "2."
+   },
+   {
+    "abs_pt": 8.88,
+    "dy": -8.88,
+    "size": 8.5,
+    "text": "Deep fry the balls on medium heat until "
+   },
+   {
+    "abs_pt": 8.84,
+    "dy": -8.84,
+    "size": 8.5,
+    "text": "paper."
+   },
+   {
+    "abs_pt": 8.78,
+    "dy": -8.78,
+    "size": 8.5,
+    "text": "3."
+   },
+   {
+    "abs_pt": 8.78,
+    "dy": -8.78,
+    "size": 8.5,
+    "text": "For the gravy, heat oil, add the tomato "
+   },
+   {
+    "abs_pt": 8.76,
+    "dy": -8.76,
+    "size": 8.5,
+    "text": "Kasuri methi"
+   },
+   {
+    "abs_pt": 8.74,
+    "dy": -8.74,
+    "size": 8.5,
+    "text": "cook for 6 minutes."
+   },
+   {
+    "abs_pt": 8.68,
+    "dy": -8.68,
+    "size": 8.5,
+    "text": "4."
+   },
+   {
+    "abs_pt": 8.68,
+    "dy": -8.68,
+    "size": 8.5,
+    "text": "Add cream, garam masala, salt and 1 cup "
+   },
+   {
+    "abs_pt": 8.64,
+    "dy": -8.64,
+    "size": 8.5,
+    "text": "minutes."
+   },
+   {
+    "abs_pt": 8.59,
+    "dy": -8.59,
+    "size": 8.5,
+    "text": "5."
+   },
+   {
+    "abs_pt": 8.59,
+    "dy": -8.59,
+    "size": 8.5,
+    "text": "Add the koftas, crush the kasuri methi o"
+   },
+   {
+    "abs_pt": 8.54,
+    "dy": -8.54,
+    "size": 8.5,
+    "text": "minutes. Serve hot with naan."
+   },
+   {
+    "abs_pt": 8.29,
+    "dy": -8.29,
+    "size": 7.5,
+    "text": "Tip: add a pinch of sugar to balance the"
+   },
+   {
+    "abs_pt": 8.01,
+    "dy": -8.01,
+    "size": 8.5,
+    "text": "Garam masala"
+   },
+   {
+    "abs_pt": 7.26,
+    "dy": -7.26,
+    "size": 8.5,
+    "text": "Cream"
+   },
+   {
+    "abs_pt": 7.26,
+    "dy": -7.26,
+    "size": 8.5,
+    "text": "3 tbsp"
+   },
+   {
+    "abs_pt": 6.51,
+    "dy": -6.51,
+    "size": 8.5,
+    "text": "Cashew paste"
+   },
+   {
+    "abs_pt": 6.51,
+    "dy": -6.51,
+    "size": 8.5,
+    "text": "2 tbsp"
+   },
+   {
+    "abs_pt": 6.24,
+    "dy": 6.24,
+    "size": 8.5,
+    "text": "1 tsp"
+   },
+   {
+    "abs_pt": 5.76,
+    "dy": -5.76,
+    "size": 8.5,
+    "text": "Tomato puree"
+   },
+   {
+    "abs_pt": 5.76,
+    "dy": -5.76,
+    "size": 8.5,
+    "text": "1 cup"
+   },
+   {
+    "abs_pt": 4.85,
+    "dy": -4.85,
+    "size": 8.0,
+    "text": "FOR THE GRAVY"
+   },
+   {
+    "abs_pt": 4.62,
+    "dy": -4.62,
+    "size": 8.5,
+    "text": "Oil for frying"
+   },
+   {
+    "abs_pt": 4.62,
+    "dy": -4.62,
+    "size": 8.5,
+    "text": "as needed"
+   },
+   {
+    "abs_pt": 3.87,
+    "dy": -3.87,
+    "size": 8.5,
+    "text": "Salt"
+   },
+   {
+    "abs_pt": 3.87,
+    "dy": -3.87,
+    "size": 8.5,
+    "text": "to taste"
+   },
+   {
+    "abs_pt": 3.12,
+    "dy": -3.12,
+    "size": 8.5,
+    "text": "Ginger-garlic paste"
+   },
+   {
+    "abs_pt": 3.12,
+    "dy": -3.12,
+    "size": 8.5,
+    "text": "1 tsp"
+   }
+  ]
  },
- "engine": "ffc0602ac3221d26",
- "checks": "403803-1796363578"
+ "engine": "ea8e0248e6d72c51",
+ "checks": "409363-1796410642"
 }

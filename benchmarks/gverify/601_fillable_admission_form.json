@@ -2,15 +2,13 @@
  "name": "601_fillable_admission_form",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-04T06:32:36",
- "passed": 37,
+ "at": "2026-12-04T19:13:18",
+ "passed": 39,
  "total": 42,
  "failed": [
-  "04_chars_missing",
   "18_displacement",
-  "51_field_values",
-  "53_embedded_faces",
-  "59_shape_anchor"
+  "42_justification_edges",
+  "51_field_values"
  ],
  "displacement": {
   "med_dy": 25.9,
@@ -19,19 +17,19 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 21,
+  "runs_matched": 23,
   "pages": [
    {
     "page": 1,
-    "runs": 21,
-    "n_out": 21,
+    "runs": 23,
+    "n_out": 23,
     "budget": 2,
     "every_run_out": true,
     "worst_pt": 238.32,
     "worst_over_tolerance": 52.96
    }
   ],
-  "n_out": 21,
+  "n_out": 23,
   "out_runs": [
    {
     "abs_pt": 238.32,
@@ -40,40 +38,64 @@
     "text": "General"
    },
    {
-    "abs_pt": 26.14,
-    "dy": 26.14,
+    "abs_pt": 48.07,
+    "dy": 48.07,
+    "size": 9.0,
+    "text": "3"
+   },
+   {
+    "abs_pt": 26.55,
+    "dy": 26.55,
     "size": 8.0,
     "text": "Signature of applicant"
    },
    {
-    "abs_pt": 26.14,
-    "dy": 26.14,
+    "abs_pt": 26.55,
+    "dy": 26.55,
     "size": 8.0,
     "text": "Date"
    },
    {
-    "abs_pt": 25.95,
-    "dy": 25.95,
+    "abs_pt": 26.36,
+    "dy": 26.36,
     "size": 8.0,
     "text": "I declare that the information given abo"
    },
    {
-    "abs_pt": 25.95,
-    "dy": 25.95,
+    "abs_pt": 26.36,
+    "dy": 26.36,
     "size": 8.0,
     "text": "I understand that any false statement ma"
    },
    {
-    "abs_pt": 25.93,
-    "dy": 25.93,
+    "abs_pt": 26.34,
+    "dy": 26.34,
+    "size": 9.0,
+    "text": "Declaration"
+   },
+   {
+    "abs_pt": 26.33,
+    "dy": 26.33,
+    "size": 8.0,
+    "text": "Transfer certificate"
+   },
+   {
+    "abs_pt": 26.33,
+    "dy": 26.33,
     "size": 8.0,
     "text": "Caste certificate (if applicable)"
    },
    {
-    "abs_pt": 25.93,
-    "dy": 25.93,
-    "size": 9.0,
-    "text": "Declaration"
+    "abs_pt": 26.27,
+    "dy": 26.27,
+    "size": 8.0,
+    "text": "Class XII marksheet"
+   },
+   {
+    "abs_pt": 26.06,
+    "dy": 26.06,
+    "size": 8.0,
+    "text": "Class X marksheet"
    },
    {
     "abs_pt": 25.92,
@@ -86,24 +108,6 @@
     "dy": 25.92,
     "size": 8.0,
     "text": "Documents enclosed"
-   },
-   {
-    "abs_pt": 25.92,
-    "dy": 25.92,
-    "size": 8.0,
-    "text": "Class X marksheet"
-   },
-   {
-    "abs_pt": 25.92,
-    "dy": 25.92,
-    "size": 8.0,
-    "text": "Class XII marksheet"
-   },
-   {
-    "abs_pt": 25.92,
-    "dy": 25.92,
-    "size": 8.0,
-    "text": "Transfer certificate"
    },
    {
     "abs_pt": 25.91,
@@ -158,9 +162,15 @@
     "dy": 25.77,
     "size": 15.0,
     "text": "ADMISSION FORM"
+   },
+   {
+    "abs_pt": 7.86,
+    "dy": 7.86,
+    "size": 9.0,
+    "text": "3"
    }
   ]
  },
- "engine": "ffc0602ac3221d26",
- "checks": "403803-1796363578"
+ "engine": "ea8e0248e6d72c51",
+ "checks": "409363-1796410642"
 }

@@ -2,7 +2,7 @@
  "name": "71_invoice_space_aligned_no_rules",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-04T14:02:54",
+ "at": "2026-12-04T19:13:46",
  "passed": 42,
  "total": 42,
  "failed": [],
@@ -41,6 +41,6 @@
    }
   ]
  },
- "engine": "070054f9fae91c57",
- "checks": "409363-1796390609"
+ "engine": "ea8e0248e6d72c51",
+ "checks": "409363-1796410642"
 }
