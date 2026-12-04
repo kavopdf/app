@@ -86,3 +86,30 @@ signal.
 **To clear it:** decide whether `docs-rank.py` should count all store files or only scored ones,
 write that decision down, then regenerate. `docs-rank.py --verify` passes either way, which is
 why the change went unnoticed.
+
+## 04 Dec 2026 - the fixer moved the engine mid-run, and the corpus was 112 documents short
+
+**Both recorded with measurements; neither blocked the run.**
+
+1. **The engine moved while this run was collecting.** Fifty-four documents were collected on engine
+   `070054f9fae91c57` between 17:01 and 17:12. Commit `5f025c38` (17:18) changed the converter, the tree
+   became `ea8e0248e6d72c51`, and `stage.py` went from `measured: 169` back to `measured: 8` because
+   `_done()` counts only results carrying the current stamp. Nothing was lost - the results are committed
+   and honest for the engine that produced them - but the hour of Google work had to be done again.
+   The mechanism that made it recoverable is `corpus-convert.py --ensure`: 244 documents converted in
+   3.1 min at six workers, stamped `ea8e0248e6d72c51`, after which sixty were re-measured on the new
+   engine in the same run. **A run that measures must check `stage.py` again after its last commit** - an
+   engine commit landing at :50 invalidates every Google result taken earlier in the same hour.
+
+2. **`/scratch/work/p2w/out` held 132 .docx for a 244-document corpus.** The planner can only offer
+   documents whose .docx exists, so `--plan` read `169 of 132 documents have a Google result; 1 to go`
+   while `stage.py` read `169 of 244` - both correct, different denominators. `pod-prep.sh` does not build
+   the .docx; `corpus-convert.py --ensure` does. After it ran, the planner's denominator is 244 and the
+   backlog is real work rather than a missing input. **Any run that sees `--plan`'s denominator below the
+   corpus manifest should run `corpus-convert.py --ensure` before planning.**
+
+3. **`hand-note-stamp-04` cannot be measured at all on this pod.** Drive refuses the conversion
+   (`400 Conversion of the uploaded content to the requested format failed`) and soffice refuses to load
+   the same .docx (`Error: source file could not be loaded`). Two independent renderers rejecting the
+   same file points at the .docx, not at either renderer. It is left unmeasured rather than counted as a
+   pass.
