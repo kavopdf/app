@@ -2,7 +2,7 @@
  "name": "58_header_rule_footer_rule",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:13:02",
+ "at": "2026-12-04T05:10:46",
  "passed": 38,
  "total": 42,
  "failed": [
@@ -18,8 +18,76 @@
   "bad_pages": [
    1
   ],
-  "runs_matched": 19
+  "runs_matched": 19,
+  "pages": [
+   {
+    "page": 2,
+    "runs": 9,
+    "n_out": 9,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 47.25,
+    "worst_over_tolerance": 16.72
+   }
+  ],
+  "n_out": 9,
+  "out_runs": [
+   {
+    "abs_pt": 47.25,
+    "dy": -47.25,
+    "size": 11.5,
+    "text": "BYE-LAW 14 \u2014 REGISTER OF MEMBERS"
+   },
+   {
+    "abs_pt": 47.21,
+    "dy": -47.21,
+    "size": 10.0,
+    "text": "Every transfer of shares shall be entere"
+   },
+   {
+    "abs_pt": 47.18,
+    "dy": -47.18,
+    "size": 10.0,
+    "text": "managing committee, and the transferee s"
+   },
+   {
+    "abs_pt": 47.15,
+    "dy": -47.15,
+    "size": 10.0,
+    "text": "fee prescribed in the bye-laws is paid."
+   },
+   {
+    "abs_pt": 47.09,
+    "dy": -47.09,
+    "size": 10.0,
+    "text": "Any member who wilfully makes a false en"
+   },
+   {
+    "abs_pt": 47.06,
+    "dy": -47.06,
+    "size": 10.0,
+    "text": "removed from membership after an enquiry"
+   },
+   {
+    "abs_pt": 47.03,
+    "dy": -47.03,
+    "size": 10.0,
+    "text": "decision of the registrar in the matter "
+   },
+   {
+    "abs_pt": 46.82,
+    "dy": -46.82,
+    "size": 8.0,
+    "text": "Registered under the Karnataka Co-operat"
+   },
+   {
+    "abs_pt": 46.82,
+    "dy": -46.82,
+    "size": 8.0,
+    "text": "Page 2 of 2"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796360417"
 }

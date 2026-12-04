@@ -2,7 +2,7 @@
  "name": "52_one_cm_margin_wide_body",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:12:48",
+ "at": "2026-12-04T05:13:04",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -16,8 +16,40 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 38
+  "runs_matched": 38,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 38,
+    "n_out": 3,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 3.39,
+    "worst_over_tolerance": 1.14
+   }
+  ],
+  "n_out": 3,
+  "out_runs": [
+   {
+    "abs_pt": 3.39,
+    "dy": 3.39,
+    "size": 8.5,
+    "text": "Dividend declared on member shares"
+   },
+   {
+    "abs_pt": 3.39,
+    "dy": 3.39,
+    "size": 8.5,
+    "text": "12%"
+   },
+   {
+    "abs_pt": 3.39,
+    "dy": 3.39,
+    "size": 8.5,
+    "text": "14%"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796360417"
 }

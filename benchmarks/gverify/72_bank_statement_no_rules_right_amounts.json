@@ -2,7 +2,7 @@
  "name": "72_bank_statement_no_rules_right_amounts",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T15:33:52",
+ "at": "2026-12-04T05:12:01",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -26,8 +26,53 @@
     "worst_pt": 3.47,
     "worst_over_tolerance": 1.15
    }
+  ],
+  "n_out": 7,
+  "out_runs": [
+   {
+    "abs_pt": 3.47,
+    "dy": -3.47,
+    "size": 8.6,
+    "text": "01-04-2025"
+   },
+   {
+    "abs_pt": 3.47,
+    "dy": -3.47,
+    "size": 8.6,
+    "text": "Opening balance"
+   },
+   {
+    "abs_pt": 3.47,
+    "dy": -3.47,
+    "size": 8.6,
+    "text": "8,42,110.55"
+   },
+   {
+    "abs_pt": 3.22,
+    "dy": -3.22,
+    "size": 8.6,
+    "text": "03-04-2025"
+   },
+   {
+    "abs_pt": 3.22,
+    "dy": -3.22,
+    "size": 8.6,
+    "text": "NEFT CR \u2014 Sri Lakshmi Fabrics"
+   },
+   {
+    "abs_pt": 3.22,
+    "dy": -3.22,
+    "size": 8.6,
+    "text": "1,50,000.00"
+   },
+   {
+    "abs_pt": 3.22,
+    "dy": -3.22,
+    "size": 8.6,
+    "text": "9,92,110.55"
+   }
   ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "393514-1796309400"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796360417"
 }

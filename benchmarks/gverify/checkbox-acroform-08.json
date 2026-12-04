@@ -2,7 +2,7 @@
  "name": "checkbox-acroform-08",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T02:58:39",
+ "at": "2026-12-04T05:11:03",
  "passed": 38,
  "total": 42,
  "failed": [
@@ -18,8 +18,214 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 32
+  "runs_matched": 32,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 32,
+    "n_out": 32,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 124.23,
+    "worst_over_tolerance": 35.49
+   }
+  ],
+  "n_out": 32,
+  "out_runs": [
+   {
+    "abs_pt": 124.23,
+    "dy": -124.23,
+    "size": 10.0,
+    "text": "LM-2017-33842"
+   },
+   {
+    "abs_pt": 113.66,
+    "dy": -113.66,
+    "size": 10.0,
+    "text": "Sundar V. Raghavan"
+   },
+   {
+    "abs_pt": 34.81,
+    "dy": 34.81,
+    "size": 7.5,
+    "text": "Verified by"
+   },
+   {
+    "abs_pt": 34.81,
+    "dy": 34.81,
+    "size": 7.5,
+    "text": "Remarks"
+   },
+   {
+    "abs_pt": 34.5,
+    "dy": 34.5,
+    "size": 7.5,
+    "text": "Received by"
+   },
+   {
+    "abs_pt": 34.5,
+    "dy": 34.5,
+    "size": 7.5,
+    "text": "Date of receipt"
+   },
+   {
+    "abs_pt": 34.31,
+    "dy": 34.31,
+    "size": 8.5,
+    "text": "For office use only - membership cell"
+   },
+   {
+    "abs_pt": 34.26,
+    "dy": 34.26,
+    "size": 10.5,
+    "text": "Signature: ______________________"
+   },
+   {
+    "abs_pt": 34.26,
+    "dy": 34.26,
+    "size": 10.5,
+    "text": "Date: 04 December 2024"
+   },
+   {
+    "abs_pt": 34.15,
+    "dy": 34.15,
+    "size": 9.5,
+    "text": "I confirm that the particulars furnished"
+   },
+   {
+    "abs_pt": 34.13,
+    "dy": 34.13,
+    "size": 10.5,
+    "text": "PART 3 - DECLARATION"
+   },
+   {
+    "abs_pt": 34.03,
+    "dy": 34.03,
+    "size": 10.5,
+    "text": "Consent to e-mail notices:"
+   },
+   {
+    "abs_pt": 34.03,
+    "dy": 34.03,
+    "size": 10.5,
+    "text": "Yes"
+   },
+   {
+    "abs_pt": 34.03,
+    "dy": 34.03,
+    "size": 10.5,
+    "text": "No"
+   },
+   {
+    "abs_pt": 33.87,
+    "dy": 33.87,
+    "size": 10.5,
+    "text": "Directory listing:"
+   },
+   {
+    "abs_pt": 33.87,
+    "dy": 33.87,
+    "size": 10.5,
+    "text": "Include my details"
+   },
+   {
+    "abs_pt": 33.87,
+    "dy": 33.87,
+    "size": 10.5,
+    "text": "Do not include"
+   },
+   {
+    "abs_pt": 33.72,
+    "dy": 33.72,
+    "size": 10.5,
+    "text": "Payment mode:"
+   },
+   {
+    "abs_pt": 33.72,
+    "dy": 33.72,
+    "size": 10.5,
+    "text": "Net banking"
+   },
+   {
+    "abs_pt": 33.72,
+    "dy": 33.72,
+    "size": 10.5,
+    "text": "Credit card"
+   },
+   {
+    "abs_pt": 33.72,
+    "dy": 33.72,
+    "size": 10.5,
+    "text": "Cheque"
+   },
+   {
+    "abs_pt": 33.72,
+    "dy": 33.72,
+    "size": 10.5,
+    "text": "UPI"
+   },
+   {
+    "abs_pt": 33.56,
+    "dy": 33.56,
+    "size": 10.5,
+    "text": "Renewal period:"
+   },
+   {
+    "abs_pt": 33.56,
+    "dy": 33.56,
+    "size": 10.5,
+    "text": "One year"
+   },
+   {
+    "abs_pt": 33.56,
+    "dy": 33.56,
+    "size": 10.5,
+    "text": "Two years"
+   },
+   {
+    "abs_pt": 33.56,
+    "dy": 33.56,
+    "size": 10.5,
+    "text": "Five years"
+   },
+   {
+    "abs_pt": 33.44,
+    "dy": 33.44,
+    "size": 10.5,
+    "text": "PART 2 - RENEWAL OPTIONS"
+   },
+   {
+    "abs_pt": 33.37,
+    "dy": 33.37,
+    "size": 10.0,
+    "text": "Membership number:"
+   },
+   {
+    "abs_pt": 33.33,
+    "dy": 33.33,
+    "size": 10.0,
+    "text": "Full name:"
+   },
+   {
+    "abs_pt": 33.28,
+    "dy": 33.28,
+    "size": 10.5,
+    "text": "PART 1 - MEMBER DETAILS"
+   },
+   {
+    "abs_pt": 33.21,
+    "dy": 33.21,
+    "size": 10.0,
+    "text": "Fillable PDF   |   Membership year 2025 "
+   },
+   {
+    "abs_pt": 33.11,
+    "dy": 33.11,
+    "size": 15.0,
+    "text": "MEMBERSHIP RENEWAL FORM"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796266363"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796360417"
 }

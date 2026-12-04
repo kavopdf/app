@@ -2,7 +2,7 @@
  "name": "36_embedded_subset_font",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-02T23:09:52",
+ "at": "2026-12-04T05:11:48",
  "passed": 42,
  "total": 42,
  "failed": [],
@@ -11,8 +11,24 @@
   "worst_dy": 3.6,
   "med_dx": -0.1,
   "bad_pages": [],
-  "runs_matched": 29
+  "runs_matched": 29,
+  "pages": [],
+  "n_out": 0,
+  "out_runs": [
+   {
+    "abs_pt": 3.58,
+    "dy": 3.58,
+    "size": 9.5,
+    "text": "Invoice"
+   },
+   {
+    "abs_pt": 3.58,
+    "dy": 3.58,
+    "size": 9.5,
+    "text": "ME/INV/2025/0884 dated 05-09-2025"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796251995"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796360417"
 }

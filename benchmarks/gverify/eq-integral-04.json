@@ -2,7 +2,7 @@
  "name": "eq-integral-04",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T02:59:32",
+ "at": "2026-12-04T05:11:53",
  "passed": 30,
  "total": 42,
  "failed": [
@@ -26,8 +26,262 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 161
+  "runs_matched": 161,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 161,
+    "n_out": 67,
+    "budget": 9,
+    "every_run_out": false,
+    "worst_pt": 5.83,
+    "worst_over_tolerance": 1.89
+   }
+  ],
+  "n_out": 67,
+  "out_runs": [
+   {
+    "abs_pt": 5.83,
+    "dy": 5.83,
+    "size": 10.9,
+    "text": "="
+   },
+   {
+    "abs_pt": 5.83,
+    "dy": 5.83,
+    "size": 10.9,
+    "text": "f"
+   },
+   {
+    "abs_pt": 5.83,
+    "dy": 5.83,
+    "size": 10.9,
+    "text": "("
+   },
+   {
+    "abs_pt": 5.83,
+    "dy": 5.83,
+    "size": 10.9,
+    "text": "x"
+   },
+   {
+    "abs_pt": 5.83,
+    "dy": 5.83,
+    "size": 10.9,
+    "text": ") cos("
+   },
+   {
+    "abs_pt": 5.83,
+    "dy": 5.83,
+    "size": 10.9,
+    "text": "nx"
+   },
+   {
+    "abs_pt": 5.83,
+    "dy": 5.83,
+    "size": 10.9,
+    "text": ") d"
+   },
+   {
+    "abs_pt": 5.43,
+    "dy": 5.43,
+    "size": 10.9,
+    "text": "In"
+   },
+   {
+    "abs_pt": 5.43,
+    "dy": 5.43,
+    "size": 10.9,
+    "text": "every"
+   },
+   {
+    "abs_pt": 5.43,
+    "dy": 5.43,
+    "size": 10.9,
+    "text": "case"
+   },
+   {
+    "abs_pt": 5.43,
+    "dy": 5.43,
+    "size": 10.9,
+    "text": "the"
+   },
+   {
+    "abs_pt": 5.43,
+    "dy": 5.43,
+    "size": 10.9,
+    "text": "limits"
+   },
+   {
+    "abs_pt": 5.43,
+    "dy": 5.43,
+    "size": 10.9,
+    "text": "are"
+   },
+   {
+    "abs_pt": 5.43,
+    "dy": 5.43,
+    "size": 10.9,
+    "text": "typeset"
+   },
+   {
+    "abs_pt": 5.43,
+    "dy": 5.43,
+    "size": 10.9,
+    "text": "above"
+   },
+   {
+    "abs_pt": 5.43,
+    "dy": 5.43,
+    "size": 10.9,
+    "text": "and"
+   },
+   {
+    "abs_pt": 5.43,
+    "dy": 5.43,
+    "size": 10.9,
+    "text": "below"
+   },
+   {
+    "abs_pt": 5.43,
+    "dy": 5.43,
+    "size": 10.9,
+    "text": "the"
+   },
+   {
+    "abs_pt": 5.43,
+    "dy": 5.43,
+    "size": 10.9,
+    "text": "operator,"
+   },
+   {
+    "abs_pt": 5.43,
+    "dy": 5.43,
+    "size": 10.9,
+    "text": "not"
+   },
+   {
+    "abs_pt": 5.29,
+    "dy": 5.29,
+    "size": 8.0,
+    "text": "\u2212"
+   },
+   {
+    "abs_pt": 5.29,
+    "dy": 5.29,
+    "size": 8.0,
+    "text": "\u03c0"
+   },
+   {
+    "abs_pt": 5.27,
+    "dy": 5.27,
+    "size": 10.9,
+    "text": "\u03c0"
+   },
+   {
+    "abs_pt": 5.18,
+    "dy": 5.18,
+    "size": 8.0,
+    "text": "n"
+   },
+   {
+    "abs_pt": 5.02,
+    "dy": 5.02,
+    "size": 10.9,
+    "text": "a"
+   },
+   {
+    "abs_pt": 5.02,
+    "dy": 5.02,
+    "size": 10.9,
+    "text": "(6)"
+   },
+   {
+    "abs_pt": 4.86,
+    "dy": 4.86,
+    "size": 10.9,
+    "text": "1"
+   },
+   {
+    "abs_pt": 4.73,
+    "dy": 4.73,
+    "size": 8.0,
+    "text": "\u03c0"
+   },
+   {
+    "abs_pt": 4.6,
+    "dy": 4.6,
+    "size": 10.9,
+    "text": "A"
+   },
+   {
+    "abs_pt": 4.6,
+    "dy": 4.6,
+    "size": 10.9,
+    "text": "sum"
+   },
+   {
+    "abs_pt": 4.6,
+    "dy": 4.6,
+    "size": 10.9,
+    "text": "nested"
+   },
+   {
+    "abs_pt": 4.6,
+    "dy": 4.6,
+    "size": 10.9,
+    "text": "inside"
+   },
+   {
+    "abs_pt": 4.6,
+    "dy": 4.6,
+    "size": 10.9,
+    "text": "an"
+   },
+   {
+    "abs_pt": 4.6,
+    "dy": 4.6,
+    "size": 10.9,
+    "text": "integral"
+   },
+   {
+    "abs_pt": 4.6,
+    "dy": 4.6,
+    "size": 10.9,
+    "text": "appears"
+   },
+   {
+    "abs_pt": 4.6,
+    "dy": 4.6,
+    "size": 10.9,
+    "text": "the"
+   },
+   {
+    "abs_pt": 4.6,
+    "dy": 4.6,
+    "size": 10.9,
+    "text": "Fourier"
+   },
+   {
+    "abs_pt": 4.53,
+    "dy": 4.53,
+    "size": 8.0,
+    "text": "k"
+   },
+   {
+    "abs_pt": 4.53,
+    "dy": 4.53,
+    "size": 8.0,
+    "text": "=0"
+   },
+   {
+    "abs_pt": 4.5,
+    "dy": 4.5,
+    "size": 10.9,
+    "text": "1"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796266363"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796360417"
 }

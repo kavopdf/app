@@ -2,7 +2,7 @@
  "name": "35_four_typefaces_one_page",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-02T23:09:23",
+ "at": "2026-12-04T05:12:52",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -16,8 +16,52 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 52
+  "runs_matched": 52,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 52,
+    "n_out": 5,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 3.26,
+    "worst_over_tolerance": 1.03
+   }
+  ],
+  "n_out": 5,
+  "out_runs": [
+   {
+    "abs_pt": 3.26,
+    "dy": 3.26,
+    "size": 9.0,
+    "text": "BCO-406"
+   },
+   {
+    "abs_pt": 3.26,
+    "dy": 3.26,
+    "size": 9.0,
+    "text": "Computer Applications in Business"
+   },
+   {
+    "abs_pt": 3.26,
+    "dy": 3.26,
+    "size": 9.0,
+    "text": "50"
+   },
+   {
+    "abs_pt": 3.26,
+    "dy": 3.26,
+    "size": 9.0,
+    "text": "39"
+   },
+   {
+    "abs_pt": 3.26,
+    "dy": 3.26,
+    "size": 9.0,
+    "text": "PASS"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796251995"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796360417"
 }

@@ -2,7 +2,7 @@
  "name": "79_inr_indian_digit_grouping_table",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:13:58",
+ "at": "2026-12-04T05:12:58",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -13,8 +13,11 @@
   "worst_dy": 2.8,
   "med_dx": -0.2,
   "bad_pages": [],
-  "runs_matched": 48
+  "runs_matched": 48,
+  "pages": [],
+  "n_out": 0,
+  "out_runs": []
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796360417"
 }

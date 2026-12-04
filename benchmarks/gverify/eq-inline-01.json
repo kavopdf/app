@@ -2,7 +2,7 @@
  "name": "eq-inline-01",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T02:59:21",
+ "at": "2026-12-04T05:11:45",
  "passed": 31,
  "total": 42,
  "failed": [
@@ -25,8 +25,262 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 203
+  "runs_matched": 203,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 203,
+    "n_out": 41,
+    "budget": 11,
+    "every_run_out": false,
+    "worst_pt": 9.7,
+    "worst_over_tolerance": 2.54
+   }
+  ],
+  "n_out": 41,
+  "out_runs": [
+   {
+    "abs_pt": 9.7,
+    "dy": -9.7,
+    "size": 10.9,
+    "text": "in"
+   },
+   {
+    "abs_pt": 9.24,
+    "dy": -9.24,
+    "size": 10.9,
+    "text": "the"
+   },
+   {
+    "abs_pt": 9.24,
+    "dy": -9.24,
+    "size": 10.9,
+    "text": "period"
+   },
+   {
+    "abs_pt": 9.24,
+    "dy": -9.24,
+    "size": 10.9,
+    "text": "a"
+   },
+   {
+    "abs_pt": 9.24,
+    "dy": -9.24,
+    "size": 10.9,
+    "text": "mass"
+   },
+   {
+    "abs_pt": 5.73,
+    "dy": 5.73,
+    "size": 10.9,
+    "text": " + 2"
+   },
+   {
+    "abs_pt": 4.89,
+    "dy": 4.89,
+    "size": 10.9,
+    "text": "Substituting"
+   },
+   {
+    "abs_pt": 4.89,
+    "dy": 4.89,
+    "size": 10.9,
+    "text": "numbers"
+   },
+   {
+    "abs_pt": 4.63,
+    "dy": 4.63,
+    "size": 10.9,
+    "text": "r"
+   },
+   {
+    "abs_pt": 4.63,
+    "dy": 4.63,
+    "size": 10.9,
+    "text": "is"
+   },
+   {
+    "abs_pt": 4.63,
+    "dy": 4.63,
+    "size": 10.9,
+    "text": "a"
+   },
+   {
+    "abs_pt": 4.63,
+    "dy": 4.63,
+    "size": 10.9,
+    "text": "t"
+   },
+   {
+    "abs_pt": 4.63,
+    "dy": 4.63,
+    "size": 10.9,
+    "text": "a"
+   },
+   {
+    "abs_pt": 4.39,
+    "dy": 4.39,
+    "size": 10.9,
+    "text": "corresponding"
+   },
+   {
+    "abs_pt": 4.39,
+    "dy": 4.39,
+    "size": 10.9,
+    "text": "SI"
+   },
+   {
+    "abs_pt": 4.31,
+    "dy": 4.31,
+    "size": 10.9,
+    "text": "kx"
+   },
+   {
+    "abs_pt": 4.31,
+    "dy": 4.31,
+    "size": 10.9,
+    "text": "."
+   },
+   {
+    "abs_pt": 4.31,
+    "dy": 4.31,
+    "size": 10.9,
+    "text": "T"
+   },
+   {
+    "abs_pt": 4.31,
+    "dy": 4.31,
+    "size": 10.9,
+    "text": "= 2"
+   },
+   {
+    "abs_pt": 4.12,
+    "dy": 4.12,
+    "size": 10.9,
+    "text": "m"
+   },
+   {
+    "abs_pt": 4.12,
+    "dy": 4.12,
+    "size": 10.9,
+    "text": "a"
+   },
+   {
+    "abs_pt": 4.12,
+    "dy": 4.12,
+    "size": 10.9,
+    "text": "v"
+   },
+   {
+    "abs_pt": 4.12,
+    "dy": 4.12,
+    "size": 10.9,
+    "text": "a"
+   },
+   {
+    "abs_pt": 4.12,
+    "dy": 4.12,
+    "size": 10.9,
+    "text": "SI"
+   },
+   {
+    "abs_pt": 4.12,
+    "dy": 4.12,
+    "size": 10.9,
+    "text": "units"
+   },
+   {
+    "abs_pt": 4.12,
+    "dy": 4.12,
+    "size": 10.9,
+    "text": "gives"
+   },
+   {
+    "abs_pt": 4.12,
+    "dy": 4.12,
+    "size": 10.9,
+    "text": "results"
+   },
+   {
+    "abs_pt": 4.12,
+    "dy": 4.12,
+    "size": 10.9,
+    "text": "in"
+   },
+   {
+    "abs_pt": 3.85,
+    "dy": 3.85,
+    "size": 10.9,
+    "text": "In"
+   },
+   {
+    "abs_pt": 3.85,
+    "dy": 3.85,
+    "size": 10.9,
+    "text": "each"
+   },
+   {
+    "abs_pt": 3.85,
+    "dy": 3.85,
+    "size": 10.9,
+    "text": "of"
+   },
+   {
+    "abs_pt": 3.85,
+    "dy": 3.85,
+    "size": 10.9,
+    "text": "these"
+   },
+   {
+    "abs_pt": 3.85,
+    "dy": 3.85,
+    "size": 10.9,
+    "text": "expressions"
+   },
+   {
+    "abs_pt": 3.85,
+    "dy": 3.85,
+    "size": 10.9,
+    "text": "the"
+   },
+   {
+    "abs_pt": 3.85,
+    "dy": 3.85,
+    "size": 10.9,
+    "text": "symbols"
+   },
+   {
+    "abs_pt": 3.85,
+    "dy": 3.85,
+    "size": 10.9,
+    "text": "keep"
+   },
+   {
+    "abs_pt": 3.85,
+    "dy": 3.85,
+    "size": 10.9,
+    "text": "usual"
+   },
+   {
+    "abs_pt": 3.69,
+    "dy": 3.69,
+    "size": 8.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 3.66,
+    "dy": 3.66,
+    "size": 8.0,
+    "text": "s"
+   },
+   {
+    "abs_pt": 3.35,
+    "dy": 3.35,
+    "size": 8.0,
+    "text": "1"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796266363"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796360417"
 }

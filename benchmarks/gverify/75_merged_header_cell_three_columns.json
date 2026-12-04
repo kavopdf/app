@@ -2,7 +2,7 @@
  "name": "75_merged_header_cell_three_columns",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:13:49",
+ "at": "2026-12-04T05:12:47",
  "passed": 43,
  "total": 47,
  "failed": [
@@ -18,8 +18,244 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 51
+  "runs_matched": 51,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 51,
+    "n_out": 37,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 7.17,
+    "worst_over_tolerance": 2.41
+   }
+  ],
+  "n_out": 37,
+  "out_runs": [
+   {
+    "abs_pt": 7.17,
+    "dy": 7.17,
+    "size": 8.5,
+    "text": "Banashankari"
+   },
+   {
+    "abs_pt": 7.17,
+    "dy": 7.17,
+    "size": 8.5,
+    "text": "1,142"
+   },
+   {
+    "abs_pt": 7.17,
+    "dy": 7.17,
+    "size": 8.5,
+    "text": "3,88,460"
+   },
+   {
+    "abs_pt": 7.17,
+    "dy": 7.17,
+    "size": 8.5,
+    "text": "762.18"
+   },
+   {
+    "abs_pt": 7.17,
+    "dy": 7.17,
+    "size": 8.5,
+    "text": "112"
+   },
+   {
+    "abs_pt": 7.17,
+    "dy": 7.17,
+    "size": 8.5,
+    "text": "29"
+   },
+   {
+    "abs_pt": 6.17,
+    "dy": 6.17,
+    "size": 8.5,
+    "text": "Hebbal"
+   },
+   {
+    "abs_pt": 6.17,
+    "dy": 6.17,
+    "size": 8.5,
+    "text": "1,318"
+   },
+   {
+    "abs_pt": 6.17,
+    "dy": 6.17,
+    "size": 8.5,
+    "text": "4,48,120"
+   },
+   {
+    "abs_pt": 6.17,
+    "dy": 6.17,
+    "size": 8.5,
+    "text": "884.62"
+   },
+   {
+    "abs_pt": 6.17,
+    "dy": 6.17,
+    "size": 8.5,
+    "text": "126"
+   },
+   {
+    "abs_pt": 6.17,
+    "dy": 6.17,
+    "size": 8.5,
+    "text": "47"
+   },
+   {
+    "abs_pt": 5.55,
+    "dy": -5.55,
+    "size": 8.0,
+    "text": "Fleet held"
+   },
+   {
+    "abs_pt": 5.17,
+    "dy": 5.17,
+    "size": 8.5,
+    "text": "Kengeri"
+   },
+   {
+    "abs_pt": 5.17,
+    "dy": 5.17,
+    "size": 8.5,
+    "text": "1,206"
+   },
+   {
+    "abs_pt": 5.17,
+    "dy": 5.17,
+    "size": 8.5,
+    "text": "4,12,880"
+   },
+   {
+    "abs_pt": 5.17,
+    "dy": 5.17,
+    "size": 8.5,
+    "text": "812.36"
+   },
+   {
+    "abs_pt": 5.17,
+    "dy": 5.17,
+    "size": 8.5,
+    "text": "118"
+   },
+   {
+    "abs_pt": 5.17,
+    "dy": 5.17,
+    "size": 8.5,
+    "text": "34"
+   },
+   {
+    "abs_pt": 5.13,
+    "dy": -5.13,
+    "size": 8.5,
+    "text": "Depot"
+   },
+   {
+    "abs_pt": 4.48,
+    "dy": 4.48,
+    "size": 8.0,
+    "text": "BMTC  \u2022  Depot performance August 2025  "
+   },
+   {
+    "abs_pt": 4.48,
+    "dy": 4.48,
+    "size": 8.0,
+    "text": "Page 1"
+   },
+   {
+    "abs_pt": 4.32,
+    "dy": 4.32,
+    "size": 9.0,
+    "text": "Chief Traffic Manager"
+   },
+   {
+    "abs_pt": 4.32,
+    "dy": 4.32,
+    "size": 8.5,
+    "text": "The header cell marked SCHEDULED spans t"
+   },
+   {
+    "abs_pt": 4.31,
+    "dy": 4.31,
+    "size": 8.5,
+    "text": "are merged vertically across the two hea"
+   },
+   {
+    "abs_pt": 4.17,
+    "dy": 4.17,
+    "size": 8.5,
+    "text": "Shanthinagar"
+   },
+   {
+    "abs_pt": 4.17,
+    "dy": 4.17,
+    "size": 8.5,
+    "text": "1,484"
+   },
+   {
+    "abs_pt": 4.17,
+    "dy": 4.17,
+    "size": 8.5,
+    "text": "4,98,640"
+   },
+   {
+    "abs_pt": 4.17,
+    "dy": 4.17,
+    "size": 8.5,
+    "text": "986.44"
+   },
+   {
+    "abs_pt": 4.17,
+    "dy": 4.17,
+    "size": 8.5,
+    "text": "142"
+   },
+   {
+    "abs_pt": 4.17,
+    "dy": 4.17,
+    "size": 8.5,
+    "text": "51"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": 3.17,
+    "size": 8.5,
+    "text": "Jayanagar"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": 3.17,
+    "size": 8.5,
+    "text": "1,610"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": 3.17,
+    "size": 8.5,
+    "text": "5,48,220"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": 3.17,
+    "size": 8.5,
+    "text": "1,092.18"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": 3.17,
+    "size": 8.5,
+    "text": "156"
+   },
+   {
+    "abs_pt": 3.17,
+    "dy": 3.17,
+    "size": 8.5,
+    "text": "38"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796360417"
 }
