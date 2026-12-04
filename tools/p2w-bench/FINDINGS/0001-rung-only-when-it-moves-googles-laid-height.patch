@@ -1,0 +1,23 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 74604528..a823d977 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -6747,7 +6747,17 @@ public final class DocxWriter {
+                     }
+                 }
+             }
+-            if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW) rowHeightTw -= ROW_RUNG_UNDER_TW;
++            // A RUNG IS ONLY A RUNG IF IT MOVES THE HEIGHT GOOGLE WILL LAY.
++            //
++            // ROW_RUNG_UNDER_TW was measured against Google, which lays a declared w:trHeight on a
++            // 0.75 pt staircase (laidTw above). Where ten twips off the declaration lands in the
++            // SAME staircase step, the shortening buys nothing in Google and costs half a point in
++            // a renderer that honours w:trHeight literally - LibreOffice, the RANKING.csv
++            // instrument, lays the row exactly as declared. On table-with-no-header-row (26 rows,
++            // rungs 360/380) the tall rung is such a row: laidTw(380) = laidTw(370) = 390, so the
++            // rung is a pure 0.5 pt shrink per row and the table ramps 13 pt up the page.
++            boolean rungMovesLaid = laidTw(rowHeightTw - ROW_RUNG_UNDER_TW) < laidTw(rowHeightTw);
++            if (pitchBinds && footRoom && rungMovesLaid && rowHeightTw > ROW_RUNG_UNDER_TW) rowHeightTw -= ROW_RUNG_UNDER_TW;
+             // BOUND THE CUMULATIVE ROW EXCESS - DO NOT SHIFT IT.
+             //
+             // A table whose declared heights alternate between two rungs lays every tall row a

@@ -1,0 +1,23 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 74604528..6c747123 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -6747,7 +6747,17 @@ public final class DocxWriter {
+                     }
+                 }
+             }
+-            if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW) rowHeightTw -= ROW_RUNG_UNDER_TW;
++            // REVERTED, 04 Dec: the pitch rung is a Google-only calibration of a renderer
++            // disagreement. Google lays a declared w:trHeight on a 0.75 pt staircase, so ten twips
++            // off the declaration can land the row on the page's own pitch there; LibreOffice lays
++            // the declaration exactly, so the same ten twips shorten EVERY pitch-bound row by
++            // 0.5 pt and a table ramps up the page (table-with-no-header-row, 26 rows: share@5px
++            // 0.61 -> 47.48 on 8fb4f503, restored to 0.61 by this line).
++            // The two documents the rung was added for (mobile-bill, electricity-bill) were
++            // measured clean by the 70 % spacer in the same commit, not by the rung: the 27 Nov
++            // finding's own table shows the rung moved no document's verdict (four unchanged,
++            // price-list-2col worse). Re-verify those two in Google before landing this.
++            if (false && pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW) rowHeightTw -= ROW_RUNG_UNDER_TW;
+             // BOUND THE CUMULATIVE ROW EXCESS - DO NOT SHIFT IT.
+             //
+             // A table whose declared heights alternate between two rungs lays every tall row a
