@@ -3,9 +3,9 @@
 ```
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 04:00 → running IST · 0 min**
+**05 Dec 2026 · slot 04:00 → running IST · 45 min**
 
-> No change was kept this run. The numbers below say what was tried.
+> **601_fillable_admission_form** improved — 1.00 → 0.00. Corpus ratchet clean across 244 documents.
 
 ## Clean count
 
@@ -19,26 +19,33 @@
 
 ## Progress
 
-| Check-instances passing | **9671** of 10283 (94.0%) on 236 documents |
-| Check-instances still failing | **612** |
+| Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
+| Check-instances still failing | **unknown** - the same reason |
 | Kept attempts vs documents clean | **8** classes with a kept attempt, **71** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **14** of those 71 were scored on the full 47-check set; the other 57 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 9.6 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       70 clean of 236 scored in Google;  216 clean of 236 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  216 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 10.4 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **2** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **44** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.23%** — mean 6.71 → 7.67 |
 | Regressions | **79** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **71** of the **236** re-measured on this engine - **0** of the 236 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **0** of the **236** scored re-measured on this engine (80af8cbfd6c3df35) - every row was measured on `ea8e0248e6d72c51` (236 of 236), newest 2026-12-04T21:11:09. **71** of the 236 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **4** run(s) for the 236 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **31** — improved, not fixed |
-| Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (56 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
+| Working on | `t12_word_invention` - taken from the pending list (54 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `t12_word_invention` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 04:44 | **kept** | 2/244 | ZapfDingbats 0x33 (glyph a19, U+2713) in a widget appearance stream reached the .txt as the digit 3; the face names no character in Annex D so the .txt now carries none while the .docx keeps the run. |
 
 ## Why nothing moved, in this run's own words
 
@@ -46,6 +53,8 @@
 
 ### The run before this one said
 
+>
+>
 > The gate is red before this run touched anything, and it is right to be. Five .txt regressions landed
 > on 4 Dec under a `txt` scope. They are two causes, not five, and both are now root-caused with a
 > measured patch - but they are ONE change, and that change is docx-scope, so landing it needs 50 minutes
@@ -187,10 +196,10 @@
 
 | | |
 |:--|:--|
-| Measured | **9.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **10.4 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
-| Clean - every applicable check passes | **216** (91.5%) |
-| Failing at least one check | **20** |
+| Clean - every applicable check passes | **217** (91.9%) |
+| Failing at least one check | **19** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 13 documents |
 
@@ -202,12 +211,29 @@
 
 | | |
 |:--|:--|
-| Slot window | 04:00 → running · 0 min |
+| Slot window | 04:00 → running · 45 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 3 |
-| Silences over 2 min | 0 |
+| Tool beats | 69 |
+| Longest silence | **23.3 min** — from 04:00:49, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| build - compiling the engine | **11 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **24 min** | `############` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| report - the report and the chain | **1 min** | `#` |
+| other - not attributed to a tool | **7 min** | `####` |
+
+The unattributed row is 9 distinct beat(s) that matched no phase. They said:
+
+- `gate check: regress.py --check`
+- `measuring txt after t12 patch`
+- `rebuilding engine from source`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -220,7 +246,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 109 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 107 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
