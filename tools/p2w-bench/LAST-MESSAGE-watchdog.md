@@ -1,35 +1,43 @@
 # P2W Watchdog - Run Report
 
-**04 Dec 2026 · 18:09 IST**
+**05 Dec 2026 · 00:13 IST**
 
-Nothing is stopped. health.py --stalled reports no stopped stage, and no stage needed moving this pass.
+> **1 stage stopped: txt.** The feeder behind it is alive; the score inside it has not moved since 03 Dec.
 
 ## Stages
 
+> **Today's row is stale** - docx_open: committed row says 136, the data says 134; google_clean: committed row says 60, the data says 70. The trend below is the committed row; the data has moved.
+
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 3.3 h |
-| matrix | done | 244 of 244 | 2.1 h |
-| classify | superseded |  | 0.7 h |
-| fix | moving | 5 attempt(s) in 3 h | 0.4 h |
-| txt | moving | 220 clean, 16 failing | 6.4 h |
+| measure-google | moving | 126 of 244 | 0.5 h |
+| matrix | done | 244 of 244 (14 on the engine in the tree) | 1.0 h |
+| classify | waiting |  | 1.0 h |
+| fix | moving | 4 attempt(s) in 3 h | 0.6 h |
+| txt | **stopped** | 220 clean, 16 failing | 12.5 h |
 
-The round phase is fix.
+## Trend
 
-## The trend: flat, and the corpus explains it
+| | 2026-12-03 | 2026-12-04 | |
+|:--|--:|--:|:--|
+| .docx open | 136 | **136** | no change |
+| .txt failing | 16 | **16** | no change |
+| Google measured | 236 | **236** | no change |
+| Google clean | 60 | **60** | no change |
 
-03 Dec and 04 Dec read the same in every committed column: .docx open 136, .txt failing 16, Google measured 236, Google clean 60. The fixer logged 5 attempt(s) in 3 h beside those columns, so the slot is working while they stand still.
+## The stopped row
 
-The step up happened on 03 Dec, not across the last two days: a corpus commit added thirty new documents in one go, and every column rose with them at once. A column that jumps by an ingestion and then holds for a day is the new work being measured, not a wall.
+txt is stopped on age, not on a dead cron. Its only feeder is the gverify pass, which calls the txt gate at 60 documents a run; measure-google is moving at 0.5 h and the gate wrote a fresh row after the engine's last change, reading 220 clean and 16 failing. What makes the table read stopped is that its last commit predates the engine change at 18:04, and one gate run cannot re-score the whole corpus.
 
-The live data has also moved under the row: progress.py --json reads Google clean 68 against the 60 the committed row carries, so that column is moving in the right direction since the row was written.
+The number that matters is the flatness, not the state. txt failing reads 16 on the 03 Dec row and 16 on the 04 Dec row, and every gate row since 03 Dec reads 220/16, while the fixer logged 4 attempts in 3 h and the engine commit at 18:04 claims a sub-metric moved from 55.8% to 87.3%. The check count did not move with it.
 
 ## What this pass did
 
-Nothing was released and nothing was reopened. The phase is fix, so a reopen would be refused. The fixer slot's last beat sits inside round.py's stale window, so the slot belongs to a live run and force-releasing it would take work from a pass that is running.
+* Read health.py, health.py --stalled, progress.py, round.py --phase and the txt gate history.
+* Left the feeder alone - it is working, and it is the only thing that re-scores the table.
+* Did not take the fixer slot: it carries a live beat and a claim at 18:32.
+* Did not reopen: the phase is fix, not done.
+* Regenerated the stale per-document ranking table from the Google store; it now passes its own check.
+* Wrote the decision, the evidence and what would overturn it into BLOCKERS.md.
 
-This watchdog has no cron tool in its declared tool list, so a paused or zombie cron cannot be moved by automation. The calls it would need are cron(action="list"), then cron(action="pause") and cron(action="resume") against the fixer id in HEALTH-BRIEF's table. This pass needed none of them, because no stage is stopped. It is a missing tool stated plainly, not a decision a person has to make, and it means a cron enabled but not firing, or one left paused, stays unobserved by any pass holding only this tool list.
-
-## Recorded
-
-BLOCKERS.md carries this pass and what would overturn the reading. If the next daily row still reads .docx open 136 and .txt failing 16 after a full day of fixer attempts, the ingestion explanation is spent and the flatness is a real wall. The decision then is class exhaustion or an approach change on the docx side, recorded there, not another note.
+**This watchdog has no `cron` tool**, so a paused or zombie cron cannot be moved by automation. The calls I would have made are written out in BLOCKERS.md with the gverify id from HEALTH-BRIEF's table. Nothing needed them this pass: no stage is stopped for want of a cron firing.
