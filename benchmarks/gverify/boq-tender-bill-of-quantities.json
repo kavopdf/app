@@ -2,22 +2,22 @@
  "name": "boq-tender-bill-of-quantities",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:14:33",
- "passed": 45,
+ "at": "2026-12-04T05:17:04",
+ "passed": 46,
  "total": 47,
  "failed": [
-  "18_displacement",
   "60_text_column_right_edge"
  ],
  "displacement": {
   "med_dy": 0.8,
-  "worst_dy": 4.5,
+  "worst_dy": 1.8,
   "med_dx": -0.2,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 157
+  "bad_pages": [],
+  "runs_matched": 157,
+  "pages": [],
+  "n_out": 0,
+  "out_runs": []
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796360417"
 }

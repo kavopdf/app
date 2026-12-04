@@ -2,7 +2,7 @@
  "name": "balance-sheet-and-profit-loss",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:14:15",
+ "at": "2026-12-04T05:17:27",
  "passed": 45,
  "total": 47,
  "failed": [
@@ -14,11 +14,264 @@
   "worst_dy": 160.0,
   "med_dx": -0.1,
   "bad_pages": [
-   0,
    1
   ],
-  "runs_matched": 172
+  "runs_matched": 172,
+  "pages": [
+   {
+    "page": 2,
+    "runs": 87,
+    "n_out": 87,
+    "budget": 5,
+    "every_run_out": true,
+    "worst_pt": 159.98,
+    "worst_over_tolerance": 63.48
+   }
+  ],
+  "n_out": 87,
+  "out_runs": [
+   {
+    "abs_pt": 159.98,
+    "dy": -159.98,
+    "size": 7.2,
+    "text": "24"
+   },
+   {
+    "abs_pt": 69.98,
+    "dy": -69.98,
+    "size": 7.2,
+    "text": "19"
+   },
+   {
+    "abs_pt": 52.58,
+    "dy": -52.58,
+    "size": 7.2,
+    "text": "Particulars"
+   },
+   {
+    "abs_pt": 52.58,
+    "dy": -52.58,
+    "size": 7.2,
+    "text": "Note"
+   },
+   {
+    "abs_pt": 52.58,
+    "dy": -52.58,
+    "size": 7.2,
+    "text": "2025-26"
+   },
+   {
+    "abs_pt": 52.58,
+    "dy": -52.58,
+    "size": 7.2,
+    "text": "2024-25"
+   },
+   {
+    "abs_pt": 52.58,
+    "dy": -52.58,
+    "size": 7.2,
+    "text": "I.  Revenue from operations"
+   },
+   {
+    "abs_pt": 52.58,
+    "dy": -52.58,
+    "size": 7.2,
+    "text": "17"
+   },
+   {
+    "abs_pt": 52.58,
+    "dy": -52.58,
+    "size": 7.2,
+    "text": "8,412.60"
+   },
+   {
+    "abs_pt": 52.58,
+    "dy": -52.58,
+    "size": 7.2,
+    "text": "7,688.40"
+   },
+   {
+    "abs_pt": 52.58,
+    "dy": -52.58,
+    "size": 7.2,
+    "text": "II.  Other income"
+   },
+   {
+    "abs_pt": 52.58,
+    "dy": -52.58,
+    "size": 7.2,
+    "text": "18"
+   },
+   {
+    "abs_pt": 52.58,
+    "dy": -52.58,
+    "size": 7.2,
+    "text": "86.44"
+   },
+   {
+    "abs_pt": 52.58,
+    "dy": -52.58,
+    "size": 7.2,
+    "text": "74.12"
+   },
+   {
+    "abs_pt": 52.08,
+    "dy": -52.08,
+    "size": 7.2,
+    "text": "III.  Total income"
+   },
+   {
+    "abs_pt": 52.08,
+    "dy": -52.08,
+    "size": 7.2,
+    "text": "8,499.04"
+   },
+   {
+    "abs_pt": 52.08,
+    "dy": -52.08,
+    "size": 7.2,
+    "text": "7,762.52"
+   },
+   {
+    "abs_pt": 52.08,
+    "dy": -52.08,
+    "size": 7.2,
+    "text": "IV.  Expenses"
+   },
+   {
+    "abs_pt": 51.9,
+    "dy": -51.9,
+    "size": 12.0,
+    "text": "ORBIT POLYMERS PVT. LTD."
+   },
+   {
+    "abs_pt": 51.9,
+    "dy": -51.9,
+    "size": 6.4,
+    "text": "CIN U25209PN2011PTC140882  \u00b7  GSTIN 27AA"
+   },
+   {
+    "abs_pt": 51.81,
+    "dy": -51.81,
+    "size": 11.0,
+    "text": "Statement of Profit and Loss for the yea"
+   },
+   {
+    "abs_pt": 51.8,
+    "dy": -51.8,
+    "size": 6.8,
+    "text": "Table 2. Statement of profit and loss"
+   },
+   {
+    "abs_pt": 51.58,
+    "dy": -51.58,
+    "size": 7.2,
+    "text": "    (a) Cost of materials consumed"
+   },
+   {
+    "abs_pt": 51.58,
+    "dy": -51.58,
+    "size": 7.2,
+    "text": "4,886.20"
+   },
+   {
+    "abs_pt": 51.58,
+    "dy": -51.58,
+    "size": 7.2,
+    "text": "4,612.88"
+   },
+   {
+    "abs_pt": 51.58,
+    "dy": -51.58,
+    "size": 7.2,
+    "text": "    (b) Purchases of stock-in-trade"
+   },
+   {
+    "abs_pt": 51.58,
+    "dy": -51.58,
+    "size": 7.2,
+    "text": "412.44"
+   },
+   {
+    "abs_pt": 51.58,
+    "dy": -51.58,
+    "size": 7.2,
+    "text": "388.20"
+   },
+   {
+    "abs_pt": 51.58,
+    "dy": -51.58,
+    "size": 7.2,
+    "text": "    (c) Changes in inventories"
+   },
+   {
+    "abs_pt": 51.58,
+    "dy": -51.58,
+    "size": 7.2,
+    "text": "20"
+   },
+   {
+    "abs_pt": 51.58,
+    "dy": -51.58,
+    "size": 7.2,
+    "text": "(184.72)"
+   },
+   {
+    "abs_pt": 51.58,
+    "dy": -51.58,
+    "size": 7.2,
+    "text": "(96.44)"
+   },
+   {
+    "abs_pt": 51.08,
+    "dy": -51.08,
+    "size": 7.2,
+    "text": "    (d) Employee benefits expense"
+   },
+   {
+    "abs_pt": 51.08,
+    "dy": -51.08,
+    "size": 7.2,
+    "text": "21"
+   },
+   {
+    "abs_pt": 51.08,
+    "dy": -51.08,
+    "size": 7.2,
+    "text": "1,142.80"
+   },
+   {
+    "abs_pt": 51.08,
+    "dy": -51.08,
+    "size": 7.2,
+    "text": "1,048.66"
+   },
+   {
+    "abs_pt": 51.08,
+    "dy": -51.08,
+    "size": 7.2,
+    "text": "    (e) Finance costs"
+   },
+   {
+    "abs_pt": 51.08,
+    "dy": -51.08,
+    "size": 7.2,
+    "text": "22"
+   },
+   {
+    "abs_pt": 51.08,
+    "dy": -51.08,
+    "size": 7.2,
+    "text": "128.44"
+   },
+   {
+    "abs_pt": 51.08,
+    "dy": -51.08,
+    "size": 7.2,
+    "text": "146.20"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796360417"
 }

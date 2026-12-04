@@ -2,7 +2,7 @@
  "name": "property-tax-receipt",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:26:23",
+ "at": "2026-12-04T05:17:01",
  "passed": 44,
  "total": 47,
  "failed": [
@@ -17,8 +17,70 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 104
+  "runs_matched": 104,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 104,
+    "n_out": 8,
+    "budget": 6,
+    "every_run_out": false,
+    "worst_pt": 2.89,
+    "worst_over_tolerance": 1.29
+   }
+  ],
+  "n_out": 8,
+  "out_runs": [
+   {
+    "abs_pt": 2.89,
+    "dy": 2.89,
+    "size": 6.4,
+    "text": "PMC property tax receipt PMC/2026/441188"
+   },
+   {
+    "abs_pt": 2.89,
+    "dy": 2.89,
+    "size": 6.4,
+    "text": "Page 1 of 1"
+   },
+   {
+    "abs_pt": 2.63,
+    "dy": 2.63,
+    "size": 6.8,
+    "text": "This receipt is valid for the financial "
+   },
+   {
+    "abs_pt": 2.62,
+    "dy": 2.62,
+    "size": 7.2,
+    "text": "Amount in words: Rupees Nine Thousand Ni"
+   },
+   {
+    "abs_pt": 2.62,
+    "dy": 2.62,
+    "size": 6.8,
+    "text": "Paid by: SANDEEP KULKARNI  \u00b7  Transactio"
+   },
+   {
+    "abs_pt": 2.6,
+    "dy": 2.6,
+    "size": 7.0,
+    "text": "For Pune Municipal Corporation"
+   },
+   {
+    "abs_pt": 2.59,
+    "dy": 2.59,
+    "size": 6.8,
+    "text": "Property tax department"
+   },
+   {
+    "abs_pt": 2.58,
+    "dy": 2.58,
+    "size": 7.2,
+    "text": "Tax superintendent"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796360417"
 }

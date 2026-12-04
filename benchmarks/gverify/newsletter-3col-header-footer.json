@@ -2,7 +2,7 @@
  "name": "newsletter-3col-header-footer",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T01:25:53",
+ "at": "2026-12-04T05:17:24",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -17,8 +17,130 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 129
+  "runs_matched": 129,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 129,
+    "n_out": 18,
+    "budget": 7,
+    "every_run_out": false,
+    "worst_pt": 26.47,
+    "worst_over_tolerance": 10.8
+   }
+  ],
+  "n_out": 18,
+  "out_runs": [
+   {
+    "abs_pt": 26.47,
+    "dy": 26.47,
+    "size": 7.0,
+    "text": "Meridian Textiles Ltd.  \u00b7  Plot 14, GIDC"
+   },
+   {
+    "abs_pt": 26.47,
+    "dy": 26.47,
+    "size": 7.0,
+    "text": "Page 1 of 1"
+   },
+   {
+    "abs_pt": 13.1,
+    "dy": 13.1,
+    "size": 7.0,
+    "text": "Circulation: 4,120 employees and channel"
+   },
+   {
+    "abs_pt": 13.1,
+    "dy": 13.1,
+    "size": 7.0,
+    "text": "www.meridiantextiles.in"
+   },
+   {
+    "abs_pt": 9.0,
+    "dy": 9.0,
+    "size": 6.4,
+    "text": "+3.5% vs plan"
+   },
+   {
+    "abs_pt": 9.0,
+    "dy": 9.0,
+    "size": 6.4,
+    "text": "\u221240 bps vs plan"
+   },
+   {
+    "abs_pt": 9.0,
+    "dy": 9.0,
+    "size": 6.4,
+    "text": "receivables led"
+   },
+   {
+    "abs_pt": 9.0,
+    "dy": 9.0,
+    "size": 6.4,
+    "text": "+12% YoY"
+   },
+   {
+    "abs_pt": 7.94,
+    "dy": 7.94,
+    "size": 12.0,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 7.94,
+    "dy": 7.94,
+    "size": 13.0,
+    "text": "412 cr"
+   },
+   {
+    "abs_pt": 7.94,
+    "dy": 7.94,
+    "size": 13.0,
+    "text": "14.2%"
+   },
+   {
+    "abs_pt": 7.94,
+    "dy": 7.94,
+    "size": 13.0,
+    "text": "\u221211 days"
+   },
+   {
+    "abs_pt": 7.94,
+    "dy": 7.94,
+    "size": 12.0,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 7.94,
+    "dy": 7.94,
+    "size": 13.0,
+    "text": "214 cr"
+   },
+   {
+    "abs_pt": 5.3,
+    "dy": 5.3,
+    "size": 6.8,
+    "text": "Revenue"
+   },
+   {
+    "abs_pt": 5.3,
+    "dy": 5.3,
+    "size": 6.8,
+    "text": "EBITDA margin"
+   },
+   {
+    "abs_pt": 5.3,
+    "dy": 5.3,
+    "size": 6.8,
+    "text": "Working capital"
+   },
+   {
+    "abs_pt": 5.3,
+    "dy": 5.3,
+    "size": 6.8,
+    "text": "Order book"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796259579"
+ "engine": "ffc0602ac3221d26",
+ "checks": "403803-1796360417"
 }
