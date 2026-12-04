@@ -1,18 +1,18 @@
 # P2W Watchdog - Run Report
 
-**04 Dec 2026 · 06:09 IST**
+**04 Dec 2026 · 09:13 IST**
 
-> Nothing is stopped.
+> **1 stage(s) stopped: measure-google**
 
 ## Stages
 
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 9.0 h |
-| matrix | done | 244 of 244 (241 on the engine in the tree) | 8.3 h |
-| classify | superseded |  | 7.6 h |
-| fix | moving | 9 attempt(s) in 3 h | 0.4 h |
+| measure-google | **stopped** | 8 of 244 | 12.1 h |
+| matrix | done | 244 of 244 (0 on the engine in the tree) | 11.4 h |
+| classify | waiting |  | 10.6 h |
+| fix | moving | 6 attempt(s) in 3 h | 0.4 h |
 | txt | moving | 220 clean, 16 failing | 0.4 h |
 
 ## Trend
@@ -26,35 +26,10 @@
 
 ## What this pass did
 
-* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
-* Nothing needed moving.
-
-## The one thing worth a second look
-
-The trend row did not move. 2026-12-04 is identical to 2026-12-03 in all four columns, and the fixer's
-attempt count beside it is 9 in 3 h. That is one flat day, not the three-day signal the brief treats as a
-stall, so nothing was parked and no approach was replaced - but it is now written into BLOCKERS.md so
-that a second and third flat row are read as a trend rather than a coincidence.
-
-The flat row is not a wedged slot. The fixer claimed the slot at 00:32 UTC, minutes before this pass, and
-its last beat was 00:14 UTC. Claim age read from a clone has been mistaken for a dead run three times in
-this repository, so no slot was released and nothing was recreated.
-
-## This watchdog has no cron tool
-
-The declared tool list for this run contains no cron tool. A paused or zombie cron therefore cannot be
-moved by automation, and the two faults health.py cannot see - a cron enabled but not firing, and a cron
-left paused - go unobserved every time this is the only thing watching. The calls that would have been
-made, ids from the brief's table:
-
-* `cron(action="list")`
-* `cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")`
-* `cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")`
-
-Nothing this pass needed them, because no stage is stopped. This is a missing tool stated plainly, not a
-decision a person has to make.
-
-## What was not touched
-
-No cron was recreated and no cron id changed. round.py --phase is fix, so the reopen had nothing to reopen. The fixer slot is held by a live run, so
-it was not released. No engine file, no verifier and no past trend row was edited.
+* Read health.py, health.py --stalled, stage.py, progress.py, round.py --phase and status.py.
+* **measure-google is the one red row, and the commit log explains it.** The fixer landed an engine change at 08:48 IST (89263eab). The engine in the tree is now ffc0602ac3221d26; every Google result file but two carries e2e92d44fae74de4, and the 8 that still count are page-count refusals, not measurements. stage.py now prints measure-google: 8 through Google, 0 scored, next measure more.
+* **The stage was complete before that commit, so the 12.0 h age is not a stalled run.** The corpus finished on the previous engine at 03 Dec 14:10 UTC ("244 of 244 measured through Google"), and the 06:04 IST pass recorded done 244 of 244. Nothing could move the Google column while the engine was stable.
+* **No gverify run has happened since the engine moved, and that is expected.** Its last beacon is 19:30 IST on 03 Dec with one document left; the hourly gverify cron next fires at 09:20 IST, after this pass. The row is red because the work reappeared twelve minutes ago.
+* **Nothing was released and nothing was reopened.** round.py --phase is fix, not a finished phase, so STEP 4 C has nothing to reopen. The fixer slot is claimed by a live run - 6 attempts in 3 h, commits at 03:22 UTC, status.py reading SILENT below its own dead threshold - so STEP 4 D was not invoked.
+* **The trend row did not move.** 03 Dec and 04 Dec are identical in every column: docx open 136, txt failing 16, google 236, google clean 60. The fixer recorded 6 attempts in 3 h and kept one, so the slot is working and the corpus has not moved.
+* **This watchdog has no cron tool**, so a paused or zombie cron cannot be moved by automation. The exact calls it would have made are in BLOCKERS.md. No cron was known to need one: the single red row is explained by an engine commit, and the test for the next pass is whether the 09:20 IST fire starts producing results again.
