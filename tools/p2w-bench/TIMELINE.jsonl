@@ -3751,3 +3751,12 @@
 {"t": 1796342526.2583234, "ist": "05:32:06", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796342526.3464713, "ist": "05:32:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796342526.8458667, "ist": "05:32:06", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796342548.1645615, "ist": "05:32:28", "ev": "beat", "d": "18: ramp probe on table-with-no-header-row"}
+{"t": 1796342571.188988, "ist": "05:32:51", "ev": "beat", "d": "18: probing control in Google"}
+{"t": 1796342596.8903916, "ist": "05:33:16", "ev": "beat", "d": "18: probing arm A (8 of 10 tall rows to the 365 rung)"}
+{"t": 1796342622.462587, "ist": "05:33:42", "ev": "beat", "d": "18: arm B, four lower tall rows to 365"}
+{"t": 1796342664.5230627, "ist": "05:34:24", "ev": "beat", "d": "18: independent share@5px on control vs armB"}
+{"t": 1796342704.0313694, "ist": "05:35:04", "ev": "beat", "d": "18: 320 control in Google"}
+{"t": 1796342742.6278453, "ist": "05:35:42", "ev": "beat", "d": "18: 320 arm all rows 260"}
+{"t": 1796342772.441093, "ist": "05:36:12", "ev": "beat", "d": "18: 320 arm 270 tw"}
+{"t": 1796342806.6624687, "ist": "05:36:46", "ev": "beat", "d": "attempt.py: recording an attempt"}
