@@ -5927,3 +5927,9 @@
 {"t": 1796425845.2191474, "ist": "04:40:45", "ev": "beat", "d": "scoring new txt"}
 {"t": 1796425914.9281006, "ist": "04:41:54", "ev": "beat", "d": "gate after t12 landing"}
 {"t": 1796426010.434035, "ist": "04:43:30", "ev": "beat", "d": "committing t12 + engine-build guard"}
+{"t": 1796426030.4383752, "ist": "04:43:50", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796426032.5123909, "ist": "04:43:52", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796426033.8068495, "ist": "04:43:53", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796426035.719956, "ist": "04:43:55", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796426038.3428626, "ist": "04:43:58", "ev": "beat", "d": "writing the report"}
+{"t": 1796426062.6282175, "ist": "04:44:22", "ev": "beat", "d": "attempt.py: recording an attempt"}
