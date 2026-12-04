@@ -1615,6 +1615,36 @@ def main(argv):
         L.append("> No change was kept this run. The numbers below say what was tried.")
     L.append("")
 
+    # THE CLEAN COUNT GOES ABOVE THE TABLE, NOT INSIDE IT. A run that probes, measures and refutes
+    # reports "9 attempts, 2 agents, 4 findings" and reads as productive, while the number that says
+    # whether it did anything - the count of documents clean in Google - did not move. Measured
+    # 04 Dec: 24 hours, 9+ attempts, 60 clean before and 60 after. A reader had to reach row three of
+    # the table to find that. It is the headline now, and it names what it is.
+    try:
+        _clean_now = 0
+        _gd_h = os.path.join(ROOT, "benchmarks", "gverify")
+        for _fn_h in os.listdir(_gd_h):
+            if not _fn_h.endswith(".json"):
+                continue
+            try:
+                _r_h = json.load(open(os.path.join(_gd_h, _fn_h), encoding="utf-8"))
+            except Exception:
+                continue
+            if _r_h.get("status") != "ok":
+                continue
+            if not (_r_h.get("failed") or []):
+                _clean_now += 1
+        L.append("## Clean count")
+        L.append("")
+        L.append("| | |")
+        L.append("|---|---:|")
+        L.append("| **Documents clean in Google** | **%d** |" % _clean_now)
+        L.append("| Why this line exists | a probe that refutes a patch is measurement, not progress - "
+                 "this is the number that says whether a document became usable |")
+        L.append("")
+    except Exception:
+        pass
+
     L.append("## Progress")
     L.append("")
     try:
