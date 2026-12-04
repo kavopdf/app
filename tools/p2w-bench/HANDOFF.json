@@ -282,11 +282,6 @@
  "context": "60_text_column_right_edge is now measured to the bottom. The right edge is set by the FACE Google draws, and nothing else: w:jc (distribute and both), w:ind w:right, a right-aligned w:tabs tab stop and an embedded ECMA-376 font are all inert on import - the tab arrives as U+200B advancing like a space (3.06 pt where 260.06 was needed), and an embedded DejaVuSerif that LibreOffice draws exactly (539.85 pt vs source 538.63) Google draws as ArialMT at 477.66 pt with a byte-identical verdict to the same file with no font parts. Mechanism: Google has no DejaVu Serif and substitutes Arial, 1.151x narrower (fontTools). 58 documents fail 60, 5 are blocked by 60 alone, 29 are DejaVu-dominant. The candidate fix is BASE14 dejavuserif->Verdana: measured in Google it moves 313 from 82.66% to 94.32% share@5px and 321 from 83.18% to 95.17% (page-wide ink, not just the max edge), and it is metric-defensible (Verdana/Arial 1.157 vs DejaVuSerif/Arial 1.151). It is NOT committed because it costs check 53 (which passes the face Google destroys and fails the face Google reproduces) AND because this box has no Verdana: fc-match resolves it to Noto Sans, 8% narrower than DejaVu Serif, so the LibreOffice leg would get worse and regress.py refuses. One w:rFonts string cannot serve two renderers with disjoint font catalogues - that decision is the next run's, and non-negotiable 1 already says Google is the truth.",
  "history": [
   {
-   "at": "19:41",
-   "how": "forced",
-   "plan": ""
-  },
-  {
    "at": "19:42",
    "how": "forced",
    "plan": ""
@@ -378,6 +373,11 @@
   },
   {
    "at": "20:17",
+   "how": "forced",
+   "plan": ""
+  },
+  {
+   "at": "23:42",
    "how": "forced",
    "plan": ""
   }
@@ -629,7 +629,15 @@
  "plan": "",
  "run": {
   "started": "22:59",
-  "ended": null,
-  "ended_how": null
- }
+  "ended": "23:42",
+  "ended_how": "forced"
+ },
+ "needs_human": [
+  {
+   "at": "23:42",
+   "what": "engine fingerprint moved under this run",
+   "tried": "b8447c4a (another run's TxtWriter commit) landed on main during this run's rebase; app/ in this tree is clean (0 modified) and no engine change was made or kept here",
+   "change": "the release guard compares the run's start fingerprint to the tree, so a rebase onto another run's engine commit reads as this run's unmeasured change - compare app/src against the run's start commit, not the compiled fingerprint"
+  }
+ ]
 }

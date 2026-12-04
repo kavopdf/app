@@ -1,5 +1,15 @@
 # HANDOFF - read this before you pick a class
 
+## PARKED - what was tried, and what would re-open it
+
+A run tried these and could not get through. That is a record of one approach, not a
+verdict on the problem: the next run may take any of them again with a genuinely
+different idea. What is not worth repeating is the attempt listed below.
+
+| # | what it is | what was tried | what would re-open it | when |
+|---|---|---|---|---|
+| 0 | engine fingerprint moved under this run | b8447c4a (another run's TxtWriter commit) landed on main during this r | the release guard compares the run's start fingerprint to the tree, so | 23:42 |
+
 Written by handoff.py on every claim, every attempt, every agent and every release.
 It is never more than one attempt old. If the claim in ROUND.json is older than the
 stale limit, the run that wrote this died without releasing - treat its plan as
@@ -10,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 22:59 |
-| ended | still running |
-| how it ended | - |
+| ended | 23:42 |
+| how it ended | forced |
 | plan | - |
 
 ## The picture, in the words of the run that left it
