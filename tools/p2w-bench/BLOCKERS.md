@@ -361,3 +361,33 @@ calls, ids from HEALTH-BRIEF's table:
 
 No stage was stopped, so none was needed. That is a missing tool stated plainly, not a decision a person has
 to make.
+
+## 04 Dec 06:04 IST watchdog - nothing stopped, but the trend row did not move
+
+`health.py --stalled` exits 0. Nothing is stopped: measure-google `done` 244 of 244 (age 9.0 h), matrix
+`done` 244 of 244 (age 8.3 h, 241 of 244 results on the engine in the tree), classify `superseded`
+(age 7.5 h), fix `moving` with 9 attempts in 3 h (age 0.4 h), txt `moving` 220 clean of 236 measured,
+16 failing (age 0.4 h, inputs 24.6 h old). `round.py --phase` is `fix`, round 1 of 3, so STEP 4 C has
+nothing to reopen.
+
+**The trend row did not move, and the fixer's attempt count beside it is 9 in 3 h.** `progress.py`
+appended 2026-12-04 as docx open 136, txt failing 16, google 236, google clean 60 - identical to
+2026-12-03 in every column. That is one unchanged day, not the three-day signal the brief describes, so
+nothing is parked and STEP 5's 24-hour test is not met. It is written down now so that a second and
+third flat row are recognised as a trend instead of a coincidence.
+
+**Why the flat row is not evidence of a wedged slot.** The slot was claimed at 00:32:33 UTC by commit
+`dead4495`, about five minutes before this pass, and the fixer's last beat is 00:14:19 UTC. The :50 and
+:10 pair is intact and one of them is working the round. Claim age read from a clone has been mistaken
+for a dead run three times in this repository, so STEP 4 D was not invoked and no slot was released.
+
+**This watchdog has no `cron` tool** in its declared tool list, so a paused or zombie cron cannot be
+moved by automation. The exact calls, ids from HEALTH-BRIEF's table:
+
+    cron(action="list")
+    cron(action="pause",  cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+Nothing this pass needed them, because no stage is stopped. This is a missing tool stated plainly, not a
+decision a person has to make - and it means the two faults `health.py` cannot see, a cron enabled but
+not firing and a cron left paused, are unobserved by this run every time it is the only thing watching.

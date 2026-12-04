@@ -1,31 +1,61 @@
-## Watchdog, 04 Dec 03:01 IST - nothing is stopped
+# P2W Watchdog - Run Report
 
-health.py --stalled exits 0. Every stage is done or moving.
+**04 Dec 2026 · 06:09 IST**
+
+> Nothing is stopped.
+
+## Stages
+
 
 | stage | state | progress | age |
-|---|---|---|---|
-| measure-google | done | 244 of 244 | 5.9 h |
-| matrix | done | 244 of 244 | 5.2 h |
-| classify | superseded | | 4.5 h |
-| fix | moving | 5 attempt(s) in 3 h | 0.4 h |
-| txt | moving | 220 clean, 16 failing | 3.7 h |
-
-The matrix row carries its standing note: 241 of 244 results carry the engine in the tree, and the rest are re-measured by gverify.py --lo-stale. That is a measurement gap, not a stopped stage.
+|:--|:--|--:|--:|
+| measure-google | done | 244 of 244 | 9.0 h |
+| matrix | done | 244 of 244 (241 on the engine in the tree) | 8.3 h |
+| classify | superseded |  | 7.6 h |
+| fix | moving | 9 attempt(s) in 3 h | 0.4 h |
+| txt | moving | 220 clean, 16 failing | 0.4 h |
 
 ## Trend
 
-Today's row is 2026-12-03: docx open 136 of 244, txt failing 16 of 244, google 236, google clean 60. progress.py found the row already present and appended nothing, so there is no new row to commit.
+| | 2026-12-03 | 2026-12-04 | |
+|:--|--:|--:|:--|
+| .docx open | 136 | **136** | no change |
+| .txt failing | 16 | **16** | no change |
+| Google measured | 236 | **236** | no change |
+| Google clean | 60 | **60** | no change |
 
-## Round
+## What this pass did
 
-round.py --phase prints fix.
+* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
+* Nothing needed moving.
 
-## Crons
 
-This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. No cron was recreated by this run, and no id changed. The calls I would have made, ids from HEALTH-BRIEF's table and never from memory: cron list; then pause and resume on cron id 01M7Y5WNJ9E0N78KRHX2TRJGQ6, the fixer at :50.
+## The one thing worth a second look
 
-Nothing this pass needed them. The fixer slot is claimed and its age is under an hour, so it is not a dead run holding the slot, and STEP 4 D does not apply. STEP 4 C does not apply either: the phase is fix, not a finished phase with documents still failing.
+The trend row did not move. 2026-12-04 is identical to 2026-12-03 in all four columns, and the fixer's
+attempt count beside it is 9 in 3 h. That is one flat day, not the three-day signal the brief treats as a
+stall, so nothing was parked and no approach was replaced - but it is now written into BLOCKERS.md so
+that a second and third flat row are read as a trend rather than a coincidence.
 
-## What this run did
+The flat row is not a wedged slot. The fixer claimed the slot at 00:32 UTC, minutes before this pass, and
+its last beat was 00:14 UTC. Claim age read from a clone has been mistaken for a dead run three times in
+this repository, so no slot was released and nothing was recreated.
 
-Read the evidence, appended no trend row because one already exists for the date, released no claim, recreated no cron, and changed nothing under the engine.
+## This watchdog has no cron tool
+
+The declared tool list for this run contains no cron tool. A paused or zombie cron therefore cannot be
+moved by automation, and the two faults health.py cannot see - a cron enabled but not firing, and a cron
+left paused - go unobserved every time this is the only thing watching. The calls that would have been
+made, ids from the brief's table:
+
+    cron(action="list")
+    cron(action="pause",  cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+Nothing this pass needed them, because no stage is stopped. This is a missing tool stated plainly, not a
+decision a person has to make.
+
+## What was not touched
+
+No cron was recreated and no cron id changed. round.py --phase is fix, so the reopen had nothing to reopen. The fixer slot is held by a live run, so it was not released. No engine file, no
+verifier and no past trend row was edited.

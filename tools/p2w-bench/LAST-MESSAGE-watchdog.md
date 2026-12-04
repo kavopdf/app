@@ -1,42 +1,61 @@
 # P2W Watchdog - Run Report
 
-**03 Dec 2026 · 18:11 IST**
+**04 Dec 2026 · 06:09 IST**
 
 > Nothing is stopped.
 
 ## Stages
 
-> **Today's row is stale** - google_clean: committed row says 54, the data says 60. The trend below is the committed row; the data has moved.
-
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 2.6 h |
-| matrix | done | 244 of 244 (240 on the engine in the tree) | 8.3 h |
-| classify | superseded |  | 1.6 h |
-| fix | moving | 4 attempt(s) in 3 h | 0.1 h |
-| txt | moving | 220 clean, 16 failing | 1.3 h |
+| measure-google | done | 244 of 244 | 9.0 h |
+| matrix | done | 244 of 244 (241 on the engine in the tree) | 8.3 h |
+| classify | superseded |  | 7.6 h |
+| fix | moving | 9 attempt(s) in 3 h | 0.4 h |
+| txt | moving | 220 clean, 16 failing | 0.4 h |
 
 ## Trend
 
-| | 2026-12-02 | 2026-12-03 | |
+| | 2026-12-03 | 2026-12-04 | |
 |:--|--:|--:|:--|
-| .docx open | 116 | **136** | +20 |
-| .txt failing | 3 | **16** | +13 |
-| Google measured | 206 | **236** | +30 |
-| Google clean | 52 | **54** | +2 |
+| .docx open | 136 | **136** | no change |
+| .txt failing | 16 | **16** | no change |
+| Google measured | 236 | **236** | no change |
+| Google clean | 60 | **60** | no change |
 
 ## What this pass did
 
-The fix stage read stopped when this run opened: a claim held, no beacon for longer than the window round.py waits, and the verdict LIKELY DEAD. I pulled again before acting and the state was unchanged, so I force-released the claim.
+* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
+* Nothing needed moving.
 
-That was wrong, and the next pull proved it. The run was alive in its own sandbox, recorded two more attempts and released the slot itself minutes later. Its beacons had never reached my clone, because a fixer works in its own sandbox and a beat only lands in the repository when the run commits. What my clone showed was the previous slot's record, not a dead run.
 
-So I dropped my own release and kept the live run's state instead of pushing over it, and I corrected the entry I had written rather than leaving a record that says the claim was dead. The rule that comes out of it is now in HEALTH-BRIEF.md: a claim age read from a clone is a lower bound on silence, never evidence of death, and a force release on age alone can only strip a working run. The evidence of a wedged slot is a missed fire, with the fixer fire and the relay fire both passed and the claim still set.
+## The one thing worth a second look
 
-Nothing else needed moving. The phase is fix, so there was nothing to reopen. Today's trend row already existed; it was not appended to and not edited.
+The trend row did not move. 2026-12-04 is identical to 2026-12-03 in all four columns, and the fixer's
+attempt count beside it is 9 in 3 h. That is one flat day, not the three-day signal the brief treats as a
+stall, so nothing was parked and no approach was replaced - but it is now written into BLOCKERS.md so
+that a second and third flat row are read as a trend rather than a coincidence.
 
-One thing I cannot read from this slot: whether the fixer and its relay are firing, paused or blocked. This watchdog has no cron tool. The exact calls I would have made are in BLOCKERS.md with the ids from HEALTH-BRIEF's table.
+The flat row is not a wedged slot. The fixer claimed the slot at 00:32 UTC, minutes before this pass, and
+its last beat was 00:14 UTC. Claim age read from a clone has been mistaken for a dead run three times in
+this repository, so no slot was released and nothing was recreated.
 
-One instrument note, not a stall: the generator warns that today's committed trend row understates Google clean against the data, and a past row may not be edited, so the row stands and the warning is recorded in BLOCKERS.md.
+## This watchdog has no cron tool
 
+The declared tool list for this run contains no cron tool. A paused or zombie cron therefore cannot be
+moved by automation, and the two faults health.py cannot see - a cron enabled but not firing, and a cron
+left paused - go unobserved every time this is the only thing watching. The calls that would have been
+made, ids from the brief's table:
+
+    cron(action="list")
+    cron(action="pause",  cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+Nothing this pass needed them, because no stage is stopped. This is a missing tool stated plainly, not a
+decision a person has to make.
+
+## What was not touched
+
+No cron was recreated and no cron id changed. round.py --phase is fix, so the reopen had nothing to reopen. The fixer slot is held by a live run, so it was not released. No engine file, no
+verifier and no past trend row was edited.
