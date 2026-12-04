@@ -20,14 +20,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 5 item(s) you can close - run pending.py and take them in its order before the class below. Land nothing new before measuring what 60 now closes at corpus scale. The face-substitution guard in verify_google.py (commit a234812c) took 302, 316, 321 and 370 to CLEAN in Google and cleared 60 on 335, 340, 317, 343 as well - SEVEN documents, measured on the engine's own output, not a probe. It refuses 313 and 301 (their ArialMT groups span 0.803-1.091, not one ratio) and those two are the reason to believe it. NEXT: run the ratchet - attempt.py --class 60_text_column_right_edge --ratchet <docs> - because the guard has never been seen at corpus scale, and re-measure the remaining 60-failing documents (313, 301) plus any of the 227 rows still on the old engine that carry 60. CORRECTION TO THE PREVIOUS HANDOFF: it says '60 is CLOSED - the face rename is a regression - do not reopen it'. The RENAME is still a regression and still closed; the INSTRUMENT is not the rename, and the instrument was wrong: it charged the document for a typeface Google substituted. Do not revert the guard. Its refutation is also measured: word/fontTable.xml declaring DejaVuSerif (family roman, panose1) plus its content-type and rels entries renders the identical ArialMT face list and the identical -68.13 pt, so no .docx construct stops the substitution. SEE FINDINGS/60-FACE-SUBSTITUTION-NOT-COLUMN-MOVE-04DEC-fixer.md.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 3 item(s) you can close - run pending.py and take them in its order before the class below. Land nothing new before measuring what 60 now closes at corpus scale. The face-substitution guard in verify_google.py (commit a234812c) took 302, 316, 321 and 370 to CLEAN in Google and cleared 60 on 335, 340, 317, 343 as well - SEVEN documents, measured on the engine's own output, not a probe. It refuses 313 and 301 (their ArialMT groups span 0.803-1.091, not one ratio) and those two are the reason to believe it. NEXT: run the ratchet - attempt.py --class 60_text_column_right_edge --ratchet <docs> - because the guard has never been seen at corpus scale, and re-measure the remaining 60-failing documents (313, 301) plus any of the 227 rows still on the old engine that carry 60. CORRECTION TO THE PREVIOUS HANDOFF: it says '60 is CLOSED - the face rename is a regression - do not reopen it'. The RENAME is still a regression and still closed; the INSTRUMENT is not the rename, and the instrument was wrong: it charged the document for a typeface Google substituted. Do not revert the guard. Its refutation is also measured: word/fontTable.xml declaring DejaVuSerif (family roman, panose1) plus its content-type and rels entries renders the identical ArialMT face list and the identical -68.13 pt, so no .docx construct stops the substitution. SEE FINDINGS/60-FACE-SUBSTITUTION-NOT-COLUMN-MOVE-04DEC-fixer.md.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| carrA-01 | carrier-merge | A | why the corpus run loses the merge write on 65 and 69 | 20:37 | 20:29 | landed | FINDINGS/CARRIER-MERGE-KEY-CANNOT-SEE-THE-POST-PROCESSOR-03DEC-agent.md |
-| 18_dB-02 | 18_displacement | B | what structural mechanism causes med_dy across 122 documents | 20:37 | 20:41 | landed | FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md |
 | 18_dA-03 | 18_displacement | A | is r<keepRows the bug in the row-pitch guard, and what does rowTw cove | 23:30 | 23:20 | landed | FINDINGS/18_displacement-ROW-FILL-SPENT-BELOW-THE-TEXT-04DEC-fixer.md |
 | 18_dB-03 | 18_displacement | B | what the Google store holds for the 14 docs failing only 18_displaceme | 23:30 | 23:20 | landed | FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md |
 | 18_dA-04 | 18_displacement | A | is r<keepRows the bug in the row-pitch guard and what does rowTw cover | 23:36 | 23:20 | running |  |
@@ -50,17 +48,14 @@ unfinished work, not as a result.
 | armcB-01 | armc-google | B | which of the 33 one-check-from-clean documents would Arm C (cell-fill  | 08:30 | 08:55 | landed | tools/p2w-bench/FINDINGS/armcB-01-GOOGLE-CENSUS-OF-ARMC-04DEC-agentB.md |
 | 60_tright-edge verdict-01 | 60_text_column_right_edge | right-edge verdict | is 60_text_column_right_edge an engine defect or an instrument false p | 09:32 | a verdict with the exact file:line evidence and a patch or a measurement | running |  |
 | 18_done-check census-01 | 18_displacement | one-check census | which of the two known 18_displacement mechanisms each one-check docum | 09:32 | a ranked table naming the single construct that closes the most documents | running |  |
+| 18_dcarrA-02 landing plan-01 | 18_displacement | carrA-02 landing plan | what does the carrier-merge patch change, and which corpus documents b | 12:21 | a landing plan with the clean-document count | landed | carrA-02-LANDS-ZERO-CLEAN-DOCUMENTS-04DEC-agent.md |
+| 18_dsub-construct split-01 | 18_displacement | sub-construct split | split the 119-document 18 population into sub-constructs, each with a  | 12:21 | a ranked lever table naming the next document to attempt | landed | 18-FAILING-DOCUMENTS-CENSUS-119-04DEC-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:35` agent deployed: 60_text_column_right_edge / A - does a right-aligned w:tabs tab stop move the drawn right edge in Google on impo
-- `04:35` agent deployed: 60_text_column_right_edge / B - which declared family makes a line end at the source's x, and what does Google s
-- `04:35` agent landed: 60_tA-01 /  -> FINDINGS/RIGHT-TAB-STOP-INERT-04DEC-agentA.md
-- `04:35` agent landed: 60_tB-02 /  -> FINDINGS/GOOGLE-FACE-SUBSTITUTION-MAP-04DEC-agentB.md
-- `04:36` attempt 39 on 60_text_column_right_edge -> lead (0/5 moved)
 - `05:32` attempt 40 on 60_text_column_right_edge -> lead
 - `05:36` attempt 225 on 18_displacement -> lead
 - `05:43` attempt 226 on 18_displacement -> lead
@@ -81,6 +76,11 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `10:24` attempt 234 on 18_displacement -> lead
 - `10:27` attempt 44 on 60_text_column_right_edge -> kept
 - `11:32` attempt 235 on 18_displacement -> partial
+- `12:18` attempt 236 on 18_displacement -> lead
+- `12:21` agent deployed: 18_displacement / carrA-02 landing plan - what does the carrier-merge patch change, and which corpus documents become CLEA
+- `12:21` agent deployed: 18_displacement / sub-construct split - split the 119-document 18 population into sub-constructs, each with a lever and 
+- `12:21` agent landed: 18_displacement / carrA-02 landing plan -> carrA-02-LANDS-ZERO-CLEAN-DOCUMENTS-04DEC-agent.md
+- `12:21` agent landed: 18_displacement / sub-construct split -> 18-FAILING-DOCUMENTS-CENSUS-119-04DEC-agent.md
 
 ## Where the rest of the state lives
 

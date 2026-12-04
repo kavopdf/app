@@ -4498,3 +4498,19 @@
 {"t": 1796366725.3286197, "ist": "12:15:25", "ev": "beat", "d": "Google probe: foot-room 30tw on 341 and bus-timetable"}
 {"t": 1796366875.7502437, "ist": "12:17:55", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796366887.7186124, "ist": "12:18:07", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796366890.3221302, "ist": "12:18:10", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1796366890.4323406, "ist": "12:18:10", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796366890.5251563, "ist": "12:18:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796366891.2217112, "ist": "12:18:11", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796367083.883322, "ist": "12:21:23", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796367084.018983, "ist": "12:21:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796367084.7623115, "ist": "12:21:24", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796367084.8878279, "ist": "12:21:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796367087.5606003, "ist": "12:21:27", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796367087.6971066, "ist": "12:21:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796367088.3910503, "ist": "12:21:28", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796367088.5263476, "ist": "12:21:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796367110.7468338, "ist": "12:21:50", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796367113.5897565, "ist": "12:21:53", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796367114.0174234, "ist": "12:21:54", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796367116.6911874, "ist": "12:21:56", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
