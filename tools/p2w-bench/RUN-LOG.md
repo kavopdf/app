@@ -198,3 +198,4 @@
 | 04 Dec 17:22 | fixer | attempt t01_word_accuracy -> lead (0/? moved) |
 | 04 Dec 17:43 | fixer | attempt t01_word_accuracy -> lead (1/? moved) |
 | 04 Dec 17:45 | fixer | attempt t01_word_accuracy -> lead (1/? moved) |
+| 04 Dec 17:10 | baseline | slot claimed - baseline running |
