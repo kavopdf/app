@@ -160,11 +160,28 @@ def read_txt():
 
 def answer(rows):
     """The answer, or a refusal. Returns (ok, payload) where payload carries why when ok is False."""
-    # RULE 1 - a half-written store is not a smaller store.
-    # name the FILE, not the record: a mid-write record has no name field either, and
-    # "(unnamed)" five times told the reader nothing about which measurement was in flight.
+    # RULE 1 - a record that carries a VERDICT is scored, whatever its metadata says.
+    #
+    # THIS USED TO KEY ON `status` AND `at` ALONE, AND THAT WAS WRONG. Measured 04 Dec: 49 records
+    # carry a complete `failed` list and a `total` but no `status` and no `at` - committed that way
+    # at 13:04. Treating them as unmeasured made this tool refuse and made a partial read of 54 look
+    # like the answer, when the store says 68 (54 scored + 14 clean among those 49). A missing
+    # `status` is missing METADATA, not a missing measurement.
+    #
+    # So a record is scored when it carries a `failed` list and a positive `total`, and the refusal
+    # is reserved for a row that carries neither - a row with genuinely no verdict.
+    def _scored(r):
+        return isinstance(r.get("failed"), list) and (r.get("total") or 0) > 0
+
+    # A PAGE-COUNT REFUSAL IS A FINISHED STATE, NOT A HALF-WRITTEN ONE. The document drew the wrong
+    # number of pages, so it could not be compared line by line - that is a verdict about the
+    # document, and gverify writes it deliberately. Measured 04 Dec: 8 records carry exactly that
+    # status. Treating them as "being written" made this tool refuse a store that was complete.
+    def _refused(r):
+        return (r.get("status") or "") == "page_count_refused"
+
     blank = [r.get("_file") or r.get("name") or "(unnamed)" for r in rows
-             if not r.get("at") or not r.get("status")]
+             if not _scored(r) and not _refused(r)]
     if blank:
         return False, {
             "refused": "the store is being written right now - %d record(s) have no timestamp or "
@@ -176,8 +193,8 @@ def answer(rows):
                           "print a number that is about to change.",
         }
 
-    scored = [r for r in rows if r.get("status") == "ok"]
-    refused = [r for r in rows if r.get("status") != "ok"]
+    scored = [r for r in rows if _scored(r)]
+    refused = [r for r in rows if not _scored(r)]      # refused + anything else without a verdict
     if not scored:
         return False, {"refused": "no record carries a scored verdict yet",
                        "why": "nothing has been measured on any engine",

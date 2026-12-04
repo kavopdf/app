@@ -358,13 +358,15 @@ def _google_store():
     try:
         for _f in _glob.glob(os.path.join(HERE, "..", "..", "benchmarks", "gverify", "*.json")):
             _j = json.load(open(_f, encoding="utf-8"))
-            # AN INCOMPLETE RECORD IS NOT A VERDICT. Measured 04 Dec: 10_stamp_as_image and
-            # 16_right_aligned_amounts_txtpos carry passed 42/42 and failed [] but `status` and `at`
-            # are both null - the record was half-written. Reading `failed: []` alone closed them as
-            # clean and took two documents off the work list on a file that had not finished being
-            # written. A refusal and a half-written row are both "no verdict", and these dicts only
-            # carry verdicts.
-            if _j.get("status") != "ok" or not _j.get("at"):
+            # A VERDICT IS A `failed` LIST AND A `total`, NOT A `status` FIELD. This first keyed on
+            # status and at, then on status alone - both wrong. Measured 04 Dec: 49 records carry a
+            # complete failed list and a total but no status and no at, committed that way at 13:04;
+            # 14 of them are clean. Requiring a status dropped all 49 and the Google check went
+            # blind on a sixth of the corpus. A page-count refusal is a finished state and carries
+            # no verdict, so it is skipped; anything else without a failed list is not a verdict.
+            if (r_status := (_j.get("status") or "")) == "page_count_refused":
+                continue
+            if not isinstance(_j.get("failed"), list) or not (_j.get("total") or 0) > 0:
                 continue
             gv[os.path.basename(_f)[:-5]] = _j
     except Exception:
@@ -589,13 +591,15 @@ def collect():
         import glob as _glob
         for _f in _glob.glob(os.path.join(HERE, "..", "..", "benchmarks", "gverify", "*.json")):
             _j = json.load(open(_f, encoding="utf-8"))
-            # AN INCOMPLETE RECORD IS NOT A VERDICT. Measured 04 Dec: 10_stamp_as_image and
-            # 16_right_aligned_amounts_txtpos carry passed 42/42 and failed [] but `status` and `at`
-            # are both null - the record was half-written. Reading `failed: []` alone closed them as
-            # clean and took two documents off the work list on a file that had not finished being
-            # written. A refusal and a half-written row are both "no verdict", and these dicts only
-            # carry verdicts.
-            if _j.get("status") != "ok" or not _j.get("at"):
+            # A VERDICT IS A `failed` LIST AND A `total`, NOT A `status` FIELD. This first keyed on
+            # status and at, then on status alone - both wrong. Measured 04 Dec: 49 records carry a
+            # complete failed list and a total but no status and no at, committed that way at 13:04;
+            # 14 of them are clean. Requiring a status dropped all 49 and the Google check went
+            # blind on a sixth of the corpus. A page-count refusal is a finished state and carries
+            # no verdict, so it is skipped; anything else without a failed list is not a verdict.
+            if (r_status := (_j.get("status") or "")) == "page_count_refused":
+                continue
+            if not isinstance(_j.get("failed"), list) or not (_j.get("total") or 0) > 0:
                 continue
             _gv[os.path.basename(_f)[:-5]] = _j
     except Exception:
@@ -778,13 +782,15 @@ def collect():
         import glob as _g2
         for _f in _g2.glob(os.path.join(HERE, "..", "..", "benchmarks", "gverify", "*.json")):
             _j = json.load(open(_f, encoding="utf-8"))
-            # AN INCOMPLETE RECORD IS NOT A VERDICT. Measured 04 Dec: 10_stamp_as_image and
-            # 16_right_aligned_amounts_txtpos carry passed 42/42 and failed [] but `status` and `at`
-            # are both null - the record was half-written. Reading `failed: []` alone closed them as
-            # clean and took two documents off the work list on a file that had not finished being
-            # written. A refusal and a half-written row are both "no verdict", and these dicts only
-            # carry verdicts.
-            if _j.get("status") != "ok" or not _j.get("at"):
+            # A VERDICT IS A `failed` LIST AND A `total`, NOT A `status` FIELD. This first keyed on
+            # status and at, then on status alone - both wrong. Measured 04 Dec: 49 records carry a
+            # complete failed list and a total but no status and no at, committed that way at 13:04;
+            # 14 of them are clean. Requiring a status dropped all 49 and the Google check went
+            # blind on a sixth of the corpus. A page-count refusal is a finished state and carries
+            # no verdict, so it is skipped; anything else without a failed list is not a verdict.
+            if (r_status := (_j.get("status") or "")) == "page_count_refused":
+                continue
+            if not isinstance(_j.get("failed"), list) or not (_j.get("total") or 0) > 0:
                 continue
             _gv[os.path.basename(_f)[:-5]] = _j
     except Exception:
