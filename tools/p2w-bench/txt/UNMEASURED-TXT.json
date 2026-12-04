@@ -1,18 +1,27 @@
 {
  "counts": {
-  "baseline_not_scored": [],
-  "clean": 210,
-  "failing": 4,
-  "in_baseline": 214,
-  "in_marks": 214,
-  "scored": 214,
+  "baseline_not_scored": [
+   "hand-note-mixed-03",
+   "hand-note-plain-02",
+   "hand-note-ruled-01",
+   "hand-note-stamp-04",
+   "scan-form-clean-05",
+   "scan-form-shadow-06",
+   "scan-receipt-07",
+   "scan-tilted-08"
+  ],
+  "clean": 220,
+  "failing": 16,
+  "in_baseline": 244,
+  "in_marks": 244,
+  "scored": 236,
   "scored_not_in_baseline": [],
   "scored_not_in_marks": []
  },
  "instrument": {
   "checks": 12,
   "error": "",
-  "sha": "6816a65da518",
+  "sha": "6e5ba198cf36",
   "tool": "verify_txt.py"
  }
 }

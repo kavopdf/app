@@ -2,7 +2,7 @@ document,applicable,passed,failed,abstained,failed_ids,cause,baseline_failed
 01_stamp_rotated_15deg_upright,10,10,0,2,,clean,0
 02_stamp_rotated_15deg_upleft,9,9,0,3,,clean,0
 03_stamp_vertical_90deg,10,10,0,2,,clean,0
-041122-Account_Opening_Form,10,7,3,2,t06_encoding t09_page_furniture t12_word_invention,3 checks,3
+041122-Account_Opening_Form,10,8,2,2,t06_encoding t09_page_furniture,t06_encoding + t09_page_furniture,2
 04_stamp_180deg_upside_down,10,10,0,2,,clean,0
 05_round_company_seal_curved_text,9,9,0,3,,clean,0
 06_rect_paid_stamp_red_transparent,10,10,0,2,,clean,0
@@ -135,7 +135,7 @@ document,applicable,passed,failed,abstained,failed_ids,cause,baseline_failed
 58_header_rule_footer_rule,10,10,0,2,,clean,0
 59_landscape_mixed_portrait,10,10,0,2,,clean,0
 600_reviewed_invoice_with_annotations,8,8,0,4,,clean,0
-601_fillable_admission_form,7,6,1,5,t01_word_accuracy,t01_word_accuracy,1
+601_fillable_admission_form,7,7,0,5,,clean,0
 602_bookmarked_annual_report,9,9,0,3,,clean,0
 60_page_border,9,9,0,3,,clean,0
 61_two_col_abstract_spanning,9,9,0,3,,clean,0
@@ -158,7 +158,7 @@ document,applicable,passed,failed,abstained,failed_ids,cause,baseline_failed
 78_mixed_english_devanagari_line,9,9,0,3,,clean,0
 79_inr_indian_digit_grouping_table,10,10,0,2,,clean,0
 80_gstin_pan_cin_ifsc_table,9,9,0,3,,clean,0
-Account_Opening_Form_Fillable_filled,10,7,3,2,t06_encoding t09_page_furniture t12_word_invention,3 checks,3
+Account_Opening_Form_Fillable_filled,10,8,2,2,t06_encoding t09_page_furniture,t06_encoding + t09_page_furniture,2
 Prakashan_Print_Fidelity_Handbook,11,7,4,1,t01_word_accuracy t03_symbols t07_symbol_counts t12_word_invention,4 checks,4
 academic-paper-ieee-2col-abstract,10,10,0,2,,clean,0
 admission-form-labels-left-boxes-right,9,9,0,3,,clean,0
@@ -172,8 +172,18 @@ boq-horizontal-rules-only,10,10,0,2,,clean,0
 boq-tender-bill-of-quantities,10,10,0,2,,clean,0
 brochure-3col-with-sidebar-box,9,9,0,3,,clean,0
 bus-timetable-station-left-times-right,9,9,0,3,,clean,0
+checkbox-acroform-08,7,7,0,5,,clean,0
+checkbox-blank-05,7,7,0,5,,clean,0
+checkbox-mixed-07,9,9,0,3,,clean,0
+checkbox-ticked-06,9,9,0,3,,clean,0
 delivery-challan,10,10,0,2,,clean,0
 electricity-bill,10,10,0,2,,clean,0
+eq-display-02,9,6,3,3,t01_word_accuracy t02_position t04_structure,3 checks,3
+eq-fraction-03,9,9,0,3,,clean,0
+eq-inline-01,8,3,5,4,t01_word_accuracy t02_position t04_structure t07_symbol_counts t12_word_invention,5 checks,5
+eq-integral-04,9,4,5,3,t01_word_accuracy t02_position t07_symbol_counts t08_line_order t12_word_invention,5 checks,5
+eq-matrix-05,9,6,3,3,t01_word_accuracy t07_symbol_counts t12_word_invention,3 checks,3
+eq-mixed-06,9,5,4,3,t01_word_accuracy t04_structure t07_symbol_counts t12_word_invention,4 checks,4
 eway-bill,10,10,0,2,,clean,0
 form16-part-b,11,11,0,1,,clean,0
 gst-invoice-3line-items,10,10,0,2,,clean,0
@@ -185,6 +195,10 @@ invoice-line-items-qty-rate-amount,10,10,0,2,,clean,0
 itr-computation-with-slab-table,10,10,0,2,,clean,0
 journal-2col-with-footnotes,9,9,0,3,,clean,0
 landscape-page-inside-portrait-document,11,11,0,1,,clean,0
+legal-indian-court-03,8,8,0,4,,clean,0
+legal-lineno-table-04,7,7,0,5,,clean,0
+legal-pleading-us-01,8,8,0,4,,clean,0
+legal-pleading-us-02,8,7,1,4,t08_line_order,t08_line_order,1
 magazine-2col-pullquote-spanning,9,9,0,3,,clean,0
 marksheet-subject-left-marks-right,9,9,0,3,,clean,0
 marksheet-university-consolidated,10,10,0,2,,clean,0
@@ -204,6 +218,14 @@ question-paper-marks-right-margin,9,9,0,3,,clean,0
 report-2col-table-spanning-both-columns,9,9,0,3,,clean,0
 salary-slip-corporate,10,10,0,2,,clean,0
 salary-slip-factory-wages,10,10,0,2,,clean,0
+script-bengali-02,9,7,2,3,t01_word_accuracy t07_symbol_counts,t01_word_accuracy + t07_symbol_counts,2
+script-devanagari-heavy-08,9,7,2,3,t01_word_accuracy t07_symbol_counts,t01_word_accuracy + t07_symbol_counts,2
+script-gujarati-04,10,8,2,2,t01_word_accuracy t07_symbol_counts,t01_word_accuracy + t07_symbol_counts,2
+script-kannada-05,8,6,2,4,t01_word_accuracy t07_symbol_counts,t01_word_accuracy + t07_symbol_counts,2
+script-malayalam-06,8,5,3,4,t01_word_accuracy t04_structure t07_symbol_counts,3 checks,3
+script-mixed-indian-07,9,9,0,3,,clean,0
+script-tamil-01,9,7,2,3,t01_word_accuracy t07_symbol_counts,t01_word_accuracy + t07_symbol_counts,2
+script-telugu-03,8,4,4,4,t01_word_accuracy t02_position t07_symbol_counts t12_word_invention,4 checks,4
 table-across-page-break-repeated-header,12,12,0,0,,clean,0
 table-inside-two-column-page,10,10,0,2,,clean,0
 table-of-contents-dot-leaders,9,9,0,3,,clean,0

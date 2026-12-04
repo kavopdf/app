@@ -22,13 +22,12 @@
  },
  "041122-Account_Opening_Form": {
   "applicable": 10,
-  "baseline_failed": 3,
-  "cause": "3 checks",
-  "failed": 3,
+  "baseline_failed": 2,
+  "cause": "t06_encoding + t09_page_furniture",
+  "failed": 2,
   "failed_ids": [
    "t06_encoding",
-   "t09_page_furniture",
-   "t12_word_invention"
+   "t09_page_furniture"
   ]
  },
  "04_stamp_180deg_upside_down": {
@@ -957,12 +956,10 @@
  },
  "601_fillable_admission_form": {
   "applicable": 7,
-  "baseline_failed": 1,
-  "cause": "t01_word_accuracy",
-  "failed": 1,
-  "failed_ids": [
-   "t01_word_accuracy"
-  ]
+  "baseline_failed": 0,
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
  },
  "602_bookmarked_annual_report": {
   "applicable": 9,
@@ -1120,13 +1117,12 @@
  },
  "Account_Opening_Form_Fillable_filled": {
   "applicable": 10,
-  "baseline_failed": 3,
-  "cause": "3 checks",
-  "failed": 3,
+  "baseline_failed": 2,
+  "cause": "t06_encoding + t09_page_furniture",
+  "failed": 2,
   "failed_ids": [
    "t06_encoding",
-   "t09_page_furniture",
-   "t12_word_invention"
+   "t09_page_furniture"
   ]
  },
  "Prakashan_Print_Fidelity_Handbook": {
@@ -1225,6 +1221,34 @@
   "failed": 0,
   "failed_ids": []
  },
+ "checkbox-acroform-08": {
+  "applicable": 7,
+  "baseline_failed": 0,
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
+ },
+ "checkbox-blank-05": {
+  "applicable": 7,
+  "baseline_failed": 0,
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
+ },
+ "checkbox-mixed-07": {
+  "applicable": 9,
+  "baseline_failed": 0,
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
+ },
+ "checkbox-ticked-06": {
+  "applicable": 9,
+  "baseline_failed": 0,
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
+ },
  "delivery-challan": {
   "applicable": 10,
   "baseline_failed": 0,
@@ -1238,6 +1262,73 @@
   "cause": "clean",
   "failed": 0,
   "failed_ids": []
+ },
+ "eq-display-02": {
+  "applicable": 9,
+  "baseline_failed": 3,
+  "cause": "3 checks",
+  "failed": 3,
+  "failed_ids": [
+   "t01_word_accuracy",
+   "t02_position",
+   "t04_structure"
+  ]
+ },
+ "eq-fraction-03": {
+  "applicable": 9,
+  "baseline_failed": 0,
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
+ },
+ "eq-inline-01": {
+  "applicable": 8,
+  "baseline_failed": 5,
+  "cause": "5 checks",
+  "failed": 5,
+  "failed_ids": [
+   "t01_word_accuracy",
+   "t02_position",
+   "t04_structure",
+   "t07_symbol_counts",
+   "t12_word_invention"
+  ]
+ },
+ "eq-integral-04": {
+  "applicable": 9,
+  "baseline_failed": 5,
+  "cause": "5 checks",
+  "failed": 5,
+  "failed_ids": [
+   "t01_word_accuracy",
+   "t02_position",
+   "t07_symbol_counts",
+   "t08_line_order",
+   "t12_word_invention"
+  ]
+ },
+ "eq-matrix-05": {
+  "applicable": 9,
+  "baseline_failed": 3,
+  "cause": "3 checks",
+  "failed": 3,
+  "failed_ids": [
+   "t01_word_accuracy",
+   "t07_symbol_counts",
+   "t12_word_invention"
+  ]
+ },
+ "eq-mixed-06": {
+  "applicable": 9,
+  "baseline_failed": 4,
+  "cause": "4 checks",
+  "failed": 4,
+  "failed_ids": [
+   "t01_word_accuracy",
+   "t04_structure",
+   "t07_symbol_counts",
+   "t12_word_invention"
+  ]
  },
  "eway-bill": {
   "applicable": 10,
@@ -1315,6 +1406,36 @@
   "cause": "clean",
   "failed": 0,
   "failed_ids": []
+ },
+ "legal-indian-court-03": {
+  "applicable": 8,
+  "baseline_failed": 0,
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
+ },
+ "legal-lineno-table-04": {
+  "applicable": 7,
+  "baseline_failed": 0,
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
+ },
+ "legal-pleading-us-01": {
+  "applicable": 8,
+  "baseline_failed": 0,
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
+ },
+ "legal-pleading-us-02": {
+  "applicable": 8,
+  "baseline_failed": 1,
+  "cause": "t08_line_order",
+  "failed": 1,
+  "failed_ids": [
+   "t08_line_order"
+  ]
  },
  "magazine-2col-pullquote-spanning": {
   "applicable": 9,
@@ -1448,6 +1569,86 @@
   "cause": "clean",
   "failed": 0,
   "failed_ids": []
+ },
+ "script-bengali-02": {
+  "applicable": 9,
+  "baseline_failed": 2,
+  "cause": "t01_word_accuracy + t07_symbol_counts",
+  "failed": 2,
+  "failed_ids": [
+   "t01_word_accuracy",
+   "t07_symbol_counts"
+  ]
+ },
+ "script-devanagari-heavy-08": {
+  "applicable": 9,
+  "baseline_failed": 2,
+  "cause": "t01_word_accuracy + t07_symbol_counts",
+  "failed": 2,
+  "failed_ids": [
+   "t01_word_accuracy",
+   "t07_symbol_counts"
+  ]
+ },
+ "script-gujarati-04": {
+  "applicable": 10,
+  "baseline_failed": 2,
+  "cause": "t01_word_accuracy + t07_symbol_counts",
+  "failed": 2,
+  "failed_ids": [
+   "t01_word_accuracy",
+   "t07_symbol_counts"
+  ]
+ },
+ "script-kannada-05": {
+  "applicable": 8,
+  "baseline_failed": 2,
+  "cause": "t01_word_accuracy + t07_symbol_counts",
+  "failed": 2,
+  "failed_ids": [
+   "t01_word_accuracy",
+   "t07_symbol_counts"
+  ]
+ },
+ "script-malayalam-06": {
+  "applicable": 8,
+  "baseline_failed": 3,
+  "cause": "3 checks",
+  "failed": 3,
+  "failed_ids": [
+   "t01_word_accuracy",
+   "t04_structure",
+   "t07_symbol_counts"
+  ]
+ },
+ "script-mixed-indian-07": {
+  "applicable": 9,
+  "baseline_failed": 0,
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
+ },
+ "script-tamil-01": {
+  "applicable": 9,
+  "baseline_failed": 2,
+  "cause": "t01_word_accuracy + t07_symbol_counts",
+  "failed": 2,
+  "failed_ids": [
+   "t01_word_accuracy",
+   "t07_symbol_counts"
+  ]
+ },
+ "script-telugu-03": {
+  "applicable": 8,
+  "baseline_failed": 4,
+  "cause": "4 checks",
+  "failed": 4,
+  "failed_ids": [
+   "t01_word_accuracy",
+   "t02_position",
+   "t07_symbol_counts",
+   "t12_word_invention"
+  ]
  },
  "table-across-page-break-repeated-header": {
   "applicable": 12,

@@ -261,6 +261,53 @@ def main(argv):
                 print("  %-44s %8s -> %-5s  %s" % (doc[:44], c[6], new_status, new_note))
         out.append(newrow)
 
+    # A DOCUMENT ADDED TO THE CORPUS AFTER THE CLASS FILE WAS WRITTEN NEVER GOT A ROW, AND THIS
+    # TOOL COULD NOT GIVE IT ONE. The loop above rewrites rows that already exist; it skips
+    # everything else, so a scored document with no row was silently absent for ever. Measured
+    # 04 Dec: RANKING.csv had grown to 244 rows while the class file held 213, classify_gate refused
+    # with "30 scored document(s) are not in the class file", and the phase could not leave classify -
+    # so no fixer attempt ran at all. The gate's contract is one row per scored document; this makes
+    # the file able to honour it. A new row is born OPEN with its measurement in it, because a
+    # document nobody has looked at is work, not a pass.
+    _present = set()
+    for _l in out:
+        _s = _l.strip()
+        if not _s.startswith("| "):
+            continue
+        _c = [x.strip() for x in _s.strip("|").split("|")]
+        if len(_c) >= 8 and _c[0].isdigit():
+            _present.add(_c[1].strip("`"))
+    _missing = [d for d in rank if d not in _present]
+    if _missing:
+        # The next free index, so the table stays numbered without a gap or a repeat.
+        _idx = 0
+        for _l in out:
+            _s = _l.strip()
+            if not _s.startswith("| "):
+                continue
+            _c = [x.strip() for x in _s.strip("|").split("|")]
+            if len(_c) >= 8 and _c[0].isdigit():
+                _idx = max(_idx, int(_c[0]))
+        _last = max((i for i, l in enumerate(out)
+                     if l.strip().startswith("| ") and l.strip()[2:].split("|")[0].strip().isdigit()),
+                    default=len(out) - 1)
+        _new = []
+        for d in sorted(_missing):
+            _idx += 1
+            _s1, _s5, _prob, _mpt = rank[d]
+            _was = base.get(d, (None, None, None, None))[1]
+            if (_prob or "").lower() == "none" or _s5 <= DEFAULT_FIXED_BELOW:
+                _st, _nt = "FIXED", "no defect"
+            elif _was is not None and _was > thr >= _s5:
+                _st, _nt = "FIXED", "share@5 %.2f" % _s5
+            else:
+                _st, _nt = "OPEN", "-"
+            _new.append("| %d | `%s` | %s | %.2f | %.2f | %s | %s | %s |" % (
+                _idx, d, _prob or "-", _s5, _mpt, "-", _st, _nt))
+            changed += 1
+        out[_last + 1:_last + 1] = _new
+        print("  %d new row(s) added for documents with no row in the class file" % len(_new))
+
     out, sum_delta = recount(out)
 
     # THE HEADER COUNT WAS NEVER REWRITTEN, AND IT DISAGREED WITH EVERY OTHER TOOL.
@@ -288,7 +335,24 @@ def main(argv):
     # Adding the exempt back to whatever the table holds is right whether or not a row for it exists:
     # if a row is ever written, table_rows() already includes it and this must not add it twice - so
     # the exempt is only added when the table does not already name it.
-    _named = {r.get("document") for r in rank} if rank else set()
+    # load_rank() RETURNS A DICT KEYED BY DOCUMENT, NOT A LIST OF ROWS. Iterating it yields the
+    # KEYS - plain strings - so `r.get("document")` raised AttributeError on every run and
+    # classrow.py --write crashed before writing the file. Measured 04 Dec: benchmarks/DEFECT-CLASSES.md
+    # sat at "213 of 213" while RANKING.csv had grown to 244 rows, classify_gate refused with
+    # "30 scored document(s) are not in the class file", and the phase could not leave classify -
+    # so no fixer attempt ran. The keys ARE the document names; take them directly.
+    # THE EXEMPT DOCUMENT IS COUNTED TWICE IF `_named` ONLY HOLDS SCORED DOCUMENTS. load_rank()
+    # drops the exempt ones, so an exempt document that DOES have a row in RANKING.csv was not in
+    # `_named`, `_extra` added it, and the header read "243 of 245" against a 244-row table -
+    # classify_gate refused on M alone. What the total must not double-count is the ROW, so ask the
+    # ranking for its row names, not its scores.
+    _named = set()
+    try:
+        with open(RANK, encoding="utf-8") as _rf:
+            _named = {(r.get("document") or "").strip() for r in csv.DictReader(_rf)}
+    except Exception:
+        _named = set(rank)
+    _named.discard("")
     _extra = [e for e in EXEMPTED if e not in _named]
     _total = table_rows() + len(_extra)
     _head = ("Documents measured: **%d of %d**" % (_scored, _total))

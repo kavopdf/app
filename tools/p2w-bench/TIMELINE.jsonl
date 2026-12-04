@@ -5617,3 +5617,14 @@
 {"t": 1796404669.4094956, "ist": "22:47:49", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796404669.854816, "ist": "22:47:49", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796404676.5953915, "ist": "22:47:56", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796405376.309391, "ist": "22:59:36", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796405376.5120256, "ist": "22:59:36", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796405376.6199274, "ist": "22:59:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796405392.5472827, "ist": "22:59:52", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796406049.7787733, "ist": "23:10:49", "ev": "beat", "d": "fetching corpus and building engine"}
+{"t": 1796406119.0903168, "ist": "23:11:59", "ev": "beat", "d": "regenerating class files"}
+{"t": 1796406141.1298506, "ist": "23:12:21", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796406151.185211, "ist": "23:12:31", "ev": "beat", "d": "fixed classrow.py dict bug, regenerating"}
+{"t": 1796406151.3135495, "ist": "23:12:31", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796406177.933409, "ist": "23:12:57", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796406193.9799335, "ist": "23:13:13", "ev": "beat", "d": "committing classrow fix, pre-commit runs regress"}
