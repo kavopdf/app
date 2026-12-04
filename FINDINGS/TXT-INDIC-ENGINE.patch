@@ -1,0 +1,171 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+index 0c57436..a929e39 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
++++ b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+@@ -836,6 +836,12 @@ public final class PdfToWord {
+      */
+     static final boolean OS = !"false".equals(System.getProperty("p2w.osplit"));
+     static final float OVF = Float.parseFloat(System.getProperty("p2w.ovf", "0.6"));
++    /** A combining mark is not a word boundary - see textOf() and toLines(). */
++    static final boolean MARK = !"false".equals(System.getProperty("p2w.mark"));
++    /** The same guard on toLines' segment cut. */
++    static final boolean MARKCUT = !"false".equals(System.getProperty("p2w.markcut"));
++    /** A glyph with nothing to read keeps its advance and contributes no character. */
++    static final boolean NOTEXT = !"false".equals(System.getProperty("p2w.notext"));
+ 
+     public static Result convert(File pdf, String password, OcrHook hook) throws IOException {
+         Result result = new Result();
+@@ -2180,7 +2186,30 @@ public final class PdfToWord {
+                 String again = decodeThroughFont(tp, f0);
+                 if (again != null && !isJunk(again)) u = again;
+             }
+-            if (u == null || u.isEmpty()) return;
++            // A GLYPH WITH NOTHING TO SAY STILL TAKES UP ITS ADVANCE.
++            //
++            // Two kinds of glyph decode to nothing readable. A simple TrueType face whose
++            // /ToUnicode CMap is a PARTIAL list leaves the codes it never named unmapped, and
++            // PDFBox answers those with the raw code number as a character - code 20 arrives
++            // as U+0014, code 2 as U+0002 - so the glyph carried a C0 control character and
++            // TxtWriter.java:119 turned it into a SPACE. A CID font whose bfchar destination is
++            // EMPTY answers the empty string, and the old `return` here dropped the glyph
++            // altogether.
++            //
++            // Both answers put a space in the middle of a word, because both destroy the
++            // glyph's advance: a blanked control character reaches the writer as a space, and a
++            // dropped glyph leaves a hole that textOf measures as a word gap (the next glyph
++            // sits one advance further right than the last one kept). Measured on the corpus:
++            // script-tamil-01 draws 12 such glyphs and script-kannada-05 16, and every one of
++            // them landed inside a cluster - "சென்னை" arrived as "செ ்ன னை", "ನಮಸ್ಕಾರ" as
++            // "ನಮಸ ್ಕಾರ", Prakashan's "अनेक लिपियां" as "अनेक लि पियां".
++            //
++            // So the glyph is KEPT with no text and its own width, which is the only answer
++            // that keeps the reader's geometry: the gap either side of it is then the gap the
++            // page drew. Nothing a reader can see is lost - these characters have no meaning to
++            // lose - and no space is invented.
++            if (NOTEXT && carriesNoText(u)) u = "";
++            if (!NOTEXT && (u == null || u.isEmpty())) return;
+             Glyph g = new Glyph();
+             g.text = u;
+             g.x = tp.getXDirAdj();
+@@ -2598,6 +2627,49 @@ public final class PdfToWord {
+         return out;
+     }
+ 
++    /**
++     * True when this stretch of text is a combining mark - a vowel sign, a virama, an
++     * anusvara - rather than a letter.
++     *
++     * <p>The distinction is the one that decides a word boundary: a mark belongs to the
++     * character before it, so a mark can never begin a word however far the page pushed it,
++     * while a letter that follows a wide gap really is a new word. Unicode says which, and
++     * every Indic script here marks its matras and viramas as Mn or Mc.
++     */
++    private static boolean isCombiningMark(String s) {
++        if (s == null || s.isEmpty()) return false;
++        for (int i = 0; i < s.length(); ) {
++            int cp = s.codePointAt(i);
++            int t = Character.getType(cp);
++            if (t != Character.NON_SPACING_MARK && t != Character.COMBINING_SPACING_MARK
++                    && t != Character.ENCLOSING_MARK) return false;
++            i += Character.charCount(cp);
++        }
++        return true;
++    }
++
++    /**
++     * True when a decoded glyph carries no character a person could read - and, unlike
++     * {@link #isJunk}, false for the control characters a .txt is SUPPOSED to carry.
++     *
++     * <p>The two questions are different and only look the same. {@code isJunk} asks "is there
++     * anything here at all", and answers yes for a lone tab or newline because those are real
++     * separators; it drives the re-decode through the font. This asks "would a reader see
++     * anything", which a C0 control other than a break is not: it is the shape of an answer
++     * PDFBox gives when it has none, so the glyph must contribute no character - and, per
++     * {@code processTextPosition}, must still contribute its advance.
++     */
++    private static boolean carriesNoText(String s) {
++        if (s == null || s.isEmpty()) return true;
++        for (int i = 0; i < s.length(); i++) {
++            char c = s.charAt(i);
++            if (c == '\t' || c == '\n' || c == '\r' || c == '\f') return false;  // a break is text
++            if (c < 0x20 || (c >= 0x7F && c <= 0x9F)) continue;                  // nothing to read
++            return false;
++        }
++        return true;
++    }
++
+     /** True when a decoded string carries nothing a person could read. */
+     private static boolean isJunk(String s) {
+         if (s == null || s.isEmpty()) return true;
+@@ -3925,7 +3997,30 @@ public final class PdfToWord {
+                 // order, so on 350_question_paper the marks column "[08]" (x=551.9) came
+                 // first and the question (x=50) second, the gap read -520, the positive test
+                 // saw nothing, and the two became one line reading "[08] Write SQL queries".
+-                boolean wideGap = prev != null && gapPts > outlier;
++                // A COMBINING MARK IS NOT A WORD BOUNDARY, IN EITHER DIRECTION.
++                //
++                // textOf() has asked half of this since file 40 (a mark the page drew back over
++                // its base, then a consonant forward of it); this cut asked neither half, so a
++                // line was SPLIT where textOf would have written a space, and both faults came
++                // from the same pair. Measured on script-tamil-01: "பள்ளி" is drawn with the
++                // virama at zero width and the next ள 6.19 pt past it, the page's median gap is
++                // ~0 so the outlier floor is 6.0, and the line was cut into "பள்" + "ளி" - a
++                // cell the .txt no longer holds, which is what t14 reports as a lost row.
++                boolean prevAdvances = prev == null || !MARKCUT || prev.width > prev.size * 0.05f;
++                // BOUNDED: only a mark pushed by about one word space is still in its word.
++                // A mark that sits a column away is a different segment, and suppressing that
++                // cut merged two columns on script-gujarati-04 ("બિલ નંબર: 2451" took the two
++                // ૂ of the address line). 1.5 em covers the whole-word-space kern these pages
++                // draw (6.25 pt at 11 pt) and nothing wider.
++                // WITHIN ONE AND A HALF EM, IN EITHER DIRECTION. Outside that the pair is not a
++                // cluster however the mark is classed: script-gujarati-04 draws the two ૂ of its
++                // address line 486 pt from the previous glyph of the reading order, and an
++                // unbounded guard glued them to the bill-number line 480 pt away.
++                boolean curAdvances = !MARKCUT || g.width > g.size * 0.05f
++                        || !isCombiningMark(g.text)
++                        || Math.abs(gapPts) > g.size * 1.5f;
++                boolean wideGap = prev != null && prevAdvances && curAdvances
++                        && gapPts > outlier;
+                 // THE SAME ROW, BY THE TEST THAT PUT THESE TWO ON ONE LINE.
+                 //
+                 // This cut used to ask "are the two within half a point of one another?" - a
+@@ -3950,7 +4045,17 @@ public final class PdfToWord {
+                 // is 4 documents and 62 glyph pairs, every one of them a pair the cluster had
+                 // already declared one row. Nothing else in the corpus reaches this test.
+                 float rowTol = Math.max(0.9f, g.size * 0.18f);   // see the clustering above
++                // The signed side asks the same question of the CURRENT glyph only, and for
++                // the same bounded distance. A mark drawn back over its base reads as a
++                // negative gap - script-tamil-01 draws the virama of "சென்னை" 7.11 pt back
++                // over the ன, which the old test cut as an overlap and split the word into
++                // "சென" + "்னை" - but so does a glyph 480 pt away in the reading order, which
++                // script-gujarati-04's address line really contains. 1.5 em separates them.
++                // The PREVIOUS glyph's advance is deliberately not asked here: it is the pair
++                // that decides whether the cut is right, and adding it turned "અધિકૃત" into
++                // "અધિકત" + "ૃ" on the same document.
+                 boolean overlap = OS && prev != null && !g.rotated && !prev.rotated
++                        && curAdvances
+                         && Math.abs(g.y - prev.y) <= rowTol
+                         && gapPts < -Math.max(2f, g.size * OVF);
+                 if (prev != null && (wideGap || overlap
+@@ -4406,7 +4511,20 @@ public final class PdfToWord {
+                 // than how tall the glyph is; rounding it keeps the grouping stable.
+                 float gs = g.sizePt > 0f ? g.sizePt : Math.max(1f, Math.round(g.size));
+                 boolean prevAdvances = prev.width > prev.size * 0.05f;
+-                if (prevAdvances
++                // AND THE GLYPH THAT WOULD START THE NEXT WORD MUST ADVANCE TOO.
++                //
++                // The test above only asks it of the PREVIOUS glyph, which covers a mark the
++                // page drew back over its base and then a consonant that starts forward of it.
++                // The other order is just as common and was not covered: a consonant, then a
++                // mark placed one word-gap further right. Measured on script-malayalam-06, the
++                // page's own content stream carries `[<32> -568 <0607>]TJ` - a 6.25 pt kern, a
++                // whole word space, before the chandrakkala - so "സംഘടനകൾക്ക്" arrived as
++                // "സംഘടനകൾ ് ക്ക". A glyph with no advance of its own is a combining mark, and
++                // a mark never begins a word, however far the page pushed it.
++                boolean curAdvances = !MARK || g.width > g.size * 0.05f
++                        || !isCombiningMark(g.text)
++                        || Math.abs(gap) > g.size * 1.5f;   // see toLines: bounded the same way
++                if (prevAdvances && curAdvances
+                         && (gap > gs * 0.18f || gap < -gs * 0.6f)
+                         && !endsWithSpace(sb)) {
+                     sb.append(' ');
