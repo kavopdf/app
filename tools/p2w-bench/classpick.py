@@ -379,15 +379,36 @@ def by_expected_fixes(rows):
     M = sum(r[3] for r in rows)
     g = (M / A) if A else 1.0
     K = 3.0
+    # COMPLETION VALUE x THE PROBABILITY THAT A FIX ACTUALLY LANDS.
+    #
+    # The old score was documents x yield x (3 if the class can finish anything). Two things were
+    # wrong with it. "Documents" counts every document a check touches, most of which it cannot
+    # finish, so a class covering 122 documents outscored one that would finish five. And yield is
+    # moved/attempts, which credits a document that got better - not one that became usable.
+    #
+    # Measured 04 Dec: 176 documents fail, 33 are ONE check from clean, and the completion values are
+    # 18_displacement 21, 60_text_column_right_edge 5, 47_margins 2, 26_text_overlap 2, then ones.
+    # 18_displacement has taken 20 attempts and landed ZERO. Scoring by completion alone still put it
+    # first (21 solo dwarfs everything), which is how a class can sit at the top for 200 attempts.
+    # So the completion value is multiplied by the class's KEPT rate, shrunk toward the corpus average
+    # by attempt count exactly as yield is. With that, 18_displacement falls to third (0.220 against
+    # 32_stroke_lines 0.231 and 45_char_accuracy 0.224) - it keeps its real value, and it stops
+    # leading on a record of never landing.
+    _kept_all = 0
+    for name, docs, att, moved in rows:
+        _kept_all += sum(1 for x in attempts_for(name) if x.get("outcome") == "kept")
+    gk = (_kept_all / A) if A else 0.1
     out = []
     for name, docs, att, moved in rows:
         y = (moved + g * K) / (att + K)
+        _kept = sum(1 for x in attempts_for(name) if x.get("outcome") == "kept")
+        _p = (_kept + gk * K) / (att + K)
         # A CHECK THAT CANNOT MAKE ANY DOCUMENT CLEAN IS WORTH ZERO DOCUMENTS, WHATEVER ITS SIZE.
         # 34 of the 40 failing checks finish nothing - every document they touch fails something
         # else too. Only six can: 18_displacement 25, 60_text_column_right_edge 6, 47_margins 3,
         # 59_shape_anchor 3, 32_stroke_lines 2, 17_matched_runs 1. The factor is 3, not infinity,
         # so the other 34 stay reachable once the six are done.
-        out.append((name, docs, att, moved, docs * y * (3.0 if SOLO.get(name, 0) else 1.0), y))
+        out.append((name, docs, att, moved, (SOLO.get(name, 0) + 0.5) * _p, y))
     return sorted(out, key=lambda x: (-x[4], -x[1]))
 
 
