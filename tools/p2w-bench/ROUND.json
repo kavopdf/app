@@ -1,11 +1,11 @@
 {
   "baseline_started": 1796370416.10136,
   "classifier_started": 0,
-  "fixer_doing": "corpus-slice: 112 of 112 converted",
+  "fixer_doing": "relay: cloned, about to claim",
   "fixer_doing_since": 1796370352.7672653,
   "fixer_engine_at_claim": "89263eab",
   "fixer_last_beat": 1796370352.7672658,
-  "fixer_started": 1796369439.17686,
+  "fixer_started": 1796370562.287125,
   "history": [
     {
       "at": "2026-12-01 15:58",
