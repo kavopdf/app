@@ -39,8 +39,17 @@ cost: `77_arabic_rtl_document` `share@5px` 11.57 → 16.49 (a gain) but `max_pt`
 
 The diff above answers the open question directly, without a probe: the rule fired **once** on that
 document, on row 4, changing **390 → 385 tw** - 0.25 pt. A quarter of a point moved one line 31.68 pt
-in the renderer. That is a page-break reflow, not a pitch correction, and it was triggered by a charge
-the rule should never have made. The table is
+in the LibreOffice render. That is a page-break reflow, not a pitch correction, and it was triggered by
+a charge the rule should never have made.
+
+**Corrected by the 08:25 run, which probed that document's control in Google** (`tools/p2w-bench/
+FINDINGS/18-ARMB-BOUNDED-RUNG-REPRODUCED-AND-THE-ENGINE-RULE-04DEC-fixer.md`): the control scores
+**40/47**, `18_displacement` med_dy +11.1, worst **34.27**, `n_out` **12 of 22**, budget 2. So the
+arm's cost is 34.27 → 50.40, about **+16 pt on one line, not +31.7** - 18.72 was never this engine's
+Google number. That run's landing condition is explicit: *do not land until 77_arabic's
+`18_displacement` `n_out` is unchanged at 12*. This patch meets it by construction rather than by
+probe - the engine's `77_arabic` `.docx` is **byte-identical to the control build**, so the renderer
+receives the same bytes and returns the same `n_out`. The table is
 
 ```
 370, 750, 750, 750, 390
@@ -75,7 +84,8 @@ Predicted before the build, then checked on the emitted XML:
 | `77_arabic_rtl_document` | row 4, 390 → 385 | **identical to control** |
 
 And `77_arabic_rtl_document` re-scores at `share5` **11.57**, `max_pt` **18.72** - its own control
-value, exactly. The refusal is gone at the source, not waived.
+value, exactly - with `document.xml` byte-identical to control, which is what keeps its Google
+`18_displacement` `n_out` at 12. The refusal is gone at the source, not waived.
 
 ## 4. Google, on the engine's output
 
