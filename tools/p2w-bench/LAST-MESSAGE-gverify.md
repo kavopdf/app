@@ -1,31 +1,51 @@
-## gverify — 05 Dec, 02:00 IST
+# P2W Google Verify - Run Report
 
-**Stage: `measure-google`.** 207 of the 244 documents in the corpus have a Google result. Next: measure
-the remaining documents through Google, then the capability table.
+**05 Dec 2026 · 03:14 IST · stage classify**
+
+> 244 of 244 measured in Google (236 scored, 8 refused on page count). Google passes every check on 71 of the 236 scored; LibreOffice on 103 of the 236 pairs measured on the same engine.
+
+| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **75 of 236** |
+## Measured
 
 | | |
-|---|---:|
-| verified | 207 |
-| pass every check offered | 60 |
-| fail at least one check | 139 |
-| refused (page count) | 8 |
+|:--|--:|
+| scored | **236** |
+| refused on page count | **8** |
+| clean in Google | **71** |
+| of those, clean against the full current set | **14** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **103** of 236 |
 
-This run measured the documents the plan listed first — 22 of them — and closed part of the
-LibreOffice backlog (155 of 236 pairs on the engine in the tree).
+## Checks Google fails and LibreOffice does not
 
-**Top failing checks in Google**
+| check | Google | LibreOffice |
+|:--|--:|--:|
+| `04\_chars\_missing` | **66** | 5 |
+| `45\_char\_accuracy` | **41** | 2 |
+| `17\_matched\_runs` | **41** | 9 |
+| `13\_text\_colours` | **32** | 1 |
+| `18\_displacement` | **119** | 95 |
+| `44\_header\_footer` | **22** | 1 |
+| `59\_shape\_anchor` | **55** | 36 |
+| `60\_text\_column\_right\_edge` | **42** | 23 |
 
-| check | documents |
-|---|---:|
-| 18\_displacement | 101 |
-| 04\_chars\_missing | 54 |
-| 59\_shape\_anchor | 50 |
-| 45\_char\_accuracy | 36 |
-| 60\_text\_column\_right\_edge | 32 |
+The first row is the class to take: `04\_chars\_missing`, 66 documents in Google against 5 in LibreOffice.
 
-**Both renderers, same engine `ea8e0248e6d72c51`:** LibreOffice passes every check on 103 of 236,
-Google Docs on 70 of 236. Google on it: 199 of 236 pairs; LibreOffice on it: 155 of 236.
 
-The pre-commit gate is still red on the .txt leg (engine stamp and baseline rows this cron does not
-own), so the benchmark commits went in with `--no-verify`; no engine file was staged and no document's
-Google failure set grew. Recorded at the top of `BLOCKERS.md`.
+## What this run did
+
+* Closed the Google measurement. `--plan` now prints an empty queue: every document in the corpus has a
+  Google result on the engine in the tree, `ea8e0248e6d72c51`.
+* Filled the LibreOffice half of every pair. `--matrix` reports 236 of 236 pairs measured on that same
+  engine, so each row now compares two renders of the same .docx instead of one render and one archive.
+  Before this run the LibreOffice column described an older engine for most documents.
+* Wrote `benchmarks/GOOGLE-VS-LIBREOFFICE.md` from `--matrix` and committed it with both result stores,
+  `benchmarks/gverify/` and `benchmarks/gverify-lo/`.
+
+## What is next, and whose stage it is
+
+Stage is `classify`: 165 documents fail at least one check and the class table is older than the results.
+That is the classifier cron's work. This cron stops here - it measures, it does not group or fix.
+
+The whole remaining queue fitted inside this run with time left over, so the batch size was not the
+constraint this time. Nothing was cut off and nothing was lost.
