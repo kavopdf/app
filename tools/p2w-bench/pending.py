@@ -290,9 +290,63 @@ def _collapse_carry(text):
     return raw, n
 
 
+# A DOCUMENT THAT WAS FINE AND IS NOW WORSE IS THE FIRST THING TO FIX, NOT THE LAST.
+#
+# Measured 04 Dec: benchmarks/RANKING.csv against benchmarks/RANKING-BASELINE.csv (the 15 Nov
+# reference) shows 84 documents whose share5 rose - and share5 is the fraction of text pixels more
+# than 5 pt from where the source put them, so a RISE is damage. The worst is
+# table-with-no-header-row at 0.61 -> 46.58. The brief carried a GATE for this ("no document may get
+# worse") but a gate only stops the next one; nothing turned the existing damage into work, so
+# pending.py printed PENDING (1) and every run went looking for a new class while 84 documents sat
+# worse than they were on 15 Nov.
+#
+# The threshold is 1.0 share-point. Measured 04 Dec: 84 regressions total, 66 at >= 1.0, 50 at >= 2,
+# 27 at >= 5, 7 at >= 20. Below one point a re-measurement can move the number on its own, and this
+# list must not send a run chasing noise.
+REGRESSION_MIN = 1.0
+RANKING = os.path.join(ROOT, "benchmarks", "RANKING.csv")
+BASELINE = os.path.join(ROOT, "benchmarks", "RANKING-BASELINE.csv")
+
+
+def _regressions():
+    """Documents worse than the 15 Nov baseline on share5, worst first."""
+    import csv
+    try:
+        cur = {r.get("document"): r for r in csv.DictReader(open(RANKING, encoding="utf-8"))}
+        base = {r.get("document"): r for r in csv.DictReader(open(BASELINE, encoding="utf-8"))}
+    except Exception:
+        return []
+
+    def _f(x):
+        try:
+            return float(x or 0)
+        except Exception:
+            return 0.0
+
+    out = []
+    for name in cur:
+        if name not in base:
+            continue
+        b, c = _f(base[name].get("share5")), _f(cur[name].get("share5"))
+        if c - b >= REGRESSION_MIN:
+            out.append({"doc": name, "before": b, "after": c, "delta": c - b})
+    out.sort(key=lambda d: -d["delta"])
+    return out
+
+
 def collect():
     items = []
     now = time.time()
+
+    # 0a. REGRESSIONS FIRST. These documents were better on 15 Nov and a change since then made them
+    #     worse. Restoring one is worth more than fixing a class that was never right, because it
+    #     returns a document to a state it is known to have reached.
+    for _rg in _regressions():
+        items.append({
+            "kind": "regression", "who": _rg["doc"],
+            "what": "share5 %.2f -> %.2f (+%.2f). Restore it to baseline, or prove the rise is the "
+                    "baseline's error." % (_rg["before"], _rg["after"], _rg["delta"]),
+            "why": "this document was better on 15 Nov - a commit since then made it worse"})
 
     # 0. A PROVEN FIX THAT NEVER LANDED OUTRANKS EVERYTHING. It is the only item on this list that
     #    is already measured in the renderer the user opens, so landing it is the cheapest way to

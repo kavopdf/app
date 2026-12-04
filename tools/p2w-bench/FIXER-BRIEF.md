@@ -27,7 +27,26 @@ A document is done when **every Google check that applies to it passes** on it a
 Not "improved", not "moved", not "the class was worked" - **that document, in the renderer the user
 opens.**
 
-**SO READ THE PER-DOCUMENT TABLE BEFORE YOU CHOOSE ANYTHING:**
+**FIX THE REGRESSIONS FIRST. THEY ARE THE ONLY WORK THAT RESTORES A KNOWN-GOOD STATE.**
+
+    python3 tools/p2w-bench/pending.py        # item 1 is now [regression], worst first
+
+A document whose `share5` rose against `benchmarks/RANKING-BASELINE.csv` was better on 15 Nov and a
+commit since then made it worse. Measured 04 Dec: **84 documents regressed, 66 by one share-point or
+more**, and the worst is `table-with-no-header-row` at **0.61 -> 46.58**. `share5` is the fraction of
+text pixels more than 5 pt from where the source put them, so a rise is damage.
+
+This used to be invisible to you. The brief carried the gate - "no document may get worse" - and a
+gate stops the NEXT one, but nothing turned the existing damage into work: `pending.py` printed
+`PENDING (1)` and every run went looking for a new class while 84 documents sat worse than 15 Nov.
+`pending.py` now lists them first, because restoring one returns a document to a state it is known
+to have reached, which is worth more than fixing a class that was never right.
+
+Do not guess at the cause. `git log` the engine files between the baseline and now, and measure the
+document on both. If the rise is the BASELINE's error rather than a regression, say so with the
+measurement and the row is closed.
+
+**THEN READ THE PER-DOCUMENT TABLE BEFORE YOU CHOOSE ANYTHING:**
 
     benchmarks/DOCS-RANKING-GOOGLE.md
 
