@@ -1,3 +1,9 @@
+> **UPDATE 04 Dec 12:xx (fixer):** still unlanded, and now measured again on the engine in the tree.
+> `320_balance_sheet_statutory` reproduces at 47/47 with two hand edits (t0 280->270, t1 260->240) and
+> the one-pass rule that would reach it is refuted on `303_discharge_summary` (46/47 -> 44/47).
+> Read `18-320-IS-TWO-HAND-EDITS-AND-THE-FOOT-ROOM-GATE-IS-LOAD-BEARING-04DEC-fixer.md` before
+> spending a slot here: the landing is a two-pass engine, not a constant.
+
 # `18_displacement` on `table-with-no-header-row`: the rung set is coarse, the cell box is live, and neither one is the drift
 
 **04 Dec 2026 · fixer · engine `e2e92d44fae74de4` · four arms measured in Google this slot**

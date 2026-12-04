@@ -1,3 +1,10 @@
+# carrA-02 carrier merge - LANDING PLAN (superseded 04 Dec)
+
+> **STATUS 04 Dec: REFUSED.** The patch moves zero documents in Google and costs a full 244-document
+> reconversion. The evidence and the decision are in
+> `carrA-02-LANDS-ZERO-CLEAN-DOCUMENTS-04DEC-agent.md`. The plan below is kept as the record of what
+> landing it would take, not as work to do.
+
 # Landing plan — the carrier-merge cache key (kavopdf/app, `tools/p2w-bench`)
 
 **Prepared 04 Dec 2026 on a fresh clone of `kavopdf/app` @ `ac0e2510` ("claim: fixer takes the slot").
@@ -167,7 +174,7 @@ real cache (153 of 244 documents, no stamp) `ensure()` correctly answers COLD.
 
 * **Every existing key and the stamp become stale**, by design: no key on disk carries `merge`. The
   next `--ensure` therefore pays a full 244-document conversion (~2-3 min sharded, more on 2 cores).
-  This is the same debt the 03 Dec findings recorded, and it is why the patch is not landed.
+  This is the same debt the 03 Dec findings recorded, and it is why the patch has been refused by decision - see `carrA-02-LANDS-ZERO-CLEAN-DOCUMENTS-04DEC-agent.md` (04 Dec).
 * The commit gate (`tools/install-gate.sh` → `.git/hooks/pre-commit` → `regress.py --check`) must pass
   on that rebuilt corpus **before** any commit. No commit, push or deletion was performed here.
 * **Side effects of the instructed setup command, disclosed:** `bash tools/install-gate.sh` ran

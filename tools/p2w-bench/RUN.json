@@ -1,11 +1,15 @@
 {
- "agents": [],
- "attempts": 2,
+ "agents": [
+  "18_dcarrA-02 landing plan-01",
+  "18_dsub-construct split-01"
+ ],
+ "attempts": 3,
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
  "started": "11:32",
  "started_ts": 1796364131.8307538,
- "window_for_claim": 1796364131.8307538
+ "window_for_claim": 1796364131.8307538,
+ "class": "18_displacement"
 }
