@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-04 15:23
+# Fixer report - 2026-12-04 16:05
 
 ```
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 15:23 → running IST · 17 min**
+**04 Dec 2026 · slot 16:05 → running IST · 0 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -26,7 +26,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 9.9 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 10.4 h ago vs nothing re-measures it on a schedule |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.44%** — mean 6.71 → 7.62 |
@@ -37,7 +37,7 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (71 still open), not a new class |
+| Working on | `-` - taken from the pending list (70 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
@@ -48,7 +48,7 @@
 
 | | |
 |:--|:--|
-| Measured | **9.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **10.4 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -63,21 +63,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 15:23 → running · 17 min |
+| Slot window | 16:05 → running · 0 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 30 |
-| Longest silence | **6.2 min** — from 15:23:52, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
+| Tool beats | 3 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| build - compiling the engine | **9 min** | `############` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `########` |
-| report - the report and the chain | **1 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change |

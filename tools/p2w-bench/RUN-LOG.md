@@ -1,4 +1,3 @@
-| 01 Dec 05:29 | fixer | attempt 04_chars_missing -> lead (0/? moved) |
 | 01 Dec 06:52 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 01 Dec 06:57 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 01 Dec 07:19 | fixer | slot claimed - fixer running |
@@ -199,3 +198,4 @@
 | 04 Dec 15:23 | fixer | slot claimed - fixer running |
 | 04 Dec 15:41 | fixer | attempt 18_displacement -> lead (1/? moved) |
 | 04 Dec 15:41 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 04 Dec 16:05 | fixer | slot claimed - fixer running |

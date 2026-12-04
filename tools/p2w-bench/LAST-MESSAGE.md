@@ -1,9 +1,6 @@
-# Fixer report - 2026-12-04 15:23
-
-```
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 15:23 → running IST · 17 min**
+**04 Dec 2026 · slot 16:05 → running IST · 0 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -26,7 +23,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 9.9 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 10.4 h ago vs nothing re-measures it on a schedule |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.44%** — mean 6.71 → 7.62 |
@@ -37,54 +34,18 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (71 still open), not a new class |
+| Working on | `-` - taken from the pending list (70 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What this run actually did
+## Why nothing moved, in this run's own words
 
-**The slot.** Free on origin, claimed at 15:23 on origin, first attempt. `--phase` said `fix`.
-
-**Two agents in the first ten minutes**, both returned inside the slot: one digested the 15
-`18_displacement` patches already built (9 refused by a gate, 3 refuted in Google), the other located the
-emitter line that compresses an empty spacer - `DocxWriter.java:6191`, `SPACER_SPEND_FRAC = 0.70`, which
-puts 70 % of a pre-table gap in `w:before` and 30 % in `w:line`, which Google lays at 6.5 %, so the reader
-draws 0.765 of the gap.
-
-**The measurement.** 17 of the 24 documents that fail `18_displacement` and nothing else carry a split
-spacer; their gaps are 81-813 tw, so the shortfall is 0.9-9.5 pt on the documents that are one check from
-clean. I built `spend = min(want, max(0.70*want, room))` - the whole gap where the page's own ink leaves
-the room, never less than the fraction the 27 Nov sweep measured clean - converted six documents and
-measured five in Google (the sixth export id was mistyped and was not re-fetched inside the slot):
-
-| document | before | after | change in worst |
-|:--|:--|:--|--:|
-| `403_crossword_puzzle` | 41/42, n_out 14, worst 10.57 pt | 41/42, n_out 14, worst 8.44 pt | -2.13 pt |
-| `eway-bill` | 46/47 | 46/47 | 0 |
-| `343_air_waybill` | 41/42 | 41/42 | 0 |
-| `marksheet-university-consolidated` | 46/47 | 46/47 | 0 |
-| `320_balance_sheet_statutory` | 46/47 | 46/47 | 0 |
-
-Nothing got worse; nothing became clean. `roomTw` binds: `403`'s spacer took 55 tw of the 349 it wanted
-because the page had 55 tw of room, and `marksheet`'s three spacers could not move at all.
-
-**The gate refused it.** `regress.py --check` printed `REFUSED - a construct Google ignores has spread:
-w:before-any: 21614 instances, the mark is 21602`. The change moves twips from `w:line` into `w:before`,
-which is on the `google_safe.py` list. No override was attempted; the engine change and the five store
-rows stamped with the patched build were reverted, so HEAD stays `ffc0602ac3221d26`.
-
-**One lead closed as already-done.** The previous slot's lead - "apply `cellBaseY - rowTopPagePt` to the
-single-paragraph cell path" - is already implemented at `DocxWriter.java:6952-6985` with the same
-`wantPt >= LINE_BASE * size` bound the multi-paragraph path uses at `:7098-7106`. That lead is exhausted,
-not open.
-
-The work is in
-`tools/p2w-bench/FINDINGS/18-SPACER-SPEND-IS-A-REAL-2PT-LEVER-AND-THE-GATE-REFUSES-IT-04DEC-fixer.md`.
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **9.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **10.4 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -99,21 +60,12 @@ The work is in
 
 | | |
 |:--|:--|
-| Slot window | 15:23 → running · 17 min |
+| Slot window | 16:05 → running · 0 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 30 |
-| Longest silence | **6.2 min** — from 15:23:52, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
+| Tool beats | 3 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| build - compiling the engine | **9 min** | `############` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `########` |
-| report - the report and the chain | **1 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -130,9 +82,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-```
-
-Written by report.py from committed files only. Every number above is read from
-ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
-and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
