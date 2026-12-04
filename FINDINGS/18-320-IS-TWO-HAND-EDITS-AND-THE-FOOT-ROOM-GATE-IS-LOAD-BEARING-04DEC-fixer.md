@@ -80,6 +80,16 @@ lands this document is a measured two-pass correction — declare, render, measu
 again — and it is an engine change with a render in the loop, not a constant.** That is the same
 conclusion the 11:32 run reached from a different population, now with the two numbers that pin it.
 
+
+## 4a. A fourth document, measured: the rung's neighbour is worse, again
+
+`72_bank_statement_no_rules_right_amounts` is one of the 24 that fail only `18`. The engine already
+declares the rung here — 17 of its 18 rows carry `w:trHeight 330` for a page that draws 17.0 pt (340 tw),
+which is the `ROW_RUNG_UNDER_TW` rule firing. Its Google control is `n_out` 7 on a budget of 4, med −1.0.
+Declaring the page's own pitch (330 → 340 on every row) is **worse**: `n_out` **23**, med −2.0, worst 4.5,
+41/42. Same shape as `marksheet` (the page's own pitch was the worst arm there too), and the same lesson:
+the rung is already the best single constant this document has, and the residual is below the rung.
+
 ## 5. What this leaves for the next run
 
 * `320_balance_sheet_statutory` is **47/47 with two hand edits** and is the cheapest clean document on
@@ -88,6 +98,8 @@ conclusion the 11:32 run reached from a different population, now with the two n
   a render**. No number the engine holds does that. If a run proposes one, this file is the refutation.
 * `FOOT_ROOM_MIN_TW` must not go below 100 tw without a Google measurement of `303_discharge_summary`
   in the same slot. It is a guard, not a tuning knob.
+* `72_bank_statement_no_rules_right_amounts` already carries the rung and declaring the page's own
+  17.0 pt is worse (7 -> 23). Its residual is below the rung; do not work it as a row height either.
 * `341_shipping_manifest` is untouched by the rung: its rows are content-bound, so the declaration is a
   floor and changing it changes nothing (194 → 194). Its 194 out-of-tolerance runs are a different
   construct and must not be worked as a row height.
