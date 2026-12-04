@@ -1,90 +1,98 @@
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 11:32 → running IST · 49 min**
+**04 Dec 2026 · slot 12:18 → running IST · 7 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
 ## What this run actually did
 
+**One document is clean that the store did not know about, and the clean count moved 52 -> 53.**
+`33_sans_nondefault_body` was recorded at 41/42 on this engine, failing `46_text_crossing_rule`. Measured
+twice in Google this slot — the engine's own output, then a +10 tw arm — it is **42/42 both times**. The
+document was already clean and the row was wrong. The render was collected into `benchmarks/gverify/` and
+the ratchet holds it: 1 compared against its high-water mark, 0 fell. `rank.py` will not republish
+`RANKING.csv` without a full per-document measurement (`dist2` is empty on this tree, ~43 min of
+`score-slice.py`), so the clean count above comes from the store, not from the published table.
+
 **The slot was held by a dead run for the first half of it.** `--claim-fixer` refused at 12:01, 12:11 and
-12:19 with "fixer busy - last activity 32/40/41 min ago (stale after 45 min)". Origin's `ROUND.json`
-carried `fixer_doing: "report"` and `fixer_last_beat` at 11:39:05 — the 11:32 run had written and pushed
-its report (`b3830406`) and then died before `--release-fixer`, so its claim sat on the slot until the
-45-minute window closed at 12:24. I could not claim before then, so this run's work was measurements and
-findings, not engine edits, and `RUN.json` still shows the previous run's window. That is why the slot
-line above reads 11:32 and not this run's start.
+12:19 — "fixer busy, last activity 32/40/41 min ago (stale after 45)". Origin's `ROUND.json` carried
+`fixer_doing: "report"` and `fixer_last_beat` 11:39:05: the 11:32 run had written and pushed its report
+(`b3830406`) and died before `--release-fixer`, so its claim sat on the slot until the 45-minute window
+closed at 12:24. That is why the slot line above reads 11:32 and not this run's start, and why this run's
+work is measurements and findings rather than an engine change.
 
 **Two agents, deployed first, both returned inside the slot.**
 
 | agent | asked | came back |
 |:--|:--|:--|
-| carrA-02 landing plan | what the carrier-merge patch changes and which documents it makes CLEAN | **zero.** The merge was already measured in Google as a non-mover (`65` 35/42 before and after), and landing it stales all 244 keys by design. **Refused by decision**, `pending.py` item 2 closed |
-| 18 sub-construct split | split the 18 population into constructs with a lever and a falsifier each | 119 documents, 24 of them failing 18 and nothing else; six sub-constructs, each with its falsifier. Filed as `18-FAILING-DOCUMENTS-CENSUS-119-04DEC-agent.md` |
+| carrA-02 landing plan | what the carrier-merge patch changes and which documents it makes CLEAN | **zero.** The merge was already measured in Google as a non-mover (`65`: 35/42 before and after), and landing it stales all 244 keys by design. **Refused by decision**; `pending.py` item 2 is closed |
+| 18 sub-construct split | split the 18 population into constructs with a lever and a falsifier each | 119 documents, 24 failing 18 and nothing else, six sub-constructs each with its falsifier |
 
-**Nine Google arms, all on `probe-docx.sh`, no LibreOffice number used for anything.**
+**Eleven Google arms, all through `probe-docx.sh`. No LibreOffice number is used for anything here.**
 
 | document | arm | Google |
 |:--|:--|:--|
 | `320_balance_sheet_statutory` | control, engine as it stands | 46/47, `n_out` 54, med +7.2, worst 16.2 |
-| | t0 280→270 | 46/47, `n_out` 7, med +0.4, worst 4.2 |
-| | t0 270, t1 260→240 | **47/47 PASS** |
-| | engine: foot room 100→30 tw | 46/47, `n_out` 7 (declares 270/250) |
-| `341_shipping_manifest` | engine: foot room 100→30 tw | 46/47, `n_out` 194 → **194** (inert) |
+| | t0 280->270 | 46/47, `n_out` 7, med +0.4, worst 4.2 |
+| | t0 270, t1 260->240 | **47/47 PASS** |
+| | engine: foot room 100->30 tw | 46/47, `n_out` 7 |
+| `341_shipping_manifest` | engine: foot room 100->30 tw | 46/47, `n_out` 194 -> **194** (inert) |
 | `303_discharge_summary` | control | 46/47, `n_out` 4, worst 3.1 |
-| | engine: foot room 100→30 tw | **44/47**, `n_out` 12 — lost `46_text_crossing_rule` and `59_shape_anchor` |
-| `72_bank_statement_no_rules_right_amounts` | page's own pitch 330→340 | 41/42, `n_out` **7 → 23** (worse) |
-| `two-tables-stacked-with-no-gap` | every row +10 tw | 46/47, `n_out` **5 → 34** (worse) |
-| `purchase-order` | control | **45/47**, not the store's 46/47 — see below |
+| | engine: foot room 100->30 tw | **44/47**, `n_out` 12 — lost `46_text_crossing_rule` and `59_shape_anchor` |
+| `72_bank_statement_no_rules_right_amounts` | page's own pitch 330->340 | 41/42, `n_out` **7 -> 23** (worse) |
+| `two-tables-stacked-with-no-gap` | every row +10 tw | 46/47, `n_out` **5 -> 34** (worse) |
+| `purchase-order` | control | **45/47** where the store says 46/47 |
+| `33_sans_nondefault_body` | control, then +10 tw | **42/42 both** — clean, store said 41/42 |
 
-**Nothing was committed to the engine.** The one-pass change that reaches `320` is refused by the next
-document it touches, so it is not a fix; it is a measurement, and it is in
+**No engine change was committed.** The one-pass change that reaches `320` is refused by the next document
+it touches, so it is not a fix but a measurement:
 `FINDINGS/18-320-IS-TWO-HAND-EDITS-AND-THE-FOOT-ROOM-GATE-IS-LOAD-BEARING-04DEC-fixer.md`.
 
-**A store row that does not reproduce.** `benchmarks/gverify/purchase-order.json` records 46/47 on engine
-`ffc0602ac3221d26`, failing only `26_text_overlap`. Re-measured this slot on the engine's own output it is
-45/47 and also fails `46_text_crossing_rule`. One row, same engine, same source PDF. So "33 documents fail
-exactly one check" is a count of rows, not of documents.
+**Two store rows disagree with the renderer, in opposite directions.** `purchase-order` is recorded at
+46/47 and measures 45/47; `33_sans_nondefault_body` is recorded at 41/42 and measures 42/42. Same engine,
+same source PDFs. So "N documents fail exactly one check" is a count of rows, not of documents.
 
 
 ## Clean count
 
 | | |
 |---|---:|
-| **Documents clean in Google** | **52** |
+| **Documents clean in Google** | **53** |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **32** documents - one class fix finishes each outright |
-| 2 checks from clean | 29 documents |
+| **1 check from clean** | **34** documents - one class fix finishes each outright |
+| 2 checks from clean | 27 documents |
 | 3 or more | 73 documents |
 
 ## Progress
 
-| Check-instances passing | **7387** of 7754 (95.3%) on 178 documents |
-| Check-instances still failing | **367** |
-| Kept attempts vs documents clean | **4** classes with a kept attempt, **52** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **10** of those 52 were scored on the full 47-check set; the other 42 carry a verdict from an older, smaller set |
+| Check-instances passing | **8937** of 9487 (94.2%) on 218 documents |
+| Check-instances still failing | **550** |
+| Kept attempts vs documents clean | **4** classes with a kept attempt, **53** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **10** of those 53 were scored on the full 47-check set; the other 43 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; .txt age: measured 6.6 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 11:32 vs TIMELINE.jsonl records the claim at 10:54, so the window was reset and the duration is short |
+| **Self-check** | **5 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; .txt age: measured 6.7 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 12:18 vs TIMELINE.jsonl records the claim at 10:54, so the window was reset and the duration is short |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.44%** — mean 6.71 → 7.62 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **66** of the **178** re-measured on this engine - **58** of the 236 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 58 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **67** of the **218** re-measured on this engine - **18** of the 236 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 18 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (3 still open), not a new class |
+| Working on | `46_text_crossing_rule` - taken from the pending list (3 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `46_text_crossing_rule` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 11:32 | **partial** | 1/None | Re-measured all 21 documents that fail ONLY 18_displacement in Google on engine ffc0602 (the excess-bound rule 89263eab, never before measured at corpus scale). table-with-no-header-row went 46/47 -> |
 | 12:18 | **lead** | 0/None | 320 is 47/47 with two hand row-height edits (arm D 280->270, arm F +260->240); reproduced control n_out 54 and arm F 47/47 on engine ffc0602. The one-pass rule that would land it is refuted: FOOT_ROOM |
+| 12:24 | **lead** | 0/None | 33_sans_nondefault_body measured twice in Google this slot (control and a +10 tw arm): 42/42 PASS both times on engine ffc0602, while the store recorded 41/42 failing 46_text_crossing_rule. The docume |
 
 ## Why nothing moved, in this run's own words
 
@@ -120,23 +128,11 @@ exactly one check" is a count of rows, not of documents.
 > 320's two numbers — it must design the two-pass pass, or leave `18_displacement` alone and work the 33
 > documents that fail exactly one check of a class that has a one-pass lever.
 
-### The run before this one said
-
-> `table-with-no-header-row` did move — 46/47 to 47/47 in Google — but no *engine change* was kept, so
-> the store's own document-move counter reads 0. The movement came from `89263eab`, landed on 04 Dec by
-> an earlier run and never measured. This run measured it on the population it was written for and found
-> it worth exactly one document: one clean, twenty unchanged, none worse. The remaining twenty are not
-> blocked by a missing fix — they are blocked because the construct that reaches them is a per-row
-> correction smaller than any row height the document format can express, and every constant that was
-> tried this run made them worse.
-
-Accounts share 9% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **6.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **6.7 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -154,11 +150,11 @@ Accounts share 9% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 11:32 → running · 49 min |
+| Slot window | 12:18 → running · 7 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 58 |
-| Longest silence | **15.7 min** — from 11:39:29, after `attempt.py: recording an attempt` |
-| Silences over 2 min | 6 |
+| Tool beats | 7 |
+| Longest silence | **3.3 min** — from 12:19:26, after `lastmessage.py: running a tool for its numbers` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -166,19 +162,9 @@ Accounts share 9% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
-| build - compiling the engine | **5 min** | `###` |
-| fix - diagnose and change the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `############` |
-| record - attempt, handoff, class rows | **3 min** | `##` |
-| report - the report and the chain | **3 min** | `#` |
-| other - not attributed to a tool | **4 min** | `##` |
-
-The unattributed row is 6 distinct beat(s) that matched no phase. They said:
-
-- `18_displacement -> partial`
-- `writing report`
-- `report`
+| fix - diagnose and change the engine | **3 min** | `###########` |
+| record - attempt, handoff, class rows | **2 min** | `#######` |
+| report - the report and the chain | **1 min** | `####` |
 ## Best results this round
 
 | Document | Before | After | Change |
