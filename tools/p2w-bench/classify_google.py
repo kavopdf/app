@@ -283,6 +283,25 @@ def main(argv):
         return 0 if same else 1
     open(OUT, "w", encoding="utf-8").write(body)
     print("  wrote %s - %d rows" % (os.path.relpath(OUT, ROOT), body.count("\n| `")))
+    # THE SECOND BUILD PRODUCT, REBUILT IN THE SAME BREATH. DOCS-RANKING-GOOGLE.md says which
+    # documents are one check from clean, and it is generated from the same store this function just
+    # read. Rebuilding it here rather than leaving it to whoever remembers means one cron keeps both
+    # tables true: the classifier already runs on a schedule, and a table nobody regenerates is a
+    # table that is wrong within a week. A failure here is reported and does not fail the class
+    # table, which has already been written.
+    try:
+        import subprocess as _sp
+        _dr = _sp.run([sys.executable, os.path.join(HERE, "docs-rank.py")],
+                      capture_output=True, text=True, timeout=180)
+        if _dr.returncode == 0:
+            print("  %s" % ((_dr.stdout or "").strip() or "rebuilt the documents table"))
+        else:
+            print("  WARNING: docs-rank.py failed (exit %d) - the documents table is stale"
+                  % _dr.returncode)
+            if (_dr.stderr or "").strip():
+                print("      %s" % (_dr.stderr or "").strip()[:300])
+    except Exception as _e:
+        print("  WARNING: could not rebuild the documents table (%s)" % _e.__class__.__name__)
     return 0
 
 

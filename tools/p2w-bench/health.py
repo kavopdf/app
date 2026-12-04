@@ -495,6 +495,23 @@ def main(argv):
             print("  %-16s %-10s %-22s %.1f h" % (name, s["state"], prog, s["age_h"]))
             if s.get("why"):
                 print("      %s" % s["why"])
+        # A TABLE THAT IS NOT REBUILT IS A TABLE THAT IS WRONG, and a wrong table is worse than no
+        # table because it is believed. DOCS-RANKING-GOOGLE.md says which documents are one check
+        # from clean - the cheapest work on the board - and it is only worth reading while it matches
+        # the store. This runs its own --check every pass, so staleness shows up in the same place
+        # every other stale artefact does instead of waiting for someone to remember it exists.
+        try:
+            import subprocess as _sp
+            _dr = _sp.run([sys.executable, os.path.join(HERE, "docs-rank.py"), "--check"],
+                          capture_output=True, text=True, timeout=120)
+            if _dr.returncode != 0:
+                print("\n  documents table: STALE - run docs-rank.py to rebuild it")
+                print("      %s" % ((_dr.stdout or "").strip() or "no output"))
+            else:
+                print("\n  documents table: up to date")
+        except Exception as _e:
+            print("\n  documents table: could not check (%s)" % _e.__class__.__name__)
+
         if d["blockers"]:
             print("\n  blockers recorded:")
             for b in d["blockers"][-5:]:
