@@ -1,11 +1,17 @@
 {
- "started_ts": 1796342810.080702,
- "started": "05:36",
- "window_for_claim": 1796342810.080702,
+ "started_ts": 1796340567.3485215,
+ "started": "04:59",
+ "window_for_claim": 1796340567.3485215,
  "ended_ts": null,
  "ended": null,
- "attempts": 1,
+ "attempts": 2,
  "kept": 0,
- "agents": [],
- "docs_improved": 0
+ "agents": [
+  {
+   "id": "face-01",
+   "class": "60_text_column_right_edge"
+  }
+ ],
+ "docs_improved": 0,
+ "class": "18_displacement"
 }

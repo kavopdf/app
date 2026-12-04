@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 04:59 → running IST · 0 min**
+**04 Dec 2026 · slot 04:59 → running IST · 39 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -14,7 +14,7 @@
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **43** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.68%** — mean 6.71 → 7.63 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -24,15 +24,57 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (1 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - taken from the pending list (1 still open), not a new class |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 05:32 | **lead** | 0/None | carry-over decision made: the Verdana rename converts 60 into 53 on the 5 blocked docs (41/42 either way) and costs a check on 7 docs that pass today; check 53 compares the declared family, not the re |
+| 05:36 | **lead** | 0/None | table-with-no-header-row measured 47/47 in Google (n_out 28->0, share@5px 94.31->98.03) by charging the lower 365-tw rung to 4 of 10 tall rows; 320_balance_sheet_statutory 280->270 tw cuts n_out 54->1 |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Two attempts, no engine change landed. Both attempts were decided and measured in Google, and the second
+> one moved a document all the way to clean on the build it was measured on — the reason it is a lead and not
+> a kept change is that the construct lives in the .docx XML, not yet in the engine, and landing it needs a
+> corpus-wide regression pass this slot did not have left.
+>
+> **Attempt 1 — the carry-over, decided.** The previous run left one question: is a face rename that gains
+> 11.7 pt of share@5px in Google and loses ~8% of width in the LibreOffice proxy a regression? Measured on 12
+> documents in Google, the answer is yes, and not for the LibreOffice reason. The rename does not fix the
+> five documents it was aimed at — it converts `60_text_column_right_edge` into `53_embedded_faces` and they
+> stay 41/42 — and it costs a check on 7 documents that pass today. The mechanism is in the instrument's own
+> comment (`verify_google.py:2171`): the .docx side of check 53 is not bucketed, so a declared family is
+> taken for what it says. Three of the seven regressions are pixel-identical renders that lost a check
+> anyway. That closes the whole face-rename family and parks 60 with numbers.
+>
+> **Attempt 2 — 18_displacement, and the mechanism is not the one four previous arms were testing.** The
+> control's 28 out-of-tolerance runs on `table-with-no-header-row` are the running footer (3.99 pt against a
+> 2.24 pt tolerance) and the four lowest table rows (2.68–3.18 against 2.59) — the drift accumulates down the
+> table because ten rows declared at 370 tw lay 18.98 pt against a page that draws a uniform 18.40. Charging
+> the lower 365-tw rung to four of the ten tall rows: 47/47, `n_out` 28 → 0, and the independent ink metric
+> moves 94.31 → 98.03 at 5 px and 59.66 → 67.97 at 1 px. The page moved, not just the number.
+> `320_balance_sheet_statutory` is the same shape on two tables: 280 → 270 tw takes `n_out` 54 → 11, and
+> putting its second table's five `atLeast` rows at `exact` 250 takes it to 7 against a budget of 4. The
+> seven survivors are one block — the signature lines — 3.6 pt low, which is a gap, not a pitch.
+>
+> **What stopped it being a kept change.** The arm is an XML edit on a built .docx. To land it the engine has
+> to bound the cumulative row excess itself, and that is a corpus-wide change: every table in 244 documents
+> would move, and non-negotiable 3 requires a full regression pass before it can be committed. The rule is
+> written down precisely in `FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md`
+> and in HANDOFF.md, with the exact arm and the exact commands, so the next run implements rather than
+> re-derives.
+>
+> **One instrument defect found and fixed in the record.** RUN.json and ROUND.json carried the claim start as
+> 05:36 while TIMELINE.jsonl records the claim at 04:59:27; the run window was therefore 37 minutes short and
+> the report counted 1 attempt over a run that made 2. Both files were aligned to the TIMELINE claim, which
+> is the record written at the moment the slot was taken. The report's self-check is clean on that field now.
 
 ### The run before this one said
 
+>
+>
 > Nothing was kept, and for once that is not a story about a class that would not move. It is a story about
 > a class whose mechanism is now closed in four directions, and about the gate that stands between the one
 > remaining fix and the corpus.
@@ -196,11 +238,13 @@
 >
 > Accounts share 19% of their significant words - a different account (the cut is 50%).
 
+Accounts share 16% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2.4 h ago** |
+| Measured | **3.1 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -209,18 +253,37 @@
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `face-01` | does declaring Verdana where the engine declares Dej | 05:00 | 05:32 | 32 min |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:59 → running · 0 min |
+| Slot window | 04:59 → running · 39 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 4 |
-| Silences over 2 min | 0 |
+| Tool beats | 60 |
+| Longest silence | **24.2 min** — from 05:07:32, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **5 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **24 min** | `##############` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| other - not attributed to a tool | **7 min** | `####` |
+
+The unattributed row is 14 distinct beat(s) that matched no phase. They said:
+
+- `checking gate + corpus`
+- `gate passes, picking class`
+- `recording 60 decision`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -233,7 +296,9 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 1 item(s) you can close - run pending.py and take them in its order before the class below. DECIDE, do not re-measure: 60's mechanism is proven (FINDINGS/FACE-SUBSTITUTION-AND-60-04DEC-fixer.md). The only open question is whether a face change that gains 11.7 pts of share@5px in Google and loses 8% of width in the LibreOffice proxy is a regression at all. If the answer is no: add dejavuserif->Verdana to DocxWriter.BASE14 (DocxWriter.java:7600, two lines, same shape as the Liberation entries), add dejavuserif->verdana to verify_google.SAME_FACE (metric ratio 1.151 vs 1.157 measured), rebuild, probe 302/313/316/321/370 - the five documents blocked by 60 alone - then screen, ratchet, regress. Expect 5 clean documents. If the answer is yes, park 60 with these numbers and take 18_displacement instead: 21 documents are blocked by it alone, four times the leverage.
+18_displacement is a MEASURED construct now, not a mystery. On table-with-no-header-row the failing runs are the running footer (3.99 pt against a 2.24 tolerance) and the four lowest table rows (2.68-3.18 against 2.59), because ten rows declared at 370 tw lay 18.98 pt against a page that draws 18.40 and the excess ACCUMULATES down the table. Charging the lower 365-tw rung to four of the ten tall rows takes it 46/47 -> 47/47 in Google: n_out 28 -> 0, share@5px 94.31 -> 98.03 on the independent ink metric. Implement that as an engine rule - BOUND the cumulative excess, do not shift it: when a table's declared heights alternate across 8 or more rows and the accumulated excess over the page's own row edges passes about 1.5 pt, charge the lower rung to the next tall row. 320_balance_sheet_statutory is the same shape on two tables: 280 -> 270 tw takes n_out 54 -> 11 against a budget of 4, and the eleven survivors are the SECOND table (rows 16-20, which carry no w:trHeight at all) plus the signature block under it. 60 is CLOSED - the face rename is a regression (0 documents gain, 7 lose; check 53 reads the declared name, not the render) - do not reopen it. Arms, numbers and the exact repro: FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

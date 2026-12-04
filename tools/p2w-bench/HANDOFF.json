@@ -524,6 +524,18 @@
    "finding": "FINDINGS/GOOGLE-FACE-SUBSTITUTION-MAP-04DEC-agentB.md",
    "deployed_at": "2026-12-04T04:35",
    "landed_at": "2026-12-04T04:35"
+  },
+  {
+   "id": "face-01",
+   "class": "60_text_column_right_edge",
+   "angle": "risk test",
+   "question": "does declaring Verdana where the engine declares DejaVu Serif/Sans make ANY document worse in Google?",
+   "deployed": "05:00",
+   "expected": "a per-document table and a verdict",
+   "status": "landed",
+   "deployed_at": "2026-12-04T05:00:00",
+   "landed_at": "2026-12-04T05:32:00",
+   "finding": "FINDINGS/face-01-FACE-RENAME-TWELVE-DOCUMENTS-MEASURED-04DEC-agent.md"
   }
  ],
  "run": {

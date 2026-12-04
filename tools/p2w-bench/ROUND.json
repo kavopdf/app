@@ -1,25 +1,25 @@
 {
-  "baseline_started": 0,
-  "classifier_started": 0,
-  "fixer_doing": "18: 320 arm E, second table exact 250",
-  "fixer_doing_since": 1796342850.4421902,
-  "fixer_engine_at_claim": "bfc81901",
-  "fixer_last_beat": 1796342850.442191,
-  "fixer_started": 1796342810.080702,
-  "history": [
-    {
-      "at": "2026-12-01 15:58",
-      "phase": "measure",
-      "round": 1
-    },
-    {
-      "at": "2026-12-01 16:56",
-      "phase": "classify",
-      "round": 1
-    }
-  ],
-  "phase": "fix",
-  "round": 1,
-  "rounds_total": 3,
-  "started": 1796114376.326362
+ "baseline_started": 0,
+ "classifier_started": 0,
+ "fixer_doing": "18: 320 arm E, second table exact 250",
+ "fixer_doing_since": 1796342850.4421902,
+ "fixer_engine_at_claim": "bfc81901",
+ "fixer_last_beat": 1796342850.442191,
+ "fixer_started": 1796340567.3485215,
+ "history": [
+  {
+   "at": "2026-12-01 15:58",
+   "phase": "measure",
+   "round": 1
+  },
+  {
+   "at": "2026-12-01 16:56",
+   "phase": "classify",
+   "round": 1
+  }
+ ],
+ "phase": "fix",
+ "round": 1,
+ "rounds_total": 3,
+ "started": 1796114376.326362
 }
