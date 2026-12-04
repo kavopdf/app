@@ -20,18 +20,16 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 2 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 67 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-03 | 18_displacement | A | is r<keepRows the bug in the row-pitch guard, and what does rowTw cove | 23:30 | 23:20 | landed | FINDINGS/18_displacement-ROW-FILL-SPENT-BELOW-THE-TEXT-04DEC-fixer.md |
-| 18_dB-03 | 18_displacement | B | what the Google store holds for the 14 docs failing only 18_displaceme | 23:30 | 23:20 | landed | FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md |
-| 18_dA-04 | 18_displacement | A | is r<keepRows the bug in the row-pitch guard and what does rowTw cover | 23:36 | 23:20 | running |  |
+| 18_dA-04 | 18_displacement | A | is r<keepRows the bug in the row-pitch guard and what does rowTw cover | 23:36 | 23:20 | landed | FINDINGS/AGENTS-GET-NO-REPO-AND-NO-CORPUS-04DEC-fixer.md |
 | 18_dB-04 | 18_displacement | B | what the Google store holds for the 14 docs failing only 18_displaceme | 23:36 | 23:20 | landed | FINDINGS/18_displacement-THE-21-SOLO-DOCUMENTS-MEASURED-IN-GOOGLE-04DEC-fixer.md |
 | 18_dA-05 | 18_displacement | A | does ROW_RUNG_UNDER_TW 10->0 move the 21 solo-18 documents, and does i | 00:29 | 23:30 | running |  |
-| 18_dB-05 | 18_displacement | B | find the within-row baseline offset cause on bus-timetable and price-l | 00:29 | 00:40 | running |  |
+| 18_dB-05 | 18_displacement | B | find the within-row baseline offset cause on bus-timetable and price-l | 00:29 | 00:40 | landed | FINDINGS/AGENTS-GET-NO-REPO-AND-NO-CORPUS-04DEC-fixer.md |
 | carrA-02 | carrier-merge | A | where is the corpus cache key and does the 03 Dec patch still apply | 01:30 | 00:44 | landed | FINDINGS/patches/carrier-merge-key-v2-04DEC.patch |
 | 04_cB-01 | 04_chars_missing | B | what does Google charge for a sub-floor exact line box on a body parag | 01:30 | 00:44 | landed | FINDINGS/04_cB-01-BODY-PARAGRAPH-SUBFLOOR-CHARGE-04DEC.md |
 | 18_deng-01 | 18_displacement | eng | the exact engine site that emits a text box as an anchor, and the smal | 02:32 | 02:22 | landed | FINDINGS/18-ROW-RUNG-RUNGS-ARE-COARSE-AND-THE-BOX-IS-LIVE-BUT-NOT-LINEAR-04DEC-fixer.md |
@@ -50,16 +48,14 @@ unfinished work, not as a result.
 | 18_done-check census-01 | 18_displacement | one-check census | which of the two known 18_displacement mechanisms each one-check docum | 09:32 | a ranked table naming the single construct that closes the most documents | running |  |
 | 18_dcarrA-02 landing plan-01 | 18_displacement | carrA-02 landing plan | what does the carrier-merge patch change, and which corpus documents b | 12:21 | a landing plan with the clean-document count | landed | carrA-02-LANDS-ZERO-CLEAN-DOCUMENTS-04DEC-agent.md |
 | 18_dsub-construct split-01 | 18_displacement | sub-construct split | split the 119-document 18 population into sub-constructs, each with a  | 12:21 | a ranked lever table naming the next document to attempt | landed | 18-FAILING-DOCUMENTS-CENSUS-119-04DEC-agent.md |
+| 18_dA-01 | 18_displacement | A | design the two-pass trHeight landing from the 18-* findings and DocxWr | 14:20 | 14:05 | running |  |
+| 18_dB-01 | 18_displacement | B | build the cheapest-route table from DOCS-RANKING-GOOGLE.md and FINDING | 14:20 | 14:05 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:45` agent landed: armc-txtleg / A -> tools/p2w-bench/FINDINGS/ARMC-01-TXT-LEG-SCOPE-A-fixer.md
-- `08:45` agent landed: armc-google / B -> tools/p2w-bench/FINDINGS/ARMC-02-GOOGLE-CENSUS-B-fixer.md
-- `08:46` attempt 228 on 18_displacement -> reverted
-- `08:46` attempt 229 on 18_displacement -> lead
 - `08:48` attempt 230 on 18_displacement -> lead
 - `09:24` attempt 41 on 60_text_column_right_edge -> kept
 - `09:28` attempt 42 on 60_text_column_right_edge -> kept
@@ -81,6 +77,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `13:35` attempt 19 on 32_stroke_lines -> kept
 - `13:51` pending.py item 1 (18-ROW-RUNG-RUNGS-ARE-COARSE...04DEC-fixer.md) is carry-over from the 12:18 run and is still unlanded: it needs an engine change plus the full 244-key corpus pass (43 min score-slice) before the gate will pass. Not startable in this slot; released with --force for that reason, not for lack of work.
 - `14:18` attempt 238 on 18_displacement -> lead
+- `14:20` agent deployed: 18_displacement / A - design the two-pass trHeight landing from the 18-* findings and DocxWriter.java
+- `14:20` agent deployed: 18_displacement / B - build the cheapest-route table from DOCS-RANKING-GOOGLE.md and FINDINGS/
+- `14:20` agent landed: 18_displacement / A -> FINDINGS/AGENTS-GET-NO-REPO-AND-NO-CORPUS-04DEC-fixer.md
+- `14:20` agent landed: 18_displacement / B -> FINDINGS/AGENTS-GET-NO-REPO-AND-NO-CORPUS-04DEC-fixer.md
 
 ## Where the rest of the state lives
 

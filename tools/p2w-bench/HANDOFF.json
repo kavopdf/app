@@ -3,37 +3,14 @@
   {
    "angle": "A",
    "class": "18_displacement",
-   "deployed": "23:30",
-   "deployed_at": "2026-12-03T23:30",
-   "expected": "23:20",
-   "finding": "FINDINGS/18_displacement-ROW-FILL-SPENT-BELOW-THE-TEXT-04DEC-fixer.md",
-   "id": "18_dA-03",
-   "landed_at": "2026-12-04T03:40",
-   "question": "is r<keepRows the bug in the row-pitch guard, and what does rowTw cover",
-   "status": "landed"
-  },
-  {
-   "angle": "B",
-   "class": "18_displacement",
-   "deployed": "23:30",
-   "deployed_at": "2026-12-03T23:30",
-   "expected": "23:20",
-   "finding": "FINDINGS/SLOT-MEAN-CELL-GEOMETRY-REFUTED-IN-GOOGLE-03DEC-fixer.md",
-   "id": "18_dB-03",
-   "landed_at": "2026-12-03T23:36",
-   "question": "what the Google store holds for the 14 docs failing only 18_displacement",
-   "status": "landed"
-  },
-  {
-   "angle": "A",
-   "class": "18_displacement",
    "deployed": "23:36",
    "deployed_at": "2026-12-03T23:36",
    "expected": "23:20",
-   "finding": "",
+   "finding": "FINDINGS/AGENTS-GET-NO-REPO-AND-NO-CORPUS-04DEC-fixer.md",
    "id": "18_dA-04",
    "question": "is r<keepRows the bug in the row-pitch guard and what does rowTw cover",
-   "status": "running"
+   "status": "landed",
+   "landed_at": "2026-12-04T14:20"
   },
   {
    "angle": "B",
@@ -64,10 +41,11 @@
    "deployed": "00:29",
    "deployed_at": "2026-12-04T00:29",
    "expected": "00:40",
-   "finding": "",
+   "finding": "FINDINGS/AGENTS-GET-NO-REPO-AND-NO-CORPUS-04DEC-fixer.md",
    "id": "18_dB-05",
    "question": "find the within-row baseline offset cause on bus-timetable and price-list",
-   "status": "running"
+   "status": "landed",
+   "landed_at": "2026-12-04T14:20"
   },
   {
    "angle": "A",
@@ -282,6 +260,28 @@
    "finding": "18-FAILING-DOCUMENTS-CENSUS-119-04DEC-agent.md",
    "deployed_at": "2026-12-04T12:21",
    "landed_at": "2026-12-04T12:21"
+  },
+  {
+   "id": "18_dA-01",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "design the two-pass trHeight landing from the 18-* findings and DocxWriter.java",
+   "expected": "14:05",
+   "deployed": "14:20",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-04T14:20"
+  },
+  {
+   "id": "18_dB-01",
+   "class": "18_displacement",
+   "angle": "B",
+   "question": "build the cheapest-route table from DOCS-RANKING-GOOGLE.md and FINDINGS/",
+   "expected": "14:05",
+   "deployed": "14:20",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-04T14:20"
   }
  ],
  "context": "60_text_column_right_edge is now measured to the bottom. The right edge is set by the FACE Google draws, and nothing else: w:jc (distribute and both), w:ind w:right, a right-aligned w:tabs tab stop and an embedded ECMA-376 font are all inert on import - the tab arrives as U+200B advancing like a space (3.06 pt where 260.06 was needed), and an embedded DejaVuSerif that LibreOffice draws exactly (539.85 pt vs source 538.63) Google draws as ArialMT at 477.66 pt with a byte-identical verdict to the same file with no font parts. Mechanism: Google has no DejaVu Serif and substitutes Arial, 1.151x narrower (fontTools). 58 documents fail 60, 5 are blocked by 60 alone, 29 are DejaVu-dominant. The candidate fix is BASE14 dejavuserif->Verdana: measured in Google it moves 313 from 82.66% to 94.32% share@5px and 321 from 83.18% to 95.17% (page-wide ink, not just the max edge), and it is metric-defensible (Verdana/Arial 1.157 vs DejaVuSerif/Arial 1.151). It is NOT committed because it costs check 53 (which passes the face Google destroys and fails the face Google reproduces) AND because this box has no Verdana: fc-match resolves it to Noto Sans, 8% narrower than DejaVu Serif, so the LibreOffice leg would get worse and regress.py refuses. One w:rFonts string cannot serve two renderers with disjoint font catalogues - that decision is the next run's, and non-negotiable 1 already says Google is the truth.",
@@ -387,25 +387,9 @@
    "plan": ""
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 2 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 67 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named",
  "next_class": "",
  "notes": [
-  {
-   "at": "00:29",
-   "text": "agent deployed: 18_displacement / B - find the within-row baseline offset cause on bus-timetable and price-list"
-  },
-  {
-   "at": "01:30",
-   "text": "attempt 16 on 04_chars_missing -> lead"
-  },
-  {
-   "at": "01:30",
-   "text": "agent deployed: carrier-merge / A - where is the corpus cache key and does the 03 Dec patch still apply"
-  },
-  {
-   "at": "01:30",
-   "text": "agent deployed: 04_chars_missing / B - what does Google charge for a sub-floor exact line box on a body paragraph"
-  },
   {
    "at": "01:30",
    "text": "agent landed: carrier-merge / A -> FINDINGS/patches/carrier-merge-key-v2-04DEC.patch"
@@ -629,6 +613,22 @@
   {
    "at": "14:18",
    "text": "attempt 238 on 18_displacement -> lead"
+  },
+  {
+   "at": "14:20",
+   "text": "agent deployed: 18_displacement / A - design the two-pass trHeight landing from the 18-* findings and DocxWriter.java"
+  },
+  {
+   "at": "14:20",
+   "text": "agent deployed: 18_displacement / B - build the cheapest-route table from DOCS-RANKING-GOOGLE.md and FINDINGS/"
+  },
+  {
+   "at": "14:20",
+   "text": "agent landed: 18_displacement / A -> FINDINGS/AGENTS-GET-NO-REPO-AND-NO-CORPUS-04DEC-fixer.md"
+  },
+  {
+   "at": "14:20",
+   "text": "agent landed: 18_displacement / B -> FINDINGS/AGENTS-GET-NO-REPO-AND-NO-CORPUS-04DEC-fixer.md"
   }
  ],
  "plan": "",

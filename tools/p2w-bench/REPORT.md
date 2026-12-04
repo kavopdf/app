@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 13:55 → running IST · 23 min**
+**04 Dec 2026 · slot 13:55 → running IST · 25 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -37,7 +37,7 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (1 still open), not a new class |
+| Working on | `18_displacement` - taken from the pending list (67 still open), not a new class |
 
 ## What was tried
 
@@ -86,6 +86,44 @@
 
 ### The run before this one said
 
+> # Why nothing moved
+>
+> Nothing became clean because the mechanism I found is real and exact, and the patch it implies is
+> unsafe in a way I could see in three arms and could not fix in the time left.
+>
+> I went at `18_displacement` — 21 of the 29 documents that fail exactly one check fail this one, and it is
+> worth 52.1 clean documents. The tree's whole trHeight family is a pile of measured refutations
+> (`18-ROW-RUNG-RUNGS-ARE-COARSE...`, `18-THE-DECLARED-ROW-HEIGHT-IS-NOT-THE-KNOB`,
+> `18-320-IS-TWO-HAND-EDITS...`) because every attempt has been a *constant*: 10 tw here, 30 tw there.
+>
+> So I stopped guessing at the constant and measured the function. Sweeping the declaration on
+> `320_balance_sheet_statutory` table 1 in six Google arms gave pairs of declarations with **identical**
+> render pitch — 250 and 260 both lay 13.50, 280 and 290 both lay 15.00. That is a staircase, and reading
+> the exported geometry of four tables on three documents gave the law exactly, four times over:
+>
+> laid_pt = ( round( declared_pt / 0.75 ) + 1 ) × 0.75
+>
+> Google rounds the declaration to whole 96-dpi pixels and then charges one pixel. Inverting it gives the
+> declaration that lays any pitch — and for `320` it gives 270 and 240, which are precisely the two hand
+> edits that were already known to take that document clean.
+>
+> The inversion is a 12-line change and it works: `320` goes from `n_out` 54 to 9, `303`'s
+> `18_displacement` from 4 to 0. It also **breaks `341_shipping_manifest`** — 194 out-runs to 302, worst
+> displacement 239 pt — because a row shortened to 12.75 pt was shortened below what its own content needs,
+> and my safety gate measured the wrong thing: the gap under the lowest baseline, not the content floor.
+> On `303` it swaps one check for another (`59_shape_anchor` 0 → 1) as a rule moves 0.75 pt inside a table
+> whose total height did not move.
+>
+> So the answer to "if this works, which documents become CLEAN" is: **none, yet.** `320`'s own pitch,
+> 14.0 pt, is not a member of the staircase at all — the nearest are 13.5 and 14.25 — so its 16 rows carry
+> an irreducible +0.25 pt each, and the 9 out-runs left are exactly that. No per-table constant finishes
+> it; the lever is mixing rungs down the table, which is the shape the existing excess-budget block already
+> has. That is a bounded, arithmetic piece of work now, and it is in the finding.
+>
+> I did not commit the patch. It is saved as `FINDINGS/18-SNAP-TO-THE-LAID-RUNG-04DEC-fixer.patch`, and the
+> next run starts from an exact law instead of a twip to try.
+>
+>
 > # Why nothing moved
 >
 > Nothing moved because the only lever this slot could reach was refuted, and the refutation is worth more
@@ -151,8 +189,10 @@
 > documents that fail exactly one check of a class that has a one-pass lever.
 >
 > Accounts share 16% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 24% of their significant words - a different account (the cut is 50%).
 
-Accounts share 24% of their significant words - a different account (the cut is 50%).
+Accounts share 47% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -167,15 +207,18 @@ Accounts share 24% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-01` | design the two-pass trHeight landing from the 18-* f | 14:20 | - | - |
+| `18_dB-01` | build the cheapest-route table from DOCS-RANKING-GOO | 14:20 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:55 → running · 23 min |
+| Slot window | 13:55 → running · 25 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 41 |
+| Tool beats | 51 |
 | Longest silence | **4.7 min** — from 14:03:40, after `instrument check: probe-docx on 320 control` |
 | Silences over 2 min | 4 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
@@ -185,11 +228,11 @@ Accounts share 24% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `#####` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `#####` |
 | build - compiling the engine | **5 min** | `#####` |
 | measure or build - a conversion, screen or compile writes no beacon | **1 min** | `##` |
-| report - the report and the chain | **0 min** | `#` |
-| other - not attributed to a tool | **10 min** | `##########` |
+| report - the report and the chain | **2 min** | `##` |
+| other - not attributed to a tool | **10 min** | `#########` |
 
 The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
@@ -208,7 +251,7 @@ The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 2 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 67 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
