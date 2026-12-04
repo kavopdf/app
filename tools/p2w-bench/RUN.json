@@ -12,10 +12,17 @@
   }
  ],
  "attempts": 0,
- "docs_improved": 0,
+ "class": "t02_position",
+ "counted": [
+  [
+   "t02_position",
+   4
+  ]
+ ],
+ "docs_improved": 4,
  "ended": "02:23",
  "ended_ts": 1796417593.3784382,
- "kept": 0,
+ "kept": 1,
  "obstacles_cleared": 1,
  "started": "01:58",
  "started_ts": 1796416111.1658335
