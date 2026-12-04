@@ -460,20 +460,9 @@
   ]
  },
  "18_displacement": {
-  "attempts": 235,
+  "attempts": 236,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-03 23:29",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: claim a glyph only when the writer painted it (t12 part A) - .txt 041122 and Accou"
-    },
-    "moved": 0,
-    "outcome": "error",
-    "reason": "slot-mean cell geometry (pointKey quantisation) built, converted and measured in Google on 2 documents: table-with-no-header-row n_out 28->108 and mobile-bill 47/47 clean -> 46/47 with n_out 45. Both ",
-    "total": null
-   },
    {
     "at": "2026-12-03 23:35",
     "changed": {
@@ -690,6 +679,18 @@
     "outcome": "partial",
     "reason": "Re-measured all 21 documents that fail ONLY 18_displacement in Google on engine ffc0602 (the excess-bound rule 89263eab, never before measured at corpus scale). table-with-no-header-row went 46/47 -> ",
     "total": null
+   },
+   {
+    "at": "2026-12-04 12:18",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: bound a table's cumulative row excess, with a row-class ceiling"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "320 is 47/47 with two hand row-height edits (arm D 280->270, arm F +260->240); reproduced control n_out 54 and arm F 47/47 on engine ffc0602. The one-pass rule that would land it is refuted: FOOT_ROOM",
+    "total": null
    }
   ],
   "last": null,
@@ -743,13 +744,14 @@
    "kept",
    "lead",
    "lead",
-   "partial"
+   "partial",
+   "lead"
   ],
   "park_reason": "189 attempts without converging (ceiling 120)",
   "parked_at": "02 Dec 10:27",
   "ratchet_at": "04 Dec 11:32",
   "ratchet_docs": 21,
-  "reason": "Re-measured all 21 documents that fail ONLY 18_displacement in Google on engine ffc0602 (the excess-bound rule 89263eab, never before measured at corpus scale). table-with-no-header-row went 46/47 -> 47/47 CLEAN; the other 20 still fail exactly 18_displacement and nothing else - no regression. Four probe arms on marksheet-university-consolidated show the declared w:trHeight is not the knob: the shipped 350/370 dither (span +4.42 pt) beats uniform 368 (+23.92), uniform 358 (+8.17) and a +8tw dither shift (+14.17).",
+  "reason": "320 is 47/47 with two hand row-height edits (arm D 280->270, arm F +260->240); reproduced control n_out 54 and arm F 47/47 on engine ffc0602. The one-pass rule that would land it is refuted: FOOT_ROOM_MIN_TW 100->30 takes 303_discharge_summary 46/47 -> 44/47 (46_text_crossing_rule and 59_shape_anchor) and leaves 341 inert 194->194; no constant separates a 0.5 pt/row excess from a 1.0 pt/row excess without a render.",
   "reasons": [
    "arm C re-measured: 203 of 212 scored, 9 documents gave soffice no render in 90 s, rank.py refused so nothing was published; scope.py now scopes DocxWriter.cellParasTw to docx",
    "arm C (cell-fill disabled) is measured on the docx leg to 204 of 213 on engine d4b5adcfa329eeff; rank.py refuses below 212, so no table to stamp and nothing to keep. Its txt leg is now closed by proof: the .txt is built from the PDF by TxtWriter, the hunk writes one local int, and 74_balance_sheet's .txt is byte-identical (md5 45f75776ea7de1b282ceb7a2f338146c) between HEAD and arm C while its 30 cells move w:before 170->136. The remaining distance is three documents that need >200s of soffice; the prerender cache is now filled outside the score budget by tools/p2w-bench/prefill.py (28 -> 59 documents per slice).",
@@ -797,7 +799,8 @@
    "LANDED. Bound the cumulative row excess with a row-class ceiling (ROW_EXCESS_MAX_OVER_TW=60). table-with-no-header-row 46/47 -> 47/47 in Google on the engine's own output (content bd40a5ba, the same bytes the previous run probed as a hand edit); document.xml matches arm B row for row (17,19,22,24). 77_arabic_rtl_document (370,750,750,750,390) was charged one 5-twip rung on its last row and a line moved 31.7 pt in the LO render; with the ceiling its document.xml is byte-identical to control, so its Google 18_displacement n_out stays 12 - the 08:25 run's landing condition, met by construction. Corpus: 5 of 244 moved, all five improved on share@5px, 239 untouched. regress --check PASS both formats; measure_gate READY. Commits 89263eab (engine), a36bc1a2 (gate exemption carry).",
    "The 03 Dec census's clipped-line-box model tested on 8 documents and refuted on three measured in Google: dy is a ramp in page position (303 +0.3->+5.9, 320 +0.2->+20.9, 341 +0.3->-13.0), not the constant 0.86*size offset the model predicts. Source pitch against render pitch: 303 15.00->15.75, 320 14.00->15.00, 341 13.00->13.50, and the drifting lines are table rows whose source pitch IS the trHeight the engine wrote.",
    "Two probe arms on 341 built from its own .docx and measured in Google: trHeight 260->250 and cell w:before 165->150. Both render 13.5 pt row pitch, unchanged from control. Neither knob moves the rendered row height - the row is content-driven in Google. Next knob: w:tblCellMar and the insideH border (sz=3).",
-   "Re-measured all 21 documents that fail ONLY 18_displacement in Google on engine ffc0602 (the excess-bound rule 89263eab, never before measured at corpus scale). table-with-no-header-row went 46/47 -> 47/47 CLEAN; the other 20 still fail exactly 18_displacement and nothing else - no regression. Four probe arms on marksheet-university-consolidated show the declared w:trHeight is not the knob: the shipped 350/370 dither (span +4.42 pt) beats uniform 368 (+23.92), uniform 358 (+8.17) and a +8tw dither shift (+14.17)."
+   "Re-measured all 21 documents that fail ONLY 18_displacement in Google on engine ffc0602 (the excess-bound rule 89263eab, never before measured at corpus scale). table-with-no-header-row went 46/47 -> 47/47 CLEAN; the other 20 still fail exactly 18_displacement and nothing else - no regression. Four probe arms on marksheet-university-consolidated show the declared w:trHeight is not the knob: the shipped 350/370 dither (span +4.42 pt) beats uniform 368 (+23.92), uniform 358 (+8.17) and a +8tw dither shift (+14.17).",
+   "320 is 47/47 with two hand row-height edits (arm D 280->270, arm F +260->240); reproduced control n_out 54 and arm F 47/47 on engine ffc0602. The one-pass rule that would land it is refuted: FOOT_ROOM_MIN_TW 100->30 takes 303_discharge_summary 46/47 -> 44/47 (46_text_crossing_rule and 59_shape_anchor) and leaves 341 inert 194->194; no constant separates a 0.5 pt/row excess from a 1.0 pt/row excess without a render."
   ],
   "status": "PARKED"
  },

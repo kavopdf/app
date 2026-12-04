@@ -1,11 +1,12 @@
 {
  "agents": [],
- "attempts": 2,
+ "attempts": 3,
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
  "started": "12:18",
  "started_ts": 1796366890.3225484,
- "window_for_claim": 1796366890.3225484
+ "window_for_claim": 1796366890.3225484,
+ "class": "46_text_crossing_rule"
 }

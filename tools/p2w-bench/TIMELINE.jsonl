@@ -4477,3 +4477,7 @@
 {"t": 1796367161.4299135, "ist": "12:22:41", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796367273.5270665, "ist": "12:24:33", "ev": "beat", "d": "rank.py after collecting 33 into the store"}
 {"t": 1796367279.160109, "ist": "12:24:39", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796367282.5459988, "ist": "12:24:42", "ev": "attempt", "d": "46_text_crossing_rule -> lead"}
+{"t": 1796367282.679216, "ist": "12:24:42", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796367282.779435, "ist": "12:24:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796367283.47464, "ist": "12:24:43", "ev": "beat", "d": "classrow.py: refreshing the class file"}

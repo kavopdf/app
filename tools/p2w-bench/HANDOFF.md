@@ -56,7 +56,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `05:32` attempt 40 on 60_text_column_right_edge -> lead
 - `05:36` attempt 225 on 18_displacement -> lead
 - `05:43` attempt 226 on 18_displacement -> lead
 - `07:08` attempt 227 on 18_displacement -> lead
@@ -81,6 +80,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:21` agent deployed: 18_displacement / sub-construct split - split the 119-document 18 population into sub-constructs, each with a lever and 
 - `12:21` agent landed: 18_displacement / carrA-02 landing plan -> carrA-02-LANDS-ZERO-CLEAN-DOCUMENTS-04DEC-agent.md
 - `12:21` agent landed: 18_displacement / sub-construct split -> 18-FAILING-DOCUMENTS-CENSUS-119-04DEC-agent.md
+- `12:24` attempt 1 on 46_text_crossing_rule -> lead
 
 ## Where the rest of the state lives
 
