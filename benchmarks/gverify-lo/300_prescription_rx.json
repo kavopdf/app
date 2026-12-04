@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/300_prescription_rx.pdf",
-  "render": "/scratch/tmp/lo-one-_3yj367q/300_prescription_rx.pdf",
+  "render": "/scratch/tmp/lo-one-81odnca9/300_prescription_rx.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "ffc0602ac3221d26",
+  "engine": "070054f9fae91c57",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,8 +55,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -0.2,
-        "worst_dy": 4.7,
+        "med_dy": -1.2,
+        "worst_dy": 2.7,
         "med_dx": 0.3,
         "bad_pages": [
           0
@@ -66,39 +66,15 @@
           {
             "page": 1,
             "runs": 50,
-            "n_out": 8,
+            "n_out": 7,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 4.7,
-            "worst_over_tolerance": 1.58
+            "worst_pt": 2.7,
+            "worst_over_tolerance": 1.13
           }
         ],
-        "n_out": 8,
+        "n_out": 7,
         "out_runs": [
-          {
-            "abs_pt": 4.7,
-            "dy": 4.7,
-            "size": 8.5,
-            "text": "ANANYA RAO"
-          },
-          {
-            "abs_pt": 4.7,
-            "dy": 4.7,
-            "size": 8.5,
-            "text": "34 / F"
-          },
-          {
-            "abs_pt": 4.7,
-            "dy": 4.7,
-            "size": 8.5,
-            "text": "18-03-2024"
-          },
-          {
-            "abs_pt": 4.7,
-            "dy": 4.7,
-            "size": 8.5,
-            "text": "MRN-2024-008871"
-          },
           {
             "abs_pt": 2.7,
             "dy": 2.7,
@@ -122,6 +98,24 @@
             "dy": 2.7,
             "size": 7.0,
             "text": "UHID"
+          },
+          {
+            "abs_pt": 2.58,
+            "dy": -2.58,
+            "size": 6.5,
+            "text": "MBBS, MD - Reg. KMC/44821/2009"
+          },
+          {
+            "abs_pt": 2.58,
+            "dy": -2.58,
+            "size": 6.5,
+            "text": "Not valid for medico-legal purposes. Ple"
+          },
+          {
+            "abs_pt": 2.58,
+            "dy": -2.58,
+            "size": 6.5,
+            "text": "pharmacy along with a photo ID. Medicine"
           }
         ]
       }
@@ -294,7 +288,7 @@
     },
     "59_shape_anchor": {
       "source": 39,
-      "render": 35,
+      "render": 34,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -343,5 +337,5 @@
   },
   "document": "300_prescription_rx",
   "source_file": "/scratch/work/p2w/corpus/300_prescription_rx.pdf",
-  "render_file": "/scratch/tmp/lo-one-_3yj367q/300_prescription_rx.pdf"
+  "render_file": "/scratch/tmp/lo-one-81odnca9/300_prescription_rx.pdf"
 }

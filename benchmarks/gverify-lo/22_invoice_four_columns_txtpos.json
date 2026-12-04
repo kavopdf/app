@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/22_invoice_four_columns_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-3sruy0xp/22_invoice_four_columns_txtpos.pdf",
+  "render": "/scratch/tmp/lo-one-hzdl_h_4/22_invoice_four_columns_txtpos.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "ffc0602ac3221d26",
+  "engine": "070054f9fae91c57",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": 1.9,
-        "worst_dy": 4.0,
+        "worst_dy": 3.7,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -65,39 +65,15 @@
           {
             "page": 1,
             "runs": 71,
-            "n_out": 12,
+            "n_out": 8,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 4.01,
-            "worst_over_tolerance": 1.21
+            "worst_pt": 3.71,
+            "worst_over_tolerance": 1.18
           }
         ],
-        "n_out": 12,
+        "n_out": 8,
         "out_runs": [
-          {
-            "abs_pt": 4.01,
-            "dy": 4.01,
-            "size": 9.5,
-            "text": "SGST @ 9%"
-          },
-          {
-            "abs_pt": 4.01,
-            "dy": 4.01,
-            "size": 9.5,
-            "text": "19,689.30"
-          },
-          {
-            "abs_pt": 4.01,
-            "dy": 4.01,
-            "size": 9.5,
-            "text": "CGST @ 9%"
-          },
-          {
-            "abs_pt": 4.01,
-            "dy": 4.01,
-            "size": 9.5,
-            "text": "19,689.30"
-          },
           {
             "abs_pt": 3.71,
             "dy": 3.71,
@@ -341,5 +317,5 @@
   },
   "document": "22_invoice_four_columns_txtpos",
   "source_file": "/scratch/work/p2w/corpus/22_invoice_four_columns_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-3sruy0xp/22_invoice_four_columns_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-hzdl_h_4/22_invoice_four_columns_txtpos.pdf"
 }

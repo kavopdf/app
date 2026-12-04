@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/06_rect_paid_stamp_red_transparent.pdf",
-  "render": "/scratch/tmp/lo-one-vb_t_0tg/06_rect_paid_stamp_red_transparent.pdf",
+  "render": "/scratch/tmp/lo-one-77bzkyh2/06_rect_paid_stamp_red_transparent.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -8,7 +8,7 @@
     "35_rotation",
     "59_shape_anchor"
   ],
-  "engine": "ffc0602ac3221d26",
+  "engine": "070054f9fae91c57",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,8 +56,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 3.2,
-        "worst_dy": 4.0,
+        "med_dy": -3.0,
+        "worst_dy": 5.5,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -67,261 +67,261 @@
           {
             "page": 1,
             "runs": 108,
-            "n_out": 84,
+            "n_out": 59,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 3.96,
-            "worst_over_tolerance": 1.41
+            "worst_pt": 5.49,
+            "worst_over_tolerance": 2.2
           }
         ],
-        "n_out": 84,
+        "n_out": 59,
         "out_runs": [
           {
-            "abs_pt": 3.96,
-            "dy": 3.96,
-            "size": 8.0,
-            "text": "11"
+            "abs_pt": 5.49,
+            "dy": -5.49,
+            "size": 8.5,
+            "text": "Sub Total"
           },
           {
-            "abs_pt": 3.96,
-            "dy": 3.96,
-            "size": 8.0,
-            "text": "Face Mask, 3-ply (Pack of 50)"
+            "abs_pt": 5.49,
+            "dy": -5.49,
+            "size": 8.5,
+            "text": "1,271.50"
           },
           {
-            "abs_pt": 3.96,
-            "dy": 3.96,
-            "size": 8.0,
-            "text": "FM-2201"
+            "abs_pt": 5.49,
+            "dy": -5.49,
+            "size": 8.5,
+            "text": "Discount 5%"
           },
           {
-            "abs_pt": 3.96,
-            "dy": 3.96,
-            "size": 8.0,
-            "text": "\u2014"
+            "abs_pt": 5.49,
+            "dy": -5.49,
+            "size": 8.5,
+            "text": "63.58"
           },
           {
-            "abs_pt": 3.96,
-            "dy": 3.96,
-            "size": 8.0,
-            "text": "1"
+            "abs_pt": 5.49,
+            "dy": -5.49,
+            "size": 7.5,
+            "text": "Amount in words: Rupees One Thousand Thr"
           },
           {
-            "abs_pt": 3.96,
-            "dy": 3.96,
+            "abs_pt": 5.49,
+            "dy": -5.49,
             "size": 8.0,
-            "text": "145.00"
+            "text": "Pharmacist: K. Ramesh, D.Pharm  \u2022  Reg. "
           },
           {
-            "abs_pt": 3.96,
-            "dy": 3.96,
-            "size": 8.0,
-            "text": "145.00"
+            "abs_pt": 5.39,
+            "dy": -5.39,
+            "size": 8.5,
+            "text": "SGST 6%"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
-            "size": 8.0,
-            "text": "9"
+            "abs_pt": 5.39,
+            "dy": -5.39,
+            "size": 8.5,
+            "text": "72.48"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
-            "size": 8.0,
-            "text": "Tab. Clopidogrel 75 mg (Strip of 15)"
+            "abs_pt": 5.39,
+            "dy": -5.39,
+            "size": 8.5,
+            "text": "CGST 6%"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
-            "size": 8.0,
-            "text": "CLP-7741"
+            "abs_pt": 5.39,
+            "dy": -5.39,
+            "size": 8.5,
+            "text": "72.48"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
-            "size": 8.0,
-            "text": "03/27"
+            "abs_pt": 5.39,
+            "dy": -5.39,
+            "size": 7.5,
+            "text": "Store timing: 8:00 AM to 10:00 PM, all d"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
-            "size": 8.0,
-            "text": "1"
+            "abs_pt": 5.39,
+            "dy": -5.39,
+            "size": 7.5,
+            "text": "Prescription No. 4471 dt. 02-09-2025 \u2014 D"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
-            "size": 8.0,
-            "text": "112.50"
+            "abs_pt": 5.39,
+            "dy": -5.39,
+            "size": 7.0,
+            "text": "Goods once sold are not returnable. Keep"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
-            "size": 8.0,
-            "text": "112.50"
+            "abs_pt": 5.39,
+            "dy": -5.39,
+            "size": 9.0,
+            "text": "NET AMOUNT"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
+            "abs_pt": 5.39,
+            "dy": -5.39,
+            "size": 9.5,
+            "text": "1,352.88"
+          },
+          {
+            "abs_pt": 5.39,
+            "dy": -5.39,
+            "size": 8.0,
+            "text": "Chandana Medicals  \u2022  Bill CM/25/8842  \u2022"
+          },
+          {
+            "abs_pt": 5.39,
+            "dy": -5.39,
+            "size": 8.0,
+            "text": "Page 1"
+          },
+          {
+            "abs_pt": 5.04,
+            "dy": -5.04,
             "size": 8.0,
             "text": "10"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
+            "abs_pt": 5.04,
+            "dy": -5.04,
             "size": 8.0,
             "text": "Glucometer Test Strips (Pack of 25)"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
+            "abs_pt": 5.04,
+            "dy": -5.04,
             "size": 8.0,
             "text": "GTS-9917"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
+            "abs_pt": 5.04,
+            "dy": -5.04,
             "size": 8.0,
             "text": "10/26"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
+            "abs_pt": 5.04,
+            "dy": -5.04,
             "size": 8.0,
             "text": "1"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
+            "abs_pt": 5.04,
+            "dy": -5.04,
             "size": 8.0,
             "text": "645.00"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
+            "abs_pt": 5.04,
+            "dy": -5.04,
             "size": 8.0,
             "text": "645.00"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
+            "abs_pt": 4.74,
+            "dy": -4.74,
+            "size": 8.0,
+            "text": "11"
+          },
+          {
+            "abs_pt": 4.74,
+            "dy": -4.74,
+            "size": 8.0,
+            "text": "Face Mask, 3-ply (Pack of 50)"
+          },
+          {
+            "abs_pt": 4.74,
+            "dy": -4.74,
+            "size": 8.0,
+            "text": "FM-2201"
+          },
+          {
+            "abs_pt": 4.74,
+            "dy": -4.74,
+            "size": 8.0,
+            "text": "\u2014"
+          },
+          {
+            "abs_pt": 4.74,
+            "dy": -4.74,
             "size": 8.0,
             "text": "1"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
+            "abs_pt": 4.74,
+            "dy": -4.74,
             "size": 8.0,
-            "text": "Tab. Metformin 500 mg (Strip of 15)"
+            "text": "145.00"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
+            "abs_pt": 4.74,
+            "dy": -4.74,
             "size": 8.0,
-            "text": "MTF-8841"
+            "text": "145.00"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
+            "abs_pt": 4.54,
+            "dy": -4.54,
             "size": 8.0,
-            "text": "04/27"
+            "text": "9"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
+            "abs_pt": 4.54,
+            "dy": -4.54,
             "size": 8.0,
-            "text": "2"
+            "text": "Tab. Clopidogrel 75 mg (Strip of 15)"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
+            "abs_pt": 4.54,
+            "dy": -4.54,
             "size": 8.0,
-            "text": "42.00"
+            "text": "CLP-7741"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
+            "abs_pt": 4.54,
+            "dy": -4.54,
             "size": 8.0,
-            "text": "84.00"
+            "text": "03/27"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
-            "size": 8.0,
-            "text": "2"
-          },
-          {
-            "abs_pt": 3.16,
-            "dy": 3.16,
-            "size": 8.0,
-            "text": "Tab. Telmisartan 40 mg (Strip of 10)"
-          },
-          {
-            "abs_pt": 3.16,
-            "dy": 3.16,
-            "size": 8.0,
-            "text": "TMS-2210"
-          },
-          {
-            "abs_pt": 3.16,
-            "dy": 3.16,
-            "size": 8.0,
-            "text": "11/26"
-          },
-          {
-            "abs_pt": 3.16,
-            "dy": 3.16,
+            "abs_pt": 4.54,
+            "dy": -4.54,
             "size": 8.0,
             "text": "1"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
+            "abs_pt": 4.54,
+            "dy": -4.54,
             "size": 8.0,
-            "text": "96.50"
+            "text": "112.50"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
+            "abs_pt": 4.54,
+            "dy": -4.54,
             "size": 8.0,
-            "text": "96.50"
+            "text": "112.50"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
+            "abs_pt": 4.04,
+            "dy": -4.04,
             "size": 8.0,
-            "text": "3"
+            "text": "8"
           },
           {
-            "abs_pt": 3.16,
-            "dy": 3.16,
+            "abs_pt": 4.04,
+            "dy": -4.04,
             "size": 8.0,
-            "text": "Cap. Rabeprazole 20 mg + Domperidone"
-          },
-          {
-            "abs_pt": 3.16,
-            "dy": 3.16,
-            "size": 8.0,
-            "text": "RBD-4417"
-          },
-          {
-            "abs_pt": 3.16,
-            "dy": 3.16,
-            "size": 8.0,
-            "text": "02/27"
-          },
-          {
-            "abs_pt": 3.16,
-            "dy": 3.16,
-            "size": 8.0,
-            "text": "1"
+            "text": "Tab. Atorvastatin 10 mg (Strip of 15)"
           }
         ]
       }
     },
     "23_line_pitch": {
       "source": 16.5,
-      "render": 16.5,
+      "render": 16.0,
       "ok": true
     },
     "25_invisible_text": {
@@ -331,7 +331,7 @@
     },
     "26_text_overlap": {
       "source": 5,
-      "render": 5,
+      "render": 4,
       "ok": true
     },
     "27_text_off_page": {
@@ -376,7 +376,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 84,
+      "render": 7,
       "ok": true
     },
     "37_super_subscript": {
@@ -487,7 +487,7 @@
     },
     "59_shape_anchor": {
       "source": 91,
-      "render": 7,
+      "render": 50,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -511,5 +511,5 @@
   },
   "document": "06_rect_paid_stamp_red_transparent",
   "source_file": "/scratch/work/p2w/corpus/06_rect_paid_stamp_red_transparent.pdf",
-  "render_file": "/scratch/tmp/lo-one-vb_t_0tg/06_rect_paid_stamp_red_transparent.pdf"
+  "render_file": "/scratch/tmp/lo-one-77bzkyh2/06_rect_paid_stamp_red_transparent.pdf"
 }

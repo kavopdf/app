@@ -1,13 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/14_stamp_chars_positioned_td.pdf",
-  "render": "/scratch/tmp/lo-one-yntytjgi/14_stamp_chars_positioned_td.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-qe_1omjt/14_stamp_chars_positioned_td.pdf",
+  "passed": 41,
   "total": 42,
   "failed": [
-    "18_displacement",
-    "59_shape_anchor"
+    "18_displacement"
   ],
-  "engine": "ffc0602ac3221d26",
+  "engine": "070054f9fae91c57",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,8 +54,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 3.5,
-        "worst_dy": 4.3,
+        "med_dy": -1.5,
+        "worst_dy": 3.0,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -66,201 +65,51 @@
           {
             "page": 1,
             "runs": 49,
-            "n_out": 30,
+            "n_out": 5,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 4.26,
-            "worst_over_tolerance": 1.43
+            "worst_pt": 2.99,
+            "worst_over_tolerance": 1.07
           }
         ],
-        "n_out": 30,
+        "n_out": 5,
         "out_runs": [
           {
-            "abs_pt": 4.26,
-            "dy": 4.26,
-            "size": 8.5,
-            "text": "6"
+            "abs_pt": 2.99,
+            "dy": -2.99,
+            "size": 8.0,
+            "text": "Inspection certificate QA/IC/2025/1147  "
           },
           {
-            "abs_pt": 4.26,
-            "dy": 4.26,
-            "size": 8.5,
-            "text": "Salt spray corrosion"
+            "abs_pt": 2.99,
+            "dy": -2.99,
+            "size": 8.0,
+            "text": "Page 1"
           },
           {
-            "abs_pt": 4.26,
-            "dy": 4.26,
+            "abs_pt": 2.99,
+            "dy": -2.99,
             "size": 8.5,
-            "text": "96 hours, no red rust"
+            "text": "For SUNRISE FASTENERS PVT LTD"
           },
           {
-            "abs_pt": 4.26,
-            "dy": 4.26,
-            "size": 8.5,
-            "text": "No red rust"
+            "abs_pt": 2.99,
+            "dy": -2.99,
+            "size": 8.0,
+            "text": "Quality Head"
           },
           {
-            "abs_pt": 4.26,
-            "dy": 4.26,
+            "abs_pt": 2.99,
+            "dy": -2.99,
             "size": 8.5,
-            "text": "Pass"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "1"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "Chemical composition (C, Mn, Si)"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "IS 1367 Part 3"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "Within limits"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "Pass"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "2"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "Proof load test"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "8,300 N minimum"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "8,640 N"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "Pass"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "3"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "Hardness (HRB)"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "70 to 100"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "84"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "Pass"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "4"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "Zinc coating thickness"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "45 microns minimum"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "52 microns"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "Pass"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "5"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "Thread gauge \u2014 GO / NO-GO"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "IS 4218"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "Accepted"
-          },
-          {
-            "abs_pt": 3.46,
-            "dy": 3.46,
-            "size": 8.5,
-            "text": "Pass"
+            "text": "Inspector: K. Suresh Babu, QA Engineer"
           }
         ]
       }
     },
     "23_line_pitch": {
       "source": 18.0,
-      "render": 18.0,
+      "render": 17.5,
       "ok": true
     },
     "25_invisible_text": {
@@ -315,7 +164,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 35,
+      "render": 5,
       "ok": true
     },
     "37_super_subscript": {
@@ -426,8 +275,8 @@
     },
     "59_shape_anchor": {
       "source": 36,
-      "render": 6,
-      "ok": false
+      "render": 36,
+      "ok": true
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -450,5 +299,5 @@
   },
   "document": "14_stamp_chars_positioned_td",
   "source_file": "/scratch/work/p2w/corpus/14_stamp_chars_positioned_td.pdf",
-  "render_file": "/scratch/tmp/lo-one-yntytjgi/14_stamp_chars_positioned_td.pdf"
+  "render_file": "/scratch/tmp/lo-one-qe_1omjt/14_stamp_chars_positioned_td.pdf"
 }

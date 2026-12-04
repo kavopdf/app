@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/303_discharge_summary.pdf",
-  "render": "/scratch/tmp/lo-one-1zki56si/303_discharge_summary.pdf",
+  "render": "/scratch/tmp/lo-one-7ht3kgtp/303_discharge_summary.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
-  "engine": "ffc0602ac3221d26",
+  "engine": "070054f9fae91c57",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -52,8 +52,8 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": 0.3,
-        "worst_dy": 1.0,
+        "med_dy": 0.0,
+        "worst_dy": 1.7,
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 45,
@@ -64,7 +64,7 @@
     },
     "23_line_pitch": {
       "source": 15.0,
-      "render": 15.0,
+      "render": 14.5,
       "ok": true
     },
     "25_invisible_text": {
@@ -279,5 +279,5 @@
   },
   "document": "303_discharge_summary",
   "source_file": "/scratch/work/p2w/corpus/303_discharge_summary.pdf",
-  "render_file": "/scratch/tmp/lo-one-1zki56si/303_discharge_summary.pdf"
+  "render_file": "/scratch/tmp/lo-one-7ht3kgtp/303_discharge_summary.pdf"
 }
