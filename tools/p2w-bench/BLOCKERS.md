@@ -1,3 +1,20 @@
+# 05 Dec, fixer 01:01 - ONE AGENT RAN, THE GUARD CANNOT SEE IT
+
+**What happened.** This run deployed a sub-agent in the first ten minutes with a real problem (root-cause
+`table-across-page-break-repeated-header`, the third-worst regression, with the Google numbers to explain).
+It returned a finished result - the per-row dy table, the named line `DocxWriter.java:6750`, the commit
+`8fb4f503` - in 12.7 minutes. It ran IN-TURN, not in the background, because an unattended slot has nobody
+to answer a later result and the platform returned it synchronously with that note.
+
+**The blocker.** `round.py --release-fixer` counts agents that registered themselves in the background, so
+this run reads as "0 agent(s)" and the release is refused. The same shape was recorded by the 23:19 run
+(commit `7a8c7adc`). A rule that can only be satisfied by a background agent cannot be satisfied by a run
+that must read its agent's answer inside its own slot, and the run should not be marked as one that skipped
+the agents when it did not.
+
+**What would re-open it.** Either the guard accepting an in-turn delegation id as a deployed agent, or the
+two-agent rule being stated as "two independent investigations", which is what it is for.
+
 # 04 Dec, gverify 23:41 - TWO DOCUMENTS FELL BY ONE CHECK EACH; 58 OF 60 COMMITTED
 
 **What happened.** Sixty documents were measured through Google on engine `ea8e0248e6d72c51`, the engine
