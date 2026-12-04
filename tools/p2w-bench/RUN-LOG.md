@@ -1,5 +1,3 @@
-| 01 Dec 11:21 | fixer | slot claimed - fixer running |
-| 01 Dec 11:39 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 01 Dec 12:56 | fixer | slot claimed - fixer running |
 | 01 Dec 13:29 | fixer | attempt t12_word_invention -> kept (1/? moved) |
 | 01 Dec 13:40 | fixer | attempt 18_displacement -> reverted (0/? moved) |
@@ -200,3 +198,4 @@
 | 04 Dec 20:13 | fixer | attempt 18_displacement -> kept (3/? moved) |
 | 04 Dec 20:13 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 04 Dec 20:17 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 04 Dec 21:59 | classifier | slot claimed - classifier running |
