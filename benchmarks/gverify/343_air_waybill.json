@@ -2,12 +2,11 @@
  "name": "343_air_waybill",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-02T23:09:05",
- "passed": 40,
+ "at": "2026-12-04T03:56:34",
+ "passed": 41,
  "total": 42,
  "failed": [
-  "18_displacement",
-  "60_text_column_right_edge"
+  "18_displacement"
  ],
  "displacement": {
   "med_dy": 0.5,
@@ -16,8 +15,70 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 38
+  "runs_matched": 38,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 38,
+    "n_out": 8,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 3.25,
+    "worst_over_tolerance": 1.69
+   }
+  ],
+  "n_out": 8,
+  "out_runs": [
+   {
+    "abs_pt": 3.25,
+    "dy": 3.25,
+    "size": 5.5,
+    "text": "Declared value"
+   },
+   {
+    "abs_pt": 3.25,
+    "dy": 3.25,
+    "size": 5.5,
+    "text": "Handling information"
+   },
+   {
+    "abs_pt": 3.11,
+    "dy": 3.11,
+    "size": 8.0,
+    "text": "INR"
+   },
+   {
+    "abs_pt": 3.11,
+    "dy": 3.11,
+    "size": 8.0,
+    "text": "42,00,000"
+   },
+   {
+    "abs_pt": 3.11,
+    "dy": 3.11,
+    "size": 6.5,
+    "text": "PRIORITY CARGO - KEEP DRY"
+   },
+   {
+    "abs_pt": 2.45,
+    "dy": 2.45,
+    "size": 5.5,
+    "text": "Airport of departure"
+   },
+   {
+    "abs_pt": 2.45,
+    "dy": 2.45,
+    "size": 5.5,
+    "text": "Airport of destination"
+   },
+   {
+    "abs_pt": 2.45,
+    "dy": 2.45,
+    "size": 5.5,
+    "text": "Currency"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796251995"
+ "engine": "ffc0602ac3221d26",
+ "checks": "401878-1796356498"
 }

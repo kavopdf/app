@@ -6,9 +6,11 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       60
-    failing at least one     173
+    failing at least one     167
     not scored (page count)  8
-    on another engine        3   <- their verdict is not this engine's
+    on another engine        9   <- their verdict is not this engine's
+    of which clean           4   <- no failing check on their own engine
+        302_radiology_report, 316_contract_with_schedules, 321_auditors_report, 370_offer_letter
     engine                   e2e92d44fae74de4
 
 ## Distance to clean
@@ -17,8 +19,8 @@ A document with one check left is finished outright by one class fix. This is th
 
 | checks left | documents |
 |---:|---:|
-| 1 | 30 |
-| 2 | 41 |
+| 1 | 29 |
+| 2 | 36 |
 | 3 | 20 |
 | 4 | 30 |
 | 5 | 17 |
@@ -38,7 +40,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `306_clinical_protocol_synopsis` | **1** | `18_displacement` |
 | `313_power_of_attorney` | **1** | `60_text_column_right_edge` |
 | `320_balance_sheet_statutory` | **1** | `18_displacement` |
-| `321_auditors_report` | **1** | `60_text_column_right_edge` |
 | `325_demat_holdings_statement` | **1** | `18_displacement` |
 | `33_sans_nondefault_body` | **1** | `46_text_crossing_rule` |
 | `341_shipping_manifest` | **1** | `18_displacement` |
@@ -69,12 +70,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `22_invoice_four_columns_txtpos` | **2** | `18_displacement`, `46_text_crossing_rule` |
 | `23_timetable_grid_txtpos` | **2** | `18_displacement`, `59_shape_anchor` |
 | `300_prescription_rx` | **2** | `18_displacement`, `59_shape_anchor` |
-| `301_lab_report_panel` | **2** | `18_displacement`, `60_text_column_right_edge` |
 | `30_mixed_font_sizes_one_baseline_txtpos` | **2** | `18_displacement`, `59_shape_anchor` |
-| `317_rti_response` | **2** | `47_margins`, `60_text_column_right_edge` |
-| `335_msds_safety_data_sheet` | **2** | `18_displacement`, `60_text_column_right_edge` |
-| `340_bill_of_lading` | **2** | `18_displacement`, `60_text_column_right_edge` |
-| `343_air_waybill` | **2** | `18_displacement`, `60_text_column_right_edge` |
 | `351_omr_answer_sheet` | **2** | `18_displacement`, `59_shape_anchor` |
 | `35_four_typefaces_one_page` | **2** | `18_displacement`, `59_shape_anchor` |
 | `363_warranty_card` | **2** | `18_displacement`, `60_text_column_right_edge` |
@@ -292,7 +288,13 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 
 | document | engine |
 |---|---|
+| `301_lab_report_panel` | `ffc0602ac3221d26` |
 | `302_radiology_report` | `ffc0602ac3221d26` |
 | `316_contract_with_schedules` | `ffc0602ac3221d26` |
+| `317_rti_response` | `ffc0602ac3221d26` |
+| `321_auditors_report` | `ffc0602ac3221d26` |
+| `335_msds_safety_data_sheet` | `ffc0602ac3221d26` |
+| `340_bill_of_lading` | `ffc0602ac3221d26` |
+| `343_air_waybill` | `ffc0602ac3221d26` |
 | `370_offer_letter` | `ffc0602ac3221d26` |
 

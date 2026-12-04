@@ -2,12 +2,11 @@
  "name": "340_bill_of_lading",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T00:11:03",
- "passed": 40,
+ "at": "2026-12-04T03:56:26",
+ "passed": 41,
  "total": 42,
  "failed": [
-  "18_displacement",
-  "60_text_column_right_edge"
+  "18_displacement"
  ],
  "displacement": {
   "med_dy": -4.2,
@@ -16,8 +15,220 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 50
+  "runs_matched": 50,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 50,
+    "n_out": 33,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 5.55,
+    "worst_over_tolerance": 2.38
+   }
+  ],
+  "n_out": 33,
+  "out_runs": [
+   {
+    "abs_pt": 5.55,
+    "dy": -5.55,
+    "size": 7.0,
+    "text": "Marks & nos."
+   },
+   {
+    "abs_pt": 5.55,
+    "dy": -5.55,
+    "size": 7.0,
+    "text": "No. of pkgs"
+   },
+   {
+    "abs_pt": 5.55,
+    "dy": -5.55,
+    "size": 7.0,
+    "text": "Description of goods"
+   },
+   {
+    "abs_pt": 5.55,
+    "dy": -5.55,
+    "size": 7.0,
+    "text": "Gross wt (kg)"
+   },
+   {
+    "abs_pt": 5.55,
+    "dy": -5.55,
+    "size": 7.0,
+    "text": "Meas. (cbm)"
+   },
+   {
+    "abs_pt": 5.55,
+    "dy": -5.55,
+    "size": 7.0,
+    "text": "SHJ/4471/1-8"
+   },
+   {
+    "abs_pt": 5.55,
+    "dy": -5.55,
+    "size": 7.0,
+    "text": "8 pallets"
+   },
+   {
+    "abs_pt": 5.55,
+    "dy": -5.55,
+    "size": 7.0,
+    "text": "Corrugated cartons, general cargo"
+   },
+   {
+    "abs_pt": 5.55,
+    "dy": -5.55,
+    "size": 7.0,
+    "text": "4,260.00"
+   },
+   {
+    "abs_pt": 5.55,
+    "dy": -5.55,
+    "size": 7.0,
+    "text": "18.40"
+   },
+   {
+    "abs_pt": 5.55,
+    "dy": -5.55,
+    "size": 7.0,
+    "text": "SHJ/4471/9-12"
+   },
+   {
+    "abs_pt": 5.55,
+    "dy": -5.55,
+    "size": 7.0,
+    "text": "4 pallets"
+   },
+   {
+    "abs_pt": 5.55,
+    "dy": -5.55,
+    "size": 7.0,
+    "text": "Machine parts, non-hazardous"
+   },
+   {
+    "abs_pt": 5.55,
+    "dy": -5.55,
+    "size": 7.0,
+    "text": "2,180.00"
+   },
+   {
+    "abs_pt": 5.55,
+    "dy": -5.55,
+    "size": 7.0,
+    "text": "6.20"
+   },
+   {
+    "abs_pt": 5.05,
+    "dy": -5.05,
+    "size": 7.0,
+    "text": "Total: 12 packages  |  6,440.00 kg  |  2"
+   },
+   {
+    "abs_pt": 5.03,
+    "dy": -5.03,
+    "size": 6.5,
+    "text": "SHIPPED on board the vessel named above "
+   },
+   {
+    "abs_pt": 4.99,
+    "dy": -4.99,
+    "size": 6.5,
+    "text": "surrendered duly endorsed in exchange fo"
+   },
+   {
+    "abs_pt": 4.95,
+    "dy": -4.95,
+    "size": 6.5,
+    "text": "pages, whether written, printed or stamp"
+   },
+   {
+    "abs_pt": 4.58,
+    "dy": -4.58,
+    "size": 5.5,
+    "text": "PLACE AND DATE OF ISSUE"
+   },
+   {
+    "abs_pt": 4.58,
+    "dy": -4.58,
+    "size": 5.5,
+    "text": "SIGNED FOR THE CARRIER"
+   },
+   {
+    "abs_pt": 4.58,
+    "dy": -4.58,
+    "size": 5.5,
+    "text": "NO. OF ORIGINALS"
+   },
+   {
+    "abs_pt": 4.23,
+    "dy": -4.23,
+    "size": 7.0,
+    "text": "Pune, 18-03-2024"
+   },
+   {
+    "abs_pt": 4.23,
+    "dy": -4.23,
+    "size": 7.0,
+    "text": "Shreeji Logistics Pvt Ltd"
+   },
+   {
+    "abs_pt": 4.23,
+    "dy": -4.23,
+    "size": 7.0,
+    "text": "THREE (3)"
+   },
+   {
+    "abs_pt": 4.15,
+    "dy": -4.15,
+    "size": 6.0,
+    "text": "As agent only"
+   },
+   {
+    "abs_pt": 3.9,
+    "dy": -3.9,
+    "size": 6.5,
+    "text": "SHJ202400871"
+   },
+   {
+    "abs_pt": 3.03,
+    "dy": 3.03,
+    "size": 7.0,
+    "text": "MV SAGAR RATNA / 042E"
+   },
+   {
+    "abs_pt": 3.03,
+    "dy": 3.03,
+    "size": 7.0,
+    "text": "NHAVA SHEVA"
+   },
+   {
+    "abs_pt": 3.03,
+    "dy": 3.03,
+    "size": 7.0,
+    "text": "COLOMBO"
+   },
+   {
+    "abs_pt": 2.67,
+    "dy": 2.67,
+    "size": 5.5,
+    "text": "VESSEL / VOYAGE"
+   },
+   {
+    "abs_pt": 2.67,
+    "dy": 2.67,
+    "size": 5.5,
+    "text": "PORT OF LOADING"
+   },
+   {
+    "abs_pt": 2.67,
+    "dy": 2.67,
+    "size": 5.5,
+    "text": "PORT OF DISCHARGE"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796255502"
+ "engine": "ffc0602ac3221d26",
+ "checks": "401878-1796356498"
 }

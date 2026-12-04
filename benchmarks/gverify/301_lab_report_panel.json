@@ -2,7 +2,7 @@
  "name": "301_lab_report_panel",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-03T00:10:22",
+ "at": "2026-12-04T03:56:31",
  "passed": 45,
  "total": 47,
  "failed": [
@@ -16,8 +16,244 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 88
+  "runs_matched": 88,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 88,
+    "n_out": 37,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 8.76,
+    "worst_over_tolerance": 3.85
+   }
+  ],
+  "n_out": 37,
+  "out_runs": [
+   {
+    "abs_pt": 8.76,
+    "dy": 8.76,
+    "size": 6.5,
+    "text": "H = above reference interval, L = below "
+   },
+   {
+    "abs_pt": 8.48,
+    "dy": 8.48,
+    "size": 6.5,
+    "text": "Consultant Pathologist - Reg. KMC/33120/"
+   },
+   {
+    "abs_pt": 8.48,
+    "dy": 8.48,
+    "size": 7.0,
+    "text": "MPL03184471"
+   },
+   {
+    "abs_pt": 8.44,
+    "dy": 8.44,
+    "size": 8.0,
+    "text": "Dr. S. Ramesh, MD (Pathology)"
+   },
+   {
+    "abs_pt": 8.4,
+    "dy": 8.4,
+    "size": 7.0,
+    "text": "Remarks: Results relate only to the samp"
+   },
+   {
+    "abs_pt": 8.38,
+    "dy": 8.38,
+    "size": 8.5,
+    "text": "correlate clinically. Peripheral smear a"
+   },
+   {
+    "abs_pt": 8.34,
+    "dy": 8.34,
+    "size": 9.0,
+    "text": "Interpretation"
+   },
+   {
+    "abs_pt": 8.34,
+    "dy": 8.34,
+    "size": 8.5,
+    "text": "Microcytic hypochromic anaemia with a mi"
+   },
+   {
+    "abs_pt": 7.58,
+    "dy": 7.58,
+    "size": 8.0,
+    "text": "ESR"
+   },
+   {
+    "abs_pt": 7.58,
+    "dy": 7.58,
+    "size": 8.0,
+    "text": "28"
+   },
+   {
+    "abs_pt": 7.58,
+    "dy": 7.58,
+    "size": 8.0,
+    "text": "mm/hr"
+   },
+   {
+    "abs_pt": 7.58,
+    "dy": 7.58,
+    "size": 8.0,
+    "text": "0 - 20"
+   },
+   {
+    "abs_pt": 7.58,
+    "dy": 7.58,
+    "size": 8.0,
+    "text": "H"
+   },
+   {
+    "abs_pt": 6.83,
+    "dy": 6.83,
+    "size": 8.0,
+    "text": "Platelet count"
+   },
+   {
+    "abs_pt": 6.83,
+    "dy": 6.83,
+    "size": 8.0,
+    "text": "2.4"
+   },
+   {
+    "abs_pt": 6.83,
+    "dy": 6.83,
+    "size": 8.0,
+    "text": "lakh/cu.mm"
+   },
+   {
+    "abs_pt": 6.83,
+    "dy": 6.83,
+    "size": 8.0,
+    "text": "1.5 - 4.1"
+   },
+   {
+    "abs_pt": 6.08,
+    "dy": 6.08,
+    "size": 8.0,
+    "text": "Monocytes"
+   },
+   {
+    "abs_pt": 6.08,
+    "dy": 6.08,
+    "size": 8.0,
+    "text": "02"
+   },
+   {
+    "abs_pt": 6.08,
+    "dy": 6.08,
+    "size": 8.0,
+    "text": "%"
+   },
+   {
+    "abs_pt": 6.08,
+    "dy": 6.08,
+    "size": 8.0,
+    "text": "02 - 10"
+   },
+   {
+    "abs_pt": 5.33,
+    "dy": 5.33,
+    "size": 8.0,
+    "text": "Eosinophils"
+   },
+   {
+    "abs_pt": 5.33,
+    "dy": 5.33,
+    "size": 8.0,
+    "text": "06"
+   },
+   {
+    "abs_pt": 5.33,
+    "dy": 5.33,
+    "size": 8.0,
+    "text": "%"
+   },
+   {
+    "abs_pt": 5.33,
+    "dy": 5.33,
+    "size": 8.0,
+    "text": "01 - 06"
+   },
+   {
+    "abs_pt": 4.58,
+    "dy": 4.58,
+    "size": 8.0,
+    "text": "Lymphocytes"
+   },
+   {
+    "abs_pt": 4.58,
+    "dy": 4.58,
+    "size": 8.0,
+    "text": "24"
+   },
+   {
+    "abs_pt": 4.58,
+    "dy": 4.58,
+    "size": 8.0,
+    "text": "%"
+   },
+   {
+    "abs_pt": 4.58,
+    "dy": 4.58,
+    "size": 8.0,
+    "text": "20 - 40"
+   },
+   {
+    "abs_pt": 3.83,
+    "dy": 3.83,
+    "size": 8.0,
+    "text": "Neutrophils"
+   },
+   {
+    "abs_pt": 3.83,
+    "dy": 3.83,
+    "size": 8.0,
+    "text": "68"
+   },
+   {
+    "abs_pt": 3.83,
+    "dy": 3.83,
+    "size": 8.0,
+    "text": "%"
+   },
+   {
+    "abs_pt": 3.83,
+    "dy": 3.83,
+    "size": 8.0,
+    "text": "40 - 80"
+   },
+   {
+    "abs_pt": 3.08,
+    "dy": 3.08,
+    "size": 8.0,
+    "text": "Total leucocyte count"
+   },
+   {
+    "abs_pt": 3.08,
+    "dy": 3.08,
+    "size": 8.0,
+    "text": "9,800"
+   },
+   {
+    "abs_pt": 3.08,
+    "dy": 3.08,
+    "size": 8.0,
+    "text": "cells/cu.mm"
+   },
+   {
+    "abs_pt": 3.08,
+    "dy": 3.08,
+    "size": 8.0,
+    "text": "4,000 - 10,000"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796255502"
+ "engine": "ffc0602ac3221d26",
+ "checks": "401878-1796356498"
 }

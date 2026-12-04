@@ -2,12 +2,11 @@
  "name": "335_msds_safety_data_sheet",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-02T23:08:46",
- "passed": 45,
+ "at": "2026-12-04T03:56:23",
+ "passed": 46,
  "total": 47,
  "failed": [
-  "18_displacement",
-  "60_text_column_right_edge"
+  "18_displacement"
  ],
  "displacement": {
   "med_dy": 0.5,
@@ -16,8 +15,70 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 47
+  "runs_matched": 47,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 47,
+    "n_out": 8,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 3.1,
+    "worst_over_tolerance": 1.23
+   }
+  ],
+  "n_out": 8,
+  "out_runs": [
+   {
+    "abs_pt": 3.1,
+    "dy": -3.1,
+    "size": 7.2,
+    "text": "Component"
+   },
+   {
+    "abs_pt": 3.1,
+    "dy": -3.1,
+    "size": 7.2,
+    "text": "CAS no."
+   },
+   {
+    "abs_pt": 3.1,
+    "dy": -3.1,
+    "size": 7.2,
+    "text": "Concentration"
+   },
+   {
+    "abs_pt": 3.1,
+    "dy": -3.1,
+    "size": 7.2,
+    "text": "Hazard class"
+   },
+   {
+    "abs_pt": 2.6,
+    "dy": -2.6,
+    "size": 7.2,
+    "text": "Sodium hydroxide"
+   },
+   {
+    "abs_pt": 2.6,
+    "dy": -2.6,
+    "size": 7.2,
+    "text": "1310-73-2"
+   },
+   {
+    "abs_pt": 2.6,
+    "dy": -2.6,
+    "size": 7.2,
+    "text": "8 - 12%"
+   },
+   {
+    "abs_pt": 2.6,
+    "dy": -2.6,
+    "size": 7.2,
+    "text": "Skin corr. 1A"
+   }
+  ]
  },
- "engine": "e2e92d44fae74de4",
- "checks": "390200-1796251995"
+ "engine": "ffc0602ac3221d26",
+ "checks": "401878-1796356498"
 }

@@ -134,6 +134,19 @@ def render():
     L.append("    not scored (page count)  %d" % len(refused))
     if stale:
         L.append("    on another engine        %d   <- their verdict is not this engine's" % len(stale))
+        # A RUN THAT MAKES A DOCUMENT CLEAN ON THE ENGINE IN THE TREE CANNOT MOVE THE HEADLINE.
+        # `clean, every check` counts only rows stamped with the MODAL engine, so a document
+        # re-measured today - and now passing every check - lands in `stale` and the number a
+        # run is judged by does not move. Measured 04 Dec: 302_radiology_report, 316, 370 and
+        # 321 were taken to 42/42, 47/47, 47/47 and 42/42 on engine ffc0602ac3221d26 while this
+        # header still read 60 clean, because the modal engine was e2e92d44fae74de4. The number
+        # is not wrong - it is the modal engine's - but a run reading only this header concludes
+        # it moved nothing. So the work is counted where it can be seen, and never as clean of
+        # THIS engine unless the stamp says so.
+        fresh = [d for d in stale if not (d.get("failed") or [])]
+        if fresh:
+            L.append("    of which clean           %d   <- no failing check on their own engine" % len(fresh))
+            L.append("        %s" % ", ".join(sorted(d.get("name") or "" for d in fresh)[:12]))
     L.append("    engine                   %s" % (engine or "(none recorded)"))
     L.append("")
     L.append("## Distance to clean")
