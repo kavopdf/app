@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**04 Dec 2026 · slot 11:32 → running IST · 1 min**
+**04 Dec 2026 · slot 11:32 → running IST · 3 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -19,8 +19,8 @@
 
 ## Progress
 
-| Check-instances passing | **6067** of 6403 (94.8%) on 147 documents |
-| Check-instances still failing | **336** |
+| Check-instances passing | **6531** of 6898 (94.7%) on 158 documents |
+| Check-instances still failing | **367** |
 | Kept attempts vs documents clean | **4** classes with a kept attempt, **52** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **10** of those 52 were scored on the full 47-check set; the other 42 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
@@ -32,8 +32,8 @@
 | Corpus improvement vs 15 Nov | **-13.44%** — mean 6.71 → 7.62 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **43** of the **147** re-measured on this engine - **89** of the 236 scored are still on an older engine, and **23** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **2** run(s) for the 89 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **46** of the **158** re-measured on this engine - **78** of the 236 scored are still on an older engine, and **20** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **2** run(s) for the 78 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
@@ -53,15 +53,19 @@
 
 ### The run before this one said
 
->
->
->
+> `table-with-no-header-row` did move — 46/47 to 47/47 in Google — but no *engine change* was kept, so
+> the store's own document-move counter reads 0. The movement came from `89263eab`, landed on 04 Dec by
+> an earlier run and never measured. This run measured it on the population it was written for and found
+> it worth exactly one document: one clean, twenty unchanged, none worse. The remaining twenty are not
+> blocked by a missing fix — they are blocked because the construct that reaches them is a per-row
+> correction smaller than any row height the document format can express, and every constant that was
+> tried this run made them worse.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5.8 h ago** |
+| Measured | **5.9 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -76,7 +80,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 11:32 → running · 1 min |
+| Slot window | 11:32 → running · 3 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 6 |
 | Silences over 2 min | 0 |
@@ -87,8 +91,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| report - the report and the chain | **1 min** | `##############` |
-| other - not attributed to a tool | **0 min** | `########` |
+| report - the report and the chain | **2 min** | `##################` |
+| other - not attributed to a tool | **0 min** | `####` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
