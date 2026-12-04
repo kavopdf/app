@@ -918,3 +918,5 @@
 {"_list": "notes", "_entry": {"at": "20:37", "text": "agent landed: 18_displacement / B -> FINDINGS/18-DISPLACEMENT-MECHANISM.md"}}
 {"_list": "agents", "_entry": {"angle": "B", "class": "18_displacement", "deployed": "18:07", "deployed_at": "2026-12-03T18:07", "expected": "11:31", "finding": "FINDINGS/18-DISPLACEMENT-MECHANISM.md", "id": "18_dB-01", "landed_at": "2026-12-03T20:37", "question": "prove or refute the Google upload loop; deliver a reusable Drive verify driver", "status": "landed"}}
 {"_list": "notes", "_entry": {"at": "21:09", "text": "attempt 214 on 18_displacement -> lead"}}
+{"_list": "notes", "_entry": {"at": "22:56", "text": "attempt 215 on 18_displacement -> lead"}}
+{"_list": "notes", "_entry": {"at": "23:29", "text": "attempt 216 on 18_displacement -> error"}}

@@ -391,10 +391,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "23:29",
-   "text": "attempt 216 on 18_displacement -> error"
-  },
-  {
    "at": "23:30",
    "text": "agent deployed: 18_displacement / A - is r<keepRows the bug in the row-pitch guard, and what does rowTw cover"
   },
@@ -629,6 +625,10 @@
   {
    "at": "10:24",
    "text": "attempt 233 on 18_displacement -> lead"
+  },
+  {
+   "at": "10:24",
+   "text": "attempt 234 on 18_displacement -> lead"
   }
  ],
  "plan": "",
