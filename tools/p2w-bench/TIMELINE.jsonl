@@ -7116,3 +7116,7 @@
 {"t": 1796498631.3817883, "ist": "00:53:51", "ev": "release", "d": "baseline released"}
 {"t": 1796497414.879178, "ist": "00:33:34", "ev": "beat", "d": "drawn marks landed and pushed; next: word placement attempt"}
 {"t": 1796498619.1779888, "ist": "00:53:39", "ev": "beat", "d": "corpus-slice: 10 of 81 converted"}
+{"t": 1796498802.5238101, "ist": "00:56:42", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796498808.075829, "ist": "00:56:48", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796498827.0919306, "ist": "00:57:07", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796498832.839951, "ist": "00:57:12", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

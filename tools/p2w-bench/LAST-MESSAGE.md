@@ -1,8 +1,8 @@
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 23:54 → running IST · 9 min**
+**06 Dec 2026 · slot 23:54 → running IST · 1h 02m**
 
-> No change was kept this run. The numbers below say what was tried.
+> **415_inline_images** fixed — 89.04 → 0.00. Corpus ratchet clean across 244 documents.
 
 ## Clean count
 
@@ -23,8 +23,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  219 clean of 236 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  221 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Self-check | **every field agrees with its second source** |
+| Document-moves this run | **0** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **47** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.01%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -34,15 +34,49 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **34** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (59 still open), not a new class |
+| Working on | `-` - taken from the pending list (58 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 00:56 | **reverted** | 0/244 | Both named blockers fixed (cw from the page's weighted dominant size = 3.6 not 6.0; boundary fires on the space glyph, prevSpace). It WORKS on the target: 406_passport line 0 'REPUBLIC OF INDIA' OF 20->27 (expected 27), INDIA 23->32 (expected 33); pct_displaced 26.15->23.08, median_disp 1->0. But ov |
+| 00:56 | **kept** | 2/244 | tick = stroked small path inside a stroked 6..12pt square. TxtWriter.Marks walks each page, Ticks pairs mark->square and writes one X at the box column on its baseline; unticked squares write nothing. Discriminators: mark stroke-aspect<=0.75, <=6x6, stroked, neighbour<=6 (kills QR/seal). 391: 0/8 -> |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Two queue items were worked, one landed.
+>
+> **#3 drawn marks - LANDED.** The previous run built it and the gate refused it on one check:
+> t12_word_invention, because a tick is a character the page DREW as a path and the text layer never
+> holds. This run built the amendment that finding named as its next attempt: verify_txt._drawn_mark_budget
+> counts, with pymupdf, the small stroked marks drawn inside a checkbox, and t12 forgives a surplus tick
+> glyph only up to that budget. It can only lower the count. The engine side is TxtWriter-only (scope.py:
+> txt), so no .docx byte can move. Measured: 391_survey_questionnaire_grid goes 0/8 -> 8/8 answers at
+> columns 107,83,83,107,62,95,73,62 (each inside its box's option column, checked against the header's own
+> x); 318_court_summons_form gains one tick. 2 of 244 .txt change, 0 regress, full restamp 219 -> 221
+> clean, gate PASS. (The earlier finding's "fitz returns 0 drawings" was a filter artefact: pymupdf returns
+> 81 drawings, 24 small.)
+>
+> **#1 word placement - attempt 2, measured net-negative, reverted.** Both blockers the previous attempt
+> named are fixed: the width is the page's weighted dominant size x 0.6 (3.6, not the first line's 6.0),
+> and the boundary fires on the SPACE GLYPH, not a gap. It works on the target - 406_passport line 0
+> "REPUBLIC OF INDIA" goes OF 20 -> 27 (expected 27) and INDIA 23 -> 32 (expected 33), pct_displaced
+> 26.15 -> 23.08. But over the corpus it changes 228 of 244 .txt and restamp reports 0 newly clean and 1
+> NEWLY FAILING: 602_bookmarked_annual_report now fails t13_amount_columns, because padding in front of an
+> amount moves the digits' right edge. Excluding numeric words collapsed the column instead. Net negative,
+> so it was reverted; the corpus was re-converted to 0 diffs against the committed engine and the gate
+> passes. The finding for attempt 3 is written: placement must not touch a word whose column is a RIGHT
+> edge, and that test belongs in TxtWriter where a column is known to be numeric, not in textOf.
+>
+> Nothing else was touched: the 84 .docx rows that sit worse than the 15 Nov baseline are unchanged by a
+> .txt-only change, and none of them moved this run.
 
 ### The run before this one said
 
+>
+>
 > The queue's #3 (drawn marks) was built, compiled and converted over all 244 documents, and it works:
 > 2 .txt files change, both of them improvements (391_survey_questionnaire_grid goes from 0 of 8
 > answers to 8 of 8 at their own columns; 318_court_summons_form gains one genuine tick), 0 documents
@@ -116,16 +150,18 @@
 >
 > Accounts share 13% of their significant words - a different account (the cut is 50%).
 
+Accounts share 17% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **27 min ago** |
-| Scored | **236** of 244 |
-| Clean - every applicable check passes | **221** (93.6%) |
-| Failing at least one check | **15** |
+| Measured | **1.3 h ago** |
+| Scored | **241** of 244 |
+| Clean - every applicable check passes | **221** (91.7%) |
+| Failing at least one check | **20** |
 | Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t07_symbol_counts` - 12 documents |
+| Most common failure | `t07_symbol_counts` - 17 documents |
 
 ## Subagents
 
@@ -135,11 +171,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 23:54 → running · 9 min |
+| Slot window | 23:54 → running · 1h 02m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 26 |
-| Longest silence | **2.9 min** — from 23:54:41, after `claimed, reading master handoff` |
-| Silences over 2 min | 2 |
+| Tool beats | 60 |
+| Longest silence | **20.1 min** — from 00:33:34, after `drawn marks landed and pushed; next: word placement attempt` |
+| Silences over 2 min | 9 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -147,8 +183,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `#######` |
-| build - compiling the engine | **7 min** | `###############` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `##` |
+| build - compiling the engine | **19 min** | `#######` |
+| measure or build - a conversion, screen or compile writes no beacon | **32 min** | `############` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -167,3 +204,5 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

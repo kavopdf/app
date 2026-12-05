@@ -205,7 +205,7 @@
     "total": 244
    },
    {
-    "at": "2026-12-05 19:25",
+    "at": "2026-12-06 00:56",
     "changed": {
      "files": [
       "app/src/main/java/com/kavopdf/app/engine/PdfToWord.java"
@@ -339,7 +339,7 @@
   "first_seen": null,
   "history": [
    {
-    "at": "2026-12-05 19:03",
+    "at": "2026-12-06 00:56",
     "changed": {
      "files": [
       "app/src/main/java/com/kavopdf/app/engine/TxtWriter.java",
