@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-05 17:33
+# Fixer report - 2026-12-05 18:18
 
 ```
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 17:33 → running IST · 38 min**
+**05 Dec 2026 · slot 18:18 → running IST · 35 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -26,8 +26,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - run window: RUN.json says this run began at 17:33 vs TIMELINE.jsonl records the claim at 17:23, so the window was reset and the duration is short; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  219 clean of 236 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  221 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 6.5 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 18:18 vs TIMELINE.jsonl records the claim at 17:23, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **47** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.01%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -37,21 +37,63 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **34** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (55 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - taken from the pending list (56 still open), not a new class |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 17:33 | **kept** | 5/244 | txt half: corpus-slice.missing() skipped EXEMPT docs, so 416_many_tiny_pages had no .txt artefact and restamp_txt --apply refused all 244 rows; converting it (10 s) let the table publish. 5 rows moved |
+| 18:50 | **lead** | 8/12 | whole-row charge paid below the baseline (agent 0CXE2G04878RY9AA's diff) measured before/after on 12 documents: 8 improved, 4 unchanged to 2dp, 0 worse; not landed because regress.py --check needs a ~ |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> **Something did move: eight documents improved, the best by 25.20 share-points.** What did not move is a
+> document to CLEAN, and the reason is the gate, not the patch.
+>
+> The patch was applied and measured, not theorised. Agent `0CXE2G04878RY9AA`'s diff pays the 27 Nov
+> whole-row charge below the cell's baseline instead of above it. Applied to the tree in this slot and
+> measured before and after on twelve documents in the LibreOffice proxy, it improves eight and leaves four
+> byte-identical: `price-list-2col-dense-right-aligned` 27.89 -> 2.69, `bus-timetable-station-left-times-right`
+> 11.40 -> 0.27, `74_balance_sheet_indented_subitems` 4.80 -> 0.03, `71_invoice_space_aligned_no_rules`
+> 14.32 -> 11.23, `363_warranty_card` 13.29 -> 10.58, `302_radiology_report` 1.36 -> 0.00,
+> `362_price_list_dense` 0.82 -> 0.03, `403_crossword_puzzle` 0.38 -> 0.00. Zero documents got worse, and
+> the "before" column reproduces `benchmarks/RANKING.csv` to the decimal on all five documents that appear
+> in it, so the instrument is calibrated at both ends.
+>
+> It is not landed because landing needs `regress.py --check`, which is a corpus-wide claim: 243 documents
+> of `score-slice.py`, ~43 minutes. The measurement consumed the first 35 and the slot had ~35 left, so the
+> engine change would have been committed on a twelve-document sample. That is exactly what the third
+> non-negotiable forbids, so the patch went to `patches/whole-row-charge-paid-below-baseline-05dec.{patch,md}`
+> with its numbers, and the next engine commit should take it first.
+>
+> **The gate that would have refused it anyway is a tool defect, and this run measured it.** `commit-gate.sh
+> --status` answers `ratchet gap: 211 of 211 document(s) not compared (instrument 46 checks, sha
+> 7a23ed7ca7e6)`. `ratchet.py` compares against `tools/p2w-bench/RESULTS.jsonl`, whose 297 rows are all
+> scored out of **59** checks in a catalogue the live verifier does not emit (`02_text_run_count`,
+> `03_word_count`, `09_font_names`, `18_median_dy`, `45_char_accuracy`, `56_rtl_runs`), while the live
+> verifier emits 46 and the pipeline's real Google store - `benchmarks/gverify/*.json`, which `report.py`,
+> `pending.py` and `classify_google.py` all read - carries the current verdicts. The engine gate is blocked
+> by a legacy store nothing else uses, and no engine change can satisfy it without a full re-score. That is
+> recorded in `BLOCKERS.md` with the three commands that produce it.
+>
+> **What the four unchanged documents say.** `very-long-single-column-table` (38.84),
+> `balance-sheet-and-profit-loss` (36.69), `table-with-no-header-row` (46.58) and
+> `boq-tender-bill-of-quantities` (41.48) are identical to two decimals in `share1/2/3/5/10`, `median_pt`
+> and `max_pt`. A 22-line change to the exact block named as their cause does nothing to them, so the
+> whole-row charge is **not** the mechanism behind the regression list - it fires on neither. Their median
+> displacement is 3.84-4.80 pt against the 1.6-3.2 pt the charge contributes, which is the cumulative-drift
+> shape the four-arm Google run measured on `table-with-no-header-row`. The next attempt on those four is
+> the per-row ramp, not another constant.
+>
+> **One correction to the previous report.** It recorded that soffice returns no render for any document
+> ("soffice gave no render in 0s"), which is why 52 rows were scored in under a second and `RANKING.csv`
+> was not rewritten. In this pod soffice rendered all twelve documents and the numbers match the committed
+> ranking, so the `.docx` half is measurable again and the 43-minute pass is a real option for the next slot.
 
 ### The run before this one said
 
+>
+>
 >
 >
 > The rotation said `18_displacement` (worth 52.9 clean documents) and the last run left its next step
@@ -72,11 +114,13 @@
 > `FINDINGS/18-WHOLE-ROW-CHARGE-ERR-GATE-05DEC-relay.md`, unlanded: Google is the truth and this slot
 > spent its measurement on the `.txt` half instead.
 
+Accounts share 8% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5.8 h ago** |
+| Measured | **6.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **221** (93.6%) |
 | Failing at least one check | **15** |
@@ -91,11 +135,10 @@
 
 | | |
 |:--|:--|
-| Slot window | 17:33 → running · 38 min |
+| Slot window | 18:18 → running · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 54 |
-| Longest silence | **20.5 min** — from 17:45:47, after `lastmessage.py: running report.py for the numbers` |
-| Silences over 2 min | 3 |
+| Tool beats | 17 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -103,14 +146,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `####################` |
-| other - not attributed to a tool | **2 min** | `##` |
-
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
-
-- `t01_word_accuracy -> kept`
-- `relay: pushing commit, then docx score slices`
-- `relay: docx score slice (gate leg 3)`
+| build - compiling the engine | **1 min** | `##########` |
+| record - attempt, handoff, class rows | **2 min** | `############` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -123,7 +160,7 @@ The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 111 item(s) you can close - run pending.py and take them in its order before the class below. gate: give GOOGLE-SAFE-MARK.json per-document carrier counts, then attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three PdfToWord commits (5f025c38, f4fc9555, 2f2def0e) added after the 04 Dec mark - no commit can pass until it is attributed or fixed
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 109 item(s) you can close - run pending.py and take them in its order before the class below. gate: give GOOGLE-SAFE-MARK.json per-document carrier counts, then attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three PdfToWord commits (5f025c38, f4fc9555, 2f2def0e) added after the 04 Dec mark - no commit can pass until it is attributed or fixed
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
