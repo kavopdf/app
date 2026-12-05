@@ -19,7 +19,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 17:58 |
+| started | 21:51 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -36,7 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-01 | 18_displacement | A | design the two-pass trHeight landing from the 18-* findings and DocxWr | 14:20 | 14:05 | landed |  |
 | 18_dB-01 | 18_displacement | B | build the cheapest-route table from DOCS-RANKING-GOOGLE.md and FINDING | 14:20 | 14:05 | running |  |
 | tablExplore-01 | table regression bisect | Explore | which engine commit caused the 68 share5 regressions | 14:52 | 14:27 | running |  |
 | rungExplore-01 | rung gate separator | Explore | what separates the rows the rung helps from the ones it hurts | 14:52 | 14:35 | running |  |
@@ -60,14 +59,13 @@ unfinished work, not as a result.
 | 18_dA-03 | 18_displacement | A | 13 documents fail ONLY 18_displacement (52.9 clean docs at stake): wha | 14:27 | expected by 09:50 UTC | running |  |
 | txt-B-01 | txt-gate | B | the txt table is stamped on engine 6d0837da and the tree is ef0f3dc7:  | 14:27 | expected by 09:50 UTC | landed |  |
 | stagA-01 | stage0 | A | per-document share5 diff vs RANKING-BASELINE: 243 compared, 52 better, | 16:48 | 16:05 | running |  |
+| TXT_paths-01 | TXT_DRAWN_MARKS | paths | are the tick marks separate stroke paths inside the 8x8 squares, and w | 22:31 | 8 squares 8.00x8.00 stroke-only, 16 small strokes merging to 8 ticks 5.40x5.00, each tick 3.85pt above its row baseline; patched build emits 8 checkbox glyphs at columns 107,84,84,107,63,95,74,63 | landed | 81 paths on 391_survey page 1: 8 squares (re, 8.00x8.00, stroke, never filled) + 16 stroke segments merging into 8 ticks (5.40x5.00). All 8 squares ticked, 0 unticked. Fill does not separate them - both are strokes; size/no-rect/no-curve/not-closed does. Working patch emits 8 marks at columns 107,84,84,107,63,95,74,63; it also moved 7 other .txt (eq-*, 65_two_col, 318, 330, 382) and the .docx diff was NOT verified, so it is not landable as-is. /scratch/input/candidate.patch |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `02:40` attempt 27 on t12_word_invention -> kept (1/244 moved)
-- `02:41` agent deployed: rc2 / A - find the exception behind error:rc2 on 600_reviewed_invoice_with_annotations and
 - `02:41` agent deployed: t13 / A - fix t13_amount_columns on three documents with the page's own per-cell right edg
 - `02:42` attempt 9 on t13_amount_columns -> error (0/244 moved)
 - `04:44` attempt 28 on t12_word_invention -> kept (2/244 moved)
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `18:52` attempt 3 on 18_displacement -> lead (8/12 moved)
 - `19:04` attempt 3 on content-present-wholly-displaced -> reverted
 - `20:28` attempt 4 on 18_displacement -> lead (0/1 moved)
+- `22:31` agent deployed: TXT_DRAWN_MARKS / paths - are the tick marks separate stroke paths inside the 8x8 squares, and what column
+- `22:31` agent landed: TXT_DRAWN_MARKS / paths -> 81 paths on 391_survey page 1: 8 squares (re, 8.00x8.00, stroke, never filled) + 16 stroke segments merging into 8 ticks (5.40x5.00). All 8 squares ticked, 0 unticked. Fill does not separate them - both are strokes; size/no-rect/no-curve/not-closed does. Working patch emits 8 marks at columns 107,84,84,107,63,95,74,63; it also moved 7 other .txt (eq-*, 65_two_col, 318, 330, 382) and the .docx diff was NOT verified, so it is not landable as-is. /scratch/input/candidate.patch
 
 ## Where the rest of the state lives
 
