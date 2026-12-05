@@ -6693,3 +6693,8 @@
 {"t": 1796472001.52665, "ist": "17:30:01", "ev": "beat", "d": "relay: restamp_txt --run (score 416)"}
 {"t": 1796472208.978465, "ist": "17:33:28", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796472212.1497865, "ist": "17:33:32", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796472221.4802713, "ist": "17:33:41", "ev": "attempt", "d": "t01_word_accuracy -> kept"}
+{"t": 1796472221.6306105, "ist": "17:33:41", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796472221.7271845, "ist": "17:33:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796472225.6936789, "ist": "17:33:45", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796472232.6544538, "ist": "17:33:52", "ev": "beat", "d": "relay: pushing commit, then docx score slices"}
