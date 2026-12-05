@@ -1,13 +1,14 @@
 {
- "agents": [],
- "attempts": 2,
- "class": "t13_amount_columns",
+ "agents": [
+  "6FVP46_text_crossing_rule-01",
+  "5T0W59_shape_anchor-01"
+ ],
+ "attempts": 1,
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "06:02",
- "started_ts": 1796430776.267852
+ "started": "07:20",
+ "started_ts": 1796435420.7370055,
+ "window_for_claim": 1796435420.7370055
 }

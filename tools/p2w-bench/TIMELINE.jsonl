@@ -6262,3 +6262,24 @@
 {"t": 1796435190.9217787, "ist": "07:16:30", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796435191.3345053, "ist": "07:16:31", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796435196.6787336, "ist": "07:16:36", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796436870.0777457, "ist": "07:44:30", "ev": "beat", "d": "own attempt: pod-prep, then Google render of table-across-page-break"}
+{"t": 1796436986.2787476, "ist": "07:46:26", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796437033.9549952, "ist": "07:47:13", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796437035.9641626, "ist": "07:47:15", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796437038.0702617, "ist": "07:47:18", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796437086.4675035, "ist": "07:48:06", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1796437088.9759622, "ist": "07:48:08", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1796437091.7580338, "ist": "07:48:11", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1796437094.172904, "ist": "07:48:14", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1796437096.670551, "ist": "07:48:16", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1796437146.461623, "ist": "07:49:06", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
+{"t": 1796437160.1643977, "ist": "07:49:20", "ev": "beat", "d": "corpus-slice: 110 of 228 converted"}
+{"t": 1796437162.2893808, "ist": "07:49:22", "ev": "beat", "d": "pod-prep done: engine built; converting target doc"}
+{"t": 1796437172.2876112, "ist": "07:49:32", "ev": "beat", "d": "probing table-across-page-break in Google"}
+{"t": 1796437195.412378, "ist": "07:49:55", "ev": "beat", "d": "PyMuPDF: source vs Google render, per-run dy"}
+{"t": 1796437217.9880438, "ist": "07:50:17", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796437218.1121094, "ist": "07:50:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796437219.2908309, "ist": "07:50:19", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796437219.414928, "ist": "07:50:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796437220.6583712, "ist": "07:50:20", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796437223.5856674, "ist": "07:50:23", "ev": "beat", "d": "attempt.py: recording an attempt"}

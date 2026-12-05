@@ -1,10 +1,10 @@
 {
   "baseline_started": 1796434941.892829,
   "classifier_started": 0,
-  "fixer_doing": "relay: cloned, checking slot",
-  "fixer_doing_since": 1796434904.578212,
+  "fixer_doing": "PyMuPDF: source vs Google render, per-run dy",
+  "fixer_doing_since": 1796437195.4127355,
   "fixer_engine_at_claim": "f4fc9555",
-  "fixer_last_beat": 1796434904.5782125,
+  "fixer_last_beat": 1796437195.4127362,
   "fixer_started": 1796435420.7370055,
   "history": [
     {
