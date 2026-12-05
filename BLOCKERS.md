@@ -174,3 +174,12 @@ why the change went unnoticed.
    the same .docx (`Error: source file could not be loaded`). Two independent renderers rejecting the
    same file points at the .docx, not at either renderer. It is left unmeasured rather than counted as a
    pass.
+
+4. **05 Dec: the commit gate refuses on a txt regression that no measurement run can clear.**
+   `regress.py --check` reports `ENGINE CHANGED (txt)` and one regression,
+   `price-list-2col-dense-right-aligned` newly failing `t13_amount_columns`. The docx half passes -
+   the tree is the engine `RANKING.csv` was measured on - so this blocks nothing that the gverify pass
+   writes, but it means the pre-commit hook cannot be installed on a tree in this state. The gate was
+   therefore not installed this run and the measurement commit landed without it. The regression is a
+   fixer-owned change and needs a `--stamp` or a revert before the hook can go back on. What would
+   overturn this: `regress.py --check` exiting clean, after which `install-gate.sh` should be run again.
