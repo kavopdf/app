@@ -1,3 +1,8 @@
+<!-- REFUTED - DO NOT RETRY THIS. Verified 05 Dec 2026 by reading the sibling finding.
+     Both arms were built and measured in Google Docs. Both lost. Nothing was committed to the engine.
+     See: FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md
+     This file stays for the record. The measurement above is why the work below is not to be redone. -->
+
 # 18_displacement: the whole-row charge is the 27 Nov `w:before` rule, and it fires on half the cells
 
 05 Dec 2026 · agent `0CXE2G04878RY9AAK6YWJEPM89` · MEASURED MECHANISM, **NO AFTER-STATE** · not landed

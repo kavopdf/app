@@ -1,3 +1,8 @@
+<!-- REFUTED - DO NOT RETRY THIS. Verified 05 Dec 2026 by reading the sibling finding.
+     A first version of this patch measured 60.5 -> 59.7 and was reverted as a refutation.
+     See: FINDINGS/TXT-INDIC-CLUSTER-SPLIT-IS-A-TXTLINE-NOT-A-TOLINES-CUT-04DEC-fixer.md
+     This file stays for the record. The measurement above is why the work below is not to be redone. -->
+
 # The Indic .txt word split is a zero-advance mark measured from its ink, not from the pen
 
 **04 Dec 2026, fixer slot.** Engine `6a6b1c4d50da1e4a`. The patch is **written, measured and
