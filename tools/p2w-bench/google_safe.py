@@ -265,10 +265,24 @@ def main(argv):
             print("  this corpus and may only fall from here. Say so in the commit message.")
             json.dump({"at": "recorded by google_safe.py --mark (re-based: %s -> %s documents)"
                               % (_was_n, len(files)),
-                       "corpus_docs": len(files), "carriers": carriers, "totals": totals},
+                       "corpus_docs": len(files), "carriers": carriers, "totals": totals,
+                       "docs": per},
                       open(MARK, "w"), indent=1)
             print("  mark written: %s" % os.path.relpath(MARK, ROOT))
             return 0
+        # A RISE IS REFUSED UNLESS IT COMES WITH A WRITTEN REASON, AND THE REASON IS KEPT.
+        #
+        # The rule that the mark may only fall exists so a run cannot make the target whatever it
+        # just did. It is not a rule that a WRONG MEASUREMENT may never be corrected - but a
+        # correction and a convenience look identical in a diff, so the difference has to be in the
+        # file: `--reason "..."` is required to raise anything, and what it says is stored under
+        # "rebase" beside the numbers it replaced. A mark raised without a reason is still refused.
+        _reason = None
+        for _i, _a in enumerate(argv):
+            if _a == "--reason" and _i + 1 < len(argv):
+                _reason = argv[_i + 1]
+            elif _a.startswith("--reason="):
+                _reason = _a.split("=", 1)[1]
         if was:
             raised = []
             for k, v in carriers.items():
@@ -277,16 +291,40 @@ def main(argv):
                 # measurement, and the first --mark records it. A construct whose old NAME it
                 # carried is compared against that name, so a rename cannot raise it.
                 if _was_k is not None and v > _was_k:
-                    raised.append("%s: %d now, the mark is %d" % (k, v, _was_k))
-            if raised:
+                    raised.append("%s: %d documents carry it, the mark is %d" % (k, v, _was_k))
+            _was_t = (was or {}).get("totals") or {}
+            for k, v in totals.items():
+                _was_v = _was_t.get(k)
+                if _was_v is not None and v > _was_v:
+                    raised.append("%s: %d instances, the mark is %d" % (k, v, _was_v))
+            if raised and not _reason:
                 print()
                 print("  REFUSED - the mark may only fall, and this would raise it:")
                 for r in raised:
                     print("    %s" % r)
                 print("  Fix the engine so it emits fewer of them, or do not commit.")
+                print("  If the old mark is WRONG rather than merely low, say why:")
+                print("    google_safe.py --corpus --mark --reason \"what proves the old number was")
+                print("    measured on something other than this engine's output\"")
                 return 1
-        json.dump({"at": "recorded by google_safe.py --mark", "corpus_docs": len(files),
-                   "carriers": carriers, "totals": totals}, open(MARK, "w"), indent=1)
+            if raised and _reason:
+                print()
+                print("  RAISED, with a reason on the record:")
+                for r in raised:
+                    print("    %s" % r)
+                print("    reason: %s" % _reason)
+        _doc = {"at": "recorded by google_safe.py --mark", "corpus_docs": len(files),
+                "carriers": carriers, "totals": totals,
+                # PER DOCUMENT, so a spread can be NAMED and not merely totalled. A corpus total
+                # says a construct grew; it cannot say which document grew, and without that the
+                # gate can refuse a commit it cannot explain and a run cannot tell whether the
+                # growth came from its own diff or from the tree it inherited.
+                "docs": per}
+        if _reason:
+            _doc["rebase"] = {"reason": _reason, "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                              "replaced_totals": (was or {}).get("totals") or {},
+                              "replaced_carriers": (was or {}).get("carriers") or {}}
+        json.dump(_doc, open(MARK, "w"), indent=1)
         print()
         print("  mark written: %s" % os.path.relpath(MARK, ROOT))
         return 0
@@ -306,10 +344,29 @@ def main(argv):
             print("  Carrier counts are a property of the population. Run --mark to re-base it.")
             return 3
         bad = []
-        for k, v in carriers.items():
-            _was_k = _marked(was, k)
-            if _was_k is not None and v > _was_k:
-                bad.append("%s: %d documents carry it, the mark is %d" % (k, v, _was_k))
+        # PER DOCUMENT WHEN THE MARK CARRIES IT. The aggregate checks below answer "did the corpus
+        # total rise", which is not the question the gate asks: the question is "did THIS CHANGE
+        # spread a construct". A total cannot tell a document that gained from a document that lost,
+        # and it refuses a tree for debt it inherited. Naming the document is both stricter (a rise
+        # inside a document that already carried the construct was invisible before) and fairer.
+        _was_docs = (was or {}).get("docs")
+        if _was_docs:
+            for name, r in sorted(per.items()):
+                if not isinstance(r, dict) or r.get("error"):
+                    continue
+                _before = _was_docs.get(name) or {}
+                for k, v in r.items():
+                    if not isinstance(v, int):
+                        continue
+                    b = _before.get(k, 0)
+                    if v > b:
+                        bad.append("%s: %s %d now, the mark has %d for this document"
+                                   % (name, k, v, b))
+        else:
+            for k, v in carriers.items():
+                _was_k = _marked(was, k)
+                if _was_k is not None and v > _was_k:
+                    bad.append("%s: %d documents carry it, the mark is %d" % (k, v, _was_k))
         # THE RATCHET COUNTED DOCUMENTS AND NOT INSTANCES, SO IT COULD NOT SEE A CONSTRUCT SPREADING
         # INSIDE A DOCUMENT THAT ALREADY CARRIED IT. Measured 04 Dec: with the mark's w:drawing total
         # injected as 13000 against a corpus holding 13983, this returned 0 and printed "no construct
@@ -321,11 +378,12 @@ def main(argv):
         # ONLY COMPARABLE WITHIN ONE POPULATION, which is why this sits below the corpus_docs equality
         # guard above: when the population is unchanged, a rising instance total is a spread and nothing
         # else. Across a re-base it would be confounded by the added documents, so it is not applied there.
-        _was_tot = (was or {}).get("totals") or {}
-        for k, v in totals.items():
-            _was_v = _was_tot.get(k)
-            if _was_v is not None and v > _was_v:
-                bad.append("%s: %d instances, the mark is %d" % (k, v, _was_v))
+        if not _was_docs:
+            _was_tot = (was or {}).get("totals") or {}
+            for k, v in totals.items():
+                _was_v = _was_tot.get(k)
+                if _was_v is not None and v > _was_v:
+                    bad.append("%s: %d instances, the mark is %d" % (k, v, _was_v))
         if bad:
             print()
             print("  REFUSED - a construct Google ignores has spread:")
