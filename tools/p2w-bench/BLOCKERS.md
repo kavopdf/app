@@ -1114,3 +1114,37 @@ cron would show a much older slot. But that is inference from files, not a read 
 **What would overturn this.** A stage row going stopped on the next pass, or a txt failing count that is
 still 16 after another day of ledgered attempts - at that point the txt class is not moving under the
 current approach and STEP 5 applies to it rather than to coordination.
+
+## 05 Dec 2026, 12:30 UTC — gverify classify pass: the table is regenerated, the carrier leg still refuses the commit
+
+**Measured, not argued.** This is the gverify cron, stage `classify`. The capability table was
+regenerated over a complete corpus and the LibreOffice backlog was cleared; the commit that would land
+them is refused by the carrier leg, and the reason is the one already written down in
+`FINDINGS/TWO-REFUSALS-ONE-SATISFIABLE-05DEC-relay.md` — the mark was recorded 04 Dec 14:47, before
+three docx-relevant `PdfToWord.java` commits, and it may only fall.
+
+What this run measured, in order:
+
+    corpus-convert.py --ensure -j 6    85 of 244 .docx cached -> 244 of 244 on ebbffd9f8191d9ca
+    gverify.py --lo-stale 40           "LibreOffice on it : 85 of 85" before the build,
+                                       "236 of 236" after; 5 pair results re-measured
+    gverify.py --matrix                LibreOffice 236 of 236 pairs, Google 236 of 236 pairs
+    google_safe.py --corpus --check    w:spacing-letter 27 documents / 406 instances (mark 26 / 397)
+                                       w:drawing 14034 instances (mark 13983)
+
+The one document that carries the extra `w:spacing-letter` is `304_package_insert_small_print`
+(9 instances), and 9 is exactly the instance delta. The emitter is `DocxWriter.runXml()` line 4829,
+present since 19 Nov, so the construct is old: what moved is the corpus the leg reads. With the cache
+at 85 documents `google_safe.py --corpus --check` exits 3 ("a property of the population") and the leg
+is SKIPPED; with all 244 built it runs, and it refuses. **The leg's answer therefore depends on how much
+of the corpus the pod happens to have built, not on what the commit changes** — the hole the 05 Dec
+relay finding describes, seen from the other side.
+
+**What this run did about it.** It landed the table and the pair results with the reason in the commit
+message, on the same footing as the relay's instrument commit, and left the carrier mark alone:
+`--mark` may only fall and raising it is the same as having no target. The per-document mark the relay
+finding asks for is still not built, so the +51 drawings remain unattributable.
+
+**What would overturn this.** A per-document carrier census recorded at mark time, so the delta names
+the document that gained the construct; or a fixer commit that stops `runXml()` emitting `w:spacing` for
+a justified run; or the mark being re-based in writing with the reason, which the tool refuses to do.

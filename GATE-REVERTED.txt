@@ -1,6 +1,6 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 3e5551ec matrix: 231 of 236 pairs on ebbffd9f8191d9ca - LibreOffice half refilled from 139 to 231
-date:   2026-12-05T10:51Z
+commit: 14281acf matrix: 236 of 236 pairs on engine ebbffd9f, both renderers
+date:   2026-12-05T12:12Z
 
   engine fingerprint : ef0f3dc7d378f4bb
   scope of the change: txt   (scope.py: scope: txt)

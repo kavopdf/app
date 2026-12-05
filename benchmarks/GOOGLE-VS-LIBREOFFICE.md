@@ -9,11 +9,7 @@ Same source PDF, same instrument. Only the renderer differs.
 
     engine in the tree : ebbffd9f8191d9ca
     Google on it       : 236 of 236 pairs
-    LibreOffice on it  : 231 of 236 pairs
-
-A pair whose two halves were measured on two engines is not a pair: the LibreOffice
-column describes the .docx an older engine wrote. Read a row as a construct Google
-drops only for the 231 pairs where both halves are on the engine above.
+    LibreOffice on it  : 236 of 236 pairs
 
 ## Where they disagree
 
