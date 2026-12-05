@@ -1,8 +1,8 @@
 {
  "ok": true,
- "clean": 71,
- "scored": 236,
- "failing": 165,
+ "clean": 53,
+ "scored": 176,
+ "failing": 123,
  "engine": "80af8cbfd6c3df35",
  "records": 244,
  "txt_clean": 219,
