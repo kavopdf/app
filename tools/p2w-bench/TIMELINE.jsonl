@@ -7107,3 +7107,9 @@
 {"t": 1796497226.7712843, "ist": "00:30:26", "ev": "beat", "d": "corpus-slice: 40 of 54 converted"}
 {"t": 1796497264.1761777, "ist": "00:31:04", "ev": "beat", "d": "corpus-slice: 50 of 54 converted"}
 {"t": 1796497264.325952, "ist": "00:31:04", "ev": "beat", "d": "corpus-slice: 54 of 54 converted"}
+{"t": 1796495870.2940116, "ist": "00:07:50", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796495909.3799205, "ist": "00:08:29", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796495911.7102857, "ist": "00:08:31", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796495914.4874096, "ist": "00:08:34", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796496064.6144457, "ist": "00:11:04", "ev": "beat", "d": "corpus-slice: 10 of 167 converted"}
+{"t": 1796496072.3959763, "ist": "00:11:12", "ev": "beat", "d": "corpus-slice: 20 of 167 converted"}
