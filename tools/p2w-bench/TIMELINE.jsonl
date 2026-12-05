@@ -7114,3 +7114,5 @@
 {"t": 1796496064.6144457, "ist": "00:11:04", "ev": "beat", "d": "corpus-slice: 10 of 167 converted"}
 {"t": 1796496072.3959763, "ist": "00:11:12", "ev": "beat", "d": "corpus-slice: 20 of 167 converted"}
 {"t": 1796498631.3817883, "ist": "00:53:51", "ev": "release", "d": "baseline released"}
+{"t": 1796497414.879178, "ist": "00:33:34", "ev": "beat", "d": "drawn marks landed and pushed; next: word placement attempt"}
+{"t": 1796498619.1779888, "ist": "00:53:39", "ev": "beat", "d": "corpus-slice: 10 of 81 converted"}

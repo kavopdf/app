@@ -187,7 +187,7 @@
   "why": "3 attempts spent. Proof: the five changes are right about the gutter and the indent, but a reorder splits every line that SPANS the gutter, and the shipped txt-gate baseline is stale so it cannot judge. Next: exclude spanning lines from both sides."
  },
  "TXT_WORD_PLACEMENT": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -203,6 +203,20 @@
     "outcome": "failed",
     "reason": "attempt 3 (both named blockers fixed: cw from page weighted median x0.6 = 3.60, trigger on the SPACE GLYPH). It works on the document that named the defect - 406_passport OF 11->27 (expected 27), INDIA 11->32 (expected 33) - and the gate says improved 0 / regressed 213 of 244. ROOT CAUSE: the .txt's column separator IS two or more spaces (gate_metrics.py SEP=r'(?: {2,})'), so padding a word to its page column turns every justified or letter-spaced line into a fake table row - measured on table-with-merged-cells line 1, 'BLUE HARBOUR LOGISTICS PVT. LTD.' becomes 'BLUE    HARBOUR       LOGISTICS      PVT.  LTD.'. Position cannot be expressed in this format without also meaning 'new column'. Six attempts, one cause; the fix is a format decision (tab or fixed-width convention), not a writer patch.",
     "total": 244
+   },
+   {
+    "at": "2026-12-05 19:25",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/PdfToWord.java"
+     ],
+     "last_engine_commit": "textOf: place each word at round((wordX-firstX)/TXT_CHARW); TXT_CHARW from page-1 weighted dominant size x0.6; boundary on the SPACE GLYPH"
+    },
+    "completed": 0,
+    "moved": 0,
+    "total": 244,
+    "outcome": "reverted",
+    "reason": "Both named blockers fixed (cw from the page's weighted dominant size = 3.6 not 6.0; boundary fires on the space glyph, prevSpace). It WORKS on the target: 406_passport line 0 'REPUBLIC OF INDIA' OF 20->27 (expected 27), INDIA 23->32 (expected 33); pct_displaced 26.15->23.08, median_disp 1->0. But over 244 it changes 228 .txt and restamp reports 0 newly clean, 1 NEWLY FAILING: 602_bookmarked_annual_report now fails t13_amount_columns, because padding in front of an amount moves the digits' right edge (source=1, txt=0). Skipping numeric words made it worse (amounts collapsed to one space). Net negative, reverted; tree back at HEAD, corpus re-converted to 0 diffs, gate PASS."
    }
   ],
   "last": "failed",
