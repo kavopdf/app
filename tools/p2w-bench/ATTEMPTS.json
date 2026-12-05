@@ -61,9 +61,9 @@
     },
     "completed": 244,
     "moved": 0,
-    "total": 244,
     "outcome": "failed",
-    "reason": "patch applies clean and fixes the 2 target docs (journal 9,57,9,57 -> 9,9,9,9; 66 10,57 -> 10,10) but full-corpus A/B vs HEAD engine: improved 0, regressed 10 - 48_form 19/19->5/19, 63_three_col 10/16->0/16, 17_three_col 12/19->7/19, legal-pleading 9/56->7/56, newspaper 22/41->20/41, journal 45/57->44/57, 66 13/21->11/21, 61 20/29->19/29, 54 6/17->5/17, annual-review 26/34->24/34. Cause: rightIsProse true on forms/brochures; the 10-right-line floor does not separate them."
+    "reason": "patch applies clean and fixes the 2 target docs (journal 9,57,9,57 -> 9,9,9,9; 66 10,57 -> 10,10) but full-corpus A/B vs HEAD engine: improved 0, regressed 10 - 48_form 19/19->5/19, 63_three_col 10/16->0/16, 17_three_col 12/19->7/19, legal-pleading 9/56->7/56, newspaper 22/41->20/41, journal 45/57->44/57, 66 13/21->11/21, 61 20/29->19/29, 54 6/17->5/17, annual-review 26/34->24/34. Cause: rightIsProse true on forms/brochures; the 10-right-line floor does not separate them.",
+    "total": 244
    },
    {
     "at": "2026-12-05 16:38",
@@ -75,9 +75,9 @@
     },
     "completed": 244,
     "moved": 0,
-    "total": 244,
     "outcome": "failed",
-    "reason": "cap blocks the 5 non-column pages (48_form 1.20x, 63 1.81x, 17 1.21x, 54 1.00x, newspaper 0.72x): regressed 10 -> 7, improved still 0. Remaining 4 are one cause - PdfToWord splits a spanning header/footer into a left piece and a right piece at the column cut, so the reorder puts them on different .txt lines (journal y=54.2 header, 66 footer, 61, annual-review; 1-2 rows each). Remaining 3 (27, 55, 67) lose judged t02/t08 pairs because the columns stop interleaving - the intended change, counted as a regression. Also measured dead: Para.boxes is empty (n=0 reach=0 on all 8 docs) so an extent-based spanning test cannot run."
+    "reason": "cap blocks the 5 non-column pages (48_form 1.20x, 63 1.81x, 17 1.21x, 54 1.00x, newspaper 0.72x): regressed 10 -> 7, improved still 0. Remaining 4 are one cause - PdfToWord splits a spanning header/footer into a left piece and a right piece at the column cut, so the reorder puts them on different .txt lines (journal y=54.2 header, 66 footer, 61, annual-review; 1-2 rows each). Remaining 3 (27, 55, 67) lose judged t02/t08 pairs because the columns stop interleaving - the intended change, counted as a regression. Also measured dead: Para.boxes is empty (n=0 reach=0 on all 8 docs) so an extent-based spanning test cannot run.",
+    "total": 244
    }
   ],
   "last": "failed",
@@ -104,9 +104,9 @@
     },
     "completed": 244,
     "moved": 0,
-    "total": 244,
     "outcome": "failed",
-    "reason": "attempt 3 (both named blockers fixed: cw from page weighted median x0.6 = 3.60, trigger on the SPACE GLYPH). It works on the document that named the defect - 406_passport OF 11->27 (expected 27), INDIA 11->32 (expected 33) - and the gate says improved 0 / regressed 213 of 244. ROOT CAUSE: the .txt's column separator IS two or more spaces (gate_metrics.py SEP=r'(?: {2,})'), so padding a word to its page column turns every justified or letter-spaced line into a fake table row - measured on table-with-merged-cells line 1, 'BLUE HARBOUR LOGISTICS PVT. LTD.' becomes 'BLUE    HARBOUR       LOGISTICS      PVT.  LTD.'. Position cannot be expressed in this format without also meaning 'new column'. Six attempts, one cause; the fix is a format decision (tab or fixed-width convention), not a writer patch."
+    "reason": "attempt 3 (both named blockers fixed: cw from page weighted median x0.6 = 3.60, trigger on the SPACE GLYPH). It works on the document that named the defect - 406_passport OF 11->27 (expected 27), INDIA 11->32 (expected 33) - and the gate says improved 0 / regressed 213 of 244. ROOT CAUSE: the .txt's column separator IS two or more spaces (gate_metrics.py SEP=r'(?: {2,})'), so padding a word to its page column turns every justified or letter-spaced line into a fake table row - measured on table-with-merged-cells line 1, 'BLUE HARBOUR LOGISTICS PVT. LTD.' becomes 'BLUE    HARBOUR       LOGISTICS      PVT.  LTD.'. Position cannot be expressed in this format without also meaning 'new column'. Six attempts, one cause; the fix is a format decision (tab or fixed-width convention), not a writer patch.",
+    "total": 244
    }
   ],
   "last": "failed",
@@ -118,5 +118,36 @@
   "reasons": [
    "attempt 3 (both named blockers fixed: cw from page weighted median x0.6 = 3.60, trigger on the SPACE GLYPH). It works on the document that named the defect - 406_passport OF 11->27 (expected 27), INDIA 11->32 (expected 33) - and the gate says improved 0 / regressed 213 of 244. ROOT CAUSE: the .txt's column separator IS two or more spaces (gate_metrics.py SEP=r'(?: {2,})'), so padding a word to its page column turns every justified or letter-spaced line into a fake table row - measured on table-with-merged-cells line 1, 'BLUE HARBOUR LOGISTICS PVT. LTD.' becomes 'BLUE    HARBOUR       LOGISTICS      PVT.  LTD.'. Position cannot be expressed in this format without also meaning 'new column'. Six attempts, one cause; the fix is a format decision (tab or fixed-width convention), not a writer patch."
   ]
+ },
+ "t01_word_accuracy": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-05 17:33",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "TxtWriter: line ab page se badi nahi ho sakti - 1,858 chars se 596"
+    },
+    "completed": 1,
+    "moved": 5,
+    "outcome": "kept",
+    "reason": "txt half: corpus-slice.missing() skipped EXEMPT docs, so 416_many_tiny_pages had no .txt artefact and restamp_txt --apply refused all 244 rows; converting it (10 s) let the table publish. 5 rows moved",
+    "total": 244
+   }
+  ],
+  "last": null,
+  "last_engine": "1c39a802",
+  "last_moved": 5,
+  "last_total": 244,
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "txt half: corpus-slice.missing() skipped EXEMPT docs, so 416_many_tiny_pages had no .txt artefact and restamp_txt --apply refused all 244 rows; converting it (10 s) let the table publish. 5 rows moved on t01, eq-display-02 FAIL->PASS. STATE-TXT clean 229->221 (it counted the 8 applicable==0 scans as clean).",
+  "reasons": [
+   "txt half: corpus-slice.missing() skipped EXEMPT docs, so 416_many_tiny_pages had no .txt artefact and restamp_txt --apply refused all 244 rows; converting it (10 s) let the table publish. 5 rows moved on t01, eq-display-02 FAIL->PASS. STATE-TXT clean 229->221 (it counted the 8 applicable==0 scans as clean)."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
  }
 }

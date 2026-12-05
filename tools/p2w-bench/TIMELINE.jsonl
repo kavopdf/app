@@ -6691,3 +6691,5 @@
 {"t": 1796471983.9301424, "ist": "17:29:43", "ev": "beat", "d": "relay: converting the 1 artefact-less doc (416)"}
 {"t": 1796471997.338299, "ist": "17:29:57", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
 {"t": 1796472001.52665, "ist": "17:30:01", "ev": "beat", "d": "relay: restamp_txt --run (score 416)"}
+{"t": 1796472208.978465, "ist": "17:33:28", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796472212.1497865, "ist": "17:33:32", "ev": "beat", "d": "attempt.py: recording an attempt"}
