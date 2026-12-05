@@ -13,7 +13,7 @@ That is the whole job. Everything below this charter is a means to it, and any m
 document towards 99% is wasted time however tidy it looks.
 
     corpus      244 PDFs
-    today       71 clean of 236 scored in Google;  217 clean of 236 in txt
+    today       71 clean of 236 scored in Google;  219 clean of 236 in txt
     the gap     173 documents, and they are the reason this exists
 
 ## WHAT DONE LOOKS LIKE
