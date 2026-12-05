@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 04:24 → running IST · 32 min**
+**06 Dec 2026 · slot 04:24 → running IST · 33 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -46,6 +46,8 @@
 
 ### The run before this one said
 
+>
+>
 > **Both blockers the handoff named are real, both are fixed, and the fix moves zero charged checks.**
 >
 > Blocker 1: `TXT_CHARW` was 6.0 because a lazy init took the first line's size. `convert` now reads the
@@ -77,7 +79,7 @@
 
 | | |
 |:--|:--|
-| Measured | **5.3 h ago** |
+| Measured | **5.4 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **231** (94.7%) |
 | Failing at least one check | **13** |
@@ -92,9 +94,9 @@
 
 | | |
 |:--|:--|
-| Slot window | 04:24 → running · 32 min |
+| Slot window | 04:24 → running · 33 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 142 |
+| Tool beats | 143 |
 | Longest silence | **2.4 min** — from 04:50:19, after `p2w.py: scoring bank-statement-5-pages (12 in this pass)` |
 | Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
@@ -105,10 +107,10 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `#################` |
-| other - not attributed to a tool | **5 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `################` |
+| other - not attributed to a tool | **6 min** | `####` |
 
-The unattributed row is 14 distinct beat(s) that matched no phase. They said:
+The unattributed row is 15 distinct beat(s) that matched no phase. They said:
 
 - `gate: determinism test on policy-2col`
 - `gate: score table stale - checking score-slice`

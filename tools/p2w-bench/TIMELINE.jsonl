@@ -7421,3 +7421,9 @@
 {"t": 1796513226.3793807, "ist": "04:57:06", "ev": "beat", "d": "score: DONE 243/243, publishing with rank.py"}
 {"t": 1796513244.1458485, "ist": "04:57:24", "ev": "beat", "d": "report: gathering numbers"}
 {"t": 1796513262.9405468, "ist": "04:57:42", "ev": "beat", "d": "report: writing final message"}
+{"t": 1796513286.6120098, "ist": "04:58:06", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796513292.025075, "ist": "04:58:12", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796513295.6463969, "ist": "04:58:15", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796513301.2560117, "ist": "04:58:21", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796513307.8844302, "ist": "04:58:27", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796513313.465697, "ist": "04:58:33", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

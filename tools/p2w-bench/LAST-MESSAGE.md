@@ -1,6 +1,9 @@
+# Fixer report - 2026-12-06 04:24
+
+```
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 04:24 → running IST · 32 min**
+**06 Dec 2026 · slot 04:24 → running IST · 33 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -39,42 +42,60 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+The gate refused every `.docx` commit, and **both refusals were instrument defects, not engine
+defects**. That is why there is no attempt: a fix built this run could not have been committed, and
+the two things standing in the way were measurable and closeable inside the slot.
 
-### The run before this one said
+### Defect 1 - the carrier mark did not say which engine it measured
 
-> **Both blockers the handoff named are real, both are fixed, and the fix moves zero charged checks.**
->
-> Blocker 1: `TXT_CHARW` was 6.0 because a lazy init took the first line's size. `convert` now reads the
-> document twice and `docCharWidth(Result)` is a port of `TxtWriter.documentCharWidth` - weighted median
-> of `lineSize`, weighted by trimmed line length. `406_passport_mrz_page` measures `charW = 3.6`.
->
-> Blocker 2: `gap` is 0.0 on every pair because the page separates words with a SPACE GLYPH. The trigger
-> is now `endsWithSpace(sb)`. The line the arithmetic was done for reads
-> `REPUBLIC        OF   INDIA` with **OF at column 27**, the expected value.
->
-> Then it was measured on the corpus: structure **33 → 33**, `t15` **22 → 22**, `t16`/`t17`/`t18`
-> **7/5/2 → 7/5/2**, documents clean **+0**. `txt-position.py` displaced > 3 columns: `406_passport`
-> 17 → 15, `18_centred_heading_left_body` 168 → 164, `table-of-contents-dot-leaders` 46 → 44,
-> `electricity-bill` 70 → 65, `364_event_ticket` 37 → 40.
->
-> **Why, measured.** Placement only pads forward. Where the page's advance is narrower than the cell -
-> 4.33 pt against a 6.0 pt cell on `18_centred_heading_left_body_txtpos` - the text already runs ahead
-> of the grid and `target < sb.length()` on every word. That is the majority of the `t15` documents: 135
-> page characters cannot be squeezed into 90 cells without deleting characters. So `t15` is not charging
-> a displacement the writer can remove by placing words - it divides page width by the PDF's median WORD
-> advance while the .txt is laid out at `0.6 x dominant size`. Two rulers, one document.
->
-> **Not landed** because "if this works, which documents become CLEAN?" answers **none**, and the second
-> read doubles corpus conversion (1.8 min → 3.5 min at 6 workers). Tree back at HEAD, engine rebuilt,
-> cache restored to the HEAD output and re-verified at 33. Full record in
-> `FINDINGS/TXT-WORD-PLACEMENT-BOTH-BLOCKERS-FIXED-ZERO-CHECKS-MOVE-06DEC-fixer.md`.
+The pre-commit gate refused five `w:before-any` rises: policy-2col-spanning-section-heading 69 -> 130,
+legal-lineno-table-04 57 -> 80, gst-invoice-horizontal-rules-only 34 -> 38, delivery-challan 80 -> 82,
+property-tax-receipt 115 -> 117.
+
+Attribution, measured:
+
+* **No engine commit** between the mark's commit `b27469b4` (05 Dec 20:02 UTC) and HEAD.
+* The engine in the tree, converted **twice** from the same PDF, emits **130 both times**, with a
+  byte-identical `word/document.xml` (117,641 bytes) and the same `.docx` size as the cache.
+* The mark says 69.
+
+So the mark's numbers came from a corpus that still held the previous engine's documents - the mixed
+store `56a8a910` measured on the score table the same night (63 of 243 rows on the old engine's key).
+`google_safe.py` now writes its engine into the mark and prints `ENGINE MOVED` when the mark's engine
+is not the tree's; the ratchet is unchanged and raising it still needs `--reason`. The mark was
+re-stamped with that reason on the record.
+
+### Defect 2 - the docx table described a dirty tree that no longer exists
+
+`measure_gate.py` said **NOT READY**: `RANKING.csv measured on docx engine 60d238854f23f0d5, tree
+ebbffd9f8191d9ca`. That stamp was written at 21:58 UTC by the run that measured the below-baseline
+charge patch, which was **never landed** - so the table described HEAD plus a patch that no longer
+existed. `regress.py --check` cannot catch this by design: `scope.py` classified the tree as a `.txt`
+change, and a format proved immovable is not stamp-checked.
+
+Closed by measuring, not by stamping: `score-slice.py` x 6 slices, **243/243 scored on
+`ebbffd9f8191d9ca`**, `rank.py` published, `regress.py --stamp --only docx`, `measure_gate.py` ->
+**READY - every document measured**.
+
+### What the honest table changed, against `RANKING-BASELINE.csv` (15 Nov)
+
+| | mixed-engine table | measured on `ebbffd9f` |
+|:--|--:|--:|
+| Documents compared | 243 | **243** |
+| Worse than 15 Nov | 84 | **84** |
+| Better | 52 | **56** |
+| Unchanged | 107 | **103** |
+| Mean share5 | 7.6548 | **7.6515** |
+
+The mixed table was **not** distorted: the mean moved -0.0033 pt, the regression count did not move,
+and four documents the mixed table had as unchanged are better. The 84 regressions are real at this
+engine, and `table-with-no-header-row` (+45.97) is still the worst of them.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5.3 h ago** |
+| Measured | **5.4 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **231** (94.7%) |
 | Failing at least one check | **13** |
@@ -89,9 +110,9 @@
 
 | | |
 |:--|:--|
-| Slot window | 04:24 → running · 32 min |
+| Slot window | 04:24 → running · 33 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 142 |
+| Tool beats | 143 |
 | Longest silence | **2.4 min** — from 04:50:19, after `p2w.py: scoring bank-statement-5-pages (12 in this pass)` |
 | Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
@@ -102,10 +123,10 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `#################` |
-| other - not attributed to a tool | **5 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `################` |
+| other - not attributed to a tool | **6 min** | `####` |
 
-The unattributed row is 14 distinct beat(s) that matched no phase. They said:
+The unattributed row is 15 distinct beat(s) that matched no phase. They said:
 
 - `gate: determinism test on policy-2col`
 - `gate: score table stale - checking score-slice`
@@ -128,3 +149,9 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+```
+
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
