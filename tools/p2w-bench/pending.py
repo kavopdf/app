@@ -1174,7 +1174,14 @@ def main(argv):
     beat("pending.py", "reading the pending gate")
     items = collect()
     if "--json" in argv:
-        print(json.dumps({"pending": items, "count": len(items)}, indent=1))
+        # THE MACHINE READER MUST SEE THE SAME LIST THE HUMAN ONE DOES.
+        # classpick.py reads this and refuses a new class while anything is listed, so a skipped row
+        # left in here would hold the gate shut exactly like an unskipped one. Measured 05 Dec: the
+        # text path dropped a skipped row (96 -> 95) and this path still printed 111 items with the
+        # skipped document in it.
+        _jitems, _n_skip = _apply_skip(items)
+        print(json.dumps({"pending": _jitems, "count": len(_jitems),
+                          "skipped": _n_skip}, indent=1))
         return 0 if not items else 1
 
     if "--decisions" in argv:
