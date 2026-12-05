@@ -26,11 +26,6 @@
 
 ## What this pass did
 
-* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
-* Nothing needed moving.
-
-## What this pass did
-
 * Ran health.py and health.py --stalled: nothing is stopped, so no stage was moved.
 * Rebuilt the documents table, which health.py flagged STALE and docs-rank.py --check refused; --check now exits 0. The fixer picks its document from that table, so a stale one aims it at work that is already done.
 * Appended today's PROGRESS row and committed it together with the rebuilt table.
