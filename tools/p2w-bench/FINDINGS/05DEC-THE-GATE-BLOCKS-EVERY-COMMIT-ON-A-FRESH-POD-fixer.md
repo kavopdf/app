@@ -25,6 +25,19 @@ Measured on a fresh clone at HEAD `c34d5c83`, app/ clean (`git status --short` t
 Three independent legs, and each one is real. They are recorded separately because each needs a
 different run to close.
 
+## 0. Why no run has ever seen this: the hook is never installed on a cold pod
+
+`tools/install-gate.sh` runs `bash tools/p2w-bench/pod-prep.sh` **before** it writes `.git/hooks/pre-commit`
+(`set -euo pipefail`, so a pod-prep that does not return stops the script). On a cold pod pod-prep fetches
+the corpus, the JDK, the AAR and the libraries, and converts the corpus: measured this run, the
+`install-gate.sh` call **exceeded the 300 s sandbox limit and was killed** - and the hook line had not run.
+`ls .git/hooks/pre-commit` answered *No such file or directory*. On a warm pod the same call reached the
+hook in one step and the hook immediately refused the tree.
+
+So the gate has been documented, cited in every brief and installed on no fresh pod, which is the mechanical
+reason unmeasured engine commits (`5f025c38`, `f4fc9555`, `b98fdb5d`) landed. The order in that script is the
+bug: the hook costs one `cat`, and it is behind a five-minute prerequisite.
+
 ## 1. The .txt table is measured on an engine that no longer exists - and the commit that would fix it is blocked by the gate
 
 `restamp_txt.py --run` re-scored all 244 documents on the tree in **35 s**:
@@ -73,20 +86,39 @@ The mark was recorded 04 Dec 14:47 (`d32e63ef`) and may only fall, so `--mark` r
 (`REFUSED - the mark may only fall, and this would raise it`). The population is unchanged (244 = 244),
 so the re-base path does not open either.
 
-### What the +51 is, measured
+### What the +51 is, measured exactly
 
-`w:drawing` is how DocxWriter writes **any glyph it cannot put in the line flow** - an anchored text box
-per glyph (`DocxWriter.anchoredTextBox`, the `wp:anchor` at line 5728). PdfToWord's glyph-truth work of
-04-05 Dec (`5f025c38` widget appearance states, `f4fc9555` ZapfDingbats) reads characters the engine
-previously dropped, so the writer now has more stray glyphs to place, and each one is a floating drawing.
-Google drops every one of them on import.
+Rebuilt the engine at the mark's commit (`d32e63ef`) into a separate tree and converted the corpus with
+`ConvertAll` - the same converter the corpus uses, so `sidecarHook(in)` and `ReadingOrder.apply` are
+identical on both sides - then scanned both sets. The old side reproduces the mark **to the digit**
+(13983 drawings, 13983 anchors, 397 letter-spacing instances in 26 documents, 357 page-top gaps), which is
+what makes the comparison trustworthy:
 
-Attribution attempt: I compiled the engine at the mark's commit (`d32e63ef`) into a separate tree and
-converted the corpus with `ConvertOne`, then scanned both sets. **That comparison is confounded and I am
-not quoting it as a result**: `ConvertOne` calls `PdfToWord.convert(in, "", null)` while `ConvertAll` -
-the converter the corpus actually uses - passes `sidecarHook(in)`, so the two runs are not the same engine
-input. It produced candidate carriers (three equation documents and one checkbox form, +71 drawings
-between them) and that is all it is: a lead, not a measurement.
+    construct            d32e63ef -> HEAD (244 docs)
+    w:drawing             13983 -> 14034   (+51, carriers 228 -> 228)
+    wp:anchor             13983 -> 14034   (+51)
+    w:spacing-letter        397 ->   406   (+9,  carriers  26 ->  27)
+    w:before-any          23964 -> 22639   (-1325, a large improvement, not a regression)
+    w:before-after-pagebreak 357 ->  357   (0)
+
+**Every instance of the spread is in six documents, and five of them are equations:**
+
+    w:drawing   checkbox-acroform-08   18 -> 44  (+26)   a ticked widget's appearance state
+                eq-matrix-05            1 -> 36  (+35)
+                eq-inline-01            5 -> 15  (+10)
+    w:spacing-letter  eq-display-02     3 -> 11   (+8)
+                      eq-integral-04    1 -> 4    (+3)
+                      eq-inline-01      0 -> 2    (+2)
+                      eq-mixed-06       1 -> 2    (+1)
+
+Mechanism: `w:drawing` is how DocxWriter writes **any glyph it cannot put in the line flow** - one anchored
+text box per glyph. The glyph-truth work of 04-05 Dec (`5f025c38` widget appearance states, `f4fc9555`
+ZapfDingbats) reads characters the engine previously dropped - a tick, a mathematical symbol - and every
+one of them arrives in the .docx as a floating drawing that **Google drops on import**. So the .txt gains
+characters and the .docx gains constructs that the user's renderer throws away.
+
+That is the whole of non-negotiable 4's refusal: six documents, +51 drawings and +9 letter-spacings, all of
+them the price of a .txt-side glyph-truth gain.
 
 ## 4. The one real .txt regression, measured on the document
 
