@@ -29,10 +29,7 @@
 ## What this pass did
 
 * Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
-* Nothing needed moving.
-
-
-## What this pass did
+* Nothing needed moving, so nothing was moved.
 
 * `round.py --phase` is `fix`, so the reopen path does not apply - that is for a phase that is done
   while documents still fail, and this phase is not done.
