@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-05 05:18
+# Fixer report - 2026-12-05 06:02
 
 ```
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 05:18 → 05:55 IST · 36 min**
+**05 Dec 2026 · slot 06:02 → running IST · 1h 13m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -26,26 +26,26 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 11.6 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
-| Documents improved, round total | **44** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **-14.23%** — mean 6.71 → 7.67 |
-| Regressions | **79** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 12.9 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  217 clean of 236 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  219 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Documents improved, round total | **47** of the 243 compared (corpus 244) |
+| Corpus improvement vs 15 Nov | **-14.01%** — mean 6.71 → 7.65 |
+| Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
 | **Fixed - Google, every applicable check** | **28** of the **100** re-measured on this engine - **136** of the 236 scored are still on an older engine, and **43** of those were clean on the engine they were measured with |
 | Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **3** run(s) for the 136 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
-| Moved but still open | **31** — improved, not fixed |
+| Moved but still open | **34** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (54 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `t13_amount_columns` - taken from the pending list (55 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `t13_amount_columns` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 05:51 | **lead** | 0/None | re-measured the whole .txt leg on the tree's engine (244 docs, 33 s): 0 newly clean, 0 newly failing, 244 unchanged - so the three t13 regressions are on the CURRENT engine, not stale. Earned the .txt |
+| 07:14 | **lead** | 0/244 | TxtWriter placeRow reflow applied and measured on the whole .txt corpus: 2 newly clean (71_invoice_space_aligned_no_rules, table-inside-two-column-page), 0 newly failing, 242 unchanged. price-list-2co |
 
 ## Why nothing moved, in this run's own words
 
@@ -122,11 +122,11 @@
 
 | | |
 |:--|:--|
-| Measured | **11.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **12.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
-| Clean - every applicable check passes | **217** (91.9%) |
-| Failing at least one check | **19** |
-| Moved since the last commit | **none** - nothing changed |
+| Clean - every applicable check passes | **219** (92.8%) |
+| Failing at least one check | **17** |
+| Moved since the last commit | **2** improved, 0 worse |
 | Most common failure | `t01_word_accuracy` - 13 documents |
 
 ## Subagents
@@ -137,11 +137,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 05:18 → 05:55 · 36 min |
+| Slot window | 06:02 → running · 1h 13m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 36 |
-| Longest silence | **25.9 min** — from 05:22:45, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
+| Tool beats | 175 |
+| Longest silence | **24.1 min** — from 06:02:52, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 6 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -149,18 +149,18 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| build - compiling the engine | **1 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **2 min** | `##` |
-| other - not attributed to a tool | **2 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **7 min** | `##` |
+| fix - diagnose and change the engine | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **49 min** | `###############` |
+| report - the report and the chain | **1 min** | `#` |
+| other - not attributed to a tool | **10 min** | `###` |
 
-The unattributed row is 7 distinct beat(s) that matched no phase. They said:
+The unattributed row is 17 distinct beat(s) that matched no phase. They said:
 
-- `relay: fetching corpus`
-- `relay: installing jdk`
-- `restamp_txt: re-measuring the .txt leg on the current engine`
+- `t13: testing PULL_MAX boundary`
+- `restamp txt on patched engine`
+- `restamp txt --force on patched engine`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -173,7 +173,7 @@ The unattributed row is 7 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 106 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 109 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

@@ -1,6 +1,3 @@
-| 01 Dec 18:28 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 01 Dec 18:59 | fixer | slot claimed - fixer running |
-| 01 Dec 19:53 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 01 Dec 20:47 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 01 Dec 20:54 | fixer | slot claimed - fixer running |
 | 01 Dec 21:15 | fixer | attempt 53_embedded_faces -> lead (0/? moved) |
@@ -199,3 +196,5 @@
 | 05 Dec 05:18 | fixer | slot claimed - fixer running |
 | 05 Dec 05:51 | fixer | attempt t13_amount_columns -> lead (0/? moved) |
 | 05 Dec 05:55 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 05 Dec 06:02 | fixer | slot claimed - fixer running |
+| 05 Dec 07:14 | fixer | attempt t13_amount_columns -> lead (0/244 moved) |

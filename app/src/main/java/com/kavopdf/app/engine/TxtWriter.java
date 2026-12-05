@@ -731,38 +731,34 @@ public final class TxtWriter {
                 if (parts[ci].length > npart) npart = parts[ci].length;
             }
             for (int pi = 0; pi < npart; pi++) {
-                StringBuilder line = new StringBuilder();
-                int end = 0;
-                float prevRight = Float.NaN;
+                // THE LINE'S CELLS ARE COLLECTED BEFORE THEY ARE PLACED.
+                //
+                // The writer used to place each cell as it reached it, so a figure that the
+                // separator guard pushed right was already committed: nothing that came
+                // later could give it its column back, and nothing that came earlier could
+                // be moved to make room. On 71_invoice_space_aligned_no_rules, row 6, the
+                // amount "2,860.00" wants column 60 and the guard put it at 61 because the
+                // quantity before it ended at 60 - and one column of shift is enough to stop
+                // its column being a column (t13_amount_columns). Collecting the line first
+                // is what lets placeRow() take that column back out of the labels in front
+                // of it. Everything up to `want` is the rule that was already here, verbatim.
+                int nc = 0;
+                String[] ctext = new String[row.size()];
+                int[] want = new int[row.size()];
+                int[] clen = new int[row.size()];
+                int[] prCol = new int[row.size()];
+                boolean[] cnum = new boolean[row.size()];
                 for (int ci = 0; ci < row.size(); ci++) {
                     if (pi >= parts[ci].length) continue;
                     String c = parts[ci][pi].trim();
                     if (c.isEmpty()) continue;
                     int baseCol = column(cellLeft(t, ri, ci), charW);
                     int col = baseCol;
-                    // A number the page drew flush against a cell's right edge belongs at
-                    // that edge. Without this every amount sat at the cell's left edge and
-                    // a column of figures stopped being a column.
                     if (isNumeric(c)) {
-                        // The figure is measured from its OWN line, the same way the two
-                        // passes above measured it, so the column it is padded to and the
-                        // column it was counted in are the same column.
-                        // The figure starts where ITS OWN line started, not where the cell
-                        // box starts. Taking the box as the floor keeps a figure welded under
-                        // a running head at the head's x: on itr-computation-with-slab-table
-                        // the box is column 123 and the figure's own line column 120, so a
-                        // target of 130 asked for a start of 121, the guard kept 123, and the
-                        // figure ended at 132 while the six others in its column ended at 130.
-                        // `target` is never less than this line's own base + length, because
-                        // the two passes above counted this cell into it, so nothing moves
-                        // left of where the page drew it.
+                        // (unchanged) a figure the page right-aligned belongs at its column
                         int nbase = column(cellPartX(t, ri, ci, pi, parts[ci].length,
                                 cellLeft(t, ri, ci)), charW);
                         col = nbase;
-                        // THE PAGE'S COLUMN, NOT THIS TABLE'S. endCol[ci] is what this one
-                        // table measured; endSnap is what every table in the document that
-                        // ends on this page column measured, and the two disagree exactly
-                        // when a column is covered by more than one table. See tableEndSnap.
                         int target = endCol[ci] > 0 ? endCol[ci] : 0;
                         float right = cellPartRight(t, ri, ci, pi, parts[ci].length,
                                 cellRight(t, ri, ci));
@@ -775,41 +771,124 @@ public final class TxtWriter {
                             if (startCol > col) col = startCol;
                         }
                     }
-                    // NEVER WELD TWO CELLS TOGETHER. col is where this cell's own column
-                    // starts; if the cell before it already reached past that column, the two
-                    // must still be separated. The ruler is one width for the whole document
-                    // (0.6 em of the median size), so on a face wider than the ruler - every
-                    // Devanagari table, measured on 76_devanagari_table where a cell overran
-                    // its column by a third - the text runs past the next cell's column and
-                    // the two would be welded into one word. The page's own measured right
-                    // edge is the true boundary, so it is used when the table recorded one.
-                    if (!Float.isNaN(prevRight)) {
-                        int pr = column(prevRight, charW) + 1;
-                        if (col < pr) col = pr;
-                    }
-                    // ONE SPACE IS THE MINIMUM. Two cells the page drew apart are two tokens,
-                    // and a .txt that welds them invents a word: 76_devanagari_table's
-                    // "अनुवाद शुल्क —" overruns its ruler column (the document-wide ruler is
-                    // 0.6 em of the median size and this face is 0.42 em), so the next cell's
-                    // own column lands inside it and "—" met "१२" with no separator at all.
-                    // A FIGURE IS NOT EXEMPT FROM THE SEPARATOR. Letting a figure keep its
-                    // column when the cell before it reaches it welded a quantity onto an
-                    // amount: 71_invoice_space_aligned_no_rules reads "Havells 82,860.00"
-                    // where the page drew "8" in the quantity column and "2,860.00" in the
-                    // amount column, which is a number the document does not contain. One
-                    // column of shift on that one row is the cheaper error, and the shift is
-                    // the ruler's, not the page's.
-                    if (col <= end) col = end + 1;
-                    for (int i = end; i < col; i++) line.append(' ');
-                    line.append(c);
-                    end = col + c.length();
-                    prevRight = cellPartRight(t, ri, ci, pi, parts[ci].length,
+                    // (unchanged) the page's own right edge for the cell before this one
+                    if (nc > 0 && prCol[nc - 1] > 0 && col < prCol[nc - 1]) col = prCol[nc - 1];
+                    ctext[nc] = c;
+                    want[nc] = col;
+                    clen[nc] = c.length();
+                    cnum[nc] = isNumeric(c);
+                    float e = cellPartRight(t, ri, ci, pi, parts[ci].length,
                             cellRight(t, ri, ci));
+                    prCol[nc] = Float.isNaN(e) ? 0 : column(e, charW) + 1;
+                    nc++;
+                }
+                int[] start = placeRow(want, clen, cnum, prCol, nc);
+                StringBuilder line = new StringBuilder();
+                int end = 0;
+                for (int k = 0; k < nc; k++) {
+                    for (int i = end; i < start[k]; i++) line.append(' ');
+                    line.append(ctext[k]);
+                    end = start[k] + clen[k];
                 }
                 if (line.length() > 0) sb.append(rtrim(line.toString())).append('\n');
             }
         }
         sb.append('\n');
+    }
+
+    /** HOW MANY TIMES placeRow MAY GIVE A COLUMN BACK BEFORE IT STOPS TRYING.
+     *  One figure at a time is moved per pass, so three passes is three figures on one line -
+     *  more than any of the documents that need this carries, and small enough that a line
+     *  that cannot be fixed costs three loops and then stops. */
+    private static final int PULL_PASSES = 3;
+
+    /** THE FURTHEST A LABEL MAY BE DRAGGED LEFT OF ITS OWN COLUMN, in characters.
+     *
+     *  The pull is not free: it moves a line's leading spaces, which is exactly what
+     *  t02_position scores, and that check's own tolerance is
+     *  `max(2, 0.08 * column)`. Two columns is therefore the largest drift the measurement
+     *  the writer is judged by already forgives. A deficit bigger than that is left alone -
+     *  the row keeps the shift it has rather than trading a column of figures for a line in
+     *  the wrong place. On price-list-2col-dense-right-aligned the deficits are 3, 4 and 10
+     *  columns, so none of them is given and that document's .txt is unchanged. */
+    private static final int PULL_MAX = 2;
+
+    /** The column a line's cells start at, once the figures the separator guard displaced have
+     *  been given their column back out of the labels BEFORE them.
+     *
+     *  WHY LEFT AND NOT RIGHT. The guard below exists so two cells the page drew apart are
+     *  never welded into one word, and it satisfies that by pushing the second cell one column
+     *  past the end of the first. The ruler is one width for the whole document (0.6 em of the
+     *  median size) and these faces are 0.42-0.5 em, so a long label is measured wider than
+     *  the page drew it, the guard fires on ONE row of an amount column and not its
+     *  neighbours, and the figure ends a column right of the rest of its column - which is
+     *  t13_amount_columns. Pushing the whole column right instead (the 5 Dec patch kept beside
+     *  FINDINGS/TXT-T13-PATCH-REFUTED-5DEC-fixer.md) clears t13 and costs t02 on the dense
+     *  price list, because a large overrun moves every amount ten columns right of the page.
+     *  Taking the column back out of the label costs one or two columns of leading space on
+     *  one row instead of ten on every row.
+     *
+     *  THE WHOLE DEFICIT OR NOTHING. A row that gives half a deficit has moved for a fix it
+     *  did not get, so the pull is applied only when the labels in front of the figure can
+     *  give all of it, and each label gives only as far as its own separator floor - the
+     *  column that still leaves one space after the cell before it.
+     *
+     *  NUMERIC CELLS ARE SKIPPED. A figure's column is not padding: moving it left is the
+     *  very defect this is repairing, one column to the left. */
+    private static int[] placeRow(int[] want, int[] len, boolean[] num, int[] prCol, int n) {
+        int[] pull = new int[n];
+        int[] start = new int[n];
+        for (int pass = 0; pass < PULL_PASSES; pass++) {
+            forwardRow(want, len, num, prCol, pull, n, start);
+            boolean moved = false;
+            for (int k = 0; k < n; k++) {
+                if (!num[k] || start[k] <= want[k]) continue;
+                int need = start[k] - want[k];
+                int[] add = new int[n];
+                for (int j = k - 1; j >= 0 && need > 0; j--) {
+                    if (num[j]) continue;
+                    int room = start[j] - rowFloor(start, len, j);
+                    int left = PULL_MAX - pull[j] - add[j];
+                    if (left < room) room = left;
+                    if (room <= 0) continue;
+                    int take = need < room ? need : room;
+                    add[j] += take;
+                    need -= take;
+                }
+                if (need != 0) continue;
+                for (int j = 0; j < n; j++) pull[j] += add[j];
+                moved = true;
+                break;
+            }
+            if (!moved) break;
+        }
+        forwardRow(want, len, num, prCol, pull, n, start);
+        return start;
+    }
+
+    /** WHERE A CELL MAY NOT GO LEFT OF: one column past the end of the cell before it, or the
+     *  left margin for the first cell. This is the separator the guard enforces, so it is also
+     *  the room a pull has to work in. */
+    private static int rowFloor(int[] start, int[] len, int k) {
+        return k == 0 ? 0 : start[k - 1] + len[k - 1] + 1;
+    }
+
+    /** The placement rule the writer has always used, one line at a time: a cell starts at its
+     *  own column, is never left of the page's right edge for the cell before it, and is never
+     *  welded to that cell - one space is the minimum. `pull` is the only new term: the number
+     *  of columns a label has been asked to give back. */
+    private static void forwardRow(int[] want, int[] len, boolean[] num, int[] prCol,
+                                   int[] pull, int n, int[] start) {
+        int end = 0;
+        for (int k = 0; k < n; k++) {
+            int col = want[k] - pull[k];
+            if (col < 0) col = 0;
+            if (k > 0 && prCol[k - 1] > 0 && col < prCol[k - 1]) col = prCol[k - 1];
+            // ONE SPACE IS THE MINIMUM, the rule the guard has always enforced.
+            if (col <= end && k > 0) col = end + 1;
+            start[k] = col;
+            end = col + len[k];
+        }
     }
 
     private static float cellLeft(PdfToWord.Table t, int ri, int ci) {

@@ -1,13 +1,10 @@
 {
- "ran_at": "2026-12-04T16:30:02",
- "engine": "accfd263",
+ "ran_at": "2026-12-05T01:43:57",
+ "engine": "f4fc9555+63ce58d9b5",
  "layers": {
   "ground_truth": {
-   "status": "pass",
-   "exit": 0,
-   "tail": [
-    "  warnings.warn("
-   ]
+   "status": "not-run",
+   "reason": "rank.py publishes a measurement; it does not re-validate the instrument (gate.py:241 runs p2w.py --validate). The measurement it publishes was made by p2w.py, whose ground truth is layer 1 of that run."
   },
   "measurement": {
    "status": "ok",
@@ -16,185 +13,52 @@
    "complete": true
   },
   "txt_checks": {
-   "status": "available",
-   "exit": 0,
-   "note": "named semantic checks; advisory, not a size"
-  },
-  "census": {
-   "status": "ok",
-   "summary": [
-    "  images-mostly-missing    1",
-    "  rules-not-tables         3",
-    "  text-missing             13",
-    "  annotations-present      1",
-    "  none-identified          118",
-    "  warnings.warn("
-   ]
+   "status": "not-run",
+   "reason": "not a .txt measurement; see regress.py txt_regressions"
   }
  },
- "signatures": [
-  "[16:32:03]   content-loss    17 docs  median share@1px  44.4%",
-  "[16:32:03]   displacement   103 docs  median share@1px  28.1%",
-  "[16:32:03]   clean          109 docs  median share@1px   2.6%"
- ],
  "round": 1,
  "ratchet": {
   "status": "compared",
   "baseline_docs": 243,
   "current_docs": 243,
-  "regressions": [
-   {
-    "document": "365_recipe_card",
-    "was": 1.3,
-    "now": 13.84,
-    "delta": 12.54
-   },
-   {
-    "document": "41_coloured_headings_white_bg",
-    "was": 2.16,
-    "now": 14.14,
-    "delta": 11.98
-   },
-   {
-    "document": "marksheet-subject-left-marks-right",
-    "was": 2.15,
-    "now": 10.71,
-    "delta": 8.56
-   }
-  ],
+  "regressions": [],
   "improvements": [
    {
-    "document": "71_invoice_space_aligned_no_rules",
-    "was": 26.99,
-    "now": 14.32,
-    "delta": -12.67
-   },
-   {
-    "document": "03_stamp_vertical_90deg",
-    "was": 34.38,
-    "now": 23.28,
-    "delta": -11.1
+    "document": "eq-matrix-05",
+    "was": 33.92,
+    "now": 25.8,
+    "delta": -8.12
    }
   ],
   "within_noise": [
    {
-    "document": "406_passport_mrz_page",
-    "was": 6.79,
-    "now": 2.03,
-    "delta": -4.76
+    "document": "eq-display-02",
+    "was": 4.35,
+    "now": 9.54,
+    "delta": 5.19
    },
    {
-    "document": "301_lab_report_panel",
-    "was": 0.02,
-    "now": 3.96,
-    "delta": 3.94
+    "document": "eq-mixed-06",
+    "was": 11.38,
+    "now": 8.25,
+    "delta": -3.13
    },
    {
-    "document": "56_table_indented_from_margin",
-    "was": 4.13,
-    "now": 7.82,
-    "delta": 3.69
-   },
-   {
-    "document": "06_rect_paid_stamp_red_transparent",
-    "was": 6.9,
-    "now": 10.54,
-    "delta": 3.64
-   },
-   {
-    "document": "59_landscape_mixed_portrait",
-    "was": 3.47,
-    "now": 0.01,
-    "delta": -3.46
-   },
-   {
-    "document": "330_cad_drawing_sheet",
-    "was": 4.91,
-    "now": 7.63,
-    "delta": 2.72
-   },
-   {
-    "document": "30_mixed_font_sizes_one_baseline_txtpos",
-    "was": 1.9,
-    "now": 0.0,
-    "delta": -1.9
-   },
-   {
-    "document": "76_devanagari_table",
-    "was": 6.25,
-    "now": 8.1,
-    "delta": 1.85
-   },
-   {
-    "document": "38_faux_bold_italic_synthesised",
-    "was": 1.86,
-    "now": 0.01,
-    "delta": -1.85
-   },
-   {
-    "document": "381_incident_report_timeline",
-    "was": 0.0,
-    "now": 1.79,
-    "delta": 1.79
-   },
-   {
-    "document": "10_stamp_as_image",
-    "was": 4.68,
-    "now": 5.9,
-    "delta": 1.22
-   },
-   {
-    "document": "22_invoice_four_columns_txtpos",
-    "was": 3.49,
-    "now": 2.27,
-    "delta": -1.22
-   },
-   {
-    "document": "40_devanagari_shaping_font",
-    "was": 11.23,
-    "now": 10.09,
-    "delta": -1.14
-   },
-   {
-    "document": "326_itr_computation",
-    "was": 1.36,
-    "now": 2.38,
-    "delta": 1.02
-   },
-   {
-    "document": "08_two_overlapping_stamps",
-    "was": 1.12,
-    "now": 0.11,
-    "delta": -1.01
-   },
-   {
-    "document": "04_stamp_180deg_upside_down",
-    "was": 0.96,
-    "now": 0.0,
-    "delta": -0.96
-   },
-   {
-    "document": "314_tender_rfp_boq",
-    "was": 1.59,
-    "now": 2.53,
-    "delta": 0.94
-   },
-   {
-    "document": "29_dot_leaders_txtpos",
-    "was": 0.89,
-    "now": 0.0,
-    "delta": -0.89
-   },
-   {
-    "document": "325_demat_holdings_statement",
-    "was": 0.0,
-    "now": 0.53,
-    "delta": 0.53
+    "document": "eq-inline-01",
+    "was": 3.36,
+    "now": 6.16,
+    "delta": 2.8
    }
   ],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "REGRESSION: 3 document(s) worse than baseline"
+ "verdict": "OK: no regressions against baseline",
+ "published_by": "tools/p2w-bench/rank.py",
+ "publish_notes": [
+  "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
+  "corpus stamp engine 80af8cbfd6c3df35 == tree 80af8cbfd6c3df35"
+ ]
 }
