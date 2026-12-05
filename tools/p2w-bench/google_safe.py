@@ -126,6 +126,37 @@ def scan(path):
     return out
 
 
+# THE MARK DID NOT SAY WHICH ENGINE IT MEASURED, AND THAT IS THE SAME BUG AS NOT SAYING WHICH CORPUS.
+#
+# Measured 06 Dec. The mark was recorded at 20:02 UTC (commit b27469b4) and the pre-commit gate refused
+# every commit with `w:before-any` rises in five documents (policy-2col-spanning-section-heading 69 ->
+# 130, legal-lineno-table-04 57 -> 80, gst-invoice-horizontal-rules-only 34 -> 38, delivery-challan
+# 80 -> 82, property-tax-receipt 115 -> 117). There is NO engine commit between b27469b4 and HEAD, and
+# the current engine run twice on the same PDF emits 130 both times with a byte-identical
+# word/document.xml (117,641 bytes). So the mark's 69 was not produced by this engine's output: it was
+# recorded over a corpus that still held documents from the engine before it - the same mixed-store
+# failure 56a8a910 measured on the score table ("63 of 243 records carried the previous engine's docx
+# key while rank.py stamped the new one").
+#
+# A per-document carrier count is a property of the ENGINE as much as of the corpus. Recording the
+# engine makes the comparison checkable instead of leaving a run to guess whether a rise is its own
+# diff or the tree it inherited.
+def engine_now():
+    """The engine fingerprint the docx leg is stamped with - TxtWriter.java excluded, as regress.py does."""
+    import hashlib
+    d = os.path.join(ROOT, "app", "src", "main", "java", "com", "kavopdf", "app", "engine")
+    if not os.path.isdir(d):
+        return "NO-ENGINE-DIR"
+    h = hashlib.sha256()
+    for name in sorted(os.listdir(d)):
+        if not name.endswith(".java") or name == "TxtWriter.java":
+            continue
+        h.update(name.encode())
+        with open(os.path.join(d, name), "rb") as f:
+            h.update(f.read())
+    return h.hexdigest()[:16]
+
+
 def corpus_dir():
     for d in ("/scratch/work/p2w/out", os.path.join(ROOT, "benchmarks", "out")):
         if os.path.isdir(d) and glob.glob(os.path.join(d, "*.docx")):
@@ -314,6 +345,10 @@ def main(argv):
                     print("    %s" % r)
                 print("    reason: %s" % _reason)
         _doc = {"at": "recorded by google_safe.py --mark", "corpus_docs": len(files),
+                # WHICH ENGINE PRODUCED THE DOCUMENTS THESE NUMBERS WERE TAKEN FROM. Without it a
+                # per-document rise cannot be told from a corpus that still held the engine before
+                # this one, and the gate refuses a commit it cannot explain. See engine_now().
+                "engine": engine_now(),
                 "carriers": carriers, "totals": totals,
                 # PER DOCUMENT, so a spread can be NAMED and not merely totalled. A corpus total
                 # says a construct grew; it cannot say which document grew, and without that the
@@ -337,6 +372,18 @@ def main(argv):
             print("  no mark - run --mark once to record today's counts")
             return 0
         _was_n = (was or {}).get("corpus_docs")
+        # THE MARK NOW CARRIES THE ENGINE IT MEASURED. Say it out loud when it is not this one: the
+        # per-document comparison below is still made (the ratchet must still refuse a spread), but a
+        # run reading the refusal needs to know whether the rise can be its own diff at all.
+        _was_e = (was or {}).get("engine")
+        _live_e = engine_now()
+        if was and _was_e and _was_e != _live_e:
+            print()
+            print("  ENGINE MOVED - the mark was recorded at engine %s, this tree is %s."
+                  % (_was_e, _live_e))
+            print("  A per-document rise below may be the engine change and not this diff. Attribute it")
+            print("  to a commit before fixing it, and re-stamp with --reason when the old number is")
+            print("  shown to be a measurement of another engine's output.")
         if was and (_was_n is None or _was_n != len(files)):
             print()
             print("  cannot compare: the mark was recorded over %s documents, this corpus is %d."

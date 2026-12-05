@@ -6,19 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot || 30 Nov 03:29 | fixer | build-engine | started |
-| 02 Dec 23:04 | fixer | build-engine | started |
-| 02 Dec 23:05 | fixer | build-engine | engine built in 43s |
-| 02 Dec 23:06 | fixer | attempt | 18_displacement -> lead (0/59 moved) |
-| 02 Dec 23:17 | baseline | claim | baseline claimed the slot |
-| 03 Dec 00:05 | fixer | claim | fixer claimed the slot |
-| 03 Dec 00:57 | fixer | attempt | 18_displacement -> lead (0/214 moved) |
-| 03 Dec 01:07 | baseline | claim | baseline claimed the slot |
-| 03 Dec 02:04 | fixer | claim | fixer claimed the slot |
-| 03 Dec 02:31 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 03 Dec 03:17 | fixer | claim | fixer claimed the slot |
-| 03 Dec 03:18 | fixer | build-engine | started |
-| 03 Dec 03:18 | fixer | build-engine | engine built in 34s |
-| 03 Dec 03:19 | fixer | build-engine | started |
 | 03 Dec 03:20 | fixer | build-engine | engine built in 36s |
 | 03 Dec 03:31 | fixer | build-engine | started |
 | 03 Dec 03:31 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +393,16 @@
 | 06 Dec 03:18 | fixer | build-engine | started |
 | 06 Dec 03:19 | fixer | build-engine | engine built in 35s |
 | 06 Dec 03:28 | fixer | attempt | 18_displacement -> lead (0/243 moved) |
+| 06 Dec 04:24 | fixer | claim | fixer claimed the slot |
+| 06 Dec 04:28 | fixer | build-engine | started |
+| 06 Dec 04:28 | fixer | build-engine | engine unchanged, compile skipped |
+| 06 Dec 04:33 | fixer | build-engine | started |
+| 06 Dec 04:33 | fixer | build-engine | engine unchanged, compile skipped |
+| 06 Dec 04:38 | fixer | build-engine | started |
+| 06 Dec 04:38 | fixer | build-engine | engine unchanged, compile skipped |
+| 06 Dec 04:43 | fixer | build-engine | started |
+| 06 Dec 04:43 | fixer | build-engine | engine unchanged, compile skipped |
+| 06 Dec 04:48 | fixer | build-engine | started |
+| 06 Dec 04:48 | fixer | build-engine | engine unchanged, compile skipped |
+| 06 Dec 04:52 | fixer | build-engine | started |
+| 06 Dec 04:52 | fixer | build-engine | engine unchanged, compile skipped |
