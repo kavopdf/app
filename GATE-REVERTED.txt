@@ -1,6 +1,6 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: e30dc44b attempt: 18_displacement -> lead (0 of None)
-date:   2026-12-05T09:22Z
+commit: 3e5551ec matrix: 231 of 236 pairs on ebbffd9f8191d9ca - LibreOffice half refilled from 139 to 231
+date:   2026-12-05T10:51Z
 
   engine fingerprint : ef0f3dc7d378f4bb
   scope of the change: txt   (scope.py: scope: txt)
@@ -10,11 +10,11 @@ date:   2026-12-05T09:22Z
   docx: not re-measured - the tree is the engine the table was measured on (80af8cbfd6c3df35)
   txt : no document worse than baseline
 
+  
   REFUSED - a construct Google ignores has spread:
   w:spacing-letter: 27 documents carry it, the mark is 26
   w:drawing: 14034 instances, the mark is 13983
   wp:anchor: 14034 instances, the mark is 13983
-  w:before-any: 22639 instances, the mark is 22595
   w:spacing-letter: 406 instances, the mark is 397
   REFUSED. This commit would land a regression or an unmeasured engine.
   There is no override. Fix the change or revert it.
