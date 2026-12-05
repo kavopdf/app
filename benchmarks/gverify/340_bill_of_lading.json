@@ -2,7 +2,7 @@
  "name": "340_bill_of_lading",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-04T18:06:16",
+ "at": "2026-12-05T00:12:54",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -229,6 +229,6 @@
    }
   ]
  },
- "engine": "ea8e0248e6d72c51",
- "checks": "409363-1796406670"
+ "engine": "80af8cbfd6c3df35",
+ "checks": "409363-1796428333"
 }
