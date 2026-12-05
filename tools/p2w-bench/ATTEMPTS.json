@@ -186,6 +186,30 @@
   "state": "skipped",
   "why": "3 attempts spent. Proof: the five changes are right about the gutter and the indent, but a reorder splits every line that SPANS the gutter, and the shipped txt-gate baseline is stale so it cannot judge. Next: exclude spanning lines from both sides."
  },
+ "TXT_DRAWN_MARKS": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-06 00:56",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/TxtWriter.java",
+      "tools/p2w-bench/verify_txt.py",
+      "tools/engine-verify/ConvertAll.java",
+      "tools/engine-verify/ConvertOne.java",
+      "app/src/main/java/com/kavopdf/app/ToolsActivity.kt"
+     ],
+     "last_engine_commit": "TxtWriter: a ticked checkbox is a small STROKED path - read the paths, one X per ticked box"
+    },
+    "completed": 2,
+    "moved": 2,
+    "outcome": "kept",
+    "reason": "tick = stroked small path inside a stroked 6..12pt square. TxtWriter.Marks walks each page, Ticks pairs mark->square and writes one X at the box column on its baseline; unticked squares write nothing. Discriminators: mark stroke-aspect<=0.75, <=6x6, stroked, neighbour<=6 (kills QR/seal). 391: 0/8 -> 8/8 answers; 318: 'Served in person' -> 'Served in person X'. 2 of 244 .txt change, 0 regress, 0 docx bytes (TxtWriter-only; scope.py says txt). t12 refused it on the invented X; fixed with _drawn_mark_budget (small stroked marks the page drew) which can only lower the count: 391 budget 16/needs 8, 318 1/1, every other document 0. Full restamp: 221/244 clean (was 219).",
+    "total": 244
+   }
+  ]
+ },
  "TXT_WORD_PLACEMENT": {
   "attempts": 2,
   "first_seen": null,
@@ -214,9 +238,9 @@
     },
     "completed": 0,
     "moved": 0,
-    "total": 244,
     "outcome": "reverted",
-    "reason": "Both named blockers fixed (cw from the page's weighted dominant size = 3.6 not 6.0; boundary fires on the space glyph, prevSpace). It WORKS on the target: 406_passport line 0 'REPUBLIC OF INDIA' OF 20->27 (expected 27), INDIA 23->32 (expected 33); pct_displaced 26.15->23.08, median_disp 1->0. But over 244 it changes 228 .txt and restamp reports 0 newly clean, 1 NEWLY FAILING: 602_bookmarked_annual_report now fails t13_amount_columns, because padding in front of an amount moves the digits' right edge (source=1, txt=0). Skipping numeric words made it worse (amounts collapsed to one space). Net negative, reverted; tree back at HEAD, corpus re-converted to 0 diffs, gate PASS."
+    "reason": "Both named blockers fixed (cw from the page's weighted dominant size = 3.6 not 6.0; boundary fires on the space glyph, prevSpace). It WORKS on the target: 406_passport line 0 'REPUBLIC OF INDIA' OF 20->27 (expected 27), INDIA 23->32 (expected 33); pct_displaced 26.15->23.08, median_disp 1->0. But over 244 it changes 228 .txt and restamp reports 0 newly clean, 1 NEWLY FAILING: 602_bookmarked_annual_report now fails t13_amount_columns, because padding in front of an amount moves the digits' right edge (source=1, txt=0). Skipping numeric words made it worse (amounts collapsed to one space). Net negative, reverted; tree back at HEAD, corpus re-converted to 0 diffs, gate PASS.",
+    "total": 244
    }
   ],
   "last": "failed",
@@ -334,28 +358,35 @@
   "requeues": 0,
   "status": "OPEN"
  },
- "TXT_DRAWN_MARKS": {
+ "t07_symbol_counts": {
   "attempts": 1,
   "first_seen": null,
   "history": [
    {
-    "at": "2026-12-06 00:56",
+    "at": "2026-12-06 02:12",
     "changed": {
-     "files": [
-      "app/src/main/java/com/kavopdf/app/engine/TxtWriter.java",
-      "tools/p2w-bench/verify_txt.py",
-      "tools/engine-verify/ConvertAll.java",
-      "tools/engine-verify/ConvertOne.java",
-      "app/src/main/java/com/kavopdf/app/ToolsActivity.kt"
-     ],
-     "last_engine_commit": "TxtWriter: a ticked checkbox is a small STROKED path - read the paths, one X per ticked box"
+     "files": [],
+     "last_engine_commit": "txt: drawn marks landed - a tick is a stroked path, one X per ticked box; t12 carve-out me"
     },
     "completed": 2,
-    "moved": 2,
-    "total": 244,
+    "moved": 3,
     "outcome": "kept",
-    "reason": "tick = stroked small path inside a stroked 6..12pt square. TxtWriter.Marks walks each page, Ticks pairs mark->square and writes one X at the box column on its baseline; unticked squares write nothing. Discriminators: mark stroke-aspect<=0.75, <=6x6, stroked, neighbour<=6 (kills QR/seal). 391: 0/8 -> 8/8 answers; 318: 'Served in person' -> 'Served in person X'. 2 of 244 .txt change, 0 regress, 0 docx bytes (TxtWriter-only; scope.py says txt). t12 refused it on the invented X; fixed with _drawn_mark_budget (small stroked marks the page drew) which can only lower the count: 391 budget 16/needs 8, 318 1/1, every other document 0. Full restamp: 221/244 clean (was 219)."
+    "reason": "t07 subtracted the page's dup_chars census, as t01 already does. Measured on 244 docs: 3 rows changed, 2 newly clean (script-devanagari-heavy-08, script-gujarati-04), 0 newly failing; script-telugu-03",
+    "total": 244
    }
-  ]
+  ],
+  "last": null,
+  "last_engine": "8c2eef47",
+  "last_moved": 3,
+  "last_total": 244,
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "t07 subtracted the page's dup_chars census, as t01 already does. Measured on 244 docs: 3 rows changed, 2 newly clean (script-devanagari-heavy-08, script-gujarati-04), 0 newly failing; script-telugu-03 lost t07 but still fails t12_word_invention. Clean 221->223. regress.py --check PASS.",
+  "reasons": [
+   "t07 subtracted the page's dup_chars census, as t01 already does. Measured on 244 docs: 3 rows changed, 2 newly clean (script-devanagari-heavy-08, script-gujarati-04), 0 newly failing; script-telugu-03 lost t07 but still fails t12_word_invention. Clean 221->223. regress.py --check PASS."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
  }
 }
