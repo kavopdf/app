@@ -153,3 +153,54 @@ If `[4154]` never carries REPUBLIC, the body comes from a third place and the se
 `p.lines.add(t)` at 4469 and `p.lines.add(tt)` at 5672.
 
 That is one instrumented run and it is the whole remaining question.
+
+## THE ROOT CAUSE IS THE RULER, NOT THE GAP - measured, and it changes the whole diagnosis
+
+The gap fix was applied a third time, this time correctly and with the `!endsWithSpace` guard
+removed so a wide gap after a space glyph would still be honoured. Build succeeded, ran
+`406_passport_mrz_page`, and the output was UNCHANGED: REPUBLIC 11, OF 20, INDIA 23.
+
+So the gap was never wide. Measuring the actual glyph advances settles it:
+
+    REPUBLIC   x=40.0   x1=95.0   width=55.0   8 chars -> 6.88 pt per character
+    OF         x=98.5   x1=113.8  width=15.3
+    INDIA      x=117.3  x1=149.2  width=31.9
+    PASSPORT   x=40.0   x1=82.0   width=42.0
+
+    the writer's ruler:  0.6 x 6 pt  =  3.60 pt per character
+
+**The page advances 6.88 pt per character. The writer uses 3.60.** The .txt packs characters at
+almost half the page's width, so every character after the first sits left of where it was drawn,
+and the error compounds along the line. That is exactly the observed drift: REPUBLIC exact (it
+starts the line), OF 7 columns left, INDIA 10 columns left.
+
+`gap` between REPUBLIC and OF is 98.5 - 95.0 = 3.5 pt, which is under one cell - so no gap logic
+could ever have fixed this. Three attempts at the gap were chasing the wrong quantity.
+
+## Why the MRZ lines are exact while the body drifts
+
+The MRZ is monospace at a size where 0.6 em happens to equal the real advance. The body is drawn at
+a larger size, and `documentCharWidth()` picks ONE dominant size for the whole document, so the
+ruler is right for whichever size won the weighting and wrong for every other size on the page.
+
+## What this means for the user's requirement
+
+"Har cheez apni exact position par" is **not achievable with one character width per document** when
+the document draws text at more than one size. The .txt format has one ruler; a page has many.
+
+The honest options, in order of cost:
+
+    1. Per-LINE ruler: each line is padded using its own size. A line's column then means "cells at
+       this line's own width", which is what a reader of the .txt actually sees. Cheapest and it
+       fixes the drift for every mixed-size document.
+    2. Per-RUN ruler inside a line: exact, but a line then has no single column grid and the row
+       assembler breaks.
+    3. Accept one ruler and state it: the .txt is a reflow, not a facsimile. This is what the tool
+       does today, silently.
+
+Option 1 is the one that matches the user's requirement without breaking the row model.
+
+## Status
+
+Third gap attempt reverted. The tree is at HEAD. This file now records that the gap hypothesis was
+WRONG and the ruler is the cause - do not spend another attempt on `textOf`'s space emission.
