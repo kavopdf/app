@@ -370,7 +370,82 @@ The original's seven lines form two paragraphs. The .docx has one block.
 
 Same as P29/P35/P37: handwritten face replaced by a plain one, no indent, text larger than the page's.
 
+## DOCUMENT 6 - scan-form-clean-05  (screenshots received)
+
+Original: a goods receipt form. Title, a rule, a 6-row x 4-column bordered table, a "Condition on
+arrival" row with four checkboxes (two ticked), a Remarks line, a bordered "Action taken by stores" box,
+two signature blocks, and a copy-distribution footer.
+
+### P44 - THE TABLE IS GONE
+
+This is the largest structural loss on any document so far. The original's 6 x 4 bordered table becomes
+six flat text lines with the label and value run together:
+
+    Item code MS-4410 Qty received 240
+    Batch no. B-2026-19 Qty rejected 06
+    Date of receipt 28/11/2026 Accepted qty 234
+    Store location Rack C - 12 Inspector S. More
+    Vehicle no. MH 20 AB 7111 Time in 10:40
+    Purchase order PO/26/0911 Invoice no. INV-2288 Condition on arrival : | sealed Torn packing Wet
+
+No cells, no borders, no columns. On a form, the table IS the document.
+
+### P45 - "Form No. GR-07" is missing entirely
+
+The original has it at the right of the title. It is not in the .docx text at all.
+
+### P46 - the four checkboxes are lost, and with them the two answers
+
+Original: `[x] Sealed   [ ] Torn packing   [ ] Wet   [x] Short qty`
+
+.docx: `| sealed Torn packing Wet` - no checkbox characters, "Sealed" lost its capital, and
+"Short qty" is not on this line at all.
+
+Two ticked boxes are two recorded facts. Both are gone from the text.
+
+### P47 - "Short qty" is moved to the bottom of the document
+
+In the .docx text it appears at the very end, after "Verified by (Store)". In the original it is part of
+the "Condition on arrival" row. A value has moved to a different part of the page.
+
+### P48 - "ANNAPURNA POLYMERS PVT. LTD." is split over two lines
+
+.docx:
+
+    ANNAPURNA POLYMERS PVT.
+    LTD.
+
+Original has it on one line.
+
+### P49 - "Remarks :" is separated from its value
+
+.docx puts "Remarks :" on its own line and the value on the next. The original has them side by side.
+
+### P50 - the rule under the GSTIN line is lost from the text
+
+Original draws a rule there. Same as P9.
+
+### P51 - the "Action taken by stores" box border is lost from the text
+
+Original has a bordered box. The .docx has only the words.
+
+### P52 - "Received by" and "Verified by (Store)" are no longer on one baseline
+
+In the original they sit under their two signatures, level with each other. In the .docx "Received by"
+comes before the copy-distribution line and "Verified by (Store)" after it, so the two labels have been
+pulled apart.
+
+### P53 - the text-image collision is the worst on this document
+
+The text block is printed over the image's own table, so values appear twice and cross each other -
+"HS-4410" over "MS-4410", the title twice, "Qty received 240" over the table's own "Qty received / 240".
+The page is unreadable where they overlap.
+
+### P54 - both signature drawings are only in the image
+
+Same as P26.
+
 ## Still to be reviewed
 
-The remaining four documents.
+The remaining three documents.
 
