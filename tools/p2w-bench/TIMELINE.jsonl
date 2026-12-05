@@ -6298,3 +6298,10 @@
 {"t": 1796437291.4623518, "ist": "07:51:31", "ev": "beat", "d": "attempt 2: reading page-2 sectPr and header in the emitted docx"}
 {"t": 1796437308.181424, "ist": "07:51:48", "ev": "beat", "d": "attempt 2: mechanism proven in XML, recording"}
 {"t": 1796437308.386542, "ist": "07:51:48", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796437311.6671495, "ist": "07:51:51", "ev": "attempt", "d": "27_text_off_page -> lead"}
+{"t": 1796437311.776792, "ist": "07:51:51", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796437311.8744993, "ist": "07:51:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796437312.9189966, "ist": "07:51:52", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796437316.5651793, "ist": "07:51:56", "ev": "beat", "d": "attempt 3: pgMar top probe on one document"}
+{"t": 1796437385.8027914, "ist": "07:53:05", "ev": "beat", "d": "attempt 3 recorded; reverting engine"}
+{"t": 1796437385.970212, "ist": "07:53:05", "ev": "beat", "d": "attempt.py: recording an attempt"}
