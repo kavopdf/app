@@ -1000,3 +1000,4 @@
 {"_list": "agents", "_entry": {"id": "18_dcarrA-02 landing plan-01", "class": "18_displacement", "angle": "carrA-02 landing plan", "question": "what does the carrier-merge patch change, and which corpus documents become CLEAN if it lands", "expected": "a landing plan with the clean-document count", "deployed": "12:21", "status": "landed", "finding": "carrA-02-LANDS-ZERO-CLEAN-DOCUMENTS-04DEC-agent.md", "deployed_at": "2026-12-04T12:21", "landed_at": "2026-12-04T12:21"}}
 {"_list": "notes", "_entry": {"at": "12:21", "text": "agent landed: 18_displacement / carrA-02 landing plan -> carrA-02-LANDS-ZERO-CLEAN-DOCUMENTS-04DEC-agent.md"}}
 {"_list": "notes", "_entry": {"at": "12:21", "text": "agent landed: 18_displacement / sub-construct split -> 18-FAILING-DOCUMENTS-CENSUS-119-04DEC-agent.md"}}
+{"_list": "notes", "_entry": {"at": "12:24", "text": "attempt 1 on 46_text_crossing_rule -> lead"}}

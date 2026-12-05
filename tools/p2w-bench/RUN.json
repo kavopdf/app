@@ -1,13 +1,14 @@
 {
- "started": "14:25",
- "started_ts": 1796460949.8872688,
- "ended": null,
- "ended_ts": null,
- "attempts": 0,
- "kept": 0,
  "agents": [
   "18_dA-03",
   "txt-B-01"
  ],
- "docs_improved": 0
+ "attempts": 2,
+ "docs_improved": 0,
+ "ended": "14:53",
+ "ended_ts": 1796462592.827457,
+ "kept": 0,
+ "started": "14:25",
+ "started_ts": 1796460949.8872688,
+ "class": "18_displacement"
 }
