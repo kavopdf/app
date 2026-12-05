@@ -676,3 +676,64 @@ split and it is the most useful single fact in this log.
 
 These eight are the ones that make a document unusable rather than merely ugly.
 
+
+
+## THE TWO ROOT CAUSES - verified in the .docx XML, and they explain most of the log
+
+The user looked at all nine and named two things common to every one. Both were then checked
+directly in `word/document.xml` of a generated .docx. Both are exactly right, and together they explain
+most of the 81 problems above.
+
+### P80 - THE PAGE IMAGE IS A BACKGROUND, ANCHORED AT THE PAGE ORIGIN
+
+Measured in hand-note-mixed-03.docx:
+
+    wp:simplePos      x="0" y="0"
+    wp:positionH      relativeFrom="page"
+    wp:positionV      relativeFrom="page"
+    wp:extent         cx="7562088" cy="10689336"
+    wp:anchor         behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1"
+
+So the image is not an inline picture. It is a **floating anchor positioned at the top-left corner of the
+page, marked `behindDoc="1"`, with `allowOverlap="1"`** - a full-page background. The text is then drawn
+on top of it.
+
+That single fact produces the collision on every document (P1, P11, P20, P31, P41, P53, P67, P69), and it
+is why the text block and the image's own lettering cross each other.
+
+### P81 - THE TEXT HAS NO MARGINS, NO INDENT AND NO ALIGNMENT
+
+Also measured:
+
+    w:pgMar    top="0" right="0" bottom="0" left="0" header="0" footer="0" gutter="0"
+    w:ind      count = 0        (no indentation anywhere in the document)
+    w:jc       count = 0        (no alignment anywhere - nothing centred, nothing right-aligned)
+    runs       count = 10
+
+With zero margins and zero indentation, every paragraph begins at x = 0. That is the upper-left corner the
+user described.
+
+This one fact explains:
+
+    P8, P28, P35, P43      the body is not indented where the page indents it
+    P6, P75                the right-aligned Date and the right-aligned address lose their position
+    P22                    no centring means the letter's shape is gone
+    P25, P33, P42, P77     with nothing to hold the paragraphs apart, they run together
+
+So the two causes are:
+
+    1  the image is a background anchored at page (0,0)
+    2  the text is laid out at page (0,0) with no margin, no indent and no alignment
+
+Both put their content at the same corner. Neither knows about the other. That is why they collide.
+
+### What a correct .docx would do, given these two facts
+
+    either   drop the background image and lay the text out to match the page (indent, alignment,
+             margins from the PDF), so the .docx is a real document
+    or       keep the background image and place each text run at its measured position on top of it,
+             so the text sits where the page's own lettering sits instead of in a column at the corner
+    not      what happens now - a background at the origin plus an unindented text column at the origin
+
+The engine already knows the positions: the .txt path writes every word at its measured column. The .docx
+path is not using them.
