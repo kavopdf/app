@@ -1,11 +1,9 @@
 {
   "baseline_started": 1796492690.9255235,
   "classifier_started": 0,
-  "fixer_doing": "writing finding, committing engine + gate",
-  "fixer_doing_since": 1796494142.1526237,
   "fixer_engine_at_claim": "727e5623",
   "fixer_last_beat": 1796494142.1526241,
-  "fixer_started": 1796494281.627402,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
