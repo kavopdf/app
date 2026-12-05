@@ -406,3 +406,5 @@
 | 05 Dec 07:52 | fixer | build-engine | engine built in 35s |
 | 05 Dec 07:53 | fixer | attempt | 27_text_off_page -> lead (0/244 moved) |
 | 05 Dec 08:01 | fixer | claim | fixer claimed the slot |
+| 05 Dec 08:13 | baseline | claim | baseline claimed the slot |
+| 05 Dec 08:13 | baseline | stale-claim | baseline slot was stale (61 min) - the previous run ended without releasing it |
