@@ -1,10 +1,8 @@
-# Fixer report - 2026-12-05 21:27 (relay) - slot 21:27 -> 22:57 IST
-
-```
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · no run record**
+**05 Dec 2026 · slot 23:11 → running IST · 10 min**
 
+> No change was kept this run. The numbers below say what was tried.
 
 ## Clean count
 
@@ -25,7 +23,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Documents improved this run | no run record |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 10.9 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  219 clean of 236 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  221 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **47** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.01%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -38,18 +37,11 @@
 | Working on | `-` - taken from the pending list (57 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-The queue said the same thing three times over: `pending.py` items 5 and 6 and `classpick.py --leverage`
-all point at `TXT-RESIDUAL`, a `.txt` column-cut patch measured on the `.txt` leg and never landed because
-"`regress.py --check` needs ~43 min of `score-slice.py` and this slot had ~35 left". Four runs in a row
-have written that sentence. This run paid the 43 minutes instead of writing it again.
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 22:15 | **lead** | 0/1 | TXT-RESIDUAL patch, full corpus 243/243 on the patched engine: **3 documents worse, 0 better** in the `.docx` leg - `checkbox-mixed-07` 0.00 -> 14.99, `70_magazine_drop_cap_photo_caption` 1.16 -> 13.98, `eq-mixed-06` 8.25 -> 11.24 share5. `rank.py`: REGRESSION: 2 document(s) worse than baseline. |
-
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > The patch is **not landable**, and the reason is the one nobody had measured. Its `.txt` evidence is real
 > and was independently reproduced this run by a second agent that rebuilt the engine and the corpus from
@@ -77,7 +69,7 @@ have written that sentence. This run paid the 43 minutes instead of writing it a
 
 | | |
 |:--|:--|
-| Measured | **10.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **10.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **221** (93.6%) |
 | Failing at least one check | **15** |
@@ -86,39 +78,26 @@ have written that sentence. This run paid the 43 minutes instead of writing it a
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dB-01` | build the cheapest-route table from DOCS-RANKING-GOO | 14:20 | - | - |
-| `tablExplore-01` | which engine commit caused the 68 share5 regressions | 14:52 | - | - |
-| `rungExplore-01` | what separates the rows the rung helps from the ones | 14:52 | - | - |
-| `18_dA-02` | digest of the 15 built patches: what is proven, refu | 15:41 | - | - |
-| `18_dB-02` | locate the emitter line that compresses an empty spa | 15:41 | - | - |
-| `regrA-01` | which engine commit raised share5 on the 66 regressi | 16:37 | - | not recorded |
-| `one-B-01` | which single check finishes the most of the 33 docum | 16:37 | - | not recorded |
-| `reseA-01` | which single construct finishes the most one-check d | 23:37 | - | - |
-| `reseB-01` | which commit caused the worst share5 regression and  | 23:37 | - | - |
-| `eq-rA-01` | root-cause the three equation regressions to a commi | 00:22 | - | not recorded |
-| `txt-A-01` | which of the six txt rows are writer damage and whic | 00:59 | - | not recorded |
-| `One--01` | One-check clusters: 36 docs fail exactly one check;  | 02:25 | - | - |
-| `Txt -01` | Txt regressions: all five rows measured; one guard T | 02:25 | - | - |
-| `rc2A-01` | find the exception behind error:rc2 on 600_reviewed_ | 02:41 | - | - |
-| `t13A-01` | fix t13_amount_columns on three documents with the p | 02:41 | - | - |
-| `t13 -01` | t13 reflow patch: wrote and measured the TxtWriter r | 06:55 | - | - |
-| `6FVPWECFTV83GVP9N314GQK4P5` | bus-timetable rule crossing | 07:50 | - | - |
-| `5T0WWAKNGZ8TX9PPZ8ZA5ZB040` | anchored drawing position | 07:50 | - | - |
-| `TXT-A-01` | why 8 scan documents have 0 applicable txt checks an | 09:27 | - | - |
-| `VACUA-01` | how many scored documents pass a check that compared | 09:27 | - | - |
-| `18_dA-03` | 13 documents fail ONLY 18_displacement (52.9 clean d | 14:27 | - | - |
-| `txt-B-01` | the txt table is stamped on engine 6d0837da and the  | 14:27 | 14:50 | 23 min |
-| `stagA-01` | per-document share5 diff vs RANKING-BASELINE: 243 co | 16:48 | - | - |
-| `TXT_paths-01` | are the tick marks separate stroke paths inside the  | 22:31 | - | not recorded |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
+| Slot window | 23:11 → running · 10 min |
+| Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
+| Tool beats | 26 |
+| Longest silence | **3.0 min** — from 23:11:35, after `gaps.py: reading the timeline` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **5 min** | `###########` |
+| build - compiling the engine | **5 min** | `###########` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -137,9 +116,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-```
-
-Written by report.py from committed files only. Every number above is read from
-ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
-and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.

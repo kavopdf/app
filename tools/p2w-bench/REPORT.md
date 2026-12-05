@@ -1,10 +1,11 @@
-# Fixer report - unknown run
+# Fixer report - 2026-12-05 23:11
 
 ```
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · no run record**
+**05 Dec 2026 · slot 23:11 → running IST · 10 min**
 
+> No change was kept this run. The numbers below say what was tried.
 
 ## Clean count
 
@@ -25,7 +26,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Documents improved this run | no run record |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 10.9 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  219 clean of 236 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  221 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **47** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.01%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -44,60 +46,33 @@
 
 ### The run before this one said
 
+> The patch is **not landable**, and the reason is the one nobody had measured. Its `.txt` evidence is real
+> and was independently reproduced this run by a second agent that rebuilt the engine and the corpus from
+> scratch: rows intact 8,419 -> 8,556 (+137), no non-space character lost, the corpus's only `t08` FAIL
+> removed, all seven affected documents LEGITIMATE at the `.txt` level.
 >
+> But the same guard that joins rows in the `.txt` also deletes a load-bearing column structure from the
+> `.docx` on three pages. Both legs are true; the docx leg is the binding constraint. Non-negotiable 3
+> settles it: no document gets worse, so the patch stays in `FINDINGS/` and the construct goes back to the
+> guard, not the writer.
 >
-> The queue's first item was to land a patch that was already written and measured on a 30-document
-> slice. Applied to HEAD and converted over all 244, that patch regresses 10 documents. The slice hid
-> them because the ten are exactly the pages whose header or footer is a full-width line: the reorder
-> classifies a line by its start x, so "Page 1" on 61_two_col_abstract_spanning and
-> "VOL. 41, NO. 2, PP. 118-131, 2026" on journal-2col-with-footnotes get pulled out of the header and
-> into the right column, and the row they belonged to comes apart.
+> Landed instead: `FINDINGS/18-TXT-RESIDUAL-DOCX-LEG-MEASURED-THREE-REGRESSIONS-05DEC-relay.md` (commit
+> `fb07952b`, pushed as `42999c7e`). It names the three regressions, the guard to narrow - `proseGutter()`,
+> `PdfToWord.java:3681` - and the two discriminators to test next: left band ending at the gutter with a
+> value token on the right, or restrict the drop to a pure counter / page-number stub on the left.
 >
-> The guarded version fixes that - the page's two extreme baselines stay on the left - and takes the
-> count from 10 to 8. It does not take it to 0. What is left is three named shapes with a number each:
-> a three-column page (63 is right=24 left=21, 17 is right=20 left=22, and journal-2col is 14/60, so
-> the count ratio does not separate them), a pleading whose left margin is line numbers (page 2,
-> gutter=73, gutter-minX=25 pt against 224 pt on journal), and the t08 population drops that follow
-> from a reorder separating a label from the value it was drawn against.
+> This is not a stopped run. The corpus score is the prerequisite every prior run skipped; it is now spent,
+> and the rate is known - the whole corpus in eight slices, each on a 240-second budget. The next attempt
+> does not re-measure the patch, it changes the guard and measures the guard, which fits inside one slot.
 >
-> Nothing was kept because the gate is the gate. What the run produced instead is the measurement the
-> patch was missing, and the exact guard each remaining regression needs.
->
->
-> The queue's first item is the 18_displacement family, worth 52.9 clean documents by `classpick.py --leverage` and
-> carrying 25 documents that fail **nothing else**. The 04 Dec finding left exactly one construct open: a per-row
-> ramp that tracks the running laid height against the page's own cumulative row edges. I built it.
->
-> It fires on one document in five. Four of the five pitch-bound documents I converted - marksheet-university-
-> consolidated (21 rows), 72_bank_statement_no_rules_right_amounts (18), 342_packing_list (5), bus-timetable-
-> station-left-times-right (33) - came out **byte-identical** in their w:trHeight sequence, because the lower
-> rung is refused by the row's own line box (`decl >= rowLineTw`) and a shorten-only construct cannot fire on a
-> row whose text is already as tall as its pitch. On those tables the excess lives in the cell's `w:line`, not
-> in `w:trHeight`.
->
-> On the one document it moved, Google refused it outright: two-tables-stacked-with-no-gap went from **5 runs out
-> of tolerance to 25**, budget 4, with the same engine and the same source PDF, both arms uploaded and exported
-> through Drive in this slot. The control read 5/4, med_dy -1.2; the ramp read 25/4, med_dy -2.2.
->
-> That last number is the finding. **The control's med_dy is already negative: the engine's rows on that document
-> sit 1.2 pt too HIGH.** Every construct in this lineage - the 10-twip rung, the 5-twip excess charge, the ±100
-> twip box arms, this ramp - is a shortening construct, and shortening a table that is already high can only move
-> it further from the page. The 04 Dec finding's premise ("the ten tall rows are 0.58 pt each too tall") is true
-> of `table-with-no-header-row` and is not a property of the class. The sign is per document and it is readable
-> before anything is written: `writtenRowsTw` against the page's own table extent. That subtraction is the input
-> every arm so far has been missing, and it is written down with its acceptance test in
-> `FINDINGS/18-RAMP-IS-REFUTED-AND-THE-DRIFT-HAS-A-SIGN-05DEC-relay.md`.
->
-> The engine is reverted and rebuilt to the tree's own code; the corpus and the published tables are untouched;
-> `regress.py --check` PASS.
->
-> Accounts share 11% of their significant words - a different account (the cut is 50%).
+> Engine source back at HEAD, the benchmark tables restored from HEAD, `regress.py --check` PASS before the
+> commit and the commit went through the hook. Nothing deleted.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **10.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **10.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **221** (93.6%) |
 | Failing at least one check | **15** |
@@ -106,39 +81,26 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dB-01` | build the cheapest-route table from DOCS-RANKING-GOO | 14:20 | - | - |
-| `tablExplore-01` | which engine commit caused the 68 share5 regressions | 14:52 | - | - |
-| `rungExplore-01` | what separates the rows the rung helps from the ones | 14:52 | - | - |
-| `18_dA-02` | digest of the 15 built patches: what is proven, refu | 15:41 | - | - |
-| `18_dB-02` | locate the emitter line that compresses an empty spa | 15:41 | - | - |
-| `regrA-01` | which engine commit raised share5 on the 66 regressi | 16:37 | - | not recorded |
-| `one-B-01` | which single check finishes the most of the 33 docum | 16:37 | - | not recorded |
-| `reseA-01` | which single construct finishes the most one-check d | 23:37 | - | - |
-| `reseB-01` | which commit caused the worst share5 regression and  | 23:37 | - | - |
-| `eq-rA-01` | root-cause the three equation regressions to a commi | 00:22 | - | not recorded |
-| `txt-A-01` | which of the six txt rows are writer damage and whic | 00:59 | - | not recorded |
-| `One--01` | One-check clusters: 36 docs fail exactly one check;  | 02:25 | - | - |
-| `Txt -01` | Txt regressions: all five rows measured; one guard T | 02:25 | - | - |
-| `rc2A-01` | find the exception behind error:rc2 on 600_reviewed_ | 02:41 | - | - |
-| `t13A-01` | fix t13_amount_columns on three documents with the p | 02:41 | - | - |
-| `t13 -01` | t13 reflow patch: wrote and measured the TxtWriter r | 06:55 | - | - |
-| `6FVPWECFTV83GVP9N314GQK4P5` | bus-timetable rule crossing | 07:50 | - | - |
-| `5T0WWAKNGZ8TX9PPZ8ZA5ZB040` | anchored drawing position | 07:50 | - | - |
-| `TXT-A-01` | why 8 scan documents have 0 applicable txt checks an | 09:27 | - | - |
-| `VACUA-01` | how many scored documents pass a check that compared | 09:27 | - | - |
-| `18_dA-03` | 13 documents fail ONLY 18_displacement (52.9 clean d | 14:27 | - | - |
-| `txt-B-01` | the txt table is stamped on engine 6d0837da and the  | 14:27 | 14:50 | 23 min |
-| `stagA-01` | per-document share5 diff vs RANKING-BASELINE: 243 co | 16:48 | - | - |
-| `TXT_paths-01` | are the tick marks separate stroke paths inside the  | 22:31 | - | not recorded |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
+| Slot window | 23:11 → running · 10 min |
+| Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
+| Tool beats | 26 |
+| Longest silence | **3.0 min** — from 23:11:35, after `gaps.py: reading the timeline` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **5 min** | `###########` |
+| build - compiling the engine | **5 min** | `###########` |
 ## Best results this round
 
 | Document | Before | After | Change |
