@@ -62,4 +62,79 @@ The screenshots for the remaining documents will be added below as they arrive.
 
 ## Placeholder for the rest
 
-(awaiting screenshots)
+## DOCUMENT 1 - hand-note-mixed-03  (screenshots received)
+
+Original: a letter on white paper. Heading centred, address line under it, a thin rule, Ref on the left
+and Date on the right, three indented body paragraphs, "For Sunrise Engineering Works", a hand-drawn
+signature, and a footer line with a double rule above it.
+
+.docx: a block of flat text at the top, then the page image underneath, overlapping.
+
+### P6 - Ref and Date are welded onto one line
+
+Original has them at opposite ends of the page:
+
+    Ref : SEW/PUR/2026/114                                   Date : 02-12-2026
+
+.docx has:
+
+    Ref : SEW/PUR/2026/114 Date : 02-12-2026
+
+The right-aligned Date has lost its position and now sits one space after the Ref.
+
+### P7 - the footer colon became a dash
+
+Original:  `Regd. Office : 7 Shivaji Nagar, Aurangabad | This is a computer generated reference number.`
+.docx:     `Regd. Office - 7 Shivaji Nagar, Aurangabad | This is a computer generated reference number.`
+
+A `:` read as a `-`. Small, but it is a character the page does not have.
+
+### P8 - the body text is not indented where the page indents it
+
+The original's three body paragraphs start about 6 characters in from the left margin. The .docx text
+block starts flush at the left edge. So the paragraph indent the page draws is not in the text.
+
+### P9 - the thin rule under the address is missing from the text
+
+The page draws a rule between the address line and the Ref/Date line. The .docx text has no rule; only
+the image carries it.
+
+### P10 - the double rule above the footer is missing from the text
+
+Same as P9, for the footer's separator.
+
+### P11 - the image is scaled and placed so its content lands on the text
+
+In the .docx the page image is drawn at full width and its heading sits exactly where the text's body
+line sits. The image's own "SUNRISE ENGINEERING WORKS", "Plot 14...", "Ref :" and "Date :" all show
+through the text block above them.
+
+This is P1 seen from the user's side, and it is the reason the document cannot be read.
+
+### P12 - the image is larger than the original page in the .docx
+
+The .docx render shows the letter's content filling the full width with the signature drawing much
+larger than in the PDF. The PDF has generous white margins; the .docx does not reproduce them, because
+the text block is laid out independently of the image.
+
+### P13 - "Phase II" appears correct in this render
+
+The .docx text block reads "Plot 14, MIDC Phase II, Aurangabad 431 136" - capital I, capital I. Earlier
+I measured "Phase Il" from the raw OCR. So either this render differs from what I measured, or the
+screenshot is showing a different generation. Needs re-checking against the sidecar before it is called
+fixed or broken. Recording it as OPEN-UNCLEAR rather than claiming either.
+
+### P14 - the "i" and "~" junk lines are present
+
+Between "For Sunrise Engineering Works" and the footer line the .docx has two stray lines, `i` and `~`,
+where the hand-drawn signature is. Same as P5.
+
+### P15 - the footer text sits mid-page in the .docx
+
+In the original the footer is at the bottom of the page. In the .docx it lands just below the text block,
+part way down, because it is part of the flowing text rather than a footer.
+
+## Still to be reviewed
+
+The remaining eight documents.
+
