@@ -106,17 +106,32 @@
     "outcome": "refuted",
     "reason": "structure: t16 12->7, fails 37->33, 7 docs changed, 0 newly failing. position: all 7 changed docs 1-2 words worse (measured by the 16:25 A/B). Not landed.",
     "total": 244
+   },
+   {
+    "at": "2026-12-05 19:56",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/TxtWriter.java"
+     ],
+     "last_engine_commit": "87aebf72 (landed) -> 88a469f6 (reverted)"
+    },
+    "completed": 244,
+    "moved": 0,
+    "total": 244,
+    "outcome": "refuted",
+    "reason": "LANDING ATTEMPT, 05 Dec 19:55 slot. The queue said LAND IT. Applied the 184-line patch (clean), rebuilt (38 s), re-scored all 244 .txt: regress.py --check PASS, 0 new failing checks vs RANKING-TXT-BASELINE.csv, failed_ids moved on 0 of 244 - so the 12-check gate sees nothing. It looked landable and was committed as 87aebf72. Then measured the metric the TxtWriter gate actually uses (txt-gate/gate_metrics.py --one, before vs after, 5 target docs): rows_intact journal-2col-with-footnotes 45->44, 66_two_col_footnotes_bottom 13->11, 61_two_col_abstract_spanning 20->19; 09_stamp_font_not_embedded and 361_product_catalogue_grid byte-identical. Cause is visible in rows_broken: the patch SPLITS A SPANNING RUNNING HEAD. journal before = one line 'JOURNAL OF DOCUMENT ENGINEERING ... VOL. 41, NO. 2, PP. 118-131, 2026'; after = 'JOURNAL OF DOCUMENT ENGINEERING' on line 0 and 'VOL. 41, NO. 2, PP. 118-131, 2026' 64 lines later. 66 adds broken rows at y=740.0 (signature block) and y=805.9 (footer); 61 adds y=805.9. REVERTED as 88a469f6. It makes documents worse, so the no-document-gets-worse rule refuses it, and the 15:56/18:55 refutations were right. NEW KNOWLEDGE: regress.py --check does NOT charge row integrity, so it passes a change that splits every running head in the corpus - regress-txt-gate.sh is the only instrument that sees it, and it is not wired into the commit gate."
    }
   ],
-  "last": "refuted-on-position",
-  "last_attempt": "2026-12-05T13:35Z",
+  "last": "refuted-on-rows-intact-spanning-head",
+  "last_attempt": "2026-12-05T14:26Z",
   "last_engine": "cabd75c5",
   "outcomes": [
    "failed"
   ],
   "reason": "Third attempt (05 Dec, fixer run 17:58): applied the 5-defect patch AND added a rightHasOwnGutter guard. Full 244-doc rebuild on the patched engine: structure fails 37->33, t16_columns 12->7, t15/t17/t18 unchanged at 22/5/2; 5 t16 fixed (66_two_col, 61_two_col_abstract, 54_two_column_body, annual-review-2col, journal-2col); 7 docs changed, 237 byte-identical; 09_stamp and 361_catalogue unchanged; no doc newly fails any structure check; regress.py --check PASS. NOT LANDED anyway: the two full-corpus positional A/Bs recorded above (16:25 and 16:38) show every document this patch changes scores WORSE on word position (journal 45/57->44/57, 66 13/21->11/21, 61 20/29->19/29, 54 6/17->5/17, annual-review 26/34->24/34, legal-pleading 9/56->7/56, newspaper 22/41->20/41). My guard removes 3 of their 10 regressions (48_form, 63, 17 now byte-identical to HEAD), so 7 remain and all 7 are worse on the positional metric while being better on t16. t16 is one of four checks; the positional metric is the one Google compares. Engine reverted, corpus re-converted on ef0f3dc7, stamp restored, gate PASS.",
   "reasons": [
-   "NOT LANDED. The reorder is correct on its 2 target documents but the full-corpus A/B is improved 0 / regressed 7 even with an added line cap. Two structural blockers, both measured: (a) a spanning header/footer is split upstream by PdfToWord at the column cut, so it reaches the .txt as two lines - 4 docs, 1-2 rows each; (b) the txt gate's row metric counts a two-column page's interleaved rows as broken in BOTH engines, so the fix moves no count - 'improved 0' is the metric, not a threshold. 3 more docs shrink their t02/t08 population when the interleave is removed. See FINDINGS/TXT-COLUMN-FIX-CANNOT-LAND-05DEC-fixer.md"
+   "NOT LANDED. The reorder is correct on its 2 target documents but the full-corpus A/B is improved 0 / regressed 7 even with an added line cap. Two structural blockers, both measured: (a) a spanning header/footer is split upstream by PdfToWord at the column cut, so it reaches the .txt as two lines - 4 docs, 1-2 rows each; (b) the txt gate's row metric counts a two-column page's interleaved rows as broken in BOTH engines, so the fix moves no count - 'improved 0' is the metric, not a threshold. 3 more docs shrink their t02/t08 population when the interleave is removed. See FINDINGS/TXT-COLUMN-FIX-CANNOT-LAND-05DEC-fixer.md",
+   "19:55 slot: the landing was attempted, measured with gate_metrics, and reverted - the patch splits a spanning running head (journal 45->44 rows intact, 66 13->11, 61 20->19). regress.py passes it; regress-txt-gate.sh does not. Do not land without a spanning-line barrier."
   ],
   "state": "skipped",
   "why": "reached 3 attempts without closing",
