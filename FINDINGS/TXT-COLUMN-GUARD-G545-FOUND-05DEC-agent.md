@@ -294,3 +294,50 @@ Tree at HEAD. Every guard experiment and all instrumentation reverted. No engine
 Four guards measured, four refusals traced, three fixes attempted, zero landed. The defect is one
 level below the guards - in the geometry the guards are given. This is a `PdfToWord` change, not a
 `TxtWriter` change, and it needs the full-corpus regression.
+
+## The 18-missing-lines hypothesis is WRONG - the right column IS in lineX
+
+Instrumented every paragraph's `lineX` on `journal-2col-with-footnotes`:
+
+    (48,439) (48) (48) (48) (48,306) (48,306) (48,306) (48,306) (48,306) (48,306)
+    (306) (48) (48,306) (48,306) (48,306) (48,306) (48,306) (306,48) (306) (48) ...
+
+`48` is the left column's edge and `306` is the right column's. **`306` is present, repeatedly.** So
+the right column is NOT missing from the geometry - the hypothesis in the section above is disproved
+by the same instrument that was meant to confirm it.
+
+Distinct x values are 48 and 306. The largest gap is 258, so the gutter is 177, and every `306` line
+is above it. `sideLines(p, gutter, true)` should therefore return a great many lines.
+
+But `[G566] rightLines=2` was measured on the same document. Those two facts cannot both be right
+unless the counting loop and the paragraph list are not looking at the same thing.
+
+## What that leaves
+
+    lineX carries 306 in ~15 paragraphs        measured
+    sideLines(right) should return ~15 lines   follows from the gutter
+    rightLines counted 2                       measured at G566
+
+So either the `rightLines` loop runs on a different `paras` list than the one instrumented here, or
+`sideLines` is called with a different `gutter` there. That is the last fork, and it is a
+five-minute instrumented comparison: print `gutter` inside the G566 loop and the number of lines
+`sideLines(p, gutter, true)` returns per paragraph.
+
+## The pattern of this whole investigation, stated plainly
+
+Six hypotheses have been measured and five were wrong:
+
+    a Table abandons the ordering                 wrong (14 blocks, all TEXT)
+    too few paragraphs                            wrong (55)
+    the gutter is too small (G527)                wrong (did not fire)
+    the right edge is ragged (G547)               half right (it fires, but on a sample of 2)
+    the reorder produces bad output               wrong (the reorder never runs)
+    18 right lines are missing from lineX         wrong (306 is there, repeatedly)
+
+The only thing that has survived every measurement is the first one: **G545 fires, `rp=2`.** Everything
+built on top of that has had to be retracted. That is the honest state of #2.
+
+## Status
+
+Tree at HEAD. No engine change landed. This is a `PdfToWord` geometry question and it needs the
+full-corpus regression, which does not fit a 300-second call.
