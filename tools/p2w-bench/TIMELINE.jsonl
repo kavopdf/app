@@ -5970,3 +5970,44 @@
 {"t": 1796427711.0858245, "ist": "05:11:51", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796427711.52602, "ist": "05:11:51", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796427717.2930505, "ist": "05:11:57", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796427909.7956507, "ist": "05:15:09", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 228 converted"}
+{"t": 1796427951.793715, "ist": "05:15:51", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 228 converted"}
+{"t": 1796427953.9759555, "ist": "05:15:53", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 228 converted"}
+{"t": 1796427956.0875843, "ist": "05:15:56", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 228 converted"}
+{"t": 1796428016.9788184, "ist": "05:16:56", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 50 of 228 converted"}
+{"t": 1796428019.087469, "ist": "05:16:59", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 60 of 228 converted"}
+{"t": 1796428021.1982822, "ist": "05:17:01", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 70 of 228 converted"}
+{"t": 1796428023.1854918, "ist": "05:17:03", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 80 of 228 converted"}
+{"t": 1796428025.797364, "ist": "05:17:05", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 90 of 228 converted"}
+{"t": 1796428068.7905877, "ist": "05:17:48", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 100 of 228 converted"}
+{"t": 1796428085.9993427, "ist": "05:18:05", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 110 of 228 converted"}
+{"t": 1796428088.696136, "ist": "05:18:08", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 120 of 228 converted"}
+{"t": 1796428091.4988725, "ist": "05:18:11", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 130 of 228 converted"}
+{"t": 1796428094.2775424, "ist": "05:18:14", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 140 of 228 converted"}
+{"t": 1796428106.8967512, "ist": "05:18:26", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796428107.049106, "ist": "05:18:27", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796428107.1576395, "ist": "05:18:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796428116.695384, "ist": "05:18:36", "ev": "beat", "d": "relay: fetching corpus"}
+{"t": 1796428124.928069, "ist": "05:18:44", "ev": "beat", "d": "relay: installing jdk"}
+{"t": 1796428127.3857596, "ist": "05:18:47", "ev": "beat", "d": "relay: pod-prep libs/aar/stubs/engine"}
+{"t": 1796428235.6923597, "ist": "05:20:35", "ev": "beat", "d": "corpus-slice: 10 of 86 converted"}
+{"t": 1796428294.7848606, "ist": "05:21:34", "ev": "beat", "d": "corpus-slice: 20 of 86 converted"}
+{"t": 1796428297.6844301, "ist": "05:21:37", "ev": "beat", "d": "corpus-slice: 30 of 86 converted"}
+{"t": 1796428299.8841064, "ist": "05:21:39", "ev": "beat", "d": "corpus-slice: 40 of 86 converted"}
+{"t": 1796428301.992843, "ist": "05:21:41", "ev": "beat", "d": "corpus-slice: 50 of 86 converted"}
+{"t": 1796428303.995659, "ist": "05:21:43", "ev": "beat", "d": "corpus-slice: 60 of 86 converted"}
+{"t": 1796428323.398011, "ist": "05:22:03", "ev": "beat", "d": "corpus-slice: 70 of 86 converted"}
+{"t": 1796428323.5421023, "ist": "05:22:03", "ev": "beat", "d": "corpus-slice: 80 of 86 converted"}
+{"t": 1796428323.7002904, "ist": "05:22:03", "ev": "beat", "d": "corpus-slice: 86 of 86 converted"}
+{"t": 1796428343.531261, "ist": "05:22:23", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796428346.4023066, "ist": "05:22:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796428351.238599, "ist": "05:22:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796428355.0175753, "ist": "05:22:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796428358.6900125, "ist": "05:22:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796428362.113088, "ist": "05:22:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796428365.6153162, "ist": "05:22:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796429919.0521123, "ist": "05:48:39", "ev": "beat", "d": "restamp_txt: re-measuring the .txt leg on the current engine"}
+{"t": 1796429996.2498155, "ist": "05:49:56", "ev": "beat", "d": "converting 416_many_tiny_pages for its missing .txt"}
+{"t": 1796430007.887389, "ist": "05:50:07", "ev": "beat", "d": "restamp txt with 416 present"}
+{"t": 1796430091.686681, "ist": "05:51:31", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796430102.0387747, "ist": "05:51:42", "ev": "beat", "d": "attempt.py: recording an attempt"}
