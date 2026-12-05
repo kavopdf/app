@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-05 18:18
+# Fixer report - 2026-12-05 17:58
 
 ```
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 18:18 → running IST · 35 min**
+**05 Dec 2026 · slot 17:58 → running IST · 1h 18m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -26,8 +26,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 6.5 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 18:18 vs TIMELINE.jsonl records the claim at 17:23, so the window was reset and the duration is short |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 0 vs ATTEMPTS.json history 4; .txt age: measured 6.9 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  219 clean of 236 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  221 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **47** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.01%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -37,61 +37,70 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **34** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (56 still open), not a new class |
+| Working on | `-` - taken from the pending list (56 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 18:50 | **lead** | 8/12 | whole-row charge paid below the baseline (agent 0CXE2G04878RY9AA's diff) measured before/after on 12 documents: 8 improved, 4 unchanged to 2dp, 0 worse; not landed because regress.py --check needs a ~ |
+| 18:55 | **refuted** | 0/244 | structure: t16 12->7, fails 37->33, 7 docs changed, 0 newly failing. position: all 7 changed docs 1-2 words worse (measured by the 16:25 A/B). Not landed. |
+| 19:04 | **reverted** | None/None | test |
+| 19:06 | **reverted** | None/None | verify |
 
 ## Why nothing moved, in this run's own words
 
-> **Something did move: eight documents improved, the best by 25.20 share-points.** What did not move is a
-> document to CLEAN, and the reason is the gate, not the patch.
->
-> The patch was applied and measured, not theorised. Agent `0CXE2G04878RY9AA`'s diff pays the 27 Nov
-> whole-row charge below the cell's baseline instead of above it. Applied to the tree in this slot and
-> measured before and after on twelve documents in the LibreOffice proxy, it improves eight and leaves four
-> byte-identical: `price-list-2col-dense-right-aligned` 27.89 -> 2.69, `bus-timetable-station-left-times-right`
-> 11.40 -> 0.27, `74_balance_sheet_indented_subitems` 4.80 -> 0.03, `71_invoice_space_aligned_no_rules`
-> 14.32 -> 11.23, `363_warranty_card` 13.29 -> 10.58, `302_radiology_report` 1.36 -> 0.00,
-> `362_price_list_dense` 0.82 -> 0.03, `403_crossword_puzzle` 0.38 -> 0.00. Zero documents got worse, and
-> the "before" column reproduces `benchmarks/RANKING.csv` to the decimal on all five documents that appear
-> in it, so the instrument is calibrated at both ends.
->
-> It is not landed because landing needs `regress.py --check`, which is a corpus-wide claim: 243 documents
-> of `score-slice.py`, ~43 minutes. The measurement consumed the first 35 and the slot had ~35 left, so the
-> engine change would have been committed on a twelve-document sample. That is exactly what the third
-> non-negotiable forbids, so the patch went to `patches/whole-row-charge-paid-below-baseline-05dec.{patch,md}`
-> with its numbers, and the next engine commit should take it first.
->
-> **The gate that would have refused it anyway is a tool defect, and this run measured it.** `commit-gate.sh
-> --status` answers `ratchet gap: 211 of 211 document(s) not compared (instrument 46 checks, sha
-> 7a23ed7ca7e6)`. `ratchet.py` compares against `tools/p2w-bench/RESULTS.jsonl`, whose 297 rows are all
-> scored out of **59** checks in a catalogue the live verifier does not emit (`02_text_run_count`,
-> `03_word_count`, `09_font_names`, `18_median_dy`, `45_char_accuracy`, `56_rtl_runs`), while the live
-> verifier emits 46 and the pipeline's real Google store - `benchmarks/gverify/*.json`, which `report.py`,
-> `pending.py` and `classify_google.py` all read - carries the current verdicts. The engine gate is blocked
-> by a legacy store nothing else uses, and no engine change can satisfy it without a full re-score. That is
-> recorded in `BLOCKERS.md` with the three commands that produce it.
->
-> **What the four unchanged documents say.** `very-long-single-column-table` (38.84),
-> `balance-sheet-and-profit-loss` (36.69), `table-with-no-header-row` (46.58) and
-> `boq-tender-bill-of-quantities` (41.48) are identical to two decimals in `share1/2/3/5/10`, `median_pt`
-> and `max_pt`. A 22-line change to the exact block named as their cause does nothing to them, so the
-> whole-row charge is **not** the mechanism behind the regression list - it fires on neither. Their median
-> displacement is 3.84-4.80 pt against the 1.6-3.2 pt the charge contributes, which is the cumulative-drift
-> shape the four-arm Google run measured on `table-with-no-header-row`. The next attempt on those four is
-> the per-row ramp, not another constant.
->
-> **One correction to the previous report.** It recorded that soffice returns no render for any document
-> ("soffice gave no render in 0s"), which is why 52 rows were scored in under a second and `RANKING.csv`
-> was not rewritten. In this pod soffice rendered all twelve documents and the numbers match the committed
-> ranking, so the `.docx` half is measurable again and the 43-minute pass is a real option for the next slot.
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ### The run before this one said
 
+>
+>
+> The queue item was **1, land the column fix**. It was landed as far as a full-corpus rebuild, and
+> then refused by its own measurement.
+>
+> `FINDINGS/TXT-COLUMN-REORDER-FIXED-05DEC-agent.patch` (five defects) applies clean and, on a full
+> 244-document rebuild, does exactly what the handoff promised on structure:
+>
+> | | before | after |
+> |---|---:|---:|
+> | documents failing a structure check | 37 | **33** |
+> | `t16_columns` | 12 | **7** |
+> | `t15` / `t17` / `t18` | 22 / 5 / 2 | 22 / 5 / 2 |
+> | documents whose `.txt` changed | - | 7 of 244 (237 byte-identical) |
+> | documents newly failing a check | - | **0** |
+>
+> The five `t16` fixes are `66_two_col_footnotes_bottom`, `61_two_col_abstract_spanning`,
+> `54_two_column_body_full_width_header_footer`, `annual-review-2col-uneven-columns` and
+> `journal-2col-with-footnotes` (its `9,57,9,57` is gone, all lines at 9). `09_stamp_font_not_embedded`
+> and `361_product_catalogue_grid` are byte-identical, so the two protections held.
+>
+> The patch alone regressed `63_three_column_brochure` - the widest qualifying gap on a three-column
+> page falls between column 1 and column 2, so the "right side" carried two columns and the re-flow
+> broke a page that had passed. I added one guard, `rightHasOwnGutter()`: if the right side is itself
+> split by a second qualifying gutter, the page has three columns and returns to natural order. A
+> count guard (`rightLines > leftLineCount`) was tried first and is wrong - it sent
+> `27_two_column_left_short_txtpos` (right 18, left 15, a real two-column page with a short left column)
+> back to natural order and that page then failed `t16` instead. The internal-gutter test separates the
+> two on structure and both come out clean.
+>
+> **Why it was still not landed.** Two full-corpus positional A/Bs recorded in `ATTEMPTS.json` at 16:25
+> and 16:38 measured this same patch and found every changed document slightly worse on word position:
+> journal 45/57 -> 44/57, 66 13/21 -> 11/21, 61 20/29 -> 19/29, 54 6/17 -> 5/17, annual-review
+> 26/34 -> 24/34, legal-pleading 9/56 -> 7/56, newspaper 22/41 -> 20/41. My guard removes three of
+> their ten regressions (`48_form`, `63`, `17` are now byte-identical to HEAD) but the seven above
+> remain, and all seven trade a `t16` pass for words off their column. `t16` is one of four structure
+> checks; word position is what Google renders. That is not a landing.
+>
+> The engine is reverted to `ef0f3dc7`, the corpus is re-converted on it (0 of 244 differ from the
+> pre-patch run), the `.txt` stamp is restored and `regress.py --check` passes. The guarded source is
+> kept pod-local at `/scratch/work/TxtWriter-column-guarded.java`; the analysis is
+> `FINDINGS/TXT-COLUMN-PATCH-STRUCTURE-OK-POSITION-WORSE-05DEC-fixer.md`.
+>
+> The next attempt should attack the **ruler, not the order**: the page advances 6.88 pt per character
+> while the document cell is 3.60, so a column that is now correctly separate is still written at the
+> wrong column. Fix the cell, then re-measure this patch - it may become net-positive.
 >
 >
 >
@@ -114,13 +123,11 @@
 > `FINDINGS/18-WHOLE-ROW-CHARGE-ERR-GATE-05DEC-relay.md`, unlanded: Google is the truth and this slot
 > spent its measurement on the `.txt` half instead.
 
-Accounts share 8% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **6.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **6.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **221** (93.6%) |
 | Failing at least one check | **15** |
@@ -135,10 +142,11 @@ Accounts share 8% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 18:18 → running · 35 min |
+| Slot window | 17:58 → running · 1h 18m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 17 |
-| Silences over 2 min | 0 |
+| Tool beats | 109 |
+| Longest silence | **25.3 min** — from 18:15:23, after `corpus-slice: 110 of 228 converted` |
+| Silences over 2 min | 10 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -146,8 +154,8 @@ Accounts share 8% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **1 min** | `##########` |
-| record - attempt, handoff, class rows | **2 min** | `############` |
+| build - compiling the engine | **48 min** | `##############` |
+| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `########` |
 ## Best results this round
 
 | Document | Before | After | Change |

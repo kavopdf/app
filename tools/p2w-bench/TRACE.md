@@ -403,6 +403,6 @@
 | 05 Dec 17:33 | fixer | attempt | t01_word_accuracy -> kept (5/244 moved) |
 | 05 Dec 17:35 | fixer | build-engine | started |
 | 05 Dec 17:35 | fixer | build-engine | engine unchanged, compile skipped |
-| 05 Dec 18:06 | fixer | build-engine | started |
-| 05 Dec 18:06 | fixer | build-engine | engine unchanged, compile skipped |
-| 05 Dec 18:52 | fixer | attempt | 18_displacement -> lead (8/12 moved) |
+| 05 Dec 17:58 | fixer | claim | fixer claimed the slot |
+| 05 Dec 19:05 | fixer | build-engine | started |
+| 05 Dec 19:06 | fixer | build-engine | engine built in 39s |
