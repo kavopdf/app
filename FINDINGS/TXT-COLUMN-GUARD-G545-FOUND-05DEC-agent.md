@@ -78,3 +78,41 @@ That test needs no new threshold and cannot break the document that is already c
 
 Not implemented - the tree is back at HEAD and this is the measured specification for the next
 attempt.
+
+## Third attempt: the isColumnMajor test - ALSO FAILED
+
+Implemented exactly what the section above specified: at G545, return `natural` only when `natural`
+is already column-major; otherwise fall through to the reorder.
+
+    journal-2col-with-footnotes      STILL INTERLEAVED   9, 9, 9, 9, 9, 57, 9, 57
+    66_two_col_footnotes_bottom      BROKEN AGAIN        10, 10, 10, 10, 57, 10, 57, 10
+    361_product_catalogue_grid       unchanged           7, 7, 9, 9, 9, 9
+    61_two_col_abstract_spanning     unchanged           27, 34, 28, 24, 41, 37, 13, 13
+    annual-review-2col-uneven-columns interleaved          13, 10, 13, 8, 8, 8, 54, 8, 54, 8
+
+`66_two_col_footnotes_bottom` was correct on the tree's own engine and this broke it. So
+`isColumnMajor` returned FALSE for a document whose natural order is fine, and letting it through to
+the reorder made it worse. Whatever the reorder does, it does not produce the column-major order it
+is supposed to.
+
+## Three attempts, all failed, all reverted
+
+    A1  prose test on the right column (rightIsProse)   fixed 66_two_col, journal-2col unchanged
+    A2  paragraph count -> line count (rightLineCount)  BROKE 66_two_col, journal-2col unchanged
+    A3  isColumnMajor test at G545                      BROKE 66_two_col again, journal-2col unchanged
+
+The tree is at HEAD after each. No regression is left behind.
+
+## What the three attempts together prove
+
+`journal-2col` never changed in any of them. That means **the reorder itself does not produce
+column-major output for this document** - not that a guard is blocking it. Every attempt only moved
+the point at which the reorder is reached, and the output stayed interleaved each time.
+
+The next attempt must instrument the reorder's OUTPUT, not its guards: print the `out` list's line
+xs just before `return out` and compare with the `Piece` list that built it. If `out` is already
+column-major and the .txt is not, the fault is downstream in the writer. If `out` is interleaved,
+the fault is in `sideLines` or in how `Piece` splits a paragraph's lines.
+
+This is a genuine engine change that needs the full-corpus regression, which does not fit one
+300-second call. It goes to the fixer with this measurement.
