@@ -3,12 +3,12 @@
   "18_dA-03",
   "txt-B-01"
  ],
- "attempts": 2,
+ "attempts": 1,
+ "class": "18_displacement",
  "docs_improved": 0,
  "ended": "14:53",
  "ended_ts": 1796462592.827457,
  "kept": 0,
  "started": "14:25",
- "started_ts": 1796460949.8872688,
- "class": "18_displacement"
+ "started_ts": 1796460949.8872688
 }
