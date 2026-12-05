@@ -1,52 +1,70 @@
-## Watchdog pass, 05 Dec, 18:10 IST — one stopped stage, and it was a stale table commit
+# P2W Watchdog - Run Report
 
-**Nothing is stopped now.** On arrival `health.py --stalled` named one stage: classify, stopped, age 10.9 h.
-It is current as of this pass.
+**05 Dec 2026 · 21:12 IST**
 
-**The five rows, after the fix**
+> Nothing is stopped.
+
+## Stages
+
+> **Today's row is stale** - txt_failing: committed row says 16, the data says 15. The trend below is the committed row; the data has moved.
+
 
 | stage | state | progress | age |
-|---|---|---|---|
-| measure-google | done | 244 of 244 | 5.0 h |
-| matrix | done | 244 of 244 | 0.3 h |
-| classify | superseded | — | 0.0 h |
-| fix | moving | 5 attempt(s) in 3 h | 0.6 h |
-| txt | moving | 221 clean, 15 failing | 0.6 h |
+|:--|:--|--:|--:|
+| measure-google | done | 244 of 244 | 8.0 h |
+| matrix | done | 244 of 244 (242 on the engine in the tree) | 3.4 h |
+| classify | superseded |  | 3.1 h |
+| fix | moving | 6 attempt(s) in 3 h | 0.7 h |
+| txt | moving | 221 clean, 15 failing | 0.9 h |
 
-Only 242 of 244 LibreOffice results carry the engine in the tree; the rest are re-measured by
-gverify.py --lo-stale.
+## Trend
 
-**What the classify row was.** The row is a commit-time comparison: the class table must be committed at or
-after the newest result it summarises. The Google table was committed on 04 Dec, the newest result on 05 Dec.
-But classify\_google.py --check exited 0 — regenerating from the store reproduces the same class rows. No
-classification work was outstanding. The table was stale in its engine stamp, not its content: it named
-`ea8e0248e6d72c51` while the tree holds `ebbffd9f8191d9ca`.
+| | 2026-12-04 | 2026-12-05 | |
+|:--|--:|--:|:--|
+| .docx open | 136 | **134** | -2 |
+| .txt failing | 16 | **16** | no change |
+| Google measured | 236 | **236** | no change |
+| Google clean | 60 | **71** | +11 |
 
-**What I did.** Claimed the classifier slot, regenerated the table, diffed it (two lines: the engine stamp and
-the regeneration time; every class row identical), committed it alone as `840ef84e`, pushed, released the
-slot. The documents table rebuilt in the same call came back identical.
-health.py now reads classify superseded, and --stalled exits 0.
+## What this pass did
 
-**The trend.** progress.py appended nothing: today already has a row.
+* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
+* Nothing needed moving.
 
-| date | docx open | txt failing | google | google clean |
-|---|---|---|---|---|
-| 2026-12-04 | 136 | 16 | 236 | 60 |
-| 2026-12-05 | 134 | 16 | 236 | 71 |
 
-docx open 136 -> 134, txt failing 16 -> 16 no change, google 236 -> 236 no change, google clean 60 -> 71.
+## Crons
 
-**Round.** Phase is fix. Reopen does not apply — it is for a phase of done with documents still failing. A
-forced fixer release does not apply either: the slot is held by a live run, started 17:33, inside one scoring
-step, silent for 12 min, inside round.py's own staleness window. A release there would put a second run into the
-engine while the first was still scoring.
+I have no cron tool in this slot. A search across the available tools for scheduled-job operations
+returns only unrelated ones, so I could not list the crons, read a run history, or pause, resume, delete
+or recreate anything. A paused or zombie cron cannot be moved by automation from here. That is a missing
+tool, not a decision waiting on a person, and the four calls I would have made are written into
+BLOCKERS.md with what each was for. Nothing this hour needed them: no stage was stopped. No cron was
+recreated this run, so no id changed.
 
-**Cron.** This watchdog has no cron tool. `cron` is not in this run's tool list and describe_tools returns
-TOOL_NOT_FOUND for it, so STEP 3 and STEP 4 A and B cannot run from here: a paused, stale or zombie cron
-cannot be moved by automation in this slot. That is a missing tool, not a decision a person has to make. No
-cron was recreated, and I cannot see whether one is paused. The calls I would have made are written into
-BLOCKERS.md with the ids from HEALTH-BRIEF's table.
+## The one row that did not move
 
-**Recorded.** BLOCKERS.md, 05 Dec 18:10 IST: what was stopped, the evidence that the table was content-current,
-the commit, and what would overturn the reading — a classify row stopped again next pass with --check exiting
-0, which would make the row an instrument fault rather than a pipeline one.
+.txt failing reads 16 -> 16 above, and the fix stage has spent 6 attempts in 3 h. The committed row says
+16 while the live data says 15, so a document came back since the row was written and the row stays as
+committed - a past row is never edited. Two rows at the same .txt number with 6 attempts behind them is
+the thing to watch tomorrow; today the fix stage is working, not idle, and .docx open and Google clean
+both moved.
+
+## Blockers
+
+Two are open, both already recorded in BLOCKERS.md.
+
+One, the missing cron tool above, recorded at 21:06 today.
+
+Two, the commit gate: the ratchet compares a legacy results store built on a retired check catalogue
+against the live instrument, so every engine commit is refused. The two ways out are written in the 05 Dec
+entry - read the live per-document Google store instead of the legacy one, or one full score pass that
+rewrites the legacy store under the live instrument. Neither is mine to take unilaterally and neither
+stops the pipeline.
+
+No slot was released and no phase was reopened: the tree is clean, the last commits are a matched claim
+and release pair, and fix is moving, which is what a working slot looks like.
+
+## What would overturn this
+
+A stage reading stopped, a fix stage whose age passes 3 h with no new attempt, or a third day of the .txt
+number not moving with the attempt count still climbing. The entry is committed as 3f5f4368.
