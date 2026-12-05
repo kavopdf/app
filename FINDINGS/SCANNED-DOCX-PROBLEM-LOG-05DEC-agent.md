@@ -318,7 +318,59 @@ Handwritten-style in the original, plain upright in the .docx. Same as P29.
 
 The text block fills more width than the handwriting does.
 
+## DOCUMENT 5 - hand-note-stamp-04  (screenshots received)
+
+Original: a cash receipt on plain paper. Seven lines of text, "For Ganesh Provision Stores", a drawn
+signature, and a red circular PAID stamp reading "GANESH PROVISION STORES / PAID / 25 NOV 2026 /
+NASHIK ROAD".
+
+### P38 - CONTENT LOSS: the first two and a half lines are MISSING from the text
+
+This is the worst defect found so far on any document, because it loses the two facts that matter.
+
+Original, first three lines:
+
+    Received from Shri Anil Kulkarni the sum of
+    Rupees Twenty Five Thousand only in cash
+    towards the balance of the shop deposit.
+
+.docx text block, which begins:
+
+    towards the balance of the shop deposit. The original receipt book is not with me today, so this
+    note is given as proof. Kindly adjust this amount in the ledger for the month of November.
+    For Ganesh Provision Stores
+
+**"Received from Shri Anil Kulkarni the sum of" and "Rupees Twenty Five Thousand only in cash" are not
+in the .docx at all.** The payer and the amount - the only two facts a receipt exists to record - are
+gone. Only the image carries them.
+
+The user's own rule: "pdf ka ek ek cheez docs me jana chahiye kuch bachna nahi chahiye". This breaks it.
+
+### P39 - "dd" and "EET" junk lines
+
+Where the drawn signature is, the .docx emits two junk lines, `dd` and `EET`. Same class as P5 and P14.
+
+### P40 - the red PAID stamp is not in the text
+
+"PAID", "25 NOV 2026", "GANESH PROVISION STORES" and "NASHIK ROAD" are all inside the stamp. None of
+them appear in the .docx text. Only the image has the stamp.
+
+For a receipt, the PAID mark and the date are the legal content.
+
+### P41 - text and image collide
+
+The text block overlaps the image's own lettering again - "towards the balance of the shop deposit."
+shows twice.
+
+### P42 - the paragraph structure is one run
+
+The original's seven lines form two paragraphs. The .docx has one block.
+
+### P43 - font, indent and size
+
+Same as P29/P35/P37: handwritten face replaced by a plain one, no indent, text larger than the page's.
+
 ## Still to be reviewed
 
-The remaining five documents.
+The remaining four documents.
 
