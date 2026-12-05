@@ -1,0 +1,81 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+index 5cc0bb33..9892b5b8 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+@@ -948,6 +948,63 @@ public final class TxtWriter {
+                 }
+             }
+         }
++
++        // ---- THE COLUMN-CONSISTENT SEPARATOR ------------------------------------------
++        // THE SEPARATOR BETWEEN TWO COLUMNS IS A PROPERTY OF THE COLUMN, NOT OF THE ROW.
++        //
++        // The guard below (`if (col <= end && k > 0) col = end + 1`) pushes a cell one column
++        // past the end of the cell before it, and the end of that cell is its CHARACTER end,
++        // which is not its x-extent. When a cell's text is longer in characters than the box
++        // the page drew it in - a dot leader, a wide script, two newspaper columns joined on
++        // one baseline - the text runs past the box, and the cell after it is pushed right by
++        // exactly that overrun. The push is per ROW: the rows whose cell happens to fit keep
++        // their column, and the rows whose cell does not are moved. One column of figures then
++        // arrives as several .txt columns (t13) and every moved cell sits where its x never
++        // was (t02). Measured on 360_restaurant_menu: `320` is drawn at x = 269.4, column 53,
++        // and the 57-character leader before it ends at column 80, so the row format writes
++        // `320` at column 81 while its neighbours in the same column stay at 53.
++        //
++        // So measure the overrun ONCE per table column - the furthest any of its cells reaches
++        // past its own drawn right edge - and give every row of that column the same gap:
++        // column(right) + 1 + that overrun. A row whose cell fits is padded to the column the
++        // widest row in its column needs, which is what makes the cell after it land on ONE
++        // column in EVERY row rather than only in the rows that happen to fit.
++        //
++        // WHAT THIS CANNOT DO. If the widest overrun is itself wider than the room between
++        // this column and the next, the next column cannot have its page column back - the
++        // gap is then a consistent push right instead of an inconsistent one. It is still
++        // consistent, which is the property a reader uses, but the column is not where the
++        // page drew it.
++        int[] gapCol = new int[ncol];
++        for (int ri = 0; ri < t.rows.size(); ri++) {
++            List<String> row = t.rows.get(ri);
++            if (row == null) continue;
++            for (int ci = 0; ci < row.size() && ci < ncol; ci++) {
++                String cell = row.get(ci);
++                if (cell == null) continue;
++                String[] parts = cell.split("\n");
++                for (int pi = 0; pi < parts.length; pi++) {
++                    String c = parts[pi].trim();
++                    if (c.isEmpty()) continue;
++                    float right = cellPartRight(t, ri, ci, pi, parts.length,
++                            cellRight(t, ri, ci));
++                    if (Float.isNaN(right)) continue;
++                    int rc = column(right, charW);
++                    if (rc <= 0) continue;
++                    // Where this cell's text STARTS once the writer has placed it: its own
++                    // drawn x, or the pooled right-aligned column for a figure (the same
++                    // target endCol already holds, so the two passes cannot disagree).
++                    int start = column(cellPartX(t, ri, ci, pi, parts.length,
++                            cellLeft(t, ri, ci)), charW);
++                    if (isNumeric(c) && endCol[ci] > 0) {
++                        int aligned = endCol[ci] - c.length();
++                        if (aligned > start) start = aligned;
++                    }
++                    int over = start + c.length() - rc;
++                    if (over > gapCol[ci]) gapCol[ci] = over;
++                }
++            }
++        }
+         for (int ri = 0; ri < t.rows.size(); ri++) {
+             List<String> row = t.rows.get(ri);
+             if (row == null) continue;
+@@ -1009,7 +1066,11 @@ public final class TxtWriter {
+                     cnum[nc] = isNumeric(c);
+                     float e = cellPartRight(t, ri, ci, pi, parts[ci].length,
+                             cellRight(t, ri, ci));
+-                    prCol[nc] = Float.isNaN(e) ? 0 : column(e, charW) + 1;
++                    int rc = Float.isNaN(e) ? 0 : column(e, charW);
++                    // THE GAP IS THE COLUMN'S, NOT THIS ROW'S. + 1 is the one space the
++                    // guard has always required; gapCol is the widest overrun in this
++                    // column, so the cell after it lands at the same column in every row.
++                    prCol[nc] = rc <= 0 ? 0 : rc + 1 + gapCol[ci];
+                     nc++;
+                 }
+                 int[] start = placeRow(want, clen, cnum, prCol, nc);

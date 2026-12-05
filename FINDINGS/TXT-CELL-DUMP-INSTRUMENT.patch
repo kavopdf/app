@@ -1,0 +1,67 @@
+--- a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+@@ -898,9 +898,27 @@
+      * second paragraph joins the row's second line, in its own column. Nothing is welded
+      * horizontally that the page did not put on one baseline.
+      */
++    // ---- MEASUREMENT INSTRUMENT (not part of the patch) -------------------------------
++    private static String dumpPath = null;
++    private static int dumpT = 0;
++
++    private static void dump(String s) {
++        String p = System.getProperty("kavo.celldump");
++        if (p == null) return;
++        try {
++            java.io.FileWriter fw = new java.io.FileWriter(p, true);
++            fw.write(s);
++            fw.close();
++        } catch (Exception e) { }
++    }
++
+     private static void appendTable(StringBuilder sb, PdfToWord.Table t, float charW,
+                                     int[] endSnap) {
+         if (t.rows == null) return;
++        String _dp = System.getProperty("kavo.celldump");
++        if (_dp != null && !_dp.equals(dumpPath)) { dumpPath = _dp; dumpT = 0; }
++        dumpT++;
++        dump("T\t" + dumpT + "\t" + charW + "\n");
+         // ONE END COLUMN PER TABLE COLUMN, NOT ONE PER CELL.
+         //
+         // The right-align below used to aim every numeric cell at ITS OWN cell's right edge
+@@ -977,6 +995,8 @@
+                 int[] want = new int[row.size()];
+                 int[] clen = new int[row.size()];
+                 int[] prCol = new int[row.size()];
++                int[] cci = new int[row.size()];
++                int[] cbase = new int[row.size()];
+                 boolean[] cnum = new boolean[row.size()];
+                 for (int ci = 0; ci < row.size(); ci++) {
+                     if (pi >= parts[ci].length) continue;
+@@ -1007,12 +1027,19 @@
+                     want[nc] = col;
+                     clen[nc] = c.length();
+                     cnum[nc] = isNumeric(c);
++                    cci[nc] = ci;
++                    cbase[nc] = baseCol;
+                     float e = cellPartRight(t, ri, ci, pi, parts[ci].length,
+                             cellRight(t, ri, ci));
+                     prCol[nc] = Float.isNaN(e) ? 0 : column(e, charW) + 1;
+                     nc++;
+                 }
+                 int[] start = placeRow(want, clen, cnum, prCol, nc);
++                for (int k = 0; k < nc; k++) {
++                    dump("C\t" + dumpT + "\t" + ri + "\t" + pi + "\t" + cci[k] + "\t"
++                            + want[k] + "\t" + start[k] + "\t" + clen[k] + "\t"
++                            + prCol[k] + "\t" + (cnum[k] ? 1 : 0) + "\t" + cbase[k] + "\n");
++                }
+                 StringBuilder line = new StringBuilder();
+                 int end = 0;
+                 for (int k = 0; k < nc; k++) {
+
+--- a/tools/engine-verify/ConvertAll.java
++++ b/tools/engine-verify/ConvertAll.java
+@@ measurement hook @@
+                 PdfToWord.writeTxt(r, new File(outDir, base + ".txt"));
++                System.setProperty("kavo.celldump", new File(outDir, base + ".cells.tsv").getPath());
++                PdfToWord.writeTxt(r, new File(outDir, base + ".txt"));
++                System.clearProperty("kavo.celldump");
