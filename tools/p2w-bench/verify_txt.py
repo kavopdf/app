@@ -1669,12 +1669,76 @@ def _t02_position(pages, lines):
     return done((len(pairs), share, True, True), "pass")
 
 
+def _ocr_sidecar_text(src_pdf):
+    """The words OCR read for a page that has no text layer, or None.
+
+    A SCANNED PAGE HAS NO GLYPH TRUTH, AND "NO SOURCE" IS NOT "NO TEXT". glyph_truth() walks
+    the page's content streams; a scan has none, so it returns "" and every check that reads
+    the source side abstains - which the tracker then reports as [txt-unmeasured], and which
+    said nothing at all about the .txt those pages DO have.
+
+    The engine does not read a scan either: ConvertAll reads `<name>.ocr.json` beside the PDF
+    (see pod-prep.sh / ocr-sidecar.py) and writes that text. So for these pages the honest
+    source side is the sidecar the writer was handed, and comparing against it measures THE
+    WRITER - did it carry the text it was given, in the words and the count it was given -
+    and says nothing about OCR quality, which is a different leg with its own open items
+    (FINDINGS/OCR-FINAL-STATE-TWO-ITEMS-OPEN-05DEC-agent.md).
+
+    WHAT STILL ABSTAINS. Every check that needs a POSITION - t02_position, t08_line_order,
+    t09_page_furniture, t13_amount_columns - because the sidecar is text and no columns, and
+    a check must never be judged on a ruler it could not fit. t03_symbols stays judged: the
+    sidecar's symbols are the page's symbols as far as anything here can tell.
+    """
+    side = os.path.splitext(src_pdf)[0] + ".ocr.json"
+    if not os.path.isfile(side):
+        return None
+    try:
+        import json as _json
+        with open(side, encoding="utf-8") as fh:
+            doc = _json.load(fh)
+    except Exception:
+        return None
+    pg = doc.get("pages")
+    if not isinstance(pg, list):
+        return None
+    pg = [x if isinstance(x, str) else "" for x in pg]
+    txt = "\n\n".join(pg)
+    return (txt, pg) if txt.strip() else None
+
+
+# The checks that need a ruler the source drew. On an OCR source there is no ruler.
+POSITION_CHECKS = ("t02_position", "t08_line_order", "t09_page_furniture",
+                   "t13_amount_columns")
+
+
 def compare(src_pdf, txt_path):
     """Every check, as {id: (source_value, txt_value, passed, applicable)}."""
     truth_text, truth_stats = glyph_truth(src_pdf)
     _LAST_TRUTH.clear()
     _LAST_TRUTH.update(truth_stats)
     src_text = truth_text
+    src_from_ocr = False
+    ocr_pages = None
+    if not (truth_text or "").strip():
+        _ocr = _ocr_sidecar_text(src_pdf)
+        if _ocr:
+            src_text, _ocr_pg = _ocr
+            src_from_ocr = True
+            truth_stats = dict(truth_stats)
+            truth_stats["source"] = "ocr"
+            # The sidecar's own page list, in the shape the page-level checks read. A page
+            # here is the block of lines OCR read for one page of the scan; a line has text
+            # and no x, which is why every position check abstains on an OCR source.
+            # THE UNIT IS THE BLOCK, NOT THE LINE, BECAUSE THE WRITER'S IS.
+            # ConvertAll splits the sidecar on blank lines and writes ONE paragraph per block
+            # (PdfToWord: ocrText.split("\\n\\s*\\n")), joining the block's lines with a space.
+            # Counting physical lines here would charge every scan with a collapse it did not
+            # commit: measured on hand-note-plain-02, 15 physical lines against 9 .txt lines,
+            # which are exactly its 9 blocks.
+            ocr_pages = [{"lines": [{"text": re.sub(r"\s*\n\s*", " ", b).strip(), "x": 0.0,
+                                    "by": float(i)}
+                                    for i, b in enumerate(re.split(r"\n\s*\n", pg)) if b.strip()]}
+                         for pg in _ocr_pg]
     runs = _src_runs(src_pdf)
     lines = _txt_lines(txt_path)
     txt_text = "\n".join(lines)
@@ -1783,8 +1847,9 @@ def compare(src_pdf, txt_path):
     # reported as a check and not as the verdict.
     # An empty .txt is t10's finding, not this one: a file with no lines has no structure
     # to compare, and restating the emptiness here would put two ids on one fault.
-    src_lines = _src_row_count(pages)
-    src_segs = _src_line_count(src_pdf)
+    src_lines = _src_row_count(ocr_pages if src_from_ocr else pages)
+    src_segs = (len([ln for pg in ocr_pages for ln in pg["lines"]])
+                if src_from_ocr else _src_line_count(src_pdf))
     # TWO BOUNDS, EACH FROM A QUANTITY THE PAGE ACTUALLY HAS.
     #
     # The .txt must not carry FEWER lines than the page's rows (that is a collapse: rows
@@ -1855,6 +1920,24 @@ def compare(src_pdf, txt_path):
     for ch in src_text:
         if ord(ch) > 127:
             s_cnt[ch] = s_cnt.get(ch, 0) + 1
+    # A CHARACTER THE PAGE DRAWS TWICE AT ONE POINT IS ONE CHARACTER.
+    #
+    # glyph_truth() already censuses this (stats["dup_chars"]) and t01_word_accuracy already
+    # subtracts it - see its note "A CHARACTER THE PAGE DRAWS TWICE AT ONE POINT. A reader sees
+    # one, and the writer emits one". t07 did not, so it charged the .txt for a glyph the page
+    # double-drew at the same origin and the writer rightly emitted once, and that made the
+    # .txt look like it had LOST a symbol it had carried faithfully.
+    #
+    # Measured 06 Dec over the corpus: the duplicate census is exactly the whole t07 loss on
+    # four Indic documents - devanagari-heavy-08 (y 26, anusvara 12), kannada-05 (aa 37, i 1),
+    # gujarati-04 (sa 9), telugu-03 (aa 5, uu 5) - and empty on every document that passes, so
+    # subtracting it can only turn a FAIL into a PASS and cannot invent a loss. Same instrument,
+    # same census, as t01.
+    for _ch, _n in (truth_stats.get("dup_chars") or {}).items():
+        if _ch in s_cnt:
+            s_cnt[_ch] -= _n
+            if s_cnt[_ch] <= 0:
+                del s_cnt[_ch]
     t_cnt = {}
     for ch in txt_text:
         if ord(ch) > 127:
@@ -2072,7 +2155,7 @@ def compare(src_pdf, txt_path):
     # whose absence means that page is gone. A page that carries no unique word is judged
     # on its words as a whole, and that limitation is written down rather than hidden.
     page_words = []
-    for pg in pages:
+    for pg in (ocr_pages if src_from_ocr else pages):
         page_words.append(set(_strip_punct(w) for w in
                               _words(" ".join(ln["text"] for ln in pg["lines"]))))
     df = Counter()
@@ -2119,7 +2202,7 @@ def compare(src_pdf, txt_path):
     # the writer lands the separator. It is a format check with a known-open finding, not
     # a check that is wrong: the ratchet must not count it as passing, and must not
     # silently drop it either.
-    n_pages = len(pages)
+    n_pages = len(ocr_pages if src_from_ocr else pages)
     # Counted in the RAW file, not in _txt_lines: a separator that sits on a line of its
     # own strips to nothing and the reader above drops it, so counting there would report
     # zero marks on a file that carries every one of them.
@@ -2297,6 +2380,15 @@ def compare(src_pdf, txt_path):
             preserved += 1
     c["t13_amount_columns"] = (len(right_src), preserved,
                                preserved == len(right_src), len(right_src) > 0)
+
+    # NO RULER, NO POSITION VERDICT. A source read from an OCR sidecar carries words and
+    # counts and no columns, so the four position checks are not judged on such a document
+    # however confident their arithmetic looked - they abstain, which the row reports.
+    if src_from_ocr:
+        for cid in POSITION_CHECKS:
+            if cid in c:
+                s0, t0, _ok, _ap = c[cid]
+                c[cid] = (s0, t0, True, False)
     return c
 
 

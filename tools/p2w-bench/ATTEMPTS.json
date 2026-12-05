@@ -225,7 +225,7 @@
   ]
  },
  "TXT_WORD_PLACEMENT": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -258,6 +258,7 @@
    }
   ],
   "last": "failed",
+  "last_attempt": "2026-12-05T20:58Z",
   "last_engine": "cabd75c5",
   "outcomes": [
    "failed"
@@ -265,7 +266,10 @@
   "reason": "attempt 3 (both named blockers fixed: cw from page weighted median x0.6 = 3.60, trigger on the SPACE GLYPH). It works on the document that named the defect - 406_passport OF 11->27 (expected 27), INDIA 11->32 (expected 33) - and the gate says improved 0 / regressed 213 of 244. ROOT CAUSE: the .txt's column separator IS two or more spaces (gate_metrics.py SEP=r'(?: {2,})'), so padding a word to its page column turns every justified or letter-spaced line into a fake table row - measured on table-with-merged-cells line 1, 'BLUE HARBOUR LOGISTICS PVT. LTD.' becomes 'BLUE    HARBOUR       LOGISTICS      PVT.  LTD.'. Position cannot be expressed in this format without also meaning 'new column'. Six attempts, one cause; the fix is a format decision (tab or fixed-width convention), not a writer patch.",
   "reasons": [
    "attempt 3 (both named blockers fixed: cw from page weighted median x0.6 = 3.60, trigger on the SPACE GLYPH). It works on the document that named the defect - 406_passport OF 11->27 (expected 27), INDIA 11->32 (expected 33) - and the gate says improved 0 / regressed 213 of 244. ROOT CAUSE: the .txt's column separator IS two or more spaces (gate_metrics.py SEP=r'(?: {2,})'), so padding a word to its page column turns every justified or letter-spaced line into a fake table row - measured on table-with-merged-cells line 1, 'BLUE HARBOUR LOGISTICS PVT. LTD.' becomes 'BLUE    HARBOUR       LOGISTICS      PVT.  LTD.'. Position cannot be expressed in this format without also meaning 'new column'. Six attempts, one cause; the fix is a format decision (tab or fixed-width convention), not a writer patch."
-  ]
+  ],
+  "skipped_at": "2026-12-05T20:58Z",
+  "state": "skipped",
+  "why": "the .txt column separator IS two-or-more spaces, so a page column can only be expressed by creating a column. target/cur is 1.91 on 406 and 0.81 on 602 - the requirements point in opposite directions. No predicate separates them; the format cannot express a word's page column without also meaning 'new column'."
  },
  "content-present-partly-displaced": {
   "attempts": 4,

@@ -18,13 +18,13 @@
 
 | Check-instances passing | **9671** of 10283 (94.0%) on 236 documents |
 | Check-instances still failing | **612** |
-| Kept attempts vs documents clean | **2** classes with a kept attempt, **71** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Kept attempts vs documents clean | **3** classes with a kept attempt, **71** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **14** of those 71 were scored on the full 47-check set; the other 57 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  221 clean of 241 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  231 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **11** — 3 attempt(s), 2 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **47** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.01%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -34,8 +34,83 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **34** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (59 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `t07_symbol_counts` - taken from the pending list (50 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `t07_symbol_counts` by hand instead |
+
+## Queue item 1 - the column fix was already in the tree
+
+`FINDINGS/TXT-COLUMN-REORDER-FIXED-05DEC-agent.patch` does not apply to HEAD: the same five changes
+are already committed as `627669db` ("two-column reorder, with a third-column guard"), after
+`727e5623` reverted the first form. `regress.py --check` passes on HEAD. No attempt budget was spent
+here. This is the second handoff in a row that named as READY TO LAND something HEAD already carries.
+
+## The two attempts, and what each number means
+
+| commit | change | rows changed | newly clean | newly failing |
+|---|---|---:|---:|---:|
+| `cf1bfcb5` | `t07` subtracts the page's `dup_chars` census, as `t01` already did | 3 | 2 | 0 |
+| `6c9cf32a` | a scanned page's source side is the `<name>.ocr.json` sidecar the writer was handed | 8 | 8 | 0 |
+
+**Attempt 1 - the duplicate census.** `glyph_truth()` already censuses "a character the page draws
+twice at one point" and `t01_word_accuracy` already subtracts it; `t07_symbol_counts` did not. The
+census is exactly the whole `t07` loss on four Indic documents - devanagari-heavy-08 (ya 26,
+anusvara 12), kannada-05 (aa 37, i 1), gujarati-04 (sa 9), telugu-03 (aa 5, uu 5) - and empty on
+every document that passes, so it can only turn a FAIL into a PASS. devanagari and gujarati became
+clean; telugu lost `t07` and still fails `t12_word_invention`; kannada still fails `t01`.
+
+**Attempt 2 - the scan's source side.** A scan has no content stream, so `glyph_truth()` returned
+`""`, every source-side check abstained and the tracker filed those pages `[txt-unmeasured]` - while
+five of them simultaneously FAILED `t07` against a source of zero characters. The engine does not read
+a scan either: `ConvertAll` reads the OCR sidecar beside the PDF, so on a page with no text layer that
+sidecar is the honest source side, and comparing against it measures the writer - did it carry the
+words and the row count it was given. The unit is the BLOCK, not the physical line, because
+`PdfToWord` writes one paragraph per blank-line block (measured: hand-note-plain-02 has 15 physical
+lines, 9 `.txt` lines, and its 9 blocks are those 9 lines). The four position checks (t02, t08, t09,
+t13) abstain **by name**: a sidecar is text and no ruler.
+
+**What that clean count means, exactly.** The 8 scanned rows are clean on every check that can be
+judged on an OCR page - 3 to 5 of 12, `t04_structure` among them - with the position checks
+abstaining. That is not "42 Google checks pass"; it is measured where measurement exists, which it
+was not before. OCR quality is untouched and still has its two open items.
+
+## Decisions recorded, so the next run does not re-derive them
+
+- **The Indic remainder is not a writer defect.** bengali-02, malayalam-06 and kannada-05 lose 1-3
+  characters, and in every case the SOURCE carries an adjacent doubled character the `.txt` carries
+  once. Collapsing adjacent doubles in the source fixes bengali, malayalam and kannada - measured -
+  but it also collapses `book`, `keep`, `coffee` on every English document, so it is safe only when
+  cross-checked against the `.txt`, and a check cross-checked against the thing it judges can never
+  fail. Left alone deliberately.
+- **The eq-* documents are an UNNAMED glyph code, and the writer is right.** Measured in the font
+  dictionaries: CMEX10/CMSY10/CMMI10 carry a partial `/ToUnicode` that omits codes 88/90/112, so the
+  source side reads `chr(90)='Z'` while PDFBox resolves the glyph NAME through AGL plus the TeX
+  additional list to U+222B. `/CharSet` and the Type1 builtin `/Encoding` both say `integraldisplay`.
+  The rule - give the source side the same name fallback - changes exactly the four eq-* documents
+  and no other over the 36 shipped PDFs, because a Latin glyph's name resolves to its own letter. It
+  needs the Type1 `/Encoding` parser, which this slot did not have time for: 4 of 4 documents wait
+  on it. `FINDINGS/TXT-EQ-SYMBOLS-ARE-AN-UNNAMED-CODE-06DEC-agent.md`.
+- **`TXT_WORD_PLACEMENT` is now SKIPPED at 3 of 3 attempts, with the number that closes it.** The
+  safe predicate - pad only where the page's own gap is at least 2 cells and the word's right edge is
+  not a column - fires **zero times** on the two documents it exists to fix: on 406_passport the gap
+  between `REPUBLIC` and `OF` is 3.5 pt against a 7.2 pt bar while the `.txt` needs 7 spaces to reach
+  column 27, and on 602_bookmarked_annual_report all 93 boundaries were measured and the 7 wide ones
+  are exactly the amounts. `target/cur` is 1.91 on one document and 0.81 on the other: the two
+  requirements point in opposite directions, so this is not a threshold to tune.
+  `FINDINGS/TXT-WORD-PLACEMENT-ATTEMPT3-IS-REFUTED-BY-THE-FORMAT-06DEC-agent.md`.
+- **`t07` on a scan now compares OCR to itself.** That is scoped and intentional: the `.txt` leg
+  measures the WRITER. The `£ull` / `faith€ully` misreads and the em-dash rule lines are OCR
+  defects; they live in `FINDINGS/OCR-FINAL-STATE-TWO-ITEMS-OPEN-05DEC-agent.md` and are still open.
+- **Agents: two deployed, both returned inside the turn, both spent on questions this slot could
+  not answer alone.** One produced `FINDINGS/TXT-EQ-SYMBOLS-ARE-AN-UNNAMED-CODE-06DEC-agent.md` (the
+  rule for the four eq-* documents, with its blast radius measured over 36 PDFs); the other produced
+  `FINDINGS/TXT-WORD-PLACEMENT-ATTEMPT3-IS-REFUTED-BY-THE-FORMAT-06DEC-agent.md` (attempt 3's
+  predicate, and the measurement that says it fires zero times). Both wrote a file, neither could
+  touch the engine. `round.py --release-fixer` counts only background deployments and therefore
+  refused with "0 agent(s)"; the slot was released with `--force`, and this is the reason.
+- **Stage 0, per-document share5 against `RANKING-BASELINE.csv`:** 243 compared, **82 worse**, 49
+  better, 112 same, mean **7.655** against **6.714**. Worst: table-with-no-header-row 0.61 -> 46.58,
+  boq-tender-bill-of-quantities 7.10 -> 41.48, very-long-single-column-table 6.87 -> 38.84. Both
+  commits this slot are verifier-only, so that table could not have moved.
 
 ## Why nothing moved, in this run's own words
 
@@ -201,7 +276,7 @@
 | Clean - every applicable check passes | **221** (91.7%) |
 | Failing at least one check | **20** |
 | Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t07_symbol_counts` - 17 documents |
+| Most common failure | `t07_symbol_counts` - 9 documents |
 
 ## Subagents
 
