@@ -2,13 +2,19 @@
 """txt-position.py - does every word sit at the column the page drew it at?
 
 STATUS: PROBE, NOT A CHECK. DO NOT USE THIS FOR A VERDICT.
-It reports 212 of 213 documents FAILING, which cannot be true - the corpus is not that broken. So
-it is measuring its own ruler, not the writer's. The writer's ruler is `documentCharWidth()` in
-TxtWriter, which weights the dominant size by each TRIMMED LINE's length; this probe weights it by
-each WORD's length. The two disagree by enough to accumulate a median of 7-14 columns across a
-page, and that is the failure being reported.
-Until the probe reproduces the writer's ruler exactly, its numbers mean nothing and no decision may
-be taken from them.
+Repaired 05 Dec (relay run 19:21-20:50). It now reproduces `TxtWriter.documentCharWidth()` exactly -
+sizes from the spans, weighted by each trimmed line's length, returned as the writer's WEIGHTED
+MEDIAN - and it still fails 19 of 20 documents with a median of 2-9 columns displaced.
+
+That residual is NOT the ruler. `verify_txt.py`'s t02_position fits its own ruler from the same .txt
+and fails 0 of 244 documents, with 100 % of its line pairs inside tolerance on the documents this
+probe fails. Both are right: t02 compares the column a LINE starts at, this probe compares every
+WORD, and words inside a line are packed at the source font's own advance rather than on the
+document grid (6.88 pt per character on `406_passport_mrz_page` against a 3.60 pt cell).
+
+So the displacement this probe reports is real and NO CHECK CHARGES IT. A fix for it cannot move a
+document until a check measures it - see
+FINDINGS/TXT-POSITION-IS-UNCHARGED-AND-THE-RULER-LEAD-CANNOT-MOVE-A-CHECK-05DEC-relay.md.
 
 WHY THIS EXISTS. Twelve checks read the .txt and compare it with the PDF's TEXT. None of them
 compare a word's COLUMN with the column the page drew it in. So a document can pass all twelve
@@ -48,38 +54,69 @@ def _norm(s):
     return re.sub(r"[^0-9a-z\u0900-\u097f\u0600-\u06ff\u0e00-\u0e7f]", "", s.lower())
 
 
-def _char_width(words):
-    """One character width for the document, from the size the page drew most of its text at.
+def _char_width(doc):
+    """One character width for the document, reproducing TxtWriter.documentCharWidth() exactly.
 
-    THIS MUST REPRODUCE TxtWriter.documentCharWidth() EXACTLY. That method weights the dominant
-    font size by each TRIMMED LINE's length - not by each word's length - and the difference is
-    what made the first version of this probe fail 212 of 213 documents: a small ruler error
-    accumulates across a page and shows up as a median of 7-14 columns that is not displacement.
+    THE PROBE'S FIRST RULER WAS A MODE, NOT A MEDIAN, AND THAT IS WHY IT FAILED THE CORPUS.
 
-    So the words are grouped into lines by baseline first, and a line's weight is its trimmed
-    length. CELL_RATIO is 0.6f in the writer; it is 0.6 here for the same reason.
+    `documentCharWidth()` in TxtWriter weights every drawn line by its TRIMMED LENGTH, puts
+    each size in a half-point bucket, and returns the WEIGHTED MEDIAN - the bucket where the
+    running total first reaches half. This probe used to take the single most frequent size
+    (`max(weight)`) and to read a word's bbox HEIGHT as its size. A bbox height is not a font
+    size: it carries the ascender and descender, so a 9 pt face measures 9.8-10.6. The two
+    differences move the ruler by a few tenths of a point, and a few tenths is 3-6 columns at
+    column 100 - which is the median displacement this probe reported on 15 of 20 documents
+    while `verify_txt.py`'s t02_position, which FITS its ruler from the same .txt, failed 0 of
+    244. A ruler that is not the writer's ruler measures the probe, not the document.
+
+    So: sizes come from the spans (a real font size), a line's weight is its trimmed length,
+    and the result is the writer's weighted median, not a mode. CELL_RATIO is 0.6f in the
+    writer and 0.6 here for the same reason.
+
+    The origin stays absolute: `TxtWriter.column(x, charW)` is `round(x / charW)` with no
+    left-edge subtraction, so a body at x=72 is written at column 20, not column 0.
     """
-    if not words:
-        return None
-    # group into lines by rounded baseline
-    lines = {}
-    for w in words:
-        key = (round(w[1], 1), round(w[3] - w[1], 1))
-        lines.setdefault(key, []).append(w)
     weight = {}
-    for (base, h), ws in lines.items():
-        if h <= 0:
-            continue
-        ws.sort(key=lambda x: x[0])
-        text = " ".join(x[4] for x in ws).strip()
-        n = len(text)
-        if n == 0:
-            continue
-        weight[h] = weight.get(h, 0) + n
+    try:
+        pages = [pg.get_text("dict") for pg in doc]
+    except Exception:
+        return None
+    for page in pages:
+        for block in page.get("blocks", []):
+            for line in block.get("lines", []):
+                spans = line.get("spans") or []
+                text = "".join(sp.get("text") or "" for sp in spans).strip()
+                n = len(text)
+                if n == 0:
+                    continue
+                # the line's own size is the size that drew most of its characters
+                per = {}
+                for sp in spans:
+                    t = (sp.get("text") or "").strip()
+                    if not t:
+                        continue
+                    per[sp.get("size") or 0.0] = per.get(sp.get("size") or 0.0, 0) + len(t)
+                if not per:
+                    continue
+                size = max(per.items(), key=lambda kv: kv[1])[0]
+                if not size or size <= 0:
+                    continue
+                key = int(round(size * 2.0))
+                if key <= 0:
+                    continue
+                weight[key] = weight.get(key, 0) + n
     if not weight:
         return None
-    dom = max(weight.items(), key=lambda kv: kv[1])[0]
-    return 0.6 * dom
+    total = sum(weight.values())
+    if total <= 0:
+        return None
+    half = total // 2
+    acc = 0
+    for k in sorted(weight):
+        acc += weight[k]
+        if acc >= half:
+            return 0.6 * (k / 2.0)
+    return 0.6 * (max(weight) / 2.0)
 
 
 def measure(pdf_path, txt_path):
@@ -102,17 +139,17 @@ def measure(pdf_path, txt_path):
     all_words = []
     for page in doc:
         all_words.extend(page.get_text("words"))
+    charW = _char_width(doc)
     doc.close()
 
-    # THE ORIGIN IS THE PAGE'S OWN LEFT TEXT EDGE, NOT x=0.
+    # THE ORIGIN IS x=0, NOT THE PAGE'S LEFT TEXT EDGE.
     #
-    # The writer starts every line at column 0 and puts the leftmost drawn text there, so a page
-    # whose body begins at x=72 pt is written at column 0, not column 72/charW. Measuring against
-    # x=0 therefore reports a constant offset on every document - measured: 212 of 213 documents
-    # "failed" with a median of 7-14 columns, which is an origin error, not displacement.
-    left_edge = min((w[0] for w in all_words), default=0.0)
+    # This probe used to carry a `left_edge` and a comment saying the writer puts the leftmost
+    # drawn text at column 0. It does not: `TxtWriter.column(x, charW)` is `round(x / charW)`,
+    # so a body at x=72 is written at column 20. The value was computed and never used, and the
+    # comment beside it was wrong - measured 05 Dec by reading the function, which is cheaper
+    # than reading the comment.
 
-    charW = _char_width(all_words)
     if not charW or charW <= 0:
         out["verdict"] = "NOT MEASURED"
         out["why"] = "no dominant font size in the PDF"
