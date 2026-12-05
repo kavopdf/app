@@ -1,0 +1,57 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 74604528..ebea6c26 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -7061,6 +7061,7 @@ public final class DocxWriter {
+                 boolean cellPlaced = false;
+                 int cellBoxTw = cell.isEmpty() ? EMPTY_CELL_LINE_TW : rowLineTw;
+                 int cellBeforeTw = 0;
++                int cellTailTw = 0;
+                 // The box this cell's lines advance by. One line: the hairline, and the
+                 // baseline is placed at the page's own fraction of the row. Several lines:
+                 // the line advance, and the FIRST line keeps that same placement.
+@@ -7201,7 +7202,18 @@ public final class DocxWriter {
+                 int deficitTw = rowHeightTw - cellBeforeTw - cellBoxTw;
+                 if (vspan <= 1 && !cell.isEmpty() && rowTwHere > 0 && cellBoxTw > 0
+                         && !rungToPitch && deficitTw > 0 && deficitTw * 4 <= rowHeightTw) {
+-                    cellBeforeTw = rowHeightTw - cellBoxTw;
++                    // WHERE THE PAGE PLACED THE CELL, THE SHORTFALL IS PAID BELOW ITS BASELINE,
++                    // NOT ABOVE IT. Charging the whole row as w:before puts the baseline at the
++                    // foot of the row whatever the page drew, which is 1.6-3.2 pt of error on
++                    // 892 of 1806 cells in a 24-document sample. The row still lays at its
++                    // height - the shortfall is still paid as cell content - but the text stays
++                    // on the page's own baseline. Measured 05 Dec, see
++                    // FINDINGS/18-WHOLE-ROW-CHARGE-0CXE2G04878RY9AA-05DEC-agent.md.
++                    if (cellPlaced && t.parasAt(r, c).size() < 2) {
++                        cellTailTw = deficitTw;
++                    } else {
++                        cellBeforeTw = rowHeightTw - cellBoxTw;
++                    }
+                 }
+                 if (cell.isEmpty() && rowTwHere > 0) {
+                     cellBoxTw = 1;
+@@ -7343,7 +7355,14 @@ public final class DocxWriter {
+                     }
+                     inner.append("</w:r>");
+                 }
+-                inner.append("</w:p></w:tc>");
++                inner.append("</w:p>");
++                if (cellTailTw > 0) {
++                    inner.append("<w:p><w:pPr><w:pStyle w:val=\"TableText\"/>")
++                            .append("<w:snapToGrid w:val=\"0\"/>")
++                            .append(spacing(0, cellTailTw, cellSz, autoCellBoxes(), false))
++                            .append("</w:pPr></w:p>");
++                }
++                inner.append("</w:tc>");
+                 // The depth this cell's own text occupies: its w:before plus one exact line box
+                 // per line the cell holds. It is the number the renderer lays the cell out
+                 // with, and the row is w:trHeight tall whatever this says - the difference is
+@@ -7351,7 +7370,7 @@ public final class DocxWriter {
+                 if (r == keepRows - 1) {
+                     int lines = Math.max(1, cell.split("\n", -1).length);
+                     lastRowContentTw = Math.max(lastRowContentTw,
+-                            cellBeforeTw + lines * cellBoxTw);
++                            cellBeforeTw + lines * cellBoxTw + cellTailTw);
+                 }
+                 c += span;
+             }

@@ -1203,3 +1203,50 @@ paused.
 **What would overturn this.** A classify row that goes stopped again on the next pass with
 `classify_google.py --check` exiting 0 again — at that point the row is measuring commit order rather than
 staleness and the instrument is what needs fixing, not the pipeline.
+
+## 05 Dec 18:18 fixer - `ratchet.py` reads a store the instrument does not have, so every engine commit is refused
+
+Measured this run while trying to land a 22-line `DocxWriter.java` change.
+
+`bash tools/commit-gate.sh --status` on the changed tree:
+
+    ratchet gap      : 211 of 211 document(s) not compared (instrument 46 checks, sha 7a23ed7ca7e6)
+    waiver           : none - a gap like this cannot be committed through
+
+`ratchet.py` refuses to compare because its store disagrees with the instrument on **every** row:
+
+| | |
+|:--|:--|
+| live instrument (`verify_google.py all_check_ids()`) | **46** checks, sha `7a23ed7ca7e6` |
+| `tools/p2w-bench/RESULTS.jsonl` rows | **297** rows, all `total=59`, `universe_n=59`, `universe_sha=d0388da5166d` |
+
+The store's `universe` list is a different catalogue, not a shorter one: it carries
+`02_text_run_count`, `03_word_count`, `06_table_columns`, `09_font_names`, `11_bold_runs`,
+`15_links`, `16_numeric_runs`, `18_median_dy`, `19_worst_dy`, `20_within_10pt`, `22_reading_order`,
+`29_blank_where_ink_was`, `30_ink_where_blank_was`, `33_border_over_text`, `41_block_spacing`,
+`45_char_accuracy`, `50_annotations`, `51_form_fields`, `56_rtl_runs` - ids the live verifier does not
+emit - while the live verifier emits `04_chars_missing`, `05_chars_extra`, `31_pages_lost_their_text`,
+`44_header_footer`, `59_shape_anchor`, `60_text_column_right_edge`, `61_blank_not_filled`,
+`62..66_table_*` and more that the store's universe does not list. Overlap is partial in both directions.
+
+**And it is not the store the pipeline reads.** `report.py`, `pending.py` and `classify_google.py` all
+read `benchmarks/gverify/<doc>.json`, which carries the current 46/47-check verdicts (`report.py` prints
+`9671 of 10283` and "47 checks"). `RESULTS.jsonl` is a legacy store that nothing else touches.
+
+So the engine gate is blocked by an instrument that measures a document catalogue the pipeline retired,
+and the pipeline's own verdicts cannot satisfy it. That is a tool defect, not a run's failure to measure.
+
+**What would close it.** Either (a) `ratchet.py`/`commit-gate.sh` read `benchmarks/gverify/*.json` as the
+Google store and `RESULTS.jsonl` is retired to `benchmarks/legacy/` (a deletion - not this agent's to
+make; it must be renamed, never removed), or (b) one full `score-slice.py --until-done` pass (~43 min)
+rewrites `RESULTS.jsonl` under the live instrument and the drift closes itself. (b) also produces the
+corpus measurement the pending engine patch needs, so the next slot should do (b) and land
+`patches/whole-row-charge-paid-below-baseline-05dec.patch` in the same pass.
+
+**Measured, not assumed.** `python3 -c "import verify_google as v; print(len(v.all_check_ids()))"` -> 46.
+`tail -1 tools/p2w-bench/RESULTS.jsonl` -> `"total": 59, "universe_n": 59,
+"universe_sha": "d0388da5166d"`. `bash tools/commit-gate.sh --status` -> the two lines quoted above.
+
+| date | blocker | status |
+|:--|:--|:--|
+| 2026-12-05 | `ratchet.py` compares 297 rows of a 59-check legacy store against a 46-check live instrument, so `commit-gate.sh` refuses every engine commit | open |
