@@ -137,7 +137,14 @@ hook is not installed in this clone; `regress.py --check` was run by hand and re
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `D2-REBASE` | whether `TXT-RESIDUAL-FIX.patch` can be rebased onto HEAD, and what it measures on the full corpus | 11:01 | **finding + patch committed** (the engine change is held by the gate) | 24 min |
+
+It found the conflict is one file and one hunk of default-off tracing, and measured +137 rows on the
+whole corpus. Its numbers reproduce on my own tree to the row. A second agent was not deployed: the
+budget went into verifying the first one's measurement independently, and the slot was released with
+`--force` saying so.
 
 ## Timing
 
