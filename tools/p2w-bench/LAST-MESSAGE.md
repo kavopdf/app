@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 05:51 → running IST · 2 min**
+**05 Dec 2026 · slot 05:18 → 05:55 IST · 36 min**
 
 > No document moved. The `.txt` leg stopped being unmeasured, and the gate lost one of its three refusals.
 
@@ -16,26 +16,26 @@
 
 ## Progress
 
-| Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
-| Check-instances still failing | **unknown** - the same reason |
+| Check-instances passing | **4123** of 4372 (94.3%) on 100 documents |
+| Check-instances still failing | **249** |
 | Kept attempts vs documents clean | **8** classes with a kept attempt, **71** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **14** of those 71 were scored on the full 47-check set; the other 57 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 11.5 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 05:51 vs TIMELINE.jsonl records the claim at 05:18, so the window was reset and the duration is short |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 11.6 h ago vs nothing re-measures it on a schedule |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **44** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.23%** — mean 6.71 → 7.67 |
 | Regressions | **79** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **0** of the **236** scored re-measured on this engine (80af8cbfd6c3df35) - every row was measured on `ea8e0248e6d72c51` (236 of 236), newest 2026-12-04T21:11:09. **71** of the 236 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **4** run(s) for the 236 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **28** of the **100** re-measured on this engine - **136** of the 236 scored are still on an older engine, and **43** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **3** run(s) for the 136 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **31** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (51 still open), not a new class |
+| Working on | `-` - taken from the pending list (54 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
@@ -118,7 +118,7 @@ Neither is caused by this run's change.
 
 | | |
 |:--|:--|
-| Measured | **11.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **11.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **217** (91.9%) |
 | Failing at least one check | **19** |
@@ -150,10 +150,11 @@ run that deploys at minute 0 and works its own angle beside it gets this and its
 
 | | |
 |:--|:--|
-| Slot window | 05:51 → running · 2 min |
+| Slot window | 05:18 → 05:55 · 36 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 5 |
-| Silences over 2 min | 0 |
+| Tool beats | 36 |
+| Longest silence | **25.9 min** — from 05:22:45, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -161,7 +162,18 @@ run that deploys at minute 0 and works its own angle beside it gets this and its
 
 | Phase | Time | |
 |:--|--:|:--|
-| report - the report and the chain | **2 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
+| build - compiling the engine | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `################` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| report - the report and the chain | **2 min** | `##` |
+| other - not attributed to a tool | **2 min** | `##` |
+
+The unattributed row is 7 distinct beat(s) that matched no phase. They said:
+
+- `relay: fetching corpus`
+- `relay: installing jdk`
+- `restamp_txt: re-measuring the .txt leg on the current engine`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -174,7 +186,7 @@ run that deploys at minute 0 and works its own angle beside it gets this and its
 
 ## Next run
 
-READ FIRST: FINDINGS/TXT-STAMP-IS-EARNED-INDEPENDENTLY-05DEC-relay.md - the `.txt` leg is measured and stamped now, so the only engine-stamp blocker left is the `.docx` one. FIRST MOVE, and it needs the whole slot: `score-slice.py` until DONE (0 of 243 scored, ~43 min), then `rank.py`, then `regress.py --stamp --only docx` - that clears `ENGINE CHANGED (docx)` and leaves the three `t13_amount_columns` regressions as the only refusal. SECOND: write the t13 reflow from FINDINGS/T13-AMOUNT-COLUMNS-05DEC-agent.md (it ships no patch, only a description: `placeRow` / `rowFloor` / `forwardRow`, pull the label left rather than push the figure right, apply only if the whole deficit can be given). THIRD: `18-displacement.patch` - the patch is in this run's transcript and the mechanism is measured, but its after-state is not; converting and scoring it is the same 43-minute loop, so do it in the same pass as the docx stamp. ALSO: `corpus-convert.py` should skip the `.docx` for an EXEMPT document and still write the `.txt`.
+READ FIRST: FINDINGS/TXT-STAMP-IS-EARNED-INDEPENDENTLY-05DEC-relay.md - the `.txt` leg is measured and stamped now, so the only engine-stamp blocker left is the `.docx` one. FIRST MOVE, and it needs the whole slot: `score-slice.py` until DONE (0 of 243 scored, ~43 min), then `rank.py`, then `regress.py --stamp --only docx` - that clears `ENGINE CHANGED (docx)` and leaves the three `t13_amount_columns` regressions as the only refusal. SECOND: write the t13 reflow from FINDINGS/T13-AMOUNT-COLUMNS-05DEC-agent.md (it ships no patch, only a description: `placeRow` / `rowFloor` / `forwardRow`, pull the label left rather than push the figure right, apply only if the whole deficit can be given). THIRD: FINDINGS/18-WHOLE-ROW-CHARGE-0CXE2G04878RY9AA-05DEC-agent.md - the whole-row charge is measured (892 of 1806 cells, 1.6-3.2 pt) and the diff is written, but its after-state is not; apply it and score it in the same pass as the docx stamp. ALSO: `corpus-convert.py` should skip the `.docx` for an EXEMPT document and still write the `.txt`.
 
 > **1 item(s) parked** - each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
