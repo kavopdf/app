@@ -36,7 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dsub-construct split-01 | 18_displacement | sub-construct split | split the 119-document 18 population into sub-constructs, each with a  | 12:21 | a ranked lever table naming the next document to attempt | landed | 18-FAILING-DOCUMENTS-CENSUS-119-04DEC-agent.md |
 | 18_dA-01 | 18_displacement | A | design the two-pass trHeight landing from the 18-* findings and DocxWr | 14:20 | 14:05 | landed |  |
 | 18_dB-01 | 18_displacement | B | build the cheapest-route table from DOCS-RANKING-GOOGLE.md and FINDING | 14:20 | 14:05 | running |  |
 | tablExplore-01 | table regression bisect | Explore | which engine commit caused the 68 share5 regressions | 14:52 | 14:27 | running |  |
@@ -60,13 +59,13 @@ unfinished work, not as a result.
 | VACUA-01 | VACUOUS-PASS | A | how many scored documents pass a check that compared nothing | 09:27 | 08:50 | running |  |
 | 18_dA-03 | 18_displacement | A | 13 documents fail ONLY 18_displacement (52.9 clean docs at stake): wha | 14:27 | expected by 09:50 UTC | running |  |
 | txt-B-01 | txt-gate | B | the txt table is stamped on engine 6d0837da and the tree is ef0f3dc7:  | 14:27 | expected by 09:50 UTC | landed |  |
+| stagA-01 | stage0 | A | per-document share5 diff vs RANKING-BASELINE: 243 compared, 52 better, | 16:48 | 16:05 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `00:59` agent deployed: txt-six-regressions / A - which of the six txt rows are writer damage and which are over-strict checks
 - `00:59` agent landed: txt-six-regressions / A -> FINDINGS/txt-six-regressions-verdict-191944-cc34.md
 - `02:25` agent deployed: One-check clusters: 36 docs fail exactly one check; 18_displacement holds 25 store-wide and 16 on the current engine, the only cluster with a measured Google 42/42 (6 docs); 61_blank_not_filled needs only a re-collect; do not open 60 or 47 /  - 
 - `02:25` agent deployed: Txt regressions: all five rows measured; one guard TxtWriter.java:802 'if (col <= end) col = end + 1' produces the three t13 rows and is load-bearing, the fix needs per-cell right edges not a threshold; t12 is the widget /AP state text /  - 
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `14:50` agent landed: txt-gate / B -> (no file)
 - `14:52` attempt 1 on 18_displacement -> lead
 - `16:06` attempt 2 on 18_displacement -> error
+- `16:48` agent deployed: stage0 / A - per-document share5 diff vs RANKING-BASELINE: 243 compared, 52 better, 107 same,
 
 ## Where the rest of the state lives
 
