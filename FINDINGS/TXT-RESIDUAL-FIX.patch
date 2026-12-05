@@ -1,0 +1,236 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+index 0cf679c0..738c1f56 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
++++ b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+@@ -1280,6 +1280,35 @@ public final class PdfToWord {
+         //
+         // Capped at 4 because that is the widest newspaper grid the block pass is built for
+         // (proseColumns refuses more), and a page that needed five would be a table.
++        // A GUTTER THAT LEAVES A MARKER COLUMN IS NOT A GUTTER.
++        //
++        // `starts` is built by three detectors that each ask "is there a vertical run of white
++        // space here", and none of them asks what is on either side of it. A legal pleading
++        // numbers every line in a 12 pt column at the left margin; a table of contents puts its
++        // page numbers in a 2-character column at the right; a numbered list leaves "1." alone
++        // on one side of the gap. Each of those IS a run of white space, so each was cut - and
++        // the cut tore every row that crossed it into two paragraphs, which the .txt writer
++        // then could not join, because a row assembler only joins what one paragraph holds.
++        //
++        // proseColumns() already holds the right test - a band is a column only if it is
++        // filled with prose - but it runs at the top of this method, before `starts` exists,
++        // so it never sees the cut that is actually made. It is applied to that cut here.
++        //
++        // ONLY A TWO-BAND PAGE IS TESTED. The question is "is the far side of this ONE gutter
++        // a column of markers", and on a page with two gutters the split at one of them puts
++        // two bands on the same side - which is not the question and answers wrongly: measured
++        // on 78_mixed_english_devanagari_line, whose three-band header was rejected and lost
++        // words. A three-band page keeps the cut it had.
++        if (starts.size() == 1
++                && !"false".equals(System.getProperty("p2w.gutterprose", "true"))) {
++            List<Float> kept = new ArrayList<>();
++            for (Float x : starts) if (proseGutter(rawLines, x)) kept.add(x);
++            starts = kept;
++        }
++        // MEASUREMENT SWITCH, not a behaviour: -Dp2w.nocolcut=true answers "what would this page
++        // be if the gutter detector had said one column". It is the before-side of the
++        // counterfactual that separates a split row the cut caused from one it did not.
++        if ("true".equals(System.getProperty("p2w.nocolcut"))) starts.clear();
+         page.columns = starts.isEmpty() ? 1 : Math.min(4, starts.size() + 1);
+         if (page.columns > 1 && !starts.isEmpty()) {
+             float gLo = Float.MAX_VALUE;
+@@ -3618,6 +3647,58 @@ public final class PdfToWord {
+      * band's ink width. Measured on the corpus: the worst false positive has one such line, the
+      * best genuine two-column page has five, most have eight to twenty-three.
+      */
++    /**
++     * True when cutting the page at {@code at} leaves TWO BANDS OF PROSE, one on each side.
++     *
++     * <p>A band is a column only if it holds several lines set to its own measure - the same
++     * rule {@link #proseColumns} applies - and if it is not a column of markers. A legal
++     * pleading's line numbers, a contents page's page numbers and a list's "1." all sit in a
++     * real run of white space and all fail here.
++     *
++     * <p>Measured on the corpus, the bands this rejects hold "1".."5" (legal-pleading-us-01),
++     * "4"/"6"/"11" (table-of-contents-dot-leaders) and "D"/"D"/"M" (the date boxes of
++     * 041122-Account_Opening_Form page 5) - not one letter among them - while every band it
++     * keeps, including the Devanagari one on 78_mixed_english_devanagari_line, is words.
++     */
++    private static boolean proseGutter(List<Line> rawLines, float at) {
++        if (rawLines == null) return true;
++        List<Line> left = new ArrayList<>(), right = new ArrayList<>();
++        for (Line l : rawLines) {
++            if (l.rotated || l.text.trim().isEmpty() || l.right <= l.x) continue;
++            if (l.x < at - 2f && l.right > at + 2f) continue;   // a line spanning the gutter
++            if (l.right <= at + 2f) left.add(l);
++            else if (l.x >= at - 2f) right.add(l);
++        }
++        if (left.size() < 3 || right.size() < 3) return false;
++        if (markerBand(left.size() <= right.size() ? left : right)) return false;
++        float lw = 0f, rw = 0f;
++        for (Line l : left) lw = Math.max(lw, l.right - l.x);
++        for (Line l : right) rw = Math.max(rw, l.right - l.x);
++        if (lw <= 0f || rw <= 0f) return false;
++        // A stub band is one whose longest line is a small share of the other's measure.
++        if (Math.min(lw, rw) < 0.10f * Math.max(lw, rw)) return false;
++        // And each band must really be set to that measure, not merely touched by it.
++        int lq = 0, rq = 0;
++        for (Line l : left) if (l.right - l.x >= lw * 0.5f) lq++;
++        for (Line l : right) if (l.right - l.x >= rw * 0.5f) rq++;
++        return lq >= 3 && rq >= 3;
++    }
++
++    /** True when this band is a column of markers - line numbers, page numbers, list numbers,
++     *  rule fragments - rather than a column of text: at least half its lines carry no letter. */
++    private static boolean markerBand(List<Line> band) {
++        if (band.size() < 3) return false;
++        int noLetter = 0;
++        for (Line l : band) {
++            boolean hasLetter = false;
++            for (int i = 0; i < l.text.length(); i++) {
++                if (Character.isLetter(l.text.charAt(i))) { hasLetter = true; break; }
++            }
++            if (!hasLetter) noLetter++;
++        }
++        return noLetter * 2 >= band.size();
++    }
++
+     private static int proseColumns(List<Line> rawLines, float pageWidth) {
+         if (rawLines == null || rawLines.size() < 6 || pageWidth <= 0f) return 1;
+         float minX = Float.MAX_VALUE, maxX = -Float.MAX_VALUE;
+diff --git a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+index c6ea1f29..8f5ced21 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+@@ -65,6 +65,25 @@ public final class TxtWriter {
+     /** The size assumed when a document reports no usable font size at all. */
+     private static final float DEFAULT_SIZE = 9f;
+ 
++    // ---------------------------------------------------------------- measurement trace
++    //
++    // An OPT-IN record of where each output line came from. Without it, "which block wrote
++    // this line" can only be guessed from the text, and a guess cannot tell a row that was
++    // split across two paragraphs from one whose characters were mapped differently. With it
++    // the question has an exact answer.
++    //
++    // Off unless -Dp2w.txttrace=true. It writes nothing into the .txt, reads no model field
++    // the writer does not already read, and changes no branch: the output is byte-identical
++    // with the trace on and off, asserted over all 244 documents (244/244 cmp-clean).
++    static final boolean TRACE_ON = Boolean.getBoolean("p2w.txttrace");
++    /** pageNo, block index in page.blocks, kind, first output line, line count, sources. */
++    public static final List<String> TRACE = new ArrayList<>();
++    /** For a Para block: the para line indices each output line was assembled from. */
++    public static final List<int[]> PARA_TRACE = new ArrayList<>();
++    /** For a Table block: the row and cell-paragraph each output line was assembled from. */
++    public static final List<int[]> TABLE_TRACE = new ArrayList<>();
++    private static final List<Integer> CUR_ROW = new ArrayList<>();
++
+     private TxtWriter() {
+     }
+ 
+@@ -104,7 +123,12 @@ public final class TxtWriter {
+                 int[] snap = paraEndSnap(page, charW, endSnap);
+                 float lastY = -1f;
+                 LastLine lastLine = new LastLine();
++                int lineBase = 0;
++                if (TRACE_ON) for (int q = 0; q < sb.length(); q++) if (sb.charAt(q) == '\n') lineBase++;
+                 for (Object block : pageOrder(page)) {
++                    int beforeLen = sb.length();
++                    int blockIdx = TRACE_ON ? blockIndexOf(page, block) : -1;
++                    if (TRACE_ON) { PARA_TRACE.clear(); TABLE_TRACE.clear(); CUR_ROW.clear(); }
+                     if (block instanceof PdfToWord.Table) {
+                         if (sb.length() > 0 && sb.charAt(sb.length() - 1) != '\n') sb.append('\n');
+                         appendTable(sb, (PdfToWord.Table) block, charW, endSnap);
+@@ -120,6 +144,23 @@ public final class TxtWriter {
+                     } else if (block instanceof PdfToWord.Para) {
+                         lastY = appendPara(sb, (PdfToWord.Para) block, charW, pitch, lastY, null, snap, lastLine);
+                     }
++                    if (TRACE_ON) {
++                        int nl = 0;
++                        for (int q = beforeLen; q < sb.length(); q++) if (sb.charAt(q) == '\n') nl++;
++                        StringBuilder pl = new StringBuilder();
++                        for (int[] a : PARA_TRACE) {
++                            pl.append(':');
++                            for (int k = 0; k < a.length; k++) {
++                                if (k > 0) pl.append(',');
++                                pl.append(a[k]);
++                            }
++                        }
++                        for (int[] a : TABLE_TRACE) pl.append(';').append(a[0]).append(',').append(a[1]);
++                        TRACE.add(pageNo + "\t" + blockIdx + "\t"
++                                + (block instanceof PdfToWord.Table ? "T" : "P") + "\t"
++                                + lineBase + "\t" + nl + "\t" + pl);
++                        lineBase += nl;
++                    }
+                 }
+             }
+         }
+@@ -621,7 +662,11 @@ public final class TxtWriter {
+                     && Math.abs(ly - rowY) <= ROW_TOL * Math.max(rowSize, lsize)
+                     && pad > rowEnd;
+             if (!sameRow) {
+-                if (row.length() > 0) sb.append(rtrim(row.toString())).append('\n');
++                if (row.length() > 0) {
++                    sb.append(rtrim(row.toString())).append('\n');
++                    noteRow();
++                }
++                CUR_ROW.clear();
+                 row.setLength(0);
+                 rowEnd = 0;
+                 if (lastY >= 0f && ly > lastY && pitch > 0f) {
+@@ -642,16 +687,43 @@ public final class TxtWriter {
+             for (int i = rowEnd; i < pad; i++) row.append(' ');
+             row.append(trimmed);
+             rowEnd = pad + trimmed.length();
++            if (TRACE_ON) CUR_ROW.add(li);
+             if (last != null) {
+                 last.text = trimmed;
+                 last.x = lx;
+                 last.y = ly;
+             }
+         }
+-        if (row.length() > 0) sb.append(rtrim(row.toString())).append('\n');
++        if (row.length() > 0) {
++            sb.append(rtrim(row.toString())).append('\n');
++            noteRow();
++        }
++        if (TRACE_ON) CUR_ROW.clear();
+         return lastY;
+     }
+ 
++    /** The index of this block in the page's own block list, by identity. */
++    private static int blockIndexOf(PdfToWord.Page page, Object block) {
++        Object target = block instanceof Piece ? ((Piece) block).para : block;
++        for (int i = 0; i < page.blocks.size(); i++) {
++            if (page.blocks.get(i) == target) return i;
++        }
++        return -1;
++    }
++
++    /** Records which para lines the output line just written was assembled from. */
++    private static void noteRow() {
++        if (!TRACE_ON) return;
++        int[] a = new int[CUR_ROW.size()];
++        for (int i = 0; i < a.length; i++) a[i] = CUR_ROW.get(i);
++        PARA_TRACE.add(a);
++    }
++
++    private static void noteTableRow(int ri, int pi) {
++        if (!TRACE_ON) return;
++        TABLE_TRACE.add(new int[]{ri, pi});
++    }
++
+     /**
+      * One line per ROW, with the cells held in their own columns by padding.
+      *
+@@ -790,7 +862,10 @@ public final class TxtWriter {
+                     line.append(ctext[k]);
+                     end = start[k] + clen[k];
+                 }
+-                if (line.length() > 0) sb.append(rtrim(line.toString())).append('\n');
++                if (line.length() > 0) {
++                    sb.append(rtrim(line.toString())).append('\n');
++                    noteTableRow(ri, pi);
++                }
+             }
+         }
+         sb.append('\n');

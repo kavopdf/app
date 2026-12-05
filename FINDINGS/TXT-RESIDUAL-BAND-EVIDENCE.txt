@@ -1,0 +1,64 @@
+THE page.columns = 2 MECHANISM, SHOWN ON TWO NAMED DOCUMENTS
+Engine: HEAD f563bd6b (baseline). Rows come from the PDF; the .txt line each drawn
+line landed on comes from the writer's own provenance trace (-Dp2w.txttrace=true),
+so 'which block wrote this line' is read, not guessed.
+
+========================================================================================================
+DOCUMENT: 041122-Account_Opening_Form   page 5
+========================================================================================================
+page.columns = 2    columnGap = 0.00    blocks on page = 146    bands = [0, 1]
+
+A numbered list. Band 0 holds the marker '1.' at x=25.5; band 1 holds the sentence at
+x=41.5. They are on the SAME baseline y=47.85 and are one row of the page. The cut put
+them in two different Para objects, and appendPara only joins lines within one Para, so
+the .txt writes '1.' and its sentence on two lines. This is the subagent's mechanism,
+shown exactly.
+
+  block  band      x        y   drawn line the page drew          -> .txt line it became
+  --------------------------------------------------------------------------------------------------
+      1     0    25.51    47.85   1.                               -> txt[474] '1.'
+      2     1    41.46    47.85   I a�rm and declare that I have r -> txt[475] 'I a�rm and declare that I have read over'
+      3     1    41.12    56.85   banking/SMS banking/Tele-Banking -> txt[476] 'banking/SMS banking/Tele-Banking/Mobile '
+      4     1    41.12    65.86   published through circulars, not -> txt[477] 'published through circulars, noti�cation'
+      5     1    41.12    74.86   that the transactions and reques -> txt[478] 'that the transactions and requests execu'
+      6     1    41.12    83.86   responsible for the maintenance  -> txt[479] 'responsible for the maintenance of secre'
+      7     1    41.12    92.86   to debit my account for any serv -> txt[480] 'to debit my account for any service char'
+      8     1    41.12   101.87   any notice to me(under normal ci -> txt[481] 'any notice to me(under normal circumstan'
+      9     1    41.12   110.87   communication address  or consti -> txt[482] 'communication address  or constitution.'
+     10     0    25.51   119.87   2.                               -> txt[483] '2.'
+     11     1    41.46   119.87   In respect of accounts opened on -> txt[484] 'In respect of accounts opened on the bas'
+
+========================================================================================================
+DOCUMENT: bank-statement-horizontal-rules-only   page 1
+========================================================================================================
+page.columns = 2    columnGap = 0.00    blocks on page = 96    bands = [0, 1]
+
+A bank statement whose horizontal rules were not read as a table. Band 0 holds the row's
+left cells (dates, narration, cheque no.); band 1 holds its amounts. Same baseline
+y=131.55, one row. The cut split the row across two Para objects; the .txt writes the
+narration on one line and the amounts on the next. Removing the cut takes this document
+from 20/39 intact to 39/39 - every one of its 19 split rows is the cut.
+
+  block  band      x        y   drawn line the page drew          -> .txt line it became
+  --------------------------------------------------------------------------------------------------
+      4     0    48.35   113.15   Date                             -> txt[4] 'Date       Value date  Narration        '
+      4     0    91.60   113.15   Value date                       -> txt[4] 'Date       Value date  Narration        '
+      4     0   134.85   113.15   Narration                        -> txt[4] 'Date       Value date  Narration        '
+      4     0   334.93   113.15   Cheque no.                       -> txt[4] 'Date       Value date  Narration        '
+      5     1   391.59   113.15   Withdrawal                       -> txt[5] 'Withdrawal        Deposit         Balanc'
+      5     1   460.25   113.15   Deposit                          -> txt[5] 'Withdrawal        Deposit         Balanc'
+      5     1   521.61   113.15   Balance                          -> txt[5] 'Withdrawal        Deposit         Balanc'
+      6     0    48.35   131.55   01-09-2026                       -> txt[6] '01-09-2026  01-09-2026 UPI/DR/5566778899'
+      6     0    91.60   131.55   01-09-2026                       -> txt[6] '01-09-2026  01-09-2026 UPI/DR/5566778899'
+      6     0   134.85   131.55   UPI/DR/556677889900/INDIAFILINGS -> txt[6] '01-09-2026  01-09-2026 UPI/DR/5566778899'
+      6     0   345.56   131.55   4411                             -> txt[6] '01-09-2026  01-09-2026 UPI/DR/5566778899'
+      7     1   391.92   131.55   6,08,523.96                      -> txt[7] '6,08,523.96                    22,67,876'
+      7     1   508.38   131.55   22,67,876.24                     -> txt[7] '6,08,523.96                    22,67,876'
+
+========================================================================================================
+WHAT THE ROW SHOULD HAVE BEEN
+========================================================================================================
+041122 p5 : '1.  I affirm and declare that I have read over and understood the rules ...'
+            written on one line, as the page draws it.
+bank p1   : '01-09-2026  01-09-2026  UPI/DR/...  4411        6,08,523.96   22,67,876.24'
+            written on one line, as the page draws it.
