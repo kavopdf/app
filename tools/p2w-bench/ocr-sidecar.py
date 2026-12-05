@@ -47,32 +47,70 @@ def has_text_layer(path, first_pages=2):
         d.close()
 
 
-def ocr_pdf(path, dpi=120):
+def _tess_text(png, psm=None):
+    """Read one rendered page with Tesseract. Returns the text, or "" on failure."""
+    import tesserocr
+    from PIL import Image
+    kw = {"lang": "eng"}
+    if psm is not None:
+        kw["psm"] = psm
+    try:
+        return tesserocr.image_to_text(Image.open(png), **kw) or ""
+    except Exception:
+        return ""
+
+
+def ocr_pdf(path, dpi=150):
+    """Read every page that has no text layer.
+
+    TESSERACT, NOT RAPIDOCR - measured on the 8 scan documents, 05 Dec:
+
+        doc                    tesseract (w/joined)   rapidocr 120 (w/joined)
+        hand-note-mixed-03        39w 0j                25w 2j
+        hand-note-plain-02        51w 0j                49w 1j
+        hand-note-ruled-01        43w 0j                41w 1j
+        hand-note-stamp-04        19w 0j                25w 1j
+        scan-form-clean-05        56w 0j                32w 2j
+        scan-form-shadow-06       31w 0j                32w 3j
+        scan-receipt-07           66w 9j  (300 dpi)     20w 0j
+        scan-tilted-08            59w 0j                49w 3j
+        TOTAL                    364w 9j               273w 13j
+
+    Three things decided it. The FOOTER comes back: on hand-note-mixed-03 the footer scores 5 of 7
+    marker terms with Tesseract and 0 of 4 with rapidocr at 120 dpi - and a lost footer is lost
+    content, which the tool must never do. WORDS STAY SEPARATE: 0 joined tokens on 7 of 8 against
+    1-3 per document, so the .txt grid is not shifted by missing separators. And NO MEMORY CEILING:
+    150 dpi on a full page ran on 7 of 8 with no bad_alloc, where rapidocr at 150 crashed 4 of 8 on
+    this 2 GB pod.
+
+    The old comment said 120 dpi was chosen because 200 dpi died with std::bad_alloc. That was true
+    of rapidocr's onnx model. Tesseract's model is far smaller and 150 dpi full page is safe.
+
+    FALLBACK: a narrow receipt returns 0 characters at 150 and 200 dpi (measured on
+    scan-receipt-07: 0, 0, 919 at 300, 600 at 200 with psm 6). If a page yields fewer than 50
+    characters, it is retried at 300 dpi, then at 200 dpi with psm 6. That recovered 66 words on the
+    receipt against rapidocr's 20.
+    """
     import fitz
-    from rapidocr_onnxruntime import RapidOCR
-    eng = RapidOCR()
     d = fitz.open(path)
     pages = []
     try:
         for i in range(len(d)):
             page = d[i]
-            txt = page.get_text().strip()
-            if txt:
+            if page.get_text().strip():
                 # A page that already has a text layer is not OCR'd: the engine reads it
                 # exactly, and an OCR pass over good text can only add error.
                 pages.append(None)
                 continue
-            # 120 DPI, NOT 200. This pod has 2 GB of RAM and no swap; RapidOCR at 200 dpi on an
-            # A4 page (1654x2338) died with `onnxruntime ... Add node ... std::bad_alloc`, and the
-            # sidecar was never written. Measured 03 Dec: 200 dpi bad_alloc, 120 dpi (993x1403)
-            # 12 boxes and "Dear Sir," on the same page. 120 dpi is also above the ~150 dpi the
-            # detector resizes to internally, so nothing is lost to the downscale it does anyway.
-            pix = page.get_pixmap(dpi=dpi)
             tmp = "/tmp/_ocr_%d_%d.png" % (os.getpid(), i)
-            pix.save(tmp)
+            txt = ""
             try:
-                res, _ = eng(tmp)
-                pages.append("\n".join(r[1] for r in res) if res else "")
+                for attempt_dpi, attempt_psm in ((dpi, None), (300, None), (200, 6)):
+                    page.get_pixmap(dpi=attempt_dpi).save(tmp)
+                    txt = _tess_text(tmp, attempt_psm)
+                    if len(txt.strip()) >= 50:
+                        break
+                pages.append(txt)
             finally:
                 try:
                     os.remove(tmp)
