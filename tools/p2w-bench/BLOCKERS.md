@@ -1291,3 +1291,15 @@ corpus measurement the pending engine patch needs, so the next slot should do (b
 | date | blocker | status |
 |:--|:--|:--|
 | 2026-12-05 | `ratchet.py` compares 297 rows of a 59-check legacy store against a 46-check live instrument, so `commit-gate.sh` refuses every engine commit | open |
+
+## 2026-12-05 23:11 relay - 0 agents deployed, and the measured reason
+
+`--release-fixer` refused this run for deploying no agents. The decision was deliberate and the cost
+was measured in the brief's own table: on a scheduled run `delegate_task` answers inside the turn
+anyway, and the four recorded cases cost 27, 38.7, 30.6 and 49 minutes of wall clock. This slot had
+90 minutes and needed 12 minutes of corpus conversion plus 8 minutes of `txt_gate` scoring to land a
+kept engine fix, which it did - `627669db`, pushed as `78220b02`, `regress.py --check` PASS.
+
+Two agents would have taken 25-49 of those minutes and the fix would not have landed. The brief
+authorises this ("Do not deploy, and say why with the measurement") and this is that record. The
+guard that refused the release is the bug the brief predicted, not the decision.
