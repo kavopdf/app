@@ -171,6 +171,38 @@ Neither habit is about being careful for its own sake. Both are about how much o
 the next one: a credited attempt and a tested hypothesis are the two things that carry forward.
 
 
+## THE SKIP RULE. RECORD EVERY ATTEMPT OR THE RULE NEVER FIRES.
+
+`tools/p2w-bench/skip.py` counts attempts per item and marks one skipped when it reaches its limit.
+**But nothing calls it for you, and an unrecorded attempt is an attempt that did not happen.**
+
+After every real attempt - a change built and measured that did NOT close the row - run:
+
+    python3 tools/p2w-bench/skip.py --attempt "<kind>:<who>"
+
+The id is exactly what `pending.py` prints for that row: its kind, a colon, and its who. So a row
+shown as `8. [regression] boq-tender-bill-of-quantities` is:
+
+    python3 tools/p2w-bench/skip.py --attempt "regression:boq-tender-bill-of-quantities"
+
+`--status` shows every tracked row and its count. `--skip "<id>" "why"` skips one early.
+`--reset "<id>"` puts a skipped row back with a clean count.
+
+**THE LIMITS ARE NOT THE SAME FOR EVERY KIND**, because they are not the same size of problem:
+
+    10 attempts   regression        one document, one check - a second and third angle can crack it
+     5 attempts   page-count        a whole-document reflow, and only two mechanisms behind it
+     3 attempts   everything else   the original limit
+
+**A SKIPPED ROW IS NOT DELETED AND NOT FORGIVEN.** It leaves `pending.py`'s count - so the list can
+actually empty and a new class can be taken - but it stays in `ATTEMPTS.json` and is revisited in the
+last stage of the last cycle. Skipping is how one hard row stops eating whole runs; it is not how a
+row gets forgotten.
+
+An attempt is a real change, built and measured, that did not close the row. Not a read, not a grep,
+not "I thought about it". If nothing was changed, do not record it - a counter fed with non-attempts
+skips rows that were never really tried.
+
 ## THE ONLY THINGS THAT ARE NOT YOURS TO DECIDE
 
 Six, and they are not preferences - each one is a mistake this project has already paid for.
