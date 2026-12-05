@@ -1,0 +1,118 @@
+--- a/verify_txt.py	2026-12-05 02:30:07.793549691 +0000
++++ b/verify_txt.py	2026-12-05 02:37:07.299268960 +0000
+@@ -1078,6 +1078,30 @@
+         except Exception:
+             subs = []
+         lines = []
++        # THE CELL'S INK X, THE SAME QUANTITY _src_runs() ALREADY REPORTS.
++        # _src_pages used the bbox left edge, which for a cell whose text run begins with
++        # spaces is the FIRST SPACE's x, not the first glyph a reader sees. _src_runs has
++        # corrected that since 27 Nov and documented why on 74_balance_sheet_indented_subitems
++        # ('        (a)  Share capital' reports bbox x0 = 56.0 and ink x = 73.4 while the .txt
++        # pads the row to column 14). A t02 that pairs against CELLS therefore has to read the
++        # cell's x the same way, or it measures a different quantity on the two sides. Measured
++        # 5 Dec: without this line, pairing cells instead of runs fails 74_balance_sheet at
++        # 88 %; with it the same document reads 100 % on the same 42 pairs.
++        _raw = []
++        try:
++            for _blk in pg.get_text("rawdict")["blocks"]:
++                if _blk.get("type") != 0:
++                    continue
++                for _ln in _blk.get("lines", []):
++                    _ch = []
++                    for _sp in _ln.get("spans", []):
++                        _ch.extend(_sp.get("chars") or [])
++                    _rt = "".join(c.get("c", "") for c in _ch)
++                    if _rt.strip():
++                        _raw.append((_rt, _ln, _ch))
++        except Exception:
++            _raw = []
++        _di = 0
+         for blk in pg.get_text("dict")["blocks"]:
+             if blk.get("type") != 0:
+                 continue
+@@ -1086,6 +1110,17 @@
+                 if not t.strip():
+                     continue
+                 x0, y0, x1, y1 = ln["bbox"]
++                # Same condition, same threshold, same exclusions as _src_runs().
++                if _raw and _di < len(_raw):
++                    _rt, _rln, _ch = _raw[_di]
++                    _lead = len(_rt) - len(_rt.lstrip(" "))
++                    if (tuple(_rln.get("dir", (1, 0))) == (1, 0) and _lead >= 8
++                            and not _RTL_CHARS.search(_rt)):
++                        for _c in _ch:
++                            if _c.get("c", " ").strip():
++                                x0 = _c["bbox"][0]
++                                break
++                _di += 1
+                 for _a, _b in subs:
+                     if _a in t:
+                         t = t.replace(_a, _b)
+@@ -1147,8 +1182,14 @@
+                 # publishes the document as "error:rc2" instead of scoring it. Measured 5 Dec:
+                 # 600_reviewed_invoice_with_annotations went 8,8,0,4,- -> error:rc2 on the first
+                 # rescore after b8447c4a, and back to 8,8,0,4,- with this key present.
++                # "ann" marks a printing annotation: it is part of the page's TEXT (t01, t09,
++                # t12 all need it) but it is not a drawn CELL. Its rect is all the page offers
++                # for a position, and the writer does not place its text at that position, so
++                # t02 must not pair against it. Measured 5 Dec: without this flag the cell
++                # pairing takes 600_reviewed_invoice_with_annotations from 48/100 % to 50/98 %
++                # - two new pairs, one of them the annotation's rect x against the .txt column 0.
+                 _extra.append({"text": _txt.strip(), "x": _r.x0, "y": _r.y0, "by": _r.y0,
+-                               "right": _r.x1, "size": 10.0, "upright": True})
++                               "right": _r.x1, "size": 10.0, "upright": True, "ann": True})
+             if _extra:
+                 lines.extend(_extra)
+                 lines.sort(key=lambda _l: _l["y"])
+@@ -1272,6 +1313,23 @@
+     return med, pairs
+ 
+ 
++def _src_cells(pages):
++    """(x, y, text) for every DRAWN CELL - one entry per drawn text line.
++
++    A table row is not a line on the page; it is a row of cells, each drawn at its own x
++    with its own text. _src_runs() reports those cells as SPANS, which is the same object
++    only while one cell is one span. _src_pages() reports them as LINES, which is the same
++    object only while one cell is one line. Both are approximations of "cell"; the line is
++    the better one, because a cell whose label is set in two faces is two spans and one
++    line, and the .txt writes one piece for it.
++
++    The y is a constant here because a cell's x is the only position t02 asks about, and
++    the tuple shape is the one _ruler() already unpacks.
++    """
++    return [(l["x"], 0.0, l["text"]) for pg in pages for l in pg["lines"]
++            if l["text"].strip() and not l.get("ann")]
++
++
+ def _furniture_key(text):
+     """A furniture element's identity, with its counter folded out.
+ 
+@@ -1357,7 +1415,17 @@
+     # Self-calibrating: the character width is derived from the pairs themselves, so the
+     # check does not depend on the engine's choice of ruler, only on whether one ruler
+     # explains every line. Columns that drift will not fit one.
+-    mid, pairs = _ruler(runs, lines)
++    # THE DRAWN OBJECT IS A CELL, NOT A LINE AND NOT A SPAN.
++    # b8447c4a writes a table row on ONE .txt line, so a drawn cell no longer starts its
++    # own .txt line - and the drawn side has to be the object the .txt side now carries a
++    # piece for. _src_runs() is spans (a cell set in two faces is two of them); the drawn
++    # LINE is the cell. Measured 5 Dec over the corpus, 244 documents, same .txt, same
++    # process: pairs 15,996 -> 16,259, documents judged 228 -> 229, fails 0 -> 0, order
++    # inversions 2 -> 0, and the pairs whose key names a text drawn at two or more
++    # different x fall from 122 to 85 (of those, wrong against a ruler fitted on the
++    # unambiguous pairs alone: 21 -> 5).
++    pages = _src_pages(src_pdf)
++    mid, pairs = _ruler(_src_cells(pages), lines)
+     if len(pairs) >= 3:
+         if mid:
+             # THE TOLERANCE IS PROPORTIONAL TO THE COLUMN, BECAUSE THE ERROR IS.
+@@ -1431,7 +1499,6 @@
+     # reported as a check and not as the verdict.
+     # An empty .txt is t10's finding, not this one: a file with no lines has no structure
+     # to compare, and restating the emptiness here would put two ids on one fault.
+-    pages = _src_pages(src_pdf)
+     src_lines = _src_row_count(pages)
+     src_segs = _src_line_count(src_pdf)
+     # TWO BOUNDS, EACH FROM A QUANTITY THE PAGE ACTUALLY HAS.
