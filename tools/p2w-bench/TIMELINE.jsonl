@@ -6295,3 +6295,6 @@
 {"t": 1796437274.418011, "ist": "07:51:14", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796437277.6582532, "ist": "07:51:17", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796437283.3185594, "ist": "07:51:23", "ev": "beat", "d": "committing report and findings"}
+{"t": 1796437291.4623518, "ist": "07:51:31", "ev": "beat", "d": "attempt 2: reading page-2 sectPr and header in the emitted docx"}
+{"t": 1796437308.181424, "ist": "07:51:48", "ev": "beat", "d": "attempt 2: mechanism proven in XML, recording"}
+{"t": 1796437308.386542, "ist": "07:51:48", "ev": "beat", "d": "attempt.py: recording an attempt"}

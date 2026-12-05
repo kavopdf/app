@@ -918,7 +918,7 @@
   "status": "OPEN"
  },
  "27_text_off_page": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -932,6 +932,18 @@
     "outcome": "lead",
     "reason": "Google probe of table-across-page-break-repeated-header: page 2 body is -52.12 pt flat (page header at y=-9.32, off the page); page 1 is -2.87. A constant block shift, not the -0.50 pt/row rung drift ",
     "total": 244
+   },
+   {
+    "at": "2026-12-05 07:51",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "p2w fixer 05dec: docx leg scored 243/243 on 80af8cbf (stamp earned); t13 reflow 2 newly cl"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "Mechanism proven from the docx XML: page-1 and page-2 header paragraphs both declare w:before=983 (49.15 pt) while w:pgMar w:top=0 and there is no header part; Google suppresses space-before at the to",
+    "total": 244
    }
   ],
   "last": null,
@@ -939,11 +951,13 @@
   "last_moved": 0,
   "last_total": 244,
   "outcomes": [
+   "lead",
    "lead"
   ],
-  "reason": "Google probe of table-across-page-break-repeated-header: page 2 body is -52.12 pt flat (page header at y=-9.32, off the page); page 1 is -2.87. A constant block shift, not the -0.50 pt/row rung drift LibreOffice showed. No engine change made; root cause narrowed to page-2 margin/break or header space-before.",
+  "reason": "Mechanism proven from the docx XML: page-1 and page-2 header paragraphs both declare w:before=983 (49.15 pt) while w:pgMar w:top=0 and there is no header part; Google suppresses space-before at the top of a page, so page 1 lands at 41.54 and page 2 at -9.32 (50.86 pt apart). Fix is to move the offset into w:pgMar w:top; needs the full corpus pass, not built.",
   "reasons": [
-   "Google probe of table-across-page-break-repeated-header: page 2 body is -52.12 pt flat (page header at y=-9.32, off the page); page 1 is -2.87. A constant block shift, not the -0.50 pt/row rung drift LibreOffice showed. No engine change made; root cause narrowed to page-2 margin/break or header space-before."
+   "Google probe of table-across-page-break-repeated-header: page 2 body is -52.12 pt flat (page header at y=-9.32, off the page); page 1 is -2.87. A constant block shift, not the -0.50 pt/row rung drift LibreOffice showed. No engine change made; root cause narrowed to page-2 margin/break or header space-before.",
+   "Mechanism proven from the docx XML: page-1 and page-2 header paragraphs both declare w:before=983 (49.15 pt) while w:pgMar w:top=0 and there is no header part; Google suppresses space-before at the top of a page, so page 1 lands at 41.54 and page 2 at -9.32 (50.86 pt apart). Fix is to move the offset into w:pgMar w:top; needs the full corpus pass, not built."
   ],
   "requeues": 0,
   "status": "OPEN"
