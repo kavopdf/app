@@ -90,8 +90,8 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "D2": {
-  "attempts": 1,
-  "last_attempt": "2026-12-05T06:21Z",
+  "attempts": 2,
+  "last_attempt": "2026-12-05T18:09Z",
   "state": "open"
  },
  "TXT_COLUMN_REORDER": {
