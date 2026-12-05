@@ -153,6 +153,31 @@ POS_DRIFT = 0.08
 POS_MID_MIN = 2.0
 POS_MID_MAX = 20.0
 
+# HOW MUCH OF THE PAGE A PASS HAS TO SPEAK FOR.
+#
+# t02's score is a share: of the pairs it could form, how many sit at the column their x
+# says. A share says nothing about how much of the document was examined, and the pairing
+# that made the check trustworthy (a text unique on its page on both sides - see
+# _unique_pairs) also makes that population small on some documents. Measured 5 Dec over
+# the 244-document corpus: eq-display-02 passed on 3 pairs, which is 1.5 % of its drawn
+# cells, and 360_restaurant_menu passed on 8 pairs, 11.6 %. A check that looks at one
+# line in sixty and reports PASS is not a weak check, it is a false pass - and by the
+# standing rule a check that always passes is worse than no check.
+#
+# SO A DOCUMENT BELOW THIS FLOOR ABSTAINS INSTEAD OF PASSING. The number is the corpus's
+# own tenth percentile of coverage, not a preference: measured with the reference
+# implementation over all 244 documents, coverage runs p10 22.2 %, median 74.3 %,
+# p90 95.7 %. The bottom decile of the corpus is therefore the point where this check
+# stops describing the page and starts describing a corner of it, and the floor is set
+# there (22.2 rounded down to 22, so that a document sitting exactly on the decile is
+# not excluded by rounding). See FINDINGS/TXT-T02-UNIQUE-PAIRING.py for the full
+# distribution and the sensitivity of the count to the floor.
+#
+# IT CAN ONLY WITHHOLD A PASS. A document whose pairs disagree (share below the 90 % bar)
+# FAILS whatever its coverage: abstaining there would hide a defect the check has already
+# seen, which is the failure mode this floor exists to prevent, in the other direction.
+COVERAGE_MIN = 22.0
+
 # A page that drew N text lines should arrive as N lines of the .txt, because that is
 # what TxtWriter writes: one line per paragraph line, and one line per table cell
 # (appendTable - "every line the PDF drew stays a line of its own"). The ratio is
@@ -1362,6 +1387,202 @@ def _amounts_in(line):
     return [(m.group(0), m.end()) for m in AMOUNT_ANY_RE.finditer(line)]
 
 
+# ---------------------------------------------------------------------------
+# t02's pairing, and the coverage it is measured on
+# ---------------------------------------------------------------------------
+
+# The detail behind the last t02_position result: the coverage, the fitted ruler and why
+# the check said what it said. The check's own tuple is (pairs, share, passed, applicable)
+# and that shape does not change - every caller and test unpacks four values - so the
+# coverage is reported BESIDE it, here and in the JSON, rather than inside it.
+_LAST_T02 = {}
+
+
+def _txt_pieces_by_page(lines):
+    """[[(column, text)]] - the .txt read as PIECES, page by page.
+
+    A piece is what a drawn cell becomes in the row format: a line carrying several cells
+    (two or more spaces between them) splits into one piece per cell, each at its own
+    column; a line that carries one cell is one piece at its leading column. Page breaks
+    are TxtWriter's "\\f" line, which _txt_lines keeps on purpose.
+    """
+    pages = [[]]
+    for ln in lines:
+        if "\f" in ln and not ln.strip():
+            pages.append([])
+            continue
+        if not ln.strip():
+            continue
+        col = _column(ln)
+        text = ln.strip()
+        pcs = []
+        if "  " in ln:
+            pos = 0
+            for seg in re.split(r"(?: {2,})", ln):
+                if seg.strip():
+                    at = ln.index(seg, pos)
+                    pcs.append(at)
+                    pos = at + len(seg)
+        if len(pcs) <= 1:
+            pages[-1].append((col, text))
+            continue
+        padded = " " * col + text
+        for k in range(len(pcs)):
+            end = pcs[k + 1] if k + 1 < len(pcs) else len(padded)
+            seg = padded[pcs[k]:end].strip()
+            if seg:
+                pages[-1].append((pcs[k], seg))
+    return pages
+
+
+def _unique_pairs(pages, tpages):
+    """([(x, column)], drawn_cells) - one pair per text UNIQUE on its page on BOTH sides.
+
+    THE PAIRING IS THE IDENTITY, NOT A QUEUE.
+    The shipped pairing was
+
+        by_text = {key: [columns]}      # kept when len(set(v)) == 1 and len(key) > 1
+        for x, _y, t in runs:
+            if by_text.get(key):
+                pairs.append((x, by_text[key].pop(0)))
+
+    `pop(0)` is a FIFO. Where a text occurs once on the page it is an identity and the pair
+    is sound. Where it occurs k times - a column of "m", "s", "2", a table of "1"s, a
+    repeated header - the pair carries one occurrence's x and another occurrence's column,
+    and nothing in the code can tell. General per-piece pairing made eq-mixed-06 fall
+    88 % -> 32 % on exactly those keys and substring matching made 87 -> 83; both tried to
+    make the ambiguous pairs smarter. This drops them instead: a text that occurs twice on
+    the page says nothing about which of the two is the .txt piece, so it is not evidence.
+
+    The drawn object stays the CELL (_src_pages' lines, annotations excluded), because that
+    is the object the .txt carries a piece for - a cell set in two faces is two spans and
+    one cell, and pairing against spans would drop it for a reason that is not about
+    position. Measured 5 Dec, same .txt, same process, 244 documents: this pairing against
+    cells judges 228 documents with 0 failures; against spans it judges 225 with 0 failures
+    (the reference implementation's own measurement) and abstains on three documents it can
+    see enough of to judge once the cell is the unit - eq-inline-01 goes from 1 pair / 0.4 %
+    coverage to 9 pairs / 39.1 %.
+    """
+    pairs = []
+    n_cells = 0
+    for pg, tpg in zip(pages, tpages):
+        cells = [l for l in pg["lines"] if l["text"].strip() and not l.get("ann")]
+        n_cells += len(cells)
+        sx = {}
+        for l in cells:
+            sx.setdefault(l["text"], []).append(l["x"])
+        tc = {}
+        for col, text in tpg:
+            tc.setdefault(text, []).append(col)
+        for text, xs in sx.items():
+            # A ONE-CHARACTER KEY HAS NO IDENTITY even when it occurs once per page side:
+            # "1" inside a sentence and "1" standing alone as a numbered row are the same
+            # character in two places, and the .txt's single "1" is then paired with
+            # whichever one this page drew. Same reason _ruler() drops them.
+            if len(xs) != 1 or len(text) < 2:
+                continue
+            cols = tc.get(text) or []
+            if len(cols) == 1:
+                pairs.append((xs[0], cols[0]))
+    return pairs, n_cells
+
+
+def _t02_position(pages, lines):
+    """(pairs, share, passed, applicable) - the horizontal-position check.
+
+    For every text that occurs exactly once among a page's drawn cells and exactly once
+    among the page's .txt pieces, the piece must sit at the column the cell's x says:
+
+        col == round(x / charW)      within max(2, 8 % of col)
+
+    where charW is the leverage-weighted least-squares slope through the origin fitted
+    from those same pairs. The share of pairs that hold is the score, the bar is 90 %, and
+    a document below COVERAGE_MIN abstains rather than passing on a sliver of the page.
+
+    THE TOLERANCE IS PROPORTIONAL TO THE COLUMN, BECAUSE THE ERROR IS.
+    A PROPORTIONAL font has no single character width, so `mid` is an estimate and the
+    writer's own width is a different estimate. If they disagree by a relative amount e,
+    then col_actual = col_expected * (1 + e) - the error grows with the column, which is
+    why a flat tolerance of 2 characters passed lines near the left margin and failed the
+    same document's right-aligned running heads by 3 and 4. Measured 19 Nov on the 15
+    failing documents: 58_header_rule_footer_rule has passing lines at x=56 and failing
+    ones at x=423 and x=503, off by exactly 3. 8 % is the point where a document whose
+    lines all sit on one ruler still passes and a document whose columns genuinely
+    disagree does not; it is a bound on how far two estimates of a quantity that does not
+    exist may differ, not a fitted number.
+
+    AND A RULER THAT DOES NOT FIT AT ALL IS NOT A FAILING DOCUMENT. 041122 and
+    332_bom_on_drawing come back with mid = 1.002 and 3.907: the fit itself collapsed, so
+    the check is not measuring position, it is measuring its own failure to calibrate.
+    Those abstain. A character width is a physical quantity - body text is 2 to 20 pt per
+    character - and inside that range a ruler that does not explain the lines means the
+    lines are in the wrong place, which is a failure. Abstaining only when the fit is
+    implausible is deliberate: an earlier version abstained whenever the worst residual
+    exceeded 25 %, and that swallowed a real failure (310_court_judgment with shuffled
+    indents came back "cannot judge" instead of "wrong").
+    """
+    tpages = _txt_pieces_by_page(lines)
+    pairs, n_cells = _unique_pairs(pages, tpages)
+    pos = [(x, col) for x, col in pairs if col > 0]
+    cov = round(100.0 * len(pairs) / n_cells, 1) if n_cells else 0.0
+    out = {"pairs": len(pairs), "share": 100, "mid": None, "coverage_pct": cov,
+           "coverage_min": COVERAGE_MIN, "verdict": "abstain", "reason": ""}
+    _LAST_T02.clear()
+    _LAST_T02.update(out)
+
+    def done(tup, verdict, reason=""):
+        out["verdict"], out["reason"] = verdict, reason
+        _LAST_T02.update(out)
+        return tup
+
+    if not pairs:
+        return done((0, 100, True, False), "abstain",
+                    "no text is unique on its page on both sides - nothing to judge")
+    if not pos:
+        # ENOUGH PAIRS TO JUDGE AND NOT ONE OF THEM AT A POSITIVE COLUMN: every line of the
+        # .txt is flat against the margin. That is not a document too short to judge, it is
+        # a document whose indentation is gone, and turning it into an abstain would make
+        # the one fault t02 exists for a silent pass. IT IS CHECKED BEFORE THE COVERAGE
+        # FLOOR for the same reason: flattening does not change which texts are unique, so
+        # a flattened .txt has exactly the coverage it had before - and it must still FAIL
+        # on the ones the floor would otherwise have excused.
+        return done((len(pairs), 0, False, True), "fail",
+                    "every judged line is flat against the margin")
+
+    den = sum(col * col for _x, col in pos)
+    num = sum(x * col for x, col in pos)
+    mid = (num / den) if den > 0 else None
+    out["mid"] = None if mid is None else round(mid, 3)
+    if not mid or not (POS_MID_MIN <= mid <= POS_MID_MAX):
+        return done((len(pairs), 0, True, False), "abstain",
+                    "the ruler collapsed (mid %s outside 2-20 pt)"
+                    % (None if mid is None else round(mid, 2)))
+
+    good = sum(1 for x, col in pairs
+               if abs(col - round(x / mid))
+               <= max(POS_TOLERANCE, POS_DRIFT * round(x / mid)))
+    share = round(100.0 * good / len(pairs))
+    out["share"] = share
+    _LAST_T02.update(out)
+    if len(pairs) < 3:
+        return done((len(pairs), share, True, False), "abstain",
+                    "fewer than 3 pairs - too little to judge")
+    if share < 90:
+        # A FAIL IS A FAIL WHATEVER THE COVERAGE. Withholding this would hide a defect the
+        # check has already seen on the lines it did read.
+        return done((len(pairs), share, False, True), "fail",
+                    "%d of %d identity-grade pairs sit off their drawn x"
+                    % (len(pairs) - good, len(pairs)))
+    if cov < COVERAGE_MIN:
+        # THE FALSE PASS THIS FLOOR EXISTS FOR. The pairs agree, but they are a corner of
+        # the page, and a PASS would claim the whole of it.
+        return done((len(pairs), share, True, False), "abstain",
+                    "measured %.1f %% of the page's drawn cells, below the %.0f %% floor "
+                    "- a pass here would speak for too little of the document"
+                    % (cov, COVERAGE_MIN))
+    return done((len(pairs), share, True, True), "pass")
+
+
 def compare(src_pdf, txt_path):
     """Every check, as {id: (source_value, txt_value, passed, applicable)}."""
     truth_text, truth_stats = glyph_truth(src_pdf)
@@ -1415,70 +1636,32 @@ def compare(src_pdf, txt_path):
     # Self-calibrating: the character width is derived from the pairs themselves, so the
     # check does not depend on the engine's choice of ruler, only on whether one ruler
     # explains every line. Columns that drift will not fit one.
-    # THE DRAWN OBJECT IS A CELL, NOT A LINE AND NOT A SPAN.
-    # b8447c4a writes a table row on ONE .txt line, so a drawn cell no longer starts its
-    # own .txt line - and the drawn side has to be the object the .txt side now carries a
-    # piece for. _src_runs() is spans (a cell set in two faces is two of them); the drawn
-    # LINE is the cell. Measured 5 Dec over the corpus, 244 documents, same .txt, same
-    # process: pairs 15,996 -> 16,259, documents judged 228 -> 229, fails 0 -> 0, order
-    # inversions 2 -> 0, and the pairs whose key names a text drawn at two or more
-    # different x fall from 122 to 85 (of those, wrong against a ruler fitted on the
-    # unambiguous pairs alone: 21 -> 5).
+    #
+    # THE PAIRING IS AN IDENTITY, AND THE SCORE IS REPORTED WITH THE COVERAGE IT WAS
+    # TAKEN ON. The shipped pairing matched a drawn cell to a .txt line through
+    # by_text[key].pop(0), which is a FIFO: where a text occurs k times on the page - a
+    # column of "m", a table of "1"s, a repeated header - the pair carries one occurrence's
+    # x and another occurrence's column and nothing can tell. _unique_pairs keeps only
+    # texts that occur EXACTLY ONCE on the page on both sides, so every pair it produces is
+    # the same object on the two sides. That is a smaller population, and on some documents
+    # it is a small enough corner of the page that a PASS would be a false pass - so a
+    # document below COVERAGE_MIN abstains instead of passing. See _t02_position and
+    # COVERAGE_MIN for the measurement behind both.
+    #
+    # The drawn object is still the CELL (_src_pages' lines), not the span: b8447c4a writes
+    # a table row on ONE .txt line, so the object the .txt carries a piece for is the cell.
+    # Measured 5 Dec over the corpus, 244 documents, same .txt, same process: pairing cells
+    # judges 228 documents, pairing spans judges 225, and the three the cell pairing can
+    # judge are documents the span pairing abstains on for a reason that is not position
+    # (a cell set in two faces is two spans with two different texts, so neither is unique).
     pages = _src_pages(src_pdf)
-    mid, pairs = _ruler(_src_cells(pages), lines)
-    if len(pairs) >= 3:
-        if mid:
-            # THE TOLERANCE IS PROPORTIONAL TO THE COLUMN, BECAUSE THE ERROR IS.
-            #
-            # The check asks whether one character width explains every line: col should be
-            # round(x / mid). A PROPORTIONAL font has no single character width, so `mid` is an
-            # estimate and the writer's own width is a different estimate. If they disagree by a
-            # relative amount e, then col_actual = col_expected * (1 + e) - the error grows with
-            # the column, which is why a flat tolerance of 2 characters passed lines near the left
-            # margin and failed the same document's right-aligned running heads by 3 and 4.
-            # Measured 19 Nov on the 15 failing documents: 58_header_rule_footer_rule has passing
-            # lines at x=56 and failing ones at x=423 and x=503, off by exactly 3.
-            #
-            # So the tolerance is max(POS_TOLERANCE, POS_DRIFT * col). 8 % is the point where a
-            # document whose lines all sit on one ruler still passes and a document whose columns
-            # genuinely disagree does not; it is a bound on how far two estimates of a quantity
-            # that does not exist may differ, not a fitted number.
-            #
-            # AND A RULER THAT DOES NOT FIT AT ALL IS NOT A FAILING DOCUMENT. 041122 and
-            # 332_bom_on_drawing come back with mid = 1.002 and 3.907 and residuals of 71 % and
-            # 82 %: the fit itself collapsed, so the check is not measuring position, it is
-            # measuring its own failure to calibrate. Those abstain. A check that cannot judge a
-            # document must say so rather than charge it - the same reason "too few lines to fit a
-            # ruler" abstains rather than fails.
-            # ABSTAIN ONLY WHEN THE RULER ITSELF IS IMPLAUSIBLE, NOT WHEN THE DATA IS BAD.
-            # The first version abstained whenever the worst residual exceeded 25 %, and that
-            # swallowed a real failure: a .txt whose indents were randomised came back as
-            # "cannot judge" instead of "wrong", which is the check excusing the exact fault it
-            # exists to find. Measured 19 Nov on 310_court_judgment with shuffled indents.
-            #
-            # A character width is a physical quantity. Body text is 2 to 20 pt per character;
-            # anything outside that is a fit that collapsed on degenerate pairs (041122 returns
-            # mid = 1.002 with residuals over 1300 %). Inside that range, a ruler that does not
-            # explain the lines means the lines are in the wrong place, and that is a failure.
-            if not (POS_MID_MIN <= mid <= POS_MID_MAX):
-                c["t02_position"] = (len(pairs), 0, True, False)
-            else:
-                good = sum(1 for x, col in pairs
-                           if abs(col - round(x / mid))
-                           <= max(POS_TOLERANCE, POS_DRIFT * round(x / mid)))
-                share = round(100.0 * good / len(pairs))
-                c["t02_position"] = (len(pairs), share, share >= 90, True)
-        else:
-            # Enough pairs to judge and not one of them at a positive column: every line
-            # of the .txt is flat against the margin. That is not a document too short to
-            # judge, it is a document whose indentation is gone, and the original check
-            # failed it here. Refactoring this into an abstain would have turned the one
-            # fault t02 exists for into a silent pass.
-            c["t02_position"] = (len(pairs), 0, False, True)
-    else:
-        # Too few lines to fit a ruler. Nothing to say, so say nothing rather than fail
-        # a document for being short.
-        c["t02_position"] = (len(pairs), 100, True, False)
+    # t08_line_order and t13_amount_columns both need a column ruler, and they have always
+    # taken it from this fit. It is kept exactly as it was - fitted on the shipped pairing
+    # over the drawn cells - so that replacing t02's pairing moves t02 and nothing else.
+    # t02 fits its OWN ruler, on the identity-grade pairs alone: that is the ruler its score
+    # is a share of, and it is reported as _LAST_T02["mid"].
+    mid, _ruler_pairs = _ruler(_src_cells(pages), lines)
+    c["t02_position"] = _t02_position(pages, lines)
 
     # ---- t03 symbols -------------------------------------------------------
     # Only characters above ASCII, and now only the ones the page DRAWS: the set comes
@@ -2048,6 +2231,16 @@ def main(argv):
     for cid in failed:
         s, t, _ok, _a = checks[cid]
         print("    %-26s source=%-10s txt=%s" % (cid, s, t))
+    # AN ABSTENTION IS SAID OUT LOUD, AND SO IS THE COVERAGE IT WAS TAKEN ON.
+    # t02 abstaining because it could see only a corner of the page is a fact about this
+    # document, and a run that reported only the failures would let it read as a document
+    # with nothing wrong - the same shape of silence the counts on the line above exist to
+    # prevent. Every t02 abstention is printed, with its reason; a PASS is not printed
+    # because the line above already carries it.
+    if _LAST_T02 and _LAST_T02.get("verdict") == "abstain":
+        print("    %-26s ABSTAINED (coverage %.1f %%, %d pairs): %s"
+              % ("t02_position", _LAST_T02.get("coverage_pct") or 0.0,
+                 _LAST_T02.get("pairs") or 0, _LAST_T02.get("reason", "")))
 
     if "--json" in argv:
         # The same shape verify_google.py writes, down to the key names. record.py,
@@ -2088,6 +2281,13 @@ def main(argv):
                 # say how many of those it contains is a score with a silent denominator.
                 "applicability": {cid: bool(checks[cid][3]) for cid in CHECKS},
                 "glyph_truth": dict(_LAST_TRUTH),
+                # t02 BESIDE ITS TUPLE, NOT INSIDE IT. The check's own entry above stays
+                # (pairs, share, ok, applicable) - four values, the shape every caller and
+                # test unpacks - and this carries what a share cannot: how much of the
+                # page those pairs were drawn from, the fitted ruler, and the verdict with
+                # its reason. Without the coverage a PASS on 3 pairs of 200 cells and a
+                # PASS on 400 pairs of 420 cells are the same row.
+                "t02": dict(_LAST_T02),
             }, f, indent=2)
 
     return 0 if not failed else 1

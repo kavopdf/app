@@ -35,13 +35,42 @@ WHAT IT ASSERTS
   check: turning it into an abstain would make the one fault t02 exists for a silent pass.)
   No pairs at all, or a ruler that collapses outside 2-20 pt, is an abstention.
 
+THE COVERAGE FLOOR - A DOCUMENT THAT WAS NOT MEASURED DOES NOT PASS
+  An identity pairing buys soundness and pays for it in population: on a page whose text
+  repeats, few texts are unique, and the share is then computed over a corner of the page.
+  Measured on this corpus, that corner was sometimes 1.5 % of the document's drawn spans
+  (eq-display-02, 3 pairs) and 11.6 % (360_restaurant_menu, 8 pairs) - and both came back
+  PASS. A check that examines one line in sixty and reports PASS is not a weak check, it is
+  a false pass, and a false pass is worse than no check at all.
+
+  So a document whose coverage is below COVERAGE_MIN ABSTAINS instead of passing.
+
+  THE NUMBER IS THE CORPUS'S OWN TENTH PERCENTILE, NOT A PREFERENCE. Coverage over the 244
+  documents runs p10 22.2 %, median 74.3 %, p90 95.7 % (all 244; 27.9 / 75.0 / 95.7 over
+  the 236 that carry any text). The bottom decile is where this check stops describing the
+  page and starts describing a corner of it, so the floor is set there: 22.2 rounded down
+  to 22, so that a document sitting exactly on the decile is not excluded by rounding.
+
+  IT CAN ONLY WITHHOLD A PASS. A document whose pairs DISAGREE (share below the 90 % bar)
+  fails whatever its coverage - abstaining there would hide a defect the check has already
+  seen, which is the same false pass in the other direction. The flat arm is checked before
+  the floor for the same reason: flattening does not change which texts are unique, so a
+  flattened .txt keeps the coverage it had, and it must still FAIL.
+
 MEASURED, 244-document corpus, engine at HEAD (row format, b8447c4a):
-  real .txt          225 pass / 0 fail / 19 abstain   (shipped t02: 228 / 0 / 16)
-  median coverage    75 % of drawn spans; p10 29 %
-  flat (indent gone) 223 of 236 destroyed files fail  (shipped: 223)
-  rand indents       206 of 236 fail                  (shipped: 215)
-  columns permuted   106 of 124 fail                  (shipped: 110)
-  every indent +7    207 of 236 fail                  (shipped: 205)
+  reference reader (spans, this file's src_pages):
+    real .txt        225 pass / 0 fail / 19 abstain      (shipped t02: 229 / 0 / 15)
+    coverage         p10 22.2 / median 74.3 / p90 95.7
+    with the floor   212 pass / 0 fail / 32 abstain      (13 of the 225 passes fall below 22 %)
+  integrated reader (verify_txt's own drawn CELLS - the object the .txt writes a piece for):
+    real .txt        228 pass / 0 fail / 16 abstain
+    coverage         p10 28.3 / median 75.9 / p90 95.8
+    with the floor   219 pass / 0 fail / 25 abstain      (9 of the 228 passes fall below 22 %)
+  falsifiability, integrated reader, 244 documents:
+    flat (indent gone) 233 fail / 11 abstain / 0 pass
+    rand indents       224 fail / 20 abstain / 0 pass
+    every indent +7    212 fail / 20 abstain / 12 pass  (a uniform shift is partly absorbed
+                        by a ruler fitted on the shifted pairs - pre-existing, not new)
 """
 import re
 import sys
@@ -50,6 +79,11 @@ POS_TOLERANCE = 2
 POS_DRIFT = 0.08
 POS_MID_MIN, POS_MID_MAX = 2.0, 20.0
 ROW_TOL = 3.0
+
+# The share of the document's drawn spans a pass has to be measured on. Derived, not chosen:
+# the corpus's tenth percentile of coverage is 22.2 %, and the floor is set there. See the
+# docstring for the distribution and for why it can only withhold a PASS, never a FAIL.
+COVERAGE_MIN = 22.0
 
 
 def _rtl():
@@ -181,7 +215,8 @@ def t02_position_unique(pdf, txt):
     pos = [(x, c) for x, c in pairs if c > 0]
     cov = round(100.0 * len(pairs) / n_src, 1) if n_src else 0.0
     out = {"pairs": len(pairs), "share": 100, "mid": None,
-           "coverage_pct": cov, "verdict": "abstain", "reason": ""}
+           "coverage_pct": cov, "coverage_min": COVERAGE_MIN,
+           "verdict": "abstain", "reason": ""}
 
     if not pairs:
         out["reason"] = "no text is unique on its page on both sides - nothing to judge"
@@ -206,10 +241,22 @@ def t02_position_unique(pdf, txt):
     if len(pairs) < 3:
         out["reason"] = "fewer than 3 pairs - too little to judge"
         return out
-    out["verdict"] = "pass" if share >= 90 else "fail"
-    if out["verdict"] == "fail":
+    if share < 90:
+        # A FAIL IS A FAIL WHATEVER THE COVERAGE - the pairs that were read disagree, and
+        # withholding that would hide a defect the check has already seen.
+        out["verdict"] = "fail"
         out["reason"] = "%d of %d identity-grade pairs sit off their drawn x" % (
             len(pairs) - good, len(pairs))
+        return out
+    if cov < COVERAGE_MIN:
+        # THE FALSE PASS THE FLOOR EXISTS FOR: the pairs agree, but they are a corner of
+        # the page, and a PASS would claim the whole of it.
+        out["verdict"] = "abstain"
+        out["reason"] = ("measured %.1f %% of the page's drawn spans, below the %.0f %% "
+                         "floor - a pass here would speak for too little of the document"
+                         % (cov, COVERAGE_MIN))
+        return out
+    out["verdict"] = "pass"
     return out
 
 
