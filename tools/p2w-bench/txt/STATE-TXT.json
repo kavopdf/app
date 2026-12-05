@@ -1,10 +1,12 @@
 {
  "scored": 244,
- "clean": 227,
+ "clean": 219,
  "failing": 17,
- "pct": 93.0,
+ "pct": 89.8,
  "docx_rank_sha": "7eef7ca9bf0e124d",
  "at": "2026-12-04 18:22",
  "docx_moved_during_txt": false,
- "engine": "6d0837dafa7d83c0"
+ "engine": "6d0837dafa7d83c0",
+ "not_measured": 8,
+ "note": "recomputed from RANKING-TXT.csv on 2026-12-05; the stored 227 counted the 8 zero-applicable documents as clean"
 }
