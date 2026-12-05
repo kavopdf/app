@@ -341,3 +341,58 @@ built on top of that has had to be retracted. That is the honest state of #2.
 
 Tree at HEAD. No engine change landed. This is a `PdfToWord` geometry question and it needs the
 full-corpus regression, which does not fit a 300-second call.
+
+## THE GUTTER IS IN THE WRONG PLACE - measured, and this is the real cause of #2
+
+Instrumented the G566 loop to print the gutter it was actually given:
+
+    [G566] gutter=372.55045  paras=55  rightLines=2  aligned=1
+       para right=1 firstX=438.9592
+       para right=1 firstX=535.0866
+
+**The page's right column sits at x=306. The gutter is at 372.55.** So every one of the twenty
+right-column lines is BELOW the gutter, `sideLines(p, gutter, true)` classifies all of them as
+left-hand, and the only two lines above it are outliers at 438.9 and 535.1.
+
+Distinct line x values on this page are 48, 306, 439, 535. The widest gap is 306 -> 439 = 133 pt, so
+the old rule put the gutter at their midpoint, 372.5. It picked the widest gap, and the widest gap
+was not the column gutter - it was the space between the right column and an outlier.
+
+That single number explains everything measured before it:
+
+    rightLines = 2                  because only 438.9 and 535.1 are above 372.55
+    G547 sameEdge=1 of 2            because there are only 2 lines to judge
+    G566 aligned=1 of 2             same
+    G545 rp=2                       because only 2 paragraphs hold a "right" line
+    reorder never builds            because there is nothing to split into columns
+
+## A fix was tried and it also failed
+
+The gutter rule was replaced with a balanced split - score each candidate gap by the smaller of its
+two sides, so a wide gap with nothing beyond it scores zero. Build succeeded, ran four documents:
+
+    journal-2col-with-footnotes      STILL 9, 9, 9, 9, 9, 57, 9, 57
+    66_two_col_footnotes_bottom      STILL 10, 10, 10, 10, 57, 10, 57
+    361_product_catalogue_grid       still a grid (correct)
+    61_two_col_abstract_spanning     unchanged
+
+So moving the gutter is necessary but not sufficient - something downstream still refuses or still
+emits interleaved output. Reverted.
+
+## What is now known for certain, after seven attempts
+
+    the gutter is at 372.55 and must be at ~177 for this page    MEASURED
+    moving it alone does not change the output                   MEASURED
+    G545, G547, G549, G566 all measured; all refuse on 2 lines    MEASURED
+    the reorder never builds a single piece                      MEASURED
+    lineX carries the right column correctly                     MEASURED
+    the widest gap is not the gutter when the page has outliers  MEASURED
+
+Two changes are therefore needed together, and each alone is a no-op: the gutter must be placed
+correctly AND the guards must be evaluated on the lines that then qualify. Every attempt so far
+changed one of the two.
+
+## Status
+
+Tree at HEAD, engine untouched, no engine change landed. This is a `PdfToWord`/`TxtWriter` geometry
+change needing the full-corpus regression.
