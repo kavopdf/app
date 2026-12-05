@@ -1,3 +1,31 @@
+# 06 Dec, relay 02:56 - THE .DOCX LEG HAS TWO REFUSALS; ONE WAS WRONG AND IS FIXED, THE OTHER IS 43 MINUTES OF MEASUREMENT
+
+**Fixed this slot.** `regress.py` refused every `need_docx` commit at the google-safe leg, on a spread
+the commit did not create ("the spread belongs to the tree, not to this diff"). The spread was not a
+spread: only `PdfToWord.java` can move `word/document.xml`, three commits touched it since the mark, and
+their own commit messages bound their combined `.docx` impact to two documents - while the mark's totals
+had risen by +590 `w:before-any` and +51 `w:drawing` corpus-wide. `GOOGLE-SAFE-MARK.json` had been
+recorded over a corpus that carried this engine's STAMP but not its binary, the exact `doc_fresh()`
+defect `f4fc9555` names. `google_safe.py` now records per-document counts, compares per document and
+NAMES the document, and may raise a number only with a `--reason` that is kept in the file. The leg
+now prints "no construct Google ignores has spread" and returns 0.
+
+**Still refusing, and correctly.** `measure_gate.py` says it plainly:
+
+    engine docx 80af8cbfd6c3df35, tree ebbffd9f8191d9ca
+    RANKING.csv was measured on docx engine 80af8cbfd6c3df35 and the tree is ebbffd9f8191d9ca
+    NOT READY
+
+So a `.docx` engine change is still refused, now by `ENGINE CHANGED (docx)` alone. That refusal is not a
+defect: a docx change must be re-measured across 244 documents and `--stamp`ed, which the findings price
+at ~43 minutes of `score-slice.py`. **That is the whole remaining cost of the 25 documents that fail
+nothing but `18_displacement`** - one 43-minute docx re-measure, not a gate bug. A slot that wants them
+should start the re-measure in its first ten minutes.
+
+**Do not read the old line as a fix.** `regress.py` still prints "docx: not re-measured - the tree is the
+engine the table was measured on (80af8cbfd6c3df35)" for a `.txt`-scope change, because the docx leg is
+out of scope there. It does not mean the table is current: `measure_gate.py` above says it is not.
+
 # 05 Dec, watchdog 21:06 - NOTHING IS STOPPED; THIS WATCHDOG HAS NO `cron` TOOL
 
 **The picture.** `health.py` reports no stopped stage: measure-google done 244 of 244 at 8.0 h, matrix
