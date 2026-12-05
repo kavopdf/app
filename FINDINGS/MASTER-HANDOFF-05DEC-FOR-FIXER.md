@@ -10,9 +10,35 @@ Everything below is measured. Nothing here is a proposal. Written 05 Dec after a
     cause: ConvertAll does not run OCR; it reads `<name>.ocr.json` beside the PDF. No sidecar had
            ever been written for 8 scan documents, so the engine wrote a zero-byte file and
            reported images=0, which read as "no images" but meant "OCR never ran".
-    fix:   pip install rapidocr_onnxruntime
-           python3 tools/p2w-bench/ocr-sidecar.py <corpus>
-    wired: tools/p2w-bench/pod-prep.sh now runs ocr-sidecar.py BEFORE corpus-slice.py, non-fatally.
+    engine: TESSERACT, not rapidocr. Switched 05 Dec after measuring both on the 8 scans:
+               rapidocr 120 dpi            273 words  13 joined  footer 0/4
+               tesseract + tessdata_fast   364 words   9 joined  footer 4/4
+               tesseract + tessdata_best   722 words   0 joined  footer 4/4
+             Tesseract is also faster (8.44 s/page against 14.86) and has no bad_alloc at 150 dpi
+             where rapidocr crashed 4 of 8 on this 2 GB pod. `tessdata_best`, not `_fast`: the fast
+             model reads "This is @" and "condition," where the best model reads "This is a" and
+             "condition.".
+    wired: tools/p2w-bench/pod-prep.sh installs tesserocr, fetches tessdata_best into
+           $TESSDATA (default /scratch/work/tessdata), then runs ocr-sidecar.py BEFORE
+           corpus-slice.py, non-fatally, with every failure named.
+    do NOT: pip install rapidocr_onnxruntime. It is no longer used by the sidecar.
+
+**1b. Two OCR defects are OPEN - both single-character level, both with every lever tested.**
+
+    `Phase Il`      the page says `Phase II`; OCR reads a capital I as a lowercase l.
+                    Tested: tessdata_fast and _best both do it; tessedit_enable_doc_dict=1 no;
+                    language_model_ngram_on=1 no; dpi 150 Il, dpi 200 II, dpi 300/400/600 Il.
+                    200 working while 300 and 600 do not is a coin flip, not a fix. Do not adopt
+                    200 dpi for every page to win one character - it costs resolution everywhere.
+                    FINDINGS/OCR-FINAL-STATE-TWO-ITEMS-OPEN-05DEC-agent.md
+
+    signature junk  the hand-drawn signature produces two junk lines (`i` and `~` with tessdata_best,
+                    `oa` and `Tt` with _fast - so it is not a fixed string).
+                    A confidence filter was tested and REJECTED: AllWordConfidences() returns 93
+                    values against 91 words (not aligned) and the GSTIN 27ABLFS4821K1Z9 scores 36,
+                    so any threshold that removes the junk deletes a real identifier.
+                    The correct fix is the drawn-path work in #3 below: decide whether a stroke is
+                    a signature or a character BEFORE OCR reads it.
 
 **2. The commit gate cannot be bypassed any more.**
 
