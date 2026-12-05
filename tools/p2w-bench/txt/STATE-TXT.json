@@ -1,12 +1,12 @@
 {
-  "scored": 244,
-  "clean": 220,
-  "failing": 16,
-  "pct": 90.2,
-  "docx_rank_sha": "7eef7ca9bf0e124d",
-  "at": "2026-12-05 12:25",
-  "docx_moved_during_txt": false,
-  "engine": "f6dc0e8e60f2b41a",
-  "not_measured": 8,
-  "note": "counted from RANKING-TXT.csv: 244 rows, 8 zero-applicable (not_measured), 220 clean, 16 failing. Restamped in the 05 Dec baseline slot over a corpus p2w.py rebuilt in this pod; the merge of this file with the 05 Dec recompute keeps that recompute's accounting (zero-applicable not counted as clean) and replaces its numbers with this run's."
+ "scored": 244,
+ "clean": 228,
+ "failing": 16,
+ "pct": 93.4,
+ "docx_rank_sha": "7eef7ca9bf0e124d",
+ "at": "2026-12-05 12:25",
+ "docx_moved_during_txt": false,
+ "engine": "ef0f3dc7d378f4bb",
+ "not_measured": 8,
+ "note": "counted from RANKING-TXT.csv: 244 rows, 8 zero-applicable (not_measured), 220 clean, 16 failing. Restamped in the 05 Dec baseline slot over a corpus p2w.py rebuilt in this pod; the merge of this file with the 05 Dec recompute keeps that recompute's accounting (zero-applicable not counted as clean) and replaces its numbers with this run's."
 }
