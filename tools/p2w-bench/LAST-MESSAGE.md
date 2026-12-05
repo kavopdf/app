@@ -1,12 +1,8 @@
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 01:27 → running IST · 6 min**
+**06 Dec 2026 · slot 02:12 → running IST · 5 min**
 
-> **No document moved, and the run did not fail: it fixed the gate that was refusing the .docx leg.**
-> `google_safe.py` now refuses the DIFF by document name instead of refusing the tree on a mark that
-> was measured on a corpus carrying this engine's stamp but not its binary. Landed, pushed, and the
-> leg now answers "no construct Google ignores has spread". The remaining .docx refusal is a 43-minute
-> re-measure, not a defect - `measure_gate.py` says so in one line.
+> No change was kept this run. The numbers below say what was tried.
 
 ## Clean count
 
@@ -41,13 +37,11 @@
 | Working on | `-` - taken from the pending list (59 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 02:15 | **kept** | 0/244 | `google_safe.py` + `GOOGLE-SAFE-MARK.json`. The .docx leg refused every `need_docx` commit on a spread "the tree, not this diff" created. The spread is not a spread: only `PdfToWord.java` can move `word/document.xml`, three commits touched it since the mark, and their own messages bound their combined .docx impact to **2 documents** - while the mark's totals had risen **+590 w:before-any** and **+51 w:drawing** corpus-wide. Those two documents hold **2732** before-gaps today and the most `5f025c38` could have added is **~210**: **380 before-gaps are unproducible**, and `w:drawing` rose **+51** while the two documents rose **+108**, so **57 drawings vanished** with no commit able to remove them. The mark was measured on a corpus with this engine's STAMP and not its binary - the `doc_fresh()` defect `f4fc9555` names. Fixed by recording per-document counts, refusing per document and naming it, and allowing a raise only with a `--reason` kept in the file. |
-
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > **The gate was the work, and it was measured before it was changed.**
 >
@@ -91,9 +85,8 @@
 > full gate verification in it; a 25-minute block would have bought nothing that the per-document
 > attribution did not already prove by arithmetic. That is the trade the brief asks to be stated with
 > its number, and this is it.
-
-### The run before this one said
-
+>
+>
 > Two queue items were worked, one landed.
 >
 > **#3 drawn marks - LANDED.** The previous run built it and the gate refused it on one check:
@@ -203,7 +196,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2.0 h ago** |
+| Measured | **2.7 h ago** |
 | Scored | **241** of 244 |
 | Clean - every applicable check passes | **221** (91.7%) |
 | Failing at least one check | **20** |
@@ -218,10 +211,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 01:27 → running · 6 min |
+| Slot window | 02:12 → running · 5 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 27 |
-| Silences over 2 min | 0 |
+| Tool beats | 8 |
+| Longest silence | **3.0 min** — from 02:12:07, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -229,15 +223,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#########` |
-| measure or build - a conversion, screen or compile writes no beacon | **0 min** | `###` |
-| other - not attributed to a tool | **2 min** | `#########` |
-
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
-
-- `relay: classpick + pending`
-- `relay: re-marking google-safe with the stale-mark proof on the record`
-- `relay: writing the report`
+| setup - claim, housekeeping, reading the gate | **3 min** | `#############` |
+| build - compiling the engine | **2 min** | `#########` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -250,7 +237,7 @@ The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 111 item(s) you can close - run pending.py and take them in its order before the class below. gate: give GOOGLE-SAFE-MARK.json per-document carrier counts, then attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three PdfToWord commits (5f025c38, f4fc9555, 2f2def0e) added after the 04 Dec mark - no commit can pass until it is attributed or fixed
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 112 item(s) you can close - run pending.py and take them in its order before the class below. gate: give GOOGLE-SAFE-MARK.json per-document carrier counts, then attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three PdfToWord commits (5f025c38, f4fc9555, 2f2def0e) added after the 04 Dec mark - no commit can pass until it is attributed or fixed
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

@@ -7421,3 +7421,7 @@
 {"t": 1796507860.5090396, "ist": "03:27:40", "ev": "beat", "d": "corpus-slice: 10 of 24 converted"}
 {"t": 1796507878.7752252, "ist": "03:27:58", "ev": "beat", "d": "corpus-slice: 20 of 24 converted"}
 {"t": 1796507878.9496133, "ist": "03:27:58", "ev": "beat", "d": "corpus-slice: 24 of 24 converted"}
+{"t": 1796507890.0385134, "ist": "03:28:10", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1796507890.1621919, "ist": "03:28:10", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796507890.26098, "ist": "03:28:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796507893.9176555, "ist": "03:28:13", "ev": "beat", "d": "classrow.py: refreshing the class file"}
