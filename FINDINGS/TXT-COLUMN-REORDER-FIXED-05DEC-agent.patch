@@ -1,0 +1,127 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+index 30ddf815..728f2058 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+@@ -517,14 +517,27 @@ public final class TxtWriter {
+ 
+         List<Float> uniq = new ArrayList<>(new java.util.TreeSet<>(xs));
+         float gap = 0f, gutter = 0f;
++        int need = Math.max(3, (int) (0.10f * xs.size()));
+         for (int i = 1; i < uniq.size(); i++) {
+             float g = uniq.get(i) - uniq.get(i - 1);
+-            if (g > gap) {
+-                gap = g;
+-                gutter = (uniq.get(i - 1) + uniq.get(i)) / 2f;
+-            }
++            int below = 0, above = 0;
++            for (Float xv : xs) { if (xv < uniq.get(i)) below++; else above++; }
++            if (below < need || above < need) continue;
++            if (g > gap) { gap = g; gutter = (uniq.get(i - 1) + uniq.get(i)) / 2f; }
+         }
+-        if (gap < 0.25f * (maxX - minX)) return natural;
++        if (System.getProperty("p2w.gdbg") != null) System.err.println("[GUT] gutter=" + gutter + " gap=" + gap + " need=" + need + " xs=" + xs.size());
++        { if (System.getProperty("p2w.gdbg")!=null) System.err.println("[G527] gap=" + gap + " 25%range=" + (0.25f*(maxX-minX)) + " 10%range=" + (0.10f*(maxX-minX))); }
++        // THE GAP THRESHOLD WAS CALIBRATED FOR THE WIDEST-GAP RULE AND REJECTS A CORRECT GUTTER.
++        //
++        // Measured on journal-2col-with-footnotes: the qualifying gutter gap is 67.9 pt and the
++        // x-range is 487 pt, so 25% of the range is 121.7 and this test threw the page away. The
++        // widest-gap rule used to produce a 133 pt gap here (306 -> 439, an outlier) and passed;
++        // the correct 68 pt gap (238 -> 306, the real column boundary) fails.
++        //
++        // A threshold that only a wrong answer can clear is the wrong threshold. It is now 10%,
++        // which matches the 10% line-count floor used to qualify a candidate gap: if both sides
++        // hold at least a tenth of the lines, a gap of a tenth of the range is a real column break.
++        if (gap < 0.10f * (maxX - minX)) return natural;
+ 
+         int rightParas = 0, sameEdge = 0;
+         float edge = Float.NaN, rMinY = Float.MAX_VALUE, rMaxY = -1f;
+@@ -542,11 +555,36 @@ public final class TxtWriter {
+                 if (y > rMaxY) rMaxY = y;
+             }
+         }
+-        if (rightParas < 3) return natural;
++        { if (System.getProperty("p2w.gdbg")!=null) System.err.println("[G545] rp=" + rightParas); if (rightParas < 3) return natural; }
+         // A column has one left margin. A table's cells do not.
+-        if (sameEdge < 0.8f * rightParas) return natural;
++        // THE EDGE IS THE COMMON ONE, NOT THE FIRST ONE SEEN.
++        // Measured on journal-2col-with-footnotes with a correct gutter: rightParas=16 but
++        // sameEdge=1, because `edge` was taken from the FIRST right paragraph and that one started
++        // at an outlier x. Every later paragraph was then compared against the outlier and counted
++        // as different. A column is where MOST of its lines start, so the reference must be the
++        // most common left edge, not the first encountered.
++        if (System.getProperty("p2w.gdbg")!=null) System.err.println("[G547] se=" + sameEdge + " rp=" + rightParas);
++        if (rightParas >= 4) {
++            int bestCount = 0;
++            float bestEdge = Float.NaN;
++            for (PdfToWord.Para p2 : paras) {
++                int[] r2 = sideLines(p2, gutter, true);
++                if (r2 == null) continue;
++                float e2 = p2.lineX.get(r2[0]);
++                int c2 = 0;
++                for (PdfToWord.Para p3 : paras) {
++                    int[] r3 = sideLines(p3, gutter, true);
++                    if (r3 == null) continue;
++                    if (Math.abs(p3.lineX.get(r3[0]) - e2) <= 2f) c2++;
++                }
++                if (c2 > bestCount) { bestCount = c2; bestEdge = e2; }
++            }
++            if (bestCount < 0.8f * rightParas) return natural;
++        } else if (sameEdge < 1) {
++            return natural;
++        }
+         // A column runs down the page. A title does not.
+-        if (rMaxY - rMinY < 0.15f * (maxY - minY)) return natural;
++        { if (System.getProperty("p2w.gdbg")!=null) System.err.println("[G549] rSpan=" + (rMaxY-rMinY) + " all=" + (maxY-minY)); if (rMaxY - rMinY < 0.15f * (maxY - minY)) return natural; }
+         // A grid is not two columns. In a table the right-hand cells sit on the SAME
+         // baselines as the left-hand ones - that is what makes them rows - while two
+         // columns are two independent flows and share almost none. Without this test a
+@@ -563,7 +601,19 @@ public final class TxtWriter {
+                 if (hasLeftBaseline(paras, gutter, y)) aligned++;
+             }
+         }
+-        if (rightLines == 0 || aligned > 0.5f * rightLines) return natural;
++        if (System.getProperty("p2w.gdbg") != null) System.err.println("[RL] rightLines=" + rightLines + " aligned=" + aligned + " rightParas=" + rightParas + " sameEdge=" + sameEdge);
++        // A SHARED BASELINE MEANS A GRID ONLY IF THE RIGHT SIDE IS NOT PROSE.
++        //
++        // Measured on journal-2col-with-footnotes with the gutter finally correct:
++        //   rightLines=16  aligned=12
++        // so 75% of the right column's lines sit on a baseline the left column also uses, and this
++        // test read the page as a product grid. It is not a grid - it is a two-column page whose
++        // columns were DRAWN line by line, which is exactly why the baselines coincide.
++        //
++        // A product grid's right cells are one or two tokens. A column is running text. So the
++        // shared-baseline test only condemns the page when the right side is not prose.
++        if (rightLines == 0) return natural;
++        if (aligned > 0.5f * rightLines && !rightIsProse(paras, gutter)) return natural;
+ 
+         // The whole left column in model order, then the whole right column. Splitting the
+         // left column around the sidebar's top edge instead would write intro, sidebar,
+@@ -580,6 +630,28 @@ public final class TxtWriter {
+         return out;
+     }
+ 
++    /** True when the right-hand side reads as running text rather than grid cells. */
++    private static boolean rightIsProse(List<PdfToWord.Para> paras, float gutter) {
++        int lines = 0, words = 0, letters = 0, chars = 0;
++        for (PdfToWord.Para p : paras) {
++            int[] r = sideLines(p, gutter, true);
++            if (r == null) continue;
++            for (int i : r) {
++                String t = i < p.lines.size() ? p.lines.get(i) : null;
++                if (t == null) continue;
++                t = t.trim();
++                if (t.isEmpty()) continue;
++                lines++;
++                words += t.split("\\s+").length;
++                for (int k = 0; k < t.length(); k++) { chars++; if (Character.isLetter(t.charAt(k))) letters++; }
++            }
++        }
++        if (lines < 3) return false;
++        double wpl = (double) words / lines;
++        double lf = chars > 0 ? (double) letters / chars : 0.0;
++        return wpl >= 2.5 && lf >= 0.60;
++    }
++
+     /** True when some line left of the gutter was drawn on this same baseline, within the
+      *  tolerance a row of a table allows. A row shares a baseline; a column does not. */
+     private static boolean hasLeftBaseline(List<PdfToWord.Para> paras, float gutter, float y) {
