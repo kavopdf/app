@@ -1,22 +1,5 @@
 [
  {
-  "agents": [
-   "18_dA:measured-history-01",
-   "18_dB:guard-predicate-01"
-  ],
-  "attempts": 2,
-  "class": "t06_encoding",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": null,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "05:30",
-  "started_ts": 1796256059.948965,
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "started": "06:01",
   "started_ts": 1796257875.636123,
   "ended": "(never)",
@@ -865,5 +848,17 @@
    ]
   ],
   "ended_how": "killed - slot cleared by a force release"
+ },
+ {
+  "started": "05:18",
+  "started_ts": 1796428104.0940514,
+  "ended": "(never)",
+  "ended_ts": 1796428106.9232621,
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat"
  }
 ]

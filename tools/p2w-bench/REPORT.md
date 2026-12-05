@@ -1,11 +1,11 @@
-# Fixer report - 2026-12-05 04:00
+# Fixer report - 2026-12-05 05:51
 
 ```
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 04:00 → 05:10 IST · 1h 09m**
+**05 Dec 2026 · slot 05:51 → running IST · 2 min**
 
-> **601_fillable_admission_form** improved — 1.00 → 0.00. Corpus ratchet clean across 244 documents.
+> No change was kept this run. The numbers below say what was tried.
 
 ## Clean count
 
@@ -26,8 +26,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 10.8 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **2** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 11.5 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 05:51 vs TIMELINE.jsonl records the claim at 05:18, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **44** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.23%** — mean 6.71 → 7.67 |
 | Regressions | **79** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -38,14 +38,14 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **31** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `t12_word_invention` - taken from the pending list (54 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `t12_word_invention` by hand instead |
+| Working on | `-` - taken from the pending list (51 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 04:44 | **kept** | 2/244 | ZapfDingbats 0x33 (glyph a19, U+2713) in a widget appearance stream reached the .txt as the digit 3; the face names no character in Annex D so the .txt now carries none while the .docx keeps the run. |
+| 05:51 | **lead** | 0/None | re-measured the whole .txt leg on the tree's engine (244 docs, 33 s): 0 newly clean, 0 newly failing, 244 unchanged - so the three t13 regressions are on the CURRENT engine, not stale. Earned the .txt |
 
 ## Why nothing moved, in this run's own words
 
@@ -53,8 +53,6 @@
 
 ### The run before this one said
 
->
->
 > **A change was kept. One document left the failing list and nothing got worse.**
 >
 > `601_fillable_admission_form`'s `.txt` read `3 Class X marksheet`. A ticked checkbox draws its
@@ -124,7 +122,7 @@
 
 | | |
 |:--|:--|
-| Measured | **10.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **11.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **217** (91.9%) |
 | Failing at least one check | **19** |
@@ -139,11 +137,10 @@
 
 | | |
 |:--|:--|
-| Slot window | 04:00 → 05:10 · 1h 09m |
+| Slot window | 05:51 → running · 2 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 74 |
-| Longest silence | **24.2 min** — from 04:46:15, after `lastmessage.py: running report.py for the numbers` |
-| Silences over 2 min | 3 |
+| Tool beats | 5 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -151,17 +148,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **11 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **49 min** | `################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **1 min** | `#` |
-| other - not attributed to a tool | **7 min** | `##` |
-
-The unattributed row is 11 distinct beat(s) that matched no phase. They said:
-
-- `gate check: regress.py --check`
-- `measuring txt after t12 patch`
-- `rebuilding engine from source`
+| report - the report and the chain | **2 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -174,7 +161,7 @@ The unattributed row is 11 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 107 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 105 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

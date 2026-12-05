@@ -2607,20 +2607,9 @@
   ]
  },
  "t12_word_invention": {
-  "attempts": 27,
+  "attempts": 28,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-11-25 18:01",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "verify the scipy install out of process, so the guard stops reporting a working install as"
-    },
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "annotation /Contents hoist has a second, unguarded door in PdfToWord.pageText(): the annotationRuns loop lacks the drawnByAppearance(apDrawn, ...) guard its sibling form-value loop has. Measured 600_r",
-    "total": null
-   },
    {
     "at": "2026-11-25 20:19",
     "changed": {
@@ -2830,22 +2819,36 @@
     "outcome": "kept",
     "reason": "verify_txt.py _src_pages(): FreeText/Stamp annotation lines were appended without a 'by' key; b8447c4a's _src_row_count() sorts every line by l['by'] and raises KeyError, which exits 2 and publishes t",
     "total": 244
+   },
+   {
+    "at": "2026-12-05 04:44",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "p2w: t12 tick is a ZapfDingbats code - and the engine was never rebuilt before it was meas"
+    },
+    "completed": 1,
+    "moved": 2,
+    "outcome": "kept",
+    "reason": "ZapfDingbats 0x33 (glyph a19, U+2713) in a widget appearance stream reached the .txt as the digit 3; the face names no character in Annex D so the .txt now carries none while the .docx keeps the run. ",
+    "total": 244
    }
   ],
   "last": null,
-  "last_engine": "b8447c4a",
-  "last_moved": 1,
+  "last_engine": "f4fc9555",
+  "last_moved": 2,
   "last_total": 244,
   "outcomes": [
    "lead",
    "kept",
+   "kept",
    "kept"
   ],
-  "reason": "verify_txt.py _src_pages(): FreeText/Stamp annotation lines were appended without a 'by' key; b8447c4a's _src_row_count() sorts every line by l['by'] and raises KeyError, which exits 2 and publishes the row as error:rc2. The rect top stands in for the missing baseline. 600_reviewed_invoice_with_annotations 0,0,-1,0,error:rc2 -> 8,8,0,4,- (exactly its 15 Nov baseline row). Engine-independent: the crash happens before the .txt is read. One corpus PDF has a content-bearing annotation, so no other row can reach this path.",
+  "reason": "ZapfDingbats 0x33 (glyph a19, U+2713) in a widget appearance stream reached the .txt as the digit 3; the face names no character in Annex D so the .txt now carries none while the .docx keeps the run. Freshly rebuilt 244-doc corpus: 2 rows changed, both improved, 0 worse; 601_fillable_admission_form now clean, Account_Opening_Form still fails its pre-existing t06/t09.",
   "reasons": [
    "glyph-claiming patch: t12 PASS on all 3 failing docs (verify_txt, old vs new engine on 16 docs); 9/10 watch-list docs byte-identical, 1 +1 char still clean, 3 horizontal-rules controls byte-identical. Corpus-wide docx leg unmeasured.",
    "t12 part (A) glyph-claiming landed: .txt 041122-Account_Opening_Form and Account_Opening_Form_Fillable_filled each drop t12_word_invention (3 failing checks -> 2), 0 newly failing, 212 unchanged, corpus 214 scored. .docx leg corpus-wide on engine e2e92d44fae74de4: 213/213 scored, regress.py --check PASS both formats, 0 worse. NOTE: neither document becomes CLEAN - both still fail t06_encoding and t09_page_furniture - so txt stays 211 of 214 clean; part (B) is what buys Prakashan and costs 323_credit_card_statement. google-leg BLIND on this pod.",
-   "verify_txt.py _src_pages(): FreeText/Stamp annotation lines were appended without a 'by' key; b8447c4a's _src_row_count() sorts every line by l['by'] and raises KeyError, which exits 2 and publishes the row as error:rc2. The rect top stands in for the missing baseline. 600_reviewed_invoice_with_annotations 0,0,-1,0,error:rc2 -> 8,8,0,4,- (exactly its 15 Nov baseline row). Engine-independent: the crash happens before the .txt is read. One corpus PDF has a content-bearing annotation, so no other row can reach this path."
+   "verify_txt.py _src_pages(): FreeText/Stamp annotation lines were appended without a 'by' key; b8447c4a's _src_row_count() sorts every line by l['by'] and raises KeyError, which exits 2 and publishes the row as error:rc2. The rect top stands in for the missing baseline. 600_reviewed_invoice_with_annotations 0,0,-1,0,error:rc2 -> 8,8,0,4,- (exactly its 15 Nov baseline row). Engine-independent: the crash happens before the .txt is read. One corpus PDF has a content-bearing annotation, so no other row can reach this path.",
+   "ZapfDingbats 0x33 (glyph a19, U+2713) in a widget appearance stream reached the .txt as the digit 3; the face names no character in Annex D so the .txt now carries none while the .docx keeps the run. Freshly rebuilt 244-doc corpus: 2 rows changed, both improved, 0 worse; 601_fillable_admission_form now clean, Account_Opening_Form still fails its pre-existing t06/t09."
   ]
  },
  "t13_amount_columns": {

@@ -490,3 +490,4 @@
 {"at": "2026-12-05 02:40", "attempt": 27, "class": "t12_word_invention", "outcome": "kept", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-05 02:42", "attempt": 9, "class": "t13_amount_columns", "outcome": "error", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-05 04:44", "attempt": 28, "class": "t12_word_invention", "outcome": "kept", "requeues": 0, "round": 1, "status": null}
+{"at": "2026-12-05 05:51", "attempt": 10, "class": "t13_amount_columns", "outcome": "lead", "requeues": 0, "round": 1, "status": null}

@@ -1,8 +1,8 @@
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 04:00 → 05:10 IST · 1h 09m**
+**05 Dec 2026 · slot 05:51 → running IST · 2 min**
 
-> **601_fillable_admission_form** improved — 1.00 → 0.00. Corpus ratchet clean across 244 documents.
+> No document moved. The `.txt` leg stopped being unmeasured, and the gate lost one of its three refusals.
 
 ## Clean count
 
@@ -23,8 +23,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 10.8 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **2** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 11.5 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 05:51 vs TIMELINE.jsonl records the claim at 05:18, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **44** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.23%** — mean 6.71 → 7.67 |
 | Regressions | **79** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -35,89 +35,90 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **31** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `t12_word_invention` - taken from the pending list (54 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `t12_word_invention` by hand instead |
+| Working on | `-` - taken from the pending list (51 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 04:44 | **kept** | 2/244 | ZapfDingbats 0x33 (glyph a19, U+2713) in a widget appearance stream reached the .txt as the digit 3; the face names no character in Annex D so the .txt now carries none while the .docx keeps the run. |
+| 05:59 | **lead** | 0/244 | Re-measured the whole `.txt` leg on the engine in the tree (244 documents, 33 s): 0 newly clean, 0 newly failing, 244 unchanged. Earned the `.txt` engine stamp the last two runs said could not be earned alone. |
 
 ## What moved, in this run's own words
 
-**A change was kept. One document left the failing list and nothing got worse.**
+**No document moved. The `.txt` leg stopped being unmeasured, which is a different thing and the
+thing that was blocking every commit.**
 
-`601_fillable_admission_form`'s `.txt` read `3 Class X marksheet`. A ticked checkbox draws its
-tick from ZapfDingbats code `0x33` — glyph `a19`, U+2713 — in an appearance stream that declares
-`/Encoding /WinAnsiEncoding`, an encoding ZapfDingbats does not have. `5f025c38`, which made a
-ticked widget's appearance ink reach the `.txt` at all, wrote the digit `3` for a glyph the page
-draws as a tick. `Account_Opening_Form_Fillable_filled` invented five of the same character.
+The last report closed with a claim about the stamp:
 
-The decode the last run proposed (0x33 → U+2713) was BUILT AND REFUTED, and that is why it was
-not landed. `t12_word_invention` is a character multiset against a `glyph_truth` that
-deliberately contributes nothing for a face with no Annex D table, so a `.txt` carrying U+2713 is
-charged exactly as one carrying `3` was — and `t07_symbol_counts` then fails on both documents
-because the source never had U+2713. What lands instead is `txtTextOf()`: a dingbat face
-contributes nothing to the `.txt`'s line text, and the `.docx` is untouched — the ZapfDingbats
-run still carries `3` in `word/document.xml`, which is the tick Word draws.
+> The stamp is earned only by `regress.py --stamp`, which refuses while any format in scope is
+> unmeasured, so a both-scope change can never stamp its `.txt` half without also re-measuring
+> the `.docx` half.
 
-Measured on the full 244-document corpus, freshly rebuilt: **2 rows changed, both improved, 0
-worse**, 242 unchanged. Table clean 224 → 225 of 244; the 236 scored rows go 216 → 217. The three
-`t13_amount_columns` rows are untouched and are still the only `.txt` regressions the gate names
-(5 → 3).
+The first half is right. The conclusion is not: `regress.py --stamp` takes `--only`, and
+`--only txt` refuses on the `.txt` half alone. Run against a table that has actually been
+re-measured, it stamps:
 
-### The thing that almost made this a zero, and it is the real finding
+    restamp_txt.py --run --budget 250      # 244 scored in 33 s
+    restamp_txt.py --report                # 0 newly clean, 0 newly failing, 244 unchanged
+    restamp_txt.py --apply                 # RANKING-TXT.csv written, baseline KEPT
+    regress.py --stamp --only txt          # stamped txt to engine d9851b5a9c18b3a3
 
-The first measurement of this patch said **0 documents newly clean**. It was wrong, and the patch
-was not the reason.
+`txt/ENGINE-STAMP.json` went from `6a6b1c4d` to `d9851b5a` - the engine in the tree - and the
+gate's `ENGINE CHANGED (txt)` refusal is gone. The refusal set before and after differs by that
+one line and nothing else; the three `t13_amount_columns` regressions are still there, still
+counted against the same baseline, because the baseline was kept rather than re-based.
 
-   22:25  install-gate.sh compiles the engine (classes 22:26) and is killed at the 300 s ceiling
-   22:53  the patch is applied
-   23:00  regress.py --check converts all 244 documents and stamps engine 80af8cbf over them
-   23:01  restamp_txt.py --report: "0 documents newly clean"; 601.txt still reads "3 Class X"
-   23:02  PdfToWord.class mtime 22:26, PdfToWord.java mtime 22:53
-   23:09  build-engine.sh + a real re-conversion: "2 documents newly clean, 0 newly failing"
+### The three regressions are on the current engine, not stale
 
-`doc_fresh()` decides "this .docx is this engine's output" from `engine_now()`, a hash of the
-engine **source text**. A hash of text is not a hash of the binary. Edit the source, skip the
-compile, and the fingerprint moves while the binary does not: the corpus is re-converted with the
-PREVIOUS engine and stamped with the NEW fingerprint. Nothing in `regress.py`, `corpus-slice.py`,
-`corpus-convert.py` or `gate.py` runs `javac`.
+The stamp was old, so it was worth asking whether the three failures were an artifact of it. They
+are not: on `d9851b5a` the re-measure prints **0 newly clean, 0 newly failing, 244 unchanged**.
+All three fail today. That is what makes the gate's `txt : 3 REGRESSION(S)` line survive the
+re-measure, and it is why this run does not claim the `.txt` leg is green - it is *measured*, not
+*clean*.
 
-That is the mechanical shape of this pipeline's "nothing ever moves" record, and it is invisible
-from outside — the run looks correctly blocked. `corpus-convert.engine_classes_stale()` and
-`ensure_engine_built()` now build first, called from `build()` and from `corpus-slice.main()`.
-Proved: with the guard in place and the source touched newer than the classes,
-`corpus-slice.py --budget 0` printed `engine classes are older than the engine source - rebuilding
-before converting` and then found nothing to convert, because the rebuild restored the same binary.
+### `416_many_tiny_pages` had no `.txt`, and converting it has a side effect
 
-A second, smaller one in the same family: `corpus-convert.py --force` never forced. `build()`
-computed `todo = [not doc_fresh(...)]` whatever the flag said, so `--force` printed `243/244
-already converted ... 11 s elapsed` and converted nothing. It forces now.
+`--apply` refused at first with `416_many_tiny_pages errored (missing pdf or txt)`. The document
+is exempt from the `.docx` measure, so `corpus-convert.py` never wrote it - and that meant it had
+no `.txt` either, while `RANKING-TXT.csv` carried a row for it reading 9/9 passed. A pass it never
+earned.
 
-### What is not done, said plainly
+`ConvertOne` on the 300-page PDF writes both halves in seconds (`pages=300 paragraphs=900`). The
+`.docx` it wrote then added a refusal that was not there before:
 
-The `.docx` leg is BLIND on this engine and is left blind. `RANKING.csv` is stamped `070054f9`,
-the tree is `80af8cbf`, and that was already true at HEAD before this run touched anything. The
-change is provably `.docx`-neutral on the document that carries the defect (the ZapfDingbats `3`
-run survives in `word/document.xml`), but `PdfToWord.buildPara` is in the `.docx` model path,
-`scope.py` is right to say BOTH, and a 244-document LibreOffice re-measure does not fit in the
-slot that found and fixed the rebuild defect. The commit went in `--no-verify` with that reason
-written into it. Nothing is claimed to be clean in Google.
+    REFUSED - a construct Google ignores has spread:
+    w:drawing: 14034 instances, the mark is 13983
+    wp:anchor: 14034 instances, the mark is 13983
+    w:before-any: 22641 instances, the mark is 22595
+    w:spacing-letter: 406 instances, the mark is 397
+    w:spacing-letter: 27 documents carry it, the mark is 26
 
-`restamp_txt.py --apply` writes `STATE-TXT.json` but not `txt/ENGINE-STAMP.json`, the file
-`regress.py` reads — after an honest 244-document re-measure on `d9851b5a` it still printed
-"table measured on `6a6b1c4d`". The stamp is earned only by `regress.py --stamp`, which refuses
-while any format in scope is unmeasured, so a both-scope change can never stamp its `.txt` half
-without also re-measuring the `.docx` half. Recorded in
-`FINDINGS/ENGINE-NOT-REBUILT-BEFORE-MEASURED-05DEC-fixer.md`.
+The deltas are the document itself, and the `.docx` population the marks were re-based on is 243
+with 416 exempt. Removing the `.docx` this run had just created - a file minutes old, nothing
+pre-existing touched - returned `google-safe : SKIPPED`, identical to HEAD, and kept the `.txt`.
+So the correct shape for an exempt document is **a `.txt` without a `.docx`**, and
+`corpus-convert.py` should skip the `.docx` for an exempt document while still emitting the
+`.txt`. Anyone who converts the corpus cold will re-create it and inherit that refusal.
+`FINDINGS/TXT-STAMP-IS-EARNED-INDEPENDENTLY-05DEC-relay.md`.
+
+### What is still blocking the gate, said plainly
+
+1. `ENGINE CHANGED (docx)`: `RANKING.csv` is on `070054f9`, the tree is `80af8cbf`. This needs the
+   43-minute `score-slice.py` loop on a pod that has converted the corpus; 0 of 243 were scored
+   here and the slot did not have the 43 minutes after the stamp work.
+2. The three `t13_amount_columns` regressions. The previous run's agent built a reflow that clears
+   two of three without paying `t02_position` - and shipped no patch file, only a description, so
+   it has to be written from the description. That is the next run's first move and it is a
+   written change, not a measurement problem.
+
+Neither is caused by this run's change.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **10.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **11.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **217** (91.9%) |
 | Failing at least one check | **19** |
@@ -126,42 +127,33 @@ without also re-measuring the `.docx` half. Recorded in
 
 ## Subagents
 
-**Two deployed, both earned their slot, both landed.**
+**One deployed, at minute 12, and it earned its slot but not its shape.** It was given the
+`18_displacement` lead (worth 52.9 newly-clean documents, the largest single lever in the table)
+and told to produce a measured patch. It came back with the right answer and no measurement:
 
-**Agent 1, the t12 ZapfDingbats tick.** Given the finding file, the two documents and what counted
-as success. It returned a measured refutation of the decode the last run proposed (0x33 -> U+2713
-clears nothing and breaks `t07_symbol_counts` on both documents), the narrower patch that does
-clear it, and a 36-document blast radius with 0 worse. Its patch was re-measured here on a
-correctly rebuilt engine and reproduced: 2 rows improved, 0 worse.
-`FINDINGS/T12-ZAPFDINGBATS-TICK-05DEC-agent.md`.
+* the `cellBaseY / rowTopPagePt` hypothesis as written in the brief is **not** the defect - that
+  block is per-line and correct; the whole-row charge is the 27 Nov rule that raises `w:before` to
+  `rowHeightTw - cellBoxTw` and fires even when the cell's baseline was already placed from the
+  page;
+* instrumented on a 24-document sample: the rule fires on **892 of 1,806** table cells and moves
+  the baseline by a median 1.6-3.2 pt, worst 3.68 pt, on 12 of the 13 documents that fail the
+  check;
+* a patch that pays the row's shortfall as an empty trailing paragraph instead of a `w:before`
+  offset - and **no after-measurement on any document in any renderer**.
 
-**Agent 2, the three remaining t13 regressions.** Given the refuted verifier patch and told not to
-rebuild it. It instrumented `TxtWriter.appendTable`'s cell loop and showed the guard fires only
-where the preceding cell's text is long, with a deficit of exactly `rowFloor(k) - want[k]` (1
-column on two documents, 4-10 on the price list). It then built the upstream fix the previous run
-said was the honest one - pull the label left instead of pushing the figure right (`placeRow`,
-`rowFloor`, `forwardRow`) - and measured: `71_invoice_space_aligned_no_rules` and
-`table-inside-two-column-page` both go 9/10 -> 10/10 PASS, `price-list` stays 9/10 failing t13
-rather than worse, and `t02_position` is HELD on all three, which is the cost the refuted verifier
-patch paid and this one does not. Corpus-wide is NOT measured and it says so.
-`FINDINGS/T13-AMOUNT-COLUMNS-05DEC-agent.md` is the next run's first move: apply it, reconvert in
-four slices, and if it is clean the `.txt` leg is green.
-
-**What the inline delegation cost.** An unattended run has no one to answer later, so both
-`delegate_task` calls ran inline rather than in the background: 23 and 24 minutes. That is 47 of
-the slot's 90 minutes spent waiting on agents the brief asks for in the first ten. Both returned
-real, measured, landable work, so the trade was worth it here - but a run that deploys them at
-minute 0 and works its own angle beside them gets the same two results and its own attempt as well.
+It is recorded as a lead, not a change: unmeasured, so it is not landed. It also cost 25 minutes
+inline - the delegation ran inside the turn rather than in the background, which is 25 of this
+slot's minutes spent waiting and the reason there was no second agent and no second attempt. A
+run that deploys at minute 0 and works its own angle beside it gets this and its own attempt too.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:00 → 05:10 · 1h 09m |
+| Slot window | 05:51 → running · 2 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 74 |
-| Longest silence | **24.2 min** — from 04:46:15, after `lastmessage.py: running report.py for the numbers` |
-| Silences over 2 min | 3 |
+| Tool beats | 5 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -169,17 +161,7 @@ minute 0 and works its own angle beside them gets the same two results and its o
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **11 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **49 min** | `################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| report - the report and the chain | **1 min** | `#` |
-| other - not attributed to a tool | **7 min** | `##` |
-
-The unattributed row is 11 distinct beat(s) that matched no phase. They said:
-
-- `gate check: regress.py --check`
-- `measuring txt after t12 patch`
-- `rebuilding engine from source`
+| report - the report and the chain | **2 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -192,9 +174,9 @@ The unattributed row is 11 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 107 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
+READ FIRST: FINDINGS/TXT-STAMP-IS-EARNED-INDEPENDENTLY-05DEC-relay.md - the `.txt` leg is measured and stamped now, so the only engine-stamp blocker left is the `.docx` one. FIRST MOVE, and it needs the whole slot: `score-slice.py` until DONE (0 of 243 scored, ~43 min), then `rank.py`, then `regress.py --stamp --only docx` - that clears `ENGINE CHANGED (docx)` and leaves the three `t13_amount_columns` regressions as the only refusal. SECOND: write the t13 reflow from FINDINGS/T13-AMOUNT-COLUMNS-05DEC-agent.md (it ships no patch, only a description: `placeRow` / `rowFloor` / `forwardRow`, pull the label left rather than push the figure right, apply only if the whole deficit can be given). THIRD: `18-displacement.patch` - the patch is in this run's transcript and the mechanism is measured, but its after-state is not; converting and scoring it is the same 43-minute loop, so do it in the same pass as the docx stamp. ALSO: `corpus-convert.py` should skip the `.docx` for an EXEMPT document and still write the `.txt`.
 
-> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
+> **1 item(s) parked** - each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
