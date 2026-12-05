@@ -1855,6 +1855,24 @@ def compare(src_pdf, txt_path):
     for ch in src_text:
         if ord(ch) > 127:
             s_cnt[ch] = s_cnt.get(ch, 0) + 1
+    # A CHARACTER THE PAGE DRAWS TWICE AT ONE POINT IS ONE CHARACTER.
+    #
+    # glyph_truth() already censuses this (stats["dup_chars"]) and t01_word_accuracy already
+    # subtracts it - see its note "A CHARACTER THE PAGE DRAWS TWICE AT ONE POINT. A reader sees
+    # one, and the writer emits one". t07 did not, so it charged the .txt for a glyph the page
+    # double-drew at the same origin and the writer rightly emitted once, and that made the
+    # .txt look like it had LOST a symbol it had carried faithfully.
+    #
+    # Measured 06 Dec over the corpus: the duplicate census is exactly the whole t07 loss on
+    # four Indic documents - devanagari-heavy-08 (y 26, anusvara 12), kannada-05 (aa 37, i 1),
+    # gujarati-04 (sa 9), telugu-03 (aa 5, uu 5) - and empty on every document that passes, so
+    # subtracting it can only turn a FAIL into a PASS and cannot invent a loss. Same instrument,
+    # same census, as t01.
+    for _ch, _n in (truth_stats.get("dup_chars") or {}).items():
+        if _ch in s_cnt:
+            s_cnt[_ch] -= _n
+            if s_cnt[_ch] <= 0:
+                del s_cnt[_ch]
     t_cnt = {}
     for ch in txt_text:
         if ord(ch) > 127:

@@ -1,12 +1,12 @@
 {
  "scored": 244,
- "clean": 221,
- "failing": 20,
- "pct": 90.6,
+ "clean": 223,
+ "failing": 18,
+ "pct": 91.4,
  "docx_rank_sha": "63c9cf2a01dc8bc7",
  "at": "2026-12-05 23:37",
  "docx_moved_during_txt": false,
  "engine": "7f9d7511758abe28",
  "not_measured": 3,
- "note": "counted from RANKING-TXT.csv: 244 rows, 3 zero-applicable (not_measured), 221 clean, 20 failing. Written by restamp_txt.py --apply; a document whose applicable count is 0 is not counted clean, because failed==0 is true when nothing ran."
+ "note": "counted from RANKING-TXT.csv: 244 rows, 3 zero-applicable (not_measured), 223 clean, 18 failing. Written by restamp_txt.py --apply; a document whose applicable count is 0 is not counted clean, because failed==0 is true when nothing ran."
 }
