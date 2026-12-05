@@ -6790,3 +6790,7 @@
 {"t": 1796476819.2061408, "ist": "18:50:19", "ev": "beat", "d": "corpus-slice: 70 of 107 converted"}
 {"t": 1796476832.957125, "ist": "18:50:32", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796476836.8747563, "ist": "18:50:36", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796476910.1221476, "ist": "18:51:50", "ev": "beat", "d": "corpus-slice: 10 of 33 converted"}
+{"t": 1796476910.3989956, "ist": "18:51:50", "ev": "beat", "d": "corpus-slice: 20 of 33 converted"}
+{"t": 1796476910.669064, "ist": "18:51:50", "ev": "beat", "d": "corpus-slice: 30 of 33 converted"}
+{"t": 1796476911.0024822, "ist": "18:51:51", "ev": "beat", "d": "corpus-slice: 33 of 33 converted"}
