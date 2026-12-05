@@ -106,3 +106,50 @@ the live one. Patch the space emission THERE, not in `textOf` itself.
 
 That is a ten-minute instrumented run, and it ends the guessing. Do not re-patch `textOf` - two
 attempts, both no-ops.
+
+## Where the body line is built - narrowed, and one contradiction left open
+
+By structure, the body path is `PdfToWord.java:4154`:
+
+    for (List<Glyph> segment : segments) {
+        ...
+        Line line = new Line();
+        line.glyphs.addAll(segment);
+        line.text = textOf(segment);      <- 4154
+        line.x = segment.get(0).x;
+
+and `stampLineOf` (3887) is stamps only, so it is not the body.
+
+But instrumenting `textOf` itself and printing every glyph's text showed **93 calls and not one
+carrying the string "REPUBLIC"**, on `406_passport_mrz_page`. A per-glyph print would have shown
+`[REPUBLIC OF INDIA@40]` if that line had reached it.
+
+So one of these is true, and this turn did not settle which:
+
+    1. the passport's body lines do not go through textOf at all, and 4154 serves some other path
+    2. the debug property did not reach the JVM in that run (it did print 93 lines, so it did)
+
+The 93 calls are real, so `textOf` runs - it just never sees this document's body text.
+
+## Do not repeat these
+
+    patching textOf's sb.append(' ')          two attempts, both no-ops, both reverted
+    instrumenting by line number                line numbers shift as soon as you insert
+
+## The cheap test that ends it
+
+Put the print INSIDE the 4154 loop, not inside textOf:
+
+    for (List<Glyph> segment : segments) {
+        if (System.getProperty("p2w.site") != null)
+            System.err.println("[4154] " + segment.size() + " " + segment.get(0).text);
+
+Run `406_passport_mrz_page`. If `[4154]` lines appear carrying REPUBLIC, the body path is confirmed
+and the gap fix belongs in `textOf` after all - which would mean the two earlier attempts failed for
+a reason still unseen, most likely that the whole phrase arrives as ONE glyph whose internal spaces
+are never seen by the gap logic.
+
+If `[4154]` never carries REPUBLIC, the body comes from a third place and the search continues from
+`p.lines.add(t)` at 4469 and `p.lines.add(tt)` at 5672.
+
+That is one instrumented run and it is the whole remaining question.
