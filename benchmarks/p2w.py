@@ -583,6 +583,15 @@ def soffice_pdf(files, outdir, deadline=None, extra=None):
     cmd = [_soffice_exe(), "--headless", "--norestore", prof] + list(extra or []) + \
           ["--convert-to", "pdf", "--outdir", outdir] + list(files)
     end = deadline if deadline else time.time() + 280
+    # A WINDOW THAT HAS ALREADY CLOSED IS NOT A WINDOW. `end` arrives from prerender() as
+    # `min(batch_end, now + 280)`, and batch_end is `end - min(PER_DOC, max(0, (end - now) * 0.5))` -
+    # half of whatever budget is left. In the last seconds of a slice that half is 0 s, so soffice was
+    # started and SIGKILLed 0.01 s later, writing no PDF and no stderr (both streams are DEVNULL).
+    # Measured 05 Dec: "soffice gave no render in 0s for: 51_two_cm_margins.docx, ..." and then
+    # "measured 52 of 295" in under a second. The 52 rows were not measurements of anything.
+    # SOFFICE_MIN_LAUNCH_S is already the floor this file gives the isolated retry at :983 and the
+    # floor _never_ran() judges a launch by; a warm profile converts one document in 4.9 s.
+    end = max(end, time.time() + SOFFICE_MIN_LAUNCH_S)
     # A PRE-EXISTING FILE AT THE OUTPUT PATH IS NOT THIS CONVERSION'S OUTPUT.
     #
     # Measured 16 Nov: a repro directory already held a copy of the SOURCE pdf under the same

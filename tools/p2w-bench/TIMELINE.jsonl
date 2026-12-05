@@ -6754,3 +6754,30 @@
 {"t": 1796472939.7020082, "ist": "17:45:39", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796472940.2227232, "ist": "17:45:40", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796472947.394537, "ist": "17:45:47", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796474179.0374553, "ist": "18:06:19", "ev": "beat", "d": "relay: verifying soffice deadline floor with a 120s slice"}
+{"t": 1796474180.8569407, "ist": "18:06:20", "ev": "beat", "d": "score-slice: slice 1 starting, 243 to go"}
+{"t": 1796474196.1621063, "ist": "18:06:36", "ev": "beat", "d": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
+{"t": 1796474200.9710028, "ist": "18:06:40", "ev": "beat", "d": "p2w.py: scoring 04_stamp_180deg_upside_down (4 in this pass)"}
+{"t": 1796474205.5412064, "ist": "18:06:45", "ev": "beat", "d": "p2w.py: scoring 06_rect_paid_stamp_red_trans (6 in this pass)"}
+{"t": 1796474210.4632208, "ist": "18:06:50", "ev": "beat", "d": "p2w.py: scoring 08_two_overlapping_stamps (8 in this pass)"}
+{"t": 1796474215.3666904, "ist": "18:06:55", "ev": "beat", "d": "p2w.py: scoring 10_stamp_as_image (10 in this pass)"}
+{"t": 1796474220.9930115, "ist": "18:07:00", "ev": "beat", "d": "p2w.py: scoring 13_stamp_non_english (12 in this pass)"}
+{"t": 1796474225.880944, "ist": "18:07:05", "ev": "beat", "d": "p2w.py: scoring 15_stamp_on_scanned_page (2 in this pass)"}
+{"t": 1796474231.2307403, "ist": "18:07:11", "ev": "beat", "d": "p2w.py: scoring 17_three_column_widths_txtpo (4 in this pass)"}
+{"t": 1796474235.9740496, "ist": "18:07:15", "ev": "beat", "d": "p2w.py: scoring 19_hanging_indent_txtpos (6 in this pass)"}
+{"t": 1796474240.8526418, "ist": "18:07:20", "ev": "beat", "d": "p2w.py: scoring 21_form_labels_x60_values_x3 (8 in this pass)"}
+{"t": 1796474245.6088088, "ist": "18:07:25", "ev": "beat", "d": "p2w.py: scoring 23_timetable_grid_txtpos (10 in this pass)"}
+{"t": 1796474250.2981114, "ist": "18:07:30", "ev": "beat", "d": "p2w.py: scoring 25_signature_block_underscor (12 in this pass)"}
+{"t": 1796474255.036761, "ist": "18:07:35", "ev": "beat", "d": "p2w.py: scoring 27_two_column_left_short_txt (2 in this pass)"}
+{"t": 1796474259.7475903, "ist": "18:07:39", "ev": "beat", "d": "p2w.py: scoring 29_dot_leaders_txtpos (4 in this pass)"}
+{"t": 1796474264.8043733, "ist": "18:07:44", "ev": "beat", "d": "p2w.py: scoring 301_lab_report_panel (6 in this pass)"}
+{"t": 1796474269.4741998, "ist": "18:07:49", "ev": "beat", "d": "p2w.py: scoring 303_discharge_summary (8 in this pass)"}
+{"t": 1796474274.3730927, "ist": "18:07:54", "ev": "beat", "d": "p2w.py: scoring 305_vaccination_certificate (10 in this pass)"}
+{"t": 1796474279.0912642, "ist": "18:07:59", "ev": "beat", "d": "p2w.py: scoring 30_mixed_font_sizes_one_base (12 in this pass)"}
+{"t": 1796474283.9475832, "ist": "18:08:03", "ev": "beat", "d": "p2w.py: scoring 311_fir_police_form (2 in this pass)"}
+{"t": 1796474439.4198585, "ist": "18:10:39", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796474452.9224548, "ist": "18:10:52", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796474454.022936, "ist": "18:10:54", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796474466.863728, "ist": "18:11:06", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796474504.3559582, "ist": "18:11:44", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796474518.1187298, "ist": "18:11:58", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

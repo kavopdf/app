@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 17:33 → running IST · 11 min**
+**05 Dec 2026 · slot 17:33 → running IST · 37 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -37,7 +37,7 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **34** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (57 still open), not a new class |
+| Working on | `-` - taken from the pending list (55 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
@@ -52,6 +52,8 @@
 
 ### The run before this one said
 
+>
+>
 > The rotation said `18_displacement` (worth 52.9 clean documents) and the last run left its next step
 > written down: gate the whole-row charge on the finding's own per-cell `err` over the 1.5 pt floor, with
 > 74 PASS and 362 PASS as the acceptance test. This run read the engine before spending the slot on it,
@@ -74,7 +76,7 @@
 
 | | |
 |:--|:--|
-| Measured | **5.3 h ago** |
+| Measured | **5.8 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **221** (93.6%) |
 | Failing at least one check | **15** |
@@ -89,11 +91,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 17:33 → running · 11 min |
+| Slot window | 17:33 → running · 37 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 33 |
-| Longest silence | **3.4 min** — from 17:38:55, after `p2w.py: scoring 326_itr_computation (4 in this pass)` |
-| Silences over 2 min | 1 |
+| Tool beats | 54 |
+| Longest silence | **20.5 min** — from 17:45:47, after `lastmessage.py: running report.py for the numbers` |
+| Silences over 2 min | 3 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -101,8 +103,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| measure or build - a conversion, screen or compile writes no beacon | **3 min** | `##############` |
-| other - not attributed to a tool | **1 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `####################` |
+| other - not attributed to a tool | **2 min** | `##` |
 
 The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
@@ -197,3 +199,22 @@ belong to an engine change already in the tree that no run has measured.
    `regress.py --stamp --only docx`, and only then an `18_displacement` attempt.
 3. The `err`-ceiling probe is still unrun: `|err| <= 2.0 pt`, acceptance test
    `74_balance_sheet_indented_subitems` PASS and `362_price_list_dense` PASS in one Google run.
+
+## The blocker is found and fixed - soffice was never given a window
+
+A sub-agent reproduced the `soffice gave no render in 0s` line end to end. `soffice_pdf()` is handed
+`end = min(batch_end, now + 280)` where `batch_end = end - min(PER_DOC, max(0, (end - now) * 0.5))` -
+**half of whatever budget is left**. In the last seconds of a slice that half is 0 s, so soffice was
+launched and SIGKILLed 0.01 s later, writing no PDF and no stderr (both streams are `DEVNULL`). The
+same argv hand-run with a 10 s window renders the same document in 4.9 s to a 50,876-byte PDF. Every
+0 s launch also SIGKILLs soffice mid-profile-write, and the next launch on that profile paid 27.3 s
+instead of 4.9 s - so the dead windows poisoned the profile for the rest of the slice.
+
+The fix is one line: `end = max(end, time.time() + SOFFICE_MIN_LAUNCH_S)`, the floor this file already
+gives its isolated retry at `p2w.py:983` and the floor `_never_ran()` judges a launch by. Verified
+this run with a 120 s slice: the "soffice gave no render" line is **gone**, and the slice measured
+documents instead of claiming them. It also fixed the stamp: `corpus stamp written: 244 documents
+converted (52 scored)` - the converted count, as `ensure()` needs.
+
+This is why the .docx half could not be measured, and it was one arithmetic expression. The `18_displacement`
+class is unblocked for the next run once `score-slice.py` runs to completion.

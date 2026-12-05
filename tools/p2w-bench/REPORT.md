@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 17:33 → running IST · 12 min**
+**05 Dec 2026 · slot 17:33 → running IST · 38 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -37,7 +37,7 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **34** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (57 still open), not a new class |
+| Working on | `-` - taken from the pending list (55 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
@@ -52,6 +52,8 @@
 
 ### The run before this one said
 
+>
+>
 > The rotation said `18_displacement` (worth 52.9 clean documents) and the last run left its next step
 > written down: gate the whole-row charge on the finding's own per-cell `err` over the 1.5 pt floor, with
 > 74 PASS and 362 PASS as the acceptance test. This run read the engine before spending the slot on it,
@@ -74,7 +76,7 @@
 
 | | |
 |:--|:--|
-| Measured | **5.3 h ago** |
+| Measured | **5.8 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **221** (93.6%) |
 | Failing at least one check | **15** |
@@ -89,11 +91,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 17:33 → running · 12 min |
+| Slot window | 17:33 → running · 38 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 33 |
-| Longest silence | **3.4 min** — from 17:38:55, after `p2w.py: scoring 326_itr_computation (4 in this pass)` |
-| Silences over 2 min | 1 |
+| Tool beats | 54 |
+| Longest silence | **20.5 min** — from 17:45:47, after `lastmessage.py: running report.py for the numbers` |
+| Silences over 2 min | 3 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -101,8 +103,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| measure or build - a conversion, screen or compile writes no beacon | **3 min** | `##############` |
-| other - not attributed to a tool | **1 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `####################` |
+| other - not attributed to a tool | **2 min** | `##` |
 
 The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
