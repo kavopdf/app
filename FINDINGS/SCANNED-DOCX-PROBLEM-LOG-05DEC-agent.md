@@ -134,7 +134,56 @@ where the hand-drawn signature is. Same as P5.
 In the original the footer is at the bottom of the page. In the .docx it lands just below the text block,
 part way down, because it is part of the flowing text rather than a footer.
 
+## DOCUMENT 2 - 15_stamp_on_scanned_page  (screenshots received)
+
+This is the one document of the nine that HAS a text layer (21 characters), so OCR skipped it and the
+.docx text comes from the PDF itself. That is why it behaves differently from document 1.
+
+Original: an RTC land record on cream paper. Government of Karnataka heading, No./Date line, title,
+village/hobli/taluk/district row, survey/extent/land-type row, khatedar block, crop and revenue lines,
+remarks, Tahsildar block, and a red "14 JUL 2025 TRUE COPY" stamp at the lower right.
+
+### What is RIGHT here - and it is worth recording
+
+    every line of text is present and in the right order
+    "No. RTC/44/2/2024-25" and "Date: 14-07-2025" keep their left/right positions - the defect P6
+      from document 1 does NOT happen here
+    the four-column row (Village / Hobli / Taluk / District) keeps its columns
+    the survey row (Survey No. / Extent / Land type) keeps its columns
+    the Tahsildar block stays centred
+    the red stamp is present and in the right corner
+    no junk lines, no garbage text
+
+So when the text layer exists, the engine lays the page out correctly. The damage in document 1 is on
+the OCR path, not the layout engine.
+
+### P16 - the page image is still carried, and the text sits on it
+
+Same as P3 and P1 in kind: the .docx holds the full page raster, and the recognised text is drawn on top
+of it. Here it does not visibly collide because the text positions came from the PDF, so text lands where
+the image's own lettering is. That is alignment, not absence - the image is still there, and the file is
+still 764 KB for one page.
+
+### P17 - the .docx content is rendered slightly larger than the original
+
+Comparing the two screenshots at the same width, the .docx text and the stamp both sit a little larger
+and a little higher than in the PDF. The PDF has more white space at the top before the heading.
+
+### P18 - the stamp's rendering differs
+
+In the PDF the stamp is a clean red outline with dark red lettering. In the .docx it looks slightly
+thicker and the box edges are a touch heavier. Small, but it is a visible difference on a document whose
+stamp is the legal mark.
+
+### P19 - this document proves the split in the nine
+
+    8 documents  no text layer   -> OCR path      -> text is garbage on 4 of them, and collides on all
+    1 document   has text layer  -> PDF path      -> laid out correctly, only the image-on-text and
+                                                    small scale differences above
+
+So the two problems are separate: the LAYOUT is sound, the OCR is not.
+
 ## Still to be reviewed
 
-The remaining eight documents.
+The remaining seven documents.
 
