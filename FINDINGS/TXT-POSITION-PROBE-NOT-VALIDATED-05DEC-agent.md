@@ -52,3 +52,45 @@ CELL_RATIO = 0.6f is confirmed correct, so the factor is not the bug. The WEIGHT
 The file is committed as a PROBE with this status written into its own docstring, so nobody can
 quote a number from it believing it is a measurement. It is not wired into any gate and no cron
 calls it.
+
+## Second attempt at calibration - ruler reproduced, still not validated
+
+Reproduced `documentCharWidth()`'s weighting exactly: words grouped into lines by baseline, each
+line weighted by its TRIMMED length, dominant size then times 0.6.
+
+    406_passport_mrz_page    med=1  p90=7   UNCHANGED
+
+So the weighting was not the error either. med=1 is good; p90=7 is not.
+
+Then the tolerance was made proportional - a word is displaced when it is further than 3 columns
+AND further than 2% of its own column - on the reasoning that a one-character-wide ruler cannot be
+exact to the point, and a 1% error is 3 columns at column 300 and 0 at column 0.
+
+    406_passport_mrz_page        26.1% displaced, med=1, p90=7
+    script-devanagari-heavy-08   69.6% displaced, med=9.0
+    journal-2col-with-footnotes  58.2% displaced, med=5
+    391_survey_questionnaire_grid 38.8% displaced, med=2.0
+
+## The uncomfortable possibility, stated plainly
+
+`406_passport_mrz_page` still shows 26.1% of words outside tolerance, and that may be REAL. The
+manual audit of that document found its `Sex` label on line 7 and its value `F` on line 10, with
+two lines of gap between them - a genuine vertical displacement the text checks do not see.
+
+So there are two readings and this turn did not settle which:
+
+    the probe is still measuring its own ruler  -> its numbers mean nothing
+    the probe is right                          -> the writer displaces a quarter of the words on
+                                                   a page the user's screenshot shows as correct
+
+The second reading is plausible and would be a very large finding, which is exactly why it must not
+be believed on one turn's work.
+
+## What settles it
+
+One document, by hand, word by word: take a page, list ten words with their x, compute x/charW,
+and read the actual column out of the .txt. If the ten agree within a column or two, the probe is
+right and the corpus really is displaced. If they do not, the probe is wrong. That is a fifteen
+minute job and it is the only thing that ends this.
+
+Until then the file stays a PROBE, its docstring says so, and no gate or cron reads it.

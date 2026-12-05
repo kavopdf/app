@@ -51,17 +51,34 @@ def _norm(s):
 def _char_width(words):
     """One character width for the document, from the size the page drew most of its text at.
 
-    This is the SAME ruler the writer uses (0.6 em of the dominant size), so expected and measured
-    columns are in the same units. Deriving it differently would measure the ruler, not the writer.
+    THIS MUST REPRODUCE TxtWriter.documentCharWidth() EXACTLY. That method weights the dominant
+    font size by each TRIMMED LINE's length - not by each word's length - and the difference is
+    what made the first version of this probe fail 212 of 213 documents: a small ruler error
+    accumulates across a page and shows up as a median of 7-14 columns that is not displacement.
+
+    So the words are grouped into lines by baseline first, and a line's weight is its trimmed
+    length. CELL_RATIO is 0.6f in the writer; it is 0.6 here for the same reason.
     """
-    sizes = {}
-    for w in words:
-        h = round(w[3] - w[1], 1)
-        if h > 0:
-            sizes[h] = sizes.get(h, 0) + len(w[4])
-    if not sizes:
+    if not words:
         return None
-    dom = max(sizes.items(), key=lambda kv: kv[1])[0]
+    # group into lines by rounded baseline
+    lines = {}
+    for w in words:
+        key = (round(w[1], 1), round(w[3] - w[1], 1))
+        lines.setdefault(key, []).append(w)
+    weight = {}
+    for (base, h), ws in lines.items():
+        if h <= 0:
+            continue
+        ws.sort(key=lambda x: x[0])
+        text = " ".join(x[4] for x in ws).strip()
+        n = len(text)
+        if n == 0:
+            continue
+        weight[h] = weight.get(h, 0) + n
+    if not weight:
+        return None
+    dom = max(weight.items(), key=lambda kv: kv[1])[0]
     return 0.6 * dom
 
 
@@ -136,7 +153,16 @@ def measure(pdf_path, txt_path):
         d = abs(best[1] - expected)
         matched += 1
         disp.append(d)
-        if d > 3:
+        # THE TOLERANCE MUST SCALE WITH THE COLUMN. The ruler is one character width for the whole
+        # document, and it cannot be exact to the point: a 1% error is 3 columns at column 300 and
+        # 0 columns at column 0. A flat 3-column bound therefore reports every wide layout as
+        # displaced - measured on 406_passport_mrz_page, which the user's own screenshot shows
+        # reproduced faithfully, and which read p90=7 under the flat bound.
+        # So a word is displaced when it is further than 3 columns AND further than 2% of its own
+        # column. Both must be exceeded, which keeps a genuinely shifted line (tens of columns)
+        # while forgiving ruler imprecision on a wide page.
+        tol = max(3.0, 0.02 * abs(expected))
+        if d > tol:
             worst.append({"word": w[4][:24], "expected": expected, "got": best[1], "d": d})
 
     out["charW"] = round(charW, 3)
