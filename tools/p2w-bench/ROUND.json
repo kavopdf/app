@@ -1,11 +1,11 @@
 {
   "baseline_started": 1796434941.892829,
   "classifier_started": 0,
-  "fixer_doing": "p2w.py: scoring Account_Opening_Form_Fillabl (6 in this pass)",
+  "fixer_doing": "relay: cloned, checking slot",
   "fixer_doing_since": 1796434904.578212,
   "fixer_engine_at_claim": "f4fc9555",
   "fixer_last_beat": 1796434904.5782125,
-  "fixer_started": 1796435065.2563884,
+  "fixer_started": 1796435420.7370055,
   "history": [
     {
       "at": "2026-12-04 22:08",
