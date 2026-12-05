@@ -84,6 +84,44 @@ def _findings():
     return out
 
 
+# THE SKIP RULE HAS TO BE APPLIED HERE OR IT IS NOT APPLIED AT ALL.
+#
+# skip.py counts attempts and marks an item skipped after its limit. But this tool never read that
+# file, so a skipped row kept coming back every run and the skip never happened - the counter and the
+# list were two different opinions about the same row. Measured 05 Dec: 5 items tracked in
+# ATTEMPTS.json, 95 rows in this list, and not one of the 95 consulted the counter.
+#
+# The id is "kind:who", both of which pending.py already emits, so it is stable across runs.
+def _skip_state():
+    """{id: row} from ATTEMPTS.json, keyed exactly as skip.py keys it."""
+    try:
+        _d = _load(ATTEMPTS, {})
+    except Exception:
+        return {}
+    return _d if isinstance(_d, dict) else {}
+
+
+def _skipped_ids():
+    """Ids that skip.py has marked skipped. These are not work any more."""
+    return set(k for k, v in _skip_state().items()
+               if isinstance(v, dict) and v.get("state") == "skipped")
+
+
+def _apply_skip(items):
+    """Drop items skip.py has skipped, and report how many went."""
+    _sk = _skipped_ids()
+    if not _sk:
+        return items, 0
+    _keep, _gone = [], 0
+    for _i in items:
+        _id = "%s:%s" % (_i.get("kind"), _i.get("who"))
+        if _id in _sk:
+            _gone += 1
+            continue
+        _keep.append(_i)
+    return _keep, _gone
+
+
 # A PROVEN FIX THAT WAS NEVER LANDED IS OUTSTANDING WORK, AND NOTHING COUNTED IT.
 #
 # Measured 04 Dec: FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md
@@ -1173,6 +1211,9 @@ def main(argv):
         print("not so a slot can wait.")
         return 1
 
+    # A SKIPPED ROW IS NOT WORK. Applied here so every path below sees the same list.
+    items, _n_skipped = _apply_skip(items)
+
     if not items:
         print("NOTHING PENDING - a new class may be taken.")
         print("Every carried-over item is closed, no agent is outstanding, no kept fix is")
@@ -1185,6 +1226,11 @@ def main(argv):
     # nothing wrong with it. Measured 04 Dec: 12 of 66.
     _proxy = [i for i in items if i.get("kind") == "regression-proxy"]
     print("PENDING (%d) - this is the work. Do not take a new class until it is empty." % (len(items) - len(_proxy)))
+    if _n_skipped:
+        print("")
+        print("  %d row(s) SKIPPED by the skip rule and not counted above. They stay in"
+              % _n_skipped)
+        print("  ATTEMPTS.json and are revisited in the last stage of the last cycle.")
     if _RUNG_UNAVAILABLE:
         # NEVER LET THE COUNT LOOK COMPLETE WHEN PART OF IT COULD NOT BE CLASSIFIED.
         print("")

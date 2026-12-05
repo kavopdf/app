@@ -15,7 +15,32 @@ every run.
 import json, os, sys, datetime
 
 MAX_ATTEMPTS = 3
+
+# NOT EVERY KIND OF WORK DESERVES THE SAME NUMBER OF TRIES.
+#
+# A regression row is one document failing one check - a narrow, mechanical thing that a second and
+# third angle can still crack, so it gets ten. A page-count row is a whole-document reflow and there
+# are only two mechanisms behind it (the row-height ladder and the w:before flat), so five is plenty
+# and a sixth attempt is the same two mechanisms again. Everything else gets the original three.
+#
+# Keyed by the item's own `kind` from pending.py. Anything not named here uses MAX_ATTEMPTS.
+LIMITS = {
+    'regression': 10,
+    'page-count': 5,
+}
+
 PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ATTEMPTS.json')
+
+
+def limit_for(key):
+    """How many attempts this item gets. The kind is the part before the first colon."""
+    kind = key.split(':', 1)[0] if ':' in key else key
+    return LIMITS.get(kind, MAX_ATTEMPTS)
+
+
+def item_id(kind, who):
+    """A stable id for a pending item. pending.py emits (kind, who) and both are stable across runs."""
+    return '%s:%s' % (kind, who)
 
 
 def load():
@@ -45,7 +70,7 @@ def cmd_status(d):
     openr = [(k, v) for k, v in d.items() if v.get('state') != 'skipped']
     print("  %d item(s) tracked: %d open, %d skipped" % (len(d), len(openr), len(skipped)))
     for k, v in sorted(openr):
-        print("  OPEN     %-52s attempts %d/%d" % (k[:52], v.get('attempts', 0), MAX_ATTEMPTS))
+        print("  OPEN     %-52s attempts %d/%d" % (k[:52], v.get('attempts', 0), limit_for(k)))
     for k, v in sorted(skipped):
         print("  SKIPPED  %-52s %s" % (k[:52], (v.get('why') or '')[:70]))
     return 0
@@ -58,12 +83,13 @@ def cmd_attempt(d, key):
         return 1
     e['attempts'] = e.get('attempts', 0) + 1
     e['last_attempt'] = now()
-    if e['attempts'] >= MAX_ATTEMPTS:
+    _lim = limit_for(key)
+    if e['attempts'] >= _lim:
         e['state'] = 'skipped'
-        e.setdefault('why', 'reached %d attempts without closing' % MAX_ATTEMPTS)
-        print("  %s: attempt %d/%d - NOW SKIPPED. Move to the next row." % (key, e['attempts'], MAX_ATTEMPTS))
+        e.setdefault('why', 'reached %d attempts without closing' % _lim)
+        print("  %s: attempt %d/%d - NOW SKIPPED. Move to the next row." % (key, e['attempts'], _lim))
     else:
-        print("  %s: attempt %d/%d" % (key, e['attempts'], MAX_ATTEMPTS))
+        print("  %s: attempt %d/%d" % (key, e['attempts'], _lim))
     save(d)
     return 0
 
@@ -85,7 +111,7 @@ def cmd_reset(d, key):
     e.pop('why', None)
     e['reset_at'] = now()
     save(d)
-    print("  %s reset - attempts 0/%d" % (key, MAX_ATTEMPTS))
+    print("  %s reset - attempts 0/%d" % (key, limit_for(key)))
     return 0
 
 
