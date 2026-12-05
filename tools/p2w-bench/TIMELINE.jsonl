@@ -6870,3 +6870,39 @@
 {"t": 1796478339.833499, "ist": "19:15:39", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796478340.192283, "ist": "19:15:40", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796478347.3291044, "ist": "19:15:47", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796482026.3327937, "ist": "20:17:06", "ev": "beat", "d": "corpus-slice: 10 of 163 converted"}
+{"t": 1796482032.4378731, "ist": "20:17:12", "ev": "beat", "d": "corpus-slice: 20 of 163 converted"}
+{"t": 1796482075.8539507, "ist": "20:17:55", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796482078.1452188, "ist": "20:17:58", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796482080.0361736, "ist": "20:18:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796482091.6475148, "ist": "20:18:11", "ev": "beat", "d": "corpus-slice: 30 of 163 converted"}
+{"t": 1796482110.4106321, "ist": "20:18:30", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796482131.4382992, "ist": "20:18:51", "ev": "beat", "d": "relay: installing gate hooks + pod-prep (fresh pod)"}
+{"t": 1796482248.3379369, "ist": "20:20:48", "ev": "beat", "d": "corpus-slice: 10 of 116 converted"}
+{"t": 1796482250.1243408, "ist": "20:20:50", "ev": "beat", "d": "corpus-slice: 20 of 116 converted"}
+{"t": 1796482251.6607966, "ist": "20:20:51", "ev": "beat", "d": "corpus-slice: 30 of 116 converted"}
+{"t": 1796482285.1738493, "ist": "20:21:25", "ev": "beat", "d": "corpus-slice: 40 of 116 converted"}
+{"t": 1796482290.3421113, "ist": "20:21:30", "ev": "beat", "d": "corpus-slice: 50 of 116 converted"}
+{"t": 1796482292.138851, "ist": "20:21:32", "ev": "beat", "d": "corpus-slice: 60 of 116 converted"}
+{"t": 1796482302.8851323, "ist": "20:21:42", "ev": "beat", "d": "corpus-slice: 70 of 116 converted"}
+{"t": 1796482329.6238022, "ist": "20:22:09", "ev": "beat", "d": "corpus-slice: 80 of 116 converted"}
+{"t": 1796482330.7397058, "ist": "20:22:10", "ev": "beat", "d": "corpus-slice: 90 of 116 converted"}
+{"t": 1796482342.0375223, "ist": "20:22:22", "ev": "beat", "d": "corpus-slice: 100 of 116 converted"}
+{"t": 1796482344.6725194, "ist": "20:22:24", "ev": "beat", "d": "corpus-slice: 110 of 116 converted"}
+{"t": 1796482344.8948705, "ist": "20:22:24", "ev": "beat", "d": "corpus-slice: 116 of 116 converted"}
+{"t": 1796482357.9094067, "ist": "20:22:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796482365.1335034, "ist": "20:22:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796482381.8518095, "ist": "20:23:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796482386.848722, "ist": "20:23:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796482392.0899277, "ist": "20:23:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796482396.531345, "ist": "20:23:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796482401.136343, "ist": "20:23:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796482437.6414135, "ist": "20:23:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796482442.2463822, "ist": "20:24:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796482446.7239332, "ist": "20:24:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796482451.4465091, "ist": "20:24:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796482526.5521505, "ist": "20:25:26", "ev": "beat", "d": "ramp: compiled the Bresenham row-height change, building"}
+{"t": 1796482600.6500716, "ist": "20:26:40", "ev": "beat", "d": "ramp: probing two-tables-stacked-with-no-gap in Google"}
+{"t": 1796482693.2393575, "ist": "20:28:13", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796482695.440289, "ist": "20:28:15", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796482697.5142384, "ist": "20:28:17", "ev": "beat", "d": "attempt.py: recording an attempt"}

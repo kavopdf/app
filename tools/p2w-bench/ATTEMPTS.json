@@ -1,6 +1,6 @@
 {
  "18_displacement": {
-  "attempts": 3,
+  "attempts": 4,
   "first_seen": null,
   "history": [
    {
@@ -38,25 +38,42 @@
     "outcome": "lead",
     "reason": "whole-row charge paid below the baseline (agent 0CXE2G04878RY9AA's diff) measured before/after on 12 documents: 8 improved, 4 unchanged to 2dp, 0 worse; not landed because regress.py --check needs a ~",
     "total": 12
+   },
+   {
+    "at": "2026-12-05 20:28",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "TxtWriter: line ab page se badi nahi ho sakti - 1,858 chars se 596"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "per-row Bresenham ramp: two-tables-stacked-with-no-gap 5 out -> 25 out in Google against a same-engine control (med_dy -1.2 -> -2.2); 4 of 5 converted tables byte-identical because decl >= rowLineTw r",
+    "total": 1
    }
   ],
   "last": null,
   "last_engine": "1c39a802",
-  "last_moved": 8,
-  "last_total": 12,
+  "last_moved": 0,
+  "last_total": 1,
   "outcomes": [
    "lead",
    "error",
+   "lead",
    "lead"
   ],
-  "reason": "whole-row charge paid below the baseline (agent 0CXE2G04878RY9AA's diff) measured before/after on 12 documents: 8 improved, 4 unchanged to 2dp, 0 worse; not landed because regress.py --check needs a ~43 min corpus pass and ratchet.py is blocked by a 59-vs-46 check-store drift recorded in BLOCKERS.md",
+  "reason": "per-row Bresenham ramp: two-tables-stacked-with-no-gap 5 out -> 25 out in Google against a same-engine control (med_dy -1.2 -> -2.2); 4 of 5 converted tables byte-identical because decl >= rowLineTw refuses the lower rung. Refuted; engine reverted. Lead: the drift has a per-document SIGN readable as writtenRowsTw minus the page's table extent. See FINDINGS/18-RAMP-IS-REFUTED-AND-THE-DRIFT-HAS-A-SIGN-05DEC-relay.md",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
-   "whole-row charge paid below the baseline (agent 0CXE2G04878RY9AA's diff) measured before/after on 12 documents: 8 improved, 4 unchanged to 2dp, 0 worse; not landed because regress.py --check needs a ~43 min corpus pass and ratchet.py is blocked by a 59-vs-46 check-store drift recorded in BLOCKERS.md"
+   "whole-row charge paid below the baseline (agent 0CXE2G04878RY9AA's diff) measured before/after on 12 documents: 8 improved, 4 unchanged to 2dp, 0 worse; not landed because regress.py --check needs a ~43 min corpus pass and ratchet.py is blocked by a 59-vs-46 check-store drift recorded in BLOCKERS.md",
+   "per-row Bresenham ramp: two-tables-stacked-with-no-gap 5 out -> 25 out in Google against a same-engine control (med_dy -1.2 -> -2.2); 4 of 5 converted tables byte-identical because decl >= rowLineTw refuses the lower rung. Refuted; engine reverted. Lead: the drift has a per-document SIGN readable as writtenRowsTw minus the page's table extent. See FINDINGS/18-RAMP-IS-REFUTED-AND-THE-DRIFT-HAS-A-SIGN-05DEC-relay.md"
   ],
   "requeues": 0,
-  "status": "OPEN"
+  "skipped_at": "05 Dec 20:28",
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "D2": {
   "attempts": 1,
@@ -125,6 +142,7 @@
   "last": "refuted-on-rows-intact-spanning-head",
   "last_attempt": "2026-12-05T14:26Z",
   "last_engine": "cabd75c5",
+  "outcome": "refuted",
   "outcomes": [
    "failed"
   ],
@@ -133,11 +151,10 @@
    "NOT LANDED. The reorder is correct on its 2 target documents but the full-corpus A/B is improved 0 / regressed 7 even with an added line cap. Two structural blockers, both measured: (a) a spanning header/footer is split upstream by PdfToWord at the column cut, so it reaches the .txt as two lines - 4 docs, 1-2 rows each; (b) the txt gate's row metric counts a two-column page's interleaved rows as broken in BOTH engines, so the fix moves no count - 'improved 0' is the metric, not a threshold. 3 more docs shrink their t02/t08 population when the interleave is removed. See FINDINGS/TXT-COLUMN-FIX-CANNOT-LAND-05DEC-fixer.md",
    "19:55 slot: the landing was attempted, measured with gate_metrics, and reverted - the patch splits a spanning running head (journal 45->44 rows intact, 66 13->11, 61 20->19). regress.py passes it; regress-txt-gate.sh does not. Do not land without a spanning-line barrier."
   ],
-  "state": "skipped",
-  "why": "reached 3 attempts without closing",
   "skipped": false,
   "solved": false,
-  "outcome": "refuted"
+  "state": "skipped",
+  "why": "reached 3 attempts without closing"
  },
  "TXT_WORD_PLACEMENT": {
   "attempts": 1,
