@@ -116,3 +116,47 @@ the fault is in `sideLines` or in how `Piece` splits a paragraph's lines.
 
 This is a genuine engine change that needs the full-corpus regression, which does not fit one
 300-second call. It goes to the fixer with this measurement.
+
+## The reorder never runs at all - instrumented proof
+
+The open question after the three failed attempts was: does the reorder produce column-major output
+or not? Instrumented `return out` in `pageOrderByColumn` to print each piece's line x, and ran
+`journal-2col-with-footnotes`.
+
+**Nothing printed.** `[OUT]` never appeared, so `return out` is never reached on this document -
+`pageOrderByColumn` returns `natural` through a guard every time.
+
+That closes the question in the handoff. There is no "the reorder produces bad output" - the reorder
+is never entered. G545 (`rightParas < 3`, measured `rp=2`) is what stops it.
+
+## Which also explains why every fix attempt moved the wrong document
+
+    A1 prose test          let 66_two_col through, journal-2col still blocked by G545
+    A2 line count          let BOTH through, journal-2col's reorder ran and did not help,
+                           66_two_col's reorder ran and BROKE it
+    A3 isColumnMajor       same as A2 by another route
+
+In A2 and A3, `journal-2col` reached the reorder and the output was STILL interleaved. So the
+reorder, when it runs, does not produce column-major output for that document either.
+
+Two facts now stand together:
+
+    the guard blocks journal-2col from the reorder        (measured: no [OUT])
+    the reorder does not fix journal-2col when it runs    (measured: A2 and A3 output unchanged)
+
+So there are TWO defects, not one. Fixing only the guard cannot work - which is exactly what the
+three attempts showed.
+
+## What the next attempt must do
+
+Instrument INSIDE the reorder, not at its exit: print `out` as it is built, piece by piece, in A2's
+configuration (guard loosened). If `out` is built as "all left pieces then all right pieces" and the
+.txt still interleaves, the fault is downstream in how `Piece` is written - most likely that a
+`Piece` carries a whole paragraph and the paragraph's own line order is what interleaves.
+
+That is the last unanswered question and it needs the loosened guard kept in place while it is
+measured.
+
+## Status
+
+Tree at HEAD. No engine change landed. All three attempts and this instrumentation are reverted.
