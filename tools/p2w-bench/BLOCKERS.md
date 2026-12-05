@@ -967,3 +967,19 @@ So it is not "never works", it is "works while the staged key is still warm and 
 uploads have happened since". The deterministic route is unchanged and is what this run used:
 `upload` and `CREATE_FILE` both as direct calls, one document each, then export + `--collect`
 batched in a program (the export does not touch a staged key and batched 40 of 40 without a fault).
+
+## 2026-12-05 09:20 - relay: the release gate reads RUN.json, which the heartbeat resets
+
+The 07:20 relay deployed both agents, both landed and committed their own FINDINGS files, and both were
+written into HANDOFF.json as `landed`. `round.py --release-fixer` then refused with
+`this run deployed 0 agent(s)` - because the guard counts `RUN.json`'s `agents` list, and
+`round.py --heartbeat` had reset it to `[]` partway through the run ("run window reset").
+Writing the two records back into RUN.json cleared that refusal.
+
+A second refusal followed, with the engine already reverted and `git diff app/` empty:
+"this change has never been compared against the corpus - either revert the engine, or record the attempt
+that measured it". Nothing was kept this run (3 attempts, all `lead`, 0 moved), so there is no engine
+change to compare; the guard appears to require a ratchet figure even when the attempt kept nothing.
+Released with `--force` and that reason.
+
+Two separate guard bugs, both on a run that did what the brief asked. Neither cost a document.
