@@ -216,7 +216,7 @@
   ]
  },
  "content-present-partly-displaced": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-05 19:06",
@@ -229,16 +229,30 @@
     "outcome": "reverted",
     "reason": "verify",
     "total": null
+   },
+   {
+    "at": "2026-12-05 23:41",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "txt: two-column reorder, with a third-column guard (landed) + regress: abstained row is no"
+    },
+    "completed": null,
+    "moved": 2,
+    "outcome": "kept",
+    "reason": "landed five-fix two-column reorder + new third-column guard; journal-2col-with-footnotes and 66_two_col_footnotes_bottom now column-major; regress PASS txt-only",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "47c43fa",
+  "last_engine": "627669db",
   "outcomes": [
-   "reverted"
+   "reverted",
+   "kept"
   ],
-  "reason": "verify",
+  "reason": "landed five-fix two-column reorder + new third-column guard; journal-2col-with-footnotes and 66_two_col_footnotes_bottom now column-major; regress PASS txt-only",
   "reasons": [
-   "verify"
+   "verify",
+   "landed five-fix two-column reorder + new third-column guard; journal-2col-with-footnotes and 66_two_col_footnotes_bottom now column-major; regress PASS txt-only"
   ],
   "skipped_at": "05 Dec 19:06",
   "state": "skipped",
