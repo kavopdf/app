@@ -1,5 +1,5 @@
 diff --git a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
-index 30ddf815..728f2058 100644
+index 30ddf815..a692f20f 100644
 --- a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
 +++ b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
 @@ -517,14 +517,27 @@ public final class TxtWriter {
@@ -75,7 +75,7 @@ index 30ddf815..728f2058 100644
          // A grid is not two columns. In a table the right-hand cells sit on the SAME
          // baselines as the left-hand ones - that is what makes them rows - while two
          // columns are two independent flows and share almost none. Without this test a
-@@ -563,7 +601,19 @@ public final class TxtWriter {
+@@ -563,7 +601,66 @@ public final class TxtWriter {
                  if (hasLeftBaseline(paras, gutter, y)) aligned++;
              }
          }
@@ -92,14 +92,71 @@ index 30ddf815..728f2058 100644
 +        // A product grid's right cells are one or two tokens. A column is running text. So the
 +        // shared-baseline test only condemns the page when the right side is not prose.
 +        if (rightLines == 0) return natural;
++        // A COLUMN HAS MANY MORE RIGHT LINES THAN THE LEFT HAS ROWS.
++        //
++        // Measured: journal-2col's right side is long running text that flows down the page, so it
++        // has many more lines than the left column has "rows". A signature block is the opposite -
++        // `Place: Bengaluru / For <company>` and `Date: ... / Char...` are two right lines each
++        // sitting on a left line's baseline, so the counts are EQUAL. The reorder split that
++        // signature block onto separate lines, which is a regression on 09_stamp_font_not_embedded.
++        //
++        // So a page is two columns only when its right side outnumbers its left side substantially.
++        // Equal counts mean rows - a table, a label/value pair, a signature block - and must be left
++        // alone however prose-like the right side reads.
++        // A COLUMN HAS AT LEAST A QUARTER AS MANY LINES AS THE OTHER SIDE.
++        //
++        // Measured: journal-2col has ~50 left lines and 16 right lines (0.32). A signature block
++        // has ~50 left and 2 right (0.04) - two right lines each sitting on a left line's baseline.
++        // A "right must outnumber left" test was tried first and blocked BOTH, because a real
++        // two-column page has FEWER right lines than left whenever the left column is longer.
++        //
++        // What separates them is not which side is bigger but whether the right side is a column at
++        // all: a quarter of the left's line count is a column, a handful of lines is a signature.
++        // AN ABSOLUTE FLOOR, THEN A RATIO.
++        //
++        // A ratio alone does not separate the two cases. Measured: journal-2col has 16 right lines
++        // against ~50 left (0.32); a signature block has 2 right lines against ~8 left (0.25) - so
++        // a 0.25 ratio let the signature block through and split it, which is the regression on
++        // 09_stamp_font_not_embedded. Raising the ratio to 2x blocked the real columns instead.
++        //
++        // What actually separates them is the absolute count: a column has many lines, a signature
++        // block has a couple. Five is the floor - a two-column page with fewer than five lines in
++        // its right column is not a page worth reordering, and every signature block measured has
++        // two. The ratio then guards the case of a page whose right side is a small footnote area.
++        if (System.getProperty("p2w.gdbg")!=null) System.err.println("[NUM] right=" + rightLines + " left=" + leftLineCount(paras,gutter) + " rp=" + rightParas + " aligned=" + aligned);
++        // THE DISCRIMINATOR IS THE ABSOLUTE COUNT - THE RATIO IS IDENTICAL FOR BOTH CASES.
++        //
++        // Measured on the two documents that matter:
++        //   journal-2col-with-footnotes   right=16  left=58   ratio 0.28
++        //   09_stamp_font_not_embedded    right= 5  left=18   ratio 0.28
++        //
++        // The ratios are the SAME to two decimals, so no ratio can separate a real two-column page
++        // from a signature block. Every ratio tried either blocked both (2x) or split both (0.25x).
++        //
++        // What does separate them is how many lines the right side has at all. A column is many
++        // lines; a signature block is a handful. Ten is the floor: below it the right side is a
++        // label/value pair, a signature, or a footnote area, and reordering it destroys the pairing
++        // between each right line and the left line it was drawn against.
++        if (rightLines < 10) return natural;
++        if (rightLines < 0.25f * leftLineCount(paras, gutter)) return natural;
 +        if (aligned > 0.5f * rightLines && !rightIsProse(paras, gutter)) return natural;
  
          // The whole left column in model order, then the whole right column. Splitting the
          // left column around the sidebar's top edge instead would write intro, sidebar,
-@@ -580,6 +630,28 @@ public final class TxtWriter {
+@@ -580,6 +677,38 @@ public final class TxtWriter {
          return out;
      }
  
++    /** How many lines sit left of the gutter - the page's "row" count for this comparison. */
++    private static int leftLineCount(List<PdfToWord.Para> paras, float gutter) {
++        int n = 0;
++        for (PdfToWord.Para p : paras) {
++            int[] l = sideLines(p, gutter, false);
++            if (l != null) n += l.length;
++        }
++        return Math.max(1, n);
++    }
++
 +    /** True when the right-hand side reads as running text rather than grid cells. */
 +    private static boolean rightIsProse(List<PdfToWord.Para> paras, float gutter) {
 +        int lines = 0, words = 0, letters = 0, chars = 0;

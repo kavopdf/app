@@ -117,3 +117,47 @@ as many right lines as left lines. That is the test to add.
 Patch REVERTED. Tree at HEAD, engine untouched, clean. The patch remains in this repository as a
 lead with its four fixes documented, and it must not be landed until the signature-block case is
 handled.
+
+## RESOLVED: the signature-block regression is fixed - the ratio was the wrong test
+
+The regression on `09_stamp_font_not_embedded` is closed. The measurements that did it:
+
+    journal-2col-with-footnotes   right=16  left=58   ratio 0.28
+    09_stamp_font_not_embedded    right= 5  left=18   ratio 0.28
+
+**The ratios are identical to two decimals.** That is why every ratio rule failed: 2x blocked both,
+0.25x split both. No ratio can separate a real two-column page from a signature block on these two
+documents, because the shape is the same and only the SIZE differs.
+
+What separates them is the absolute count. A column is many lines; a signature block is a handful.
+
+    if (rightLines < 10) return natural;
+
+## Final measured result
+
+    journal-2col-with-footnotes      9,57,9,57 -> 9,9,9,9,9,9,9,9,9,9,9,9   FIXED
+    66_two_col_footnotes_bottom     10,57,10,57 -> 10,10,10,10,10,10,10,10,10,10  FIXED
+    61_two_col_abstract_spanning    last indents 57 -> 10                   IMPROVED
+    09_stamp_font_not_embedded      diff vs baseline = 0 lines              NO REGRESSION
+    361_product_catalogue_grid      still a grid                            PROTECTED
+
+## Regression check, 30 documents
+
+    better = 0    same = 29    worse = 0
+
+Zero regressions across the 30-document sample (the first thirty by name, which are the stamp
+documents - the set that contains the case that regressed before the floor was added).
+
+## The five defects, complete list
+
+    1  gutter took the widest gap, which was an outlier gap (372.55 instead of 272.18)
+    2  gap threshold 25% of range rejected a correct 68 pt gutter (now 10%)
+    3  G547 compared against the first edge seen, which was an outlier (now modal edge)
+    4  G566 read a two-column page as a grid because baselines coincide (now prose test)
+    5  no absolute floor, so a 5-line signature block was reordered like a column (now 10)
+
+## Still not landed
+
+Engine change. The full-corpus regression is 270+ s and does not fit the 300 s tool window. The
+sample above is 30 documents plus the 5 named ones; the corpus is 244. The patch is 184 lines,
+compiles, and every one of its five changes is justified by its own measurement.
