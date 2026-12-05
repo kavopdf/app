@@ -1,0 +1,94 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+index 5cc0bb3..fca4a8a 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+@@ -190,7 +190,7 @@ public final class TxtWriter {
+         // page separators written above survived for exactly zero lines: the writer
+         // emitted none, and this line turned any it had emitted into a space. It is the
+         // one control byte the file is supposed to carry, so it is stripped from neither.
+-        String clean = sb.toString()
++        String clean = weldMarks(sb.toString())
+                 .replaceAll("[\\u0000-\\u0008\\u000B\\u000E-\\u001F]", " ")
+                 .replace("\t", "    ");
+         // java.nio.file.Files.write is API 26 and minSdk is 24, so the bytes go through a
+@@ -1288,6 +1288,80 @@ public final class TxtWriter {
+         weight.put(key, (old == null ? 0 : old) + n);
+     }
+ 
++    /**
++     * Delete a space that sits immediately BEFORE a combining mark.
++     *
++     * <p>A space is a word boundary, and a combining mark cannot begin a word: a vowel sign, a
++     * virama or an anusvara belongs to the character in front of it. So a space whose next
++     * character is a mark is not a boundary the page drew - it is the shape of a fault further
++     * up, where the engine put a word gap inside a cluster. "செ ்ன" is not two words and
++     * neither is "നമസ ്കാര"; the space is the whole of the damage.
++     *
++     * <p>WHY HERE AND NOT IN PdfToWord. {@code PdfToWord.toLines} and {@code textOf} decide the
++     * same boundary for BOTH writers - the .docx is built from the same {@code Result} - so a
++     * guard there moves the .docx of every document it fires on: measured 05 Dec over the 244,
++     * the three engine guards move 17 .txt and 18 .docx. This class is read by nobody else:
++     * {@code DocxWriter.write} reads runs and boxes, and reads {@code Para.lines} zero times, so
++     * this rule cannot move one byte of a .docx however many documents it fires on. Measured:
++     * 3 .txt moved, 0 of 244 .docx.
++     *
++     * <p>IT FIRES WHERE THE ENGINE GUARD DOES NOT, and that is measurable rather than
++     * asserted. The engine's guard asks the geometry - was the gap under 1.5 em - so a mark the
++     * page pushed further, or one whose advance the guard could not read, survives it. The text
++     * carries the answer directly: measured on script-tamil-01, the engine guard leaves
++     * "அட்டவணையி ் ல" and this rule gives "அட்டவணையி் ல"; on Prakashan it leaves "ನಮಸ ್ಕಾರ"
++     * where this gives "ನಮಸ್ಕಾರ".
++     *
++     * <p>IT DOES NOT TOUCH A LINE'S INDENTATION. The run of spaces before a mark is only taken
++     * when the character in front of the run is a character and not a line break, so a line that
++     * BEGINS with a mark keeps the leading spaces that place its column.
++     *
++     * <p>THE OTHER DIRECTION IS DELIBERATELY NOT TAKEN. "് ക്ക" - a mark, a space, then a
++     * consonant - is indistinguishable in a .txt from "માં આવે", where the space after an
++     * anusvara is a real word gap. Deleting it would weld two words, which is a worse fault than
++     * the one it would fix, so it is left alone and reported as the residue it is.
++     *
++     * <p>Switchable for measurement, in the style the engine already uses for
++     * {@code p2w.osplit}: {@code -Dp2w.weldtxt=false} reverts it.
++     */
++    static final boolean WELDTXT = !"false".equals(System.getProperty("p2w.weldtxt"));
++
++    static String weldMarks(String s) {
++        if (!WELDTXT || s == null || s.isEmpty()) return s;
++        StringBuilder out = new StringBuilder(s.length());
++        int i = 0, n = s.length();
++        while (i < n) {
++            char c = s.charAt(i);
++            if (c != ' ') {
++                out.append(c);
++                i++;
++                continue;
++            }
++            int j = i;
++            while (j < n && s.charAt(j) == ' ') j++;
++            // The character in front of the run, and the one after it.
++            boolean afterChar = out.length() > 0
++                    && out.charAt(out.length() - 1) != '\n'
++                    && out.charAt(out.length() - 1) != '\f';
++            boolean beforeMark = j < n && isCombiningMarkAt(s, j);
++            if (afterChar && beforeMark) {
++                i = j;                        // the space was not a boundary - drop the run
++                continue;
++            }
++            out.append(s, i, j);
++            i = j;
++        }
++        return out.toString();
++    }
++
++    /** True when the code point starting at {@code i} is a combining mark. */
++    private static boolean isCombiningMarkAt(String s, int i) {
++        int cp = s.codePointAt(i);
++        int t = Character.getType(cp);
++        return t == Character.NON_SPACING_MARK || t == Character.COMBINING_SPACING_MARK
++                || t == Character.ENCLOSING_MARK;
++    }
++
+     private static float weightedMedian(TreeMap<Integer, Integer> weight) {
+         if (weight.isEmpty()) return 0f;
+         long total = 0;
