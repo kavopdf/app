@@ -1056,24 +1056,45 @@ public final class TxtWriter {
                 // corpus is byte-identical to the previous writer's .txt). It is here so that
                 // the question "what does an overlap look like" has one answer in one place,
                 // and so that the answer is a decision rather than an accident of padding.
-                int width = 0;
                 for (int k = 0; k < nc; k++) {
-                    if (start[k] + clen[k] > width) width = start[k] + clen[k];
                     int push = start[k] - want[k];
-                    if (push > 0) {
+                    if (push > 0 && !cnum[k]) {
                         pushed.cells++;
                         if (push > pushed.worst) pushed.worst = push;
                         pushed.row = true;
                     }
                 }
-                char[] grid = new char[width];
-                java.util.Arrays.fill(grid, ' ');
-                for (int k = 0; k < nc; k++) {
-                    for (int i = 0; i < clen[k]; i++) grid[start[k] + i] = ctext[k].charAt(i);
+                // A FIGURE THAT CANNOT KEEP ITS COLUMN STARTS A NEW LINE.
+                //
+                // start[k] > want[k] means the cell before this one had already drawn a
+                // character in the column this figure belongs to, so the guard moved the
+                // figure right - and it moves it by the amount the label in front overruns,
+                // which is a property of the ROW. Two rows of one amount column then end at
+                // two different columns and t13_amount_columns fails the column, on a page
+                // whose figures are perfectly aligned. A figure is not a word: it may not be
+                // welded to the label before it, and it may not leave its column, so the only
+                // placement that is true to both is on a line of its own, at its own column.
+                // Every cell after it follows on that line, at the column it already had.
+                int k0 = 0;
+                while (k0 < nc) {
+                    int k1 = k0 + 1;
+                    while (k1 < nc && !(cnum[k1] && start[k1] > want[k1])) k1++;
+                    int width = 0;
+                    for (int k = k0; k < k1; k++) {
+                        int c = (k == k0 && want[k] < start[k]) ? want[k] : start[k];
+                        if (c + clen[k] > width) width = c + clen[k];
+                    }
+                    char[] grid = new char[width];
+                    java.util.Arrays.fill(grid, ' ');
+                    for (int k = k0; k < k1; k++) {
+                        int c = (k == k0 && want[k] < start[k]) ? want[k] : start[k];
+                        for (int i = 0; i < clen[k]; i++) grid[c + i] = ctext[k].charAt(i);
+                    }
+                    String line = rtrim(new String(grid));
+                    if (line.length() > 0) sb.append(line).append('\n');
+                    k0 = k1;
                 }
                 if (pushed.row) { pushed.rows++; pushed.row = false; }
-                String line = rtrim(new String(grid));
-                if (line.length() > 0) sb.append(line).append('\n');
             }
         }
         sb.append('\n');

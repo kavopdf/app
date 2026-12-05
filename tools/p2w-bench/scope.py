@@ -152,13 +152,37 @@ def changed_java():
 
 
 def method_at(path, lineno):
-    """The nearest enclosing method name at or above lineno, by scanning backwards for a signature."""
+    """The nearest enclosing method name at or above lineno, by scanning backwards for a signature.
+
+    TWO PASSES, AND THE STRICT ONE WINS. The loose pattern below matches a CALL as readily as a
+    declaration: `String line = rtrim(new String(grid));` matches with the name `rtrim`, and
+    `rtrim` is not in METHOD_FORMAT, so a change inside appendTable() - whose declaration wraps
+    across two lines and whose body is full of calls - was reported as "change in an
+    unrecognised method -> both". scope.py then demanded a .docx re-measure for a .txt-only
+    edit, which is the 43-minute docx pass it exists to avoid.
+
+    A Java declaration in this tree begins, after its indent, with a modifier keyword. A call
+    never does. So pass 1 accepts only those, and pass 2 keeps the old behaviour for a file
+    whose declarations carry no modifier - no worse than before, and the common case exact.
+    """
     try:
         lines = open(os.path.join(ROOT, path), encoding="utf-8", errors="replace").read().split("\n")
     except Exception:
         return None
     pat = re.compile(r"^\s{0,12}(?:public|private|protected|static|final|\s)*[\w<>\[\],.\s]+\s+(\w+)\s*\(")
-    for i in range(min(lineno, len(lines)) - 1, max(-1, lineno - 400), -1):
+    strict = re.compile(r"^\s{0,8}(?:public|private|protected|static|final|abstract|synchronized)\b")
+    lo, hi = min(lineno, len(lines)) - 1, max(-1, lineno - 400)
+    for i in range(lo, hi, -1):
+        if not strict.match(lines[i]):
+            continue
+        m = pat.match(lines[i])
+        if not m:
+            continue
+        name = m.group(1)
+        if name in ("if", "for", "while", "switch", "catch", "return", "new"):
+            continue
+        return name
+    for i in range(lo, hi, -1):
         m = pat.match(lines[i])
         if m:
             name = m.group(1)
