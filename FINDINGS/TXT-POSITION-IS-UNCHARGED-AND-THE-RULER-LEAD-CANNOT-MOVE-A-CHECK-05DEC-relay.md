@@ -19,8 +19,8 @@ corpus already converted on it - gives:
 
     documents measured      244
     t02_position FAIL         0        <- the check that measures a line's x as its leading spaces
-    clean (no check fails)  229
-    failing                    15
+    clean (no check fails)  229        <- 8 of these had no applicable check, so the store counts
+    failing                    15           221 clean of the 236 scored, and it agrees on the 15
       t07_symbol_counts        12
       t01_word_accuracy         8
       t12_word_invention        6
@@ -109,8 +109,9 @@ corpus: **t07 source=758, txt=756 - two symbols short**, while its t01 is 60.5 %
 
 ## What I now know that I did not know before
 
-* `verify_txt.py` on this engine is **229 of 244 clean**, not the 219 of 236 the charter carries; the
-  charter's line is stale, and `charter.py --write` should be run after this finding is read.
+* `verify_txt.py` on this engine is **221 of the 236 scored clean, 15 failing, 8 not scored** - my own
+  sweep of all 244 agrees on the same 15 documents. The charter carries 219 of 236, which is stale
+  against its own store (221); `charter.py --write` is owed.
 * The `.txt` leg is **not** a position problem. It is an Indic-and-equation symbol problem, and t07 is
   the check that pays.
 * The five attempts spent on the ruler since 05 Dec could not have moved a document, because the
