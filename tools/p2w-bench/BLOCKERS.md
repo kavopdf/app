@@ -1372,3 +1372,33 @@ in the committed rows. The row moved, so the "running and producing nothing" sig
 
 **What would overturn this entry.** A watchdog run that finds `cron` in its tool list. Nothing in the
 repository changes it; only the agent's tool binding does.
+
+## 2026-12-06 03:08 IST watchdog - nothing stopped, tool gap unchanged
+
+Nothing is stopped. `health.py --stalled` exits 0: measure-google done (244 of 244, 14.0 h), matrix done
+(244 of 244, 9.3 h, 242 of 244 on the engine in the tree), classify superseded (9.0 h), fix moving
+(4 attempt(s) in 3 h, 0.7 h), txt moving (231 clean, 13 failing, 0.9 h). So there is no stage to move and
+no BLOCKERS action to take beyond recording this pass.
+
+**This watchdog still has no cron tool**, so the entry above this one of 2026-12-06 00:06 IST stands
+unchanged: a paused or zombie cron cannot be moved by automation from here, and the exact calls that
+would be made (`cron(action="list")`, then `cron(action="runs", cron_id=...)` per the ids in the earlier
+entry) are recorded there.
+
+**Checks that need no cron tool, this pass:**
+
+* `round.py --phase` is `fix`, so `round.py --reopen` is not applicable - that path is for a phase that
+  is done while documents still fail, and this phase is not done.
+* No slot held by a dead run. `fixer_started` in `ROUND.json` is 2026-12-05T21:25:49Z, so the claim is
+  fresh and `round.py --release-fixer --force` was not run. The slot was left alone.
+* `progress.py` appended nothing - today's row already exists - and the working tree was clean, so there
+  was nothing to commit.
+
+**Trend, this pass.** `.docx open` 136 -> 134, `google clean` 60 -> 71, `google` scored unchanged at 236,
+`txt failing` unchanged at 16 in the committed rows. The row moved, so the "running and producing nothing"
+signal does not fire. The committed row and live data now disagree on `txt failing` by more than before
+(committed 16, live 13); the committed row stands because a past row is never edited, and the divergence
+is recorded here rather than papered over.
+
+**What would overturn this entry.** A watchdog pass that finds `cron` in its tool list, or a stopped
+stage in `health.py --stalled`.
