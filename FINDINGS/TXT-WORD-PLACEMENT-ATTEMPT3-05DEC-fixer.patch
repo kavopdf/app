@@ -1,0 +1,73 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+index ef7d4421..4730bdb9 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
++++ b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+@@ -3974,6 +3974,7 @@ public final class PdfToWord {
+         // cluster on: every character sits on its own tangent. It is taken out of the page's
+         // text here and handed back as one character per line, in the order the page drew
+         // them - which is the order a reader follows round the ring.
++        setTextCharWidth(glyphs);
+         List<Line> ring = ringLines(glyphs);
+         if (!ring.isEmpty()) {
+             java.util.IdentityHashMap<Glyph, Boolean> inRing =
+@@ -4628,13 +4629,60 @@ public final class PdfToWord {
+         return shortfall;
+     }
+ 
++    /** The document cell the .txt reader resolves a column with, in points per character.
++     *  Filled per page from the page's own glyphs - see {@link #setTextCharWidth}. */
++    private static float TXT_CHARW = 0f;
++
++    /** The page's weighted dominant character cell, or 0 when the page cannot say.
++     *
++     *  <p>BLOCKER 1 of the first attempt: a lazy init inside {@code textOf} took the dominant size
++     *  of the FIRST line it happened to see - 10 pt on 406_passport_mrz_page - and produced
++     *  cw=6.0 where the document cell is 3.60. The size that decides a column is the one the
++     *  document is mostly SET in, weighted by how much text is at each size, which is what
++     *  TxtWriter.documentCharWidth measures over the finished document. A page's glyphs are the
++     *  same evidence one page earlier, so the cell is measured here before any line is built.
++     */
++    private static void setTextCharWidth(List<Glyph> glyphs) {
++        java.util.TreeMap<Integer, Integer> weight = new java.util.TreeMap<>();
++        int total = 0;
++        for (Glyph g : glyphs) {
++            if (g == null || g.text == null) continue;
++            String t = g.text.trim();
++            if (t.isEmpty()) continue;
++            int n = t.length();
++            total += n;
++            Integer key = Integer.valueOf(Math.round(g.sizePt > 0f ? g.sizePt : g.size));
++            Integer had = weight.get(key);
++            weight.put(key, Integer.valueOf((had == null ? 0 : had.intValue()) + n));
++        }
++        if (total == 0) { TXT_CHARW = 0f; return; }
++        int acc = 0, best = 0, bestW = -1;
++        for (java.util.Map.Entry<Integer, Integer> e : weight.entrySet()) {
++            acc += e.getValue().intValue();
++            if (e.getValue().intValue() > bestW) { bestW = e.getValue().intValue(); best = e.getKey().intValue(); }
++            if (acc * 2 >= total) { best = e.getKey().intValue(); break; }
++        }
++        TXT_CHARW = best > 0 ? best * 0.6f : 0f;
++    }
++
+     private static String textOf(List<Glyph> glyphs) {
+         StringBuilder sb = new StringBuilder();
+         // See toLines: a line whose own x runs backwards is a mirrored line, and its steps are
+         // measured along that direction rather than against the page's.
+         boolean backward = !glyphs.isEmpty() && glyphs.get(0).mirror;
+         Glyph prev = null;
++        // BLOCKER 2 of the first attempt: the page does not separate words with white space, it
++        // draws an actual SPACE GLYPH, so the gap is 0.0 on every pair and a gap-triggered branch
++        // never runs. The word boundary is the space glyph; the next glyph is a word start.
++        boolean atWordStart = false;
++        float firstX = Float.MAX_VALUE;
+         for (Glyph g : glyphs) {
++            if (firstX == Float.MAX_VALUE) firstX = g.x;
++            else if (atWordStart && TXT_CHARW > 0f) {
++                int target = Math.round((g.x - firstX) / TXT_CHARW);
++                while (sb.length() < target) sb.append(' ');
++            }
++            atWordStart = g.text != null && !g.text.isEmpty() && g.text.trim().isEmpty();
+             if (prev != null) {
+                 // ALONG THE LINE'S OWN DIRECTION. A mirrored line (417's page 2) advances in
+                 // -x, so the page-space gap is large and negative for every pair and this test

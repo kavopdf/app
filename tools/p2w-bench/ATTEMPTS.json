@@ -89,5 +89,34 @@
   "reasons": [
    "NOT LANDED. The reorder is correct on its 2 target documents but the full-corpus A/B is improved 0 / regressed 7 even with an added line cap. Two structural blockers, both measured: (a) a spanning header/footer is split upstream by PdfToWord at the column cut, so it reaches the .txt as two lines - 4 docs, 1-2 rows each; (b) the txt gate's row metric counts a two-column page's interleaved rows as broken in BOTH engines, so the fix moves no count - 'improved 0' is the metric, not a threshold. 3 more docs shrink their t02/t08 population when the interleave is removed. See FINDINGS/TXT-COLUMN-FIX-CANNOT-LAND-05DEC-fixer.md"
   ]
+ },
+ "TXT_WORD_PLACEMENT": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-05 16:52",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/PdfToWord.java"
+     ],
+     "last_engine_commit": "PdfToWord: TXT_CHARW from the page's weighted dominant size + space-glyph word placement"
+    },
+    "completed": 244,
+    "moved": 0,
+    "total": 244,
+    "outcome": "failed",
+    "reason": "attempt 3 (both named blockers fixed: cw from page weighted median x0.6 = 3.60, trigger on the SPACE GLYPH). It works on the document that named the defect - 406_passport OF 11->27 (expected 27), INDIA 11->32 (expected 33) - and the gate says improved 0 / regressed 213 of 244. ROOT CAUSE: the .txt's column separator IS two or more spaces (gate_metrics.py SEP=r'(?: {2,})'), so padding a word to its page column turns every justified or letter-spaced line into a fake table row - measured on table-with-merged-cells line 1, 'BLUE HARBOUR LOGISTICS PVT. LTD.' becomes 'BLUE    HARBOUR       LOGISTICS      PVT.  LTD.'. Position cannot be expressed in this format without also meaning 'new column'. Six attempts, one cause; the fix is a format decision (tab or fixed-width convention), not a writer patch."
+   }
+  ],
+  "last": "failed",
+  "last_engine": "cabd75c5",
+  "outcomes": [
+   "failed"
+  ],
+  "reason": "attempt 3 (both named blockers fixed: cw from page weighted median x0.6 = 3.60, trigger on the SPACE GLYPH). It works on the document that named the defect - 406_passport OF 11->27 (expected 27), INDIA 11->32 (expected 33) - and the gate says improved 0 / regressed 213 of 244. ROOT CAUSE: the .txt's column separator IS two or more spaces (gate_metrics.py SEP=r'(?: {2,})'), so padding a word to its page column turns every justified or letter-spaced line into a fake table row - measured on table-with-merged-cells line 1, 'BLUE HARBOUR LOGISTICS PVT. LTD.' becomes 'BLUE    HARBOUR       LOGISTICS      PVT.  LTD.'. Position cannot be expressed in this format without also meaning 'new column'. Six attempts, one cause; the fix is a format decision (tab or fixed-width convention), not a writer patch.",
+  "reasons": [
+   "attempt 3 (both named blockers fixed: cw from page weighted median x0.6 = 3.60, trigger on the SPACE GLYPH). It works on the document that named the defect - 406_passport OF 11->27 (expected 27), INDIA 11->32 (expected 33) - and the gate says improved 0 / regressed 213 of 244. ROOT CAUSE: the .txt's column separator IS two or more spaces (gate_metrics.py SEP=r'(?: {2,})'), so padding a word to its page column turns every justified or letter-spaced line into a fake table row - measured on table-with-merged-cells line 1, 'BLUE HARBOUR LOGISTICS PVT. LTD.' becomes 'BLUE    HARBOUR       LOGISTICS      PVT.  LTD.'. Position cannot be expressed in this format without also meaning 'new column'. Six attempts, one cause; the fix is a format decision (tab or fixed-width convention), not a writer patch."
+  ]
  }
 }
