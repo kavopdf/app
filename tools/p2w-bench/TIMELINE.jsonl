@@ -6540,3 +6540,34 @@
 {"t": 1796460854.3429127, "ist": "14:24:14", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 70 of 89 converted"}
 {"t": 1796460854.5935693, "ist": "14:24:14", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 80 of 89 converted"}
 {"t": 1796460854.8036065, "ist": "14:24:14", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 89 of 89 converted"}
+{"t": 1796460975.3119035, "ist": "14:26:15", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796461033.7341664, "ist": "14:27:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796461041.3217804, "ist": "14:27:21", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796461041.4194086, "ist": "14:27:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796461048.6056492, "ist": "14:27:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796461052.6619546, "ist": "14:27:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796461056.6945114, "ist": "14:27:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796461060.391053, "ist": "14:27:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796461064.352306, "ist": "14:27:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796461071.9135182, "ist": "14:27:51", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796461072.043926, "ist": "14:27:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796461075.894665, "ist": "14:27:55", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796461076.0088832, "ist": "14:27:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796461844.6296935, "ist": "14:40:44", "ev": "beat", "d": "relay: agent A landed (18_displacement mechanism); building engine to re-measure the txt table"}
+{"t": 1796462149.4949303, "ist": "14:45:49", "ev": "beat", "d": "relay: 2 agents landed; building engine + corpus to re-measure txt (1c39a802 moves >=3 docs)"}
+{"t": 1796462169.4303555, "ist": "14:46:09", "ev": "beat", "d": "relay: engine built on 1c39a802, 243 txt rebuilt, re-scoring"}
+{"t": 1796462262.1141486, "ist": "14:47:42", "ev": "beat", "d": "relay: 243/244 txt re-scored on ef0f3dc7, identical verdicts; 416 needs a conversion"}
+{"t": 1796462449.1400611, "ist": "14:50:49", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796462449.2458084, "ist": "14:50:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796462453.7485847, "ist": "14:50:53", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796462453.8762658, "ist": "14:50:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796462458.6756277, "ist": "14:50:58", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796462458.8247802, "ist": "14:50:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796462471.2104228, "ist": "14:51:11", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796462478.000727, "ist": "14:51:18", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796462478.453765, "ist": "14:51:18", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796462484.885151, "ist": "14:51:24", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796462505.7731853, "ist": "14:51:45", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796462513.1957805, "ist": "14:51:53", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796462513.674577, "ist": "14:51:53", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796462520.2100167, "ist": "14:52:00", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}

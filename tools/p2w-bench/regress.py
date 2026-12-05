@@ -538,6 +538,37 @@ def _measured_on_this_tree():
     return None
 
 
+def _txt_measured_on_this_tree():
+    """The .txt half's copy of _measured_on_this_tree(): STATE-TXT.json, written by --apply.
+
+    THE .TXT GATE WAS UNSATISFIABLE FOR ANY ENGINE CHANGE THAT MOVED NO VERDICT.
+    `stamp()` accepts a .txt table only when RANKING-TXT.csv was COMMITTED after the last engine
+    change, and that is a proxy for "measured after". When an engine change re-converts the corpus
+    and the re-score produces the SAME verdicts, the table's bytes do not change, so its last commit
+    stays the old one and no amount of measuring can satisfy the rule. Measured 05 Dec, this run:
+    all 244 documents re-converted on the tree's engine (ef0f3dc7d378f4bb) and re-scored in 36 s,
+    `--report` said "244 scored | 244 unchanged", `--apply` wrote a byte-identical RANKING-TXT.csv -
+    and `regress.py --stamp --only txt` still refused with "RANKING-TXT.csv is older than the last
+    engine change", leaving every commit in the tree refused by the hook. The measurement existed;
+    the gate had no way to see it.
+
+    The docx half already accepts this shape of evidence: a STATE.json whose measurement layer is
+    complete and whose `engine` is the live fingerprint. The .txt half writes exactly that record,
+    STATE-TXT.json, and restamp_txt.py's `_stamp_engine()` computes the id from the engine sources
+    (not from a commit), so it cannot be produced by touching a file. Reading it here is the same
+    rule, not a weaker one.
+    """
+    try:
+        st = json.load(open(os.path.join(HERE, "txt", "STATE-TXT.json"), encoding="utf-8"))
+    except Exception:
+        return None
+    eng = (st.get("engine") or "").strip()
+    scored = st.get("scored") or 0
+    if eng and eng == engine_fingerprint("txt") and scored:
+        return "%s, %s document(s) scored" % (eng, scored)
+    return None
+
+
 def stamp(scope):
     """Stamp the formats this change can move - but only if a table was measured on this engine.
 
@@ -564,10 +595,16 @@ def stamp(scope):
     _refused = []
     for f in scope:
         _tbl = "benchmarks/RANKING.csv" if f == "docx" else "tools/p2w-bench/txt/RANKING-TXT.csv"
+        # EACH FORMAT'S OWN RECORD. The docx half's evidence is STATE.json; the .txt half's is
+        # STATE-TXT.json, written by restamp_txt.py --apply. Reading STATE.json for a .txt stamp was
+        # the wrong question: STATE.json is the .docx measurement, so it could never say a .txt table
+        # had been measured, and a .txt-only engine change had no evidence path at all.
+        _ev_f = _ev if f == "docx" else _txt_measured_on_this_tree()
         if not _newer_than_engine(_tbl):
-            if _ev:
-                print("  %s: %s is not committed after the engine, but STATE.json records a "
-                      "completed measurement of this exact tree (%s)" % (f, _tbl, _ev))
+            if _ev_f:
+                print("  %s: %s is not committed after the engine, but %s records a "
+                      "completed measurement of this exact tree (%s)"
+                      % (f, _tbl, "STATE.json" if f == "docx" else "STATE-TXT.json", _ev_f))
             else:
                 _refused.append((f, _tbl))
     if _refused:

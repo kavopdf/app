@@ -5,6 +5,9 @@
  "ended_ts": null,
  "attempts": 0,
  "kept": 0,
- "agents": [],
+ "agents": [
+  "18_dA-03",
+  "txt-B-01"
+ ],
  "docs_improved": 0
 }
