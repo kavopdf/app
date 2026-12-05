@@ -1,11 +1,11 @@
 {
   "baseline_started": 1796434941.892829,
   "classifier_started": 0,
-  "fixer_doing": "PyMuPDF: source vs Google render, per-run dy",
-  "fixer_doing_since": 1796437195.4127355,
+  "fixer_doing": "committing report and findings",
+  "fixer_doing_since": 1796437283.3188982,
   "fixer_engine_at_claim": "f4fc9555",
-  "fixer_last_beat": 1796437195.4127362,
-  "fixer_started": 1796435420.7370055,
+  "fixer_last_beat": 1796437283.3188987,
+  "fixer_started": 1796437226.9094768,
   "history": [
     {
       "at": "2026-12-04 22:08",

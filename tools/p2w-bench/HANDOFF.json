@@ -251,25 +251,25 @@
    "deployed_at": "2026-12-05T06:55"
   },
   {
-   "id": "6FVP46_text_crossing_rule-01",
-   "class": "6FVPWECFTV83GVP9N314GQK4P5",
+   "id": "6FVPWECFTV83GVP9N314GQK4P5",
+   "class": "46_text_crossing_rule",
    "angle": "46_text_crossing_rule",
    "question": "bus-timetable rule crossing",
    "expected": "which rule do the 13 runs cross, and where is it drawn in the render vs the source?",
    "deployed": "07:50",
-   "status": "running",
-   "finding": "",
+   "status": "landed",
+   "finding": "tools/p2w-bench/FINDINGS/46_text_crossing_rule-BUS-RULE-POSITION-020005-fb06.md",
    "deployed_at": "2026-12-05T07:50"
   },
   {
-   "id": "5T0W59_shape_anchor-01",
-   "class": "5T0WWAKNGZ8TX9PPZ8ZA5ZB040",
+   "id": "5T0WWAKNGZ8TX9PPZ8ZA5ZB040",
+   "class": "59_shape_anchor",
    "angle": "59_shape_anchor",
    "question": "anchored drawing position",
    "expected": "what is the mechanism by which an anchored shape lands off its source position, and which documents does it explain?",
    "deployed": "07:50",
-   "status": "running",
-   "finding": "",
+   "status": "landed",
+   "finding": "tools/p2w-bench/FINDINGS/59_shape_anchor-ANCHOR-MECHANISM-021332-219d.md",
    "deployed_at": "2026-12-05T07:50"
   }
  ],
@@ -376,13 +376,9 @@
    "plan": ""
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 110 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 111 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named",
  "next_class": "",
  "notes": [
-  {
-   "at": "10:24",
-   "text": "attempt 233 on 18_displacement -> lead"
-  },
   {
    "at": "10:24",
    "text": "attempt 234 on 18_displacement -> lead"
@@ -618,6 +614,10 @@
   {
    "at": "07:50",
    "text": "agent deployed: 5T0WWAKNGZ8TX9PPZ8ZA5ZB040 / 59_shape_anchor - anchored drawing position"
+  },
+  {
+   "at": "07:50",
+   "text": "attempt 1 on 27_text_off_page -> lead (0/244 moved)"
   }
  ],
  "plan": "",
