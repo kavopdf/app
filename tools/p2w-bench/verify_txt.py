@@ -2035,9 +2035,16 @@ def main(argv):
     # The line says three numbers, not two. "10/12" would let a document that exercised
     # ten of twelve checks read exactly like one that exercised all twelve, and the
     # difference between those two documents is the whole of measurement integrity.
+    #
+    # A DOCUMENT NO CHECK COULD JUDGE IS NOT A PASS. Measured 05 Dec on the 8 scanned
+    # documents (hand-note-*, scan-*): the PDF has zero extractable text, the .txt is 0
+    # bytes, and this line printed "0/12 applicable, 0 passed, 12 abstained  PASS".
+    # Nothing was measured on them, so they are not clean - and PASS is a claim that
+    # something was. The three numbers above already say it; the word must not deny them.
+    verdict = "FAIL" if failed else ("PASS" if judged else "NOT MEASURED")
     print("%-40s %d/%d applicable, %d passed, %d abstained  %s"
           % (os.path.basename(txt)[:40], len(judged), len(CHECKS), passed,
-             len(abstained), "PASS" if not failed else "FAIL"))
+             len(abstained), verdict))
     for cid in failed:
         s, t, _ok, _a = checks[cid]
         print("    %-26s source=%-10s txt=%s" % (cid, s, t))
