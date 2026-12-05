@@ -1010,3 +1010,7 @@
 {"_list": "notes", "_entry": {"at": "14:20", "text": "agent landed: 18_displacement / A -> FINDINGS/AGENTS-GET-NO-REPO-AND-NO-CORPUS-04DEC-fixer.md"}}
 {"_list": "notes", "_entry": {"at": "14:20", "text": "agent landed: 18_displacement / B -> FINDINGS/AGENTS-GET-NO-REPO-AND-NO-CORPUS-04DEC-fixer.md"}}
 {"_list": "notes", "_entry": {"at": "14:20", "text": "agent landed: 18_displacement / B -> FINDINGS/AGENTS-GET-NO-REPO-AND-NO-CORPUS-04DEC-fixer.md"}}
+{"_list": "notes", "_entry": {"at": "14:52", "text": "agent deployed: table regression bisect / Explore - which engine commit caused the 68 share5 regressions"}}
+{"_list": "agents", "_entry": {"id": "18_dB-01", "class": "18_displacement", "angle": "B", "question": "build the cheapest-route table from DOCS-RANKING-GOOGLE.md and FINDINGS/", "expected": "14:05", "deployed": "14:20", "status": "running", "finding": "", "deployed_at": "2026-12-04T14:20"}}
+{"_list": "notes", "_entry": {"at": "14:52", "text": "agent deployed: rung gate separator / Explore - what separates the rows the rung helps from the ones it hurts"}}
+{"_list": "agents", "_entry": {"id": "tablExplore-01", "class": "table regression bisect", "angle": "Explore", "question": "which engine commit caused the 68 share5 regressions", "expected": "14:27", "deployed": "14:52", "status": "running", "finding": "", "deployed_at": "2026-12-04T14:52"}}

@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dB-01",
-   "class": "18_displacement",
-   "angle": "B",
-   "question": "build the cheapest-route table from DOCS-RANKING-GOOGLE.md and FINDINGS/",
-   "expected": "14:05",
-   "deployed": "14:20",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-04T14:20"
-  },
-  {
-   "id": "tablExplore-01",
-   "class": "table regression bisect",
-   "angle": "Explore",
-   "question": "which engine commit caused the 68 share5 regressions",
-   "expected": "14:27",
-   "deployed": "14:52",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-04T14:52"
-  },
-  {
    "id": "rungExplore-01",
    "class": "rung gate separator",
    "angle": "Explore",
@@ -269,15 +247,32 @@
    "finding": "81 paths on 391_survey page 1: 8 squares (re, 8.00x8.00, stroke, never filled) + 16 stroke segments merging into 8 ticks (5.40x5.00). All 8 squares ticked, 0 unticked. Fill does not separate them - both are strokes; size/no-rect/no-curve/not-closed does. Working patch emits 8 marks at columns 107,84,84,107,63,95,74,63; it also moved 7 other .txt (eq-*, 65_two_col, 318, 330, 382) and the .docx diff was NOT verified, so it is not landable as-is. /scratch/input/candidate.patch",
    "deployed_at": "2026-12-05T22:31",
    "landed_at": "2026-12-05T22:31"
+  },
+  {
+   "id": "gateA-01",
+   "class": "gate",
+   "angle": "A",
+   "question": "attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three PdfToWord commits added after the 04 Dec mark",
+   "expected": "a commit table with a verdict per carrier",
+   "deployed": "04:59",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-06T04:59"
+  },
+  {
+   "id": "gateB-01",
+   "class": "gate",
+   "angle": "B",
+   "question": "which engine produced GOOGLE-SAFE-MARK.json, and is RANKING.csv measured on the tree's engine",
+   "expected": "the engine behind the mark and the table",
+   "deployed": "04:59",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-06T04:59"
   }
  ],
- "context": "60_text_column_right_edge is now measured to the bottom. The right edge is set by the FACE Google draws, and nothing else: w:jc (distribute and both), w:ind w:right, a right-aligned w:tabs tab stop and an embedded ECMA-376 font are all inert on import - the tab arrives as U+200B advancing like a space (3.06 pt where 260.06 was needed), and an embedded DejaVuSerif that LibreOffice draws exactly (539.85 pt vs source 538.63) Google draws as ArialMT at 477.66 pt with a byte-identical verdict to the same file with no font parts. Mechanism: Google has no DejaVu Serif and substitutes Arial, 1.151x narrower (fontTools). 58 documents fail 60, 5 are blocked by 60 alone, 29 are DejaVu-dominant. The candidate fix is BASE14 dejavuserif->Verdana: measured in Google it moves 313 from 82.66% to 94.32% share@5px and 321 from 83.18% to 95.17% (page-wide ink, not just the max edge), and it is metric-defensible (Verdana/Arial 1.157 vs DejaVuSerif/Arial 1.151). It is NOT committed because it costs check 53 (which passes the face Google destroys and fails the face Google reproduces) AND because this box has no Verdana: fc-match resolves it to Noto Sans, 8% narrower than DejaVu Serif, so the LibreOffice leg would get worse and regress.py refuses. One w:rFonts string cannot serve two renderers with disjoint font catalogues - that decision is the next run's, and non-negotiable 1 already says Google is the truth.",
+ "context": "06 Dec 04:24 run: NO engine attempt, and that is the honest state - the gate refused every .docx commit and both refusals were instrument defects, closed this run. (1) GOOGLE-SAFE-MARK.json did not record which engine produced it; five w:before-any rises (policy-2col 69->130, legal-lineno-table-04 57->80, gst-invoice 34->38, delivery-challan 80->82, property-tax-receipt 115->117) were a corpus that still held the previous engine's documents - no engine commit since b27469b4, and the tree's engine emits 130 twice with a byte-identical document.xml. google_safe.py now writes engine_now() into the mark and --check prints ENGINE MOVED; mark re-stamped with that reason. (2) RANKING.csv was stamped 60d23885 = HEAD + the never-landed below-baseline charge patch; re-measured 243/243 on ebbffd9f, rank.py published, regress --stamp, measure_gate READY. Honest corpus vs 15 Nov: 84 worse (unchanged), 56 better (was 52), mean share5 7.6548->7.6515. NEXT RUN CAN LAND AN ENGINE CHANGE - that is the first time in two days. Do not re-measure the docx corpus unless the engine moves.",
  "history": [
-  {
-   "at": "02:33",
-   "how": "forced",
-   "plan": ""
-  },
   {
    "at": "02:39",
    "how": "released",
@@ -372,19 +367,16 @@
    "at": "00:58",
    "how": "forced",
    "plan": ""
+  },
+  {
+   "at": "04:59",
+   "how": "forced",
+   "plan": ""
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 105 item(s) you can close - run pending.py and take them in its order before the class below. gate: give GOOGLE-SAFE-MARK.json per-document carrier counts, then attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three PdfToWord commits (5f025c38, f4fc9555, 2f2def0e) added after the 04 Dec mark - no commit can pass until it is attributed or fixed",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 104 item(s) you can close - run pending.py and take them in its order before the class below. gate: give GOOGLE-SAFE-MARK.json per-document carrier counts, then attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three PdfToWord commits (5f025c38, f4fc9555, 2f2def0e) added after the 04 Dec mark - no commit can pass until it is attributed or fixed",
  "next_class": "",
  "notes": [
-  {
-   "at": "14:52",
-   "text": "agent deployed: table regression bisect / Explore - which engine commit caused the 68 share5 regressions"
-  },
-  {
-   "at": "14:52",
-   "text": "agent deployed: rung gate separator / Explore - what separates the rows the rung helps from the ones it hurts"
-  },
   {
    "at": "14:59",
    "text": "attempt 239 on 18_displacement -> lead (0/12 moved)"
@@ -616,13 +608,21 @@
   {
    "at": "03:28",
    "text": "attempt 6 on 18_displacement -> lead (0/243 moved)"
+  },
+  {
+   "at": "04:59",
+   "text": "agent deployed: gate / A - attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three "
+  },
+  {
+   "at": "04:59",
+   "text": "agent deployed: gate / B - which engine produced GOOGLE-SAFE-MARK.json, and is RANKING.csv measured on the "
   }
  ],
  "plan": "",
  "run": {
   "started": "04:24",
-  "ended": null,
-  "ended_how": null
+  "ended": "04:59",
+  "ended_how": "forced"
  },
  "needs_human": [
   {
