@@ -1,6 +1,6 @@
 {
  "18_displacement": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -26,18 +26,34 @@
     "outcome": "error",
     "reason": "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) a",
     "total": null
+   },
+   {
+    "at": "2026-12-05 18:50",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "TxtWriter: line ab page se badi nahi ho sakti - 1,858 chars se 596"
+    },
+    "completed": 0,
+    "moved": 8,
+    "outcome": "lead",
+    "reason": "whole-row charge paid below the baseline (agent 0CXE2G04878RY9AA's diff) measured before/after on 12 documents: 8 improved, 4 unchanged to 2dp, 0 worse; not landed because regress.py --check needs a ~",
+    "total": 12
    }
   ],
   "last": null,
   "last_engine": "1c39a802",
+  "last_moved": 8,
+  "last_total": 12,
   "outcomes": [
    "lead",
-   "error"
+   "error",
+   "lead"
   ],
-  "reason": "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
+  "reason": "whole-row charge paid below the baseline (agent 0CXE2G04878RY9AA's diff) measured before/after on 12 documents: 8 improved, 4 unchanged to 2dp, 0 worse; not landed because regress.py --check needs a ~43 min corpus pass and ratchet.py is blocked by a 59-vs-46 check-store drift recorded in BLOCKERS.md",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
-   "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md"
+   "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
+   "whole-row charge paid below the baseline (agent 0CXE2G04878RY9AA's diff) measured before/after on 12 documents: 8 improved, 4 unchanged to 2dp, 0 worse; not landed because regress.py --check needs a ~43 min corpus pass and ratchet.py is blocked by a 59-vs-46 check-store drift recorded in BLOCKERS.md"
   ],
   "requeues": 0,
   "status": "OPEN"
