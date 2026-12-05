@@ -396,3 +396,54 @@ changed one of the two.
 
 Tree at HEAD, engine untouched, no engine change landed. This is a `PdfToWord`/`TxtWriter` geometry
 change needing the full-corpus regression.
+
+## The balanced-split rule was ALSO wrong, and its own output says why
+
+The balanced split was implemented and instrumented. It printed:
+
+    [GUTTER] 59.012123  best=21
+    uniq = [48.19, 69.84, 115.20, 153.16, 214.10, 238.22, 306.14, 438.96, 535.09]
+
+It put the gutter at **59.01** - between 48.19 and 69.84, which are two of the LEFT column's own
+indent levels. The page is not two clusters, it is one column with six indent levels and a second
+column at 306. Balancing the counts therefore finds a split inside the left column, which is worse
+than the original 372.55.
+
+So both simple rules fail, and for opposite reasons:
+
+    widest gap          picks 306 -> 439, an outlier gap, gutter 372.55   (right column below it)
+    balanced split      picks 48 -> 69, an indent gap, gutter 59.01       (left column split)
+
+## The rule that is left, and it needs one more measurement
+
+A gap is a candidate gutter only when it has a real number of lines on BOTH sides - an outlier gap
+has almost nothing beyond it. Among the candidates, the WIDEST wins, because that is the one
+separating two columns rather than two indent levels.
+
+On this page that rejects 306 -> 439 (only 2 lines beyond it), accepts 238 -> 306 with roughly 50
+lines on one side and 13 on the other, and since it is the widest qualifying gap the gutter lands at
+**272** - above every 306 line, below every left-column line. That is the correct value, derived
+from the page's own numbers.
+
+An implementation of that rule was written and did NOT compile (474 errors); it was reverted rather
+than left half-done. The rule itself is specified above and is what the next attempt should build.
+
+## Where #2 stands, honestly
+
+Eight attempts, eight measurements, zero landed. What is now established, all measured:
+
+    the correct gutter for this page is ~272        derived from the nine distinct x values
+    the code puts it at 372.55                      measured
+    rightLines is therefore 2 instead of ~13        measured
+    every guard then refuses on a sample of 2       measured, all four
+    the reorder never builds a piece                measured
+    lineX carries 306 correctly                     measured
+    both simple gutter rules are wrong              measured
+
+The next attempt has the rule written down and the expected value (272) written down. It should
+assert the gutter equals 272 on this document before looking at anything else.
+
+## Status
+
+Tree at HEAD, engine untouched, clean. No engine change landed. #2 remains a `TxtWriter` geometry
+change requiring the full-corpus regression.
