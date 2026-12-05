@@ -48,3 +48,33 @@ paragraph run to a new position. That is the next thing to instrument, not the g
 
 The change is REVERTED. The engine is back to the tree's own TxtWriter - no regression left behind.
 This file is the diagnosis, not a fix.
+
+## Follow-up: what hoistLastPara actually sees
+
+Instrumented `hoistLastPara` too and ran `journal-2col-with-footnotes`. Its input is already
+interleaved:
+
+    [HOIST] hoist IN P48 P48 P48 P48 P48 P48 P48 P48 P48 P48 P306 P48 P48 P48 P48 P48 P48 P306 P306 P48 ...
+
+`P48` is the left column's left edge, `P306` the right column's. They alternate. So
+`pageOrderByColumn` handed `hoistLastPara` an interleaved list, which means **G545 returned
+`natural` and `natural` for this page is the interleaved order** - the PDF draws its two columns
+line by line, so the model order is already alternating.
+
+`hoistLastPara` is therefore NOT the re-sorter that was suspected. It receives interleaving; it does
+not create it. That suspect is closed.
+
+## Which means the two documents differ in their natural order, and that is the real distinction
+
+    journal-2col      natural order is INTERLEAVED  (drawn line by line)  -> needs reordering
+    66_two_col        natural order is COLUMN-MAJOR  (drawn column by column) -> reordering breaks it
+
+G545 fires for both and returns natural for both, which is right for the second and wrong for the
+first. Loosening it therefore had to break one of them - and it did.
+
+So the fix is not a threshold. It is: **before returning `natural`, test whether `natural` is already
+column-major.** If it is, return it and the document is fine. If it is not, the reorder must run.
+That test needs no new threshold and cannot break the document that is already correct.
+
+Not implemented - the tree is back at HEAD and this is the measured specification for the next
+attempt.
