@@ -1230,6 +1230,17 @@ def phases():
         for key, label in named:
             if acc.get(key, 0) < 30:
                 continue
+            # THE PHASE THAT IS STILL RUNNING IS NOT A MEASUREMENT, AND IT CANNOT BE CHECKED AS ONE.
+            #
+            # "report - the report and the chain" is the phase that is executing while this table is
+            # written, so its row is a clock, not a duration: report.py writes "4 min", and the next
+            # report.py - the one lastmessage.py runs to check the message - writes "5 min". Measured
+            # 05 Dec: report.py's OWN output failed its own validator with "1 number(s) in this message
+            # do not match report.py: report - the report and the chain 4 min / 5 min", and no run
+            # could ever make it pass, because the number moves by design. A row that cannot hold
+            # still is not evidence; the run's own slot window states how long it ran.
+            if key == "report":
+                continue
             row = {"phase": label, "min": round(acc[key] / 60.0, 1)}
             if key == "other":
                 row["examples"] = _unclassified[:3]

@@ -283,6 +283,16 @@ def verify_sections(text):
                 continue
             if not re.search(r"\d", line):
                 continue
+            # A ROW THAT IS A RUNNING CLOCK CANNOT BE CHECKED AS A NUMBER.
+            #
+            # The slot window reads "17:33 -> running - 11 min" and that minute count grows between
+            # report.py writing the table and report.py being run again to check it. Measured 05 Dec:
+            # report.py's own output failed its own validator on this row, and no report could ever
+            # pass - the number moves by design, so "copy it from report.py" is advice that cannot be
+            # taken. The row is still required to be PRESENT (the section check above), it is only
+            # exempt from the number-for-number comparison, which a live clock can never satisfy.
+            if "running" in line.lower():
+                continue
             if line not in text:
                 problems.append("%s: this row from report.py is missing or altered:\n      %s"
                                 % (title, line[:110]))
