@@ -71,3 +71,38 @@ The 212-of-213 failure was real, not a ruler artefact. The probe may now be used
 threshold needs one calibration pass - a flat 3-column bound flags `names` at +1 as fine and `OF` at
 -7 as displaced, which is correct, so the flat bound is the right one after all; the proportional
 tolerance added earlier should be removed.
+
+## The fix was attempted twice and produced NO output change - here is exactly how far it got
+
+The defect is proved (above). The fix is not done, and these are the two attempts, both reverted:
+
+    A1  textOf()'s `sb.append(' ')` -> round(gap/cell) spaces    output UNCHANGED
+    A2  same, re-applied and verified present in the file        output UNCHANGED
+
+Both builds succeeded, both were confirmed in the file by grep, and `406_passport_mrz_page` line 0
+still came out `REPUBLIC OF INDIA` with single spaces at columns 11, 20, 23 - identical to the
+tree's own engine.
+
+## What was measured about the call path
+
+    textOf() IS called on this document            93 calls (instrumented)
+    but no call carried the text "REPUBLIC"        instrumented per-glyph, nothing matched
+
+So the body line is built from individual glyphs, and `textOf` runs 93 times without producing that
+line's text. Either the body line does not go through `textOf` at all, or it goes through it and is
+then overwritten.
+
+The body text is collected by `GlyphCollector extends PDFTextStripper` (PdfToWord.java:1983) and
+`processTextPosition` (line 2189) - so the glyph stream is PDFBox's, not a hand-built one.
+
+The four `line.text = textOf(...)` sites are 3887, 4154, 4279, 4356. One of them is live for the
+body and the instrumented run did not identify which.
+
+## The precise next step
+
+Put the same instrumentation on each of the four `textOf` call sites separately - print a site
+number - and run `406_passport_mrz_page`. The site that prints while the line contains REPUBLIC is
+the live one. Patch the space emission THERE, not in `textOf` itself.
+
+That is a ten-minute instrumented run, and it ends the guessing. Do not re-patch `textOf` - two
+attempts, both no-ops.
