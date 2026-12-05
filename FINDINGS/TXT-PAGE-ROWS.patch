@@ -1,0 +1,384 @@
+--- a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java	2026-12-05 03:16:09.755472289 +0000
++++ b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java	2026-12-05 03:16:13.195468805 +0000
+@@ -59,6 +59,372 @@
+      */
+     private static final float ROW_TOL = 0.5f;
+ 
++    // ================= A ROW'S SCOPE IS THE PAGE, NOT THE PARAGRAPH =================
++    /** -Dp2w.pageRows=off restores the paragraph-scoped assembler byte for byte, for the
++     *  before-side of a measurement. -Dp2w.pageRows=all joins every baseline group on the
++     *  page without the grid gate, which is the upper bound of what scope alone can buy. */
++    private static final String PAGE_ROWS_MODE = System.getProperty("p2w.pageRows", "grid1");
++    private static final boolean PAGE_ROWS = !"off".equals(PAGE_ROWS_MODE);
++    private static final boolean PAGE_ROWS_GRID = !"all".equals(PAGE_ROWS_MODE);
++
++    /** THE PAGE'S OWN GRID EVIDENCE - which x's are a cell boundary on three or more
++     *  baselines. A boundary is the midpoint between one cell's right edge and the next
++     *  cell's left edge, measured from the boxes the page drew ({@code Para.boxes}), not from
++     *  the writer's ruler.
++     *
++     *  <p>WHY THIS AND NOT "IS THERE A GUTTER". A gutter and a table's column gap are the same
++     *  shape - an empty band between two runs of text - and the projection that finds one finds
++     *  the other on 65 of the 244 documents. What separates them is how many boundaries a
++     *  baseline carries. Two columns of body text put ONE boundary on the baseline they share;
++     *  a row of a table puts a boundary between every pair of its cells. This is the test
++     *  tools/p2w-bench/txt-rows.py (t14) uses to decide a baseline is a row at all, and the
++     *  same idea as pageOrderByColumn's "a grid is not two columns". */
++    private static java.util.List<float[]> pageBoxes(PdfToWord.Page page) {
++        java.util.List<float[]> out = new ArrayList<>();
++        if (page == null || page.blocks == null) return out;
++        for (Object b : page.blocks) {
++            if (!(b instanceof PdfToWord.Para)) continue;
++            PdfToWord.Para p = (PdfToWord.Para) b;
++            if (p.boxes == null) continue;
++            for (PdfToWord.Box bx : p.boxes) {
++                if (bx == null || Float.isNaN(bx.x) || Float.isNaN(bx.y) || bx.rotated) continue;
++                if (bx.right <= bx.x) continue;
++                out.add(new float[]{bx.x, bx.right, bx.y, bx.size});
++            }
++        }
++        return out;
++    }
++
++    /** The cell boundaries of every baseline the page drew, one list per baseline. */
++    private static java.util.List<java.util.List<Float>> baselineBoundaries(java.util.List<float[]> boxes) {
++        java.util.List<float[]> sorted = new ArrayList<>(boxes);
++        java.util.Collections.sort(sorted, new java.util.Comparator<float[]>() {
++            public int compare(float[] a, float[] b) {
++                int c = Float.compare(a[2], b[2]);
++                return c != 0 ? c : Float.compare(a[0], b[0]);
++            }
++        });
++        java.util.List<java.util.List<Float>> out = new ArrayList<>();
++        java.util.List<float[]> cur = new ArrayList<>();
++        float rowY = Float.NaN, rowSize = 0f;
++        for (float[] bx : sorted) {
++            boolean same = !cur.isEmpty()
++                    && Math.abs(bx[2] - rowY) <= ROW_TOL * Math.max(rowSize, bx[3]);
++            if (!same) {
++                if (!cur.isEmpty()) out.add(bounds(cur));
++                cur = new ArrayList<>();
++                rowY = bx[2];
++                rowSize = bx[3];
++            } else if (bx[3] > rowSize) {
++                rowSize = bx[3];
++            }
++            cur.add(bx);
++        }
++        if (!cur.isEmpty()) out.add(bounds(cur));
++        return out;
++    }
++
++    /** The boundaries between consecutive cells, x order. Two cells that overlap have none:
++     *  the page did not leave a gap there and a boundary would be invented. */
++    private static java.util.List<Float> bounds(java.util.List<float[]> cells) {
++        java.util.List<float[]> cs = new ArrayList<>(cells);
++        java.util.Collections.sort(cs, new java.util.Comparator<float[]>() {
++            public int compare(float[] a, float[] b) { return Float.compare(a[0], b[0]); }
++        });
++        java.util.List<Float> bs = new ArrayList<>();
++        for (int i = 0; i + 1 < cs.size(); i++) {
++            float r = cs.get(i)[1];
++            float n = cs.get(i + 1)[0];
++            if (n < r) continue;
++            bs.add((r + n) / 2f);
++        }
++        return bs;
++    }
++
++    /** How many of this row's boundaries are columnar on the page: the same x, within
++     *  COLUMNAR_TOL, is a cell boundary on at least COLUMNAR_MIN_BANDS baselines. */
++    private static int columnarCount(java.util.List<Float> rowBounds,
++                                     java.util.List<java.util.List<Float>> pageBounds) {
++        int n = 0;
++        for (Float b : rowBounds) {
++            int seen = 0;
++            for (java.util.List<Float> other : pageBounds) {
++                for (Float o : other) {
++                    if (Math.abs(o - b) <= COLUMNAR_TOL) { seen++; break; }
++                }
++                if (seen >= COLUMNAR_MIN_BANDS) break;
++            }
++            if (seen >= COLUMNAR_MIN_BANDS) n++;
++        }
++        return n;
++    }
++
++    private static final float COLUMNAR_TOL = 2.5f;
++    private static final int COLUMNAR_MIN_BANDS = 3;
++    private static final int COLUMNAR_MIN_BOUNDARIES = 2;
++    private static final float FILL_GUARD = 0.80f;
++
++    /** The right edge of a fragment: the box the page drew, or the writer's ruler. */
++    private static float rightOf(Frag f, java.util.List<float[]> boxes, float charW) {
++        for (float[] bx : boxes) {
++            if (Math.abs(bx[2] - f.y) <= 0.6f && Math.abs(bx[0] - f.x) <= 1.0f) return bx[1];
++        }
++        return f.x + f.text.trim().length() * charW;
++    }
++
++    private static String txtOf(PdfToWord.Para p, int i) {
++        return i < p.lines.size() ? p.lines.get(i) : "";
++    }
++
++    private static Float xOf(PdfToWord.Para p, int i) {
++        return (i < p.lineX.size() && p.lineX.get(i) != null) ? p.lineX.get(i) : 0f;
++    }
++
++    private static Float yOf(PdfToWord.Para p, int i) {
++        return (i < p.lineY.size() && p.lineY.get(i) != null) ? p.lineY.get(i) : 0f;
++    }
++
++    private static Float szOf(PdfToWord.Para p, int i) {
++        return (i < p.lineSize.size() && p.lineSize.get(i) != null) ? p.lineSize.get(i) : 0f;
++    }
++
++    private static final class Frag {
++        int block, li;
++        float x, y, size;
++        String text;
++    }
++
++    /** Every line of every plain Para on the page, grouped by baseline, with each group that
++     *  spans more than one Para moved into the Para that owns its leftmost fragment.
++     *
++     *  <p>Nothing else changes: the line keeps its own x, y and size, so appendPara's existing
++     *  row rule - same baseline, column right of the row's end - decides exactly what it
++     *  decided before. The only thing this adds is SCOPE: a fragment in another Para is now
++     *  visible to the row that its baseline belongs to. */
++    private static List<Object> mergePageRows(List<Object> blocks, float charW, PdfToWord.Page page) {
++        if (blocks == null || blocks.size() < 2) return blocks;
++        java.util.List<float[]> boxes = pageBoxes(page);
++        java.util.List<java.util.List<Float>> pageBounds = baselineBoundaries(boxes);
++        for (Object b : blocks) {
++            // A PAGE THE MODEL CUT AT A REAL GUTTER IS LEFT ALONE. pageOrderByColumn has
++            // already decided this page is two (or more) columns and written it as Pieces;
++            // there is nothing here that the block order has not already settled.
++            if (b instanceof Piece) return blocks;
++        }
++        List<Frag> all = new ArrayList<>();
++        for (int bi = 0; bi < blocks.size(); bi++) {
++            Object b = blocks.get(bi);
++            if (!(b instanceof PdfToWord.Para)) continue;
++            PdfToWord.Para p = (PdfToWord.Para) b;
++            if (p.lines == null || p.lineX == null || p.lineY == null) continue;
++            int n = Math.min(Math.min(p.lines.size(), p.lineX.size()), p.lineY.size());
++            for (int i = 0; i < n; i++) {
++                String t = p.lines.get(i);
++                if (t == null || t.trim().isEmpty()) continue;
++                Float x = p.lineX.get(i);
++                Float y = p.lineY.get(i);
++                if (x == null || y == null || Float.isNaN(x) || Float.isNaN(y) || y <= 0f) continue;
++                Frag f = new Frag();
++                f.block = bi;
++                f.li = i;
++                f.x = x;
++                f.y = y;
++                f.text = t;
++                f.size = (i < p.lineSize.size() && p.lineSize.get(i) != null) ? p.lineSize.get(i) : 0f;
++                all.add(f);
++            }
++        }
++        if (all.size() < 2) return blocks;
++        java.util.Collections.sort(all, new java.util.Comparator<Frag>() {
++            public int compare(Frag a, Frag b2) {
++                int c = Float.compare(a.y, b2.y);
++                return c != 0 ? c : Float.compare(a.x, b2.x);
++            }
++        });
++        List<List<Frag>> rows = new ArrayList<>();
++        List<Frag> cur = new ArrayList<>();
++        float rowY = Float.NaN, rowSize = 0f;
++        for (Frag f : all) {
++            boolean same = !cur.isEmpty()
++                    && Math.abs(f.y - rowY) <= ROW_TOL * Math.max(rowSize, f.size);
++            if (!same) {
++                if (!cur.isEmpty()) rows.add(cur);
++                cur = new ArrayList<>();
++                rowY = f.y;
++                rowSize = f.size;
++            } else if (f.size > rowSize) {
++                rowSize = f.size;
++            }
++            cur.add(f);
++        }
++        if (!cur.isEmpty()) rows.add(cur);
++
++        Map<Integer, Map<Integer, List<Frag>>> extra = new java.util.HashMap<>();
++        Map<Integer, java.util.Set<Integer>> gone = new java.util.HashMap<>();
++        for (List<Frag> row : rows) {
++            if (row.size() < 2) continue;
++            boolean multi = false;
++            for (Frag f : row) {
++                if (f.block != row.get(0).block) { multi = true; break; }
++            }
++            if (!multi) continue;
++            {
++                // THE ROW MUST BE A ROW OF A GRID: at least two of its own boundaries are
++                // columnar on the page. One boundary is what two columns of text share.
++                java.util.List<float[]> cells = new ArrayList<>();
++                for (Frag f : row) {
++                    cells.add(new float[]{f.x, rightOf(f, boxes, charW), f.y, f.size});
++                }
++                java.util.Collections.sort(cells, new java.util.Comparator<float[]>() {
++                    public int compare(float[] a, float[] b) { return Float.compare(a[0], b[0]); }
++                });
++                java.util.List<Float> bs = bounds(cells);
++                int col = columnarCount(bs, pageBounds);
++                if (bs.size() < COLUMNAR_MIN_BOUNDARIES || col < 1) continue;
++                // A COLUMN OF BODY TEXT FILLS ITS SLOT. A cell of a table does not: the page
++                // leaves the gap the next column starts after. Measured on the median cell, so
++                // one long label in a row of short cells cannot veto the row.
++                java.util.List<Float> fills = new ArrayList<>();
++                for (int k = 0; k < cells.size(); k++) {
++                    float lo = k == 0 ? cells.get(k)[0] : (k - 1 < bs.size() ? bs.get(k - 1) : cells.get(k)[0]);
++                    float hi = k < bs.size() ? bs.get(k) : cells.get(k)[1];
++                    float slot = hi - lo;
++                    if (slot <= 1f) continue;
++                    fills.add((cells.get(k)[1] - cells.get(k)[0]) / slot);
++                }
++                if (!fills.isEmpty()) {
++                    java.util.Collections.sort(fills);
++                    if (fills.get(fills.size() / 2) >= FILL_GUARD) continue;
++                }
++            }
++            Frag owner = row.get(0);
++            int endc = column(owner.x, charW) + owner.text.trim().length();
++            Map<Integer, List<Frag>> perBlock = new java.util.HashMap<>();
++            for (Frag f : row) {
++                List<Frag> l = perBlock.get(f.block);
++                if (l == null) { l = new ArrayList<>(); perBlock.put(f.block, l); }
++                l.add(f);
++            }
++            List<Frag> cand = new ArrayList<>();
++            Map<Integer, Integer> took = new java.util.HashMap<>();
++            for (int k = 1; k < row.size(); k++) {
++                Frag f = row.get(k);
++                if (f.block == owner.block) continue;
++                int pad = column(f.x, charW);
++                if (pad <= endc) continue;   // the row's own guard: never weld
++                cand.add(f);
++                endc = pad + f.text.trim().length();
++                Integer t = took.get(f.block);
++                took.put(f.block, t == null ? 1 : t + 1);
++            }
++            List<Frag> add = null;
++            if (!cand.isEmpty()) {
++                // NEVER STRAND ONE CELL. If a paragraph holds two cells of this baseline and
++                // only one of them is taken, the other is left alone on a line of its own -
++                // 350_question_paper's "1a." beside its "[08]". A paragraph that keeps none of
++                // them, or two or more, is fine.
++                List<Frag> keep = new ArrayList<>();
++                for (Frag f : cand) {
++                    int n = perBlock.get(f.block).size();
++                    Integer k2 = took.get(f.block);
++                    if (n - (k2 == null ? 0 : k2) == 1) continue;
++                    keep.add(f);
++                }
++                if (!keep.isEmpty()) {
++                    add = keep;
++                    // ONLY A FRAGMENT THAT IS ACTUALLY MOVED LEAVES ITS PARAGRAPH. Marking
++                    // `gone` when it was merely a candidate deleted the text of every row the
++                    // strand rule then declined.
++                    for (Frag f : keep) {
++                        java.util.Set<Integer> gg = gone.get(f.block);
++                        if (gg == null) { gg = new java.util.HashSet<>(); gone.put(f.block, gg); }
++                        gg.add(f.li);
++                    }
++                }
++            }
++            if (add != null) {
++                Map<Integer, List<Frag>> ex = extra.get(owner.block);
++                if (ex == null) { ex = new java.util.HashMap<>(); extra.put(owner.block, ex); }
++                for (Frag f : add) {
++                    // THE ANCHOR IS THE LAST OWN LINE LEFT OF IT, not the row's first line: the
++                    // paragraph may hold several cells of this row, and the adopted cell has to
++                    // land after the last of them or the row is cut in the middle.
++                    int anchor = owner.li;
++                    for (Frag o : row) {
++                        if (o.block != owner.block) continue;
++                        if (o.x < f.x && o.li > anchor) anchor = o.li;
++                    }
++                    List<Frag> at = ex.get(anchor);
++                    if (at == null) { at = new ArrayList<>(); ex.put(anchor, at); }
++                    at.add(f);
++                }
++            }
++        }
++        if (extra.isEmpty()) return blocks;
++
++        List<Object> out = new ArrayList<>(blocks.size());
++        for (int bi = 0; bi < blocks.size(); bi++) {
++            Object b = blocks.get(bi);
++            PdfToWord.Para p = (b instanceof PdfToWord.Para) ? (PdfToWord.Para) b : null;
++            Map<Integer, List<Frag>> ex = extra.get(bi);
++            java.util.Set<Integer> g = gone.get(bi);
++            if (p == null) { out.add(b); continue; }
++            if (ex == null && g == null) { out.add(b); continue; }
++            PdfToWord.Para q = p.copyForWrite();
++            List<Integer> keep = new ArrayList<>();
++            for (int i = 0; i < q.lines.size(); i++) {
++                if (g != null && g.contains(i)) continue;
++                keep.add(i);
++            }
++            if (ex != null) {
++                // THE PARAGRAPH'S OWN LINES KEEP THEIR OWN ORDER. An adopted fragment is
++                // placed after the line it was anchored to, and an anchor that was itself
++                // moved to another paragraph still holds its place in the sequence, so no
++                // fragment is ever dropped for want of an anchor that stayed put.
++                List<int[]> order = new ArrayList<>();
++                for (int i = 0; i < keep.size(); i++) order.add(new int[]{keep.get(i), 0, i});
++                for (Map.Entry<Integer, List<Frag>> e : ex.entrySet()) {
++                    for (int k = 0; k < e.getValue().size(); k++) order.add(new int[]{e.getKey(), 1, k});
++                }
++                final Map<Integer, List<Frag>> exf = ex;
++                java.util.Collections.sort(order, new java.util.Comparator<int[]>() {
++                    public int compare(int[] a, int[] b) {
++                        if (a[0] != b[0]) return Integer.compare(a[0], b[0]);
++                        if (a[1] != b[1]) return Integer.compare(a[1], b[1]);
++                        float xa = exf.get(a[0]).get(a[2]).x, xb = exf.get(b[0]).get(b[2]).x;
++                        return Float.compare(xa, xb);
++                    }
++                });
++                q.lines.clear(); q.lineX.clear(); q.lineY.clear(); q.lineSize.clear();
++                for (int[] e : order) {
++                    if (e[1] == 0) {
++                        int i = e[0];
++                        q.lines.add(txtOf(p, i));
++                        q.lineX.add(xOf(p, i));
++                        q.lineY.add(yOf(p, i));
++                        q.lineSize.add(szOf(p, i));
++                    } else {
++                        Frag f = exf.get(e[0]).get(e[2]);
++                        q.lines.add(f.text);
++                        q.lineX.add(f.x);
++                        q.lineY.add(f.y);
++                        q.lineSize.add(f.size);
++                    }
++                }
++                out.add(q);
++            } else if (keep.isEmpty()) {
++                // every line of this paragraph was adopted by another: nothing left to write
++            } else if (keep.size() == p.lines.size()) {
++                out.add(b);
++            } else {
++                int[] only = new int[keep.size()];
++                for (int i = 0; i < only.length; i++) only[i] = keep.get(i);
++                out.add(new Piece(p, only));
++            }
++        }
++        return out;
++    }
++
+     /** Leading a page at a given size uses when no line pair can be measured. */
+     private static final float PITCH_RATIO = 1.2f;
+ 
+@@ -104,7 +470,7 @@
+                 int[] snap = paraEndSnap(page, charW, endSnap);
+                 float lastY = -1f;
+                 LastLine lastLine = new LastLine();
+-                for (Object block : pageOrder(page)) {
++                for (Object block : mergePageRows(pageOrder(page), charW, page)) {
+                     if (block instanceof PdfToWord.Table) {
+                         if (sb.length() > 0 && sb.charAt(sb.length() - 1) != '\n') sb.append('\n');
+                         appendTable(sb, (PdfToWord.Table) block, charW, endSnap);
