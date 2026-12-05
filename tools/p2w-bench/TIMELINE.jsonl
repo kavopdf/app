@@ -6606,3 +6606,19 @@
 {"t": 1796468156.0389256, "ist": "16:25:56", "ev": "beat", "d": "corpus-slice: 20 of 112 converted"}
 {"t": 1796468158.539976, "ist": "16:25:58", "ev": "beat", "d": "corpus-slice: 30 of 112 converted"}
 {"t": 1796468162.0201063, "ist": "16:26:02", "ev": "beat", "d": "corpus-slice: 40 of 112 converted"}
+{"t": 1796468359.391224, "ist": "16:29:19", "ev": "beat", "d": "relay: claimed, reading gaps/status"}
+{"t": 1796468359.5581021, "ist": "16:29:19", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796468361.0389426, "ist": "16:29:21", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796468365.1632257, "ist": "16:29:25", "ev": "beat", "d": "relay: reading report + pending"}
+{"t": 1796468372.6541462, "ist": "16:29:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796468380.8822443, "ist": "16:29:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796468385.1201746, "ist": "16:29:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796468388.87982, "ist": "16:29:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796468392.9452958, "ist": "16:29:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796468396.8795307, "ist": "16:29:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796469703.9449804, "ist": "16:51:43", "ev": "beat", "d": "t01: patched verify_txt source census; self-test"}
+{"t": 1796469710.5343444, "ist": "16:51:50", "ev": "beat", "d": "t01: restamp_txt --run over 243 docs (patched verifier)"}
+{"t": 1796469779.8590636, "ist": "16:52:59", "ev": "beat", "d": "t01: 5 newly clean, 0 failing; applying"}
+{"t": 1796469816.8797112, "ist": "16:53:36", "ev": "beat", "d": "t01: converting 416 to unblock restamp apply"}
+{"t": 1796469837.8279455, "ist": "16:53:57", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796469841.5188532, "ist": "16:54:01", "ev": "beat", "d": "attempt.py: recording an attempt"}

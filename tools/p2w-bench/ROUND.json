@@ -1,10 +1,10 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
-  "fixer_doing": "corpus-slice: 40 of 112 converted",
-  "fixer_doing_since": 1796468162.0208592,
+  "fixer_doing": "t01: converting 416 to unblock restamp apply",
+  "fixer_doing_since": 1796469816.8801935,
   "fixer_engine_at_claim": "f4fc9555",
-  "fixer_last_beat": 1796468162.0208602,
+  "fixer_last_beat": 1796469816.8801947,
   "fixer_started": 1796468050.3148155,
   "history": [
     {
