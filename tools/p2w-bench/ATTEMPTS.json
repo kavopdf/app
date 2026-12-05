@@ -46,5 +46,48 @@
   "attempts": 1,
   "last_attempt": "2026-12-05T06:21Z",
   "state": "open"
+ },
+ "TXT_COLUMN_REORDER": {
+  "attempts": 2,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-05 16:25",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/TxtWriter.java"
+     ],
+     "last_engine_commit": "TxtWriter: column reorder (5 changes from TXT-COLUMN-REORDER-FIXED-05DEC-agent.patch)"
+    },
+    "completed": 244,
+    "moved": 0,
+    "total": 244,
+    "outcome": "failed",
+    "reason": "patch applies clean and fixes the 2 target docs (journal 9,57,9,57 -> 9,9,9,9; 66 10,57 -> 10,10) but full-corpus A/B vs HEAD engine: improved 0, regressed 10 - 48_form 19/19->5/19, 63_three_col 10/16->0/16, 17_three_col 12/19->7/19, legal-pleading 9/56->7/56, newspaper 22/41->20/41, journal 45/57->44/57, 66 13/21->11/21, 61 20/29->19/29, 54 6/17->5/17, annual-review 26/34->24/34. Cause: rightIsProse true on forms/brochures; the 10-right-line floor does not separate them."
+   },
+   {
+    "at": "2026-12-05 16:38",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/TxtWriter.java"
+     ],
+     "last_engine_commit": "TxtWriter: + line cap rightLines > 0.6*leftLineCount -> natural"
+    },
+    "completed": 244,
+    "moved": 0,
+    "total": 244,
+    "outcome": "failed",
+    "reason": "cap blocks the 5 non-column pages (48_form 1.20x, 63 1.81x, 17 1.21x, 54 1.00x, newspaper 0.72x): regressed 10 -> 7, improved still 0. Remaining 4 are one cause - PdfToWord splits a spanning header/footer into a left piece and a right piece at the column cut, so the reorder puts them on different .txt lines (journal y=54.2 header, 66 footer, 61, annual-review; 1-2 rows each). Remaining 3 (27, 55, 67) lose judged t02/t08 pairs because the columns stop interleaving - the intended change, counted as a regression. Also measured dead: Para.boxes is empty (n=0 reach=0 on all 8 docs) so an extent-based spanning test cannot run."
+   }
+  ],
+  "last": "failed",
+  "last_engine": "cabd75c5",
+  "outcomes": [
+   "failed"
+  ],
+  "reason": "NOT LANDED. The reorder is correct on its 2 target documents but the full-corpus A/B is improved 0 / regressed 7 even with an added line cap. Two structural blockers, both measured: (a) a spanning header/footer is split upstream by PdfToWord at the column cut, so it reaches the .txt as two lines - 4 docs, 1-2 rows each; (b) the txt gate's row metric counts a two-column page's interleaved rows as broken in BOTH engines, so the fix moves no count - 'improved 0' is the metric, not a threshold. 3 more docs shrink their t02/t08 population when the interleave is removed. See FINDINGS/TXT-COLUMN-FIX-CANNOT-LAND-05DEC-fixer.md",
+  "reasons": [
+   "NOT LANDED. The reorder is correct on its 2 target documents but the full-corpus A/B is improved 0 / regressed 7 even with an added line cap. Two structural blockers, both measured: (a) a spanning header/footer is split upstream by PdfToWord at the column cut, so it reaches the .txt as two lines - 4 docs, 1-2 rows each; (b) the txt gate's row metric counts a two-column page's interleaved rows as broken in BOTH engines, so the fix moves no count - 'improved 0' is the metric, not a threshold. 3 more docs shrink their t02/t08 population when the interleave is removed. See FINDINGS/TXT-COLUMN-FIX-CANNOT-LAND-05DEC-fixer.md"
+  ]
  }
 }
