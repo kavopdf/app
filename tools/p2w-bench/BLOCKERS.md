@@ -909,3 +909,44 @@ intact in the brief and was not touched.
 **Instrument repaired.** `health.py` flagged the documents table STALE and `docs-rank.py --check` exited 1.
 Regenerated from the gverify store: 165 failing, 71 clean, 8 refused; `--check` now exits 0. The table is
 what the fixer reads to choose the cheapest document, so a stale one aims it at the wrong work.
+
+# 05 Dec, health watchdog 06:05 IST - nothing stopped, and the .txt rise is the instrument
+
+**Nothing is stopped.** health.py --stalled exits 0. measure-google 108 of 244 at 0.4 h, matrix 244 of 244
+at 2.9 h, classify waiting at 1.6 h (waiting is not stopped), fix 2 attempt(s) in 3 h at 0.3 h, txt 217
+clean and 19 failing at 1.4 h. No stage needed moving, so none was moved.
+
+**This watchdog has no cron tool.** STEP 3 and STEP 4 A and B cannot run, so a paused, stale or zombie
+cron cannot be moved by this automation. The calls it would have made: `cron(action="list")`, then
+`cron(action="runs", cron_id=<id from HEALTH-BRIEF's table>)` for a stalled stage; a zombie is cleared
+with `cron(action="delete", cron_id=<id>)` then `cron(action="create", name=<same>, schedule=<same>,
+prompt=<same>)`, and a stale next_fire_at with `cron(action="pause")` then `cron(action="resume")`.
+This is a missing tool, not a decision a person has to make. Nothing was stopped this pass, so no call
+was due; recorded so a later pass does not meet the gap while a stage is dead.
+
+**The .txt row rose from 16 to 19 and that is not a regression.** The committed RANKING-TXT.csv history
+reads 16 failing across the four restamps on 04 Dec, then 20 after commit 5419b90f corrected two
+verifier bugs ("two bugs that cost the table five documents"), then 19 at f4fc9555. Yesterday's row
+recorded 16 because it was computed before that correction. Today's 19 is the same 244-document corpus on
+the corrected verifier; one document (601_fillable_admission_form) came back clean on the newest re-score
+and none newly failed. What would overturn this: a re-score on the corrected verifier that puts a document
+into the failing set that was clean on the same verifier, or a row whose value cannot be reproduced from
+the committed table.
+
+**The previous pass's note that progress.py would not append is now moot.** It appended today's row
+without being asked twice; the note said the tool had refused because a row for the day already existed.
+What changed is only the day.
+
+**Instrument repaired again.** health.py flagged the documents table STALE and docs-rank.py --check
+exited 1 - the gverify store had moved since it was written. Regenerated: 93 failing, 43 clean, 8 refused,
+100 stale; --check now exits 0. The fixer reads that table to choose the cheapest document, so a stale one
+aims it at finished work.
+
+**The fixer slot is held by a live run, not a dead one.** ROUND.json `fixer_started` was 5.8 minutes old
+at the check and `fixer_last_beat` 15.2 minutes old, with `claim: fixer takes the slot` as HEAD.
+`--release-fixer` was not called. The :50 fixer and :10 relay pair was not touched - it is the mechanism
+that survives a zombie, not a duplicate.
+
+**Standing caveat, unchanged:** matrix reads done but 0 of 244 results carry the engine in the tree, so
+the Google clean count is measured across engines and gverify.py --lo-stale is what brings the rest
+forward. Not stopped, not new, and the reason "clean in Google" and "clean on this engine" differ.
