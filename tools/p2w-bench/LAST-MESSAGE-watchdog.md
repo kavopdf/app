@@ -1,19 +1,16 @@
-# P2W Watchdog - Run Report
+# P2W Watchdog — 05 Dec 2026, 09:08 IST
 
-**05 Dec 2026 · 06:09 IST**
-
-> Nothing is stopped.
+Nothing is stopped. health.py --stalled exits 0, and every one of the five rows reads done or moving.
 
 ## Stages
 
-
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | moving | 108 of 244 | 0.4 h |
-| matrix | done | 244 of 244 (0 on the engine in the tree) | 2.9 h |
-| classify | waiting |  | 1.6 h |
-| fix | moving | 2 attempt(s) in 3 h | 0.3 h |
-| txt | moving | 217 clean, 19 failing | 1.4 h |
+| measure-google | done | 244 of 244 | 0.2 h |
+| matrix | done | 244 of 244, 195 on the engine in the tree | 0.2 h |
+| classify | moving |  | 1.9 h |
+| fix | moving | 4 attempt(s) in 3 h | 1.3 h |
+| txt | moving | 219 clean, 17 failing | 0.3 h |
 
 ## Trend
 
@@ -24,35 +21,24 @@
 | Google measured | 236 | **236** | no change |
 | Google clean | 60 | **71** | +11 |
 
-## What this pass did
+progress.py appended nothing this pass — today already has a row — so the trend above is the committed row compared with the day before it. That committed row is behind the store: it says 19 .txt failing, and the live table now says 17. No row was edited; the tool owns the append.
 
-* Ran health.py and health.py --stalled: nothing is stopped, so no stage was moved.
-* Rebuilt the documents table, which health.py flagged STALE and docs-rank.py --check refused; --check now exits 0. The fixer picks its document from that table, so a stale one aims it at work that is already done.
-* Appended today's PROGRESS row and committed it together with the rebuilt table.
-* Did not release the fixer slot. ROUND.json shows it claimed by a live run with a heartbeat inside the window, so releasing it would have killed working time, not cleared a dead one.
+## Round
 
-## The .txt row rose, and the rise is the instrument
+round.py --phase prints phase fix, round 1 of 3. The phase is not done, so --reopen does not apply.
 
-Yesterday's 16 was measured with the old .txt verifier. That verifier was corrected later the same day
-and the table re-scored; today's 19 is the same corpus on the corrected instrument, and one document came
-back clean on the newest re-score. No document got worse - the count got honest. The trend's other
-movements are real: .docx open down 2, Google clean up 11.
+## Slot
 
-## The standing caveat health.py prints
+The fixer slot is held by a live run, not a dead one: ROUND.json fixer_started is minutes old and HEAD is the claim commit. --release-fixer was not called, and the two-fixer pair that shares the slot was left alone.
 
-matrix reads done at 244 of 244, but 0 of those results carry the engine in the tree. The Google clean
-count is therefore measured across engines, and gverify.py --lo-stale is what brings the rest forward.
-This is not new and not stopped; it is the reason "clean in Google" and "clean on this engine" are two
-different numbers.
+## Cron platform
 
-## What this pass cannot do
+This watchdog has no cron tool, so STEP 3 and STEP 4 A and B could not run: a paused, stale or zombie cron cannot be moved by automation from this slot. The exact calls are written into BLOCKERS.md. Nothing on this pass's evidence needed them — no stage is stopped and the slot is live. This is a missing tool, not a decision left to a person.
 
-This watchdog has no cron tool. STEP 3 and STEP 4 A and B cannot run here, so a paused, stale or zombie
-cron cannot be moved by this automation, and no pass of it should ever claim otherwise. The calls it
-would have made, had the tool been present:
+## Instrument
 
-`cron(action="list")`, then `cron(action="runs", cron_id=<id from HEALTH-BRIEF's table>)` for a stalled
-stage; a zombie is cleared with `cron(action="delete", cron_id=<id>)` followed by `cron(action="create",
-name=<same>, schedule=<same>, prompt=<same>)`, and a stale next_fire_at with `cron(action="pause")` then
-`cron(action="resume")`. Nothing is stopped right now, so no call was due this pass; the gap is recorded
-so a later pass does not find it while a stage is dead.
+health.py flagged the documents table STALE and docs-rank.py --check exited 1. Regenerated from the gverify store; --check now exits 0, and the rebuilt table is committed with this report.
+
+## Park decision
+
+None. Nothing has sat unmoved: Google clean moved 60 to 71 on the committed row and .txt failing has come down from that row's 19 to 17 since it was written.

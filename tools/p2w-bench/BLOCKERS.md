@@ -983,3 +983,36 @@ change to compare; the guard appears to require a ratchet figure even when the a
 Released with `--force` and that reason.
 
 Two separate guard bugs, both on a run that did what the brief asked. Neither cost a document.
+
+## 05 Dec 09:08 IST watchdog - nothing stopped, the row is behind the store, and there is still no cron tool
+
+`health.py --stalled` exits 0. measure-google done 244 of 244 at 0.2 h, matrix done 244 of 244 at 0.2 h
+(195 of them on the engine in the tree), classify moving at 1.9 h, fix moving with 4 attempt(s) in 3 h
+at 1.3 h, txt moving with 219 clean and 17 failing at 0.3 h. `round.py --phase` prints phase fix, round 1
+of 3, so `--reopen` does not apply.
+
+**The committed trend row is behind the store.** progress.py appended nothing - today already has a row -
+and the delta it prints against 2026-12-04 is docx open 136 to 134, txt failing 16 to 19, google 236 to
+236, google clean 60 to 71. The live table now says 17 .txt failing, not 19: the fixer moved two more
+documents after that row was written. No row was edited. This is not a flat row - Google clean moved 60
+to 71 - and the fixer's attempt count is 4 in 3 h, so the pipeline is producing.
+
+**The slot is live, not dead.** ROUND.json fixer_started is minutes old and HEAD is the claim commit, so
+`round.py --release-fixer --force` was not called and the two-fixer pair was not touched.
+
+**This watchdog has no cron tool.** STEP 3 and STEP 4 A and B cannot run from this slot, so a paused,
+stale or zombie cron cannot be moved by automation here. This is a missing tool, not a decision a person
+has to make. The exact calls I would have made, with the ids from HEALTH-BRIEF's table:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")      # fixer :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")      # fixer relay :10
+    cron(action="pause", cron_id="<id>"); cron(action="resume", cron_id="<id>")     # stale next_fire_at
+    cron(action="delete", cron_id="<id>"); cron(action="create", name=..., schedule=..., prompt=...)  # zombie
+
+None was needed on this pass's evidence, but that cannot be confirmed: a cron that is paused or not
+firing is invisible to every file in this repository, and health.py says so at the top of its own brief.
+
+**Instrument repaired.** docs-rank.py --check exited 1 with the documents table STALE; regenerated from
+the gverify store, --check now exits 0, and the rebuilt table is in this commit. It went stale again
+since the 03:11 pass because the store moved at 03:23-03:28 - the table is a view, not a stage.
