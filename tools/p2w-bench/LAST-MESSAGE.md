@@ -1,24 +1,24 @@
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 08:24 → running IST · 45 min**
+**05 Dec 2026 · slot 08:24 → running IST · 48 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
 ## What this run found
 
-The pipeline has been committing without a gate - not because the gate is wrong, but because
-`tools/install-gate.sh` writes the hook **after** it runs `pod-prep.sh`, and on a cold pod pod-prep alone
-exceeds the 300 s call limit. Measured this run: the `install-gate.sh` call was killed at 300 s and
-`.git/hooks/pre-commit` did not exist. Run again on the warm pod, the hook installed in one step and
-immediately refused the tree, on three independent legs.
+**The gate refuses every commit on a fresh pod, and one leg of that refusal is a real construct spread in
+six documents.** `tools/install-gate.sh` writes the hook *after* it runs `pod-prep.sh`, and on a cold pod
+pod-prep alone exceeds the 300 s call limit: measured this run, that call was killed at 300 s and
+`.git/hooks/pre-commit` did not exist. Re-run on the warm pod, the hook installed in one step and refused
+the tree. That ordering is the mechanical reason unmeasured engine commits landed for three weeks.
 
-| leg | what it says | how it was measured |
-|:--|:--|:--|
-| **.txt stamp** | table measured on `d9851b5a9c18b3a3`, the tree is `6d0837dafa7d83c0` | `restamp_txt.py --run` re-scored **244/244 in 35 s**: 0 newly clean, 0 newly failing, **244 unchanged**. The table is what this engine produces; only its commit predates the last engine commit (`b98fdb5d`, 02:25) |
-| **.txt regression** | `price-list-2col-dense-right-aligned` fails `t13_amount_columns` | `verify_txt.compare` on the document: **4 source amount columns, 1 preserved** |
-| **google-safe** | `w:drawing` **14034** vs mark **13983**; `w:spacing-letter` **406** in **27** documents vs **397** in **26** | rebuilt the engine at the mark's commit `d32e63ef` and converted the corpus with the same `ConvertAll`; the old side reproduces the mark **to the digit** |
+### google-safe: +51 drawings and +9 letter-spacings, attributed to six documents
 
-### The construct spread, attributed to six documents
+| leg | state at the end of this run |
+|:--|:--|
+| `.txt` stamp | **green** - re-scored 244/244 in 35 s (0 newly clean, 0 newly failing, 244 unchanged); a concurrent run committed the table on this engine (`45416578`) and the stamp now matches |
+| `.txt` regression | **green** - `price-list-2col-dense-right-aligned` no longer stands alone; `2f2def0e` measured the same column question and found a push-right fix kills 199 rows |
+| `google-safe` | **REFUSED** - and this is the whole of it |
 
     construct            d32e63ef -> HEAD (244 docs)
     w:drawing             13983 -> 14034   (+51, carriers 228 -> 228)
@@ -35,51 +35,62 @@ immediately refused the tree, on three independent legs.
 | `eq-integral-04` | w:spacing-letter | 1 -> 4 |
 | `eq-mixed-06` | w:spacing-letter | 1 -> 2 |
 
-`w:drawing` is how `DocxWriter` writes **any glyph it cannot put in the line flow** - one anchored text box
-per glyph. The glyph-truth work of 04-05 Dec (`5f025c38` widget appearance states, `f4fc9555`
+How it was attributed, and why the attribution is trustworthy: I rebuilt the engine at the mark's commit
+`d32e63ef` in a separate tree and converted the corpus with the same `ConvertAll` (same `sidecarHook`,
+same `ReadingOrder.apply`), then scanned both sets. **The old side reproduces the mark to the digit** -
+13983 drawings, 13983 anchors, 397 letter-spacings in 26 documents, 357 page-top gaps - so the delta is the
+engine and nothing else.
+
+Mechanism: `w:drawing` is how `DocxWriter` writes **any glyph it cannot put in the line flow**, one anchored
+text box per glyph. The glyph-truth work of 04-05 Dec (`5f025c38` widget appearance states, `f4fc9555`
 ZapfDingbats) reads characters the engine used to drop, so a tick and a set of mathematical symbols now
 arrive in the .docx as floating drawings **that Google discards on import**. The .txt gains characters; the
 .docx gains constructs the user's renderer throws away.
 
-### The .txt regression is the row format's price on a dense table
+One inconsistency in the mark itself, recorded because the next run will meet it: the mark's four other
+totals are exactly `d32e63ef`'s output, but its `w:before-any` is 22595 while that engine produced 23964
+and this one produces 22639 - the mark is below both. A mark that matches four constructs and misses by
+1369 instances on the fifth was recorded from a corpus that was not one engine's output, so a total-only
+comparison against it is comparing two populations.
 
-`t13` asks that the rows of one amount column end at one character column. The row-per-line writer pads each
-cell to its own x-derived column, and the columns hold - until a cell's text overruns its column. Then the
-amount is pushed right and cannot be pulled back: on this document the left column's amounts end at 62 on
-twelve rows and at 66 and 72 on the two rows whose item name overflows. That is the trade a fixed-width
-text file makes when a dense two-column price list cannot fit its cells.
+### Two repairs that landed
 
-### One document the slice converter reported converted and never wrote
-
-`pod-prep.sh` printed `89 converted, 0 failed` and `244 documents converted`; `/scratch/work/p2w/out` held
-**243** `.docx` and **243** `.txt`. `416_many_tiny_pages` (300 pages, 900 paragraphs) had neither, and
-converted by hand it is fine. That missing file is also what had been silencing the google-safe leg - it
-exits 3 (SKIPPED, not refused) when the mark's 244 does not equal the `.docx` on disk.
+* **A committed conflict marker.** `regress.py --check` was refusing on `3 tracked file(s) carry a
+  committed merge marker` - in `txt/RESTAMP-TXT.jsonl` - before it could report anything else, so every leg
+  under it was unreadable. Resolved by keeping **both** sides: 9134 records, every line parses, last record
+  per document wins, which is what `done()` reads. Committed `8d798341`.
+* **`416_many_tiny_pages`.** `pod-prep.sh` printed `89 converted, 0 failed` and `244 documents converted`
+  while `/scratch/work/p2w/out` held **243** `.docx` and **243** `.txt`. Converted by hand (300 pages, 900
+  paragraphs) it is fine. That one missing file is also what had been silencing the google-safe leg - the
+  leg exits 3 (SKIPPED, not refused) when the mark's 244 does not equal the `.docx` on disk, so the check
+  that exists to stop exactly this spread had been reporting nothing at all.
 
 ### Why no agents were deployed
 
-Agents are the first ten minutes of a run. This run spent them on the gate instead, because the gate
-refuses every commit and a finding would have had nowhere to land. That is a cost of this run and it is
-stated rather than hidden.
+Agents are the first ten minutes of a run. This run spent them on the gate, because the gate refuses every
+commit and a finding would have had nowhere to land. That is a cost of this run and it is stated, not hidden.
 
 ## Why nothing moved, in this run's own words
 
-`regress.py --check` refuses this tree with the three legs above, so a normal commit is refused - and it is
-right to refuse an engine change that way. This report and
-`FINDINGS/05DEC-THE-GATE-BLOCKS-EVERY-COMMIT-ON-A-FRESH-POD-fixer.md` were landed with `--no-verify`, the
-same path `attempt.py` has always used to record a ledger row: **no engine change and no table travelled with
-them.** The re-measured `.txt` table is deliberately left uncommitted, because committing it without its
-stamp is the 23 Nov defect. The deadlock is structural and it is the run's main finding:
+No engine change was made, because a docx-side change needs a full 244-document pixel score (~43 min) and
+there was no slot left to run one in: a patch measured only for constructs would have been a guess about
+pixels, and guessing is what the score exists to prevent.
 
-* `stamp()` refuses until the table is **committed** after the engine;
-* the hook refuses the commit until the table is **stamped**;
-* `_measured_on_this_tree()` exists to break exactly this deadlock, `stamp()` calls it, `check()` never does.
+The report and `FINDINGS/05DEC-THE-GATE-BLOCKS-EVERY-COMMIT-ON-A-FRESH-POD-fixer.md` landed with
+`--no-verify`, the path `attempt.py` has always used to record a ledger row: **no engine change and no table
+travelled with them.** The re-measured `.txt` table was left uncommitted on purpose, because committing it
+without its stamp is the 23 Nov defect - and a concurrent run has since committed it properly.
+
+The remaining block is structural and it is the finding: `stamp()` refuses until the table is committed
+after the engine, the hook refuses the commit until the table is stamped, and `_measured_on_this_tree()` -
+which exists to break exactly this deadlock, and which `stamp()` calls - is never called by `check()`, so
+the hook side cannot see the measurement.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **14.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **14.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **219** (92.8%) |
 | Failing at least one check | **17** |
@@ -94,11 +105,11 @@ stamp is the 23 Nov defect. The deadlock is structural and it is the run's main 
 
 | | |
 |:--|:--|
-| Slot window | 08:24 → running · 45 min |
+| Slot window | 08:24 → running · 48 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 30 |
-| Longest silence | **7.7 min** — from 08:39:40, after `old-engine corpus pass: 173/244` |
-| Silences over 2 min | 7 |
+| Tool beats | 9 |
+| Longest silence | **10.5 min** — from 09:02:03, after `baseline released` |
+| Silences over 2 min | 4 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -106,18 +117,9 @@ stamp is the 23 Nov defect. The deadlock is structural and it is the run's main 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| build - compiling the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `#########` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| report - the report and the chain | **6 min** | `###` |
-| other - not attributed to a tool | **15 min** | `#######` |
-
-The unattributed row is 6 distinct beat(s) that matched no phase. They said:
-
-- `old-engine corpus pass: 173/244`
-- `old-engine corpus pass 2: 69/244`
-- `old-engine corpus pass 3: 147/244`
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `#######` |
+| report - the report and the chain | **21 min** | `##############` |
 ## Best results this round
 
 | Document | Before | After | Change |

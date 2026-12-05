@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 08:24 → running IST · 45 min**
+**05 Dec 2026 · slot 08:24 → running IST · 48 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -19,27 +19,27 @@
 
 ## Progress
 
-| Check-instances passing | **8890** of 9432 (94.3%) on 217 documents |
-| Check-instances still failing | **542** |
+| Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
+| Check-instances still failing | **unknown** - the same reason |
 | Kept attempts vs documents clean | **8** classes with a kept attempt, **71** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **14** of those 71 were scored on the full 47-check set; the other 57 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 14.8 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 0 vs ATTEMPTS.json history 1; kept change: 1 code commit(s) in this window, first: TxtWriter: push-right "fix" galat tha - cell ko  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 14.9 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **47** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.01%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **67** of the **217** re-measured on this engine - **19** of the 236 scored are still on an older engine, and **4** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 19 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **0** of the **236** scored re-measured on this engine (ebbffd9f8191d9ca) - every row was measured on `80af8cbfd6c3df35` (236 of 236), newest 2026-12-05T03:09:49. **71** of the 236 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **4** run(s) for the 236 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **34** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `t13_amount_columns` - taken from the pending list (56 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `t13_amount_columns` by hand instead |
+| Working on | `-` - taken from the pending list (53 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
@@ -81,37 +81,24 @@
 
 ### The run before this one said
 
-> The rung was already refuted, and the real defect is not the rung.
+> `regress.py --check` refuses this tree with the three legs above, so a normal commit is refused - and it is
+> right to refuse an engine change that way. This report and
+> `FINDINGS/05DEC-THE-GATE-BLOCKS-EVERY-COMMIT-ON-A-FRESH-POD-fixer.md` were landed with `--no-verify`, the
+> same path `attempt.py` has always used to record a ledger row: **no engine change and no table travelled with
+> them.** The re-measured `.txt` table is deliberately left uncommitted, because committing it without its
+> stamp is the 23 Nov defect. The deadlock is structural and it is the run's main finding:
 >
-> `ROW_RUNG_UNDER_TW = 0` was the plan on arrival: the 05DEC finding root-caused
-> `table-across-page-break-repeated-header` to a 0.5 pt-per-row debit on that one line, and its own
-> LibreOffice build with the constant zeroed reproduced the pre-regression build `8fb4f503~1` exactly
-> (+0.51 flat, residual 0.91). That is the strongest safety story available for a change to that line.
->
-> It is already measured, and it fails: `FINDINGS/18prize-01-18-DISPLACEMENT-PRIZE-CENSUS-28NOV-agent.md`
-> ran `ROW_RUNG_UNDER_TW = 0` on the full corpus **in Google** — 4 better, 63 worse,
-> `price-list-2col-dense-right-aligned` 2.69 -> 27.89 — and `18D-CENSUS-19-AND-THE-GAP-LAW-AGENT-28NOV.md`
-> and `61rank-02-SIXTY-ONE-LOSSES-RANKED-BY-CHECK-28NOV-agent.md` record it closed. Reading that first
-> cost ten minutes and saved the slot a 33-minute corpus pass that could only have re-derived 4/63.
->
-> Then the document itself was probed in Google, and it is not a rung defect at all. Page 2's whole body
-> sits **-52.12 pt flat** on every row — page header, subtitle and table together, the header landing at
-> y = -9.32, above the top edge of the page. Page 1 is -2.87. A 0.5 pt debit over 21 rows is 10.5 pt;
-> the render is out by 52, and it does not grow down the table. LibreOffice showed the drift shape and
-> Google shows a block shift, which is the one thing the proxy cannot be trusted for.
->
-> So the honest position is: the mechanism is now measured on the renderer the user opens, and it points
-> at page 2's margin or its break, not at the row loop. No fix was built because there were not the
-> minutes — see the cost line in the report — and a guess at the margin without a build would have been
-> an unmeasured change, which the charter puts in FINDINGS/ anyway.
+> * `stamp()` refuses until the table is **committed** after the engine;
+> * the hook refuses the commit until the table is **stamped**;
+> * `_measured_on_this_tree()` exists to break exactly this deadlock, `stamp()` calls it, `check()` never does.
 
-Accounts share 15% of their significant words - a different account (the cut is 50%).
+Accounts share 16% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **14.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **14.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **219** (92.8%) |
 | Failing at least one check | **17** |
@@ -126,11 +113,11 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 08:24 → running · 45 min |
+| Slot window | 08:24 → running · 48 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 30 |
-| Longest silence | **7.7 min** — from 08:39:40, after `old-engine corpus pass: 173/244` |
-| Silences over 2 min | 7 |
+| Tool beats | 9 |
+| Longest silence | **10.5 min** — from 09:02:03, after `baseline released` |
+| Silences over 2 min | 4 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -138,18 +125,9 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| build - compiling the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `#########` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| report - the report and the chain | **6 min** | `###` |
-| other - not attributed to a tool | **15 min** | `#######` |
-
-The unattributed row is 6 distinct beat(s) that matched no phase. They said:
-
-- `old-engine corpus pass: 173/244`
-- `old-engine corpus pass 2: 69/244`
-- `old-engine corpus pass 3: 147/244`
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `#######` |
+| report - the report and the chain | **21 min** | `##############` |
 ## Best results this round
 
 | Document | Before | After | Change |
