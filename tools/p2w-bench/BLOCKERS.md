@@ -277,6 +277,7 @@ the next run.
 
 | date | what I was doing | the obstacle | status |
 |:--|:--|:--|:--|
+| 2026-12-05 | the `.txt` stamp, then the `t13_amount_columns` reflow the last report named as the first move | `FINDINGS/T13-AMOUNT-COLUMNS-05DEC-agent.md` is an empty finding: it describes `placeRow` / `rowFloor` / `forwardRow` and ships NO PATCH FILE - there are no findings to apply, so the class needs the reflow written from the description before anything can be measured. And delegation runs SYNCHRONOUSLY in this unattended slot: the one agent deployed (the `18_displacement` patch) ran 25 minutes inside the turn (1520 s, `0CXE2G04878RY9AAK6YWJEPM89`), so a second agent and a second attempt did not fit. Recorded so the next run reads the missing second agent as a scheduling cost, not an oversight | open |
 | 2026-12-03 | the page-top patch measured on all 243 documents | `pending.py` printed NOTHING PENDING - no findings to answer, an empty list - and delegation runs SYNCHRONOUSLY in this unattended slot: the one agent deployed (the page-count refusals) ran 21 minutes inside the turn. A second agent would have taken the 20 minutes the 243-document convert-and-score needed, and that measurement is what decides whether a patch lands. Recorded so the next run does not read the missing second agent as an oversight | open |
 
 ## 03 Dec 15:05 watchdog - I force-released a live run's claim, on a clone 28 minutes stale

@@ -2,10 +2,20 @@
  "started_ts": 1796430104.5361333,
  "started": "05:51",
  "window_for_claim": 1796430104.5361333,
- "ended_ts": null,
- "ended": null,
+ "ended_ts": 1796430317.7350948,
+ "ended": "05:55",
  "attempts": 1,
  "kept": 0,
- "agents": [],
+ "agents": [
+  {
+   "id": "0CXE2G04878RY9AAK6YWJEPM89",
+   "title": "18_displacement patch",
+   "agent": "general-purpose",
+   "deployed": "05:22",
+   "ran": "inline, 25 min (1520 s) - not backgrounded",
+   "returned": "refuted the cellBaseY/rowTopPagePt framing (the whole-row charge is DocxWriter.java:7200-7205, the 27 Nov w:before rule, firing on 892 of 1806 cells, median 1.6-3.2 pt); produced a patch; measured NO after-state on any document",
+   "outcome": "lead - unmeasured, not landed"
+  }
+ ],
  "docs_improved": 0
 }

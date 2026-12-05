@@ -198,3 +198,4 @@
 | 05 Dec 05:10 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 05 Dec 05:18 | fixer | slot claimed - fixer running |
 | 05 Dec 05:51 | fixer | attempt t13_amount_columns -> lead (0/? moved) |
+| 05 Dec 05:55 | fixer | slot FORCED released - see INCIDENTS.md for why |
