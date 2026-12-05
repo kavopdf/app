@@ -1,0 +1,35 @@
+diff --cc app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+index f2aa367e,fca4a8ae..00000000
+--- a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+@@@ -191,29 -190,7 +191,29 @@@ public final class TxtWriter 
+          // page separators written above survived for exactly zero lines: the writer
+          // emitted none, and this line turned any it had emitted into a space. It is the
+          // one control byte the file is supposed to carry, so it is stripped from neither.
+ +        // THE ROW FORMAT CANNOT PUT EVERY CELL WHERE THE PAGE DREW IT, AND IT MUST SAY SO.
+ +        //
+ +        // A .txt line is one character per column. When the cell before a cell is longer in
+ +        // characters than the columns the page gave it - a 57-character dot leader drawn in
+ +        // 31 columns of ruler space is the case that named this - the next cell's own column
+ +        // is already occupied by drawn characters, and the only way to keep every character
+ +        // is to write that cell one column past the end of the one before it. Measured on
+ +        // this corpus, the two ways of NOT doing that both cost text: letting the later cell
+ +        // overwrite the earlier one costs 1,095 drawn characters and 199 of the 8,465 rows
+ +        // that were intact, and letting the earlier one win costs 1,021 and 215. A position
+ +        // can be recovered from the page; a character cannot. So the push stays and it is
+ +        // COUNTED here, because silence is what let t02_position read 100 % on
+ +        // 360_restaurant_menu's nine pairs while sixty of its cells were 28 columns out.
+ +        if (pushed.cells > 0) {
+ +            result.report.txtCellsPushed = pushed.cells;
+ +            result.report.txtWorstPushCols = pushed.worst;
+ +            result.report.txtRowsPushed = pushed.rows;
+ +            result.report.notes.add("txt: " + pushed.cells + " table cell(s) in " + pushed.rows
+ +                    + " row(s) written right of the column the page drew them in, worst "
+ +                    + pushed.worst + " columns, because the cell before them is longer in"
+ +                    + " characters than the column it was drawn in");
+ +        }
+-         String clean = sb.toString()
++         String clean = weldMarks(sb.toString())
+                  .replaceAll("[\\u0000-\\u0008\\u000B\\u000E-\\u001F]", " ")
+                  .replace("\t", "    ");
+          // java.nio.file.Files.write is API 26 and minSdk is 24, so the bytes go through a
