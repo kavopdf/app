@@ -81,7 +81,7 @@
   "state": "open"
  },
  "TXT_COLUMN_REORDER": {
-  "attempts": 3,
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -137,6 +137,20 @@
     "total": 244,
     "outcome": "refuted",
     "reason": "LANDING ATTEMPT, 05 Dec 19:55 slot. The queue said LAND IT. Applied the 184-line patch (clean), rebuilt (38 s), re-scored all 244 .txt: regress.py --check PASS, 0 new failing checks vs RANKING-TXT-BASELINE.csv, failed_ids moved on 0 of 244 - so the 12-check gate sees nothing. It looked landable and was committed as 87aebf72. Then measured the metric the TxtWriter gate actually uses (txt-gate/gate_metrics.py --one, before vs after, 5 target docs): rows_intact journal-2col-with-footnotes 45->44, 66_two_col_footnotes_bottom 13->11, 61_two_col_abstract_spanning 20->19; 09_stamp_font_not_embedded and 361_product_catalogue_grid byte-identical. Cause is visible in rows_broken: the patch SPLITS A SPANNING RUNNING HEAD. journal before = one line 'JOURNAL OF DOCUMENT ENGINEERING ... VOL. 41, NO. 2, PP. 118-131, 2026'; after = 'JOURNAL OF DOCUMENT ENGINEERING' on line 0 and 'VOL. 41, NO. 2, PP. 118-131, 2026' 64 lines later. 66 adds broken rows at y=740.0 (signature block) and y=805.9 (footer); 61 adds y=805.9. REVERTED as 88a469f6. It makes documents worse, so the no-document-gets-worse rule refuses it, and the 15:56/18:55 refutations were right. NEW KNOWLEDGE: regress.py --check does NOT charge row integrity, so it passes a change that splits every running head in the corpus - regress-txt-gate.sh is the only instrument that sees it, and it is not wired into the commit gate."
+   },
+   {
+    "at": "2026-12-05 21:30",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/TxtWriter.java"
+     ],
+     "last_engine_commit": "column patch from FINDINGS, then 2 guards"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "fail",
+    "reason": "full corpus, HEAD as baseline: delivered patch 0 improved / 10 REGRESSED; guarded variant (edge-band holds full-width header+footer left, rightIsProse wpl 2.5->4.0, rightLines<=leftLineCount, ratio 0.25->0.20) 0 improved / 8 REGRESSED. Neither landed; engine reverted to HEAD. Root causes named with numbers in FINDINGS/TXT-COLUMN-FIX-FULL-CORPUS-MEASURED-05DEC-agent.md: header/footer right piece torn into the right column (61 footer y805.9, journal masthead line 1 -> 64), value column read as prose (48 rows 19/19->5/19), three-column pages (63 24/21, 17 20/22), line-number margin (legal-pleading p2 gutter=73).",
+    "total": 244
    }
   ],
   "last": "refuted-on-rows-intact-spanning-head",
