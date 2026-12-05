@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 01:54 → running IST · 33 min**
+**06 Dec 2026 · slot 01:54 → running IST · 34 min**
 
 > **hand-note-plain-02** improved — 1.00 → 0.00. Corpus ratchet clean across 244 documents.
 
@@ -223,7 +223,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 01:54 → running · 33 min |
+| Slot window | 01:54 → running · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 45 |
 | Longest silence | **10.6 min** — from 02:17:36, after `lastmessage.py: checking a tool's output` |

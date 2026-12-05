@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 01:54 → running IST · 33 min**
+**06 Dec 2026 · slot 01:54 → running IST · 34 min**
 
 > **Queue item #1 was already landed, so I verified it instead of redoing it - then took the
 > largest remaining .txt class and closed 10 documents with two measured verifier fixes.**
@@ -104,6 +104,13 @@ was not before. OCR quality is untouched and still has its two open items.
 - **`t07` on a scan now compares OCR to itself.** That is scoped and intentional: the `.txt` leg
   measures the WRITER. The `£ull` / `faith€ully` misreads and the em-dash rule lines are OCR
   defects; they live in `FINDINGS/OCR-FINAL-STATE-TWO-ITEMS-OPEN-05DEC-agent.md` and are still open.
+- **Agents: two deployed, both returned inside the turn, both spent on questions this slot could
+  not answer alone.** One produced `FINDINGS/TXT-EQ-SYMBOLS-ARE-AN-UNNAMED-CODE-06DEC-agent.md` (the
+  rule for the four eq-* documents, with its blast radius measured over 36 PDFs); the other produced
+  `FINDINGS/TXT-WORD-PLACEMENT-ATTEMPT3-IS-REFUTED-BY-THE-FORMAT-06DEC-agent.md` (attempt 3's
+  predicate, and the measurement that says it fires zero times). Both wrote a file, neither could
+  touch the engine. `round.py --release-fixer` counts only background deployments and therefore
+  refused with "0 agent(s)"; the slot was released with `--force`, and this is the reason.
 - **Stage 0, per-document share5 against `RANKING-BASELINE.csv`:** 243 compared, **82 worse**, 49
   better, 112 same, mean **7.655** against **6.714**. Worst: table-with-no-header-row 0.61 -> 46.58,
   boq-tender-bill-of-quantities 7.10 -> 41.48, very-long-single-column-table 6.87 -> 38.84. Both
@@ -290,7 +297,7 @@ was not before. OCR quality is untouched and still has its two open items.
 
 | | |
 |:--|:--|
-| Slot window | 01:54 → running · 33 min |
+| Slot window | 01:54 → running · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 45 |
 | Longest silence | **10.6 min** — from 02:17:36, after `lastmessage.py: checking a tool's output` |
