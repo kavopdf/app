@@ -570,7 +570,109 @@ I reported scan-receipt-07 as "44% real words" from a token count. Looking at th
 number was generous: tokens like "pensar", "skis", "pecans", "hse" pass a vowel test but are not words.
 The honest figure for this document is zero usable content. Recording my own error.
 
-## Still to be reviewed
+## DOCUMENT 9 - scan-tilted-08  (screenshots received)
 
-The remaining one document: scan-tilted-08.
+Original: a dealership certificate. BHARAT AGENCIES with a right-aligned address block, a rule,
+"Wholesale Stationery & School Supplies", Date, three paragraphs, "For Bharat Agencies" with a drawn
+signature, "Authorised Signatory", and a footer with the registration number and GSTIN.
+
+### P69 - the image is TILTED and the text is not, so the collision is diagonal
+
+Every other document had a straight image. This one is rotated a few degrees, so the horizontal text
+block cuts across the tilted image at an angle. The two sets of lettering cross each other.
+
+### P70 - "our" became "OuF"
+
+Original: `is our authorised dealer`
+.docx:    `is OuF authorised dealer`
+
+### P71 - "Shop No. 4" became "Shop No- 4"
+
+A full stop read as a dash. Same class as P7.
+
+### P72 - the postcode lost its space
+
+Original: `Pune 411 002`
+.docx:    `Pune 411002`
+
+### P73 - the registration number and GSTIN are garbage
+
+Original: `Regd. No. MH/RS/2293      GSTIN 27AMCFE1234M1Z4`
+.docx:    `Regd. No. PERIL OTN 27ascrBli2MNlZE`
+
+Both legal identifiers are destroyed. This is the same class as P57 (the GSTIN with Z read as 2) and it
+matters more than a normal word error, because a wrong registration number is worse than no number.
+
+### P74 - "3" and "ES --" junk lines
+
+Where the drawn signature is. Same as P39.
+
+### P75 - the right-aligned address is welded to the company name
+
+Original puts "BHARAT AGENCIES" on the left and "1st Floor, Ravivar Peth, / Pune 411 002" at the right
+edge. The .docx runs them together:
+
+    BHARAT AGENCIES 1st Floor, Ravivar Peth,
+    Pune 411002 Wholesale Stationery & School Supplies
+
+Three separate blocks became two lines.
+
+### P76 - the rule under the subtitle is lost from the text
+
+Original draws a rule across the page there. Same as P9, P50.
+
+### P77 - the three paragraphs are merged
+
+Same as P25, P33, P42.
+
+### P78 - the signature drawing is only in the image
+
+Same as P26, P54.
+
+### P79 - the image is reduced and offset
+
+The original fills the page width with generous margins; the .docx image is smaller and pushed right.
+
+## All nine documents reviewed
+
+    hand-note-mixed-03          text good, 10 problems, footer colon and Phase Il
+    hand-note-plain-02          text good, 3 case errors, 11 problems
+    hand-note-ruled-01          text PERFECT, 7 problems, layout only
+    hand-note-stamp-04          CONTENT LOSS - payer and amount missing
+    scan-form-clean-05          TABLE DESTROYED, checkboxes lost
+    scan-form-shadow-06         GARBAGE TEXT + BROKEN IMAGE
+    scan-receipt-07             ZERO usable content
+    scan-tilted-08              identifiers garbled, tilted image collides
+    15_stamp_on_scanned_page    text layer present, layout correct
+
+### The split, stated plainly
+
+    OCR text GOOD        4 of 9   hand-note-ruled-01, hand-note-plain-02, hand-note-mixed-03,
+                                  hand-note-stamp-04 (partial - content loss)
+    OCR text PARTIAL     1 of 9   scan-tilted-08 (identifiers garbled, body readable)
+    OCR text BAD/EMPTY   3 of 9   scan-form-clean-05, scan-form-shadow-06, scan-receipt-07
+    No OCR (text layer)  1 of 9   15_stamp_on_scanned_page
+
+**All three of the bad ones are `scan-*`. All four of the good ones are `hand-note-*`.** That is a clean
+split and it is the most useful single fact in this log.
+
+### Problems that appear on EVERY document
+
+    P1/P11/P20/P31/P41/P53/P67/P69   text block and page image occupy the same space
+    P3/P16                            the full page raster travels inside the .docx (7-8 MB per page)
+    P8/P28/P35/P43                    the body is not indented where the page indents it
+    P25/P33/P42/P77                   the paragraphs are merged into one run
+
+### Problems that lose CONTENT, not just layout
+
+    P38   hand-note-stamp-04   payer and amount missing entirely
+    P44   scan-form-clean-05   6x4 table destroyed
+    P45   scan-form-clean-05   Form No. GR-07 missing
+    P46   scan-form-clean-05   four checkboxes and two ticked answers missing
+    P55   scan-form-shadow-06  the page image does not render at all
+    P57   scan-form-shadow-06  GSTIN 24AAACA1234B1Z6 -> 24AAACA1234B126
+    P64   scan-receipt-07      all twelve facts missing
+    P73   scan-tilted-08       registration number and GSTIN destroyed
+
+These eight are the ones that make a document unusable rather than merely ugly.
 
