@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 10:26 → running IST · 37 min**
+**05 Dec 2026 · slot 10:26 → running IST · 1h 27m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -19,26 +19,26 @@
 
 ## Progress
 
-| Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
-| Check-instances still failing | **unknown** - the same reason |
-| Kept attempts vs documents clean | **8** classes with a kept attempt, **71** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Check-instances passing | **4949** of 5222 (94.8%) on 120 documents |
+| Check-instances still failing | **273** |
+| Kept attempts vs documents clean | **0** classes with a kept attempt, **71** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **14** of those 71 were scored on the full 47-check set; the other 57 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - kept change: 1 code commit(s) in this window, first: t13: figure ko apni column wali line par bhejo ( vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 16.7 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **2 disagreement(s)** - kept change: 1 code commit(s) in this window, first: t13: figure ko apni column wali line par bhejo ( vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 17.5 h ago vs nothing re-measures it on a schedule |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **47** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.01%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **0** of the **236** scored re-measured on this engine (ebbffd9f8191d9ca) - every row was measured on `80af8cbfd6c3df35` (236 of 236), newest 2026-12-05T03:09:49. **71** of the 236 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **4** run(s) for the 236 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **39** of the **120** re-measured on this engine - **116** of the 236 scored are still on an older engine, and **32** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **2** run(s) for the 116 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **34** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (56 still open), not a new class |
+| Working on | `-` - taken from the pending list (55 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
@@ -47,6 +47,8 @@
 
 ### The run before this one said
 
+>
+>
 > Three measurements, and the first one is why no patch landed.
 >
 > **1. The gate's one regression is the engine, not the baseline artifact the last commit called it.**
@@ -78,7 +80,7 @@
 
 | | |
 |:--|:--|
-| Measured | **16.7 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **17.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **219** (92.8%) |
 | Failing at least one check | **17** |
@@ -93,11 +95,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 10:26 → running · 37 min |
+| Slot window | 10:26 → running · 1h 27m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 22 |
-| Longest silence | **21.4 min** — from 10:26:13, after `gaps.py: reading the timeline` |
-| Silences over 2 min | 4 |
+| Tool beats | 2 |
+| Longest silence | **57.5 min** — from 10:54:15, after `lastmessage.py: running report.py for the numbers` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -105,17 +107,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **1 min** | `#` |
-| fix - diagnose and change the engine | **4 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `###############` |
-| report - the report and the chain | **2 min** | `#` |
-| other - not attributed to a tool | **3 min** | `##` |
-
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
-
-- `relay: applying t13 patch to TxtWriter`
-- `relay: building patched engine`
-- `relay: regress.py --check on patched engine (corpus slice)`
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| report - the report and the chain | **1h 04m** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change |
