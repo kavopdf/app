@@ -1,96 +1,129 @@
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 08:24 → running IST · 48 min**
+**05 Dec 2026 · slot 08:56 → running IST · 35 min**
 
-> No change was kept this run. The numbers below say what was tried.
+> No change was kept this run, and no document moved. What the run produced is three
+> measurements, two of which change a number in this report - and one of which says the
+> commit gate cannot open until a named construct is fixed.
 
-## What this run found
+## Clean count
 
-**The gate refuses every commit on a fresh pod, and one leg of that refusal is a real construct spread in
-six documents.** `tools/install-gate.sh` writes the hook *after* it runs `pod-prep.sh`, and on a cold pod
-pod-prep alone exceeds the 300 s call limit: measured this run, that call was killed at 300 s and
-`.git/hooks/pre-commit` did not exist. Re-run on the warm pod, the hook installed in one step and refused
-the tree. That ordering is the mechanical reason unmeasured engine commits landed for three weeks.
+| | |
+|---|---:|
+| **Documents clean in Google** | **71** |
+| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
+| **1 check from clean** | **34** documents - one class fix finishes each outright |
+| 2 checks from clean | 32 documents |
+| 3 or more | 99 documents |
 
-### google-safe: +51 drawings and +9 letter-spacings, attributed to six documents
+## Progress
 
-| leg | state at the end of this run |
+| Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
+| Check-instances still failing | **unknown** - the same reason |
+| Kept attempts vs documents clean | **8** classes with a kept attempt, **71** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **14** of those 71 were scored on the full 47-check set; the other 57 carry a verdict from an older, smaller set |
+| Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
+| | |
 |:--|:--|
-| `.txt` stamp | **green** - re-scored 244/244 in 35 s (0 newly clean, 0 newly failing, 244 unchanged); a concurrent run committed the table on this engine (`45416578`) and the stamp now matches |
-| `.txt` regression | **green** - `price-list-2col-dense-right-aligned` no longer stands alone; `2f2def0e` measured the same column question and found a push-right fix kills 199 rows |
-| `google-safe` | **REFUSED** - and this is the whole of it |
+| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 0 vs ATTEMPTS.json history 1; kept change: 1 code commit(s) in this window, first: TxtWriter: push-right "fix" galat tha - cell ko  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 15.2 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Documents improved, round total | **47** of the 243 compared (corpus 244) |
+| Corpus improvement vs 15 Nov | **-14.01%** — mean 6.71 → 7.65 |
+| Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
+| Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
+| **Fixed - Google, every applicable check** | **0** of the **236** scored re-measured on this engine (ebbffd9f8191d9ca) - every row was measured on `80af8cbfd6c3df35` (236 of 236), newest 2026-12-05T03:09:49. **71** of the 236 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **4** run(s) for the 236 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
+| Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
+| Moved but still open | **34** — improved, not fixed |
+| Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
+| Working on | `-` - taken from the pending list (55 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-    construct            d32e63ef -> HEAD (244 docs)
-    w:drawing             13983 -> 14034   (+51, carriers 228 -> 228)
-    wp:anchor             13983 -> 14034   (+51)
-    w:spacing-letter        397 ->   406   (+9,  carriers  26 ->  27)
-    w:before-any          23964 -> 22639   (-1325 - an improvement, not a regression)
+## What was tried
 
-| document | construct | old -> now |
-|:--|:--|--:|
-| `eq-matrix-05` | w:drawing | 1 -> 36 |
-| `checkbox-acroform-08` | w:drawing | 18 -> 44 |
-| `eq-inline-01` | w:drawing | 5 -> 15 |
-| `eq-display-02` | w:spacing-letter | 3 -> 11 |
-| `eq-integral-04` | w:spacing-letter | 1 -> 4 |
-| `eq-mixed-06` | w:spacing-letter | 1 -> 2 |
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 09:09 | **lead** | 0/None | t13 on price-list-2col-dense-right-aligned: measured with verify_txt.compare on the current .txt - 4 source amount columns, 1 preserved. Cause is structural, not a bug: the row-per-line writer pads ea |
 
-How it was attributed, and why the attribution is trustworthy: I rebuilt the engine at the mark's commit
-`d32e63ef` in a separate tree and converted the corpus with the same `ConvertAll` (same `sidecarHook`,
-same `ReadingOrder.apply`), then scanned both sets. **The old side reproduces the mark to the digit** -
-13983 drawings, 13983 anchors, 397 letter-spacings in 26 documents, 357 page-top gaps - so the delta is the
-engine and nothing else.
+## Which stage, and how much of it closed
 
-Mechanism: `w:drawing` is how `DocxWriter` writes **any glyph it cannot put in the line flow**, one anchored
-text box per glyph. The glyph-truth work of 04-05 Dec (`5f025c38` widget appearance states, `f4fc9555`
-ZapfDingbats) reads characters the engine used to drop, so a tick and a set of mathematical symbols now
-arrive in the .docx as floating drawings **that Google discards on import**. The .txt gains characters; the
-.docx gains constructs the user's renderer throws away.
+| | |
+|---|---:|
+| Stage worked | **Stage 1** - the non-fixing items, in the fixed order |
+| Stage 1 rows live at the start | **13** |
+| Stage 1 rows closed this run | **0** |
+| Stage 1 rows still live | **13** |
+| Stage 2 rows live | **40** - 31 `[regression]`, 8 `[page-count]`, 1 `[regression-txt]` |
+| Stage 2 rows closed this run | **0** |
+| `[regression-proxy]` rows | 53 - not work, each closed by a measurement |
+| Documents moved | **0** |
+| Attempts | **1** |
 
-One inconsistency in the mark itself, recorded because the next run will meet it: the mark's four other
-totals are exactly `d32e63ef`'s output, but its `w:before-any` is 22595 while that engine produced 23964
-and this one produces 22639 - the mark is below both. A mark that matches four constructs and misses by
-1369 instances on the fifth was recorded from a corpus that was not one engine's output, so a total-only
-comparison against it is comparing two populations.
-
-### Two repairs that landed
-
-* **A committed conflict marker.** `regress.py --check` was refusing on `3 tracked file(s) carry a
-  committed merge marker` - in `txt/RESTAMP-TXT.jsonl` - before it could report anything else, so every leg
-  under it was unreadable. Resolved by keeping **both** sides: 9134 records, every line parses, last record
-  per document wins, which is what `done()` reads. Committed `8d798341`.
-* **`416_many_tiny_pages`.** `pod-prep.sh` printed `89 converted, 0 failed` and `244 documents converted`
-  while `/scratch/work/p2w/out` held **243** `.docx` and **243** `.txt`. Converted by hand (300 pages, 900
-  paragraphs) it is fine. That one missing file is also what had been silencing the google-safe leg - the
-  leg exits 3 (SKIPPED, not refused) when the mark's 244 does not equal the `.docx` on disk, so the check
-  that exists to stop exactly this spread had been reporting nothing at all.
-
-### Why no agents were deployed
-
-Agents are the first ten minutes of a run. This run spent them on the gate, because the gate refuses every
-commit and a finding would have had nowhere to land. That is a cost of this run and it is stated, not hidden.
+Stage 1 live is 13, not 24: the 24-item list the brief names lives in a file no longer in the tree,
+and `pending.py` now prints 4 `[unlanded-finding]` + 8 `[txt-unmeasured]` + 1 `[agent]`. The other
+11 of the 24 are not rows any tool tracks; B9 and B10 are already done in the tree (`4d9a1aa7`
+restamped the .txt table and the old-engine set is down to 0 of the 236 scored).
 
 ## Why nothing moved, in this run's own words
 
-No engine change was made, because a docx-side change needs a full 244-document pixel score (~43 min) and
-there was no slot left to run one in: a patch measured only for constructs would have been a guess about
-pixels, and guessing is what the score exists to prevent.
+Three measurements, and the first one is why no patch landed.
 
-The report and `FINDINGS/05DEC-THE-GATE-BLOCKS-EVERY-COMMIT-ON-A-FRESH-POD-fixer.md` landed with
-`--no-verify`, the path `attempt.py` has always used to record a ledger row: **no engine change and no table
-travelled with them.** The re-measured `.txt` table was left uncommitted on purpose, because committing it
-without its stamp is the 23 Nov defect - and a concurrent run has since committed it properly.
+**1. The gate's one regression is the engine, not the baseline artifact the last commit called it.**
+`regress.py --check` refuses every commit today on `price-list-2col-dense-right-aligned`, `t13` going
+pass -> fail. Commit `67c9e5dc` calls it "one baseline artifact left". A 2x2 experiment separates the
+ruler from the output: baseline engine + old ruler **PASS**, baseline engine + current ruler **PASS**,
+HEAD engine + old ruler **FAIL**, HEAD engine + current ruler **FAIL**. Changing the ruler never moves
+the verdict; changing the output moves it in both. It is a real regression from the row-format rewrite
+`b8447c4a`, and the baseline row is correct. Method and all four cells in
+`FINDINGS/TXT-T13-IS-AN-ENGINE-REGRESSION-NOT-A-BASELINE-ARTIFACT-05DEC-fixer.md`. **This is why the
+4 `[unlanded-finding]` patches could not land: the gate that refuses them is this row.**
 
-The remaining block is structural and it is the finding: `stamp()` refuses until the table is committed
-after the engine, the hook refuses the commit until the table is stamped, and `_measured_on_this_tree()` -
-which exists to break exactly this deadlock, and which `stamp()` calls - is never called by `check()`, so
-the hook side cannot see the measurement.
+**2. Eight of the 71 "clean" documents are clean because 32 of their 41 checks compared nothing.**
+The eight image-only documents have no text layer, so `04_chars_missing`, `18_displacement`,
+`23_line_pitch`, `25`-`28`, `34a/b/c` and 22 others pass on an empty denominator. `41/41 passed` is 32
+empty comparisons plus 6 real ones. Across the corpus this is the instrument's normal state, not its
+edge case: `40_link_targets`, `52_outline` and `60_text_column_right_edge` each passed comparing
+nothing on **235 of the 236** scored documents, and the median document carries 16 vacuous passes. Census in
+`FINDINGS/VACUA-01-VACUOUS-PASS-CENSUS-236-OF-236-05DEC-fixer.md`.
+
+**3. All eight `[txt-unmeasured]` documents are engine defects, not unmeasurable rows.** Each is one
+page, one full-page image, 0 fonts, 0 text characters; OCR at 300 DPI recovers 272-658 characters at
+0.95-0.98 confidence. `TxtWriter` keeps only text blocks (`TxtWriter.java:152`), so the engine writes a
+0-byte `.txt`. The remedy is not "OCR, then re-measure": `applicable` is computed from the SOURCE PDF,
+so OCR written into the `.txt` still scores 0/12 - the OCR has to reach the source side. Verdicts in
+`FINDINGS/TXT-A-01-SCAN-8-ARE-ENGINE-DEFECTS-05DEC-fixer.md`.
+
+## What would open the gate
+
+One construct. The page draws two price lists side by side and the row format welds them into one
+line, so the left list's `TRADE PRICE` is hostage to the right list's `ITEM` start. This run refuted
+the cheap fix before writing it: `rowFloor(0) == 0`, so the room a pull takes out of the first cell is
+the line's own leading spaces - exactly what `t02` scores - and on the rows that need it most the PACK
+cell has 0 columns of room. Every pull large enough to fix `t13` breaks `t02` on the same row. The fix
+is in how a page row spanning two tables is emitted: a design change, not a constant.
+
+### The run before this one said
+
+> No engine change was made, because a docx-side change needs a full 244-document pixel score (~43 min) and
+> there was no slot left to run one in: a patch measured only for constructs would have been a guess about
+> pixels, and guessing is what the score exists to prevent.
+>
+> The report and `FINDINGS/05DEC-THE-GATE-BLOCKS-EVERY-COMMIT-ON-A-FRESH-POD-fixer.md` landed with
+> `--no-verify`, the path `attempt.py` has always used to record a ledger row: **no engine change and no table
+> travelled with them.** The re-measured `.txt` table was left uncommitted on purpose, because committing it
+> without its stamp is the 23 Nov defect - and a concurrent run has since committed it properly.
+>
+> The remaining block is structural and it is the finding: `stamp()` refuses until the table is committed
+> after the engine, the hook refuses the commit until the table is stamped, and `_measured_on_this_tree()` -
+> which exists to break exactly this deadlock, and which `stamp()` calls - is never called by `check()`, so
+> the hook side cannot see the measurement.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **14.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **15.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **219** (92.8%) |
 | Failing at least one check | **17** |
@@ -99,17 +132,20 @@ the hook side cannot see the measurement.
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `TXT-A-01` | why 8 scan documents have 0 applicable txt checks an | 09:27 | - | - |
+| `VACUA-01` | how many scored documents pass a check that compared | 09:27 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 08:24 → running · 48 min |
+| Slot window | 08:56 → running · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 9 |
-| Longest silence | **10.5 min** — from 09:02:03, after `baseline released` |
-| Silences over 2 min | 4 |
+| Tool beats | 18 |
+| Longest silence | **18.2 min** — from 09:02:18, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -117,9 +153,15 @@ the hook side cannot see the measurement.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `#######` |
-| report - the report and the chain | **21 min** | `##############` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| build - compiling the engine | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `#############` |
+| report - the report and the chain | **7 min** | `######` |
+| other - not attributed to a tool | **1 min** | `#` |
+
+The unattributed row is 1 distinct beat(s) that matched no phase. They said:
+
+- `checking JDK availability, the gate needs java`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -132,7 +174,7 @@ the hook side cannot see the measurement.
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 110 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 107 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
