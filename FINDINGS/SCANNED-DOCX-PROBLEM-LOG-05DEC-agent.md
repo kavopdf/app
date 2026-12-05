@@ -445,7 +445,67 @@ The page is unreadable where they overlap.
 
 Same as P26.
 
+## DOCUMENT 7 - scan-form-shadow-06  (screenshots received)
+
+Original: the same goods receipt form as document 6, on a slightly shadowed page. Title, rule, 6x4
+bordered table, four checkboxes (two ticked), Remarks, bordered Action box, two signatures, footer.
+
+### P55 - THE IMAGE IS BROKEN IN THE .docx
+
+**This is a new and critical defect.** Where the page image should be, the .docx shows a warning
+triangle icon. The image did not load. So this document has neither a readable image nor readable text.
+
+Every other scanned .docx at least carried the picture, which is why the original was still legible
+through the collision. Here there is nothing to fall back on.
+
+### P56 - "ANNAPURNA" lost its first letter
+
+Original: `ANNAPURNA POLYMERS PVT. LTD.`
+.docx:    `NAPPURNA POLYMERS PVT. LTD.`
+
+The leading A is gone.
+
+### P57 - the GSTIN is corrupted
+
+Original: `24AAACA1234B1Z6`
+.docx:    `24AAACA1234B126`
+
+The `Z` became a `2`. A GSTIN is a legal identifier; one wrong character makes it invalid.
+
+### P58 - the OCR text is garbage across the whole document
+
+    original                          .docx
+    Qty received                      Oty; received
+    Qty rejected 06                   Qty rejected 06      (ok)
+    Accepted qty                      Accepted gry
+    MH 20 AB 7111                     HH 20 AB 141
+    Time in 10:40                     imein 10:40
+    PO/26/0911                        PO/26/0%1%
+    Invoice no. INV-2288              invoice tio, INV-2288
+    [x] Sealed [ ] Torn packing [ ] Wet   Seed [[] omens we
+    Six pieces bent at the edge       my pieces bent at the edge
+    (nothing)                         3 Tekapo
+
+"Oty", "gry", "imein", "0%1%", "tio", "Seed [[] omens we", "3 Tekapo" - most of this is not English.
+
+### P59 - the table is one long run
+
+Same as P44, and worse: the whole 6x4 table plus the Condition row plus the Remarks value are in a
+single paragraph.
+
+### P60 - "White copy : Stores" is missing
+
+The footer's first item is gone. Only "Accounts | Pink copy : Supplier" survived.
+
+### P61 - the checkboxes and their two ticks are gone
+
+Same as P46.
+
+### P62 - this document is unreadable in both directions
+
+The text is garbage and the image is broken. There is nothing on the page a reader can use.
+
 ## Still to be reviewed
 
-The remaining three documents.
+The remaining two documents.
 
