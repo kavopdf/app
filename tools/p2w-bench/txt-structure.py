@@ -68,32 +68,61 @@ def t15_page_width(pages, lines):
 
 
 def t16_columns(lines):
-    """Two columns interleaved: the indent alternates between two clusters, line after line.
+    """Two columns interleaved: the indent alternates between two PROSE columns, line after line.
 
-    One column of body text has ONE left edge. A table row has cells at several x, but those
-    sit on one line. Interleaving is the only thing that makes consecutive LINES alternate
-    between two left edges, so that is what this measures.
+    Measured 05 Dec on the 21 documents this fired on. They split cleanly into two groups:
+
+      REAL   journal-2col-with-footnotes, 61_two_col_abstract_spanning, 66_two_col_footnotes_bottom,
+             68_journal_wide_table_spanning, annual-review-2col-uneven-columns,
+             magazine-2col-pullquote-spanning, report-2col-table-spanning-both-columns,
+             65_two_col_full_width_figure_caption, 315_gazette_notification
+             - both sides are prose: several words per line, sentences running on.
+
+      FALSE  01_stamp_rotated_15deg_upright, 29_dot_leaders_txtpos, delivery-challan,
+             gst-invoice-horizontal-rules-only, question-paper-marks-right-margin,
+             bank-statement-horizontal-rules-only, table-of-contents-dot-leaders,
+             Account_Opening_Form_Fillable_filled, 382_architecture_diagram
+             - a LABEL column on the left and a narrow VALUE column on the right: amounts, dates,
+               page numbers, marks, tick boxes. That is a form or a table, not two columns of text.
+
+    So the check now asks the question that separates them: is the NARROWER side prose? A value
+    column holds one or two tokens per line and is mostly digits and punctuation. A prose column
+    holds several words and is mostly letters. Without this, every invoice and every contents page
+    is reported as an interleaved two-column document.
     """
-    # An RTL page is right-aligned, so its INDENT varies with every line's length. Measured on
-    # 77_arabic_rtl_document: 12 alternating "indents" that are just ragged-left Arabic. The
-    # check would fire on every Arabic document, which is a false positive, not a finding.
+    # An RTL page is right-aligned, so its indent varies with every line's length.
     rtl = sum(1 for l in lines for c in l if '\u0590' <= c <= '\u08ff' or '\ufb1d' <= c <= '\ufdff')
     alpha = sum(1 for l in lines for c in l if c.isalpha())
     if alpha and rtl > 0.25 * alpha:
         return None, "right-to-left text (%d of %d letters) - indent is not a left edge here" % (rtl, alpha)
-    seq = []
-    for l in lines:
-        s = l.strip()
-        if s:
-            seq.append(len(l) - len(l.lstrip()))
-    if len(seq) < 8:
-        return None, "too few lines to judge (%d)" % len(seq)
-    # two clusters: split at the midpoint of the observed range
-    lo, hi = min(seq), max(seq)
+
+    body = [(len(l) - len(l.lstrip()), l.strip()) for l in lines if l.strip()]
+    if len(body) < 8:
+        return None, "too few lines to judge (%d)" % len(body)
+    lo = min(i for i, _ in body)
+    hi = max(i for i, _ in body)
     if hi - lo < 8:
         return True, "one left edge (indents %d..%d)" % (lo, hi)
     mid = (lo + hi) / 2.0
-    band = ['a' if v < mid else 'b' for v in seq]
+    left = [t for i, t in body if i < mid]
+    right = [t for i, t in body if i >= mid]
+    if len(left) < 3 or len(right) < 3:
+        return True, "one side has too few lines (%d / %d)" % (len(left), len(right))
+
+    def prose(rows):
+        """Several words per line and mostly letters - the signature of running text."""
+        words = sum(len(r.split()) for r in rows) / float(len(rows))
+        letters = sum(1 for r in rows for c in r if c.isalpha())
+        total = sum(len(r) for r in rows) or 1
+        return words >= 2.5 and letters >= 0.60 * total
+
+    narrow = left if len(left) <= len(right) else right
+    if not prose(narrow):
+        w = sum(len(r.split()) for r in narrow) / float(len(narrow))
+        return True, ("the narrower side is a value column, not prose "
+                      "(%.1f words per line) - a form or a table, not two columns" % w)
+
+    band = ['a' if i < mid else 'b' for i, _ in body]
     best = run = 1
     for k in range(1, len(band)):
         if band[k] != band[k - 1]:
@@ -101,9 +130,8 @@ def t16_columns(lines):
             best = max(best, run)
         else:
             run = 1
-    # a genuine two-column page alternates for many lines; a heading or a table does not
     if best >= 8:
-        return False, "%d consecutive lines alternate between two left edges" % best
+        return False, "%d consecutive lines alternate between two PROSE columns" % best
     return True, "longest alternation %d lines (below 8)" % best
 
 
