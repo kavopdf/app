@@ -140,7 +140,7 @@ public final class TxtWriter {
                         heldOnly = null;
                         lastY = floats.flush(sb, charW, pitch, lastY, snap, lastLine);
                         if (sb.length() > 0 && sb.charAt(sb.length() - 1) != '\n') sb.append('\n');
-                        appendTable(sb, (PdfToWord.Table) block, charW, endSnap, pushed);
+                        appendTable(sb, (PdfToWord.Table) block, charW, endSnap, pushed, page.width);
                         // A TABLE HOLDS STRINGS, NOT BASELINES. Leaving lastY at the line ABOVE the
                         // table makes the next paragraph measure its gap across the table's whole
                         // height - measured 476 pt where the page left 18 pt, capped to 10 blanks by
@@ -922,7 +922,7 @@ public final class TxtWriter {
      * horizontally that the page did not put on one baseline.
      */
     private static void appendTable(StringBuilder sb, PdfToWord.Table t, float charW,
-                                    int[] endSnap, Displaced pushed) {
+                                    int[] endSnap, Displaced pushed, float pageWidthPt) {
         if (t.rows == null) return;
         // ONE END COLUMN PER TABLE COLUMN, NOT ONE PER CELL.
         //
@@ -1091,7 +1091,25 @@ public final class TxtWriter {
                         for (int i = 0; i < clen[k]; i++) grid[c + i] = ctext[k].charAt(i);
                     }
                     String line = rtrim(new String(grid));
-                    if (line.length() > 0) sb.append(line).append('\n');
+                    // A LINE MAY NOT BE WIDER THAN THE PAGE IT CAME FROM.
+                    // The grid was sized by the rightmost cell with no upper bound, so a table
+                    // whose cells map past the page edge produced a line of 1,858 characters on a
+                    // page about 200 columns wide (041122-Account_Opening_Form). Nineteen
+                    // page-widths on one line is not a position, it is a number that lost its page.
+                    // Overflow is WRAPPED, not clipped: clipping loses characters, and a character
+                    // cannot be recovered from the page while a line break can.
+                    int maxCol = (int) (pageWidthPt / charW) + 1;
+                    if (maxCol < 20) maxCol = 20;
+                    if (line.length() > 0) {
+                        if (line.length() <= maxCol) {
+                            sb.append(line).append('\n');
+                        } else {
+                            for (int o = 0; o < line.length(); o += maxCol) {
+                                String part = rtrim(line.substring(o, Math.min(o + maxCol, line.length())));
+                                if (part.length() > 0) sb.append(part).append('\n');
+                            }
+                        }
+                    }
                     k0 = k1;
                 }
                 if (pushed.row) { pushed.rows++; pushed.row = false; }
