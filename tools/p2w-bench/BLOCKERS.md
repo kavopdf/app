@@ -1016,3 +1016,53 @@ firing is invisible to every file in this repository, and health.py says so at t
 **Instrument repaired.** docs-rank.py --check exited 1 with the documents table STALE; regenerated from
 the gverify store, --check now exits 0, and the rebuilt table is in this commit. It went stale again
 since the 03:11 pass because the store moved at 03:23-03:28 - the table is a view, not a stage.
+
+## 05 Dec 12:09 IST watchdog - fix reads stopped, and the ledger is missing the attempt that happened
+
+`health.py` prints `fix stopped - 0 attempt(s) in 3 h` at 0.4 h, and `health.py --stalled` exits 1 with
+`STOPPED: fix`. Everything else is producing: measure-google moving 148 of 244 at 0.1 h, matrix done
+244 of 244 at 0.2 h (141 of them on the engine in the tree), classify waiting at 4.9 h because Google is
+not complete, txt moving 219 clean and 17 failing at 3.3 h. `round.py --phase` prints fix, round 1 of 3.
+
+**What the ledger says.** ATTEMPTS.json holds one record - D2, attempts 1, last_attempt 2026-12-05T06:21Z,
+state open - and no `history` array. `health.py`'s `_attempts_recent` counts only `history` rows, so it
+counts zero. That commit (`4b0bf242`) is titled "FINDINGS: D2 residual patch rebases in one file, +137
+rows, gate blocks on t08 population": real work, written into the ledger by hand in a shape attempt.py
+never writes (no outcome, no moved/total, no history row).
+
+**So two facts are true at once, and both are recorded here.** There has been no ledgered attempt in
+3 hours, which is what the fix row measures; and an attempt did happen 18 minutes before this pass,
+which the ledger cannot count because it was not recorded through attempt.py.
+
+**The runs before it recorded nothing either.** RUN-HISTORY lists fixer runs started 08:01, 08:56 and
+10:25, each with attempts 0 and ended "(never)". RUN.json still says started 10:26, ended null, attempts
+0, while ROUND.json's fixer_last_beat is 11:14:51 and the slot was released in commit `d9b42b1f` at
+11:54. A run that claims, works, releases and leaves its own RUN.json unended is the bookkeeping defect
+this row is showing, not a dead converter.
+
+**What I decided.** The slot is free - `status.py` verdict IDLE, no fixer claim - so
+`round.py --release-fixer --force` was not called; forcing a release on a free slot is what produced the
+phantom stall of 3 Dec. Phase is fix, not done, so `--reopen` does not apply. The next slot claims
+normally because verdict IDLE means fixer_started is 0. Nothing in the engine was touched.
+
+**What would re-open it.** A fixer run that claims, does an attempt and writes it with
+`attempt.py --record` (history row, outcome, moved/total) - the row goes back to moving on its own. If
+the next slot again does work and leaves no history row, the defect is the recording path, not the
+converter, and the fix belongs in the fixer's own attempt call rather than in health.py.
+
+**Instrument repaired.** The documents table was STALE again; `docs-rank.py` rebuilt it and
+`docs-rank.py --check` now exits 0. It is a view of the gverify store, not a stage, and the store moved
+since the last pass.
+
+**This watchdog has no cron tool.** STEP 3 and STEP 4 A and B cannot run from this slot, so a paused,
+stale or zombie cron cannot be moved by automation here. That is a missing tool, not a decision a person
+has to make. The exact calls I would have made, with the ids from HEALTH-BRIEF's table:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")      # fixer :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")      # fixer relay :10
+    cron(action="pause", cron_id="<id>"); cron(action="resume", cron_id="<id>")     # stale next_fire_at
+    cron(action="delete", cron_id="<id>"); cron(action="create", name=..., schedule=..., prompt=...)  # zombie
+
+The fix row's age is 0.4 h, so the cron is firing; a paused cron would have shown a much older slot. But
+that is inference from a file, not a read of the platform, and it cannot be confirmed from here.
