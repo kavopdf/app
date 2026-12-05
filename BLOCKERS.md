@@ -193,3 +193,23 @@ why the change went unnoticed.
    `stage.py`, `--report` and `--matrix`, which agree with each other, and `lastmessage.py --for
    gverify` accepted it. What would overturn this: the generator printing 148 after its engine filter
    is fixed, or a measurement showing the 96 older results really are on the engine in the tree.
+
+6. **05 Dec: enabling the OCR sidecars makes five scanned documents fail `t07_symbol_counts`, and the
+   gate refuses the table that results.**
+   `corpus-convert.py` writes `<name>.ocr.json` beside each image-only PDF and `ConvertAll` reads it, but
+   the shard it hands `ConvertAll` held only a symlink to the PDF, so `pdf.getParentFile()` was the shard
+   and the sidecar was never beside it. Measured this run, one document, three directories: symlink only ->
+   `page 1 has no text layer and was not OCR'd`, 0-byte .txt; PDF + sidecar copied in -> `paragraphs=6`,
+   433 bytes; symlink to both -> 433 bytes. With the sidecar reachable, the eight scans
+   (`hand-note-*`, `scan-*`) write real text instead of 0 bytes, and five of them (`hand-note-plain-02`,
+   `scan-form-clean-05`, `scan-form-shadow-06`, `scan-receipt-07`, `scan-tilted-08`) go from
+   `0/12 applicable, NOT MEASURED` to `1/12 applicable, FAIL
+   t07_symbol_counts` with `source=0 txt=1..27` - the source PDF has no text layer at all, so `t07`'s
+   "invented" direction is comparing the .txt against nothing.
+   `regress.py --check` calls that a regression and refuses, correctly by its own rule, so this run rebuilt
+   the eight without sidecars and landed only the harness fix. The eight are held at
+   `/scratch/work/ocr-sidecars-held/` (sandbox-local, not committed).
+   **To clear it:** `t07` should abstain when the source has no text layer, the way `t12_word_invention`
+   already does (`len(src_text) >= WORD_INVENTION_MIN_CHARS`), or the OCR output should pass it. Then the
+   sidecars can be enabled and the eight will carry their text in the .docx and the .txt.
+   What would overturn this: a `regress.py --check` that stays clean with the sidecars in place.

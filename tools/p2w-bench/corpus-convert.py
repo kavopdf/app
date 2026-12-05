@@ -336,6 +336,19 @@ def convert_one(args):
             shutil.rmtree(shard, ignore_errors=True)
         os.makedirs(shard, exist_ok=True)
         os.symlink(src, os.path.join(shard, name))
+        # THE SIDECAR HAS TO BE IN THE SHARD, BECAUSE THE SHARD IS THE PDF'S PARENT.
+        #
+        # ConvertAll.sidecarHook() looks for `<name>.ocr.json` in `pdf.getParentFile()`. The shard
+        # symlinks the PDF in from the corpus, so the PDF's parent is the shard, not the corpus -
+        # and the sidecar written above was never beside it. Measured 05 Dec, one document, two
+        # directories: ConvertAll on a directory holding a SYMLINK to hand-note-ruled-01.pdf printed
+        # "page 1 has no text layer and was not OCR'd" and wrote a 0-byte .txt; the same ConvertAll
+        # on a directory holding a COPY of the same PDF and its sidecar printed `paragraphs=6` and
+        # wrote 433 bytes. The tool worked, the sidecar existed, and the pair did not meet - the
+        # same failure as 03 Dec, one level further out. All eight image-only scans came out
+        # `applicable = 0` in RANKING-TXT.csv for this reason, not because they have no text.
+        if os.path.exists(_side):
+            os.symlink(_side, os.path.join(shard, os.path.basename(_side)))
         r = subprocess.run([java, "-cp", cp, "ConvertAll", shard, out],
                            cwd=WORK, capture_output=True, text=True, timeout=280)
         if r.returncode != 0:
@@ -594,6 +607,21 @@ def convert_shard(args):
         os.makedirs(shard, exist_ok=True)
         for src in srcs:
             os.symlink(src, os.path.join(shard, os.path.basename(src)))
+            # THE SIDECAR HAS TO BE IN THE SHARD, BECAUSE THE SHARD IS THE PDF'S PARENT.
+            #
+            # ConvertAll.sidecarHook() looks for `<name>.ocr.json` in `pdf.getParentFile()`. The shard
+            # symlinks the PDF in from the corpus, so the PDF's parent is the shard, not the corpus,
+            # and the sidecar written by convert_one() was never beside it. Measured 05 Dec, one
+            # document, three directories: ConvertAll on a directory holding a SYMLINK to
+            # hand-note-ruled-01.pdf printed "page 1 has no text layer and was not OCR'd" and wrote a
+            # 0-byte .txt; the same ConvertAll on a directory holding a COPY of that PDF and its
+            # sidecar printed `paragraphs=6` and wrote 433 bytes; and on a directory holding a symlink
+            # to both the PDF and the sidecar, 433 bytes again. So the tool worked and the pair did not
+            # meet - the same failure as 03 Dec, one level further out. All eight image-only scans came
+            # out `applicable = 0` in RANKING-TXT.csv for this reason, not because they have no text.
+            _side = os.path.splitext(src)[0] + ".ocr.json"
+            if os.path.exists(_side):
+                os.symlink(_side, os.path.join(shard, os.path.basename(_side)))
         r = subprocess.run([java, "-cp", cp, "ConvertAll", shard, out],
                            cwd=WORK, capture_output=True, text=True, timeout=280)
         msg = ""

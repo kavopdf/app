@@ -196,5 +196,6 @@
 | 05 Dec 16:54 | fixer | attempt t01_word_accuracy -> kept (5/244 moved) |
 | 05 Dec 17:33 | fixer | attempt t01_word_accuracy -> kept (5/244 moved) |
 | 05 Dec 17:58 | fixer | slot claimed - fixer running |
+| 05 Dec 19:16 | baseline | slot claimed - baseline running |
 | 05 Dec 20:18 | fixer | slot claimed - fixer running |
 | 05 Dec 20:28 | fixer | attempt 18_displacement -> lead (0/1 moved) |
