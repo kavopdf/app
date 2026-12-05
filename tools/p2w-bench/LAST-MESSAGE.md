@@ -1,12 +1,12 @@
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 01:27 → running IST · 6 min**
+**06 Dec 2026 · slot 01:54 → running IST · 22 min**
 
-> **No document moved, and the run did not fail: it fixed the gate that was refusing the .docx leg.**
-> `google_safe.py` now refuses the DIFF by document name instead of refusing the tree on a mark that
-> was measured on a corpus carrying this engine's stamp but not its binary. Landed, pushed, and the
-> leg now answers "no construct Google ignores has spread". The remaining .docx refusal is a 43-minute
-> re-measure, not a defect - `measure_gate.py` says so in one line.
+> **Queue item #1 was already landed, so I verified it instead of redoing it - then took the
+> largest remaining .txt class and closed 10 documents with two measured verifier fixes.**
+> `t07_symbol_counts` failed 19 of the 20 non-clean .txt rows. Both defects were in the instrument,
+> not the writer: it counted a glyph the page draws twice at one origin, and it compared a scan
+> against a source of zero characters. Neither commit touches the engine, so no .docx byte moved.
 
 ## Clean count
 
@@ -22,13 +22,13 @@
 
 | Check-instances passing | **9671** of 10283 (94.0%) on 236 documents |
 | Check-instances still failing | **612** |
-| Kept attempts vs documents clean | **2** classes with a kept attempt, **71** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Kept attempts vs documents clean | **3** classes with a kept attempt, **71** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **14** of those 71 were scored on the full 47-check set; the other 57 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  221 clean of 241 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  231 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **11** — 3 attempt(s), 2 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **47** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.01%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -38,16 +38,76 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **34** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (59 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `t07_symbol_counts` - taken from the pending list (50 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `t07_symbol_counts` by hand instead |
+
+## Queue item 1 - the column fix was already in the tree
+
+`FINDINGS/TXT-COLUMN-REORDER-FIXED-05DEC-agent.patch` does not apply to HEAD: the same five changes
+are already committed as `627669db` ("two-column reorder, with a third-column guard"), after
+`727e5623` reverted the first form. `regress.py --check` passes on HEAD. No attempt budget was spent
+here. This is the second handoff in a row that named as READY TO LAND something HEAD already carries.
+
+## The two attempts, and what each number means
+
+| commit | change | rows changed | newly clean | newly failing |
+|---|---|---:|---:|---:|
+| `cf1bfcb5` | `t07` subtracts the page's `dup_chars` census, as `t01` already did | 3 | 2 | 0 |
+| `6c9cf32a` | a scanned page's source side is the `<name>.ocr.json` sidecar the writer was handed | 8 | 8 | 0 |
+
+**Attempt 1 - the duplicate census.** `glyph_truth()` already censuses "a character the page draws
+twice at one point" and `t01_word_accuracy` already subtracts it; `t07_symbol_counts` did not. The
+census is exactly the whole `t07` loss on four Indic documents - devanagari-heavy-08 (ya 26,
+anusvara 12), kannada-05 (aa 37, i 1), gujarati-04 (sa 9), telugu-03 (aa 5, uu 5) - and empty on
+every document that passes, so it can only turn a FAIL into a PASS. devanagari and gujarati became
+clean; telugu lost `t07` and still fails `t12_word_invention`; kannada still fails `t01`.
+
+**Attempt 2 - the scan's source side.** A scan has no content stream, so `glyph_truth()` returned
+`""`, every source-side check abstained and the tracker filed those pages `[txt-unmeasured]` - while
+five of them simultaneously FAILED `t07` against a source of zero characters. The engine does not read
+a scan either: `ConvertAll` reads the OCR sidecar beside the PDF, so on a page with no text layer that
+sidecar is the honest source side, and comparing against it measures the writer - did it carry the
+words and the row count it was given. The unit is the BLOCK, not the physical line, because
+`PdfToWord` writes one paragraph per blank-line block (measured: hand-note-plain-02 has 15 physical
+lines, 9 `.txt` lines, and its 9 blocks are those 9 lines). The four position checks (t02, t08, t09,
+t13) abstain **by name**: a sidecar is text and no ruler.
+
+**What that clean count means, exactly.** The 8 scanned rows are clean on every check that can be
+judged on an OCR page - 3 to 5 of 12, `t04_structure` among them - with the position checks
+abstaining. That is not "42 Google checks pass"; it is measured where measurement exists, which it
+was not before. OCR quality is untouched and still has its two open items.
+
+## Decisions recorded, so the next run does not re-derive them
+
+- **The Indic remainder is not a writer defect.** bengali-02, malayalam-06 and kannada-05 lose 1-3
+  characters, and in every case the SOURCE carries an adjacent doubled character the `.txt` carries
+  once. Collapsing adjacent doubles in the source fixes bengali, malayalam and kannada - measured -
+  but it also collapses `book`, `keep`, `coffee` on every English document, so it is safe only when
+  cross-checked against the `.txt`, and a check cross-checked against the thing it judges can never
+  fail. Left alone deliberately.
+- **The eq-* documents are a two-reader disagreement, not an invention.** eq-integral-04: source is
+  short `Z` 7 and `X` 2, the `.txt` carries `∫` 7 and `∑` 2 - one for one. A pairing rule fixes one
+  document of four and is fitted to this corpus; it was not written.
+- **`t07` on a scan now compares OCR to itself.** That is scoped and intentional: the `.txt` leg
+  measures the WRITER. The `£ull` / `faith€ully` misreads and the em-dash rule lines are OCR
+  defects; they live in `FINDINGS/OCR-FINAL-STATE-TWO-ITEMS-OPEN-05DEC-agent.md` and are still open.
+- **Stage 0, per-document share5 against `RANKING-BASELINE.csv`:** 243 compared, **82 worse**, 49
+  better, 112 same, mean **7.655** against **6.714**. Worst: table-with-no-header-row 0.61 -> 46.58,
+  boq-tender-bill-of-quantities 7.10 -> 41.48, very-long-single-column-table 6.87 -> 38.84. Both
+  commits this slot are verifier-only, so that table could not have moved.
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 02:15 | **kept** | 0/244 | `google_safe.py` + `GOOGLE-SAFE-MARK.json`. The .docx leg refused every `need_docx` commit on a spread "the tree, not this diff" created. The spread is not a spread: only `PdfToWord.java` can move `word/document.xml`, three commits touched it since the mark, and their own messages bound their combined .docx impact to **2 documents** - while the mark's totals had risen **+590 w:before-any** and **+51 w:drawing** corpus-wide. Those two documents hold **2732** before-gaps today and the most `5f025c38` could have added is **~210**: **380 before-gaps are unproducible**, and `w:drawing` rose **+51** while the two documents rose **+108**, so **57 drawings vanished** with no commit able to remove them. The mark was measured on a corpus with this engine's STAMP and not its binary - the `doc_fresh()` defect `f4fc9555` names. Fixed by recording per-document counts, refusing per document and naming it, and allowing a raise only with a `--reason` kept in the file. |
+| 02:12 | **kept** | 3/244 | t07 subtracted the page's dup_chars census, as t01 already does. Measured on 244 docs: 3 rows changed, 2 newly clean (script-devanagari-heavy-08, script-gujarati-04), 0 newly failing; script-telugu-03 |
+| 02:16 | **kept** | 8/244 | On a page with no text layer the .txt verifier's source side is now the <name>.ocr.json sidecar the engine itself reads, not the empty glyph walk. 8 rows closed: 5 [regression-txt] scans (t07 against |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > **The gate was the work, and it was measured before it was changed.**
 >
@@ -91,9 +151,8 @@
 > full gate verification in it; a 25-minute block would have bought nothing that the per-document
 > attribution did not already prove by arithmetic. That is the trade the brief asks to be stated with
 > its number, and this is it.
-
-### The run before this one said
-
+>
+>
 > Two queue items were worked, one landed.
 >
 > **#3 drawn marks - LANDED.** The previous run built it and the gate refused it on one check:
@@ -203,12 +262,12 @@
 
 | | |
 |:--|:--|
-| Measured | **2.0 h ago** |
-| Scored | **241** of 244 |
-| Clean - every applicable check passes | **221** (91.7%) |
-| Failing at least one check | **20** |
+| Measured | **2.7 h ago** |
+| Scored | **244** of 244 |
+| Clean - every applicable check passes | **231** (94.7%) |
+| Failing at least one check | **13** |
 | Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t07_symbol_counts` - 17 documents |
+| Most common failure | `t07_symbol_counts` - 9 documents |
 
 ## Subagents
 
@@ -218,10 +277,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 01:27 → running · 6 min |
+| Slot window | 01:54 → running · 22 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 27 |
-| Silences over 2 min | 0 |
+| Tool beats | 45 |
+| Longest silence | **4.7 min** — from 02:07:55, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 5 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -229,15 +289,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#########` |
-| measure or build - a conversion, screen or compile writes no beacon | **0 min** | `###` |
-| other - not attributed to a tool | **2 min** | `#########` |
-
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
-
-- `relay: classpick + pending`
-- `relay: re-marking google-safe with the stale-mark proof on the record`
-- `relay: writing the report`
+| setup - claim, housekeeping, reading the gate | **4 min** | `#####` |
+| build - compiling the engine | **9 min** | `#########` |
+| fix - diagnose and change the engine | **7 min** | `#######` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -250,7 +305,7 @@ The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 111 item(s) you can close - run pending.py and take them in its order before the class below. gate: give GOOGLE-SAFE-MARK.json per-document carrier counts, then attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three PdfToWord commits (5f025c38, f4fc9555, 2f2def0e) added after the 04 Dec mark - no commit can pass until it is attributed or fixed
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 103 item(s) you can close - run pending.py and take them in its order before the class below. gate: give GOOGLE-SAFE-MARK.json per-document carrier counts, then attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three PdfToWord commits (5f025c38, f4fc9555, 2f2def0e) added after the 04 Dec mark - no commit can pass until it is attributed or fixed
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

@@ -503,3 +503,5 @@
 {"at": "2026-12-05 20:28", "attempt": 4, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-05 22:59", "attempt": 5, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-05 23:41", "attempt": 4, "class": "content-present-partly-displaced", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-06 02:12", "attempt": 1, "class": "t07_symbol_counts", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-06 02:16", "attempt": 2, "class": "t07_symbol_counts", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
