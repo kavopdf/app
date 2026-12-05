@@ -21,9 +21,27 @@ if [ ! -d "$ROOT/.git" ]; then
   exit 1
 fi
 
+# INSTALL THE HOOKS FIRST, PREPARE THE POD SECOND.
+#
+# This used to run pod-prep.sh before writing the hook. pod-prep converts the whole corpus and
+# exceeds 300 s on a cold pod, so install-gate.sh was killed before it ever reached the hook - the
+# gate was never installed, and that is how b8447c4 landed a t13 regression nobody saw.
+# Writing a hook takes milliseconds and needs no corpus. It goes first, always.
+POSTHOOK="$ROOT/.git/hooks/post-commit"
+cat > "$POSTHOOK" <<'EOP'
+#!/usr/bin/env bash
+# THE GATE THAT CANNOT BE SKIPPED. Installed by tools/install-gate.sh.
+# `git commit --no-verify` silences pre-commit; it does NOT silence post-commit. That is why the
+# check lives here as well as there.
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+exec bash "$ROOT/tools/p2w-bench/postcommit-gate.sh"
+EOP
+chmod +x "$POSTHOOK"
+echo "installed $POSTHOOK"
+
 # The gate cannot run on a pod with no corpus, no JDK and no compiled engine - three prerequisites,
 # three scripts, one order. pod-prep.sh is that order, and it is idempotent.
-bash "$HERE/p2w-bench/pod-prep.sh"
+bash "$HERE/p2w-bench/pod-prep.sh" || echo "pod-prep did not finish - the hooks are installed anyway"
 
 cat > "$HOOK" <<'EOS'
 #!/usr/bin/env bash
