@@ -46,6 +46,53 @@ paragraphs.
 document unusable rather than ugly. P38 (payer and amount missing from a receipt), P55 (the page image
 does not render at all) and P64 (all twelve facts of a receipt missing) are the three worst.
 
+## THE NORMAL-DOCUMENT QUEUE - 165 of 236 failing, measured 05 Dec
+
+The 235 normal documents (PDFs with a real text layer) are where the volume is. Measured from
+`benchmarks/gverify/*.json`:
+
+    scored   236
+    CLEAN     71      (30%)
+    FAIL     165
+    page_count_refused  8   (these are the layout/page-count defect, not OCR)
+
+**Top failing checks, by number of documents - this is the work order:**
+
+    18_displacement              119    <- half the corpus, the single biggest win
+    04_chars_missing              66    <- CONTENT loss, do this before any layout work
+    59_shape_anchor               55
+    60_text_column_right_edge     42
+    47_margins                    41
+    17_matched_runs               41
+    45_char_accuracy              41
+    13_text_colours               32
+    43_within_10pt_x              23
+    44_header_footer              22
+    27_text_off_page              19
+    26_text_overlap               16
+    35_rotation                   12
+    05_chars_extra                12
+
+**18_displacement already has 10+ findings - read them before touching it.** They are in FINDINGS/ and
+several record failed attempts, so do not repeat them:
+
+    18-DISPLACEMENT-BRIEF-30NOV.md
+    18-DISPLACEMENT-CELLBOX-SCOPED-WHOLE-CORPUS-AND-GOOGLE-02DEC.md
+    18-DISPLACEMENT-CELL-RAISE-CLEARS-18-BREAKS-46-03DEC-fixer.md
+    18-DISPLACEMENT-13-REACHABLE-AND-THE-VERDICT-HID-TWO-FAULTS-03DEC-fixer.md
+    18-DISP-CELL-RAISE-MOVES-TEXT-03DEC-fixer.md
+    18-DISPLACEMENT-RESIDUAL-8-REMEASURED-AND-GATE-WHOLE-29NOV-2345.md
+    VERIFY-18-DISPLACEMENT-POPULATION-03DEC-agent.md
+
+One of those names records the trap: **CELL-RAISE-CLEARS-18-BREAKS-46** - a fix that cleared 18
+displacement documents broke 46 others. So this check cannot be fixed by a blanket charge change.
+
+The root cause already recorded (commit 108d0247): the one-check 18_displacement documents are a
+**row-height LADDER plus a `w:before` FLAT**, i.e. two mechanisms, not one.
+
+**Do 04_chars_missing (66) alongside it** - missing characters is content loss, and layout work on a
+document that is missing text is wasted.
+
 ## DONE - do not redo, do not re-measure
 
 **1. All 244 documents now have a `.txt`.** Coverage went 213 -> 236 -> 244 of 244.
