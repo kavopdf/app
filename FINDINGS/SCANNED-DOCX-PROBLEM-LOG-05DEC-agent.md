@@ -1,5 +1,26 @@
 # Scanned .docx - problem log from the user's screenshots
 
+## SCOPE - READ THIS FIRST, IT IS THE MOST IMPORTANT LINE IN THIS FILE
+
+**Every problem in this log happens ONLY when a SCANNED document is converted to .docx - a PDF with no
+text layer, where the page is a picture and the text has to come from OCR.**
+
+**When a NORMAL document is converted to .docx - one with a real text layer - everything arrives
+correctly: font, colour, size, position, tables, rules, stamps. There is no problem there.**
+
+Do not generalise this log to the whole tool. Do not "fix" the normal .docx path - it is not broken.
+The difference is exactly this:
+
+    normal PDF (has a text layer)    PdfToWord reads font, size, colour and position from the PDF itself
+                                     -> .docx is correct. Nothing in this log applies.
+
+    scanned PDF (no text layer)      there is nothing to read. The text comes from OCR, which gives words
+                                     and boxes but no font, no colour, no signature and no stamp
+                                     -> .docx loses all of that. Every problem below is from here.
+
+So the fix belongs on the OCR / scanned path only. If a change to fix these would alter what a normal
+document produces, that change is wrong.
+
 The user is sending the .docx and the original PDF, one document at a time. Every problem is recorded
 here as it is seen, including small ones. When all have been collected:
 

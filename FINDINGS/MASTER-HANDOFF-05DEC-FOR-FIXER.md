@@ -11,6 +11,17 @@ All nine scanned documents were generated with the latest engine, rendered, and 
 originals by the user and by me. 81 problems are recorded there, each with the document, what the
 original says, what the .docx says, and why it is a problem.
 
+**SCOPE - these problems happen ONLY for SCANNED documents.**
+
+**A normal PDF, one with a real text layer, converts to .docx correctly today: font, colour, size,
+position, tables, rules and stamps all arrive. Nothing in this log applies to it. Do not change the
+normal .docx path, and do not treat these as tool-wide defects.**
+
+**The whole log is the scanned path only - a PDF with no text layer, where the text comes from OCR. OCR
+gives words and boxes, and nothing else: no font, no colour, no signature, no stamp. That is why every
+problem below exists, and why the fix belongs there and nowhere else. If a change made for these would
+alter what a normal document produces, that change is wrong.**
+
 **The two root causes are verified in word/document.xml, not guessed:**
 
     P80  the page image is a floating anchor at page (0,0), behindDoc="1", allowOverlap="1"
