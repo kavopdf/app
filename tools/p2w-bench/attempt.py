@@ -55,6 +55,29 @@ except Exception:
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 LEDGER = os.path.join(HERE, "ATTEMPTS.json")
+
+
+# THE SKIP RULE HAS TO FIRE FROM HERE, BECAUSE THIS IS THE FILE THE RUN ACTUALLY CALLS.
+#
+# skip.py holds the per-kind limits (regression 10, page-count 5, everything else 3) and marks a row
+# `state: skipped` when it reaches one. But this file wrote ATTEMPTS.json too and never set `state`,
+# so the two were separate opinions about the same row: measured 05 Dec, 18_displacement sat at
+# attempts 3 of a limit of 3 with `state: None`, and pending.py - which filters on `state == skipped`
+# only - kept listing it. The row would have gone on to attempt 120, which is this file's own ceiling.
+#
+# So the limits are imported from skip.py rather than copied. One source of truth: change the numbers
+# there and both paths follow.
+def _skip_limits():
+    """(limit_for, item_id) from skip.py, or None if it cannot be loaded."""
+    try:
+        import importlib.util as _ilu
+        _sp = os.path.join(HERE, "skip.py")
+        _spec = _ilu.spec_from_file_location("p2w_skip_rules", _sp)
+        _mod = _ilu.module_from_spec(_spec)
+        _spec.loader.exec_module(_mod)
+        return _mod.limit_for, _mod.item_id
+    except Exception:
+        return None, None
 ROUND = os.path.join(HERE, "ROUND.json")
 RUNLOG = os.path.join(HERE, "RUN-LOG.md")
 CLASSES = os.path.join(ROOT, "benchmarks", "DEFECT-CLASSES.md")
@@ -489,6 +512,19 @@ def add(args):
                               "outcomes": [], "reason": "", "requeues": 0,
                               "status": "OPEN"})
     row["attempts"] = row.get("attempts", 0) + 1
+
+    # AND THE PER-KIND SKIP LIMIT, HERE, WHERE THE COUNT IS MADE.
+    # The row is keyed by the class name in this file, so the id passed to limit_for is that name.
+    # A name with no colon resolves to the default limit, which is what the older rows want.
+    _limit_for, _ = _skip_limits()
+    if _limit_for is not None:
+        _lim = _limit_for(name)
+        if row["attempts"] >= _lim and row.get("state") != "skipped":
+            row["state"] = "skipped"
+            row["skipped_at"] = ist()
+            row["why"] = "reached %d attempts without closing (skip.py limit)" % _lim
+            print("SKIPPED: %s after %d attempts of %d - pending.py will not list it again until"
+                  " it is reset with skip.py --reset" % (name, row["attempts"], _lim))
 
     # A CLASS THAT NEVER CONVERGES MUST BE PARKED, AND NOTHING IN THIS PIPELINE DID IT.
     #
