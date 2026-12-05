@@ -180,9 +180,9 @@ delivery-challan,10,10,0,2,-
 electricity-bill,10,10,0,2,-
 eq-display-02,9,8,1,3,t01_word_accuracy
 eq-fraction-03,9,9,0,3,-
-eq-inline-01,7,4,3,5,t01_word_accuracy t07_symbol_counts t12_word_invention
+eq-inline-01,9,6,3,3,t01_word_accuracy t07_symbol_counts t12_word_invention
 eq-integral-04,9,6,3,3,t01_word_accuracy t07_symbol_counts t12_word_invention
-eq-matrix-05,9,5,4,3,t01_word_accuracy t02_position t07_symbol_counts t12_word_invention
+eq-matrix-05,9,6,3,3,t01_word_accuracy t07_symbol_counts t12_word_invention
 eq-mixed-06,9,6,3,3,t01_word_accuracy t07_symbol_counts t12_word_invention
 eway-bill,10,10,0,2,-
 form16-part-b,11,11,0,1,-

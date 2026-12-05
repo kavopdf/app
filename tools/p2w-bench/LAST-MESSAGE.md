@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 08:01 → running IST · 37 min**
+**05 Dec 2026 · slot 08:24 → running IST · 28 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -16,26 +16,26 @@
 
 ## Progress
 
-| Check-instances passing | **6477** of 6854 (94.5%) on 157 documents |
-| Check-instances still failing | **377** |
+| Check-instances passing | **8890** of 9432 (94.3%) on 217 documents |
+| Check-instances still failing | **542** |
 | Kept attempts vs documents clean | **8** classes with a kept attempt, **71** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **14** of those 71 were scored on the full 47-check set; the other 57 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 14.3 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 14.5 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 08:24 vs TIMELINE.jsonl records the claim at 06:02, so the window was reset and the duration is short |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **47** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.01%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **47** of the **157** re-measured on this engine - **79** of the 236 scored are still on an older engine, and **24** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **2** run(s) for the 79 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **67** of the **217** re-measured on this engine - **19** of the 236 scored are still on an older engine, and **4** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 19 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **34** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (58 still open), not a new class |
+| Working on | `-` - taken from the pending list (56 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
@@ -44,6 +44,8 @@
 
 ### The run before this one said
 
+>
+>
 > The rung was already refuted, and the real defect is not the rung.
 >
 > `ROW_RUNG_UNDER_TW = 0` was the plan on arrival: the 05DEC finding root-caused
@@ -72,11 +74,11 @@
 
 | | |
 |:--|:--|
-| Measured | **14.3 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **14.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **219** (92.8%) |
 | Failing at least one check | **17** |
-| Moved since the last commit | **0** improved, 1 worse |
+| Moved since the last commit | **1** improved, 0 worse |
 | Most common failure | `t01_word_accuracy` - 13 documents |
 
 ## Subagents
@@ -87,11 +89,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 08:01 → running · 37 min |
+| Slot window | 08:24 → running · 28 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 30 |
-| Longest silence | **25.3 min** — from 08:10:28, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
+| Tool beats | 8 |
+| Longest silence | **3.2 min** — from 08:43:34, after `OCR the 8 image-only scans so the txt half can score them` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -99,9 +101,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `###` |
-| build - compiling the engine | **4 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **27 min** | `################` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **2 min** | `####` |
+| report - the report and the chain | **9 min** | `################` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -120,3 +122,4 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
