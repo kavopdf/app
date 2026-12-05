@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/newsletter-3col-header-footer.pdf",
-  "render": "/scratch/tmp/lo-one-kqyk8h8q/newsletter-3col-header-footer.pdf",
+  "render": "/scratch/tmp/lo-one-0r4qsf05/newsletter-3col-header-footer.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -8,7 +8,7 @@
     "26_text_overlap",
     "59_shape_anchor"
   ],
-  "engine": "80af8cbfd6c3df35",
+  "engine": "ebbffd9f8191d9ca",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -384,5 +384,5 @@
   },
   "document": "newsletter-3col-header-footer",
   "source_file": "/scratch/work/p2w/corpus/newsletter-3col-header-footer.pdf",
-  "render_file": "/scratch/tmp/lo-one-kqyk8h8q/newsletter-3col-header-footer.pdf"
+  "render_file": "/scratch/tmp/lo-one-0r4qsf05/newsletter-3col-header-footer.pdf"
 }
