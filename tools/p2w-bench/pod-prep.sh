@@ -232,9 +232,34 @@ if [ -f "$HERE/corpus-slice.py" ]; then
   # reason. With the sidecar written first they all convert with real text, and corpus coverage went
   # from 236 of 244 to 244 of 244. Until this step existed, a fresh pod still produced 8 empty files.
   #
-  # Non-fatal on purpose: a pod with no network cannot fetch rapidocr, and the other 236 documents
-  # must still convert. The failure is named so it cannot pass as success.
-  python3 -c "import rapidocr_onnxruntime" 2>/dev/null     && python3 "$HERE/ocr-sidecar.py" "$CORPUS" || say corpus "OCR sidecars skipped (rapidocr not installed) - scan PDFs will convert to empty .txt"
+  # TESSERACT, NOT RAPIDOCR - measured 05 Dec on the 8 scan documents.
+  #
+  #   doc                    tesseract (w/joined)   rapidocr 120 (w/joined)
+  #   hand-note-mixed-03        39w 0j   footer 4/4   25w 2j   footer 0/4
+  #   scan-tilted-08            59w 0j                49w 3j
+  #   TOTAL                    364w 9j               273w 13j
+  #
+  # Tesseract recovers the footer (lost content on a business letter), keeps words separated on 7 of
+  # 8, reads the tilted page without tiling, and has no bad_alloc at 150 dpi where rapidocr crashed 4
+  # of 8 on this 2 GB pod.
+  #
+  # tesserocr ships libtesseract and leptonica inside its manylinux wheel, so no apt and no root are
+  # needed. Only eng.traineddata has to be fetched once; it is 4 MB and cached in TESSDATA.
+  TESSDATA="${TESSDATA:-/scratch/work/tessdata}"
+  if ! python3 -c "import tesserocr" 2>/dev/null; then
+    pip install -q tesserocr 2>/dev/null || say corpus "tesserocr install failed - scan PDFs will convert to empty .txt"
+  fi
+  if python3 -c "import tesserocr" 2>/dev/null; then
+    mkdir -p "$TESSDATA"
+    if [ ! -f "$TESSDATA/eng.traineddata" ]; then
+      curl -sfL -o "$TESSDATA/eng.traineddata" https://github.com/tesseract-ocr/tessdata_fast/raw/main/eng.traineddata || say corpus "eng.traineddata download failed - scan PDFs will convert to empty .txt"
+    fi
+    if [ -f "$TESSDATA/eng.traineddata" ]; then
+      TESSDATA_PREFIX="$TESSDATA" python3 "$HERE/ocr-sidecar.py" "$CORPUS" || say corpus "OCR sidecars did not finish - some scan PDFs will convert to empty .txt"
+    fi
+  else
+    say corpus "OCR sidecars skipped (tesserocr not installed) - scan PDFs will convert to empty .txt"
+  fi
 
   say corpus "converting the corpus so the commit gate has something to compare"
   python3 "$HERE/corpus-slice.py" || say corpus "slice did not finish - the gate will report what it can"
