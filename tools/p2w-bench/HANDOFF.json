@@ -379,10 +379,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "13:28",
-   "text": "attempt 1 on 26_text_overlap -> kept"
-  },
-  {
    "at": "13:32",
    "text": "attempt 1 on 61_blank_not_filled -> kept"
   },
@@ -617,6 +613,10 @@
   {
    "at": "14:52",
    "text": "attempt 1 on 18_displacement -> lead"
+  },
+  {
+   "at": "16:06",
+   "text": "attempt 2 on 18_displacement -> error"
   }
  ],
  "plan": "",

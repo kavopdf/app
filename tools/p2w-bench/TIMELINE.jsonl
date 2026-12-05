@@ -6594,3 +6594,7 @@
 {"t": 1796463498.658178, "ist": "15:08:18", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796463538.2642338, "ist": "15:08:58", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796466980.1235626, "ist": "16:06:20", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796466983.7835374, "ist": "16:06:23", "ev": "attempt", "d": "18_displacement -> error"}
+{"t": 1796466983.9533365, "ist": "16:06:23", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796466984.121997, "ist": "16:06:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796466988.8240848, "ist": "16:06:28", "ev": "beat", "d": "classrow.py: refreshing the class file"}

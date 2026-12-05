@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `00:57` attempt 4 on t02_position -> lead
 - `00:59` agent deployed: txt-six-regressions / A - which of the six txt rows are writer damage and which are over-strict checks
 - `00:59` agent landed: txt-six-regressions / A -> FINDINGS/txt-six-regressions-verdict-191944-cc34.md
 - `02:25` agent deployed: One-check clusters: 36 docs fail exactly one check; 18_displacement holds 25 store-wide and 16 on the current engine, the only cluster with a measured Google 42/42 (6 docs); 61_blank_not_filled needs only a re-collect; do not open 60 or 47 /  - 
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `14:50` agent landed: 18_displacement / A -> (no file)
 - `14:50` agent landed: txt-gate / B -> (no file)
 - `14:52` attempt 1 on 18_displacement -> lead
+- `16:06` attempt 2 on 18_displacement -> error
 
 ## Where the rest of the state lives
 
