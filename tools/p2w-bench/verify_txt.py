@@ -191,6 +191,10 @@ COVERAGE_MIN = 22.0
 # one line is a ratio of 0.02.
 MAX_LINE_DRIFT = 1.5
 
+# Two copies of one character this close in x and y are one character drawn twice - the
+# half point PdfToWord.dedupe() uses (PdfToWord.java:3453, DUPLICATE_TOL = 0.5f).
+DUP_TOL = 0.5
+
 # Words that survive, as a share of the source's words.
 # THE BAR IS 99 %, NOT 98 %. A document is fixed only when it matches the original at 99 % or
 # better, and t01 was passing anything at or above 98 - so a .txt that lost one word in fifty was
@@ -652,7 +656,7 @@ def glyph_truth(path):
     import fitz
     stats = {"glyphs": 0, "declared": 0, "from_glyphs": 0, "widget_glyphs": 0,
              "undeclared_face": [], "structure_fallback": 0, "unnameable": 0,
-             "annotation_glyphs": 0}
+             "annotation_glyphs": 0, "dup_chars": {}}
     d = fitz.open(path)
     pages = []
     try:
@@ -859,6 +863,40 @@ def glyph_truth(path):
                 cursor = idx + len(stext)
             out.append(declared_page[cursor:])
             walked = "".join(out)
+            # A CHARACTER DRAWN TWICE AT ONE POINT IS ONE CHARACTER.
+            #
+            # The span dedupe above is keyed on the WHOLE SPAN, so it catches faux bold - a
+            # line drawn two or three times - and cannot see a page that draws a single glyph
+            # twice INSIDE one span. These documents do exactly that: script-devanagari-
+            # heavy-08 draws every \u092f twice at one x (300.10, width 0), script-kannada-05
+            # doubles \u0cbe 37 times, script-gujarati-04 doubles \u0ab8 nine times, script-
+            # telugu-03 doubles \u0c3e and \u0c42 five times each. Both copies sit on one
+            # point, so a reader sees ONE character and the writer emits one - PdfToWord.
+            # dedupe() drops the second at DUPLICATE_TOL 0.5. The source side kept both, and
+            # the .txt was charged for the character it correctly did not duplicate: a deficit
+            # of 38 on devanagari (82.2), 9 on gujarati (90.3), 10 on telugu (91.1), each of
+            # them enough to stop t01's cap and charge every boundary disagreement as a word.
+            #
+            # Counted here and subtracted from t01's SOURCE CENSUS, not from the word list:
+            # the word list is the layout's and stays as it is, and a smaller source census
+            # can only let the cap fire more often, which can only LOWER a lost count. No
+            # document can be charged more by this rule.
+            try:
+                for _b in pg.get_text("rawdict").get("blocks", ()):
+                    for _l in _b.get("lines", ()):
+                        for _s in _l.get("spans", ()):
+                            _pv = None
+                            for _c in _s.get("chars", ()):
+                                _ch = _c.get("c")
+                                if (_pv is not None and _ch and _ch == _pv[0]
+                                        and abs(_c["origin"][0] - _pv[1]) < DUP_TOL
+                                        and abs(_c["origin"][1] - _pv[2]) < DUP_TOL):
+                                    _d = stats["dup_chars"]
+                                    _d[_ch] = _d.get(_ch, 0) + 1
+                                else:
+                                    _pv = (_ch, _c["origin"][0], _c["origin"][1])
+            except Exception:
+                pass
             # Widget appearance streams: the filled values get_text() never reads.
             try:
                 widgets = list(pg.widgets())
@@ -1623,8 +1661,23 @@ def compare(src_pdf, txt_path):
         # case test_txt_checks.py's "a word is missing" fixture exercises. A .txt that carries
         # the characters but scrambles their order is t08's finding, and a .txt that carries
         # them twice is t12's. This can only LOWER a lost count, so no document can regress.
-        src_c = Counter(ch for ch in src_text if not ch.isspace())
-        txt_c = Counter(ch for ch in txt_text if not ch.isspace())
+        #
+        # TWO CHARACTERS ARE NOT COUNTED IN THIS DEFICIT.
+        #
+        # 1. A CONTROL CHARACTER. _words() turns every one into a separator (_CTL), so it can
+        #    never be part of a word on either side: it is not text a reader lost. Counting it
+        #    let a single U+0015 in the source stop the cap and charge every boundary
+        #    disagreement as a lost word - measured 5 Dec on eq-display-02, whose whole
+        #    10-token loss is one U+0015 (93.9 against the 99 bar), and eq-matrix-05, whose ten
+        #    are five U+0014 and five U+0015 (94.6). Both are 100.0 with it left out.
+        #
+        # 2. A CHARACTER THE PAGE DRAWS TWICE AT ONE POINT. A reader sees one, and the writer
+        #    emits one - see the dup_chars census in glyph_truth(). Counted twice here, it
+        #    stopped the cap on three documents that lost nothing (devanagari, gujarati,
+        #    telugu).
+        src_c = Counter(ch for ch in _CTL.sub("", src_text) if not ch.isspace())
+        src_c -= Counter(truth_stats.get("dup_chars") or {})
+        txt_c = Counter(ch for ch in _CTL.sub("", txt_text) if not ch.isspace())
         if not (src_c - txt_c):
             lost = 0
         acc = round(100.0 * (len(sw) - lost) / len(sw), 1)
