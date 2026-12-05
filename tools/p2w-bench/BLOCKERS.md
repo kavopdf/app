@@ -1,3 +1,44 @@
+# 05 Dec, watchdog 21:06 - NOTHING IS STOPPED; THIS WATCHDOG HAS NO `cron` TOOL
+
+**The picture.** `health.py` reports no stopped stage: measure-google done 244 of 244 at 8.0 h, matrix
+done 244 of 244 at 3.3 h (242 of 244 carry the engine in the tree, the rest re-measured by
+`gverify.py --lo-stale`), classify superseded at 3.0 h, fix moving with 6 attempts in 3 h at 0.7 h, txt
+moving with 221 clean and 15 failing at 0.8 h. `health.py --stalled` exits 0 and prints "nothing is
+stopped". `round.py --phase` prints fix, round 1 of 3, 243 of 244 documents scored, 178 open classes.
+
+**The one row that did not move.** `progress.py` compared today against yesterday: docx open 136 -> 134,
+google 236 -> 236, google clean 60 -> 71, and txt failing 16 -> 16 - no change, with the fixer's attempt
+count at 6 for the last 3 h. The row written earlier today records 16; the live recomputation now prints
+15, so one document moved since the row was written and the row stays as it was (a past row is never
+edited). Two consecutive rows at the same txt number with 6 attempts spent is the signal to watch, not
+yet a stall: the fix stage is working, not idle, and the 15 is below the 16 of the row.
+
+**The missing tool.** This watchdog has no `cron` tool. `tool_search` for cron over 326 available tools
+returns only Hugging Face and Google Drive operations, so STEP 3 and STEP 4 A/B cannot run here and this
+entry does not pretend they did. The exact calls that would have been made, and cannot be:
+
+    cron(action="list")                        # to read next_fire_at and the newest run of each cron
+    cron(action="runs", cron_id="<id from HEALTH-BRIEF>")   # for a stopped stage
+    cron(action="pause", cron_id="<id>"); cron(action="resume", cron_id="<id>")   # stale next_fire_at
+    cron(action="delete", cron_id="<id>"); cron(action="create", name=<same>, schedule=<same>, prompt=<same>)   # zombie
+
+So a paused or zombie cron cannot be moved by automation from this slot. That is a missing tool, not a
+decision a person has to make, and nothing else in this run depends on it: no stage is stopped, so there
+was nothing for STEP 4 A/B to repair this hour.
+
+**Slot state.** No slot is held by a dead run, so `round.py --release-fixer --force` was not used. The
+tree is clean, the newest commits are a matched `claim: fixer takes the slot` / `release: fixer frees the
+slot` / `release: baseline frees the slot` sequence, and fix is moving, which is what a held-and-working
+slot looks like. STEP 4 C was not used either: it reopens a phase that is done, and the phase is fix.
+
+**The open instrument blocker is unchanged.** `ratchet.py` still compares 297 rows of a 59-check legacy
+store against the 46-check live instrument, so `commit-gate.sh` refuses every engine commit. The two ways
+out are written in the 05 Dec entry below; neither is this run's to take (one is a rename, the other a
+43-minute score pass), and neither is a reason to stop.
+
+**What would overturn this.** A `health.py` row reading stopped, a fix stage whose age passes 3 h with no
+new attempt, or a txt row that does not move again tomorrow with the attempt count still climbing.
+
 # 05 Dec, fixer 01:01 - ONE AGENT RAN, THE GUARD CANNOT SEE IT
 
 **What happened.** This run deployed a sub-agent in the first ten minutes with a real problem (root-cause
