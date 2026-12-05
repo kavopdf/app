@@ -1,0 +1,44 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+index 5cc0bb33..8bbc482f 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+@@ -1013,14 +1013,20 @@ public final class TxtWriter {
+                     nc++;
+                 }
+                 int[] start = placeRow(want, clen, cnum, prCol, nc);
+-                StringBuilder line = new StringBuilder();
+-                int end = 0;
++                // ONE CHARACTER PER COLUMN, WRITTEN INTO THE COLUMN ITSELF. Where two cells
++                // claim the same column the later one wins: it lands at the column the page
++                // drew it at, and the earlier cell's characters under it are overwritten.
++                int width = 0;
+                 for (int k = 0; k < nc; k++) {
+-                    for (int i = end; i < start[k]; i++) line.append(' ');
+-                    line.append(ctext[k]);
+-                    end = start[k] + clen[k];
++                    if (start[k] + clen[k] > width) width = start[k] + clen[k];
+                 }
+-                if (line.length() > 0) sb.append(rtrim(line.toString())).append('\n');
++                char[] grid = new char[width];
++                java.util.Arrays.fill(grid, ' ');
++                for (int k = 0; k < nc; k++) {
++                    for (int i = 0; i < clen[k]; i++) grid[start[k] + i] = ctext[k].charAt(i);
++                }
++                String line = rtrim(new String(grid));
++                if (line.length() > 0) sb.append(line).append('\n');
+             }
+         }
+         sb.append('\n');
+@@ -1114,8 +1120,10 @@ public final class TxtWriter {
+             int col = want[k] - pull[k];
+             if (col < 0) col = 0;
+             if (k > 0 && prCol[k - 1] > 0 && col < prCol[k - 1]) col = prCol[k - 1];
+-            // ONE SPACE IS THE MINIMUM, the rule the guard has always enforced.
+-            if (col <= end && k > 0) col = end + 1;
++            // THE CELL STAYS AT ITS OWN COLUMN. It used to be pushed to one column past the
++            // end of the cell before it; where the cell before it is longer in characters than
++            // the column the page gave it, that push is what puts a figure 28 columns right of
++            // where it was drawn. Here the overlap is accepted and the later cell overwrites.
+             start[k] = col;
+             end = col + len[k];
+         }

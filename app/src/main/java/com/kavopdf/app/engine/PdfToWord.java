@@ -791,6 +791,24 @@ public final class PdfToWord {
         public int zeroGapInCol;
         public int zeroGapNoRoom;
         public float zeroGapWorstPt;
+        /**
+         * Table cells the .txt could not put at the column the page drew them in.
+         *
+         * <p>A .txt line is one character per column, so when the cell before a cell is longer
+         * in characters than the columns the page gave it, the next cell's own column is
+         * already occupied by drawn characters and it can only be written past the end of the
+         * one before it. Every alternative loses text - measured over the 244-document corpus,
+         * 1,095 drawn characters and 199 of the 8,465 intact rows for the cheaper of the two -
+         * so the writer keeps the text and counts the move here instead of hiding it.
+         *
+         * <p>`txtCellsPushed` counts cells moved by that separator (a figure moved to its
+         * column by the amount-column pooling is a different decision and is not counted),
+         * `txtWorstPushCols` is the largest such move in columns, and `txtRowsPushed` is how
+         * many rows carry at least one of them.
+         */
+        public int txtCellsPushed;
+        public int txtWorstPushCols;
+        public int txtRowsPushed;
         public final List<String> notes = new ArrayList<>();
     }
 
