@@ -257,7 +257,68 @@ visible immediately.
 
 The text block fills more of the page width than the letter's own writing does.
 
+## DOCUMENT 4 - hand-note-ruled-01  (screenshots received)
+
+Original: handwritten on ruled paper with a red margin rule. "Dear Sir," then three paragraphs, ending
+"Thanking you," on its own line.
+
+### The OCR text itself is CORRECT here
+
+Worth recording, because it is the first scan where the words are right:
+
+    24 November                     correct
+    short by eleven bags            correct
+    two hundred bags                correct
+    one hundred eighty nine         correct
+    the gate by our watchman        correct
+    before Friday                   correct
+    the slab work is held up        correct
+
+No garbage, no case errors, no punctuation errors in the words themselves. So the OCR engine can read
+this handwriting; the damage on this document is layout only.
+
+### P31 - text and image collide
+
+"Dear Sir," appears twice, once from the text block and once from the image, on top of each other. The
+line "Please inform the accounts office also so" overlaps the image's own copy of it. Same as P1, P11,
+P20.
+
+### P32 - "Thanking you," is welded onto the previous line
+
+Original:
+
+    that the bill can be corrected.
+    Thanking you,
+
+.docx:
+
+    that the bill can be corrected. Thanking you,
+
+The closing has lost its own line.
+
+### P33 - the three paragraphs are merged into one run
+
+The original has a clear break after "the gate by our watchman." and another before "Kindly check with".
+The .docx runs them together, so the letter's structure is gone from the text.
+
+### P34 - the ruled lines are not in the text
+
+The original is on ruled paper - every line sits on a printed rule, and there is a red margin rule down
+the left. The .docx text has none of them; only the image carries them.
+
+### P35 - the body is not indented where the page indents it
+
+The original starts each line after the red margin rule. The .docx text is flush left. Same as P8, P28.
+
+### P36 - the font is not the page's font
+
+Handwritten-style in the original, plain upright in the .docx. Same as P29.
+
+### P37 - the .docx text is larger than the original's
+
+The text block fills more width than the handwriting does.
+
 ## Still to be reviewed
 
-The remaining six documents.
+The remaining five documents.
 
