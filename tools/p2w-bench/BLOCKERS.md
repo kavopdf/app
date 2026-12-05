@@ -1148,3 +1148,58 @@ finding asks for is still not built, so the +51 drawings remain unattributable.
 **What would overturn this.** A per-document carrier census recorded at mark time, so the delta names
 the document that gained the construct; or a fixer commit that stops `runXml()` emitting `w:spacing` for
 a justified run; or the mark being re-based in writing with the reason, which the tool refuses to do.
+
+## 05 Dec 2026, 18:10 IST — watchdog: the classify row was the only stopped stage, and it was a table commit, not a missing run
+
+**What was stopped.** `health.py` named one stage: `classify`, `stopped`, age 10.9 h. The other four read
+`measure-google done` (5.0 h), `matrix done` (0.3 h), `fix moving` (5 attempts in 3 h, 0.6 h), `txt moving`
+(221 clean, 15 failing, 0.6 h). `health.py --stalled` exited 1 on `classify` alone.
+
+**What the evidence said.** The row is computed from commit times: the class table must be committed at or
+after the newest result it summarises, or the stage reads stopped. `benchmarks/DEFECT-CLASSES-GOOGLE.md` was
+committed 04 Dec 23:02; the newest Google result was committed 05 Dec 07:41. But `classify_google.py --check`
+exited 0 — regenerating the table from the store as it stands reproduces the same 36 rows. So no
+classification work was outstanding: the table was stale in its *timestamp and its engine stamp*, not in its
+content.
+
+**What this run did.** Claimed the classifier slot, ran `classify_google.py`, and diffed: two lines moved —
+the engine stamp `ea8e0248e6d72c51` -> `ebbffd9f8191d9ca`, and the regeneration time. Every class row was
+identical. Committed that table alone as `840ef84e`, pushed to main, released the slot. `health.py` now reads
+`classify superseded 0.0 h` and `--stalled` exits 0. `DOCS-RANKING-GOOGLE.md` was rebuilt by the same call and
+came back byte-identical (165 failing, 71 clean, 8 refused), so the documents table is current.
+
+**Why the engine stamp mattered.** A table claiming results were measured on `ea8e0248` while the tree holds
+`ebbffd9f` is the same defect the 25 Nov finding records in `engine_now()`: a reader cannot tell whether a
+class's documents were counted against the engine it will be fixed on. The refresh costs one classifier slot
+and removes that ambiguity.
+
+**The fixer was silent and this run did not touch it.** `status.py` read `SILENT` — no beacon for 12 min,
+inside one step ("scoring 326_itr_computation", 4 in this pass) for 31 min, run started 17:33. `round.py`'s
+own window is 45 min, so the slot is not wedged and no later run is blocked; `health.py` correctly read
+`fix moving`. A forced release here would have put a second run into the engine while the first was still
+scoring — the exact failure the claim exists to prevent, and the shape of the 3 Dec phantom stall.
+
+**Not applicable this pass.** `round.py --reopen` is for a phase of `done` with documents still failing; the
+phase is `fix`. `round.py --release-fixer --force` is for a slot held by a dead run; the slot is held by a
+live one.
+
+**This watchdog has no cron tool.** STEP 3 and STEP 4 A and B cannot run from this slot, so a paused, stale or
+zombie cron cannot be moved by automation here. That is a missing tool, not a decision a person has to make.
+`cron` is not in this run's tool list and `describe_tools` returns `TOOL_NOT_FOUND` for it. The exact calls I
+would have made, with the ids from HEALTH-BRIEF's table:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M733RFR3D71C2E0T2TQ9PW0R")      # classifier :40 - the stopped stage
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")      # fixer :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")      # fixer relay :10
+    cron(action="pause", cron_id="<id>"); cron(action="resume", cron_id="<id>")     # stale next_fire_at
+    cron(action="delete", cron_id="<id>"); cron(action="create", name=..., schedule=..., prompt=...)  # zombie
+
+The classify table had not been regenerated for 10.9 h against a 6 h threshold, and the classifier owns that
+work, so a classifier cron that is not firing is the most likely cause — but that is inference from file
+timestamps, not a read of the platform, and this run cannot tell a cron that is not firing from one that is
+paused.
+
+**What would overturn this.** A classify row that goes stopped again on the next pass with
+`classify_google.py --check` exiting 0 again — at that point the row is measuring commit order rather than
+staleness and the instrument is what needs fixing, not the pipeline.
