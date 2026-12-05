@@ -1,0 +1,59 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 7460452..4b4a798 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -256,6 +256,16 @@ public final class DocxWriter {
+      */
+     private static final float LINE_BASE = 0.8f;
+ 
++    /**
++     * The ceiling under the whole-row charge's own placement error, in twips: 40 tw = 2.0 pt.
++     * 18_displacement's tolerance is {@code clamp(0.35*size, 1.5, 4.5)} pt
++     * (tools/p2w-bench/dy.py:59, tools/p2w-bench/verify_google.py:6346), so 2.0 pt is the band
++     * a 6 pt run gets. The charge buys the row its height and pays for it with the cell's
++     * baseline; a charge that moves that baseline further than this pays more than the row is
++     * worth and is not paid.
++     */
++    private static final int PLACE_ERR_TOL_TW = 40;
++
+     /**
+      * How far the centre of a glyph's INK sits from its own baseline, in em.
+      *
+@@ -7061,6 +7071,12 @@ public final class DocxWriter {
+                 boolean cellPlaced = false;
+                 int cellBoxTw = cell.isEmpty() ? EMPTY_CELL_LINE_TW : rowLineTw;
+                 int cellBeforeTw = 0;
++                // The baseline this cell carries BEFORE the whole-row charge, in twips: the
++                // page's own measured baseline where the page placed the cell, and the writer's
++                // own foot placement where it did not. The charge's placement error is measured
++                // against this below, which is the quantity the finding reports as
++                // err = (before + 0.8*box)/20 - (cellBaseY - rowTopPagePt).
++                int pageBaseTw = Math.round(LINE_BASE * rowLineTw);
+                 // The box this cell's lines advance by. One line: the hairline, and the
+                 // baseline is placed at the page's own fraction of the row. Several lines:
+                 // the line advance, and the FIRST line keeps that same placement.
+@@ -7109,6 +7125,7 @@ public final class DocxWriter {
+                         cellBoxTw = boxTw;
+                         cellBeforeTw = Math.max(0, Math.min(beforeTw, capTw));
+                         cellPlaced = true;
++                        pageBaseTw = (int) Math.round(wantPt * TWIPS_PER_PT);
+                     }
+                 }
+                 if (!cellPlaced && cellSz > 0f) {
+@@ -7199,8 +7216,15 @@ public final class DocxWriter {
+                 // not carry; filling it would double the row, which is the 402 breakage the
+                 // scope was first written for. So the bound is the shortfall's share of the row.
+                 int deficitTw = rowHeightTw - cellBeforeTw - cellBoxTw;
++                // THE CHARGE'S OWN PLACEMENT ERROR, in twips: the baseline the charge is about to
++                // write - (rowHeightTw - cellBoxTw) + LINE_BASE * cellBoxTw - minus the baseline
++                // the cell already has. For an unclamped placed cell this is exactly deficitTw;
++                // it is SMALLER where the cap at :7106 bit, so it is measured, not assumed.
++                int placeErrTw = rowHeightTw - cellBoxTw
++                        + Math.round(LINE_BASE * cellBoxTw) - pageBaseTw;
+                 if (vspan <= 1 && !cell.isEmpty() && rowTwHere > 0 && cellBoxTw > 0
+-                        && !rungToPitch && deficitTw > 0 && deficitTw * 4 <= rowHeightTw) {
++                        && !rungToPitch && deficitTw > 0 && deficitTw * 4 <= rowHeightTw
++                        && Math.abs(placeErrTw) <= PLACE_ERR_TOL_TW) {
+                     cellBeforeTw = rowHeightTw - cellBoxTw;
+                 }
+                 if (cell.isEmpty() && rowTwHere > 0) {

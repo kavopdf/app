@@ -1,11 +1,11 @@
-# Fixer report - 2026-12-05 14:25
+# Fixer report - 2026-12-05 16:24
 
 ```
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 14:25 → running IST · 26 min**
+**05 Dec 2026 · slot 16:24 → running IST · 34 min**
 
-> No change was kept this run. The numbers below say what was tried.
+> **5 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Clean count
 
@@ -26,8 +26,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries txt-B-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  219 clean of 236 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  220 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 3; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  219 clean of 236 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  220 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **5** — 3 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **47** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.01%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -37,72 +37,88 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **34** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (56 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `t01_word_accuracy` - taken from the pending list (57 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `t01_word_accuracy` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 16:25 | **failed** | 0/244 | patch applies clean and fixes the 2 target docs (journal 9,57,9,57 -> 9,9,9,9; 66 10,57 -> 10,10) but full-corpus A/B vs HEAD engine: improved 0, regressed 10 - 48_form 19/19->5/19, 63_three_col 10/16->0/16, 17_three_col 12/19->7/19, legal-pleading 9/56->7/56, newspaper 22/41->20/41, journal 45/57-> |
+| 16:38 | **failed** | 0/244 | cap blocks the 5 non-column pages (48_form 1.20x, 63 1.81x, 17 1.21x, 54 1.00x, newspaper 0.72x): regressed 10 -> 7, improved still 0. Remaining 4 are one cause - PdfToWord splits a spanning header/footer into a left piece and a right piece at the column cut, so the reorder puts them on different .t |
+| 16:52 | **failed** | 0/244 | attempt 3 (both named blockers fixed: cw from page weighted median x0.6 = 3.60, trigger on the SPACE GLYPH). It works on the document that named the defect - 406_passport OF 11->27 (expected 27), INDIA 11->32 (expected 33) - and the gate says improved 0 / regressed 213 of 244. ROOT CAUSE: the .txt's |
 
 ## Why nothing moved, in this run's own words
 
-> No engine change was kept because the commit gate has two refusals and only one of them was the
-> engine's. The first - "ENGINE CHANGED (txt): table measured on 6d0837da, the tree is ef0f3dc7" - was
-> unsatisfiable: I re-converted all 244 documents on the tree's engine, re-scored them in 36 s, and
-> `--report` said "244 scored | 244 unchanged", so `--apply` wrote a byte-identical RANKING-TXT.csv and
-> `--stamp` still refused because the table's last COMMIT predated the engine's last change. A
-> measurement that agrees with the table could never be seen by the gate. Fixed in regress.py by
-> reading STATE-TXT.json, the record restamp_txt.py --apply already writes, and falsified twice (bogus
-> engine -> REFUSED, real engine -> stamped).
->
-> Clearing that exposed the second refusal, and it is real: the carrier mark (04 Dec 14:47) predates
-> three PdfToWord.java commits (04 Dec 17:19, 04 Dec 23:13, 05 Dec 03:41), and today's corpus carries
-> +51 w:drawing, +44 w:before-any, +9 w:spacing-letter. The leg that checks this only runs when a
-> corpus exists, so it was SKIPPED on every run that actually moved PdfToWord and fired only now, on a
-> run that changed no docx byte. It cannot name the document that gained them because the mark stores
-> totals, not per-document counts - that is the work the next run must do before any engine change can
-> land again.
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ### The run before this one said
 
+> Both queue items were built, converted over all 244 documents and A/B'd against the HEAD engine
+> converted in the same hour - and both were refuted by their own numbers.
+>
+> **The column reorder.** The shipped patch fixes the two documents it was built for (`journal-2col`
+> first twelve indents 9,57,9,57 -> 9,9,9,9; `66_two_col` 10,57 -> 10,10) and makes ten others worse:
+> improved 0, regressed 10. A line cap - `rightLines > 0.6 * leftLineCount` -> natural - blocks the five
+> non-column pages (form 1.20x, brochure 1.81x, three-column 1.21x, two-column 1.00x, newspaper 0.72x)
+> and takes it to 7 with no new one, improved still 0. The seven left have two causes and neither is a
+> threshold. First: `PdfToWord` splits a spanning header or footer into a left piece and a right piece at
+> the column cut, so the reorder puts one drawn line on two .txt lines - journal's header at y=54.2,
+> 66's footer, 61, annual-review, one or two rows each. Second: the gate's row metric counts a two-column
+> page's interleaved rows as broken in BOTH engines, so the twelve rows the patch repairs were never
+> counted as repairable - `improved 0` is the metric, not a tuning failure. `Para.boxes` is empty
+> (n=0 reach=0 on all eight documents), so the obvious extent-based spanning test cannot run.
+>
+> **Word placement.** Both named blockers were fixed - the cell now comes from the page's weighted
+> dominant size (3.60, not the first line's 6.0) and the word boundary is the SPACE GLYPH, not a gap
+> that measures 0.0 on every pair. It lands the columns for the first time in six attempts:
+> `406_passport_mrz_page` OF 11 -> 27 (expected 27), INDIA 11 -> 32 (expected 33). And the format refuses
+> it: the .txt's column separator IS two or more spaces, so padding a word to its page column turns every
+> justified line into a fake table row - `table-with-merged-cells` line 1 goes from
+> "BLUE HARBOUR LOGISTICS PVT. LTD." to "BLUE    HARBOUR       LOGISTICS      PVT.  LTD." - improved 0,
+> regressed 213 of 244. Six attempts, one cause: in this format horizontal position and column
+> separation are the same bytes, and that is a format decision, not a writer patch.
+>
+> Both engine changes were reverted to HEAD before committing. What landed is the measurement.
 >
 >
+> **Two arms of one hypothesis, both measured in Google, both refuted.**
 >
+> `18_displacement` is worth 52.9 clean documents. Pending item 2,
+> `18-WHOLE-ROW-CHARGE-0CXE2G04878RY9AA-05DEC-agent.md`, shipped a diff for the 27 Nov whole-row charge
+> and no after-state in any renderer. This run built it and scored 15 documents in Google with
+> `probe-docx.sh`.
 >
+> | arm | what changed | result in Google |
+> |:--|:--|:--|
+> | A | the finding's diff: the row deficit paid as a trailing empty paragraph | 74_balance_sheet_indented_subitems **41/42 -> 42/42 PASS**; 362_price_list_dense **42/42 -> 41/42 FAIL 18**; 13 unchanged |
+> | B | no new paragraph; skip the rule where the page placed the cell (`&& !cellPlaced`) | 74 **PASS**, 362 **FAIL 18**, bus-timetable and price-list still FAIL |
 >
+> One document gained, one lost, in each arm: net zero clean and a Google regression, so no engine
+> change was committed and the tree is clean.
 >
+> What it settles: the whole-row charge is **load-bearing**. The finding's premise (it fires even when
+> the page placed the cell) is true, and relaxing it there is exactly what breaks
+> `362_price_list_dense`. The 892 fired cells are not the defect population. The discriminating pair is
+> 74 (`n_out` 15) against 362 (`n_out` 0); a candidate must hold both.
 >
+> Arm B existed to remove arm A's confound (a new paragraph in every cell) and reproduced arm A's
+> result without it, so the mechanism is now localised to one boolean, `cellPlaced`. Next attempt: gate
+> the charge on the finding's own per-cell `err` over the 1.5 pt floor instead of a global boolean -
+> four probes, four minutes, acceptance test **74 PASS and 362 PASS in one run**.
 >
-> Three measurements, and the first one is why no patch landed.
+> The cost that shaped the run: the first sub-agent ran **inline for 27 minutes** and returned a
+> partial with no after-numbers (40 of 243 documents scored). That is the recorded obstacle -
+> delegation is synchronous in an unattended slot - and it is why the second agent was registered and
+> not deployed. One agent of two; the number is 27 minutes.
 >
-> **1. The gate's one regression is the engine, not the baseline artifact the last commit called it.**
-> `regress.py --check` refuses every commit today on `price-list-2col-dense-right-aligned`, `t13` going
-> pass -> fail. Commit `67c9e5dc` calls it "one baseline artifact left". A 2x2 experiment separates the
-> ruler from the output: baseline engine + old ruler **PASS**, baseline engine + current ruler **PASS**,
-> HEAD engine + old ruler **FAIL**, HEAD engine + current ruler **FAIL**. Changing the ruler never moves
-> the verdict; changing the output moves it in both. It is a real regression from the row-format rewrite
-> `b8447c4a`, and the baseline row is correct. Method and all four cells in
-> `FINDINGS/TXT-T13-IS-AN-ENGINE-REGRESSION-NOT-A-BASELINE-ARTIFACT-05DEC-fixer.md`. **This is why the
-> 4 `[unlanded-finding]` patches could not land: the gate that refuses them is this row.**
->
-> **2. Eight of the 71 "clean" documents are clean because 32 of their 41 checks compared nothing.**
-> The eight image-only documents have no text layer, so `04_chars_missing`, `18_displacement`,
-> `23_line_pitch`, `25`-`28`, `34a/b/c` and 22 others pass on an empty denominator. `41/41 passed` is 32
-> empty comparisons plus 6 real ones. Across the corpus this is the instrument's normal state, not its
-> edge case: `40_link_targets`, `52_outline` and `60_text_column_right_edge` each passed comparing
-> nothing on **235 of the 236** scored documents, and the median document carries 16 vacuous passes. Census in
-> `FINDINGS/VACUA-01-VACUOUS-PASS-CENSUS-236-OF-236-05DEC-fixer.md`.
->
-> **3. All eight `[txt-unmeasured]` documents are engine defects, not unmeasurable rows.** Each is one
-> page, one full-page image, 0 fonts, 0 text characters; OCR at 300 DPI recovers 272-658 characters at
-> 0.95-0.98 confidence. `TxtWriter` keeps only text blocks (`TxtWriter.java:152`), so the engine writes a
-> 0-byte `.txt`. The remedy is not "OCR, then re-measure": `applicable` is computed from the SOURCE PDF,
-> so OCR written into the `.txt` still scores 0/12 - the OCR has to reach the source side. Verdicts in
-> `FINDINGS/TXT-A-01-SCAN-8-ARE-ENGINE-DEFECTS-05DEC-fixer.md`.
-
-Accounts share 14% of their significant words - a different account (the cut is 50%).
+> Accounts share 7% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2.5 h ago** |
+| Measured | **4.6 h ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **220** (93.2%) |
 | Failing at least one check | **16** |
@@ -111,20 +127,17 @@ Accounts share 14% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dA-03` | 13 documents fail ONLY 18_displacement (52.9 clean d | 14:27 | - | - |
-| `txt-B-01` | the txt table is stamped on engine 6d0837da and the  | 14:27 | 14:50 | 23 min |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 14:25 → running · 26 min |
+| Slot window | 16:24 → running · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 23 |
-| Longest silence | **12.8 min** — from 14:27:56, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
+| Tool beats | 24 |
+| Longest silence | **21.8 min** — from 16:29:56, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -132,9 +145,18 @@ Accounts share 14% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **22 min** | `####################` |
-| report - the report and the chain | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| build - compiling the engine | **3 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **22 min** | `###############` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| report - the report and the chain | **3 min** | `##` |
+| other - not attributed to a tool | **1 min** | `#` |
+
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+
+- `t01: restamp_txt --run over 243 docs (patched verifier)`
+- `t01: 5 newly clean, 0 failing; applying`
+- `t01_word_accuracy -> kept`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -147,7 +169,7 @@ Accounts share 14% of their significant words - a different account (the cut is 
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 107 item(s) you can close - run pending.py and take them in its order before the class below. gate: give GOOGLE-SAFE-MARK.json per-document carrier counts, then attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three PdfToWord commits (5f025c38, f4fc9555, 2f2def0e) added after the 04 Dec mark - no commit can pass until it is attributed or fixed
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 110 item(s) you can close - run pending.py and take them in its order before the class below. gate: give GOOGLE-SAFE-MARK.json per-document carrier counts, then attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three PdfToWord commits (5f025c38, f4fc9555, 2f2def0e) added after the 04 Dec mark - no commit can pass until it is attributed or fixed
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
