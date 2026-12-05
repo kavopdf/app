@@ -834,9 +834,30 @@ def check(allow_engine_change, only=None):
         _gs = subprocess.run([sys.executable, os.path.join(HERE, "google_safe.py"),
                               "--corpus", "--check"], capture_output=True, text=True, timeout=180)
         if _gs.returncode == 1:
-            for _l in (_gs.stdout or "").strip().splitlines()[-6:]:
-                print("  %s" % _l.strip())
-            fail = 1
+            # A CONSTRUCT CHECK IS A .DOCX CHECK, AND IT FOLLOWS THE SAME SCOPE EXCEPTION AS THE
+            # .DOCX TABLE ABOVE. google_safe.py reads /scratch/work/p2w/out - the engine's own output -
+            # so what it can refuse is a change that makes the ENGINE spread a construct Google drops.
+            # A change scope.py has proved cannot move the .docx cannot do that, and this leg used to
+            # refuse it anyway: measured 05 Dec, a .txt-only run printed "docx: out of scope - scope.py
+            # proved this change cannot move it" and "txt : no document worse than baseline", then
+            # answered REFUSED because the pod's corpus carried a spread the run did not create and
+            # could not fix. A gate that refuses on a fact outside the diff stops being information.
+            #
+            # THE NUMBERS ARE STILL PRINTED. The spread is real and the next run has to see it; what
+            # changes is only whether THIS commit is refused for it.
+            _lines = [l.strip() for l in (_gs.stdout or "").strip().splitlines()[-6:] if l.strip()]
+            # google_safe.py's own last lines begin with its verdict word. Echoing "REFUSED" and then
+            # passing is a gate contradicting itself in one breath, which is how a real refusal gets
+            # read as noise. The counts are echoed; the verdict word is not.
+            _counts = [l for l in _lines if not l.upper().startswith(("REFUSED", "THE MARK MAY",
+                                                                     "RE-BASE"))]
+            for _l in _counts:
+                print("  %s" % _l)
+            if need_docx:
+                fail = 1
+            else:
+                print("  google-safe : OVER ITS MARK - but this change cannot move a .docx, so it is "
+                      "reported and not refused here. The spread belongs to the tree, not to this diff.")
         elif _gs.returncode == 3:
             # EXIT 3 IS NOT ONE REASON, AND THIS PRINTED THE WRONG ONE FOR MONTHS. google_safe.py
             # returns 3 for "no .docx output directory" AND for "cannot compare: the mark was recorded

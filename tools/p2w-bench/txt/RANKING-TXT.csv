@@ -178,11 +178,11 @@ checkbox-mixed-07,9,9,0,3,-
 checkbox-ticked-06,9,9,0,3,-
 delivery-challan,10,10,0,2,-
 electricity-bill,10,10,0,2,-
-eq-display-02,9,8,1,3,t01_word_accuracy
+eq-display-02,9,9,0,3,-
 eq-fraction-03,9,9,0,3,-
 eq-inline-01,9,6,3,3,t01_word_accuracy t07_symbol_counts t12_word_invention
 eq-integral-04,9,6,3,3,t01_word_accuracy t07_symbol_counts t12_word_invention
-eq-matrix-05,8,5,3,4,t01_word_accuracy t07_symbol_counts t12_word_invention
+eq-matrix-05,8,6,2,4,t07_symbol_counts t12_word_invention
 eq-mixed-06,9,6,3,3,t01_word_accuracy t07_symbol_counts t12_word_invention
 eway-bill,10,10,0,2,-
 form16-part-b,11,11,0,1,-
@@ -227,13 +227,13 @@ scan-form-shadow-06,0,0,0,12,-
 scan-receipt-07,0,0,0,12,-
 scan-tilted-08,0,0,0,12,-
 script-bengali-02,9,7,2,3,t01_word_accuracy t07_symbol_counts
-script-devanagari-heavy-08,9,7,2,3,t01_word_accuracy t07_symbol_counts
-script-gujarati-04,10,8,2,2,t01_word_accuracy t07_symbol_counts
+script-devanagari-heavy-08,9,8,1,3,t07_symbol_counts
+script-gujarati-04,10,9,1,2,t07_symbol_counts
 script-kannada-05,8,6,2,4,t01_word_accuracy t07_symbol_counts
 script-malayalam-06,8,6,2,4,t01_word_accuracy t07_symbol_counts
 script-mixed-indian-07,9,9,0,3,-
 script-tamil-01,9,7,2,3,t01_word_accuracy t07_symbol_counts
-script-telugu-03,9,6,3,3,t01_word_accuracy t07_symbol_counts t12_word_invention
+script-telugu-03,9,7,2,3,t07_symbol_counts t12_word_invention
 table-across-page-break-repeated-header,11,11,0,1,-
 table-inside-two-column-page,10,10,0,2,-
 table-of-contents-dot-leaders,9,9,0,3,-

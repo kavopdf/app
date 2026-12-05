@@ -6658,3 +6658,36 @@
 {"t": 1796470127.930567, "ist": "16:58:47", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796470128.3167427, "ist": "16:58:48", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796470134.2314193, "ist": "16:58:54", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796471371.2613385, "ist": "17:19:31", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 228 converted"}
+{"t": 1796471416.1414318, "ist": "17:20:16", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 228 converted"}
+{"t": 1796471418.041005, "ist": "17:20:18", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 228 converted"}
+{"t": 1796471420.0390623, "ist": "17:20:20", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 228 converted"}
+{"t": 1796471476.1486824, "ist": "17:21:16", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 50 of 228 converted"}
+{"t": 1796471478.8271906, "ist": "17:21:18", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 60 of 228 converted"}
+{"t": 1796471481.5245852, "ist": "17:21:21", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 70 of 228 converted"}
+{"t": 1796471484.0222263, "ist": "17:21:24", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 80 of 228 converted"}
+{"t": 1796471486.7499275, "ist": "17:21:26", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 90 of 228 converted"}
+{"t": 1796471607.63227, "ist": "17:23:27", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796471610.878747, "ist": "17:23:30", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796471612.7638128, "ist": "17:23:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796471627.5168374, "ist": "17:23:47", "ev": "beat", "d": "relay: hooks installed, running pod-prep"}
+{"t": 1796471633.7003722, "ist": "17:23:53", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796471664.125515, "ist": "17:24:24", "ev": "beat", "d": "relay: pod-prep (corpus+jdk+engine), 290s slice"}
+{"t": 1796471719.3216643, "ist": "17:25:19", "ev": "beat", "d": "corpus-slice: 10 of 81 converted"}
+{"t": 1796471829.4556394, "ist": "17:27:09", "ev": "beat", "d": "corpus-slice: 20 of 81 converted"}
+{"t": 1796471831.1722116, "ist": "17:27:11", "ev": "beat", "d": "corpus-slice: 30 of 81 converted"}
+{"t": 1796471832.4291067, "ist": "17:27:12", "ev": "beat", "d": "corpus-slice: 40 of 81 converted"}
+{"t": 1796471833.74888, "ist": "17:27:13", "ev": "beat", "d": "corpus-slice: 50 of 81 converted"}
+{"t": 1796471843.0670028, "ist": "17:27:23", "ev": "beat", "d": "corpus-slice: 60 of 81 converted"}
+{"t": 1796471843.589325, "ist": "17:27:23", "ev": "beat", "d": "corpus-slice: 70 of 81 converted"}
+{"t": 1796471847.2490923, "ist": "17:27:27", "ev": "beat", "d": "corpus-slice: 80 of 81 converted"}
+{"t": 1796471847.4343748, "ist": "17:27:27", "ev": "beat", "d": "corpus-slice: 81 of 81 converted"}
+{"t": 1796471890.7951546, "ist": "17:28:10", "ev": "beat", "d": "relay: gates read, picking class"}
+{"t": 1796471891.3234901, "ist": "17:28:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796471896.0930393, "ist": "17:28:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796471900.0518987, "ist": "17:28:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796471904.4892378, "ist": "17:28:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796471908.8839276, "ist": "17:28:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796471983.9301424, "ist": "17:29:43", "ev": "beat", "d": "relay: converting the 1 artefact-less doc (416)"}
+{"t": 1796471997.338299, "ist": "17:29:57", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796472001.52665, "ist": "17:30:01", "ev": "beat", "d": "relay: restamp_txt --run (score 416)"}

@@ -350,6 +350,10 @@ def apply():
             w.writerows(rows)
         os.replace(tmp, path)
         print("  wrote %s (%d rows)" % (tag, len(rows)))
+    # ONE DEFINITION OF CLEAN, AND IT IS THE ONE THAT IS PRINTED. Computed here, before the state
+    # write, so a failure inside that write cannot leave the print below without its numbers.
+    _clean = sum(1 for r in rows if r["failed"] == 0 and r["applicable"] > 0)
+    _nm = sum(1 for r in rows if r["applicable"] == 0)
     # THE ENGINE THIS MEASUREMENT WAS TAKEN WITH. Without it the .txt state could not say whether
     # its numbers belong to the tree, and round.py's release guard could never see a .txt change as
     # measured - the .docx state names its engine, so the fallback to the ledger was never reached.
@@ -362,11 +366,26 @@ def apply():
                 st = json.load(open(st_path, encoding="utf-8"))
             except Exception:
                 st = {}
+        # THE STATE FILE USED TO DISAGREE WITH THIS TOOL'S OWN OUTPUT. It wrote
+        # `clean = sum(1 for r in rows if r["failed"] == 0)` while printing the honest split, so a
+        # document with `applicable == 0` - one no check could judge - was counted as one that passed
+        # everything. Measured 05 Dec: the file said clean 229 / 93.9% while the same process printed
+        # "221 of 244 clean (90.6%), 8 not measured". The difference was the eight image-only scans.
+        # `failed == 0` is TRUE when nothing ran; that is the false pass this whole file exists to
+        # refuse. Both now read the one pair computed above.
         st["engine"] = eng
         st["scored"] = len(rows)
-        st["clean"] = sum(1 for r in rows if r["failed"] == 0)
-        st["failing"] = len(rows) - st["clean"]
-        st["pct"] = round(100.0 * st["clean"] / len(rows), 1) if rows else 0.0
+        st["clean"] = _clean
+        st["not_measured"] = _nm
+        st["failing"] = len(rows) - _clean - _nm
+        st["pct"] = round(100.0 * _clean / len(rows), 1) if rows else 0.0
+        # THE INHERITED `note` CARRIED HARD-CODED NUMBERS. It is loaded from the previous file and was
+        # never rewritten, so it went on describing "220 clean, 16 failing" whatever this run measured.
+        # A note that quotes figures is a figure; it has to be produced, not remembered.
+        st["note"] = ("counted from RANKING-TXT.csv: %d rows, %d zero-applicable (not_measured), "
+                      "%d clean, %d failing. Written by restamp_txt.py --apply; a document whose "
+                      "applicable count is 0 is not counted clean, because failed==0 is true when "
+                      "nothing ran." % (len(rows), _nm, _clean, len(rows) - _clean - _nm))
         json.dump(st, open(st_path, "w", encoding="utf-8"), indent=1)
         print("  wrote STATE-TXT.json (engine %s)" % eng)
     except Exception as e:
@@ -376,8 +395,7 @@ def apply():
     # per-document line said "0/12 applicable ... NOT MEASURED". Measured 05 Dec: this line printed
     # "227 of 244 clean" when the honest split was 219 clean + 8 not measured. A clean count that
     # absorbs the unmeasured is the same false pass one level up.
-    clean = sum(1 for r in rows if r["failed"] == 0 and r["applicable"] > 0)
-    not_measured = sum(1 for r in rows if r["applicable"] == 0)
+    clean, not_measured = _clean, _nm
     print("  %d of %d clean (%.1f%%), %d not measured"
           % (clean, len(rows), 100.0 * clean / len(rows), not_measured))
     return 0

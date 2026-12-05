@@ -131,14 +131,25 @@ def missing():
         # slices belong to. Nothing decides anything from it any more; the keys do.
         cc._write_progress(eng)
     out = []
-    _exempt = _docx_exempt()
     for f in sorted(os.listdir(d)):
         if not f.endswith(".pdf"):
             continue
         stem = f[:-4]
         src = os.path.join(d, f)
-        if stem in _exempt:
-            continue
+        # EXEMPT.json EXEMPTS A DOCUMENT FROM MEASUREMENT, NOT FROM PRODUCTION.
+        #
+        # This skipped an exempt document entirely, so it was never converted - and the exemption is
+        # about the .docx COMPARISON (416_many_tiny_pages needs three chunked 290 s calls to score),
+        # not about whether a .docx and a .txt can be produced. They can: ConvertAll converts it in
+        # 10 s. Measured 05 Dec on a cold pod: --status printed "converted 244, to go 0" while the
+        # out directory held 243 pairs, and restamp_txt.py --apply refused the WHOLE corpus with
+        # "416_many_tiny_pages errored (missing pdf or txt)" - one phantom record, from a progress
+        # claim that had no artefact behind it, blocking every .txt publication.
+        #
+        # corpus-convert.build() converts every PDF in the corpus directory and never consults this
+        # file, so the slicer and the builder were answering two different questions about what "done"
+        # means. The slicer now asks the builder's question. An exempt document that genuinely cannot
+        # be converted belongs in EXEMPT.json's own reason, not in a silent skip here.
         if cc.doc_fresh(stem, src, eng):
             continue
         if cc.adopt_legacy(stem, src, eng, _prog, _since):

@@ -1,8 +1,10 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
-  "fixer_engine_at_claim": "f4fc9555",
-  "fixer_last_beat": 1796469816.8801947,
+  "fixer_doing": "relay: restamp_txt --run (score 416)",
+  "fixer_doing_since": 1796472001.5270615,
+  "fixer_engine_at_claim": "1c39a802",
+  "fixer_last_beat": 1796472001.527062,
   "fixer_started": 1796471504.2572618,
   "history": [
     {
