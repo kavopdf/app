@@ -1,6 +1,6 @@
 {
  "18_displacement": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -26,18 +26,34 @@
     "outcome": "error",
     "reason": "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) a",
     "total": null
+   },
+   {
+    "at": "2026-12-05 18:50",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "TxtWriter: line ab page se badi nahi ho sakti - 1,858 chars se 596"
+    },
+    "completed": 0,
+    "moved": 8,
+    "outcome": "lead",
+    "reason": "whole-row charge paid below the baseline (agent 0CXE2G04878RY9AA's diff) measured before/after on 12 documents: 8 improved, 4 unchanged to 2dp, 0 worse; not landed because regress.py --check needs a ~",
+    "total": 12
    }
   ],
   "last": null,
   "last_engine": "1c39a802",
+  "last_moved": 8,
+  "last_total": 12,
   "outcomes": [
    "lead",
-   "error"
+   "error",
+   "lead"
   ],
-  "reason": "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
+  "reason": "whole-row charge paid below the baseline (agent 0CXE2G04878RY9AA's diff) measured before/after on 12 documents: 8 improved, 4 unchanged to 2dp, 0 worse; not landed because regress.py --check needs a ~43 min corpus pass and ratchet.py is blocked by a 59-vs-46 check-store drift recorded in BLOCKERS.md",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
-   "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md"
+   "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
+   "whole-row charge paid below the baseline (agent 0CXE2G04878RY9AA's diff) measured before/after on 12 documents: 8 improved, 4 unchanged to 2dp, 0 worse; not landed because regress.py --check needs a ~43 min corpus pass and ratchet.py is blocked by a 59-vs-46 check-store drift recorded in BLOCKERS.md"
   ],
   "requeues": 0,
   "status": "OPEN"
@@ -48,7 +64,7 @@
   "state": "open"
  },
  "TXT_COLUMN_REORDER": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -61,9 +77,9 @@
     },
     "completed": 244,
     "moved": 0,
-    "total": 244,
     "outcome": "failed",
-    "reason": "patch applies clean and fixes the 2 target docs (journal 9,57,9,57 -> 9,9,9,9; 66 10,57 -> 10,10) but full-corpus A/B vs HEAD engine: improved 0, regressed 10 - 48_form 19/19->5/19, 63_three_col 10/16->0/16, 17_three_col 12/19->7/19, legal-pleading 9/56->7/56, newspaper 22/41->20/41, journal 45/57->44/57, 66 13/21->11/21, 61 20/29->19/29, 54 6/17->5/17, annual-review 26/34->24/34. Cause: rightIsProse true on forms/brochures; the 10-right-line floor does not separate them."
+    "reason": "patch applies clean and fixes the 2 target docs (journal 9,57,9,57 -> 9,9,9,9; 66 10,57 -> 10,10) but full-corpus A/B vs HEAD engine: improved 0, regressed 10 - 48_form 19/19->5/19, 63_three_col 10/16->0/16, 17_three_col 12/19->7/19, legal-pleading 9/56->7/56, newspaper 22/41->20/41, journal 45/57->44/57, 66 13/21->11/21, 61 20/29->19/29, 54 6/17->5/17, annual-review 26/34->24/34. Cause: rightIsProse true on forms/brochures; the 10-right-line floor does not separate them.",
+    "total": 244
    },
    {
     "at": "2026-12-05 16:38",
@@ -75,20 +91,38 @@
     },
     "completed": 244,
     "moved": 0,
-    "total": 244,
     "outcome": "failed",
-    "reason": "cap blocks the 5 non-column pages (48_form 1.20x, 63 1.81x, 17 1.21x, 54 1.00x, newspaper 0.72x): regressed 10 -> 7, improved still 0. Remaining 4 are one cause - PdfToWord splits a spanning header/footer into a left piece and a right piece at the column cut, so the reorder puts them on different .txt lines (journal y=54.2 header, 66 footer, 61, annual-review; 1-2 rows each). Remaining 3 (27, 55, 67) lose judged t02/t08 pairs because the columns stop interleaving - the intended change, counted as a regression. Also measured dead: Para.boxes is empty (n=0 reach=0 on all 8 docs) so an extent-based spanning test cannot run."
+    "reason": "cap blocks the 5 non-column pages (48_form 1.20x, 63 1.81x, 17 1.21x, 54 1.00x, newspaper 0.72x): regressed 10 -> 7, improved still 0. Remaining 4 are one cause - PdfToWord splits a spanning header/footer into a left piece and a right piece at the column cut, so the reorder puts them on different .txt lines (journal y=54.2 header, 66 footer, 61, annual-review; 1-2 rows each). Remaining 3 (27, 55, 67) lose judged t02/t08 pairs because the columns stop interleaving - the intended change, counted as a regression. Also measured dead: Para.boxes is empty (n=0 reach=0 on all 8 docs) so an extent-based spanning test cannot run.",
+    "total": 244
+   },
+   {
+    "at": "2026-12-05 18:55",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "reverted to ef0f3dc7"
+    },
+    "completed": 244,
+    "moved": 0,
+    "outcome": "refuted",
+    "reason": "structure: t16 12->7, fails 37->33, 7 docs changed, 0 newly failing. position: all 7 changed docs 1-2 words worse (measured by the 16:25 A/B). Not landed.",
+    "total": 244
    }
   ],
-  "last": "failed",
+  "last": "refuted-on-position",
+  "last_attempt": "2026-12-05T13:35Z",
   "last_engine": "cabd75c5",
   "outcomes": [
    "failed"
   ],
-  "reason": "NOT LANDED. The reorder is correct on its 2 target documents but the full-corpus A/B is improved 0 / regressed 7 even with an added line cap. Two structural blockers, both measured: (a) a spanning header/footer is split upstream by PdfToWord at the column cut, so it reaches the .txt as two lines - 4 docs, 1-2 rows each; (b) the txt gate's row metric counts a two-column page's interleaved rows as broken in BOTH engines, so the fix moves no count - 'improved 0' is the metric, not a threshold. 3 more docs shrink their t02/t08 population when the interleave is removed. See FINDINGS/TXT-COLUMN-FIX-CANNOT-LAND-05DEC-fixer.md",
+  "reason": "Third attempt (05 Dec, fixer run 17:58): applied the 5-defect patch AND added a rightHasOwnGutter guard. Full 244-doc rebuild on the patched engine: structure fails 37->33, t16_columns 12->7, t15/t17/t18 unchanged at 22/5/2; 5 t16 fixed (66_two_col, 61_two_col_abstract, 54_two_column_body, annual-review-2col, journal-2col); 7 docs changed, 237 byte-identical; 09_stamp and 361_catalogue unchanged; no doc newly fails any structure check; regress.py --check PASS. NOT LANDED anyway: the two full-corpus positional A/Bs recorded above (16:25 and 16:38) show every document this patch changes scores WORSE on word position (journal 45/57->44/57, 66 13/21->11/21, 61 20/29->19/29, 54 6/17->5/17, annual-review 26/34->24/34, legal-pleading 9/56->7/56, newspaper 22/41->20/41). My guard removes 3 of their 10 regressions (48_form, 63, 17 now byte-identical to HEAD), so 7 remain and all 7 are worse on the positional metric while being better on t16. t16 is one of four checks; the positional metric is the one Google compares. Engine reverted, corpus re-converted on ef0f3dc7, stamp restored, gate PASS.",
   "reasons": [
    "NOT LANDED. The reorder is correct on its 2 target documents but the full-corpus A/B is improved 0 / regressed 7 even with an added line cap. Two structural blockers, both measured: (a) a spanning header/footer is split upstream by PdfToWord at the column cut, so it reaches the .txt as two lines - 4 docs, 1-2 rows each; (b) the txt gate's row metric counts a two-column page's interleaved rows as broken in BOTH engines, so the fix moves no count - 'improved 0' is the metric, not a threshold. 3 more docs shrink their t02/t08 population when the interleave is removed. See FINDINGS/TXT-COLUMN-FIX-CANNOT-LAND-05DEC-fixer.md"
-  ]
+  ],
+  "state": "skipped",
+  "why": "reached 3 attempts without closing",
+  "skipped": false,
+  "solved": false,
+  "outcome": "refuted"
  },
  "TXT_WORD_PLACEMENT": {
   "attempts": 1,
@@ -104,9 +138,9 @@
     },
     "completed": 244,
     "moved": 0,
-    "total": 244,
     "outcome": "failed",
-    "reason": "attempt 3 (both named blockers fixed: cw from page weighted median x0.6 = 3.60, trigger on the SPACE GLYPH). It works on the document that named the defect - 406_passport OF 11->27 (expected 27), INDIA 11->32 (expected 33) - and the gate says improved 0 / regressed 213 of 244. ROOT CAUSE: the .txt's column separator IS two or more spaces (gate_metrics.py SEP=r'(?: {2,})'), so padding a word to its page column turns every justified or letter-spaced line into a fake table row - measured on table-with-merged-cells line 1, 'BLUE HARBOUR LOGISTICS PVT. LTD.' becomes 'BLUE    HARBOUR       LOGISTICS      PVT.  LTD.'. Position cannot be expressed in this format without also meaning 'new column'. Six attempts, one cause; the fix is a format decision (tab or fixed-width convention), not a writer patch."
+    "reason": "attempt 3 (both named blockers fixed: cw from page weighted median x0.6 = 3.60, trigger on the SPACE GLYPH). It works on the document that named the defect - 406_passport OF 11->27 (expected 27), INDIA 11->32 (expected 33) - and the gate says improved 0 / regressed 213 of 244. ROOT CAUSE: the .txt's column separator IS two or more spaces (gate_metrics.py SEP=r'(?: {2,})'), so padding a word to its page column turns every justified or letter-spaced line into a fake table row - measured on table-with-merged-cells line 1, 'BLUE HARBOUR LOGISTICS PVT. LTD.' becomes 'BLUE    HARBOUR       LOGISTICS      PVT.  LTD.'. Position cannot be expressed in this format without also meaning 'new column'. Six attempts, one cause; the fix is a format decision (tab or fixed-width convention), not a writer patch.",
+    "total": 244
    }
   ],
   "last": "failed",
@@ -118,5 +152,96 @@
   "reasons": [
    "attempt 3 (both named blockers fixed: cw from page weighted median x0.6 = 3.60, trigger on the SPACE GLYPH). It works on the document that named the defect - 406_passport OF 11->27 (expected 27), INDIA 11->32 (expected 33) - and the gate says improved 0 / regressed 213 of 244. ROOT CAUSE: the .txt's column separator IS two or more spaces (gate_metrics.py SEP=r'(?: {2,})'), so padding a word to its page column turns every justified or letter-spaced line into a fake table row - measured on table-with-merged-cells line 1, 'BLUE HARBOUR LOGISTICS PVT. LTD.' becomes 'BLUE    HARBOUR       LOGISTICS      PVT.  LTD.'. Position cannot be expressed in this format without also meaning 'new column'. Six attempts, one cause; the fix is a format decision (tab or fixed-width convention), not a writer patch."
   ]
+ },
+ "content-present-partly-displaced": {
+  "attempts": 3,
+  "history": [
+   {
+    "at": "2026-12-05 19:06",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "claim: baseline takes the slot"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "verify",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "47c43fa",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "verify",
+  "reasons": [
+   "verify"
+  ],
+  "skipped_at": "05 Dec 19:06",
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 3 attempts without closing (skip.py limit)"
+ },
+ "content-present-wholly-displaced": {
+  "attempts": 3,
+  "history": [
+   {
+    "at": "2026-12-05 19:04",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "claim: baseline takes the slot"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "test",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "47c43fa",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "test",
+  "reasons": [
+   "test"
+  ],
+  "skipped_at": "05 Dec 19:04",
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 3 attempts without closing (skip.py limit)"
+ },
+ "t01_word_accuracy": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-05 17:33",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "TxtWriter: line ab page se badi nahi ho sakti - 1,858 chars se 596"
+    },
+    "completed": 1,
+    "moved": 5,
+    "outcome": "kept",
+    "reason": "txt half: corpus-slice.missing() skipped EXEMPT docs, so 416_many_tiny_pages had no .txt artefact and restamp_txt --apply refused all 244 rows; converting it (10 s) let the table publish. 5 rows moved",
+    "total": 244
+   }
+  ],
+  "last": null,
+  "last_engine": "1c39a802",
+  "last_moved": 5,
+  "last_total": 244,
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "txt half: corpus-slice.missing() skipped EXEMPT docs, so 416_many_tiny_pages had no .txt artefact and restamp_txt --apply refused all 244 rows; converting it (10 s) let the table publish. 5 rows moved on t01, eq-display-02 FAIL->PASS. STATE-TXT clean 229->221 (it counted the 8 applicable==0 scans as clean).",
+  "reasons": [
+   "txt half: corpus-slice.missing() skipped EXEMPT docs, so 416_many_tiny_pages had no .txt artefact and restamp_txt --apply refused all 244 rows; converting it (10 s) let the table publish. 5 rows moved on t01, eq-display-02 FAIL->PASS. STATE-TXT clean 229->221 (it counted the 8 applicable==0 scans as clean)."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
  }
 }

@@ -500,3 +500,4 @@
 {"at": "2026-12-05 16:06", "attempt": 2, "class": "18_displacement", "outcome": "error", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-05 16:54", "attempt": 1, "class": "t01_word_accuracy", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-05 17:33", "attempt": 1, "class": "t01_word_accuracy", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-05 20:28", "attempt": 4, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}

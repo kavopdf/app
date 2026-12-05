@@ -30,7 +30,7 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 109 item(s) you can close - run pending.py and take them in its order before the class below. gate: give GOOGLE-SAFE-MARK.json per-document carrier counts, then attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three PdfToWord commits (5f025c38, f4fc9555, 2f2def0e) added after the 04 Dec mark - no commit can pass until it is attributed or fixed
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 110 item(s) you can close - run pending.py and take them in its order before the class below. gate: give GOOGLE-SAFE-MARK.json per-document carrier counts, then attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three PdfToWord commits (5f025c38, f4fc9555, 2f2def0e) added after the 04 Dec mark - no commit can pass until it is attributed or fixed
 
 ## Agents deployed and not yet accounted for
 
@@ -66,9 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `02:25` agent deployed: One-check clusters: 36 docs fail exactly one check; 18_displacement holds 25 store-wide and 16 on the current engine, the only cluster with a measured Google 42/42 (6 docs); 61_blank_not_filled needs only a re-collect; do not open 60 or 47 /  - 
-- `02:25` agent deployed: Txt regressions: all five rows measured; one guard TxtWriter.java:802 'if (col <= end) col = end + 1' produces the three t13 rows and is load-bearing, the fix needs per-cell right edges not a threshold; t12 is the widget /AP state text /  - 
-- `02:40` attempt 5 on t02_position -> kept (4/244 moved)
 - `02:40` attempt 27 on t12_word_invention -> kept (1/244 moved)
 - `02:41` agent deployed: rc2 / A - find the exception behind error:rc2 on 600_reviewed_invoice_with_annotations and
 - `02:41` agent deployed: t13 / A - fix t13_amount_columns on three documents with the page's own per-cell right edg
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `16:06` attempt 2 on 18_displacement -> error
 - `16:48` agent deployed: stage0 / A - per-document share5 diff vs RANKING-BASELINE: 243 compared, 52 better, 107 same,
 - `17:33` attempt 1 on t01_word_accuracy -> kept (5/244 moved)
+- `18:52` attempt 3 on 18_displacement -> lead (8/12 moved)
+- `19:04` attempt 3 on content-present-wholly-displaced -> reverted
+- `20:28` attempt 4 on 18_displacement -> lead (0/1 moved)
 
 ## Where the rest of the state lives
 

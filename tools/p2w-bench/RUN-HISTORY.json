@@ -1,17 +1,5 @@
 [
  {
-  "started": "13:12",
-  "started_ts": 1796283735.7843223,
-  "ended": "(never)",
-  "ended_ts": 1796283738.931024,
-  "attempts": 0,
-  "kept": 0,
-  "agents": [],
-  "docs_improved": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat"
- },
- {
   "agents": [],
   "attempts": 2,
   "class": "60_text_column_right_edge",
@@ -848,6 +836,18 @@
   "started_ts": 1796473693.0198326,
   "ended": "(never)",
   "ended_ts": 1796473696.0449505,
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat"
+ },
+ {
+  "started": "20:16",
+  "started_ts": 1796481971.3261511,
+  "ended": "(never)",
+  "ended_ts": 1796482076.5235045,
   "attempts": 0,
   "kept": 0,
   "agents": [],

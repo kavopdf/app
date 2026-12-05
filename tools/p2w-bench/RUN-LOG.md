@@ -1,5 +1,3 @@
-| 02 Dec 03:24 | fixer | attempt 60_text_column_right_edge -> lead (0/213 moved) |
-| 02 Dec 03:46 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 02 Dec 04:24 | fixer | slot claimed - fixer running |
 | 02 Dec 05:47 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 02 Dec 05:59 | fixer | slot claimed - fixer running |
@@ -198,3 +196,5 @@
 | 05 Dec 16:54 | fixer | attempt t01_word_accuracy -> kept (5/244 moved) |
 | 05 Dec 17:33 | fixer | attempt t01_word_accuracy -> kept (5/244 moved) |
 | 05 Dec 17:58 | fixer | slot claimed - fixer running |
+| 05 Dec 20:18 | fixer | slot claimed - fixer running |
+| 05 Dec 20:28 | fixer | attempt 18_displacement -> lead (0/1 moved) |
