@@ -1,28 +1,11 @@
 {
- "started_ts": 1796437389.4254174,
- "started": "07:53",
- "window_for_claim": 1796437389.4254174,
+ "started_ts": 1796437868.1775715,
+ "started": "08:01",
+ "window_for_claim": 1796437868.1775715,
  "ended_ts": null,
  "ended": null,
- "attempts": 1,
+ "attempts": 0,
  "kept": 0,
- "agents": [
-  {
-   "id": "6FVPWECFTV83GVP9N314GQK4P5",
-   "class": "46_text_crossing_rule",
-   "angle": "bus-timetable rule crossing",
-   "question": "which rule do the 13 runs cross, and where is it drawn in the render vs the source?",
-   "status": "landed",
-   "finding": "tools/p2w-bench/FINDINGS/46_text_crossing_rule-BUS-RULE-POSITION-020005-fb06.md"
-  },
-  {
-   "id": "5T0WWAKNGZ8TX9PPZ8ZA5ZB040",
-   "class": "59_shape_anchor",
-   "angle": "anchored drawing position",
-   "question": "what is the mechanism by which an anchored shape lands off its source position, and which documents does it explain?",
-   "status": "landed",
-   "finding": "tools/p2w-bench/FINDINGS/59_shape_anchor-ANCHOR-MECHANISM-021332-219d.md"
-  }
- ],
+ "agents": [],
  "docs_improved": 0
 }
