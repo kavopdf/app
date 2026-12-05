@@ -1,0 +1,99 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+index ef7d4421..d31a320c 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
++++ b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+@@ -1298,6 +1298,35 @@ public final class PdfToWord {
+         //
+         // Capped at 4 because that is the widest newspaper grid the block pass is built for
+         // (proseColumns refuses more), and a page that needed five would be a table.
++        // A GUTTER THAT LEAVES A MARKER COLUMN IS NOT A GUTTER.
++        //
++        // `starts` is built by three detectors that each ask "is there a vertical run of white
++        // space here", and none of them asks what is on either side of it. A legal pleading
++        // numbers every line in a 12 pt column at the left margin; a table of contents puts its
++        // page numbers in a 2-character column at the right; a numbered list leaves "1." alone
++        // on one side of the gap. Each of those IS a run of white space, so each was cut - and
++        // the cut tore every row that crossed it into two paragraphs, which the .txt writer
++        // then could not join, because a row assembler only joins what one paragraph holds.
++        //
++        // proseColumns() already holds the right test - a band is a column only if it is
++        // filled with prose - but it runs at the top of this method, before `starts` exists,
++        // so it never sees the cut that is actually made. It is applied to that cut here.
++        //
++        // ONLY A TWO-BAND PAGE IS TESTED. The question is "is the far side of this ONE gutter
++        // a column of markers", and on a page with two gutters the split at one of them puts
++        // two bands on the same side - which is not the question and answers wrongly: measured
++        // on 78_mixed_english_devanagari_line, whose three-band header was rejected and lost
++        // words. A three-band page keeps the cut it had.
++        if (starts.size() == 1
++                && !"false".equals(System.getProperty("p2w.gutterprose", "true"))) {
++            List<Float> kept = new ArrayList<>();
++            for (Float x : starts) if (proseGutter(rawLines, x)) kept.add(x);
++            starts = kept;
++        }
++        // MEASUREMENT SWITCH, not a behaviour: -Dp2w.nocolcut=true answers "what would this page
++        // be if the gutter detector had said one column". It is the before-side of the
++        // counterfactual that separates a split row the cut caused from one it did not.
++        if ("true".equals(System.getProperty("p2w.nocolcut"))) starts.clear();
+         page.columns = starts.isEmpty() ? 1 : Math.min(4, starts.size() + 1);
+         if (page.columns > 1 && !starts.isEmpty()) {
+             float gLo = Float.MAX_VALUE;
+@@ -3636,6 +3665,58 @@ public final class PdfToWord {
+      * band's ink width. Measured on the corpus: the worst false positive has one such line, the
+      * best genuine two-column page has five, most have eight to twenty-three.
+      */
++    /**
++     * True when cutting the page at {@code at} leaves TWO BANDS OF PROSE, one on each side.
++     *
++     * <p>A band is a column only if it holds several lines set to its own measure - the same
++     * rule {@link #proseColumns} applies - and if it is not a column of markers. A legal
++     * pleading's line numbers, a contents page's page numbers and a list's "1." all sit in a
++     * real run of white space and all fail here.
++     *
++     * <p>Measured on the corpus, the bands this rejects hold "1".."5" (legal-pleading-us-01),
++     * "4"/"6"/"11" (table-of-contents-dot-leaders) and "D"/"D"/"M" (the date boxes of
++     * 041122-Account_Opening_Form page 5) - not one letter among them - while every band it
++     * keeps, including the Devanagari one on 78_mixed_english_devanagari_line, is words.
++     */
++    private static boolean proseGutter(List<Line> rawLines, float at) {
++        if (rawLines == null) return true;
++        List<Line> left = new ArrayList<>(), right = new ArrayList<>();
++        for (Line l : rawLines) {
++            if (l.rotated || l.text.trim().isEmpty() || l.right <= l.x) continue;
++            if (l.x < at - 2f && l.right > at + 2f) continue;   // a line spanning the gutter
++            if (l.right <= at + 2f) left.add(l);
++            else if (l.x >= at - 2f) right.add(l);
++        }
++        if (left.size() < 3 || right.size() < 3) return false;
++        if (markerBand(left.size() <= right.size() ? left : right)) return false;
++        float lw = 0f, rw = 0f;
++        for (Line l : left) lw = Math.max(lw, l.right - l.x);
++        for (Line l : right) rw = Math.max(rw, l.right - l.x);
++        if (lw <= 0f || rw <= 0f) return false;
++        // A stub band is one whose longest line is a small share of the other's measure.
++        if (Math.min(lw, rw) < 0.10f * Math.max(lw, rw)) return false;
++        // And each band must really be set to that measure, not merely touched by it.
++        int lq = 0, rq = 0;
++        for (Line l : left) if (l.right - l.x >= lw * 0.5f) lq++;
++        for (Line l : right) if (l.right - l.x >= rw * 0.5f) rq++;
++        return lq >= 3 && rq >= 3;
++    }
++
++    /** True when this band is a column of markers - line numbers, page numbers, list numbers,
++     *  rule fragments - rather than a column of text: at least half its lines carry no letter. */
++    private static boolean markerBand(List<Line> band) {
++        if (band.size() < 3) return false;
++        int noLetter = 0;
++        for (Line l : band) {
++            boolean hasLetter = false;
++            for (int i = 0; i < l.text.length(); i++) {
++                if (Character.isLetter(l.text.charAt(i))) { hasLetter = true; break; }
++            }
++            if (!hasLetter) noLetter++;
++        }
++        return noLetter * 2 >= band.size();
++    }
++
+     private static int proseColumns(List<Line> rawLines, float pageWidth) {
+         if (rawLines == null || rawLines.size() < 6 || pageWidth <= 0f) return 1;
+         float minX = Float.MAX_VALUE, maxX = -Float.MAX_VALUE;
