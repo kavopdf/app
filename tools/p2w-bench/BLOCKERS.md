@@ -1066,3 +1066,51 @@ has to make. The exact calls I would have made, with the ids from HEALTH-BRIEF's
 
 The fix row's age is 0.4 h, so the cron is firing; a paused cron would have shown a much older slot. But
 that is inference from a file, not a read of the platform, and it cannot be confirmed from here.
+
+## 2026-12-05 15:05 IST - watchdog pass: nothing stopped, one instrument rebuilt
+
+**Nothing is stopped.** `health.py` reports measure-google done (244 of 244, 0.2 h), matrix done (244
+of 244, 0.2 h), classify superseded (0.2 h), fix moving (0.2 h), txt moving (220 clean, 16 failing,
+0.2 h). `health.py --stalled` exits 0. Phase is fix, round 1 of 3, 243 of 244 documents scored, 178 open
+classes.
+
+**The trend, which is the point.** The 2026-12-05 row was written earlier today from a store that then
+held 19 txt failures; the live tables now say 16, so the row was re-derived with `progress.py --amend`
+(the tool names what it used to say: was docx 134, txt 19, google 236/71). Against 2026-12-04: docx open
+136 -> 134, txt failing 16 -> 16 (no change), google 236 -> 236 (no change), google clean 60 -> 71.
+So one of the two numbers that matter did not move: **txt failing is unchanged at 16 for the second day
+running**, with one ledgered fixer attempt beside it (18_displacement, 14:52, outcome lead, moved 0 of
+its population). Google clean is the number that did move, +11, and docx open is down 2. That is
+movement in the measurement layer, not yet in the .txt class.
+
+**Attempts.** `ATTEMPTS.json` holds one entry, 18_displacement, attempts 1, status OPEN, outcome lead,
+moved 0, last_engine 1c39a802; D2 holds one attempt at 06:21Z. `health.py` therefore prints 1 attempt in
+3 h, and `status.py` reports the live run started 14:25 with 2 attempts, 0 kept. The fix row is moving on
+the ledger's own terms; the gap between "2 attempts" in the live run and "1" in the ledger is the
+recording path, already described below under the earlier entry, and it is not what is holding the txt
+class.
+
+**Slot.** `status.py` verdict IDLE, no fixer claim, so `round.py --release-fixer --force` was not called -
+forcing a release on a free slot is what produced the phantom stall of 3 Dec. Phase is fix, not done, so
+`round.py --reopen` does not apply. Nothing in the engine was touched.
+
+**Instrument repaired.** The documents table was STALE on arrival. `docs-rank.py` rebuilt it (165
+failing, 71 clean, 8 refused) and `docs-rank.py --check` now exits 0. It is a view of the gverify store,
+not a stage, and the store moved since the last pass.
+
+**This watchdog has no cron tool.** STEP 3 and STEP 4 A and B cannot run from this slot, so a paused,
+stale or zombie cron cannot be moved by automation here. That is a missing tool, not a decision a person
+has to make. The exact calls I would have made, with the ids from HEALTH-BRIEF's table:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")      # fixer :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")      # fixer relay :10
+    cron(action="pause", cron_id="<id>"); cron(action="resume", cron_id="<id>")     # stale next_fire_at
+    cron(action="delete", cron_id="<id>"); cron(action="create", name=..., schedule=..., prompt=...)  # zombie
+
+The fix row's age is 0.2 h and the ledger's newest attempt is 14:52, so the crons are firing; a paused
+cron would show a much older slot. But that is inference from files, not a read of the platform.
+
+**What would overturn this.** A stage row going stopped on the next pass, or a txt failing count that is
+still 16 after another day of ledgered attempts - at that point the txt class is not moving under the
+current approach and STEP 5 applies to it rather than to coordination.
