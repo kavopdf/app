@@ -222,6 +222,20 @@ fi
 # the pod usable, and a partial corpus is still better than none - the gate then has something to
 # read or says so honestly.
 if [ -f "$HERE/corpus-slice.py" ]; then
+  # OCR SIDECARS FIRST, OR EVERY SCAN CONVERTS TO AN EMPTY FILE WITH NO ERROR.
+  #
+  # ConvertAll does not run OCR. It reads `<name>.ocr.json` beside the PDF, and if that sidecar is
+  # absent the engine sees no text layer and writes a zero-byte .txt - reporting `images=0`, which
+  # reads as "this page has no images" but means "OCR never ran".
+  #
+  # Measured 05 Dec: 8 documents (hand-note-* and scan-*) had a zero-byte .txt for exactly this
+  # reason. With the sidecar written first they all convert with real text, and corpus coverage went
+  # from 236 of 244 to 244 of 244. Until this step existed, a fresh pod still produced 8 empty files.
+  #
+  # Non-fatal on purpose: a pod with no network cannot fetch rapidocr, and the other 236 documents
+  # must still convert. The failure is named so it cannot pass as success.
+  python3 -c "import rapidocr_onnxruntime" 2>/dev/null     && python3 "$HERE/ocr-sidecar.py" "$CORPUS" || say corpus "OCR sidecars skipped (rapidocr not installed) - scan PDFs will convert to empty .txt"
+
   say corpus "converting the corpus so the commit gate has something to compare"
   python3 "$HERE/corpus-slice.py" || say corpus "slice did not finish - the gate will report what it can"
 fi
