@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 20:18 → running IST · 0 min**
+**05 Dec 2026 · slot 20:18 → running IST · 12 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -26,8 +26,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 7.9 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  219 clean of 236 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  221 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; kept change: 2 code commit(s) in this window, first: Revert "txt: column-interleaving fix - gutter ne vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 8.1 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **47** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.01%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -37,61 +37,48 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **34** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (56 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - taken from the pending list (56 still open), not a new class |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 20:28 | **lead** | 0/1 | per-row Bresenham ramp: two-tables-stacked-with-no-gap 5 out -> 25 out in Google against a same-engine control (med_dy -1.2 -> -2.2); 4 of 5 converted tables byte-identical because decl >= rowLineTw r |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
-
-### The run before this one said
-
-> The queue item was the `.txt` position defect: `MASTER-HANDOFF` item 7 and the findings written on 05 Dec say the
-> page advances 6.88 pt per character while the writer's cell is 3.60, so words inside a line drift left,
-> and the fix is to place each word at `round((wordX - lineX) / charW)`. Five attempts have gone into it.
+> The queue's first item is the 18_displacement family, worth 52.9 clean documents by `classpick.py --leverage` and
+> carrying 25 documents that fail **nothing else**. The 04 Dec finding left exactly one construct open: a per-row
+> ramp that tracks the running laid height against the page's own cumulative row edges. I built it.
 >
-> I asked the brief's question first - **if this works, which documents become CLEAN?** - and answered it
-> by measuring the whole `.txt` leg in one pass: 244 documents through `verify_txt.py`, 8 workers, the
-> corpus already converted on this engine.
+> It fires on one document in five. Four of the five pitch-bound documents I converted - marksheet-university-
+> consolidated (21 rows), 72_bank_statement_no_rules_right_amounts (18), 342_packing_list (5), bus-timetable-
+> station-left-times-right (33) - came out **byte-identical** in their w:trHeight sequence, because the lower
+> rung is refused by the row's own line box (`decl >= rowLineTw`) and a shorten-only construct cannot fire on a
+> row whose text is already as tall as its pitch. On those tables the excess lives in the cell's `w:line`, not
+> in `w:trHeight`.
 >
-> **`t02_position` - the check that measures a line's x as its leading spaces - fails on ZERO documents**,
-> and on the three I looked at it reports 100 % of its pairs inside tolerance under a ruler it FITS from
-> the `.txt` itself. The `.txt` line starts are exactly `round(x / R)` for one R per document.
+> On the one document it moved, Google refused it outright: two-tables-stacked-with-no-gap went from **5 runs out
+> of tolerance to 25**, budget 4, with the same engine and the same source PDF, both arms uploaded and exported
+> through Drive in this slot. The control read 5/4, med_dy -1.2; the ramp read 25/4, med_dy -2.2.
 >
-> So the displacement those findings describe is real but it is **inside** the line, and no check pairs a
-> word inside a line with the x the page drew it at. A word-placement patch would change no verdict on
-> any of the 244 documents. That is why five attempts in a row produced "nothing moved", and it is why I
-> did not spend a sixth.
+> That last number is the finding. **The control's med_dy is already negative: the engine's rows on that document
+> sit 1.2 pt too HIGH.** Every construct in this lineage - the 10-twip rung, the 5-twip excess charge, the ±100
+> twip box arms, this ramp - is a shortening construct, and shortening a table that is already high can only move
+> it further from the page. The 04 Dec finding's premise ("the ten tall rows are 0.58 pt each too tall") is true
+> of `table-with-no-header-row` and is not a property of the class. The sign is per document and it is readable
+> before anything is written: `writtenRowsTw` against the page's own table extent. That subtraction is the input
+> every arm so far has been missing, and it is written down with its acceptance test in
+> `FINDINGS/18-RAMP-IS-REFUTED-AND-THE-DRIFT-HAS-A-SIGN-05DEC-relay.md`.
 >
-> The one instrument that does compare word columns is `tools/p2w-bench/txt-position.py`, and its own
-> header says its 212-of-213 FAIL is measuring its own ruler. Two of its defects were real and are now
-> fixed: it took a **mode** instead of the writer's **weighted median** (half-point buckets, weighted by
-> trimmed line length), and it read a word's **bbox height** as its font size. It also carried a
-> `left_edge` origin correction that was computed, never used, and asserted something false about
-> `TxtWriter.column`. Repaired, it still fails 19 of 20 documents - which is the honest answer: both
-> instruments are right about different quantities.
->
-> **The real work list.** The failing documents are two clusters and nothing else: the **Indic-script**
-> documents (`script-*`, t07 on all seven, t01 on five) and the **equation** documents (`eq-*`, t07 on all
-> four, t12 on all four), plus the two account-opening forms (t06 + t09) and `legal-pleading-us-02` (t08).
-> The smallest miss in the corpus is `script-tamil-01`: **t07 source=758, txt=756 - two symbols short**.
-> Two causes would take most of the fifteen, and t07_symbol_counts is the check that pays.
->
-> **What I now know that I did not know before.** The `.txt` leg is not a position problem, it is an
-> Indic-and-equation symbol problem. And a defect with no check is not work, it is a finding: writing the
-> check (t14, pairing each word inside a line with `round(x / R)` using the R that t02 already fits) is
-> what makes the placement patch landable.
->
-> **State left behind.** Engine untouched at `ef0f3dc7`, corpus untouched, `regress.py --check` PASS.
-> Committed: `FINDINGS/TXT-POSITION-IS-UNCHARGED-AND-THE-RULER-LEAD-CANNOT-MOVE-A-CHECK-05DEC-relay.md`
-> and `tools/p2w-bench/txt-position.py` (ruler repaired, header corrected). Not landed: the
-> word-placement patch - unmeasurable until a check charges it.
+> The engine is reverted and rebuilt to the tree's own code; the corpus and the published tables are untouched;
+> `regress.py --check` PASS.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **7.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **221** (93.6%) |
 | Failing at least one check | **15** |
@@ -106,10 +93,26 @@
 
 | | |
 |:--|:--|
-| Slot window | 20:18 → running · 0 min |
+| Slot window | 20:18 → running · 12 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
+| Tool beats | 34 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **5 min** | `##########` |
+| build - compiling the engine | **3 min** | `######` |
+| record - attempt, handoff, class rows | **2 min** | `####` |
+| other - not attributed to a tool | **1 min** | `###` |
+
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+
+- `ramp: probing two-tables-stacked-with-no-gap in Google`
+- `18_displacement -> lead`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -122,7 +125,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 109 item(s) you can close - run pending.py and take them in its order before the class below. gate: give GOOGLE-SAFE-MARK.json per-document carrier counts, then attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three PdfToWord commits (5f025c38, f4fc9555, 2f2def0e) added after the 04 Dec mark - no commit can pass until it is attributed or fixed
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 110 item(s) you can close - run pending.py and take them in its order before the class below. gate: give GOOGLE-SAFE-MARK.json per-document carrier counts, then attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three PdfToWord commits (5f025c38, f4fc9555, 2f2def0e) added after the 04 Dec mark - no commit can pass until it is attributed or fixed
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
