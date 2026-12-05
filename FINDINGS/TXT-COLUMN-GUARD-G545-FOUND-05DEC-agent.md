@@ -494,3 +494,51 @@ anything downstream mean anything.
 
 Tree at HEAD (`67ca38fb`), engine untouched, working tree clean. Nine attempts, zero landed, no
 regression left behind. #2 needs a `TxtWriter` geometry change plus the full-corpus regression.
+
+## BREAKTHROUGH: the gutter is now correct and rightParas went from 2 to 16
+
+The rule "widest gap that has at least 10% of the lines on each side" was implemented AND
+instrumented before anything else was believed:
+
+    [GUT] gutter=272.1828  gap=67.9178  need=7  xs=74
+
+**272.18 - exactly the value predicted from the nine distinct x values.** So the rule is live, not a
+no-op like the three earlier attempts.
+
+But the output was still interleaved, so the guards were instrumented next. The chain, in order:
+
+    [G527] gap=67.9178  25%range=121.72  10%range=48.69      <- 25% test was REJECTING a correct gutter
+    [G545] rp=16                                             <- 2 before, 16 now
+    [G547] se=1 rp=16                                        <- the first-seen edge was an outlier
+    [G549] rSpan=759.35 all=759.35                           <- passes
+
+Three fixes, each one measured after the previous:
+
+    G527  25% of range -> 10% of range   a threshold only the WRONG gutter could clear
+    G547  first-seen edge -> MODAL edge  a column is where most of its lines start
+    G545  untouched, it now passes       because rightParas is 16
+
+Result: **G527, G545, G547 and G549 all pass.** rightParas went from 2 to 16, which is the first
+time in ten attempts that the column detector has seen the page correctly.
+
+## What is still wrong
+
+The output is STILL `9, 9, 9, 9, 9, 57, 9, 57`. G566's instrumentation (`[RL]`) did not print, so
+the run returns before it - meaning there is one more return between G549 and G566, or the reorder
+runs and still emits interleaved lines.
+
+That is the last fork and it is one instrumented run away.
+
+## The patch
+
+`FINDINGS/TXT-GUTTER-PROGRESS-05DEC-agent.patch` (85 lines) carries all three fixes above. It
+compiles and it is measured on `journal-2col-with-footnotes`. It is NOT landed because the output
+still does not change and an engine change needs the full-corpus regression.
+
+**Do not rebuild this from scratch.** Apply the patch, then instrument between G549 and G566.
+
+## Status
+
+Tree at HEAD, engine untouched, working tree clean. Ten attempts. The column detector now sees 16
+right paragraphs where it saw 2 - that is real progress, and it is the first progress in this file
+that survived measurement.
