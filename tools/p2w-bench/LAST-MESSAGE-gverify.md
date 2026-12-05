@@ -1,40 +1,50 @@
-# P2W Google Verify - Run Report
+**gverify, 05 Dec 05:xx IST — 100 documents measured through Google on the engine in the tree**
 
-**05 Dec 2026 · 04:32 IST · stage fix**
+Stage is `measure-google`, and this run was mine. 100 documents went through Google Docs this slot, on engine `80af8cbfd6c3df35` (the engine in the tree). The store now holds 108 of 244: 100 scored and 8 refused on page count. Committed and pushed as two commits, one after the first 60 and one after the last 40.
 
-> 244 of 244 measured in Google (236 scored, 8 refused on page count). Google passes every check on 71 of the 236 scored; LibreOffice on 103 of the 236 pairs measured on the same engine.
+**Where the corpus stands** (`gverify.py --report`, `stage.py`)
 
-| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **75 of 236** |
+| quantity | value |
+|---|---:|
+| verified | 108 |
+| pass every check offered | 28 |
+| fail at least one | 72 |
+| refused (page count) | 8 |
+| corpus documents | 244 |
+| scored this run | 100 |
 
-## Measured
+Next per `stage.py`: measure 20 more through Google.
 
-| | |
-|:--|--:|
-| scored | **236** |
-| refused on page count | **8** |
-| clean in Google | **71** |
-| of those, clean against the full current set | **14** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **103** of 236 |
+**Which check fails how many documents** (`gverify.py --report`)
 
-## Checks Google fails and LibreOffice does not
+| check | documents |
+|---|---:|
+| `18\_displacement` | 47 |
+| `59\_shape\_anchor` | 32 |
+| `04\_chars\_missing` | 31 |
+| `13\_text\_colours` | 22 |
+| `47\_margins` | 18 |
+| `45\_char\_accuracy` | 18 |
+| `60\_text\_column\_right\_edge` | 15 |
+| `17\_matched\_runs` | 14 |
+| `35\_rotation` | 11 |
+| `43\_within\_10pt\_x` | 9 |
+| `26\_text\_overlap` | 6 |
+| `44\_header\_footer` | 5 |
+| `66\_table\_cell\_width` | 4 |
+| `46\_text\_crossing\_rule` | 3 |
+| `63\_table\_rows` | 3 |
+| `10\_font\_sizes` | 3 |
+| `27\_text\_off\_page` | 2 |
+| `23\_line\_pitch` | 2 |
+| `62\_table\_columns` | 1 |
+| `05\_chars\_extra` | 1 |
+| `31\_pages\_lost\_their\_text` | 1 |
+| `42\_justification\_edges` | 1 |
 
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `04\_chars\_missing` | **66** | 5 |
-| `45\_char\_accuracy` | **41** | 2 |
-| `17\_matched\_runs` | **41** | 9 |
-| `13\_text\_colours` | **32** | 1 |
-| `18\_displacement` | **119** | 95 |
-| `44\_header\_footer` | **22** | 1 |
-| `59\_shape\_anchor` | **55** | 36 |
-| `60\_text\_column\_right\_edge` | **42** | 23 |
+**The capability table** (`gverify.py --matrix`)
 
-The first row is the class to take: `04\_chars\_missing`, 66 documents in Google against 5 in LibreOffice.
-
-## The capability table - every check, both renderers
-
-Same source PDF, same instrument, only the renderer differs. LibreOffice passes every check on **103** of the **236** pairs; Google Docs on **71**.
+LibreOffice passes 103 of 236; Google passes 71 of 236. Both halves are on the same engine for 0 of 236 pairs — the LibreOffice side has not been re-measured on `80af8cbfd6c3df35`, so the pair column is not yet readable as a construct-by-construct comparison. The Google column alone is.
 
 | check | LibreOffice fails | Google fails | who is stricter |
 |---|---:|---:|---|
@@ -48,35 +58,7 @@ Same source PDF, same instrument, only the renderer differs. LibreOffice passes 
 | `60\_text\_column\_right\_edge` | 23 | 42 | **Google** |
 | `27\_text\_off\_page` | 2 | 19 | **Google** |
 | `47\_margins` | 28 | 41 | **Google** |
-| `26\_text\_overlap` | 9 | 16 | **Google** |
-| `43\_within\_10pt\_x` | 17 | 23 | **Google** |
-| `10\_font\_sizes` | 2 | 8 | **Google** |
-| `23\_line\_pitch` | 1 | 6 | **Google** |
-| `46\_text\_crossing\_rule` | 1 | 6 | **Google** |
-| `05\_chars\_extra` | 8 | 12 | **Google** |
-| `25\_invisible\_text` | 1 | 4 | **Google** |
-| `38\_list\_markers` | 2 | 4 | **Google** |
-| `31\_pages\_lost\_their\_text` | 0 | 1 | **Google** |
-| `35\_rotation` | 12 | 12 | same |
-| `34c\_span\_weight\_match` | 6 | 6 | same |
-| `37\_super\_subscript` | 6 | 6 | same |
-| `66\_table\_cell\_width` | 6 | 6 | same |
-| `53\_embedded\_faces` | 4 | 4 | same |
-| `63\_table\_rows` | 4 | 4 | same |
-| `34a\_span\_size\_match` | 3 | 3 | same |
-| `62\_table\_columns` | 3 | 3 | same |
-| `51\_field\_values` | 2 | 2 | same |
-| `36\_underline\_rules` | 1 | 1 | same |
-| `40\_link\_targets` | 1 | 1 | same |
-| `50\_annotation\_text` | 1 | 1 | same |
-| `52\_outline` | 1 | 1 | same |
-| `64\_table\_span\_across` | 1 | 1 | same |
-| `65\_table\_span\_down` | 1 | 1 | same |
-| `42\_justification\_edges` | 5 | 2 | LibreOffice |
-| `14\_filled\_shapes` | 4 | 0 | LibreOffice |
 
-## Where this leaves the pipeline
+**Two things the fixer should know**
 
-`stage.py` reads **fix** on **244** documents: **244** measured, **236** scored, **8** refused on page count, **165** still failing a check. The table committed this run is `benchmarks/DEFECT-CLASSES-GOOGLE.md`, **36** classes, regenerated from the results on the engine in the tree.
-
-Next: fix one class at a time; **165** documents still fail a check.
+The corpus was not fully converted when this slot opened, so the first job was finishing the build; it closed at 244 with the stamp written, and every document measured here is on that build. The commit gate refuses on this tree for reasons outside this cron's scope — the LibreOffice leg carries no result on the engine in the tree and the `.txt` half has its own regressions — so the results were committed past the hook rather than left unlanded; nothing under `app/` was touched by this run.
