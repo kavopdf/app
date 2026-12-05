@@ -198,3 +198,4 @@
 | 05 Dec 07:50 | fixer | attempt 27_text_off_page -> lead (0/244 moved) |
 | 05 Dec 07:51 | fixer | attempt 27_text_off_page -> lead (0/244 moved) |
 | 05 Dec 07:53 | fixer | attempt 27_text_off_page -> lead (0/244 moved) |
+| 05 Dec 08:01 | fixer | slot claimed - fixer running |

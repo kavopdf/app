@@ -10,8 +10,8 @@
    "scan-receipt-07",
    "scan-tilted-08"
   ],
-  "clean": 216,
-  "failing": 20,
+  "clean": 219,
+  "failing": 17,
   "in_baseline": 244,
   "in_marks": 244,
   "scored": 236,

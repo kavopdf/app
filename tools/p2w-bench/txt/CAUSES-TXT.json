@@ -957,11 +957,9 @@
  "601_fillable_admission_form": {
   "applicable": 7,
   "baseline_failed": 0,
-  "cause": "t12_word_invention",
-  "failed": 1,
-  "failed_ids": [
-   "t12_word_invention"
-  ]
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
  },
  "602_bookmarked_annual_report": {
   "applicable": 9,
@@ -1050,11 +1048,9 @@
  "71_invoice_space_aligned_no_rules": {
   "applicable": 10,
   "baseline_failed": 0,
-  "cause": "t13_amount_columns",
-  "failed": 1,
-  "failed_ids": [
-   "t13_amount_columns"
-  ]
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
  },
  "72_bank_statement_no_rules_right_amounts": {
   "applicable": 10,
@@ -1122,12 +1118,11 @@
  "Account_Opening_Form_Fillable_filled": {
   "applicable": 10,
   "baseline_failed": 2,
-  "cause": "3 checks",
-  "failed": 3,
+  "cause": "t06_encoding + t09_page_furniture",
+  "failed": 2,
   "failed_ids": [
    "t06_encoding",
-   "t09_page_furniture",
-   "t12_word_invention"
+   "t09_page_furniture"
   ]
  },
  "Prakashan_Print_Fidelity_Handbook": {
@@ -1658,11 +1653,9 @@
  "table-inside-two-column-page": {
   "applicable": 10,
   "baseline_failed": 0,
-  "cause": "t13_amount_columns",
-  "failed": 1,
-  "failed_ids": [
-   "t13_amount_columns"
-  ]
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
  },
  "table-of-contents-dot-leaders": {
   "applicable": 9,
