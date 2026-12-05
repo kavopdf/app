@@ -183,3 +183,13 @@ why the change went unnoticed.
    therefore not installed this run and the measurement commit landed without it. The regression is a
    fixer-owned change and needs a `--stamp` or a revert before the hook can go back on. What would
    overturn this: `regress.py --check` exiting clean, after which `install-gate.sh` should be run again.
+
+5. **05 Dec: `cronreport.py --for gverify` over-counts the Google side and disagrees with `stage.py`.**
+   The generator prints "244 of 244 measured in Google (236 scored, 8 refused)" while
+   `stage.py --json` and `gverify.py --report` both print 148 measured (140 scored, 8 refused) on the
+   engine in the tree. The generator is counting every result file in `benchmarks/gverify/` and not
+   applying the engine filter that `gverify.py:_done()` and `stage.py` apply, so 96 results from older
+   engines are being reported as current measurements. The gverify report for this run was taken from
+   `stage.py`, `--report` and `--matrix`, which agree with each other, and `lastmessage.py --for
+   gverify` accepted it. What would overturn this: the generator printing 148 after its engine filter
+   is fixed, or a measurement showing the 96 older results really are on the engine in the tree.
