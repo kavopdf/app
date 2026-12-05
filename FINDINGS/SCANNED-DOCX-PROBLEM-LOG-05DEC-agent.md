@@ -183,7 +183,81 @@ stamp is the legal mark.
 
 So the two problems are separate: the LAYOUT is sound, the OCR is not.
 
+## DOCUMENT 3 - hand-note-plain-02  (screenshots received)
+
+Original: a handwritten-style letter on white paper. "To" alone on its line, then "The Manager," then
+"Sagar Traders, Nashik". "Sub : Request for extension of credit period". Two body paragraphs. "Yours
+faithfully," then a signature drawing, then "Prakash Deshmukh" in small type.
+
+.docx: the same OCR-text-block-then-image structure as document 1, and the same collision.
+
+### P20 - text and image collide, and the collision is severe here
+
+The .docx text block at the top runs into the image's own lettering. "To The Manager, / Sagar Traders,
+Nashik" appears twice - once as text, once from the image - and the second "The Manager," shows through
+in the middle of the page where the image starts. Same defect as P1 and P11.
+
+### P21 - "To" and "The Manager," are welded onto one line
+
+Original:
+
+    To
+    The Manager,
+    Sagar Traders, Nashik
+
+.docx:
+
+    To The Manager, Sagar Traders, Nashik
+
+Three lines became one, so the letter's salutation block has lost its shape.
+
+### P22 - three case errors
+
+    original            .docx
+    four years          four Years
+    our payment         our PAYMENT
+    I request you       I request You
+
+Three words are capitalised that the page has in lower case.
+
+### P23 - the space before the colon in "Sub :" is gone
+
+Original: `Sub : Request for extension of credit period`
+.docx:    `Sub: Request for extension of credit period`
+
+### P24 - "account." became "account,"
+
+The original's second body paragraph ends "a change in the IFSC code of your account." with a full stop.
+The .docx has a comma there.
+
+### P25 - the two body paragraphs are merged into one
+
+The original has a clear break after "payment gone beyond the agreed date." The .docx runs on, so the
+paragraph structure the page shows is not in the text.
+
+### P26 - the signature drawing is not in the text
+
+The original has a drawn signature between "Yours faithfully," and "Prakash Deshmukh". The .docx text
+goes straight from "Yours faithfully," to the name. Only the image carries the signature.
+
+### P27 - "Yours faithfully," appears twice, overlapping
+
+Once from the text block and once from the image, in the same place, at different sizes.
+
+### P28 - the body is not indented where the page indents it
+
+Same as P8. The original's paragraphs start about 8 characters in; the .docx text is flush left.
+
+### P29 - the font is not the page's font
+
+The original is a handwritten-style face. The .docx text is a plain upright face. On a letter this is
+visible immediately.
+
+### P30 - the .docx text is larger than the original's
+
+The text block fills more of the page width than the letter's own writing does.
+
 ## Still to be reviewed
 
-The remaining seven documents.
+The remaining six documents.
 
