@@ -45,12 +45,30 @@ def pdf_rows(path):
     rows = []
     d = fitz.open(path)
     for pg in d:
+        # THE BASELINE, NOT THE BBOX TOP. This file said "the words that share a baseline" and
+        # then keyed on `w[1]`, which is the bbox TOP - the same mistake verify_txt.py:1093
+        # records having already made and fixed. The two differ by the ascender: a 15 pt caps
+        # line and a 1 pt invisible duplicate share a baseline but sit 12.5 pt apart by bbox
+        # top, so one drawn row becomes two measured rows. `spans[].origin[1]` IS the baseline.
+        # Measured 05 Dec: with bbox top the row population moved 9,147 -> 9,995 across bucket
+        # sizes 1-6 pt and 18 documents flipped between "every row intact" and "not" on a grid
+        # shift alone. A ruler that moves under an arbitrary constant is not measuring the page.
         byy = {}
-        for w in pg.get_text("words"):
-            byy.setdefault(round(w[1] / 3.0), []).append(w)
+        for blk in pg.get_text("dict")["blocks"]:
+            if blk.get("type") != 0:
+                continue
+            for ln in blk.get("lines", []):
+                spans = ln.get("spans", [])
+                if not spans:
+                    continue
+                base = spans[0].get("origin", (0, ln["bbox"][3]))[1]
+                txt = _norm("".join(sp.get("text", "") for sp in spans))
+                if not txt:
+                    continue
+                byy.setdefault(round(base, 1), []).append((ln["bbox"][0], txt))
         for k in sorted(byy):
-            ws = sorted(byy[k], key=lambda w: w[0])
-            t = _norm(" ".join(w[4] for w in ws))
+            parts = [t for _x, t in sorted(byy[k], key=lambda p: p[0])]
+            t = _norm(" ".join(parts))
             if t:
                 rows.append(t)
     d.close()
