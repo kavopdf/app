@@ -1,6 +1,6 @@
 {
  "18_displacement": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -14,16 +14,30 @@
     "outcome": "lead",
     "reason": "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 tabl",
     "total": null
+   },
+   {
+    "at": "2026-12-05 16:06",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "TxtWriter: line ab page se badi nahi ho sakti - 1,858 chars se 596"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "error",
+    "reason": "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) a",
+    "total": null
    }
   ],
   "last": null,
   "last_engine": "1c39a802",
   "outcomes": [
-   "lead"
+   "lead",
+   "error"
   ],
-  "reason": "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
+  "reason": "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
   "reasons": [
-   "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit"
+   "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
+   "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md"
   ],
   "requeues": 0,
   "status": "OPEN"

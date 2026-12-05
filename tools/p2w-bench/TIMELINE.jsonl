@@ -6622,3 +6622,7 @@
 {"t": 1796469816.8797112, "ist": "16:53:36", "ev": "beat", "d": "t01: converting 416 to unblock restamp apply"}
 {"t": 1796469837.8279455, "ist": "16:53:57", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796469841.5188532, "ist": "16:54:01", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796469851.7134383, "ist": "16:54:11", "ev": "attempt", "d": "t01_word_accuracy -> kept"}
+{"t": 1796469851.861084, "ist": "16:54:11", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796469851.9652922, "ist": "16:54:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796469855.8096356, "ist": "16:54:15", "ev": "beat", "d": "classrow.py: refreshing the class file"}

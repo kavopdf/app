@@ -1,10 +1,17 @@
 {
  "agents": [],
- "attempts": 1,
- "docs_improved": 0,
+ "attempts": 2,
+ "docs_improved": 5,
  "ended": null,
  "ended_ts": null,
- "kept": 0,
+ "kept": 1,
  "started": "16:24",
- "started_ts": 1796468050.3157537
+ "started_ts": 1796468050.3157537,
+ "class": "t01_word_accuracy",
+ "counted": [
+  [
+   "t01_word_accuracy",
+   5
+  ]
+ ]
 }
