@@ -1,11 +1,9 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
-  "fixer_doing": "cloned, reading handoff",
-  "fixer_doing_since": 1796466431.3554125,
   "fixer_engine_at_claim": "f4fc9555",
   "fixer_last_beat": 1796462262.114566,
-  "fixer_started": 1796466983.7844281,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
