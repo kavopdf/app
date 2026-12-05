@@ -7125,3 +7125,47 @@
 {"t": 1796498928.2011704, "ist": "00:58:48", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796498928.3060813, "ist": "00:58:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796498932.0630956, "ist": "00:58:52", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1796500380.3058896, "ist": "01:23:00", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 156 converted"}
+{"t": 1796500389.9778368, "ist": "01:23:09", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 156 converted"}
+{"t": 1796500434.3048124, "ist": "01:23:54", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 156 converted"}
+{"t": 1796500524.1739876, "ist": "01:25:24", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 156 converted"}
+{"t": 1796500526.9862359, "ist": "01:25:26", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 50 of 156 converted"}
+{"t": 1796500599.4881892, "ist": "01:26:39", "ev": "beat", "d": "corpus-slice: 10 of 67 converted"}
+{"t": 1796500625.145683, "ist": "01:27:05", "ev": "beat", "d": "corpus-slice: 20 of 67 converted"}
+{"t": 1796500653.749004, "ist": "01:27:33", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796500656.5464535, "ist": "01:27:36", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796500658.0003486, "ist": "01:27:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796500663.9789143, "ist": "01:27:43", "ev": "beat", "d": "corpus-slice: 30 of 67 converted"}
+{"t": 1796500665.572397, "ist": "01:27:45", "ev": "beat", "d": "corpus-slice: 40 of 67 converted"}
+{"t": 1796500667.3214526, "ist": "01:27:47", "ev": "beat", "d": "corpus-slice: 50 of 67 converted"}
+{"t": 1796500681.1976728, "ist": "01:28:01", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796500689.172743, "ist": "01:28:09", "ev": "beat", "d": "relay: reading gate blocker (google-safe mark attribution)"}
+{"t": 1796500719.5770316, "ist": "01:28:39", "ev": "beat", "d": "corpus-slice: 4 of 4 converted"}
+{"t": 1796500745.9700215, "ist": "01:29:05", "ev": "beat", "d": "relay: classpick + pending"}
+{"t": 1796500746.3873656, "ist": "01:29:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796500750.3173032, "ist": "01:29:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796500754.0970383, "ist": "01:29:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796500757.9356136, "ist": "01:29:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796500763.023717, "ist": "01:29:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796500767.6280165, "ist": "01:29:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796500771.8817666, "ist": "01:29:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796500776.0716345, "ist": "01:29:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796500780.2630541, "ist": "01:29:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796500803.929794, "ist": "01:30:03", "ev": "beat", "d": "relay: reading pending queue"}
+{"t": 1796500804.1086023, "ist": "01:30:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796500848.9899094, "ist": "01:30:48", "ev": "beat", "d": "relay: testing whether the google-safe mark was measured on a stale corpus"}
+{"t": 1796500872.8323085, "ist": "01:31:12", "ev": "beat", "d": "relay: root cause found - the mark was not measured on this engine; writing per-document attribution"}
+{"t": 1796500897.211728, "ist": "01:31:37", "ev": "beat", "d": "relay: re-marking google-safe with the stale-mark proof on the record"}
+{"t": 1796500950.5979216, "ist": "01:32:30", "ev": "beat", "d": "relay: writing the report"}
+{"t": 1796500989.4123354, "ist": "01:33:09", "ev": "beat", "d": "relay: verifying the gate and the remaining docx blocker"}
+{"t": 1796501012.001187, "ist": "01:33:32", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796501014.577344, "ist": "01:33:34", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796501017.3178453, "ist": "01:33:37", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796501020.0307214, "ist": "01:33:40", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796501022.3600044, "ist": "01:33:42", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796501024.077477, "ist": "01:33:44", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796501038.3063908, "ist": "01:33:58", "ev": "beat", "d": "relay: writing the report"}
+{"t": 1796501059.277497, "ist": "01:34:19", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796501065.2730646, "ist": "01:34:25", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796501079.3980403, "ist": "01:34:39", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796501085.73819, "ist": "01:34:45", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

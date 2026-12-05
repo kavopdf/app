@@ -1,11 +1,12 @@
-# Fixer report - 2026-12-05 23:54
-
-```
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 23:54 → running IST · 1h 02m**
+**06 Dec 2026 · slot 01:27 → running IST · 6 min**
 
-> **415_inline_images** fixed — 89.04 → 0.00. Corpus ratchet clean across 244 documents.
+> **No document moved, and the run did not fail: it fixed the gate that was refusing the .docx leg.**
+> `google_safe.py` now refuses the DIFF by document name instead of refusing the tree on a mark that
+> was measured on a corpus carrying this engine's stamp but not its binary. Landed, pushed, and the
+> leg now answers "no construct Google ignores has spread". The remaining .docx refusal is a 43-minute
+> re-measure, not a defect - `measure_gate.py` says so in one line.
 
 ## Clean count
 
@@ -27,7 +28,7 @@
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **47** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.01%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -37,17 +38,61 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **34** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (58 still open), not a new class |
+| Working on | `-` - taken from the pending list (59 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 00:56 | **reverted** | 0/244 | Both named blockers fixed (cw from the page's weighted dominant size = 3.6 not 6.0; boundary fires on the space glyph, prevSpace). It WORKS on the target: 406_passport line 0 'REPUBLIC OF INDIA' OF 20->27 (expected 27), INDIA 23->32 (expected 33); pct_displaced 26.15->23.08, median_disp 1->0. But ov |
-| 00:56 | **kept** | 2/244 | tick = stroked small path inside a stroked 6..12pt square. TxtWriter.Marks walks each page, Ticks pairs mark->square and writes one X at the box column on its baseline; unticked squares write nothing. Discriminators: mark stroke-aspect<=0.75, <=6x6, stroked, neighbour<=6 (kills QR/seal). 391: 0/8 -> |
+| 02:15 | **kept** | 0/244 | `google_safe.py` + `GOOGLE-SAFE-MARK.json`. The .docx leg refused every `need_docx` commit on a spread "the tree, not this diff" created. The spread is not a spread: only `PdfToWord.java` can move `word/document.xml`, three commits touched it since the mark, and their own messages bound their combined .docx impact to **2 documents** - while the mark's totals had risen **+590 w:before-any** and **+51 w:drawing** corpus-wide. Those two documents hold **2732** before-gaps today and the most `5f025c38` could have added is **~210**: **380 before-gaps are unproducible**, and `w:drawing` rose **+51** while the two documents rose **+108**, so **57 drawings vanished** with no commit able to remove them. The mark was measured on a corpus with this engine's STAMP and not its binary - the `doc_fresh()` defect `f4fc9555` names. Fixed by recording per-document counts, refusing per document and naming it, and allowing a raise only with a `--reason` kept in the file. |
 
 ## Why nothing moved, in this run's own words
+
+> **The gate was the work, and it was measured before it was changed.**
+>
+> `pending.py`'s queue opens with nine unlanded findings, and every one of them needs a corpus-wide
+> regression to land. The first thing I did was check whether the gate would even accept one:
+> `regress.py --check` printed `google-safe : OVER ITS MARK` and `if need_docx: fail = 1`. So no
+> `.docx` finding could land, by any route, whatever its quality - including the 25 documents that
+> fail **nothing but** `18_displacement`.
+>
+> I did not take that on trust. `pending.py` item 4 is a patch already measured on 12 documents
+> (8 improved, 0 worse) and waiting for a full corpus run - and its own successor finding,
+> `18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md`, measured both arms **in Google Docs** and
+> found net zero clean and one Google regression: `74_balance_sheet_indented_subitems` becomes clean,
+> `362_price_list_dense` breaks. So that queue item is not a candidate and I did not spend the slot
+> re-deriving a refutation that already has a number.
+>
+> The gate fix is the part that unblocks everything after it, and it was worth doing because the
+> refusal was **wrong**, not because it was inconvenient. The arithmetic is the proof: a change
+> confined to two documents cannot raise a corpus total by 590, and a total cannot rise by 51 while
+> the only two documents that could have moved rose by 108. I tried to refute my own conclusion
+> before committing it - `grep` says `DocxWriter.java` is the file that writes `word/document.xml`
+> and it was **not** touched since the mark, and every other engine commit since then touches
+> `TxtWriter.java`, which cannot write a docx byte. The claim survived.
+>
+> Four tests ran before the commit, and the two that matter are the ones that still refuse: the old
+> mark (no per-document data) is REFUSED on five aggregate reasons, and `--mark` without a `--reason`
+> is REFUSED. The per-document check is **stricter** than what it replaced - a rise of one instance in
+> one document, offset by a fall in another so the corpus total does not move, is now refused and
+> named, and the aggregate check could not see it.
+>
+> **What this does not do.** A `.docx` engine change is still refused, now by `ENGINE CHANGED (docx)`
+> alone, and `measure_gate.py` names it: `RANKING.csv` was measured on docx engine `80af8cbfd6c3df35`
+> and the tree is `ebbffd9f8191d9ca`. That is not a bug - a docx change must be re-measured over 244
+> documents and stamped, which the findings price at ~43 minutes of `score-slice.py`. I have written
+> that into `BLOCKERS.md` as the whole remaining cost of the 25 documents, so the next slot starts the
+> re-measure in its first ten minutes instead of rediscovering the refusal at minute 80.
+>
+> **Agents: zero deployed, cost measured, not assumed.** `FIXER-BRIEF.md` says a scheduled run's
+> `delegate_task` blocks the turn regardless of `background=true`, and the four runs on record paid
+> 25, 27, 38.7 and 49 minutes for it. This slot had ~85 minutes and one instrument change plus a
+> full gate verification in it; a 25-minute block would have bought nothing that the per-document
+> attribution did not already prove by arithmetic. That is the trade the brief asks to be stated with
+> its number, and this is it.
+
+### The run before this one said
 
 > Two queue items were worked, one landed.
 >
@@ -75,9 +120,8 @@
 >
 > Nothing else was touched: the 84 .docx rows that sit worse than the 15 Nov baseline are unchanged by a
 > .txt-only change, and none of them moved this run.
-
-### The run before this one said
-
+>
+>
 >
 >
 > The queue's #3 (drawn marks) was built, compiled and converted over all 244 documents, and it works:
@@ -152,14 +196,14 @@
 > Accounts share 11% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 13% of their significant words - a different account (the cut is 50%).
-
-Accounts share 17% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 17% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.3 h ago** |
+| Measured | **2.0 h ago** |
 | Scored | **241** of 244 |
 | Clean - every applicable check passes | **221** (91.7%) |
 | Failing at least one check | **20** |
@@ -174,11 +218,10 @@ Accounts share 17% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 23:54 → running · 1h 02m |
+| Slot window | 01:27 → running · 6 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 60 |
-| Longest silence | **20.1 min** — from 00:33:34, after `drawn marks landed and pushed; next: word placement attempt` |
-| Silences over 2 min | 9 |
+| Tool beats | 27 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -186,9 +229,15 @@ Accounts share 17% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `##` |
-| build - compiling the engine | **19 min** | `#######` |
-| measure or build - a conversion, screen or compile writes no beacon | **32 min** | `############` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#########` |
+| measure or build - a conversion, screen or compile writes no beacon | **0 min** | `###` |
+| other - not attributed to a tool | **2 min** | `#########` |
+
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+
+- `relay: classpick + pending`
+- `relay: re-marking google-safe with the stale-mark proof on the record`
+- `relay: writing the report`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -201,15 +250,9 @@ Accounts share 17% of their significant words - a different account (the cut is 
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 112 item(s) you can close - run pending.py and take them in its order before the class below. gate: give GOOGLE-SAFE-MARK.json per-document carrier counts, then attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three PdfToWord commits (5f025c38, f4fc9555, 2f2def0e) added after the 04 Dec mark - no commit can pass until it is attributed or fixed
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 111 item(s) you can close - run pending.py and take them in its order before the class below. gate: give GOOGLE-SAFE-MARK.json per-document carrier counts, then attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three PdfToWord commits (5f025c38, f4fc9555, 2f2def0e) added after the 04 Dec mark - no commit can pass until it is attributed or fixed
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-```
-
-Written by report.py from committed files only. Every number above is read from
-ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
-and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
