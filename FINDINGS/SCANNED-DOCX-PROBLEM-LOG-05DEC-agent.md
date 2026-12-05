@@ -737,3 +737,67 @@ Both put their content at the same corner. Neither knows about the other. That i
 
 The engine already knows the positions: the .txt path writes every word at its measured column. The .docx
 path is not using them.
+
+
+## THE THIRD CLASS - things that are not in the .docx AT ALL
+
+The user named these after looking at all nine: font, colour, signature, stamp, and the accurate position
+of everything. These are not "in the wrong place" - they are **absent from the text layer**. Measured in
+`word/document.xml` of three generated .docx:
+
+    doc                     w:color  w:rFonts  w:u  w:b  w:sz  fonts used  colours used
+    hand-note-mixed-03          0        0      0    1     10  []          []
+    hand-note-stamp-04          0        0      0    1      5  []          []
+    hand-note-ruled-01          0        0      0    1      7  []          []
+
+### P82 - NO FONT IS SPECIFIED ANYWHERE
+
+`w:rFonts` count is **0** in all three. Not one run names a font. So every character renders in the
+document's default face, whatever that happens to be - never the face the page uses.
+
+The original documents are handwritten-style, serif and sans in different places. None of it survives.
+
+### P83 - NO COLOUR IS SPECIFIED ANYWHERE
+
+`w:color` count is **0** in all three. So:
+
+    the red PAID stamp on hand-note-stamp-04         not in the text
+    the red margin rule on hand-note-ruled-01        not in the text
+    any coloured text on any of the nine             not in the text
+
+The page's own colours exist only inside the background image, and the image is what P80 puts behind the
+text. So the colour is visible but it is not the document's colour - it is a picture of it.
+
+### P84 - THE SIGNATURE IS NOT IN THE TEXT LAYER
+
+Every hand-drawn signature on every document exists only inside the background image. None is a shape, an
+image object or a drawing in its own right, so it cannot be moved, resized, or kept if the background is
+removed. Same finding as P26, P54, P78, now confirmed at the XML level.
+
+### P85 - THE STAMP IS NOT IN THE TEXT LAYER
+
+The red PAID stamp on hand-note-stamp-04, the TRUE COPY stamp on 15_stamp_on_scanned_page - neither is an
+object in the .docx. They exist only as pixels in the background image. The stamp's text (PAID, 25 NOV
+2026) is not text; the stamp's shape is not a shape.
+
+### P86 - ONLY SIZE AND BOLD SURVIVE
+
+`w:sz` is present (10, 5 and 7 runs across the three documents) and `w:b` appears once. So font SIZE is
+carried, and nothing else is. That is why the text looks uniform in the renders: one face, one colour,
+one weight, varying only in size.
+
+### Why this is a separate class from P1 and P81
+
+    P80/P81   the text IS there, in the wrong place, on top of a background
+    P82-P86   the text is there but has LOST its appearance, and the signature, stamp and colour
+              are not objects at all - they only exist as pixels in the image
+
+So fixing the collision (P80/P81) would still leave a document with the wrong font, no colour, no
+signature object and no stamp object. Both classes have to be fixed for the .docx to be a real document.
+
+### What the engine already has
+
+`PdfToWord` reads fonts, sizes and colours from the PDF - the `.txt` path proves positions are measured.
+For a scanned page there is no text layer, so those values have to come from the OCR pass instead: the
+Tesseract word boxes give position and size, and a colour sample at each box gives the colour. That is
+new work, not existing work.
