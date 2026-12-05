@@ -3,9 +3,9 @@
   "classifier_started": 0,
   "fixer_doing": "relay: install-gate ran long, checking state",
   "fixer_doing_since": 1796486035.4943447,
-  "fixer_engine_at_claim": "1c39a802",
+  "fixer_engine_at_claim": "727e5623",
   "fixer_last_beat": 1796482600.6504765,
-  "fixer_started": 1796486044.0329275,
+  "fixer_started": 1796486168.5995364,
   "history": [
     {
       "at": "2026-12-04 22:08",
