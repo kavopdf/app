@@ -2082,15 +2082,39 @@ def rank(out_dir=None):
             _engine = None
             log("corpus stamp: could not read the engine fingerprint (%s) - not writing a stamp "
                 "rather than writing one that is wrong" % (type(_ee).__name__,))
-        _stamp_path = os.path.join(os.path.dirname(os.environ.get('P2W_OUT') or DIST), '.stamp')
+        _outdir = os.environ.get('P2W_OUT') or DIST
+        _stamp_path = os.path.join(os.path.dirname(_outdir), '.stamp')
         _n = len(results())
+        # `documents` IS THE CONVERTED COUNT, AND THIS WROTE THE MEASURED ONE.
+        #
+        # corpus-convert.write_stamp() writes {engine, txt_engine, documents} where `documents` is how
+        # many .docx were CONVERTED, and corpus-convert.ensure() compares it against the number of PDFs
+        # to decide whether the cache is whole. This writer put len(results()) there - how many had been
+        # SCORED so far - and dropped txt_engine on the way out. Measured 05 Dec, this run: after one
+        # 240 s score slice the stamp read {"documents": 52} with no txt_engine, so ensure() saw a
+        # corpus 192 documents short and would have spent a 16-minute rebuild converting documents that
+        # were already on disk, and a .txt-only engine move would have looked stale for the same reason.
+        # One file, two meanings for one field, written by two tools.
+        _prev = {}
+        try:
+            _prev = json.load(open(_stamp_path, encoding="utf-8")) or {}
+        except Exception:
+            _prev = {}
+        _conv = 0
+        try:
+            import glob as _glob
+            _conv = len(_glob.glob(os.path.join(_outdir, "*.docx")))
+        except Exception:
+            _conv = 0
+        _docs = _conv or _prev.get("documents") or _n
         if _engine and _n:
             os.makedirs(os.path.dirname(_stamp_path), exist_ok=True)
-            json.dump({"engine": _engine, "documents": _n,
-                       "at": time.strftime("%Y-%m-%dT%H:%M:%S")},
-                      open(_stamp_path, "w", encoding="utf-8"), indent=1)
-            log("corpus stamp written: %d documents on engine %s -> %s"
-                % (_n, str(_engine)[:16], _stamp_path))
+            _rec = dict(_prev)
+            _rec.update({"engine": _engine, "documents": _docs,
+                         "at": time.strftime("%Y-%m-%dT%H:%M:%S")})
+            json.dump(_rec, open(_stamp_path, "w", encoding="utf-8"), indent=1)
+            log("corpus stamp written: %d documents converted (%d scored) on engine %s -> %s"
+                % (_docs, _n, str(_engine)[:16], _stamp_path))
     except Exception as _se:
         log("corpus stamp NOT written (%s: %s) - rank.py will refuse to publish this table"
             % (type(_se).__name__, str(_se)[:80]))
