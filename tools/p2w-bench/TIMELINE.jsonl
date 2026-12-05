@@ -7204,3 +7204,8 @@
 {"t": 1796503356.9212043, "ist": "02:12:36", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796503359.0723264, "ist": "02:12:39", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796503378.6338665, "ist": "02:12:58", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796503388.7731793, "ist": "02:13:08", "ev": "attempt", "d": "t07_symbol_counts -> kept"}
+{"t": 1796503388.9035752, "ist": "02:13:08", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796503389.0209475, "ist": "02:13:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796503393.2087042, "ist": "02:13:13", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796503565.8415196, "ist": "02:16:05", "ev": "beat", "d": "attempt.py: recording an attempt"}

@@ -378,10 +378,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "14:20",
-   "text": "agent landed: 18_displacement / B -> FINDINGS/AGENTS-GET-NO-REPO-AND-NO-CORPUS-04DEC-fixer.md"
-  },
-  {
    "at": "14:52",
    "text": "agent deployed: table regression bisect / Explore - which engine commit caused the 68 share5 regressions"
   },
@@ -616,6 +612,10 @@
   {
    "at": "22:31",
    "text": "agent landed: TXT_DRAWN_MARKS / paths -> 81 paths on 391_survey page 1: 8 squares (re, 8.00x8.00, stroke, never filled) + 16 stroke segments merging into 8 ticks (5.40x5.00). All 8 squares ticked, 0 unticked. Fill does not separate them - both are strokes; size/no-rect/no-curve/not-closed does. Working patch emits 8 marks at columns 107,84,84,107,63,95,74,63; it also moved 7 other .txt (eq-*, 65_two_col, 318, 330, 382) and the .docx diff was NOT verified, so it is not landable as-is. /scratch/input/candidate.patch"
+  },
+  {
+   "at": "02:13",
+   "text": "attempt 1 on t07_symbol_counts -> kept (3/244 moved)"
   }
  ],
  "plan": "",

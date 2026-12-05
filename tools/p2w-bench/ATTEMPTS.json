@@ -359,7 +359,7 @@
   "status": "OPEN"
  },
  "t07_symbol_counts": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -373,18 +373,32 @@
     "outcome": "kept",
     "reason": "t07 subtracted the page's dup_chars census, as t01 already does. Measured on 244 docs: 3 rows changed, 2 newly clean (script-devanagari-heavy-08, script-gujarati-04), 0 newly failing; script-telugu-03",
     "total": 244
+   },
+   {
+    "at": "2026-12-06 02:16",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "txt: drawn marks landed - a tick is a stroked path, one X per ticked box; t12 carve-out me"
+    },
+    "completed": 8,
+    "moved": 8,
+    "outcome": "kept",
+    "reason": "On a page with no text layer the .txt verifier's source side is now the <name>.ocr.json sidecar the engine itself reads, not the empty glyph walk. 8 rows closed: 5 [regression-txt] scans (t07 against ",
+    "total": 244
    }
   ],
   "last": null,
   "last_engine": "8c2eef47",
-  "last_moved": 3,
+  "last_moved": 8,
   "last_total": 244,
   "outcomes": [
+   "kept",
    "kept"
   ],
-  "reason": "t07 subtracted the page's dup_chars census, as t01 already does. Measured on 244 docs: 3 rows changed, 2 newly clean (script-devanagari-heavy-08, script-gujarati-04), 0 newly failing; script-telugu-03 lost t07 but still fails t12_word_invention. Clean 221->223. regress.py --check PASS.",
+  "reason": "On a page with no text layer the .txt verifier's source side is now the <name>.ocr.json sidecar the engine itself reads, not the empty glyph walk. 8 rows closed: 5 [regression-txt] scans (t07 against source=0) and 3 [txt-unmeasured] hand-notes. Judged on 3-5 checks incl t04 (block-per-row, because ConvertAll writes one paragraph per blank-line block); t02/t08/t09/t13 abstain by name - a sidecar has no ruler. Clean 223->231, not_measured 3->0, 0 newly failing.",
   "reasons": [
-   "t07 subtracted the page's dup_chars census, as t01 already does. Measured on 244 docs: 3 rows changed, 2 newly clean (script-devanagari-heavy-08, script-gujarati-04), 0 newly failing; script-telugu-03 lost t07 but still fails t12_word_invention. Clean 221->223. regress.py --check PASS."
+   "t07 subtracted the page's dup_chars census, as t01 already does. Measured on 244 docs: 3 rows changed, 2 newly clean (script-devanagari-heavy-08, script-gujarati-04), 0 newly failing; script-telugu-03 lost t07 but still fails t12_word_invention. Clean 221->223. regress.py --check PASS.",
+   "On a page with no text layer the .txt verifier's source side is now the <name>.ocr.json sidecar the engine itself reads, not the empty glyph walk. 8 rows closed: 5 [regression-txt] scans (t07 against source=0) and 3 [txt-unmeasured] hand-notes. Judged on 3-5 checks incl t04 (block-per-row, because ConvertAll writes one paragraph per blank-line block); t02/t08/t09/t13 abstain by name - a sidecar has no ruler. Clean 223->231, not_measured 3->0, 0 newly failing."
   ],
   "requeues": 0,
   "status": "OPEN"
