@@ -247,3 +247,50 @@ paragraph or where 18 of them are lost. That is the single question left.
 ## Status
 
 Tree at HEAD. G545 and G547 experiments and all instrumentation reverted. No engine change landed.
+
+## G549 and G566 measured - and the number that matters is rightLines=2
+
+With G545 and G547 both loosened so the last two guards are reached:
+
+    [G549] rSpan=759.3544 allSpan=759.3544     -> passes (rSpan is the whole page height)
+    [G566] rightLines=2 aligned=1              -> 1 > 0.5*2 is FALSE, so it does not refuse either
+    indents: 9, 9, 9, 9, 9, 57, 9, 57, ...     -> STILL INTERLEAVED
+
+So with all four guards out of the way the output is still interleaved, and G566's own numbers say
+something much more important than whether it fired:
+
+**`rightLines = 2`.** `sideLines(p, gutter, true)` returns TWO lines across the whole page. The page
+draws twenty right-column baselines - measured directly with PyMuPDF earlier (left baselines 56,
+right baselines 20, 15 shared). So 18 of the 20 right-hand lines never qualify as right-hand at all.
+
+## That is the real defect, and it is not in any guard
+
+The column splitter cannot see the right column. `sideLines` decides "right" by `x >= gutter`, and
+the gutter comes from the largest gap between distinct `lineX` values. If 18 right-hand lines are
+absent from `lineX`, or carry an x below the gutter, they are classified as left and the whole
+two-column structure collapses into one band - which is exactly what the interleaved output is.
+
+Every guard measured so far was refusing on a sample of 2 because the splitter had already thrown
+away 18 of the 20 lines. Loosening guards was never going to help: the input to them is wrong.
+
+## The one question left
+
+Why do 18 of the 20 right-column baselines not appear in `p.lineX` at, or above, the gutter? Two
+candidates, both in `PdfToWord`:
+
+    1. the paragraph grouping merges right-column lines into paragraphs whose `lineX` records only
+       the FIRST line's x, so the rest are lost from the geometry
+    2. the gutter is computed too high, so 57-ish columns fall below it
+
+Instrument `p.lineX` per paragraph on this document and print the distinct values. That is one run
+and it answers both.
+
+## Status
+
+Tree at HEAD. Every guard experiment and all instrumentation reverted. No engine change landed.
+
+## The honest summary of #2
+
+Four guards measured, four refusals traced, three fixes attempted, zero landed. The defect is one
+level below the guards - in the geometry the guards are given. This is a `PdfToWord` change, not a
+`TxtWriter` change, and it needs the full-corpus regression.
