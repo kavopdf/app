@@ -2852,7 +2852,7 @@
   ]
  },
  "t13_amount_columns": {
-  "attempts": 10,
+  "attempts": 11,
   "first_seen": null,
   "history": [
    {
@@ -2934,20 +2934,45 @@
     "outcome": "lead",
     "reason": "re-measured the whole .txt leg on the tree's engine (244 docs, 33 s): 0 newly clean, 0 newly failing, 244 unchanged - so the three t13 regressions are on the CURRENT engine, not stale. Earned the .txt",
     "total": null
+   },
+   {
+    "at": "05 Dec 06:53",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 2,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": null
+   },
+   {
+    "at": "2026-12-05 06:53",
+    "changed": {
+     "files": [
+      "TxtWriter.java"
+     ],
+     "last_engine_commit": "p2w: t12 tick is a ZapfDingbats code - and the engine was never rebuilt before it was meas"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "t13 reflow written and measured: 244 rescored on the patched engine, 2 newly clean (71_invoice_space_aligned_no_rules, table-inside-two-column-page), 0 newly failing, .txt leg stamped to 7a3bd339 and ",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "f4fc9555",
+  "last_engine": "f4fc9555+5ecf325549",
   "last_moved": 0,
   "last_total": 244,
   "outcomes": [
    "error",
+   "lead",
    "lead"
   ],
-  "reason": "re-measured the whole .txt leg on the tree's engine (244 docs, 33 s): 0 newly clean, 0 newly failing, 244 unchanged - so the three t13 regressions are on the CURRENT engine, not stale. Earned the .txt engine stamp with regress.py --stamp --only txt (d9851b5a), removing the gate's ENGINE CHANGED (txt) refusal. No engine change, so no document moved; the patch to clear t13 has to be written from FINDINGS/T13-AMOUNT-COLUMNS-05DEC-agent.md, which shipped no diff.",
+  "pending_moved": 2,
+  "reason": "t13 reflow written and measured: 244 rescored on the patched engine, 2 newly clean (71_invoice_space_aligned_no_rules, table-inside-two-column-page), 0 newly failing, .txt leg stamped to 7a3bd339 and txt regressions 3->1. Uncommitted because regress.py --check still refuses on ENGINE CHANGED (docx), which predates this change; patch is FINDINGS/T13-REFLOW-PATCH-05DEC-relay.patch",
   "reasons": [
    "Root cause found and measured, patch built, measured and REFUTED - do not apply. TxtWriter.java:802 pushes a numeric cell right by an amount that depends on the ROW; a patch that makes the displacement a property of the COLUMN clears t13 on 71_invoice_space_aligned_no_rules and table-inside-two-column-page but costs price-list-2col-dense-right-aligned its t02_position, 88 to 82 against a 90 pct bar. Patch and measurement in FINDINGS/TXT-T13-PATCH-REFUTED-5DEC-fixer.md and .patch. Next: shrink the preceding cell's padding, upstream of the guard.",
-   "re-measured the whole .txt leg on the tree's engine (244 docs, 33 s): 0 newly clean, 0 newly failing, 244 unchanged - so the three t13 regressions are on the CURRENT engine, not stale. Earned the .txt engine stamp with regress.py --stamp --only txt (d9851b5a), removing the gate's ENGINE CHANGED (txt) refusal. No engine change, so no document moved; the patch to clear t13 has to be written from FINDINGS/T13-AMOUNT-COLUMNS-05DEC-agent.md, which shipped no diff."
+   "re-measured the whole .txt leg on the tree's engine (244 docs, 33 s): 0 newly clean, 0 newly failing, 244 unchanged - so the three t13 regressions are on the CURRENT engine, not stale. Earned the .txt engine stamp with regress.py --stamp --only txt (d9851b5a), removing the gate's ENGINE CHANGED (txt) refusal. No engine change, so no document moved; the patch to clear t13 has to be written from FINDINGS/T13-AMOUNT-COLUMNS-05DEC-agent.md, which shipped no diff.",
+   "t13 reflow written and measured: 244 rescored on the patched engine, 2 newly clean (71_invoice_space_aligned_no_rules, table-inside-two-column-page), 0 newly failing, .txt leg stamped to 7a3bd339 and txt regressions 3->1. Uncommitted because regress.py --check still refuses on ENGINE CHANGED (docx), which predates this change; patch is FINDINGS/T13-REFLOW-PATCH-05DEC-relay.patch"
   ]
  }
 }
