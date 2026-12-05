@@ -40,6 +40,23 @@ public final class TxtWriter {
      *  of several hundred points; without a cap that is forty empty lines. */
     private static final int MAX_BLANK_LINES = 10;
 
+    /** A line drawn at less than this share of the document's body size is a superscript, a
+     *  subscript or an equation limit, not a line of prose. See {@link Floats}. */
+    private static final float FLOAT_SIZE_RATIO = 0.85f;
+
+    /** How far above a body line's baseline a smaller line's own baseline may sit and still
+     *  belong to it, as a share of the document's body size. A TeX superscript is about
+     *  0.33 em up; 0.55 leaves room for a raised limit on an integral sign and still cannot
+     *  reach the line above, which is a full 1.2 em away. */
+    private static final float SUP_BAND = 0.55f;
+
+    /** The same below the baseline, for a subscript. */
+    private static final float SUB_BAND = 0.55f;
+
+    /** Longest small line that may be welded onto a body line. An equation limit ("n=1") is
+     *  a few characters; a sentence set in a smaller face is not this. */
+    private static final int MAX_FLOAT_CHARS = 12;
+
     /** Most leading spaces any single line may carry, as a guard against a malformed
      *  coordinate. At a 5.7 pt character this is well past the width of any real page. */
     private static final int MAX_INDENT = 400;
@@ -104,8 +121,23 @@ public final class TxtWriter {
                 int[] snap = paraEndSnap(page, charW, endSnap);
                 float lastY = -1f;
                 LastLine lastLine = new LastLine();
+                // The body size the page's small lines are measured against: charW is
+                // CELL_RATIO of that size by construction (see documentCharWidth).
+                Floats floats = new Floats(charW / CELL_RATIO);
+                // ONE BODY LINE IS HELD BACK, so that a subscript drawn on the line below it
+                // can still be welded into it. A superscript is drawn above its base and
+                // arrives first; a subscript is drawn below it and arrives after, and with
+                // the line already written the only way to take it would be to rewrite the
+                // buffer. Holding one line costs nothing and both directions then work the
+                // same way. Nothing is held across a table or the end of the page.
+                PdfToWord.Para held = null;
+                int[] heldOnly = null;
                 for (Object block : pageOrder(page)) {
                     if (block instanceof PdfToWord.Table) {
+                        lastY = flushHeld(sb, held, heldOnly, charW, pitch, lastY, snap, lastLine);
+                        held = null;
+                        heldOnly = null;
+                        lastY = floats.flush(sb, charW, pitch, lastY, snap, lastLine);
                         if (sb.length() > 0 && sb.charAt(sb.length() - 1) != '\n') sb.append('\n');
                         appendTable(sb, (PdfToWord.Table) block, charW, endSnap);
                         // A TABLE HOLDS STRINGS, NOT BASELINES. Leaving lastY at the line ABOVE the
@@ -114,13 +146,38 @@ public final class TxtWriter {
                         // MAX_BLANK_LINES. No number can be recovered from the model here, so none
                         // is invented: the flow simply restarts.
                         lastY = -1f;
-                    } else if (block instanceof Piece) {
-                        Piece pc = (Piece) block;
-                        lastY = appendPara(sb, pc.para, charW, pitch, lastY, pc.lines, snap, lastLine);
-                    } else if (block instanceof PdfToWord.Para) {
-                        lastY = appendPara(sb, (PdfToWord.Para) block, charW, pitch, lastY, null, snap, lastLine);
+                        continue;
                     }
+                    // A Shape is not text and carries no line a small line could belong to.
+                    if (!(block instanceof Piece) && !(block instanceof PdfToWord.Para)) continue;
+                    PdfToWord.Para p = block instanceof Piece
+                            ? ((Piece) block).para : (PdfToWord.Para) block;
+                    int[] only = block instanceof Piece ? ((Piece) block).lines : null;
+                    if (floats.isFloat(p, only)) {
+                        PdfToWord.Para merged = held == null
+                                ? null : floats.attach(held, heldOnly, p, only, charW);
+                        if (merged != null) {
+                            held = merged;
+                            continue;
+                        }
+                        // A small line with no body line of its own is written where the page
+                        // drew it - the behaviour this class replaces, unchanged.
+                        lastY = flushHeld(sb, held, heldOnly, charW, pitch, lastY, snap, lastLine);
+                        held = null;
+                        heldOnly = null;
+                        floats.hold(p, only);
+                        continue;
+                    }
+                    lastY = flushHeld(sb, held, heldOnly, charW, pitch, lastY, snap, lastLine);
+                    PdfToWord.Para w = floats.absorb(p, only, charW);
+                    // Anything still held was drawn above this line and belongs to none of
+                    // it, so it is written first, in the order the page drew it.
+                    lastY = floats.flush(sb, charW, pitch, lastY, snap, lastLine);
+                    held = w;
+                    heldOnly = only;
                 }
+                lastY = flushHeld(sb, held, heldOnly, charW, pitch, lastY, snap, lastLine);
+                lastY = floats.flush(sb, charW, pitch, lastY, snap, lastLine);
             }
         }
         if (sb.length() > 0 && sb.charAt(sb.length() - 1) != '\n') sb.append('\n');
@@ -171,6 +228,172 @@ public final class TxtWriter {
         String text;
         float x = Float.NaN;
         float y = Float.NaN;
+    }
+
+    /**
+     * The small lines that belong to a body line: a superscript, a subscript, an equation
+     * limit, the "n" over a summation sign.
+     *
+     * <p>WHY A .txt NEEDS THIS AT ALL. The model keeps a paragraph's lines and the writer
+     * writes one line per entry, which is right for prose and wrong for an equation. A
+     * superscript is drawn on its own baseline, so the model gives it a paragraph of its own
+     * and the writer puts it on a line of its own - above the line it belongs to, because the
+     * page sorts top-down. The page draws "E = mc2"; the file reads
+     *
+     * <pre>
+     *     E = mc
+     *                     2
+     * </pre>
+     *
+     * <p>Nothing is missing from that file. Every character the page draws is in it - a
+     * glyph-by-glyph reconciliation over the six equation documents in
+     * benchmarks/corpus-extra finds 0 characters absent - and a reader still cannot read the
+     * equation, and no search for "mc2" finds it. The row is gone without a character being
+     * gone, which is why it survives every character-level check and still fails the only one
+     * that matters.
+     *
+     * <p>THE TEST IS GEOMETRY, NOT A GUESS. A line is small when it was drawn below
+     * {@link #FLOAT_SIZE_RATIO} of the document's body size, and it belongs to a body line
+     * when its own baseline is within {@link #SUP_BAND} above (or {@link #SUB_BAND} below)
+     * that line's baseline AND it starts inside that line's horizontal span. The horizontal
+     * test is what keeps a superscript on the right one of two lines that share a baseline:
+     * "A = a11 a12" is two model paragraphs, and the subscript "11" must go back to "a", not
+     * to "A =", which sits on the same baseline and further left.
+     *
+     * <p>NOTHING IS EVER DROPPED. A small line that finds no body line is written exactly
+     * where the page drew it, which is the behaviour this class replaces.
+     */
+    private static final class Floats {
+        private final float bodySize;
+        private final List<Float> xs = new ArrayList<>();
+        private final List<Float> ys = new ArrayList<>();
+        private final List<String> ts = new ArrayList<>();
+
+        Floats(float bodySize) {
+            this.bodySize = bodySize > 0f ? bodySize : 0f;
+        }
+
+        /** True when {@code p} is a small line rather than a line of the page's prose. */
+        boolean isFloat(PdfToWord.Para p, int[] only) {
+            return small(p, only) != null;
+        }
+
+        /** The small line's text, or null when {@code p} is not one. */
+        private String small(PdfToWord.Para p, int[] only) {
+            if (p == null || p.lines == null || p.lines.size() != 1) return null;
+            if (only != null && (only.length != 1 || only[0] != 0)) return null;
+            if (bodySize <= 0f) return null;
+            String t = rtrim(p.lines.get(0));
+            if (t.isEmpty() || t.length() > MAX_FLOAT_CHARS) return null;
+            float size = p.lineSize.isEmpty() ? 0f : p.lineSize.get(0);
+            if (size <= 0f || size > bodySize * FLOAT_SIZE_RATIO) return null;
+            float y = p.lineY.isEmpty() ? 0f : p.lineY.get(0);
+            if (y <= 0f) return null;
+            return t;
+        }
+
+        /** {@code body} with the small line put inside it, or null when it belongs to none
+         *  of {@code body}'s lines. */
+        PdfToWord.Para attach(PdfToWord.Para body, int[] bodyOnly, PdfToWord.Para p, int[] only,
+                              float charW) {
+            String t = small(p, only);
+            if (t == null || body == null || body.lines == null || body.lines.isEmpty()) return null;
+            float y = p.lineY.isEmpty() ? 0f : p.lineY.get(0);
+            float x = p.lineX.isEmpty() ? 0f : p.lineX.get(0);
+            int li = owner(body, bodyOnly, y, x, charW);
+            if (li < 0) return null;
+            PdfToWord.Para q = body.copyForWrite();
+            float bx = li < q.lineX.size() ? q.lineX.get(li) : 0f;
+            q.lines.set(li, splice(rtrim(q.lines.get(li)), t, x, bx, charW));
+            return q;
+        }
+
+        /** Holds a small line that arrived before the body line it may belong to. */
+        void hold(PdfToWord.Para p, int[] only) {
+            String t = small(p, only);
+            if (t == null) return;
+            xs.add(p.lineX.isEmpty() ? 0f : p.lineX.get(0));
+            ys.add(p.lineY.isEmpty() ? 0f : p.lineY.get(0));
+            ts.add(t);
+        }
+
+        /** {@code p} with every held small line that belongs to one of its lines inside it. */
+        PdfToWord.Para absorb(PdfToWord.Para p, int[] only, float charW) {
+            if (ts.isEmpty() || p == null || p.lines == null || p.lines.isEmpty()) return p;
+            PdfToWord.Para q = null;
+            for (int i = ts.size() - 1; i >= 0; i--) {
+                int li = owner(p, only, ys.get(i), xs.get(i), charW);
+                if (li < 0) continue;
+                if (q == null) q = p.copyForWrite();
+                float bx = li < q.lineX.size() ? q.lineX.get(li) : 0f;
+                q.lines.set(li, splice(rtrim(q.lines.get(li)), ts.get(i), xs.get(i), bx, charW));
+                xs.remove(i);
+                ys.remove(i);
+                ts.remove(i);
+            }
+            return q == null ? p : q;
+        }
+
+        /** Which of {@code p}'s lines this small line sits on, or -1. */
+        private int owner(PdfToWord.Para p, int[] only, float fy, float fx, float charW) {
+            int best = -1;
+            float bestDy = Float.MAX_VALUE;
+            for (int li = 0; li < p.lines.size(); li++) {
+                if (only != null && !inOnly(only, li)) continue;
+                String line = p.lines.get(li);
+                if (line == null || rtrim(line).isEmpty()) continue;
+                if (li >= p.lineY.size()) continue;
+                float ly = p.lineY.get(li);
+                float lx = li < p.lineX.size() ? p.lineX.get(li) : 0f;
+                float dy = ly - fy;                 // positive: the small line is ABOVE
+                if (dy < -SUB_BAND * bodySize || dy > SUP_BAND * bodySize) continue;
+                // The horizontal test: inside this line's own span. The writer's ruler is one
+                // character width for the whole document and under-measures a wide math face,
+                // so one character of slack either side, and no more.
+                float right = lx + rtrim(line).length() * charW;
+                if (fx < lx - 0.5f * charW || fx > right + 1.0f * charW) continue;
+                if (Math.abs(dy) < bestDy) {
+                    bestDy = Math.abs(dy);
+                    best = li;
+                }
+            }
+            return best;
+        }
+
+        /** Writes every small line that found no body line, where the page drew it. */
+        float flush(StringBuilder sb, float charW, float pitch, float lastY, int[] snap,
+                    LastLine last) {
+            for (int i = 0; i < ts.size(); i++) {
+                PdfToWord.Para one = new PdfToWord.Para();
+                one.lines.add(ts.get(i));
+                one.lineX.add(xs.get(i));
+                one.lineY.add(ys.get(i));
+                lastY = appendPara(sb, one, charW, pitch, lastY, new int[]{0}, snap, last);
+            }
+            xs.clear();
+            ys.clear();
+            ts.clear();
+            return lastY;
+        }
+
+        /**
+         * {@code base} with {@code t} put in at its own x - or straight after it when the small
+         * line starts where the base line ends, which is what "mc" + "2" is. The second case
+         * matters: the writer's ruler is one character width for the whole document, so the
+         * column arithmetic puts a superscript a space or two past the last glyph it follows,
+         * and "mc 2" is not the page's "mc2".
+         */
+        private static String splice(String base, String t, float x, float baseX, float charW) {
+            if (charW <= 0f) return base + t;
+            float right = baseX + base.length() * charW;
+            if (x <= right + 2.0f * charW) return base + t;
+            int col = Math.round((x - baseX) / charW);
+            StringBuilder b = new StringBuilder(base);
+            while (b.length() < col) b.append(' ');
+            if (col >= 0 && col < b.length()) b.insert(col, t);
+            else b.append(t);
+            return b.toString();
+        }
     }
 
     private static final class Piece {
@@ -554,6 +777,13 @@ public final class TxtWriter {
             snap[e] = (e + 1 < present.length && present[e + 1]) ? snap[e + 1] : e;
         }
         return snap;
+    }
+
+    /** Writes the one body line the page loop holds back, or nothing when there is none. */
+    private static float flushHeld(StringBuilder sb, PdfToWord.Para held, int[] only, float charW,
+                                   float pitch, float lastY, int[] snap, LastLine last) {
+        if (held == null) return lastY;
+        return appendPara(sb, held, charW, pitch, lastY, only, snap, last);
     }
 
     /** Writes one paragraph, opening blank lines for the gap the page left above it. */
