@@ -1,4 +1,4 @@
-  244 measured, 40 fail at least one check
+  244 measured, 44 fail at least one check
   01_stamp_rotated_15deg_upright             t16_columns
   041122-Account_Opening_Form                t15_page_width
   18_centred_heading_left_body_txtpos        t15_page_width
@@ -16,12 +16,16 @@
   364_event_ticket                           t15_page_width
   371_experience_certificate                 t15_page_width
   382_architecture_diagram                   t16_columns
+  392_statistical_console_output             t17_token_split
   54_two_column_body_full_width_header_foote t16_columns
   59_landscape_mixed_portrait                t15_page_width
   61_two_col_abstract_spanning               t16_columns
   65_two_col_full_width_figure_caption       t16_columns
   66_two_col_footnotes_bottom                t16_columns
   68_journal_wide_table_spanning             t16_columns
+  71_invoice_space_aligned_no_rules          t17_token_split
+  77_arabic_rtl_document                     t17_token_split
+  78_mixed_english_devanagari_line           t17_token_split
   Account_Opening_Form_Fillable_filled       t15_page_width,t16_columns
   Prakashan_Print_Fidelity_Handbook          t15_page_width,t16_columns
   admission-form-labels-left-boxes-right     t15_page_width
@@ -37,5 +41,5 @@
   question-paper-marks-right-margin          t16_columns
   report-2col-table-spanning-both-columns    t16_columns
   script-malayalam-06                        t15_page_width
-  script-mixed-indian-07                     t15_page_width
+  script-mixed-indian-07                     t15_page_width,t17_token_split
   table-of-contents-dot-leaders              t15_page_width,t16_columns

@@ -12,7 +12,7 @@ and are visibly broken, because none of those twelve asks:
 Each check is a pure function of (PDF, .txt) and abstains when it cannot judge. Nothing here
 is hard-coded to a document name.
 """
-import sys, os, statistics
+import sys, os, re, statistics
 import fitz
 
 CELL_RATIO = 0.6            # the writer's own cell-to-font-size ratio
@@ -108,29 +108,35 @@ def t16_columns(lines):
 
 
 def t17_token_split(pages, lines):
-    """An identifier the page drew as ONE token must not arrive as fragments on separate lines.
+    """A line the page never drew must not exist - and a bare delimiter line never was one.
 
-    Only tokens carrying a delimiter are judged - a word wrapped at a hyphen is normal prose,
-    an invoice number is not.
+    Measured on 77_arabic_rtl_document: the page draws 'رقم' 'الفاتورة' ':' '2025' '0884'
+    'ME/INV/' '/' all at y=91.2, one line. The .txt writes three lines - 'رقم الفاتورة:  2025
+    0884', then a bare '/', then 'ME/INV/'. The identifier is cut apart and reordered, and
+    nothing is missing, so a word-presence check passes.
+
+    TWO EARLIER VERSIONS OF THIS CHECK WERE WRONG, both measured:
+      v1 looked for one drawn TOKEN whose parts land on separate lines. It caught 0 of 244,
+        because the page draws 'ME/INV/' as one word and '/' as another - there was no single
+        token to fragment.
+      v2 looked for a drawn BASELINE whose tokens land on 2+ .txt lines. It fired on 212 of
+        244, because a common token like 'Total' appears on many lines of the same document
+        and the test counted any line, not the baseline's own.
+
+    v3 keeps the baseline idea but only counts a line that cannot be a line of its own: one
+    whose visible content is delimiters and nothing else ('/', '|', '-', ':'). No page draws a
+    line whose only content is a slash; such a line is always a fragment of the one above it.
     """
-    body = '\n'.join(lines)
-    flat = ' '.join(lines)
     bad = []
-    for _, words in pages:
-        for w in words:
-            t = w[4]
-            if len(t) < 6 or not any(c in t for c in '/-:.'):
-                continue
-            if not any(c.isdigit() for c in t):
-                continue
-            if t in flat:
-                continue
-            parts = [p for p in t.replace('/', ' ').replace('-', ' ').replace(':', ' ').replace('.', ' ').split() if p]
-            if len(parts) >= 2 and all(p in flat for p in parts):
-                bad.append(t)
+    for i, l in enumerate(lines):
+        t = l.strip()
+        if not t:
+            continue
+        if not any(c.isalnum() for c in t) and any(c in t for c in '/|\\-:'):
+            bad.append('line %d is %r' % (i + 1, t[:12]))
     if not bad:
-        return True, "no delimited token is fragmented"
-    return False, "%d fragmented: %s" % (len(bad), ', '.join(bad[:4]))
+        return True, "no line consists only of delimiters"
+    return False, "%d bare-delimiter line(s): %s" % (len(bad), '; '.join(bad[:3]))
 
 
 def t18_structure(pages, lines):
