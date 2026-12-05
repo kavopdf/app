@@ -6602,3 +6602,7 @@
 {"t": 1796467003.589979, "ist": "16:06:43", "ev": "release", "d": "fixer released (forced)"}
 {"t": 1796467003.6802273, "ist": "16:06:43", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796467003.791157, "ist": "16:06:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796468153.6232767, "ist": "16:25:53", "ev": "beat", "d": "corpus-slice: 10 of 112 converted"}
+{"t": 1796468156.0389256, "ist": "16:25:56", "ev": "beat", "d": "corpus-slice: 20 of 112 converted"}
+{"t": 1796468158.539976, "ist": "16:25:58", "ev": "beat", "d": "corpus-slice: 30 of 112 converted"}
+{"t": 1796468162.0201063, "ist": "16:26:02", "ev": "beat", "d": "corpus-slice: 40 of 112 converted"}
