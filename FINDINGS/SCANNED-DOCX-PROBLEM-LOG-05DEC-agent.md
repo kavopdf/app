@@ -505,7 +505,72 @@ Same as P46.
 
 The text is garbage and the image is broken. There is nothing on the page a reader can use.
 
+## DOCUMENT 8 - scan-receipt-07  (screenshots received)
+
+Original: a printed medical receipt. SHREE SAI MEDICAL, Near Bus Stand Kalyan (W), Tel 0251-2203145,
+Bill No 4471, Date 30/11/2026 19:42, four item lines with quantities and rates, Sub Total 411.50,
+GST 12% 49.38, Round Off 0.12, TOTAL Rs 461.00, Paid by UPI, Txn 4122 8890 1173, two footer lines.
+
+### P63 - the OCR text is 100% garbage. Not one usable word.
+
+.docx text block:
+
+    EeA——————————— EE Ca
+    ER SEL
+    RR ean pensar skis pray fy 4 1 1902061834 Bem CC ite
+    1 ISA EE pI ALTA Nt. 2 do, SoA a ——— ATA ew seo ll os TCS IS SAE AEDST ENA AI SHAR IE
+    pecans hse SEN hie
+    ES SAE —— -
+    —— EPR Sas
+    a OR EE eo ASE RTO PRS + ne Sn FA AE LA BRS
+    ES,
+    EE mar
+    A AT CN AR 5 NSAI
+    SR ATO SARI
+    ——— Jui TS
+    sty nyc fy fp
+    a nor Hc AACS ESE NST AA
+
+### P64 - ZERO content survived
+
+Checked every fact the receipt carries, against the .docx text:
+
+    SHREE SAI MEDICAL        not present
+    Bill No : 4471           not present
+    Date : 30/11/2026        not present
+    Paracetamol 500mg        not present
+    Cetirizine 10mg          not present
+    ORS Sachet               not present
+    Digital Thermo           not present
+    Sub Total 411.50         not present
+    GST 12% 49.38            not present
+    TOTAL Rs 461.00          not present
+    Paid by UPI              not present
+    Txn 4122 8890 1173       not present
+
+**Not one of the twelve. The document's entire content is missing from the text.**
+
+### P65 - the image is correct, and it is the only thing that makes the file usable
+
+The receipt image is intact in the .docx and legible. So unlike document 7 (broken image), this one can
+be read - but only by looking at the picture. The text contributes nothing.
+
+### P66 - the image is offset to the right and smaller than the page
+
+The original's receipt sits centred with wide margins. In the .docx it is pushed to the right of the
+page and slightly reduced.
+
+### P67 - the garbage text overlaps the left of the image
+
+The text block runs across the left portion of the receipt image.
+
+### P68 - this corrects my own earlier measurement
+
+I reported scan-receipt-07 as "44% real words" from a token count. Looking at the actual text, that
+number was generous: tokens like "pensar", "skis", "pecans", "hse" pass a vowel test but are not words.
+The honest figure for this document is zero usable content. Recording my own error.
+
 ## Still to be reviewed
 
-The remaining two documents.
+The remaining one document: scan-tilted-08.
 
