@@ -447,3 +447,50 @@ assert the gutter equals 272 on this document before looking at anything else.
 
 Tree at HEAD, engine untouched, clean. No engine change landed. #2 remains a `TxtWriter` geometry
 change requiring the full-corpus regression.
+
+## The correct gutter rule was implemented and STILL changed nothing
+
+The rule derived above - widest gap that has at least 10% of the lines on each side - was written
+and compiled cleanly this time. It rejects 306 -> 439 (2 lines beyond it) and should accept
+238 -> 306, putting the gutter at 272.
+
+Ran four documents:
+
+    journal-2col-with-footnotes     STILL 9, 9, 9, 9, 9, 57, 9, 57
+    66_two_col_footnotes_bottom     STILL 10, 10, 10, 10, 57, 10, 57
+    361_product_catalogue_grid      still a grid (correct, unchanged)
+    61_two_col_abstract_spanning    unchanged
+
+Not one indent moved. So the gutter is NOT what decides the output for these documents - or the
+gutter never reached 272 and the change was a no-op again. That second possibility has to be ruled
+out before anything else: the rule was not instrumented on this run, and three earlier "fixes" in
+this file turned out to be no-ops for exactly that reason.
+
+## Nine attempts. What is actually established, and what is not.
+
+ESTABLISHED by measurement:
+
+    the gutter the code uses is 372.55, and the right column is at 306      measured
+    therefore rightLines is 2, not ~13                                     measured
+    all four guards refuse on that sample of 2                             measured, each one
+    the reorder never builds a single piece                                measured
+    lineX carries 306 correctly                                            measured
+    the widest gap is not the gutter when the page has outliers            measured
+    the balanced-split rule is worse (gutter 59.01, inside the left column) measured
+
+NOT established:
+
+    whether changing the gutter actually changes the output                 every attempt a no-op
+    what the reorder would produce if it ran on a correct sample            never observed
+
+## The next attempt must instrument before it changes
+
+Print the gutter value on every run. Three separate "fixes" in this file produced byte-identical
+output, and in at least one case the reason was that the patched line was not the live path. Assert
+`gutter == 272` on `journal-2col-with-footnotes` FIRST; only if that assertion passes does changing
+anything downstream mean anything.
+
+## Status
+
+Tree at HEAD (`67ca38fb`), engine untouched, working tree clean. Nine attempts, zero landed, no
+regression left behind. #2 needs a `TxtWriter` geometry change plus the full-corpus regression.
