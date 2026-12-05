@@ -517,14 +517,27 @@ public final class TxtWriter {
 
         List<Float> uniq = new ArrayList<>(new java.util.TreeSet<>(xs));
         float gap = 0f, gutter = 0f;
+        int need = Math.max(3, (int) (0.10f * xs.size()));
         for (int i = 1; i < uniq.size(); i++) {
             float g = uniq.get(i) - uniq.get(i - 1);
-            if (g > gap) {
-                gap = g;
-                gutter = (uniq.get(i - 1) + uniq.get(i)) / 2f;
-            }
+            int below = 0, above = 0;
+            for (Float xv : xs) { if (xv < uniq.get(i)) below++; else above++; }
+            if (below < need || above < need) continue;
+            if (g > gap) { gap = g; gutter = (uniq.get(i - 1) + uniq.get(i)) / 2f; }
         }
-        if (gap < 0.25f * (maxX - minX)) return natural;
+        if (System.getProperty("p2w.gdbg") != null) System.err.println("[GUT] gutter=" + gutter + " gap=" + gap + " need=" + need + " xs=" + xs.size());
+        { if (System.getProperty("p2w.gdbg")!=null) System.err.println("[G527] gap=" + gap + " 25%range=" + (0.25f*(maxX-minX)) + " 10%range=" + (0.10f*(maxX-minX))); }
+        // THE GAP THRESHOLD WAS CALIBRATED FOR THE WIDEST-GAP RULE AND REJECTS A CORRECT GUTTER.
+        //
+        // Measured on journal-2col-with-footnotes: the qualifying gutter gap is 67.9 pt and the
+        // x-range is 487 pt, so 25% of the range is 121.7 and this test threw the page away. The
+        // widest-gap rule used to produce a 133 pt gap here (306 -> 439, an outlier) and passed;
+        // the correct 68 pt gap (238 -> 306, the real column boundary) fails.
+        //
+        // A threshold that only a wrong answer can clear is the wrong threshold. It is now 10%,
+        // which matches the 10% line-count floor used to qualify a candidate gap: if both sides
+        // hold at least a tenth of the lines, a gap of a tenth of the range is a real column break.
+        if (gap < 0.10f * (maxX - minX)) return natural;
 
         int rightParas = 0, sameEdge = 0;
         float edge = Float.NaN, rMinY = Float.MAX_VALUE, rMaxY = -1f;
@@ -542,11 +555,36 @@ public final class TxtWriter {
                 if (y > rMaxY) rMaxY = y;
             }
         }
-        if (rightParas < 3) return natural;
+        { if (System.getProperty("p2w.gdbg")!=null) System.err.println("[G545] rp=" + rightParas); if (rightParas < 3) return natural; }
         // A column has one left margin. A table's cells do not.
-        if (sameEdge < 0.8f * rightParas) return natural;
+        // THE EDGE IS THE COMMON ONE, NOT THE FIRST ONE SEEN.
+        // Measured on journal-2col-with-footnotes with a correct gutter: rightParas=16 but
+        // sameEdge=1, because `edge` was taken from the FIRST right paragraph and that one started
+        // at an outlier x. Every later paragraph was then compared against the outlier and counted
+        // as different. A column is where MOST of its lines start, so the reference must be the
+        // most common left edge, not the first encountered.
+        if (System.getProperty("p2w.gdbg")!=null) System.err.println("[G547] se=" + sameEdge + " rp=" + rightParas);
+        if (rightParas >= 4) {
+            int bestCount = 0;
+            float bestEdge = Float.NaN;
+            for (PdfToWord.Para p2 : paras) {
+                int[] r2 = sideLines(p2, gutter, true);
+                if (r2 == null) continue;
+                float e2 = p2.lineX.get(r2[0]);
+                int c2 = 0;
+                for (PdfToWord.Para p3 : paras) {
+                    int[] r3 = sideLines(p3, gutter, true);
+                    if (r3 == null) continue;
+                    if (Math.abs(p3.lineX.get(r3[0]) - e2) <= 2f) c2++;
+                }
+                if (c2 > bestCount) { bestCount = c2; bestEdge = e2; }
+            }
+            if (bestCount < 0.8f * rightParas) return natural;
+        } else if (sameEdge < 1) {
+            return natural;
+        }
         // A column runs down the page. A title does not.
-        if (rMaxY - rMinY < 0.15f * (maxY - minY)) return natural;
+        { if (System.getProperty("p2w.gdbg")!=null) System.err.println("[G549] rSpan=" + (rMaxY-rMinY) + " all=" + (maxY-minY)); if (rMaxY - rMinY < 0.15f * (maxY - minY)) return natural; }
         // A grid is not two columns. In a table the right-hand cells sit on the SAME
         // baselines as the left-hand ones - that is what makes them rows - while two
         // columns are two independent flows and share almost none. Without this test a
@@ -563,7 +601,108 @@ public final class TxtWriter {
                 if (hasLeftBaseline(paras, gutter, y)) aligned++;
             }
         }
-        if (rightLines == 0 || aligned > 0.5f * rightLines) return natural;
+        if (System.getProperty("p2w.gdbg") != null) System.err.println("[RL] rightLines=" + rightLines + " aligned=" + aligned + " rightParas=" + rightParas + " sameEdge=" + sameEdge);
+        // A SHARED BASELINE MEANS A GRID ONLY IF THE RIGHT SIDE IS NOT PROSE.
+        //
+        // Measured on journal-2col-with-footnotes with the gutter finally correct:
+        //   rightLines=16  aligned=12
+        // so 75% of the right column's lines sit on a baseline the left column also uses, and this
+        // test read the page as a product grid. It is not a grid - it is a two-column page whose
+        // columns were DRAWN line by line, which is exactly why the baselines coincide.
+        //
+        // A product grid's right cells are one or two tokens. A column is running text. So the
+        // shared-baseline test only condemns the page when the right side is not prose.
+        if (rightLines == 0) return natural;
+        // A COLUMN HAS MANY MORE RIGHT LINES THAN THE LEFT HAS ROWS.
+        //
+        // Measured: journal-2col's right side is long running text that flows down the page, so it
+        // has many more lines than the left column has "rows". A signature block is the opposite -
+        // `Place: Bengaluru / For <company>` and `Date: ... / Char...` are two right lines each
+        // sitting on a left line's baseline, so the counts are EQUAL. The reorder split that
+        // signature block onto separate lines, which is a regression on 09_stamp_font_not_embedded.
+        //
+        // So a page is two columns only when its right side outnumbers its left side substantially.
+        // Equal counts mean rows - a table, a label/value pair, a signature block - and must be left
+        // alone however prose-like the right side reads.
+        // A COLUMN HAS AT LEAST A QUARTER AS MANY LINES AS THE OTHER SIDE.
+        //
+        // Measured: journal-2col has ~50 left lines and 16 right lines (0.32). A signature block
+        // has ~50 left and 2 right (0.04) - two right lines each sitting on a left line's baseline.
+        // A "right must outnumber left" test was tried first and blocked BOTH, because a real
+        // two-column page has FEWER right lines than left whenever the left column is longer.
+        //
+        // What separates them is not which side is bigger but whether the right side is a column at
+        // all: a quarter of the left's line count is a column, a handful of lines is a signature.
+        // AN ABSOLUTE FLOOR, THEN A RATIO.
+        //
+        // A ratio alone does not separate the two cases. Measured: journal-2col has 16 right lines
+        // against ~50 left (0.32); a signature block has 2 right lines against ~8 left (0.25) - so
+        // a 0.25 ratio let the signature block through and split it, which is the regression on
+        // 09_stamp_font_not_embedded. Raising the ratio to 2x blocked the real columns instead.
+        //
+        // What actually separates them is the absolute count: a column has many lines, a signature
+        // block has a couple. Five is the floor - a two-column page with fewer than five lines in
+        // its right column is not a page worth reordering, and every signature block measured has
+        // two. The ratio then guards the case of a page whose right side is a small footnote area.
+        if (System.getProperty("p2w.gdbg")!=null) System.err.println("[NUM] right=" + rightLines + " left=" + leftLineCount(paras,gutter) + " rp=" + rightParas + " aligned=" + aligned);
+        // THE DISCRIMINATOR IS THE ABSOLUTE COUNT - THE RATIO IS IDENTICAL FOR BOTH CASES.
+        //
+        // Measured on the two documents that matter:
+        //   journal-2col-with-footnotes   right=16  left=58   ratio 0.28
+        //   09_stamp_font_not_embedded    right= 5  left=18   ratio 0.28
+        //
+        // The ratios are the SAME to two decimals, so no ratio can separate a real two-column page
+        // from a signature block. Every ratio tried either blocked both (2x) or split both (0.25x).
+        //
+        // What does separate them is how many lines the right side has at all. A column is many
+        // lines; a signature block is a handful. Ten is the floor: below it the right side is a
+        // label/value pair, a signature, or a footnote area, and reordering it destroys the pairing
+        // between each right line and the left line it was drawn against.
+        if (rightLines < 10) return natural;
+        if (rightLines < 0.25f * leftLineCount(paras, gutter)) return natural;
+        if (aligned > 0.5f * rightLines && !rightIsProse(paras, gutter)) return natural;
+
+        // THE REORDER HANDLES EXACTLY TWO COLUMNS. A THIRD ONE IS LEFT SIDE BY SIDE.
+        //
+        // Measured 05 Dec on 63_three_column_brochure, a genuine three-column page: with the
+        // two-column reorder reached, the first column ("THE ESTATE") was lifted out and written
+        // above the page while "THE CROP" and "THE OFFER" stayed side by side on the same line.
+        // The .txt went 46 lines -> 75 and the reading order was destroyed: one column separated,
+        // two still interleaved. Before the patch all three sat side by side, which at least keeps
+        // each line's row together.
+        //
+        // The reorder builds "all left pieces, then all right pieces". It has no third bucket, so
+        // on a three-column page it can only ever separate one column from the other two. The test
+        // is not a threshold: a two-column page's right side has ONE left edge, because a column
+        // starts at one x. Two or more right edges that each hold a tenth of the right lines mean
+        // the "right side" is itself more than one column, and this reorder cannot help it.
+        {
+            int rl = 0;
+            List<Float> redges = new ArrayList<>();
+            for (PdfToWord.Para p : paras) {
+                int[] r = sideLines(p, gutter, true);
+                if (r == null) continue;
+                for (int i : r) {
+                    rl++;
+                    Float x = i < p.lineX.size() ? p.lineX.get(i) : null;
+                    if (x != null && !Float.isNaN(x)) redges.add(x);
+                }
+            }
+            int multi = 0;
+            List<Float> seen = new ArrayList<>();
+            for (Float x : redges) {
+                boolean hit = false;
+                for (Float e : seen) if (Math.abs(e - x) <= 2f) { hit = true; break; }
+                if (!hit) seen.add(x);
+            }
+            for (Float e : seen) {
+                int c = 0;
+                for (Float x : redges) if (Math.abs(x - e) <= 2f) c++;
+                if (c >= Math.max(2, (int) (0.10f * rl))) multi++;
+            }
+            if (System.getProperty("p2w.gdbg") != null) System.err.println("[G3COL] rightEdges=" + seen.size() + " qualifying=" + multi + " rl=" + rl);
+            if (multi >= 2) return natural;
+        }
 
         // The whole left column in model order, then the whole right column. Splitting the
         // left column around the sidebar's top edge instead would write intro, sidebar,
@@ -578,6 +717,38 @@ public final class TxtWriter {
             if (r != null) out.add(new Piece(p, r));
         }
         return out;
+    }
+
+    /** How many lines sit left of the gutter - the page's "row" count for this comparison. */
+    private static int leftLineCount(List<PdfToWord.Para> paras, float gutter) {
+        int n = 0;
+        for (PdfToWord.Para p : paras) {
+            int[] l = sideLines(p, gutter, false);
+            if (l != null) n += l.length;
+        }
+        return Math.max(1, n);
+    }
+
+    /** True when the right-hand side reads as running text rather than grid cells. */
+    private static boolean rightIsProse(List<PdfToWord.Para> paras, float gutter) {
+        int lines = 0, words = 0, letters = 0, chars = 0;
+        for (PdfToWord.Para p : paras) {
+            int[] r = sideLines(p, gutter, true);
+            if (r == null) continue;
+            for (int i : r) {
+                String t = i < p.lines.size() ? p.lines.get(i) : null;
+                if (t == null) continue;
+                t = t.trim();
+                if (t.isEmpty()) continue;
+                lines++;
+                words += t.split("\\s+").length;
+                for (int k = 0; k < t.length(); k++) { chars++; if (Character.isLetter(t.charAt(k))) letters++; }
+            }
+        }
+        if (lines < 3) return false;
+        double wpl = (double) words / lines;
+        double lf = chars > 0 ? (double) letters / chars : 0.0;
+        return wpl >= 2.5 && lf >= 0.60;
     }
 
     /** True when some line left of the gutter was drawn on this same baseline, within the

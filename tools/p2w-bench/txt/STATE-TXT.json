@@ -3,10 +3,10 @@
  "clean": 221,
  "failing": 15,
  "pct": 90.6,
- "docx_rank_sha": "7eef7ca9bf0e124d",
- "at": "2026-12-05 12:25",
+ "docx_rank_sha": "63c9cf2a01dc8bc7",
+ "at": "2026-12-05 23:37",
  "docx_moved_during_txt": false,
- "engine": "ef0f3dc7d378f4bb",
+ "engine": "87688723aae0332b",
  "not_measured": 8,
  "note": "counted from RANKING-TXT.csv: 244 rows, 8 zero-applicable (not_measured), 221 clean, 15 failing. Written by restamp_txt.py --apply; a document whose applicable count is 0 is not counted clean, because failed==0 is true when nothing ran."
 }

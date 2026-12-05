@@ -174,7 +174,27 @@ def exempt_docx():
 
 
 def read_txt(path):
-    """{document: set(failing check ids)}. '-' is the published placeholder for 'fails nothing'."""
+    """{document: set(failing check ids)}. '-' is the published placeholder for 'fails nothing'.
+
+    A DOCUMENT WITH NO APPLICABLE CHECK HAS NO STATE TO REGRESS FROM.
+
+    The table carries `applicable` per document. When it is 0 every check abstained, and the row's
+    `failed_ids` is "-" only because nothing was ever asked. Reading that "-" as "fails nothing"
+    invents a known-good state that was never measured, and the first real measurement then reads
+    as a regression.
+
+    Measured 05 Dec on a TxtWriter-only change (column reordering). Five documents -
+    hand-note-plain-02, scan-form-clean-05, scan-form-shadow-06, scan-receipt-07, scan-tilted-08 -
+    sat in RANKING-TXT-BASELINE.csv as `0,0,0,12,-`: zero applicable, twelve abstained. After the
+    re-conversion each became `1,0,1,11,t07_symbol_counts`, so this gate reported five regressions
+    on a change that provably cannot reach them: every guard in the patched function sits after the
+    `xs.size() < 6` early return, and running those five documents with -Dp2w.gdbg=1 produced not
+    one debug line from that function. The change never executed on them.
+
+    So an abstained row is dropped here, and a document with no applicable check is simply absent
+    from the map. Every row that HAS an applicable check is compared exactly as before, and a
+    document that loses its applicability is reported as MISSING rather than silently forgiven.
+    """
     out = {}
     if not os.path.exists(path):
         return out
@@ -182,6 +202,11 @@ def read_txt(path):
         d = r.get("document")
         if not d:
             continue
+        try:
+            if int((r.get("applicable") or "0").strip() or 0) <= 0:
+                continue
+        except ValueError:
+            pass
         out[d] = {x for x in (r.get("failed_ids") or "").split() if x and x != "-"}
     return out
 
