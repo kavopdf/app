@@ -2911,7 +2911,7 @@
   ]
  },
  "t13_amount_columns": {
-  "attempts": 11,
+  "attempts": 12,
   "first_seen": null,
   "history": [
    {
@@ -3007,22 +3007,36 @@
     "outcome": "lead",
     "reason": "TxtWriter placeRow reflow applied and measured on the whole .txt corpus: 2 newly clean (71_invoice_space_aligned_no_rules, table-inside-two-column-page), 0 newly failing, 242 unchanged. price-list-2co",
     "total": 244
+   },
+   {
+    "at": "2026-12-05 09:09",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "TxtWriter: superscript weld - mc2 ab ek line par, row format ke saath merge karke"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "t13 on price-list-2col-dense-right-aligned: measured with verify_txt.compare on the current .txt - 4 source amount columns, 1 preserved. Cause is structural, not a bug: the row-per-line writer pads ea",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "f4fc9555+63ce58d9b5",
+  "last_engine": "b98fdb5d",
   "last_moved": 0,
   "last_total": 244,
   "outcomes": [
    "error",
    "lead",
+   "lead",
    "lead"
   ],
-  "reason": "TxtWriter placeRow reflow applied and measured on the whole .txt corpus: 2 newly clean (71_invoice_space_aligned_no_rules, table-inside-two-column-page), 0 newly failing, 242 unchanged. price-list-2col-dense-right-aligned still fails t13 and is unchanged; PULL_MAX raised 2->12 changed nothing on it, so the cap is not its binding constraint. Not committed: the commit gate refuses on 3 docx eq-* share@5 regressions vs the last commit and that 1 txt regression.",
+  "reason": "t13 on price-list-2col-dense-right-aligned: measured with verify_txt.compare on the current .txt - 4 source amount columns, 1 preserved. Cause is structural, not a bug: the row-per-line writer pads each cell to its own x-derived column, and when a cell's text overruns its column the amount after it is pushed right (ends at 62 on twelve rows, 66 and 72 on the two overflowing rows) and cannot be pulled back in a fixed-width file. No patch attempted: it needs either truncation (loses words, t01) or a table-wide column layout.",
   "reasons": [
    "Root cause found and measured, patch built, measured and REFUTED - do not apply. TxtWriter.java:802 pushes a numeric cell right by an amount that depends on the ROW; a patch that makes the displacement a property of the COLUMN clears t13 on 71_invoice_space_aligned_no_rules and table-inside-two-column-page but costs price-list-2col-dense-right-aligned its t02_position, 88 to 82 against a 90 pct bar. Patch and measurement in FINDINGS/TXT-T13-PATCH-REFUTED-5DEC-fixer.md and .patch. Next: shrink the preceding cell's padding, upstream of the guard.",
    "re-measured the whole .txt leg on the tree's engine (244 docs, 33 s): 0 newly clean, 0 newly failing, 244 unchanged - so the three t13 regressions are on the CURRENT engine, not stale. Earned the .txt engine stamp with regress.py --stamp --only txt (d9851b5a), removing the gate's ENGINE CHANGED (txt) refusal. No engine change, so no document moved; the patch to clear t13 has to be written from FINDINGS/T13-AMOUNT-COLUMNS-05DEC-agent.md, which shipped no diff.",
-   "TxtWriter placeRow reflow applied and measured on the whole .txt corpus: 2 newly clean (71_invoice_space_aligned_no_rules, table-inside-two-column-page), 0 newly failing, 242 unchanged. price-list-2col-dense-right-aligned still fails t13 and is unchanged; PULL_MAX raised 2->12 changed nothing on it, so the cap is not its binding constraint. Not committed: the commit gate refuses on 3 docx eq-* share@5 regressions vs the last commit and that 1 txt regression."
+   "TxtWriter placeRow reflow applied and measured on the whole .txt corpus: 2 newly clean (71_invoice_space_aligned_no_rules, table-inside-two-column-page), 0 newly failing, 242 unchanged. price-list-2col-dense-right-aligned still fails t13 and is unchanged; PULL_MAX raised 2->12 changed nothing on it, so the cap is not its binding constraint. Not committed: the commit gate refuses on 3 docx eq-* share@5 regressions vs the last commit and that 1 txt regression.",
+   "t13 on price-list-2col-dense-right-aligned: measured with verify_txt.compare on the current .txt - 4 source amount columns, 1 preserved. Cause is structural, not a bug: the row-per-line writer pads each cell to its own x-derived column, and when a cell's text overruns its column the amount after it is pushed right (ends at 62 on twelve rows, 66 and 72 on the two overflowing rows) and cannot be pulled back in a fixed-width file. No patch attempted: it needs either truncation (loses words, t01) or a table-wide column layout."
   ]
  }
 }
