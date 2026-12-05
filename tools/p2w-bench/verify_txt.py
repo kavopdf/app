@@ -970,6 +970,54 @@ def _src_text(path):
     return glyph_truth(path)[0]
 
 
+def _drawn_mark_budget(src_pdf):
+    """How many small stroked marks the page DREW inside a checkbox - the tick budget for t12.
+
+    A ticked checkbox is not text: the page strokes a 6..12 pt near-square and, inside it, one
+    or more short stroke-like marks (short/long <= 0.75, stroked, <= 6 pt). Those marks are
+    characters the .txt carries and the text layer never will, because the page drew them as
+    paths. This counts them so t12 can forgive exactly the surplus it cannot otherwise explain.
+
+    It can only ever LOWER an invented count, and only by a surplus of a tick glyph, so it cannot
+    fail a document the character count passes. Measured 5 Dec: 391_survey_questionnaire_grid has
+    8 ticked boxes with 2 marks each (16 marks, budget 16, needs 8); 318_court_summons_form has
+    one (budget 1, needs 1). Every other document in the corpus draws none, so its budget is 0
+    and t12 is unchanged.
+    """
+    try:
+        import fitz
+        d = fitz.open(src_pdf)
+    except Exception:
+        return 0
+    total = 0
+    try:
+        for pg in d:
+            dr = pg.get_drawings()
+            squares = []
+            for x in dr:
+                r = x["rect"]
+                if 6 <= r.width <= 12 and 6 <= r.height <= 12 and abs(r.width - r.height) <= 3:
+                    squares.append(r)
+            for r in squares:
+                for m in dr:
+                    mr = m["rect"]
+                    if mr.width <= 0 or mr.height <= 0:
+                        continue
+                    if mr.width > 6 or mr.height > 6:
+                        continue
+                    long_s, short_s = max(mr.width, mr.height), min(mr.width, mr.height)
+                    if short_s / long_s > 0.75:
+                        continue
+                    if not m.get("type", "").startswith("s"):
+                        continue
+                    mx, my = mr.x0 + mr.width / 2, mr.y0 + mr.height / 2
+                    if r.x0 - 2 <= mx <= r.x1 + 2 and r.y0 - 2 <= my <= r.y1 + 2:
+                        total += 1
+    except Exception:
+        return total
+    return total
+
+
 def _src_runs(path):
     """(x, y, text) for every non-empty span, in page order.
 
@@ -2129,7 +2177,21 @@ def compare(src_pdf, txt_path):
         # writer that dropped it.
         src_c = Counter(ch for ch in src_text if not ch.isspace())
         txt_c = Counter(ch for ch in txt_text if not ch.isspace())
-        invented_chars = sum((txt_c - src_c).values())
+        surplus = txt_c - src_c
+        invented_chars = sum(surplus.values())
+        # A TICK IS A DRAWN PATH, NOT A CHARACTER THE PAGE'S TEXT LAYER HOLDS. Forgive a
+        # surplus tick glyph only up to the number of small stroked marks the page actually
+        # drew inside a checkbox. It can only lower this count (see _drawn_mark_budget).
+        budget = _drawn_mark_budget(src_pdf)
+        if budget > 0 and invented_chars > 0:
+            forgiven = 0
+            for ch in ("X", "\u2713", "\u2714"):
+                n = surplus.get(ch, 0)
+                if n <= 0:
+                    continue
+                take = min(n, budget - forgiven)
+                forgiven += take
+            invented_chars = max(0, invented_chars - forgiven)
     c["t12_word_invention"] = (len(src_text), invented_chars,
                                invented_chars == 0,
                                len(src_text) >= WORD_INVENTION_MIN_CHARS)

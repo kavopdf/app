@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 22:51 → running IST · 52 min**
+**06 Dec 2026 · slot 23:54 → running IST · 9 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -18,12 +18,12 @@
 
 | Check-instances passing | **9671** of 10283 (94.0%) on 236 documents |
 | Check-instances still failing | **612** |
-| Kept attempts vs documents clean | **1** classes with a kept attempt, **71** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Kept attempts vs documents clean | **2** classes with a kept attempt, **71** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **14** of those 71 were scored on the full 47-check set; the other 57 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 11.3 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  219 clean of 236 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  221 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  219 clean of 236 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  221 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **47** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.01%** — mean 6.71 → 7.65 |
@@ -34,10 +34,14 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **34** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (60 still open), not a new class |
+| Working on | `-` - taken from the pending list (59 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > The queue's #3 (drawn marks) was built, compiled and converted over all 244 documents, and it works:
 > 2 .txt files change, both of them improvements (391_survey_questionnaire_grid goes from 0 of 8
@@ -59,9 +63,8 @@
 > shipped patch over the full 244 and measured its 10 regressions, and its finding names the sixth
 > defect it needs (a line spanning the gutter belongs to neither column). Re-deriving that would have
 > spent the slot on a question that already has a number.
-
-### The run before this one said
-
+>
+>
 >
 >
 > The queue's first item was to land a patch that was already written and measured on a 30-document
@@ -110,14 +113,14 @@
 > `regress.py --check` PASS.
 >
 > Accounts share 11% of their significant words - a different account (the cut is 50%).
-
-Accounts share 13% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 13% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **11.3 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **27 min ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **221** (93.6%) |
 | Failing at least one check | **15** |
@@ -132,10 +135,10 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 22:51 → running · 52 min |
+| Slot window | 23:54 → running · 9 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 26 |
-| Longest silence | **39.4 min** — from 22:51:14, after `pending.py: reading the pending gate` |
+| Longest silence | **2.9 min** — from 23:54:41, after `claimed, reading master handoff` |
 | Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
@@ -144,8 +147,8 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **6 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **45 min** | `###################` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `#######` |
+| build - compiling the engine | **7 min** | `###############` |
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -158,11 +161,9 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 110 item(s) you can close - run pending.py and take them in its order before the class below. gate: give GOOGLE-SAFE-MARK.json per-document carrier counts, then attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three PdfToWord commits (5f025c38, f4fc9555, 2f2def0e) added after the 04 Dec mark - no commit can pass until it is attributed or fixed
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 112 item(s) you can close - run pending.py and take them in its order before the class below. gate: give GOOGLE-SAFE-MARK.json per-document carrier counts, then attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three PdfToWord commits (5f025c38, f4fc9555, 2f2def0e) added after the 04 Dec mark - no commit can pass until it is attributed or fixed
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

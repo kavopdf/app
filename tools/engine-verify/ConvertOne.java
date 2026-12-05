@@ -1,5 +1,6 @@
 import com.kavopdf.app.engine.DocxWriter;
 import com.kavopdf.app.engine.PdfToWord;
+import com.kavopdf.app.engine.TxtWriter;
 import com.tom_roush.pdfbox.pdmodel.PDDocument;
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader;
 
@@ -34,7 +35,7 @@ public class ConvertOne {
         PdfToWord.classifyHeadings(r);
 
         DocxWriter.write(r, new File(outDir, base + ".docx"));
-        PdfToWord.writeTxt(r, new File(outDir, base + ".txt"));
+        TxtWriter.write(r, new File(outDir, base + ".txt"), in);
 
         System.out.println(base + "\tpages=" + r.report.pages
                 + "\tparagraphs=" + r.paragraphCount());

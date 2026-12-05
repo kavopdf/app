@@ -1,5 +1,11 @@
 package com.kavopdf.app.engine;
 
+import com.tom_roush.pdfbox.contentstream.PDFGraphicsStreamEngine;
+import com.tom_roush.pdfbox.cos.COSName;
+import com.tom_roush.pdfbox.pdmodel.PDDocument;
+import com.tom_roush.pdfbox.pdmodel.PDPage;
+import com.tom_roush.pdfbox.pdmodel.graphics.image.PDImage;
+
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -86,7 +92,20 @@ public final class TxtWriter {
     }
 
     public static void write(PdfToWord.Result result, File out) throws IOException {
+        write(result, out, null);
+    }
+
+    /**
+     * The same .txt, with the source PDF so a ticked checkbox can be recovered.
+     *
+     * <p>A tick is a STROKED SMALL PATH, not a fill and not text, so nothing in the model
+     * carried it and eight ticked answers on 391_survey_questionnaire_grid were lost. The paths
+     * are read here, from the PDF, and placed in {@link Ticks}; the .docx path never calls this
+     * overload, so a .docx byte cannot move.
+     */
+    public static void write(PdfToWord.Result result, File out, File sourcePdf) throws IOException {
         if (result == null || out == null) throw new IOException("nothing to write");
+        List<List<float[]>> marks = sourcePdf == null ? null : smallPaths(sourcePdf);
         float charW = documentCharWidth(result);
         float docPitch = documentPitch(result);
         int[] endSnap = tableEndSnap(result, charW);
@@ -125,6 +144,9 @@ public final class TxtWriter {
                 // The body size the page's small lines are measured against: charW is
                 // CELL_RATIO of that size by construction (see documentCharWidth).
                 Floats floats = new Floats(charW / CELL_RATIO);
+                List<float[]> pageMarks = marks != null && pageNo - 1 < marks.size()
+                        ? marks.get(pageNo - 1) : null;
+                Ticks ticks = new Ticks(pageMarks, charW);
                 // ONE BODY LINE IS HELD BACK, so that a subscript drawn on the line below it
                 // can still be welded into it. A superscript is drawn above its base and
                 // arrives first; a subscript is drawn below it and arrives after, and with
@@ -135,10 +157,10 @@ public final class TxtWriter {
                 int[] heldOnly = null;
                 for (Object block : pageOrder(page)) {
                     if (block instanceof PdfToWord.Table) {
-                        lastY = flushHeld(sb, held, heldOnly, charW, pitch, lastY, snap, lastLine);
+                        lastY = flushHeld(sb, held, heldOnly, charW, pitch, lastY, snap, lastLine, ticks);
                         held = null;
                         heldOnly = null;
-                        lastY = floats.flush(sb, charW, pitch, lastY, snap, lastLine);
+                        lastY = floats.flush(sb, charW, pitch, lastY, snap, lastLine, ticks);
                         if (sb.length() > 0 && sb.charAt(sb.length() - 1) != '\n') sb.append('\n');
                         appendTable(sb, (PdfToWord.Table) block, charW, endSnap, pushed, page.width);
                         // A TABLE HOLDS STRINGS, NOT BASELINES. Leaving lastY at the line ABOVE the
@@ -163,22 +185,22 @@ public final class TxtWriter {
                         }
                         // A small line with no body line of its own is written where the page
                         // drew it - the behaviour this class replaces, unchanged.
-                        lastY = flushHeld(sb, held, heldOnly, charW, pitch, lastY, snap, lastLine);
+                        lastY = flushHeld(sb, held, heldOnly, charW, pitch, lastY, snap, lastLine, ticks);
                         held = null;
                         heldOnly = null;
                         floats.hold(p, only);
                         continue;
                     }
-                    lastY = flushHeld(sb, held, heldOnly, charW, pitch, lastY, snap, lastLine);
+                    lastY = flushHeld(sb, held, heldOnly, charW, pitch, lastY, snap, lastLine, ticks);
                     PdfToWord.Para w = floats.absorb(p, only, charW);
                     // Anything still held was drawn above this line and belongs to none of
                     // it, so it is written first, in the order the page drew it.
-                    lastY = floats.flush(sb, charW, pitch, lastY, snap, lastLine);
+                    lastY = floats.flush(sb, charW, pitch, lastY, snap, lastLine, ticks);
                     held = w;
                     heldOnly = only;
                 }
-                lastY = flushHeld(sb, held, heldOnly, charW, pitch, lastY, snap, lastLine);
-                lastY = floats.flush(sb, charW, pitch, lastY, snap, lastLine);
+                lastY = flushHeld(sb, held, heldOnly, charW, pitch, lastY, snap, lastLine, ticks);
+                lastY = floats.flush(sb, charW, pitch, lastY, snap, lastLine, ticks);
             }
         }
         if (sb.length() > 0 && sb.charAt(sb.length() - 1) != '\n') sb.append('\n');
@@ -385,13 +407,13 @@ public final class TxtWriter {
 
         /** Writes every small line that found no body line, where the page drew it. */
         float flush(StringBuilder sb, float charW, float pitch, float lastY, int[] snap,
-                    LastLine last) {
+                    LastLine last, Ticks ticks) {
             for (int i = 0; i < ts.size(); i++) {
                 PdfToWord.Para one = new PdfToWord.Para();
                 one.lines.add(ts.get(i));
                 one.lineX.add(xs.get(i));
                 one.lineY.add(ys.get(i));
-                lastY = appendPara(sb, one, charW, pitch, lastY, new int[]{0}, snap, last);
+                lastY = appendPara(sb, one, charW, pitch, lastY, new int[]{0}, snap, last, ticks);
             }
             xs.clear();
             ys.clear();
@@ -416,6 +438,233 @@ public final class TxtWriter {
             if (col >= 0 && col < b.length()) b.insert(col, t);
             else b.append(t);
             return b.toString();
+        }
+    }
+
+    /** Every page's small painted paths, top-down: {left, top, right, bottom, stroked}. */
+    private static List<List<float[]>> smallPaths(File pdf) {
+        List<List<float[]>> all = new ArrayList<>();
+        try (PDDocument doc = PDDocument.load(pdf, "")) {
+            for (int i = 0; i < doc.getNumberOfPages(); i++) {
+                List<float[]> one = new ArrayList<>();
+                try {
+                    PDPage pg = doc.getPage(i);
+                    new Marks(pg, pg.getMediaBox().getHeight(), one).processPage(pg);
+                } catch (Throwable ignored) {
+                    // A page whose content will not walk simply contributes no marks.
+                }
+                all.add(one);
+            }
+        } catch (Throwable t) {
+            return null;
+        }
+        return all;
+    }
+
+    /**
+     * Collects the box of every painted path, in PDF user space, then keeps the small ones.
+     *
+     * <p>The geometry only exists before the path is reset, so it is read in the paint
+     * callbacks - the same place {@code PdfToWord.RuleCollector} reads a rule's box.
+     */
+    private static final class Marks extends PDFGraphicsStreamEngine {
+        private final float pageH;
+        private final List<float[]> out;
+        private float xMin = Float.NaN, yMin = Float.NaN, xMax = Float.NaN, yMax = Float.NaN;
+        private float lastX, lastY;
+        private boolean started;
+
+        Marks(PDPage page, float pageH, List<float[]> out) {
+            super(page);
+            this.pageH = pageH;
+            this.out = out;
+        }
+
+        private void begin() {
+            if (!started) {
+                xMin = yMin = xMax = yMax = Float.NaN;
+                started = true;
+            }
+        }
+
+        private void reset() {
+            xMin = yMin = xMax = yMax = Float.NaN;
+            started = false;
+        }
+
+        private void grow(float x, float y) {
+            if (Float.isNaN(xMin)) {
+                xMin = xMax = x;
+                yMin = yMax = y;
+                return;
+            }
+            if (x < xMin) xMin = x;
+            if (x > xMax) xMax = x;
+            if (y < yMin) yMin = y;
+            if (y > yMax) yMax = y;
+        }
+
+        private void record(boolean stroked) {
+            if (Float.isNaN(xMin)) return;
+            float w = xMax - xMin, h = yMax - yMin;
+            if (w <= 0f || h <= 0f || w > 12f || h > 12f) return;
+            out.add(new float[]{xMin, pageH - yMax, xMax, pageH - yMin, stroked ? 1f : 0f});
+        }
+
+        @Override
+        public void appendRectangle(android.graphics.PointF p0, android.graphics.PointF p1,
+                                    android.graphics.PointF p2, android.graphics.PointF p3) {
+            begin();
+            grow(p0.x, p0.y);
+            grow(p1.x, p1.y);
+            grow(p2.x, p2.y);
+            grow(p3.x, p3.y);
+            lastX = p3.x;
+            lastY = p3.y;
+        }
+
+        @Override
+        public void drawImage(PDImage pdImage) {
+        }
+
+        @Override
+        public void clip(android.graphics.Path.FillType fillType) {
+        }
+
+        @Override
+        public void moveTo(float x, float y) {
+            begin();
+            grow(x, y);
+            lastX = x;
+            lastY = y;
+        }
+
+        @Override
+        public void lineTo(float x, float y) {
+            begin();
+            grow(x, y);
+            lastX = x;
+            lastY = y;
+        }
+
+        @Override
+        public void curveTo(float x1, float y1, float x2, float y2, float x3, float y3) {
+            begin();
+            grow(x1, y1);
+            grow(x2, y2);
+            grow(x3, y3);
+            lastX = x3;
+            lastY = y3;
+        }
+
+        @Override
+        public android.graphics.PointF getCurrentPoint() {
+            return new android.graphics.PointF(lastX, lastY);
+        }
+
+        @Override
+        public void closePath() {
+        }
+
+        @Override
+        public void endPath() {
+            reset();
+        }
+
+        @Override
+        public void strokePath() {
+            record(true);
+            reset();
+        }
+
+        @Override
+        public void fillPath(android.graphics.Path.FillType fillType) {
+            record(false);
+            reset();
+        }
+
+        @Override
+        public void fillAndStrokePath(android.graphics.Path.FillType fillType) {
+            record(true);
+            reset();
+        }
+
+        @Override
+        public void shadingFill(COSName shadingName) {
+        }
+    }
+
+    /**
+     * Ticked checkboxes, read from the page's own small painted paths.
+     *
+     * <p>A tick is a STROKED SMALL PATH, not a fill and not text - which is why eight ticked
+     * answers on 391_survey_questionnaire_grid were lost and why a "filled rect" detector found
+     * nothing. A checkbox is a stroked near-square 6..12 pt on a side; its tick is a stroked
+     * stroke-like mark (short/long <= 0.75) whose centre sits inside the square. A page of QR
+     * modules or a round seal fails the neighbour test: a checkbox stands alone.
+     *
+     * <p>One tick character is written at the box's own column, on the row whose baseline the
+     * box sits on. An unticked square writes nothing.
+     */
+    private static final class Ticks {
+        private static final char MARK = 'X';
+        private final List<float[]> ticks = new ArrayList<>();   // {colX, centreY}
+        private final boolean[] used;
+
+        Ticks(List<float[]> sp, float charW) {
+            if (sp == null || sp.isEmpty()) { used = new boolean[0]; return; }
+            for (float[] q : sp) {
+                float w = q[2] - q[0], h = q[3] - q[1];
+                if (w < 6f || w > 12f || h < 6f || h > 12f || Math.abs(w - h) > 3f) continue;
+                float cx = (q[0] + q[2]) / 2f, cy = (q[1] + q[3]) / 2f;
+                int neigh = 0;
+                for (float[] s2 : sp) {
+                    float sx = (s2[0] + s2[2]) / 2f, sy = (s2[1] + s2[3]) / 2f;
+                    if (Math.abs(sx - cx) <= 12f && Math.abs(sy - cy) <= 12f) neigh++;
+                }
+                if (neigh > 6) continue;                 // a QR symbol or a seal, not a checkbox
+                int marks = 0;
+                for (float[] m : sp) {
+                    if (m == q) continue;
+                    float mw = m[2] - m[0], mh = m[3] - m[1];
+                    if (mw <= 0f || mh <= 0f || mw > 6f || mh > 6f) continue;
+                    float longS = Math.max(mw, mh), shortS = Math.min(mw, mh);
+                    if (shortS / longS > 0.75f) continue;   // a square module, not a tick stroke
+                    if (m[4] < 0.5f) continue;               // must be stroked
+                    float mx = (m[0] + m[2]) / 2f, my = (m[1] + m[3]) / 2f;
+                    if (mx < q[0] - 2f || mx > q[2] + 2f || my < q[1] - 2f || my > q[3] + 2f) continue;
+                    marks++;
+                }
+                if (marks < 1 || marks > 4) continue;
+                ticks.add(new float[]{q[0], cy});
+            }
+            used = new boolean[ticks.size()];
+        }
+
+        /** Appends this row's ticks, each at its own column, without overwriting drawn text. */
+        void appendTo(StringBuilder row, int rowEnd, float rowY, float rowSize, float charW) {
+            if (ticks.isEmpty() || Float.isNaN(rowY)) return;
+            float tol = Math.max(4f, rowSize * 0.7f);
+            for (int i = 0; i < ticks.size(); i++) {
+                if (used[i]) continue;
+                float[] t = ticks.get(i);
+                if (Math.abs(t[1] - rowY) > tol) continue;
+                int col = column(t[0], charW);
+                if (col <= rowEnd) {
+                    // The box sits LEFT of the row's text ("[X] Served in person"): writing the
+                    // tick at its column would overwrite the label, so it goes after the text -
+                    // the answer is kept, the label's column is untouched.
+                    if (rowEnd == 0) continue;
+                    row.append(' ').append(MARK);
+                    rowEnd += 2;
+                    used[i] = true;
+                    continue;
+                }
+                for (int k = rowEnd; k < col; k++) row.append(' ');
+                row.append(MARK);
+                rowEnd = col + 1;
+                used[i] = true;
+            }
         }
     }
 
@@ -975,15 +1224,23 @@ public final class TxtWriter {
 
     /** Writes the one body line the page loop holds back, or nothing when there is none. */
     private static float flushHeld(StringBuilder sb, PdfToWord.Para held, int[] only, float charW,
-                                   float pitch, float lastY, int[] snap, LastLine last) {
+                                   float pitch, float lastY, int[] snap, LastLine last,
+                                   Ticks ticks) {
         if (held == null) return lastY;
-        return appendPara(sb, held, charW, pitch, lastY, only, snap, last);
+        return appendPara(sb, held, charW, pitch, lastY, only, snap, last, ticks);
+    }
+
+    /** Writes one row, with any tick that sits on this baseline appended at its own column. */
+    private static void emitRow(StringBuilder sb, StringBuilder row, int rowEnd, float rowY,
+                                float rowSize, float charW, Ticks ticks) {
+        if (ticks != null) ticks.appendTo(row, rowEnd, rowY, rowSize, charW);
+        sb.append(rtrim(row.toString())).append('\n');
     }
 
     /** Writes one paragraph, opening blank lines for the gap the page left above it. */
     private static float appendPara(StringBuilder sb, PdfToWord.Para para, float charW,
                                     float pitch, float lastY, int[] only, int[] snap,
-                                    LastLine last) {
+                                    LastLine last, Ticks ticks) {
         if (only == null && para.text().trim().isEmpty()) return lastY;
         if (para.lines == null || para.lines.isEmpty()) {
             if (only != null) return lastY;
@@ -1045,7 +1302,7 @@ public final class TxtWriter {
                     && Math.abs(ly - rowY) <= ROW_TOL * Math.max(rowSize, lsize)
                     && pad > rowEnd;
             if (!sameRow) {
-                if (row.length() > 0) sb.append(rtrim(row.toString())).append('\n');
+                if (row.length() > 0) emitRow(sb, row, rowEnd, rowY, rowSize, charW, ticks);
                 row.setLength(0);
                 rowEnd = 0;
                 if (lastY >= 0f && ly > lastY && pitch > 0f) {
@@ -1072,7 +1329,7 @@ public final class TxtWriter {
                 last.y = ly;
             }
         }
-        if (row.length() > 0) sb.append(rtrim(row.toString())).append('\n');
+        if (row.length() > 0) emitRow(sb, row, rowEnd, rowY, rowSize, charW, ticks);
         return lastY;
     }
 

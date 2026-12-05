@@ -1,5 +1,6 @@
 import com.kavopdf.app.engine.DocxWriter;
 import com.kavopdf.app.engine.PdfToWord;
+import com.kavopdf.app.engine.TxtWriter;
 import com.kavopdf.app.engine.ReadingOrder;
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader;
 
@@ -159,7 +160,7 @@ public class ConvertAll {
                 DocxWriter.Stats ws = wantDocx
                         ? DocxWriter.write(r, new File(outDir, base + ".docx"))
                         : new DocxWriter.Stats();
-                PdfToWord.writeTxt(r, new File(outDir, base + ".txt"));
+                TxtWriter.write(r, new File(outDir, base + ".txt"), in);
                 // An empty Result is not a conversion. It means the fonts did not load,
                 // or the page really holds nothing - and either way a .docx with no
                 // paragraphs must not be counted as a success.

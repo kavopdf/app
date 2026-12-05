@@ -1,8 +1,10 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
-  "fixer_engine_at_claim": "727e5623",
-  "fixer_last_beat": 1796494025.8902242,
+  "fixer_doing": "corpus-slice: 54 of 54 converted",
+  "fixer_doing_since": 1796497264.326254,
+  "fixer_engine_at_claim": "627669db",
+  "fixer_last_beat": 1796497264.3262546,
   "fixer_started": 1796495073.4866626,
   "history": [
     {
