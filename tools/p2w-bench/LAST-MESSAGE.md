@@ -96,56 +96,6 @@ wrong column. Fix the cell, then re-measure this patch - it may become net-posit
 
 ### The run before this one said
 
->
->
-> The queue item was **1, land the column fix**. It was landed as far as a full-corpus rebuild, and
-> then refused by its own measurement.
->
-> `FINDINGS/TXT-COLUMN-REORDER-FIXED-05DEC-agent.patch` (five defects) applies clean and, on a full
-> 244-document rebuild, does exactly what the handoff promised on structure:
->
-> | | before | after |
-> |---|---:|---:|
-> | documents failing a structure check | 37 | **33** |
-> | `t16_columns` | 12 | **7** |
-> | `t15` / `t17` / `t18` | 22 / 5 / 2 | 22 / 5 / 2 |
-> | documents whose `.txt` changed | - | 7 of 244 (237 byte-identical) |
-> | documents newly failing a check | - | **0** |
->
-> The five `t16` fixes are `66_two_col_footnotes_bottom`, `61_two_col_abstract_spanning`,
-> `54_two_column_body_full_width_header_footer`, `annual-review-2col-uneven-columns` and
-> `journal-2col-with-footnotes` (its `9,57,9,57` is gone, all lines at 9). `09_stamp_font_not_embedded`
-> and `361_product_catalogue_grid` are byte-identical, so the two protections held.
->
-> The patch alone regressed `63_three_column_brochure` - the widest qualifying gap on a three-column
-> page falls between column 1 and column 2, so the "right side" carried two columns and the re-flow
-> broke a page that had passed. I added one guard, `rightHasOwnGutter()`: if the right side is itself
-> split by a second qualifying gutter, the page has three columns and returns to natural order. A
-> count guard (`rightLines > leftLineCount`) was tried first and is wrong - it sent
-> `27_two_column_left_short_txtpos` (right 18, left 15, a real two-column page with a short left column)
-> back to natural order and that page then failed `t16` instead. The internal-gutter test separates the
-> two on structure and both come out clean.
->
-> **Why it was still not landed.** Two full-corpus positional A/Bs recorded in `ATTEMPTS.json` at 16:25
-> and 16:38 measured this same patch and found every changed document slightly worse on word position:
-> journal 45/57 -> 44/57, 66 13/21 -> 11/21, 61 20/29 -> 19/29, 54 6/17 -> 5/17, annual-review
-> 26/34 -> 24/34, legal-pleading 9/56 -> 7/56, newspaper 22/41 -> 20/41. My guard removes three of
-> their ten regressions (`48_form`, `63`, `17` are now byte-identical to HEAD) but the seven above
-> remain, and all seven trade a `t16` pass for words off their column. `t16` is one of four structure
-> checks; word position is what Google renders. That is not a landing.
->
-> The engine is reverted to `ef0f3dc7`, the corpus is re-converted on it (0 of 244 differ from the
-> pre-patch run), the `.txt` stamp is restored and `regress.py --check` passes. The guarded source is
-> kept pod-local at `/scratch/work/TxtWriter-column-guarded.java`; the analysis is
-> `FINDINGS/TXT-COLUMN-PATCH-STRUCTURE-OK-POSITION-WORSE-05DEC-fixer.md`.
->
-> The next attempt should attack the **ruler, not the order**: the page advances 6.88 pt per character
-> while the document cell is 3.60, so a column that is now correctly separate is still written at the
-> wrong column. Fix the cell, then re-measure this patch - it may become net-positive.
->
->
->
->
 > The rotation said `18_displacement` (worth 52.9 clean documents) and the last run left its next step
 > written down: gate the whole-row charge on the finding's own per-cell `err` over the 1.5 pt floor, with
 > 74 PASS and 362 PASS as the acceptance test. This run read the engine before spending the slot on it,
@@ -177,7 +127,9 @@ wrong column. Fix the cell, then re-measure this patch - it may become net-posit
 
 ## Subagents
 
-*None deployed this run.*
+One: a `general-purpose` sub-agent built the specified word-placement design, converted all 244
+ documents twice and probed both before and after. Its numbers are in the section above. Its
+ duration was 22 minutes of this slot, which is why there is only one attempt row this run.
 
 ## Timing
 
