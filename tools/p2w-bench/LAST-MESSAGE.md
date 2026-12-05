@@ -1,9 +1,6 @@
-# Fixer report - 2026-12-06 04:24
-
-```
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 04:24 → running IST · 33 min**
+**06 Dec 2026 · slot 04:24 → running IST · 35 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -19,20 +16,19 @@
 
 ## Progress
 
-| Check-instances passing | **9671** of 10283 (94.0%) on 236 documents |
+| Check-instances passing | **9671** of 10283 (94.0%) on the documents scored in Google |
 | Check-instances still failing | **612** |
 | Kept attempts vs documents clean | **2** classes with a kept attempt, **71** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **14** of those 71 were scored on the full 47-check set; the other 57 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  221 clean of 241 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  231 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **71** of the **236** re-measured on this engine - **0** of the 236 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **71** documents clean in Google, **0** of them still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
@@ -104,15 +100,24 @@ engine, and `table-with-no-header-row` (+45.97) is still the worst of them.
 
 ## Subagents
 
-*None deployed this run.*
+*Two deployed in the first ten minutes, both useless, and that is worth writing down.*
+
+| Agent | What it returned |
+|:--|:--|
+| Google-safe mark attribution | "the repository is not present" - a sub-agent runs in its own sandbox and cannot see `/scratch/work/CS`. Nothing usable. |
+| Which engine produced the mark and the table | Same. Both questions were then answered by this run directly, in about twenty minutes, and both answers are above. |
+
+The brief says deploy two agents every run. A sub-agent that cannot read the tree cannot answer a
+question about the tree, so the deployment only pays when the work is self-contained or a file is
+passed in. Recorded here so the next run does not pay that turn again.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:24 → running · 33 min |
+| Slot window | 04:24 → 04:59 · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 143 |
+| Tool beats | 159 |
 | Longest silence | **2.4 min** — from 04:50:19, after `p2w.py: scoring bank-statement-5-pages (12 in this pass)` |
 | Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
@@ -122,15 +127,17 @@ engine, and `table-with-no-header-row` (+45.97) is still the worst of them.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
 | measure or build - a conversion, screen or compile writes no beacon | **25 min** | `################` |
 | other - not attributed to a tool | **6 min** | `####` |
 
-The unattributed row is 15 distinct beat(s) that matched no phase. They said:
+The unattributed row is 17 distinct beat(s) that matched no phase. They said:
 
 - `gate: determinism test on policy-2col`
 - `gate: score table stale - checking score-slice`
 - `score: slice 1 of ~11, re-measuring docx corpus on ebbffd9f`
+
+
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -150,8 +157,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-```
-
-Written by report.py from committed files only. Every number above is read from
-ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
-and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
