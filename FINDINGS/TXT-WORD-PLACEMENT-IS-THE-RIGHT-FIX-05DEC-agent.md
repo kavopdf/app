@@ -47,3 +47,39 @@ does.
 
 Reverted. Tree at HEAD, engine untouched, clean. The three-line change above is the whole remaining
 work for #1, and it needs the full-corpus regression once it produces the right columns.
+
+## The attempt was made. It built, it ran, and it found the two real blockers.
+
+The four edits went in by exact-string replacement (no line numbers this time) and compiled first try.
+Measured on `406_passport_mrz_page`, first version put a space inside words - `REPUBLIC` came out
+`REP UBLIC` - because every GLYPH was placed at its own column while the page advances 6.88 pt per
+character and the cell is 3.60. Gating the placement on `gap > gs * 0.18f` fixed that: words stayed
+whole. But the columns did not move: OF at 20 (expected 27), INDIA at 23 (expected 33).
+
+Instrumented the branch. Two blockers, both measured:
+
+    [W] cw=6.0  firstX=40.0  gx=47.7  gap=0.0  gs=10.0  sb=1  tgt=1
+
+**BLOCKER 1 - the width is wrong.** `cw=6.0`. The lazy init took the dominant size of the FIRST line
+`textOf` happened to see, and that line is drawn at 10 pt, so 0.6 x 10 = 6.0. The document's own
+dominant size - the one `TxtWriter.documentCharWidth` computes, weighted by trimmed line length - is
+6 pt, giving 3.60. So the static must be filled from the same weighted computation, not from whichever
+line is seen first.
+
+**BLOCKER 2 - there is no gap to detect a word boundary by.** `gap=0.0` on every pair. The page does
+not separate words with white space; it emits an actual SPACE GLYPH. So `gap > gs * 0.18f` is
+`0 > 1.8`, always false, and the branch never runs. The word boundary is the space glyph, not a gap.
+
+## What the next attempt needs
+
+    fill TXT_CHARW from the same weighted dominant size documentCharWidth uses (line-length weighted)
+    trigger the placement on a SPACE GLYPH (g.text is all spaces), not on a gap
+    place the glyph AFTER the space at round((g.x - firstX) / TXT_CHARW)
+
+Both are one-line changes on top of the patch already described. The arithmetic still holds: with
+cw=3.60, OF lands at 16 within the line, plus indent 11 = column 27.
+
+## Status
+
+Reverted. Tree at HEAD, engine untouched, clean. This is the closest the fix has come: it compiles,
+it runs, words stay whole, and the two remaining blockers are named with their measured values.
