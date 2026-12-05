@@ -244,7 +244,20 @@ if [ -f "$HERE/corpus-slice.py" ]; then
   # of 8 on this 2 GB pod.
   #
   # tesserocr ships libtesseract and leptonica inside its manylinux wheel, so no apt and no root are
-  # needed. Only eng.traineddata has to be fetched once; it is 4 MB and cached in TESSDATA.
+  # needed. Only eng.traineddata has to be fetched once and cached in TESSDATA.
+  #
+  # tessdata_BEST, not tessdata_fast. Measured on hand-note-mixed-03, same page, same engine:
+  #
+  #   tessdata_fast   "This is @ computer generated"   "condition, However"
+  #   tessdata_best   "This is a computer generated"   "condition. However"
+  #
+  # The best model fixes two character errors the fast model makes, and it is also FASTER on this pod
+  # (8.44 s/page against 10.11 s/page for the same page) because it converges in fewer passes. It is
+  # 15 MB against 4 MB, which is a one-time download into a cache.
+  #
+  # It does NOT fix every error - "Phase Il" is still read with a lowercase l for the capital I. That
+  # one is recorded in FINDINGS/OCR-END-TO-END-VERIFIED-FOOTER-IN-TXT-05DEC-agent.md and needs a
+  # different approach, not a different model.
   TESSDATA="${TESSDATA:-/scratch/work/tessdata}"
   if ! python3 -c "import tesserocr" 2>/dev/null; then
     pip install -q tesserocr 2>/dev/null || say corpus "tesserocr install failed - scan PDFs will convert to empty .txt"
@@ -252,7 +265,7 @@ if [ -f "$HERE/corpus-slice.py" ]; then
   if python3 -c "import tesserocr" 2>/dev/null; then
     mkdir -p "$TESSDATA"
     if [ ! -f "$TESSDATA/eng.traineddata" ]; then
-      curl -sfL -o "$TESSDATA/eng.traineddata" https://github.com/tesseract-ocr/tessdata_fast/raw/main/eng.traineddata || say corpus "eng.traineddata download failed - scan PDFs will convert to empty .txt"
+      curl -sfL -o "$TESSDATA/eng.traineddata" https://github.com/tesseract-ocr/tessdata_best/raw/main/eng.traineddata || say corpus "eng.traineddata download failed - scan PDFs will convert to empty .txt"
     fi
     if [ -f "$TESSDATA/eng.traineddata" ]; then
       TESSDATA_PREFIX="$TESSDATA" python3 "$HERE/ocr-sidecar.py" "$CORPUS" || say corpus "OCR sidecars did not finish - some scan PDFs will convert to empty .txt"
