@@ -371,8 +371,15 @@ def apply():
         print("  wrote STATE-TXT.json (engine %s)" % eng)
     except Exception as e:
         print("  STATE-TXT.json not written: %s" % e)
-    clean = sum(1 for r in rows if r["failed"] == 0)
-    print("  %d of %d clean (%.1f%%)" % (clean, len(rows), 100.0 * clean / len(rows)))
+    # A DOCUMENT NO CHECK COULD JUDGE IS NOT CLEAN. `failed == 0` is true when nothing ran, so the
+    # 8 scanned documents (hand-note-*, scan-*) were counted as clean here while verify_txt.py's own
+    # per-document line said "0/12 applicable ... NOT MEASURED". Measured 05 Dec: this line printed
+    # "227 of 244 clean" when the honest split was 219 clean + 8 not measured. A clean count that
+    # absorbs the unmeasured is the same false pass one level up.
+    clean = sum(1 for r in rows if r["failed"] == 0 and r["applicable"] > 0)
+    not_measured = sum(1 for r in rows if r["applicable"] == 0)
+    print("  %d of %d clean (%.1f%%), %d not measured"
+          % (clean, len(rows), 100.0 * clean / len(rows), not_measured))
     return 0
 
 
