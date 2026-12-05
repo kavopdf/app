@@ -67,3 +67,53 @@ on the documents named above.
 Apply the patch, run `regress.py --check`, then the full corpus. The four changes are independent
 and each is justified by its own measurement, so if one turns out to hurt a document it can be
 dropped without losing the other three.
+
+## REGRESSION FOUND: the patch splits a signature block. NOT LANDED.
+
+Applied the patch, built, converted 30 documents and compared the interleaving-run count against the
+tree's own output (higher is worse):
+
+    better = 0    same = 28    worse = 1
+
+    WORSE  09_stamp_font_not_embedded   3 -> 4
+
+The diff shows exactly what happened:
+
+    BEFORE   Place: Bengaluru                    For <company>
+             Date: 30 September 2025             Char...
+
+    AFTER    Place: Bengaluru
+             Date: 30 September 2025
+                                                 For <company>
+                                                 Char...
+
+A signature block is a label on the left and a signature on the right, ON THE SAME BASELINE. It is
+not two columns - it is one line with two cells. The reorder treats it as two columns and separates
+them, so a reader can no longer tell which signature belongs to which line.
+
+The file also grew from 44 to 60 lines, so the .txt got longer for no gain.
+
+## What that means for the four fixes
+
+The four changes are correct for a page whose columns are independent flows. They are wrong for a
+page whose right-hand content sits on the SAME baselines as the left - which is a table row, a
+signature block, or a label/value pair. G566's prose test was meant to catch that, but on this
+document the right side (`For ...`, `Char...`) is short prose, so the prose test passed it through.
+
+So a fifth condition is needed: **the right side must not share MOST of its baselines with the left.**
+On `journal-2col` the shared fraction is high too (12 of 16), which is why that test had to be
+weakened - so the discriminator cannot be the baseline share alone.
+
+What actually separates them, measured:
+
+    journal-2col      right side is long running text, many words per line, flows down the page
+    signature block   right side is two short lines that each sit on a left line's baseline
+
+A column's right side has MANY MORE lines than the left's row count; a signature block has exactly
+as many right lines as left lines. That is the test to add.
+
+## Status
+
+Patch REVERTED. Tree at HEAD, engine untouched, clean. The patch remains in this repository as a
+lead with its four fixes documented, and it must not be landed until the signature-block case is
+handled.
