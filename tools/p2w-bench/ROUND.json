@@ -1,9 +1,11 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
+  "fixer_doing": "relay: cloned, claiming",
+  "fixer_doing_since": 1796503322.5321562,
   "fixer_engine_at_claim": "8c2eef47",
   "fixer_last_beat": 1796501038.306762,
-  "fixer_started": 1796502275.4661152,
+  "fixer_started": 1796503323.8917992,
   "history": [
     {
       "at": "2026-12-04 22:08",
