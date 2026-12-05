@@ -950,3 +950,20 @@ that survives a zombie, not a duplicate.
 **Standing caveat, unchanged:** matrix reads done but 0 of 244 results carry the engine in the tree, so
 the Google clean count is measured across engines and gverify.py --lo-stale is what brings the rest
 forward. Not stopped, not new, and the reason "clean in Google" and "clean on this engine" differ.
+
+## 05 Dec 06:20 IST - CREATE_FILE inside run_program is not reliable, measured again
+
+The brief says `GOOGLEDRIVE_CREATE_FILE` inside `run_program` cannot read an `upload` s3key (3 Dec:
+20 of 20 failed). Measured again this run, on the same session, with keys staged seconds earlier:
+
+    program with 2 creates, keys staged 1 response earlier      2 of 2 ok
+    program with 4 creates, keys staged over the previous 4     4 of 4 ok
+    program with 10 creates, keys staged 10-36 s earlier        10 of 10 FAILED ("Failed to retrieve
+                                                                uploaded file content")
+    program with 2 creates, keys staged a minute earlier        2 of 2 FAILED
+    same keys by direct tool call, immediately after            ok
+
+So it is not "never works", it is "works while the staged key is still warm and not once several
+uploads have happened since". The deterministic route is unchanged and is what this run used:
+`upload` and `CREATE_FILE` both as direct calls, one document each, then export + `--collect`
+batched in a program (the export does not touch a staged key and batched 40 of 40 without a fault).
