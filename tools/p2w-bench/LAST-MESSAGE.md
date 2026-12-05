@@ -1,59 +1,8 @@
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 10:26 → running IST · 1h 27m**
+**05 Dec 2026 · slot 12:18 → running IST · 1h 31m**
 
 > No change was kept this run. The numbers below say what was tried.
-## This run, in numbers
-
-**Stage 1** (the 10 open items). **0 rows closed, 0 skipped, 1 real attempt on D2** (2 attempts left on it).
-
-D2 was recorded as "patch conflicts; rebase it". It only half conflicts. `TXT-RESIDUAL-FIX.patch`
-touches two files: `PdfToWord.java` applies to HEAD **cleanly, both hunks, offset +18, no fuzz**, and
-it carries the whole fix (the column ruler); `TxtWriter.java` conflicts at old line 104 and carries
-only `-Dp2w.txttrace` tracing, default off — HEAD's new page loop (`Floats`, `held`, `flushHeld`,
-`appendTable(..., pushed)`) is what it collides with, and dropping it changes no output. Rebased and
-re-emitted as `FINDINGS/TXT-RESIDUAL-REBASED-05DEC-fixer.patch` (99 lines, applies and reverse-applies).
-
-Full corpus, both trees converted by `pod-prep.sh`, same ruler (`txt-rows.py` +
-`txt-gate/gate_metrics.py`, 243 documents compared, 0 errors):
-
-| quantity | HEAD `ebbffd9f` | patched `8a4821be` | delta |
-|:--|--:|--:|--:|
-| rows intact | 7,565 / 8,672 (87.2%) | **7,702 / 8,672 (88.8%)** | **+137 (+1.6 pts)** |
-| documents with every row intact | 131 | **139** | **+8** |
-| t02_position | 218 pass / 25 abstain | unchanged | 0 |
-| t13_amount_columns | 69 / 173 / 1 fail | unchanged | 0 |
-| t08_line_order | 222 / 20 / **1 fail** | 220 / 23 / **0 fail** | **-1 fail** |
-| cells pushed right | 1,367 | 1,387 | +20, none beyond t02 tolerance |
-
-11 documents moved, all positive, none negative: `legal-pleading-us-01` +47, `legal-indian-court-03`
-+24, `legal-pleading-us-02` +22, `bank-statement-horizontal-rules-only` +19, both
-`Account_Opening_Form`s +7 each, `legal-lineno-table-04` +6, `eq-mixed-06` +2, three at +1. A
-pleading line number now sits on its text line, 104 lines to 57 for 56 rows.
-
-**Why it did not land.** `txt-gate/gate_compare.py`: **GATE FAIL on 7 documents**, all one shape —
-`[t08] population 44 -> 0 (fewer partners can be judged); pass -> abstain`. t08 counts adjacent source
-lines that both arrived, so a joined row deletes the pair: the population shrink is the fix's own
-signature. Corpus-wide it removes t08's only fail. I did not silence the denominator; attempt 2
-attacks that gate leg.
-
-**What actually blocks the repo.** `regress.py --check` refuses **at HEAD, without this change**:
-`ENGINE CHANGED (docx)` (table on `80af8cbf`, tree `8a4821be`), `ENGINE CHANGED (txt)`, and
-`price-list-2col-dense-right-aligned new failing t13_amount_columns` — which fails on HEAD's own
-`.txt` too (`source 4, txt 1`), so it is the known Stage 3 `[regression-txt]` row. The four
-`[unlanded-finding]` rows are not stuck on their patches; they are stuck on a ranking table that was
-never restamped for the engine the last landed commit produced.
-
-Structure checks (`STRUCTURE-LAST.json`): **44 fail of 244** — t16 21, t15 23, t17 5, t18 2.
-
-Committed `4b0bf242`: the finding, the rebased patch and the attempt record. Note for the next run:
-`install-gate.sh` exceeded 300 s on its first call (pod-prep converts the corpus), so the pre-commit
-hook is not installed in this clone; `regress.py --check` was run by hand and refuses as above.
-
-
-
 
 ## Clean count
 
@@ -67,26 +16,25 @@ hook is not installed in this clone; `regress.py --check` was run by hand and re
 
 ## Progress
 
-| Check-instances passing | **4949** of 5222 (94.8%) on 120 documents |
-| Check-instances still failing | **273** |
+| Check-instances passing | **9671** of 10283 (94.0%) on 236 documents |
+| Check-instances still failing | **612** |
 | Kept attempts vs documents clean | **0** classes with a kept attempt, **71** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **14** of those 71 were scored on the full 47-check set; the other 57 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - kept change: 1 code commit(s) in this window, first: t13: figure ko apni column wali line par bhejo ( vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 17.5 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **3 disagreement(s)** - kept change: 1 code commit(s) in this window, first: TxtWriter: line ab page se badi nahi ho sakti -  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 19.5 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  219 clean of 236 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  220 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **47** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.01%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **39** of the **120** re-measured on this engine - **116** of the 236 scored are still on an older engine, and **32** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **2** run(s) for the 116 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **71** of the **236** re-measured on this engine - **0** of the 236 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **34** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (55 still open), not a new class |
+| Working on | `-` - taken from the pending list (52 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
@@ -95,6 +43,10 @@ hook is not installed in this clone; `regress.py --check` was run by hand and re
 
 ### The run before this one said
 
+>
+>
+>
+>
 >
 >
 > Three measurements, and the first one is why no patch landed.
@@ -128,33 +80,26 @@ hook is not installed in this clone; `regress.py --check` was run by hand and re
 
 | | |
 |:--|:--|
-| Measured | **17.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **19.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
-| Clean - every applicable check passes | **219** (92.8%) |
-| Failing at least one check | **17** |
+| Clean - every applicable check passes | **220** (93.2%) |
+| Failing at least one check | **16** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 13 documents |
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `D2-REBASE` | whether `TXT-RESIDUAL-FIX.patch` can be rebased onto HEAD, and what it measures on the full corpus | 11:01 | **finding + patch committed** (the engine change is held by the gate) | 24 min |
-
-It found the conflict is one file and one hunk of default-off tracing, and measured +137 rows on the
-whole corpus. Its numbers reproduce on my own tree to the row. A second agent was not deployed: the
-budget went into verifying the first one's measurement independently, and the slot was released with
-`--force` saying so.
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 10:26 → running · 1h 27m |
+| Slot window | 12:18 → running · 1h 31m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 2 |
-| Longest silence | **57.5 min** — from 10:54:15, after `lastmessage.py: running report.py for the numbers` |
-| Silences over 2 min | 1 |
+| Tool beats | 173 |
+| Longest silence | **4.6 min** — from 13:07:34, after `score-slice: slice 1 starting, 14 to go` |
+| Silences over 2 min | 7 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -162,8 +107,17 @@ budget went into verifying the first one's measurement independently, and the sl
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| report - the report and the chain | **1h 04m** | `######################` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `#` |
+| build - compiling the engine | **3 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **34 min** | `########` |
+| report - the report and the chain | **27 min** | `#######` |
+| other - not attributed to a tool | **20 min** | `#####` |
+
+The unattributed row is 22 distinct beat(s) that matched no phase. They said:
+
+- `score-slice: slice 1 starting, 243 to go`
+- `relay: score-slice 2/8, 207 to go`
+- `score-slice: slice 1 starting, 207 to go`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -182,3 +136,100 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+---
+
+> The gate's txt leg was the work this run. It was measured, stamped and passing on engine
+> `f6dc0e8e60f2b41a`; one document became clean in the .txt and none got worse. A concurrent run then
+> pushed an engine change (`ef0f3dc7d378f4bb`, commit `76aafb46`) and the leg is stale again - the
+> gate refuses, correctly. What also refuses is the google-safe leg, on a spread this run did not
+> make. No engine source was edited by this run.
+
+## What this run did
+
+No class was taken, and the reason is the gate. `regress.py --check` refused at HEAD with
+`ENGINE CHANGED (txt)` - the published txt table was measured on `6d0837dafa7d83c0`, the tree is
+`f6dc0e8e60f2b41a` - and a txt change cannot land until that leg is measured again. So the slot went
+on earning the txt leg, which is the definition of a blocked gate being the work.
+
+| step | tool | result |
+|:--|:--|:--|
+| pod prepared (corpus, jdk, engine) | `pod-prep.sh` | 244 PDFs, 244 converted, engine current |
+| full docx corpus re-measured | `score-slice.py` x 10 slices | **243 of 243 scored**, `rank.py` verdict `OK: no regressions against baseline` |
+| docx table published | `rank.py` | 109 clean / 101 displacement / 16 mixed by `share@1px` |
+| txt corpus re-measured | `restamp_txt.py --run` | **244 scored**, 1 newly clean, **0 newly failing**, 243 unchanged |
+| txt table published | `restamp_txt.py --apply` | 220 of 244 clean (90.2%); baseline **kept**, not re-based |
+| txt leg stamped | `regress.py --stamp --only txt` | `stamped txt to engine f6dc0e8e60f2b41a` |
+| gate re-run | `regress.py --check` | `txt : no document worse than baseline` |
+
+**The one document that moved:** `price-list-2col-dense-right-aligned` no longer fails
+`t13_amount_columns`. The gate had called it a new failing this morning; it was a stale row measured
+before `1d146cea` (the figure-starts-its-own-line change) and never re-stamped. Confirmed two ways
+that are not the restamp tool: `verify_txt.py` returns `10/12 applicable, 10 passed, 2 abstained
+PASS` on that document, and a column-ruler dump shows all four source amount columns ending at one
+character column each (61→62, 62→62, 117→118, 118→118).
+
+## What moved under this run, and what the next run must do
+
+This slot was not alone. Between the txt stamp and the push, the remote moved twice: `beaf3c74` (31
+missing txt) and `76aafb46` (position probe). The engine fingerprint went from `f6dc0e8e60f2b41a` to
+`ef0f3dc7d378f4bb`, so `regress.py --check` now says
+
+    ENGINE CHANGED (txt): table measured on f6dc0e8e60f2b41a, the tree is ef0f3dc7d378f4bb
+
+The stamp was left saying `f6dc0e8e60f2b41a` on purpose: it is true - that table was measured on that
+engine - and a stamp that named the new engine would be a claim nobody measured. **The next run's
+txt leg is: `pod-prep.sh` (re-converts on the new engine), `restamp_txt.py --run --budget 240`
+(244 documents, 96 s), `--report`, `--apply`, `regress.py --stamp --only txt`, `--check`.** That is
+about twelve minutes of work, and it is the same sequence this run executed once.
+
+## What still refuses
+
+    REFUSED - a construct Google ignores has spread:
+    w:spacing-letter: 27 documents carry it, the mark is 26
+    w:drawing:        14034 instances, the mark is 13983
+    wp:anchor:        14034 instances, the mark is 13983
+    w:before-any:     23496 instances, the mark is 22595
+    w:spacing-letter: 406 instances, the mark is 397
+
+`GOOGLE-SAFE-MARK.json` was re-based to 244 documents at `d32e63ef` (04 Dec 14:47 UTC). Every count is
+docx-side and this tree's docx engine is the one the docx table was stamped on, so the spread is not
+this run's change - it is a docx engine commit between 04 Dec 14:47 and HEAD, or the re-conversion
+exposing constructs the mark's population did not carry. **Not bisected, because the slot ran out.**
+The mark was deliberately not re-based: re-basing it without the bisect would silence the one leg
+that catches a construct Google ignores. Full numbers in
+`FINDINGS/GOOGLE-SAFE-SPREAD-SINCE-04DEC-UNBLOCKS-TXT-LEG-05DEC-relay.md`.
+
+## Agents: none deployed, with the number
+
+The brief allows fewer than the asked-for number when the reason is measured. `BLOCKERS.md` records four scheduled
+runs where `delegate_task` blocked inline: 27 min, 38.7 min, 30.6 min, and 25 + 24 = 49 min of a
+99-minute slot. This slot's critical path was a full-corpus measurement that cannot be interrupted -
+243 documents through `score-slice` took about 45 minutes of it. Spending 25-49 more on agents would
+have left the gate exactly where it was, which is the shape of the runs that landed nothing. Recorded
+here rather than claimed as deployed: `HANDOFF.json` holds no agent for this run.
+
+## Cost note for the next run
+
+`install-gate.sh` still blows a 300 s call on a cold pod because it calls `pod-prep.sh`, which
+converts the corpus. Run `bash tools/p2w-bench/pod-prep.sh` in its own call first (it is resumable and
+prints `skipped (warm)` on a second pass); `install-gate.sh` then finishes in seconds. The pre-commit
+hook is therefore still not installed in this clone, and `regress.py --check` was run by hand.
+
+
+---
+
+## State of the tree when this run released it
+
+A concurrent run pushed engine changes three times while this slot was open (`beaf3c74`, `76aafb46`,
+`9ada77c9`). The stamp this run earned on `f6dc0e8e60f2b41a` was therefore **not carried forward**:
+the published txt table in the tree is the pre-run one, measured on `6d0837dafa7d83c0`, and the gate
+refuses
+
+    ENGINE CHANGED (txt): table measured on 6d0837dafa7d83c0, the tree is ef0f3dc7d378f4bb
+
+Landing a table measured on an engine the tree no longer contains would be exactly the claim
+`stamp()` was hardened against on 23 Nov, so the measurement lives here and in
+`FINDINGS/GOOGLE-SAFE-SPREAD-SINCE-04DEC-UNBLOCKS-TXT-LEG-05DEC-relay.md`, not in the stamp file.
+Re-earning it is the twelve-minute sequence in the section above, and it is the first thing to do
+while the engine is still.
