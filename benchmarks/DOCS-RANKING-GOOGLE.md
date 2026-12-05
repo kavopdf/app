@@ -5,9 +5,12 @@
 Every number here is read out of the store at generation time. `docs-rank.py --verify` re-derives all of it and compares this file against that derivation line by line.
 
     documents in the store   244
-    clean, every check       71
-    failing at least one     165
+    clean, every check       43
+    failing at least one     93
     not scored (page count)  8
+    on another engine        100   <- their verdict is not this engine's
+    of which clean           28   <- no failing check on their own engine
+        16_right_aligned_amounts_txtpos, 17_three_column_widths_txtpos, 18_centred_heading_left_body_txtpos, 19_hanging_indent_txtpos, 24_address_block_indents_txtpos, 26_footnote_marker_bottom_note_txtpos, 27_two_column_left_short_txtpos, 302_radiology_report, 303_discharge_summary, 304_package_insert_small_print, 313_power_of_attorney, 315_gazette_notification
     engine                   ea8e0248e6d72c51
 
 ## Distance to clean
@@ -16,15 +19,15 @@ A document with one check left is finished outright by one class fix. This is th
 
 | checks left | documents |
 |---:|---:|
-| 1 | 34 |
-| 2 | 32 |
-| 3 | 24 |
-| 4 | 26 |
-| 5 | 17 |
-| 6 | 7 |
-| 7 | 9 |
-| 8 | 7 |
-| 9 | 4 |
+| 1 | 17 |
+| 2 | 20 |
+| 3 | 14 |
+| 4 | 13 |
+| 5 | 9 |
+| 6 | 3 |
+| 7 | 6 |
+| 8 | 3 |
+| 9 | 3 |
 | 11 | 4 |
 | 12 | 1 |
 
@@ -32,23 +35,6 @@ A document with one check left is finished outright by one class fix. This is th
 
 | document | checks left | which checks |
 |---|---:|---|
-| `29_dot_leaders_txtpos` | **1** | `18_displacement` |
-| `301_lab_report_panel` | **1** | `60_text_column_right_edge` |
-| `306_clinical_protocol_synopsis` | **1** | `18_displacement` |
-| `30_mixed_font_sizes_one_baseline_txtpos` | **1** | `18_displacement` |
-| `317_rti_response` | **1** | `47_margins` |
-| `320_balance_sheet_statutory` | **1** | `18_displacement` |
-| `335_msds_safety_data_sheet` | **1** | `18_displacement` |
-| `33_sans_nondefault_body` | **1** | `46_text_crossing_rule` |
-| `340_bill_of_lading` | **1** | `18_displacement` |
-| `341_shipping_manifest` | **1** | `18_displacement` |
-| `342_packing_list` | **1** | `18_displacement` |
-| `343_air_waybill` | **1** | `18_displacement` |
-| `363_warranty_card` | **1** | `18_displacement` |
-| `380_runbook_terminal_output` | **1** | `47_margins` |
-| `381_incident_report_timeline` | **1** | `04_chars_missing` |
-| `392_statistical_console_output` | **1** | `47_margins` |
-| `403_crossword_puzzle` | **1** | `18_displacement` |
 | `41_coloured_headings_white_bg` | **1** | `18_displacement` |
 | `70_magazine_drop_cap_photo_caption` | **1** | `18_displacement` |
 | `72_bank_statement_no_rules_right_amounts` | **1** | `18_displacement` |
@@ -66,18 +52,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `price-list-2col-dense-right-aligned` | **1** | `18_displacement` |
 | `table-inside-two-column-page` | **1** | `18_displacement` |
 | `two-tables-stacked-with-no-gap` | **1** | `18_displacement` |
-| `10_stamp_as_image` | **2** | `18_displacement`, `59_shape_anchor` |
-| `12_stamp_across_page_break` | **2** | `05_chars_extra`, `27_text_off_page` |
-| `21_form_labels_x60_values_x300_txtpos` | **2** | `43_within_10pt_x`, `47_margins` |
-| `22_invoice_four_columns_txtpos` | **2** | `18_displacement`, `46_text_crossing_rule` |
-| `23_timetable_grid_txtpos` | **2** | `18_displacement`, `59_shape_anchor` |
-| `300_prescription_rx` | **2** | `18_displacement`, `59_shape_anchor` |
-| `310_court_judgment` | **2** | `43_within_10pt_x`, `47_margins` |
-| `326_itr_computation` | **2** | `60_text_column_right_edge`, `63_table_rows` |
-| `351_omr_answer_sheet` | **2** | `18_displacement`, `59_shape_anchor` |
-| `35_four_typefaces_one_page` | **2** | `18_displacement`, `59_shape_anchor` |
-| `372_timesheet_grid` | **2** | `18_displacement`, `59_shape_anchor` |
-| `393_spectrum_peak_table` | **2** | `18_displacement`, `59_shape_anchor` |
 | `411_nested_xobject_transforms` | **2** | `04_chars_missing`, `17_matched_runs` |
 | `412_page_labels_roman` | **2** | `18_displacement`, `27_text_off_page` |
 | `416_many_tiny_pages` | **2** | `18_displacement`, `27_text_off_page` |
@@ -98,16 +72,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `question-paper-marks-right-margin` | **2** | `18_displacement`, `60_text_column_right_edge` |
 | `salary-slip-corporate` | **2** | `18_displacement`, `53_embedded_faces` |
 | `table-of-contents-dot-leaders` | **2** | `47_margins`, `60_text_column_right_edge` |
-| `28_value_overflows_cell_txtpos` | **3** | `43_within_10pt_x`, `47_margins`, `59_shape_anchor` |
-| `312_affidavit_stamp_paper` | **3** | `04_chars_missing`, `13_text_colours`, `17_matched_runs` |
-| `324_loan_amortisation_schedule` | **3** | `18_displacement`, `27_text_off_page`, `59_shape_anchor` |
-| `333_datasheet_spec_tables` | **3** | `18_displacement`, `59_shape_anchor`, `66_table_cell_width` |
-| `360_restaurant_menu` | **3** | `18_displacement`, `43_within_10pt_x`, `47_margins` |
-| `364_event_ticket` | **3** | `04_chars_missing`, `18_displacement`, `45_char_accuracy` |
-| `365_recipe_card` | **3** | `18_displacement`, `47_margins`, `60_text_column_right_edge` |
-| `374_org_chart` | **3** | `18_displacement`, `26_text_overlap`, `59_shape_anchor` |
-| `390_wide_data_appendix` | **3** | `47_margins`, `59_shape_anchor`, `66_table_cell_width` |
-| `39_small_caps_letter_spacing` | **3** | `26_text_overlap`, `43_within_10pt_x`, `47_margins` |
 | `406_passport_mrz_page` | **3** | `18_displacement`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `40_devanagari_shaping_font` | **3** | `34a_span_size_match`, `38_list_markers`, `47_margins` |
 | `57_centred_title_page_left_body_pages` | **3** | `18_displacement`, `27_text_off_page`, `44_header_footer` |
@@ -122,19 +86,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `payslip-label-left-amount-right` | **3** | `18_displacement`, `46_text_crossing_rule`, `53_embedded_faces` |
 | `property-tax-receipt` | **3** | `04_chars_missing`, `13_text_colours`, `18_displacement` |
 | `text-held-twice-shadow-text` | **3** | `13_text_colours`, `25_invisible_text`, `60_text_column_right_edge` |
-| `02_stamp_rotated_15deg_upleft` | **4** | `04_chars_missing`, `13_text_colours`, `35_rotation`, `46_text_crossing_rule` |
-| `09_stamp_font_not_embedded` | **4** | `04_chars_missing`, `13_text_colours`, `35_rotation`, `59_shape_anchor` |
-| `20_numbered_list_separate_column_txtpos` | **4** | `04_chars_missing`, `17_matched_runs`, `44_header_footer`, `45_char_accuracy` |
-| `25_signature_block_underscores_txtpos` | **4** | `04_chars_missing`, `18_displacement`, `45_char_accuracy`, `60_text_column_right_edge` |
-| `311_fir_police_form` | **4** | `04_chars_missing`, `18_displacement`, `45_char_accuracy`, `60_text_column_right_edge` |
-| `314_tender_rfp_boq` | **4** | `18_displacement`, `42_justification_edges`, `59_shape_anchor`, `63_table_rows` |
-| `330_cad_drawing_sheet` | **4** | `04_chars_missing`, `18_displacement`, `45_char_accuracy`, `47_margins` |
-| `344_customs_declaration` | **4** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `60_text_column_right_edge` |
-| `352_certificate_ornate_border` | **4** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `45_char_accuracy` |
-| `373_leave_application_form` | **4** | `18_displacement`, `23_line_pitch`, `59_shape_anchor`, `60_text_column_right_edge` |
-| `375_attendance_register` | **4** | `18_displacement`, `43_within_10pt_x`, `47_margins`, `59_shape_anchor` |
-| `38_faux_bold_italic_synthesised` | **4** | `04_chars_missing`, `18_displacement`, `59_shape_anchor`, `60_text_column_right_edge` |
-| `404_sudoku_grid` | **4** | `18_displacement`, `23_line_pitch`, `47_margins`, `59_shape_anchor` |
 | `405_sheet_music_lyrics` | **4** | `18_displacement`, `45_char_accuracy`, `46_text_crossing_rule`, `60_text_column_right_edge` |
 | `417_rotate180_and_mirrored` | **4** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `27_text_off_page` |
 | `43_red_stamp_over_black_text` | **4** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `35_rotation` |
@@ -148,14 +99,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `script-malayalam-06` | **4** | `05_chars_extra`, `17_matched_runs`, `47_margins`, `60_text_column_right_edge` |
 | `table-with-rotated-header` | **4** | `04_chars_missing`, `45_char_accuracy`, `47_margins`, `59_shape_anchor` |
 | `very-long-single-column-table` | **4** | `04_chars_missing`, `18_displacement`, `27_text_off_page`, `44_header_footer` |
-| `01_stamp_rotated_15deg_upright` | **5** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `35_rotation`, `59_shape_anchor` |
-| `03_stamp_vertical_90deg` | **5** | `04_chars_missing`, `13_text_colours`, `35_rotation`, `62_table_columns`, `63_table_rows` |
-| `06_rect_paid_stamp_red_transparent` | **5** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `35_rotation`, `59_shape_anchor` |
-| `11_stamp_with_signature_image` | **5** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `35_rotation`, `45_char_accuracy` |
-| `305_vaccination_certificate` | **5** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `43_within_10pt_x`, `45_char_accuracy` |
-| `332_bom_on_drawing` | **5** | `18_displacement`, `26_text_overlap`, `47_margins`, `59_shape_anchor`, `60_text_column_right_edge` |
-| `353_admit_card` | **5** | `04_chars_missing`, `18_displacement`, `26_text_overlap`, `44_header_footer`, `59_shape_anchor` |
-| `371_experience_certificate` | **5** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `45_char_accuracy`, `59_shape_anchor` |
 | `600_reviewed_invoice_with_annotations` | **5** | `05_chars_extra`, `18_displacement`, `50_annotation_text`, `59_shape_anchor`, `62_table_columns` |
 | `66_two_col_footnotes_bottom` | **5** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `44_header_footer`, `45_char_accuracy` |
 | `bank-statement-5-pages` | **5** | `18_displacement`, `25_invisible_text`, `27_text_off_page`, `44_header_footer`, `59_shape_anchor` |
@@ -165,30 +108,18 @@ A document with one check left is finished outright by one class fix. This is th
 | `script-bengali-02` | **5** | `05_chars_extra`, `17_matched_runs`, `18_displacement`, `43_within_10pt_x`, `47_margins` |
 | `script-mixed-indian-07` | **5** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `44_header_footer` |
 | `table-across-page-break-repeated-header` | **5** | `04_chars_missing`, `18_displacement`, `27_text_off_page`, `44_header_footer`, `60_text_column_right_edge` |
-| `04_stamp_180deg_upside_down` | **6** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `35_rotation`, `59_shape_anchor`, `60_text_column_right_edge` |
-| `14_stamp_chars_positioned_td` | **6** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge` |
-| `383_api_docs_page` | **6** | `04_chars_missing`, `18_displacement`, `47_margins`, `59_shape_anchor`, `60_text_column_right_edge`, `66_table_cell_width` |
-| `400_comic_page_speech_bubbles` | **6** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `45_char_accuracy`, `59_shape_anchor` |
 | `script-devanagari-heavy-08` | **6** | `04_chars_missing`, `10_font_sizes`, `17_matched_runs`, `45_char_accuracy`, `47_margins`, `59_shape_anchor` |
 | `script-gujarati-04` | **6** | `04_chars_missing`, `17_matched_runs`, `43_within_10pt_x`, `44_header_footer`, `47_margins`, `60_text_column_right_edge` |
 | `script-telugu-03` | **6** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `34a_span_size_match`, `43_within_10pt_x`, `47_margins` |
-| `08_two_overlapping_stamps` | **7** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `35_rotation`, `45_char_accuracy`, `59_shape_anchor` |
-| `13_stamp_non_english` | **7** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `35_rotation`, `45_char_accuracy`, `59_shape_anchor` |
-| `323_credit_card_statement` | **7** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `45_char_accuracy`, `60_text_column_right_edge`, `66_table_cell_width` |
 | `65_two_col_full_width_figure_caption` | **7** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `44_header_footer`, `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `77_arabic_rtl_document` | **7** | `17_matched_runs`, `18_displacement`, `26_text_overlap`, `43_within_10pt_x`, `47_margins`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `78_mixed_english_devanagari_line` | **7** | `05_chars_extra`, `17_matched_runs`, `18_displacement`, `26_text_overlap`, `43_within_10pt_x`, `47_margins`, `60_text_column_right_edge` |
 | `80_gstin_pan_cin_ifsc_table` | **7** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `44_header_footer`, `45_char_accuracy`, `59_shape_anchor` |
 | `one-page-rotated-180-degrees` | **7** | `04_chars_missing`, `18_displacement`, `27_text_off_page`, `43_within_10pt_x`, `60_text_column_right_edge`, `62_table_columns`, `63_table_rows` |
 | `script-kannada-05` | **7** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `45_char_accuracy`, `47_margins`, `59_shape_anchor` |
-| `07_stamp_over_table` | **8** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `26_text_overlap`, `35_rotation`, `43_within_10pt_x`, `47_margins`, `59_shape_anchor` |
-| `318_court_summons_form` | **8** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
-| `322_mutual_fund_factsheet` | **8** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `26_text_overlap`, `44_header_footer`, `45_char_accuracy`, `60_text_column_right_edge` |
-| `331_pid_diagram` | **8** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `59_shape_anchor` |
 | `69_two_col_legal_numbered_clauses` | **8** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `38_list_markers`, `44_header_footer`, `45_char_accuracy`, `60_text_column_right_edge` |
 | `academic-paper-ieee-2col-abstract` | **8** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `27_text_off_page`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
 | `policy-2col-spanning-section-heading` | **8** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `44_header_footer`, `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge` |
-| `15_stamp_on_scanned_page` | **9** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `31_pages_lost_their_text`, `35_rotation`, `44_header_footer`, `45_char_accuracy`, `59_shape_anchor` |
 | `eq-display-02` | **9** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `34c_span_weight_match`, `37_super_subscript`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
 | `eq-fraction-03` | **9** | `17_matched_runs`, `18_displacement`, `23_line_pitch`, `26_text_overlap`, `34c_span_weight_match`, `37_super_subscript`, `43_within_10pt_x`, `47_margins`, `60_text_column_right_edge` |
 | `magazine-2col-pullquote-spanning` | **9** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `43_within_10pt_x`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
@@ -202,34 +133,6 @@ A document with one check left is finished outright by one class fix. This is th
 
 | document |
 |---|
-| `16_right_aligned_amounts_txtpos` |
-| `17_three_column_widths_txtpos` |
-| `18_centred_heading_left_body_txtpos` |
-| `19_hanging_indent_txtpos` |
-| `24_address_block_indents_txtpos` |
-| `26_footnote_marker_bottom_note_txtpos` |
-| `27_two_column_left_short_txtpos` |
-| `302_radiology_report` |
-| `303_discharge_summary` |
-| `304_package_insert_small_print` |
-| `313_power_of_attorney` |
-| `315_gazette_notification` |
-| `316_contract_with_schedules` |
-| `31_times_body_arial_headings` |
-| `321_auditors_report` |
-| `325_demat_holdings_statement` |
-| `32_serif_nondefault_body` |
-| `334_patent_document` |
-| `34_monospace_document` |
-| `361_product_catalogue_grid` |
-| `362_price_list_dense` |
-| `36_embedded_subset_font` |
-| `370_offer_letter` |
-| `37_font_not_embedded_substitution` |
-| `382_architecture_diagram` |
-| `391_survey_questionnaire_grid` |
-| `394_map_with_legend` |
-| `402_calendar_month_grid` |
 | `407_id_card_front_back` |
 | `410_form_xobject_reused` |
 | `413_tagged_pdf_actualtext` |
@@ -288,4 +191,109 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | `Account_Opening_Form_Fillable_filled` |
 | `itr-computation-with-slab-table` |
 | `Prakashan_Print_Fidelity_Handbook` |
+
+## On another engine — do not read as this engine's
+
+| document | engine |
+|---|---|
+| `01_stamp_rotated_15deg_upright` | `80af8cbfd6c3df35` |
+| `02_stamp_rotated_15deg_upleft` | `80af8cbfd6c3df35` |
+| `03_stamp_vertical_90deg` | `80af8cbfd6c3df35` |
+| `04_stamp_180deg_upside_down` | `80af8cbfd6c3df35` |
+| `06_rect_paid_stamp_red_transparent` | `80af8cbfd6c3df35` |
+| `07_stamp_over_table` | `80af8cbfd6c3df35` |
+| `08_two_overlapping_stamps` | `80af8cbfd6c3df35` |
+| `09_stamp_font_not_embedded` | `80af8cbfd6c3df35` |
+| `10_stamp_as_image` | `80af8cbfd6c3df35` |
+| `11_stamp_with_signature_image` | `80af8cbfd6c3df35` |
+| `12_stamp_across_page_break` | `80af8cbfd6c3df35` |
+| `13_stamp_non_english` | `80af8cbfd6c3df35` |
+| `14_stamp_chars_positioned_td` | `80af8cbfd6c3df35` |
+| `15_stamp_on_scanned_page` | `80af8cbfd6c3df35` |
+| `16_right_aligned_amounts_txtpos` | `80af8cbfd6c3df35` |
+| `17_three_column_widths_txtpos` | `80af8cbfd6c3df35` |
+| `18_centred_heading_left_body_txtpos` | `80af8cbfd6c3df35` |
+| `19_hanging_indent_txtpos` | `80af8cbfd6c3df35` |
+| `20_numbered_list_separate_column_txtpos` | `80af8cbfd6c3df35` |
+| `21_form_labels_x60_values_x300_txtpos` | `80af8cbfd6c3df35` |
+| `22_invoice_four_columns_txtpos` | `80af8cbfd6c3df35` |
+| `23_timetable_grid_txtpos` | `80af8cbfd6c3df35` |
+| `24_address_block_indents_txtpos` | `80af8cbfd6c3df35` |
+| `25_signature_block_underscores_txtpos` | `80af8cbfd6c3df35` |
+| `26_footnote_marker_bottom_note_txtpos` | `80af8cbfd6c3df35` |
+| `27_two_column_left_short_txtpos` | `80af8cbfd6c3df35` |
+| `28_value_overflows_cell_txtpos` | `80af8cbfd6c3df35` |
+| `29_dot_leaders_txtpos` | `80af8cbfd6c3df35` |
+| `300_prescription_rx` | `80af8cbfd6c3df35` |
+| `301_lab_report_panel` | `80af8cbfd6c3df35` |
+| `302_radiology_report` | `80af8cbfd6c3df35` |
+| `303_discharge_summary` | `80af8cbfd6c3df35` |
+| `304_package_insert_small_print` | `80af8cbfd6c3df35` |
+| `305_vaccination_certificate` | `80af8cbfd6c3df35` |
+| `306_clinical_protocol_synopsis` | `80af8cbfd6c3df35` |
+| `30_mixed_font_sizes_one_baseline_txtpos` | `80af8cbfd6c3df35` |
+| `310_court_judgment` | `80af8cbfd6c3df35` |
+| `311_fir_police_form` | `80af8cbfd6c3df35` |
+| `312_affidavit_stamp_paper` | `80af8cbfd6c3df35` |
+| `313_power_of_attorney` | `80af8cbfd6c3df35` |
+| `314_tender_rfp_boq` | `80af8cbfd6c3df35` |
+| `315_gazette_notification` | `80af8cbfd6c3df35` |
+| `316_contract_with_schedules` | `80af8cbfd6c3df35` |
+| `317_rti_response` | `80af8cbfd6c3df35` |
+| `318_court_summons_form` | `80af8cbfd6c3df35` |
+| `31_times_body_arial_headings` | `80af8cbfd6c3df35` |
+| `320_balance_sheet_statutory` | `80af8cbfd6c3df35` |
+| `321_auditors_report` | `80af8cbfd6c3df35` |
+| `322_mutual_fund_factsheet` | `80af8cbfd6c3df35` |
+| `323_credit_card_statement` | `80af8cbfd6c3df35` |
+| `324_loan_amortisation_schedule` | `80af8cbfd6c3df35` |
+| `325_demat_holdings_statement` | `80af8cbfd6c3df35` |
+| `326_itr_computation` | `80af8cbfd6c3df35` |
+| `32_serif_nondefault_body` | `80af8cbfd6c3df35` |
+| `330_cad_drawing_sheet` | `80af8cbfd6c3df35` |
+| `331_pid_diagram` | `80af8cbfd6c3df35` |
+| `332_bom_on_drawing` | `80af8cbfd6c3df35` |
+| `333_datasheet_spec_tables` | `80af8cbfd6c3df35` |
+| `334_patent_document` | `80af8cbfd6c3df35` |
+| `335_msds_safety_data_sheet` | `80af8cbfd6c3df35` |
+| `33_sans_nondefault_body` | `80af8cbfd6c3df35` |
+| `340_bill_of_lading` | `80af8cbfd6c3df35` |
+| `341_shipping_manifest` | `80af8cbfd6c3df35` |
+| `342_packing_list` | `80af8cbfd6c3df35` |
+| `343_air_waybill` | `80af8cbfd6c3df35` |
+| `344_customs_declaration` | `80af8cbfd6c3df35` |
+| `34_monospace_document` | `80af8cbfd6c3df35` |
+| `351_omr_answer_sheet` | `80af8cbfd6c3df35` |
+| `352_certificate_ornate_border` | `80af8cbfd6c3df35` |
+| `353_admit_card` | `80af8cbfd6c3df35` |
+| `35_four_typefaces_one_page` | `80af8cbfd6c3df35` |
+| `360_restaurant_menu` | `80af8cbfd6c3df35` |
+| `361_product_catalogue_grid` | `80af8cbfd6c3df35` |
+| `362_price_list_dense` | `80af8cbfd6c3df35` |
+| `363_warranty_card` | `80af8cbfd6c3df35` |
+| `364_event_ticket` | `80af8cbfd6c3df35` |
+| `365_recipe_card` | `80af8cbfd6c3df35` |
+| `36_embedded_subset_font` | `80af8cbfd6c3df35` |
+| `370_offer_letter` | `80af8cbfd6c3df35` |
+| `371_experience_certificate` | `80af8cbfd6c3df35` |
+| `372_timesheet_grid` | `80af8cbfd6c3df35` |
+| `373_leave_application_form` | `80af8cbfd6c3df35` |
+| `374_org_chart` | `80af8cbfd6c3df35` |
+| `375_attendance_register` | `80af8cbfd6c3df35` |
+| `37_font_not_embedded_substitution` | `80af8cbfd6c3df35` |
+| `380_runbook_terminal_output` | `80af8cbfd6c3df35` |
+| `381_incident_report_timeline` | `80af8cbfd6c3df35` |
+| `382_architecture_diagram` | `80af8cbfd6c3df35` |
+| `383_api_docs_page` | `80af8cbfd6c3df35` |
+| `38_faux_bold_italic_synthesised` | `80af8cbfd6c3df35` |
+| `390_wide_data_appendix` | `80af8cbfd6c3df35` |
+| `391_survey_questionnaire_grid` | `80af8cbfd6c3df35` |
+| `392_statistical_console_output` | `80af8cbfd6c3df35` |
+| `393_spectrum_peak_table` | `80af8cbfd6c3df35` |
+| `394_map_with_legend` | `80af8cbfd6c3df35` |
+| `39_small_caps_letter_spacing` | `80af8cbfd6c3df35` |
+| `400_comic_page_speech_bubbles` | `80af8cbfd6c3df35` |
+| `402_calendar_month_grid` | `80af8cbfd6c3df35` |
+| `403_crossword_puzzle` | `80af8cbfd6c3df35` |
+| `404_sudoku_grid` | `80af8cbfd6c3df35` |
 

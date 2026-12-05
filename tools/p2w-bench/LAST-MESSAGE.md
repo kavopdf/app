@@ -17,8 +17,8 @@
 
 ## Progress
 
-| Check-instances passing | **4123** of 4372 (94.3%) on 100 documents |
-| Check-instances still failing | **249** |
+| Check-instances passing | **5473** of 5783 (94.6%) on 133 documents |
+| Check-instances still failing | **310** |
 | Kept attempts vs documents clean | **8** classes with a kept attempt, **71** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **14** of those 71 were scored on the full 47-check set; the other 57 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |

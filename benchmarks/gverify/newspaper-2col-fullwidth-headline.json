@@ -2,7 +2,7 @@
  "name": "newspaper-2col-fullwidth-headline",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-04T20:15:16",
+ "at": "2026-12-05T01:16:20",
  "passed": 38,
  "total": 42,
  "failed": [
@@ -274,6 +274,6 @@
    }
   ]
  },
- "engine": "ea8e0248e6d72c51",
- "checks": "409363-1796414354"
+ "engine": "80af8cbfd6c3df35",
+ "checks": "409363-1796432133"
 }

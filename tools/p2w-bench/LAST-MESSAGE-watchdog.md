@@ -1,43 +1,58 @@
 # P2W Watchdog - Run Report
 
-**05 Dec 2026 · 00:13 IST**
+**05 Dec 2026 · 06:09 IST**
 
-> **1 stage stopped: txt.** The feeder behind it is alive; the score inside it has not moved since 03 Dec.
+> Nothing is stopped.
 
 ## Stages
 
-> **Today's row is stale** - docx_open: committed row says 136, the data says 134; google_clean: committed row says 60, the data says 70. The trend below is the committed row; the data has moved.
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | moving | 126 of 244 | 0.5 h |
-| matrix | done | 244 of 244 (14 on the engine in the tree) | 1.0 h |
-| classify | waiting |  | 1.0 h |
-| fix | moving | 4 attempt(s) in 3 h | 0.6 h |
-| txt | **stopped** | 220 clean, 16 failing | 12.5 h |
+| measure-google | moving | 108 of 244 | 0.4 h |
+| matrix | done | 244 of 244 (0 on the engine in the tree) | 2.9 h |
+| classify | waiting |  | 1.6 h |
+| fix | moving | 2 attempt(s) in 3 h | 0.3 h |
+| txt | moving | 217 clean, 19 failing | 1.4 h |
 
 ## Trend
 
-| | 2026-12-03 | 2026-12-04 | |
+| | 2026-12-04 | 2026-12-05 | |
 |:--|--:|--:|:--|
-| .docx open | 136 | **136** | no change |
-| .txt failing | 16 | **16** | no change |
+| .docx open | 136 | **134** | -2 |
+| .txt failing | 16 | **19** | +3 |
 | Google measured | 236 | **236** | no change |
-| Google clean | 60 | **60** | no change |
-
-## The stopped row
-
-txt is stopped on age, not on a dead cron. Its only feeder is the gverify pass, which calls the txt gate at 60 documents a run; measure-google is moving at 0.5 h and the gate wrote a fresh row after the engine's last change, reading 220 clean and 16 failing. What makes the table read stopped is that its last commit predates the engine change at 18:04, and one gate run cannot re-score the whole corpus.
-
-The number that matters is the flatness, not the state. txt failing reads 16 on the 03 Dec row and 16 on the 04 Dec row, and every gate row since 03 Dec reads 220/16, while the fixer logged 4 attempts in 3 h and the engine commit at 18:04 claims a sub-metric moved from 55.8% to 87.3%. The check count did not move with it.
+| Google clean | 60 | **71** | +11 |
 
 ## What this pass did
 
-* Read health.py, health.py --stalled, progress.py, round.py --phase and the txt gate history.
-* Left the feeder alone - it is working, and it is the only thing that re-scores the table.
-* Did not take the fixer slot: it carries a live beat and a claim at 18:32.
-* Did not reopen: the phase is fix, not done.
-* Regenerated the stale per-document ranking table from the Google store; it now passes its own check.
-* Wrote the decision, the evidence and what would overturn it into BLOCKERS.md.
+* Ran health.py and health.py --stalled: nothing is stopped, so no stage was moved.
+* Rebuilt the documents table, which health.py flagged STALE and docs-rank.py --check refused; --check now exits 0. The fixer picks its document from that table, so a stale one aims it at work that is already done.
+* Appended today's PROGRESS row and committed it together with the rebuilt table.
+* Did not release the fixer slot. ROUND.json shows it claimed by a live run with a heartbeat inside the window, so releasing it would have killed working time, not cleared a dead one.
 
-**This watchdog has no `cron` tool**, so a paused or zombie cron cannot be moved by automation. The calls I would have made are written out in BLOCKERS.md with the gverify id from HEALTH-BRIEF's table. Nothing needed them this pass: no stage is stopped for want of a cron firing.
+## The .txt row rose, and the rise is the instrument
+
+Yesterday's 16 was measured with the old .txt verifier. That verifier was corrected later the same day
+and the table re-scored; today's 19 is the same corpus on the corrected instrument, and one document came
+back clean on the newest re-score. No document got worse - the count got honest. The trend's other
+movements are real: .docx open down 2, Google clean up 11.
+
+## The standing caveat health.py prints
+
+matrix reads done at 244 of 244, but 0 of those results carry the engine in the tree. The Google clean
+count is therefore measured across engines, and gverify.py --lo-stale is what brings the rest forward.
+This is not new and not stopped; it is the reason "clean in Google" and "clean on this engine" are two
+different numbers.
+
+## What this pass cannot do
+
+This watchdog has no cron tool. STEP 3 and STEP 4 A and B cannot run here, so a paused, stale or zombie
+cron cannot be moved by this automation, and no pass of it should ever claim otherwise. The calls it
+would have made, had the tool been present:
+
+`cron(action="list")`, then `cron(action="runs", cron_id=<id from HEALTH-BRIEF's table>)` for a stalled
+stage; a zombie is cleared with `cron(action="delete", cron_id=<id>)` followed by `cron(action="create",
+name=<same>, schedule=<same>, prompt=<same>)`, and a stale next_fire_at with `cron(action="pause")` then
+`cron(action="resume")`. Nothing is stopped right now, so no call was due this pass; the gap is recorded
+so a later pass does not find it while a stage is dead.
