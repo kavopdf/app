@@ -1,26 +1,35 @@
-**gverify — Google measurement, stage `measure-google`**
+# P2W Google Verify - Run Report
 
-The corpus is 244 documents and 165 now carry a Google result. Of those 165, 8 are refused on page count and are not passes. The stage says the next action is to measure 20 more.
+**05 Dec 2026 · 08:12 IST · stage measure-google**
 
-| Google result | documents |
+> 225 of 244 measured in Google (217 scored, 8 refused on page count). Google passes every check on 67 of the 217 scored; LibreOffice on 70 of the 148 pairs measured on the same engine.
+
+This run finished the corpus conversion on the pod, measured the next sixty documents through Google using the git-branch route, and committed them. It also moved the LibreOffice half of the pairs forward, so more documents now have both halves measured on the engine in the tree. Nothing was changed in the engine.
+
+| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **64 of 217** |
+## Measured
+
+| | |
 |:--|--:|
-| verified | 165 |
-| pass every check offered | 47 |
-| fail at least one | 110 |
-| refused (page count) | 8 |
+| scored | **217** |
+| refused on page count | **8** |
+| clean in Google | **67** |
+| of those, clean against the full current set | **12** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **70** of 148 |
 
-**Top five checks failing in Google**
+## Checks Google fails and LibreOffice does not
 
-| check | docs |
-|:--|--:|
-| 18\_displacement | 78 |
-| 04\_chars\_missing | 45 |
-| 59\_shape\_anchor | 42 |
-| 45\_char\_accuracy | 27 |
-| 13\_text\_colours | 26 |
+| check | Google | LibreOffice |
+|:--|--:|--:|
+| `04\_chars\_missing` | **57** | 3 |
+| `18\_displacement` | **111** | 63 |
+| `45\_char\_accuracy` | **38** | 1 |
+| `13\_text\_colours` | **31** | 0 |
+| `17\_matched\_runs` | **33** | 3 |
+| `60\_text\_column\_right\_edge` | **36** | 11 |
+| `59\_shape\_anchor` | **51** | 27 |
+| `47\_margins` | **32** | 9 |
 
-**The pair** — 236 documents, same source, same instrument: Google Docs 71 of 236 pass every check, LibreOffice 103 of 236. On the engine in the tree, 80af8cbfd6c3df35, the Google half is 157 of 236 and the LibreOffice half 126 of 236.
+The first row is the class to take: `04\_chars\_missing`, 57 documents in Google against 3 in LibreOffice.
 
-**What this run did.** Measured the whole planned list through Google, then rebuilt the converted corpus so all 244 documents have a .docx — the documents left over had no .docx, so they were unmeasurable rather than unmeasured. The LibreOffice half was re-measured on the current engine for as many as fit in the slot.
-
-**Next.** Stage stays `measure-google` until every document has a Google result; the LibreOffice column still trails the Google one on the same set.
