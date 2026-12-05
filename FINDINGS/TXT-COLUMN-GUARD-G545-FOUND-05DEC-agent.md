@@ -205,3 +205,45 @@ Do not loosen G547 without measuring it first; the same trap as G545 is waiting.
 ## Status
 
 Tree at HEAD. All instrumentation and the loosened guard are reverted. No engine change landed.
+
+## G547's own values, and why fixing it still changed nothing
+
+Measured on `journal-2col-with-footnotes` with G545 loosened so G547 is reached:
+
+    [G545] rightParas=2
+    [G547] sameEdge=1 rightParas=2 frac=0.5
+
+So G547 refused because ONE of TWO right paragraphs starts 2 pt off an 80% bar. On a sample of two,
+0.5 and 0.8 are one paragraph apart - the fraction says nothing about whether the page has a column.
+
+G547 was therefore changed to apply the fraction only when `rightParas >= 4`, with an absolute floor
+of `sameEdge >= 1` below that. Build succeeded, ran the document:
+
+    indents: 9, 9, 9, 9, 9, 57, 9, 57, 9, 57, ...   STILL INTERLEAVED
+
+So a THIRD guard refuses after G547. The chain is longer than two.
+
+## The chain, as far as it is now measured
+
+    G545  rightParas < 3             fires, rp=2                      (measured)
+    G547  sameEdge < 0.8*rightParas  fires, sameEdge=1 rp=2 frac=0.5  (measured)
+    G549  right column too short     NOT YET MEASURED
+    G566  grid-not-columns test      NOT YET MEASURED
+    out building                     never reached
+
+Every guard measured so far has refused on a sample too small to be meaningful - two right
+paragraphs. That is the real finding: **the column detector is being handed 2 paragraphs where the
+page has 20 right-column baselines, so every statistic it computes is computed on the wrong sample.**
+
+The defect is upstream in how the engine groups lines into paragraphs, not in the guards. No amount
+of loosening guards will help while the sample is 2.
+
+## What the next attempt must do
+
+Stop touching guards. Measure why `journal-2col`'s 20 right baselines end up in only 2 paragraphs.
+`PdfToWord`'s paragraph grouping (`toLines` / para assembly) is where two columns get merged into one
+paragraph or where 18 of them are lost. That is the single question left.
+
+## Status
+
+Tree at HEAD. G545 and G547 experiments and all instrumentation reverted. No engine change landed.
