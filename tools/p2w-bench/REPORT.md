@@ -1,11 +1,10 @@
-# Fixer report - 2026-12-05 21:51
+# Fixer report - unknown run
 
 ```
 # P2W Fixer - Run Report
 
-**05 Dec 2026 · slot 21:51 → running IST · 40 min**
+**05 Dec 2026 · no run record**
 
-> No change was kept this run. The numbers below say what was tried.
 
 ## Clean count
 
@@ -26,8 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - .txt age: measured 10.1 h ago vs nothing re-measures it on a schedule; subagents: 1 deployed vs no FINDINGS filename carries TXT_paths-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  219 clean of 236 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  221 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Documents improved this run | no run record |
 | Documents improved, round total | **47** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-14.01%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -37,7 +35,7 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **34** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (94 still open), not a new class |
+| Working on | `-` - taken from the pending list (57 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
@@ -46,6 +44,8 @@
 
 ### The run before this one said
 
+>
+>
 > The queue's first item was to land a patch that was already written and measured on a 30-document
 > slice. Applied to HEAD and converted over all 244, that patch regresses 10 documents. The slice hid
 > them because the ten are exactly the pages whose header or footer is a full-width line: the reorder
@@ -97,7 +97,7 @@
 
 | | |
 |:--|:--|
-| Measured | **10.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **10.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **221** (93.6%) |
 | Failing at least one check | **15** |
@@ -108,26 +108,37 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
+| `18_dB-01` | build the cheapest-route table from DOCS-RANKING-GOO | 14:20 | - | - |
+| `tablExplore-01` | which engine commit caused the 68 share5 regressions | 14:52 | - | - |
+| `rungExplore-01` | what separates the rows the rung helps from the ones | 14:52 | - | - |
+| `18_dA-02` | digest of the 15 built patches: what is proven, refu | 15:41 | - | - |
+| `18_dB-02` | locate the emitter line that compresses an empty spa | 15:41 | - | - |
+| `regrA-01` | which engine commit raised share5 on the 66 regressi | 16:37 | - | not recorded |
+| `one-B-01` | which single check finishes the most of the 33 docum | 16:37 | - | not recorded |
+| `reseA-01` | which single construct finishes the most one-check d | 23:37 | - | - |
+| `reseB-01` | which commit caused the worst share5 regression and  | 23:37 | - | - |
+| `eq-rA-01` | root-cause the three equation regressions to a commi | 00:22 | - | not recorded |
+| `txt-A-01` | which of the six txt rows are writer damage and whic | 00:59 | - | not recorded |
+| `One--01` | One-check clusters: 36 docs fail exactly one check;  | 02:25 | - | - |
+| `Txt -01` | Txt regressions: all five rows measured; one guard T | 02:25 | - | - |
+| `rc2A-01` | find the exception behind error:rc2 on 600_reviewed_ | 02:41 | - | - |
+| `t13A-01` | fix t13_amount_columns on three documents with the p | 02:41 | - | - |
+| `t13 -01` | t13 reflow patch: wrote and measured the TxtWriter r | 06:55 | - | - |
+| `6FVPWECFTV83GVP9N314GQK4P5` | bus-timetable rule crossing | 07:50 | - | - |
+| `5T0WWAKNGZ8TX9PPZ8ZA5ZB040` | anchored drawing position | 07:50 | - | - |
+| `TXT-A-01` | why 8 scan documents have 0 applicable txt checks an | 09:27 | - | - |
+| `VACUA-01` | how many scored documents pass a check that compared | 09:27 | - | - |
+| `18_dA-03` | 13 documents fail ONLY 18_displacement (52.9 clean d | 14:27 | - | - |
+| `txt-B-01` | the txt table is stamped on engine 6d0837da and the  | 14:27 | 14:50 | 23 min |
+| `stagA-01` | per-document share5 diff vs RANKING-BASELINE: 243 co | 16:48 | - | - |
 | `TXT_paths-01` | are the tick marks separate stroke paths inside the  | 22:31 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:51 → running · 40 min |
-| Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 10 |
-| Longest silence | **24.4 min** — from 21:51:28, after `cloned, claimed fixer, reading master handoff` |
-| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **39 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change |
