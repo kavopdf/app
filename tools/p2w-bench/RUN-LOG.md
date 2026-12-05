@@ -1,5 +1,3 @@
-| 01 Dec 23:11 | fixer | attempt 60_text_column_right_edge -> lead (5/? moved) |
-| 01 Dec 23:15 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 01 Dec 23:24 | fixer | slot claimed - fixer running |
 | 01 Dec 23:54 | fixer | attempt t01_word_accuracy -> kept (1/214 moved) |
 | 01 Dec 23:55 | fixer | attempt t12_word_invention -> lead (0/214 moved) |
@@ -200,3 +198,4 @@
 | 05 Dec 07:53 | fixer | attempt 27_text_off_page -> lead (0/244 moved) |
 | 05 Dec 08:01 | fixer | slot claimed - fixer running |
 | 05 Dec 08:13 | baseline | slot claimed - baseline running |
+| 05 Dec 09:35 | fixer | slot FORCED released - see INCIDENTS.md for why |

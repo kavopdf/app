@@ -6448,3 +6448,12 @@
 {"t": 1796443336.5196548, "ist": "09:32:16", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796443336.9274337, "ist": "09:32:16", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796443343.0238001, "ist": "09:32:23", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796443365.672119, "ist": "09:32:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796443453.093634, "ist": "09:34:13", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 228 converted"}
+{"t": 1796443492.0142045, "ist": "09:34:52", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1796443493.0970592, "ist": "09:34:53", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 228 converted"}
+{"t": 1796443494.419067, "ist": "09:34:54", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796443495.69176, "ist": "09:34:55", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 228 converted"}
+{"t": 1796443496.1167805, "ist": "09:34:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796443497.7007546, "ist": "09:34:57", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 228 converted"}
+{"t": 1796443517.1944277, "ist": "09:35:17", "ev": "killed", "d": "dead claim cleared by force release"}
