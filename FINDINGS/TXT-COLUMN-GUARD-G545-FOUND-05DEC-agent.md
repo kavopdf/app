@@ -160,3 +160,48 @@ measured.
 ## Status
 
 Tree at HEAD. No engine change landed. All three attempts and this instrumentation are reverted.
+
+## The SECOND guard is G547 - measured, and this is why loosening G545 alone did nothing
+
+Loosened G545 (`rightParas < 1`) so the reorder would be reached, and instrumented the `out`
+building loop to print every piece as it was added.
+
+    [BUILD] events:  0
+    .txt indents:    9, 9, 9, 9, 9, 57, 9, 57, ...   (still interleaved)
+
+The reorder still never built a single piece. So a LATER guard was returning `natural` first.
+
+Instrumented the three remaining guards - G547, G549, G566 - and ran the same document:
+
+    [GUARD] G547      1
+
+**G547 is `if (sameEdge < 0.8f * rightParas) return natural;`** - it requires 80% of the
+right-hand paragraphs to begin at the same left edge. On `journal-2col-with-footnotes` that test
+fails, so the reorder is abandoned even with G545 out of the way.
+
+## The chain, now fully mapped
+
+    G545  rightParas < 3            fires first  (rp=2)
+    G547  sameEdge < 0.8*rightParas fires second (after G545 is loosened)
+    G549  right column too short    not reached
+    G566  grid-not-columns test     not reached
+    out building                    never reached
+
+Two guards in series, both refusing, for two different reasons. That is why three attempts that each
+touched one thing changed nothing for this document.
+
+## What the next attempt must do - and it is now a short list
+
+1. Instrument `sameEdge` and `rightParas` values on this document. G547 wants 80% of right
+   paragraphs to share a left edge; the question is what fraction actually do, and whether a
+   two-column page legitimately fails that (a column's lines are left-aligned, so it should pass -
+   unless `sideLines` is splitting paragraphs so that each right piece has a different first line).
+2. If the fraction is close to the threshold, the threshold is the defect.
+3. If it is far off, `sideLines(p, gutter, true)` is returning the wrong lines and THAT is the
+   defect - not any guard.
+
+Do not loosen G547 without measuring it first; the same trap as G545 is waiting.
+
+## Status
+
+Tree at HEAD. All instrumentation and the loosened guard are reverted. No engine change landed.
