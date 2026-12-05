@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 01:54 → running IST · 22 min**
+**06 Dec 2026 · slot 01:54 → running IST · 33 min**
 
 > **Queue item #1 was already landed, so I verified it instead of redoing it - then took the
 > largest remaining .txt class and closed 10 documents with two measured verifier fixes.**
@@ -85,9 +85,22 @@ was not before. OCR quality is untouched and still has its two open items.
   but it also collapses `book`, `keep`, `coffee` on every English document, so it is safe only when
   cross-checked against the `.txt`, and a check cross-checked against the thing it judges can never
   fail. Left alone deliberately.
-- **The eq-* documents are a two-reader disagreement, not an invention.** eq-integral-04: source is
-  short `Z` 7 and `X` 2, the `.txt` carries `∫` 7 and `∑` 2 - one for one. A pairing rule fixes one
-  document of four and is fitted to this corpus; it was not written.
+- **The eq-* documents are an UNNAMED glyph code, and the writer is right.** Measured in the font
+  dictionaries: CMEX10/CMSY10/CMMI10 carry a partial `/ToUnicode` that omits codes 88/90/112, so the
+  source side reads `chr(90)='Z'` while PDFBox resolves the glyph NAME through AGL plus the TeX
+  additional list to U+222B. `/CharSet` and the Type1 builtin `/Encoding` both say `integraldisplay`.
+  The rule - give the source side the same name fallback - changes exactly the four eq-* documents
+  and no other over the 36 shipped PDFs, because a Latin glyph's name resolves to its own letter. It
+  needs the Type1 `/Encoding` parser, which this slot did not have time for: 4 of 4 documents wait
+  on it. `FINDINGS/TXT-EQ-SYMBOLS-ARE-AN-UNNAMED-CODE-06DEC-agent.md`.
+- **`TXT_WORD_PLACEMENT` is now SKIPPED at 3 of 3 attempts, with the number that closes it.** The
+  safe predicate - pad only where the page's own gap is at least 2 cells and the word's right edge is
+  not a column - fires **zero times** on the two documents it exists to fix: on 406_passport the gap
+  between `REPUBLIC` and `OF` is 3.5 pt against a 7.2 pt bar while the `.txt` needs 7 spaces to reach
+  column 27, and on 602_bookmarked_annual_report all 93 boundaries were measured and the 7 wide ones
+  are exactly the amounts. `target/cur` is 1.91 on one document and 0.81 on the other: the two
+  requirements point in opposite directions, so this is not a threshold to tune.
+  `FINDINGS/TXT-WORD-PLACEMENT-ATTEMPT3-IS-REFUTED-BY-THE-FORMAT-06DEC-agent.md`.
 - **`t07` on a scan now compares OCR to itself.** That is scoped and intentional: the `.txt` leg
   measures the WRITER. The `£ull` / `faith€ully` misreads and the em-dash rule lines are OCR
   defects; they live in `FINDINGS/OCR-FINAL-STATE-TWO-ITEMS-OPEN-05DEC-agent.md` and are still open.
@@ -262,7 +275,7 @@ was not before. OCR quality is untouched and still has its two open items.
 
 | | |
 |:--|:--|
-| Measured | **2.7 h ago** |
+| Measured | **2.9 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **231** (94.7%) |
 | Failing at least one check | **13** |
@@ -277,11 +290,11 @@ was not before. OCR quality is untouched and still has its two open items.
 
 | | |
 |:--|:--|
-| Slot window | 01:54 → running · 22 min |
+| Slot window | 01:54 → running · 33 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 45 |
-| Longest silence | **4.7 min** — from 02:07:55, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
+| Longest silence | **10.6 min** — from 02:17:36, after `lastmessage.py: checking a tool's output` |
+| Silences over 2 min | 6 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 

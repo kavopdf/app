@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 01:54 → running IST · 22 min**
+**06 Dec 2026 · slot 01:54 → running IST · 33 min**
 
 > **hand-note-plain-02** improved — 1.00 → 0.00. Corpus ratchet clean across 244 documents.
 
@@ -37,7 +37,7 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **34** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `t07_symbol_counts` - taken from the pending list (50 still open), not a new class |
+| Working on | `t07_symbol_counts` - taken from the pending list (52 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `t07_symbol_counts` by hand instead |
 
 ## What was tried
@@ -53,6 +53,8 @@
 
 ### The run before this one said
 
+>
+>
 > **The gate was the work, and it was measured before it was changed.**
 >
 > `pending.py`'s queue opens with nine unlanded findings, and every one of them needs a corpus-wide
@@ -206,7 +208,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2.7 h ago** |
+| Measured | **2.9 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **231** (94.7%) |
 | Failing at least one check | **13** |
@@ -221,11 +223,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 01:54 → running · 22 min |
+| Slot window | 01:54 → running · 33 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 45 |
-| Longest silence | **4.7 min** — from 02:07:55, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
+| Longest silence | **10.6 min** — from 02:17:36, after `lastmessage.py: checking a tool's output` |
+| Silences over 2 min | 6 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
