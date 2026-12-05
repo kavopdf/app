@@ -2,7 +2,7 @@
  "name": "40_devanagari_shaping_font",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-04T18:08:42",
+ "at": "2026-12-05T02:19:45",
  "passed": 44,
  "total": 47,
  "failed": [
@@ -20,6 +20,6 @@
   "n_out": 0,
   "out_runs": []
  },
- "engine": "ea8e0248e6d72c51",
- "checks": "409363-1796406670"
+ "engine": "80af8cbfd6c3df35",
+ "checks": "409363-1796435916"
 }
