@@ -10,7 +10,7 @@ The point of this file is the last section: THREE OF FIVE PASS THE CHECKS AND AR
 | 360_restaurant_menu | PASS 6/12 (t02 abstained, 11.6%) | 2 columns welded onto one 158-char line |
 | 77_arabic_rtl_document | PASS 9/12 | invoice id split across 3 lines |
 | eq-matrix-05 | FAIL 8/12 (t01 94.6) | 6 words absent, matrix entries split |
-| journal-2col-with-footnotes | PASS 9/12 | 2 columns welded, max line 187 chars |
+| journal-2col-with-footnotes | PASS 9/12 | 2 columns INTERLEAVED line by line |
 | 041122-Account_Opening_Form | FAIL 10/12 (t06 47477 vs 127) | 128 words wrong, max line 1858 chars |
 
 ## PROBLEM 1 - two-column pages are welded onto ONE line
@@ -23,7 +23,12 @@ side by side. The .txt writes them on one line:
 That line is 158 characters. The page is about 100 columns wide. Reading order is destroyed: a
 left-column dish and its price, then a right-column dish and its price, on the same line.
 
-`journal-2col-with-footnotes`: same fault, 72 lines, longest 187 characters.
+`journal-2col-with-footnotes`: a DIFFERENT and worse fault - the two columns are INTERLEAVED,
+not welded. Measured on the file: line 5 has indent 9 (left column), line 6 indent 57 (right
+column), line 7 indent 9, line 8 indent 57, alternating to the end. Neither column can be read:
+you get one line of the left column, then one line of the right column, then the next line of the
+left. 72 lines, longest 187 characters. The PDF draws 536 words in the left column and 168 in the
+right; the .txt alternates between them.
 
 The checks do not see it. `360_restaurant_menu` PASSES on 6 applicable checks; `journal` PASSES
 on 9. `t02` abstains on the first (coverage 11.6 %), which is at least honest, but `journal` is
