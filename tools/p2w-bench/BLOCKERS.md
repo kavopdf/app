@@ -1303,3 +1303,44 @@ kept engine fix, which it did - `627669db`, pushed as `78220b02`, `regress.py --
 Two agents would have taken 25-49 of those minutes and the fix would not have landed. The brief
 authorises this ("Do not deploy, and say why with the measurement") and this is that record. The
 guard that refused the release is the bug the brief predicted, not the decision.
+
+## 2026-12-06 00:06 IST watchdog - this watchdog has no cron tool
+
+Nothing is stopped: every stage is done, moving or superseded, and the fix stage claimed its slot on
+this pass and is working. So this entry is not about a stalled stage. It is about the half of the
+watchdog's job that cannot run here.
+
+**This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation.**
+`tool_search` for the platform's cron operations returns nothing, and `describe_tools(["cron"])`
+returns TOOL_NOT_FOUND - the tool is not in this agent's declared list. That is a missing tool, not a
+decision for a person.
+
+The exact calls I would have made, recorded so a later pass that has the tool can run them verbatim:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10
+    cron(action="runs", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")   # gverify :20
+    cron(action="pause", cron_id="<id>"); cron(action="resume", cron_id="<id>")   # stale next_fire_at, once per stalled stage
+    cron(action="delete", cron_id="<id>"); cron(action="create", name=..., schedule=..., prompt=...)   # zombie run
+
+**The consequence, stated plainly.** The two faults health.py can never see - a cron that is enabled but
+not firing (`next_fire_at` in the past while its stage is stopped) and a cron left `paused` - are
+unwatched on every pass of this watchdog. A paused cron is the quietest way this pipeline dies, and
+nothing on this agent can un-pause it. If the owner wants that covered, this agent needs the cron tool.
+
+**What was checked that needs no cron tool, this pass:**
+
+* `round.py --phase` is `fix`, not `done`, so the reopen is not applicable - there is no phase-done
+  with failing documents to reopen.
+* No slot held by a dead run. The claim in `ROUND.json` (`fixer_started`) is fresh, so
+  `round.py --release-fixer --force` was not run and the slot was left alone.
+* `progress.py` appended nothing: today's row already exists. It reports the committed row as stale by
+  one on `txt_failing` (committed 16, live data 15). A past row is not edited, so the committed row
+  stands and the generator flags it.
+
+**Trend, this pass.** `.docx open` 136 -> 134, `google clean` 60 -> 71, `txt failing` unchanged at 16
+in the committed rows. The row moved, so the "running and producing nothing" signal does not fire.
+
+**What would overturn this entry.** A watchdog run that finds `cron` in its tool list. Nothing in the
+repository changes it; only the agent's tool binding does.
