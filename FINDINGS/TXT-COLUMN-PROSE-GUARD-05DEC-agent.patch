@@ -1,0 +1,55 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+index 30ddf815..b3efd2e4 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+@@ -563,7 +563,17 @@ public final class TxtWriter {
+                 if (hasLeftBaseline(paras, gutter, y)) aligned++;
+             }
+         }
+-        if (rightLines == 0 || aligned > 0.5f * rightLines) return natural;
++        if (rightLines == 0) return natural;
++        // A SHARED BASELINE NORMALLY MEANS A GRID, NOT TWO COLUMNS - right for a product grid,
++        // whose right-hand cells sit on the same baselines as the left. But a two-column page
++        // drawn line by line shares baselines too: measured on journal-2col-with-footnotes, 15
++        // of its 20 right-column baselines are shared (0.75), so this guard fired and the page
++        // came out interleaved 9, 57, 9, 57.
++        //
++        // What separates a grid from two columns is whether the right side is PROSE. A grid
++        // cell holds one or two tokens; a column holds a sentence. A shared baseline is only
++        // fatal when the right column is not prose.
++        if (aligned > 0.5f * rightLines && !rightIsProse(paras, gutter)) return natural;
+ 
+         // The whole left column in model order, then the whole right column. Splitting the
+         // left column around the sidebar's top edge instead would write intro, sidebar,
+@@ -580,6 +590,31 @@ public final class TxtWriter {
+         return out;
+     }
+ 
++    /** True when the right-hand side reads as running text rather than grid cells. */
++    private static boolean rightIsProse(List<PdfToWord.Para> paras, float gutter) {
++        int lines = 0, words = 0, letters = 0, chars = 0;
++        for (PdfToWord.Para p : paras) {
++            int[] r = sideLines(p, gutter, true);
++            if (r == null) continue;
++            for (int i : r) {
++                String t = i < p.lines.size() ? p.lines.get(i) : null;
++                if (t == null) continue;
++                t = t.trim();
++                if (t.isEmpty()) continue;
++                lines++;
++                words += t.split("\\s+").length;
++                for (int k = 0; k < t.length(); k++) {
++                    chars++;
++                    if (Character.isLetter(t.charAt(k))) letters++;
++                }
++            }
++        }
++        if (lines < 3) return false;
++        double wpl = (double) words / lines;
++        double lf = chars > 0 ? (double) letters / chars : 0.0;
++        return wpl >= 2.5 && lf >= 0.60;
++    }
++
+     /** True when some line left of the gutter was drawn on this same baseline, within the
+      *  tolerance a row of a table allows. A row shares a baseline; a column does not. */
+     private static boolean hasLeftBaseline(List<PdfToWord.Para> paras, float gutter, float y) {
