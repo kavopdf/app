@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "angle": "B",
-   "class": "armc-google",
-   "deployed": "08:30",
-   "deployed_at": "2026-12-04T08:30",
-   "expected": "08:55",
-   "finding": "tools/p2w-bench/FINDINGS/armcB-01-GOOGLE-CENSUS-OF-ARMC-04DEC-agentB.md",
-   "id": "armcB-01",
-   "landed_at": "2026-12-04T08:45",
-   "question": "which of the 33 one-check-from-clean documents would Arm C (cell-fill disabled) flip, and which Google check each still needs",
-   "run": "08:25",
-   "status": "landed"
-  },
-  {
-   "id": "60_tright-edge verdict-01",
-   "class": "60_text_column_right_edge",
-   "angle": "right-edge verdict",
-   "question": "is 60_text_column_right_edge an engine defect or an instrument false positive on the documents whose only remaining failure it is",
-   "expected": "a verdict with the exact file:line evidence and a patch or a measurement",
-   "deployed": "09:32",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-04T09:32"
-  },
-  {
    "id": "18_done-check census-01",
    "class": "18_displacement",
    "angle": "one-check census",
@@ -271,6 +247,28 @@
    "status": "landed",
    "finding": "tools/p2w-bench/FINDINGS/59_shape_anchor-ANCHOR-MECHANISM-021332-219d.md",
    "deployed_at": "2026-12-05T07:50"
+  },
+  {
+   "id": "TXT-A-01",
+   "class": "TXT-SCAN-8",
+   "angle": "A",
+   "question": "why 8 scan documents have 0 applicable txt checks and whether OCR closes them",
+   "expected": "08:38",
+   "deployed": "09:27",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-05T09:27"
+  },
+  {
+   "id": "VACUA-01",
+   "class": "VACUOUS-PASS",
+   "angle": "A",
+   "question": "how many scored documents pass a check that compared nothing",
+   "expected": "08:50",
+   "deployed": "09:27",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-05T09:27"
   }
  ],
  "context": "60_text_column_right_edge is now measured to the bottom. The right edge is set by the FACE Google draws, and nothing else: w:jc (distribute and both), w:ind w:right, a right-aligned w:tabs tab stop and an embedded ECMA-376 font are all inert on import - the tab arrives as U+200B advancing like a space (3.06 pt where 260.06 was needed), and an embedded DejaVuSerif that LibreOffice draws exactly (539.85 pt vs source 538.63) Google draws as ArialMT at 477.66 pt with a byte-identical verdict to the same file with no font parts. Mechanism: Google has no DejaVu Serif and substitutes Arial, 1.151x narrower (fontTools). 58 documents fail 60, 5 are blocked by 60 alone, 29 are DejaVu-dominant. The candidate fix is BASE14 dejavuserif->Verdana: measured in Google it moves 313 from 82.66% to 94.32% share@5px and 321 from 83.18% to 95.17% (page-wide ink, not just the max edge), and it is metric-defensible (Verdana/Arial 1.157 vs DejaVuSerif/Arial 1.151). It is NOT committed because it costs check 53 (which passes the face Google destroys and fails the face Google reproduces) AND because this box has no Verdana: fc-match resolves it to Noto Sans, 8% narrower than DejaVu Serif, so the LibreOffice leg would get worse and regress.py refuses. One w:rFonts string cannot serve two renderers with disjoint font catalogues - that decision is the next run's, and non-negotiable 1 already says Google is the truth.",
@@ -376,13 +374,9 @@
    "plan": ""
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 110 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 107 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named",
  "next_class": "",
  "notes": [
-  {
-   "at": "12:18",
-   "text": "attempt 236 on 18_displacement -> lead"
-  },
   {
    "at": "12:21",
    "text": "agent deployed: 18_displacement / carrA-02 landing plan - what does the carrier-merge patch change, and which corpus documents become CLEA"
@@ -616,8 +610,12 @@
    "text": "attempt 3 on 27_text_off_page -> lead (0/244 moved)"
   },
   {
-   "at": "09:09",
-   "text": "attempt 12 on t13_amount_columns -> lead"
+   "at": "09:27",
+   "text": "agent deployed: TXT-SCAN-8 / A - why 8 scan documents have 0 applicable txt checks and whether OCR closes them"
+  },
+  {
+   "at": "09:27",
+   "text": "agent deployed: VACUOUS-PASS / A - how many scored documents pass a check that compared nothing"
   }
  ],
  "plan": "",

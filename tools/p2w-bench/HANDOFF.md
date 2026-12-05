@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 110 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 107 item(s) you can close - run pending.py and take them in its order before the class below. land the 18-displacement cellBaseY-rowTopPagePt lead (FINDINGS/18-CAUSE-A-IS-WHOLE-ROWS-AND-THE-LINE-BOX-IS-REFUTED-04DEC-fixer.md) - it is a bounded change on the single-paragraph cell path with two falsifiers named
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| armcB-01 | armc-google | B | which of the 33 one-check-from-clean documents would Arm C (cell-fill  | 08:30 | 08:55 | landed | tools/p2w-bench/FINDINGS/armcB-01-GOOGLE-CENSUS-OF-ARMC-04DEC-agentB.md |
-| 60_tright-edge verdict-01 | 60_text_column_right_edge | right-edge verdict | is 60_text_column_right_edge an engine defect or an instrument false p | 09:32 | a verdict with the exact file:line evidence and a patch or a measurement | running |  |
 | 18_done-check census-01 | 18_displacement | one-check census | which of the two known 18_displacement mechanisms each one-check docum | 09:32 | a ranked table naming the single construct that closes the most documents | running |  |
 | 18_dcarrA-02 landing plan-01 | 18_displacement | carrA-02 landing plan | what does the carrier-merge patch change, and which corpus documents b | 12:21 | a landing plan with the clean-document count | landed | carrA-02-LANDS-ZERO-CLEAN-DOCUMENTS-04DEC-agent.md |
 | 18_dsub-construct split-01 | 18_displacement | sub-construct split | split the 119-document 18 population into sub-constructs, each with a  | 12:21 | a ranked lever table naming the next document to attempt | landed | 18-FAILING-DOCUMENTS-CENSUS-119-04DEC-agent.md |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | t13 -01 | t13 reflow patch: wrote and measured the TxtWriter reflow from the 05:18 description |  |  | 06:55 |  | running |  |
 | 6FVPWECFTV83GVP9N314GQK4P5 | 46_text_crossing_rule | 46_text_crossing_rule | bus-timetable rule crossing | 07:50 | which rule do the 13 runs cross, and where is it drawn in the render vs the source? | landed | tools/p2w-bench/FINDINGS/46_text_crossing_rule-BUS-RULE-POSITION-020005-fb06.md |
 | 5T0WWAKNGZ8TX9PPZ8ZA5ZB040 | 59_shape_anchor | 59_shape_anchor | anchored drawing position | 07:50 | what is the mechanism by which an anchored shape lands off its source position, and which documents does it explain? | landed | tools/p2w-bench/FINDINGS/59_shape_anchor-ANCHOR-MECHANISM-021332-219d.md |
+| TXT-A-01 | TXT-SCAN-8 | A | why 8 scan documents have 0 applicable txt checks and whether OCR clos | 09:27 | 08:38 | running |  |
+| VACUA-01 | VACUOUS-PASS | A | how many scored documents pass a check that compared nothing | 09:27 | 08:50 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `23:35` attempt 247 on 18_displacement -> lead (1/9 moved)
-- `23:37` agent deployed: research / A - which single construct finishes the most one-check documents
 - `23:37` agent deployed: research / B - which commit caused the worst share5 regression and is reverting it safe
 - `23:39` attempt 248 on 18_displacement -> lead (0/1 moved)
 - `23:40` attempt 249 on 18_displacement -> lead (0/1 moved)
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `07:50` attempt 1 on 27_text_off_page -> lead (0/244 moved)
 - `07:51` attempt 2 on 27_text_off_page -> lead (0/244 moved)
 - `07:53` attempt 3 on 27_text_off_page -> lead (0/244 moved)
+- `09:27` agent deployed: TXT-SCAN-8 / A - why 8 scan documents have 0 applicable txt checks and whether OCR closes them
+- `09:27` agent deployed: VACUOUS-PASS / A - how many scored documents pass a check that compared nothing
 
 ## Where the rest of the state lives
 

@@ -991,3 +991,6 @@
 {"_list": "notes", "_entry": {"at": "10:24", "text": "attempt 234 on 18_displacement -> lead"}}
 {"_list": "notes", "_entry": {"at": "10:27", "text": "attempt 44 on 60_text_column_right_edge -> kept"}}
 {"_list": "notes", "_entry": {"at": "11:32", "text": "attempt 235 on 18_displacement -> partial"}}
+{"_list": "agents", "_entry": {"angle": "B", "class": "armc-google", "deployed": "08:30", "deployed_at": "2026-12-04T08:30", "expected": "08:55", "finding": "tools/p2w-bench/FINDINGS/armcB-01-GOOGLE-CENSUS-OF-ARMC-04DEC-agentB.md", "id": "armcB-01", "landed_at": "2026-12-04T08:45", "question": "which of the 33 one-check-from-clean documents would Arm C (cell-fill disabled) flip, and which Google check each still needs", "run": "08:25", "status": "landed"}}
+{"_list": "notes", "_entry": {"at": "12:18", "text": "attempt 236 on 18_displacement -> lead"}}
+{"_list": "agents", "_entry": {"id": "60_tright-edge verdict-01", "class": "60_text_column_right_edge", "angle": "right-edge verdict", "question": "is 60_text_column_right_edge an engine defect or an instrument false positive on the documents whose only remaining failure it is", "expected": "a verdict with the exact file:line evidence and a patch or a measurement", "deployed": "09:32", "status": "running", "finding": "", "deployed_at": "2026-12-04T09:32"}}
