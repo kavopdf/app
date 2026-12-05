@@ -3,6 +3,38 @@
 Everything below is measured. Nothing here is a proposal. Written 05 Dec after a full session on the
 `.txt` leg.
 
+## READ THIS SECOND - the scanned .docx log, 81 problems with two verified root causes
+
+    cat FINDINGS/SCANNED-DOCX-PROBLEM-LOG-05DEC-agent.md
+
+All nine scanned documents were generated with the latest engine, rendered, and compared against their
+originals by the user and by me. 81 problems are recorded there, each with the document, what the
+original says, what the .docx says, and why it is a problem.
+
+**The two root causes are verified in word/document.xml, not guessed:**
+
+    P80  the page image is a floating anchor at page (0,0), behindDoc="1", allowOverlap="1"
+         - a full-page background, with the text drawn on top of it
+    P81  the text has w:pgMar all zero, w:ind count 0 and w:jc count 0
+         - so every paragraph begins at x=0, the upper-left corner
+
+Both put their content at the same corner and neither knows about the other. That is the collision on
+every document, and P81 alone explains the lost indent, the lost right-alignment and the merged
+paragraphs.
+
+**The split that matters most:**
+
+    OCR text GOOD      4 of 9   all hand-note-*
+    OCR text PARTIAL   1 of 9   scan-tilted-08 (identifiers garbled, body readable)
+    OCR text GARBAGE   3 of 9   all scan-*   (scan-form-clean-05, scan-form-shadow-06, scan-receipt-07)
+    No OCR             1 of 9   15_stamp_on_scanned_page (has a text layer)
+
+**Every bad one is scan-*, every good one is hand-note-*.** Do not treat OCR quality as uniform.
+
+**Eight problems lose CONTENT rather than layout** - P38, P44, P45, P46, P55, P57, P64, P73. These make a
+document unusable rather than ugly. P38 (payer and amount missing from a receipt), P55 (the page image
+does not render at all) and P64 (all twelve facts of a receipt missing) are the three worst.
+
 ## DONE - do not redo, do not re-measure
 
 **1. All 244 documents now have a `.txt`.** Coverage went 213 -> 236 -> 244 of 244.
