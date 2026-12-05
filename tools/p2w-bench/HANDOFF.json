@@ -380,10 +380,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "10:27",
-   "text": "attempt 44 on 60_text_column_right_edge -> kept"
-  },
-  {
    "at": "11:32",
    "text": "attempt 235 on 18_displacement -> partial"
   },
@@ -618,6 +614,10 @@
   {
    "at": "07:51",
    "text": "attempt 2 on 27_text_off_page -> lead (0/244 moved)"
+  },
+  {
+   "at": "07:53",
+   "text": "attempt 3 on 27_text_off_page -> lead (0/244 moved)"
   }
  ],
  "plan": "",

@@ -94,3 +94,97 @@ PyMuPDF read of `/scratch/work/p2w/corpus/table-across-page-break-repeated-heade
 `/scratch/work/p2w/probe-docx/table-across-page-break-repeated-header.google.pdf`. No LibreOffice number
 is quoted. The 42/47 is this run's probe; the store's record for this document lists 43/47, so the store
 row is one check behind this engine.
+
+---
+
+## Addendum, same run: the mechanism is in the XML, and it is not the margin or the break
+
+Read out of `word/document.xml` of the .docx this run converted:
+
+    <w:sectPr><w:pgSz w:w="11906" w:h="16838"/>
+      <w:pgMar w:top="0" w:right="0" w:bottom="0" w:left="0" w:header="0" w:footer="0" w:gutter="0"/>
+      <w:cols w:space="0"/><w:docGrid w:linePitch="360"/></w:sectPr>
+
+There is **no `word/header1.xml` and no `w:headerReference`** — the page header is body text. There is no
+`pageBreakBefore`; the two page breaks are `<w:br w:type="page"/>`. The document's top margin is **zero**,
+and every element is positioned by absolute `w:spacing w:before` from the top of the page.
+
+Now the two header paragraphs, page 1 and page 2, are **byte-identical in their declared offset**:
+
+| | paragraph | `w:before` |
+|:--|:--|--:|
+| page 1 header | `p0` `NIRVAAN PACKAGING INDUSTRIES Page 1 of 3` | **983** |
+| page 2 header | `p215` `NIRVAAN PACKAGING INDUSTRIES Page 2 of 3` | **983** |
+
+983 twips = **49.15 pt**. Google lays page 1's header at y = 41.54 and page 2's at y = −9.32. The
+difference is **50.86 pt**, and the only thing that can produce it is that the 49.15 pt of space-before is
+applied on page 1 and **suppressed at the top of page 2**.
+
+**Mechanism: the writer encodes each page's top offset as `w:spacing w:before` on the first paragraph of
+that page, with `w:pgMar w:top="0"`. Google — like Word — suppresses space-before at the top of a page, so
+page 1 is placed correctly and every page after it starts at y = 0.** It predicts every multi-page document
+whose first paragraph on pages 2+ carries the page's top offset: page 1 right, pages 2+ short by exactly
+that offset, and the page header off the page whenever the offset exceeds the header's own y.
+
+**The falsifier is met in the strongest form available**: two paragraphs with the same declared 983 tw
+space-before cannot be 50.86 pt apart in a renderer that honours both. It does not honour both. No build
+is needed to establish this — the declaration and the render are the two independent sources.
+
+**The fix, for the next run.** Move the page's top offset out of paragraph space-before and into
+`w:pgMar w:top` (`DocxWriter.java:2491`, `sectPrXml`), and subtract it from the first paragraph of page 1
+only, so page 1 does not get it twice. It is a per-page value in this writer and a document-level value in
+`sectPr`, so a document whose pages carry different top offsets needs either one section per page or the
+largest offset plus a per-page correction. **This needs the full 244-document corpus pass before it can be
+committed — `regress.py --check` will refuse anything less, and the risk is real: 4.5 pt of top offset
+moved on every page 2+ of 244 documents.**
+
+`ROW_RUNG_UNDER_TW` is untouched by this and remains refuted at 4 better / 63 worse.
+
+---
+
+## The probe that proves it: `w:pgMar w:top` on, and nothing else
+
+Engine built with the one edit `sectPrXml` `w:pgMar w:top="0"` → `"983"`, converted, probed in Google.
+Nothing else touched. Reverted immediately; `app/` is clean.
+
+| page | header y, tree | header y, `top=983` | source |
+|:--|--:|--:|--:|
+| 1 | 41.54 | **88.98** | 41.15 |
+| 2 | **−9.32** | **39.83** | 41.15 |
+| 3 | −7.61 (subtitle) | **39.83** | 41.15 |
+| 4 | — (no page) | 39.83 | — |
+
+Two things are proven at once and they agree with each other:
+
+* **Pages 2+ were short by exactly the margin.** 39.83 − (−9.32) = **49.15 pt** = 983 tw, the value the
+  header paragraph already declared as `w:before` and Google was discarding. With the margin present the
+  page-2 header lands at **39.83 against the source's 41.15 — 1.32 pt out, inside tolerance.**
+* **Page 1 honours both.** 88.98 − 41.54 = **47.44 pt**, the same margin, stacked on top of the space-before
+  it was already getting. Page 1 is the only page where the space-before survives, so it is the only page
+  that must lose it.
+
+**So the fix is exactly two edits, not one**: `w:pgMar w:top` = the page's top offset, **and** the first
+paragraph of page 1's `w:before` reduced by that same offset.
+
+**The naive one-edit version is measured and refused**, and the cost is in Google, not in a proxy:
+
+| | tree | `top=983` only |
+|:--|--:|--:|
+| `01_page_count` | 3 / 3 | **3 / 4** — a fourth page |
+| `17_matched_runs` | 468 / 230 | 468 / 230 → **halved** |
+| `18_displacement` | 0 / 2 | 0 / 3 |
+| `32_stroke_lines` | 6 / 2 | 6 / 2 |
+| `44_header_footer` | 17 / 16 | 17 / **8** |
+| `47_margins` | 0.7 / 0 | 0.7 / **0** |
+| `59_shape_anchor` | 450 / 224 | 450 / 224 |
+| `60_text_column_right_edge` | 2 / 0 | 1 / 0 |
+
+Page 1 overflowing by 47 pt is what creates the fourth page; that is the double-charge, and it disappears
+when page 1's own `w:before` drops by the same 983.
+
+**What the next run must do**: make the two edits together, convert the corpus, and score it. This is a
+document-level `sectPr` value against a per-page offset in this writer, so check first whether any corpus
+document carries **different** top offsets on different pages — if one does, it needs one section per page
+and that is a bigger change than this. Expected reach: every multi-page document whose page-2+ first
+paragraph carries the page's top offset, which is the shape of this writer's whole layout model
+(`w:pgMar` all zero, absolute `w:before` everywhere).

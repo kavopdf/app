@@ -492,3 +492,6 @@
 {"at": "2026-12-05 04:44", "attempt": 28, "class": "t12_word_invention", "outcome": "kept", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-05 05:51", "attempt": 10, "class": "t13_amount_columns", "outcome": "lead", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-05 07:14", "attempt": 11, "class": "t13_amount_columns", "outcome": "lead", "requeues": 0, "round": 1, "status": null}
+{"at": "2026-12-05 07:50", "attempt": 1, "class": "27_text_off_page", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-05 07:51", "attempt": 2, "class": "27_text_off_page", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-05 07:53", "attempt": 3, "class": "27_text_off_page", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}

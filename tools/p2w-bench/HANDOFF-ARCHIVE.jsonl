@@ -983,3 +983,10 @@
 {"_list": "notes", "_entry": {"at": "09:24", "text": "attempt 41 on 60_text_column_right_edge -> kept"}}
 {"_list": "notes", "_entry": {"at": "09:28", "text": "attempt 42 on 60_text_column_right_edge -> kept"}}
 {"_list": "notes", "_entry": {"at": "09:32", "text": "agent deployed: 60_text_column_right_edge / right-edge verdict - is 60_text_column_right_edge an engine defect or an instrument false positive on"}}
+{"_list": "notes", "_entry": {"at": "09:32", "text": "agent deployed: 18_displacement / one-check census - which of the two known 18_displacement mechanisms each one-check document carrie"}}
+{"_list": "agents", "_entry": {"angle": "target census", "class": "18_displacement", "deployed": "05:52", "deployed_at": "2026-12-04T05:52:00", "expected": "a 21-row table", "finding": "FINDINGS/18rule-01-SUBAGENT-HAS-NO-CORPUS-AND-THE-HRULE-CAVEAT-04DEC-agent.md", "id": "18rule-01", "landed_at": "2026-12-04T05:54:00", "question": "which of the 21 solo-18 documents have alternating declared row heights against a uniform source pitch?", "status": "dead"}}
+{"_list": "notes", "_entry": {"at": "10:21", "text": "attempt 43 on 60_text_column_right_edge -> kept"}}
+{"_list": "agents", "_entry": {"angle": "A", "class": "armc-txtleg", "deployed": "08:30", "deployed_at": "2026-12-04T08:30", "expected": "08:55", "finding": "tools/p2w-bench/FINDINGS/armcA-01-TXT-LEG-SCOPE-AND-ORDERSTAMPS-04DEC-agentA.md", "id": "armcA-01", "landed_at": "2026-12-04T08:45", "question": "can scope.py prove a DocxWriter-only edit cannot move the .txt table, so regress.py --check stops refusing the txt leg", "run": "08:25", "status": "landed"}}
+{"_list": "notes", "_entry": {"at": "10:24", "text": "attempt 233 on 18_displacement -> lead"}}
+{"_list": "notes", "_entry": {"at": "10:24", "text": "attempt 234 on 18_displacement -> lead"}}
+{"_list": "notes", "_entry": {"at": "10:27", "text": "attempt 44 on 60_text_column_right_edge -> kept"}}

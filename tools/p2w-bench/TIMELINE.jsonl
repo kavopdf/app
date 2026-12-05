@@ -6305,3 +6305,17 @@
 {"t": 1796437316.5651793, "ist": "07:51:56", "ev": "beat", "d": "attempt 3: pgMar top probe on one document"}
 {"t": 1796437385.8027914, "ist": "07:53:05", "ev": "beat", "d": "attempt 3 recorded; reverting engine"}
 {"t": 1796437385.970212, "ist": "07:53:05", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796437389.424462, "ist": "07:53:09", "ev": "attempt", "d": "27_text_off_page -> lead"}
+{"t": 1796437389.535546, "ist": "07:53:09", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796437389.6371956, "ist": "07:53:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796437390.7291563, "ist": "07:53:10", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796437395.0253074, "ist": "07:53:15", "ev": "beat", "d": "writing final report"}
+{"t": 1796437401.53349, "ist": "07:53:21", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796437407.9727135, "ist": "07:53:27", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796437411.0190325, "ist": "07:53:31", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796437411.4171038, "ist": "07:53:31", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796437414.4041045, "ist": "07:53:34", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796437424.4549127, "ist": "07:53:44", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796437427.4685993, "ist": "07:53:47", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796437427.8239534, "ist": "07:53:47", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796437430.8362951, "ist": "07:53:50", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}

@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18rule-01 | 18_displacement | target census | which of the 21 solo-18 documents have alternating declared row height | 05:52 | a 21-row table | dead | FINDINGS/18rule-01-SUBAGENT-HAS-NO-CORPUS-AND-THE-HRULE-CAVEAT-04DEC-agent.md |
-| armcA-01 | armc-txtleg | A | can scope.py prove a DocxWriter-only edit cannot move the .txt table,  | 08:30 | 08:55 | landed | tools/p2w-bench/FINDINGS/armcA-01-TXT-LEG-SCOPE-AND-ORDERSTAMPS-04DEC-agentA.md |
 | armcB-01 | armc-google | B | which of the 33 one-check-from-clean documents would Arm C (cell-fill  | 08:30 | 08:55 | landed | tools/p2w-bench/FINDINGS/armcB-01-GOOGLE-CENSUS-OF-ARMC-04DEC-agentB.md |
 | 60_tright-edge verdict-01 | 60_text_column_right_edge | right-edge verdict | is 60_text_column_right_edge an engine defect or an instrument false p | 09:32 | a verdict with the exact file:line evidence and a patch or a measurement | running |  |
 | 18_done-check census-01 | 18_displacement | one-check census | which of the two known 18_displacement mechanisms each one-check docum | 09:32 | a ranked table naming the single construct that closes the most documents | running |  |
@@ -60,17 +58,14 @@ unfinished work, not as a result.
 | rc2A-01 | rc2 | A | find the exception behind error:rc2 on 600_reviewed_invoice_with_annot | 02:41 | 02:10 | running |  |
 | t13A-01 | t13 | A | fix t13_amount_columns on three documents with the page's own per-cell | 02:41 | 02:20 | running |  |
 | t13 -01 | t13 reflow patch: wrote and measured the TxtWriter reflow from the 05:18 description |  |  | 06:55 |  | running |  |
+| 6FVPWECFTV83GVP9N314GQK4P5 | 46_text_crossing_rule | 46_text_crossing_rule | bus-timetable rule crossing | 07:50 | which rule do the 13 runs cross, and where is it drawn in the render vs the source? | landed | tools/p2w-bench/FINDINGS/46_text_crossing_rule-BUS-RULE-POSITION-020005-fb06.md |
+| 5T0WWAKNGZ8TX9PPZ8ZA5ZB040 | 59_shape_anchor | 59_shape_anchor | anchored drawing position | 07:50 | what is the mechanism by which an anchored shape lands off its source position, and which documents does it explain? | landed | tools/p2w-bench/FINDINGS/59_shape_anchor-ANCHOR-MECHANISM-021332-219d.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `18:30` attempt 242 on 18_displacement -> lead
-- `18:33` attempt 45 on 60_text_column_right_edge -> reverted
-- `18:34` attempt 243 on 18_displacement -> reverted
-- `20:13` attempt 245 on 18_displacement -> kept
-- `22:46` attempt 246 on 18_displacement -> lead
 - `23:35` attempt 247 on 18_displacement -> lead (1/9 moved)
 - `23:37` agent deployed: research / A - which single construct finishes the most one-check documents
 - `23:37` agent deployed: research / B - which commit caused the worst share5 regression and is reverting it safe
@@ -91,6 +86,11 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:44` attempt 28 on t12_word_invention -> kept (2/244 moved)
 - `05:51` attempt 10 on t13_amount_columns -> lead
 - `07:14` attempt 11 on t13_amount_columns -> lead (0/244 moved)
+- `07:50` agent deployed: 6FVPWECFTV83GVP9N314GQK4P5 / 46_text_crossing_rule - bus-timetable rule crossing
+- `07:50` agent deployed: 5T0WWAKNGZ8TX9PPZ8ZA5ZB040 / 59_shape_anchor - anchored drawing position
+- `07:50` attempt 1 on 27_text_off_page -> lead (0/244 moved)
+- `07:51` attempt 2 on 27_text_off_page -> lead (0/244 moved)
+- `07:53` attempt 3 on 27_text_off_page -> lead (0/244 moved)
 
 ## Where the rest of the state lives
 
