@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "t07_aA-01",
+  "t01_aB-01"
+ ],
  "attempts": 2,
  "class": "t07_symbol_counts",
  "docs_improved": 0,

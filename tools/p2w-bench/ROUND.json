@@ -1,25 +1,31 @@
 {
-  "baseline_started": 0,
-  "classifier_started": 0,
-  "fixer_doing": "relay: TEX_ENCODING patch in verify_txt, measuring",
-  "fixer_doing_since": 1796533759.0818655,
-  "fixer_engine_at_claim": "8c2eef47",
-  "fixer_last_beat": 1796533759.0818663,
-  "fixer_started": 1796533855.9002764,
-  "history": [
-    {
-      "at": "2026-12-04 22:08",
-      "phase": "measure",
-      "round": 1
-    },
-    {
-      "at": "2026-12-04 23:13",
-      "phase": "classify",
-      "round": 1
-    }
-  ],
-  "phase": "fix",
-  "round": 1,
-  "rounds_total": 3,
-  "started": 1796395645.3263934
+ "baseline_started": 0,
+ "classifier_started": 0,
+ "fixer_doing": "relay: TEX_ENCODING patch in verify_txt, measuring",
+ "fixer_doing_since": 1796533759.0818655,
+ "fixer_engine_at_claim": "8c2eef47",
+ "fixer_last_beat": 1796533759.0818663,
+ "fixer_started": 1796533855.9002764,
+ "history": [
+  {
+   "at": "2026-12-04 22:08",
+   "phase": "measure",
+   "round": 1
+  },
+  {
+   "at": "2026-12-04 23:13",
+   "phase": "classify",
+   "round": 1
+  }
+ ],
+ "phase": "fix",
+ "round": 1,
+ "rounds_total": 3,
+ "started": 1796395645.3263934,
+ "fixer": {
+  "agents": [
+   "t07_aA-01",
+   "t01_aB-01"
+  ]
+ }
 }
