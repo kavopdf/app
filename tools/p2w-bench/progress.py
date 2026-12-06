@@ -152,6 +152,28 @@ def rows():
     return out
 
 
+def _today_row():
+    """Today's row out of PROGRESS.md as a dict, or None. Read-only; never writes."""
+    import datetime as _dt
+    try:
+        _txt = open(OUT, encoding="utf-8").read()
+    except OSError:
+        return None
+    _today = _dt.datetime.now().strftime("%Y-%m-%d")
+    for _ln in _txt.splitlines():
+        if not _ln.startswith("| %s " % _today):
+            continue
+        _c = [x.strip() for x in _ln.strip().strip("|").split("|")]
+        if len(_c) >= 5:
+            try:
+                return {"docx_open": int(_c[1]), "txt_failing": int(_c[2]),
+                        "google": int(_c[3]), "google_clean": int(_c[4])}
+            except Exception:
+                return None
+    return None
+
+
+
 def amend(t):
     """Rewrite TODAY's row with the live numbers, keeping what it used to say in the note.
 
@@ -261,6 +283,33 @@ def main(argv):
           % (t["date"], t["docx_open"], t["docx_total"], t["txt_failing"], t["txt_total"],
              t["google"], t["google_clean"]))
     print("  %s" % ("row appended" if added else "today already has a row - nothing appended"))
+    # A ROW THAT IS NOT REFRESHED BECOMES A LIE BY THE END OF THE DAY.
+    #
+    # append() writes today's row once and then refuses to touch it, so the row is a snapshot of
+    # whenever the first run happened. The tables it is read from keep moving - the .txt table was
+    # restamped three times on 06 Dec. Measured 06 Dec 18:07: the stored row said txt 20 while the
+    # live table said 13, and the trend printed "16 -> 20, +4" - a four-document worsening that had
+    # not happened. The truth was 16 -> 13, three better. The watchdog amended the row by hand and
+    # the number was wrong again hours later.
+    #
+    # So say it out loud instead of leaving it to whoever reads the trend. --amend is the fix and it
+    # already exists; this is only the warning that it is needed.
+    if not added:
+        try:
+            _row = _today_row()
+            if _row:
+                _drift = []
+                for _k, _live in (("docx_open", t["docx_open"]), ("txt_failing", t["txt_failing"]),
+                                  ("google", t["google"]), ("google_clean", t["google_clean"])):
+                    _stored = _row.get(_k)
+                    if _stored is not None and int(_stored) != int(_live):
+                        _drift.append("%s stored %s vs live %s" % (_k, _stored, _live))
+                if _drift:
+                    print("  WARNING: today's row disagrees with the live tables (%s)."
+                          % "; ".join(_drift))
+                    print("  Run progress.py --amend so the trend is not read off a stale row.")
+        except Exception:
+            pass
     print()
     trend()
     return 0
