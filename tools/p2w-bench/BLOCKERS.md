@@ -1500,3 +1500,56 @@ change kept.
 
 **What would overturn this entry.** A run that finds `delegate_task` returning `background=true` with a
 result delivered inside the same turn, or a fixer cron that is given an interactive session.
+## 2026-12-06 12:05 IST watchdog - nothing stopped, cron tool still absent
+
+Nothing is stopped. health.py --stalled exits 0: measure-google done (244 of 244, 4.7 h), matrix done
+(244 of 244, 243 on the engine in the tree, 4.8 h), classify superseded (4.8 h), fix moving (1 attempt
+in 3 h, 0.8 h), txt moving (228 clean, 16 failing, 0.1 h). round.py --phase is fix, round 1 of 3, 243 of
+244 scored, 178 classes open. No stage to move, so nothing was paused, recreated or released.
+
+**No cron tool on this watchdog, fifth pass in a row.** The tool list this run was given has no cron
+operation, and a search for cron list/create/pause/resume returns no cron operation, so
+cron(action="list") cannot be called. No cron was listed, paused, resumed, deleted or created this pass,
+and none is claimed to have been. The calls that would be made, with ids read from the HEALTH-BRIEF
+table, stand as recorded in the 2026-12-06 00:06 entry:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10
+    cron(action="runs", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")   # gverify :20
+
+The consequence is unchanged: a cron that is enabled but not firing, or one left paused, is invisible to
+health.py and cannot be repaired from this agent. This is a missing tool, not a decision for a person.
+
+**What was checked that needs no cron tool.**
+
+* round.py --reopen not applicable - the phase is fix, not a finished phase with documents still failing.
+* No slot held by a dead run. The 08:51 run ended at 11:25 with 0 attempts and 0 documents improved and
+  released the slot (RUN.json ended_ts, commit 3630c16), baseline took and freed it, and a fresh claim
+  landed at 11:32 (ROUND.json fixer_started). fixer_last_beat is 11:11, before that claim, so it is the
+  previous run's beat - still inside the 45-minute CLAIM_STALE_MIN window. --release-fixer --force was
+  not run and the slot was left to the run that holds it.
+* progress.py found today's row already present (134 | 13 | 236 | 71); nothing was appended and no past
+  row was touched.
+
+**Trend, this pass.** .docx open 134 -> 134 (no change, second flat row), txt failing 16 -> 13, google
+236 -> 236 and google clean 71 -> 71 (no change). Live health.py now reads txt 228 clean and 16 failing,
+i.e. the txt count has moved back up since the row was written, and commit 69694e9 restamped the .txt
+table on engine 7f9d7511 at 228 of 244 clean with 3 newly failing - so that column is being re-measured,
+not drifting.
+
+**STEP 5 test, and why it is not triggered yet.** A stall older than 24 hours that nothing moved would
+be decided here, not deferred. That test fails on the evidence: today's commits are fixer work, not
+silence - two agent findings landed (the one-bucket predicate patch, and the 20-vs-51 structure census
+showing 16 of 20 cannot be accumulation), the .txt leg was restamped on a new engine, and the fix stage
+records 1 attempt in the last 3 h. .docx open flat at 134 for one row is the fixer measuring and refusing
+at the gate, which is the gate working, not a dead stage. The named blocker in WHY-NOTHING-MOVED.md is
+specific and technical - Arm C (row rung 10, cell-fill disabled) measured 24 better and 0 worse on 27
+documents and a full-corpus rank.py pass with debt 84 -> 31, and it is uncommitted only because a
+DocxWriter.java edit moves the txt engine fingerprint and the gate calls the txt table unmeasured. That
+is a leg to stamp, not a class to park.
+
+**What would overturn this entry.** A pass that finds cron in its tool list, or a stopped stage in
+health.py --stalled. Separately: a pass that finds the fix stage still moving while .docx open, google
+clean and the commit log are all flat for a full day, with no arm of a patch measured - that is the
+STEP 5 case, and it will be decided on the evidence rather than recorded for a person.
