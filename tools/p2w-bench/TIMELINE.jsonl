@@ -8216,3 +8216,4 @@
 {"t": 1796568429.304578, "ist": "20:17:09", "ev": "beat", "d": "corpus-slice: 20 of 64 converted"}
 {"t": 1796568429.5129182, "ist": "20:17:09", "ev": "claim", "d": "baseline claimed the slot"}
 {"t": 1796571333.235813, "ist": "21:05:33", "ev": "release", "d": "baseline released"}
+{"t": 1796571459.9719076, "ist": "21:07:39", "ev": "release", "d": "fixer released (forced) - watchdog cleared a claim silent since 20:17 IST"}
