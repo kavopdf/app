@@ -2,6 +2,61 @@
 |---|---|---|---|
 | 2026-12-06 | deploying the two agents the brief asks for, in this run's first ten minutes | a sub-agent from an unattended cron run starts with an empty list of prerequisites - its own `/scratch/work` has no corpus, no JDK and no compiled engine, and `pod-prep.sh` is a multi-minute build it would repeat before it could measure one document; and `delegate_task` on a scheduled run blocks the parent turn (27, 38.7, 30.6 and 49 min held across four runs), which is the corpus pass this slot needed | yes |
 
+# 07 Dec, watchdog 00:07 IST - measure-google is red because the .docx engine moved after the last measurement, not because the :20 cron is dead; no cron tool to test it
+
+`health.py --stalled` exits 1 on one row. measure-google `stopped` 8 of 244 (age 34.9 h), matrix `done`
+244 of 244 with 0 of 244 on the engine in the tree (17.5 h), classify `waiting` (12.0 h), fix `moving`
+with 3 attempts in 3 h (0.7 h), txt `moving` 233 clean and 11 failing (0.7 h). `round.py --phase` is
+`fix`, round 1 of 3, 243 of 244 documents scored, 180 open classes.
+
+**What the 34.9 h is, and what it is not.** It is the age of the newest file under `benchmarks/gverify/`,
+which is the full-corpus pass committed on 05 Dec ("gverify: full corpus measured through Google"). It is
+not the age of a stalled cron. The 236 scored results in that directory all carry engine `ebbffd9f8191d9ca`
+and the .docx fingerprint in the tree is now `00af61aaa2cdc786`: the engine moved under the results. While
+the two agreed the stage read `done` and there was nothing to measure, so no new file was written and the
+age kept climbing with no work behind it. The 8 documents that still count are page-count refusals, which
+`gverify._done()` treats as a recorded outcome and never expires - so 8 of 244 is the floor this row sits
+at after every .docx engine commit, and it is the same false alarm the 04 Dec 09:05 entry diagnosed, with
+the same test.
+
+**Why the .docx-scope reading matters.** Eight commits touched `app/.../engine/` since the 05 Dec pass,
+but the engine fingerprint `_engine_now()` compares is `engine_fingerprint("docx")`, which excludes
+`TxtWriter.java`. The commits that moved the tree were the docx ones; the txt-only ones do not invalidate a
+Google result. That is why a pass that looks like it has been behind for a day and a half is really behind
+by one docx commit.
+
+**The test for the next pass, unchanged from 04 Dec.** If the :20 gverify fire leaves the count at 8 and
+no new result lands in `benchmarks/gverify/` carrying the tree's engine, then the re-measure is not being
+picked up and measure-google is genuinely stopped - and the thing to check then is `gverify._reconcile()`,
+which refuses every verdict with "out/ was built by engine X, the tree is Y" when the corpus was not
+rebuilt on the engine in the tree. The age to watch is the newest commit under `benchmarks/gverify/`
+against the newest docx-scope engine commit.
+
+**The 24-hour test is not met, so STEP 5 was not taken.** The red state dates from the docx engine commit
+that landed after the last measurement, not from a day and a half of nothing; fix and txt are both moving
+inside their own thresholds, and the trend row moved (txt failing 16 -> 11). Nothing is parked and no class
+is exhausted: `classpick.py --exhaust` needs a class proved unwinnable, and no class was examined this pass.
+
+**This watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by automation.** That is a
+missing tool, not a decision a person has to make. The calls that would answer the one question this pass
+cannot - is the :20 cron firing - and cannot be made from here, with ids from HEALTH-BRIEF's table:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")      # gverify, hourly :20
+    cron(action="pause", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85"); cron(action="resume", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")
+
+Nothing was paused, resumed, deleted or recreated this run, and nothing pretends otherwise.
+
+**Nothing was released and nothing was reopened.** STEP 4 C does not apply: `round.py --phase` is `fix`,
+not a finished phase. STEP 4 D was not invoked: `status.py` reads the fixer claim 14 min old and SILENT,
+below its own dead window, the run started at 23:01 IST and has recorded 2 attempts, and the :50 fixer
+claim committed at 18:27 UTC is younger than the window `round.py` gates a release on. A force release here
+would take the slot from a live run, which is the mistake this file has recorded four times.
+
+**The trend row was amended, not rewritten.** Today's row was written with txt failing 13 and the live
+recomputation reads 11, so `progress.py --amend` rewrote today's row from the live tables and named what it
+used to say. No past row was touched: 05 Dec still reads 16, and the comparison is now 16 -> 11.
+
 # 06 Dec, relay 02:56 - THE .DOCX LEG HAS TWO REFUSALS; ONE WAS WRONG AND IS FIXED, THE OTHER IS 43 MINUTES OF MEASUREMENT
 
 **Fixed this slot.** `regress.py` refused every `need_docx` commit at the google-safe leg, on a spread
