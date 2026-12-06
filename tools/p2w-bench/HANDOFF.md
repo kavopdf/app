@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `20:28` attempt 4 on 18_displacement -> lead (0/1 moved)
 - `22:31` agent deployed: TXT_DRAWN_MARKS / paths - are the tick marks separate stroke paths inside the 8x8 squares, and what column
 - `22:31` agent landed: TXT_DRAWN_MARKS / paths -> 81 paths on 391_survey page 1: 8 squares (re, 8.00x8.00, stroke, never filled) + 16 stroke segments merging into 8 ticks (5.40x5.00). All 8 squares ticked, 0 unticked. Fill does not separate them - both are strokes; size/no-rect/no-curve/not-closed does. Working patch emits 8 marks at columns 107,84,84,107,63,95,74,63; it also moved 7 other .txt (eq-*, 65_two_col, 318, 330, 382) and the .docx diff was NOT verified, so it is not landable as-is. /scratch/input/candidate.patch
 - `03:28` attempt 6 on 18_displacement -> lead (0/243 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:40` agent landed: 18_displacement / A -> FINDINGS/18-WHOLE-ROW-CHARGE-DISCRIMINATOR-IS-SLACK-SIDE-06DEC-agent.md
 - `17:41` agent landed: ROW_RUNG / B -> FINDINGS/ROW-RUNG-8FB4F503-PINNED-AS-REGRESSION-06DEC-agent.md
 - `17:41` agent landed: 18_dA-04 /  -> FINDINGS/18-WHOLE-ROW-CHARGE-DISCRIMINATOR-IS-SLACK-SIDE-06DEC-agent.md
+- `17:42` attempt 12 on 18_displacement -> lead
 
 ## Where the rest of the state lives
 

@@ -3,11 +3,12 @@
   "18_dA-04",
   "ROW_B-01"
  ],
- "attempts": 1,
+ "attempts": 2,
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
  "started": "17:17",
- "started_ts": 1796557660.4081433
+ "started_ts": 1796557660.4081433,
+ "class": "18_displacement"
 }

@@ -379,10 +379,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "23:37",
-   "text": "agent deployed: research / B - which commit caused the worst share5 regression and is reverting it safe"
-  },
-  {
    "at": "23:39",
    "text": "attempt 248 on 18_displacement -> lead (0/1 moved)"
   },
@@ -617,6 +613,10 @@
   {
    "at": "17:41",
    "text": "agent landed: 18_dA-04 /  -> FINDINGS/18-WHOLE-ROW-CHARGE-DISCRIMINATOR-IS-SLACK-SIDE-06DEC-agent.md"
+  },
+  {
+   "at": "17:42",
+   "text": "attempt 12 on 18_displacement -> lead"
   }
  ],
  "plan": "",
