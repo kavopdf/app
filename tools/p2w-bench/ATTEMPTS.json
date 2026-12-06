@@ -318,7 +318,7 @@
   "why": "3 attempts spent. Proof: the five changes are right about the gutter and the indent, but a reorder splits every line that SPANS the gutter, and the shipped txt-gate baseline is stale so it cannot judge. Next: exclude spanning lines from both sides."
  },
  "TXT_DRAWN_MARKS": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -340,7 +340,9 @@
     "total": 244
    }
   ],
-  "last_attempt": "2026-12-06T14:07Z"
+  "last_attempt": "2026-12-06T15:53Z",
+  "state": "skipped",
+  "why": "reached 3 attempts without closing"
  },
  "TXT_INDIC_CLUSTER_SPLIT": {
   "attempts": 1,

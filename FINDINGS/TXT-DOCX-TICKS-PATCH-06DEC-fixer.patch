@@ -1,0 +1,244 @@
+--- app/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java	2026-12-06 14:42:07.097704950 +0000
++++ app2/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java	2026-12-06 14:57:51.575335081 +0000
+@@ -815,6 +815,15 @@
+     /** Mutable state for one write: the shape id counter and the images collected. */
+     private static final class Ctx {
+         final List<byte[]> media = new ArrayList<>();
++        /**
++         * The page's TICKED CHECKBOXES, {@code {x of the box, centre y}}, in points from the
++         * page's top-left - filled once per page by {@link #tickMarks} and consumed by
++         * {@link #tickRuns}. Empty for every page that drew no tick, which is every page of a
++         * normal text-layer document, and empty is what keeps this change out of one.
++         */
++        java.util.List<float[]> ticks = new java.util.ArrayList<>();
++        /** One flag per entry in {@link #ticks}: the tick has been written on its row. */
++        boolean[] tickUsed = new boolean[0];
+         int shapeSeq = 1;
+         int anchorCount;
+         int flowCount;
+@@ -1432,6 +1441,11 @@
+         // frame. Rebuilt here rather than once per page because the page is written several
+         // times by the budget guard, and each pass must write every stamp again.
+         groupStamps(page, ctx.curShapes, ctx);
++        // The page's ticked checkboxes, read from the shapes the page drew (see tickMarks).
++        // Recomputed here because pageBody runs twice for the budget guard, and reset rather
++        // than accumulated because the second pass must write the same ticks the first did.
++        ctx.ticks = tickMarks(page.blocks);
++        ctx.tickUsed = new boolean[ctx.ticks.size()];
+         cenReset(ctx);
+         // HOW FULL THE PAGE IS, measured off the page's own ink. See the spacer guard in
+         // emitTable: the gap is only worth spending where the page has room for it.
+@@ -4721,9 +4735,202 @@
+             if (run.text.isEmpty()) continue;
+             runXml(sb, run, p.heading > 0, spacingTw);
+         }
++        // A ticked checkbox the page DREW is written here, as a character at the box's own
++        // column on this row - see tickRuns.
++        tickRuns(sb, b, ctx, p.heading > 0);
+         sb.append("</w:p>");
+     }
+ 
++    /**
++     * A ticked checkbox, read from the paths the page drew.
++     *
++     * <p>A tick is a STROKED SMALL PATH inside a stroked 6..12 pt near-square - not a fill and
++     * not text. Eight ticked answers on 391_survey_questionnaire_grid were lost to the .txt
++     * for exactly that reason, and {@code TxtWriter.Ticks} recovers them there. The .docx path
++     * needs no new read of the PDF: {@code PdfToWord.RuleCollector} already walks every page
++     * with {@code PDFGraphicsStreamEngine} and {@code attachShapes} already puts every painted
++     * path on {@code page.blocks} as a {@link Shape}, so the box and the tick are in the model
++     * this writer is handed.
++     *
++     * <p>The tests are the .txt writer's own, on the same numbers, so the two outputs cannot
++     * disagree about which boxes were ticked: a near-square 6..12 pt on a side, standing alone
++     * (a QR symbol or a seal has dozens of neighbours within 12 pt), with one to four stroked
++     * marks inside it, each at most 6x6 pt and stroke-like ({@code short/long <= 0.75} - a
++     * square module is 1.0).
++     */
++    private static final float TICK_BOX_MIN_PT = 6f;
++    private static final float TICK_BOX_MAX_PT = 12f;
++    private static final float TICK_MARK_MAX_PT = 6f;
++    private static final float TICK_ASPECT_MAX = 0.75f;
++    private static final int TICK_MAX_NEIGHBOURS = 6;
++    /** The character written for a ticked box. */
++    private static final char TICK_MARK = 'X';
++    /** One character width, as a fraction of the line's size - the .txt writer's CELL_RATIO. */
++    private static final float TICK_CHAR_RATIO = 0.6f;
++
++    /**
++     * The page's ticked checkboxes, {@code {x of the box, centre y}}, in points from the page's
++     * top-left.
++     *
++     * <p>Empty when the page drew no tick, which is the case that has to cost nothing: a normal
++     * text-layer document has no 6..12 pt stroked square standing alone with a stroke-like mark
++     * inside it, so this returns an empty list and every branch that reads it is skipped.
++     */
++    private static java.util.List<float[]> tickMarks(List<Object> blocks) {
++        java.util.List<float[]> out = new java.util.ArrayList<>();
++        if (blocks == null || blocks.isEmpty()) return out;
++        java.util.List<Shape> small = new java.util.ArrayList<>();
++        for (Object b : blocks) {
++            if (!(b instanceof Shape)) continue;
++            Shape s = (Shape) b;
++            if (s.consumed || s.stampFrame) continue;
++            // A tick is STROKED. A filled speck is a QR module or a cell's shading.
++            if (s.lineRgb < 0 || s.fillRgb >= 0) continue;
++            if (s.wPt <= 0f || s.hPt <= 0f) continue;
++            if (s.wPt > TICK_BOX_MAX_PT || s.hPt > TICK_BOX_MAX_PT) continue;
++            small.add(s);
++        }
++        if (small.size() < 2) return out;
++        for (Shape q : small) {
++            float w = q.wPt, h = q.hPt;
++            if (w < TICK_BOX_MIN_PT || h < TICK_BOX_MIN_PT) continue;
++            if (Math.abs(w - h) > 3f) continue;
++            float cx = q.xPt + w / 2f, cy = q.topPt + h / 2f;
++            int neigh = 0;
++            for (Shape s2 : small) {
++                float sx = s2.xPt + s2.wPt / 2f, sy = s2.topPt + s2.hPt / 2f;
++                if (Math.abs(sx - cx) <= 12f && Math.abs(sy - cy) <= 12f) neigh++;
++            }
++            if (neigh > TICK_MAX_NEIGHBOURS) continue;   // a QR symbol or a seal
++            int marks = 0;
++            for (Shape m : small) {
++                if (m == q) continue;
++                float mw = m.wPt, mh = m.hPt;
++                if (mw > TICK_MARK_MAX_PT || mh > TICK_MARK_MAX_PT) continue;
++                if (!isTickStroke(m)) continue;
++                float mx = m.xPt + mw / 2f, my = m.topPt + mh / 2f;
++                if (mx < q.xPt - 2f || mx > q.xPt + w + 2f) continue;
++                if (my < q.topPt - 2f || my > q.topPt + h + 2f) continue;
++                marks++;
++            }
++            if (marks < 1 || marks > 4) continue;
++            out.add(new float[]{q.xPt, cy});
++        }
++        return out;
++    }
++
++    /**
++     * True when this shape is one stroke of a tick.
++     *
++     * <p>NOT the .txt writer's {@code short/long <= 0.75} test, because the box is not the same
++     * box: {@code PdfToWord.emitStroke} grows a stroke's box by half the line width, so a 2x2 pt
++     * diagonal tick - the very mark 391 draws - arrives here as a 2.8 x 2.8 square and passes
++     * for a square module. The path itself is still the page's own (a {@link Shape#freeform}),
++     * and a tick is a DIAGONAL: at least one drawn segment with both a horizontal and a vertical
++     * component. A QR module is a rectangle - four axis-aligned segments - and a rule is one
++     * axis-aligned line, so neither can be a tick.
++     */
++    private static boolean isTickStroke(Shape s) {
++        java.util.List<float[]> p = s.freeform;
++        if (p == null || p.size() < 2) return false;
++        float px = Float.NaN, py = Float.NaN;
++        for (float[] c : p) {
++            int op = (int) c[0];
++            if (op == 0) {                       // move
++                px = c[1];
++                py = c[2];
++            } else if (op == 1) {                // line
++                if (!Float.isNaN(px)) {
++                    float dx = Math.abs(c[1] - px), dy = Math.abs(c[2] - py);
++                    if (dx > 0.5f && dy > 0.5f) return true;
++                }
++                px = c[1];
++                py = c[2];
++            } else {                             // curve: a tick is not a curve
++                return false;
++            }
++        }
++        return false;
++    }
++
++    /**
++     * Appends this row's ticks as characters, each at its box's own column.
++     *
++     * <p>The rule is the .txt writer's: one {@code X} at the column the box occupies, on the row
++     * whose baseline the box sits on. A box drawn to the RIGHT of the row's text is reached by
++     * padding the run with spaces; a box drawn LEFT of it - "&#91;X&#93; Served in person" - would
++     * overwrite the label if it were written at its own column, so it is appended after the text
++     * instead. An unticked square writes nothing.
++     */
++    /**
++     * The same rule for a TABLE CELL: the cell's own text with this row's ticks appended at
++     * their own column.
++     *
++     * <p>A survey grid is a table, and its rows are cells, so {@link #tickRuns} - which hangs
++     * off a flowed line - never sees them. The cell is found from the page's own edges: the
++     * tick's x inside {@code [colX[c], colX[c+1])} and its centre y inside
++     * {@code [rowEdge[r], rowEdge[r+1])}. Nothing is appended to a cell the page drew no tick
++     * in, and the returned String is a local copy, so the shared {@link PdfToWord.Table} is
++     * not written.
++     */
++    private static String cellTicks(String cell, PdfToWord.Table t, int r, int c, int cols,
++                                    Ctx ctx) {
++        if (ctx.ticks.isEmpty() || cell == null) return cell;
++        float[] colEdge = t.colX;
++        float[] rowEdge = t.rowEdge;
++        if (colEdge == null || colEdge.length != cols + 1) return cell;
++        if (rowEdge == null || r + 1 >= rowEdge.length) return cell;
++        float left = colEdge[c], right = colEdge[c + 1];
++        float top = rowEdge[r], bottom = rowEdge[r + 1];
++        float size = r < t.sizes.size() && c < t.sizes.get(r).size() ? t.sizes.get(r).get(c) : 0f;
++        if (Float.isNaN(size) || size <= 0f) size = 10f;
++        float charW = Math.max(1f, size * TICK_CHAR_RATIO);
++        float cellX = r < t.cellX.size() && c < t.cellX.get(r).size()
++                ? t.cellX.get(r).get(c) : Float.NaN;
++        StringBuilder out = null;
++        for (int i = 0; i < ctx.ticks.size(); i++) {
++            if (ctx.tickUsed[i]) continue;
++            float[] k = ctx.ticks.get(i);
++            if (k[0] < left || k[0] >= right) continue;
++            if (k[1] < top || k[1] > bottom) continue;
++            if (out == null) out = new StringBuilder(cell);
++            int have = out.length();
++            int col = Float.isNaN(cellX) ? have : Math.round((k[0] - cellX) / charW);
++            if (col > have) {
++                for (int j = have; j < col; j++) out.append(' ');
++            } else {
++                out.append(' ');
++            }
++            out.append(TICK_MARK);
++            ctx.tickUsed[i] = true;
++        }
++        return out == null ? cell : out.toString();
++    }
++
++    private static void tickRuns(StringBuilder sb, PdfToWord.Box b, Ctx ctx, boolean styleBold) {
++        if (ctx.ticks.isEmpty() || b == null) return;
++        float tol = Math.max(4f, b.size * 0.7f);
++        float charW = Math.max(1f, b.size * TICK_CHAR_RATIO);
++        int have = b.text().length();
++        for (int i = 0; i < ctx.ticks.size(); i++) {
++            if (ctx.tickUsed[i]) continue;
++            float[] t = ctx.ticks.get(i);
++            if (Math.abs(t[1] - b.y) > tol) continue;
++            int col = Math.round((t[0] - b.x) / charW);
++            StringBuilder text = new StringBuilder();
++            if (col > have) {
++                for (int k = have; k < col; k++) text.append(' ');
++            } else {
++                // The box sits inside or left of the row's own text: the tick goes after it.
++                text.append(' ');
++            }
++            text.append(TICK_MARK);
++            runXml(sb, new PdfToWord.Run(text.toString(), false, false, b.size, "", -1),
++                    styleBold, 0);
++            ctx.tickUsed[i] = true;
++        }
++    }
++
+     private static void flowParagraph(StringBuilder sb, PdfToWord.Para p, Ctx ctx) {
+         String text = p.text();
+         if (text.trim().isEmpty()) return;
+@@ -6898,6 +7105,10 @@
+                 boolean vRestart = vspan > 1;
+                 boolean vCont = !vRestart && hasSpans(t) && vMergeContinues(t, r, c);
+                 String cell = (vCont || c >= row.size()) ? "" : row.get(c);
++                // A ticked checkbox the page drew inside this cell is written into it here, at
++                // its own column on the cell's line - see cellTicks. It goes on the local
++                // String, never on the table: a Table is SHARED with the .txt writer.
++                cell = cellTicks(cell, t, r, c, cols, ctx);
+                 String face = r < t.fonts.size() && c < t.fonts.get(r).size()
+                         ? t.fonts.get(r).get(c) : "";
+                 // The style the page drew this cell in. `faceName` below strips the style word
