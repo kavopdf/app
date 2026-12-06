@@ -8437,3 +8437,14 @@
 {"t": 1796577667.1777203, "ist": "22:51:07", "ev": "beat", "d": "p2w.py: scoring 324_loan_amortisation_schedu (8 in this pass)"}
 {"t": 1796577762.1805508, "ist": "22:52:42", "ev": "beat", "d": "score-slice: slice 1 starting, 2 to go"}
 {"t": 1796577795.8568048, "ist": "22:53:15", "ev": "beat", "d": "p2w.py: scoring Prakashan_Print_Fidelity_Han (2 in this pass)"}
+{"t": 1796578162.1379244, "ist": "22:59:22", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796578163.8454666, "ist": "22:59:23", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796578174.8299792, "ist": "22:59:34", "ev": "beat", "d": "ticks patch landed at 53cf3289 and pushed; gathering report numbers"}
+{"t": 1796578257.711514, "ist": "23:00:57", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796578266.3715925, "ist": "23:01:06", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796578268.6489084, "ist": "23:01:08", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796578276.7881615, "ist": "23:01:16", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796578277.4451237, "ist": "23:01:17", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796578283.628085, "ist": "23:01:23", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796578302.3919635, "ist": "23:01:42", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796578309.682575, "ist": "23:01:49", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
