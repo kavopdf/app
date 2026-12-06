@@ -5,10 +5,10 @@
 Every number here is read out of the store at generation time. `docs-rank.py --verify` re-derives all of it and compares this file against that derivation line by line.
 
     documents in the store   244
-    clean, every check       71
-    failing at least one     165
+    clean, every check       62
+    failing at least one     174
     not scored (page count)  8
-    engine                   ebbffd9f8191d9ca
+    engine                   00af61aaa2cdc786
 
 ## Distance to clean
 
@@ -16,9 +16,9 @@ A document with one check left is finished outright by one class fix. This is th
 
 | checks left | documents |
 |---:|---:|
-| 1 | 34 |
+| 1 | 35 |
 | 2 | 32 |
-| 3 | 24 |
+| 3 | 32 |
 | 4 | 26 |
 | 5 | 17 |
 | 6 | 7 |
@@ -47,6 +47,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `363_warranty_card` | **1** | `18_displacement` |
 | `380_runbook_terminal_output` | **1** | `47_margins` |
 | `381_incident_report_timeline` | **1** | `04_chars_missing` |
+| `391_survey_questionnaire_grid` | **1** | `13_text_colours` |
 | `392_statistical_console_output` | **1** | `47_margins` |
 | `403_crossword_puzzle` | **1** | `18_displacement` |
 | `41_coloured_headings_white_bg` | **1** | `18_displacement` |
@@ -117,10 +118,18 @@ A document with one check left is finished outright by one class fix. This is th
 | `admit-card` | **3** | `04_chars_missing`, `13_text_colours`, `45_char_accuracy` |
 | `delivery-challan` | **3** | `04_chars_missing`, `13_text_colours`, `18_displacement` |
 | `form16-part-b` | **3** | `04_chars_missing`, `18_displacement`, `27_text_off_page` |
+| `hand-note-mixed-03` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
+| `hand-note-plain-02` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
+| `hand-note-ruled-01` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
+| `hand-note-stamp-04` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
 | `legal-indian-court-03` | **3** | `18_displacement`, `27_text_off_page`, `44_header_footer` |
 | `newsletter-3col-header-footer` | **3** | `18_displacement`, `26_text_overlap`, `59_shape_anchor` |
 | `payslip-label-left-amount-right` | **3** | `18_displacement`, `46_text_crossing_rule`, `53_embedded_faces` |
 | `property-tax-receipt` | **3** | `04_chars_missing`, `13_text_colours`, `18_displacement` |
+| `scan-form-clean-05` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
+| `scan-form-shadow-06` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
+| `scan-receipt-07` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
+| `scan-tilted-08` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
 | `text-held-twice-shadow-text` | **3** | `13_text_colours`, `25_invisible_text`, `60_text_column_right_edge` |
 | `02_stamp_rotated_15deg_upleft` | **4** | `04_chars_missing`, `13_text_colours`, `35_rotation`, `46_text_crossing_rule` |
 | `09_stamp_font_not_embedded` | **4** | `04_chars_missing`, `13_text_colours`, `35_rotation`, `59_shape_anchor` |
@@ -227,7 +236,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `370_offer_letter` |
 | `37_font_not_embedded_substitution` |
 | `382_architecture_diagram` |
-| `391_survey_questionnaire_grid` |
 | `394_map_with_legend` |
 | `402_calendar_month_grid` |
 | `407_id_card_front_back` |
@@ -256,10 +264,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `checkbox-blank-05` |
 | `checkbox-mixed-07` |
 | `electricity-bill` |
-| `hand-note-mixed-03` |
-| `hand-note-plain-02` |
-| `hand-note-ruled-01` |
-| `hand-note-stamp-04` |
 | `insurance-policy-schedule` |
 | `invoice-line-items-qty-rate-amount` |
 | `mobile-bill` |
@@ -267,10 +271,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `purchase-order` |
 | `report-2col-table-spanning-both-columns` |
 | `salary-slip-factory-wages` |
-| `scan-form-clean-05` |
-| `scan-form-shadow-06` |
-| `scan-receipt-07` |
-| `scan-tilted-08` |
 | `table-with-merged-cells` |
 | `table-with-no-header-row` |
 

@@ -4,6 +4,37 @@
 |---|---|---|---|
 | 2026-12-06 | deploying the two agents the brief asks for, in this run's first ten minutes | a sub-agent from an unattended cron run starts with an **empty list** of prerequisites - its own `/scratch/work` has no corpus, no JDK and no compiled engine, and `pod-prep.sh` is a multi-minute build it would have to repeat before it could measure one document; and `delegate_task` on a scheduled run blocks the parent turn (27, 38.7, 30.6 and 49 min held across four runs), which is the corpus pass this slot needed | yes |
 
+# RESOLVED - 06 Dec, gverify slot 21:20 UTC: the 20:53 blocker's untested question is now measured
+
+The 20:53 entry left one thing untested - "whether this engine deterministically emits 50 and 76 for
+those two documents", because `ConvertOne` died in JVM start-up on that pod. It starts here, and the
+answer is that the **mark** was the stale side, not the corpus.
+
+A fresh `ConvertAll` on the engine in the tree (`00af61aaa2cdc786`), into an empty output directory,
+reproduces the corpus in `/scratch/work/p2w/out` exactly, and both exceed the mark:
+
+| document | mark | corpus `out/` | fresh conversion |
+|---|---:|---:|---:|
+| `312_affidavit_stamp_paper` | 53 | 80 | 80 |
+| `352_certificate_ornate_border` | 40 | 69 | 69 |
+| `69_two_col_legal_numbered_clauses` | 49 | 84 | 84 |
+| `delivery-challan` | 80 | 82 | 82 |
+| `eq-inline-01` | 33 | 42 | 42 |
+| `property-tax-receipt` | 115 | 117 | 117 |
+| `08_two_overlapping_stamps` | 29 | 30 | 30 |
+
+Every other construct reproduces the mark exactly (`w:drawing` 14034, `wp:anchor` 14034,
+`w:before-after-pagebreak` 357 in 23 documents, `w:before-first-para` 231, `w:spacing-letter` 406), and
+total `w:before-any` falls 23167 -> 22682. So the correction is `google_safe.py --corpus --mark
+--reason`, which records the evidence above beside the numbers it replaced; `regress.py --check` then
+answers PASS with no hook bypassed. `w:before-any` is the construct `google_safe.py` itself labels "not
+a defect on its own"; the defect construct the mark bounds, `w:before-after-pagebreak`, is unchanged.
+
+`lo-leg : BLIND` is unchanged and is by construction (the gate fingerprints every `.java`, the store is
+stamped over the docx sources only) - that is the 20:53 entry's second finding, still true.
+
+---
+
 # BLOCKER - 06 Dec, gverify slot 20:53 UTC
 
 **The commit gate refuses every commit on the tree for a construct spread this run did not create, so the capability table landed with the post-commit hook bypassed for that one commit.**

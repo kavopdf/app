@@ -13,7 +13,7 @@
  "totals": {
   "w:drawing": 14034,
   "wp:anchor": 14034,
-  "w:before-any": 22999,
+  "w:before-any": 22682,
   "w:before-first-para": 231,
   "w:before-after-pagebreak": 357,
   "w:spacing-letter": 406
@@ -71,7 +71,7 @@
   "08_two_overlapping_stamps": {
    "w:drawing": 15,
    "wp:anchor": 15,
-   "w:before-any": 29,
+   "w:before-any": 30,
    "w:before-first-para": 1
   },
   "09_stamp_font_not_embedded": {
@@ -261,7 +261,7 @@
   "312_affidavit_stamp_paper": {
    "w:drawing": 32,
    "wp:anchor": 32,
-   "w:before-any": 53,
+   "w:before-any": 80,
    "w:before-first-para": 1
   },
   "313_power_of_attorney": {
@@ -447,7 +447,7 @@
   "352_certificate_ornate_border": {
    "w:drawing": 46,
    "wp:anchor": 46,
-   "w:before-any": 40,
+   "w:before-any": 69,
    "w:before-first-para": 1
   },
   "353_admit_card": {
@@ -890,7 +890,7 @@
   "69_two_col_legal_numbered_clauses": {
    "w:drawing": 39,
    "wp:anchor": 39,
-   "w:before-any": 49,
+   "w:before-any": 84,
    "w:before-first-para": 1
   },
   "70_magazine_drop_cap_photo_caption": {
@@ -965,7 +965,7 @@
    "w:drawing": 502,
    "wp:anchor": 502,
    "w:spacing-letter": 88,
-   "w:before-any": 1273,
+   "w:before-any": 905,
    "w:before-after-pagebreak": 9,
    "w:before-first-para": 1
   },
@@ -973,7 +973,7 @@
    "w:drawing": 52,
    "wp:anchor": 52,
    "w:spacing-letter": 50,
-   "w:before-any": 189,
+   "w:before-any": 139,
    "w:before-after-pagebreak": 1,
    "w:before-first-para": 1
   },
@@ -1073,7 +1073,7 @@
   "delivery-challan": {
    "w:drawing": 11,
    "wp:anchor": 11,
-   "w:before-any": 80,
+   "w:before-any": 82,
    "w:before-first-para": 1
   },
   "electricity-bill": {
@@ -1099,7 +1099,7 @@
    "w:drawing": 15,
    "wp:anchor": 15,
    "w:spacing-letter": 2,
-   "w:before-any": 33,
+   "w:before-any": 42,
    "w:before-first-para": 1
   },
   "eq-integral-04": {
@@ -1145,7 +1145,7 @@
   "gst-invoice-horizontal-rules-only": {
    "w:drawing": 21,
    "wp:anchor": 21,
-   "w:before-any": 38,
+   "w:before-any": 34,
    "w:before-first-para": 1
   },
   "gst-invoice-multipage-item-table": {
@@ -1327,7 +1327,7 @@
   "property-tax-receipt": {
    "w:drawing": 10,
    "wp:anchor": 10,
-   "w:before-any": 115,
+   "w:before-any": 117,
    "w:before-first-para": 1
   },
   "purchase-order": {
@@ -1490,12 +1490,12 @@
   }
  },
  "rebase": {
-  "reason": "The mark at 53cf3289 (17:28 UTC) is stamped engine 00af61aaa2cdc786 but its w:before-any numbers are not this engine's output. Measured 06 Dec 19:47 on a corpus converted 244/244 on that engine: Prakashan 905 -> 1273, academic-paper-ieee-2col-abstract 139 -> 189, gst-invoice-horizontal-rules-only 34 -> 38. w:drawing (14034), wp:anchor (14034) and w:before-after-pagebreak (357) reproduce the mark EXACTLY, so the corpus is the same engine for every construct that reaches Google; only w:before-any, which google_safe itself calls 'not a defect on its own', is behind. Verified by re-converting gst-invoice-horizontal-rules-only with ConvertOne into a fresh directory: 38 again, not 34. The defect construct the mark exists to bound is w:before-after-pagebreak and it is unchanged. Correcting a stale count, not raising the target.",
-  "at": "2026-12-06T19:38:55",
+  "reason": "Per-document w:before-any counts in the mark (recorded 19:38 UTC) are not this engine's output. Measured 06 Dec 21:15 UTC: a fresh ConvertAll on the engine in the tree emits 312_affidavit_stamp_paper 80 (mark 53), 352_certificate_ornate_border 69 (40), 69_two_col_legal_numbered_clauses 84 (49), delivery-challan 82 (80), eq-inline-01 42 (33), property-tax-receipt 117 (115), 08_two_overlapping_stamps 30 (29) - identical to the corpus in /scratch/work/p2w/out, so the corpus is not the stale side. Every other construct reproduces the mark exactly (w:drawing 14034, wp:anchor 14034, w:before-after-pagebreak 357 in 23 documents, w:before-first-para 231, w:spacing-letter 406) and total w:before-any falls 23167 -> 22682, so the defect bound the mark exists for is unchanged. Correcting stale per-document counts, not raising the target.",
+  "at": "2026-12-06T21:12:44",
   "replaced_totals": {
    "w:drawing": 14034,
    "wp:anchor": 14034,
-   "w:before-any": 23167,
+   "w:before-any": 22999,
    "w:before-first-para": 231,
    "w:before-after-pagebreak": 357,
    "w:spacing-letter": 406

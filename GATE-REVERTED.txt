@@ -1,6 +1,6 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 1f0de3ba matrix: 203 of 236 pairs on engine 00af61a, capability table regenerated
-date:   2026-12-06T20:45Z
+commit: 6c38245e classify: regenerate Google defect classes and capability table (244 measured, 236 scored, 8 refused)
+date:   2026-12-06T21:05Z
 
   engine fingerprint : a78223937c735413
   scope of the change: docx   (scope.py: scope: docx)
@@ -12,10 +12,12 @@ date:   2026-12-06T20:45Z
         frozen, not forgiven: the table may pay that debt down, never up
   txt : not re-measured - the tree is the engine the table was measured on (0dda24c38a49726c)
 
-  w:spacing-letter           27      406
-  w:before-after-pagebreak       23      357
-  eq-display-02: w:before-any 50 now, the mark has 45 for this document
-  legal-pleading-us-02: w:before-any 76 now, the mark has 74 for this document
+  312_affidavit_stamp_paper: w:before-any 80 now, the mark has 53 for this document
+  352_certificate_ornate_border: w:before-any 69 now, the mark has 40 for this document
+  69_two_col_legal_numbered_clauses: w:before-any 84 now, the mark has 49 for this document
+  delivery-challan: w:before-any 82 now, the mark has 80 for this document
+  eq-inline-01: w:before-any 42 now, the mark has 33 for this document
+  property-tax-receipt: w:before-any 117 now, the mark has 115 for this document
   REFUSED. This commit would land a regression or an unmeasured engine.
   There is no override. Fix the change or revert it.
 
