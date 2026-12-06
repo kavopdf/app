@@ -1,19 +1,11 @@
 {
+ "started_ts": 1796566924.930465,
+ "started": "19:52",
+ "window_for_claim": 1796566924.930465,
+ "ended_ts": null,
+ "ended": null,
+ "attempts": 0,
+ "kept": 0,
  "agents": [],
- "attempts": 1,
- "class": "t01_word_accuracy",
- "docs_improved": 7,
- "ended": "18:59",
- "ended_ts": 1796563741.8166373,
- "kept": 1,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "18:18",
- "started_ts": 1796561333.4901462,
- "counted": [
-  [
-   "t01_word_accuracy",
-   7
-  ]
- ]
+ "docs_improved": 0
 }
