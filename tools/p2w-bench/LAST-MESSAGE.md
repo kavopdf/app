@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 14:00 → running IST · 25 min**
+**06 Dec 2026 · slot 14:31 → running IST · 24 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -23,8 +23,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  231 clean of 244 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  228 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  231 clean of 244 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  224 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -34,146 +34,81 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (51 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - taken from the pending list (54 still open), not a new class |
 
 ## What was tried
 
-| Row | Attempt | Outcome | Documents measured | What it measured |
-|:--|--:|:--|--:|:--|
-| `TXT_WORD_PLACEMENT` | 3/3 | **refuted, then SKIPPED** | 244 before + 244 after | 218 regressed, 0 improved - the columns become right and the rows break |
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 14:53 | **lead** | 0/14 | prescribed last-row guard measured on the 6 broken docs: all 6 still regress (one worse), and the fire condition's deficit/rowH, before/rowH and lines-per-cell distributions are identical between the |
 
-Queue items **#1 (column fix)** and **#3 (drawn marks)** were verified already in HEAD before anything
-was attempted - `pageOrderByColumn` carries the 10% line-count gutter rule, the 10%-of-range gap
-threshold, the `rightLines < 10` floor and the `rightIsProse` test, and `TxtWriter` carries
-`Marks`/`Ticks` over `smallPaths(sourcePdf)`. Neither was redone. `TXT_WORD_PLACEMENT` was at 2 of 3
-attempts and was the one row with an attempt left that could be closed on evidence.
+## Why nothing moved, in this run's own words
 
-### The attempt
-
-Attempts 1 and 2 patched `PdfToWord.textOf` and died on two named blockers: the document's `charW` is
-unknowable while the model is built (it took the first line's 10 pt and got 6.0 instead of 3.60), and
-the page separates words with a real SPACE GLYPH, so a gap test never fires. Attempt 3 moved the work
-to the writer that already owns the ruler:
-
-    PdfToWord.Para.lineWords   the x of each WORD START and its index in the line's text - geometry only
-    PdfToWord.wordStarts()     textOf's own boundary rule PLUS the space glyph; refuses on a mirrored
-                               line, a turned frame, or a line whose rebuilt text is not the emitted text
-    TxtWriter.placeWords()     pads each word to round((x - lineX) / charW), charW = documentCharWidth()
-
-Both blockers cleared, measured: `cw=3.6000001`, word starts on every line that carries a space. It
-reproduced the arithmetic the finding predicted, on the document the finding used:
-
-    before:  "           REPUBLIC OF INDIA"           OF at column 20, INDIA at 23
-    after:   "           REPUBLIC        OF   INDIA"  OF at column 27, INDIA at 32   (predicted 27, 33)
-
-And it is still the wrong change, measured on the whole corpus:
-
-    gate FAIL · regressed 218 of 244 · improved 0 · t02 population 218 · t08 population 190 · rows 4
-
-The populations do not fall because words were lost. `appendPara` decides whether the next cell on a
-baseline joins the row with `rowEnd = pad + trimmed.length()`; a padded line is longer, so cells that
-used to join a row start a new one. `041122-Account_Opening_Form` went 523 -> 170 pairs.
-
-**What the three attempts proved, together:** the position defect is uncharged - no check compares a
-word's column, so a correct column cannot move a document - AND correcting it is not free: it costs
-row integrity on 4 documents and pair population on 218. Reopening needs a check that charges word
-columns AND a row model that stops reading `trimmed.length()`. Both are written down in
-`FINDINGS/TXT-WORD-PLACEMENT-ATTEMPT3-MEASURED-AND-CLOSED-06DEC-agent.md`.
-
-## The four structure checks, measured today on this engine
-
-| | |
-|---|---:|
-| **documents failing at least one of the four** | **33 of 244** |
-| t15_page_width | 22 |
-| t16_columns | 7 |
-| t17_token_split | 5 |
-| t18_structure | 2 |
-
-## The t16 census - the lead this run leaves behind
-
-`pageOrderByColumn` was instrumented (`-Dp2w.gdbg=1`) on all seven t16 documents. Which guard refuses
-each one, from the print:
-
-| document | guard | print |
-|:--|:--|:--|
-| report-2col-table-spanning-both-columns | the table guard | `[TBL]` |
-| 68_journal_wide_table_spanning | the table guard | `[TBL]` |
-| Prakashan_Print_Fidelity_Handbook | the table guard, on 9 pages | `[TBL]` x9 |
-| 65_two_col_full_width_figure_caption | the absolute floor | `[NUM] right=4 left=43` |
-| magazine-2col-pullquote-spanning | after the gutter, before `[RL]` | `[GUT] gutter=104.1 gap=117.5` |
-| 315_gazette_notification | after the gutter, before `[RL]` | `[GUT] gutter=119.5 gap=183.1` |
-| eq-mixed-06 | after the gutter, before `[RL]` | `[GUT] gutter=338.2 gap=12.3` |
-
-Three of the seven are one line - `if (b instanceof PdfToWord.Table) return natural;` refuses to
-column-order any page carrying a table, so the prose in the two columns around it is written
-interleaved - and the table's cells do carry `CellPara.baseY`, so its top is recoverable. The other
-four each FIND a gutter and are refused afterwards; `65_two_col` is the `rightLines < 10` floor
-protecting a signature block, applied to a page whose right column is four lines of real prose.
-`FINDINGS/TXT-T16-SEVEN-COLUMN-DOCUMENTS-CENSUS-06DEC-agent.md`. No change was made against it: the
-census finished with 20 minutes left, and a column change must be measured on 244 documents before it
-can be committed - the rule that closed word placement this run.
-
-## Per-document share5 against RANKING-BASELINE.csv (the 15 Nov reference)
-
-| | |
-|---|---:|
-| documents compared | 243 |
-| **worse than the baseline** | **84** |
-| better than the baseline | 56 |
-| unchanged | 103 |
-| mean share5, now vs baseline | **7.65 vs 6.71** (-14.0% relative) |
-
-    worse    table-with-no-header-row +45.97 · boq-tender-bill-of-quantities +34.38
-             very-long-single-column-table +31.97 · balance-sheet-and-profit-loss +30.49
-             price-list-2col-dense-right-aligned +25.20
-    better   415_inline_images -89.04 · 411_nested_xobject_transforms -31.05
-             itr-computation-with-slab-table -30.34
-
-## Rows closed, skipped, remaining
-
-| | count |
-|---|---:|
-| Attempts made this run | **1**, on one row, over all 244 documents before and after |
-| Rows closed by a kept change | **0** |
-| Rows SKIPPED with the proof written | **1** - `TXT_WORD_PLACEMENT` |
-| Tracked rows still OPEN | **7** - `04_chars_missing`, `D2`, `TXT_DRAWN_MARKS`, `TXT_INDIC_CLUSTER_SPLIT`, `regression:table-with-no-header-row`, `t01_word_accuracy`, `t07_symbol_counts` |
-| PENDING items a fixer can close | **51** |
-| Documents moved | **0** |
-
-## Gate state
-
-No engine change was committed, so `regress.py --check` has nothing new to refute: the tree is at
-HEAD with `git status` clean under `app/`. The `txt-gate` was run twice on this engine - once as the
-before set, once as the after set - and the difference between them is the table above. The shipped
-`txt-gate/baseline.json` is stamped to an older engine and fails on HEAD for that reason alone (176
-of 244, every one of them t02/t08 population), which is a stale baseline, not a regression, and is
-recorded here rather than "fixed" by re-recording it.
+> Nothing moved because the change this run was told to make does not exist, and I measured that rather than
+> assuming it.
+>
+> `pending.py` item 3 and the 06:56 finding both prescribed the same third attempt: take the whole-row-charge
+> patch and add a guard so it stops firing where it breaks six documents - "refuse to fire when the cell is
+> the LAST row's content or when `deficitTw` is more than half `rowHeightTw`". I built that guard and measured
+> it on exactly the six documents the corpus pass says it breaks.
+>
+> The control came first, and it reproduced the published numbers to the decimal (10.71 -> 17.93, 5.29 ->
+> 9.60, 2.45 -> 4.04, 2.38 -> 3.81, 14.34 -> 15.14, 51.25 -> 51.95), so the instrument is the one that
+> produced the corpus pass and the comparison is real.
+>
+> With the guard: 17.93 -> 16.80, 9.60 -> 9.31, 4.04 -> **4.11 (worse)**, 3.81 -> 3.62, 15.14 -> 15.14,
+> 51.95 -> 51.95. All six still regress. `purchase-order` and `600_reviewed_invoice_with_annotations` did not
+> move at all, because they never fired on a last row. The second half of the prescription - a deficit above
+> half the row - cannot fire: the branch already carries `deficitTw * 4 <= rowHeightTw`, so a deficit above a
+> quarter never reaches it.
+>
+> I then instrumented the fire condition and printed every cell it fires on, for the six broken documents and
+> for the two largest winners. The distributions are the same. Median shortfall 0.19 of the row on both sides,
+> median `w:before` 0.77 of the row on both sides, one paragraph per cell on both sides, last-row cells a
+> minority on both sides (17 of 141 fires broken, 11 of 410 fixed). There is no threshold on any number that
+> branch can see that separates +25.20 from +7.22.
+>
+> So the honest answer to "why did nothing move" is that the direction is closed: the discriminator is not in
+> the fire condition, it is downstream of it, and a fourth attempt built on a guard there would be refuted the
+> same way. That is written up in
+> `FINDINGS/18-WHOLE-ROW-CHARGE-FIRE-CONDITION-HAS-NO-DISCRIMINATOR-06DEC-fixer.md` with the three candidates
+> that are actually downstream - the row's `w:trHeight` rule, the row's position at a page foot, and the one
+> line in the diff that changes `lastRowContentTw`, a decision input rather than the XML.
+>
+> And the second answer: even a working patch could not have landed this slot. `measure_gate.py` prints NOT
+> READY on a tree whose engine has moved, and closing that is a 43-minute `score-slice.py` pass against ~30
+> minutes left after the claim, the pod-prep corpus fill and the gate. A run that had started the corpus pass
+> instead of the guard test would have ended with the same zero and no evidence.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **3.9 h ago** |
+| Measured | **4.4 h ago** |
 | Scored | **244** of 244 |
-| Clean - every applicable check passes | **228** (93.4%) |
-| Failing at least one check | **16** |
+| Clean - every applicable check passes | **224** (91.8%) |
+| Failing at least one check | **20** |
 | Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t07_symbol_counts` - 12 documents |
+| Most common failure | `t01_word_accuracy` - 15 documents |
 
 ## Subagents
 
-*None deployed this run.*
+*None deployed this run, and that is a decision with a number behind it.* `FIXER-BRIEF.md` records that
+`delegate_task` blocks a scheduled run rather than backgrounding it: measured at 27 min (23 Nov), 38.7 min
+(26 Nov), 30.6 min (30 Nov 03:57) and 49 min (30 Nov 05:51) of wall clock held, against a 90-minute slot.
+This slot had about 30 minutes of usable time after the claim, the pod-prep corpus fill and the gate, and a
+delegated agent costs 25-49 of them. The guard measurement that closed the whole-row-charge direction would
+not exist. Recorded here rather than skipped silently, which is what the brief asks for when a run deploys
+fewer than the brief's default.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 14:00 → running · 25 min |
+| Slot window | 14:31 → running · 24 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 20 |
-| Longest silence | **13.6 min** — from 14:11:20, after `corpus-slice: 17 of 17 converted` |
+| Tool beats | 29 |
+| Longest silence | **5.8 min** — from 14:47:35, after `18disp: testing the last-row guard (prediction: 6 broken go to ~0 delt` |
 | Silences over 2 min | 3 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
@@ -182,9 +117,17 @@ recorded here rather than "fixed" by re-recording it.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `####` |
-| build - compiling the engine | **7 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **13 min** | `############` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `###` |
+| build - compiling the engine | **2 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `#####` |
+| record - attempt, handoff, class rows | **1 min** | `##` |
+| other - not attributed to a tool | **10 min** | `##########` |
+
+The unattributed row is 7 distinct beat(s) that matched no phase. They said:
+
+- `18_displacement: applying whole-row-charge patch to add the narrower guard (last-row / deficit>half rowheight)`
+- `18disp: control probe - 14 docs, unmodified patch, expecting 8 better / 6 worse`
+- `18disp: control probe part 1 (6 regressed docs)`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -197,11 +140,10 @@ recorded here rather than "fixed" by re-recording it.
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 51 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 55 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

@@ -31,7 +31,7 @@
   "status": "OPEN"
  },
  "18_displacement": {
-  "attempts": 9,
+  "attempts": 10,
   "first_seen": null,
   "history": [
    {
@@ -144,6 +144,18 @@
     "outcome": "lead",
     "reason": "whole-row-charge patch: corpus pass 235 of 243 on patched engine a2d2f9e3 - 42 improved, 187 unchanged, 6 worse; marksheet 10.71->17.93 refutes it. Engine reverted, nothing committed. rank.py refused ",
     "total": 235
+   },
+   {
+    "at": "2026-12-06 13:45",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "txt: drawn marks landed - a tick is a stroked path, one X per ticked box; t12 carve-out me"
+    },
+    "completed": 235,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "whole-row-charge patch: corpus pass 235 of 243 on engine a2d2f9e3 - 42 improved, 6 worse; marksheet 10.71->17.93 refutes it; engine reverted",
+    "total": 235
    }
   ],
   "last": "2026-12-06 07:40",
@@ -159,9 +171,10 @@
    "lead",
    "failed",
    "reverted",
+   "lead",
    "lead"
   ],
-  "reason": "whole-row-charge patch: corpus pass 235 of 243 on patched engine a2d2f9e3 - 42 improved, 187 unchanged, 6 worse; marksheet 10.71->17.93 refutes it. Engine reverted, nothing committed. rank.py refused 235 of 243 so the table was never stamped.",
+  "reason": "whole-row-charge patch: corpus pass 235 of 243 on engine a2d2f9e3 - 42 improved, 6 worse; marksheet 10.71->17.93 refutes it; engine reverted",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -170,7 +183,8 @@
    "TXT-RESIDUAL patch measured on the docx leg for the first time: full corpus 243/243 on the patched engine, 3 documents worse (checkbox-mixed-07 0.00->14.99, 70_magazine_drop_cap_photo_caption 1.16->13.98, eq-mixed-06 8.25->11.24 share5) and 0 better. Not landable; guard proseGutter() must be narrowed. FINDINGS/18-TXT-RESIDUAL-DOCX-LEG-MEASURED-THREE-REGRESSIONS-05DEC-relay.md",
    "applied the below-baseline shortfall patch; verified 27.89->2.69 on price-list-2col-dense-right-aligned and a 243-document LO re-measure with PASS, then found 63 of 243 score records still carried the previous engine's docx key while rank.py stamped the table to the new one; reverted the engine rather than commit a table that is not its measurement",
    "page-baseline arm for one-paragraph cells: price-list 27.89->2.69 (-25.20) but marksheet 10.71->18.42 (+7.71) - the same trade as the 05 Dec tail patch, so placement is not a third lever; engine reverted, finding committed",
-   "whole-row-charge patch: corpus pass 235 of 243 on patched engine a2d2f9e3 - 42 improved, 187 unchanged, 6 worse; marksheet 10.71->17.93 refutes it. Engine reverted, nothing committed. rank.py refused 235 of 243 so the table was never stamped."
+   "whole-row-charge patch: corpus pass 235 of 243 on patched engine a2d2f9e3 - 42 improved, 187 unchanged, 6 worse; marksheet 10.71->17.93 refutes it. Engine reverted, nothing committed. rank.py refused 235 of 243 so the table was never stamped.",
+   "whole-row-charge patch: corpus pass 235 of 243 on engine a2d2f9e3 - 42 improved, 6 worse; marksheet 10.71->17.93 refutes it; engine reverted"
   ],
   "requeues": 0,
   "skipped_at": "05 Dec 20:28",
@@ -299,6 +313,11 @@
    }
   ]
  },
+ "TXT_INDIC_CLUSTER_SPLIT": {
+  "attempts": 1,
+  "last_attempt": "2026-12-06T07:23Z",
+  "state": "open"
+ },
  "TXT_PAGE_WIDTH": {
   "attempts": 3,
   "first_seen": "2026-12-06 06:20",
@@ -352,7 +371,7 @@
   "why": "Three attempts, three refutations, one cause. (1) Wrapping an over-wide paragraph line at the page fixes 17 of 22 t15 failures but splits rows - rows_intact fell 44->40, 28->19, 22->13, 46->39, 381->356. (2) Bounding only the indent keeps rows identical on 10 of 10 and fixes 7 of 22, but pushes 364_event_ticket's cells (pushed_bad 0->5, reproduced twice). (3) Flooring the ruler at pageWidth/250 shrinks every overflow (596->341, 189->175) and improves 041122's placement (bad 17->7) yet still cannot close t15 and still pushes 364. PROOF: the remaining 15 are a RULER disagreement, not an overflow - t15 measures the page's per-page character advance while the writer has one document-wide charW, and for OCR documents that charW is the 1.0 pt floor. The indent clamp is necessary for the OCR pair and is exactly what damages 364, so the order is: fix 364's cell placement first, or report a real size for OCR text in PdfToWord (which moves the .docx too). Do not re-try the wrap - it is measured to cost rows."
  },
  "TXT_WORD_PLACEMENT": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -400,7 +419,7 @@
    }
   ],
   "last": "2026-12-06 07:35",
-  "last_attempt": "2026-12-05T22:16Z",
+  "last_attempt": "2026-12-06T08:52Z",
   "last_engine": "cabd75c5",
   "outcomes": [
    "failed",
@@ -411,8 +430,9 @@
    "attempt 3 (both named blockers fixed: cw from page weighted median x0.6 = 3.60, trigger on the SPACE GLYPH). It works on the document that named the defect - 406_passport OF 11->27 (expected 27), INDIA 11->32 (expected 33) - and the gate says improved 0 / regressed 213 of 244. ROOT CAUSE: the .txt's column separator IS two or more spaces (gate_metrics.py SEP=r'(?: {2,})'), so padding a word to its page column turns every justified or letter-spaced line into a fake table row - measured on table-with-merged-cells line 1, 'BLUE HARBOUR LOGISTICS PVT. LTD.' becomes 'BLUE    HARBOUR       LOGISTICS      PVT.  LTD.'. Position cannot be expressed in this format without also meaning 'new column'. Six attempts, one cause; the fix is a format decision (tab or fixed-width convention), not a writer patch."
   ],
   "reset_at": "2026-12-05T22:16Z",
-  "skipped_at": "2026-12-05T20:58Z",
-  "state": "open"
+  "skipped_at": "2026-12-06T08:52Z",
+  "state": "skipped",
+  "why": "three attempts. Attempt 3 cleared both named blockers and reproduced the arithmetic (OF at column 27) and still regressed 218 of 244, because the position defect is UNCHARGED - no check compares a word's column - while the .txt row model measures a line by its string length, so padding inside the string costs row integrity. Reopening needs a check that charges word columns AND a row model that stops reading trimmed.length(). FINDINGS/TXT-WORD-PLACEMENT-ATTEMPT3-MEASURED-AND-CLOSED-06DEC-agent.md"
  },
  "content-present-partly-displaced": {
   "attempts": 4,
