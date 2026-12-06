@@ -285,6 +285,11 @@
    }
   ]
  },
+ "TXT_INDIC_CLUSTER_SPLIT": {
+  "attempts": 1,
+  "last_attempt": "2026-12-06T07:23Z",
+  "state": "open"
+ },
  "TXT_PAGE_WIDTH": {
   "attempts": 3,
   "first_seen": "2026-12-06 06:20",
