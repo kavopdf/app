@@ -1,50 +1,46 @@
 # P2W Watchdog - Run Report
 
-**06 Dec 2026 · 00:07 IST**
+**06 Dec 2026 · 06:05 IST**
 
-> Nothing is stopped.
+> Nothing is stopped. Every stage that can move is moving, and nothing needed moving by hand.
 
 ## Stages
 
-> **Today's row is stale** - txt_failing: committed row says 16, the data says 15. The trend below is the committed row; the data has moved.
-
-
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 10.9 h |
-| matrix | done | 244 of 244 (242 on the engine in the tree) | 6.3 h |
-| classify | superseded |  | 6.0 h |
-| fix | moving | 3 attempt(s) in 3 h | 0.4 h |
-| txt | moving | 221 clean, 15 failing | 3.8 h |
+| measure-google | done | 244 of 244 | 16.9 h |
+| matrix | done | 244 of 244, 242 on the engine in the tree | 12.3 h |
+| classify | superseded |  | 12.0 h |
+| fix | moving | 1 attempt in 3 h | 2.2 h |
+| txt | moving | 231 clean, 13 failing | 3.8 h |
+
+`health.py --stalled` exits 0. `round.py --phase` is `fix`, so the round is open and the fixer is inside
+it - not between rounds, which is why no reopen was due.
 
 ## Trend
 
-| | 2026-12-04 | 2026-12-05 | |
+| | 2026-12-05 | 2026-12-06 | |
 |:--|--:|--:|:--|
-| .docx open | 136 | **134** | -2 |
-| .txt failing | 16 | **16** | no change |
+| .docx open | 134 | **134** | no change |
+| .txt failing | 16 | **13** | -3 |
 | Google measured | 236 | **236** | no change |
-| Google clean | 60 | **71** | +11 |
+| Google clean | 71 | **71** | no change |
+
+The row moved: the .txt went from 16 failing to 13. `.docx open` is flat for a second row at 134, and
+`google clean` is flat at 71 for a second row - real but not yet the "running and producing nothing"
+signal, since the .txt count is still falling.
+
+## The crons
+
+This watchdog has no cron tool. `cron(action="list")` is not in my tool list, so no cron was listed,
+paused, resumed, deleted or recreated this pass, and I am not claiming any was. A paused cron, or one
+enabled with a `next_fire_at` in the past, cannot be seen or repaired from here. That gap is written into
+BLOCKERS.md with the exact calls a pass that has the tool would run.
 
 ## What this pass did
 
-* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
-* Nothing needed moving.
-
-
-## The gap this pass could not close
-
-This watchdog has no cron tool. Both tool search and describe_tools return TOOL_NOT_FOUND for it, so
-the two faults health.py can never see - a cron enabled but not firing, and a cron left paused - are
-unwatched, and a paused or zombie cron cannot be moved by automation. The exact calls are recorded in
-BLOCKERS.md. That is a missing tool, not a decision for a person.
-
-## What was checked, and what was left alone
-
-The round phase is fix, not done, so the reopen does not apply. No slot was held by a dead run: the
-fixer claim in ROUND.json is fresh, so the slot was left alone and release-fixer was not run. The
-fixer claimed this pass and has not yet reported a beacon; the relay cron is the designed fallback if
-it does not, so this is not acted on here.
-
-The committed trend row for today is stale by one on txt\_failing - the committed row says 16, the live
-data says 15. A past row is never edited, so the committed row stands and the generator flags it.
+* Appended today's row to PROGRESS.md from live data and committed it.
+* Left the fixer slot alone: ROUND.json holds a claim from 2026-12-06T00:22Z and HEAD is that claim
+  commit, so the slot is held by a live run, not a dead one. No `--release-fixer --force`.
+* Did not run `round.py --reopen`: the phase is `fix`, not a finished phase with failing documents.
+* Recorded this pass in BLOCKERS.md.

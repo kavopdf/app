@@ -1402,3 +1402,42 @@ is recorded here rather than papered over.
 
 **What would overturn this entry.** A watchdog pass that finds `cron` in its tool list, or a stopped
 stage in `health.py --stalled`.
+
+## 2026-12-06 06:05 IST watchdog - nothing stopped, cron tool still absent
+
+Nothing is stopped. `health.py --stalled` exits 0: measure-google done (244 of 244, 16.9 h), matrix done
+(244 of 244, 242 on the engine in the tree, 12.3 h), classify superseded (12.0 h), fix moving (1
+attempt in 3 h, 2.2 h), txt moving (231 clean, 13 failing, 3.8 h). `round.py --phase` is `fix`. No stage
+to move, so nothing was paused, recreated or released.
+
+**No cron tool on this watchdog, third pass in a row.** `tool_search` for cron list/create/pause/resume
+returns no cron operation, so `cron(action="list")` cannot be called. No cron was listed, paused,
+resumed, deleted or created this pass, and none is claimed to have been. The calls that would be made,
+with the ids from the brief, stand as recorded in the 2026-12-06 00:06 entry above:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10
+    cron(action="runs", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")   # gverify :20
+
+The consequence is unchanged: a cron that is enabled but not firing, or one left paused, is invisible to
+health.py and cannot be repaired from this agent. This is a missing tool, not a decision for a person.
+
+**What was checked that needs no cron tool:**
+
+* `round.py --reopen` not applicable - the phase is `fix`, not done with documents still failing.
+* No slot held by a dead run. `fixer_started` in ROUND.json is 2026-12-06T00:22Z, a fresh claim with
+  HEAD at "claim: fixer takes the slot", so `--release-fixer --force` was not run and the slot was left
+  to the run that holds it.
+* `progress.py` appended today's row (the committed table ended at 2026-12-05) and it was committed.
+
+**Trend, this pass.** `.docx open` 134 -> 134 (no change, second flat row), `txt failing` 16 -> 13,
+`google` scored 236 -> 236 and `google clean` 71 -> 71. The row moved, so the "running and producing
+nothing" signal does not fire.
+
+**Note on the 03:08 entry.** It said today's PROGRESS row already existed and was committed at 16
+failing; the committed table in fact ended at 2026-12-05. The row for 2026-12-06 did not exist and has
+now been written from live data. Nothing is edited in a past row.
+
+**What would overturn this entry.** A pass that finds `cron` in its tool list, or a stopped stage in
+`health.py --stalled`.
