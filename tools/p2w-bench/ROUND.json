@@ -1,11 +1,11 @@
 {
   "baseline_started": 0,
   "classifier_started": 0,
-  "fixer_doing": "relay: committing the finding, then the attempt",
+  "fixer_doing": "corpus-slice: 130 of 146 converted",
   "fixer_doing_since": 1796538810.1138246,
   "fixer_engine_at_claim": "99f7086",
   "fixer_last_beat": 1796538810.1138256,
-  "fixer_started": 1796538883.1203012,
+  "fixer_started": 1796539172.550581,
   "history": [
     {
       "at": "2026-12-04 22:08",
