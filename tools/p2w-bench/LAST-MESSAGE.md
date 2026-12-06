@@ -193,14 +193,33 @@ The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 | `report-2col-table-spanning-both-columns` | 22.58 | 1.18 | -21.40 | **CLEAN** 47/47 - not a regression |
 | `71_invoice_space_aligned_no_rules` | 26.88 | 14.32 | -12.56 | **CLEAN** 42/42 - not a regression |
 
-## The agent count, stated plainly
+## The agents, and what they landed
 
-One research agent was deployed and it returned (root cause of `table-with-no-header-row`: the
-class has **one** member, it is already **47/47 CLEAN** on this engine, and the rung change that
-would restore its share5 costs **5** Google-clean documents - so it is not work). It ran inside
-the turn rather than in the background, so the release gate counts it as zero. A second agent was
-not deployed: the slot's remaining time went to the .txt measurement, and inventing a second
-question to satisfy a count would have been padding.
+Two read-only agents ran inside the turn. Neither is counted by the release gate, and both
+returned something the next run can use:
+
+**Agent 1 - the head "regression" is not one.** `table-with-no-header-row` has **one** member,
+it is the document itself, and `benchmarks/gverify/table-with-no-header-row.json` records it
+**47/47 CLEAN** on this engine. The +45.97 is a `[regression-proxy]`, pending item 40, not
+work. Of the 84 share5 regressions, **53 are proxies and 31 are real**. The rung change that
+would restore its share5 (`ROW_RUNG_UNDER_TW = 10 -> 0`) restores **35** documents to baseline
+and costs **5 Google-clean ones** - it is not landable, and it is the same trade the last two
+runs refused. There is **no table-header logic in the engine at all**: `tblHeader` appears
+**0** times, `Table.header` is a row-COUNT test, and the displacement is
+`pointKey()` rounding 18.40 pt row edges to whole points plus the 350/370 tw rung rendering at
+17.48/18.98 pt - **+0.58 pt a row, 5.81 pt by the foot**.
+
+**Agent 2 - the four Indic .txt failures are the source side too.** It rebuilt the engine and
+reproduced all four scores exactly (tamil 60.5, malayalam 65.5). In tamil, kannada and
+malayalam the .txt character multiset **equals** the page's - 0 missing, 0 extra - and bengali
+reads `ছোট` correctly where the source reads `ছছোট`. One to five invented source characters
+break t01's lost-word cap at `verify_txt.py:1790-1793`, so every boundary disagreement is
+charged. The mechanism is PyMuPDF emitting `/ActualText` **plus** the `/ToUnicode` decode;
+`glyph_truth()` never reads `/ActualText`. In-corpus control: `script-telugu-03` carries the
+same writer cluster-splits and scores **100.0**.
+
+Together the two agents name **9 of the 13 .txt failures** and both fixes sit on the source side
+of one function.
 
 ## Next run
 
