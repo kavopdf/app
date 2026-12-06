@@ -318,7 +318,7 @@
   "why": "3 attempts spent. Proof: the five changes are right about the gutter and the indent, but a reorder splits every line that SPANS the gutter, and the shipped txt-gate baseline is stale so it cannot judge. Next: exclude spanning lines from both sides."
  },
  "TXT_DRAWN_MARKS": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -339,7 +339,8 @@
     "reason": "tick = stroked small path inside a stroked 6..12pt square. TxtWriter.Marks walks each page, Ticks pairs mark->square and writes one X at the box column on its baseline; unticked squares write nothing. Discriminators: mark stroke-aspect<=0.75, <=6x6, stroked, neighbour<=6 (kills QR/seal). 391: 0/8 -> 8/8 answers; 318: 'Served in person' -> 'Served in person X'. 2 of 244 .txt change, 0 regress, 0 docx bytes (TxtWriter-only; scope.py says txt). t12 refused it on the invented X; fixed with _drawn_mark_budget (small stroked marks the page drew) which can only lower the count: 391 budget 16/needs 8, 318 1/1, every other document 0. Full restamp: 221/244 clean (was 219).",
     "total": 244
    }
-  ]
+  ],
+  "last_attempt": "2026-12-06T14:07Z"
  },
  "TXT_INDIC_CLUSTER_SPLIT": {
   "attempts": 1,
@@ -642,8 +643,11 @@
   "state": "open"
  },
  "t17_token_split": {
-  "attempts": 2,
-  "last_attempt": "2026-12-06T12:07Z",
-  "state": "open"
+  "attempts": 3,
+  "closed_at": "2026-12-06T14:43Z",
+  "closed_by": "TxtWriter.mergeBareDelims() - commit 06dec; structure t17 3 -> 0, 0 newly failing",
+  "last_attempt": "2026-12-06T14:07Z",
+  "state": "closed",
+  "why": "CLOSED, not skipped: attempt 3 succeeded. TxtWriter.mergeBareDelims() welds a lone /:-., back onto a line ending in a letter or digit. Structure t17 3 -> 0, corpus 29 -> 27 fail, 0 newly failing on verify_txt."
  }
 }

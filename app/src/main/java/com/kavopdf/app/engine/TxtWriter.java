@@ -235,9 +235,9 @@ public final class TxtWriter {
                     + pushed.worst + " columns, because the cell before them is longer in"
                     + " characters than the column it was drawn in");
         }
-        String clean = sb.toString()
+        String clean = mergeBareDelims(sb.toString()
                 .replaceAll("[\\u0000-\\u0008\\u000B\\u000E-\\u001F]", " ")
-                .replace("\t", "    ");
+                .replace("\t", "    "));
         // java.nio.file.Files.write is API 26 and minSdk is 24, so the bytes go through a
         // FileOutputStream: on Android 7.0/7.1 the nio call threw NoClassDefFoundError and
         // PDF-to-text failed on every document.
@@ -245,6 +245,53 @@ public final class TxtWriter {
         try (java.io.OutputStream fos = new java.io.FileOutputStream(out)) {
             fos.write(bytes);
         }
+    }
+
+    /** The punctuation a token can be cut on, when the cut leaves the mark alone on a line. */
+    private static final String BARE_DELIMS = "/:-.,";
+
+    /**
+     * A TOKEN THE WRITER SPLIT ACROSS LINES IS PUT BACK TOGETHER.
+     *
+     * <p>Measured 06 Dec on three documents, each failing t17_token_split on nothing else:
+     *
+     * <pre>
+     *   78_mixed_english_devanagari_line   line 16 is ":"    (was "Amount paid" / ":" / "Rs")
+     *   77_arabic_rtl_document             line  3 is "/"    (was "2025 08" / "/" / "ME/INV/")
+     *   script-mixed-indian-07             lines 2 and 4 are "-" and "/"  (was "Multi" / "-" / "script")
+     * </pre>
+     *
+     * <p>The page drew one token. The writer put the delimiter on a line of its own because the
+     * delimiter's own x lands one line's worth away from the word it belongs to - a colon drawn
+     * in the middle of a label/value form, a slash in an invoice number, a hyphen between two
+     * halves of a word. A line that holds nothing but a delimiter is not a line the page drew;
+     * it is a token that lost its left half.
+     *
+     * <p>THE RULE IS NARROW ON PURPOSE. The line must hold exactly one character, that character
+     * must be one of {@link #BARE_DELIMS}, and the line before it must END IN A LETTER OR A
+     * DIGIT. A delimiter after a space is a table cell that really is just a dash, and it is
+     * left alone. Merging appends the character and nothing else - no space is inserted,
+     * because the page drew no space there.
+     */
+    static String mergeBareDelims(String text) {
+        String[] lines = text.split("\n", -1);
+        StringBuilder out = new StringBuilder(text.length());
+        for (int i = 0; i < lines.length; i++) {
+            String line = lines[i];
+            String t = line.trim();
+            if (i > 0 && t.length() == 1 && BARE_DELIMS.indexOf(t.charAt(0)) >= 0) {
+                int prevEnd = out.length() - 1;          // the '\n' written after the previous line
+                if (prevEnd > 0 && Character.isLetterOrDigit(out.charAt(prevEnd - 1))) {
+                    out.setLength(prevEnd);              // drop that newline, weld the mark on
+                    out.append(t.charAt(0));
+                    if (i < lines.length - 1) out.append('\n');
+                    continue;
+                }
+            }
+            out.append(line);
+            if (i < lines.length - 1) out.append('\n');
+        }
+        return out.toString();
     }
 
     /** A paragraph, or the part of one that belongs to one column, written as a unit.
