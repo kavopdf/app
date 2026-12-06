@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 11:33 → running IST · 33 min**
+**06 Dec 2026 · slot 11:33 → running IST · 1h 23m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -23,7 +23,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1 |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  231 clean of 244 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  228 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
@@ -34,7 +34,7 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (87 still open), not a new class |
+| Working on | `18_displacement` - taken from the pending list (50 still open), not a new class |
 
 ## What was tried
 
@@ -43,6 +43,10 @@
 | 12:04 | **reverted** | 0/None | page-baseline arm for one-paragraph cells: price-list 27.89->2.69 (-25.20) but marksheet 10.71->18.42 (+7.71) - the same trade as the 05 Dec tail patch, so placement is not a third lever; engine rever |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > **The arm was a real third idea and the measurement killed it, which is the point of the slot.**
 >
@@ -68,9 +72,8 @@
 > `ebbffd9f8191d9ca` and `regress.py --check` passes. The finding is committed with both measurements and the
 > blast radius (48 of 105 scanned documents fire the branch, 19 in every cell), so the next run does not have
 > to re-derive the trade or the population.
-
-### The run before this one said
-
+>
+>
 > **The 15 Nov regression has a cause, and it is one constant - but the fix it wants is a trade, not a win, so it was not landed.**
 >
 > The baseline was reproduced before anything was blamed on it. The engine at `b9919e00` (16 Nov, the
@@ -207,19 +210,19 @@
 > Accounts share 13% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 16% of their significant words - a different account (the cut is 50%).
-
-Accounts share 12% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 12% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.5 h ago** |
+| Measured | **2.4 h ago** |
 | Scored | **244** of 244 |
-| Clean - every applicable check passes | **231** (94.7%) |
-| Failing at least one check | **13** |
+| Clean - every applicable check passes | **228** (93.4%) |
+| Failing at least one check | **16** |
 | Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t07_symbol_counts` - 9 documents |
+| Most common failure | `t07_symbol_counts` - 12 documents |
 
 ## Subagents
 
@@ -231,11 +234,11 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 11:33 → running · 33 min |
+| Slot window | 11:33 → running · 1h 23m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 28 |
-| Longest silence | **25.6 min** — from 11:33:26, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
+| Longest silence | **45.2 min** — from 12:09:42, after `lastmessage.py: running a tool for its numbers` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -272,42 +275,118 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
-## The arm this run measured, in numbers
+# FIXER REPORT - 06 Dec 2026, slot 12:10-13:30 IST
 
-The one structural idea neither of the previous two runs had tried: `DocxWriter` already knows the page's
-own baseline (`cellBaseY = yOf(t,r,c)`) and already uses it - **but only for cells with two or more
-paragraphs**. The one-paragraph path, which is exactly where the tail patch fires, ignores it and pays the
-whole shortfall as `w:before`, putting the text at the foot of the row. The arm gave the one-paragraph path
-the sibling branch's own expression, unchanged. It compiled (`engine built - ConvertAll ready (39s)`).
+## The queue item I worked, and the state of the four I was handed
 
-HEAD was measured in this run from the corpus `pod-prep` had just converted on the same engine, so before
-and after share one instrument.
+The handoff's four queue items were **already in the tree**. I measured that before touching
+anything, and it changes what this run had to do:
 
-| document | HEAD share5 / median / max | this arm | 05 Dec tail patch |
-|:--|--:|--:|--:|
-| `price-list-2col-dense-right-aligned` | 27.89 / 2.40 / 8.64 | **2.69 / 0.96 / 7.20** (-25.20) | 2.69 / 0.96 / 7.20 |
-| `marksheet-subject-left-marks-right` | 10.71 / 1.92 / 7.68 | **18.42 / 2.40 / 8.16** (+7.71) | 17.93 |
+| queue item | handoff says | measured on the tree at HEAD |
+|---|---|---|
+| 1. land the column fix | "finished, waiting to land" | **already landed**, in a different form: `627669db` "two-column reorder, with a third-column guard". `journal-2col-with-footnotes` indents are 9,9,9,9,9,9 (was 9,57,9,57). `09_stamp_font_not_embedded` still 8,8,...,27,54,54,28,8,8 - not split. `361_product_catalogue_grid` still a grid. |
+| 2. word placement | "two blockers, one-line fixes" | measured dead by the 06 Dec run: `dfad34fd` "both blockers fixed and measured - **0 checks move**, not landed". |
+| 3. drawn marks | "8 ticked answers lost" | **already landed**: `8c2eef47`. `391_survey_questionnaire_grid.txt` carries all eight ticks as `X` at their own columns. |
+| 4. comic labels | "depends on #3" | not started; #3 is landed so it is unblocked. Not reached this slot. |
 
-HEAD reproduces the stored table to the decimal on both, so the deltas belong to the diff.
+The five-change column patch in `FINDINGS/TXT-COLUMN-REORDER-FIXED-05DEC-agent.patch` does **not
+apply** to HEAD any more (`git apply --check` fails at TxtWriter.java:517): the four functions it
+adds - `leftLineCount`, `rightIsProse`, the modal edge, the floor of 10 - are all already in the
+file from `627669db`. Re-landing it would duplicate landed code.
 
-**The arm is the same lever, not a third one.** It buys exactly what the tail patch buys on the same
-document by the same amount, and pays the same price where the tail patch broke one. Two mechanisms, one
-trade.
+## The row I actually worked: TXT_INDIC_CLUSTER_SPLIT
 
-Why: `yOf` returns **exactly 0.800 of the row's edge span** on **930 of 1,214** cells that carry the field -
-**76.6 %** - and 0.8 is `LINE_BASE`. The guard `wantPt >= LINE_BASE * cellSz` cannot tell the page's
-measurement from the writer's own default. Both documents that decide the trade sit at 0.800 and move in
-opposite directions. The 24 other ratios in the store (0.3125, 0.7, 0.5641, ...) are the cells where the
-page was actually measured.
+Chosen because it was the one open class with a written, unlanded mechanism, and because the
+structure census pointed at it: **33 of 244** documents fail a structure check, of which
+**t17_token_split is 5** - and four of those five are Indic or Arabic.
 
-Blast radius, from the engine's own `-Dp2w.rowChgDbg=1` dump (10,069 cells, 105 documents): the branch
-fires on **every** cell of **19** documents, on **some** cells of **29**, and never on **57**. 48 of the
-105 scanned are touched by any change here - a two-document probe refutes an arm, it can never land one.
+### The open question from 04 Dec, answered
 
-Not done, plainly: no Google render (both measurements are the LibreOffice pixel proxy, which is enough to
-refuse the change and cannot show a win); no corpus pass, so nothing landed - rule 3 refuses `marksheet` at
-+7.71 and the engine is back on `ebbffd9f8191d9ca` with `regress.py --check` passing. One agent was deployed (recorded in `HANDOFF.json`) and returned `partial`: the 14-row structural table and
-the negative result, no corpus count. Its raw dumps were reduced here into the blast-radius numbers above.
-A second was not started - an unattended run has no one to answer a later result, and the first had already
-used the window.
+That run ended naming one decisive step: dump the `Result` and read whether the two fragments are one
+`Para` with two `lineY` entries or two `Para`s. Done - `tools/engine-verify/Probe.java`:
+
+```
+para 2  top=97.00079  left=51.1        lines=1  L0 x=51.1       |பள்|
+para 3  top=97.00079  left=74.783005   lines=1  L0 x=74.783005  |ளி விழா அறிக்கை|
+```
+
+**Two Paras, one line each, the same y.** So the 04 Dec conclusion -
+"the break is downstream of `toLines`, in TxtWriter" - is wrong, and `toLines` is back in play.
+
+### Three attempts, each built and measured
+
+**ATTEMPT 1** - the recorded patch as written (`ref = anchor` **and** `gAdvances &&` on the cut).
+Whole corpus converted and measured against HEAD with `gate_metrics`, 244 of 244 both sides.
+The word split is fixed: para 2 becomes one line `பள்ளி விழா அறிக்கை`, `சென்னை` rejoins.
+**GATE: FAIL** on row integrity:
+`script-bengali-02` 10/14 -> 7/14 intact (3 rows merged), `script-gujarati-04` 15/26 -> 14/26.
+What it proved: refusing to cut **at** a zero-advance glyph welds real row boundaries.
+
+**ATTEMPT 2** - one line removed (`gAdvances &&`); `ref = anchor` kept, so the phantom gap is still
+measured from the last glyph that advanced the pen. **GATE: PASS**, 244 against 244:
+
+```
+IMPROVED: 1   script-tamil-01   rows_intact 11 -> 12
+worse = 0     better = 1      same = 243   (per-document rows_intact)
+structure checks: 33 failing -> 32 failing   (244 measured, 4 checks)
+```
+
+**ATTEMPT 3** - no space before a combining mark, by Unicode class rather than geometry
+(`NON_SPACING_MARK` / `ENCLOSING_MARK` / `COMBINING_SPACING_MARK`). Built, converted 6 Indic docs.
+**NO EFFECT**: `சென ்னை` byte-identical. So the space in front of a Tamil virama is written by a
+different path than the one patched, and the guard was reverted rather than landed as a no-op.
+
+**Not committed**: `PdfToWord.toLines` feeds the `.docx` as well as the `.txt`, so the change needs
+the docx rescore (`score-slice.py`, 33 of 243 in one 290 s slice -> ~35 min for the rest). This slot
+had 32 minutes left when attempt 2 passed. Landing it unmeasured is exactly what the gate refuses.
+The patch and the full record are committed at
+`FINDINGS/TXT-INDIC-CLUSTER-SPLIT-ATTEMPT2-PASSES-THE-TXT-GATE-06DEC-fixer.md` / `.patch`, and the
+four steps that land it are written there in order.
+
+## Numbers for this slot
+
+```
+queue items worked                1   (TXT_INDIC_CLUSTER_SPLIT)
+pending rows closed               0
+attempts made                     3   on TXT_INDIC_CLUSTER_SPLIT (1 refuted, 1 gate-PASS not landed, 1 no-op)
+items skipped                     0
+pending rows remaining           51   (8 unlanded-finding, 31 [regression], 8 [page-count], rest)
+documents moved (txt, measured)   1   better: script-tamil-01 rows 11 -> 12;  0 worse
+structure count                  33 -> 32 fail of 244  (STRUCTURE-LAST.json at slot open: fail 33,
+                                 measured 244; t15 22, t16 7, t17 5, t18 2)
+txt gate on the shipped tree     PASS - nothing got worse in the .txt, table matches engine ebbffd9f
+```
+
+## Stage 0 - per-document share5 against RANKING-BASELINE.csv
+
+243 documents compared: **56 better, 103 same, 84 worse**. Mean share5 **6.71 -> 7.65 (+14.01 %)**.
+
+Worst movers, and why they are not this run's work:
+
+```
+table-with-no-header-row              0.61 -> 46.58   one commit 8fb4f503 (ROW_RUNG_UNDER_TW=10);
+                                                    Google 47/47 on this engine - a regression-proxy row
+boq-tender-bill-of-quantities          7.10 -> 41.48   table row rung
+very-long-single-column-table          6.87 -> 38.84   table row rung
+balance-sheet-and-profit-loss          6.20 -> 36.69   table row rung
+price-list-2col-dense-right-aligned    2.69 -> 27.89   table row rung
+table-across-page-break-repeated-header 9.41 -> 33.52  table row rung
+```
+
+Best movers: `415_inline_images` 89.04 -> 0.00, `411_nested_xobject_transforms` 31.05 -> 0.00,
+`itr-computation-with-slab-table` 68.82 -> 38.48.
+
+The 84 worse are concentrated on the row rung, which `pending.py` already files as
+`regression-proxy` where Google disagrees with LibreOffice. Reverting the rung to buy share5 would
+trade a Google-clean document for a LibreOffice number - the trade is measured and refused.
+
+## What I did not do, and why
+
+- **No sub-agent was deployed.** The relay run this morning recorded the blocker - a second agent
+  cannot be deployed from an unattended cron run - and with 12 minutes left a background result
+  would not have arrived. Not started rather than started and abandoned.
+- **Items 1 and 3 of the queue**: not re-landed, because they are already in the tree. Re-applying
+  a patch whose functions already exist is how a landed fix gets reverted.
+- **`regress.py --check`**: PASS on the tree as committed. The `lo-leg` and `google-leg` both report
+  BLIND (no Google result newer than the engine source; 244 rows on other engines) - that is a
+  standing condition, not this slot's doing, and it is reported here rather than papered over.
