@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-06 15:57
+# Fixer report - 2026-12-06 17:17
 
 ```
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 15:57 → running IST · 25 min**
+**06 Dec 2026 · slot 17:17 → running IST · 5 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -26,7 +26,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries stagA-02, pendB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 6.8 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  231 clean of 244 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  224 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
@@ -37,80 +37,37 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (50 still open), not a new class |
+| Working on | `-` - taken from the pending list (59 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
->
->
-> Nothing moved because the change this run was told to make does not exist, and I measured that rather than
-> assuming it.
->
-> `pending.py` item 3 and the 06:56 finding both prescribed the same third attempt: take the whole-row-charge
-> patch and add a guard so it stops firing where it breaks six documents - "refuse to fire when the cell is
-> the LAST row's content or when `deficitTw` is more than half `rowHeightTw`". I built that guard and measured
-> it on exactly the six documents the corpus pass says it breaks.
->
-> The control came first, and it reproduced the published numbers to the decimal (10.71 -> 17.93, 5.29 ->
-> 9.60, 2.45 -> 4.04, 2.38 -> 3.81, 14.34 -> 15.14, 51.25 -> 51.95), so the instrument is the one that
-> produced the corpus pass and the comparison is real.
->
-> With the guard: 17.93 -> 16.80, 9.60 -> 9.31, 4.04 -> **4.11 (worse)**, 3.81 -> 3.62, 15.14 -> 15.14,
-> 51.95 -> 51.95. All six still regress. `purchase-order` and `600_reviewed_invoice_with_annotations` did not
-> move at all, because they never fired on a last row. The second half of the prescription - a deficit above
-> half the row - cannot fire: the branch already carries `deficitTw * 4 <= rowHeightTw`, so a deficit above a
-> quarter never reaches it.
->
-> I then instrumented the fire condition and printed every cell it fires on, for the six broken documents and
-> for the two largest winners. The distributions are the same. Median shortfall 0.19 of the row on both sides,
-> median `w:before` 0.77 of the row on both sides, one paragraph per cell on both sides, last-row cells a
-> minority on both sides (17 of 141 fires broken, 11 of 410 fixed). There is no threshold on any number that
-> branch can see that separates +25.20 from +7.22.
->
-> So the honest answer to "why did nothing move" is that the direction is closed: the discriminator is not in
-> the fire condition, it is downstream of it, and a fourth attempt built on a guard there would be refuted the
-> same way. That is written up in
-> `FINDINGS/18-WHOLE-ROW-CHARGE-FIRE-CONDITION-HAS-NO-DISCRIMINATOR-06DEC-fixer.md` with the three candidates
-> that are actually downstream - the row's `w:trHeight` rule, the row's position at a page foot, and the one
-> line in the diff that changes `lastRowContentTw`, a decision input rather than the XML.
->
-> And the second answer: even a working patch could not have landed this slot. `measure_gate.py` prints NOT
-> READY on a tree whose engine has moved, and closing that is a 43-minute `score-slice.py` pass against ~30
-> minutes left after the claim, the pod-prep corpus fill and the gate. A run that had started the corpus pass
-> instead of the guard test would have ended with the same zero and no evidence.
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5.8 h ago** |
+| Measured | **6.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
-| Clean - every applicable check passes | **231** (94.7%) |
-| Failing at least one check | **13** |
+| Clean - every applicable check passes | **224** (91.8%) |
+| Failing at least one check | **20** |
 | Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t07_symbol_counts` - 9 documents |
+| Most common failure | `t01_word_accuracy` - 15 documents |
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `stagA-02` | per-document share5 diff vs 15 Nov baseline: 84 wors | 16:21 | - | - |
-| `pendB-01` | audit of all 48 pending rows: 14 closable by existin | 16:21 | - | - |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 15:57 → running · 25 min |
+| Slot window | 17:17 → running · 5 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 31 |
-| Longest silence | **6.5 min** — from 16:02:54, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
+| Tool beats | 8 |
+| Longest silence | **2.5 min** — from 17:19:28, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -118,10 +75,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `####` |
-| build - compiling the engine | **6 min** | `######` |
-| fix - diagnose and change the engine | **6 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `######` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#############` |
+| build - compiling the engine | **1 min** | `#########` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -134,7 +89,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 49 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 50 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
