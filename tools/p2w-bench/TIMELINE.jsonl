@@ -8022,3 +8022,8 @@
 {"t": 1796545785.1613798, "ist": "13:59:45", "ev": "beat", "d": "corpus-slice: 70 of 81 converted"}
 {"t": 1796545785.5738113, "ist": "13:59:45", "ev": "beat", "d": "corpus-slice: 80 of 81 converted"}
 {"t": 1796545786.0142066, "ist": "13:59:46", "ev": "beat", "d": "corpus-slice: 81 of 81 converted"}
+{"t": 1796545975.9364817, "ist": "14:02:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796546011.6516967, "ist": "14:03:31", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1796546011.7740378, "ist": "14:03:31", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796546011.884121, "ist": "14:03:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796546017.9911866, "ist": "14:03:37", "ev": "killed", "d": "dead claim cleared by force release"}
