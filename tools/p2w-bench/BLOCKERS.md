@@ -1,3 +1,7 @@
+| date | what I was doing | the obstacle | unresolved |
+|---|---|---|---|
+| 2026-12-06 | deploying the two agents the brief asks for, in this run's first ten minutes | a sub-agent from an unattended cron run starts with an empty list of prerequisites - its own `/scratch/work` has no corpus, no JDK and no compiled engine, and `pod-prep.sh` is a multi-minute build it would repeat before it could measure one document; and `delegate_task` on a scheduled run blocks the parent turn (27, 38.7, 30.6 and 49 min held across four runs), which is the corpus pass this slot needed | yes |
+
 # 06 Dec, relay 02:56 - THE .DOCX LEG HAS TWO REFUSALS; ONE WAS WRONG AND IS FIXED, THE OTHER IS 43 MINUTES OF MEASUREMENT
 
 **Fixed this slot.** `regress.py` refused every `need_docx` commit at the google-safe leg, on a spread
