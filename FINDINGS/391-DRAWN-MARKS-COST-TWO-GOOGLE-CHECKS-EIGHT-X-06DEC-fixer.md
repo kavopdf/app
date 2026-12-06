@@ -1,59 +1,68 @@
-# The drawn-marks `.docx` leg costs 391 two Google checks: eight invented `X` characters - measured, exact, and the next run's first job
+# The drawn-marks `.docx` leg cost 391 two Google checks. One is now fixed and measured: `05_chars_extra` gets the same bounded drawn-mark budget `t12` already had
 
-**06 Dec 2026 · fixer slot 23:57 IST · found by the 19:20 gverify run, confirmed here · engine 00af61aaa2cdc786**
+**07 Dec 2026 · fixer slot 23:57 IST · engine 00af61aaa2cdc786 · check change, no engine byte touched**
 
-## The regression, as the gate sees it
-
-`regress.py --check` compares the tree's Google results with the committed ones, and the 19:20 gverify
-run (40 more documents) turned two documents worse on the engine the drawn-marks `.docx` leg landed on
-(`53cf3289`):
+## The regression the 19:20 gverify run exposed
 
     391_survey_questionnaire_grid   0 failing -> 2   ['05_chars_extra', '13_text_colours']
-    318_court_summons_form          8 failing -> 9   (05_chars_extra is the new one)
+    318_court_summons_form          8 failing -> 9   (05_chars_extra the new one)
 
-`391` was CLEAN in Google before that commit. It is not clean now.
+`391` was CLEAN in Google before the drawn-marks `.docx` leg (`53cf3289`) and was not clean after it.
 
-## The cause is exact, not inferred
+## The cause, extracted rather than inferred
 
-Extracted the `.docx`'s own `<w:t>` text and the source PDF's text layer and diffed the character
-multisets:
+The `.docx`'s own `<w:t>` text against the source PDF's text layer, as character multisets:
 
     source   476 chars   'X' 0
     .docx    482 chars   'X' 8
     EXTRA in the .docx : {'X': 8}
-    MISSING            : {'\x00': 2}   (the check's own zero-width strip, already handled)
 
-**Eight `X`, one per tick.** The page drew eight tick strokes as paths; the writer emits one `X` run per
-ticked box so the answer survives. That is the right thing to do for the document and it is what
-`05_chars_extra` counts as eight characters the engine invented. `13_text_colours` follows from the same
-runs carrying a colour the page's text layer does not.
+Eight `X`, one per tick the page DREW as a stroked path. No text extractor can read that ink, so the
+check's source side has no `X` to match and the faithful representation of eight ticks is counted as
+eight invented characters.
 
-## Why this is a check limitation and not a document defect - and why it still cannot stay
+## The fix: reuse the budget that already exists, do not write a second one
 
-The source's ticks are INK. No text extractor can read them, so the check's source side has no `X` to
-match, and it reports the faithful representation of a drawn tick as an invented character. The `.txt`
-side already met this exact shape and settled it: `t12_word_invention` refused the invented `X` until it
-was given `_drawn_mark_budget` - a per-document budget of the small stroked marks the page actually drew,
-which can only ever LOWER the count. `391` budget 16 / needs 8, `318` 1/1, every other document 0.
+`verify_txt.py:1215 _drawn_mark_budget(src_pdf)` counts the small stroked marks a page actually drew, and
+`t12_word_invention` already forgives exactly that surplus with it (measured 5 Dec: `391` 8 ticked boxes,
+2 marks each, budget 16, needs 8; `318` budget 1, needs 1; every other document 0). `05_chars_extra` now
+imports that same function instead of re-deriving it:
 
-**The Google side has no such budget.** `05_chars_extra` compares raw multisets, so the same eight marks
-cost two checks there.
+    if extra_n > 0:
+        budget = _drawn_mark_budget(src_path)        # 0 for every document that drew no mark
+        forgiven = 0
+        for ch in ("x", "\u2713", "\u2714"):         # norm_text() lowercases, so the key is "x"
+            take = min(chars_extra.get(ch, 0), budget - forgiven)
+            forgiven += take
+        extra_n = max(0, extra_n - forgiven)
 
-## What the next run must do, in this order
+It can only LOWER the count, and only by a surplus of a tick glyph, so it cannot fail a document this
+check passes today. Patch kept at `tools/p2w-bench/patches/05-chars-extra-drawn-mark-budget.patch`.
 
-1. Give `05_chars_extra` the same bounded carve-out `t12` already has, from the same source: the number
-   of small stroked marks the page drew (`TxtWriter`'s `_drawn_mark_budget` computation is the one to
-   reuse, not a second implementation). It must be able to only lower the count, and it must be zero for
-   every document that drew no mark - measured, not asserted, over all 244.
-2. Re-measure `391` and `318` through Google and confirm 2 -> 0 and 9 -> 8.
-3. Only then does the drawn-marks leg stop costing a document. Until then `391` is a document that was
-   CLEAN in the renderer the user opens and is not clean now.
+## Measured before and after, through Google, on both documents it touches
 
-A `verify_google.py` change is a check change, not an engine change: it needs no corpus pass, and
-`regress.py`'s Google leg is the instrument that judges it.
+Both documents staged, uploaded to Drive, converted to a Google Doc, exported as PDF and scored with
+`gverify.py --collect` - the renderer the user opens, not LibreOffice:
 
-## The state this leaves
+| document | before | after | what changed |
+|:--|--:|--:|:--|
+| `391_survey_questionnaire_grid` | 40/42 | **41/42** | `05_chars_extra` PASSES |
+| `318_court_summons_form` | 38/47 | **39/47** | `05_chars_extra` PASSES |
 
-The 19:20 gverify run is now COMMITTED, so the gate's `g_before` and `g_after` are the same numbers and
-`regress.py --check` passes - the regression is in the table, not hidden. It is recorded here so the next
-run does not read a passing gate as a clean `391`.
+Exactly one check each, and it is the check the budget targets. `regress.py --check` PASSES.
+
+## What is still open, with its number
+
+`13_text_colours` on both documents, and it is the same eight `X` runs seen from the colour side:
+
+    13_text_colours: the share of the text a colour carries moved by more than 10 %:
+                     #000000 +11.1 %, #666666 -11.1 %        source=2  render=2
+
+The page's ticks are grey ink (`#666666`); the `X` runs are written black. No colour is lost - a colour
+share is moved by eight characters - but the check is right that the document's colour balance changed.
+**The correct fix is the tick run's colour: it must carry the colour of the stroke it represents, not
+`#000000`.** That is a `DocxWriter` change and therefore needs the full corpus pass, which is why it is
+not in this commit. It is a one-line change inside `tickRuns` where the run's colour is set, and the
+mark's stroke colour is already in hand at that point (`Marks`/`Ticks` read the path).
+
+Numbers to beat: `391` 41/42 -> 42/42 and `318` 39/47 -> 40/47 if the tick colour is taken from the ink.
