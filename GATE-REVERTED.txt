@@ -1,6 +1,6 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 71994b4c gverify: 19 LibreOffice rows re-measured on the engine in the tree
-date:   2026-12-06T19:29Z
+commit: 1f0de3ba matrix: 203 of 236 pairs on engine 00af61a, capability table regenerated
+date:   2026-12-06T20:45Z
 
   engine fingerprint : a78223937c735413
   scope of the change: docx   (scope.py: scope: docx)
@@ -14,7 +14,7 @@ date:   2026-12-06T19:29Z
 
   w:spacing-letter           27      406
   w:before-after-pagebreak       23      357
-  05_round_company_seal_curved_text: w:before-any 143 now, the mark has 81 for this document
+  eq-display-02: w:before-any 50 now, the mark has 45 for this document
   legal-pleading-us-02: w:before-any 76 now, the mark has 74 for this document
   REFUSED. This commit would land a regression or an unmeasured engine.
   There is no override. Fix the change or revert it.

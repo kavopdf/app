@@ -2,40 +2,40 @@
 
 Same source PDF, same instrument. Only the renderer differs.
 
-    LibreOffice : 103 of 236 pass every check offered
+    LibreOffice : 97 of 236 pass every check offered
     Google Docs : 62 of 236 pass every check offered
 
 ## Which engine each half was measured on
 
     engine in the tree : 00af61aaa2cdc786
     Google on it       : 236 of 236 pairs
-    LibreOffice on it  : 41 of 236 pairs
+    LibreOffice on it  : 203 of 236 pairs
 
 A pair whose two halves were measured on two engines is not a pair: the LibreOffice
 column describes the .docx an older engine wrote. Read a row as a construct Google
-drops only for the 41 pairs where both halves are on the engine above.
+drops only for the 203 pairs where both halves are on the engine above.
 
 ## Where they disagree
 
 | check | LibreOffice fails | Google fails | who is stricter |
 |---|---:|---:|---|
 | `04_chars_missing` | 5 | 66 | **Google** |
-| `13_text_colours` | 1 | 41 | **Google** |
 | `45_char_accuracy` | 2 | 41 | **Google** |
+| `13_text_colours` | 7 | 41 | **Google** |
 | `17_matched_runs` | 9 | 41 | **Google** |
 | `18_displacement` | 95 | 119 | **Google** |
 | `44_header_footer` | 1 | 22 | **Google** |
 | `59_shape_anchor` | 36 | 55 | **Google** |
 | `60_text_column_right_edge` | 23 | 42 | **Google** |
 | `27_text_off_page` | 2 | 19 | **Google** |
-| `05_chars_extra` | 8 | 22 | **Google** |
 | `47_margins` | 28 | 41 | **Google** |
-| `28_clipped_at_edge` | 0 | 8 | **Google** |
+| `05_chars_extra` | 13 | 20 | **Google** |
 | `26_text_overlap` | 9 | 16 | **Google** |
 | `43_within_10pt_x` | 17 | 23 | **Google** |
 | `10_font_sizes` | 2 | 8 | **Google** |
 | `23_line_pitch` | 1 | 6 | **Google** |
 | `46_text_crossing_rule` | 1 | 6 | **Google** |
+| `28_clipped_at_edge` | 5 | 8 | **Google** |
 | `25_invisible_text` | 1 | 4 | **Google** |
 | `38_list_markers` | 2 | 4 | **Google** |
 | `31_pages_lost_their_text` | 0 | 1 | **Google** |
@@ -59,7 +59,6 @@ drops only for the 41 pairs where both halves are on the engine above.
 
 ## Constructs LibreOffice honours and Google does not
 
-* `28_clipped_at_edge` - 8 documents
 * `31_pages_lost_their_text` - 1 documents
 
 ## Constructs Google honours and LibreOffice does not

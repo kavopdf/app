@@ -1,11 +1,15 @@
 {
   "source": "/scratch/work/p2w/corpus/hand-note-mixed-03.pdf",
-  "render": "/scratch/tmp/lo-one-qp99x9ef/hand-note-mixed-03.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-jtcmnsr2/hand-note-mixed-03.pdf",
+  "passed": 38,
   "total": 41,
-  "failed": [],
-  "engine": "ebbffd9f8191d9ca",
-  "ok": true,
+  "failed": [
+    "05_chars_extra",
+    "13_text_colours",
+    "28_clipped_at_edge"
+  ],
+  "engine": "00af61aaa2cdc786",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -19,8 +23,8 @@
     },
     "05_chars_extra": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 435,
+      "ok": false
     },
     "08_image_count": {
       "source": 1,
@@ -35,7 +39,7 @@
     "13_text_colours": {
       "source": 0,
       "render": 0,
-      "ok": true
+      "ok": false
     },
     "14_filled_shapes": {
       "source": 0,
@@ -84,8 +88,8 @@
     },
     "28_clipped_at_edge": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 10,
+      "ok": false
     },
     "31_pages_lost_their_text": {
       "source": 0,
@@ -249,5 +253,5 @@
   },
   "document": "hand-note-mixed-03",
   "source_file": "/scratch/work/p2w/corpus/hand-note-mixed-03.pdf",
-  "render_file": "/scratch/tmp/lo-one-qp99x9ef/hand-note-mixed-03.pdf"
+  "render_file": "/scratch/tmp/lo-one-jtcmnsr2/hand-note-mixed-03.pdf"
 }

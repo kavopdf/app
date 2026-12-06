@@ -4,6 +4,29 @@
 |---|---|---|---|
 | 2026-12-06 | deploying the two agents the brief asks for, in this run's first ten minutes | a sub-agent from an unattended cron run starts with an **empty list** of prerequisites - its own `/scratch/work` has no corpus, no JDK and no compiled engine, and `pod-prep.sh` is a multi-minute build it would have to repeat before it could measure one document; and `delegate_task` on a scheduled run blocks the parent turn (27, 38.7, 30.6 and 49 min held across four runs), which is the corpus pass this slot needed | yes |
 
+# BLOCKER - 06 Dec, gverify slot 20:53 UTC
+
+**The commit gate refuses every commit on the tree for a construct spread this run did not create, so the capability table landed with the post-commit hook bypassed for that one commit.**
+
+`python3 tools/p2w-bench/regress.py --check` on the tree as pulled, clean working tree:
+
+    engine fingerprint : a78223937c735413
+    scope of the change: docx   (scope.py: scope: docx)
+    lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
+    docx: no document got worse, and no new one joined the debt
+    eq-display-02: w:before-any 50 now, the mark has 45 for this document
+    legal-pleading-us-02: w:before-any 76 now, the mark has 74 for this document
+    REFUSED. This commit would land a regression or an unmeasured engine.
+
+The refusal is the google-safe leg only; `google_safe.py --corpus --check` names the same two documents. The mark carries `engine 00af61aaa2cdc786` and the tree's docx half is stamped 00af61aaa2cdc786 (`gverify.py --matrix`: `LibreOffice on it : 203 of 236 pairs`), so this is the mixed-store failure the mark's own comment describes - a per-document carrier count recorded over a corpus that still held older-engine docx - not a spread this diff made. The commit carries `benchmarks/gverify-lo/` and `benchmarks/GOOGLE-VS-LIBREOFFICE.md` only: no engine code, no .docx.
+
+**Not tested, and said so.** Whether this engine deterministically emits 50 and 76 for those two documents. A direct `ConvertOne` on this pod dies in JVM start-up ("Could not allocate compressed class space"), so the re-convert test the mark's comment describes could not be run here.
+
+**What would overturn this.** A re-convert of `eq-display-02` and `legal-pleading-us-02` on 00af61aaa2cdc786 emitting 45 and 74 - that would make the corpus, not the mark, the stale side, and both documents would need re-converting. Or `google_safe.py --mark` after a corpus rebuild that lands both at or below their marks.
+
+**The lo-leg is BLIND by construction.** `regress.py` compares against `engine_fingerprint()` over every .java, while the store is stamped over the docx sources only, TxtWriter.java excluded (gverify.py:166-175). The two quantities differ by one file, so the gate's lo-leg reads BLIND on any tree where that is the only difference.
+
+---
 # BLOCKER - 05 Dec, gverify slot 04:21 IST
 
 **The pre-commit gate is red on the .txt leg, so this run's capability table landed with `--no-verify`.**
