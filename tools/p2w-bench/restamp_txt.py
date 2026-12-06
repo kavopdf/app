@@ -374,6 +374,23 @@ def apply():
         # `failed == 0` is TRUE when nothing ran; that is the false pass this whole file exists to
         # refuse. Both now read the one pair computed above.
         st["engine"] = eng
+        # A TABLE'S ENGINE HASH DOES NOT DATE ITS INSTRUMENT.
+        #
+        # `engine` records which PdfEngine produced the .txt. It says nothing about which verify_txt.py
+        # judged it. Measured 06 Dec, in the fixer's own words: "RANKING-TXT.csv was written 05 Dec on
+        # the same txt engine but an older verify_txt.py; the instrument changed 06 Dec and nothing
+        # re-scored." Twenty documents were carried as failing by an instrument that had already been
+        # fixed, and the number that reached three reports was 224 clean when the truth was 231.
+        #
+        # So stamp the instrument too. A hash of the file that assigns the checks is the only thing that
+        # can answer "was this table scored by the code that is in the tree".
+        try:
+            import hashlib as _hl
+            _inst = os.path.join(HERE, "verify_txt.py")
+            st["instrument"] = _hl.sha256(open(_inst, "rb").read()).hexdigest()[:16] \
+                if os.path.exists(_inst) else ""
+        except Exception:
+            st["instrument"] = ""
         st["scored"] = len(rows)
         st["clean"] = _clean
         st["not_measured"] = _nm
