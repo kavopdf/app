@@ -7749,4 +7749,24 @@
 {"t": 1796536536.1774917, "ist": "11:25:36", "ev": "killed", "d": "dead claim cleared by force release"}
 {"t": 1796536557.3484008, "ist": "11:25:57", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796536563.2815626, "ist": "11:26:03", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796536978.9013352, "ist": "11:32:58", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796536979.1539714, "ist": "11:32:59", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796536979.2591155, "ist": "11:32:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796536990.4657438, "ist": "11:33:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796536991.75006, "ist": "11:33:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796536993.0801961, "ist": "11:33:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796536994.3320305, "ist": "11:33:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796536995.887272, "ist": "11:33:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796536997.410798, "ist": "11:33:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796536998.9934664, "ist": "11:33:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796537000.5494194, "ist": "11:33:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796537001.8992343, "ist": "11:33:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796537006.085573, "ist": "11:33:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796538543.8191946, "ist": "11:59:03", "ev": "beat", "d": "relay: reducing agent's corpus scan dumps"}
+{"t": 1796538595.4570231, "ist": "11:59:55", "ev": "beat", "d": "relay: writing the write-time-predicate finding"}
+{"t": 1796538614.3806903, "ist": "12:00:14", "ev": "beat", "d": "relay: pod-prep pass 1 (corpus+jdk)"}
+{"t": 1796538674.7559276, "ist": "12:01:14", "ev": "beat", "d": "relay: measuring HEAD docx for the two probes"}
+{"t": 1796538794.1407175, "ist": "12:03:14", "ev": "beat", "d": "relay: engine reverted, writing the finding"}
+{"t": 1796538810.1132627, "ist": "12:03:30", "ev": "beat", "d": "relay: committing the finding, then the attempt"}
+{"t": 1796538869.660645, "ist": "12:04:29", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796536421.7472775, "ist": "11:23:41", "ev": "claim", "d": "baseline claimed the slot"}
