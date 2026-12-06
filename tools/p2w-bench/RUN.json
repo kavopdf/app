@@ -2,17 +2,17 @@
  "agents": [],
  "attempts": 4,
  "class": "391_survey_questionnaire_grid",
+ "counted": [
+  [
+   "391_survey_questionnaire_grid",
+   2
+  ]
+ ],
  "docs_improved": 2,
  "ended": null,
  "ended_ts": null,
  "kept": 1,
  "started": "23:57",
  "started_ts": 1796581645.3772085,
- "window_for_claim": 1796581645.3772085,
- "counted": [
-  [
-   "391_survey_questionnaire_grid",
-   2
-  ]
- ]
+ "window_for_claim": 1796581645.3772085
 }
