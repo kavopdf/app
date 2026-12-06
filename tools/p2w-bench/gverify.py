@@ -917,6 +917,16 @@ def main(argv):
             print("")
         except Exception as _e:
             print("  .txt scoring did not run: %s" % _e)
+            # REALWORLD IS A SUBSET OF RANKING, SO IT IS REBUILT, NOT MEASURED.
+            #
+            # Measured 06 Dec: REALWORLD-RANKING.csv had nine rows, no tool wrote it and no tool read
+            # it. A ranking nobody regenerates is a ranking nobody can trust. All nine documents are
+            # already scored in RANKING.csv, so this costs a second and runs on every pass.
+            try:
+                _sp.run([sys.executable, os.path.join(HERE, "realworld.py")],
+                        timeout=60, capture_output=True, text=True)
+            except Exception:
+                pass
         rc = plan(a.plan)
         return rc
     if a.stage:   return stage(a.stage)
