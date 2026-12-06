@@ -116,9 +116,9 @@
     },
     "completed": 6,
     "moved": 0,
-    "total": 244,
     "outcome": "failed",
     "reason": "corpus-wide measurement, engine a2d2f9e350011f02, 243/243 scored: fixes price-list 27.89->2.69, bus-timetable 11.40->0.27, 74_balance_sheet 4.80->0.03, but regresses 6 vs the last commit: marksheet-subject-left-marks-right 10.71->17.93, 68_journal_wide_table_spanning 5.29->9.60, salary-slip-corporate 2.45->4.04, 326_itr_computation 2.38->3.81, purchase-order 14.34->15.14, 600_reviewed_invoice 51.25->51.95. Responsibility proved: HEAD engine re-scored on this pod gives marksheet 10.71 and 68_journal 5.29 exactly. regress.py --check REFUSED. Reverted.",
+    "total": 244,
     "verdict": "refuted"
    }
   ],
@@ -365,9 +365,9 @@
     },
     "completed": 6,
     "moved": 0,
-    "total": 244,
     "outcome": "failed",
     "reason": "attempt 2 of TXT_WORD_PLACEMENT: both blockers closed - TXT_CHARW=3.60 on 406 (was 4.8), space-glyph trigger fires; 406 line 0 OF 20->27 (expected 27), INDIA 23->32 (expected 33); displaced_gt3 17->15 on 406, 393->387 journal, 163->158 66_two_col, 14->10 361; identical on 09_stamp and 400_comic; word tokens/order identical on all six, 0 lost. Not landed: no check charges word position and PdfToWord.textOf is scope 'both'.",
+    "total": 244,
     "verdict": "measured, uncharged"
    }
   ],
@@ -460,6 +460,11 @@
   "status": "OPEN",
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
+ "regression:table-with-no-header-row": {
+  "attempts": 1,
+  "last_attempt": "2026-12-06T05:41Z",
+  "state": "open"
+ },
  "t01_word_accuracy": {
   "attempts": 1,
   "first_seen": null,
@@ -487,6 +492,35 @@
   "reason": "txt half: corpus-slice.missing() skipped EXEMPT docs, so 416_many_tiny_pages had no .txt artefact and restamp_txt --apply refused all 244 rows; converting it (10 s) let the table publish. 5 rows moved on t01, eq-display-02 FAIL->PASS. STATE-TXT clean 229->221 (it counted the 8 applicable==0 scans as clean).",
   "reasons": [
    "txt half: corpus-slice.missing() skipped EXEMPT docs, so 416_many_tiny_pages had no .txt artefact and restamp_txt --apply refused all 244 rows; converting it (10 s) let the table publish. 5 rows moved on t01, eq-display-02 FAIL->PASS. STATE-TXT clean 229->221 (it counted the 8 applicable==0 scans as clean)."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
+ "t07_symbol_counts": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-06 10:40",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "txt: drawn marks landed - a tick is a stroked path, one X per ticked box; t12 carve-out me"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "TeX CM faces: source side cannot name CMEX10 0x70 (radical). Table built and measured, no document moved, patch reverted",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "8c2eef47",
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "TeX CM faces: source side cannot name CMEX10 0x70 (radical). Table built and measured, no document moved, patch reverted",
+  "reasons": [
+   "TeX CM faces: source side cannot name CMEX10 0x70 (radical). Table built and measured, no document moved, patch reverted"
   ],
   "requeues": 0,
   "status": "OPEN"

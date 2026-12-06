@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-06 08:51
+# Fixer report - 2026-12-06 11:33
 
 ```
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 08:51 → 11:25 IST · 2h 34m**
+**06 Dec 2026 · slot 11:33 → running IST · 33 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -26,8 +26,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 0 vs ATTEMPTS.json history 1; subagents: 2 deployed vs no FINDINGS filename carries rungone-bucket p, rung20-worse tra - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1 |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -37,16 +37,42 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (49 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `18_displacement` - taken from the pending list (87 still open), not a new class |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 10:40 | **lead** | 0/None | TeX CM faces: source side cannot name CMEX10 0x70 (radical). Table built and measured, no document moved, patch reverted |
+| 12:04 | **reverted** | 0/None | page-baseline arm for one-paragraph cells: price-list 27.89->2.69 (-25.20) but marksheet 10.71->18.42 (+7.71) - the same trade as the 05 Dec tail patch, so placement is not a third lever; engine rever |
 
 ## Why nothing moved, in this run's own words
+
+> **The arm was a real third idea and the measurement killed it, which is the point of the slot.**
+>
+> The previous two runs found that paying the row's shortfall *below* the baseline (a trailing paragraph)
+> fixes 8 documents and breaks 6, and that no row fact separates the two groups. This run tested the one
+> remaining structural idea: the writer already knows where the page drew each cell (`cellBaseY = yOf(...)`)
+> and already uses it - but only for cells with two or more paragraphs. The one-paragraph path, which is
+> exactly where that patch fires, ignores it and puts the text at the foot of the row. So the arm was to
+> give the one-paragraph path the sibling branch's own expression, unchanged, and hope it kept the 8 and
+> dropped the 6.
+>
+> It does not. On `price-list-2col-dense-right-aligned` the arm gives 27.89 -> 2.69, identical to the tail
+> patch to the decimal. On `marksheet-subject-left-marks-right`, the document the tail patch broke, it gives
+> 10.71 -> 18.42 - the same damage, marginally worse than 17.93. Two arms, two mechanisms, one trade: the
+> variable that decides it is not where the baseline is.
+>
+> The reason is measurable and it is an instrument defect. `yOf` returns exactly 0.800 of the row's edge span
+> on 930 of the 1,214 cells that carry the field - 76.6 % - and 0.8 is `LINE_BASE`. The guard
+> `wantPt >= LINE_BASE * cellSz` therefore cannot tell the page's measurement from the writer's own default,
+> and on the two documents that decide the trade both cells sit at 0.800 and move in opposite directions.
+>
+> Nothing was landed because rule 3 forbids it: a document got worse. The engine is back on
+> `ebbffd9f8191d9ca` and `regress.py --check` passes. The finding is committed with both measurements and the
+> blast radius (48 of 105 scanned documents fire the branch, 19 in every cell), so the next run does not have
+> to re-derive the trade or the population.
+
+### The run before this one said
 
 > **The 15 Nov regression has a cause, and it is one constant - but the fix it wants is a trade, not a win, so it was not landed.**
 >
@@ -86,9 +112,8 @@
 > `324_loan_amortisation_schedule`) with **identical rendered page counts on HEAD and on the patched
 > engine** - a pre-existing page-count mismatch that makes `rank.py` refuse at 239/243, which is why the
 > gate's third leg cannot be earned on HEAD either. That is the first thing the next run should take.
-
-### The run before this one said
-
+>
+>
 > > One attempt, measured, reverted - and the measurement is the run's product.
 >
 > **The class was chosen on worth, and worth is why it was taken.** `classpick.py --leverage` puts
@@ -183,14 +208,16 @@
 > the Google check the same U+FFFD damages - a misfiling the ledger forced.
 >
 > Accounts share 13% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 16% of their significant words - a different account (the cut is 50%).
 
-Accounts share 16% of their significant words - a different account (the cut is 50%).
+Accounts share 12% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **51 min ago** |
+| Measured | **1.5 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **231** (94.7%) |
 | Failing at least one check | **13** |
@@ -201,18 +228,17 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `rungone-bucket predicate-01` | does laidTw(decl) - laidTw(pitch) == 15 keep the 51  | 11:24 | - | - |
-| `rung20-worse trait-01` | what distinguishes the 20 worse from the 51 better | 11:24 | - | - |
+| `18_dA-02` | does the page-baseline arm separate the 8 fixed from | 12:05 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 08:51 → 11:25 · 2h 34m |
+| Slot window | 11:33 → running · 33 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 55 |
-| Longest silence | **54.8 min** — from 09:28:27, after `baseline claimed the slot` |
-| Silences over 2 min | 8 |
+| Tool beats | 28 |
+| Longest silence | **25.6 min** — from 11:33:26, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -220,17 +246,16 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `#` |
-| build - compiling the engine | **8 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 53m** | `###################` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `#################` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **1 min** | `#` |
+| other - not attributed to a tool | **4 min** | `###` |
 
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 
-- `relay: TEX_ENCODING patch in verify_txt, measuring`
-- `t07_symbol_counts -> lead`
-- `fixer released (forced)`
+- `relay: reducing agent's corpus scan dumps`
+- `relay: writing the write-time-predicate finding`
+- `relay: measuring HEAD docx for the two probes`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -243,7 +268,7 @@ The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 49 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 87 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

@@ -259,17 +259,17 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 222 | `eq-matrix-05` | content-missing-partly-replaced | 25.80 | 43.68 | - | OPEN | - |
 | 223 | `eq-mixed-06` | content-missing-partly-replaced | 8.25 | 12.00 | - | OPEN | - |
 | 224 | `hand-note-mixed-03` | none | 0.60 | 31.68 | - | FIXED | no defect |
-| 225 | `hand-note-plain-02` | single-element-far-out | 7.14 | 63.36 | - | OPEN | - |
-| 226 | `hand-note-ruled-01` | content-present-partly-displaced | 14.23 | 19.20 | - | OPEN | - |
+| 225 | `hand-note-plain-02` | single-element-far-out | 7.14 | 36.48 | - | OPEN | - |
+| 226 | `hand-note-ruled-01` | content-present-partly-displaced | 13.88 | 19.20 | - | OPEN | - |
 | 227 | `hand-note-stamp-04` | content-present-partly-displaced | 1.91 | 14.88 | - | OPEN | - |
 | 228 | `legal-indian-court-03` | none | 0.01 | 3.36 | - | FIXED | no defect |
 | 229 | `legal-lineno-table-04` | none | 0.00 | 2.40 | - | FIXED | no defect |
 | 230 | `legal-pleading-us-01` | none | 0.00 | 2.40 | - | FIXED | no defect |
 | 231 | `legal-pleading-us-02` | none | 0.04 | 2.88 | - | FIXED | no defect |
-| 232 | `scan-form-clean-05` | content-partly-lost-and-displaced | 1.39 | 57.60 | - | OPEN | - |
-| 233 | `scan-form-shadow-06` | none | 0.90 | 28.80 | - | FIXED | no defect |
+| 232 | `scan-form-clean-05` | content-partly-lost-and-displaced | 1.06 | 57.60 | - | OPEN | - |
+| 233 | `scan-form-shadow-06` | none | 0.84 | 27.84 | - | FIXED | no defect |
 | 234 | `scan-receipt-07` | content-partly-lost-and-displaced | 20.00 | 10.08 | - | OPEN | - |
-| 235 | `scan-tilted-08` | none | 0.23 | 28.80 | - | FIXED | no defect |
+| 235 | `scan-tilted-08` | none | 0.17 | 28.80 | - | FIXED | no defect |
 | 236 | `script-bengali-02` | content-present-wholly-displaced | 2.84 | 24.48 | - | OPEN | - |
 | 237 | `script-devanagari-heavy-08` | content-present-partly-displaced | 1.70 | 21.12 | - | OPEN | - |
 | 238 | `script-gujarati-04` | none | 0.05 | 2.88 | - | FIXED | no defect |
