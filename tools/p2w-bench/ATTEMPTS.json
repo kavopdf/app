@@ -320,6 +320,35 @@
   "requeues": 0,
   "status": "OPEN"
  },
+ "59_shape_anchor": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-07 02:27",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a ticked checkbox the page DREW is a run at its own column (391 +8, 318 +1, 0 regr"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "the _box_in_place acquittal (06 Dec finding) tested against the one 59-only document, 79_inr_indian_digit_grouping_table, in Google: still 41/42 FAIL 59_shape_anchor, source=35 render=26 - a genuine s",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "53cf3289",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "the _box_in_place acquittal (06 Dec finding) tested against the one 59-only document, 79_inr_indian_digit_grouping_table, in Google: still 41/42 FAIL 59_shape_anchor, source=35 render=26 - a genuine size-class conviction, not the in-place false positive. verify_google.py reverted. Finding: FINDINGS/59-SHAPE-ANCHOR-THE-ONE-CHECK-DOCUMENT-IS-NOT-THE-BOX-IN-PLACE-CLASS-07DEC-relay.md",
+  "reasons": [
+   "the _box_in_place acquittal (06 Dec finding) tested against the one 59-only document, 79_inr_indian_digit_grouping_table, in Google: still 41/42 FAIL 59_shape_anchor, source=35 render=26 - a genuine size-class conviction, not the in-place false positive. verify_google.py reverted. Finding: FINDINGS/59-SHAPE-ANCHOR-THE-ONE-CHECK-DOCUMENT-IS-NOT-THE-BOX-IN-PLACE-CLASS-07DEC-relay.md"
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "D2": {
   "attempts": 2,
   "last_attempt": "2026-12-05T18:09Z",
