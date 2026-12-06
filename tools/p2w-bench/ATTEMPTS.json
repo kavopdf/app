@@ -433,7 +433,7 @@
    }
   ],
   "last": "2026-12-06 07:35",
-  "last_attempt": "2026-12-06T08:52Z",
+  "last_attempt": "2026-12-06T10:15Z",
   "last_engine": "cabd75c5",
   "outcomes": [
    "failed",
@@ -443,10 +443,10 @@
   "reasons": [
    "attempt 3 (both named blockers fixed: cw from page weighted median x0.6 = 3.60, trigger on the SPACE GLYPH). It works on the document that named the defect - 406_passport OF 11->27 (expected 27), INDIA 11->32 (expected 33) - and the gate says improved 0 / regressed 213 of 244. ROOT CAUSE: the .txt's column separator IS two or more spaces (gate_metrics.py SEP=r'(?: {2,})'), so padding a word to its page column turns every justified or letter-spaced line into a fake table row - measured on table-with-merged-cells line 1, 'BLUE HARBOUR LOGISTICS PVT. LTD.' becomes 'BLUE    HARBOUR       LOGISTICS      PVT.  LTD.'. Position cannot be expressed in this format without also meaning 'new column'. Six attempts, one cause; the fix is a format decision (tab or fixed-width convention), not a writer patch."
   ],
-  "reset_at": "2026-12-05T22:16Z",
-  "skipped_at": "2026-12-06T08:52Z",
+  "reset_at": "2026-12-06T10:15Z",
+  "skipped_at": "2026-12-06T10:15Z",
   "state": "skipped",
-  "why": "three attempts. Attempt 3 cleared both named blockers and reproduced the arithmetic (OF at column 27) and still regressed 218 of 244, because the position defect is UNCHARGED - no check compares a word's column - while the .txt row model measures a line by its string length, so padding inside the string costs row integrity. Reopening needs a check that charges word columns AND a row model that stops reading trimmed.length(). FINDINGS/TXT-WORD-PLACEMENT-ATTEMPT3-MEASURED-AND-CLOSED-06DEC-agent.md"
+  "why": "Cycle 4: three more attempts, all measured against a HEAD baseline recorded on this pod (rows 8410/9572, t02 220/0/24, t08 223/1/20, pushed 1258/70). All three fail, and the third gets row integrity back to parity (8410) while still costing 2 t02 FAILs and 28 t08 partners. The cause is now measured twice over and is a FORMAT fact, not a writer bug: gate_metrics.py's cell separator is two or more spaces, so a .txt line cannot say 'this word sits 6 columns further right' without also saying 'a new column starts here'. Padding a word = inventing a table cell. NEW reusable fact from attempt 3: the page's space glyph is NARROWER than the writer's cell (2.6 pt vs 3.60), so the page's own word x rounds to the previous word's end and words must be floored at one column apart or they are written joined. Re-opening needs a format decision - a tab character, or a fixed-width convention the reader and the writer both agree on - not another writer patch. Do not spend a fifth attempt on the writer."
  },
  "content-present-partly-displaced": {
   "attempts": 4,

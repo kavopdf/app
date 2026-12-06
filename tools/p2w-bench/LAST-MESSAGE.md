@@ -1,8 +1,8 @@
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 15:25 → running IST · 14 min**
+**06 Dec 2026 · slot 15:00 → running IST · 45 min**
 
-> **scan-form-clean-05** improved — 3.00 → 0.00. Corpus ratchet clean across 244 documents.
+> No change was kept this run. The numbers below say what was tried.
 
 ## Clean count
 
@@ -18,13 +18,13 @@
 
 | Check-instances passing | **9671** of 10283 (94.0%) on 236 documents |
 | Check-instances still failing | **612** |
-| Kept attempts vs documents clean | **3** classes with a kept attempt, **71** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Kept attempts vs documents clean | **2** classes with a kept attempt, **71** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **14** of those 71 were scored on the full 47-check set; the other 57 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1 |
-| Document-moves this run | **9** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  231 clean of 244 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  224 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -34,59 +34,12 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `t07_symbol_counts` - taken from the pending list (47 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `t07_symbol_counts` by hand instead |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 15:38 | **kept** | 9/244 | txt leg re-measured on the tree's own engine: the store was 4.4h old and mixed engines, and the rows were stale. 9 documents better, 0 worse, 3 now clean (eq-display-02, script-devanagari-heavy-08, sc |
+| Working on | `-` - taken from the pending list (55 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
 
-> The .docx count did not move because nothing this run could legally move it, and I measured that
-> rather than assuming it. The .txt count moved by 9 documents, 3 of them to clean.
->
-> The slot began on a cold pod: the clone, then `install-gate.sh`, which `pod-prep.sh` runs through
-> the corpus conversion - 237 s of it - and which the 300 s tool ceiling killed mid-step. The hooks
-> were installed, the pre-commit hook was not, and the corpus stood at 40 of 228 converted. A second
-> `pod-prep` call finished it: 244 PDFs converted and stamped on `ebbffd9f8191d9ca`. That is 45
-> minutes of a 90-minute slot spent before any measurement existed.
->
-> So the docx leg was out of reach on arithmetic, not on judgement: a `.docx` change needs a full
-> `score-slice.py` pass, ~43 minutes, to earn its stamp. The `.txt` leg carries its own stamp,
-> `scope.py` proved a `TxtWriter` change cannot move a `.docx`, and `txt_rank.py --all` scores all 244
-> documents in about four minutes.
->
-> The work I found there was not a class. `LAST-MESSAGE.md` said 224 of 244 clean with
-> `t01_word_accuracy` failing 15 documents, and ten of the twenty failures were the scanned and script
-> documents - a shape that says one construct. It is not. `verify_txt.py` on the freshly converted
-> output passed all five of the ones I probed before spending a corpus pass:
->
->     scan-receipt-07        5/12 applicable, 5 passed, 7 abstained   PASS
->     scan-form-clean-05     5/12 applicable, 5 passed, 7 abstained   PASS
->     scan-form-shadow-06    5/12 applicable, 5 passed, 7 abstained   PASS
->     scan-tilted-08         5/12 applicable, 5 passed, 7 abstained   PASS
->     hand-note-ruled-01     3/12 applicable, 3 passed, 9 abstained   PASS
->
-> The store's rows were describing an engine the tree no longer had. The same probe kept the failures
-> that are real - `script-tamil-01` t01 60.5, `eq-inline-01` t01 91.9, `041122-Account_Opening_Form`
-> t06 source 47477 chars against 127 - so this was a re-measure, not a blanket pass.
->
-> `txt_rank.py --all` then scored 244 documents, 231 clean, 0 errors: 9 better than the baseline table,
-> 0 worse, and `regress.py --check --only txt` PASS. Committed `5009f501` through the gate.
->
-> The honest reading is the one `SETTLED.md` already carries in another form: judge a document by a
-> fresh render, not by the table. Nine of these nine are work already committed - the drawn-marks
-> landing `8c2eef47` and the two-column reorder `627669db` - that was never re-measured into the store,
-> so every report since has been crediting the tree with failures it no longer had. That is a defect in
-> the instrument, and it cost 4.4 hours of every run's first assumption.
->
-> What is left in the .txt is one construct with two faces: `eq-*` (TeX math, t01 91.9-97) and
-> `script-*` (Indic, t01 60.5), both failing `t07_symbol_counts`. That family moved twice without an
-> engine change and nobody has written down which characters it is missing. The next attempt should
-> print the symbol pairs `t07` counts on `eq-integral-04`, now 3 failing where the baseline had 5.
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ### The run before this one said
 
@@ -126,18 +79,16 @@
 > minutes left after the claim, the pod-prep corpus fill and the gate. A run that had started the corpus pass
 > instead of the guard test would have ended with the same zero and no evidence.
 
-Accounts share 15% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5.1 h ago** |
+| Measured | **5.2 h ago** |
 | Scored | **244** of 244 |
-| Clean - every applicable check passes | **231** (94.7%) |
-| Failing at least one check | **13** |
+| Clean - every applicable check passes | **224** (91.8%) |
+| Failing at least one check | **20** |
 | Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t07_symbol_counts` - 9 documents |
+| Most common failure | `t01_word_accuracy` - 15 documents |
 
 ## Subagents
 
@@ -147,11 +98,11 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 15:25 → running · 14 min |
+| Slot window | 15:00 → running · 45 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 36 |
-| Longest silence | **4.9 min** — from 15:33:17, after `txt: refreshing RANKING-TXT on the fresh corpus (rows are stale - 4 sc` |
-| Silences over 2 min | 1 |
+| Tool beats | 25 |
+| Longest silence | **13.8 min** — from 15:00:33, after `claimed fixer slot, reading master handoff` |
+| Silences over 2 min | 3 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -159,17 +110,8 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `######` |
-| build - compiling the engine | **3 min** | `#####` |
-| fix - diagnose and change the engine | **4 min** | `########` |
-| record - attempt, handoff, class rows | **1 min** | `##` |
-| other - not attributed to a tool | **0 min** | `#` |
-
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
-
-- `txt: applying the signature-block-fixed reorder patch, then building`
-- `txt: measuring t07_symbol_counts on the four scan-* documents`
-- `txt: refreshing RANKING-TXT on the fresh corpus (rows are stale - 4 scans pass now)`
+| build - compiling the engine | **7 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `#################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -182,9 +124,89 @@ The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 48 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 55 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+
+
+---
+
+# Fixer report - 06 Dec, 15:00 slot
+
+## The queue I was handed was already landed, and I measured that first
+
+Queue items **#1 (the column reorder)** and **#3 (the drawn ticks)** are already in `HEAD` - commits
+`627669db` and `8c2eef47`. I did not redo them; I converted the documents they name with the engine in
+the tree and read the numbers:
+
+| Document | Claimed | Measured now |
+|:--|:--|:--|
+| `journal-2col-with-footnotes` | 9,57,9,57 -> 9,9,9,9 | **9,9,9,9,9,9,9,9,9,9,9,9,9,9** (55 paragraphs, no 57) |
+| `66_two_col_footnotes_bottom` | 10,57 -> 10,10 | **all 10** |
+| `361_product_catalogue_grid` | still a grid | **still a grid** (protected) |
+| `61_two_col_abstract_spanning` | improved | **13 -> 10** |
+| `391_survey_questionnaire_grid` | 8 answers recovered | **8 tick glyphs in the .txt** |
+
+So three of `pending.py`'s top six rows - the two column-guard findings and the column-reorder finding -
+are **closed by measurement**, not by a commit message.
+
+## The work: #2, word placement - three attempts, all measured, all failed, now SKIPPED
+
+I recorded a HEAD baseline on this pod first, because the shipped `txt-gate/baseline.json` no longer
+describes this engine: the gate **FAILS on unmodified HEAD** (`t02` populations reduced on ~40
+documents). Everything below is against that baseline.
+
+    HEAD         rows 8410/9572 87.9%   t02 220 pass / 0 fail / 24 abstain   t08 223/1/20   pushed 1258 / 70 bad
+
+| Attempt | Change | rows | t02 | t08 |
+|:--|:--|--:|:--|:--|
+| 1 | pad every word to `round((wordX-lineX)/charW)`, geometry in a new `Para.lineWords` built from the glyphs | **4900** (51.2%) | 156/2/86 | 72/0/172 |
+| 2 | + skip lines that share a baseline with another line (cells of a row) | **5565** (58.1%) | 173/2/69 | 89/0/155 |
+| 3 | + floor of one column between words | **8410** (87.9%) | 217/2/25 | 195/1/48 |
+
+Attempt 1 proved padding inside a cell inflates `rowEnd`, so the next cell on that baseline stops reading
+as "right of the row's end" and starts its own row - 3,510 rows lost. Attempt 2 proved the baseline test
+was not the cause. Attempt 3 found the real mechanism by printing the values: **a page's space glyph
+advances 2.6 pt against a 3.60 cell**, so the next word's page x rounds to the column the previous word
+already ended on and words were written joined (`ManufacturersofHighTensileFasteners` on
+`01_stamp_rotated_15deg_upright`). The one-column floor restored row integrity exactly - and still cost
+2 new `t02` FAILs and 28 `t08` partners.
+
+**Conclusion, measured twice over: this is a format fact, not a writer bug.** `gate_metrics.py` splits a
+`.txt` line on two or more spaces, so moving a word 2+ columns right IS the statement "a new column
+starts here". A justified line becomes a fake table. Re-opening needs a format decision (a tab, or a
+fixed-width convention both sides agree on), not a fourth writer patch.
+
+The change is **reverted**; the tree is at `HEAD` and `regress.py --check` passes.
+
+## Numbers
+
+| | |
+|:--|:--|
+| Queue item worked | #2 `TXT_WORD_PLACEMENT` (3 attempts); #1 and #3 verified landed |
+| Rows closed | **3** (the two column-guard findings + the column-reorder finding), by measurement |
+| Attempts made | **3**, all on `TXT_WORD_PLACEMENT`, each a different mechanism |
+| Rows skipped | **1** - `TXT_WORD_PLACEMENT`, with the three proofs above |
+| Rows remaining | **55** pending |
+| Documents moved | **0** - nothing committed to the engine, nothing regressed |
+| Structure checks | **33 of 244 fail** (t15 22, t16 7, t17 5, t18 2) |
+| share5 vs 15 Nov baseline | mean **6.71 -> 7.65 (+0.94, +14.01%)**; **82 worse, 55 better, 107 same** of 244 |
+
+## Stage 0 - the documents that moved worse, named
+
+Worst five against `RANKING-BASELINE.csv`:
+`table-with-no-header-row` +45.97, `very-long-single-column-table` +31.97,
+`table-across-page-break-repeated-header` +24.11, `salary-slip-factory-wages` +17.06,
+`purchase-order` +9.04. Four of the five are table documents, and all five were worse before this slot:
+this run changed no engine code, so it neither caused nor repaired any of them.
+
+## Next run
+
+Do not spend a fourth attempt on the word-placement writer. The open item is the format: decide how a
+`.txt` states an intra-line x, then fix the reader and the writer together. The other rows in
+`pending.py` are untouched by this slot and are where the next three attempts belong.
