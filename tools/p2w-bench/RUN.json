@@ -3,12 +3,13 @@
   "18_dA-01",
   "18_dB-01"
  ],
- "attempts": 1,
+ "attempts": 2,
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
  "started": "07:16",
  "started_ts": 1796521573.8673398,
- "window_for_claim": 1796521573.8673398
+ "window_for_claim": 1796521573.8673398,
+ "class": "04_chars_missing"
 }

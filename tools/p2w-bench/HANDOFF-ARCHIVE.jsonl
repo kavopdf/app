@@ -1014,3 +1014,9 @@
 {"_list": "agents", "_entry": {"id": "18_dB-01", "class": "18_displacement", "angle": "B", "question": "build the cheapest-route table from DOCS-RANKING-GOOGLE.md and FINDINGS/", "expected": "14:05", "deployed": "14:20", "status": "running", "finding": "", "deployed_at": "2026-12-04T14:20"}}
 {"_list": "notes", "_entry": {"at": "14:52", "text": "agent deployed: rung gate separator / Explore - what separates the rows the rung helps from the ones it hurts"}}
 {"_list": "agents", "_entry": {"id": "tablExplore-01", "class": "table regression bisect", "angle": "Explore", "question": "which engine commit caused the 68 share5 regressions", "expected": "14:27", "deployed": "14:52", "status": "running", "finding": "", "deployed_at": "2026-12-04T14:52"}}
+{"_list": "notes", "_entry": {"at": "14:59", "text": "attempt 239 on 18_displacement -> lead (0/12 moved)"}}
+{"_list": "agents", "_entry": {"id": "rungExplore-01", "class": "rung gate separator", "angle": "Explore", "question": "what separates the rows the rung helps from the ones it hurts", "expected": "14:35", "deployed": "14:52", "status": "running", "finding": "", "deployed_at": "2026-12-04T14:52"}}
+{"_list": "notes", "_entry": {"at": "15:41", "text": "agent deployed: 18_displacement / A - digest of the 15 built patches: what is proven, refused, refuted"}}
+{"_list": "agents", "_entry": {"id": "18_dA-02", "class": "18_displacement", "angle": "A", "question": "digest of the 15 built patches: what is proven, refused, refuted", "expected": "15:35", "deployed": "15:41", "status": "running", "finding": "", "deployed_at": "2026-12-04T15:41"}}
+{"_list": "notes", "_entry": {"at": "15:41", "text": "agent deployed: 18_displacement / B - locate the emitter line that compresses an empty spacer"}}
+{"_list": "notes", "_entry": {"at": "15:41", "text": "attempt 240 on 18_displacement -> lead"}}

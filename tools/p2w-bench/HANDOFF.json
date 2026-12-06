@@ -379,10 +379,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "15:41",
-   "text": "attempt 240 on 18_displacement -> lead"
-  },
-  {
    "at": "16:23",
    "text": "attempt 241 on 18_displacement -> lead"
   },
@@ -617,6 +613,10 @@
   {
    "at": "07:55",
    "text": "agent landed: 18_displacement / A -> (no file)"
+  },
+  {
+   "at": "07:55",
+   "text": "attempt 1 on 04_chars_missing -> lead (0/2 moved)"
   }
  ],
  "plan": "",

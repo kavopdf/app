@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 05:52 → 07:15 IST · 1h 22m**
+**06 Dec 2026 · slot 07:16 → running IST · 40 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -23,8 +23,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - kept change: 1 code commit(s) in this window, first: fixer 06dec 05:52: queue items 1 and 3 verified  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 6.9 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  221 clean of 241 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  231 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; .txt age: measured 8.3 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  221 clean of 241 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  231 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -34,69 +34,64 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `TXT_PAGE_WIDTH` - taken from the pending list (87 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `TXT_PAGE_WIDTH` by hand instead |
+| Working on | `04_chars_missing` - taken from the pending list (50 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `04_chars_missing` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 06:22 | **failed** | 0/22 | t15 FIXED 17 of 22, 0 newly failing. REFUTED by row integrity: rows_intact fell on 6 of 8 sampled docs - journal 44->40/57, 59_landscape 28->19/28, 18_centred 22->13/22, 312 46->39/49, Prakashan 381->356/471. Wrapping an over-wide row splits it. Not landed, reverted. |
-| 06:44 | **failed** | 0/22 | t15 FIXED 7 of 22 (18_centred, 29_dot_leaders, 340_bill_of_lading, 35_four_typefaces, 371_experience_certificate, electricity-bill, script-malayalam-06), 0 newly failing, rows_intact IDENTICAL on 10 of 10. REFUTED on cell placement: 364_event_ticket pushed 0->10, pushed_bad 0->5, reproduced twice ag |
-| 06:58 | **failed** | 0/22 | Root-cause attempt. t15 FIXED 7, 0 newly failing, but overflows only SHRANK - 041122 596->341 chars on a 200-col page, journal 187->178, toc 189->175, Prakashan 164->156 - while 041122's placement improved (pushed_bad 17->7). REFUTED by the same single defect as attempt 2: 364_event_ticket pushed_ba |
+| 07:55 | **lead** | 0/2 | U+FFFD census: exactly 2 documents (041122-Account_Opening_Form and its fillable twin) carry U+FFFD - 254 chars in the .txt, 282 in the .docx. PyMuPDF reads the same glyph as U+0124 while the engine w |
 
 ## Why nothing moved, in this run's own words
 
-> The queue handed to this slot was one session out of date, and checking that cost the first quarter of
-> the run. Both of its first items are already in HEAD.
->
-> **Queue item 1, the column fix, does not apply because it already landed.** `git apply --check` on
-> `FINDINGS/TXT-COLUMN-REORDER-FIXED-05DEC-agent.patch` fails at `TxtWriter.java:517`. The change is in
-> the tree at `627669db` "txt: two-column reorder, with a third-column guard (landed)", with all five
-> parts present: gutter needs lines on both sides, the 10% gap threshold, G547's modal edge, G566's
-> prose test, the `rightLines < 10` floor. The fuller 184-line version was measured across the corpus on
-> 05 Dec and refused - 0 improved, 10 regressed (`ATTEMPTS.json`, 21:30). Re-measured today by
-> converting both target documents at HEAD: journal-2col-with-footnotes gives 9,0,9,9,9,0,9,9,9,9,9,9
-> and 66_two_col_footnotes_bottom gives 10,10,0,0,10,0,10,10,10,10. No 57 anywhere.
->
-> **Queue item 3, the drawn marks, already landed too** (`8c2eef47`). Re-measured, not assumed:
-> `391_survey_questionnaire_grid` writes 8 `X`, one per ticked box, each on its own row and in its own
-> answer column - 8 answers out of 24 boxes.
->
-> So the run took the largest open structure bucket instead: **t15_page_width, 22 of the 33 failing
-> documents** (`t16_columns` 7, `t17_token_split` 5, `t18_structure` 2). Three attempts, three
-> refutations, one cause.
->
-> **Attempt 1 - wrap the paragraph line at the page, as `appendTable` already does.** t15 fixed 17 of
-> 22, none newly failing. Refused on row integrity: `rows_intact` fell on 6 of 8 sampled documents -
-> journal 44->40 of 57, 59_landscape 28->19 of 28, 18_centred 22->13 of 22, 312 46->39 of 49,
-> Prakashan 381->356 of 471. Wrapping an over-wide row splits it.
->
-> **Attempt 2 - a different mechanism: never split a line, bound only the indent.** t15 fixed 7, none
-> newly failing, `rows_intact` identical on 10 of 10. Refused on cell placement:
-> `364_event_ticket` pushed 0->10 and pushed_bad 0->5, reproduced twice against an unchanged before.
->
-> **Attempt 3 - the root cause: floor the ruler.** `documentCharWidth` now raises `charW` to
-> `pageWidth/250` when the weighted median would put more than 250 columns across a page - an OCR
-> document reports one 2 pt size for every character, so 041122's ruler was 1.0 pt on a 595 pt page,
-> 596 columns. Every overflow shrank rather than closed: 041122 596->341 characters, journal 187->178,
-> table-of-contents 189->175, and 041122's own placement improved (pushed_bad 17->7). Still refused by
-> the same defect - 364's pushed_bad 0->5 survives the ruler floor, so the indent bound is what damages
-> it.
->
-> **What the three attempts prove, which is the point of spending them.** The remaining 15 are not an
-> overflow, they are a ruler disagreement: t15 measures each page's own character advance while the
-> writer holds one document-wide `charW`, and for OCR documents that `charW` is the 1.0 pt floor. The
-> indent bound is necessary for the OCR pair and is exactly what damages 364, so the order for the next
-> run is fixed: repair 364's cell placement first, or report a real size for OCR text in `PdfToWord` -
-> which moves the .docx too and is therefore not a `.txt`-leg change. The wrap is measured to cost rows
-> and should not be re-tried.
+The repair this run reached is in the shared glyph -> character path, so `scope.py` puts it in
+**docx** scope, and a docx commit needs a full-corpus re-measure. The census that bounded the
+class finished at 08:20; the 06 Dec finding measured that pass at ~43 minutes and the slot had
+28. An unmeasured engine change is not landable, so none was made.
+
+`regress.py --check` and `measure_gate.py` were both run first, at 07:52, and both pass - the
+gate is not what refused this run. `regress.py --check` prints PASS (nothing worse in the .txt,
+the table matches engine `ebbffd9f8191d9ca`); `measure_gate.py` prints READY, 243 of 244 scored.
+
+**The U+FFFD class is worth exactly 2 documents, and its premise was wrong.** Every one of the
+244 converted `.txt` and `.docx` was read and counted: 2 documents carry U+FFFD, 254 characters
+in the `.txt` and 282 in the `.docx`, 127 and 141 each, both the account-opening form pair, both
+already at 8/10 in the `.txt` store. The 03 Dec finding says the writer fails to turn an `fi`
+ligature back into two letters; the source PDF does not declare an `fi` ligature at all. PyMuPDF
+reads that glyph as **U+0124** and the engine writes **U+FFFD** - three answers for one glyph,
+and neither reader is authoritative. Expanding on one side only moves the defect into
+`t01`/`t03`/`t07`, which is what the 03 Dec run measured when it stripped the character. The
+independent evidence is the glyph name in `Effra-Regular`'s embedded font, and this run did not
+extract it. Write-up: `FINDINGS/FFFD-CENSUS-IS-TWO-DOCUMENTS-AND-BOTH-READERS-DISAGREE-06DEC-relay.md`.
+
+**The whole-row-charge patch was re-tested at HEAD and its blast radius refuted.** It still
+applies cleanly and compiles, but it changes `word/document.xml` on **58 of 244** documents, not
+the 12 the 06 Dec finding sampled, and no AFTER score was produced, so "nothing got worse" is
+unmeasured across 58 documents while `benchmarks/RANKING.csv` still holds the pre-patch number.
+
+**The class ledger has no txt in it.** `attempt.py` refused `FFFD_LIGATURE`: the ledger is keyed
+by `benchmarks/DEFECT-CLASSES.md`, built from `RANKING.csv` (docx, 243 of 244). No `.txt` check is
+a class there, so the 13 failing `.txt` documents can never be recorded as an attempt on their own
+class and never reach `classpick.py`'s rotation. This attempt was filed under `04_chars_missing`,
+the Google check the same U+FFFD damages - a misfiling the ledger forced.
+
+## Next attempt, in order
+
+1. Extract the glyph name for the byte behind U+0124 in `Effra-Regular`, page 1 of 041122.
+   `/fi` means a ligature defect; `/uni0124` means a 2-document OCR artifact. One fact decides it.
+2. If it is a ligature, expand it in the glyph -> character path **and** in
+   `verify_txt.glyph_truth` in the same change, so both sides agree on `fi`.
+3. `t09_page_furniture` (owed 29, present 68) on the same two documents is a second, independent
+   defect. A perfect `t06` still closes nothing without it.
+4. Before the whole-row-charge patch is attempted again, score all 58 documents - the sample of
+   12 is not the blast radius.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **6.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.3 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **231** (94.7%) |
 | Failing at least one check | **13** |
@@ -105,17 +100,20 @@
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-01` | Does the whole-row-charge patch still move the corpus at HEAD | 07:27 | 07:51 | 24 min |
+| `18_dB-01` | registered 07:27, **never deployed** - A returned inline and used 24 min of the slot | no | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 05:52 → 07:15 · 1h 22m |
+| Slot window | 07:16 → running · 40 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 7 |
-| Longest silence | **12.8 min** — from 06:12:35, after `lastmessage.py: running a tool for its numbers` |
-| Silences over 2 min | 2 |
+| Tool beats | 49 |
+| Longest silence | **24.8 min** — from 07:27:13, after `handoff.py: reading or writing the handoff` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -123,7 +121,17 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| measure or build - a conversion, screen or compile writes no beacon | **42 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
+| build - compiling the engine | **2 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **24 min** | `################` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| other - not attributed to a tool | **2 min** | `#` |
+
+The unattributed row is 5 distinct beat(s) that matched no phase. They said:
+
+- `relay: pending gate`
+- `checking the gate at HEAD`
+- `txt: re-measuring the 13 failing docs with the current verifier`
 ## Best results this round
 
 | Document | Before | After | Change |
@@ -136,7 +144,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 102 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 50 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

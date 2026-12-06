@@ -1,6 +1,6 @@
 {
  "18_displacement": {
-  "attempts": 5,
+  "attempts": 6,
   "first_seen": null,
   "history": [
    {
@@ -62,26 +62,40 @@
     "outcome": "lead",
     "reason": "TXT-RESIDUAL patch measured on the docx leg for the first time: full corpus 243/243 on the patched engine, 3 documents worse (checkbox-mixed-07 0.00->14.99, 70_magazine_drop_cap_photo_caption 1.16->13",
     "total": 3
+   },
+   {
+    "at": "2026-12-06 03:26",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "txt: drawn marks landed - a tick is a stroked path, one X per ticked box; t12 carve-out me"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "applied the below-baseline shortfall patch; verified 27.89->2.69 on price-list-2col-dense-right-aligned and a 243-document LO re-measure with PASS, then found 63 of 243 score records still carried the",
+    "total": 243
    }
   ],
   "last": null,
-  "last_engine": "727e5623",
+  "last_engine": "8c2eef47",
   "last_moved": 0,
-  "last_total": 3,
+  "last_total": 243,
   "outcomes": [
    "lead",
    "error",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
-  "reason": "TXT-RESIDUAL patch measured on the docx leg for the first time: full corpus 243/243 on the patched engine, 3 documents worse (checkbox-mixed-07 0.00->14.99, 70_magazine_drop_cap_photo_caption 1.16->13.98, eq-mixed-06 8.25->11.24 share5) and 0 better. Not landable; guard proseGutter() must be narrowed. FINDINGS/18-TXT-RESIDUAL-DOCX-LEG-MEASURED-THREE-REGRESSIONS-05DEC-relay.md",
+  "reason": "applied the below-baseline shortfall patch; verified 27.89->2.69 on price-list-2col-dense-right-aligned and a 243-document LO re-measure with PASS, then found 63 of 243 score records still carried the previous engine's docx key while rank.py stamped the table to the new one; reverted the engine rather than commit a table that is not its measurement",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
    "whole-row charge paid below the baseline (agent 0CXE2G04878RY9AA's diff) measured before/after on 12 documents: 8 improved, 4 unchanged to 2dp, 0 worse; not landed because regress.py --check needs a ~43 min corpus pass and ratchet.py is blocked by a 59-vs-46 check-store drift recorded in BLOCKERS.md",
    "per-row Bresenham ramp: two-tables-stacked-with-no-gap 5 out -> 25 out in Google against a same-engine control (med_dy -1.2 -> -2.2); 4 of 5 converted tables byte-identical because decl >= rowLineTw refuses the lower rung. Refuted; engine reverted. Lead: the drift has a per-document SIGN readable as writtenRowsTw minus the page's table extent. See FINDINGS/18-RAMP-IS-REFUTED-AND-THE-DRIFT-HAS-A-SIGN-05DEC-relay.md",
-   "TXT-RESIDUAL patch measured on the docx leg for the first time: full corpus 243/243 on the patched engine, 3 documents worse (checkbox-mixed-07 0.00->14.99, 70_magazine_drop_cap_photo_caption 1.16->13.98, eq-mixed-06 8.25->11.24 share5) and 0 better. Not landable; guard proseGutter() must be narrowed. FINDINGS/18-TXT-RESIDUAL-DOCX-LEG-MEASURED-THREE-REGRESSIONS-05DEC-relay.md"
+   "TXT-RESIDUAL patch measured on the docx leg for the first time: full corpus 243/243 on the patched engine, 3 documents worse (checkbox-mixed-07 0.00->14.99, 70_magazine_drop_cap_photo_caption 1.16->13.98, eq-mixed-06 8.25->11.24 share5) and 0 better. Not landable; guard proseGutter() must be narrowed. FINDINGS/18-TXT-RESIDUAL-DOCX-LEG-MEASURED-THREE-REGRESSIONS-05DEC-relay.md",
+   "applied the below-baseline shortfall patch; verified 27.89->2.69 on price-list-2col-dense-right-aligned and a 243-document LO re-measure with PASS, then found 63 of 243 score records still carried the previous engine's docx key while rank.py stamped the table to the new one; reverted the engine rather than commit a table that is not its measurement"
   ],
   "requeues": 0,
   "skipped_at": "05 Dec 20:28",
@@ -186,8 +200,8 @@
   "state": "skipped",
   "why": "3 attempts spent. Proof: the five changes are right about the gutter and the indent, but a reorder splits every line that SPANS the gutter, and the shipped txt-gate baseline is stale so it cannot judge. Next: exclude spanning lines from both sides."
  },
- "TXT_WORD_PLACEMENT": {
-  "attempts": 2,
+ "TXT_DRAWN_MARKS": {
+  "attempts": 1,
   "first_seen": null,
   "history": [
    {
@@ -210,8 +224,60 @@
    }
   ]
  },
+ "TXT_PAGE_WIDTH": {
+  "attempts": 3,
+  "first_seen": "2026-12-06 06:20",
+  "history": [
+   {
+    "at": "2026-12-06 06:22",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/TxtWriter.java"
+     ],
+     "last_engine_commit": "TxtWriter: emitRow bounds a paragraph line at PAGE_COLS (page.width/charW+1) and wraps it, as appendTable already does"
+    },
+    "completed": 22,
+    "moved": 0,
+    "outcome": "failed",
+    "reason": "t15 FIXED 17 of 22, 0 newly failing. REFUTED by row integrity: rows_intact fell on 6 of 8 sampled docs - journal 44->40/57, 59_landscape 28->19/28, 18_centred 22->13/22, 312 46->39/49, Prakashan 381->356/471. Wrapping an over-wide row splits it. Not landed, reverted.",
+    "total": 22
+   },
+   {
+    "at": "2026-12-06 06:44",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/TxtWriter.java"
+     ],
+     "last_engine_commit": "TxtWriter: appendPara clamps pad to PAGE_COLS - len before the row test; text never moves, no line is split"
+    },
+    "completed": 22,
+    "moved": 0,
+    "outcome": "failed",
+    "reason": "t15 FIXED 7 of 22 (18_centred, 29_dot_leaders, 340_bill_of_lading, 35_four_typefaces, 371_experience_certificate, electricity-bill, script-malayalam-06), 0 newly failing, rows_intact IDENTICAL on 10 of 10. REFUTED on cell placement: 364_event_ticket pushed 0->10, pushed_bad 0->5, reproduced twice against an unchanged before. Not landed, reverted. PROOF: the remaining 15 are a ruler disagreement - documentCharWidth returns the 1.0 pt floor for OCR docs (041122's whole model carries one 2 pt size), so 595 pt becomes 596 columns and line 668 is 596 chars, first 400 spaces. Fix belongs upstream in the size PdfToWord reports for OCR text, which moves the .docx too.",
+    "total": 22
+   },
+   {
+    "at": "2026-12-06 06:58",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/TxtWriter.java"
+     ],
+     "last_engine_commit": "TxtWriter: documentCharWidth floors the ruler at pageWidth/250 (OCR docs report one 2 pt size) + the indent bound"
+    },
+    "completed": 22,
+    "moved": 0,
+    "outcome": "failed",
+    "reason": "Root-cause attempt. t15 FIXED 7, 0 newly failing, but overflows only SHRANK - 041122 596->341 chars on a 200-col page, journal 187->178, toc 189->175, Prakashan 164->156 - while 041122's placement improved (pushed_bad 17->7). REFUTED by the same single defect as attempt 2: 364_event_ticket pushed_bad 0->5. Not landed, reverted.",
+    "total": 22
+   }
+  ],
+  "last_attempt": "2026-12-06T01:00Z",
+  "skipped_at": "2026-12-06T01:00Z",
+  "state": "skipped",
+  "why": "Three attempts, three refutations, one cause. (1) Wrapping an over-wide paragraph line at the page fixes 17 of 22 t15 failures but splits rows - rows_intact fell 44->40, 28->19, 22->13, 46->39, 381->356. (2) Bounding only the indent keeps rows identical on 10 of 10 and fixes 7 of 22, but pushes 364_event_ticket's cells (pushed_bad 0->5, reproduced twice). (3) Flooring the ruler at pageWidth/250 shrinks every overflow (596->341, 189->175) and improves 041122's placement (bad 17->7) yet still cannot close t15 and still pushes 364. PROOF: the remaining 15 are a RULER disagreement, not an overflow - t15 measures the page's per-page character advance while the writer has one document-wide charW, and for OCR documents that charW is the 1.0 pt floor. The indent clamp is necessary for the OCR pair and is exactly what damages 364, so the order is: fix 364's cell placement first, or report a real size for OCR text in PdfToWord (which moves the .docx too). Do not re-try the wrap - it is measured to cost rows."
+ },
  "TXT_WORD_PLACEMENT": {
-  "attempts": 2,
+  "attempts": 1,
   "first_seen": null,
   "history": [
    {
@@ -238,12 +304,13 @@
     },
     "completed": 0,
     "moved": 0,
-    "total": 244,
     "outcome": "reverted",
-    "reason": "Both named blockers fixed (cw from the page's weighted dominant size = 3.6 not 6.0; boundary fires on the space glyph, prevSpace). It WORKS on the target: 406_passport line 0 'REPUBLIC OF INDIA' OF 20->27 (expected 27), INDIA 23->32 (expected 33); pct_displaced 26.15->23.08, median_disp 1->0. But over 244 it changes 228 .txt and restamp reports 0 newly clean, 1 NEWLY FAILING: 602_bookmarked_annual_report now fails t13_amount_columns, because padding in front of an amount moves the digits' right edge (source=1, txt=0). Skipping numeric words made it worse (amounts collapsed to one space). Net negative, reverted; tree back at HEAD, corpus re-converted to 0 diffs, gate PASS."
+    "reason": "Both named blockers fixed (cw from the page's weighted dominant size = 3.6 not 6.0; boundary fires on the space glyph, prevSpace). It WORKS on the target: 406_passport line 0 'REPUBLIC OF INDIA' OF 20->27 (expected 27), INDIA 23->32 (expected 33); pct_displaced 26.15->23.08, median_disp 1->0. But over 244 it changes 228 .txt and restamp reports 0 newly clean, 1 NEWLY FAILING: 602_bookmarked_annual_report now fails t13_amount_columns, because padding in front of an amount moves the digits' right edge (source=1, txt=0). Skipping numeric words made it worse (amounts collapsed to one space). Net negative, reverted; tree back at HEAD, corpus re-converted to 0 diffs, gate PASS.",
+    "total": 244
    }
   ],
   "last": "failed",
+  "last_attempt": "2026-12-05T22:16Z",
   "last_engine": "cabd75c5",
   "outcomes": [
    "failed"
@@ -251,7 +318,10 @@
   "reason": "attempt 3 (both named blockers fixed: cw from page weighted median x0.6 = 3.60, trigger on the SPACE GLYPH). It works on the document that named the defect - 406_passport OF 11->27 (expected 27), INDIA 11->32 (expected 33) - and the gate says improved 0 / regressed 213 of 244. ROOT CAUSE: the .txt's column separator IS two or more spaces (gate_metrics.py SEP=r'(?: {2,})'), so padding a word to its page column turns every justified or letter-spaced line into a fake table row - measured on table-with-merged-cells line 1, 'BLUE HARBOUR LOGISTICS PVT. LTD.' becomes 'BLUE    HARBOUR       LOGISTICS      PVT.  LTD.'. Position cannot be expressed in this format without also meaning 'new column'. Six attempts, one cause; the fix is a format decision (tab or fixed-width convention), not a writer patch.",
   "reasons": [
    "attempt 3 (both named blockers fixed: cw from page weighted median x0.6 = 3.60, trigger on the SPACE GLYPH). It works on the document that named the defect - 406_passport OF 11->27 (expected 27), INDIA 11->32 (expected 33) - and the gate says improved 0 / regressed 213 of 244. ROOT CAUSE: the .txt's column separator IS two or more spaces (gate_metrics.py SEP=r'(?: {2,})'), so padding a word to its page column turns every justified or letter-spaced line into a fake table row - measured on table-with-merged-cells line 1, 'BLUE HARBOUR LOGISTICS PVT. LTD.' becomes 'BLUE    HARBOUR       LOGISTICS      PVT.  LTD.'. Position cannot be expressed in this format without also meaning 'new column'. Six attempts, one cause; the fix is a format decision (tab or fixed-width convention), not a writer patch."
-  ]
+  ],
+  "reset_at": "2026-12-05T22:16Z",
+  "skipped_at": "2026-12-05T20:58Z",
+  "state": "open"
  },
  "content-present-partly-displaced": {
   "attempts": 4,
@@ -357,29 +427,5 @@
   ],
   "requeues": 0,
   "status": "OPEN"
- },
- "TXT_DRAWN_MARKS": {
-  "attempts": 1,
-  "first_seen": null,
-  "history": [
-   {
-    "at": "2026-12-06 00:56",
-    "changed": {
-     "files": [
-      "app/src/main/java/com/kavopdf/app/engine/TxtWriter.java",
-      "tools/p2w-bench/verify_txt.py",
-      "tools/engine-verify/ConvertAll.java",
-      "tools/engine-verify/ConvertOne.java",
-      "app/src/main/java/com/kavopdf/app/ToolsActivity.kt"
-     ],
-     "last_engine_commit": "TxtWriter: a ticked checkbox is a small STROKED path - read the paths, one X per ticked box"
-    },
-    "completed": 2,
-    "moved": 2,
-    "total": 244,
-    "outcome": "kept",
-    "reason": "tick = stroked small path inside a stroked 6..12pt square. TxtWriter.Marks walks each page, Ticks pairs mark->square and writes one X at the box column on its baseline; unticked squares write nothing. Discriminators: mark stroke-aspect<=0.75, <=6x6, stroked, neighbour<=6 (kills QR/seal). 391: 0/8 -> 8/8 answers; 318: 'Served in person' -> 'Served in person X'. 2 of 244 .txt change, 0 regress, 0 docx bytes (TxtWriter-only; scope.py says txt). t12 refused it on the invented X; fixed with _drawn_mark_budget (small stroked marks the page drew) which can only lower the count: 391 budget 16/needs 8, 318 1/1, every other document 0. Full restamp: 221/244 clean (was 219)."
-   }
-  ]
  }
 }
