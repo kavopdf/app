@@ -8047,3 +8047,32 @@
 {"t": 1796560795.930774, "ist": "18:09:55", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796560796.137248, "ist": "18:09:56", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796560829.406528, "ist": "18:10:29", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796560229.437933, "ist": "18:00:29", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796560229.7880056, "ist": "18:00:29", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796560230.1566238, "ist": "18:00:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796560241.2566888, "ist": "18:00:41", "ev": "beat", "d": "claimed slot, reading master handoff"}
+{"t": 1796560660.6306386, "ist": "18:07:40", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796560730.6183183, "ist": "18:08:50", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796560733.694112, "ist": "18:08:53", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796560739.4313664, "ist": "18:08:59", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796560926.7005644, "ist": "18:12:06", "ev": "beat", "d": "corpus-slice: 10 of 146 converted"}
+{"t": 1796560943.741855, "ist": "18:12:23", "ev": "beat", "d": "corpus-slice: 20 of 146 converted"}
+{"t": 1796561146.6624117, "ist": "18:15:46", "ev": "beat", "d": "corpus-slice: 30 of 146 converted"}
+{"t": 1796561149.6250937, "ist": "18:15:49", "ev": "beat", "d": "corpus-slice: 40 of 146 converted"}
+{"t": 1796561240.0998247, "ist": "18:17:20", "ev": "beat", "d": "corpus-slice: 10 of 70 converted"}
+{"t": 1796561339.2345283, "ist": "18:18:59", "ev": "beat", "d": "corpus-slice: 20 of 70 converted"}
+{"t": 1796561341.740937, "ist": "18:19:01", "ev": "beat", "d": "corpus-slice: 30 of 70 converted"}
+{"t": 1796561343.5093417, "ist": "18:19:03", "ev": "beat", "d": "corpus-slice: 40 of 70 converted"}
+{"t": 1796561345.3054578, "ist": "18:19:05", "ev": "beat", "d": "corpus-slice: 50 of 70 converted"}
+{"t": 1796561367.2876756, "ist": "18:19:27", "ev": "beat", "d": "corpus-slice: 60 of 70 converted"}
+{"t": 1796561392.4449737, "ist": "18:19:52", "ev": "beat", "d": "corpus-slice: 70 of 70 converted"}
+{"t": 1796561551.1344643, "ist": "18:22:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796561568.3545482, "ist": "18:22:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796562476.466118, "ist": "18:37:56", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796562495.1414492, "ist": "18:38:15", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796562523.3612902, "ist": "18:38:43", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796562543.8469696, "ist": "18:39:03", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796562548.8641388, "ist": "18:39:08", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796562567.9214947, "ist": "18:39:27", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796562577.0096445, "ist": "18:39:37", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796562591.6465337, "ist": "18:39:51", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

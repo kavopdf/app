@@ -1,0 +1,62 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+index 003c5488..f36a048a 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/TxtWriter.java
+@@ -738,10 +738,10 @@ public final class TxtWriter {
+         List<Object> natural = page.blocks;
+         List<PdfToWord.Para> paras = new ArrayList<>();
+         for (Object b : natural) {
+-            if (b instanceof PdfToWord.Table) return natural;
++            if (b instanceof PdfToWord.Table) { if (System.getProperty("p2w.gdbg") != null) System.err.println("[COL] table-block -> natural"); return natural; }
+             if (b instanceof PdfToWord.Para) paras.add((PdfToWord.Para) b);
+         }
+-        if (paras.size() < 6) return natural;
++        if (paras.size() < 6) { if (System.getProperty("p2w.gdbg") != null) System.err.println("[COL] paras=" + paras.size()); return natural; }
+ 
+         List<Float> xs = new ArrayList<>();
+         float minX = Float.MAX_VALUE, maxX = -1f, minY = Float.MAX_VALUE, maxY = -1f;
+@@ -762,7 +762,7 @@ public final class TxtWriter {
+                 if (top > maxY) maxY = top;
+             }
+         }
+-        if (xs.size() < 6 || maxX - minX < 1f || maxY - minY < 1f) return natural;
++        if (xs.size() < 6 || maxX - minX < 1f || maxY - minY < 1f) { if (System.getProperty("p2w.gdbg") != null) System.err.println("[COL] xs=" + xs.size() + " dx=" + (maxX-minX) + " dy=" + (maxY-minY)); return natural; }
+ 
+         List<Float> uniq = new ArrayList<>(new java.util.TreeSet<>(xs));
+         float gap = 0f, gutter = 0f;
+@@ -828,7 +828,21 @@ public final class TxtWriter {
+                 }
+                 if (c2 > bestCount) { bestCount = c2; bestEdge = e2; }
+             }
+-            if (bestCount < 0.8f * rightParas) return natural;
++            // ATTEMPT 06DEC 18:45 - A PROSE COLUMN HAS FIRST-LINE INDENTS, SO IT HAS MANY EDGES.
++            //
++            // Measured with p2w.gdbg on the two documents t16 still fails:
++            //   magazine-2col-pullquote-spanning  rightParas=10  modalEdge=6  (0.60)
++            //   315_gazette_notification          rightParas=16  modalEdge=11 (0.69)
++            // Both are genuine two-column pages whose right column is JUSTIFIED PROSE with a
++            // first-line indent, so its left edge moves by one indent step every paragraph. The
++            // 0.8 modal-edge test was calibrated on a column with no indents (journal: 14 of 16).
++            // The edge test exists to separate a column (one margin) from a table (a cell per row);
++            // running prose is already the opposite of a table, so when the right side is prose the
++            // test only needs to prove that MOST of it shares one margin, not eight in ten.
++            boolean proseRight = rightIsProse(paras, gutter);
++            float edgeFrac = proseRight ? 0.5f : 0.8f;
++            if (System.getProperty("p2w.gdbg") != null) System.err.println("[G547b] best=" + bestCount + " rp=" + rightParas + " prose=" + proseRight + " frac=" + edgeFrac);
++            if (bestCount < edgeFrac * rightParas) return natural;
+         } else if (sameEdge < 1) {
+             return natural;
+         }
+@@ -907,9 +921,9 @@ public final class TxtWriter {
+         // lines; a signature block is a handful. Ten is the floor: below it the right side is a
+         // label/value pair, a signature, or a footnote area, and reordering it destroys the pairing
+         // between each right line and the left line it was drawn against.
+-        if (rightLines < 10) return natural;
+-        if (rightLines < 0.25f * leftLineCount(paras, gutter)) return natural;
+-        if (aligned > 0.5f * rightLines && !rightIsProse(paras, gutter)) return natural;
++        if (rightLines < 10) { if (System.getProperty("p2w.gdbg") != null) System.err.println("[COL] floor right=" + rightLines); return natural; }
++        if (rightLines < 0.25f * leftLineCount(paras, gutter)) { if (System.getProperty("p2w.gdbg") != null) System.err.println("[COL] ratio right=" + rightLines + " left=" + leftLineCount(paras, gutter)); return natural; }
++        if (aligned > 0.5f * rightLines && !rightIsProse(paras, gutter)) { if (System.getProperty("p2w.gdbg") != null) System.err.println("[COL] grid-not-prose aligned=" + aligned + " right=" + rightLines); return natural; }
+ 
+         // THE REORDER HANDLES EXACTLY TWO COLUMNS. A THIRD ONE IS LEFT SIDE BY SIDE.
+         //

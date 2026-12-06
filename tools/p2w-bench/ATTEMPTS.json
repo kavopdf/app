@@ -622,6 +622,11 @@
   "requeues": 0,
   "status": "OPEN"
  },
+ "t16_columns": {
+  "attempts": 1,
+  "last_attempt": "2026-12-06T13:07Z",
+  "state": "open"
+ },
  "t17_token_split": {
   "attempts": 2,
   "last_attempt": "2026-12-06T12:07Z",
