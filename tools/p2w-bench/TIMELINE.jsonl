@@ -8412,3 +8412,8 @@
 {"t": 1796578380.506479, "ist": "23:03:00", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796578399.6722062, "ist": "23:03:19", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796578405.415616, "ist": "23:03:25", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796579675.3793738, "ist": "23:24:35", "ev": "beat", "d": "two patches landed; writing the final report"}
+{"t": 1796579695.4629242, "ist": "23:24:55", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796579701.6880307, "ist": "23:25:01", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796579713.0830932, "ist": "23:25:13", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796579719.206516, "ist": "23:25:19", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

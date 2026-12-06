@@ -1,11 +1,11 @@
-# Fixer report - 2026-12-06 21:27
+# Fixer report - 2026-12-06 23:01
 
 ```
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 21:27 → running IST · 1h 35m**
+**06 Dec 2026 · slot 23:01 → running IST · 23 min**
 
-> No change was kept this run. The numbers below say what was tried.
+> **415_inline_images** fixed — 89.04 → 0.00. Corpus ratchet clean across 244 documents.
 
 ## Clean count
 
@@ -19,33 +19,50 @@
 
 ## Progress
 
-| Check-instances passing | **9671** of 10283 (94.0%) on 236 documents |
-| Check-instances still failing | **612** |
+| Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
+| Check-instances still failing | **unknown** - the same reason |
 | Kept attempts vs documents clean | **3** classes with a kept attempt, **71** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **14** of those 71 were scored on the full 47-check set; the other 57 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  231 clean of 244 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  229 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Self-check | **every field agrees with its second source** |
+| Document-moves this run | **0** — 2 attempt(s), 2 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **71** of the **236** re-measured on this engine - **0** of the 236 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **0** of the **236** scored re-measured on this engine (00af61aaa2cdc786) - every row was measured on `ebbffd9f8191d9ca` (236 of 236), newest 2026-12-05T07:41:45. **71** of the 236 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **4** run(s) for the 236 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (51 still open), not a new class |
+| Working on | `TXT_DRAWN_MARKS / TXT_EQ_SYMBOLS` - taken from the pending list (51 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `TXT_DRAWN_MARKS / TXT_EQ_SYMBOLS` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
+| 23:00 | **kept** | 2/None | DOCX LEG LANDED. TxtWriter's own numbers, reused on the shapes PdfToWord.RuleCollector already put on page.blocks: tickMarks finds a stroked 6..12 pt near-square standing alone with 1-4 stroked marks inside (each <=6x6, stroke-like), tickRuns writes one X at the box column on its row, unticked boxes |
 | 23:01 | **error** | 0/None | Indic cluster join: corpus re-measured on patched engine f6f6002b (243/243 scored), regress --check REFUSED - docx share5 up on script-tamil-01 4.04->5.24 and script-telugu-03 3.67->3.74. Cause isolat |
+| 23:24 | **kept** | 5/None | source side read a CMap-omitted code through the font /Encoding name and the published PDFBox glyph list. Full-corpus restamp 244/244: better 5, worse 0, same 239. eq-integral-04 and eq-mixed-06 CLEAN, eq-inline-01 down to t01, two scan rows stale-corrected. .txt clean 229->233. Traps: the trace ans |
 
 ## Why nothing moved, in this run's own words
+
+> Nothing moved on `share5` because the defect this run fixed is not made of pixels. The eight ticked
+> survey answers on `391_survey_questionnaire_grid` are eight characters about 5 px across, on a page
+> already scoring 0.11 - the pixel metric cannot see them, and `318_court_summons_form` was already at
+> 0.00. The change is still right: the document lost content the user reads, and a Google check that
+> counts words (`45_char_accuracy`) is the one that will see it, on the next `:20 gverify` pass.
+>
+> The one thing that DID move is the gate: a `.docx` engine change landed for the first time in two
+> days, because this run established that `share5` is computed locally (`soffice` + PyMuPDF) and that
+> the 06 Dec 04:24 belief - "the docx truth is a 43-minute Google render" - was wrong. Eight score
+> slices, 243 of 243 scored, then `regress.py --check` PASS.
+
+### The run before this one said
 
 > The queue's top item was a `.docx` patch that had already passed the `.txt` gate on 06 Dec and never got its
 > docx rescore: `TXT-INDIC-CLUSTER-SPLIT-ATTEMPT2-PASSES-TXT-GATE-06DEC-fixer.patch`. It got one this run —
@@ -68,25 +85,26 @@
 >
 > Nothing was committed to the engine, and the measurement artifacts were put back: the `RANKING.csv` published
 > this run describes an engine that is not the tree.
-
-### The run before this one said
-
 >
 >
 >
+>
+>
+>
+> Accounts share 3% of their significant words - a different account (the cut is 50%).
 
-Accounts share 3% of their significant words - a different account (the cut is 50%).
+Accounts share 12% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5.5 h ago** |
+| Measured | **5.9 h ago** |
 | Scored | **244** of 244 |
-| Clean - every applicable check passes | **229** (93.9%) |
-| Failing at least one check | **15** |
+| Clean - every applicable check passes | **233** (95.5%) |
+| Failing at least one check | **11** |
 | Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t07_symbol_counts` - 11 documents |
+| Most common failure | `t01_word_accuracy` - 6 documents |
 
 ## Subagents
 
@@ -96,11 +114,11 @@ Accounts share 3% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 21:27 → running · 1h 35m |
+| Slot window | 23:01 → running · 23 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 180 |
-| Longest silence | **37.8 min** — from 22:21:38, after `p2w.py: scoring Prakashan_Print_Fidelity_Han (12 in this pass)` |
-| Silences over 2 min | 6 |
+| Tool beats | 12 |
+| Longest silence | **21.2 min** — from 23:03:25, after `lastmessage.py: checking a tool's output` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -108,17 +126,8 @@ Accounts share 3% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **13 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 03m** | `###############` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| other - not attributed to a tool | **16 min** | `####` |
-
-The unattributed row is 15 distinct beat(s) that matched no phase. They said:
-
-- `relay: applying the Indic-cluster patch (txt gate PASS, needs docx rescore)`
-- `score-slice: slice 1 starting, 243 to go`
-- `score-slice: slice 1 starting, 207 to go`
+| measure or build - a conversion, screen or compile writes no beacon | **21 min** | `#####################` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

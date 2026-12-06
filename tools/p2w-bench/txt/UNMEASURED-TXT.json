@@ -1,8 +1,8 @@
 {
  "counts": {
   "baseline_not_scored": [],
-  "clean": 231,
-  "failing": 13,
+  "clean": 233,
+  "failing": 11,
   "in_baseline": 244,
   "in_marks": 244,
   "scored": 244,

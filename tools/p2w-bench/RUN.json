@@ -1,12 +1,12 @@
 {
- "agents": [],
- "attempts": 2,
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1796578312.9179068,
+ "started": "23:01",
+ "window_for_claim": 1796578312.9179068,
  "ended_ts": null,
- "kept": 0,
- "started": "21:27",
- "started_ts": 1796572656.7589307,
- "window_for_claim": 1796572656.7589307,
- "class": "18_displacement"
+ "ended": null,
+ "attempts": 2,
+ "kept": 2,
+ "agents": [],
+ "docs_improved": 0,
+ "class": "TXT_DRAWN_MARKS / TXT_EQ_SYMBOLS"
 }

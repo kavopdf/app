@@ -1280,24 +1280,18 @@
  "eq-inline-01": {
   "applicable": 9,
   "baseline_failed": 5,
-  "cause": "3 checks",
-  "failed": 3,
+  "cause": "t01_word_accuracy",
+  "failed": 1,
   "failed_ids": [
-   "t01_word_accuracy",
-   "t07_symbol_counts",
-   "t12_word_invention"
+   "t01_word_accuracy"
   ]
  },
  "eq-integral-04": {
   "applicable": 9,
   "baseline_failed": 5,
-  "cause": "3 checks",
-  "failed": 3,
-  "failed_ids": [
-   "t01_word_accuracy",
-   "t07_symbol_counts",
-   "t12_word_invention"
-  ]
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
  },
  "eq-matrix-05": {
   "applicable": 8,
@@ -1312,13 +1306,9 @@
  "eq-mixed-06": {
   "applicable": 9,
   "baseline_failed": 4,
-  "cause": "3 checks",
-  "failed": 3,
-  "failed_ids": [
-   "t01_word_accuracy",
-   "t07_symbol_counts",
-   "t12_word_invention"
-  ]
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
  },
  "eway-bill": {
   "applicable": 10,

@@ -683,5 +683,28 @@
   "last_attempt": "2026-12-06T14:07Z",
   "state": "closed",
   "why": "CLOSED, not skipped: attempt 3 succeeded. TxtWriter.mergeBareDelims() welds a lone /:-., back onto a line ending in a letter or digit. Structure t17 3 -> 0, corpus 29 -> 27 fail, 0 newly failing on verify_txt."
+ },
+ "TXT_EQ_SYMBOLS": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-06 23:24",
+    "changed": {
+     "files": [
+      "tools/p2w-bench/verify_txt.py",
+      "tools/p2w-bench/glyphlist-additional.txt"
+     ],
+     "last_engine_commit": "txt: a code the CMap did not map is read through the font own glyph name"
+    },
+    "completed": 244,
+    "moved": 5,
+    "outcome": "kept",
+    "engine": "a78223937c735413",
+    "commit": "7654d017",
+    "reason": "source side read a CMap-omitted code through the font /Encoding name and the published PDFBox glyph list. Full-corpus restamp 244/244: better 5, worse 0, same 239. eq-integral-04 and eq-mixed-06 CLEAN, eq-inline-01 down to t01, two scan rows stale-corrected. .txt clean 229->233. Traps: the trace answers U+FFFD not chr(90) (first cut decoded nothing); a 1-char key re-keyed into a flat string duplicated a line of eq-inline-01 - fixed by substituting at the ordinal among non-whitespace chars."
+   }
+  ],
+  "last_outcome": "kept"
  }
 }
