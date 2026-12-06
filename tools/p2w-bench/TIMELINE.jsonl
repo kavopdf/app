@@ -8190,3 +8190,12 @@
 {"t": 1796565863.297535, "ist": "19:34:23", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 22 converted"}
 {"t": 1796565863.5581884, "ist": "19:34:23", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 22 of 22 converted"}
 {"t": 1796566055.854951, "ist": "19:37:35", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 5 of 5 converted"}
+{"t": 1796566210.2067127, "ist": "19:40:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796566230.0610194, "ist": "19:40:30", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796566240.6616702, "ist": "19:40:40", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796566253.5847619, "ist": "19:40:53", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796566265.2571087, "ist": "19:41:05", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796566269.927421, "ist": "19:41:09", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796566277.8989093, "ist": "19:41:17", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796566281.713265, "ist": "19:41:21", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796566290.4507327, "ist": "19:41:30", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
