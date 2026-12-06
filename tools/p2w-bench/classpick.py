@@ -691,7 +691,22 @@ def decide():
 
     state = dict(rot)
     state[fmt] = newsub if isinstance(newsub, dict) and newsub.get("class") else sub
-    state["next"] = other
+    # DOCX IS THE PRODUCT. TXT IS NOT, AND THE ROTATION WAS TREATING THEM AS EQUALS.
+    #
+    # `next` used to alternate unconditionally - docx, txt, docx, txt - so half of every fixer's
+    # slots went to the .txt while the .docx carried 165 failing documents against 71 clean and
+    # 137 open classes against the .txt's 11. Measured 06 Dec: 11 attempts over ten runs, 3 kept,
+    # and not one .docx document became clean.
+    #
+    # The user's own words: "hamara main product docx hai". So the next slot goes to the .docx
+    # unless the .docx has nothing left to give - no open class and nothing dead to retry - and
+    # only then does the .txt get a turn. The .txt is not abandoned; it is second.
+    _docx_left = False
+    try:
+        _docx_left = any(True for _c, _n in _classes("docx") if _n)
+    except Exception:
+        _docx_left = True
+    state["next"] = other if (fmt == "docx" and not _docx_left) else "docx"
     state["exhausted"] = dead
     if cls:
         state[fmt] = {"class": cls, "since": (newsub or {}).get("since") or now_str()}
