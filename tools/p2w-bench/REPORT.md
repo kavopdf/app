@@ -62,39 +62,6 @@
 > the 06 Dec 04:24 belief - "the docx truth is a 43-minute Google render" - was wrong. Eight score
 > slices, 243 of 243 scored, then `regress.py --check` PASS.
 
-### The run before this one said
-
-> The queue's top item was a `.docx` patch that had already passed the `.txt` gate on 06 Dec and never got its
-> docx rescore: `TXT-INDIC-CLUSTER-SPLIT-ATTEMPT2-PASSES-TXT-GATE-06DEC-fixer.patch`. It got one this run —
-> applied, compiled, whole corpus re-converted (244) and scored 243/243 on engine `f6f6002b87422bb1`, `rank.py`
-> publishing with `verdict 'OK: no regressions against baseline'` — and `regress.py --check` refused it on two
-> documents: `script-tamil-01` share@5 4.04 → 5.24 and `script-telugu-03` 3.67 → 3.74.
->
-> The cause was isolated instead of assumed. The patch has two parts and the 06 Dec finding suspected the wrong
-> one: measured on `script-tamil-01` with `probe.score_share5`, the patch reads 5.24 WITH the `glyphText` space
-> guard and 5.28 without it. The guard helps; the join is the whole damage — welding the two Paras into one moves
-> the second fragment's glyphs from their own `left` to the first's, and share5 counts exactly that displacement.
->
-> So the join was rewritten where it is right and cannot touch a docx byte: `TxtWriter.weldContinuation()`. It was
-> measured twice against the `.txt` gate and refused both times — 181 regressions with a ruler guard, 179 with the
-> Para's drawn box as the guard (`|p.left - held.right| <= 1.0`). It improves one document (`eq-inline-01` rows
-> 9 -> 10) and breaks row integrity on four (`01_stamp_rotated_15deg_upright` 37/38 -> 36/38,
-> `041122-Account_Opening_Form` 433/589 -> 431/589, `04_stamp_180deg_upside_down` 23/24 -> 22/24). The premise is
-> what fails, not the guard: two Paras on one baseline are overwhelmingly the CELLS of a table row, not two halves
-> of one word, and a row's cells are drawn edge to edge so box adjacency cannot separate them.
->
-> Nothing was committed to the engine, and the measurement artifacts were put back: the `RANKING.csv` published
-> this run describes an engine that is not the tree.
->
->
->
->
->
->
-> Accounts share 3% of their significant words - a different account (the cut is 50%).
-
-Accounts share 12% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |

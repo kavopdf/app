@@ -142,6 +142,12 @@ patch: 42 improve, 6 worse, measured on all 243 and reverted.
 * The carrier mark's six `w:before-any` rises were the mark's, not the tree's - proved by rebuilding the
   mark's own engine.
 
+## The slot
+
+This run claimed the fixer slot at 21:59 and held it. By 23:47 the slot had moved to a later run
+(`fixer_started` 24 min old, beating), so this run does **not** release it: releasing would clear
+another run's claim. The handover already happened.
+
 ## What the next run must do first
 
 1. **The `:20 gverify` cron owes 236 documents a re-score on this engine.** Until then "clean in Google"
