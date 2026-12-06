@@ -7670,3 +7670,9 @@
 {"t": 1796525523.3569229, "ist": "08:22:03", "ev": "beat", "d": "corpus-slice: 90 of 90 converted"}
 {"t": 1796525606.9473088, "ist": "08:23:26", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796525613.014795, "ist": "08:23:33", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796525631.4025264, "ist": "08:23:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796525638.2070928, "ist": "08:23:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796525652.2367463, "ist": "08:24:12", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1796525652.375135, "ist": "08:24:12", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796525652.491269, "ist": "08:24:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796525656.4187772, "ist": "08:24:16", "ev": "killed", "d": "dead claim cleared by force release"}
