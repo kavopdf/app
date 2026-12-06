@@ -2,7 +2,7 @@
  "name": "342_packing_list",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-05T06:09:13",
+ "at": "2026-12-06T19:18:18",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -91,6 +91,6 @@
    }
   ]
  },
- "engine": "ebbffd9f8191d9ca",
- "checks": "409363-1796450431"
+ "engine": "00af61aaa2cdc786",
+ "checks": "409363-1796583473"
 }

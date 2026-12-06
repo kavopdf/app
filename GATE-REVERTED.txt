@@ -1,6 +1,6 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: b80e1af4 gverify: 68 of 244 measured through Google (60 new this run)
-date:   2026-12-06T18:44Z
+commit: 78bb67fe gverify: 128 of 244 measured through Google (60 new this run)
+date:   2026-12-06T19:23Z
 
   engine fingerprint : a78223937c735413
   scope of the change: docx   (scope.py: scope: docx)
@@ -14,8 +14,8 @@ date:   2026-12-06T18:44Z
 
   w:spacing-letter           27      406
   w:before-after-pagebreak       23      357
-  361_product_catalogue_grid: w:before-any 40 now, the mark has 34 for this document
-  Prakashan_Print_Fidelity_Handbook: w:before-any 1273 now, the mark has 905 for this document
+  05_round_company_seal_curved_text: w:before-any 143 now, the mark has 81 for this document
+  legal-pleading-us-02: w:before-any 76 now, the mark has 74 for this document
   REFUSED. This commit would land a regression or an unmeasured engine.
   There is no override. Fix the change or revert it.
 
