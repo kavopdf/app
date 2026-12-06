@@ -1,10 +1,24 @@
 #!/usr/bin/env python3
-"""Per-item attempt counts, and the skip rule. Three attempts, then skip - never loop.
+"""Attempt counts and the skip rule, for the rows in ATTEMPTS.json. Skip after the kind's limit.
 
-A run that keeps retrying one hard row looks busy and moves nothing. The goal is the corpus,
-not any single row. So an item that is not fixed after three genuine attempts is SKIPPED, and
-the run moves on. A skipped item is not deleted: it stays in the list and is revisited in the
-last stage of the last cycle.
+WHAT THIS FILE ACTUALLY HOLDS, because the first line used to say "per-item" and that was wrong:
+
+  ATTEMPTS.json is the CLASS ledger. attempt.py writes it keyed by the problem name from
+  benchmarks/DEFECT-CLASSES.md - `18_displacement`, `content-present-partly-displaced`,
+  `TXT_COLUMN_REORDER`. So what appears here are CLASSES, not individual pending items.
+
+  pending.py's list is a different thing: it holds per-document rows, findings, measurements.
+  A class is never in that list, and a pending row is never in this ledger.
+
+  The two meet in exactly one place: pending.py reads this file for `state == skipped` and drops
+  a row whose id is "kind:who". A class key like `18_displacement` has no colon, so it never
+  matches a pending row - it is a record that the class was abandoned, and classpick.py reads it
+  to stop handing that class out.
+
+A run that keeps retrying one hard class looks busy and moves nothing. The goal is the corpus,
+not any single class. So a row that is not fixed after its limit is SKIPPED, and the run moves on.
+A skipped row is not deleted: it stays in this file and is revisited in the last stage of the last
+cycle, and `--reset` puts it back.
 
 WHAT COUNTS AS AN ATTEMPT: a real change, built and measured, that did not close the row. Not a
 read, not a grep, not "I thought about it". If nothing was changed, it is not an attempt.
