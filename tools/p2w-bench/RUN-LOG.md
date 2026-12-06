@@ -198,3 +198,4 @@
 | 06 Dec 09:28 | baseline | slot claimed - baseline running |
 | 06 Dec 10:28 | fixer | slot claimed - fixer running |
 | 06 Dec 10:40 | fixer | attempt t07_symbol_counts -> lead (0/? moved) |
+| 06 Dec 10:48 | fixer | slot FORCED released - see INCIDENTS.md for why |

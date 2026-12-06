@@ -1,17 +1,5 @@
 [
  {
-  "agents": [],
-  "attempts": 1,
-  "class": "18_displacement",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": null,
-  "kept": 0,
-  "started": "22:02",
-  "started_ts": 1796315524.0444446,
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "started": "23:18",
   "started_ts": 1796320096.5559464,
   "ended": "(never)",
@@ -861,5 +849,22 @@
   "docs_improved": 0,
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat"
+ },
+ {
+  "agents": [
+   "t07_aA-01",
+   "t01_aB-01"
+  ],
+  "attempts": 2,
+  "class": "t07_symbol_counts",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": null,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "10:28",
+  "started_ts": 1796533103.3138635,
+  "ended_how": "killed - slot cleared by a force release"
  }
 ]

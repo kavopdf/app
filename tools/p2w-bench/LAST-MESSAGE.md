@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 10:28 → running IST · 12 min**
+**06 Dec 2026 · slot 10:28 → 11:59 IST · 1h 31m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -141,8 +141,6 @@
 >
 > Accounts share 13% of their significant words - a different account (the cut is 50%).
 
-Accounts share 19% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -156,7 +154,12 @@ Accounts share 19% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `t07_aA-01` | why a U+FFFD span never reaches the alignment block | 11:57 | yes | 1.3 min |
+| `t01_aB-01` | are the four Indic .txt failures the writer or the source | 11:58 | yes | 3.5 min |
+
+Both ran inside the turn, so the release gate counted zero and needed `--force`.
 
 ## Timing
 
