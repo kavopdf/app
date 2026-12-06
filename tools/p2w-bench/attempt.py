@@ -636,6 +636,17 @@ def add(args):
     row["last"] = row.get("last")
     if args.moved is not None and args.total:
         row["last_moved"] = args.moved
+        # A MOVED COUNT WITHOUT ITS SOURCE IS A NUMBER THAT CANNOT BE CHECKED.
+        #
+        # --moved comes from whichever table the run read. RANKING.csv is the LibreOffice proxy and it
+        # over-reports: measured 04 Dec on 18_displacement, 95 documents against Google's 16 on marksheet,
+        # and it gets 72_bank's median sign wrong. A ledger that stores the number but not where it came
+        # from cannot answer "did any document actually become clean", which is the only question that
+        # matters - 06 Dec: 11 attempts, 3 kept, 0 documents clean in Google.
+        #
+        # So the source is written beside the number. "google" means the renderer the user opens
+        # confirmed it; "proxy" means LibreOffice did and nobody else has looked.
+        row["last_moved_from"] = "google" if args.google is not None else "proxy"
         row["last_total"] = args.total
     if args.engine:
         row["last_engine"] = engine_id()
