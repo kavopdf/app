@@ -2261,13 +2261,43 @@ def main(argv):
                     L.append("- `%s`" % _e[:110])
 
     if best:
+        # A SHARE5 DROP IS NOT ALWAYS A REGRESSION, AND THIS TABLE READ AS THOUGH IT ALWAYS WAS.
+        #
+        # `best` is ranked by how far share5 fell, and share5 is the LibreOffice proxy. Measured
+        # 06 Dec on the 05:52 report: the table's top two rows were `415_inline_images` 89.04 ->
+        # 0.00 and `411_nested_xobject_transforms` 31.05 -> 0.00. Both read as catastrophic
+        # regressions. The Google verdict says otherwise - 415_inline_images passes 42 of 42 and
+        # is CLEAN, and 411 fails only 2 of 42. A document the user's own renderer scores clean
+        # cannot be a regression, and a table that lists it first teaches the next run to chase it.
+        #
+        # So each row now carries the Google verdict beside the proxy number. The proxy is still
+        # shown - it is what fell - but it can no longer be mistaken for the thing that matters.
         L.append("## Best results this round")
         L.append("")
-        L.append("| Document | Before | After | Change |")
-        L.append("|:--|--:|--:|--:|")
+        L.append("| Document | Before | After | Change | Google, every applicable check |")
+        L.append("|:--|--:|--:|--:|:--|")
         for x in best[:5]:
-            L.append("| `%s` | %.2f | %.2f | %+.2f |"
-                     % (x["doc"], x["before"], x["after"], x["after"] - x["before"]))
+            _gv = ""
+            try:
+                import json as _j, os as _o
+                _f = _o.path.join(_o.path.dirname(_o.path.abspath(__file__)),
+                                  "..", "..", "benchmarks", "gverify", "%s.json" % x["doc"])
+                if _o.path.exists(_f):
+                    _g = _j.load(open(_f, encoding="utf-8"))
+                    if _g.get("status") == "page_count_refused":
+                        _gv = "page count did not match"
+                    elif not (_g.get("failed") or []):
+                        _gv = "**CLEAN** %s/%s - not a regression" % (
+                            _g.get("passed", "?"), _g.get("total", "?"))
+                    else:
+                        _gv = "%s/%s, failing %s" % (
+                            _g.get("passed", "?"), _g.get("total", "?"),
+                            ", ".join(str(f) for f in (_g.get("failed") or [])[:2]))
+            except Exception:
+                _gv = ""
+            L.append("| `%s` | %.2f | %.2f | %+.2f | %s |"
+                     % (x["doc"], x["before"], x["after"],
+                        x["after"] - x["before"], _gv or "not measured"))
         L.append("")
 
     if co.get("available") and not co["measurement_committed"]:
