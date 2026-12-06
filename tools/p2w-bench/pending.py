@@ -1180,9 +1180,16 @@ def main(argv):
         # text path dropped a skipped row (96 -> 95) and this path still printed 111 items with the
         # skipped document in it.
         _jitems, _n_skip = _apply_skip(items)
-        print(json.dumps({"pending": _jitems, "count": len(_jitems),
-                          "skipped": _n_skip}, indent=1))
-        return 0 if not items else 1
+        # AND THE SAME SUBTRACTION THE HUMAN PATH MAKES, OR THE TWO READERS DISAGREE.
+        # The text path prints len(items) - len(proxy) and calls that the work. This path printed
+        # every item, so on 06 Dec it said 104 while the text said 89 - and classpick.py, which
+        # reads THIS path, counted 15 rows closed by a measurement as a fixer's work.
+        _jproxy = [i for i in _jitems if i.get("kind") == "regression-proxy"]
+        _jwork = [i for i in _jitems if i.get("kind") != "regression-proxy"]
+        print(json.dumps({"pending": _jwork, "count": len(_jwork),
+                          "proxy": len(_jproxy), "skipped": _n_skip,
+                          "all": len(_jitems)}, indent=1))
+        return 0 if not _jwork else 1
 
     if "--decisions" in argv:
         # THE ITEMS A FIXER CANNOT CLOSE BY AN ENGINE CHANGE ARE NOT LOST, AND THEY ARE NOT ANYONE
