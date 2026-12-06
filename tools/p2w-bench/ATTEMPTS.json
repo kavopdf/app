@@ -318,7 +318,7 @@
   "why": "3 attempts spent. Proof: the five changes are right about the gutter and the indent, but a reorder splits every line that SPANS the gutter, and the shipped txt-gate baseline is stale so it cannot judge. Next: exclude spanning lines from both sides."
  },
  "TXT_DRAWN_MARKS": {
-  "attempts": 3,
+  "attempts": 4,
   "first_seen": null,
   "history": [
    {
@@ -338,11 +338,27 @@
     "outcome": "kept",
     "reason": "tick = stroked small path inside a stroked 6..12pt square. TxtWriter.Marks walks each page, Ticks pairs mark->square and writes one X at the box column on its baseline; unticked squares write nothing. Discriminators: mark stroke-aspect<=0.75, <=6x6, stroked, neighbour<=6 (kills QR/seal). 391: 0/8 -> 8/8 answers; 318: 'Served in person' -> 'Served in person X'. 2 of 244 .txt change, 0 regress, 0 docx bytes (TxtWriter-only; scope.py says txt). t12 refused it on the invented X; fixed with _drawn_mark_budget (small stroked marks the page drew) which can only lower the count: 391 budget 16/needs 8, 318 1/1, every other document 0. Full restamp: 221/244 clean (was 219).",
     "total": 244
+   },
+   {
+    "at": "2026-12-06 17:29",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
+     ],
+     "last_engine_commit": "engine: a ticked checkbox the page DREW is a run at its own column"
+    },
+    "completed": 243,
+    "moved": 2,
+    "outcome": "kept",
+    "engine": "00af61aaa2cdc786",
+    "commit": "53cf3289",
+    "reason": "DOCX LEG LANDED. TxtWriter's own numbers, reused on the shapes PdfToWord.RuleCollector already put on page.blocks: tickMarks finds a stroked 6..12 pt near-square standing alone with 1-4 stroked marks inside (each <=6x6, stroke-like), tickRuns writes one X at the box column on its row, unticked boxes write nothing. Full 244-document corpus converted and scored on this engine: 391 X runs 0->8, 318 0->1, 361 unchanged. Corpus regression 243 scored: worse 0, better 1 (-0.01), same 242; regress.py --check PASS."
    }
   ],
   "last_attempt": "2026-12-06T15:53Z",
   "state": "skipped",
-  "why": "reached 3 attempts without closing"
+  "why": "reached 3 attempts without closing",
+  "last_outcome": "kept"
  },
  "TXT_INDIC_CLUSTER_SPLIT": {
   "attempts": 1,
