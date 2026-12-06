@@ -1,13 +1,13 @@
 {
- "started": "17:17",
- "started_ts": 1796557660.4081433,
- "ended": null,
- "ended_ts": null,
- "attempts": 0,
- "kept": 0,
  "agents": [
   "18_dA-04",
   "ROW_B-01"
  ],
- "docs_improved": 0
+ "attempts": 1,
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
+ "started": "17:17",
+ "started_ts": 1796557660.4081433
 }

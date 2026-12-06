@@ -8032,3 +8032,5 @@
 {"t": 1796559076.3227046, "ist": "17:41:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796559102.3124216, "ist": "17:41:42", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796559110.1742187, "ist": "17:41:50", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796559131.0600948, "ist": "17:42:11", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796559136.44624, "ist": "17:42:16", "ev": "beat", "d": "attempt.py: recording an attempt"}
