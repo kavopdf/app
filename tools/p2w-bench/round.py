@@ -601,6 +601,31 @@ def claim(name):
         # The commit's own gate has already run, so the rebase is the only step that needs the
         # hook off; if the rebase conflicts it aborts and the push fails, and the fallback below
         # decides on the remote claim exactly as before.
+        # BEFORE THE RETRY, LOOK AT WHAT THE REJECTION WAS.
+        #
+        # The retry below rebases this run's claim on top of origin and pushes again. If the rejection
+        # was a RIVAL CLAIM, that rebase replays our ROUND.json over theirs - our fixer_started wins -
+        # and the retry's success then reads as "I claimed". That is the double-claim window: two runs,
+        # both inside the limit, both holding the slot, both editing the engine.
+        #
+        # Measured 06 Dec: the :10 relay "mis-read the slot as free and worked concurrently - the known
+        # double-claim window", and had to reconcile onto origin by hand afterwards. The :50 run had
+        # claimed and pushed first; the relay's retry took the slot from under it.
+        #
+        # A rival claim inside the limit is not a stale commit to rebase over. It is the answer.
+        _rival_now = 0.0
+        try:
+            sh("git fetch -q origin main", timeout=60)
+            _rival_now = float(_remote_json().get("%s_started" % name) or 0)
+        except Exception:
+            _rival_now = 0.0
+        _mine_now = float(s.get(key) or 0)
+        if _rival_now and abs(_rival_now - _mine_now) >= 1:
+            _rival_age = claim_age_min(_rival_now)
+            if _rival_age is not None and _rival_age < limit:
+                print("%s busy - another run claimed and pushed first (%d min ago). Standing down."
+                      % (name, _rival_age))
+                return 1
         _retry = sh("git -c core.hooksPath=/dev/null rebase -q origin/main >/dev/null 2>&1 "
                     "|| git -c core.hooksPath=/dev/null rebase --abort >/dev/null 2>&1; "
                     "git push -q origin main", timeout=60)
