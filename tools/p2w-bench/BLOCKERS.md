@@ -1482,3 +1482,21 @@ with both of those columns flat for a full day, that is the STEP 5 case, not thi
 
 **What would overturn this entry.** A pass that finds `cron` in its tool list, or a stopped stage in
 `health.py --stalled`.
+
+## 2026-12-06 12:26 IST - the second agent cannot be deployed from an unattended cron run
+
+**Status: OPEN, and it is a platform fact, not a choice this run made.**
+
+The brief asks for two sub-agents in the first ten minutes. This run deployed one and it came back
+`partial` after 25 minutes - inline, inside the run's own turn, because `delegate_task` in an unattended
+run has no one to deliver a background result to ("an unattended run has no one to answer later; this is
+its finished result"). A background agent's result arrives as a later message, and a cron run has no later
+message. So the second agent was not started: it would have consumed the rest of the slot and returned
+after the run had already ended.
+
+**What this costs.** The 25 minutes the first agent spent inline are 25 minutes the slot could not spend
+on its own attempt. The measured trade is in this run's report: one arm, measured before and after, no
+change kept.
+
+**What would overturn this entry.** A run that finds `delegate_task` returning `background=true` with a
+result delivered inside the same turn, or a fixer cron that is given an interactive session.
