@@ -199,3 +199,4 @@
 | 06 Dec 07:55 | fixer | attempt 04_chars_missing -> lead (0/2 moved) |
 | 06 Dec 08:24 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 06 Dec 11:25 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 06 Dec 11:23 | baseline | slot claimed - baseline running |

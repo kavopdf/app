@@ -6,8 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot || 30 Nov 03:29 | fixer | build-engine | started |
-| 03 Dec 04:56 | fixer | claim | fixer claimed the slot |
-| 03 Dec 05:11 | fixer | attempt | 00_page_count -> lead (0/? moved) |
 | 03 Dec 05:30 | fixer | claim | fixer claimed the slot |
 | 03 Dec 05:34 | fixer | build-engine | started |
 | 03 Dec 05:34 | fixer | build-engine | engine built in 35s |
@@ -406,3 +404,5 @@
 | 06 Dec 10:46 | baseline | build-engine | engine unchanged, compile skipped |
 | 06 Dec 10:51 | baseline | build-engine | started |
 | 06 Dec 10:51 | baseline | build-engine | engine unchanged, compile skipped |
+| 06 Dec 11:23 | baseline | claim | baseline claimed the slot |
+| 06 Dec 11:23 | baseline | stale-claim | baseline slot was stale (114 min) - the previous run ended without releasing it |
