@@ -30,13 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 50 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 52 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| One--01 | One-check clusters: 36 docs fail exactly one check; 18_displacement holds 25 store-wide and 16 on the current engine, the only cluster with a measured Google 42/42 (6 docs); 61_blank_not_filled needs only a re-collect; do not open 60 or 47 |  |  | 02:25 |  | running |  |
 | Txt -01 | Txt regressions: all five rows measured; one guard TxtWriter.java:802 'if (col <= end) col = end + 1' produces the three t13 rows and is load-bearing, the fix needs per-cell right edges not a threshold; t12 is the widget /AP state text |  |  | 02:25 |  | running |  |
 | rc2A-01 | rc2 | A | find the exception behind error:rc2 on 600_reviewed_invoice_with_annot | 02:41 | 02:10 | running |  |
 | t13A-01 | t13 | A | fix t13_amount_columns on three documents with the page's own per-cell | 02:41 | 02:20 | running |  |
@@ -60,13 +59,13 @@ unfinished work, not as a result.
 | pendB-01 | pending-audit | B | audit of all 48 pending rows: 14 closable by existing measurement, 34  | 16:21 | 16:33 | running |  |
 | 18_dA-04 | 18_displacement | A | propose a discriminator for the whole-row-charge patch from code | 17:40 | slack-side guard: fire tail only if rowEdge[r+1]-cellBaseY > deficitTw | landed | FINDINGS/18-WHOLE-ROW-CHARGE-DISCRIMINATOR-IS-SLACK-SIDE-06DEC-agent.md |
 | ROW_B-01 | ROW_RUNG | B | pin the engine commit that regressed very-long-single-column-table | 17:40 | 8fb4f503 ROW_RUNG_UNDER_TW=10 | landed | FINDINGS/ROW-RUNG-8FB4F503-PINNED-AS-REGRESSION-06DEC-agent.md |
+| --he-01 | --help |  |  | 21:35 |  | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `22:31` agent deployed: TXT_DRAWN_MARKS / paths - are the tick marks separate stroke paths inside the 8x8 squares, and what column
 - `22:31` agent landed: TXT_DRAWN_MARKS / paths -> 81 paths on 391_survey page 1: 8 squares (re, 8.00x8.00, stroke, never filled) + 16 stroke segments merging into 8 ticks (5.40x5.00). All 8 squares ticked, 0 unticked. Fill does not separate them - both are strokes; size/no-rect/no-curve/not-closed does. Working patch emits 8 marks at columns 107,84,84,107,63,95,74,63; it also moved 7 other .txt (eq-*, 65_two_col, 318, 330, 382) and the .docx diff was NOT verified, so it is not landable as-is. /scratch/input/candidate.patch
 - `03:28` attempt 6 on 18_displacement -> lead (0/243 moved)
 - `04:59` agent deployed: gate / A - attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three 
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:41` agent landed: ROW_RUNG / B -> FINDINGS/ROW-RUNG-8FB4F503-PINNED-AS-REGRESSION-06DEC-agent.md
 - `17:41` agent landed: 18_dA-04 /  -> FINDINGS/18-WHOLE-ROW-CHARGE-DISCRIMINATOR-IS-SLACK-SIDE-06DEC-agent.md
 - `17:42` attempt 12 on 18_displacement -> lead
+- `21:35` agent deployed: --help /  - 
 
 ## Where the rest of the state lives
 
