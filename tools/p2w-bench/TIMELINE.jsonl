@@ -7478,3 +7478,48 @@
 {"t": 1796518967.2259295, "ist": "06:32:47", "ev": "beat", "d": "heartbeat before any claim: report final"}
 {"t": 1796518970.8834388, "ist": "06:32:50", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796518974.5553637, "ist": "06:32:54", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796521897.2451303, "ist": "07:21:37", "ev": "beat", "d": "relay: reading state"}
+{"t": 1796521903.1434062, "ist": "07:21:43", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796521905.489548, "ist": "07:21:45", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796521907.4688368, "ist": "07:21:47", "ev": "beat", "d": "relay: reading last message and pending"}
+{"t": 1796521909.8351355, "ist": "07:21:49", "ev": "beat", "d": "relay: pending gate"}
+{"t": 1796521909.9699395, "ist": "07:21:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796521919.3938298, "ist": "07:21:59", "ev": "beat", "d": "pod-prep: corpus-fetch"}
+{"t": 1796521927.8452568, "ist": "07:22:07", "ev": "beat", "d": "pod-prep: jdk"}
+{"t": 1796521929.8796315, "ist": "07:22:09", "ev": "beat", "d": "pod-prep: libs+aar+stubs+engine"}
+{"t": 1796522048.9433303, "ist": "07:24:08", "ev": "beat", "d": "corpus-slice: 10 of 137 converted"}
+{"t": 1796522051.9562364, "ist": "07:24:11", "ev": "beat", "d": "corpus-slice: 20 of 137 converted"}
+{"t": 1796522054.935264, "ist": "07:24:14", "ev": "beat", "d": "corpus-slice: 30 of 137 converted"}
+{"t": 1796522057.7341604, "ist": "07:24:17", "ev": "beat", "d": "corpus-slice: 40 of 137 converted"}
+{"t": 1796522060.34684, "ist": "07:24:20", "ev": "beat", "d": "corpus-slice: 50 of 137 converted"}
+{"t": 1796522159.949917, "ist": "07:25:59", "ev": "beat", "d": "corpus-slice: 60 of 137 converted"}
+{"t": 1796522162.7353747, "ist": "07:26:02", "ev": "beat", "d": "corpus-slice: 70 of 137 converted"}
+{"t": 1796522164.8582087, "ist": "07:26:04", "ev": "beat", "d": "corpus-slice: 80 of 137 converted"}
+{"t": 1796522200.457632, "ist": "07:26:40", "ev": "beat", "d": "corpus-slice: 90 of 137 converted"}
+{"t": 1796522200.9340594, "ist": "07:26:40", "ev": "beat", "d": "corpus-slice: 100 of 137 converted"}
+{"t": 1796522201.3746545, "ist": "07:26:41", "ev": "beat", "d": "corpus-slice: 110 of 137 converted"}
+{"t": 1796522201.865854, "ist": "07:26:41", "ev": "beat", "d": "corpus-slice: 120 of 137 converted"}
+{"t": 1796522216.9512255, "ist": "07:26:56", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796522217.05104, "ist": "07:26:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796522225.2946703, "ist": "07:27:05", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796522225.438675, "ist": "07:27:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796522229.1674168, "ist": "07:27:09", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796522229.304805, "ist": "07:27:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796522233.0923948, "ist": "07:27:13", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796523718.782933, "ist": "07:51:58", "ev": "beat", "d": "checking the gate at HEAD"}
+{"t": 1796523730.600405, "ist": "07:52:10", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796523738.633329, "ist": "07:52:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796523743.233703, "ist": "07:52:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796523747.1553051, "ist": "07:52:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796523751.3384058, "ist": "07:52:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796523755.4549735, "ist": "07:52:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796523772.3832564, "ist": "07:52:52", "ev": "beat", "d": "txt: reading the failing set"}
+{"t": 1796523789.259461, "ist": "07:53:09", "ev": "beat", "d": "txt: re-measuring the 13 failing docs with the current verifier"}
+{"t": 1796523895.6519773, "ist": "07:54:55", "ev": "beat", "d": "census: U+FFFD across the corpus"}
+{"t": 1796523906.5343492, "ist": "07:55:06", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796523915.9718204, "ist": "07:55:15", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796523916.1987047, "ist": "07:55:16", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796523916.3445537, "ist": "07:55:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796523923.4529047, "ist": "07:55:23", "ev": "beat", "d": "writing the report"}
+{"t": 1796523936.8537936, "ist": "07:55:36", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796523945.958331, "ist": "07:55:45", "ev": "beat", "d": "attempt.py: recording an attempt"}

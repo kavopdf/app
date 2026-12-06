@@ -1,4 +1,35 @@
 {
+ "04_chars_missing": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-06 07:55",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "txt: drawn marks landed - a tick is a stroked path, one X per ticked box; t12 carve-out me"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "U+FFFD census: exactly 2 documents (041122-Account_Opening_Form and its fillable twin) carry U+FFFD - 254 chars in the .txt, 282 in the .docx. PyMuPDF reads the same glyph as U+0124 while the engine w",
+    "total": 2
+   }
+  ],
+  "last": null,
+  "last_engine": "8c2eef47",
+  "last_moved": 0,
+  "last_total": 2,
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "U+FFFD census: exactly 2 documents (041122-Account_Opening_Form and its fillable twin) carry U+FFFD - 254 chars in the .txt, 282 in the .docx. PyMuPDF reads the same glyph as U+0124 while the engine writes U+FFFD, so the repair needs the embedded font's glyph name as independent evidence, and it lands in the shared glyph->character path (docx scope) which needs a full re-measure the slot no longer held. FINDINGS/FFFD-CENSUS-IS-TWO-DOCUMENTS-AND-BOTH-READERS-DISAGREE-06DEC-relay.md",
+  "reasons": [
+   "U+FFFD census: exactly 2 documents (041122-Account_Opening_Form and its fillable twin) carry U+FFFD - 254 chars in the .txt, 282 in the .docx. PyMuPDF reads the same glyph as U+0124 while the engine writes U+FFFD, so the repair needs the embedded font's glyph name as independent evidence, and it lands in the shared glyph->character path (docx scope) which needs a full re-measure the slot no longer held. FINDINGS/FFFD-CENSUS-IS-TWO-DOCUMENTS-AND-BOTH-READERS-DISAGREE-06DEC-relay.md"
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "18_displacement": {
   "attempts": 6,
   "first_seen": null,
