@@ -17,7 +17,17 @@
 # conversion 3 x ~85 s, measurement 65 s, comparison 1 s. About 5 minutes cold.
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-REPO="${REPO:-/scratch/work/repo}"
+# THE DEFAULT PATH WAS A GUESS AND IT WAS WRONG FOR EVERY CALLER.
+#
+# It said /scratch/work/repo. Measured 06 Dec: no clone lives there - the fixer's prompt clones to
+# /scratch/work/CS and this session's clone is at /scratch/work/RG - so the gate died on
+# "jdk-fetch.sh: No such file or directory / no JDK - cannot build" before it measured anything, and
+# a gate that cannot start reads exactly like a gate that refused. The fixer's own 15:00 report had
+# to work around it.
+#
+# This file sits at <repo>/tools/p2w-bench/txt-gate/, so the repo root is three levels up and does
+# not need to be guessed at all. REPO still overrides, for a checkout somewhere else.
+REPO="${REPO:-$(cd "$HERE/../../.." && pwd)}"
 BENCH="$REPO/tools/p2w-bench"
 CORPUS="/scratch/work/p2w/corpus"
 BASELINE="$HERE/baseline.json"
