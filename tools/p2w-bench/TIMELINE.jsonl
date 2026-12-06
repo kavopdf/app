@@ -8217,8 +8217,12 @@
 {"t": 1796568429.5129182, "ist": "20:17:09", "ev": "claim", "d": "baseline claimed the slot"}
 {"t": 1796571333.235813, "ist": "21:05:33", "ev": "release", "d": "baseline released"}
 {"t": 1796571459.9719076, "ist": "21:07:39", "ev": "release", "d": "fixer released (forced) - watchdog cleared a claim silent since 20:17 IST"}
-{"t": 1796571577.0043669, "ist": "21:09:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
-{"t": 1796571707.0673442, "ist": "21:11:47", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
-{"t": 1796571773.6528716, "ist": "21:12:53", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
-{"t": 1796571773.9057682, "ist": "21:12:53", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
-{"t": 1796571837.7069814, "ist": "21:13:57", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796572421.3791153, "ist": "21:23:41", "ev": "beat", "d": "corpus-slice: 10 of 79 converted"}
+{"t": 1796572477.1124487, "ist": "21:24:37", "ev": "beat", "d": "corpus-slice: 20 of 79 converted"}
+{"t": 1796572479.305857, "ist": "21:24:39", "ev": "beat", "d": "corpus-slice: 30 of 79 converted"}
+{"t": 1796572504.0467434, "ist": "21:25:04", "ev": "beat", "d": "corpus-slice: 40 of 79 converted"}
+{"t": 1796572505.664062, "ist": "21:25:05", "ev": "beat", "d": "corpus-slice: 50 of 79 converted"}
+{"t": 1796572506.8545341, "ist": "21:25:06", "ev": "beat", "d": "corpus-slice: 60 of 79 converted"}
+{"t": 1796572507.8662488, "ist": "21:25:07", "ev": "beat", "d": "corpus-slice: 70 of 79 converted"}
+{"t": 1796572531.2801383, "ist": "21:25:31", "ev": "beat", "d": "corpus-slice: 79 of 79 converted"}
+{"t": 1796572540.6428442, "ist": "21:25:40", "ev": "beat", "d": "corpus-slice: 3 of 3 converted"}
