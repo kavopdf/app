@@ -1,12 +1,12 @@
 {
  "agents": [],
  "attempts": 3,
+ "class": "391_survey_questionnaire_grid",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
  "started": "23:57",
  "started_ts": 1796581645.3772085,
- "window_for_claim": 1796581645.3772085,
- "class": "391_survey_questionnaire_grid"
+ "window_for_claim": 1796581645.3772085
 }
