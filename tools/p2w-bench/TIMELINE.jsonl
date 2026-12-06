@@ -7691,3 +7691,37 @@
 {"t": 1796528701.8554187, "ist": "09:15:01", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796528748.8231695, "ist": "09:15:48", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796529507.6106293, "ist": "09:28:27", "ev": "claim", "d": "baseline claimed the slot"}
+{"t": 1796532793.163713, "ist": "10:23:13", "ev": "beat", "d": "corpus-slice: 10 of 164 converted"}
+{"t": 1796532800.0758228, "ist": "10:23:20", "ev": "beat", "d": "corpus-slice: 20 of 164 converted"}
+{"t": 1796532855.779004, "ist": "10:24:15", "ev": "beat", "d": "corpus-slice: 30 of 164 converted"}
+{"t": 1796532895.0694056, "ist": "10:24:55", "ev": "beat", "d": "corpus-slice: 40 of 164 converted"}
+{"t": 1796532907.875849, "ist": "10:25:07", "ev": "beat", "d": "corpus-slice: 50 of 164 converted"}
+{"t": 1796532910.0778804, "ist": "10:25:10", "ev": "beat", "d": "corpus-slice: 60 of 164 converted"}
+{"t": 1796532912.0982885, "ist": "10:25:12", "ev": "beat", "d": "corpus-slice: 70 of 164 converted"}
+{"t": 1796533027.5897632, "ist": "10:27:07", "ev": "beat", "d": "corpus-slice: 10 of 53 converted"}
+{"t": 1796533072.6763444, "ist": "10:27:52", "ev": "beat", "d": "corpus-slice: 20 of 53 converted"}
+{"t": 1796533090.0945587, "ist": "10:28:10", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796533092.3784766, "ist": "10:28:12", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796533093.0824842, "ist": "10:28:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796533093.8793895, "ist": "10:28:13", "ev": "beat", "d": "corpus-slice: 30 of 53 converted"}
+{"t": 1796533095.0793898, "ist": "10:28:15", "ev": "beat", "d": "corpus-slice: 40 of 53 converted"}
+{"t": 1796533097.3054707, "ist": "10:28:17", "ev": "beat", "d": "corpus-slice: 50 of 53 converted"}
+{"t": 1796533097.775762, "ist": "10:28:17", "ev": "beat", "d": "corpus-slice: 53 of 53 converted"}
+{"t": 1796533105.2075262, "ist": "10:28:25", "ev": "beat", "d": "relay: claimed, reading gaps/status"}
+{"t": 1796533105.3734717, "ist": "10:28:25", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796533496.4133406, "ist": "10:34:56", "ev": "beat", "d": "relay: reading leverage + pending"}
+{"t": 1796533496.8828125, "ist": "10:34:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796533500.944461, "ist": "10:35:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796533504.6696513, "ist": "10:35:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796533508.3842545, "ist": "10:35:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796533512.3738174, "ist": "10:35:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796533518.6173196, "ist": "10:35:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796533522.507776, "ist": "10:35:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796533526.1426585, "ist": "10:35:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796533530.2032921, "ist": "10:35:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796533534.5584826, "ist": "10:35:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796533538.327116, "ist": "10:35:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796533555.2855103, "ist": "10:35:55", "ev": "beat", "d": "relay: inspecting txt failures"}
+{"t": 1796533759.0811727, "ist": "10:39:19", "ev": "beat", "d": "relay: TEX_ENCODING patch in verify_txt, measuring"}
+{"t": 1796533842.7806468, "ist": "10:40:42", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796533845.8871226, "ist": "10:40:45", "ev": "beat", "d": "attempt.py: recording an attempt"}
