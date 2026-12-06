@@ -2,7 +2,7 @@
  "name": "330_cad_drawing_sheet",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-05T05:19:10",
+ "at": "2026-12-06T18:35:29",
  "passed": 43,
  "total": 47,
  "failed": [
@@ -226,6 +226,6 @@
    }
   ]
  },
- "engine": "ebbffd9f8191d9ca",
- "checks": "409363-1796446856"
+ "engine": "00af61aaa2cdc786",
+ "checks": "409363-1796579897"
 }
