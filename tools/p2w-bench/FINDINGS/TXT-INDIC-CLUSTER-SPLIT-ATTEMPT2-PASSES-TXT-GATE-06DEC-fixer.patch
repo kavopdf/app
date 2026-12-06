@@ -1,0 +1,77 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+index ef7d4421..ace52040 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
++++ b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+@@ -4069,6 +4069,7 @@ public final class PdfToWord {
+             // gains a line break, so the line metrics rise faster than char volume falls.
+             float outlier = Math.max(6f, median * 0.85f);
+             boolean splitBefore = false;
++            Glyph anchor = null;
+             for (Glyph g : raw.glyphs) {
+                 gi++;
+                 if (prev != null && gi == pageNoAt) {
+@@ -4085,15 +4086,17 @@ public final class PdfToWord {
+                 // so the page-space step is negative for every pair and every test below reads
+                 // it as an overlap or as an outlier gap. That cut 417's page-2 lines into one
+                 // segment per character. On such a line the step is taken in its own direction.
+-                float gapPts = prev == null ? 0f
+-                        : backwardLine ? (prev.x - g.x) - prev.width
+-                                       : g.x - (prev.x + prev.width);
++                boolean gAdvances = g.width > g.size * 0.05f;
++                Glyph ref = anchor != null ? anchor : prev;
++                float gapPts = ref == null ? 0f
++                        : backwardLine ? (ref.x - g.x) - ref.width
++                                       : g.x - (ref.x + ref.width);
+                 // Signed, not positive. The comment above has described this for a while and
+                 // the code did not do it: a baseline cluster does not hold its glyphs in x
+                 // order, so on 350_question_paper the marks column "[08]" (x=551.9) came
+                 // first and the question (x=50) second, the gap read -520, the positive test
+                 // saw nothing, and the two became one line reading "[08] Write SQL queries".
+-                boolean wideGap = prev != null && gapPts > outlier;
++                boolean wideGap = ref != null && gapPts > outlier;
+                 // THE SAME ROW, BY THE TEST THAT PUT THESE TWO ON ONE LINE.
+                 //
+                 // This cut used to ask "are the two within half a point of one another?" - a
+@@ -4118,18 +4121,27 @@ public final class PdfToWord {
+                 // is 4 documents and 62 glyph pairs, every one of them a pair the cluster had
+                 // already declared one row. Nothing else in the corpus reaches this test.
+                 float rowTol = Math.max(0.9f, g.size * 0.18f);   // see the clustering above
+-                boolean overlap = OS && prev != null && !g.rotated && !prev.rotated
+-                        && Math.abs(g.y - prev.y) <= rowTol
++                boolean overlap = OS && ref != null && !g.rotated && !ref.rotated
++                        && Math.abs(g.y - ref.y) <= rowTol
+                         && gapPts < -Math.max(2f, g.size * OVF);
+-                if (prev != null && (wideGap || overlap
+-                        || (backwardLine ? crossesGutter(gutters, g.x + g.width, prev.x)
+-                                         : crossesGutter(gutters, prev.x + prev.width, g.x)))) {
++                // ATTEMPT 2: the cut is allowed AT a zero-advance glyph again.
++                //
++                // Attempt 1 also refused to cut at a mark (`gAdvances &&`). Measured on the full
++                // corpus that broke row integrity on script-bengali-02 (10/14 -> 7/14 intact, three
++                // rows merged) and script-gujarati-04 (15/26 -> 14/26): where a mark sits at a real
++                // row boundary the cut is genuine, and suppressing it welds two cells into one line.
++                // The phantom gap was always the MEASUREMENT (`ref = anchor`), never the cut, so
++                // only the measurement stays changed.
++                if (ref != null && (wideGap || overlap
++                        || (backwardLine ? crossesGutter(gutters, g.x + g.width, ref.x)
++                                         : crossesGutter(gutters, ref.x + ref.width, g.x)))) {
+                     segments.add(run);
+                     run = new ArrayList<>();
+                     splitBefore = wideGap;
+                 }
+                 run.add(g);
+                 prev = g;
++                if (gAdvances) anchor = g;
+             }
+             if (!run.isEmpty()) segments.add(run);
+ 
+@@ -4663,7 +4675,8 @@ public final class PdfToWord {
+                 // than how tall the glyph is; rounding it keeps the grouping stable.
+                 float gs = g.sizePt > 0f ? g.sizePt : Math.max(1f, Math.round(g.size));
+                 boolean prevAdvances = prev.width > prev.size * 0.05f;
+-                if (prevAdvances
++                boolean gAdvances = g.width > g.size * 0.05f;
++                if (prevAdvances && gAdvances
+                         && (gap > gs * 0.18f || gap < -gs * 0.6f)
+                         && !endsWithSpace(sb)) {
+                     sb.append(' ');
