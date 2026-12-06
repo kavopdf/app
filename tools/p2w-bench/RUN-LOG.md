@@ -1,4 +1,3 @@
-| 03 Dec 01:07 | baseline | slot claimed - baseline running |
 | 03 Dec 02:04 | fixer | slot claimed - fixer running |
 | 03 Dec 02:31 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 03 Dec 03:17 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 06 Dec 20:17 | baseline | slot claimed - baseline running |
 | 06 Dec 23:01 | fixer | attempt 18_displacement -> error (0/? moved) |
 | 07 Dec 01:15 | fixer | attempt 391_survey_questionnaire_grid -> reverted (0/244 moved) |
+| 07 Dec 01:20 | fixer | attempt 391_survey_questionnaire_grid -> kept (2/244 moved) |

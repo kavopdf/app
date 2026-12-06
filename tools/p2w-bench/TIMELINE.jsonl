@@ -8435,3 +8435,9 @@
 {"t": 1796586327.4373527, "ist": "01:15:27", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796586583.0816894, "ist": "01:19:43", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796586605.2912202, "ist": "01:20:05", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796586616.5117133, "ist": "01:20:16", "ev": "attempt", "d": "391_survey_questionnaire_grid -> kept"}
+{"t": 1796586616.6700745, "ist": "01:20:16", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796586616.8018074, "ist": "01:20:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796586621.0564678, "ist": "01:20:21", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796586636.2123659, "ist": "01:20:36", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796586642.9123394, "ist": "01:20:42", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

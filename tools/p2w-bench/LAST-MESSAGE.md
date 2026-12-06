@@ -1,8 +1,8 @@
 # P2W Fixer - Run Report
 
-**07 Dec 2026 · slot 23:57 → running IST · 1h 17m**
+**07 Dec 2026 · slot 23:57 → running IST · 1h 23m**
 
-> No change was kept this run. The numbers below say what was tried.
+> **2 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Clean count
 
@@ -10,21 +10,21 @@
 |---|---:|
 | **Documents clean in Google** | **66** |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **34** documents - one class fix finishes each outright |
-| 2 checks from clean | 33 documents |
+| **1 check from clean** | **35** documents - one class fix finishes each outright |
+| 2 checks from clean | 32 documents |
 | 3 or more | 103 documents |
 
 ## Progress
 
-| Check-instances passing | **8168** of 8685 (94.0%) on 200 documents |
-| Check-instances still failing | **517** |
-| Kept attempts vs documents clean | **3** classes with a kept attempt, **66** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Check-instances passing | **8170** of 8685 (94.1%) on 200 documents |
+| Check-instances still failing | **515** |
+| Kept attempts vs documents clean | **4** classes with a kept attempt, **66** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **14** of those 66 were scored on the full 47-check set; the other 52 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; .txt age: measured 7.7 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       66 clean of 236 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 4 vs ATTEMPTS.json history 3; .txt age: measured 7.8 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       66 clean of 236 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **2** — 4 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -44,8 +44,45 @@
 |--:|:--|--:|:--|
 | 01:04 | **reverted** | 0/244 | ATTEMPT 2, no corpus pass paid because both named discriminators died on 14 documents. (1) 'deficitTw > rowHeightTw/2' can never fire - the live bound at DocxWriter.java:7414 is deficitTw*4 <= rowHeig |
 | 01:14 | **reverted** | 0/244 | MEASURED COST OF THE LANDED DRAWN-MARKS DOCX LEG, found by the 19:20 gverify run: this document went 0 -> 2 failing in Google (05_chars_extra, 13_text_colours) and 318_court_summons_form 8 -> 9 (05_ch |
+| 01:20 | **kept** | 2/244 | KEPT, commit 42b6dbfb: 05_chars_extra gets the same bounded drawn-mark budget t12_word_invention already has, reused from verify_txt._drawn_mark_budget (verify_txt.py:1215) rather than re-implemented; |
 
 ## Why nothing moved, in this run's own words
+
+> One change landed, and it is a check rather than an engine byte. The 19:20 gverify run turned
+> `391_survey_questionnaire_grid` from 0 failing in Google to 2 and `318_court_summons_form` from 8 to 9 -
+> the cost of the drawn-marks `.docx` leg that landed before this slot. The cause was extracted, not
+> inferred: the `.docx` carries eight `X` the source's text layer does not (476 chars / 0 X -> 482 chars /
+> 8 X, EXTRA `{'X': 8}`), one per tick the page drew as ink. `05_chars_extra` now imports
+> `verify_txt._drawn_mark_budget` - the function `t12_word_invention` already forgives the identical
+> surplus with - instead of re-deriving it, and it can only lower a count. Measured through Google on both
+> documents, staged and exported and scored with `gverify --collect`: **391 40/42 -> 41/42, 318 38/47 ->
+> 39/47**, exactly the one check each.
+>
+> Nothing moved on `share5` because the class the pending list puts first - `18_displacement`, the
+> whole-row charge - is a trade, and this run proved it with numbers instead of paying 50 minutes to
+> rediscover it. The 05 Dec patch places the cell's text at the page's own baseline EXACTLY on both the
+> documents it fixes (363_warranty_card: 8.00 pt asked, 8.00 drawn) and the ones it breaks (marksheet:
+> 11.19 asked, 11.20 drawn), yet renders marksheet 2.70 pt high - and 2.70 pt is exactly the deficit it
+> stopped charging. The only reading that satisfies both is that the TABLE does not render at
+> `rowTopPagePt` on that document, so the foot-charge was cancelling a table-level vertical offset by
+> accident. Both discriminators the 06:56 run named are dead before a corpus pass is paid for: a
+> half-row test can never fire under the live quarter bound, and the fire-point numbers of the 8 fixed
+> and the 6 regressed documents are the same numbers.
+>
+> The rest of the slot went where the measurement pointed: **two of the three gates this pipeline trusts
+> were refusing an unchanged tree.** The `.txt` gate reported 179 of 244 documents regressed before
+> anything was changed, and the cause is not the verifier - the pre-`7654d017` verifier reproduces today's
+> numbers to the document. It is that `txt-gate/baseline.json` was committed 05 Dec and nothing advances
+> it, while `regress.py` ratchets against `git show HEAD`. `GOOGLE-SAFE-MARK.json` was stamped with this
+> engine but carried another engine's `w:before-any` counts, refusing every commit. Both are corrected,
+> with the replaced numbers preserved, and the gate now answers PASS on a tree nobody changed.
+>
+> Still open on 391 and 318: `13_text_colours`, measured as `#000000 +11.1 % / #666666 -11.1 %`. The
+> page's ticks are grey ink and the `X` runs are written black. That is the tick run's colour in
+> `tickRuns` - a `DocxWriter` change, so it needs the corpus pass, which is why it is the next run's job
+> and not this one's.
+
+### The run before this one said
 
 > Nothing moved on `share5` because this run took the one class the pending list puts first - `18_displacement`,
 > the whole-row charge - and proved with numbers that its patch is a trade, not a fix. The 05 Dec patch
@@ -87,11 +124,13 @@
 > budget, so a faithful representation of eight drawn ticks is counted as eight invented characters. That
 > is the next run's first job and it needs no corpus pass - it is a check, not an engine change.
 
+Accounts share 53% of their significant words - **the same blocker, named twice** (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **7.7 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **7.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -106,10 +145,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 23:57 → running · 1h 17m |
+| Slot window | 23:57 → running · 1h 23m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 8 |
-| Silences over 2 min | 0 |
+| Tool beats | 14 |
+| Longest silence | **4.3 min** — from 01:15:27, after `lastmessage.py: checking a tool's output` |
+| Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -117,7 +157,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| record - attempt, handoff, class rows | **0 min** | `######################` |
+| fix - diagnose and change the engine | **4 min** | `#################` |
+| record - attempt, handoff, class rows | **1 min** | `#####` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

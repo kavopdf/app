@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `03:28` attempt 6 on 18_displacement -> lead (0/243 moved)
 - `04:59` agent deployed: gate / A - attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three 
 - `04:59` agent deployed: gate / B - which engine produced GOOGLE-SAFE-MARK.json, and is RANKING.csv measured on the 
 - `07:27` agent deployed: 18_displacement / A - Does the whole-row-charge patch still move the corpus at HEAD (apply, compile, c
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:42` attempt 12 on 18_displacement -> lead
 - `23:01` attempt 13 on 18_displacement -> error
 - `01:15` attempt 1 on 391_survey_questionnaire_grid -> reverted (0/244 moved)
+- `01:20` attempt 2 on 391_survey_questionnaire_grid -> kept (2/244 moved)
 
 ## Where the rest of the state lives
 

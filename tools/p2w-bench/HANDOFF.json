@@ -380,10 +380,6 @@
  "notes": [
   {
    "at": "00:22",
-   "text": "agent deployed: eq-regressions / A - root-cause the three equation regressions to a commit and method, replay the fol"
-  },
-  {
-   "at": "00:22",
    "text": "agent landed: eq-regressions / A -> FINDINGS/TXT-TABLE-REMEASURED-ON-c14083d9-AND-THE-GATE-DEADLOCK-04DEC-fixer.md"
   },
   {
@@ -617,6 +613,10 @@
   {
    "at": "01:15",
    "text": "attempt 1 on 391_survey_questionnaire_grid -> reverted (0/244 moved)"
+  },
+  {
+   "at": "01:20",
+   "text": "attempt 2 on 391_survey_questionnaire_grid -> kept (2/244 moved)"
   }
  ],
  "plan": "",
