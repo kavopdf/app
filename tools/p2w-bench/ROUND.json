@@ -1,11 +1,10 @@
 {
-  "baseline_started": 1796575195.3288898,
+  "baseline_started": 0.0,
   "classifier_started": 0,
-  "fixer_doing": "ticks patch landed at 53cf3289 and pushed; gathering report numbers",
-  "fixer_doing_since": 1796578174.830445,
-  "fixer_engine_at_claim": "74c75c8d",
-  "fixer_last_beat": 1796578174.8304455,
-  "fixer_started": 1796574537.6809428,
+  "fixer_doing": "corpus-slice: 130 of 228 converted",
+  "fixer_doing_since": 1796578736.058422,
+  "fixer_last_beat": 1796578736.058423,
+  "fixer_started": 1796572656.7589307,
   "history": [
     {
       "at": "2026-12-04 22:08",
