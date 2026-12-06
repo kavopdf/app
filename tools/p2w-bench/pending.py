@@ -185,6 +185,22 @@ def _unlanded_findings():
         hit = next((m for m in _UNLANDED if m in low), None)
         if not hit:
             continue
+        # A REFUTED ARM HAS NOTHING TO LAND, AND IT WAS BEING COUNTED AS WORK TO LAND.
+        #
+        # The phrase list matches "nothing was landed", and a finding that says "Nothing was landed:
+        # the arm is refuted, and the engine is back on ef0f3dc7" matches it exactly - so a record of
+        # a measured REFUTATION was printed to every run as work it must land first. Measured 06 Dec:
+        # the first three items of the list were all refutations, and the fixer's own commit says it
+        # opened them, found they were already resolved, and moved on. The list said 89 items; the
+        # work in it was smaller.
+        #
+        # The distinction is not the word "refuted" - a finding may refute one arm and still say
+        # "apply this patch" for another. It is whether the finding asks for a LANDING. So: refuted,
+        # and no instruction to land anything, means the row is a record and not a queue item.
+        _landing = ("land this", "apply this", "git apply", "apply the patch", "land the",
+                    "must land", "needs landing", "patch is ready", "patch verified")
+        if "refut" in low and not any(_l in low for _l in _landing):
+            continue
         # the SENTENCE that carries the marker, so the item says what it means. A markdown heading
         # ("## Why it is not landed") carries the words but not the meaning, so headings are skipped
         # and the first real sentence after one is taken.
