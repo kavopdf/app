@@ -1020,3 +1020,4 @@
 {"_list": "agents", "_entry": {"id": "18_dA-02", "class": "18_displacement", "angle": "A", "question": "digest of the 15 built patches: what is proven, refused, refuted", "expected": "15:35", "deployed": "15:41", "status": "running", "finding": "", "deployed_at": "2026-12-04T15:41"}}
 {"_list": "notes", "_entry": {"at": "15:41", "text": "agent deployed: 18_displacement / B - locate the emitter line that compresses an empty spacer"}}
 {"_list": "notes", "_entry": {"at": "15:41", "text": "attempt 240 on 18_displacement -> lead"}}
+{"_list": "notes", "_entry": {"at": "16:23", "text": "attempt 241 on 18_displacement -> lead"}}

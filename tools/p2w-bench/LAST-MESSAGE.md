@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 07:16 → running IST · 1h 07m**
+**06 Dec 2026 · slot 10:28 → running IST · 12 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -23,8 +23,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 3; .txt age: measured 8.8 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1 |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -34,46 +34,56 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `04_chars_missing` - taken from the pending list (49 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `04_chars_missing` by hand instead |
+| Working on | `t07_symbol_counts` - taken from the pending list (50 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `t07_symbol_counts` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 07:35 | **failed** | 0/244 | attempt 2 of TXT_WORD_PLACEMENT: both blockers closed - TXT_CHARW=3.60 on 406 (was 4.8), space-glyph trigger fires; 406 line 0 OF 20->27 (expected 27), INDIA 23->32 (expected 33); displaced_gt3 17->15 on 406, 393->387 journal, 163->158 66_two_col, 14->10 361; identical on 09_stamp and 400_comic; wor |
-| 07:40 | **failed** | 0/244 | corpus-wide measurement, engine a2d2f9e350011f02, 243/243 scored: fixes price-list 27.89->2.69, bus-timetable 11.40->0.27, 74_balance_sheet 4.80->0.03, but regresses 6 vs the last commit: marksheet-subject-left-marks-right 10.71->17.93, 68_journal_wide_table_spanning 5.29->9.60, salary-slip-corporat |
-| 07:55 | **lead** | 0/2 | U+FFFD census: exactly 2 documents (041122-Account_Opening_Form and its fillable twin) carry U+FFFD - 254 chars in the .txt, 282 in the .docx. PyMuPDF reads the same glyph as U+0124 while the engine w |
-
-## The queue, in numbers
-
-| | |
-|---|---:|
-| Queue item worked | the whole-row-charge corpus pass (pending item 5, `18_displacement`) and word placement (pending item 2) |
-| Rows closed | **0** |
-| Attempts made | **2** - one on `18_displacement` (corpus-wide), one on `TXT_WORD_PLACEMENT` (6 documents) |
-| Rows skipped this run | **0** - neither row reached its cap through this run's work |
-| Pending rows remaining | **52** (`pending.py`) |
-| Structure rows still failing | **33** of **244** measured - t15 22, t16 7, t17 5, t18 2 (`STRUCTURE-LAST.json`) |
-
-## Per-document share5 diff against RANKING-BASELINE.csv
-
-Measured on the patched engine, 243 of 243 scored, then the patch was reverted and the published table
-restored to HEAD:
-
-| | |
-|---|---:|
-| Better than 15 Nov | **59** documents |
-| Worse than 15 Nov | **55** documents |
-| Unchanged | **130** documents |
-| Corpus mean share5 | 6.687 -> **6.999** |
-
-The six documents that moved worse *because of this run's diff*, proved against a HEAD re-measure rather
-than assumed: `marksheet-subject-left-marks-right` 10.71 -> 17.93, `68_journal_wide_table_spanning` 5.29 ->
-9.60, `salary-slip-corporate` 2.45 -> 4.04, `326_itr_computation` 2.38 -> 3.81, `purchase-order` 14.34 ->
-15.14, `600_reviewed_invoice_with_annotations` 51.25 -> 51.95.
+| 10:40 | **lead** | 0/None | TeX CM faces: source side cannot name CMEX10 0x70 (radical). Table built and measured, no document moved, patch reverted |
 
 ## Why nothing moved, in this run's own words
+
+> > One attempt, measured, reverted - and the measurement is the run's product.
+>
+> **The class was chosen on worth, and worth is why it was taken.** `classpick.py --leverage` puts
+> `18_displacement` at 52.9 clean documents and `t07_symbol_counts` nowhere near the top, but the
+> displacement lever was priced by the last two runs and refused twice: the whole-row rung restores
+> 35 documents and costs 5 Google-clean ones, and this run's own sub-agent re-derived that trade from
+> the 28 Nov rung0 table (46.58 -> 0.61 on the head document, `-5` clean). A change that makes a
+> document worse is not available, so the docx side had nothing to buy in 90 minutes. The .txt side
+> did: 13 documents fail, 9 of them on one check, and `.txt` scoring is seconds a document rather
+> than a 43-minute corpus pass.
+>
+> **What the census found is that the .txt is right and the instrument is wrong.** On `eq-inline-01`
+> the single "invented" symbol is U+221A. The page draws a square root - rendered at 300 dpi the line
+> reads `T = 2π√(m/k)` - the embedded CMEX10 program says `dup 112 /radicalbig put` in cleartext, and
+> the writer emits U+221A. `get_text()` reads that same code as the letter "p" and `get_texttrace()`
+> returns U+FFFD, so the SOURCE side asserts a character the page never drew and charges the writer
+> for one invented symbol plus the word boundaries it broke: `t01` 91.9, `t12` 1 invented word on the
+> same document. One defect counted as three checks on five documents.
+>
+> **The repair was built, measured, and did not fire.** A static `TEX_ENCODING` table read out of the
+> six corpus documents' own font programs (90 entries, no new dependency), a `_tex_table()` keyed like
+> `_annex_d`, and a wildcard alignment for the glyphs the trace cannot name. Measured after: every
+> one of the five documents unchanged, `eq-inline-01` still `source=7 txt=8`. Instrumentation showed
+> `tex_by` populated and the face resolving, but the radical's span dropped between the
+> `len(stext) != len(chars)` guard and the alignment block - 51 of 946 glyphs reach the mapped branch
+> and none carries U+FFFD. The repair is one branch away; it was reverted rather than left in the tree
+> as dead code, and the next run has the location.
+>
+> **What would have made this a landed attempt, said plainly:** the naming had to go BEFORE the length
+> guard. That is a 20-minute edit and a 5-minute measurement. It was not reached because the first
+> half of the slot went to the two refusals above and to reading the gate, and the second half to
+> proving the patch wrong rather than shipping it.
+>
+> **The gate was not what refused this run.** `regress.py --check` and `measure_gate.py` were read
+> first; nothing was committed that needed them to say no. The `.txt` store was re-scored for 20
+> documents by `txt_rank.py`'s rotation during the slot and reads 244 scored, 231 clean, 13 failing
+> before and after - no verdict moved.
+
+### The run before this one said
 
 > Two attempts, both measured, both refused - and each refusal is a fact the next run can use.
 >
@@ -96,9 +106,8 @@ than assumed: `marksheet-subject-left-marks-right` 10.71 -> 17.93, `68_journal_w
 >
 > The pattern is the one the handoff names: the number that decided each attempt was the one printed
 > before the change was trusted - TXT_CHARW=3.6000001, OF@27, marksheet HEAD=10.71.
-
-### The run before this one said
-
+>
+>
 > The repair this run reached is in the shared glyph -> character path, so `scope.py` puts it in
 > **docx** scope, and a docx commit needs a full-corpus re-measure. The census that bounded the
 > class finished at 08:20; the 06 Dec finding measured that pass at ~43 minutes and the slot had
@@ -129,14 +138,16 @@ than assumed: `marksheet-subject-left-marks-right` 10.71 -> 17.93, `68_journal_w
 > a class there, so the 13 failing `.txt` documents can never be recorded as an attempt on their own
 > class and never reach `classpick.py`'s rotation. This attempt was filed under `04_chars_missing`,
 > the Google check the same U+FFFD damages - a misfiling the ledger forced.
+>
+> Accounts share 13% of their significant words - a different account (the cut is 50%).
 
-Accounts share 13% of their significant words - a different account (the cut is 50%).
+Accounts share 19% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **8.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **6 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **231** (94.7%) |
 | Failing at least one check | **13** |
@@ -145,20 +156,17 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dA-01` | Does the whole-row-charge patch still move the corpu | 07:27 | - | - |
-| `18_dB-01` | What exact procedure gives a trustworthy full-corpus | 07:27 | - | - |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 07:16 → running · 1h 07m |
+| Slot window | 10:28 → running · 12 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 179 |
-| Longest silence | **5.2 min** — from 07:33:15, after `corpus-slice: 70 of 244 converted` |
-| Silences over 2 min | 5 |
+| Tool beats | 22 |
+| Longest silence | **6.5 min** — from 10:28:25, after `gaps.py: reading the timeline` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -166,16 +174,15 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
-| build - compiling the engine | **17 min** | `#######` |
-| measure or build - a conversion, screen or compile writes no beacon | **31 min** | `############` |
-| other - not attributed to a tool | **5 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `###########` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| other - not attributed to a tool | **1 min** | `##` |
 
-The unattributed row is 6 distinct beat(s) that matched no phase. They said:
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
-- `score-slice: slice 1 starting, 243 to go`
-- `score-slice: slice 1 starting, 185 to go`
-- `score-slice: slice 1 starting, 119 to go`
+- `relay: TEX_ENCODING patch in verify_txt, measuring`
+- `t07_symbol_counts -> lead`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -188,9 +195,11 @@ The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 50 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 51 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

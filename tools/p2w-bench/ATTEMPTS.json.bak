@@ -1,6 +1,37 @@
 {
+ "04_chars_missing": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-06 07:55",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "txt: drawn marks landed - a tick is a stroked path, one X per ticked box; t12 carve-out me"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "U+FFFD census: exactly 2 documents (041122-Account_Opening_Form and its fillable twin) carry U+FFFD - 254 chars in the .txt, 282 in the .docx. PyMuPDF reads the same glyph as U+0124 while the engine w",
+    "total": 2
+   }
+  ],
+  "last": null,
+  "last_engine": "8c2eef47",
+  "last_moved": 0,
+  "last_total": 2,
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "U+FFFD census: exactly 2 documents (041122-Account_Opening_Form and its fillable twin) carry U+FFFD - 254 chars in the .txt, 282 in the .docx. PyMuPDF reads the same glyph as U+0124 while the engine writes U+FFFD, so the repair needs the embedded font's glyph name as independent evidence, and it lands in the shared glyph->character path (docx scope) which needs a full re-measure the slot no longer held. FINDINGS/FFFD-CENSUS-IS-TWO-DOCUMENTS-AND-BOTH-READERS-DISAGREE-06DEC-relay.md",
+  "reasons": [
+   "U+FFFD census: exactly 2 documents (041122-Account_Opening_Form and its fillable twin) carry U+FFFD - 254 chars in the .txt, 282 in the .docx. PyMuPDF reads the same glyph as U+0124 while the engine writes U+FFFD, so the repair needs the embedded font's glyph name as independent evidence, and it lands in the shared glyph->character path (docx scope) which needs a full re-measure the slot no longer held. FINDINGS/FFFD-CENSUS-IS-TWO-DOCUMENTS-AND-BOTH-READERS-DISAGREE-06DEC-relay.md"
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "18_displacement": {
-  "attempts": 6,
+  "attempts": 7,
   "first_seen": null,
   "history": [
    {
@@ -74,9 +105,24 @@
     "outcome": "lead",
     "reason": "applied the below-baseline shortfall patch; verified 27.89->2.69 on price-list-2col-dense-right-aligned and a 243-document LO re-measure with PASS, then found 63 of 243 score records still carried the",
     "total": 243
+   },
+   {
+    "at": "2026-12-06 07:40",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
+     ],
+     "last_engine_commit": "whole-row-charge-paid-below-baseline-05dec.patch (applied, measured, reverted)"
+    },
+    "completed": 6,
+    "moved": 0,
+    "total": 244,
+    "outcome": "failed",
+    "reason": "corpus-wide measurement, engine a2d2f9e350011f02, 243/243 scored: fixes price-list 27.89->2.69, bus-timetable 11.40->0.27, 74_balance_sheet 4.80->0.03, but regresses 6 vs the last commit: marksheet-subject-left-marks-right 10.71->17.93, 68_journal_wide_table_spanning 5.29->9.60, salary-slip-corporate 2.45->4.04, 326_itr_computation 2.38->3.81, purchase-order 14.34->15.14, 600_reviewed_invoice 51.25->51.95. Responsibility proved: HEAD engine re-scored on this pod gives marksheet 10.71 and 68_journal 5.29 exactly. regress.py --check REFUSED. Reverted.",
+    "verdict": "refuted"
    }
   ],
-  "last": null,
+  "last": "2026-12-06 07:40",
   "last_engine": "8c2eef47",
   "last_moved": 0,
   "last_total": 243,
@@ -86,9 +132,10 @@
    "lead",
    "lead",
    "lead",
-   "lead"
+   "lead",
+   "failed"
   ],
-  "reason": "applied the below-baseline shortfall patch; verified 27.89->2.69 on price-list-2col-dense-right-aligned and a 243-document LO re-measure with PASS, then found 63 of 243 score records still carried the previous engine's docx key while rank.py stamped the table to the new one; reverted the engine rather than commit a table that is not its measurement",
+  "reason": "corpus-wide measurement, engine a2d2f9e350011f02, 243/243 scored: fixes price-list 27.89->2.69, bus-timetable 11.40->0.27, 74_balance_sheet 4.80->0.03, but regresses 6 vs the last commit: marksheet-subject-left-marks-right 10.71->17.93, 68_journal_wide_table_spanning 5.29->9.60, salary-slip-corporate 2.45->4.04, 326_itr_computation 2.38->3.81, purchase-order 14.34->15.14, 600_reviewed_invoice 51.25->51.95. Responsibility proved: HEAD engine re-scored on this pod gives marksheet 10.71 and 68_journal 5.29 exactly. regress.py --check REFUSED. Reverted.",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -277,7 +324,7 @@
   "why": "Three attempts, three refutations, one cause. (1) Wrapping an over-wide paragraph line at the page fixes 17 of 22 t15 failures but splits rows - rows_intact fell 44->40, 28->19, 22->13, 46->39, 381->356. (2) Bounding only the indent keeps rows identical on 10 of 10 and fixes 7 of 22, but pushes 364_event_ticket's cells (pushed_bad 0->5, reproduced twice). (3) Flooring the ruler at pageWidth/250 shrinks every overflow (596->341, 189->175) and improves 041122's placement (bad 17->7) yet still cannot close t15 and still pushes 364. PROOF: the remaining 15 are a RULER disagreement, not an overflow - t15 measures the page's per-page character advance while the writer has one document-wide charW, and for OCR documents that charW is the 1.0 pt floor. The indent clamp is necessary for the OCR pair and is exactly what damages 364, so the order is: fix 364's cell placement first, or report a real size for OCR text in PdfToWord (which moves the .docx too). Do not re-try the wrap - it is measured to cost rows."
  },
  "TXT_WORD_PLACEMENT": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -307,15 +354,31 @@
     "outcome": "reverted",
     "reason": "Both named blockers fixed (cw from the page's weighted dominant size = 3.6 not 6.0; boundary fires on the space glyph, prevSpace). It WORKS on the target: 406_passport line 0 'REPUBLIC OF INDIA' OF 20->27 (expected 27), INDIA 23->32 (expected 33); pct_displaced 26.15->23.08, median_disp 1->0. But over 244 it changes 228 .txt and restamp reports 0 newly clean, 1 NEWLY FAILING: 602_bookmarked_annual_report now fails t13_amount_columns, because padding in front of an amount moves the digits' right edge (source=1, txt=0). Skipping numeric words made it worse (amounts collapsed to one space). Net negative, reverted; tree back at HEAD, corpus re-converted to 0 diffs, gate PASS.",
     "total": 244
+   },
+   {
+    "at": "2026-12-06 07:35",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/PdfToWord.java"
+     ],
+     "last_engine_commit": "line-weighted charW prescan + word-start padding on the space glyph"
+    },
+    "completed": 6,
+    "moved": 0,
+    "total": 244,
+    "outcome": "failed",
+    "reason": "attempt 2 of TXT_WORD_PLACEMENT: both blockers closed - TXT_CHARW=3.60 on 406 (was 4.8), space-glyph trigger fires; 406 line 0 OF 20->27 (expected 27), INDIA 23->32 (expected 33); displaced_gt3 17->15 on 406, 393->387 journal, 163->158 66_two_col, 14->10 361; identical on 09_stamp and 400_comic; word tokens/order identical on all six, 0 lost. Not landed: no check charges word position and PdfToWord.textOf is scope 'both'.",
+    "verdict": "measured, uncharged"
    }
   ],
-  "last": "failed",
+  "last": "2026-12-06 07:35",
   "last_attempt": "2026-12-05T22:16Z",
   "last_engine": "cabd75c5",
   "outcomes": [
+   "failed",
    "failed"
   ],
-  "reason": "attempt 3 (both named blockers fixed: cw from page weighted median x0.6 = 3.60, trigger on the SPACE GLYPH). It works on the document that named the defect - 406_passport OF 11->27 (expected 27), INDIA 11->32 (expected 33) - and the gate says improved 0 / regressed 213 of 244. ROOT CAUSE: the .txt's column separator IS two or more spaces (gate_metrics.py SEP=r'(?: {2,})'), so padding a word to its page column turns every justified or letter-spaced line into a fake table row - measured on table-with-merged-cells line 1, 'BLUE HARBOUR LOGISTICS PVT. LTD.' becomes 'BLUE    HARBOUR       LOGISTICS      PVT.  LTD.'. Position cannot be expressed in this format without also meaning 'new column'. Six attempts, one cause; the fix is a format decision (tab or fixed-width convention), not a writer patch.",
+  "reason": "attempt 2 of TXT_WORD_PLACEMENT: both blockers closed - TXT_CHARW=3.60 on 406 (was 4.8), space-glyph trigger fires; 406 line 0 OF 20->27 (expected 27), INDIA 23->32 (expected 33); displaced_gt3 17->15 on 406, 393->387 journal, 163->158 66_two_col, 14->10 361; identical on 09_stamp and 400_comic; word tokens/order identical on all six, 0 lost. Not landed: no check charges word position and PdfToWord.textOf is scope 'both'.",
   "reasons": [
    "attempt 3 (both named blockers fixed: cw from page weighted median x0.6 = 3.60, trigger on the SPACE GLYPH). It works on the document that named the defect - 406_passport OF 11->27 (expected 27), INDIA 11->32 (expected 33) - and the gate says improved 0 / regressed 213 of 244. ROOT CAUSE: the .txt's column separator IS two or more spaces (gate_metrics.py SEP=r'(?: {2,})'), so padding a word to its page column turns every justified or letter-spaced line into a fake table row - measured on table-with-merged-cells line 1, 'BLUE HARBOUR LOGISTICS PVT. LTD.' becomes 'BLUE    HARBOUR       LOGISTICS      PVT.  LTD.'. Position cannot be expressed in this format without also meaning 'new column'. Six attempts, one cause; the fix is a format decision (tab or fixed-width convention), not a writer patch."
   ],

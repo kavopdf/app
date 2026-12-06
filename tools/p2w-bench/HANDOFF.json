@@ -379,10 +379,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "16:23",
-   "text": "attempt 241 on 18_displacement -> lead"
-  },
-  {
    "at": "16:37",
    "text": "agent deployed: regression-bisect / A - which engine commit raised share5 on the 66 regression documents, and the cheape"
   },
@@ -617,6 +613,10 @@
   {
    "at": "07:55",
    "text": "attempt 1 on 04_chars_missing -> lead (0/2 moved)"
+  },
+  {
+   "at": "10:40",
+   "text": "attempt 1 on t07_symbol_counts -> lead"
   }
  ],
  "plan": "",

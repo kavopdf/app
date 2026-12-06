@@ -7725,3 +7725,9 @@
 {"t": 1796533759.0811727, "ist": "10:39:19", "ev": "beat", "d": "relay: TEX_ENCODING patch in verify_txt, measuring"}
 {"t": 1796533842.7806468, "ist": "10:40:42", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796533845.8871226, "ist": "10:40:45", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796533855.8999329, "ist": "10:40:55", "ev": "attempt", "d": "t07_symbol_counts -> lead"}
+{"t": 1796533856.0130575, "ist": "10:40:56", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796533856.116627, "ist": "10:40:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796533859.9979286, "ist": "10:40:59", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796533882.5396593, "ist": "10:41:22", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796533888.2183137, "ist": "10:41:28", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
