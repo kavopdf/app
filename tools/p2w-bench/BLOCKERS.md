@@ -1605,3 +1605,59 @@ it worsened and reverted. That is the gate working. No class to park, no approac
 **What would overturn this entry.** A pass that finds cron in its tool list, or a stopped stage in
 health.py --stalled. Separately: a pass that finds the fix stage still moving while .docx open, google
 clean and the commit log are all flat for a full day with no arm of a patch measured.
+
+## 2026-12-06 18:07 IST watchdog - nothing stopped, cron tool still absent, today's txt row corrected to the live table
+
+Nothing is stopped. health.py --stalled exits 0: measure-google done (244 of 244, 28.9 h), matrix done
+(244 of 244, 243 on the engine in the tree, 11.5 h), classify superseded (6.0 h), fix moving (2 attempts
+in 3 h, 0.4 h), txt moving (224 clean, 20 failing, 1.2 h). round.py --status is round 1 of 3, phase fix,
+243 of 244 documents scored, 178 classes open. No stage to move, so nothing was paused, recreated or
+released.
+
+**This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation.** Seventh
+pass in a row: no cron operation is in the tool list this run was given, and a search for cron list,
+create, pause or resume returns nothing. No cron was listed, paused, resumed, deleted or created this
+pass, and none is claimed to have been. The calls that would be made, with ids read from the HEALTH-BRIEF
+table:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10
+    cron(action="runs", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")   # gverify :20
+
+This is a missing tool, not a decision for a person.
+
+**Today's PROGRESS row said 13 txt failing; the live table says 20. Corrected with the tool's own amend.**
+The 00:42 UTC row was written from RANKING-TXT.csv as it stood then. That table has been restamped three
+times since - 08:58 UTC (commit 64bb196d), 10:07 UTC (5009f501, 231 clean) and 11:21 UTC (b49fbaf6, 224
+clean and 20 failing on engine 7f9d7511) - so the committed row summarised a table that no longer exists.
+progress.py --amend rewrote TODAY's row only, from the live tables, and named what it used to say: the
+row is now 134 | 20 | 236 | 71 with the note "amended: was docx 134, txt 13, google 236/71". No past row
+was touched. The corrected trend is 134 -> 134, txt 16 -> 20 (+4, not the -3 the stale row showed),
+google 236 -> 236, google clean 71 -> 71. The correction makes the day look worse, which is the point:
+the earlier -3 was an artefact of the row's age, not an improvement.
+
+**What was checked that needs no cron tool.**
+
+* round.py --reopen not applicable - the phase is fix, not a finished phase with documents still failing.
+* No slot held by a dead run. ROUND.json fixer_started is 2026-12-06T12:30:22Z (18:00 IST), six minutes
+  before this pass, and commit 10fa633e claims the slot at 12:30:24Z. The run before it ended at 17:45
+  IST (RUN.json ended_ts) with 2 attempts and 0 documents improved on class 18_displacement, so the slot
+  passed cleanly from one live run to the next. round.py --release-fixer --force was not run.
+* The measurement gate was READY at the 15:12 pass and no engine commit has landed since the fixer
+  claimed, so no leg is waiting on a stamp this pass.
+
+**Trend, this pass.** .docx open 134 -> 134 (no change, third flat row), txt failing 16 -> 20 (+4 on the
+corrected row), google 236 -> 236 and google clean 71 -> 71 (no change). Both of those flat columns last
+moved on 05 Dec (docx 136 -> 134, google clean 60 -> 71), so neither is a stall older than 24 hours.
+
+**STEP 5 test, and why it is not triggered.** Nothing-moved does not hold over 24 hours: google clean
+moved 60 -> 71 and docx open 136 -> 134 on 05 Dec, the .txt leg was restamped three times today on the
+current engine, and the fix stage records 2 attempts in the last 3 h that were measured and refused at
+the gate rather than dropped. The live run is six minutes old. A class to park, an approach to replace
+or an instrument to fix all need a flat day behind them; there is not one. The instrument defect this
+pass did find - a row that disagrees with the table it summarises - is fixed above, not parked.
+
+**What would overturn this entry.** A pass that finds cron in its tool list, or a stopped stage in
+health.py --stalled. Separately: a pass that finds the fix stage still moving while .docx open, google
+clean and the commit log are all flat for a full day with no arm of a patch measured.

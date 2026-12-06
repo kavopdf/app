@@ -1,81 +1,55 @@
 # P2W Watchdog - Run Report
 
-**06 Dec 2026 · 15:12 IST**
+**06 Dec 2026 · 18:07 IST**
 
-> Nothing is stopped. The pipeline is moving.
+Nothing is stopped.
 
 ## Stages
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 26.0 h |
-| matrix | done | 244 of 244 (243 on the engine in the tree) | 8.6 h |
-| classify | superseded | - | 3.1 h |
-| fix | moving | 3 attempt(s) in 3 h | 0.2 h |
-| txt | moving | 224 clean, 20 failing | 0.7 h |
+| measure-google | done | 244 of 244 | 28.9 h |
+| matrix | done | 244 of 244 (243 on the engine in the tree) | 11.5 h |
+| classify | superseded | | 6.0 h |
+| fix | moving | 2 attempt(s) in 3 h | 0.4 h |
+| txt | moving | 224 clean, 20 failing | 1.3 h |
 
-Corpus is 244 documents. health.py --stalled exits 0. The one matrix result that does not carry the
-engine in the tree is re-measured by gverify.py --lo-stale, so that row is not a stall.
-
-## Trend - today against the last row
+## Trend
 
 | | 2026-12-05 | 2026-12-06 | |
 |:--|--:|--:|:--|
 | .docx open | 134 | **134** | no change |
-| .txt failing | 16 | **13** | -3 |
+| .txt failing | 16 | **20** | +4 |
 | Google measured | 236 | **236** | no change |
 | Google clean | 71 | **71** | no change |
 
-**The committed row is stale on one column, and the -3 is not an improvement.** The row records 13
-failing .txt documents; the data now reads 224 clean and 20 failing. Commit 64bb196d restamped the .txt
-table against the engine in the tree at 08:58, after today's row had already been written, reporting 224
-clean and 20 failing with five newly failing documents. progress.py found today's row on disk, appended
-nothing and touched no past row. The .txt column is being re-measured, not drifting.
+## What this pass found and changed
 
-## Round
+**Today's trend row was wrong, and is now corrected.** The row was written at 00:42 UTC, before the
+.txt table was restamped three times; it carried a lower txt count than the table now holds. The amend
+path in progress.py rewrote today's row from the live tables and named what it used to say, so the
+correction is visible rather than silent. The trend now reads 16 to 20 failing, not the drop the stale
+row showed. No past row was touched, and the correction makes the day look worse, not better.
 
-round.py --phase prints round 1 of 3, phase fix: 243 of 244 documents scored, with classes still open.
-The fixer runs until no class is open.
+**The fixer slot is live, not wedged.** The slot was claimed at 18:00 IST, minutes before this pass, and
+the run before it ended at 17:45 IST having measured 2 attempts and improved no document. The slot
+passed from one live run to the next, so no release was forced.
 
-## Slot and gate
+**No cron was listed, paused, resumed, recreated or deleted this pass.** This watchdog has no cron
+operation in its tool list, and a search for one returns nothing, so a zombie run or a cron left paused
+cannot be moved from here. The calls that would be made, with the ids read from the HEALTH-BRIEF table,
+are recorded verbatim in BLOCKERS.md. This is a missing tool, not a decision for a person.
 
-The slot is held by a live run and was left alone. The previous run ended at 09:28 and a fresh claim
-landed at 09:30, so round.py --release-fixer --force was not run and no slot was released.
+## The round
 
-The measurement gate now prints READY - engine and tree agree and every document is measured. At 02:56
-the relay recorded the same gate refusing on a docx engine change; that leg has since been stamped, so
-the refusal recorded then is cleared.
+Phase is fix. Nothing to reopen, because the phase has not finished with documents still failing, and
+no slot to release. The measurement gate is not blocking anything this pass: no engine commit has
+landed since the fixer claimed.
 
-## Crons
+## Why this is not the stall case
 
-**No cron was created, recreated, paused or resumed this pass, so no id changed.**
-
-This watchdog has no cron tool - not in the tool list this run was given, and a search for a cron list,
-create, pause or resume operation returns nothing. So a paused cron, or one enabled but not firing,
-cannot be listed and cannot be moved from here. That is a missing tool, not a judgement call for a
-person. The calls that would be made, with ids read from the HEALTH-BRIEF table, are recorded in
-BLOCKERS.md.
-
-## Why this is not yet a STEP 5 case
-
-Two columns are flat over the day - .docx open at 134 and Google clean at 71 - but "nothing moved" does
-not hold: the .txt leg was restamped on the engine in the tree at 08:58, the measurement gate cleared to
-READY, and the fix stage records 3 attempts in the last 3 h. Those attempts were measured and refuted at
-the gate rather than silently dropped: one patch regressed the corpus and improved nothing, and was
-closed; a second was refuted at the gate on the documents it worsened, and reverted. A fixer that measures and
-refuses is the gate working, not a dead stage. There is no class to park and no approach to replace on
-this evidence.
-
-**What would overturn this.** A pass that finds cron in its tool list, or a stopped stage in health.py
---stalled. Separately: a pass that finds the fix stage still moving while .docx open, Google clean and
-the commit log are all flat for a full day with no arm of a patch measured - that is the STEP 5 case and
-will be decided on the evidence rather than recorded for a person.
-
-## What was checked
-
-* health.py and health.py --stalled - nothing stopped.
-* progress.py - today's row present, nothing appended, no past row edited.
-* round.py --phase - phase fix, not a finished phase, so --reopen is not applicable.
-* The fixer claim - live, so no forced release.
-* The measurement gate - READY.
-* BLOCKERS.md - missing cron tool recorded with the exact calls.
+A stall older than a day that nothing moved would be decided here rather than recorded. Nothing-moved
+does not hold: .docx open and Google clean both last moved on 05 Dec, the .txt leg was restamped on the
+current engine, and the fix stage records 2 attempts in 3 h that were measured and refused at the gate
+rather than dropped. What would overturn this: a pass that finds the fix stage still moving while
+.docx open, Google clean and the commit log are all flat for a full day with no arm of a patch measured.
