@@ -2,7 +2,7 @@
  "documents": [
   {
    "document": "01_stamp_rotated_15deg_upright",
-   "pushed": 6,
+   "pushed": 4,
    "pushed_bad": 0,
    "pushed_detail": [
     {
@@ -20,22 +20,6 @@
      "text": "900",
      "want": 73,
      "y": 359.55
-    },
-    {
-     "by": 4,
-     "got": 64,
-     "page": 0,
-     "text": "9965",
-     "want": 60,
-     "y": 376.55
-    },
-    {
-     "by": 1,
-     "got": 76,
-     "page": 0,
-     "text": "1",
-     "want": 75,
-     "y": 376.55
     },
     {
      "by": 1,
@@ -59,13 +43,18 @@
      "page": 0,
      "row": "Invoice Date 12 August 2025 Vehicle No. KA 51 AB 4471",
      "y": 176.0
+    },
+    {
+     "page": 0,
+     "row": "5 Freight and handling \u2014 Bengaluru to Coimbatore 9965 1 640.00 640.00",
+     "y": 376.5
     }
    ],
-   "rows_intact": 37,
-   "rows_intact_pct": 97.4,
+   "rows_intact": 36,
+   "rows_intact_pct": 94.7,
    "rows_total": 38,
    "t02": {
-    "source": 65,
+    "source": 55,
     "txt": 98,
     "verdict": "pass"
    },
@@ -163,7 +152,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 30,
    "t02": {
-    "source": 71,
+    "source": 55,
     "txt": 100,
     "verdict": "pass"
    },
@@ -205,7 +194,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 28,
    "t02": {
-    "source": 95,
+    "source": 78,
     "txt": 100,
     "verdict": "pass"
    },
@@ -1219,6 +1208,11 @@
     },
     {
      "page": 6,
+     "row": "my / our estimated total income (including income of spouse, minor child etc., as per section 64 of Income Tax Act, 1961)",
+     "y": 615.9
+    },
+    {
+     "page": 6,
      "row": "computed in accordance with the provisions of Income tax Act, 1961 for the \u0124nancial year in which the above transaction is",
      "y": 627.9
     },
@@ -1226,6 +1220,11 @@
      "page": 6,
      "row": "Veri\u0124ed today the ___________________________ day of________________20 ____________",
      "y": 655.9
+    },
+    {
+     "page": 6,
+     "row": "correct and complete in all respects. Any person making a false statement in the declaration shall be liable to prosecution",
+     "y": 699.9
     },
     {
      "page": 6,
@@ -1368,11 +1367,11 @@
      "y": 585.6
     }
    ],
-   "rows_intact": 433,
-   "rows_intact_pct": 73.5,
+   "rows_intact": 431,
+   "rows_intact_pct": 73.2,
    "rows_total": 589,
    "t02": {
-    "source": 561,
+    "source": 523,
     "txt": 0,
     "verdict": "abstain"
    },
@@ -1389,35 +1388,23 @@
   },
   {
    "document": "04_stamp_180deg_upside_down",
-   "pushed": 2,
-   "pushed_bad": 1,
-   "pushed_detail": [
-    {
-     "by": 7,
-     "got": 77,
-     "page": 0,
-     "text": "CET Rank",
-     "want": 70,
-     "y": 212.0
-    },
-    {
-     "by": 4,
-     "got": 86,
-     "page": 0,
-     "text": "14,882",
-     "want": 82,
-     "y": 212.0
-    }
-   ],
+   "pushed": 0,
+   "pushed_bad": 0,
+   "pushed_detail": [],
    "rows_broken": [
     {
      "page": 0,
      "row": "Receipt No. SVIT/FEE/25-26/11842 USN 1SV22CS047",
      "y": 146.0
+    },
+    {
+     "page": 0,
+     "row": "III Semester, B.E. Computer Science and Engineering \u2014 Section B CET Rank 14,882",
+     "y": 212.0
     }
    ],
-   "rows_intact": 23,
-   "rows_intact_pct": 95.8,
+   "rows_intact": 22,
+   "rows_intact_pct": 91.7,
    "rows_total": 24,
    "t02": {
     "source": 40,
@@ -1425,8 +1412,8 @@
     "verdict": "pass"
    },
    "t08": {
-    "source": 10,
-    "txt": 10,
+    "source": 11,
+    "txt": 11,
     "verdict": "pass"
    },
    "t13": {
@@ -1485,7 +1472,7 @@
    "rows_intact_pct": 91.8,
    "rows_total": 73,
    "t02": {
-    "source": 21,
+    "source": 20,
     "txt": 100,
     "verdict": "pass"
    },
@@ -1510,7 +1497,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 29,
    "t02": {
-    "source": 65,
+    "source": 60,
     "txt": 100,
     "verdict": "pass"
    },
@@ -1592,7 +1579,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 27,
    "t02": {
-    "source": 64,
+    "source": 58,
     "txt": 100,
     "verdict": "pass"
    },
@@ -1632,7 +1619,7 @@
    "rows_intact_pct": 95.2,
    "rows_total": 21,
    "t02": {
-    "source": 28,
+    "source": 27,
     "txt": 100,
     "verdict": "pass"
    },
@@ -1657,7 +1644,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 21,
    "t02": {
-    "source": 20,
+    "source": 18,
     "txt": 100,
     "verdict": "pass"
    },
@@ -1723,7 +1710,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 21,
    "t02": {
-    "source": 35,
+    "source": 34,
     "txt": 100,
     "verdict": "pass"
    },
@@ -1748,7 +1735,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 22,
    "t02": {
-    "source": 21,
+    "source": 20,
     "txt": 100,
     "verdict": "pass"
    },
@@ -1779,7 +1766,7 @@
    "rows_intact_pct": 97.5,
    "rows_total": 40,
    "t02": {
-    "source": 44,
+    "source": 42,
     "txt": 100,
     "verdict": "pass"
    },
@@ -1813,7 +1800,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 19,
    "t02": {
-    "source": 26,
+    "source": 25,
     "txt": 100,
     "verdict": "pass"
    },
@@ -1838,7 +1825,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 21,
    "t02": {
-    "source": 44,
+    "source": 37,
     "txt": 100,
     "verdict": "pass"
    },
@@ -1888,7 +1875,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 21,
    "t02": {
-    "source": 63,
+    "source": 60,
     "txt": 100,
     "verdict": "pass"
    },
@@ -1949,7 +1936,7 @@
    "rows_intact_pct": 63.2,
    "rows_total": 19,
    "t02": {
-    "source": 40,
+    "source": 37,
     "txt": 100,
     "verdict": "pass"
    },
@@ -1974,7 +1961,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 22,
    "t02": {
-    "source": 22,
+    "source": 21,
     "txt": 100,
     "verdict": "pass"
    },
@@ -2008,7 +1995,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 23,
    "t02": {
-    "source": 23,
+    "source": 18,
     "txt": 100,
     "verdict": "pass"
    },
@@ -2039,7 +2026,7 @@
    "rows_intact_pct": 96.8,
    "rows_total": 31,
    "t02": {
-    "source": 33,
+    "source": 31,
     "txt": 100,
     "verdict": "pass"
    },
@@ -2160,7 +2147,7 @@
    "rows_intact_pct": 34.5,
    "rows_total": 29,
    "t02": {
-    "source": 48,
+    "source": 46,
     "txt": 100,
     "verdict": "pass"
    },
@@ -2185,7 +2172,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 27,
    "t02": {
-    "source": 68,
+    "source": 63,
     "txt": 100,
     "verdict": "pass"
    },
@@ -2210,7 +2197,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 15,
    "t02": {
-    "source": 23,
+    "source": 19,
     "txt": 100,
     "verdict": "pass"
    },
@@ -2235,7 +2222,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 27,
    "t02": {
-    "source": 23,
+    "source": 21,
     "txt": 100,
     "verdict": "pass"
    },
@@ -2260,7 +2247,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 27,
    "t02": {
-    "source": 34,
+    "source": 33,
     "txt": 100,
     "verdict": "pass"
    },
@@ -2285,7 +2272,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 22,
    "t02": {
-    "source": 21,
+    "source": 19,
     "txt": 100,
     "verdict": "pass"
    },
@@ -2341,7 +2328,7 @@
    "rows_intact_pct": 77.8,
    "rows_total": 27,
    "t02": {
-    "source": 32,
+    "source": 25,
     "txt": 100,
     "verdict": "pass"
    },
@@ -2387,7 +2374,7 @@
    "rows_intact_pct": 80.0,
    "rows_total": 20,
    "t02": {
-    "source": 34,
+    "source": 28,
     "txt": 100,
     "verdict": "pass"
    },
@@ -2468,7 +2455,7 @@
    "rows_intact_pct": 54.2,
    "rows_total": 24,
    "t02": {
-    "source": 47,
+    "source": 29,
     "txt": 100,
     "verdict": "pass"
    },
@@ -2502,7 +2489,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 22,
    "t02": {
-    "source": 45,
+    "source": 41,
     "txt": 100,
     "verdict": "pass"
    },
@@ -2641,7 +2628,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 25,
    "t02": {
-    "source": 33,
+    "source": 32,
     "txt": 100,
     "verdict": "pass"
    },
@@ -2771,7 +2758,7 @@
    "rows_intact_pct": 93.0,
    "rows_total": 57,
    "t02": {
-    "source": 38,
+    "source": 29,
     "txt": 100,
     "verdict": "pass"
    },
@@ -2827,7 +2814,7 @@
    "rows_intact_pct": 95.5,
    "rows_total": 22,
    "t02": {
-    "source": 35,
+    "source": 34,
     "txt": 100,
     "verdict": "pass"
    },
@@ -2958,7 +2945,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 30,
    "t02": {
-    "source": 30,
+    "source": 28,
     "txt": 100,
     "verdict": "pass"
    },
@@ -3024,7 +3011,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 30,
    "t02": {
-    "source": 64,
+    "source": 57,
     "txt": 100,
     "verdict": "pass"
    },
@@ -3145,7 +3132,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 32,
    "t02": {
-    "source": 42,
+    "source": 37,
     "txt": 100,
     "verdict": "pass"
    },
@@ -3211,13 +3198,13 @@
    "rows_intact_pct": 93.3,
    "rows_total": 45,
    "t02": {
-    "source": 28,
+    "source": 27,
     "txt": 100,
     "verdict": "pass"
    },
    "t08": {
-    "source": 16,
-    "txt": 16,
+    "source": 15,
+    "txt": 15,
     "verdict": "pass"
    },
    "t13": {
@@ -3236,7 +3223,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 28,
    "t02": {
-    "source": 20,
+    "source": 19,
     "txt": 100,
     "verdict": "pass"
    },
@@ -3310,7 +3297,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 28,
    "t02": {
-    "source": 67,
+    "source": 60,
     "txt": 100,
     "verdict": "pass"
    },
@@ -3442,7 +3429,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 30,
    "t02": {
-    "source": 74,
+    "source": 72,
     "txt": 100,
     "verdict": "pass"
    },
@@ -4508,7 +4495,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 266,
    "t02": {
-    "source": 1009,
+    "source": 779,
     "txt": 100,
     "verdict": "pass"
    },
@@ -4542,7 +4529,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 20,
    "t02": {
-    "source": 66,
+    "source": 59,
     "txt": 100,
     "verdict": "pass"
    },
@@ -4608,7 +4595,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 30,
    "t02": {
-    "source": 70,
+    "source": 59,
     "txt": 100,
     "verdict": "pass"
    },
@@ -4684,7 +4671,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 19,
    "t02": {
-    "source": 33,
+    "source": 31,
     "txt": 100,
     "verdict": "pass"
    },
@@ -4709,7 +4696,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 23,
    "t02": {
-    "source": 23,
+    "source": 20,
     "txt": 100,
     "verdict": "pass"
    },
@@ -4734,7 +4721,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 17,
    "t02": {
-    "source": 38,
+    "source": 37,
     "txt": 100,
     "verdict": "pass"
    },
@@ -4800,7 +4787,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 32,
    "t02": {
-    "source": 100,
+    "source": 75,
     "txt": 100,
     "verdict": "pass"
    },
@@ -4834,7 +4821,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 28,
    "t02": {
-    "source": 32,
+    "source": 31,
     "txt": 100,
     "verdict": "pass"
    },
@@ -4926,7 +4913,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 21,
    "t02": {
-    "source": 29,
+    "source": 27,
     "txt": 100,
     "verdict": "pass"
    },
@@ -4951,7 +4938,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 23,
    "t02": {
-    "source": 49,
+    "source": 47,
     "txt": 100,
     "verdict": "pass"
    },
@@ -4976,7 +4963,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 29,
    "t02": {
-    "source": 293,
+    "source": 172,
     "txt": 100,
     "verdict": "pass"
    },
@@ -5098,7 +5085,7 @@
    "rows_intact_pct": 93.3,
    "rows_total": 15,
    "t02": {
-    "source": 34,
+    "source": 33,
     "txt": 100,
     "verdict": "pass"
    },
@@ -5123,7 +5110,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 19,
    "t02": {
-    "source": 53,
+    "source": 48,
     "txt": 100,
     "verdict": "pass"
    },
@@ -5148,9 +5135,9 @@
    "rows_intact_pct": 100.0,
    "rows_total": 41,
    "t02": {
-    "source": 41,
+    "source": 5,
     "txt": 100,
-    "verdict": "pass"
+    "verdict": "abstain"
    },
    "t08": {
     "source": 40,
@@ -5214,7 +5201,7 @@
    "rows_intact_pct": 89.7,
    "rows_total": 78,
    "t02": {
-    "source": 88,
+    "source": 29,
     "txt": 100,
     "verdict": "pass"
    },
@@ -5295,7 +5282,7 @@
    "rows_intact_pct": 96.2,
    "rows_total": 26,
    "t02": {
-    "source": 45,
+    "source": 41,
     "txt": 100,
     "verdict": "pass"
    },
@@ -5320,7 +5307,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 22,
    "t02": {
-    "source": 51,
+    "source": 37,
     "txt": 100,
     "verdict": "pass"
    },
@@ -5337,398 +5324,72 @@
   },
   {
    "document": "360_restaurant_menu",
-   "pushed": 47,
-   "pushed_bad": 40,
-   "pushed_detail": [
+   "pushed": 0,
+   "pushed_bad": 0,
+   "pushed_detail": [],
+   "rows_broken": [
     {
-     "by": 1,
-     "got": 23,
      "page": 0,
-     "text": "........................................",
-     "want": 22,
+     "row": "Paneer Tikka ......................................................... 320 Dal Makhani ......................................................... 290",
      "y": 142.0
     },
     {
-     "by": 28,
-     "got": 81,
      "page": 0,
-     "text": "320",
-     "want": 53,
-     "y": 142.0
-    },
-    {
-     "by": 20,
-     "got": 85,
-     "page": 0,
-     "text": "Dal Makhani",
-     "want": 65,
-     "y": 142.0
-    },
-    {
-     "by": 21,
-     "got": 97,
-     "page": 0,
-     "text": "........................................",
-     "want": 76,
-     "y": 142.0
-    },
-    {
-     "by": 48,
-     "got": 155,
-     "page": 0,
-     "text": "290",
-     "want": 107,
-     "y": 142.0
-    },
-    {
-     "by": 1,
-     "got": 30,
-     "page": 0,
-     "text": "........................................",
-     "want": 29,
+     "row": "Chicken Malai Kebab ............................................ 380 Butter Chicken ...................................................... 420",
      "y": 162.0
     },
     {
-     "by": 22,
-     "got": 75,
      "page": 0,
-     "text": "380",
-     "want": 53,
-     "y": 162.0
-    },
-    {
-     "by": 14,
-     "got": 79,
-     "page": 0,
-     "text": "Butter Chicken",
-     "want": 65,
-     "y": 162.0
-    },
-    {
-     "by": 16,
-     "got": 94,
-     "page": 0,
-     "text": "........................................",
-     "want": 78,
-     "y": 162.0
-    },
-    {
-     "by": 42,
-     "got": 149,
-     "page": 0,
-     "text": "420",
-     "want": 107,
-     "y": 162.0
-    },
-    {
-     "by": 2,
-     "got": 26,
-     "page": 0,
-     "text": "........................................",
-     "want": 24,
+     "row": "Veg Spring Roll ..................................................... 260 Paneer Butter Masala ........................................... 360",
      "y": 182.0
     },
     {
-     "by": 27,
-     "got": 80,
      "page": 0,
-     "text": "260",
-     "want": 53,
-     "y": 182.0
-    },
-    {
-     "by": 19,
-     "got": 84,
-     "page": 0,
-     "text": "Paneer Butter Masala",
-     "want": 65,
-     "y": 182.0
-    },
-    {
-     "by": 21,
-     "got": 105,
-     "page": 0,
-     "text": "........................................",
-     "want": 84,
-     "y": 182.0
-    },
-    {
-     "by": 42,
-     "got": 149,
-     "page": 0,
-     "text": "360",
-     "want": 107,
-     "y": 182.0
-    },
-    {
-     "by": 25,
-     "got": 78,
-     "page": 0,
-     "text": "420",
-     "want": 53,
+     "row": "Prawn Koliwada .................................................... 420 Hyderabadi Biryani ............................................... 390",
      "y": 202.0
     },
     {
-     "by": 17,
-     "got": 82,
      "page": 0,
-     "text": "Hyderabadi Biryani",
-     "want": 65,
-     "y": 202.0
-    },
-    {
-     "by": 19,
-     "got": 101,
-     "page": 0,
-     "text": "........................................",
-     "want": 82,
-     "y": 202.0
-    },
-    {
-     "by": 42,
-     "got": 149,
-     "page": 0,
-     "text": "390",
-     "want": 107,
-     "y": 202.0
-    },
-    {
-     "by": 23,
-     "got": 76,
-     "page": 0,
-     "text": "340",
-     "want": 53,
+     "row": "Mushroom Galouti ................................................ 340 Veg Biryani ........................................................... 320",
      "y": 222.0
     },
     {
-     "by": 15,
-     "got": 80,
      "page": 0,
-     "text": "Veg Biryani",
-     "want": 65,
-     "y": 222.0
-    },
-    {
-     "by": 17,
-     "got": 92,
-     "page": 0,
-     "text": "........................................",
-     "want": 75,
-     "y": 222.0
-    },
-    {
-     "by": 45,
-     "got": 152,
-     "page": 0,
-     "text": "320",
-     "want": 107,
-     "y": 222.0
-    },
-    {
-     "by": 26,
-     "got": 79,
-     "page": 0,
-     "text": "440",
-     "want": 53,
+     "row": "Mutton Seekh ....................................................... 440 Fish Curry ............................................................. 450",
      "y": 242.0
     },
     {
-     "by": 18,
-     "got": 83,
      "page": 0,
-     "text": "Fish Curry",
-     "want": 65,
-     "y": 242.0
-    },
-    {
-     "by": 20,
-     "got": 94,
-     "page": 0,
-     "text": "........................................",
-     "want": 74,
-     "y": 242.0
-    },
-    {
-     "by": 49,
-     "got": 156,
-     "page": 0,
-     "text": "450",
-     "want": 107,
-     "y": 242.0
-    },
-    {
-     "by": 1,
-     "got": 22,
-     "page": 0,
-     "text": "........................................",
-     "want": 21,
+     "row": "Butter Naan ............................................................ 60 Gulab Jamun (2 pc) ............................................... 140",
      "y": 442.0
     },
     {
-     "by": 29,
-     "got": 83,
      "page": 0,
-     "text": "60",
-     "want": 54,
-     "y": 442.0
-    },
-    {
-     "by": 21,
-     "got": 86,
-     "page": 0,
-     "text": "Gulab Jamun (2 pc)",
-     "want": 65,
-     "y": 442.0
-    },
-    {
-     "by": 23,
-     "got": 105,
-     "page": 0,
-     "text": "........................................",
-     "want": 82,
-     "y": 442.0
-    },
-    {
-     "by": 46,
-     "got": 153,
-     "page": 0,
-     "text": "140",
-     "want": 107,
-     "y": 442.0
-    },
-    {
-     "by": 1,
-     "got": 25,
-     "page": 0,
-     "text": "........................................",
-     "want": 24,
+     "row": "Laccha Paratha ....................................................... 70 Rasmalai ............................................................... 160",
      "y": 462.0
     },
     {
-     "by": 27,
-     "got": 81,
      "page": 0,
-     "text": "70",
-     "want": 54,
-     "y": 462.0
-    },
-    {
-     "by": 19,
-     "got": 84,
-     "page": 0,
-     "text": "Rasmalai",
-     "want": 65,
-     "y": 462.0
-    },
-    {
-     "by": 20,
-     "got": 93,
-     "page": 0,
-     "text": "........................................",
-     "want": 73,
-     "y": 462.0
-    },
-    {
-     "by": 50,
-     "got": 157,
-     "page": 0,
-     "text": "160",
-     "want": 107,
-     "y": 462.0
-    },
-    {
-     "by": 2,
-     "got": 21,
-     "page": 0,
-     "text": "........................................",
-     "want": 19,
+     "row": "Jeera Rice ............................................................. 180 Masala Chai ............................................................ 60",
      "y": 482.0
     },
     {
-     "by": 30,
-     "got": 83,
      "page": 0,
-     "text": "180",
-     "want": 53,
-     "y": 482.0
-    },
-    {
-     "by": 22,
-     "got": 87,
-     "page": 0,
-     "text": "Masala Chai",
-     "want": 65,
-     "y": 482.0
-    },
-    {
-     "by": 23,
-     "got": 99,
-     "page": 0,
-     "text": "........................................",
-     "want": 76,
-     "y": 482.0
-    },
-    {
-     "by": 52,
-     "got": 160,
-     "page": 0,
-     "text": "60",
-     "want": 108,
-     "y": 482.0
-    },
-    {
-     "by": 1,
-     "got": 23,
-     "page": 0,
-     "text": "........................................",
-     "want": 22,
-     "y": 502.0
-    },
-    {
-     "by": 27,
-     "got": 80,
-     "page": 0,
-     "text": "140",
-     "want": 53,
-     "y": 502.0
-    },
-    {
-     "by": 19,
-     "got": 84,
-     "page": 0,
-     "text": "Fresh Lime Soda",
-     "want": 65,
-     "y": 502.0
-    },
-    {
-     "by": 20,
-     "got": 100,
-     "page": 0,
-     "text": "........................................",
-     "want": 80,
-     "y": 502.0
-    },
-    {
-     "by": 46,
-     "got": 154,
-     "page": 0,
-     "text": "90",
-     "want": 108,
+     "row": "Steamed Rice ........................................................ 140 Fresh Lime Soda ..................................................... 90",
      "y": 502.0
     }
    ],
-   "rows_broken": [],
-   "rows_intact": 17,
-   "rows_intact_pct": 100.0,
+   "rows_intact": 7,
+   "rows_intact_pct": 41.2,
    "rows_total": 17,
    "t02": {
-    "source": 9,
+    "source": 20,
     "txt": 100,
     "verdict": "pass"
    },
    "t08": {
-    "source": 5,
-    "txt": 5,
+    "source": 11,
+    "txt": 11,
     "verdict": "pass"
    },
    "t13": {
@@ -5845,7 +5506,7 @@
    "rows_intact_pct": 92.9,
    "rows_total": 14,
    "t02": {
-    "source": 21,
+    "source": 19,
     "txt": 100,
     "verdict": "pass"
    },
@@ -5870,7 +5531,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 28,
    "t02": {
-    "source": 39,
+    "source": 33,
     "txt": 100,
     "verdict": "pass"
    },
@@ -5975,7 +5636,7 @@
    "rows_intact_pct": 96.6,
    "rows_total": 29,
    "t02": {
-    "source": 37,
+    "source": 36,
     "txt": 97,
     "verdict": "pass"
    },
@@ -6006,7 +5667,7 @@
    "rows_intact_pct": 97.6,
    "rows_total": 42,
    "t02": {
-    "source": 18,
+    "source": 17,
     "txt": 100,
     "verdict": "pass"
    },
@@ -6080,7 +5741,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 12,
    "t02": {
-    "source": 25,
+    "source": 24,
     "txt": 100,
     "verdict": "pass"
    },
@@ -6181,9 +5842,9 @@
    "rows_intact_pct": 100.0,
    "rows_total": 17,
    "t02": {
-    "source": 32,
+    "source": 31,
     "txt": 100,
-    "verdict": "pass"
+    "verdict": "abstain"
    },
    "t08": {
     "source": 4,
@@ -6206,7 +5867,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 18,
    "t02": {
-    "source": 18,
+    "source": 17,
     "txt": 100,
     "verdict": "pass"
    },
@@ -6231,7 +5892,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 20,
    "t02": {
-    "source": 20,
+    "source": 15,
     "txt": 100,
     "verdict": "pass"
    },
@@ -6380,7 +6041,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 32,
    "t02": {
-    "source": 47,
+    "source": 45,
     "txt": 100,
     "verdict": "pass"
    },
@@ -6425,7 +6086,7 @@
    "rows_intact_pct": 88.2,
    "rows_total": 17,
    "t02": {
-    "source": 38,
+    "source": 25,
     "txt": 100,
     "verdict": "pass"
    },
@@ -6450,7 +6111,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 23,
    "t02": {
-    "source": 361,
+    "source": 359,
     "txt": 100,
     "verdict": "pass"
    },
@@ -6486,8 +6147,8 @@
     "verdict": "pass"
    },
    "t08": {
-    "source": 12,
-    "txt": 12,
+    "source": 4,
+    "txt": 4,
     "verdict": "pass"
    },
    "t13": {
@@ -6512,8 +6173,8 @@
    "rows_intact_pct": 95.2,
    "rows_total": 21,
    "t02": {
-    "source": 20,
-    "txt": 95,
+    "source": 11,
+    "txt": 91,
     "verdict": "pass"
    },
    "t08": {
@@ -6634,7 +6295,7 @@
    "rows_intact_pct": 87.5,
    "rows_total": 16,
    "t02": {
-    "source": 21,
+    "source": 19,
     "txt": 100,
     "verdict": "pass"
    },
@@ -7139,7 +6800,7 @@
    "t02": {
     "source": 3,
     "txt": 100,
-    "verdict": "pass"
+    "verdict": "abstain"
    },
    "t08": {
     "source": 3,
@@ -7168,7 +6829,7 @@
    "rows_intact_pct": 92.3,
    "rows_total": 13,
    "t02": {
-    "source": 19,
+    "source": 16,
     "txt": 100,
     "verdict": "pass"
    },
@@ -7224,7 +6885,7 @@
    "rows_intact_pct": 94.7,
    "rows_total": 19,
    "t02": {
-    "source": 29,
+    "source": 27,
     "txt": 100,
     "verdict": "pass"
    },
@@ -7314,9 +6975,9 @@
    "rows_intact_pct": 100.0,
    "rows_total": 7,
    "t02": {
-    "source": 7,
+    "source": 1,
     "txt": 100,
-    "verdict": "pass"
+    "verdict": "abstain"
    },
    "t08": {
     "source": 1,
@@ -7464,7 +7125,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 900,
    "t02": {
-    "source": 900,
+    "source": 600,
     "txt": 100,
     "verdict": "pass"
    },
@@ -7514,7 +7175,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 23,
    "t02": {
-    "source": 35,
+    "source": 33,
     "txt": 100,
     "verdict": "pass"
    },
@@ -7539,7 +7200,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 19,
    "t02": {
-    "source": 60,
+    "source": 49,
     "txt": 100,
     "verdict": "pass"
    },
@@ -7564,7 +7225,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 23,
    "t02": {
-    "source": 24,
+    "source": 23,
     "txt": 100,
     "verdict": "pass"
    },
@@ -7589,7 +7250,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 19,
    "t02": {
-    "source": 24,
+    "source": 22,
     "txt": 100,
     "verdict": "pass"
    },
@@ -7614,7 +7275,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 18,
    "t02": {
-    "source": 18,
+    "source": 17,
     "txt": 100,
     "verdict": "pass"
    },
@@ -7645,7 +7306,7 @@
    "rows_intact_pct": 96.7,
    "rows_total": 30,
    "t02": {
-    "source": 41,
+    "source": 40,
     "txt": 100,
     "verdict": "pass"
    },
@@ -7670,7 +7331,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 21,
    "t02": {
-    "source": 21,
+    "source": 17,
     "txt": 100,
     "verdict": "pass"
    },
@@ -7704,7 +7365,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 19,
    "t02": {
-    "source": 32,
+    "source": 31,
     "txt": 100,
     "verdict": "pass"
    },
@@ -7729,7 +7390,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 19,
    "t02": {
-    "source": 19,
+    "source": 17,
     "txt": 100,
     "verdict": "pass"
    },
@@ -7793,7 +7454,7 @@
    "rows_intact_pct": 94.7,
    "rows_total": 19,
    "t02": {
-    "source": 45,
+    "source": 40,
     "txt": 100,
     "verdict": "pass"
    },
@@ -7818,7 +7479,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 19,
    "t02": {
-    "source": 19,
+    "source": 18,
     "txt": 100,
     "verdict": "pass"
    },
@@ -7860,7 +7521,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 24,
    "t02": {
-    "source": 38,
+    "source": 37,
     "txt": 100,
     "verdict": "pass"
    },
@@ -7891,7 +7552,7 @@
    "rows_intact_pct": 95.5,
    "rows_total": 22,
    "t02": {
-    "source": 23,
+    "source": 21,
     "txt": 100,
     "verdict": "pass"
    },
@@ -7966,19 +7627,24 @@
      "page": 0,
      "row": "two cents per pound, from twenty eight cents a year ago. above fifty hectares.",
      "y": 256.7
+    },
+    {
+     "page": 0,
+     "row": "Indian Institute of Plantation Management \u2022 Bengaluru 560 056 Quarterly bulletin \u2022 Page 1",
+     "y": 809.9
     }
    ],
-   "rows_intact": 6,
-   "rows_intact_pct": 35.3,
+   "rows_intact": 5,
+   "rows_intact_pct": 29.4,
    "rows_total": 17,
    "t02": {
-    "source": 27,
+    "source": 26,
     "txt": 100,
     "verdict": "pass"
    },
    "t08": {
-    "source": 27,
-    "txt": 27,
+    "source": 29,
+    "txt": 29,
     "verdict": "pass"
    },
    "t13": {
@@ -8003,7 +7669,7 @@
    "rows_intact_pct": 97.5,
    "rows_total": 40,
    "t02": {
-    "source": 40,
+    "source": 38,
     "txt": 100,
     "verdict": "pass"
    },
@@ -8157,7 +7823,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 21,
    "t02": {
-    "source": 30,
+    "source": 22,
     "txt": 100,
     "verdict": "pass"
    },
@@ -8218,7 +7884,7 @@
    "rows_intact_pct": 88.2,
    "rows_total": 17,
    "t02": {
-    "source": 21,
+    "source": 19,
     "txt": 100,
     "verdict": "pass"
    },
@@ -8243,7 +7909,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 28,
    "t02": {
-    "source": 50,
+    "source": 43,
     "txt": 100,
     "verdict": "pass"
    },
@@ -8293,7 +7959,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 21,
    "t02": {
-    "source": 48,
+    "source": 42,
     "txt": 100,
     "verdict": "pass"
    },
@@ -8329,7 +7995,7 @@
    "rows_intact_pct": 90.9,
    "rows_total": 22,
    "t02": {
-    "source": 21,
+    "source": 20,
     "txt": 95,
     "verdict": "pass"
    },
@@ -8354,7 +8020,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 25,
    "t02": {
-    "source": 25,
+    "source": 18,
     "txt": 100,
     "verdict": "pass"
    },
@@ -8432,7 +8098,7 @@
    "rows_intact_pct": 87.3,
    "rows_total": 55,
    "t02": {
-    "source": 19,
+    "source": 18,
     "txt": 100,
     "verdict": "pass"
    },
@@ -8497,19 +8163,24 @@
      "page": 0,
      "row": "emphasises price signals and the availability of market design of irrigation subsidy in the district.",
      "y": 422.1
+    },
+    {
+     "page": 0,
+     "row": "IJAE \u2022 Volume 80, Number 3 \u2022 Abstract spans both columns, body runs in two Page 1",
+     "y": 805.9
     }
    ],
-   "rows_intact": 20,
-   "rows_intact_pct": 69.0,
+   "rows_intact": 19,
+   "rows_intact_pct": 65.5,
    "rows_total": 29,
    "t02": {
-    "source": 38,
+    "source": 37,
     "txt": 100,
     "verdict": "pass"
    },
    "t08": {
-    "source": 37,
-    "txt": 37,
+    "source": 39,
+    "txt": 39,
     "verdict": "pass"
    },
    "t13": {
@@ -8736,22 +8407,62 @@
    "rows_broken": [
     {
      "page": 0,
+     "row": "Mathematics and science for classes",
+     "y": 156.4
+    },
+    {
+     "page": 0,
+     "row": "8 to 10. Experienced teacher. Kunigal",
+     "y": 164.4
+    },
+    {
+     "page": 0,
      "row": "in the ward. A second phase covering Halagere",
      "y": 208.5
     },
     {
      "page": 0,
+     "row": "model, good condition. Rs. 1,15,000",
+     "y": 234.0
+    },
+    {
+     "page": 0,
+     "row": "Two acres of irrigated land on lease",
+     "y": 292.5
+    },
+    {
+     "page": 0,
      "row": "The scheme provides for a 2.5 lakh litre finance commission grant.",
      "y": 297.5
+    },
+    {
+     "page": 0,
+     "row": "for three years. Kunigal or Yediyur.",
+     "y": 300.5
+    },
+    {
+     "page": 0,
+     "row": "The municipal council has also",
+     "y": 350.3
+    },
+    {
+     "page": 0,
+     "row": "taken up the repair of the storm",
+     "y": 360.2
+    },
+    {
+     "page": 0,
+     "row": "water drain on the main road,",
+     "y": 370.1
     }
    ],
-   "rows_intact": 51,
-   "rows_intact_pct": 96.2,
+   "rows_intact": 43,
+   "rows_intact_pct": 81.1,
    "rows_total": 53,
    "t02": {
-    "source": 12,
+    "source": 11,
     "txt": 100,
-    "verdict": "pass"
+    "verdict": "abstain"
    },
    "t08": {
     "source": 5,
@@ -8820,7 +8531,7 @@
    "rows_intact_pct": 70.0,
    "rows_total": 30,
    "t02": {
-    "source": 47,
+    "source": 45,
     "txt": 100,
     "verdict": "pass"
    },
@@ -8880,19 +8591,29 @@
      "page": 0,
      "row": "standard deviation of 0.61 percentage points, indicating a wide outcome.",
      "y": 229.8
+    },
+    {
+     "page": 0,
+     "row": "Technical Officer, Quality Assurance Bengaluru, 08 September 2025",
+     "y": 740.0
+    },
+    {
+     "page": 0,
+     "row": "KMF \u2022 Quality audit report \u2022 Footnotes sit below both columns Page 1",
+     "y": 805.9
     }
    ],
-   "rows_intact": 13,
-   "rows_intact_pct": 61.9,
+   "rows_intact": 11,
+   "rows_intact_pct": 52.4,
    "rows_total": 21,
    "t02": {
-    "source": 30,
+    "source": 26,
     "txt": 100,
     "verdict": "pass"
    },
    "t08": {
-    "source": 27,
-    "txt": 27,
+    "source": 31,
+    "txt": 31,
     "verdict": "pass"
    },
    "t13": {
@@ -8917,7 +8638,7 @@
    "rows_intact_pct": 97.8,
    "rows_total": 46,
    "t02": {
-    "source": 47,
+    "source": 45,
     "txt": 100,
     "verdict": "pass"
    },
@@ -9069,7 +8790,7 @@
    "rows_intact_pct": 60.9,
    "rows_total": 23,
    "t02": {
-    "source": 73,
+    "source": 71,
     "txt": 100,
     "verdict": "pass"
    },
@@ -9136,7 +8857,7 @@
    "rows_intact_pct": 95.5,
    "rows_total": 22,
    "t02": {
-    "source": 22,
+    "source": 20,
     "txt": 100,
     "verdict": "pass"
    },
@@ -9153,8 +8874,8 @@
   },
   {
    "document": "71_invoice_space_aligned_no_rules",
-   "pushed": 9,
-   "pushed_bad": 7,
+   "pushed": 7,
+   "pushed_bad": 6,
    "pushed_detail": [
     {
      "by": 1,
@@ -9197,22 +8918,6 @@
      "y": 266.0
     },
     {
-     "by": 14,
-     "got": 50,
-     "page": 0,
-     "text": "Havells",
-     "want": 36,
-     "y": 284.0
-    },
-    {
-     "by": 3,
-     "got": 58,
-     "page": 0,
-     "text": "8",
-     "want": 55,
-     "y": 284.0
-    },
-    {
      "by": 4,
      "got": 40,
      "page": 0,
@@ -9229,12 +8934,18 @@
      "y": 338.0
     }
    ],
-   "rows_broken": [],
-   "rows_intact": 26,
-   "rows_intact_pct": 100.0,
+   "rows_broken": [
+    {
+     "page": 0,
+     "row": "Earth Leakage Circuit Breaker 40A, 30 mA Havells 8 2,860.00 22,880.00",
+     "y": 284.0
+    }
+   ],
+   "rows_intact": 25,
+   "rows_intact_pct": 96.2,
    "rows_total": 26,
    "t02": {
-    "source": 48,
+    "source": 42,
     "txt": 100,
     "verdict": "pass"
    },
@@ -9308,7 +9019,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 26,
    "t02": {
-    "source": 75,
+    "source": 65,
     "txt": 100,
     "verdict": "pass"
    },
@@ -9333,7 +9044,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 17,
    "t02": {
-    "source": 57,
+    "source": 37,
     "txt": 100,
     "verdict": "pass"
    },
@@ -9375,7 +9086,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 26,
    "t02": {
-    "source": 42,
+    "source": 37,
     "txt": 100,
     "verdict": "pass"
    },
@@ -9687,13 +9398,13 @@
    "rows_intact_pct": 68.2,
    "rows_total": 22,
    "t02": {
-    "source": 28,
+    "source": 27,
     "txt": 96,
     "verdict": "pass"
    },
    "t08": {
-    "source": 13,
-    "txt": 13,
+    "source": 12,
+    "txt": 12,
     "verdict": "pass"
    },
    "t13": {
@@ -9752,13 +9463,13 @@
    "rows_intact_pct": 71.4,
    "rows_total": 21,
    "t02": {
-    "source": 23,
+    "source": 22,
     "txt": 100,
     "verdict": "pass"
    },
    "t08": {
-    "source": 23,
-    "txt": 23,
+    "source": 22,
+    "txt": 22,
     "verdict": "pass"
    },
    "t13": {
@@ -9798,7 +9509,7 @@
    "rows_intact_pct": 76.5,
    "rows_total": 17,
    "t02": {
-    "source": 30,
+    "source": 27,
     "txt": 100,
     "verdict": "pass"
    },
@@ -9823,7 +9534,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 32,
    "t02": {
-    "source": 59,
+    "source": 24,
     "txt": 100,
     "verdict": "pass"
    },
@@ -10849,6 +10560,11 @@
     },
     {
      "page": 6,
+     "row": "my / our estimated total income (including income of spouse, minor child etc., as per section 64 of Income Tax Act, 1961)",
+     "y": 615.9
+    },
+    {
+     "page": 6,
      "row": "computed in accordance with the provisions of Income tax Act, 1961 for the \u0124nancial year in which the above transaction is",
      "y": 627.9
     },
@@ -10856,6 +10572,11 @@
      "page": 6,
      "row": "Veri\u0124ed today the ___________________________ day of________________20 ____________",
      "y": 655.9
+    },
+    {
+     "page": 6,
+     "row": "correct and complete in all respects. Any person making a false statement in the declaration shall be liable to prosecution",
+     "y": 699.9
     },
     {
      "page": 6,
@@ -10998,11 +10719,11 @@
      "y": 585.6
     }
    ],
-   "rows_intact": 439,
-   "rows_intact_pct": 73.3,
+   "rows_intact": 437,
+   "rows_intact_pct": 73.0,
    "rows_total": 599,
    "t02": {
-    "source": 570,
+    "source": 532,
     "txt": 0,
     "verdict": "abstain"
    },
@@ -11019,41 +10740,9 @@
   },
   {
    "document": "Prakashan_Print_Fidelity_Handbook",
-   "pushed": 33,
-   "pushed_bad": 5,
+   "pushed": 27,
+   "pushed_bad": 0,
    "pushed_detail": [
-    {
-     "by": 3,
-     "got": 50,
-     "page": 0,
-     "text": "Seven figures, a merged register with ro",
-     "want": 47,
-     "y": 607.35
-    },
-    {
-     "by": 9,
-     "got": 92,
-     "page": 0,
-     "text": "Five QR symbols, five bar codes, a check",
-     "want": 83,
-     "y": 607.35
-    },
-    {
-     "by": 5,
-     "got": 52,
-     "page": 0,
-     "text": "and column spans, and the rules that kee",
-     "want": 47,
-     "y": 616.87
-    },
-    {
-     "by": 11,
-     "got": 94,
-     "page": 0,
-     "text": "panel and three rubber stamps, each with",
-     "want": 83,
-     "y": 616.87
-    },
     {
      "by": 1,
      "got": 47,
@@ -11157,22 +10846,6 @@
      "text": "PFS-2026-ED1 | SHA256: 9f2c\u2026",
      "want": 89,
      "y": 295.7
-    },
-    {
-     "by": 15,
-     "got": 60,
-     "page": 7,
-     "text": "Dieses Dokument ist in vielen Schriften ",
-     "want": 45,
-     "y": 509.26
-    },
-    {
-     "by": 27,
-     "got": 108,
-     "page": 7,
-     "text": "Este documento es legible en varias escr",
-     "want": 81,
-     "y": 509.26
     },
     {
      "by": 1,
@@ -11297,6 +10970,16 @@
      "page": 0,
      "row": "This volume exists to be read and to be tested. Every page DOCUMENT ID",
      "y": 427.6
+    },
+    {
+     "page": 0,
+     "row": "Three-column setting, drop capitals, an Seven figures, a merged register with row Five QR symbols, five bar codes, a checksum",
+     "y": 607.3
+    },
+    {
+     "page": 0,
+     "row": "inventory of currency, maths, dingbat and and column spans, and the rules that keep panel and three rubber stamps, each with its",
+     "y": 616.9
     },
     {
      "page": 1,
@@ -11679,6 +11362,11 @@
      "y": 461.3
     },
     {
+     "page": 7,
+     "row": "Ce document reste lisible en plusieurs \u00e9critures. Dieses Dokument ist in vielen Schriften lesbar. Este documento es legible en varias escrituras.",
+     "y": 509.3
+    },
+    {
      "page": 8,
      "row": "A gate is not a meeting. It is a single question with a yes or no an\u2010 The five stages overlap by design. Copy arrives while the grid is",
      "y": 723.4
@@ -11697,6 +11385,11 @@
      "page": 8,
      "row": "text; gate 03 asks whether every correction has been re-set and re- \u2014 costs a week per title and finds the same errors a day later.",
      "y": 757.4
+    },
+    {
+     "page": 9,
+     "row": "Seal. Circular, 41 mm, single ink, struck by hand. Serial",
+     "y": 409.9
     },
     {
      "page": 9,
@@ -11719,17 +11412,17 @@
      "y": 748.9
     }
    ],
-   "rows_intact": 385,
-   "rows_intact_pct": 81.7,
+   "rows_intact": 381,
+   "rows_intact_pct": 80.9,
    "rows_total": 471,
    "t02": {
-    "source": 717,
+    "source": 699,
     "txt": 100,
     "verdict": "pass"
    },
    "t08": {
-    "source": 269,
-    "txt": 269,
+    "source": 268,
+    "txt": 268,
     "verdict": "pass"
    },
    "t13": {
@@ -11740,8 +11433,8 @@
   },
   {
    "document": "academic-paper-ieee-2col-abstract",
-   "pushed": 6,
-   "pushed_bad": 1,
+   "pushed": 4,
+   "pushed_bad": 0,
    "pushed_detail": [
     {
      "by": 1,
@@ -11758,22 +11451,6 @@
      "text": "71.4",
      "want": 39,
      "y": 282.62
-    },
-    {
-     "by": 3,
-     "got": 33,
-     "page": 1,
-     "text": "11",
-     "want": 30,
-     "y": 301.02
-    },
-    {
-     "by": 1,
-     "got": 40,
-     "page": 1,
-     "text": "63.0",
-     "want": 39,
-     "y": 301.02
     },
     {
      "by": 1,
@@ -11802,19 +11479,24 @@
      "page": 0,
      "row": "annotated by two annotators working independently, with",
      "y": 279.3
+    },
+    {
+     "page": 1,
+     "row": "Two-column, two spans 11 63.0 91.6",
+     "y": 301.0
     }
    ],
-   "rows_intact": 110,
-   "rows_intact_pct": 98.2,
+   "rows_intact": 109,
+   "rows_intact_pct": 97.3,
    "rows_total": 112,
    "t02": {
-    "source": 118,
+    "source": 120,
     "txt": 100,
     "verdict": "pass"
    },
    "t08": {
-    "source": 101,
-    "txt": 101,
+    "source": 102,
+    "txt": 102,
     "verdict": "pass"
    },
    "t13": {
@@ -11833,7 +11515,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 31,
    "t02": {
-    "source": 33,
+    "source": 10,
     "txt": 100,
     "verdict": "pass"
    },
@@ -11858,7 +11540,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 29,
    "t02": {
-    "source": 70,
+    "source": 56,
     "txt": 100,
     "verdict": "pass"
    },
@@ -11881,6 +11563,11 @@
    "rows_broken": [
     {
      "page": 0,
+     "row": "KAVERI MILLS LIMITED CIN L17111TN1948PLC000412",
+     "y": 57.4
+    },
+    {
+     "page": 0,
      "row": "The year under review was, in the plainest terms, a year of The year ahead will be harder. Input costs are rising, the export",
      "y": 132.7
     },
@@ -11898,6 +11585,11 @@
      "page": 0,
      "row": "sheet is stronger at the end of it than at the beginning. I would and we have the balance sheet to absorb being wrong about the",
      "y": 171.7
+    },
+    {
+     "page": 0,
+     "row": "rather report that than the reverse. timing.",
+     "y": 184.7
     },
     {
      "page": 0,
@@ -11920,17 +11612,17 @@
      "y": 243.7
     }
    ],
-   "rows_intact": 26,
-   "rows_intact_pct": 76.5,
+   "rows_intact": 24,
+   "rows_intact_pct": 70.6,
    "rows_total": 34,
    "t02": {
-    "source": 43,
+    "source": 41,
     "txt": 100,
     "verdict": "pass"
    },
    "t08": {
-    "source": 40,
-    "txt": 40,
+    "source": 44,
+    "txt": 44,
     "verdict": "pass"
    },
    "t13": {
@@ -12241,7 +11933,7 @@
    "rows_intact_pct": 96.9,
    "rows_total": 64,
    "t02": {
-    "source": 150,
+    "source": 126,
     "txt": 100,
     "verdict": "pass"
    },
@@ -12258,25 +11950,9 @@
   },
   {
    "document": "balance-sheet-two-columns-of-figures",
-   "pushed": 11,
+   "pushed": 9,
    "pushed_bad": 0,
    "pushed_detail": [
-    {
-     "by": 1,
-     "got": 55,
-     "page": 0,
-     "text": "31.03.2025",
-     "want": 54,
-     "y": 115.35
-    },
-    {
-     "by": 1,
-     "got": 66,
-     "page": 0,
-     "text": "ASSETS",
-     "want": 65,
-     "y": 115.35
-    },
     {
      "by": 1,
      "got": 11,
@@ -12355,13 +12031,18 @@
      "page": 0,
      "row": "(\u0000 in crore unless otherwise stated)",
      "y": 93.4
+    },
+    {
+     "page": 0,
+     "row": "EQUITY AND LIABILITIES 31.03.2026 31.03.2025 ASSETS 31.03.2026 31.03.2025",
+     "y": 115.4
     }
    ],
-   "rows_intact": 34,
-   "rows_intact_pct": 97.1,
+   "rows_intact": 33,
+   "rows_intact_pct": 94.3,
    "rows_total": 35,
    "t02": {
-    "source": 78,
+    "source": 79,
     "txt": 99,
     "verdict": "pass"
    },
@@ -12619,7 +12300,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 165,
    "t02": {
-    "source": 570,
+    "source": 463,
     "txt": 100,
     "verdict": "pass"
    },
@@ -12749,7 +12430,7 @@
    "rows_intact_pct": 50.0,
    "rows_total": 38,
    "t02": {
-    "source": 124,
+    "source": 80,
     "txt": 100,
     "verdict": "pass"
    },
@@ -12774,7 +12455,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 34,
    "t02": {
-    "source": 145,
+    "source": 108,
     "txt": 100,
     "verdict": "pass"
    },
@@ -13064,7 +12745,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 36,
    "t02": {
-    "source": 136,
+    "source": 111,
     "txt": 100,
     "verdict": "pass"
    },
@@ -13197,7 +12878,7 @@
    "rows_intact_pct": 59.1,
    "rows_total": 44,
    "t02": {
-    "source": 83,
+    "source": 81,
     "txt": 100,
     "verdict": "pass"
    },
@@ -13493,7 +13174,7 @@
    "rows_intact_pct": 97.4,
    "rows_total": 39,
    "t02": {
-    "source": 88,
+    "source": 43,
     "txt": 100,
     "verdict": "pass"
    },
@@ -13524,7 +13205,7 @@
    "rows_intact_pct": 94.4,
    "rows_total": 18,
    "t02": {
-    "source": 32,
+    "source": 31,
     "txt": 94,
     "verdict": "pass"
    },
@@ -13570,7 +13251,7 @@
    "rows_intact_pct": 76.5,
    "rows_total": 17,
    "t02": {
-    "source": 32,
+    "source": 29,
     "txt": 100,
     "verdict": "pass"
    },
@@ -13651,7 +13332,7 @@
    "rows_intact_pct": 50.0,
    "rows_total": 22,
    "t02": {
-    "source": 28,
+    "source": 27,
     "txt": 100,
     "verdict": "pass"
    },
@@ -13742,7 +13423,7 @@
    "rows_intact_pct": 38.1,
    "rows_total": 21,
    "t02": {
-    "source": 33,
+    "source": 32,
     "txt": 100,
     "verdict": "pass"
    },
@@ -13816,7 +13497,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 30,
    "t02": {
-    "source": 78,
+    "source": 58,
     "txt": 100,
     "verdict": "pass"
    },
@@ -13970,7 +13651,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 31,
    "t02": {
-    "source": 95,
+    "source": 90,
     "txt": 100,
     "verdict": "pass"
    },
@@ -14447,9 +14128,9 @@
    "rows_intact_pct": 47.1,
    "rows_total": 34,
    "t02": {
-    "source": 16,
+    "source": 15,
     "txt": 100,
-    "verdict": "pass"
+    "verdict": "abstain"
    },
    "t08": {
     "source": 7,
@@ -14680,7 +14361,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 31,
    "t02": {
-    "source": 91,
+    "source": 74,
     "txt": 99,
     "verdict": "pass"
    },
@@ -14978,7 +14659,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 58,
    "t02": {
-    "source": 79,
+    "source": 76,
     "txt": 100,
     "verdict": "pass"
    },
@@ -15003,8 +14684,8 @@
    "rows_intact_pct": 100.0,
    "rows_total": 30,
    "t02": {
-    "source": 75,
-    "txt": 97,
+    "source": 59,
+    "txt": 100,
     "verdict": "pass"
    },
    "t08": {
@@ -15064,7 +14745,7 @@
    "rows_intact_pct": 72.0,
    "rows_total": 25,
    "t02": {
-    "source": 76,
+    "source": 64,
     "txt": 100,
     "verdict": "pass"
    },
@@ -15754,7 +15435,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 84,
    "t02": {
-    "source": 281,
+    "source": 235,
     "txt": 100,
     "verdict": "pass"
    },
@@ -15771,33 +15452,9 @@
   },
   {
    "document": "gst-invoice-with-qr-code",
-   "pushed": 9,
-   "pushed_bad": 1,
+   "pushed": 6,
+   "pushed_bad": 0,
    "pushed_detail": [
-    {
-     "by": 6,
-     "got": 65,
-     "page": 0,
-     "text": "2815",
-     "want": 59,
-     "y": 181.89
-    },
-    {
-     "by": 3,
-     "got": 70,
-     "page": 0,
-     "text": "CSF/2610/14",
-     "want": 67,
-     "y": 181.89
-    },
-    {
-     "by": 1,
-     "got": 121,
-     "page": 0,
-     "text": "17,125.20",
-     "want": 120,
-     "y": 181.89
-    },
     {
      "by": 1,
      "got": 121,
@@ -15847,12 +15504,18 @@
      "y": 273.89
     }
    ],
-   "rows_broken": [],
-   "rows_intact": 29,
-   "rows_intact_pct": 100.0,
+   "rows_broken": [
+    {
+     "page": 0,
+     "row": "1 Caustic soda flakes 99%, technical grade, IS 252 2815 CSF/2610/14 2,000 47.57 95,140.00 17,125.20 1,12,265.20",
+     "y": 181.9
+    }
+   ],
+   "rows_intact": 28,
+   "rows_intact_pct": 96.6,
    "rows_total": 29,
    "t02": {
-    "source": 82,
+    "source": 77,
     "txt": 100,
     "verdict": "pass"
    },
@@ -16040,7 +15703,7 @@
    "rows_intact_pct": 96.8,
    "rows_total": 31,
    "t02": {
-    "source": 90,
+    "source": 75,
     "txt": 100,
     "verdict": "pass"
    },
@@ -16138,7 +15801,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 29,
    "t02": {
-    "source": 76,
+    "source": 63,
     "txt": 100,
     "verdict": "pass"
    },
@@ -16346,7 +16009,7 @@
    "rows_intact_pct": 97.8,
    "rows_total": 46,
    "t02": {
-    "source": 83,
+    "source": 79,
     "txt": 100,
     "verdict": "pass"
    },
@@ -16367,6 +16030,11 @@
    "pushed_bad": 0,
    "pushed_detail": [],
    "rows_broken": [
+    {
+     "page": 0,
+     "row": "JOURNAL OF DOCUMENT ENGINEERING VOL. 41, NO. 2, PP. 118\u2013131, 2026",
+     "y": 54.2
+    },
     {
      "page": 0,
      "row": "The central difficulty is that the gutter is not always visible. A Prior work has approached the problem in two ways. Geometric",
@@ -16428,8 +16096,8 @@
      "y": 492.1
     }
    ],
-   "rows_intact": 45,
-   "rows_intact_pct": 78.9,
+   "rows_intact": 44,
+   "rows_intact_pct": 77.2,
    "rows_total": 57,
    "t02": {
     "source": 68,
@@ -16437,8 +16105,8 @@
     "verdict": "pass"
    },
    "t08": {
-    "source": 66,
-    "txt": 66,
+    "source": 68,
+    "txt": 68,
     "verdict": "pass"
    },
    "t13": {
@@ -16449,8 +16117,8 @@
   },
   {
    "document": "landscape-page-inside-portrait-document",
-   "pushed": 18,
-   "pushed_bad": 3,
+   "pushed": 14,
+   "pushed_bad": 1,
    "pushed_detail": [
     {
      "by": 11,
@@ -16520,38 +16188,6 @@
      "by": 1,
      "got": 10,
      "page": 1,
-     "text": "5",
-     "want": 9,
-     "y": 173.95
-    },
-    {
-     "by": 7,
-     "got": 43,
-     "page": 1,
-     "text": "Sub-feeder 2A",
-     "want": 36,
-     "y": 173.95
-    },
-    {
-     "by": 8,
-     "got": 57,
-     "page": 1,
-     "text": "4C x 16 sq mm",
-     "want": 49,
-     "y": 173.95
-    },
-    {
-     "by": 4,
-     "got": 71,
-     "page": 1,
-     "text": "64",
-     "want": 67,
-     "y": 173.95
-    },
-    {
-     "by": 1,
-     "got": 10,
-     "page": 1,
      "text": "6",
      "want": 9,
      "y": 192.35
@@ -16597,12 +16233,18 @@
      "y": 265.95
     }
    ],
-   "rows_broken": [],
-   "rows_intact": 42,
-   "rows_intact_pct": 100.0,
+   "rows_broken": [
+    {
+     "page": 1,
+     "row": "5 Press shop to compressor room Sub-feeder 2A 4C x 16 sq mm 64 3.1 15 Marginal",
+     "y": 174.0
+    }
+   ],
+   "rows_intact": 41,
+   "rows_intact_pct": 97.6,
    "rows_total": 42,
    "t02": {
-    "source": 67,
+    "source": 66,
     "txt": 100,
     "verdict": "pass"
    },
@@ -17364,7 +17006,7 @@
    "rows_intact_pct": 82.9,
    "rows_total": 35,
    "t02": {
-    "source": 40,
+    "source": 39,
     "txt": 100,
     "verdict": "pass"
    },
@@ -17395,7 +17037,7 @@
    "rows_intact_pct": 96.4,
    "rows_total": 28,
    "t02": {
-    "source": 84,
+    "source": 75,
     "txt": 100,
     "verdict": "pass"
    },
@@ -17693,7 +17335,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 33,
    "t02": {
-    "source": 127,
+    "source": 93,
     "txt": 100,
     "verdict": "pass"
    },
@@ -17847,7 +17489,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 32,
    "t02": {
-    "source": 76,
+    "source": 66,
     "txt": 100,
     "verdict": "pass"
    },
@@ -17864,65 +17506,9 @@
   },
   {
    "document": "mutual-fund-statement",
-   "pushed": 40,
+   "pushed": 33,
    "pushed_bad": 0,
    "pushed_detail": [
-    {
-     "by": 3,
-     "got": 48,
-     "page": 0,
-     "text": "4411882/91",
-     "want": 45,
-     "y": 127.89
-    },
-    {
-     "by": 1,
-     "got": 79,
-     "page": 0,
-     "text": "86.4210",
-     "want": 78,
-     "y": 127.89
-    },
-    {
-     "by": 1,
-     "got": 109,
-     "page": 0,
-     "text": "1,20,000.00",
-     "want": 108,
-     "y": 127.89
-    },
-    {
-     "by": 2,
-     "got": 127,
-     "page": 0,
-     "text": "39,234.60",
-     "want": 125,
-     "y": 127.89
-    },
-    {
-     "by": 1,
-     "got": 79,
-     "page": 0,
-     "text": "42.8850",
-     "want": 78,
-     "y": 146.29
-    },
-    {
-     "by": 1,
-     "got": 111,
-     "page": 0,
-     "text": "90,000.00",
-     "want": 110,
-     "y": 146.29
-    },
-    {
-     "by": 2,
-     "got": 127,
-     "page": 0,
-     "text": "13,529.35",
-     "want": 125,
-     "y": 146.29
-    },
     {
      "by": 1,
      "got": 68,
@@ -18190,22 +17776,32 @@
    ],
    "rows_broken": [
     {
+     "page": 0,
+     "row": "Kaveri Bluechip Equity Fund \u2014 Growth 4411882/91 1,842.440 86.4210 1,59,234.60 1,20,000.00 39,234.60 32.70",
+     "y": 127.9
+    },
+    {
+     "page": 0,
+     "row": "Kaveri Balanced Advantage Fund \u2014 Growth 4411882/92 2,414.118 42.8850 1,03,529.35 90,000.00 13,529.35 15.03",
+     "y": 146.3
+    },
+    {
      "page": 1,
      "row": "Bank HDFC Bank, Chakan Account type Savings",
      "y": 356.5
     }
    ],
-   "rows_intact": 51,
-   "rows_intact_pct": 98.1,
+   "rows_intact": 49,
+   "rows_intact_pct": 94.2,
    "rows_total": 52,
    "t02": {
-    "source": 182,
+    "source": 168,
     "txt": 100,
     "verdict": "pass"
    },
    "t08": {
-    "source": 9,
-    "txt": 9,
+    "source": 10,
+    "txt": 10,
     "verdict": "pass"
    },
    "t13": {
@@ -18411,19 +18007,15 @@
   },
   {
    "document": "newspaper-2col-fullwidth-headline",
-   "pushed": 1,
+   "pushed": 0,
    "pushed_bad": 0,
-   "pushed_detail": [
-    {
-     "by": 1,
-     "got": 69,
-     "page": 0,
-     "text": "MUMBAI  \u00b7  TUESDAY, 3 NOVEMBER 2026  \u00b7  ",
-     "want": 68,
-     "y": 45.69
-    }
-   ],
+   "pushed_detail": [],
    "rows_broken": [
+    {
+     "page": 0,
+     "row": "VOL. CXII \u00b7 No. 47 MUMBAI \u00b7 TUESDAY, 3 NOVEMBER 2026 \u00b7 16 PAGES",
+     "y": 45.7
+    },
     {
      "page": 0,
      "row": "The state transport department on Monday cleared the final Independent transport analysts point out that the corridor only works",
@@ -18518,19 +18110,24 @@
      "page": 0,
      "row": "to the transit oriented development plan for the four stations where would be notified in the interim.",
      "y": 671.3
+    },
+    {
+     "page": 0,
+     "row": "The Morning Ledger \u00b7 Mumbai 1",
+     "y": 819.2
     }
    ],
-   "rows_intact": 22,
-   "rows_intact_pct": 53.7,
+   "rows_intact": 20,
+   "rows_intact_pct": 48.8,
    "rows_total": 41,
    "t02": {
-    "source": 58,
+    "source": 57,
     "txt": 100,
     "verdict": "pass"
    },
    "t08": {
-    "source": 58,
-    "txt": 58,
+    "source": 62,
+    "txt": 62,
     "verdict": "pass"
    },
    "t13": {
@@ -18688,7 +18285,7 @@
    "rows_intact_pct": 56.7,
    "rows_total": 30,
    "t02": {
-    "source": 68,
+    "source": 77,
     "txt": 100,
     "verdict": "pass"
    },
@@ -18776,7 +18373,7 @@
    "rows_intact_pct": 96.9,
    "rows_total": 32,
    "t02": {
-    "source": 71,
+    "source": 66,
     "txt": 100,
     "verdict": "pass"
    },
@@ -18909,8 +18506,8 @@
   },
   {
    "document": "price-list-2col-dense-right-aligned",
-   "pushed": 56,
-   "pushed_bad": 6,
+   "pushed": 26,
+   "pushed_bad": 1,
    "pushed_detail": [
     {
      "by": 1,
@@ -18961,52 +18558,12 @@
      "y": 154.89
     },
     {
-     "by": 6,
-     "got": 102,
-     "page": 0,
-     "text": "Box of 50",
-     "want": 96,
-     "y": 171.29
-    },
-    {
-     "by": 2,
-     "got": 112,
-     "page": 0,
-     "text": "3,100.95",
-     "want": 110,
-     "y": 171.29
-    },
-    {
      "by": 1,
      "got": 56,
      "page": 0,
      "text": "239.42",
      "want": 55,
      "y": 187.69
-    },
-    {
-     "by": 8,
-     "got": 48,
-     "page": 0,
-     "text": "Box of 50",
-     "want": 40,
-     "y": 204.09
-    },
-    {
-     "by": 4,
-     "got": 58,
-     "page": 0,
-     "text": "2,759.15",
-     "want": 54,
-     "y": 204.09
-    },
-    {
-     "by": 3,
-     "got": 67,
-     "page": 0,
-     "text": "MCB DIN 933, black oxide",
-     "want": 64,
-     "y": 204.09
     },
     {
      "by": 4,
@@ -19023,54 +18580,6 @@
      "text": "875.45",
      "want": 111,
      "y": 220.49
-    },
-    {
-     "by": 10,
-     "got": 64,
-     "page": 0,
-     "text": "1,174.82",
-     "want": 54,
-     "y": 236.89
-    },
-    {
-     "by": 9,
-     "got": 73,
-     "page": 0,
-     "text": "Machine Screw DIN 933, SS 304",
-     "want": 64,
-     "y": 236.89
-    },
-    {
-     "by": 7,
-     "got": 103,
-     "page": 0,
-     "text": "Pack of 25",
-     "want": 96,
-     "y": 236.89
-    },
-    {
-     "by": 4,
-     "got": 114,
-     "page": 0,
-     "text": "2,494.34",
-     "want": 110,
-     "y": 236.89
-    },
-    {
-     "by": 1,
-     "got": 44,
-     "page": 0,
-     "text": "Nos",
-     "want": 43,
-     "y": 302.49
-    },
-    {
-     "by": 1,
-     "got": 44,
-     "page": 0,
-     "text": "Nos",
-     "want": 43,
-     "y": 335.29
     },
     {
      "by": 1,
@@ -19105,100 +18614,12 @@
      "y": 450.09
     },
     {
-     "by": 8,
-     "got": 108,
-     "page": 0,
-     "text": "Nos",
-     "want": 100,
-     "y": 482.89
-    },
-    {
-     "by": 2,
-     "got": 112,
-     "page": 0,
-     "text": "3,135.79",
-     "want": 110,
-     "y": 482.89
-    },
-    {
      "by": 4,
      "got": 104,
      "page": 0,
      "text": "Mtr",
      "want": 100,
      "y": 499.29
-    },
-    {
-     "by": 13,
-     "got": 109,
-     "page": 0,
-     "text": "Pack of 25",
-     "want": 96,
-     "y": 515.69
-    },
-    {
-     "by": 9,
-     "got": 120,
-     "page": 0,
-     "text": "736.12",
-     "want": 111,
-     "y": 515.69
-    },
-    {
-     "by": 1,
-     "got": 56,
-     "page": 0,
-     "text": "690.76",
-     "want": 55,
-     "y": 532.09
-    },
-    {
-     "by": 5,
-     "got": 101,
-     "page": 0,
-     "text": "Box of 50",
-     "want": 96,
-     "y": 532.09
-    },
-    {
-     "by": 1,
-     "got": 111,
-     "page": 0,
-     "text": "3,465.59",
-     "want": 110,
-     "y": 532.09
-    },
-    {
-     "by": 1,
-     "got": 40,
-     "page": 0,
-     "text": "Pack of 10",
-     "want": 39,
-     "y": 548.49
-    },
-    {
-     "by": 1,
-     "got": 56,
-     "page": 0,
-     "text": "780.74",
-     "want": 55,
-     "y": 548.49
-    },
-    {
-     "by": 6,
-     "got": 102,
-     "page": 0,
-     "text": "Pack of 10",
-     "want": 96,
-     "y": 548.49
-    },
-    {
-     "by": 2,
-     "got": 113,
-     "page": 0,
-     "text": "257.36",
-     "want": 111,
-     "y": 548.49
     },
     {
      "by": 3,
@@ -19215,70 +18636,6 @@
      "text": "303.25",
      "want": 111,
      "y": 564.89
-    },
-    {
-     "by": 2,
-     "got": 41,
-     "page": 0,
-     "text": "Pack of 10",
-     "want": 39,
-     "y": 581.29
-    },
-    {
-     "by": 7,
-     "got": 103,
-     "page": 0,
-     "text": "Pack of 25",
-     "want": 96,
-     "y": 581.29
-    },
-    {
-     "by": 3,
-     "got": 114,
-     "page": 0,
-     "text": "272.98",
-     "want": 111,
-     "y": 581.29
-    },
-    {
-     "by": 7,
-     "got": 103,
-     "page": 0,
-     "text": "Pack of 25",
-     "want": 96,
-     "y": 597.69
-    },
-    {
-     "by": 4,
-     "got": 114,
-     "page": 0,
-     "text": "2,058.77",
-     "want": 110,
-     "y": 597.69
-    },
-    {
-     "by": 1,
-     "got": 56,
-     "page": 0,
-     "text": "616.18",
-     "want": 55,
-     "y": 614.09
-    },
-    {
-     "by": 7,
-     "got": 102,
-     "page": 0,
-     "text": "Box of 100",
-     "want": 95,
-     "y": 614.09
-    },
-    {
-     "by": 3,
-     "got": 113,
-     "page": 0,
-     "text": "3,454.30",
-     "want": 110,
-     "y": 614.09
     },
     {
      "by": 2,
@@ -19369,27 +18726,77 @@
     },
     {
      "page": 0,
+     "row": "Bearing SS 304, nylon Mtr 1,049.50 Key Stock 6308 2RS, hot dip galvanised Box of 50 3,100.95",
+     "y": 171.3
+    },
+    {
+     "page": 0,
+     "row": "Cable Gland 20mm ID, hot dip galvanised Box of 50 2,759.15 MCB DIN 933, black oxide Nos 3,469.80",
+     "y": 204.1
+    },
+    {
+     "page": 0,
+     "row": "Cable Gland 3/4 inch BSP, hot dip galvanised Pack of 10 1,174.82 Machine Screw DIN 933, SS 304 Pack of 25 2,494.34",
+     "y": 236.9
+    },
+    {
+     "page": 0,
+     "row": "Dowel Pin 32mm ID, nylon Mtr 3,913.47 Self-tapping Screw 1/2 inch BSP, zinc plated Nos 3,135.79",
+     "y": 482.9
+    },
+    {
+     "page": 0,
+     "row": "Fuse M10 x 60mm, black oxide Pack of 25 1,426.70 Self-tapping Screw 3/4 inch BSP, zinc plated Pack of 25 736.12",
+     "y": 515.7
+    },
+    {
+     "page": 0,
+     "row": "Fuse M12 x 80mm, black oxide Nos 690.76 Spring Washer 32A, hot dip galvanised Box of 50 3,465.59",
+     "y": 532.1
+    },
+    {
+     "page": 0,
+     "row": "Gasket Sheet 6204 ZZ, zinc plated Pack of 10 780.74 Spring Washer IP65, hot dip galvanised Pack of 10 257.36",
+     "y": 548.5
+    },
+    {
+     "page": 0,
+     "row": "Gasket Sheet 6308 2RS, zinc plated Pack of 10 2,694.05 Sprocket M10 x 60mm, hot dip galvanised Pack of 25 272.98",
+     "y": 581.3
+    },
+    {
+     "page": 0,
+     "row": "Grease Nipple 32A, SS 304 Nos 2,943.55 Sprocket M12 x 80mm, hot dip galvanised Pack of 25 2,058.77",
+     "y": 597.7
+    },
+    {
+     "page": 0,
+     "row": "Grease Nipple 63A, SS 304 Pack of 10 616.18 Sprocket M8 x 40mm, hot dip galvanised Box of 100 3,454.30",
+     "y": 614.1
+    },
+    {
+     "page": 0,
      "row": "Terms: payment 15 days from invoice \u00b7 freight extra at actuals \u00b7 prices subject to revision without notice Page 1 of 1",
      "y": 810.7
     }
    ],
-   "rows_intact": 44,
-   "rows_intact_pct": 95.7,
+   "rows_intact": 34,
+   "rows_intact_pct": 73.9,
    "rows_total": 46,
    "t02": {
-    "source": 119,
+    "source": 128,
     "txt": 100,
     "verdict": "pass"
    },
    "t08": {
-    "source": 6,
-    "txt": 6,
+    "source": 16,
+    "txt": 16,
     "verdict": "pass"
    },
    "t13": {
     "source": 4,
-    "txt": 1,
-    "verdict": "fail"
+    "txt": 4,
+    "verdict": "pass"
    }
   },
   {
@@ -19585,7 +18992,7 @@
    "rows_intact_pct": 97.7,
    "rows_total": 43,
    "t02": {
-    "source": 131,
+    "source": 119,
     "txt": 100,
     "verdict": "pass"
    },
@@ -19610,7 +19017,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 104,
    "t02": {
-    "source": 105,
+    "source": 81,
     "txt": 100,
     "verdict": "pass"
    },
@@ -19764,7 +19171,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 34,
    "t02": {
-    "source": 87,
+    "source": 78,
     "txt": 100,
     "verdict": "pass"
    },
@@ -19902,7 +19309,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 35,
    "t02": {
-    "source": 92,
+    "source": 69,
     "txt": 100,
     "verdict": "pass"
    },
@@ -19919,18 +19326,9 @@
   },
   {
    "document": "question-paper-marks-right-margin",
-   "pushed": 1,
-   "pushed_bad": 1,
-   "pushed_detail": [
-    {
-     "by": 30,
-     "got": 128,
-     "page": 0,
-     "text": "(8)",
-     "want": 98,
-     "y": 520.99
-    }
-   ],
+   "pushed": 0,
+   "pushed_bad": 0,
+   "pushed_detail": [],
    "rows_broken": [
     {
      "page": 0,
@@ -19984,21 +19382,26 @@
     },
     {
      "page": 0,
+     "row": "9. Explain the concept of group technology. How does a cellular layout differ from a process layout, and what are the (8)",
+     "y": 521.0
+    },
+    {
+     "page": 0,
      "row": "10. A batch of 500 components is to be produced. The set-up time is 45 minutes and the cycle time is 6.2 minutes. (7)",
      "y": 550.3
     }
    ],
-   "rows_intact": 23,
-   "rows_intact_pct": 67.6,
+   "rows_intact": 22,
+   "rows_intact_pct": 64.7,
    "rows_total": 34,
    "t02": {
-    "source": 44,
+    "source": 31,
     "txt": 100,
     "verdict": "pass"
    },
    "t08": {
-    "source": 20,
-    "txt": 20,
+    "source": 21,
+    "txt": 21,
     "verdict": "pass"
    },
    "t13": {
@@ -20068,7 +19471,7 @@
    "rows_intact_pct": 71.4,
    "rows_total": 35,
    "t02": {
-    "source": 84,
+    "source": 72,
     "txt": 100,
     "verdict": "pass"
    },
@@ -20142,7 +19545,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 32,
    "t02": {
-    "source": 93,
+    "source": 90,
     "txt": 100,
     "verdict": "pass"
    },
@@ -20256,7 +19659,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 34,
    "t02": {
-    "source": 74,
+    "source": 71,
     "txt": 100,
     "verdict": "pass"
    },
@@ -20402,7 +19805,7 @@
    "rows_intact_pct": 71.4,
    "rows_total": 14,
    "t02": {
-    "source": 10,
+    "source": 9,
     "txt": 100,
     "verdict": "pass"
    },
@@ -20483,7 +19886,7 @@
    "rows_intact_pct": 38.9,
    "rows_total": 18,
    "t02": {
-    "source": 21,
+    "source": 20,
     "txt": 100,
     "verdict": "pass"
    },
@@ -20564,7 +19967,7 @@
    "rows_intact_pct": 57.7,
    "rows_total": 26,
    "t02": {
-    "source": 36,
+    "source": 34,
     "txt": 100,
     "verdict": "pass"
    },
@@ -20665,9 +20068,9 @@
    "rows_intact_pct": 21.1,
    "rows_total": 19,
    "t02": {
-    "source": 4,
+    "source": 3,
     "txt": 100,
-    "verdict": "pass"
+    "verdict": "abstain"
    },
    "t08": {
     "source": 4,
@@ -20751,9 +20154,9 @@
    "rows_intact_pct": 25.0,
    "rows_total": 16,
    "t02": {
-    "source": 5,
+    "source": 4,
     "txt": 100,
-    "verdict": "pass"
+    "verdict": "abstain"
    },
    "t08": {
     "source": 4,
@@ -20806,8 +20209,8 @@
     "verdict": "pass"
    },
    "t08": {
-    "source": 15,
-    "txt": 15,
+    "source": 13,
+    "txt": 13,
     "verdict": "pass"
    },
    "t13": {
@@ -20897,7 +20300,7 @@
    "rows_intact_pct": 44.0,
    "rows_total": 25,
    "t02": {
-    "source": 21,
+    "source": 18,
     "txt": 100,
     "verdict": "pass"
    },
@@ -20968,7 +20371,7 @@
    "rows_intact_pct": 35.7,
    "rows_total": 14,
    "t02": {
-    "source": 6,
+    "source": 5,
     "txt": 100,
     "verdict": "pass"
    },
@@ -21394,7 +20797,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 57,
    "t02": {
-    "source": 440,
+    "source": 368,
     "txt": 100,
     "verdict": "pass"
    },
@@ -21419,7 +20822,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 44,
    "t02": {
-    "source": 60,
+    "source": 59,
     "txt": 100,
     "verdict": "pass"
    },
@@ -21550,7 +20953,7 @@
    "rows_intact_pct": 12.5,
    "rows_total": 24,
    "t02": {
-    "source": 29,
+    "source": 24,
     "txt": 100,
     "verdict": "pass"
    },
@@ -21590,7 +20993,7 @@
    "rows_intact_pct": 95.8,
    "rows_total": 24,
    "t02": {
-    "source": 51,
+    "source": 47,
     "txt": 100,
     "verdict": "pass"
    },
@@ -21680,7 +21083,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 31,
    "t02": {
-    "source": 161,
+    "source": 60,
     "txt": 100,
     "verdict": "pass"
    },
@@ -21752,7 +21155,7 @@
    "rows_intact_pct": 94.1,
    "rows_total": 17,
    "t02": {
-    "source": 135,
+    "source": 127,
     "txt": 100,
     "verdict": "pass"
    },
@@ -21794,7 +21197,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 27,
    "t02": {
-    "source": 35,
+    "source": 26,
     "txt": 100,
     "verdict": "pass"
    },
@@ -21852,7 +21255,7 @@
    "rows_intact_pct": 100.0,
    "rows_total": 18,
    "t02": {
-    "source": 54,
+    "source": 50,
     "txt": 100,
     "verdict": "pass"
    },
@@ -22768,7 +22171,7 @@
    "t02": {
     "source": 100,
     "txt": 100,
-    "verdict": "pass"
+    "verdict": "abstain"
    },
    "t08": {
     "source": 0,

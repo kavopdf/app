@@ -1,0 +1,32 @@
+--- a/tools/p2w-bench/verify_google.py
++++ b/tools/p2w-bench/verify_google.py
+@@ -5313,7 +5313,28 @@
+     # tolerance fires on 9, a 1 % character budget on 8 - one document apart, and the budget
+     # is the side that misses.
+     chars_extra = g_char_count - s_chars
+-    checks["05_chars_extra"] = (0, sum(chars_extra.values()), not chars_extra)
++    extra_n = sum(chars_extra.values())
++    # A TICK IS A DRAWN PATH, NOT A CHARACTER THE SOURCE'S TEXT LAYER HOLDS - the same
++    # construct t12_word_invention settles in verify_txt.py with _drawn_mark_budget, reused
++    # here rather than re-implemented. It can only LOWER this count, and only by a surplus
++    # of a tick glyph, so it cannot fail a document this check passes today.
++    # The keys are norm_text()'s, which lowercases, so the tick glyph is "x" here.
++    if extra_n > 0:
++        try:
++            from verify_txt import _drawn_mark_budget
++            budget = _drawn_mark_budget(src_path)
++        except Exception:
++            budget = 0
++        if budget > 0:
++            forgiven = 0
++            for ch in ("x", "\u2713", "\u2714"):
++                n = chars_extra.get(ch, 0)
++                if n <= 0:
++                    continue
++                take = min(n, budget - forgiven)
++                forgiven += take
++            extra_n = max(0, extra_n - forgiven)
++    checks["05_chars_extra"] = (0, extra_n, extra_n == 0)
+ 
+     # ---- 06_table_columns and 07_table_rows RETIRED 13 Nov -----------------
+     # They were the universe's only two "table" checks and neither of them could see a

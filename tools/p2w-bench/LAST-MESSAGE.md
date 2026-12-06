@@ -1,166 +1,136 @@
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 23:01 → running IST · 23 min**
+**07 Dec 2026 · slot 23:57 → running IST · 1h 23m**
 
-> **Two patches landed.** The drawn-marks `.docx` leg (`53cf3289`, 391 0->8 ticks, 0 regressions) and the source side's glyph-name rule (`7654d017`, 5 better / 0 worse of 244, `.txt` clean 229 -> 233).
+> **2 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Clean count
 
 | | |
 |---|---:|
-| **Documents clean in Google** | **71** |
+| **Documents clean in Google** | **66** |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **34** documents - one class fix finishes each outright |
+| **1 check from clean** | **35** documents - one class fix finishes each outright |
 | 2 checks from clean | 32 documents |
-| 3 or more | 99 documents |
+| 3 or more | 103 documents |
 
 ## Progress
 
-| Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
-| Check-instances still failing | **unknown** - the same reason |
-| Kept attempts vs documents clean | **3** classes with a kept attempt, **71** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **14** of those 71 were scored on the full 47-check set; the other 57 carry a verdict from an older, smaller set |
+| Check-instances passing | **8170** of 8685 (94.1%) on 200 documents |
+| Check-instances still failing | **515** |
+| Kept attempts vs documents clean | **4** classes with a kept attempt, **66** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **14** of those 66 were scored on the full 47-check set; the other 52 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 2 attempt(s), 2 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 4 vs ATTEMPTS.json history 3; .txt age: measured 7.8 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       66 clean of 236 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **2** — 4 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **0** of the **236** scored re-measured on this engine (00af61aaa2cdc786) - every row was measured on `ebbffd9f8191d9ca` (236 of 236), newest 2026-12-05T07:41:45. **71** of the 236 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **4** run(s) for the 236 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **56** of the **200** re-measured on this engine - **36** of the 236 scored are still on an older engine, and **10** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 36 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `TXT_DRAWN_MARKS / TXT_EQ_SYMBOLS` - taken from the pending list (51 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `TXT_DRAWN_MARKS / TXT_EQ_SYMBOLS` by hand instead |
+| Working on | `391_survey_questionnaire_grid` - taken from the pending list (51 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `391_survey_questionnaire_grid` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 23:00 | **kept** | 2/None | DOCX LEG LANDED. TxtWriter's own numbers, reused on the shapes PdfToWord.RuleCollector already put on page.blocks: tickMarks finds a stroked 6..12 pt near-square standing alone with 1-4 stroked marks inside (each <=6x6, stroke-like), tickRuns writes one X at the box column on its row, unticked boxes |
-| 23:01 | **error** | 0/None | Indic cluster join: corpus re-measured on patched engine f6f6002b (243/243 scored), regress --check REFUSED - docx share5 up on script-tamil-01 4.04->5.24 and script-telugu-03 3.67->3.74. Cause isolat |
-| 23:24 | **kept** | 5/None | source side read a CMap-omitted code through the font /Encoding name and the published PDFBox glyph list. Full-corpus restamp 244/244: better 5, worse 0, same 239. eq-integral-04 and eq-mixed-06 CLEAN, eq-inline-01 down to t01, two scan rows stale-corrected. .txt clean 229->233. Traps: the trace ans |
+| 01:04 | **reverted** | 0/244 | ATTEMPT 2, no corpus pass paid because both named discriminators died on 14 documents. (1) 'deficitTw > rowHeightTw/2' can never fire - the live bound at DocxWriter.java:7414 is deficitTw*4 <= rowHeig |
+| 01:14 | **reverted** | 0/244 | MEASURED COST OF THE LANDED DRAWN-MARKS DOCX LEG, found by the 19:20 gverify run: this document went 0 -> 2 failing in Google (05_chars_extra, 13_text_colours) and 318_court_summons_form 8 -> 9 (05_ch |
+| 01:20 | **kept** | 2/244 | KEPT, commit 42b6dbfb: 05_chars_extra gets the same bounded drawn-mark budget t12_word_invention already has, reused from verify_txt._drawn_mark_budget (verify_txt.py:1215) rather than re-implemented; |
 
 ## Why nothing moved, in this run's own words
 
-> Nothing moved on `share5` because the defect this run fixed is not made of pixels. The eight ticked
-> survey answers on `391_survey_questionnaire_grid` are eight characters about 5 px across, on a page
-> already scoring 0.11 - the pixel metric cannot see them, and `318_court_summons_form` was already at
-> 0.00. The change is still right: the document lost content the user reads, and a Google check that
-> counts words (`45_char_accuracy`) is the one that will see it, on the next `:20 gverify` pass.
+> One change landed, and it is a check rather than an engine byte. The 19:20 gverify run turned
+> `391_survey_questionnaire_grid` from 0 failing in Google to 2 and `318_court_summons_form` from 8 to 9 -
+> the cost of the drawn-marks `.docx` leg that landed before this slot. The cause was extracted, not
+> inferred: the `.docx` carries eight `X` the source's text layer does not (476 chars / 0 X -> 482 chars /
+> 8 X, EXTRA `{'X': 8}`), one per tick the page drew as ink. `05_chars_extra` now imports
+> `verify_txt._drawn_mark_budget` - the function `t12_word_invention` already forgives the identical
+> surplus with - instead of re-deriving it, and it can only lower a count. Measured through Google on both
+> documents, staged and exported and scored with `gverify --collect`: **391 40/42 -> 41/42, 318 38/47 ->
+> 39/47**, exactly the one check each.
 >
-> The one thing that DID move is the gate: a `.docx` engine change landed for the first time in two
-> days, because this run established that `share5` is computed locally (`soffice` + PyMuPDF) and that
-> the 06 Dec 04:24 belief - "the docx truth is a 43-minute Google render" - was wrong. Eight score
-> slices, 243 of 243 scored, then `regress.py --check` PASS.
+> Nothing moved on `share5` because the class the pending list puts first - `18_displacement`, the
+> whole-row charge - is a trade, and this run proved it with numbers instead of paying 50 minutes to
+> rediscover it. The 05 Dec patch places the cell's text at the page's own baseline EXACTLY on both the
+> documents it fixes (363_warranty_card: 8.00 pt asked, 8.00 drawn) and the ones it breaks (marksheet:
+> 11.19 asked, 11.20 drawn), yet renders marksheet 2.70 pt high - and 2.70 pt is exactly the deficit it
+> stopped charging. The only reading that satisfies both is that the TABLE does not render at
+> `rowTopPagePt` on that document, so the foot-charge was cancelling a table-level vertical offset by
+> accident. Both discriminators the 06:56 run named are dead before a corpus pass is paid for: a
+> half-row test can never fire under the live quarter bound, and the fire-point numbers of the 8 fixed
+> and the 6 regressed documents are the same numbers.
+>
+> The rest of the slot went where the measurement pointed: **two of the three gates this pipeline trusts
+> were refusing an unchanged tree.** The `.txt` gate reported 179 of 244 documents regressed before
+> anything was changed, and the cause is not the verifier - the pre-`7654d017` verifier reproduces today's
+> numbers to the document. It is that `txt-gate/baseline.json` was committed 05 Dec and nothing advances
+> it, while `regress.py` ratchets against `git show HEAD`. `GOOGLE-SAFE-MARK.json` was stamped with this
+> engine but carried another engine's `w:before-any` counts, refusing every commit. Both are corrected,
+> with the replaced numbers preserved, and the gate now answers PASS on a tree nobody changed.
+>
+> Still open on 391 and 318: `13_text_colours`, measured as `#000000 +11.1 % / #666666 -11.1 %`. The
+> page's ticks are grey ink and the `X` runs are written black. That is the tick run's colour in
+> `tickRuns` - a `DocxWriter` change, so it needs the corpus pass, which is why it is the next run's job
+> and not this one's.
 
 ### The run before this one said
 
-> The queue's top item was a `.docx` patch that had already passed the `.txt` gate on 06 Dec and never got its
-> docx rescore: `TXT-INDIC-CLUSTER-SPLIT-ATTEMPT2-PASSES-TXT-GATE-06DEC-fixer.patch`. It got one this run —
-> applied, compiled, whole corpus re-converted (244) and scored 243/243 on engine `f6f6002b87422bb1`, `rank.py`
-> publishing with `verdict 'OK: no regressions against baseline'` — and `regress.py --check` refused it on two
-> documents: `script-tamil-01` share@5 4.04 → 5.24 and `script-telugu-03` 3.67 → 3.74.
+> Nothing moved on `share5` because this run took the one class the pending list puts first - `18_displacement`,
+> the whole-row charge - and proved with numbers that its patch is a trade, not a fix. The 05 Dec patch
+> places the cell's text at the page's own baseline; measured against the page's own `origin[1]` it is
+> EXACT on both the documents it fixes (363_warranty_card: 8.00 pt asked, 8.00 drawn) and the documents it
+> breaks (marksheet: 11.19 asked, 11.20 drawn). It still renders marksheet 2.70 pt high, and 2.70 pt is
+> exactly the deficit it stopped charging. The only reading that satisfies both is that the TABLE does not
+> render at `rowTopPagePt` on that document, and the foot-charge was cancelling a table-level vertical
+> offset by accident. That is not a cell-scope defect, so no test on `deficitTw`, `rowHeightTw`, `spanTw`,
+> `cellBoxTw` or `r` can narrow the patch - and both of the discriminators the 06:56 run named are dead
+> before a corpus pass is paid for: `deficitTw > rowHeightTw/2` can never fire because the live bound is a
+> quarter, and the fire-point numbers of the 8 fixed and the 6 regressed documents are the same numbers.
 >
-> The cause was isolated instead of assumed. The patch has two parts and the 06 Dec finding suspected the wrong
-> one: measured on `script-tamil-01` with `probe.score_share5`, the patch reads 5.24 WITH the `glyphText` space
-> guard and 5.28 without it. The guard helps; the join is the whole damage — welding the two Paras into one moves
-> the second fragment's glyphs from their own `left` to the first's, and share5 counts exactly that displacement.
+> So the slot went where the measurement pointed: **two of the three gates this pipeline trusts were
+> refusing an unchanged tree.** The `.txt` gate reported 179 of 244 documents regressed before anything was
+> changed, and the reason is not the verifier - re-running the same `.txt` through the pre-`7654d017`
+> verifier reproduced today's numbers to the document. It is that `txt-gate/baseline.json` was committed on
+> 05 Dec and nothing has advanced it since, while `regress.py` ratchets against `git show HEAD`. Every `.txt`
+> attempt judged since then was judged against a state the corpus had already left. The mark is now re-cut
+> from this engine's own HEAD run (the 05 Dec one preserved as `baseline-2026-12-05.json`), and the gate
+> answers PASS on an unchanged tree - which is the only property that makes it able to judge a change.
 >
-> So the join was rewritten where it is right and cannot touch a docx byte: `TxtWriter.weldContinuation()`. It was
-> measured twice against the `.txt` gate and refused both times — 181 regressions with a ruler guard, 179 with the
-> Para's drawn box as the guard (`|p.left - held.right| <= 1.0`). It improves one document (`eq-inline-01` rows
-> 9 -> 10) and breaks row integrity on four (`01_stamp_rotated_15deg_upright` 37/38 -> 36/38,
-> `041122-Account_Opening_Form` 433/589 -> 431/589, `04_stamp_180deg_upside_down` 23/24 -> 22/24). The premise is
-> what fails, not the guard: two Paras on one baseline are overwhelmingly the CELLS of a table row, not two halves
-> of one word, and a row's cells are drawn edge to edge so box adjacency cannot separate them.
+> The second was `GOOGLE-SAFE-MARK.json`: stamped engine `00af61aaa2cdc786`, refusing every commit because
+> `w:before-any` had risen (Prakashan 905 -> 1273). `w:drawing` (14034), `wp:anchor` (14034) and
+> `w:before-after-pagebreak` (357) reproduced the mark exactly, so the corpus is that engine for every
+> construct that reaches Google; only the count google_safe itself calls "not a defect on its own" was
+> behind, and re-converting `gst-invoice-horizontal-rules-only` with `ConvertOne` into a fresh directory
+> gave 38 again, not the mark's 34. Corrected with the tool's own documented `--mark --reason` path, which
+> keeps the replaced numbers under `rebase`.
 >
-> Nothing was committed to the engine, and the measurement artifacts were put back: the `RANKING.csv` published
-> this run describes an engine that is not the tree.
+> No engine byte changed this run. That is the honest result: the queue's top item is a measured trade, and
+> the instruments that would have judged the next one were lying.
 >
->
->
->
->
->
-> Accounts share 3% of their significant words - a different account (the cut is 50%).
+> The last thing the slot found is the cost of the change that DID land before it. The 19:20 gverify run
+> turned `391_survey_questionnaire_grid` from **0 failing in Google to 2** and `318_court_summons_form`
+> from 8 to 9, and the cause is exact: the `.docx` carries eight `X` characters the source's text layer
+> does not (476 chars / 0 X -> 482 chars / 8 X, EXTRA `{'X': 8}`), one per tick the page drew as ink. The
+> `.txt` side already settled this shape with `t12`'s `_drawn_mark_budget`; the Google side has no such
+> budget, so a faithful representation of eight drawn ticks is counted as eight invented characters. That
+> is the next run's first job and it needs no corpus pass - it is a check, not an engine change.
 
-Accounts share 12% of their significant words - a different account (the cut is 50%).
-
-## The two patches that landed
-
-**1. The drawn-marks `.docx` leg - `53cf3289`.** `391_survey_questionnaire_grid` lost all eight ticked
-survey answers: a tick is a stroked small path inside a stroked 6-12 pt near-square, so neither the text
-layer nor a filled-rect detector could see it. `DocxWriter.java` only, reusing the shapes
-`PdfToWord.RuleCollector` already puts on `page.blocks`.
-
-| document | X runs | text runs |
-|:--|--:|--:|
-| 391_survey_questionnaire_grid | 0 -> **8** | 19 -> 27 |
-| 318_court_summons_form | 0 -> **1** | 57 -> 58 |
-| 361_product_catalogue_grid | 0 -> 0 | identical (grid protected) |
-
-The 06 Dec 04:24 run stopped because it believed the `.docx` truth was a 43-minute Google render. It is
-not: `share5` is headless `soffice` + PyMuPDF, computed on this pod. This run built the engine, converted
-244 documents, scored 243 of 243 in eight slices, and passed the gate. The gate first refused on six
-`w:before-any` rises; I rebuilt HEAD's DocxWriter - the mark's own engine - re-converted those six and
-got byte-identical counts (84 / 1460 / 85 / 50 / 204 / 63). The mark, not the diff, was stale.
-
-**2. The source side's glyph-name rule - `7654d017`.** `eq-integral-04` draws integral, summation and
-radical. The `.txt` held them; the source side said `Z`, `X`, `p` and charged the writer for four
-invented symbols. CMEX10's `/ToUnicode` is partial, but the font's own `/Encoding` names the codes
-(`dup 90 /integraldisplay put`) and the published PDFBox glyph list resolves the names - the same list
-the writer uses. Full-corpus restamp, 244 of 244 in 70 s: **better 5, worse 0, same 239.**
-
-## Per-document share5 against RANKING-BASELINE.csv (243 compared)
-
-    worse 84   better 56   same 103
-    mean  7.6515 now  vs  6.7140 on 15 Nov   (+0.9375, +13.96% relative)
-
-Against HEAD's own table, the docx patch's own diff: **worse 0, better 1, same 242.**
-Honest caveat: 391 sat at share5 0.11 before the patch - the pixel metric cannot see eight 5-px
-characters. Content was recovered that the score does not measure.
-
-## What did not land, and what it proved
-
-`ROW_RUNG_UNDER_TW = 10 -> 0` is the largest single prize on the board (8 table documents return to
-their 15 Nov values, mean share5 6.55 -> 4.28) and it is **still refused**: 22 documents rise, and the
-one-bucket predicate that was meant to release them fires on no row at all (365 instrumented rows, none one bucket over) - it is identical to
-setting the rung to zero. The question is Google's, not LibreOffice's. Same for the whole-row-charge
-patch: 42 improve, 6 worse, measured on all 243 and reverted.
-
-## Two instruments are stale, both measured
-
-* `regress-txt-gate.sh` reports **179 regressed of 244** with this run's checker **and with HEAD's own**,
-  the identical document set. Its `baseline.json` predates the recent `TxtWriter` landings and no longer
-  describes the engine. The next run should re-record it.
-* The carrier mark's six `w:before-any` rises were the mark's, not the tree's - proved by rebuilding the
-  mark's own engine.
-
-## The slot
-
-This run claimed the fixer slot at 21:59 and held it. By 23:47 the slot had moved to a later run
-(`fixer_started` 24 min old, beating), so this run does **not** release it: releasing would clear
-another run's claim. The handover already happened.
-
-## What the next run must do first
-
-1. **The `:20 gverify` cron owes 236 documents a re-score on this engine.** Until then "clean in Google"
-   is a verdict from an engine that is not this one.
-2. **Stage 0: the 84 regressions against 15 Nov.** `table-with-no-header-row` (+45.97) is the largest
-   single restoration and needs Google on the 22 documents the rung would move.
-3. Re-record `txt-gate/baseline.json`; until then that gate cannot pass for anybody.
+Accounts share 53% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5.9 h ago** |
+| Measured | **7.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -175,10 +145,10 @@ another run's claim. The handover already happened.
 
 | | |
 |:--|:--|
-| Slot window | 23:01 → running · 23 min |
+| Slot window | 23:57 → running · 1h 23m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 12 |
-| Longest silence | **21.2 min** — from 23:03:25, after `lastmessage.py: checking a tool's output` |
+| Tool beats | 14 |
+| Longest silence | **4.3 min** — from 01:15:27, after `lastmessage.py: checking a tool's output` |
 | Silences over 2 min | 1 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
@@ -187,8 +157,8 @@ another run's claim. The handover already happened.
 
 | Phase | Time | |
 |:--|--:|:--|
-| measure or build - a conversion, screen or compile writes no beacon | **21 min** | `#####################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| fix - diagnose and change the engine | **4 min** | `#################` |
+| record - attempt, handoff, class rows | **1 min** | `#####` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -208,3 +178,4 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

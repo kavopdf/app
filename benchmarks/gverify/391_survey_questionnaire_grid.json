@@ -2,11 +2,10 @@
  "name": "391_survey_questionnaire_grid",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-06T19:20:37",
- "passed": 40,
+ "at": "2026-12-06T19:49:03",
+ "passed": 41,
  "total": 42,
  "failed": [
-  "05_chars_extra",
   "13_text_colours"
  ],
  "displacement": {
@@ -20,5 +19,5 @@
   "out_runs": []
  },
  "engine": "00af61aaa2cdc786",
- "checks": "409363-1796583473"
+ "checks": "410325-1796586512"
 }
