@@ -8007,3 +8007,18 @@
 {"t": 1796545194.141138, "ist": "13:49:54", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796545226.821139, "ist": "13:50:26", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796545245.4958682, "ist": "13:50:45", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796545490.8889277, "ist": "13:54:50", "ev": "beat", "d": "corpus-slice: 10 of 135 converted"}
+{"t": 1796545492.7474961, "ist": "13:54:52", "ev": "beat", "d": "corpus-slice: 20 of 135 converted"}
+{"t": 1796545495.5647728, "ist": "13:54:55", "ev": "beat", "d": "corpus-slice: 30 of 135 converted"}
+{"t": 1796545498.7856607, "ist": "13:54:58", "ev": "beat", "d": "corpus-slice: 40 of 135 converted"}
+{"t": 1796545501.7044973, "ist": "13:55:01", "ev": "beat", "d": "corpus-slice: 50 of 135 converted"}
+{"t": 1796545546.4017565, "ist": "13:55:46", "ev": "beat", "d": "gate: reconverting corpus on the reverted engine so the commit can land"}
+{"t": 1796545623.44028, "ist": "13:57:03", "ev": "beat", "d": "corpus-slice: 10 of 81 converted"}
+{"t": 1796545688.9790494, "ist": "13:58:08", "ev": "beat", "d": "corpus-slice: 20 of 81 converted"}
+{"t": 1796545691.3946323, "ist": "13:58:11", "ev": "beat", "d": "corpus-slice: 30 of 81 converted"}
+{"t": 1796545714.1243167, "ist": "13:58:34", "ev": "beat", "d": "corpus-slice: 40 of 81 converted"}
+{"t": 1796545716.6366293, "ist": "13:58:36", "ev": "beat", "d": "corpus-slice: 50 of 81 converted"}
+{"t": 1796545736.2284086, "ist": "13:58:56", "ev": "beat", "d": "corpus-slice: 60 of 81 converted"}
+{"t": 1796545785.1613798, "ist": "13:59:45", "ev": "beat", "d": "corpus-slice: 70 of 81 converted"}
+{"t": 1796545785.5738113, "ist": "13:59:45", "ev": "beat", "d": "corpus-slice: 80 of 81 converted"}
+{"t": 1796545786.0142066, "ist": "13:59:46", "ev": "beat", "d": "corpus-slice: 81 of 81 converted"}
