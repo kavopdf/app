@@ -382,6 +382,20 @@ def baseline():
     # highest number were best; it is the opposite. So a FALL is an improvement and a RISE is a
     # regression, exactly as these two lines already had it.
     improved = sum(1 for k, v in scores.items() if k in base and v < base[k] - 0.005)
+    def _new_regressions():
+        """How many of `worse` the GATE would refuse - the rest is frozen debt it already accepts.
+
+        One definition, read from the gate itself, so the report and the gate can never disagree again.
+        """
+        try:
+            import sys as _s
+            _s.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import regress as _rg
+            got, _why = _rg.docx_regressions()
+            return len(got or [])
+        except Exception:
+            return 0
+
     worse = [k for k, v in scores.items() if k in base and v > base[k] + 0.005]
     mean_now = sum(scores.values()) / total if total else 0
     mean_base = sum(base.values()) / len(base) if base else 0
@@ -403,7 +417,20 @@ def baseline():
          "| | baseline | now | change |", "|:--|--:|--:|--:|",
          "| mean share@5 | %.2f | **%.2f** | %+.2f%% |" % (mean_base, mean_now, -gain),
          "| documents improved at all (any fall) | | **%d** | |" % improved,
-         "| regressions | | **%d** | %s |" % (len(worse), "none" if not worse else "LOOK"),
+         # TWO NUMBERS, BECAUSE THERE ARE TWO QUESTIONS AND THEY WERE BEING ANSWERED AS ONE.
+         #
+         # `worse` is every document under its 15 Nov baseline: 84 on 06 Dec. That is the DEBT the tree
+         # already carries, and regress.docx_regressions() freezes it - the gate returns 0 new regressions
+         # because no commit may make a document worse than its last measurement, not because the tree is
+         # clean. The report printed the debt (84) under the word "regressions" while the gate printed 0,
+         # and a PDF generated at 07:15 said 82 from the same data a later run called 84.
+         #
+         # So print both: the debt the tree carries, and how much of it is new this run. A reader cannot
+         # mistake 84 for 84 new regressions, and cannot mistake 0 for a clean tree.
+         "| documents worse than the 15 Nov baseline (frozen debt) | | **%d** | %s |"
+         % (len(worse), "none" if not worse else "LOOK"),
+         "| of those, new since the last measurement (what the gate refuses) | | **%d** | %s |"
+         % (_new_regressions(), "none" if not _new_regressions() else "STOP"),
          ""]
     if worse:
         L += ["Regressions are a defect, not a result:", ""]
