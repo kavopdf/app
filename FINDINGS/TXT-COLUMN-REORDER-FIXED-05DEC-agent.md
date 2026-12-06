@@ -161,3 +161,23 @@ documents - the set that contains the case that regressed before the floor was a
 Engine change. The full-corpus regression is 270+ s and does not fit the 300 s tool window. The
 sample above is 30 documents plus the 5 named ones; the corpus is 244. The patch is 184 lines,
 compiles, and every one of its five changes is justified by its own measurement.
+
+
+## LANDED - 06 Dec, verified against the store, so this is not work any more
+
+This finding stayed on `pending.py` as "land this before taking a new class". It is already landed.
+Checked this slot, three independent ways, and the check is the store's verdict, not this file's word:
+
+    code in the tree   TxtWriter.java:910-912  `rightLines < 10` floor, the 0.25 left-line ratio and
+                       `rightIsProse()` are all present at HEAD, and the gutter rule at :769 is the
+                       10%-each-side rule the finding asked for
+    commit             627669db "txt: two-column reorder, with a third-column guard (landed)"
+    the store          tools/p2w-bench/txt/RANKING-TXT.csv - all three documents pass EVERY
+                       applicable check:
+                           journal-2col-with-footnotes   9/9  failed 0
+                           66_two_col_footnotes_bottom   9/9  failed 0
+                           09_stamp_font_not_embedded    9/9  failed 0
+
+`09_stamp_font_not_embedded` is the document whose signature block the first version of this patch
+split, and it is the reason the patch was held. It is clean now, so the `rightLines < 10` floor is
+doing the job the finding asked for. Nothing here is left to land.
