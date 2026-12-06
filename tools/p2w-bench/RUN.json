@@ -1,11 +1,12 @@
 {
  "agents": [],
- "attempts": 1,
+ "attempts": 2,
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
  "started": "21:27",
  "started_ts": 1796572656.7589307,
- "window_for_claim": 1796572656.7589307
+ "window_for_claim": 1796572656.7589307,
+ "class": "18_displacement"
 }

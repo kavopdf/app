@@ -513,3 +513,4 @@
 {"at": "2026-12-06 15:38", "attempt": 2, "class": "t07_symbol_counts", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-06 17:42", "attempt": 12, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-06 18:55", "attempt": 2, "class": "t01_word_accuracy", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-06 23:01", "attempt": 13, "class": "18_displacement", "outcome": "error", "requeues": 0, "round": 1, "status": "PARKED"}

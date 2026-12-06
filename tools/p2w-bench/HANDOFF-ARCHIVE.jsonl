@@ -1041,4 +1041,3 @@
 {"_list": "notes", "_entry": {"at": "23:37", "text": "agent deployed: research / B - which commit caused the worst share5 regression and is reverting it safe"}}
 {"_list": "notes", "_entry": {"at": "23:39", "text": "attempt 248 on 18_displacement -> lead (0/1 moved)"}}
 {"_list": "notes", "_entry": {"at": "23:39", "text": "attempt 248 on 18_displacement -> lead (0/1 moved)"}}
-{"_list": "agents", "_entry": {"id": "One--01", "class": "One-check clusters: 36 docs fail exactly one check; 18_displacement holds 25 store-wide and 16 on the current engine, the only cluster with a measured Google 42/42 (6 docs); 61_blank_not_filled needs only a re-collect; do not open 60 or 47", "angle": "", "question": "", "expected": "", "deployed": "02:25", "status": "running", "finding": "", "deployed_at": "2026-12-05T02:25"}}

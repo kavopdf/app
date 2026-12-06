@@ -1,0 +1,70 @@
+--- app/src/main/java/com/kavopdf/app/engine/TxtWriter.java	2026-12-06 17:26:49.553042223 +0000
++++ /scratch/work/TxtWriter.weld.java	2026-12-06 17:03:17.846355868 +0000
+@@ -196,6 +196,12 @@
+                     // Anything still held was drawn above this line and belongs to none of
+                     // it, so it is written first, in the order the page drew it.
+                     lastY = floats.flush(sb, charW, pitch, lastY, snap, lastLine, ticks);
++                    // A FRAGMENT OF THE LINE WE ARE HOLDING JOINS IT. See weldContinuation.
++                    PdfToWord.Para weld = weldContinuation(held, heldOnly, w, only, charW);
++                    if (weld != null) {
++                        held = weld;
++                        continue;
++                    }
+                     held = w;
+                     heldOnly = only;
+                 }
+@@ -1269,6 +1275,54 @@
+         return snap;
+     }
+ 
++    /**
++     * {@code held} with {@code p} welded onto the end of its last line, or null when {@code p}
++     * does not continue it.
++     *
++     * <p>A line the page drew once can arrive as TWO paragraphs: the model's line cutter splits
++     * a baseline cluster where the pen did not advance, and each fragment becomes its own Para
++     * with its own {@code left}. Measured on {@code script-tamil-01}: para 2 is one line
++     * {@code பள்} at x=51.1 and para 3 is {@code ளி விழா அறிக்கை} at x=74.78, both at
++     * y=97.00079 - one row of the page, written as two lines of the .txt, so the word is broken
++     * and the row is not intact.
++     *
++     * <p>This is the .txt's half of that defect only. The .docx is written from the same Result
++     * by DocxWriter and is untouched here: joining the fragments in the MODEL moves the second
++     * fragment's glyphs to the first fragment's left edge, and measured on the full corpus that
++     * raised {@code share5} on script-tamil-01 (4.04 -> 5.24) and script-telugu-03 (3.67 ->
++     * 3.74). The .txt has no x to move - a row is a row - so the weld belongs here and not there.
++     *
++     * <p>The test is geometry and it is deliberately narrow: one baseline (within half a point,
++     * the tolerance {@link #ROW_TOL} already uses for a row), starting to the right of the last
++     * line's end, and no further than about two characters past it. A table's next cell starts
++     * hundreds of points to the right and is never welded; a fragment of the same word starts
++     * within a character or two of the end the ruler predicts.
++     */
++    private static PdfToWord.Para weldContinuation(PdfToWord.Para held, int[] heldOnly,
++                                                  PdfToWord.Para p, int[] only, float charW) {
++        if (held == null || held.lines == null || held.lines.isEmpty()) return null;
++        if (heldOnly != null) return null;                 // part of a para, not a whole one
++        if (only != null) return null;
++        if (p == null || p.lines == null || p.lines.size() != 1) return null;
++        String t = rtrim(p.lines.get(0));
++        if (t.isEmpty()) return null;
++        int li = held.lines.size() - 1;
++        String base = held.lines.get(li) == null ? "" : rtrim(held.lines.get(li));
++        if (base.isEmpty()) return null;
++        float by = li < held.lineY.size() ? held.lineY.get(li) : Float.NaN;
++        float bx = li < held.lineX.size() ? held.lineX.get(li) : 0f;
++        float py = p.lineY.isEmpty() ? Float.NaN : p.lineY.get(0);
++        float px = p.lineX.isEmpty() ? 0f : p.lineX.get(0);
++        if (Float.isNaN(by) || Float.isNaN(py) || by <= 0f || py <= 0f) return null;
++        if (Math.abs(py - by) > 0.5f) return null;          // not the row the page drew
++        float right = bx + base.length() * charW;
++        if (px < right - 0.5f * charW) return null;         // starts left: a new row
++        if (px > right + 2f * charW) return null;           // a separate column, not a fragment
++        PdfToWord.Para q = held.copyForWrite();
++        q.lines.set(li, base + t);
++        return q;
++    }
++
+     /** Writes the one body line the page loop holds back, or nothing when there is none. */
+     private static float flushHeld(StringBuilder sb, PdfToWord.Para held, int[] only, float charW,
+                                    float pitch, float lastY, int[] snap, LastLine last,
