@@ -1,55 +1,40 @@
-# P2W Watchdog - Run Report
+## The pipeline was stopped, and it is moving again
 
-**06 Dec 2026 · 18:07 IST**
-
-Nothing is stopped.
-
-## Stages
+One stage was stopped when this pass began. It is not stopped now: health.py --stalled exited 1 on fix at the start, and after the release below it exits 0 with every stage reading done or moving.
 
 | stage | state | progress | age |
-|:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 28.9 h |
-| matrix | done | 244 of 244 (243 on the engine in the tree) | 11.5 h |
-| classify | superseded | | 6.0 h |
-| fix | moving | 2 attempt(s) in 3 h | 0.4 h |
-| txt | moving | 224 clean, 20 failing | 1.3 h |
+|---|---|---|---|
+| measure-google | done | 244 of 244 | 32.0 h |
+| matrix | done | 244 of 244, 243 on the engine in the tree | 14.6 h |
+| classify | superseded | | 9.1 h |
+| fix | moving | 1 attempt in 3 h | 1.3 h |
+| txt | moving | 229 clean, 15 failing | 0.0 h |
 
-## Trend
+## What was stopped, and the evidence
 
-| | 2026-12-05 | 2026-12-06 | |
-|:--|--:|--:|:--|
-| .docx open | 134 | **134** | no change |
-| .txt failing | 16 | **20** | +4 |
-| Google measured | 236 | **236** | no change |
-| Google clean | 71 | **71** | no change |
+The fix row said a run was still marked running but had not beaconed for the best part of an hour. The claim had been taken shortly before eight in the evening and its last beat was at 20:17, in the middle of a corpus slice: the beat stream in TIMELINE.jsonl runs every few seconds up to that minute and then stops dead, and nothing beaconed after it. The stale window the pipeline sets for this slot had long passed, so what held the slot was a corpse.
 
-## What this pass found and changed
+## What I did
 
-**Today's trend row was wrong, and is now corrected.** The row was written at 00:42 UTC, before the
-.txt table was restamped three times; it carried a lower txt count than the table now holds. The amend
-path in progress.py rewrote today's row from the live tables and named what it used to say, so the
-correction is visible rather than silent. The trend now reads 16 to 20 failing, not the drop the stale
-row showed. No past row was touched, and the correction makes the day look worse, not better.
+round.py --release-fixer --force at 21:10, reason written into BLOCKERS.md. status.py now reads IDLE, no fixer claim, the slot is free. No engine file was touched, nothing in Drive was deleted, no cron was paused.
 
-**The fixer slot is live, not wedged.** The slot was claimed at 18:00 IST, minutes before this pass, and
-the run before it ended at 17:45 IST having measured 2 attempts and improved no document. The slot
-passed from one live run to the next, so no release was forced.
+The merge that needed care: the baseline cron released its own slot at 21:05 and pushed a ROUND.json that still carried the dead fixer claim. Pushing this pass's file as it stood would have re-stamped a stale baseline claim and blocked that slot for another stale window. The committed ROUND.json carries no fixer claim and no baseline claim, and the baseline run's txt restamp is left exactly as that run committed it.
 
-**No cron was listed, paused, resumed, recreated or deleted this pass.** This watchdog has no cron
-operation in its tool list, and a search for one returns nothing, so a zombie run or a cron left paused
-cannot be moved from here. The calls that would be made, with the ids read from the HEALTH-BRIEF table,
-are recorded verbatim in BLOCKERS.md. This is a missing tool, not a decision for a person.
+## The trend
 
-## The round
+| | 05 Dec | 06 Dec | change |
+|---|---:|---:|---:|
+| docx open | 134 | 134 | 0 |
+| txt failing | 16 | 15 | -1 |
+| google | 236 | 236 | 0 |
+| google clean | 71 | 71 | 0 |
 
-Phase is fix. Nothing to reopen, because the phase has not finished with documents still failing, and
-no slot to release. The measurement gate is not blocking anything this pass: no engine commit has
-landed since the fixer claimed.
+A row that does not move is the signal, and docx open did not move, with 1 attempt in 3 h beside it. The .docx leg is the one the rotation was changed to favour, so a flat row there is the thing to watch. Today's row was amended with progress.py --amend because the committed one disagreed with the live table; no past row was touched.
 
-## Why this is not the stall case
+## Phase
 
-A stall older than a day that nothing moved would be decided here rather than recorded. Nothing-moved
-does not hold: .docx open and Google clean both last moved on 05 Dec, the .txt leg was restamped on the
-current engine, and the fix stage records 2 attempts in 3 h that were measured and refused at the gate
-rather than dropped. What would overturn this: a pass that finds the fix stage still moving while
-.docx open, Google clean and the commit log are all flat for a full day with no arm of a patch measured.
+round 1 of 3, phase fix, 243 of 244 documents scored. The txt table was restamped on the current engine during this pass, which is why its age is under a minute.
+
+## The cron tool
+
+This watchdog has no cron tool. No cron was listed, paused, resumed, deleted or created this pass, and none is claimed to have been. A paused or zombie cron therefore cannot be moved by automation; the calls would have been cron(action="list") and cron(action="runs", cron_id=...), with ids read from the HEALTH-BRIEF table rather than from memory. That is a missing tool, not a decision for a person. The two fixer crons, the fifty-past and the ten-past relay, share one slot through round.py --claim-fixer by design, so a freed slot is taken by whichever fires first; I left that pair alone.

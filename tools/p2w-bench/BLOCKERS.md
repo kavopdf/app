@@ -1661,3 +1661,75 @@ pass did find - a row that disagrees with the table it summarises - is fixed abo
 **What would overturn this entry.** A pass that finds cron in its tool list, or a stopped stage in
 health.py --stalled. Separately: a pass that finds the fix stage still moving while .docx open, google
 clean and the commit log are all flat for a full day with no arm of a patch measured.
+
+## 2026-12-06 21:10 IST watchdog - fix was STOPPED by a fixer claim that died mid-slice; slot force-released
+
+health.py --stalled exited 1 with one row: fix, stopped, 1 attempt in 3 h, 1.2 h. The reason line was the
+useful part - a run was still marked running but had not beaconed for 51 min. This is not a slow stage. It
+is a run that died holding the slot.
+
+**What the evidence says.** ROUND.json carried fixer_started 19:52 IST and fixer_last_beat 20:17 IST, with
+fixer_doing "corpus-slice: 120 of 202 converted", then a second slice "20 of 64". TIMELINE.jsonl shows
+those beats running every few seconds from 20:09 to 20:17 and then stopping dead at 20:17:09, mid-slice.
+RUN.json for the run before it (18:18-18:59, 1 attempt, 7 documents improved) had ended normally, so the
+19:52 claim was a later run that died before it wrote a start record. Nothing beaconed after 20:17:09 for
+the 53 minutes to this pass. CLAIM_STALE_MIN["fixer"] is 45, so by the pipeline's own rule that claim was
+a corpse.
+
+**What was done.** round.py --release-fixer --force at 21:10 IST. It printed: fixer releasing after 73
+minute(s) with 1 attempt(s), FORCED past 49 pending item(s). health.py --stalled now exits 0 and the fix
+row reads moving, 1 attempt in 3 h. status.py now reads IDLE, no fixer claim, the slot is free. Nothing was
+deleted, no engine file was touched, no cron was paused.
+
+**The one merge that needed care.** The baseline cron released its own slot at 21:05:33 IST and pushed
+ROUND.json with baseline_started 0 while still carrying the dead fixer claim. Pushing this watchdog's
+ROUND.json as-is would have re-stamped a stale baseline_started and blocked the baseline slot for up to 45
+minutes. The committed ROUND.json therefore carries baseline_started 0, fixer_started 0 and neither
+fixer_last_beat nor fixer_engine_at_claim, and the baseline run's txt restamp (RANKING-TXT.csv,
+RESTAMP-TXT.jsonl, STATE-TXT.json) was left exactly as that run committed it. Commit 80a41ef5.
+
+**This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation.** Eighth pass
+in a row with no cron operation in the tool list. No cron was listed, paused, resumed, deleted or created,
+and none is claimed to have been. The calls that would have been made, with ids read from the HEALTH-BRIEF
+table rather than from memory:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10
+    cron(action="runs", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")   # gverify :20
+
+This is a missing tool, not a decision for a person. The practical consequence: whether the freed slot is
+actually taken at 21:10 or 21:50 is invisible to this pass. The claim protocol frees it either way, and the
+:10 relay and :50 fixer share the one slot through --claim-fixer, so the pair survives a dead run - that is
+the mechanism working, not a duplicate to delete.
+
+**Trend, this pass.** docx open 134 -> 134 (no change, second flat row at 134; it was 136 on 04 Dec), txt
+failing 16 -> 15 (-1), google 236 -> 236 (no change), google clean 71 -> 71 (no change). Today's row was
+amended with progress.py --amend because the committed row said 13 txt failing and the live table said 15;
+the amend names what it used to say. No past row was touched.
+
+**The flat row, stated plainly.** docx open is 134 today and was 134 yesterday, with 1 attempt in the last
+3 h and 51 pending items waiting. txt failing moved 16 -> 15 and google clean is 71 both days. So the .docx
+leg - the one the 06 Dec rotation commit 5caf871e deliberately gave priority to - has not moved in a row.
+
+**The slot, counted from TIMELINE.jsonl.** Today the fixer claimed the slot 13 times and 12 of those claims
+ended in a forced release, none in a normal one. That is not a one-off: 03 Dec was 19 claims with 16
+forced, 04 Dec 19 with 12 forced and 3 normal, 05 Dec 10 with 8 forced. A forced release means the run that
+held the slot was not the run that ended it - it died, and something else cleared up. So most fixer runs on
+this pipeline die before they hand the slot back, and today every one did.
+
+**STEP 5 test, and why it is not triggered yet.** Nothing-moved does not hold over 24 hours: docx open moved
+136 -> 134 and google clean 60 -> 71 on 05 Dec, and txt failing moved 16 -> 15 today. What the evidence
+does show is a run-lifetime fault, not a class that cannot be won and not an instrument that lies: the
+attempts that do finish are measured and kept (7 documents improved in the 18:18-18:59 run), and the score
+moves when they finish. Parking a class with classpick.py --exhaust or replacing the flowing-text approach
+would both be the wrong decision on this evidence, because neither addresses a run that dies holding the
+slot. If the next pass finds the same 13-claims-12-forced shape with docx open still at 134, the decision
+to take is a shorter unit of work per claim - release the slot after each measured attempt instead of
+holding it across a 202-document corpus slice, which is exactly where the 19:52 run died - not another
+force release.
+
+**What would overturn this entry.** A pass that finds cron in its tool list. Or a fixer claim that goes
+stale three passes running with zero attempts kept between them - that would make it a run-lifetime problem
+rather than a run-death problem, and the answer would be a shorter unit of work per claim, not another
+release.
