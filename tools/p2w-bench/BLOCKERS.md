@@ -2,6 +2,55 @@
 |---|---|---|---|
 | 2026-12-06 | deploying the two agents the brief asks for, in this run's first ten minutes | a sub-agent from an unattended cron run starts with an empty list of prerequisites - its own `/scratch/work` has no corpus, no JDK and no compiled engine, and `pod-prep.sh` is a multi-minute build it would repeat before it could measure one document; and `delegate_task` on a scheduled run blocks the parent turn (27, 38.7, 30.6 and 49 min held across four runs), which is the corpus pass this slot needed | yes |
 
+# 07 Dec, watchdog 03:01 IST - nothing is stopped; the docx leg has not moved in three days and that is recorded, not hidden
+
+`health.py --stalled` exits 0. measure-google `done` 244 of 244 (age 1.7 h), matrix `done` 244 of 244
+(0.3 h, 214 of 244 results carry the engine in the tree and gverify re-measures the rest), classify
+`superseded` (0.3 h), fix `moving` 5 attempts in 3 h (0.6 h), txt `moving` 233 clean and 11 failing
+(3.6 h). `round.py --phase` is `fix`, round 1 of 3, 243 of 244 documents scored, 181 open classes.
+
+**The trend row, and what did not move in it.** Today's row against 05 Dec: docx open 134 -> 134, no
+change; txt failing 16 -> 11, five better; google 236 -> 236; google clean 71 -> 62, nine worse because
+the 71 was a stale figure and the row was amended to the live 62. **The docx column has not moved for
+three days** - 136 on 03 Dec, 136 on 04 Dec, 134 on 05 Dec, 134 on 06 Dec - with the fixer's 5 attempts
+in the last 3 h beside it. That is the row the brief says to say out loud, so it is said here.
+
+**Why it is not parked and not declared unwinnable.** The fixer is not idle and its attempts are not
+empty: the kept patches of 06 Dec moved class 391 from 0 to 8 and class 318 from 0 to 1 with no
+regressions, and the .txt leg went from 229 to 233 clean. The .docx column is flat because kept patches
+are moving per-class counts while the share@5px > 1.0 count of whole documents has not crossed, not
+because nothing is landing. `classpick.py --exhaust` needs a class proved unwinnable and no class was
+examined this pass, so nothing was exhausted and nothing was parked.
+
+**The 24-hour test is not met by any stopped stage.** No stage is stopped at all this pass: the
+measure-google red of the 00:07 pass cleared once the .docx engine's results landed, and the fixer's
+2 refuted attempts at 20:53 and 20:57 UTC were followed by a kept one at 19:50 UTC and a fresh claim at
+21:26 UTC. STEP 5 was therefore not taken, and no instrument was changed.
+
+**This watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by automation.** That is
+a missing tool, not a decision a person has to make. The calls that would answer the one question this
+pass cannot - is the :20 gverify or the :50 fixer firing - and cannot be made from here, with ids from
+HEALTH-BRIEF's table:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")      # fixer, hourly :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")      # fixer relay, hourly :10
+    cron(action="runs", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")      # gverify, hourly :20
+    cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6"); cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+Nothing was paused, resumed, deleted or recreated this run, and nothing pretends otherwise.
+
+**Nothing was released and nothing was reopened.** STEP 4 C does not apply: `round.py --phase` is `fix`,
+not a finished phase, so there is nothing to reopen. STEP 4 D was not invoked: ROUND.json carries
+`fixer_started` 21:26:12 UTC, five minutes before this pass read it, and the claim commit 661fa9c8
+"claim: fixer takes the slot" is the same moment - the slot is held by a live run, and a force release
+would take it from that run, the mistake this file has recorded before.
+
+**The trend row was amended, not rewritten.** Today's row was written with google clean 71 and the live
+recomputation reads 62, so `progress.py --amend` rewrote today's row from the live tables and named what
+it used to say. No past row was touched: 05 Dec still reads 71.
+
+
 # 07 Dec, watchdog 00:07 IST - measure-google is red because the .docx engine moved after the last measurement, not because the :20 cron is dead; no cron tool to test it
 
 `health.py --stalled` exits 1 on one row. measure-google `stopped` 8 of 244 (age 34.9 h), matrix `done`

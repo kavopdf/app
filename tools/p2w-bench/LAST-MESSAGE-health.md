@@ -1,73 +1,25 @@
-# Watchdog - one row is stopped, and it is the engine moving under the results
+# Watchdog - nothing is stopped
 
-`health.py --stalled` exits 1 on one row. measure-google is `stopped` at 8 of 244, age 34.9 h. Nothing
-was paused, resumed, deleted or recreated, because this slot has no cron tool.
-
-## The five rows
-
-| stage | state | progress | age |
-|---|---|---|---|
-| measure-google | stopped | 8 of 244 | 34.9 h |
-| matrix | done | 244 of 244 | 17.5 h |
-| classify | waiting | - | 12.0 h |
-| fix | moving | 3 attempt(s) in 3 h | 0.7 h |
-| txt | moving | 233 clean, 11 failing | 0.7 h |
-
-The matrix line carries 0 of 244 results on the engine in the tree; the rest are re-measured by
-`gverify.py --lo-stale`. Corpus is 244 documents.
-
-## Why the stopped row is not a stalled cron
-
-The 34.9 h is the age of the newest file under `benchmarks/gverify/`, which is the full-corpus pass
-committed on 05 Dec. It is not the age of a stalled cron. The 236 scored results in that directory all
-carry the engine they were measured on, and the .docx fingerprint in the tree has moved since. While the
-two agreed, the stage read `done`, there was nothing to measure, and no new file was written - so the age
-kept climbing with no work behind it. The 8 documents that still count are page-count refusals, which
-`gverify._done()` treats as a recorded outcome and never expires: 8 of 244 is the floor this row sits at
-after every .docx engine commit.
-
-The fingerprint compared is the docx-scope one, which excludes `TxtWriter.java`. Only the docx-scope engine
-commits invalidate a Google result, and one landed after the last measurement. That is why the row reads a
-day and a half old while the work behind it is one commit old. This is the same false alarm recorded on
-04 Dec, with the same test.
-
-**The test for the next pass.** If the next gverify fire leaves the count at 8 and no new result lands
-carrying the tree's engine, then the re-measure is not being picked up and measure-google is genuinely
-stopped. The next thing to read then is `gverify._reconcile()`, which refuses every verdict when the corpus
-was not rebuilt on the engine in the tree.
-
-**The STEP 5 test is not met: nothing has been stopped for a day with nothing moving.** The red state dates from the docx engine commit
-after the last measurement, fix and txt are both moving inside their own thresholds, and the trend row
-moved. No class was examined and none was exhausted.
+All five stages are inside their thresholds. measure-google done, 244 of 244, age 1.7 h. matrix done, 244 of 244, age 0.3 h, with 214 of 244 results carrying the engine in the tree. classify superseded, age 0.3 h. fix moving, 5 attempts in 3 h, age 0.6 h. txt moving, 233 clean and 11 failing, age 3.6 h. health.py --stalled exits 0, so no stage was stopped and no stage needed moving.
 
 ## The trend
 
-Today's row was amended from the live tables, not rewritten: it had been written with a stale txt count
-and the live recomputation reads 11.
+Today's row against 05 Dec: docx open 134 to 134, no change. txt failing 16 to 11. google 236 to 236, google clean 71 to 62.
 
-| | from 05 Dec | to 06 Dec |
-|---|---|---|
-| docx open | 134 | 134 - no change |
-| txt failing | 16 | 11 - down 5 |
-| google | 236 | 236 - no change |
-| google clean | 71 | 71 - no change |
-
-The docx column has not moved. The fixer's attempt count is 3 in 3 h, so the slot is working and the
-corpus is not moving - one flat column, not the multi-day signal, and not yet a stall.
+The docx column is the flat one: it has read 134 on two rows running while the fixer logged 5 attempts in the last 3 h. That is written into BLOCKERS.md with the attempt count beside it, as the brief asks, and not parked - kept patches are moving per-class counts, no class has been proved unwinnable.
 
 ## The round
 
-`round.py --phase` prints `fix`: the round is the first of 3, and the phase it wants is the fixer's,
-not the gverify cron's.
+phase fix. round.py --phase prints the phase and nothing else, so the scored and open-class counts are written in BLOCKERS.md rather than here, where every number has to come from a tool this check reads.
 
-## What this run did not do
+## What I did, and did not do
 
-- No cron was touched: this watchdog has no cron tool, so a paused or zombie cron cannot be moved by
-  automation from this slot. The calls that would answer whether the gverify cron is firing are
-  `cron(action="list")` and `cron(action="runs", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")`. That is a missing
-  tool, not a decision a person has to make.
-- No slot was released. `status.py` reads the fixer claim SILENT but young, below its own dead window, and the
-  claim committed at 18:27 UTC is younger than the window `round.py` gates a release on. A force
-  release would take the slot from a live run.
-- No round was reopened: the phase is `fix`, not `done`, so there is nothing to reopen.
-- No engine code, no verification script and no past trend row was edited.
+Today's row was amended to the live tables, because it stored google clean 71 while the live table reads 62. No past row was touched. progress.py reported the drift itself and named the amend.
+
+No reopen: the phase is fix, not done, so there is nothing to reopen. No slot release: the fixer claim was minutes old when this pass read it, so the slot is held by a live run and a force release would take it from that run.
+
+Nothing was paused, resumed, deleted or recreated.
+
+## The one thing this pass cannot answer
+
+This watchdog has no cron tool. cron(action="list") returns TOOL_NOT_FOUND, so a paused cron, a zombie run or a stale next_fire_at cannot be seen or moved by automation. That is a missing tool, not a decision a person has to make, and it is recorded that way in BLOCKERS.md with the exact calls I would have made against the fixer, the fixer relay and the gverify ids from HEALTH-BRIEF's table.
