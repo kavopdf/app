@@ -1,11 +1,15 @@
 {
  "name": "hand-note-plain-02",
  "status": "ok",
- "rc": 0,
- "at": "2026-12-05T07:24:52",
- "passed": 41,
+ "rc": 1,
+ "at": "2026-12-06T19:39:22",
+ "passed": 38,
  "total": 41,
- "failed": [],
+ "failed": [
+  "05_chars_extra",
+  "13_text_colours",
+  "28_clipped_at_edge"
+ ],
  "displacement": {
   "med_dy": 0.0,
   "worst_dy": 0,
@@ -16,6 +20,6 @@
   "n_out": 0,
   "out_runs": []
  },
- "engine": "ebbffd9f8191d9ca",
- "checks": "409363-1796453621"
+ "engine": "00af61aaa2cdc786",
+ "checks": "409363-1796583473"
 }
