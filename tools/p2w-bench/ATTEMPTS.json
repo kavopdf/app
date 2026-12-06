@@ -251,6 +251,38 @@
   "status": "PARKED",
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
+ "391_survey_questionnaire_grid": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-07 01:14",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a ticked checkbox the page DREW is a run at its own column (391 +8, 318 +1, 0 regr"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "MEASURED COST OF THE LANDED DRAWN-MARKS DOCX LEG, found by the 19:20 gverify run: this document went 0 -> 2 failing in Google (05_chars_extra, 13_text_colours) and 318_court_summons_form 8 -> 9 (05_ch",
+    "total": 244
+   }
+  ],
+  "last": null,
+  "last_engine": "53cf3289",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 244,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "MEASURED COST OF THE LANDED DRAWN-MARKS DOCX LEG, found by the 19:20 gverify run: this document went 0 -> 2 failing in Google (05_chars_extra, 13_text_colours) and 318_court_summons_form 8 -> 9 (05_chars_extra new). Cause exact, not inferred: the .docx carries 8 'X' characters the source text layer does not (source 476 chars / 0 X; docx 482 chars / 8 X; EXTRA={'X': 8}). The page drew eight tick strokes as ink, which no extractor can read, so 05_chars_extra counts the faithful representation as invented. The .txt side already settled this shape with t12's _drawn_mark_budget (391 budget 16 / needs 8, 318 1/1, every other document 0). Next: give 05_chars_extra the same bounded carve-out from TxtWriter's own computation, then re-measure 391 and 318 through Google and confirm 2->0 and 9->8. See FINDINGS/391-DRAWN-MARKS-COST-TWO-GOOGLE-CHECKS-EIGHT-X-06DEC-fixer.md. No engine byte changed by this run.",
+  "reasons": [
+   "MEASURED COST OF THE LANDED DRAWN-MARKS DOCX LEG, found by the 19:20 gverify run: this document went 0 -> 2 failing in Google (05_chars_extra, 13_text_colours) and 318_court_summons_form 8 -> 9 (05_chars_extra new). Cause exact, not inferred: the .docx carries 8 'X' characters the source text layer does not (source 476 chars / 0 X; docx 482 chars / 8 X; EXTRA={'X': 8}). The page drew eight tick strokes as ink, which no extractor can read, so 05_chars_extra counts the faithful representation as invented. The .txt side already settled this shape with t12's _drawn_mark_budget (391 budget 16 / needs 8, 318 1/1, every other document 0). Next: give 05_chars_extra the same bounded carve-out from TxtWriter's own computation, then re-measure 391 and 318 through Google and confirm 2->0 and 9->8. See FINDINGS/391-DRAWN-MARKS-COST-TWO-GOOGLE-CHECKS-EIGHT-X-06DEC-fixer.md. No engine byte changed by this run."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "D2": {
   "attempts": 2,
   "last_attempt": "2026-12-05T18:09Z",
