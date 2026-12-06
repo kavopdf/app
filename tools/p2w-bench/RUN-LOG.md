@@ -199,3 +199,4 @@
 | 06 Dec 11:33 | fixer | slot claimed - fixer running |
 | 06 Dec 12:04 | fixer | attempt 18_displacement -> reverted (0/? moved) |
 | 06 Dec 14:00 | fixer | slot claimed - fixer running |
+| 06 Dec 14:27 | fixer | slot FORCED released - see INCIDENTS.md for why |

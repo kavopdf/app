@@ -1,17 +1,5 @@
 [
  {
-  "started": "00:59",
-  "started_ts": 1796326163.071816,
-  "ended": "(never)",
-  "ended_ts": 1796326166.2042336,
-  "attempts": 0,
-  "kept": 0,
-  "agents": [],
-  "docs_improved": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat"
- },
- {
   "started_ts": 1796328010.5340743,
   "started": "01:30",
   "window_for_claim": 1796328010.5340743,
@@ -864,5 +852,19 @@
   "docs_improved": 0,
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat"
+ },
+ {
+  "started_ts": 1796545804.7821696,
+  "started": "14:00",
+  "ended_ts": null,
+  "ended": "(never)",
+  "class": "",
+  "attempts": 0,
+  "kept": 0,
+  "docs_improved": 0,
+  "agents": [],
+  "obstacles_cleared": 0,
+  "needs_human": 0,
+  "ended_how": "killed - slot cleared by a force release"
  }
 ]
