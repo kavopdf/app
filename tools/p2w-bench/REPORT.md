@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**07 Dec 2026 · slot 23:57 → running IST · 1h 16m**
+**07 Dec 2026 · slot 23:57 → running IST · 1h 17m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -11,41 +11,42 @@
 
 | | |
 |---|---:|
-| **Documents clean in Google** | **70** |
+| **Documents clean in Google** | **66** |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **34** documents - one class fix finishes each outright |
 | 2 checks from clean | 33 documents |
-| 3 or more | 99 documents |
+| 3 or more | 103 documents |
 
 ## Progress
 
-| Check-instances passing | **6551** of 6929 (94.5%) on 160 documents |
-| Check-instances still failing | **378** |
-| Kept attempts vs documents clean | **3** classes with a kept attempt, **70** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **14** of those 70 were scored on the full 47-check set; the other 56 carry a verdict from an older, smaller set |
+| Check-instances passing | **8168** of 8685 (94.0%) on 200 documents |
+| Check-instances still failing | **517** |
+| Kept attempts vs documents clean | **3** classes with a kept attempt, **66** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **14** of those 66 were scored on the full 47-check set; the other 52 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 7.7 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       70 clean of 236 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; .txt age: measured 7.7 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       66 clean of 236 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **50** of the **160** re-measured on this engine - **76** of the 236 scored are still on an older engine, and **20** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **2** run(s) for the 76 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **56** of the **200** re-measured on this engine - **36** of the 236 scored are still on an older engine, and **10** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 36 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (51 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `391_survey_questionnaire_grid` - taken from the pending list (51 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `391_survey_questionnaire_grid` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 01:04 | **reverted** | 0/244 | ATTEMPT 2, no corpus pass paid because both named discriminators died on 14 documents. (1) 'deficitTw > rowHeightTw/2' can never fire - the live bound at DocxWriter.java:7414 is deficitTw*4 <= rowHeig |
+| 01:14 | **reverted** | 0/244 | MEASURED COST OF THE LANDED DRAWN-MARKS DOCX LEG, found by the 19:20 gverify run: this document went 0 -> 2 failing in Google (05_chars_extra, 13_text_colours) and 318_court_summons_form 8 -> 9 (05_ch |
 
 ## Why nothing moved, in this run's own words
 
@@ -80,53 +81,14 @@
 >
 > No engine byte changed this run. That is the honest result: the queue's top item is a measured trade, and
 > the instruments that would have judged the next one were lying.
-
-### The run before this one said
-
-> Nothing moved on `share5` because the defect this run fixed is not made of pixels. The eight ticked
-> survey answers on `391_survey_questionnaire_grid` are eight characters about 5 px across, on a page
-> already scoring 0.11 - the pixel metric cannot see them, and `318_court_summons_form` was already at
-> 0.00. The change is still right: the document lost content the user reads, and a Google check that
-> counts words (`45_char_accuracy`) is the one that will see it, on the next `:20 gverify` pass.
 >
-> The one thing that DID move is the gate: a `.docx` engine change landed for the first time in two
-> days, because this run established that `share5` is computed locally (`soffice` + PyMuPDF) and that
-> the 06 Dec 04:24 belief - "the docx truth is a 43-minute Google render" - was wrong. Eight score
-> slices, 243 of 243 scored, then `regress.py --check` PASS.
->
->
-> The queue's top item was a `.docx` patch that had already passed the `.txt` gate on 06 Dec and never got its
-> docx rescore: `TXT-INDIC-CLUSTER-SPLIT-ATTEMPT2-PASSES-TXT-GATE-06DEC-fixer.patch`. It got one this run —
-> applied, compiled, whole corpus re-converted (244) and scored 243/243 on engine `f6f6002b87422bb1`, `rank.py`
-> publishing with `verdict 'OK: no regressions against baseline'` — and `regress.py --check` refused it on two
-> documents: `script-tamil-01` share@5 4.04 → 5.24 and `script-telugu-03` 3.67 → 3.74.
->
-> The cause was isolated instead of assumed. The patch has two parts and the 06 Dec finding suspected the wrong
-> one: measured on `script-tamil-01` with `probe.score_share5`, the patch reads 5.24 WITH the `glyphText` space
-> guard and 5.28 without it. The guard helps; the join is the whole damage — welding the two Paras into one moves
-> the second fragment's glyphs from their own `left` to the first's, and share5 counts exactly that displacement.
->
-> So the join was rewritten where it is right and cannot touch a docx byte: `TxtWriter.weldContinuation()`. It was
-> measured twice against the `.txt` gate and refused both times — 181 regressions with a ruler guard, 179 with the
-> Para's drawn box as the guard (`|p.left - held.right| <= 1.0`). It improves one document (`eq-inline-01` rows
-> 9 -> 10) and breaks row integrity on four (`01_stamp_rotated_15deg_upright` 37/38 -> 36/38,
-> `041122-Account_Opening_Form` 433/589 -> 431/589, `04_stamp_180deg_upside_down` 23/24 -> 22/24). The premise is
-> what fails, not the guard: two Paras on one baseline are overwhelmingly the CELLS of a table row, not two halves
-> of one word, and a row's cells are drawn edge to edge so box adjacency cannot separate them.
->
-> Nothing was committed to the engine, and the measurement artifacts were put back: the `RANKING.csv` published
-> this run describes an engine that is not the tree.
->
->
->
->
->
->
-> Accounts share 3% of their significant words - a different account (the cut is 50%).
->
-> Accounts share 12% of their significant words - a different account (the cut is 50%).
-
-Accounts share 15% of their significant words - a different account (the cut is 50%).
+> The last thing the slot found is the cost of the change that DID land before it. The 19:20 gverify run
+> turned `391_survey_questionnaire_grid` from **0 failing in Google to 2** and `318_court_summons_form`
+> from 8 to 9, and the cause is exact: the `.docx` carries eight `X` characters the source's text layer
+> does not (476 chars / 0 X -> 482 chars / 8 X, EXTRA `{'X': 8}`), one per tick the page drew as ink. The
+> `.txt` side already settled this shape with `t12`'s `_drawn_mark_budget`; the Google side has no such
+> budget, so a faithful representation of eight drawn ticks is counted as eight invented characters. That
+> is the next run's first job and it needs no corpus pass - it is a check, not an engine change.
 
 ## The txt
 
@@ -147,12 +109,18 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 23:57 → running · 1h 16m |
+| Slot window | 23:57 → running · 1h 17m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 1 |
+| Tool beats | 8 |
 | Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| record - attempt, handoff, class rows | **0 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

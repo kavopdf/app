@@ -379,10 +379,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "23:40",
-   "text": "attempt 249 on 18_displacement -> lead (0/1 moved)"
-  },
-  {
    "at": "00:22",
    "text": "agent deployed: eq-regressions / A - root-cause the three equation regressions to a commit and method, replay the fol"
   },
@@ -617,6 +613,10 @@
   {
    "at": "23:01",
    "text": "attempt 13 on 18_displacement -> error"
+  },
+  {
+   "at": "01:15",
+   "text": "attempt 1 on 391_survey_questionnaire_grid -> reverted (0/244 moved)"
   }
  ],
  "plan": "",

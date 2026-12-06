@@ -31,7 +31,7 @@
   "status": "OPEN"
  },
  "18_displacement": {
-  "attempts": 12,
+  "attempts": 14,
   "first_seen": null,
   "history": [
    {
@@ -180,12 +180,37 @@
     "outcome": "lead",
     "reason": "Refuted trHeight hRule, absolute row height, page-foot and per-row fire-fraction discriminators on the whole-row-charge patch (corpus built 244/244, gate 240s->10s). Agent A: lastRowContentTw closed b",
     "total": null
+   },
+   {
+    "at": "2026-12-06 23:01",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "gverify ka txt half ab time-budget se chalta hai - fixed 60 ki jagah; corpus 244 ka hai to"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "error",
+    "reason": "Indic cluster join: corpus re-measured on patched engine f6f6002b (243/243 scored), regress --check REFUSED - docx share5 up on script-tamil-01 4.04->5.24 and script-telugu-03 3.67->3.74. Cause isolat",
+    "total": null
+   },
+   {
+    "at": "2026-12-07 01:04",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a ticked checkbox the page DREW is a run at its own column (391 +8, 318 +1, 0 regr"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 2, no corpus pass paid because both named discriminators died on 14 documents. (1) 'deficitTw > rowHeightTw/2' can never fire - the live bound at DocxWriter.java:7414 is deficitTw*4 <= rowHeig",
+    "total": 244
    }
   ],
   "last": "2026-12-06 07:40",
-  "last_engine": "8c2eef47",
+  "last_engine": "53cf3289",
   "last_moved": 0,
-  "last_total": 14,
+  "last_moved_from": "proxy",
+  "last_total": 244,
   "outcomes": [
    "lead",
    "error",
@@ -198,9 +223,13 @@
    "lead",
    "lead",
    "lead",
-   "lead"
+   "lead",
+   "error",
+   "reverted"
   ],
-  "reason": "Refuted trHeight hRule, absolute row height, page-foot and per-row fire-fraction discriminators on the whole-row-charge patch (corpus built 244/244, gate 240s->10s). Agent A: lastRowContentTw closed by algebra; proposed slack-side guard (rowEdge[r+1]-cellBaseY > deficitTw), cheap instrumented test. Agent B: top regression pinned to 8fb4f503 (ROW_RUNG_UNDER_TW). Nothing landed - patch still regresses 6 with no TESTED discriminator.",
+  "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
+  "parked_at": "06 Dec 23:01",
+  "reason": "ATTEMPT 2, no corpus pass paid because both named discriminators died on 14 documents. (1) 'deficitTw > rowHeightTw/2' can never fire - the live bound at DocxWriter.java:7414 is deficitTw*4 <= rowHeightTw, a quarter. (2) The fire-point numbers do not separate the 8 fixed from the 6 regressed: deficit/rowH is .10-.24 in both sets, and rowH == page pitch on 5 of 6 regressed and 5 of 8 fixed. Rendered HEAD vs patched for marksheet and 68_journal: patched text moves up by exactly deficit (2.70/3.70 pt). Checked against the page's own baseline (cellY == source origin, verified on two docs): the patch places marksheet at 11.19 pt where the page drew 11.20, and 363_warranty at 8.00 where the page drew 8.00 - EXACT on both, yet marksheet renders 2.70 pt high. The table therefore does not render at rowTopPagePt on marksheet; HEAD's foot-charge was cancelling a TABLE-LEVEL vertical offset. No cell-scope test can separate those. Finding: FINDINGS/18-WHOLE-ROW-CHARGE-ATTEMPT-2-THE-RESIDUAL-IS-THE-TABLE-TOP-06DEC-fixer.md. Tree reverted, engine 00af61aaa2cdc786, corpus 244/244 converted, 237/243 scored.",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -212,12 +241,14 @@
    "whole-row-charge patch: corpus pass 235 of 243 on patched engine a2d2f9e3 - 42 improved, 187 unchanged, 6 worse; marksheet 10.71->17.93 refutes it. Engine reverted, nothing committed. rank.py refused 235 of 243 so the table was never stamped.",
    "whole-row-charge patch: corpus pass 235 of 243 on engine a2d2f9e3 - 42 improved, 6 worse; marksheet 10.71->17.93 refutes it; engine reverted",
    "prescribed last-row guard measured on the 6 broken docs: all 6 still regress (one worse), and the fire condition's deficit/rowH, before/rowH and lines-per-cell distributions are identical between the 8 fixed and 6 broken documents - no guard in the fire condition can separate them. See FINDINGS/18-WHOLE-ROW-CHARGE-FIRE-CONDITION-HAS-NO-DISCRIMINATOR-06DEC-fixer.md",
-   "Refuted trHeight hRule, absolute row height, page-foot and per-row fire-fraction discriminators on the whole-row-charge patch (corpus built 244/244, gate 240s->10s). Agent A: lastRowContentTw closed by algebra; proposed slack-side guard (rowEdge[r+1]-cellBaseY > deficitTw), cheap instrumented test. Agent B: top regression pinned to 8fb4f503 (ROW_RUNG_UNDER_TW). Nothing landed - patch still regresses 6 with no TESTED discriminator."
+   "Refuted trHeight hRule, absolute row height, page-foot and per-row fire-fraction discriminators on the whole-row-charge patch (corpus built 244/244, gate 240s->10s). Agent A: lastRowContentTw closed by algebra; proposed slack-side guard (rowEdge[r+1]-cellBaseY > deficitTw), cheap instrumented test. Agent B: top regression pinned to 8fb4f503 (ROW_RUNG_UNDER_TW). Nothing landed - patch still regresses 6 with no TESTED discriminator.",
+   "Indic cluster join: corpus re-measured on patched engine f6f6002b (243/243 scored), regress --check REFUSED - docx share5 up on script-tamil-01 4.04->5.24 and script-telugu-03 3.67->3.74. Cause isolated: the join, not the glyphText space guard (5.24 with, 5.28 without). Reverted.",
+   "ATTEMPT 2, no corpus pass paid because both named discriminators died on 14 documents. (1) 'deficitTw > rowHeightTw/2' can never fire - the live bound at DocxWriter.java:7414 is deficitTw*4 <= rowHeightTw, a quarter. (2) The fire-point numbers do not separate the 8 fixed from the 6 regressed: deficit/rowH is .10-.24 in both sets, and rowH == page pitch on 5 of 6 regressed and 5 of 8 fixed. Rendered HEAD vs patched for marksheet and 68_journal: patched text moves up by exactly deficit (2.70/3.70 pt). Checked against the page's own baseline (cellY == source origin, verified on two docs): the patch places marksheet at 11.19 pt where the page drew 11.20, and 363_warranty at 8.00 where the page drew 8.00 - EXACT on both, yet marksheet renders 2.70 pt high. The table therefore does not render at rowTopPagePt on marksheet; HEAD's foot-charge was cancelling a TABLE-LEVEL vertical offset. No cell-scope test can separate those. Finding: FINDINGS/18-WHOLE-ROW-CHARGE-ATTEMPT-2-THE-RESIDUAL-IS-THE-TABLE-TOP-06DEC-fixer.md. Tree reverted, engine 00af61aaa2cdc786, corpus 244/244 converted, 237/243 scored."
   ],
   "requeues": 0,
   "skipped_at": "05 Dec 20:28",
   "state": "skipped",
-  "status": "OPEN",
+  "status": "PARKED",
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "D2": {
@@ -318,7 +349,7 @@
   "why": "3 attempts spent. Proof: the five changes are right about the gutter and the indent, but a reorder splits every line that SPANS the gutter, and the shipped txt-gate baseline is stale so it cannot judge. Next: exclude spanning lines from both sides."
  },
  "TXT_DRAWN_MARKS": {
-  "attempts": 2,
+  "attempts": 4,
   "first_seen": null,
   "history": [
    {
@@ -338,9 +369,50 @@
     "outcome": "kept",
     "reason": "tick = stroked small path inside a stroked 6..12pt square. TxtWriter.Marks walks each page, Ticks pairs mark->square and writes one X at the box column on its baseline; unticked squares write nothing. Discriminators: mark stroke-aspect<=0.75, <=6x6, stroked, neighbour<=6 (kills QR/seal). 391: 0/8 -> 8/8 answers; 318: 'Served in person' -> 'Served in person X'. 2 of 244 .txt change, 0 regress, 0 docx bytes (TxtWriter-only; scope.py says txt). t12 refused it on the invented X; fixed with _drawn_mark_budget (small stroked marks the page drew) which can only lower the count: 391 budget 16/needs 8, 318 1/1, every other document 0. Full restamp: 221/244 clean (was 219).",
     "total": 244
+   },
+   {
+    "at": "2026-12-06 23:00",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
+     ],
+     "last_engine_commit": "engine: a ticked checkbox the page DREW is a run at its own column"
+    },
+    "commit": "53cf3289",
+    "completed": 243,
+    "engine": "00af61aaa2cdc786",
+    "moved": 2,
+    "outcome": "kept",
+    "reason": "DOCX LEG LANDED. TxtWriter's own numbers, reused on the shapes PdfToWord.RuleCollector already put on page.blocks: tickMarks finds a stroked 6..12 pt near-square standing alone with 1-4 stroked marks inside (each <=6x6, stroke-like), tickRuns writes one X at the box column on its row, unticked boxes write nothing. Full 244-document corpus converted and scored on this engine: 391 X runs 0->8, 318 0->1, 361 unchanged. Corpus regression 243 scored: worse 0, better 1 (-0.01), same 242; regress.py --check PASS."
    }
   ],
-  "last_attempt": "2026-12-06T14:07Z"
+  "last_attempt": "2026-12-06T15:53Z",
+  "last_outcome": "kept",
+  "state": "skipped",
+  "why": "reached 3 attempts without closing"
+ },
+ "TXT_EQ_SYMBOLS": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-06 23:24",
+    "changed": {
+     "files": [
+      "tools/p2w-bench/verify_txt.py",
+      "tools/p2w-bench/glyphlist-additional.txt"
+     ],
+     "last_engine_commit": "txt: a code the CMap did not map is read through the font own glyph name"
+    },
+    "commit": "7654d017",
+    "completed": 244,
+    "engine": "a78223937c735413",
+    "moved": 5,
+    "outcome": "kept",
+    "reason": "source side read a CMap-omitted code through the font /Encoding name and the published PDFBox glyph list. Full-corpus restamp 244/244: better 5, worse 0, same 239. eq-integral-04 and eq-mixed-06 CLEAN, eq-inline-01 down to t01, two scan rows stale-corrected. .txt clean 229->233. Traps: the trace answers U+FFFD not chr(90) (first cut decoded nothing); a 1-char key re-keyed into a flat string duplicated a line of eq-inline-01 - fixed by substituting at the ordinal among non-whitespace chars."
+   }
+  ],
+  "last_outcome": "kept"
  },
  "TXT_INDIC_CLUSTER_SPLIT": {
   "attempts": 1,
