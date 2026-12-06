@@ -1,10 +1,19 @@
 {
- "agents": [],
+ "agents": [
+  {
+   "goal": "share5 baseline diff",
+   "result": "243 docs compared, mean 7.65 vs 6.71; produced the per-document worse/better tables; found 415_inline_images and 411_nested_xobject_transforms at exactly 0.00, which look like hard failures rather than quality slides"
+  },
+  {
+   "goal": "drawn marks spec",
+   "result": "confirmed TxtWriter.Marks/Ticks already exist (8c2eef47) and read the patch; its four-defect analysis of the classifier (shortS/longS>0.75) does NOT hold at HEAD - measured 8 of 8 X marks on 391, so the mechanism is live and correct"
+  }
+ ],
  "attempts": 3,
  "class": "TXT_PAGE_WIDTH",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "07:15",
+ "ended_ts": 1796521500.0,
  "kept": 0,
  "started": "05:52",
  "started_ts": 1796516554.8958552,
