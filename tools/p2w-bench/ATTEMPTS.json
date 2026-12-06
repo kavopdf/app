@@ -527,6 +527,11 @@
   "last_attempt": "2026-12-06T05:41Z",
   "state": "open"
  },
+ "row-rung-one-bucket": {
+  "attempts": 1,
+  "last_attempt": "2026-12-06T10:50Z",
+  "state": "open"
+ },
  "t01_word_accuracy": {
   "attempts": 1,
   "first_seen": null,

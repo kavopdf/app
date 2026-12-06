@@ -1027,3 +1027,7 @@
 {"_list": "notes", "_entry": {"at": "17:22", "text": "attempt 26 on t01_word_accuracy -> lead"}}
 {"_list": "notes", "_entry": {"at": "17:43", "text": "attempt 27 on t01_word_accuracy -> lead"}}
 {"_list": "notes", "_entry": {"at": "17:45", "text": "attempt 28 on t01_word_accuracy -> lead"}}
+{"_list": "notes", "_entry": {"at": "18:30", "text": "attempt 242 on 18_displacement -> lead"}}
+{"_list": "agents", "_entry": {"id": "reseA-01", "class": "research", "angle": "A", "question": "which single construct finishes the most one-check documents", "expected": "22:31", "deployed": "23:37", "status": "running", "finding": "", "deployed_at": "2026-12-04T23:37"}}
+{"_list": "notes", "_entry": {"at": "18:33", "text": "attempt 45 on 60_text_column_right_edge -> reverted"}}
+{"_list": "agents", "_entry": {"id": "reseB-01", "class": "research", "angle": "B", "question": "which commit caused the worst share5 regression and is reverting it safe", "expected": "22:40", "deployed": "23:37", "status": "running", "finding": "", "deployed_at": "2026-12-04T23:37"}}

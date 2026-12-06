@@ -1,19 +1,16 @@
 {
- "agents": [],
- "attempts": 2,
- "class": "t07_symbol_counts",
- "docs_improved": 9,
- "ended": null,
+ "started_ts": 1796552824.649384,
+ "started": "15:57",
  "ended_ts": null,
- "kept": 1,
- "needs_human": 0,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
+ "kept": 0,
+ "docs_improved": 0,
+ "agents": [
+  "stagA-02",
+  "pendB-01"
+ ],
  "obstacles_cleared": 0,
- "started": "15:25",
- "started_ts": 1796550920.018265,
- "counted": [
-  [
-   "t07_symbol_counts",
-   9
-  ]
- ]
+ "needs_human": 0
 }
