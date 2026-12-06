@@ -1,6 +1,6 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 78bb67fe gverify: 128 of 244 measured through Google (60 new this run)
-date:   2026-12-06T19:23Z
+commit: 71994b4c gverify: 19 LibreOffice rows re-measured on the engine in the tree
+date:   2026-12-06T19:29Z
 
   engine fingerprint : a78223937c735413
   scope of the change: docx   (scope.py: scope: docx)
