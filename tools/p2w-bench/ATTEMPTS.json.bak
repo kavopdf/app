@@ -31,7 +31,7 @@
   "status": "OPEN"
  },
  "18_displacement": {
-  "attempts": 7,
+  "attempts": 9,
   "first_seen": null,
   "history": [
    {
@@ -120,12 +120,36 @@
     "reason": "corpus-wide measurement, engine a2d2f9e350011f02, 243/243 scored: fixes price-list 27.89->2.69, bus-timetable 11.40->0.27, 74_balance_sheet 4.80->0.03, but regresses 6 vs the last commit: marksheet-subject-left-marks-right 10.71->17.93, 68_journal_wide_table_spanning 5.29->9.60, salary-slip-corporate 2.45->4.04, 326_itr_computation 2.38->3.81, purchase-order 14.34->15.14, 600_reviewed_invoice 51.25->51.95. Responsibility proved: HEAD engine re-scored on this pod gives marksheet 10.71 and 68_journal 5.29 exactly. regress.py --check REFUSED. Reverted.",
     "total": 244,
     "verdict": "refuted"
+   },
+   {
+    "at": "2026-12-06 12:04",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "fixer 06dec: report - the 15 Nov regression is the row rung, measured corpus-wide (51 bett"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "page-baseline arm for one-paragraph cells: price-list 27.89->2.69 (-25.20) but marksheet 10.71->18.42 (+7.71) - the same trade as the 05 Dec tail patch, so placement is not a third lever; engine rever",
+    "total": null
+   },
+   {
+    "at": "2026-12-06 13:40",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "txt: drawn marks landed - a tick is a stroked path, one X per ticked box; t12 carve-out me"
+    },
+    "completed": 235,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "whole-row-charge patch: corpus pass 235 of 243 on patched engine a2d2f9e3 - 42 improved, 187 unchanged, 6 worse; marksheet 10.71->17.93 refutes it. Engine reverted, nothing committed. rank.py refused ",
+    "total": 235
    }
   ],
   "last": "2026-12-06 07:40",
   "last_engine": "8c2eef47",
   "last_moved": 0,
-  "last_total": 243,
+  "last_total": 235,
   "outcomes": [
    "lead",
    "error",
@@ -133,16 +157,20 @@
    "lead",
    "lead",
    "lead",
-   "failed"
+   "failed",
+   "reverted",
+   "lead"
   ],
-  "reason": "corpus-wide measurement, engine a2d2f9e350011f02, 243/243 scored: fixes price-list 27.89->2.69, bus-timetable 11.40->0.27, 74_balance_sheet 4.80->0.03, but regresses 6 vs the last commit: marksheet-subject-left-marks-right 10.71->17.93, 68_journal_wide_table_spanning 5.29->9.60, salary-slip-corporate 2.45->4.04, 326_itr_computation 2.38->3.81, purchase-order 14.34->15.14, 600_reviewed_invoice 51.25->51.95. Responsibility proved: HEAD engine re-scored on this pod gives marksheet 10.71 and 68_journal 5.29 exactly. regress.py --check REFUSED. Reverted.",
+  "reason": "whole-row-charge patch: corpus pass 235 of 243 on patched engine a2d2f9e3 - 42 improved, 187 unchanged, 6 worse; marksheet 10.71->17.93 refutes it. Engine reverted, nothing committed. rank.py refused 235 of 243 so the table was never stamped.",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
    "whole-row charge paid below the baseline (agent 0CXE2G04878RY9AA's diff) measured before/after on 12 documents: 8 improved, 4 unchanged to 2dp, 0 worse; not landed because regress.py --check needs a ~43 min corpus pass and ratchet.py is blocked by a 59-vs-46 check-store drift recorded in BLOCKERS.md",
    "per-row Bresenham ramp: two-tables-stacked-with-no-gap 5 out -> 25 out in Google against a same-engine control (med_dy -1.2 -> -2.2); 4 of 5 converted tables byte-identical because decl >= rowLineTw refuses the lower rung. Refuted; engine reverted. Lead: the drift has a per-document SIGN readable as writtenRowsTw minus the page's table extent. See FINDINGS/18-RAMP-IS-REFUTED-AND-THE-DRIFT-HAS-A-SIGN-05DEC-relay.md",
    "TXT-RESIDUAL patch measured on the docx leg for the first time: full corpus 243/243 on the patched engine, 3 documents worse (checkbox-mixed-07 0.00->14.99, 70_magazine_drop_cap_photo_caption 1.16->13.98, eq-mixed-06 8.25->11.24 share5) and 0 better. Not landable; guard proseGutter() must be narrowed. FINDINGS/18-TXT-RESIDUAL-DOCX-LEG-MEASURED-THREE-REGRESSIONS-05DEC-relay.md",
-   "applied the below-baseline shortfall patch; verified 27.89->2.69 on price-list-2col-dense-right-aligned and a 243-document LO re-measure with PASS, then found 63 of 243 score records still carried the previous engine's docx key while rank.py stamped the table to the new one; reverted the engine rather than commit a table that is not its measurement"
+   "applied the below-baseline shortfall patch; verified 27.89->2.69 on price-list-2col-dense-right-aligned and a 243-document LO re-measure with PASS, then found 63 of 243 score records still carried the previous engine's docx key while rank.py stamped the table to the new one; reverted the engine rather than commit a table that is not its measurement",
+   "page-baseline arm for one-paragraph cells: price-list 27.89->2.69 (-25.20) but marksheet 10.71->18.42 (+7.71) - the same trade as the 05 Dec tail patch, so placement is not a third lever; engine reverted, finding committed",
+   "whole-row-charge patch: corpus pass 235 of 243 on patched engine a2d2f9e3 - 42 improved, 187 unchanged, 6 worse; marksheet 10.71->17.93 refutes it. Engine reverted, nothing committed. rank.py refused 235 of 243 so the table was never stamped."
   ],
   "requeues": 0,
   "skipped_at": "05 Dec 20:28",

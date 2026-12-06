@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 11:33 → running IST · 33 min**
+**06 Dec 2026 · slot 12:27 → running IST · 1h 23m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -23,7 +23,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1 |
+| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  231 clean of 244 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  228 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
@@ -34,15 +34,58 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `18_displacement` - taken from the pending list (87 still open), not a new class |
+| Working on | `-` - taken from the pending list (52 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 12:04 | **reverted** | 0/None | page-baseline arm for one-paragraph cells: price-list 27.89->2.69 (-25.20) but marksheet 10.71->18.42 (+7.71) - the same trade as the 05 Dec tail patch, so placement is not a third lever; engine rever |
+| 13:40 | **lead** | 0/235 | whole-row-charge patch: corpus pass 235 of 243 on patched engine a2d2f9e3 - 42 improved, 187 unchanged, 6 worse; marksheet 10.71->17.93 refutes it. Engine reverted, nothing committed. rank.py refused |
+| 13:45 | **lead** | 0/235 | whole-row-charge patch: corpus pass 235 of 243 on engine a2d2f9e3 - 42 improved, 6 worse; marksheet 10.71->17.93 refutes it; engine reverted |
 
 ## Why nothing moved, in this run's own words
+
+> The patch was not refuted by an opinion. It was measured on 235 of 243 documents and the corpus said no.
+>
+> `patches/whole-row-charge-paid-below-baseline-05dec.patch` had been measured on twelve documents - 8 improved,
+> 4 unchanged - and never on the corpus. This run applied it, recompiled (engine `a2d2f9e350011f02`), converted
+> 244/244 and scored in eight `score-slice.py` slices: 0 → 42 → 82 → 138 → 186 → 223 → 235 of 243.
+>
+> Over the 235 documents that carry a score on both engines: **42 improved, 187 unchanged, 6 worse**. Corpus mean
+> `share5` 6.385 → 5.740. The wins the 05 Dec finding published reproduce to the decimal -
+> `price-list-2col-dense-right-aligned` 27.89 → 2.69, `bus-timetable-station-left-times-right` 11.40 → 0.27,
+> `74_balance_sheet_indented_subitems` 4.80 → 0.03. And the patch costs more than it gives on one document:
+> `marksheet-subject-left-marks-right` **10.71 → 17.93 (+7.22)**, then `68_journal_wide_table_spanning`
+> 5.29 → 9.60, `salary-slip-corporate` 2.45 → 4.04, `326_itr_computation` 2.38 → 3.81, `purchase-order`
+> 14.34 → 15.14, `600_reviewed_invoice_with_annotations` 51.25 → 51.95.
+>
+> That is rule 3 and there is no reading of it that lets a +7.22 land, so the engine was reverted
+> (`git checkout -- app/`, recompiled). `rank.py` had already refused at `measured 235 document(s), the corpus
+> expects 243`, so the published table was never written and never stamped; nothing was committed.
+> `FINDINGS/18-WHOLE-ROW-CHARGE-CORPUS-PASS-235-OF-243-REFUTED-06DEC-relay.md` carries the table.
+>
+> What the run leaves the next one is the separating question, and it is now cheap. The branch fires on
+> `cellPlaced && t.parasAt(r,c).size() < 2`, and `marksheet` and `price-list` are both single-paragraph,
+> page-placed cells - so that condition cannot tell them apart. The two populations are named; the test that
+> separates them is a one-document probe, not a class.
+>
+> The 8 documents that did not render, named: `Prakashan_Print_Fidelity_Handbook`,
+> `Account_Opening_Form_Fillable_filled`, `very-long-single-column-table`, `bank-statement-5-pages`,
+> `gst-invoice-multipage-item-table`, `324_loan_amortisation_schedule`, `412_page_labels_roman`,
+> `416_many_tiny_pages`. `041122-Account_Opening_Form` took 230 s on its own and did score. A 243/243 pass needs
+> the scoring started in a slot's first ten minutes - this run spent 25 of its minutes on conversion.
+>
+> No agent was deployed, and the reason is measured rather than assumed: on a scheduled run
+> `delegate_task` blocks the turn, the brief's own table records 27, 38.7, 30.6 and 49 minutes held by blocking agents across four runs, and this slot's critical path was a 25-minute corpus pass plus a 230 s-per-document
+> render tail. 49 minutes would have been the whole slot. Nothing was claimed in `HANDOFF.json`, because
+> nothing was deployed.
+>
+> The class was `18_displacement`, chosen because the pending gate put a measured, unlanded patch at the top of
+> its list for the second slot running with a note saying the only thing missing was a corpus pass - and a class
+> with a verified patch and no corpus verdict outranks a class with neither.
+
+### The run before this one said
 
 > **The arm was a real third idea and the measurement killed it, which is the point of the slot.**
 >
@@ -68,9 +111,8 @@
 > `ebbffd9f8191d9ca` and `regress.py --check` passes. The finding is committed with both measurements and the
 > blast radius (48 of 105 scanned documents fire the branch, 19 in every cell), so the next run does not have
 > to re-derive the trade or the population.
-
-### The run before this one said
-
+>
+>
 > **The 15 Nov regression has a cause, and it is one constant - but the fix it wants is a trade, not a win, so it was not landed.**
 >
 > The baseline was reproduced before anything was blamed on it. The engine at `b9919e00` (16 Nov, the
@@ -207,35 +249,35 @@
 > Accounts share 13% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 16% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 12% of their significant words - a different account (the cut is 50%).
 
-Accounts share 12% of their significant words - a different account (the cut is 50%).
+Accounts share 20% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.5 h ago** |
+| Measured | **3.3 h ago** |
 | Scored | **244** of 244 |
-| Clean - every applicable check passes | **231** (94.7%) |
-| Failing at least one check | **13** |
+| Clean - every applicable check passes | **228** (93.4%) |
+| Failing at least one check | **16** |
 | Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t07_symbol_counts` - 9 documents |
+| Most common failure | `t07_symbol_counts` - 12 documents |
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dA-02` | does the page-baseline arm separate the 8 fixed from | 12:05 | - | - |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 11:33 → running · 33 min |
+| Slot window | 12:27 → running · 1h 23m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 28 |
-| Longest silence | **25.6 min** — from 11:33:26, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
+| Tool beats | 192 |
+| Longest silence | **5.3 min** — from 13:21:48, after `score-slice: slice 1 starting, 8 to go` |
+| Silences over 2 min | 8 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -243,16 +285,17 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `#################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **4 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| build - compiling the engine | **18 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **40 min** | `###########` |
+| record - attempt, handoff, class rows | **4 min** | `#` |
+| other - not attributed to a tool | **14 min** | `####` |
 
-The unattributed row is 6 distinct beat(s) that matched no phase. They said:
+The unattributed row is 17 distinct beat(s) that matched no phase. They said:
 
-- `relay: reducing agent's corpus scan dumps`
-- `relay: writing the write-time-predicate finding`
-- `relay: measuring HEAD docx for the two probes`
+- `score: full-corpus pass on patched engine a2d2f9e3`
+- `score-slice: slice 1 starting, 243 to go`
+- `score: 42/243, slice 2`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -273,41 +316,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
   written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
-## The arm this run measured, in numbers
-
-The one structural idea neither of the previous two runs had tried: `DocxWriter` already knows the page's
-own baseline (`cellBaseY = yOf(t,r,c)`) and already uses it - **but only for cells with two or more
-paragraphs**. The one-paragraph path, which is exactly where the tail patch fires, ignores it and pays the
-whole shortfall as `w:before`, putting the text at the foot of the row. The arm gave the one-paragraph path
-the sibling branch's own expression, unchanged. It compiled (`engine built - ConvertAll ready (39s)`).
-
-HEAD was measured in this run from the corpus `pod-prep` had just converted on the same engine, so before
-and after share one instrument.
-
-| document | HEAD share5 / median / max | this arm | 05 Dec tail patch |
-|:--|--:|--:|--:|
-| `price-list-2col-dense-right-aligned` | 27.89 / 2.40 / 8.64 | **2.69 / 0.96 / 7.20** (-25.20) | 2.69 / 0.96 / 7.20 |
-| `marksheet-subject-left-marks-right` | 10.71 / 1.92 / 7.68 | **18.42 / 2.40 / 8.16** (+7.71) | 17.93 |
-
-HEAD reproduces the stored table to the decimal on both, so the deltas belong to the diff.
-
-**The arm is the same lever, not a third one.** It buys exactly what the tail patch buys on the same
-document by the same amount, and pays the same price where the tail patch broke one. Two mechanisms, one
-trade.
-
-Why: `yOf` returns **exactly 0.800 of the row's edge span** on **930 of 1,214** cells that carry the field -
-**76.6 %** - and 0.8 is `LINE_BASE`. The guard `wantPt >= LINE_BASE * cellSz` cannot tell the page's
-measurement from the writer's own default. Both documents that decide the trade sit at 0.800 and move in
-opposite directions. The 24 other ratios in the store (0.3125, 0.7, 0.5641, ...) are the cells where the
-page was actually measured.
-
-Blast radius, from the engine's own `-Dp2w.rowChgDbg=1` dump (10,069 cells, 105 documents): the branch
-fires on **every** cell of **19** documents, on **some** cells of **29**, and never on **57**. 48 of the
-105 scanned are touched by any change here - a two-document probe refutes an arm, it can never land one.
-
-Not done, plainly: no Google render (both measurements are the LibreOffice pixel proxy, which is enough to
-refuse the change and cannot show a win); no corpus pass, so nothing landed - rule 3 refuses `marksheet` at
-+7.71 and the engine is back on `ebbffd9f8191d9ca` with `regress.py --check` passing. One agent was deployed (recorded in `HANDOFF.json`) and returned `partial`: the 14-row structural table and
-the negative result, no corpus count. Its raw dumps were reduced here into the blast-radius numbers above.
-A second was not started - an unattended run has no one to answer a later result, and the first had already
-used the window.
