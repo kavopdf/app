@@ -146,3 +146,11 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 `.docx` documents that became CLEAN this run: **0**. `.txt` documents that became CLEAN this run: **0**.
 Attempts: **2**. Both patches are kept with their numbers in
 `FINDINGS/INDIC-JOIN-IS-A-DOCX-REGRESSION-AND-THE-TXT-WELD-IS-REFUTED-06DEC-relay.md`.
+
+## Why no subagents, and why the release is forced
+
+Two agents were not deployed: the slot went to the patch already in hand, and HARD RULE 1 puts committing
+it ahead of everything else. Two agents editing `PdfToWord`/`TxtWriter` in parallel with a full-corpus
+rescore running here would have produced three patches competing for one 244-document measurement, which is
+the double-claim shape this pipeline has already been bitten by. `round.py --release-fixer` therefore refuses
+(0 agents) and the slot is released with `--force`, with that reason on the record.
