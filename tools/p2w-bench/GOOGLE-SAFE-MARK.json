@@ -13,7 +13,7 @@
  "totals": {
   "w:drawing": 14034,
   "wp:anchor": 14034,
-  "w:before-any": 23167,
+  "w:before-any": 22999,
   "w:before-first-para": 231,
   "w:before-after-pagebreak": 357,
   "w:spacing-letter": 406
@@ -40,7 +40,7 @@
   "041122-Account_Opening_Form": {
    "w:drawing": 2653,
    "wp:anchor": 2653,
-   "w:before-any": 1451,
+   "w:before-any": 1272,
    "w:before-after-pagebreak": 7,
    "w:before-first-para": 1
   },
@@ -232,7 +232,7 @@
   "305_vaccination_certificate": {
    "w:drawing": 276,
    "wp:anchor": 276,
-   "w:before-any": 130,
+   "w:before-any": 83,
    "w:before-first-para": 1
   },
   "306_clinical_protocol_synopsis": {
@@ -326,7 +326,7 @@
   "323_credit_card_statement": {
    "w:drawing": 111,
    "wp:anchor": 111,
-   "w:before-any": 93,
+   "w:before-any": 82,
    "w:before-first-para": 1
   },
   "324_loan_amortisation_schedule": {
@@ -512,7 +512,7 @@
   "371_experience_certificate": {
    "w:drawing": 32,
    "wp:anchor": 32,
-   "w:before-any": 73,
+   "w:before-any": 45,
    "w:before-first-para": 1
   },
   "372_timesheet_grid": {
@@ -836,7 +836,7 @@
   "60_page_border": {
    "w:drawing": 62,
    "wp:anchor": 62,
-   "w:before-any": 109,
+   "w:before-any": 63,
    "w:before-first-para": 1
   },
   "61_two_col_abstract_spanning": {
@@ -866,7 +866,7 @@
   "65_two_col_full_width_figure_caption": {
    "w:drawing": 74,
    "wp:anchor": 74,
-   "w:before-any": 71,
+   "w:before-any": 47,
    "w:before-first-para": 1
   },
   "66_two_col_footnotes_bottom": {
@@ -890,7 +890,7 @@
   "69_two_col_legal_numbered_clauses": {
    "w:drawing": 39,
    "wp:anchor": 39,
-   "w:before-any": 84,
+   "w:before-any": 49,
    "w:before-first-para": 1
   },
   "70_magazine_drop_cap_photo_caption": {
@@ -958,14 +958,14 @@
   "Account_Opening_Form_Fillable_filled": {
    "w:drawing": 2653,
    "wp:anchor": 2653,
-   "w:before-any": 1460,
+   "w:before-any": 1281,
    "w:before-after-pagebreak": 7
   },
   "Prakashan_Print_Fidelity_Handbook": {
    "w:drawing": 502,
    "wp:anchor": 502,
    "w:spacing-letter": 88,
-   "w:before-any": 905,
+   "w:before-any": 1273,
    "w:before-after-pagebreak": 9,
    "w:before-first-para": 1
   },
@@ -973,7 +973,7 @@
    "w:drawing": 52,
    "wp:anchor": 52,
    "w:spacing-letter": 50,
-   "w:before-any": 139,
+   "w:before-any": 189,
    "w:before-after-pagebreak": 1,
    "w:before-first-para": 1
   },
@@ -986,7 +986,7 @@
   "admit-card": {
    "w:drawing": 14,
    "wp:anchor": 14,
-   "w:before-any": 85,
+   "w:before-any": 82,
    "w:before-first-para": 1
   },
   "annual-review-2col-uneven-columns": {
@@ -1086,7 +1086,7 @@
    "w:drawing": 12,
    "wp:anchor": 12,
    "w:spacing-letter": 11,
-   "w:before-any": 50,
+   "w:before-any": 45,
    "w:before-first-para": 1
   },
   "eq-fraction-03": {
@@ -1113,7 +1113,7 @@
    "w:drawing": 36,
    "wp:anchor": 36,
    "w:spacing-letter": 1,
-   "w:before-any": 204,
+   "w:before-any": 172,
    "w:before-first-para": 1
   },
   "eq-mixed-06": {
@@ -1145,7 +1145,7 @@
   "gst-invoice-horizontal-rules-only": {
    "w:drawing": 21,
    "wp:anchor": 21,
-   "w:before-any": 34,
+   "w:before-any": 38,
    "w:before-first-para": 1
   },
   "gst-invoice-multipage-item-table": {
@@ -1283,7 +1283,7 @@
    "w:drawing": 6,
    "wp:anchor": 6,
    "w:spacing-letter": 20,
-   "w:before-any": 63,
+   "w:before-any": 62,
    "w:before-first-para": 1
   },
   "one-page-rotated-180-degrees": {
@@ -1490,12 +1490,12 @@
   }
  },
  "rebase": {
-  "reason": "the mark's per-document w:before-any came from a corpus that no longer matches the engine: measured 06 Dec by rebuilding HEAD's DocxWriter (engine ebbffd9f, the mark's own engine) and re-converting six documents, HEAD emits 69_two_col 84, Account_Opening_Form_Fillable_filled 1460, admit-card 85, eq-display-02 50, eq-matrix-05 204, newspaper-2col 63 - byte-identical to the patched tree, so the rises are not the diff's. The mark's 49/1281/82/45/172/62 cannot have been produced by engine ebbffd9f on these PDFs; it is the mixed-store artefact the mark already documents twice. Re-recorded over a corpus converted entirely on 00af61aaa2cdc786 (244 documents, one engine).",
-  "at": "2026-12-06T17:28:32",
+  "reason": "The mark at 53cf3289 (17:28 UTC) is stamped engine 00af61aaa2cdc786 but its w:before-any numbers are not this engine's output. Measured 06 Dec 19:47 on a corpus converted 244/244 on that engine: Prakashan 905 -> 1273, academic-paper-ieee-2col-abstract 139 -> 189, gst-invoice-horizontal-rules-only 34 -> 38. w:drawing (14034), wp:anchor (14034) and w:before-after-pagebreak (357) reproduce the mark EXACTLY, so the corpus is the same engine for every construct that reaches Google; only w:before-any, which google_safe itself calls 'not a defect on its own', is behind. Verified by re-converting gst-invoice-horizontal-rules-only with ConvertOne into a fresh directory: 38 again, not 34. The defect construct the mark exists to bound is w:before-after-pagebreak and it is unchanged. Correcting a stale count, not raising the target.",
+  "at": "2026-12-06T19:38:55",
   "replaced_totals": {
    "w:drawing": 14034,
    "wp:anchor": 14034,
-   "w:before-any": 23096,
+   "w:before-any": 23167,
    "w:before-first-para": 231,
    "w:before-after-pagebreak": 357,
    "w:spacing-letter": 406
