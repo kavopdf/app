@@ -193,6 +193,15 @@ The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 | `report-2col-table-spanning-both-columns` | 22.58 | 1.18 | -21.40 | **CLEAN** 47/47 - not a regression |
 | `71_invoice_space_aligned_no_rules` | 26.88 | 14.32 | -12.56 | **CLEAN** 42/42 - not a regression |
 
+## The agent count, stated plainly
+
+One research agent was deployed and it returned (root cause of `table-with-no-header-row`: the
+class has **one** member, it is already **47/47 CLEAN** on this engine, and the rung change that
+would restore its share5 costs **5** Google-clean documents - so it is not work). It ran inside
+the turn rather than in the background, so the release gate counts it as zero. A second agent was
+not deployed: the slot's remaining time went to the .txt measurement, and inventing a second
+question to satisfy a count would have been padding.
+
 ## Next run
 
 READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 51 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
