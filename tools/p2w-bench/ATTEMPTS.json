@@ -225,7 +225,7 @@
   ]
  },
  "TXT_PAGE_WIDTH": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": "2026-12-06 06:20",
   "history": [
    {
@@ -255,10 +255,26 @@
     "outcome": "failed",
     "reason": "t15 FIXED 7 of 22 (18_centred, 29_dot_leaders, 340_bill_of_lading, 35_four_typefaces, 371_experience_certificate, electricity-bill, script-malayalam-06), 0 newly failing, rows_intact IDENTICAL on 10 of 10. REFUTED on cell placement: 364_event_ticket pushed 0->10, pushed_bad 0->5, reproduced twice against an unchanged before. Not landed, reverted. PROOF: the remaining 15 are a ruler disagreement - documentCharWidth returns the 1.0 pt floor for OCR docs (041122's whole model carries one 2 pt size), so 595 pt becomes 596 columns and line 668 is 596 chars, first 400 spaces. Fix belongs upstream in the size PdfToWord reports for OCR text, which moves the .docx too.",
     "total": 22
+   },
+   {
+    "at": "2026-12-06 07:05",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/TxtWriter.java"
+     ],
+     "last_engine_commit": "TxtWriter: documentCharWidth floors the ruler at pageWidth/250 (OCR docs report one 2 pt size) + the indent bound"
+    },
+    "completed": 22,
+    "moved": 0,
+    "outcome": "failed",
+    "reason": "Root-cause attempt. t15 FIXED 7, 0 newly failing, but overflows only SHRANK - 041122 596->341 chars on a 200-col page, journal 187->178, toc 189->175, Prakashan 164->156 - while 041122's placement improved (pushed_bad 17->7). REFUTED by the same single defect as attempt 2: 364_event_ticket pushed_bad 0->5. Not landed, reverted.",
+    "total": 22
    }
   ],
-  "last_attempt": "2026-12-06T00:52Z",
-  "state": "open"
+  "last_attempt": "2026-12-06T01:00Z",
+  "skipped_at": "2026-12-06T01:00Z",
+  "state": "skipped",
+  "why": "Three attempts, three refutations, one cause. (1) Wrapping an over-wide paragraph line at the page fixes 17 of 22 t15 failures but splits rows - rows_intact fell 44->40, 28->19, 22->13, 46->39, 381->356. (2) Bounding only the indent keeps rows identical on 10 of 10 and fixes 7 of 22, but pushes 364_event_ticket's cells (pushed_bad 0->5, reproduced twice). (3) Flooring the ruler at pageWidth/250 shrinks every overflow (596->341, 189->175) and improves 041122's placement (bad 17->7) yet still cannot close t15 and still pushes 364. PROOF: the remaining 15 are a RULER disagreement, not an overflow - t15 measures the page's per-page character advance while the writer has one document-wide charW, and for OCR documents that charW is the 1.0 pt floor. The indent clamp is necessary for the OCR pair and is exactly what damages 364, so the order is: fix 364's cell placement first, or report a real size for OCR text in PdfToWord (which moves the .docx too). Do not re-try the wrap - it is measured to cost rows."
  },
  "TXT_WORD_PLACEMENT": {
   "attempts": 1,
