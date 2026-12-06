@@ -1,4 +1,3 @@
-| 03 Dec 02:31 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 03 Dec 03:17 | fixer | slot claimed - fixer running |
 | 03 Dec 03:58 | fixer | attempt t12_word_invention -> kept (2/214 moved) |
 | 03 Dec 04:18 | fixer | slot FORCED released - see INCIDENTS.md for why |
@@ -198,3 +197,4 @@
 | 07 Dec 01:15 | fixer | attempt 391_survey_questionnaire_grid -> reverted (0/244 moved) |
 | 07 Dec 01:20 | fixer | attempt 391_survey_questionnaire_grid -> kept (2/244 moved) |
 | 07 Dec 02:23 | fixer | attempt 18_displacement -> reverted (0/243 moved) |
+| 07 Dec 02:27 | fixer | attempt 59_shape_anchor -> reverted (0/? moved) |

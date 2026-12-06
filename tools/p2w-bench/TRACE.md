@@ -6,7 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot || 30 Nov 03:29 | fixer | build-engine | started |
-| 03 Dec 16:41 | baseline | attempt | 00_page_count -> lead (0/? moved) |
 | 03 Dec 16:51 | fixer | claim | fixer claimed the slot |
 | 03 Dec 17:44 | fixer | build-engine | started |
 | 03 Dec 17:44 | fixer | build-engine | engine built in 38s |
@@ -406,3 +405,4 @@
 | 07 Dec 01:15 | baseline | attempt | 391_survey_questionnaire_grid -> reverted (0/244 moved) |
 | 07 Dec 01:20 | fixer | attempt | 391_survey_questionnaire_grid -> kept (2/244 moved) |
 | 07 Dec 02:23 | fixer | attempt | 18_displacement -> reverted (0/243 moved) |
+| 07 Dec 02:27 | fixer | attempt | 59_shape_anchor -> reverted (0/? moved) |
