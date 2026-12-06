@@ -31,7 +31,7 @@
   "status": "OPEN"
  },
  "18_displacement": {
-  "attempts": 9,
+  "attempts": 10,
   "first_seen": null,
   "history": [
    {
@@ -144,6 +144,18 @@
     "outcome": "lead",
     "reason": "whole-row-charge patch: corpus pass 235 of 243 on patched engine a2d2f9e3 - 42 improved, 187 unchanged, 6 worse; marksheet 10.71->17.93 refutes it. Engine reverted, nothing committed. rank.py refused ",
     "total": 235
+   },
+   {
+    "at": "2026-12-06 13:45",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "txt: drawn marks landed - a tick is a stroked path, one X per ticked box; t12 carve-out me"
+    },
+    "completed": 235,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "whole-row-charge patch: corpus pass 235 of 243 on engine a2d2f9e3 - 42 improved, 6 worse; marksheet 10.71->17.93 refutes it; engine reverted",
+    "total": 235
    }
   ],
   "last": "2026-12-06 07:40",
@@ -159,9 +171,10 @@
    "lead",
    "failed",
    "reverted",
+   "lead",
    "lead"
   ],
-  "reason": "whole-row-charge patch: corpus pass 235 of 243 on patched engine a2d2f9e3 - 42 improved, 187 unchanged, 6 worse; marksheet 10.71->17.93 refutes it. Engine reverted, nothing committed. rank.py refused 235 of 243 so the table was never stamped.",
+  "reason": "whole-row-charge patch: corpus pass 235 of 243 on engine a2d2f9e3 - 42 improved, 6 worse; marksheet 10.71->17.93 refutes it; engine reverted",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -170,7 +183,8 @@
    "TXT-RESIDUAL patch measured on the docx leg for the first time: full corpus 243/243 on the patched engine, 3 documents worse (checkbox-mixed-07 0.00->14.99, 70_magazine_drop_cap_photo_caption 1.16->13.98, eq-mixed-06 8.25->11.24 share5) and 0 better. Not landable; guard proseGutter() must be narrowed. FINDINGS/18-TXT-RESIDUAL-DOCX-LEG-MEASURED-THREE-REGRESSIONS-05DEC-relay.md",
    "applied the below-baseline shortfall patch; verified 27.89->2.69 on price-list-2col-dense-right-aligned and a 243-document LO re-measure with PASS, then found 63 of 243 score records still carried the previous engine's docx key while rank.py stamped the table to the new one; reverted the engine rather than commit a table that is not its measurement",
    "page-baseline arm for one-paragraph cells: price-list 27.89->2.69 (-25.20) but marksheet 10.71->18.42 (+7.71) - the same trade as the 05 Dec tail patch, so placement is not a third lever; engine reverted, finding committed",
-   "whole-row-charge patch: corpus pass 235 of 243 on patched engine a2d2f9e3 - 42 improved, 187 unchanged, 6 worse; marksheet 10.71->17.93 refutes it. Engine reverted, nothing committed. rank.py refused 235 of 243 so the table was never stamped."
+   "whole-row-charge patch: corpus pass 235 of 243 on patched engine a2d2f9e3 - 42 improved, 187 unchanged, 6 worse; marksheet 10.71->17.93 refutes it. Engine reverted, nothing committed. rank.py refused 235 of 243 so the table was never stamped.",
+   "whole-row-charge patch: corpus pass 235 of 243 on engine a2d2f9e3 - 42 improved, 6 worse; marksheet 10.71->17.93 refutes it; engine reverted"
   ],
   "requeues": 0,
   "skipped_at": "05 Dec 20:28",
