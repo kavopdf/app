@@ -8012,3 +8012,7 @@
 {"t": 1796558435.368139, "ist": "17:30:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796558440.336496, "ist": "17:30:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796558489.378416, "ist": "17:31:29", "ev": "beat", "d": "relay: writing trHeight/page census finding"}
+{"t": 1796558578.7342758, "ist": "17:32:58", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796558584.982191, "ist": "17:33:04", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796558607.009948, "ist": "17:33:27", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796558613.0037751, "ist": "17:33:33", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
