@@ -201,6 +201,25 @@ def _unlanded_findings():
                     "must land", "needs landing", "patch is ready", "patch verified")
         if "refut" in low and not any(_l in low for _l in _landing):
             continue
+        # THE AUTHOR'S OWN HEADLINE OUTRANKS A SECTION THEY WROTE EARLIER.
+        #
+        # A finding is written when its fix is NOT landed, so it carries a section like
+        # "## Why it is NOT landed" - and when the fix lands later, nobody rewrites the body, they write
+        # the next finding. Measured 06 Dec: `TXT-COLUMN-REORDER-FIXED-05DEC-agent.md` opens with
+        # "Column interleaving is FIXED on the test documents" and says "landed" seven times, yet its
+        # body still has that heading, so the phrase match put it back in the queue as work to land -
+        # while the fix has been in HEAD since 627669db. The 15:57 report counted this class of row as
+        # "14 rows without a build".
+        #
+        # The first markdown heading is the author's verdict on the file. If it says FIXED or LANDED,
+        # the row is a record of a finished job, whatever a later section was arguing at the time.
+        _title = ""
+        for _ln in text.splitlines():
+            if _ln.strip().startswith("#"):
+                _title = _ln.strip().lstrip("#").strip().lower()
+                break
+        if _title and ("fixed" in _title or "landed" in _title):
+            continue
         # the SENTENCE that carries the marker, so the item says what it means. A markdown heading
         # ("## Why it is not landed") carries the words but not the meaning, so headings are skipped
         # and the first real sentence after one is taken.
