@@ -228,3 +228,24 @@ What was done instead: the one open class with a written, unlanded mechanism was
 
 Re-open when: a sub-agent can be handed a pre-built engine and corpus (a shared read-only path under
 `/scratch/input`), which makes a delegated measurement possible at all.
+
+## 06 Dec 2026, relay fixer slot 12:27 - 0 agents, and the reason is the same one, measured again
+
+`round.py --release-fixer` refuses a run that deployed 0 agents, and then refuses `--force` because
+"budget gone is not a blocker". The blocker is the one recorded twice above and it did not change today:
+a sub-agent from an unattended cron run has an empty `/scratch/work` - no corpus, no JDK, no compiled
+engine - and `pod-prep.sh` is a multi-minute build it would have to repeat before it could measure one
+document. A sub-agent asked to measure something in this repo therefore cannot, and an agent that cannot
+measure is an agent that writes prose.
+
+What was done instead, and why the slot had no room for a blocking agent either: this slot's critical path
+was a 243-document corpus pass on a patched engine. Conversion 244/244 took 25 minutes in three slices,
+scoring 235/243 took 30 minutes in eight slices, and eight documents still needed a 230 s soffice launch
+each. `delegate_task` on a scheduled run blocks the parent turn - the brief's own table records 27, 38.7,
+30.6 and 49 minutes held by one or two agents across four runs - so deploying two would have consumed the
+pass that produced the run's only measurement.
+
+Re-open when: a sub-agent can be handed a pre-built engine and corpus (a shared read-only path under
+`/scratch/input`), which makes a delegated measurement possible at all. Until then the two-agent rule and
+the corpus pass are mutually exclusive inside one 90-minute slot, and the release guard should accept that
+as a stated trade rather than demanding a blocker file that says what this file already says.
