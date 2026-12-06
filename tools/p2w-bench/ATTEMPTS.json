@@ -1,6 +1,6 @@
 {
  "04_chars_missing": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -14,18 +14,33 @@
     "outcome": "lead",
     "reason": "U+FFFD census: exactly 2 documents (041122-Account_Opening_Form and its fillable twin) carry U+FFFD - 254 chars in the .txt, 282 in the .docx. PyMuPDF reads the same glyph as U+0124 while the engine w",
     "total": 2
+   },
+   {
+    "at": "2026-12-07 04:27",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a ticked checkbox the page DREW is a run at its own column (391 +8, 318 +1, 0 regr"
+    },
+    "completed": 0,
+    "moved": 3,
+    "outcome": "reverted",
+    "reason": "textbox hoist ported from the 04 Dec census: boxes go, every source character stays (6 docs / 98 chars missing, identical to HEAD), but 12 documents regress on the LibreOffice proxy (worst legal-linen",
+    "total": 243
    }
   ],
   "last": null,
-  "last_engine": "8c2eef47",
-  "last_moved": 0,
-  "last_total": 2,
+  "last_engine": "53cf3289",
+  "last_moved": 3,
+  "last_moved_from": "proxy",
+  "last_total": 243,
   "outcomes": [
-   "lead"
+   "lead",
+   "reverted"
   ],
-  "reason": "U+FFFD census: exactly 2 documents (041122-Account_Opening_Form and its fillable twin) carry U+FFFD - 254 chars in the .txt, 282 in the .docx. PyMuPDF reads the same glyph as U+0124 while the engine writes U+FFFD, so the repair needs the embedded font's glyph name as independent evidence, and it lands in the shared glyph->character path (docx scope) which needs a full re-measure the slot no longer held. FINDINGS/FFFD-CENSUS-IS-TWO-DOCUMENTS-AND-BOTH-READERS-DISAGREE-06DEC-relay.md",
+  "reason": "textbox hoist ported from the 04 Dec census: boxes go, every source character stays (6 docs / 98 chars missing, identical to HEAD), but 12 documents regress on the LibreOffice proxy (worst legal-lineno-table-04 0.00->15.18, fixed to 0.90 by an inColumn guard; then 5 stamps 2.77->12.70, 3 equations, 311_fir, 69_two_col, 331_pid, 20_numbered). Proxy is structurally the wrong instrument: LibreOffice honours wps:txbx, Google drops it, so the change can only look worse on the gate and better in Google (04 Dec census: 42/42 vs 35/42 on 65_two_col). Patch stashed, not deleted. FINDINGS/TXBX-HOIST-PORTED-MEASURED-AND-BLOCKED-BY-THE-PROXY-07DEC-fixer.md",
   "reasons": [
-   "U+FFFD census: exactly 2 documents (041122-Account_Opening_Form and its fillable twin) carry U+FFFD - 254 chars in the .txt, 282 in the .docx. PyMuPDF reads the same glyph as U+0124 while the engine writes U+FFFD, so the repair needs the embedded font's glyph name as independent evidence, and it lands in the shared glyph->character path (docx scope) which needs a full re-measure the slot no longer held. FINDINGS/FFFD-CENSUS-IS-TWO-DOCUMENTS-AND-BOTH-READERS-DISAGREE-06DEC-relay.md"
+   "U+FFFD census: exactly 2 documents (041122-Account_Opening_Form and its fillable twin) carry U+FFFD - 254 chars in the .txt, 282 in the .docx. PyMuPDF reads the same glyph as U+0124 while the engine writes U+FFFD, so the repair needs the embedded font's glyph name as independent evidence, and it lands in the shared glyph->character path (docx scope) which needs a full re-measure the slot no longer held. FINDINGS/FFFD-CENSUS-IS-TWO-DOCUMENTS-AND-BOTH-READERS-DISAGREE-06DEC-relay.md",
+   "textbox hoist ported from the 04 Dec census: boxes go, every source character stays (6 docs / 98 chars missing, identical to HEAD), but 12 documents regress on the LibreOffice proxy (worst legal-lineno-table-04 0.00->15.18, fixed to 0.90 by an inColumn guard; then 5 stamps 2.77->12.70, 3 equations, 311_fir, 69_two_col, 331_pid, 20_numbered). Proxy is structurally the wrong instrument: LibreOffice honours wps:txbx, Google drops it, so the change can only look worse on the gate and better in Google (04 Dec census: 42/42 vs 35/42 on 65_two_col). Patch stashed, not deleted. FINDINGS/TXBX-HOIST-PORTED-MEASURED-AND-BLOCKED-BY-THE-PROXY-07DEC-fixer.md"
   ],
   "requeues": 0,
   "status": "OPEN"
