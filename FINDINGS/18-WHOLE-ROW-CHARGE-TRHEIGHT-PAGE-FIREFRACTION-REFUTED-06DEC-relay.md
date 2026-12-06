@@ -114,3 +114,37 @@ explain it too.
 
 ~1 min of censuses (unzip + regex over 14 `.docx`), one `measure_doc` (11.6 s), plus the 169 s corpus
 build that unblocked the gate for this run.
+
+---
+
+## Addendum (same slot) - the slack-side guard built and measured: REFUTED
+
+The discriminator agent proposed, as the one candidate the prior run left, a *slack-side* guard: fire
+the tail only when the page left more room below the cell's baseline than the shortfall being paid
+(`rowEdge[r+1] - cellBaseY`, in twips, `> deficitTw`), so the tail fires only where the row's slack is
+below the ink. The theory: `price-list`'s ink is at the top (slack below, fire - fix), `68_journal`'s
+single-line cells sit at the row's foot (slack above, decline - no regression).
+
+It was implemented in `DocxWriter.java` (the guard computed at the patched hunk, `cellPlaced &&
+slackBelow && parasAt < 2`), compiled (`build-engine.sh`, 37 s), and the six breakers re-converted
+(`corpus-slice.py --only --force`) and re-scored with `p2w.measure_doc`:
+
+| document | HEAD | unguarded patch | **with slack-side guard** |
+|:--|--:|--:|--:|
+| `marksheet-subject-left-marks-right` | 10.71 | 17.93 | **17.93** |
+| `68_journal_wide_table_spanning` | 5.29 | 9.60 | **9.60** |
+| `salary-slip-corporate` | 2.45 | 4.04 | **4.04** |
+| `326_itr_computation` | 2.38 | 3.81 | **3.81** |
+| `purchase-order` | 14.34 | 15.14 | **15.14** |
+| `600_reviewed_invoice_with_annotations` | 51.25 | 51.95 | **51.95** |
+
+Every breaker is byte-for-byte the unguarded result. The guard declined **none** of them: on all six,
+`rowEdge[r+1] - cellBaseY` exceeds `deficitTw` at every fired cell, exactly the failure the agent's own
+"what would falsify it" paragraph named. This confirms the deeper cause the agent flagged: on these
+non-ruled tables `cellBaseY` is the writer's *constructed* baseline (`wantPt = LINE_BASE * pitch`), not
+the page's, so `belowPt` is large by construction and carries no information about where the ink sits.
+
+So the slack-side guard is refuted by direct measurement, and it is the **fifth** discriminator axis
+(fire-condition inputs, trHeight hRule, absolute height, page-foot, per-row fire fraction) that is flat
+between the six breakers and the fixers. The engine was reverted to HEAD (`git diff app/` empty) and
+`out/` restored; nothing was committed to `app/`.
