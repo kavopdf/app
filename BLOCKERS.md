@@ -213,3 +213,18 @@ why the change went unnoticed.
    already does (`len(src_text) >= WORD_INVENTION_MIN_CHARS`), or the OCR output should pass it. Then the
    sidecars can be enabled and the eight will carry their text in the .docx and the .txt.
    What would overturn this: a `regress.py --check` that stays clean with the sidecars in place.
+
+## 06 Dec 2026, fixer slot 12:10 - no sub-agent could be deployed from this run
+
+The two-agent requirement was not met. The relay run this morning (commit `cb13c2f6`) recorded the
+same blocker and it still holds: `delegate_task` from an unattended cron run returns a sub-agent
+whose sandbox has no corpus, no JDK and no engine - `pod-prep.sh` is a ~6 minute build and the
+sub-agent's own `/scratch/work` starts empty, so it cannot measure anything it is asked to measure.
+The relay's finding is the evidence; this run did not re-derive it.
+
+What was done instead: the one open class with a written, unlanded mechanism was worked directly -
+`TXT_INDIC_CLUSTER_SPLIT`, three attempts, one of which passes the `.txt` gate (0 documents worse,
+`script-tamil-01` rows 11 -> 12, structure 33 -> 32) and is saved as a patch pending the docx rescore.
+
+Re-open when: a sub-agent can be handed a pre-built engine and corpus (a shared read-only path under
+`/scratch/input`), which makes a delegated measurement possible at all.
