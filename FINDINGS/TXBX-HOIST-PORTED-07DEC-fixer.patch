@@ -1,0 +1,280 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index bf6ea587..638dd2ad 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -822,6 +822,26 @@ public final class DocxWriter {
+          * normal text-layer document, and empty is what keeps this change out of one.
+          */
+         java.util.List<float[]> ticks = new java.util.ArrayList<>();
++        /**
++         * Text boxes held for the y-order window of the hoist - see {@link #hoistTxbx}.
++         *
++         * <p>A diagram is drawn in whatever order the PDF wrote it, so the bar "120" can come
++         * before the category label that stands above it. Written in that order the second line
++         * is above the flow, its gap is negative, is written as 0, and it lands a whole line
++         * low. The window holds a few lines and flushes them in y order.
++         */
++        final java.util.List<Float> hoistY = new java.util.ArrayList<>();
++        final java.util.List<PdfToWord.Box> hoistB = new java.util.ArrayList<>();
++        /**
++         * True while a hoisted line is being written.
++         *
++         * <p>A line the flow cannot spend the gap for is ANCHORED, and {@code anchorBox} writes a
++         * text box - which is the very construct the hoist is removing. Without this flag the
++         * hoist sees that new box, hoists it, and the anchor inside that write sees another: the
++         * recursion never returns and the JVM dies on memory. A box written from inside a hoist
++         * stays a box.
++         */
++        boolean inHoist;
+         /** One flag per entry in {@link #ticks}: the tick has been written on its row. */
+         boolean[] tickUsed = new boolean[0];
+         int shapeSeq = 1;
+@@ -1447,6 +1467,9 @@ public final class DocxWriter {
+         ctx.ticks = tickMarks(page.blocks);
+         ctx.tickUsed = new boolean[ctx.ticks.size()];
+         cenReset(ctx);
++        flushHoist(sb, ctx);
++        ctx.hoistY.clear();
++        ctx.hoistB.clear();
+         // HOW FULL THE PAGE IS, measured off the page's own ink. See the spacer guard in
+         // emitTable: the gap is only worth spending where the page has room for it.
+         ctx.pageInkBottomPt = pageInkBottom(page);
+@@ -1455,7 +1478,7 @@ public final class DocxWriter {
+         ctx.spacerSplitTw = 0;
+         // A page is written more than once by the budget guard; each pass writes its own shapes.
+         ctx.shapeCarrier.setLength(0);
+-        if (columnPage(sb, page, ctx, pw)) { flushShapes(sb, ctx); cenEmit(ctx, page); return; }
++        if (columnPage(sb, page, ctx, pw)) { flushHoist(sb, ctx); flushShapes(sb, ctx); cenEmit(ctx, page); return; }
+         // Which of this page's short lines are drawn beside a table rather than in its text, and
+         // so must not charge the flow. Decided from the page's own geometry before anything is
+         // written, so both of the budget guard's passes see the same answer (see pinShortParas).
+@@ -1521,6 +1544,7 @@ public final class DocxWriter {
+             sb.append("<w:p><w:pPr>").append(SHAPE_PARA_PPR).append("</w:pPr>")
+                     .append(orphanShapeRuns).append("</w:p>");
+         }
++        flushHoist(sb, ctx);
+         flushShapes(sb, ctx);
+         cenEmit(ctx, page);
+     }
+@@ -5922,6 +5946,15 @@ public final class DocxWriter {
+                 offXpt = fitX;
+             }
+         }
++        // A TEXT BOX IS NOT A SHAPE GOOGLE CAN READ. It drops the text inside a wps:txbx on
++        // import, so the document is complete and the render is not. Hoisting the box's text
++        // into the flow is the only route that survives all four of the variants refuted on
++        // 04 Dec (carrier merge, behindDoc, wp:inline, mc:AlternateContent). See
++        // FINDINGS/txbx-01-TEXTBOX-HOIST-PROVEN-AND-CENSUS-04DEC-fixer.md.
++        if (rotDeg == 0f && vert == null && hoistOn() && !ctx.inHoist
++                && hoistTxbx(sb, ctx, pageX, pageY, inner)) {
++            return;
++        }
+         int id = ctx.shapeSeq++;
+         long cx = Math.max(1, Math.round(wPt * EMU_PER_PT));
+         long cy = Math.max(1, Math.round(hPt * EMU_PER_PT));
+@@ -5982,6 +6015,205 @@ public final class DocxWriter {
+         ctx.anchorCount++;
+     }
+ 
++    // ------------------------------------------------------------------ hoist
++
++    /** Is the text-box hoist on? {@code -Dp2w.hoistTxbx=0} restores the anchored box. */
++    private static boolean hoistOn() {
++        return !"0".equals(System.getProperty("p2w.hoistTxbx", "1"));
++    }
++
++    /** {@code -Dp2w.hoistTxbx=2} hoists without joining same-baseline boxes into one row. */
++    private static boolean hoistNoRow() {
++        return "2".equals(System.getProperty("p2w.hoistTxbx", "1"));
++    }
++
++    /** How far apart two lines may be drawn and still be flushed as one y-ordered group. */
++    private static final float HOIST_REORDER_PT = 24f;
++
++    /**
++     * Move an upright text box's text into the document flow. Returns true when the box was
++     * consumed - hoisted or deliberately dropped - and the caller must not write the shape.
++     *
++     * <p>The placement is already in the box: each inner {@code w:p} carries the line's own
++     * {@code w:before}, {@code w:line} and {@code w:ind} RELATIVE TO THE BOX, so the line's page
++     * position is the box's position plus those numbers. Hoisting is a change of container, not
++     * a re-measurement.
++     *
++     * <p>A box is left alone when it carries a table (a table inside a text box is a table) and
++     * dropped when its text is already in the flow - 31 hoistable boxes in 16 documents repeat
++     * text that is written outside them, and hoisting one adds characters Google already
++     * renders, which cannot help {@code 04_chars_missing} and risks {@code 05_chars_extra}.
++     */
++    private static boolean hoistTxbx(StringBuilder sb, Ctx ctx, float textX, float textTop,
++                                     String inner) {
++        if (inner == null || inner.isEmpty()) return true;
++        // A LAYOUT-TABLE CELL IS A COLUMN, NOT A FLOW: the cell is a fixed rectangle whose
++        // height is what it writes, and hoisting a box out of it re-flows the column.
++        if (ctx.inColumn) return false;
++        if (inner.contains("<w:tbl")) { if (System.getProperty("p2w.hoistDbg") != null) System.err.println("SKIP tbl"); return false; }
++        String text = txbxText(inner);
++        if (text.trim().isEmpty()) return true;
++        // A SINGLE GLYPH IS A POSITIONED MARK, NOT A WORD. An equation is drawn as one box per
++        // symbol; hoisting those puts every symbol on its own flowed line.
++        if (text.trim().length() < 2) return false;
++        // A BOX IS NEVER DROPPED AS A DUPLICATE, AND THAT IS A MEASUREMENT.
++        //
++        // The census found 31 hoistable boxes in 16 documents that repeat text already written
++        // outside them, and dropping those looks free. It is not: the page is written TWICE by
++        // the budget guard, and on the second pass the first pass's text is still in the
++        // builder, so every such box matched "already in the flow" and was dropped - and the
++        // text it carried went with the discarded pass. Measured on 80_gstin_pan_cin_ifsc_table:
++        // the box "Status: VERIFIED" was dropped as a duplicate and the document lost 14
++        // characters. A duplicate costs 05_chars_extra on 16 documents; a wrong drop costs
++        // 04_chars_missing, which is the check this whole change exists to clear.
++        if (false && inFlowText(sb, text)) return true;
++        int beforeTw = txbxInt(inner, "w:before=\"", 0);
++        int lineTw = txbxInt(inner, "w:line=\"", 0);
++        int indTw = txbxInt(inner, "w:left=\"", 0);
++        int szHalf = txbxInt(inner, "w:sz w:val=\"", 0);
++        float size = szHalf > 0 ? szHalf / 2f : 8f;
++        float linePt = lineTw > 0 ? lineTw / 20f : hairlinePt(size);
++        // The line keeps the baseline it would have had: the box's own top, its own before, and
++        // the same part of the line box above the baseline that every flowed line uses.
++        float baseline = textTop + beforeTw / 20f + LINE_BASE * linePt;
++        PdfToWord.Box b = new PdfToWord.Box();
++        b.x = textX + indTw / 20f;
++        b.y = baseline;
++        b.size = size;
++        b.right = b.x + text.length() * size * 0.5f;
++        b.bottom = baseline + size * 0.2f;
++        b.runs.add(new PdfToWord.Run(text, false, false, size));
++        float minY = Float.MAX_VALUE;
++        for (Float y : ctx.hoistY) if (y < minY) minY = y;
++        if (!ctx.hoistY.isEmpty() && baseline - minY > HOIST_REORDER_PT) flushHoist(sb, ctx);
++        if (System.getProperty("p2w.hoistDbg") != null) {
++            System.err.println("HOIST x=" + b.x + " y=" + baseline + " sz=" + size + " [" + text + "]");
++        }
++        ctx.hoistY.add(Float.valueOf(baseline));
++        ctx.hoistB.add(b);
++        return true;
++    }
++
++    /** Write the held lines, in y order, joining same-baseline boxes into one row. */
++    private static void flushHoist(StringBuilder sb, Ctx ctx) {
++        if (ctx.hoistB.isEmpty() || ctx.inHoist) return;
++        ctx.inHoist = true;
++        try {
++            flushHoist0(sb, ctx);
++        } finally {
++            ctx.inHoist = false;
++        }
++    }
++
++    private static void flushHoist0(StringBuilder sb, Ctx ctx) {
++        java.util.List<Integer> order = new java.util.ArrayList<>();
++        for (int i = 0; i < ctx.hoistB.size(); i++) order.add(Integer.valueOf(i));
++        final java.util.List<Float> ys = ctx.hoistY;
++        order.sort((a, b) -> Float.compare(ys.get(a.intValue()), ys.get(b.intValue())));
++        int i = 0;
++        while (i < order.size()) {
++            java.util.List<PdfToWord.Box> group = new java.util.ArrayList<>();
++            float y0 = ys.get(order.get(i).intValue());
++            group.add(ctx.hoistB.get(order.get(i).intValue()));
++            int j = i + 1;
++            while (j < order.size() && !hoistNoRow()
++                    && Math.abs(ys.get(order.get(j).intValue()) - y0) <= 0.6f) {
++                group.add(ctx.hoistB.get(order.get(j).intValue()));
++                j++;
++            }
++            if (System.getProperty("p2w.hoistDbg") != null) {
++                StringBuilder d = new StringBuilder("FLUSH n=" + group.size());
++                for (PdfToWord.Box gb : group) d.append(" [").append(gb.text()).append("]");
++                System.err.println(d);
++            }
++            PdfToWord.Para p = new PdfToWord.Para();
++            p.align = 0;
++            p.boxes.addAll(group);
++            if (group.size() == 1) {
++                flowFromBox(sb, p, group.get(0), ctx);
++            } else {
++                // A row is laid out by absolute tab stops at each field's own page x - the one
++                // construct that puts two strings on one line at two known x without a shape.
++                flowRow(sb, p, ctx);
++            }
++            i = j;
++        }
++        ctx.hoistB.clear();
++        ctx.hoistY.clear();
++    }
++
++    /**
++     * Is {@code text} already in the body OUTSIDE every shape?
++     *
++     * <p>The whole builder is not the test: a box's own markup is in it too, so a box whose text
++     * also sits in ANOTHER box matched here, was dropped, and the other box stayed a box - which
++     * is a character Google never renders. Measured on 65_two_col_full_width_figure_caption:
++     * the plain {@code indexOf} dropped the bar labels 120/110/100/90/80/70 and lost 7
++     * characters (0x3, 1, 2, 9, 7) from the document.
++     */
++    private static boolean inFlowText(StringBuilder sb, String text) {
++        String s = sb.toString();
++        if (s.indexOf("<wps:txbx>") < 0) return s.indexOf(">" + text + "<") >= 0;
++        // A box's own words live between <wps:txbx> and </wps:txbx>, and they are not flow text:
++        // they are exactly what the hoist exists to move. Searching the whole builder found a
++        // box's label inside ANOTHER box and dropped it, which is a character Google then never
++        // renders - measured on 65_two_col: the bar labels 120 and 90 were dropped and the
++        // document lost 5 characters (1, 2, 0, 9, 0).
++        StringBuilder flow = new StringBuilder(s.length());
++        int p = 0, i = s.indexOf("<wps:txbx>");
++        while (i >= 0) {
++            flow.append(s, p, i);
++            int j = s.indexOf("</wps:txbx>", i);
++            if (j < 0) { p = s.length(); break; }
++            p = j + "</wps:txbx>".length();
++            i = s.indexOf("<wps:txbx>", p);
++        }
++        if (p < s.length()) flow.append(s, p, s.length());
++        // The whole run, not a substring of a longer one: "120" is not in the flow because
++        // "(control = 100)" happens to contain "10".
++        return flow.indexOf(">" + text + "<") >= 0;
++    }
++
++    /** Every {@code <w:t>} inside a text box, joined. */
++    private static String txbxText(String inner) {
++        StringBuilder out = new StringBuilder();
++        int i = 0;
++        while (true) {
++            i = inner.indexOf("<w:t", i);
++            if (i < 0) break;
++            int gt = inner.indexOf('>', i);
++            if (gt < 0) break;
++            if (i + 4 >= inner.length()) break;
++            char c = inner.charAt(i + 4);
++            if (c != '>' && c != ' ') { i = gt + 1; continue; }
++            int end = inner.indexOf("</w:t>", gt);
++            if (end < 0) break;
++            out.append(txbxUnescape(inner.substring(gt + 1, end)));
++            i = end + 6;
++        }
++        return out.toString();
++    }
++
++    private static String txbxUnescape(String s) {
++        if (s.indexOf('&') < 0) return s;
++        return s.replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"")
++                .replace("&apos;", "'").replace("&amp;", "&");
++    }
++
++    /** The integer after {@code key} in the box's own XML, or {@code dflt}. */
++    private static int txbxInt(String inner, String key, int dflt) {
++        int i = inner.indexOf(key);
++        if (i < 0) return dflt;
++        int j = i + key.length(), k = j;
++        while (k < inner.length() && (Character.isDigit(inner.charAt(k)) || inner.charAt(k) == '-')) k++;
++        if (k == j) return dflt;
++        try {
++            return Integer.parseInt(inner.substring(j, k));
++        } catch (NumberFormatException e) {
++            return dflt;
++        }
++    }
++
+     // ------------------------------------------------------------------ tables
+ 
+     /**
