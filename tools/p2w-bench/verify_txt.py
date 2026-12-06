@@ -460,6 +460,170 @@ def _single_byte_code(ch, encoding):
     return b[0] if len(b) == 1 else None
 
 
+# A FONT THAT NAMES ITS GLYPHS IS EVIDENCE THE DECLARATION DOES NOT CARRY.
+#
+# Measured 06 Dec on the four eq-* documents. CMEX10/CMSY10/CMMI10 carry a PARTIAL
+# /ToUnicode, so the extractor falls back to the bare code and the source side reads
+# chr(90)="Z", chr(88)="X", chr(112)="p", chr(12)="\x0c" where the page draws
+# integral, summation, radical, vextendsingle. The font itself says what those codes are,
+# in its own encoding array: `dup 90 /integraldisplay put`. PDFBox - the writer - resolves
+# exactly that way, through the glyph NAME and a published name->Unicode list, which is why
+# the .txt holds the correct character and the source side charged it as invented.
+#
+# The rule is keyed on the FONT, never on a document: a code the CMap did not map is read
+# through the glyph's name, and the name is resolved through Adobe's published "additional"
+# glyph list - the same list PDFBox merges into its own default. It cannot move ordinary
+# English text: a Latin face names its codes the way they already read (/A -> A, /comma ->
+# comma), so the substitution is empty unless the name disagrees with the code, which is
+# precisely the case where the declaration is wrong. Blast radius measured over the corpus
+# is the four eq-* documents (see FINDINGS/TXT-EQ-SYMBOLS-ARE-AN-UNNAMED-CODE-06DEC-agent.md).
+GLYPH_LIST = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                          "glyphlist-additional.txt")
+_GLYPH_NAMES = {}
+
+
+def _glyph_names():
+    """{glyph name: codepoint} from the published PDFBox additional glyph list."""
+    if _GLYPH_NAMES:
+        return _GLYPH_NAMES
+    try:
+        with open(GLYPH_LIST, encoding="utf-8", errors="ignore") as fh:
+            for line in fh:
+                line = line.split("#", 1)[0].strip()
+                if not line or ";" not in line:
+                    continue
+                nm, cp = line.split(";", 1)
+                try:
+                    _GLYPH_NAMES[nm.strip()] = int(cp.strip(), 16)
+                except ValueError:
+                    continue
+    except Exception:
+        pass
+    return _GLYPH_NAMES
+
+
+_DUP_ENC = re.compile(r"dup\s+(\d+)\s*/([A-Za-z0-9_.+-]+)\s+put")
+
+
+def _font_code_names(doc, xref):
+    """{code: glyph name} from the font's own encoding array, or {} when it has none.
+
+    Read from the embedded Type1 program, which is cleartext in these documents. A
+    /Encoding in the font DICTIONARY wins when it is a name (WinAnsi etc.) - those are
+    standard and already handled by the declaration - so only the builtin array is read
+    here, and only for a face that carries one.
+    """
+    out = {}
+    try:
+        buf = doc.extract_font(xref)
+    except Exception:
+        return out
+    if not buf or len(buf) < 4 or not buf[3]:
+        return out
+    try:
+        raw = bytes(buf[3])
+    except Exception:
+        return out
+    if b"dup" not in raw:
+        return out
+    for m in _DUP_ENC.finditer(raw.decode("latin-1", "ignore")):
+        try:
+            out[int(m.group(1))] = m.group(2)
+        except ValueError:
+            continue
+    return out
+
+
+def _apply_named_codes(declared_page, raw_spans, named_spans):
+    """Replace, in `declared_page`, the codes a font names with the character it names them.
+
+    `named_spans` is [(index into raw_spans, {code: glyph name})]. The substitution is made
+    at the ORDINAL of each character among the page's non-whitespace characters, because
+    that is the one ordering both readers agree on: the declaration carries the layout, the
+    spans carry the characters, and the ordinal survives every space the layout adds.
+
+    Returns (new page text, characters replaced). A character whose name resolves to the
+    code it already is - every Latin face - is left exactly as it was.
+    """
+    gl = _glyph_names()
+    # Ordinals are counted over NON-WHITESPACE characters on both sides: the span list
+    # carries the page's own space spans and the declaration carries the layout's spaces,
+    # and only the non-space characters are the same stream in the same order.
+    offsets = []
+    total = 0
+    for _rb, _rt in raw_spans:
+        offsets.append(total)
+        total += sum(1 for c in _rt if not c.isspace())
+    want = {}
+    for _i, names in named_spans:
+        if _i >= len(raw_spans):
+            continue
+        _txt = raw_spans[_i][1]
+        _off = offsets[_i]
+        _j = 0
+        for ch in _txt:
+            if ch.isspace():
+                continue
+            u = gl.get(names.get(ord(ch), ""))
+            if u and u != ord(ch):
+                want[_off + _j] = chr(u)
+            _j += 1
+    if not want:
+        return declared_page, 0
+    out = []
+    k = 0
+    replaced = 0
+    for ch in declared_page:
+        if ch.isspace():
+            out.append(ch)
+            continue
+        new = want.get(k)
+        if new is not None:
+            out.append(new)
+            replaced += 1
+        else:
+            out.append(ch)
+        k += 1
+    if k != total:
+        # The two readings disagree about how many characters the page holds: the ordinal
+        # is not a mapping this page can carry, so contribute nothing rather than guess.
+        return declared_page, 0
+    return "".join(out), replaced
+
+
+def _named_text(text, names):
+    """`text` with every character the font's encoding names read through the glyph list.
+
+    The declaration's character is the CODE for these faces, so `names[code]` is the glyph's
+    name and the published list is its character. A name that resolves to the same code -
+    every Latin face - leaves the string byte-identical, which is what keeps this rule out
+    of ordinary text.
+    """
+    if not names:
+        return text
+    gl = _glyph_names()
+    out = []
+    for ch in text:
+        u = gl.get(names.get(ord(ch), ""))
+        out.append(chr(u) if u and u != ord(ch) else ch)
+    return "".join(out)
+
+
+def _declared_span(raw_spans, bbox, n, tol=1.5):
+    """The DECLARED text of the span drawn at `bbox`, when it holds exactly `n` characters.
+
+    A face whose /ToUnicode omits a code leaves the extractor no character to report, so the
+    trace carries U+FFFD while the declaration still holds the bare code as a character
+    ('Z' for code 90). The declared text is the only place the code survives, and it is
+    what the font's own /Encoding can then name. Paired by box, and only when the lengths
+    agree, so a mis-pair contributes nothing.
+    """
+    for rb, rt in raw_spans:
+        if len(rt) == n and all(abs(a - b) <= tol for a, b in zip(rb, bbox or (0, 0, 0, 0))):
+            return rt
+    return ""
+
+
 def _font_facts(doc, xref):
     """(basefont, encoding) read from the font dictionary, not from the page's claim."""
     def get(key):
@@ -673,6 +837,8 @@ def glyph_truth(path):
             # Codes this page's fonts answer U+FFFD for, keyed the same way, so a span
             # can be told that the letter it holds is a code number the font never named.
             unnamed_by = {}
+            # Codes each of this page's faces NAMES in its own encoding, keyed the same way.
+            named_by = {}
             for name, f in fonts.items():
                 got = _font_facts(d, f[0])
                 codes = _unnameable_codes(d, f[0])
@@ -691,7 +857,28 @@ def glyph_truth(path):
                 facts[base] = got
                 facts[base.lstrip("/")] = got
                 facts[re.sub(r"^[A-Z]{6}\+", "", base.lstrip("/"))] = got
+                # The font's own code -> glyph name, for the codes its CMap leaves unnamed.
+                nm_map = _font_code_names(d, f[0])
+                if nm_map:
+                    named_by[name] = nm_map
+                    named_by[base] = nm_map
+                    named_by[base.lstrip("/")] = nm_map
+                    named_by[re.sub(r"^[A-Z]{6}\+", "", base.lstrip("/"))] = nm_map
             buf = []
+            # The declaration's own spans, with their boxes, so a glyph the CMap could not
+            # name can still be matched to the character the declaration put there.
+            raw_spans = []
+            try:
+                for _b in pg.get_text("rawdict",
+                                      flags=fitz.TEXTFLAGS_TEXT & ~fitz.TEXT_MEDIABOX_CLIP)["blocks"]:
+                    if _b.get("type") != 0:
+                        continue
+                    for _ln in _b.get("lines", ()):
+                        for _sp in _ln.get("spans", ()):
+                            raw_spans.append((_sp.get("bbox") or (0, 0, 0, 0),
+                                              "".join(_c.get("c", "") for _c in _sp.get("chars", ()))))
+            except Exception:
+                raw_spans = []
             try:
                 trace = pg.get_texttrace()
             except Exception:
@@ -713,6 +900,40 @@ def glyph_truth(path):
                     flags=fitz.TEXTFLAGS_TEXT & ~fitz.TEXT_MEDIABOX_CLIP)
             except Exception:
                 declared_page = ""
+            # A CODE THE CMap COULD NOT NAME IS READ THROUGH THE FONT'S OWN ENCODING.
+            #
+            # Measured 06 Dec on the four eq-* documents: CMEX10's /ToUnicode is partial, so
+            # the extractor reports U+FFFD for the codes that draw integral, summation,
+            # radical and vextendsingle, while the declaration still holds the bare code as
+            # a character ('Z' for 90, 'X' for 88, 'p' for 112) and the .txt holds the
+            # character the page actually draws. The font names every one of them in its own
+            # /Encoding array (`dup 90 /integraldisplay put`), and PDFBox - the writer -
+            # resolves exactly that way, through the glyph NAME and the published list.
+            #
+            # The substitution is applied to the DECLARATION at the ordinal position of the
+            # span, not through the cursor: a one-character key like 'p' matches a letter
+            # further down the page, and the earlier attempt at that duplicated a line of
+            # eq-inline-01. Ordinals are counted over non-whitespace characters, which is
+            # the same order both readers walk, so the layout is untouched.
+            try:
+                _named_spans = []
+                for span in trace:
+                    _ch0 = span.get("chars", ())
+                    _nm0 = named_by.get((span.get("font") or "").lstrip("/")) or {}
+                    if not _nm0 or not any(c[0] in (0, 0xFFFD) for c in _ch0):
+                        continue
+                    for _i0, (_rb, _rt) in enumerate(raw_spans):
+                        if len(_rt) == len(_ch0) and all(
+                                abs(a - b) <= 1.5 for a, b in
+                                zip(_rb, span.get("bbox") or (0, 0, 0, 0))):
+                            _named_spans.append((_i0, _nm0))
+                            break
+                if _named_spans:
+                    declared_page, _n_named = _apply_named_codes(
+                        declared_page, raw_spans, _named_spans)
+                    stats["from_names"] = _n_named
+            except Exception:
+                pass
             # A CODE THE FONT ITSELF SAYS HAS NO UNICODE COMES BACK AS ITS OWN NUMBER.
             #
             # The extractor's last resort for a Type0/Identity-* font whose CMap answers
@@ -816,6 +1037,17 @@ def glyph_truth(path):
                 chars = span.get("chars", ())
                 stats["glyphs"] += len(chars)
                 stext = "".join(chr(c[0]) for c in chars if c[0])
+                # A GLYPH THE CMap COULD NOT NAME IS READ THROUGH THE FONT'S OWN ENCODING.
+                #
+                # The trace answers U+FFFD for these codes, so `stext` matches nothing in
+                # the declaration and the span is skipped. The declaration still holds the
+                # bare code as a character, the font's /Encoding still names that code, and
+                # the published glyph list still resolves the name - so take the declared
+                # text as the key and let the name decide the character. Measured on the
+                # four eq-* documents: 'Z'/'X'/'p' are codes 90/88/112, named
+                # integraldisplay/summationdisplay/radicalbig.
+                _names = named_by.get((span.get("font") or "").lstrip("/")) or {}
+
                 if not stext or len(stext) != len(chars):
                     # An undefined character in the span: its declared text is not the
                     # same length as its glyphs, so there is nothing to align against.
@@ -855,6 +1087,16 @@ def glyph_truth(path):
                         code = _single_byte_code(d_ch, enc)
                         if code is not None and table[code]:
                             got = chr(table[code])
+                    if got == d_ch and d_ch:
+                        # A CODE THE CMap DID NOT MAP IS READ THROUGH THE GLYPH'S NAME.
+                        # See _font_code_names: a Latin face resolves to itself, so this
+                        # fires only where the declaration and the font disagree.
+                        _nm = (named_by.get((span.get("font") or "").lstrip("/")) or {}).get(ucs)
+                        if _nm:
+                            _u = _glyph_names().get(_nm)
+                            if _u and _u != ucs:
+                                got = chr(_u)
+                                stats["from_names"] = stats.get("from_names", 0) + 1
                     decoded.append(got)
                 out.append(declared_page[cursor:idx])
                 out.append("".join(decoded))
