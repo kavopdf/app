@@ -1,22 +1,16 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 14281acf matrix: 236 of 236 pairs on engine ebbffd9f, both renderers
-date:   2026-12-05T12:12Z
+commit: 31f5c037 fixer 06dec report: txt restamped - 7 documents were already clean (231/244, 13 failing, 0 newly failing); 59_shape_anchor false positives measured, patch moves 0 to clean
+date:   2026-12-06T13:28Z
 
-  engine fingerprint : ef0f3dc7d378f4bb
-  scope of the change: txt   (scope.py: scope: txt)
-  docx: out of scope - scope.py proved this change cannot move it
-  lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
-               (244 rows on other engines; RANKING.csv may describe an engine this tree does not contain)
-  docx: not re-measured - the tree is the engine the table was measured on (80af8cbfd6c3df35)
-  txt : no document worse than baseline
-
-  
-  REFUSED - a construct Google ignores has spread:
-  w:spacing-letter: 27 documents carry it, the mark is 26
-  w:drawing: 14034 instances, the mark is 13983
-  wp:anchor: 14034 instances, the mark is 13983
-  w:spacing-letter: 406 instances, the mark is 397
-  REFUSED. This commit would land a regression or an unmeasured engine.
-  There is no override. Fix the change or revert it.
+  conflict markers: 5 tracked file(s) carry a committed merge marker
+    tools/p2w-bench/HANDOFF.json                         line 378
+    tools/p2w-bench/HANDOFF.md                           line 33
+    tools/p2w-bench/LAST-MESSAGE.md                      line 1
+    tools/p2w-bench/REPORT.md                            line 1
+    tools/p2w-bench/RUN-HISTORY.json                     line 864
+             A marker makes a .jsonl invalid and a .json unparseable, and the
+             state files it lands in are what every other tool reads.
+             Resolve the conflict and keep BOTH sides - never pick one.
+  REFUSED. A committed conflict marker is a regression.
 
 The change is still in your working tree (soft reset). Fix it, then commit again.

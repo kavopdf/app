@@ -31,7 +31,7 @@
   "status": "OPEN"
  },
  "18_displacement": {
-  "attempts": 11,
+  "attempts": 12,
   "first_seen": null,
   "history": [
    {
@@ -168,6 +168,18 @@
     "outcome": "lead",
     "reason": "prescribed last-row guard measured on the 6 broken docs: all 6 still regress (one worse), and the fire condition's deficit/rowH, before/rowH and lines-per-cell distributions are identical between the ",
     "total": 14
+   },
+   {
+    "at": "2026-12-06 17:42",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "txt: drawn marks landed - a tick is a stroked path, one X per ticked box; t12 carve-out me"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "Refuted trHeight hRule, absolute row height, page-foot and per-row fire-fraction discriminators on the whole-row-charge patch (corpus built 244/244, gate 240s->10s). Agent A: lastRowContentTw closed b",
+    "total": null
    }
   ],
   "last": "2026-12-06 07:40",
@@ -185,9 +197,10 @@
    "reverted",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
-  "reason": "prescribed last-row guard measured on the 6 broken docs: all 6 still regress (one worse), and the fire condition's deficit/rowH, before/rowH and lines-per-cell distributions are identical between the 8 fixed and 6 broken documents - no guard in the fire condition can separate them. See FINDINGS/18-WHOLE-ROW-CHARGE-FIRE-CONDITION-HAS-NO-DISCRIMINATOR-06DEC-fixer.md",
+  "reason": "Refuted trHeight hRule, absolute row height, page-foot and per-row fire-fraction discriminators on the whole-row-charge patch (corpus built 244/244, gate 240s->10s). Agent A: lastRowContentTw closed by algebra; proposed slack-side guard (rowEdge[r+1]-cellBaseY > deficitTw), cheap instrumented test. Agent B: top regression pinned to 8fb4f503 (ROW_RUNG_UNDER_TW). Nothing landed - patch still regresses 6 with no TESTED discriminator.",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -198,7 +211,8 @@
    "page-baseline arm for one-paragraph cells: price-list 27.89->2.69 (-25.20) but marksheet 10.71->18.42 (+7.71) - the same trade as the 05 Dec tail patch, so placement is not a third lever; engine reverted, finding committed",
    "whole-row-charge patch: corpus pass 235 of 243 on patched engine a2d2f9e3 - 42 improved, 187 unchanged, 6 worse; marksheet 10.71->17.93 refutes it. Engine reverted, nothing committed. rank.py refused 235 of 243 so the table was never stamped.",
    "whole-row-charge patch: corpus pass 235 of 243 on engine a2d2f9e3 - 42 improved, 6 worse; marksheet 10.71->17.93 refutes it; engine reverted",
-   "prescribed last-row guard measured on the 6 broken docs: all 6 still regress (one worse), and the fire condition's deficit/rowH, before/rowH and lines-per-cell distributions are identical between the 8 fixed and 6 broken documents - no guard in the fire condition can separate them. See FINDINGS/18-WHOLE-ROW-CHARGE-FIRE-CONDITION-HAS-NO-DISCRIMINATOR-06DEC-fixer.md"
+   "prescribed last-row guard measured on the 6 broken docs: all 6 still regress (one worse), and the fire condition's deficit/rowH, before/rowH and lines-per-cell distributions are identical between the 8 fixed and 6 broken documents - no guard in the fire condition can separate them. See FINDINGS/18-WHOLE-ROW-CHARGE-FIRE-CONDITION-HAS-NO-DISCRIMINATOR-06DEC-fixer.md",
+   "Refuted trHeight hRule, absolute row height, page-foot and per-row fire-fraction discriminators on the whole-row-charge patch (corpus built 244/244, gate 240s->10s). Agent A: lastRowContentTw closed by algebra; proposed slack-side guard (rowEdge[r+1]-cellBaseY > deficitTw), cheap instrumented test. Agent B: top regression pinned to 8fb4f503 (ROW_RUNG_UNDER_TW). Nothing landed - patch still regresses 6 with no TESTED discriminator."
   ],
   "requeues": 0,
   "skipped_at": "05 Dec 20:28",

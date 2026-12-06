@@ -1,11 +1,11 @@
-# Fixer report - 2026-12-06 18:00
+# Fixer report - 2026-12-06 18:18
 
 ```
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 18:00 → running IST · 38 min**
+**06 Dec 2026 · slot 18:18 → running IST · 39 min**
 
-> No change was kept this run. The numbers below say what was tried.
+> **hand-note-plain-02** improved — 3.00 → 0.00. Corpus ratchet clean across 244 documents.
 
 ## Clean count
 
@@ -26,8 +26,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  224 clean of 244 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  231 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **7** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -37,23 +37,32 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (60 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `t01_word_accuracy` - taken from the pending list (53 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `t01_word_accuracy` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 18:55 | **kept** | 7/None | the t01/t03/t07 charges on the 4 scan-* and 3 hand-note-* documents were the STALE instrument, not the .txt: restamp_txt.py with the current verify_txt.py scores all 7 clean and 0 documents newly fail |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
+### The run before this one said
+
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.1 h ago** |
+| Measured | **1.4 h ago** |
 | Scored | **244** of 244 |
-| Clean - every applicable check passes | **224** (91.8%) |
-| Failing at least one check | **20** |
+| Clean - every applicable check passes | **231** (94.7%) |
+| Failing at least one check | **13** |
 | Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t01_word_accuracy` - 15 documents |
+| Most common failure | `t07_symbol_counts` - 9 documents |
 
 ## Subagents
 
@@ -63,11 +72,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 18:00 → running · 38 min |
+| Slot window | 18:18 → running · 39 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 18 |
-| Longest silence | **15.1 min** — from 18:22:48, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
+| Tool beats | 30 |
+| Longest silence | **29.3 min** — from 18:24:25, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -75,8 +84,11 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **14 min** | `###############` |
-| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `#######` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **3 min** | `##` |
+| fix - diagnose and change the engine | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **29 min** | `#################` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
