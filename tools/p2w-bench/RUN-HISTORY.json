@@ -1,30 +1,5 @@
 [
  {
-  "started_ts": 1796348334.5672498,
-  "started": "07:08",
-  "window_for_claim": 1796348334.5672498,
-  "ended_ts": null,
-  "ended": "(never)",
-  "attempts": 1,
-  "kept": 0,
-  "agents": [
-   {
-    "title": "Draft cumulative-excess patch",
-    "delegation": "6PQRH3R6KZ97XST78HHKCKJMAK",
-    "result": "completed",
-    "note": "drafted the rule; found that a 1.5 pt budget charges 9 of 10 tall rows (arm A shape), and that the content floor blocks the charge"
-   },
-   {
-    "title": "Adversarial patch review",
-    "delegation": "5PGQH7HFKK8VWAJ724ERF57AH2",
-    "result": "completed",
-    "note": "proved the 30/5 constants reproduce arm A; identified the squeeze-pass and ruleTwHere floors; traced the only two w:trHeight write sites"
-   }
-  ],
-  "docs_improved": 0,
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "started": "08:25",
   "started_ts": 1796352949.5528135,
   "ended": "(never)",
@@ -871,5 +846,25 @@
   "docs_improved": 0,
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat"
+ },
+ {
+  "agents": [],
+  "attempts": 2,
+  "class": "t01_word_accuracy",
+  "docs_improved": 7,
+  "ended": "(never)",
+  "ended_ts": null,
+  "kept": 1,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "18:18",
+  "started_ts": 1796561333.4901462,
+  "counted": [
+   [
+    "t01_word_accuracy",
+    7
+   ]
+  ],
+  "ended_how": "killed - slot cleared by a force release"
  }
 ]
