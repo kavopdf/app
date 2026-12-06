@@ -1,0 +1,12 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 7460452..080e724 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -6567,6 +6567,7 @@ public final class DocxWriter {
+                         <= rowH0 / (float) TWIPS_PER_PT - FOOT_ROOM_MIN_TW / (float) TWIPS_PER_PT;
+                 if (foot0) continue;   // the old path takes this row; this count is of the new one
+                 if (rowTw0 > 0
++                        && laidTw(rowH0) - laidTw(rowTw0) == 15
+                         && laidTw(rowH0 - ROW_RUNG_UNDER_TW) <= rowTw0
+                         && (lowest0 - topPt0) <= rowTw0 / (float) TWIPS_PER_PT) {
+                     pitchRungRows++;

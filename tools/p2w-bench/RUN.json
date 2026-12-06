@@ -6,6 +6,9 @@
  "ended": null,
  "attempts": 0,
  "kept": 0,
- "agents": [],
+ "agents": [
+  "rungone-bucket predicate-01",
+  "rung20-worse trait-01"
+ ],
  "docs_improved": 0
 }

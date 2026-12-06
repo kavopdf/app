@@ -1,0 +1,33 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 7460452..f8e1ab6 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -6747,7 +6747,27 @@ public final class DocxWriter {
+                     }
+                 }
+             }
+-            if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW) rowHeightTw -= ROW_RUNG_UNDER_TW;
++            // THE RUNG IS TAKEN ON THE ROW IT WAS BUILT FOR AND ON NO OTHER.
++            //
++            // laidTw() is Google's staircase: a declaration is laid one 15-twip bucket above
++            // itself. The rung moves a row one bucket DOWN that staircase, so it pays only
++            // where the row's declaration already sits one bucket above the page's own pitch -
++            // declared 375 against a 360 pitch, which lays 390, where the rung's 365 lays 375,
++            // the nearest rung to the 360 the page drew. A row the page drew at exactly the
++            // height we declare (360 against 360) sits on the pitch's own bucket already: the
++            // rung buys nothing in Google there and costs half a point per row in LibreOffice,
++            // which lays the declaration itself under hRule="atLeast". That is the whole of
++            // the 15 Nov regression - 26 rows x 0.5 pt = 13 pt down one page (06 Dec).
++            //
++            // The comparison is in LAID twips on both sides, not in declared ones: laidTw() is
++            // monotone but not linear, so the bucket is the only unit both heights share. The
++            // gap is 15 twips - one bucket - and exactly one, because "at least one" would
++            // re-admit every row whose declaration is two buckets over the pitch, which is a
++            // row the pitch does not bind and the rung cannot reach.
++            boolean rungOneBucketOver = pitchTwHere > 0
++                    && laidTw(rowHeightTw) - laidTw(pitchTwHere) == 15;
++            if (pitchBinds && footRoom && rungOneBucketOver
++                    && rowHeightTw > ROW_RUNG_UNDER_TW) rowHeightTw -= ROW_RUNG_UNDER_TW;
+             // BOUND THE CUMULATIVE ROW EXCESS - DO NOT SHIFT IT.
+             //
+             // A table whose declared heights alternate between two rungs lays every tall row a
