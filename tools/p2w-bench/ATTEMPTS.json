@@ -559,7 +559,7 @@
   "status": "OPEN"
  },
  "t07_symbol_counts": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -573,16 +573,32 @@
     "outcome": "lead",
     "reason": "TeX CM faces: source side cannot name CMEX10 0x70 (radical). Table built and measured, no document moved, patch reverted",
     "total": null
+   },
+   {
+    "at": "2026-12-06 15:38",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "txt: drawn marks landed - a tick is a stroked path, one X per ticked box; t12 carve-out me"
+    },
+    "completed": 3,
+    "moved": 9,
+    "outcome": "kept",
+    "reason": "txt leg re-measured on the tree's own engine: the store was 4.4h old and mixed engines, and the rows were stale. 9 documents better, 0 worse, 3 now clean (eq-display-02, script-devanagari-heavy-08, sc",
+    "total": 244
    }
   ],
   "last": null,
   "last_engine": "8c2eef47",
+  "last_moved": 9,
+  "last_total": 244,
   "outcomes": [
-   "lead"
+   "lead",
+   "kept"
   ],
-  "reason": "TeX CM faces: source side cannot name CMEX10 0x70 (radical). Table built and measured, no document moved, patch reverted",
+  "reason": "txt leg re-measured on the tree's own engine: the store was 4.4h old and mixed engines, and the rows were stale. 9 documents better, 0 worse, 3 now clean (eq-display-02, script-devanagari-heavy-08, script-gujarati-04). No engine change: the improvements are work already committed but never re-measured.",
   "reasons": [
-   "TeX CM faces: source side cannot name CMEX10 0x70 (radical). Table built and measured, no document moved, patch reverted"
+   "TeX CM faces: source side cannot name CMEX10 0x70 (radical). Table built and measured, no document moved, patch reverted",
+   "txt leg re-measured on the tree's own engine: the store was 4.4h old and mixed engines, and the rows were stale. 9 documents better, 0 worse, 3 now clean (eq-display-02, script-devanagari-heavy-08, script-gujarati-04). No engine change: the improvements are work already committed but never re-measured."
   ],
   "requeues": 0,
   "status": "OPEN"

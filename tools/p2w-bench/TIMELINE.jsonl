@@ -7881,3 +7881,44 @@
 {"t": 1796550186.2278447, "ist": "15:13:06", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796550186.592958, "ist": "15:13:06", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796550226.825849, "ist": "15:13:46", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796550680.9205015, "ist": "15:21:20", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796550729.2301419, "ist": "15:22:09", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796550732.145888, "ist": "15:22:12", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796550734.6101642, "ist": "15:22:14", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796550856.7222571, "ist": "15:24:16", "ev": "beat", "d": "corpus-slice: 10 of 160 converted"}
+{"t": 1796550865.821353, "ist": "15:24:25", "ev": "beat", "d": "corpus-slice: 20 of 160 converted"}
+{"t": 1796550893.727743, "ist": "15:24:53", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796550897.304822, "ist": "15:24:57", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796550898.8160887, "ist": "15:24:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796550930.091217, "ist": "15:25:30", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1796550939.9120562, "ist": "15:25:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796550945.475354, "ist": "15:25:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796550951.323327, "ist": "15:25:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796550955.9750135, "ist": "15:25:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796550960.1906343, "ist": "15:26:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796550968.6092985, "ist": "15:26:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796550973.1593728, "ist": "15:26:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796550977.619147, "ist": "15:26:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796550982.3679304, "ist": "15:26:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796550988.0280983, "ist": "15:26:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796550994.4899652, "ist": "15:26:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796551038.8602593, "ist": "15:27:18", "ev": "beat", "d": "relay: finishing pod-prep (engine compile) before measuring"}
+{"t": 1796551110.6783047, "ist": "15:28:30", "ev": "beat", "d": "corpus-slice: 10 of 110 converted"}
+{"t": 1796551161.4262183, "ist": "15:29:21", "ev": "beat", "d": "corpus-slice: 20 of 110 converted"}
+{"t": 1796551165.373151, "ist": "15:29:25", "ev": "beat", "d": "corpus-slice: 30 of 110 converted"}
+{"t": 1796551269.6266181, "ist": "15:31:09", "ev": "beat", "d": "corpus-slice: 40 of 110 converted"}
+{"t": 1796551270.6360936, "ist": "15:31:10", "ev": "beat", "d": "corpus-slice: 50 of 110 converted"}
+{"t": 1796551271.5435605, "ist": "15:31:11", "ev": "beat", "d": "corpus-slice: 60 of 110 converted"}
+{"t": 1796551272.917116, "ist": "15:31:12", "ev": "beat", "d": "corpus-slice: 70 of 110 converted"}
+{"t": 1796551274.0283961, "ist": "15:31:14", "ev": "beat", "d": "corpus-slice: 80 of 110 converted"}
+{"t": 1796551275.1300902, "ist": "15:31:15", "ev": "beat", "d": "corpus-slice: 90 of 110 converted"}
+{"t": 1796551275.9503264, "ist": "15:31:15", "ev": "beat", "d": "corpus-slice: 100 of 110 converted"}
+{"t": 1796551285.5695333, "ist": "15:31:25", "ev": "beat", "d": "corpus-slice: 110 of 110 converted"}
+{"t": 1796551316.0211015, "ist": "15:31:56", "ev": "beat", "d": "txt: reading the column-reorder patch and its guard before applying"}
+{"t": 1796551326.3310454, "ist": "15:32:06", "ev": "beat", "d": "txt: applying the signature-block-fixed reorder patch, then building"}
+{"t": 1796551338.3979857, "ist": "15:32:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796551358.0514917, "ist": "15:32:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796551366.7655668, "ist": "15:32:46", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796551376.3570828, "ist": "15:32:56", "ev": "beat", "d": "txt: measuring t07_symbol_counts on the four scan-* documents"}
+{"t": 1796551397.36436, "ist": "15:33:17", "ev": "beat", "d": "txt: refreshing RANKING-TXT on the fresh corpus (rows are stale - 4 scans pass now)"}
+{"t": 1796551690.159438, "ist": "15:38:10", "ev": "beat", "d": "attempt.py: recording an attempt"}
