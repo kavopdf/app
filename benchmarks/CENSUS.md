@@ -15,7 +15,7 @@ that cannot work.
 | rules-not-tables | 3 | 60.6% | checkbox-acroform-08 59.4%@5 p1 |
 | text-missing | 15 | 89.6% | eq-matrix-05 25.8%@5 p1 |
 | annotations-present | 1 | 51.2% | 600_reviewed_invoice_with_annotati 51.2%@5 p1 |
-| none-identified | 116 | 1542.8% | 041122-Account_Opening_Form 98.7%@5 p9 |
+| none-identified | 116 | 1542.2% | 041122-Account_Opening_Form 98.7%@5 p9 |
 
 ## Where the ink went, in points
 
@@ -69,7 +69,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 |---|---|---|---|---|---|---|---|---|
 | checkbox-acroform-08 | 59.42 | 1 | 0 | 0 | 635 | 631 | 48 | 0 |
 | checkbox-ticked-06 | 1.02 | 1 | 0 | 0 | 632 | 625 | 30 | 0 |
-| 391_survey_questionnaire_grid | 0.11 | 1 | 0 | 0 | 556 | 546 | 81 | 0 |
+| 391_survey_questionnaire_grid | 0.11 | 1 | 0 | 0 | 556 | 892 | 81 | 0 |
 
 ## text-missing (15 documents)
 

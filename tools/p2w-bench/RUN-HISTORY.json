@@ -1,31 +1,5 @@
 [
  {
-  "agents": [
-   "60_tright-edge verdict-01",
-   "18_done-check census-01"
-  ],
-  "attempts": 6,
-  "class": "60_text_column_right_edge",
-  "counted": [
-   [
-    "60_text_column_right_edge",
-    3
-   ],
-   [
-    "60_text_column_right_edge",
-    5
-   ]
-  ],
-  "docs_improved": 8,
-  "ended": "(never)",
-  "ended_ts": null,
-  "kept": 2,
-  "started": "08:48",
-  "started_ts": 1796354334.0184188,
-  "window_for_claim": 1796354334.0184188,
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "started": "09:59",
   "started_ts": 1796358565.6889703,
   "ended": "(never)",
@@ -860,6 +834,18 @@
   "started_ts": 1796566924.932123,
   "ended": "(never)",
   "ended_ts": 1796566928.963873,
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat"
+ },
+ {
+  "started": "21:58",
+  "started_ts": 1796574537.6817536,
+  "ended": "(never)",
+  "ended_ts": 1796574540.6046937,
   "attempts": 0,
   "kept": 0,
   "agents": [],

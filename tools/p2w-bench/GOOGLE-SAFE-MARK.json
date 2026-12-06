@@ -1,7 +1,7 @@
 {
  "at": "recorded by google_safe.py --mark",
  "corpus_docs": 244,
- "engine": "ebbffd9f8191d9ca",
+ "engine": "00af61aaa2cdc786",
  "carriers": {
   "w:drawing": 228,
   "wp:anchor": 228,
@@ -13,7 +13,7 @@
  "totals": {
   "w:drawing": 14034,
   "wp:anchor": 14034,
-  "w:before-any": 23096,
+  "w:before-any": 23167,
   "w:before-first-para": 231,
   "w:before-after-pagebreak": 357,
   "w:spacing-letter": 406
@@ -40,7 +40,7 @@
   "041122-Account_Opening_Form": {
    "w:drawing": 2653,
    "wp:anchor": 2653,
-   "w:before-any": 1272,
+   "w:before-any": 1451,
    "w:before-after-pagebreak": 7,
    "w:before-first-para": 1
   },
@@ -232,7 +232,7 @@
   "305_vaccination_certificate": {
    "w:drawing": 276,
    "wp:anchor": 276,
-   "w:before-any": 83,
+   "w:before-any": 130,
    "w:before-first-para": 1
   },
   "306_clinical_protocol_synopsis": {
@@ -326,7 +326,7 @@
   "323_credit_card_statement": {
    "w:drawing": 111,
    "wp:anchor": 111,
-   "w:before-any": 82,
+   "w:before-any": 93,
    "w:before-first-para": 1
   },
   "324_loan_amortisation_schedule": {
@@ -512,7 +512,7 @@
   "371_experience_certificate": {
    "w:drawing": 32,
    "wp:anchor": 32,
-   "w:before-any": 45,
+   "w:before-any": 73,
    "w:before-first-para": 1
   },
   "372_timesheet_grid": {
@@ -836,7 +836,7 @@
   "60_page_border": {
    "w:drawing": 62,
    "wp:anchor": 62,
-   "w:before-any": 63,
+   "w:before-any": 109,
    "w:before-first-para": 1
   },
   "61_two_col_abstract_spanning": {
@@ -866,7 +866,7 @@
   "65_two_col_full_width_figure_caption": {
    "w:drawing": 74,
    "wp:anchor": 74,
-   "w:before-any": 47,
+   "w:before-any": 71,
    "w:before-first-para": 1
   },
   "66_two_col_footnotes_bottom": {
@@ -890,7 +890,7 @@
   "69_two_col_legal_numbered_clauses": {
    "w:drawing": 39,
    "wp:anchor": 39,
-   "w:before-any": 49,
+   "w:before-any": 84,
    "w:before-first-para": 1
   },
   "70_magazine_drop_cap_photo_caption": {
@@ -958,14 +958,14 @@
   "Account_Opening_Form_Fillable_filled": {
    "w:drawing": 2653,
    "wp:anchor": 2653,
-   "w:before-any": 1281,
+   "w:before-any": 1460,
    "w:before-after-pagebreak": 7
   },
   "Prakashan_Print_Fidelity_Handbook": {
    "w:drawing": 502,
    "wp:anchor": 502,
    "w:spacing-letter": 88,
-   "w:before-any": 1273,
+   "w:before-any": 905,
    "w:before-after-pagebreak": 9,
    "w:before-first-para": 1
   },
@@ -973,7 +973,7 @@
    "w:drawing": 52,
    "wp:anchor": 52,
    "w:spacing-letter": 50,
-   "w:before-any": 189,
+   "w:before-any": 139,
    "w:before-after-pagebreak": 1,
    "w:before-first-para": 1
   },
@@ -986,7 +986,7 @@
   "admit-card": {
    "w:drawing": 14,
    "wp:anchor": 14,
-   "w:before-any": 82,
+   "w:before-any": 85,
    "w:before-first-para": 1
   },
   "annual-review-2col-uneven-columns": {
@@ -1073,7 +1073,7 @@
   "delivery-challan": {
    "w:drawing": 11,
    "wp:anchor": 11,
-   "w:before-any": 82,
+   "w:before-any": 80,
    "w:before-first-para": 1
   },
   "electricity-bill": {
@@ -1086,7 +1086,7 @@
    "w:drawing": 12,
    "wp:anchor": 12,
    "w:spacing-letter": 11,
-   "w:before-any": 45,
+   "w:before-any": 50,
    "w:before-first-para": 1
   },
   "eq-fraction-03": {
@@ -1099,7 +1099,7 @@
    "w:drawing": 15,
    "wp:anchor": 15,
    "w:spacing-letter": 2,
-   "w:before-any": 42,
+   "w:before-any": 33,
    "w:before-first-para": 1
   },
   "eq-integral-04": {
@@ -1113,7 +1113,7 @@
    "w:drawing": 36,
    "wp:anchor": 36,
    "w:spacing-letter": 1,
-   "w:before-any": 172,
+   "w:before-any": 204,
    "w:before-first-para": 1
   },
   "eq-mixed-06": {
@@ -1145,7 +1145,7 @@
   "gst-invoice-horizontal-rules-only": {
    "w:drawing": 21,
    "wp:anchor": 21,
-   "w:before-any": 38,
+   "w:before-any": 34,
    "w:before-first-para": 1
   },
   "gst-invoice-multipage-item-table": {
@@ -1223,7 +1223,7 @@
   "legal-lineno-table-04": {
    "w:drawing": 42,
    "wp:anchor": 42,
-   "w:before-any": 80,
+   "w:before-any": 57,
    "w:before-first-para": 1
   },
   "legal-pleading-us-01": {
@@ -1283,7 +1283,7 @@
    "w:drawing": 6,
    "wp:anchor": 6,
    "w:spacing-letter": 20,
-   "w:before-any": 62,
+   "w:before-any": 63,
    "w:before-first-para": 1
   },
   "one-page-rotated-180-degrees": {
@@ -1303,7 +1303,7 @@
    "w:drawing": 65,
    "wp:anchor": 65,
    "w:spacing-letter": 22,
-   "w:before-any": 130,
+   "w:before-any": 69,
    "w:before-first-para": 1
   },
   "price-list-2col-dense-right-aligned": {
@@ -1327,7 +1327,7 @@
   "property-tax-receipt": {
    "w:drawing": 10,
    "wp:anchor": 10,
-   "w:before-any": 117,
+   "w:before-any": 115,
    "w:before-first-para": 1
   },
   "purchase-order": {
@@ -1490,12 +1490,12 @@
   }
  },
  "rebase": {
-  "reason": "recorded 20:02 UTC at b27469b4 over a corpus that still held documents from the engine before this one: there is NO engine commit between b27469b4 and HEAD, and the engine in the tree emits w:before-any 130 on policy-2col-spanning-section-heading twice running from the same PDF with a byte-identical word/document.xml (117,641 bytes), while the mark held 69. 56a8a910 measured the same mixed store on the score table (63 of 243 rows on the previous engine's key). The five rises are that, not a diff. Mark now carries its engine.",
-  "at": "2026-12-05T22:57:35",
+  "reason": "the mark's per-document w:before-any came from a corpus that no longer matches the engine: measured 06 Dec by rebuilding HEAD's DocxWriter (engine ebbffd9f, the mark's own engine) and re-converting six documents, HEAD emits 69_two_col 84, Account_Opening_Form_Fillable_filled 1460, admit-card 85, eq-display-02 50, eq-matrix-05 204, newspaper-2col 63 - byte-identical to the patched tree, so the rises are not the diff's. The mark's 49/1281/82/45/172/62 cannot have been produced by engine ebbffd9f on these PDFs; it is the mixed-store artefact the mark already documents twice. Re-recorded over a corpus converted entirely on 00af61aaa2cdc786 (244 documents, one engine).",
+  "at": "2026-12-06T17:28:32",
   "replaced_totals": {
    "w:drawing": 14034,
    "wp:anchor": 14034,
-   "w:before-any": 23185,
+   "w:before-any": 23096,
    "w:before-first-para": 231,
    "w:before-after-pagebreak": 357,
    "w:spacing-letter": 406
