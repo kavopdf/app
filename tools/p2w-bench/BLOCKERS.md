@@ -1441,3 +1441,44 @@ now been written from live data. Nothing is edited in a past row.
 
 **What would overturn this entry.** A pass that finds `cron` in its tool list, or a stopped stage in
 `health.py --stalled`.
+
+## 2026-12-06 09:07 IST watchdog - nothing stopped, cron tool still absent
+
+Nothing is stopped. `health.py --stalled` exits 0: measure-google done (244 of 244, 19.9 h), matrix done
+(244 of 244, 243 on the engine in the tree, 2.5 h), classify superseded (14.9 h), fix moving (6 attempts
+in 3 h, 0.7 h), txt moving (231 clean, 13 failing, 6.8 h). `round.py --phase` is `fix`, round 1 of 3, 178
+open classes. No stage to move, so nothing was paused, recreated or released.
+
+**No `cron` tool on this watchdog, fourth pass in a row.** The tool list this run was given has no cron
+operation and `tool_search` for cron list/create/pause/resume returns nothing, so
+`cron(action="list")` cannot be called. No cron was listed, paused, resumed, deleted or created this
+pass, and none is claimed to have been. The calls that would be made, with the ids read from the
+HEALTH-BRIEF table, stand as recorded in the 2026-12-06 00:06 entry:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10
+    cron(action="runs", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")   # gverify :20
+
+The consequence is unchanged: a cron that is enabled but not firing, or one left paused, is invisible to
+`health.py` and cannot be repaired from this agent. This is a missing tool, not a decision for a person.
+
+**What was checked that needs no cron tool:**
+
+* `round.py --reopen` not applicable - the phase is `fix`, not done with documents still failing.
+* No slot held by a dead run. The previous fixer run ended 08:24 IST (RUN.json `ended_ts`) and did not
+  release the slot, but a fresh claim landed at 08:51 IST (`fixer_started`), which is the :50 fixer on
+  its normal grid. The last beat is 08:22 IST, under the 45-minute `CLAIM_STALE_MIN["fixer"]` window, so
+  `--release-fixer --force` was not run and the slot was left to the run that holds it.
+* `progress.py` found today's row already present and committed (`134 | 13 | 236 | 71`); nothing was
+  appended and no past row was touched.
+
+**Trend, this pass.** `.docx open` 134 -> 134 (no change, third flat row), `txt failing` 16 -> 13,
+`google` measured 236 -> 236 and `google clean` 71 -> 71. The row moved on txt, so the "running and
+producing nothing" signal does not fire. Worth watching rather than blocking: `.docx open` has not moved
+since 2026-12-05 and `google clean` not since the same row, while the fixer has spent 6 attempts in the
+last 3 h on `04_chars_missing` and `18_displacement`. If a later pass finds the fix stage still `moving`
+with both of those columns flat for a full day, that is the STEP 5 case, not this one.
+
+**What would overturn this entry.** A pass that finds `cron` in its tool list, or a stopped stage in
+`health.py --stalled`.
