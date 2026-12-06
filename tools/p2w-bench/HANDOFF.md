@@ -20,7 +20,7 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 10:28 |
-| ended | 10:48 |
+| ended | 11:25 |
 | how it ended | forced |
 | plan | - |
 
@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dB-02 | 18_displacement | B | locate the emitter line that compresses an empty spacer | 15:41 | 15:35 | running |  |
-| regrA-01 | regression-bisect | A | which engine commit raised share5 on the 66 regression documents, and  | 16:37 | 16:12 | landed | FINDINGS/04DEC-REGRESSION-LIST-IS-A-LIBREOFFICE-ARTIFACT-ELECTRICITY-BILL-47-47-1446-fixer.md |
 | one-B-01 | one-check-docs | B | which single check finishes the most of the 33 documents that fail exa | 16:37 | 16:15 | landed | FINDINGS/PENDING-COUNTS-ONLY-WORK-AND-14-ROWS-CLOSED-BY-MEASUREMENT-1700-fixer.md |
 | reseA-01 | research | A | which single construct finishes the most one-check documents | 23:37 | 22:31 | running |  |
 | reseB-01 | research | B | which commit caused the worst share5 regression and is reverting it sa | 23:37 | 22:40 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | gateB-01 | gate | B | which engine produced GOOGLE-SAFE-MARK.json, and is RANKING.csv measur | 04:59 | the engine behind the mark and the table | running |  |
 | 18_dA-01 | 18_displacement | A | Does the whole-row-charge patch still move the corpus at HEAD (apply,  | 07:27 | 08:20 | running |  |
 | 18_dB-01 | 18_displacement | B | What exact procedure gives a trustworthy full-corpus fresh score store | 07:27 | 08:20 | running |  |
+| rungone-bucket predicate-01 | rung | one-bucket predicate | does laidTw(decl) - laidTw(pitch) == 15 keep the 51 and release the 20 | 11:24 | exact old/new line and every variable's assignment site | running |  |
+| rung20-worse trait-01 | rung | 20-worse trait | what distinguishes the 20 worse from the 51 better | 11:24 | counts per feature and a predicate that separates them | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `07:51` attempt 2 on 27_text_off_page -> lead (0/244 moved)
-- `07:53` attempt 3 on 27_text_off_page -> lead (0/244 moved)
 - `09:27` agent deployed: TXT-SCAN-8 / A - why 8 scan documents have 0 applicable txt checks and whether OCR closes them
 - `09:27` agent deployed: VACUOUS-PASS / A - how many scored documents pass a check that compared nothing
 - `14:27` agent deployed: 18_displacement / A - 13 documents fail ONLY 18_displacement (52.9 clean docs at stake): what single m
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `07:55` agent landed: 18_displacement / A -> (no file)
 - `07:55` attempt 1 on 04_chars_missing -> lead (0/2 moved)
 - `10:40` attempt 1 on t07_symbol_counts -> lead
+- `11:24` agent deployed: rung / one-bucket predicate - does laidTw(decl) - laidTw(pitch) == 15 keep the 51 and release the 20
+- `11:24` agent deployed: rung / 20-worse trait - what distinguishes the 20 worse from the 51 better
 
 ## Where the rest of the state lives
 

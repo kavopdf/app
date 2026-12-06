@@ -7742,3 +7742,8 @@
 {"t": 1796535876.8585322, "ist": "11:14:36", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 188 converted"}
 {"t": 1796535879.663291, "ist": "11:14:39", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 188 converted"}
 {"t": 1796535928.366075, "ist": "11:15:28", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 188 converted"}
+{"t": 1796536512.186853, "ist": "11:25:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796536532.3697333, "ist": "11:25:32", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1796536532.4623077, "ist": "11:25:32", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796536532.5642214, "ist": "11:25:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796536536.1774917, "ist": "11:25:36", "ev": "killed", "d": "dead claim cleared by force release"}
