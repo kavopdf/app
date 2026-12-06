@@ -26,7 +26,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries gateA-01, gateB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  221 clean of 241 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  231 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| **Self-check** | **3 disagreement(s)** - .txt age: measured 6.8 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries gateA-01, gateB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  221 clean of 241 in txt vs the stores say: ['today       71 clean of 236 scored in Google;  231 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
@@ -37,12 +37,50 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (51 still open), not a new class |
+| Working on | `-` - taken from the pending list (49 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The queue handed to this slot was one session out of date, and checking that cost the first quarter
+> of the run. Both of its first items are already in HEAD.
+>
+> **Queue item 1, the column fix, does not apply because it already landed.** `git apply --check` on
+> `FINDINGS/TXT-COLUMN-REORDER-FIXED-05DEC-agent.patch` fails at `TxtWriter.java:517`. The change is in
+> the tree at `627669db` "txt: two-column reorder, with a third-column guard (landed)", and all five
+> parts are present: gutter needs lines on both sides, the 10% gap threshold, G547's modal edge, G566's
+> prose test, the `rightLines < 10` floor. The fuller 184-line version was measured across the corpus
+> on 05 Dec and refused - 0 improved, 10 regressed (`ATTEMPTS.json`, 21:30). Re-measured today by
+> converting both target documents at HEAD: journal-2col-with-footnotes gives 9,0,9,9,9,0,9,9,9,9,9,9
+> and 66_two_col_footnotes_bottom gives 10,10,0,0,10,0,10,10,10,10. No 57 anywhere.
+>
+> **Queue item 3, the drawn marks, already landed too.** `8c2eef47`. Re-measured, not assumed:
+> `391_survey_questionnaire_grid` writes 8 `X`, one per ticked box, each on its own row and in its own
+> answer column, 8 answers out of 24 boxes.
+>
+> So the run took the largest open structure bucket instead: **t15_page_width, 22 of the 33 failing
+> documents** (`t16_columns` 7, `t17_token_split` 5, `t18_structure` 2).
+>
+> **Attempt 1 - bound the paragraph line at the page width, wrapping exactly as `appendTable` already
+> does.** Built, converted all 22. t15 fixed 17 of 22, none newly failing. Refused on row integrity:
+> `rows_intact` fell on 6 of 8 sampled documents - journal 44->40 of 57, 59_landscape 28->19 of 28,
+> 18_centred 22->13 of 22, 312 46->39 of 49, Prakashan 381->356 of 471. Wrapping an over-wide row
+> splits it, and rows_intact is the metric this leg is charged on.
+>
+> **Attempt 2, a different mechanism - never split a line, bound only the indent.** `appendPara` clamps
+> `pad` to `PAGE_COLS - len` before the row test, so the text never moves and no line is split. t15
+> fixed 7, none newly failing, `rows_intact` identical on 10 of 10. Refused on cell placement:
+> `364_event_ticket` pushed 0->10 and pushed_bad 0->5, reproduced twice against an unchanged before.
+> One document worse on a check is still worse. Tree reverted clean; both attempts are recorded in
+> `ATTEMPTS.json` under `TXT_PAGE_WIDTH`.
+>
+> **What the two attempts prove, which is the point of spending them.** The remaining 15 are not an
+> overflow, they are a ruler disagreement. `documentCharWidth` returns the 1.0 pt floor for OCR
+> documents: the entire model of `041122-Account_Opening_Form` carries one font size, 2 pt, so a 595 pt
+> page becomes 596 columns, line 668 is 596 characters and its first 400 are spaces - MAX_INDENT
+> saturating, not a position. No per-line bound can see an overflow the ruler says is not there. The
+> fix is upstream in the size the model reports for OCR text, and it moves the .docx too, so it is not
+> a `.txt`-leg change and it was not attempted here.
 
 ### The run before this one said
 
@@ -92,11 +130,13 @@
 > and four documents the mixed table had as unchanged are better. The 84 regressions are real at this
 > engine, and `table-with-no-header-row` (+45.97) is still the worst of them.
 
+Accounts share 10% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5.4 h ago** |
+| Measured | **6.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **231** (94.7%) |
 | Failing at least one check | **13** |
