@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**07 Dec 2026 · slot 01:29 → running IST · 58 min**
+**07 Dec 2026 · slot 01:29 → running IST · 59 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -91,7 +91,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 01:29 → running · 58 min |
+| Slot window | 01:29 → running · 59 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 12 |
 | Silences over 2 min | 0 |

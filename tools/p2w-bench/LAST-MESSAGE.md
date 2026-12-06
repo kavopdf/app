@@ -160,3 +160,11 @@ the size class collapsing from 35 shapes to 26 - the outline re-drawn with fewer
 source box standing in its own place, so the acquittal changes nothing and is reverted. Answer to that
 finding's own closing question: negative, the patch is still worth 0 documents.
 `FINDINGS/59-SHAPE-ANCHOR-THE-ONE-CHECK-DOCUMENT-IS-NOT-THE-BOX-IN-PLACE-CLASS-07DEC-relay.md`.
+
+## Sub-agents: none deployed, and that is a gap in this run
+
+The brief asks for a pair in the first ten minutes. This run spent them on the claim, which took three
+attempts: the heartbeat's push was rejected because origin had moved, the fallback rebase conflicted on
+`ROUND.json`, and the slot was only real on origin at 01:29 after a reset onto origin's head. By then the
+patch in hand had priority under the first rule, and the two attempts below used the slot. That is an
+explanation, not a defence - sub-agents on the findings above would have been free.
