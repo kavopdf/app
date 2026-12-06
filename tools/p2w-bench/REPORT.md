@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-06 10:28
+# Fixer report - 2026-12-06 08:51
 
 ```
 # P2W Fixer - Run Report
 
-**06 Dec 2026 · slot 10:28 → running IST · 12 min**
+**06 Dec 2026 · slot 08:51 → 11:25 IST · 2h 34m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -26,8 +26,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 2 vs ATTEMPTS.json history 1 |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - attempts: RUN.json counter 0 vs ATTEMPTS.json history 1; subagents: 2 deployed vs no FINDINGS filename carries rungone-bucket p, rung20-worse tra - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -37,8 +37,8 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `t07_symbol_counts` - taken from the pending list (50 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `t07_symbol_counts` by hand instead |
+| Working on | `-` - taken from the pending list (49 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
@@ -47,6 +47,47 @@
 | 10:40 | **lead** | 0/None | TeX CM faces: source side cannot name CMEX10 0x70 (radical). Table built and measured, no document moved, patch reverted |
 
 ## Why nothing moved, in this run's own words
+
+> **The 15 Nov regression has a cause, and it is one constant - but the fix it wants is a trade, not a win, so it was not landed.**
+>
+> The baseline was reproduced before anything was blamed on it. The engine at `b9919e00` (16 Nov, the
+> last commit before the reference) was compiled in a worktree and converted `table-with-no-header-row`.
+> Scored with p2w.py's own `render()` and `position()` on this pod, today's LibreOffice: share1 18.47,
+> share5 **0.61**, median **0.96**, max **11.52** - the baseline CSV to the digit. The 84-document rise is
+> a real engine regression, not a pod or renderer difference; that hypothesis is refuted, not argued.
+>
+> The two .docx files then name the mechanism. 26 rows of that one table differ and nothing else that
+> carries height: baseline `w:trHeight w:val="360" hRule="atLeast"`, HEAD `350` - exactly 10 twips,
+> 0.5 pt, per row, and 26 rows of it is the measured median 4.80 pt at mid-table and 16.80 pt at the foot.
+> The line is `DocxWriter.java:6750`, `rowHeightTw -= ROW_RUNG_UNDER_TW` with `ROW_RUNG_UNDER_TW = 10`,
+> added 27 Nov to land a row on GOOGLE's pixel staircase. LibreOffice does not lay that staircase: under
+> `hRule="atLeast"` it lays the declaration, so the rung is a straight loss per pitch-bound row.
+>
+> The corpus measurement: `ROW_RUNG_UNDER_TW 10 -> 0`, 244 converted, 239 scored on engine
+> `9e0ba1d810b72de6`, every document scored on both engines with the same instrument. **51 better, 166
+> same, 20 worse, mean share5 6.55 -> 4.28.** The eight worst regressions come back to or below their
+> 15 Nov value - table-with-no-header-row 46.58 -> **0.61**, boq 41.48 -> 0.63, very-long-single-column
+> 38.84 -> 2.36, balance-sheet 36.69 -> 0.21, electricity-bill 36.78 -> 1.33, salary-slip 35.15 -> 0.73,
+> table-across-page-break 33.52 -> 0.53, mutual-fund 27.80 -> 0.21.
+>
+> It was not landed because 20 documents got worse and three badly: `71_invoice_space_aligned_no_rules`
+> 14.32 -> 26.99, `03_stamp_vertical_90deg` 23.28 -> 34.38, `table-inside-two-column-page` 30.72 -> 35.87.
+> The rung is a Google-side correction and share5 is a LibreOffice number, so this trades a large
+> LibreOffice gain against an unmeasured Google effect on those 20 - the mistake the brief records by name.
+> The next attempt is written down: take the rung only where the declaration is one pixel over the page's
+> own pitch (the condition it was built for), then measure those three in Google.
+> `FINDINGS/ROW-RUNG-IS-THE-15NOV-REGRESSION-06DEC-fixer.md` and
+> `FINDINGS/ROW-RUNG-ZERO-CORPUS-DIFF-06DEC-fixer.csv` (239 rows).
+>
+> Two more things were measured rather than assumed. The prompt's queue is stale: the column fix
+> (`627669db`) and the drawn marks (`8c2eef47`) are already in HEAD, verified live at
+> `TxtWriter.java:769-910` - journal-2col 6.31, 66_two_col 2.92, 361_catalogue 0.00. And 4 documents
+> cannot be scored at all (`041122-Account_Opening_Form`, its fillable twin, `Prakashan_Print_Fidelity_Handbook`,
+> `324_loan_amortisation_schedule`) with **identical rendered page counts on HEAD and on the patched
+> engine** - a pre-existing page-count mismatch that makes `rank.py` refuse at 239/243, which is why the
+> gate's third leg cannot be earned on HEAD either. That is the first thing the next run should take.
+
+### The run before this one said
 
 > > One attempt, measured, reverted - and the measurement is the run's product.
 >
@@ -85,9 +126,8 @@
 > first; nothing was committed that needed them to say no. The `.txt` store was re-scored for 20
 > documents by `txt_rank.py`'s rotation during the slot and reads 244 scored, 231 clean, 13 failing
 > before and after - no verdict moved.
-
-### The run before this one said
-
+>
+>
 > Two attempts, both measured, both refused - and each refusal is a fact the next run can use.
 >
 > **The whole-row charge was the run's real shot, and it was paid for.** The relay had proved it on 12
@@ -144,13 +184,13 @@
 >
 > Accounts share 13% of their significant words - a different account (the cut is 50%).
 
-Accounts share 19% of their significant words - a different account (the cut is 50%).
+Accounts share 16% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **6 min ago** |
+| Measured | **51 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **231** (94.7%) |
 | Failing at least one check | **13** |
@@ -159,17 +199,20 @@ Accounts share 19% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `rungone-bucket predicate-01` | does laidTw(decl) - laidTw(pitch) == 15 keep the 51  | 11:24 | - | - |
+| `rung20-worse trait-01` | what distinguishes the 20 worse from the 51 better | 11:24 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 10:28 → running · 12 min |
+| Slot window | 08:51 → 11:25 · 2h 34m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 22 |
-| Longest silence | **6.5 min** — from 10:28:25, after `gaps.py: reading the timeline` |
-| Silences over 2 min | 2 |
+| Tool beats | 55 |
+| Longest silence | **54.8 min** — from 09:28:27, after `baseline claimed the slot` |
+| Silences over 2 min | 8 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -177,15 +220,17 @@ Accounts share 19% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `###########` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `#` |
+| build - compiling the engine | **8 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 53m** | `###################` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **1 min** | `##` |
+| other - not attributed to a tool | **1 min** | `#` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 - `relay: TEX_ENCODING patch in verify_txt, measuring`
 - `t07_symbol_counts -> lead`
+- `fixer released (forced)`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -198,7 +243,7 @@ The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 51 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 49 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
