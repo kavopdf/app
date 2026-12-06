@@ -879,9 +879,41 @@ def main(argv):
         # 60 documents at the ~10 s each measured on 24 Nov is about ten minutes, inside the 900 s cap.
         try:
             import subprocess as _sp
-            print("  .txt half - scoring the next 60 first, because this half cannot be cut off safely")
-            _sp.run([sys.executable, os.path.join(HERE, "txt_gate.py"), "--score", "60"],
-                    timeout=900)
+            import time as _t
+            # A FIXED 60 IS A STOPPING POINT, AND THE CORPUS IS 244.
+            #
+            # Measured 06 Dec: restamp_txt.py scored all 244 documents in 56 s, so five runs were being
+            # spent on work one run could finish. A hard-coded batch is the same mistake as a hard-coded
+            # minute count - it answers "how much is enough" with a number that was true once.
+            #
+            # This loops instead, with a time budget and a progress test. txt_gate.py --score writes the
+            # table at the end of each pass, so every completed iteration is banked and a run that is cut
+            # off keeps what it scored.
+            def _scored():
+                try:
+                    import csv as _c
+                    with open(os.path.join(HERE, "txt", "RANKING-TXT.csv"), encoding="utf-8") as _f:
+                        _rows = list(_c.DictReader(_f))
+                    _ok = sum(1 for _r in _rows if str(_r.get("failed") or "0").strip() not in ("", "-"))
+                    return len(_rows), _ok
+                except Exception:
+                    return 0, 0
+
+            _total, _done = _scored()
+            _t0 = _t.time()
+            _passes = 0
+            _budget = 700.0          # inside the 900 s call, leaving room for plan() after it
+            while _t.time() - _t0 < _budget:
+                _sp.run([sys.executable, os.path.join(HERE, "txt_gate.py"), "--score", "60"],
+                        timeout=300, capture_output=True, text=True)
+                _passes += 1
+                _new_total, _new_done = _scored()
+                if _new_total >= 244 or _new_done <= _done:
+                    _total, _done = _new_total, _new_done
+                    break
+                _total, _done = _new_total, _new_done
+            print("  .txt half - %d pass(es) in %.0f s, %d of %d rows scored"
+                  % (_passes, _t.time() - _t0, _done, _total))
             print("")
         except Exception as _e:
             print("  .txt scoring did not run: %s" % _e)

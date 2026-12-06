@@ -6,7 +6,7 @@
  "docx_rank_sha": "bea692dd8f00d803",
  "at": "2026-12-06 17:34",
  "docx_moved_during_txt": false,
- "engine": "c295f654cd5a9ed3",
+ "engine": "7f9d7511758abe28",
  "not_measured": 0,
  "note": "counted from RANKING-TXT.csv: 244 rows, 0 zero-applicable (not_measured), 231 clean, 13 failing. Written by restamp_txt.py --apply; a document whose applicable count is 0 is not counted clean, because failed==0 is true when nothing ran."
 }
