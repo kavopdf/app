@@ -7922,3 +7922,11 @@
 {"t": 1796551376.3570828, "ist": "15:32:56", "ev": "beat", "d": "txt: measuring t07_symbol_counts on the four scan-* documents"}
 {"t": 1796551397.36436, "ist": "15:33:17", "ev": "beat", "d": "txt: refreshing RANKING-TXT on the fresh corpus (rows are stale - 4 scans pass now)"}
 {"t": 1796551690.159438, "ist": "15:38:10", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796551701.3298888, "ist": "15:38:21", "ev": "attempt", "d": "t07_symbol_counts -> kept"}
+{"t": 1796551701.46103, "ist": "15:38:21", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796551701.5837243, "ist": "15:38:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796551705.7451627, "ist": "15:38:25", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796551752.7734716, "ist": "15:39:12", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796551760.0337136, "ist": "15:39:20", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796551785.65346, "ist": "15:39:45", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796551792.544289, "ist": "15:39:52", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

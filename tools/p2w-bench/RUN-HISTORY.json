@@ -1,17 +1,5 @@
 [
  {
-  "started": "02:17",
-  "started_ts": 1796330845.8813598,
-  "ended": "(never)",
-  "ended_ts": 1796330849.0814993,
-  "attempts": 0,
-  "kept": 0,
-  "agents": [],
-  "docs_improved": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat"
- },
- {
   "agents": [
    "18_deng-01",
    "18_dcensus-02"
@@ -868,5 +856,17 @@
   "started": "14:31",
   "started_ts": 1796547706.8834386,
   "ended_how": "killed - slot cleared by a force release"
+ },
+ {
+  "started": "15:23",
+  "started_ts": 1796550790.723343,
+  "ended": "(never)",
+  "ended_ts": 1796550894.810266,
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat"
  }
 ]

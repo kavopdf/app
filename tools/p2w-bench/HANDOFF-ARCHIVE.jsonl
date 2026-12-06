@@ -1026,3 +1026,4 @@
 {"_list": "agents", "_entry": {"id": "one-B-01", "class": "one-check-docs", "angle": "B", "question": "which single check finishes the most of the 33 documents that fail exactly one check, and whether one construct reaches them", "expected": "16:15", "deployed": "16:37", "status": "landed", "finding": "FINDINGS/PENDING-COUNTS-ONLY-WORK-AND-14-ROWS-CLOSED-BY-MEASUREMENT-1700-fixer.md", "deployed_at": "2026-12-04T16:37", "landed_at": "2026-12-04T16:37"}}
 {"_list": "notes", "_entry": {"at": "17:22", "text": "attempt 26 on t01_word_accuracy -> lead"}}
 {"_list": "notes", "_entry": {"at": "17:43", "text": "attempt 27 on t01_word_accuracy -> lead"}}
+{"_list": "notes", "_entry": {"at": "17:45", "text": "attempt 28 on t01_word_accuracy -> lead"}}
