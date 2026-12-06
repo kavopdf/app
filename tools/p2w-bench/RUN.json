@@ -1,16 +1,11 @@
 {
- "agents": [
-  "t07_aA-01",
-  "t01_aB-01"
- ],
- "attempts": 2,
- "class": "t07_symbol_counts",
- "docs_improved": 0,
- "ended": "10:48",
- "ended_ts": 1796534288.3909578,
+ "started_ts": 1796527261.7305999,
+ "started": "08:51",
+ "window_for_claim": 1796527261.7305999,
+ "ended_ts": null,
+ "ended": null,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "10:28",
- "started_ts": 1796533103.3138635
+ "agents": [],
+ "docs_improved": 0
 }

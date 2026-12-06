@@ -6,17 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot || 30 Nov 03:29 | fixer | build-engine | started |
-| 03 Dec 03:42 | fixer | build-engine | engine unchanged, compile skipped |
-| 03 Dec 03:46 | fixer | build-engine | started |
-| 03 Dec 03:46 | fixer | build-engine | engine unchanged, compile skipped |
-| 03 Dec 03:50 | fixer | build-engine | started |
-| 03 Dec 03:50 | fixer | build-engine | engine unchanged, compile skipped |
-| 03 Dec 03:58 | fixer | attempt | t12_word_invention -> kept (2/214 moved) |
-| 03 Dec 04:03 | fixer | build-engine | started |
-| 03 Dec 04:03 | fixer | build-engine | engine unchanged, compile skipped |
-| 03 Dec 04:04 | fixer | build-engine | engine built in 36s |
-| 03 Dec 04:10 | fixer | build-engine | started |
-| 03 Dec 04:10 | fixer | build-engine | engine built in 34s |
 | 03 Dec 04:56 | fixer | claim | fixer claimed the slot |
 | 03 Dec 05:11 | fixer | attempt | 00_page_count -> lead (0/? moved) |
 | 03 Dec 05:30 | fixer | claim | fixer claimed the slot |
@@ -403,6 +392,17 @@
 | 06 Dec 06:30 | fixer | build-engine | started |
 | 06 Dec 06:31 | fixer | build-engine | engine built in 40s |
 | 06 Dec 07:55 | fixer | attempt | 04_chars_missing -> lead (0/2 moved) |
-| 06 Dec 09:28 | baseline | claim | baseline claimed the slot |
-| 06 Dec 10:28 | fixer | claim | fixer claimed the slot |
-| 06 Dec 10:40 | fixer | attempt | t07_symbol_counts -> lead (0/? moved) |
+| 06 Dec 10:21 | baseline | build-engine | started |
+| 06 Dec 10:21 | baseline | build-engine | engine unchanged, compile skipped |
+| 06 Dec 10:27 | baseline | build-engine | started |
+| 06 Dec 10:27 | baseline | build-engine | engine unchanged, compile skipped |
+| 06 Dec 10:32 | baseline | build-engine | started |
+| 06 Dec 10:32 | baseline | build-engine | engine unchanged, compile skipped |
+| 06 Dec 10:36 | baseline | build-engine | started |
+| 06 Dec 10:36 | baseline | build-engine | engine unchanged, compile skipped |
+| 06 Dec 10:41 | baseline | build-engine | started |
+| 06 Dec 10:41 | baseline | build-engine | engine unchanged, compile skipped |
+| 06 Dec 10:46 | baseline | build-engine | started |
+| 06 Dec 10:46 | baseline | build-engine | engine unchanged, compile skipped |
+| 06 Dec 10:51 | baseline | build-engine | started |
+| 06 Dec 10:51 | baseline | build-engine | engine unchanged, compile skipped |
