@@ -1031,3 +1031,10 @@
 {"_list": "agents", "_entry": {"id": "reseA-01", "class": "research", "angle": "A", "question": "which single construct finishes the most one-check documents", "expected": "22:31", "deployed": "23:37", "status": "running", "finding": "", "deployed_at": "2026-12-04T23:37"}}
 {"_list": "notes", "_entry": {"at": "18:33", "text": "attempt 45 on 60_text_column_right_edge -> reverted"}}
 {"_list": "agents", "_entry": {"id": "reseB-01", "class": "research", "angle": "B", "question": "which commit caused the worst share5 regression and is reverting it safe", "expected": "22:40", "deployed": "23:37", "status": "running", "finding": "", "deployed_at": "2026-12-04T23:37"}}
+{"_list": "notes", "_entry": {"at": "18:34", "text": "attempt 243 on 18_displacement -> reverted"}}
+{"_list": "agents", "_entry": {"id": "eq-rA-01", "class": "eq-regressions", "angle": "A", "question": "root-cause the three equation regressions to a commit and method, replay the fold predicates over the source PDFs", "expected": "00:05", "deployed": "00:22", "status": "landed", "finding": "FINDINGS/TXT-TABLE-REMEASURED-ON-c14083d9-AND-THE-GATE-DEADLOCK-04DEC-fixer.md", "deployed_at": "2026-12-05T00:22", "landed_at": "2026-12-05T00:22"}}
+{"_list": "notes", "_entry": {"at": "20:13", "text": "attempt 245 on 18_displacement -> kept"}}
+{"_list": "agents", "_entry": {"id": "txt-A-01", "class": "txt-six-regressions", "angle": "A", "question": "which of the six txt rows are writer damage and which are over-strict checks", "expected": "00:35", "deployed": "00:59", "status": "landed", "finding": "FINDINGS/txt-six-regressions-verdict-191944-cc34.md", "deployed_at": "2026-12-05T00:59", "landed_at": "2026-12-05T00:59"}}
+{"_list": "notes", "_entry": {"at": "22:46", "text": "attempt 246 on 18_displacement -> lead"}}
+{"_list": "notes", "_entry": {"at": "23:35", "text": "attempt 247 on 18_displacement -> lead (1/9 moved)"}}
+{"_list": "notes", "_entry": {"at": "23:37", "text": "agent deployed: research / A - which single construct finishes the most one-check documents"}}

@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "eq-rA-01",
-   "class": "eq-regressions",
-   "angle": "A",
-   "question": "root-cause the three equation regressions to a commit and method, replay the fold predicates over the source PDFs",
-   "expected": "00:05",
-   "deployed": "00:22",
-   "status": "landed",
-   "finding": "FINDINGS/TXT-TABLE-REMEASURED-ON-c14083d9-AND-THE-GATE-DEADLOCK-04DEC-fixer.md",
-   "deployed_at": "2026-12-05T00:22",
-   "landed_at": "2026-12-05T00:22"
-  },
-  {
-   "id": "txt-A-01",
-   "class": "txt-six-regressions",
-   "angle": "A",
-   "question": "which of the six txt rows are writer damage and which are over-strict checks",
-   "expected": "00:35",
-   "deployed": "00:59",
-   "status": "landed",
-   "finding": "FINDINGS/txt-six-regressions-verdict-191944-cc34.md",
-   "deployed_at": "2026-12-05T00:59",
-   "landed_at": "2026-12-05T00:59"
-  },
-  {
    "id": "One--01",
    "class": "One-check clusters: 36 docs fail exactly one check; 18_displacement holds 25 store-wide and 16 on the current engine, the only cluster with a measured Google 42/42 (6 docs); 61_blank_not_filled needs only a re-collect; do not open 60 or 47",
    "angle": "",
@@ -244,9 +220,10 @@
    "question": "does the page-baseline arm separate the 8 fixed from the 6 broken",
    "expected": "11:36",
    "deployed": "12:05",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-06T12:05"
+   "status": "landed",
+   "finding": "FINDINGS/18-WHOLE-ROW-CHARGE-DISCRIMINATOR-IS-SLACK-SIDE-06DEC-agent.md",
+   "deployed_at": "2026-12-06T12:05",
+   "landed_at": "2026-12-06T17:40"
   },
   {
    "id": "stagA-02",
@@ -269,6 +246,30 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-06T16:21"
+  },
+  {
+   "id": "18_dA-04",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "propose a discriminator for the whole-row-charge patch from code",
+   "expected": "slack-side guard: fire tail only if rowEdge[r+1]-cellBaseY > deficitTw",
+   "deployed": "17:40",
+   "status": "landed",
+   "finding": "FINDINGS/18-WHOLE-ROW-CHARGE-DISCRIMINATOR-IS-SLACK-SIDE-06DEC-agent.md",
+   "deployed_at": "2026-12-06T17:40",
+   "landed_at": "2026-12-06T17:41"
+  },
+  {
+   "id": "ROW_B-01",
+   "class": "ROW_RUNG",
+   "angle": "B",
+   "question": "pin the engine commit that regressed very-long-single-column-table",
+   "expected": "8fb4f503 ROW_RUNG_UNDER_TW=10",
+   "deployed": "17:40",
+   "status": "landed",
+   "finding": "FINDINGS/ROW-RUNG-8FB4F503-PINNED-AS-REGRESSION-06DEC-agent.md",
+   "deployed_at": "2026-12-06T17:40",
+   "landed_at": "2026-12-06T17:41"
   }
  ],
  "context": "06 Dec 04:24 run: NO engine attempt, and that is the honest state - the gate refused every .docx commit and both refusals were instrument defects, closed this run. (1) GOOGLE-SAFE-MARK.json did not record which engine produced it; five w:before-any rises (policy-2col 69->130, legal-lineno-table-04 57->80, gst-invoice 34->38, delivery-challan 80->82, property-tax-receipt 115->117) were a corpus that still held the previous engine's documents - no engine commit since b27469b4, and the tree's engine emits 130 twice with a byte-identical document.xml. google_safe.py now writes engine_now() into the mark and --check prints ENGINE MOVED; mark re-stamped with that reason. (2) RANKING.csv was stamped 60d23885 = HEAD + the never-landed below-baseline charge patch; re-measured 243/243 on ebbffd9f, rank.py published, regress --stamp, measure_gate READY. Honest corpus vs 15 Nov: 84 worse (unchanged), 56 better (was 52), mean share5 7.6548->7.6515. NEXT RUN CAN LAND AN ENGINE CHANGE - that is the first time in two days. Do not re-measure the docx corpus unless the engine moves.",
@@ -374,29 +375,9 @@
    "plan": ""
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 50 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 58 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.",
  "next_class": "",
  "notes": [
-  {
-   "at": "18:34",
-   "text": "attempt 243 on 18_displacement -> reverted"
-  },
-  {
-   "at": "20:13",
-   "text": "attempt 245 on 18_displacement -> kept"
-  },
-  {
-   "at": "22:46",
-   "text": "attempt 246 on 18_displacement -> lead"
-  },
-  {
-   "at": "23:35",
-   "text": "attempt 247 on 18_displacement -> lead (1/9 moved)"
-  },
-  {
-   "at": "23:37",
-   "text": "agent deployed: research / A - which single construct finishes the most one-check documents"
-  },
   {
    "at": "23:37",
    "text": "agent deployed: research / B - which commit caused the worst share5 regression and is reverting it safe"
@@ -616,6 +597,26 @@
   {
    "at": "16:21",
    "text": "agent deployed: pending-audit / B - audit of all 48 pending rows: 14 closable by existing measurement, 34 genuinely "
+  },
+  {
+   "at": "17:40",
+   "text": "agent deployed: 18_displacement / A - propose a discriminator for the whole-row-charge patch from code"
+  },
+  {
+   "at": "17:40",
+   "text": "agent deployed: ROW_RUNG / B - pin the engine commit that regressed very-long-single-column-table"
+  },
+  {
+   "at": "17:40",
+   "text": "agent landed: 18_displacement / A -> FINDINGS/18-WHOLE-ROW-CHARGE-DISCRIMINATOR-IS-SLACK-SIDE-06DEC-agent.md"
+  },
+  {
+   "at": "17:41",
+   "text": "agent landed: ROW_RUNG / B -> FINDINGS/ROW-RUNG-8FB4F503-PINNED-AS-REGRESSION-06DEC-agent.md"
+  },
+  {
+   "at": "17:41",
+   "text": "agent landed: 18_dA-04 /  -> FINDINGS/18-WHOLE-ROW-CHARGE-DISCRIMINATOR-IS-SLACK-SIDE-06DEC-agent.md"
   }
  ],
  "plan": "",
