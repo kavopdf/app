@@ -1,4 +1,3 @@
-| 02 Dec 21:01 | fixer | attempt 18_displacement -> lead |
 | 02 Dec 21:13 | fixer | slot claimed - fixer running |
 | 02 Dec 21:31 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 02 Dec 21:33 | fixer | slot FORCED released - see INCIDENTS.md for why |
