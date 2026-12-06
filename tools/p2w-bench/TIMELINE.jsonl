@@ -7829,3 +7829,32 @@
 {"t": 1796547422.570097, "ist": "14:27:02", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796547422.7201426, "ist": "14:27:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796547426.5893993, "ist": "14:27:06", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1796547629.0872333, "ist": "14:30:29", "ev": "beat", "d": "corpus-slice: 10 of 76 converted"}
+{"t": 1796547680.8066828, "ist": "14:31:20", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796547683.1200507, "ist": "14:31:23", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796547684.6710954, "ist": "14:31:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796547703.6557648, "ist": "14:31:43", "ev": "beat", "d": "corpus-slice: 20 of 76 converted"}
+{"t": 1796547706.092042, "ist": "14:31:46", "ev": "beat", "d": "corpus-slice: 30 of 76 converted"}
+{"t": 1796547728.2280927, "ist": "14:32:08", "ev": "beat", "d": "pod-prep: corpus + jdk + engine build"}
+{"t": 1796547805.4541342, "ist": "14:33:25", "ev": "beat", "d": "corpus-slice: 10 of 28 converted"}
+{"t": 1796547805.647678, "ist": "14:33:25", "ev": "beat", "d": "corpus-slice: 20 of 28 converted"}
+{"t": 1796547805.8881319, "ist": "14:33:25", "ev": "beat", "d": "corpus-slice: 28 of 28 converted"}
+{"t": 1796547864.8525717, "ist": "14:34:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796547873.431158, "ist": "14:34:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796547879.965008, "ist": "14:34:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796547887.8354964, "ist": "14:34:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796547896.3423738, "ist": "14:34:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796547912.1307995, "ist": "14:35:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796547917.732112, "ist": "14:35:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796547925.5625532, "ist": "14:35:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796547931.8253639, "ist": "14:35:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796547943.5927217, "ist": "14:35:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796547968.4538748, "ist": "14:36:08", "ev": "beat", "d": "18_displacement: applying whole-row-charge patch to add the narrower guard (last-row / deficit>half rowheight)"}
+{"t": 1796547995.857667, "ist": "14:36:35", "ev": "beat", "d": "18disp: compiling engine with patch"}
+{"t": 1796548063.9127207, "ist": "14:37:43", "ev": "beat", "d": "18disp: control probe - 14 docs, unmodified patch, expecting 8 better / 6 worse"}
+{"t": 1796548357.570641, "ist": "14:42:37", "ev": "beat", "d": "18disp: control probe part 1 (6 regressed docs)"}
+{"t": 1796548566.0863755, "ist": "14:46:06", "ev": "beat", "d": "18disp: instrumenting the fire condition to find the discriminator on 6 broken vs 8 fixed"}
+{"t": 1796548655.4735577, "ist": "14:47:35", "ev": "beat", "d": "18disp: testing the last-row guard (prediction: 6 broken go to ~0 delta, wins keep their gain)"}
+{"t": 1796549002.2288375, "ist": "14:53:22", "ev": "beat", "d": "18disp: writing the finding - guard refuted, distributions identical"}
+{"t": 1796549014.573041, "ist": "14:53:34", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796549019.000505, "ist": "14:53:39", "ev": "beat", "d": "attempt.py: recording an attempt"}
