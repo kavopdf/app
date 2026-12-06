@@ -728,6 +728,7 @@ def collect():
                     continue
             _dirty_in_google.append({
                 "kind": "regression", "who": _rg["doc"],
+                "_ve": str((_g or {}).get("engine") or "")[:8],
                 "what": "share5 %.2f -> %.2f (+%.2f); Google on this engine %s/%s, failing %s"
                         % (_rg["before"], _rg["after"], _rg["delta"],
                            _passed if _passed is not None else "?",
@@ -739,12 +740,46 @@ def collect():
             continue
         _dirty_in_google.append({
             "kind": "regression", "who": _rg["doc"],
+            "_ve": str((_g or {}).get("engine") or "")[:8],
             "what": "share5 %.2f -> %.2f (+%.2f). Restore it to baseline, or prove the rise is the "
                     "baseline's error." % (_rg["before"], _rg["after"], _rg["delta"]),
             "why": "this document was better on 15 Nov - a commit since then made it worse"})
-    items.extend(_dirty_in_google)
+    # A REGRESSION READ OFF A STALE VERDICT IS NOT CONFIRMED WORK, AND IT WAS COUNTED AS THOUGH IT WERE.
+    # Every row here is "this document lost a check in Google" - but the verdict may be on an engine that
+    # is not the one in the tree. Measured 06 Dec: 236 of 244 verdicts are stamped ebbffd9f while
+    # gverify._engine_now() returns e2e92d44, so all 69 regression rows described an engine nobody is
+    # running. The tool already said so in the measure item and then counted those same rows as work a
+    # fixer can close. Fixing an engine that is not this one is not fixing.
+    #
+    # A stale row is not deleted: it is held out of the work count and named in one row below, and it
+    # returns to the work list the moment gverify re-measures it on HEAD.
+    _eng_now = ""
+    try:
+        import gverify as _gvmod2
+        _eng_now = str(_gvmod2._engine_now() or "")[:8]
+    except Exception:
+        _eng_now = ""
+    _stale_rows, _fresh_rows = [], []
+    for _row in _dirty_in_google:
+        _ve = str(_row.get("_ve") or "")
+        if _eng_now and _ve and _ve != _eng_now:
+            _stale_rows.append(_row)
+        else:
+            _fresh_rows.append(_row)
+    items.extend(_fresh_rows)
     items.extend(_clean_in_google)
     items.extend(_proxy_since)
+    if _stale_rows:
+        _stale_engines = sorted(set(str(r.get("_ve") or "?") for r in _stale_rows))
+        items.append({
+            "kind": "stale-verdict",
+            "who": "the docx regression list",
+            "what": "%d regression row(s) held out of the work count: their Google verdict is on an"
+                    " older engine than the tree (%s against %s)"
+                    % (len(_stale_rows), ", ".join(_stale_engines), _eng_now or "unknown"),
+            "why": "actionable - `python3 tools/p2w-bench/gverify.py --plan %d` re-measures them on"
+                   " this engine; until that runs, the row describes an engine that is not in the tree"
+                   % len(_stale_rows)})
 
     # 0b. THE .txt HALF'S OWN REGRESSIONS. Separate store, separate baseline, separate rows - a .txt
     #     regression and a .docx regression are fixed by different code, and one number covering both
