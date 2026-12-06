@@ -547,7 +547,7 @@
   "state": "open"
  },
  "t01_word_accuracy": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -561,18 +561,32 @@
     "outcome": "kept",
     "reason": "txt half: corpus-slice.missing() skipped EXEMPT docs, so 416_many_tiny_pages had no .txt artefact and restamp_txt --apply refused all 244 rows; converting it (10 s) let the table publish. 5 rows moved",
     "total": 244
+   },
+   {
+    "at": "2026-12-06 18:55",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "txt: drawn marks landed - a tick is a stroked path, one X per ticked box; t12 carve-out me"
+    },
+    "completed": 7,
+    "moved": 7,
+    "outcome": "kept",
+    "reason": "the t01/t03/t07 charges on the 4 scan-* and 3 hand-note-* documents were the STALE instrument, not the .txt: restamp_txt.py with the current verify_txt.py scores all 7 clean and 0 documents newly fail",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "1c39a802",
+  "last_engine": "8c2eef47",
   "last_moved": 5,
   "last_total": 244,
   "outcomes": [
+   "kept",
    "kept"
   ],
-  "reason": "txt half: corpus-slice.missing() skipped EXEMPT docs, so 416_many_tiny_pages had no .txt artefact and restamp_txt --apply refused all 244 rows; converting it (10 s) let the table publish. 5 rows moved on t01, eq-display-02 FAIL->PASS. STATE-TXT clean 229->221 (it counted the 8 applicable==0 scans as clean).",
+  "reason": "the t01/t03/t07 charges on the 4 scan-* and 3 hand-note-* documents were the STALE instrument, not the .txt: restamp_txt.py with the current verify_txt.py scores all 7 clean and 0 documents newly failing. 231/244 clean, 13 failing.",
   "reasons": [
-   "txt half: corpus-slice.missing() skipped EXEMPT docs, so 416_many_tiny_pages had no .txt artefact and restamp_txt --apply refused all 244 rows; converting it (10 s) let the table publish. 5 rows moved on t01, eq-display-02 FAIL->PASS. STATE-TXT clean 229->221 (it counted the 8 applicable==0 scans as clean)."
+   "txt half: corpus-slice.missing() skipped EXEMPT docs, so 416_many_tiny_pages had no .txt artefact and restamp_txt --apply refused all 244 rows; converting it (10 s) let the table publish. 5 rows moved on t01, eq-display-02 FAIL->PASS. STATE-TXT clean 229->221 (it counted the 8 applicable==0 scans as clean).",
+   "the t01/t03/t07 charges on the 4 scan-* and 3 hand-note-* documents were the STALE instrument, not the .txt: restamp_txt.py with the current verify_txt.py scores all 7 clean and 0 documents newly failing. 231/244 clean, 13 failing."
   ],
   "requeues": 0,
   "status": "OPEN"
