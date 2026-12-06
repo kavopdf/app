@@ -154,11 +154,33 @@ def t17_token_split(pages, lines):
     v3 keeps the baseline idea but only counts a line that cannot be a line of its own: one
     whose visible content is delimiters and nothing else ('/', '|', '-', ':'). No page draws a
     line whose only content is a slash; such a line is always a fragment of the one above it.
+
+    v4 - "no page draws a line whose only content is a slash" WAS FALSE FOR DASHES, measured.
+    A page does draw a dash rule as its own baseline, and the .txt is then right to write it:
+      392_statistical_console_output  the page draws '---' alone at y=227.0 (1 word) - the R
+                                      console's summary separator
+      71_invoice_space_aligned_no_rules  the page draws '----------------------------------------'
+                                      alone at y=165.0 and y=360.0 - two fill-in rules
+    v3 failed both, so a genuine line was scored as a cut token on 3 of the 6 failing documents.
+    The test is now the one the docstring always wanted: the line is a fragment only when the page
+    does NOT draw that string on a baseline of its own. 77_arabic_rtl_document still fails, because
+    there the page draws '/' on the SAME baseline as 'رقم' 'الفاتورة' ':' '2025' '0884' 'ME/INV/'.
     """
+    genuine = set()
+    for _w, words in pages:
+        by_base = {}
+        for w in words:
+            by_base.setdefault(round(w[3], 0), []).append(w[4])
+        for items in by_base.values():
+            txt = ' '.join(items).strip()
+            if txt and not any(c.isalnum() for c in txt) and any(c in txt for c in '/|\\-:'):
+                genuine.add(txt)
     bad = []
     for i, l in enumerate(lines):
         t = l.strip()
         if not t:
+            continue
+        if t in genuine:
             continue
         if not any(c.isalnum() for c in t) and any(c in t for c in '/|\\-:'):
             bad.append('line %d is %r' % (i + 1, t[:12]))
