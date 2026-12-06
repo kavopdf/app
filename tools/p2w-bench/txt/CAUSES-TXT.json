@@ -479,7 +479,7 @@
   "failed_ids": []
  },
  "34_monospace_document": {
-  "applicable": 9,
+  "applicable": 8,
   "baseline_failed": 0,
   "cause": "clean",
   "failed": 0,
@@ -605,7 +605,7 @@
   "failed_ids": []
  },
  "375_attendance_register": {
-  "applicable": 7,
+  "applicable": 6,
   "baseline_failed": 0,
   "cause": "clean",
   "failed": 0,
@@ -724,7 +724,7 @@
   "failed_ids": []
  },
  "404_sudoku_grid": {
-  "applicable": 6,
+  "applicable": 5,
   "baseline_failed": 0,
   "cause": "clean",
   "failed": 0,
@@ -759,7 +759,7 @@
   "failed_ids": []
  },
  "410_form_xobject_reused": {
-  "applicable": 7,
+  "applicable": 6,
   "baseline_failed": 0,
   "cause": "clean",
   "failed": 0,
@@ -997,7 +997,7 @@
   "failed_ids": []
  },
  "64_newspaper_uneven_columns_ad_boxes": {
-  "applicable": 9,
+  "applicable": 8,
   "baseline_failed": 0,
   "cause": "clean",
   "failed": 0,
@@ -1266,11 +1266,9 @@
  "eq-display-02": {
   "applicable": 9,
   "baseline_failed": 3,
-  "cause": "t01_word_accuracy",
-  "failed": 1,
-  "failed_ids": [
-   "t01_word_accuracy"
-  ]
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
  },
  "eq-fraction-03": {
   "applicable": 9,
@@ -1280,7 +1278,7 @@
   "failed_ids": []
  },
  "eq-inline-01": {
-  "applicable": 7,
+  "applicable": 9,
   "baseline_failed": 5,
   "cause": "3 checks",
   "failed": 3,
@@ -1302,12 +1300,11 @@
   ]
  },
  "eq-matrix-05": {
-  "applicable": 9,
+  "applicable": 8,
   "baseline_failed": 3,
-  "cause": "3 checks",
-  "failed": 3,
+  "cause": "t07_symbol_counts + t12_word_invention",
+  "failed": 2,
   "failed_ids": [
-   "t01_word_accuracy",
    "t07_symbol_counts",
    "t12_word_invention"
   ]
@@ -1360,6 +1357,34 @@
  },
  "gst-invoice-with-qr-code": {
   "applicable": 10,
+  "baseline_failed": 0,
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
+ },
+ "hand-note-mixed-03": {
+  "applicable": 3,
+  "baseline_failed": 0,
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
+ },
+ "hand-note-plain-02": {
+  "applicable": 5,
+  "baseline_failed": 0,
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
+ },
+ "hand-note-ruled-01": {
+  "applicable": 3,
+  "baseline_failed": 0,
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
+ },
+ "hand-note-stamp-04": {
+  "applicable": 3,
   "baseline_failed": 0,
   "cause": "clean",
   "failed": 0,
@@ -1503,11 +1528,9 @@
  "price-list-2col-dense-right-aligned": {
   "applicable": 10,
   "baseline_failed": 0,
-  "cause": "t13_amount_columns",
-  "failed": 1,
-  "failed_ids": [
-   "t13_amount_columns"
-  ]
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
  },
  "price-list-right-aligned-amounts": {
   "applicable": 10,
@@ -1565,6 +1588,34 @@
   "failed": 0,
   "failed_ids": []
  },
+ "scan-form-clean-05": {
+  "applicable": 5,
+  "baseline_failed": 0,
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
+ },
+ "scan-form-shadow-06": {
+  "applicable": 5,
+  "baseline_failed": 0,
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
+ },
+ "scan-receipt-07": {
+  "applicable": 5,
+  "baseline_failed": 0,
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
+ },
+ "scan-tilted-08": {
+  "applicable": 5,
+  "baseline_failed": 0,
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
+ },
  "script-bengali-02": {
   "applicable": 9,
   "baseline_failed": 2,
@@ -1578,25 +1629,19 @@
  "script-devanagari-heavy-08": {
   "applicable": 9,
   "baseline_failed": 2,
-  "cause": "t01_word_accuracy + t07_symbol_counts",
-  "failed": 2,
-  "failed_ids": [
-   "t01_word_accuracy",
-   "t07_symbol_counts"
-  ]
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
  },
  "script-gujarati-04": {
   "applicable": 10,
   "baseline_failed": 2,
-  "cause": "t01_word_accuracy + t07_symbol_counts",
-  "failed": 2,
-  "failed_ids": [
-   "t01_word_accuracy",
-   "t07_symbol_counts"
-  ]
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
  },
  "script-kannada-05": {
-  "applicable": 9,
+  "applicable": 8,
   "baseline_failed": 2,
   "cause": "t01_word_accuracy + t07_symbol_counts",
   "failed": 2,
@@ -1606,7 +1651,7 @@
   ]
  },
  "script-malayalam-06": {
-  "applicable": 9,
+  "applicable": 8,
   "baseline_failed": 3,
   "cause": "t01_word_accuracy + t07_symbol_counts",
   "failed": 2,
@@ -1635,11 +1680,9 @@
  "script-telugu-03": {
   "applicable": 9,
   "baseline_failed": 4,
-  "cause": "3 checks",
-  "failed": 3,
+  "cause": "t12_word_invention",
+  "failed": 1,
   "failed_ids": [
-   "t01_word_accuracy",
-   "t07_symbol_counts",
    "t12_word_invention"
   ]
  },
@@ -1700,7 +1743,7 @@
   "failed_ids": []
  },
  "very-long-single-column-table": {
-  "applicable": 10,
+  "applicable": 9,
   "baseline_failed": 0,
   "cause": "clean",
   "failed": 0,

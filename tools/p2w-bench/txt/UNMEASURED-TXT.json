@@ -1,20 +1,11 @@
 {
  "counts": {
-  "baseline_not_scored": [
-   "hand-note-mixed-03",
-   "hand-note-plain-02",
-   "hand-note-ruled-01",
-   "hand-note-stamp-04",
-   "scan-form-clean-05",
-   "scan-form-shadow-06",
-   "scan-receipt-07",
-   "scan-tilted-08"
-  ],
-  "clean": 219,
-  "failing": 17,
+  "baseline_not_scored": [],
+  "clean": 231,
+  "failing": 13,
   "in_baseline": 244,
   "in_marks": 244,
-  "scored": 236,
+  "scored": 244,
   "scored_not_in_baseline": [],
   "scored_not_in_marks": []
  },

@@ -165,6 +165,37 @@ def write_classes(rs, by_check, base):
                     100.0 * n / max(1, len(rs))))
     if not by_check:
         L.append("| - | no failing document | 0 | 0% |")
+    # THE FOUR STRUCTURE CHECKS WERE NOT CLASSES, SO THE ROTATION COULD NEVER PICK THEM.
+    #
+    # This table is built from RANKING-TXT.csv alone, and the structure checks live in
+    # STRUCTURE-LAST.json - a different file. Measured 06 Dec: 31 of 244 documents fail a structure
+    # check (t15 22, t16 7, t17 3, t18 2), which is the largest single block of .txt failures, and
+    # not one of them appeared here. The 17:17 run worked t17_token_split by hand and recorded an
+    # attempt on it, while this table had never heard of it - so the class could not be handed out,
+    # could not be counted, and could not be skipped by the rule.
+    #
+    # They are appended from STRUCTURE-LAST.json, read live, so this section cannot go stale the way
+    # a hand-written one would.
+    _struct = []
+    try:
+        _sl = json.load(open(os.path.join(HERE, "STRUCTURE-LAST.json"), encoding="utf-8"))
+        _pc = _sl.get("per_check") or {}
+        for _cid, _v in sorted(_pc.items()):
+            _n = _v if isinstance(_v, int) else (len(_v) if isinstance(_v, (list, tuple)) else 0)
+            if _n:
+                _struct.append((_cid, _n))
+    except Exception:
+        _struct = []
+    if _struct:
+        L += ["", "## Structure checks", "",
+              "Read from `STRUCTURE-LAST.json`, not from the score table: these are the four",
+              "structure checks, and they hold the largest block of .txt failures.", "",
+              "| check | what it means | documents | status | share |",
+              "|---|---|---:|---|---:|"]
+        for _cid, _n in _struct:
+            L.append("| `%s` | %s | %d | %s | %.0f%% |"
+                     % (_cid, MEANING.get(_cid, "structure check"), _n,
+                        "OPEN" if _n else "FIXED", 100.0 * _n / max(1, len(rs))))
     if not base:
         # A missing baseline is not the same as a corpus nobody had measured before. Without this
         # line every row below reads "not in baseline", which says "these documents are new" when
