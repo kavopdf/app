@@ -1557,3 +1557,51 @@ is a leg to stamp, not a class to park.
 health.py --stalled. Separately: a pass that finds the fix stage still moving while .docx open, google
 clean and the commit log are all flat for a full day, with no arm of a patch measured - that is the
 STEP 5 case, and it will be decided on the evidence rather than recorded for a person.
+
+
+## 2026-12-06 15:12 IST watchdog - nothing stopped, cron tool still absent
+
+Nothing is stopped. health.py --stalled exits 0: measure-google done (244 of 244, 26.0 h), matrix done
+(244 of 244, 243 on the engine in the tree, 8.6 h), classify superseded (3.1 h), fix moving (3 attempts
+in 3 h, 0.2 h), txt moving (224 clean, 20 failing, 0.7 h). round.py --phase is round 1 of 3, phase fix,
+243 of 244 documents scored. No stage to move, so nothing was paused, recreated or released.
+
+**This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation.** Sixth pass
+in a row: no cron operation is in the tool list this run was given, and a search for cron list, create,
+pause or resume returns nothing. No cron was listed, paused, resumed, deleted or created this pass, and
+none is claimed to have been. The calls that would be made, with ids read from the HEALTH-BRIEF table:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10
+    cron(action="runs", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")   # gverify :20
+
+This is a missing tool, not a decision for a person.
+
+**What was checked that needs no cron tool.**
+
+* round.py --reopen not applicable - the phase is fix, not a finished phase with documents still failing.
+* No slot held by a dead run. The 14:31 run ended at 14:58 (RUN.json ended_ts, 0 documents improved) and
+  a fresh claim landed at 15:00 (ROUND.json fixer_started, fixer engine at claim recorded). The slot is
+  live, so round.py --release-fixer --force was not run.
+* The measurement gate prints READY - docx engine and tree agree, every document measured. The refusal
+  the 02:56 relay recorded on a docx engine change is cleared, so the Arm C leg that was waiting on a
+  stamp is no longer waiting on one.
+* progress.py found today's row already present (134 | 13 | 236 | 71) and appended nothing; no past row
+  was edited.
+
+**Trend, this pass.** .docx open 134 -> 134 (no change), txt failing 16 -> 13, google 236 -> 236 and
+google clean 71 -> 71 (no change). The txt column in that row is stale: commit 64bb196d restamped the
+.txt table at 224 clean and 20 failing on the engine in the tree at 08:58, after the row was written, so
+the -3 is a row written before the restamp, not an improvement. Live health.py reads 224 clean and 20
+failing.
+
+**STEP 5 test, and why it is not triggered.** Two columns are flat over the day, but nothing-moved does
+not hold: the .txt leg was restamped on the current engine, the gate cleared to READY, and the fix stage
+records 3 attempts in the last 3 h. Those attempts were measured and refused at the gate, not dropped -
+one patch regressed the corpus with no improvement and was closed, a second was refuted on the documents
+it worsened and reverted. That is the gate working. No class to park, no approach to replace.
+
+**What would overturn this entry.** A pass that finds cron in its tool list, or a stopped stage in
+health.py --stalled. Separately: a pass that finds the fix stage still moving while .docx open, google
+clean and the commit log are all flat for a full day with no arm of a patch measured.
