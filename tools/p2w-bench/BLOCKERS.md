@@ -2096,3 +2096,20 @@ back. Then, and only then:
 
     cron(action="delete", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
     cron(action="create", name=<same>, schedule=<same>, prompt=<same>)
+
+## 07 Dec 16:45 UTC, gverify - the prompt's Drive sample is still the two-call flow
+
+The cron prompt this run received still shows `GOOGLEDRIVE_UPLOAD_FILE(path=..., folder_id=...)` then
+`GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE`, and neither signature exists. What worked, 60 of 60 this
+run: `upload(path=..., tool_slug="GOOGLEDRIVE_CREATE_FILE", toolkit="googledrive")` as a direct tool
+call per document, then one program per ten doing `GOOGLEDRIVE_CREATE_FILE(name=, mimeType=google-apps
+document, parents=[1OoSHtsv-qEUwk8CnNa9d5hsCKu8PFeij], file_to_upload={name,mimetype,s3key})` ->
+`GOOGLEDRIVE_DOWNLOAD_FILE(fileId, mime_type="application/pdf")` -> `gverify.py --collect <name>
+<json>`. `GOOGLEDRIVE_CREATE_FILE` inside the program read the staged s3key fine on all 60, so the
+3 Dec note that it cannot is superseded.
+
+Two documents were refused on page count by that route and recorded as refused, not as passes. The
+corpus cache had to be rebuilt from cold (pod-prep, `corpus-slice.py` twice); that is what ate the
+first half of the slot, not the Drive calls.
+
+**What would overturn this:** the prompt naming `GOOGLEDRIVE_CREATE_FILE` and the three-call flow.

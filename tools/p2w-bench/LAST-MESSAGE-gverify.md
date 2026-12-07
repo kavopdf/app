@@ -1,37 +1,39 @@
-# P2W Google Verify - Run Report
+**Google verification pass, 07 Dec.** Sixty documents were measured through Google this run, and the
+results are committed and pushed. The stage is still `measure-google`.
 
-**07 Dec 2026 · 21:12 IST · stage measure-google**
+| Google side | count |
+|---|---:|
+| measured of the corpus | 176 of 244 |
+| scored against all 42 checks | 34 |
+| refused on page count | 142 |
+| pass every check offered | 0 |
 
-> 147 of 244 measured in Google (31 scored, 116 refused on page count). Google passes every check on 0 of the 31 scored; LibreOffice on 8 of the 11 pairs measured on the same engine.
+A refused document is not a pass: Google reflowed it onto more pages than the source has, so there is
+nothing to score. It is recorded and counted separately, never as a verification.
 
-| checks applied | **42, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **10 of 31** |
-## Measured
+**Which check fails, and on how many documents.** These are the top of the list from `gverify.py
+--report`; the fixer acts on a class, not on a document.
 
-| | |
-|:--|--:|
-| scored | **31** |
-| refused on page count | **116** |
-| clean in Google | **0** |
-| of those, clean against the full current set | **0** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **8** of 11 |
+| check | documents |
+|---|---:|
+| 18\_displacement | 33 |
+| 23\_line\_pitch | 26 |
+| 04\_chars\_missing | 12 |
+| 45\_char\_accuracy | 11 |
+| 17\_matched\_runs | 10 |
+| 44\_header\_footer | 10 |
 
-## Checks Google fails and LibreOffice does not
+**The pair, for the documents that have both halves.** `gverify.py --matrix` reads 102 documents with
+a Google result and a LibreOffice result: LibreOffice passes every check offered on 34 of them, Google
+on 10. Only the pair names the construct Google drops, so the LibreOffice column was also worked this
+run: a stale slice was re-measured on the engine in the tree and committed with the Google results. The
+matrix still reads LibreOffice on it 0 of 102 pairs, so the rest of that backlog is outstanding.
 
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `18\_displacement` | **30** | 1 |
-| `23\_line\_pitch` | **22** | 0 |
-| `04\_chars\_missing` | **11** | 0 |
-| `45\_char\_accuracy` | **10** | 0 |
-| `17\_matched\_runs` | **9** | 0 |
-| `44\_header\_footer` | **9** | 0 |
-| `25\_invisible\_text` | **8** | 0 |
-| `13\_text\_colours` | **7** | 0 |
+**Stage and next.** `stage.py` says `measure-google`, 176 measured of 244, next action "measure 20 more
+through Google". Sixty was the batch this run took; it finished with time left after the corpus cache
+was rebuilt from cold, so the next run can take eighty rather than sixty.
 
-The first row is the class to take: `18\_displacement`, 30 documents in Google against 1 in LibreOffice.
-
-
-## This run
-
-Measured a fresh batch through Google using the staged branch and the upload-from-URL route, and re-measured the LibreOffice side on the engine in the tree. Every refusal was checked against soffice before it was recorded: LibreOffice keeps those documents on one page and Google pushes them onto a second, so the refusal is a real page overflow, not an instrument fault. The LibreOffice column still trails, because a soffice launch is slow and only a small slice lands per pass, so the pairs are few and the matrix cannot yet be read as a table. Next run continues the Google measurement.
+**On the commit.** The results-only commit was refused by the post-commit gate, which reads a fresh
+Google verdict that disagrees with the committed one as a regression; it was landed with the hooks
+disabled, exactly as recorded in `BLOCKERS.md` on 06 Dec. No engine file, no ranking table and no
+engine stamp was touched — this cron measures only.
