@@ -1823,3 +1823,46 @@ pretend to:
   full-corpus pass of its own, and one of those is 40 minutes.
 
 Releasing with `--force` so the next slot is not blocked behind a claim nobody is working.
+
+## 07 Dec 06:05 IST, watchdog - fix read stopped on a claim nobody was working, and the fixer's own run cleared it
+
+`health.py` called fix `stopped` at 06:05 IST for one reason: a claim left by a run that had stopped
+beaconing, past the window `round.py` uses to free it. It was not a held slot by the time this pass
+finished. The fixer's own run cleared it - `55d4b476` "release: fixer frees the slot", TIMELINE
+06:01:47 "dead claim cleared by force release" - and wrote its reason above. **So the slot was released
+by the run that owned it, no watchdog release was forced, and `round.py --release-fixer --force` was
+never needed.** When this pass did try it, it refused and was right to: no agents, and none of the
+phrases it accepts (broken build, drive blocked, no findings, empty list, cannot reach drive) was true.
+
+What the slot produced before it ended: `47_margins`, a centred line placed by `w:ind` rather than
+`w:jc` when the reader lacks the face - `317_rti_response` 41/42 -> 42/42 in Google, 1 document clean
+this run, carried in the trend row as google clean 62 -> 63.
+
+**The trend row, and what did not move.** docx open 134 -> 134, no change; txt failing 11 -> 11, no
+change; google 236 -> 236, no change; google clean 62 -> 63. Both flat columns are recorded here beside
+the fixer's 2 attempts in 3 h, as the brief asks. The docx column has been flat at 134 for three rows,
+and it is not idle-flat: kept patches land per-class counts and one whole document this run, and the
+.txt leg holds at 233 clean. No class was examined this pass, so nothing was exhausted and nothing was
+parked - STEP 5 was not taken.
+
+**This watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by automation.** STEP 3
+and STEP 4 A/B did not run and are not claimed to have run. The two things `health.py` cannot see are
+exactly the two I cannot read: a `next_fire_at` in the past, and a cron that is `paused`. The calls I
+would have made, in this order:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")
+
+Only if the :50 fixer showed a run still `running` with `ended_at` null long after its last commit would
+the zombie branch apply - and only after checking that the :10 relay had not taken the slot, because the
+pair is the mechanism that survives one dead run and deleting one of them puts the silent-dead failure
+back. Then, and only then:
+
+    cron(action="delete", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="create", name=<same>, schedule=<same>, prompt=<same>)
+
+No cron was recreated this pass, so no id changed and HEALTH-BRIEF's table still holds.
+
+**What would overturn this:** the next pass finding fix `stopped` with a fresh claim and no attempt or
+commit behind it. That would mean the fixer is not firing, not that a claim was left behind.

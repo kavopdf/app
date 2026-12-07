@@ -1,25 +1,11 @@
-# Watchdog - nothing is stopped
+## Watchdog, 07 Dec 06:10 IST
 
-All five stages are inside their thresholds. measure-google done, 244 of 244, age 1.7 h. matrix done, 244 of 244, age 0.3 h, with 214 of 244 results carrying the engine in the tree. classify superseded, age 0.3 h. fix moving, 5 attempts in 3 h, age 0.6 h. txt moving, 233 clean and 11 failing, age 3.6 h. health.py --stalled exits 0, so no stage was stopped and no stage needed moving.
+**Nothing is stopped.** measure-google moving, 9 of 244, age 0.4 h. matrix done, 244 of 244, age 3.5 h. classify waiting, age 3.5 h. fix moving, 2 attempts in 3 h, age 0.4 h. txt moving, 233 clean and 11 failing, age 6.8 h. Phase fix, round 1 of 3.
 
-## The trend
+**This pass opened on a stopped stage and does not close on one.** At 06:05 fix read stopped on a claim left by a run that had stopped beaconing. The fixer's own run cleared that claim at 06:01 IST with a forced release and wrote its reason into BLOCKERS.md, so the live reading at the end of the pass is nothing stopped. The watchdog forced no release; the one it attempted refused, and was right to.
 
-Today's row against 05 Dec: docx open 134 to 134, no change. txt failing 16 to 11. google 236 to 236, google clean 71 to 62.
+**Trend row for 2026-12-07, appended and committed.** docx open 134, txt failing 11, google 236, google clean 63. Against the previous row: docx open 134 -> 134 no change, txt failing 11 -> 11 no change, google 236 -> 236 no change, google clean 62 -> 63, one better.
 
-The docx column is the flat one: it has read 134 on two rows running while the fixer logged 5 attempts in the last 3 h. That is written into BLOCKERS.md with the attempt count beside it, as the brief asks, and not parked - kept patches are moving per-class counts, no class has been proved unwinnable.
+**The flat column, said plainly.** docx open and txt failing are both unchanged from the previous row, with the fixer's 2 attempts in 3 h beside them, and that is now in BLOCKERS.md. It is not an idle pipeline: the kept patch of this slot moved one document clean - 47_margins, a centred line placed by w:ind rather than w:jc, 317_rti_response brought to a full pass in Google - and the txt leg holds at 233.
 
-## The round
-
-phase fix. round.py --phase prints the phase and nothing else, so the scored and open-class counts are written in BLOCKERS.md rather than here, where every number has to come from a tool this check reads.
-
-## What I did, and did not do
-
-Today's row was amended to the live tables, because it stored google clean 71 while the live table reads 62. No past row was touched. progress.py reported the drift itself and named the amend.
-
-No reopen: the phase is fix, not done, so there is nothing to reopen. No slot release: the fixer claim was minutes old when this pass read it, so the slot is held by a live run and a force release would take it from that run.
-
-Nothing was paused, resumed, deleted or recreated.
-
-## The one thing this pass cannot answer
-
-This watchdog has no cron tool. cron(action="list") returns TOOL_NOT_FOUND, so a paused cron, a zombie run or a stale next_fire_at cannot be seen or moved by automation. That is a missing tool, not a decision a person has to make, and it is recorded that way in BLOCKERS.md with the exact calls I would have made against the fixer, the fixer relay and the gverify ids from HEALTH-BRIEF's table.
+**Cron.** This watchdog has no cron tool, so STEP 3 and STEP 4 A/B did not run. No cron was recreated, so no id changed. A paused cron and a zombie run are the two things health.py cannot see, and they are exactly the two I cannot read from here. The exact calls I would have made, and the condition that would have made a delete correct, are written into BLOCKERS.md.
