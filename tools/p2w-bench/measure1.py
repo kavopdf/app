@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""measure1.py - measure ONE document on the engine that is in the tree right now.
+
+WHY THIS EXISTS
+  p2w.py measures the corpus and skips every document that already has a result for the bytes on
+  disk, so it cannot re-measure one document after an engine change without --force (the whole
+  corpus). A bisect over the engine history needs the opposite: convert one PDF with the tree as it
+  stands, score it against its source, print the number, and stop. That is this script.
+
+  It deletes nothing, writes only under /scratch/work/measure1, and does not touch RANKING.csv or
+  DIST.
+
+USAGE
+  python3 tools/p2w-bench/measure1.py 41_coloured_headings_white_bg
+  python3 tools/p2w-bench/measure1.py <doc> [<doc> ...] [--keep-docx DIR]
+"""
+import os
+import shutil
+import subprocess
+import sys
+import importlib.util
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+ENG = os.path.join(ROOT, "tools", "engine-verify")
+CP = "out:libs/aar/classes.jar:libs/aar/assets:libs/bcprov.jar:libs/bcpkix.jar:libs/bcutil.jar"
+JAVA = "/scratch/work/.p2w-jdk/jdk/bin/java"
+CORPUS = "/scratch/work/p2w/corpus"
+WORK = "/scratch/work/measure1"
+
+
+def load_p2w():
+    spec = importlib.util.spec_from_file_location(
+        "p2w", os.path.join(ROOT, "benchmarks", "p2w.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def convert(pdf, outdir):
+    """PDF -> .docx with the engine as built. One document, its own input dir."""
+    d = os.path.join(WORK, "in", os.path.basename(pdf)[:-4])
+    shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(d, exist_ok=True)
+    os.symlink(pdf, os.path.join(d, os.path.basename(pdf)))
+    r = subprocess.run([JAVA, "-cp", CP, "ConvertAll", d, outdir],
+                       cwd=ENG, capture_output=True, text=True, timeout=280)
+    dx = os.path.join(outdir, os.path.basename(pdf)[:-4] + ".docx")
+    if not os.path.exists(dx):
+        print("CONVERT FAILED rc=%s %s %s" % (r.returncode, r.stdout[-300:], r.stderr[-300:]))
+        return None
+    return dx
+
+
+def main(argv):
+    keep = None
+    if "--keep-docx" in argv:
+        i = argv.index("--keep-docx")
+        keep = argv[i + 1]
+        del argv[i:i + 2]
+        os.makedirs(keep, exist_ok=True)
+    outdir = keep or os.path.join(WORK, "out")
+    os.makedirs(outdir, exist_ok=True)
+    p2w = load_p2w()
+    rc = 0
+    for doc in argv:
+        pdf = os.path.join(CORPUS, doc + ".pdf")
+        if not os.path.exists(pdf):
+            print("%-40s NO PDF" % doc)
+            rc = 2
+            continue
+        dx = convert(pdf, outdir)
+        if not dx:
+            rc = 2
+            continue
+        m = p2w.measure_doc(pdf, dx)
+        if "error" in m:
+            print("%-40s ERROR %s" % (doc, m["error"]))
+            rc = 2
+            continue
+        print("%-42s share5 %7.2f  share10 %7.2f  median %6.2f  max %7.2f  %s/%s  recall %.2f"
+              % (doc, m["share5"], m["share10"], m["median_pt"], m["max_pt"],
+                 m["signature"], m["problem"], m.get("text_recall", 0)), flush=True)
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
