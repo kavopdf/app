@@ -2,18 +2,18 @@
 
 Same source PDF, same instrument. Only the renderer differs.
 
-    LibreOffice : 97 of 236 pass every check offered
+    LibreOffice : 98 of 236 pass every check offered
     Google Docs : 64 of 236 pass every check offered
 
 ## Which engine each half was measured on
 
     engine in the tree : fcd536d1c5423b13
     Google on it       : 236 of 236 pairs
-    LibreOffice on it  : 72 of 236 pairs
+    LibreOffice on it  : 189 of 236 pairs
 
 A pair whose two halves were measured on two engines is not a pair: the LibreOffice
 column describes the .docx an older engine wrote. Read a row as a construct Google
-drops only for the 72 pairs where both halves are on the engine above.
+drops only for the 189 pairs where both halves are on the engine above.
 
 ## Where they disagree
 
@@ -21,7 +21,7 @@ drops only for the 72 pairs where both halves are on the engine above.
 |---|---:|---:|---|
 | `04_chars_missing` | 5 | 66 | **Google** |
 | `45_char_accuracy` | 2 | 42 | **Google** |
-| `13_text_colours` | 7 | 40 | **Google** |
+| `13_text_colours` | 6 | 40 | **Google** |
 | `17_matched_runs` | 9 | 41 | **Google** |
 | `18_displacement` | 95 | 119 | **Google** |
 | `44_header_footer` | 1 | 22 | **Google** |
@@ -65,12 +65,3 @@ drops only for the 72 pairs where both halves are on the engine above.
 
 * `14_filled_shapes` - 4 documents
 
-## The two carriers already named - do not re-derive
-
-* `32_stroke_lines` - a rule is emitted as a floating `<w:drawing>`; Google drops the shape and keeps
-  the anchor. See `FINDINGS/RULES-ARE-DRAWINGS-GOOGLE-DROPS-THEM.md`.
-* `05_chars_extra` - the same anchor, counted as a character.
-
-Engine code is not changed by this pass. Four fixes were tried against Google and all four were
-worse or neutral (`FINDINGS/GOOGLE-LAYOUT-THREE-FIXES-TRIED.md`); this table is what makes the next
-attempt an informed one.
