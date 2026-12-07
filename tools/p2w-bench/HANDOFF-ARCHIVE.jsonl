@@ -1054,3 +1054,4 @@
 {"_list": "notes", "_entry": {"at": "02:25", "text": "agent deployed: Txt regressions: all five rows measured; one guard TxtWriter.java:802 'if (col <= end) col = end + 1' produces the three t13 rows and is load-bearing, the fix needs per-cell right edges not a threshold; t12 is the widget /AP state text /  - "}}
 {"_list": "agents", "_entry": {"id": "t13A-01", "class": "t13", "angle": "A", "question": "fix t13_amount_columns on three documents with the page's own per-cell right edge - built a column-edge convergence patch, measured it, refuted it: clears t13 x2 and costs price-list t02 88->82", "expected": "02:20", "deployed": "02:41", "status": "running", "finding": "", "deployed_at": "2026-12-05T02:41"}}
 {"_list": "notes", "_entry": {"at": "02:40", "text": "attempt 5 on t02_position -> kept (4/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "02:40", "text": "attempt 27 on t12_word_invention -> kept (1/244 moved)"}}

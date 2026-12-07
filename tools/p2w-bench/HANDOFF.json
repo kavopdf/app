@@ -381,10 +381,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "02:40",
-   "text": "attempt 27 on t12_word_invention -> kept (1/244 moved)"
-  },
-  {
    "at": "02:41",
    "text": "agent deployed: rc2 / A - find the exception behind error:rc2 on 600_reviewed_invoice_with_annotations and"
   },
@@ -619,6 +615,10 @@
   {
    "at": "08:48",
    "text": "attempt 2 on t16_columns -> kept (1/244 moved)"
+  },
+  {
+   "at": "08:52",
+   "text": "attempt 3 on t16_columns -> kept (1/244 moved)"
   }
  ],
  "plan": "",

@@ -911,8 +911,34 @@
   "status": "OPEN"
  },
  "t16_columns": {
-  "attempts": 1,
+  "attempts": 2,
+  "history": [
+   {
+    "at": "2026-12-07 08:47",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "txt: a prose right column passes the modal-edge test at 0.5, not 0.8 - magazine-2col now p"
+    },
+    "completed": 0,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "A prose right column passes the G547 modal-edge test at 0.5 instead of 0.8. This is the change 6fc99307 landed on 06 Dec and 74c75c8d removed as a side effect of an unrelated gverify time-budget commi",
+    "total": 244
+   }
+  ],
+  "last": null,
   "last_attempt": "2026-12-06T13:07Z",
+  "last_engine": "eeab1df6",
+  "last_moved": 1,
+  "last_moved_from": "proxy",
+  "last_total": 244,
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "A prose right column passes the G547 modal-edge test at 0.5 instead of 0.8. This is the change 6fc99307 landed on 06 Dec and 74c75c8d removed as a side effect of an unrelated gverify time-budget commit; restored here with its own measurement. Measured on the rebuilt 244-document corpus: txt-structure 29 documents failing a structure check -> 28; t16_columns 7 -> 6; magazine-2col-pullquote-spanning now passes (rightParas=10, modalEdge=6 = 0.60 against the 0.8 gate); 315_gazette_notification still fails (16/11 = 0.69) and was not claimed. t15 22, t17 0, t18 2 unchanged, no document newly failing. restamp_txt: 244 scored, 233 clean, 0 newly clean, 0 newly failing, 244 unchanged on t01-t13. regress.py --check PASS on scope.txt; docx out of scope by scope.py; google-safe clean.",
+  "reasons": [
+   "A prose right column passes the G547 modal-edge test at 0.5 instead of 0.8. This is the change 6fc99307 landed on 06 Dec and 74c75c8d removed as a side effect of an unrelated gverify time-budget commit; restored here with its own measurement. Measured on the rebuilt 244-document corpus: txt-structure 29 documents failing a structure check -> 28; t16_columns 7 -> 6; magazine-2col-pullquote-spanning now passes (rightParas=10, modalEdge=6 = 0.60 against the 0.8 gate); 315_gazette_notification still fails (16/11 = 0.69) and was not claimed. t15 22, t17 0, t18 2 unchanged, no document newly failing. restamp_txt: 244 scored, 233 clean, 0 newly clean, 0 newly failing, 244 unchanged on t01-t13. regress.py --check PASS on scope.txt; docx out of scope by scope.py; google-safe clean."
+  ],
   "state": "open"
  },
  "t17_token_split": {

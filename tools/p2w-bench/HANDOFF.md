@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `11:24` agent deployed: rung / one-bucket predicate - does laidTw(decl) - laidTw(pitch) == 15 keep the 51 and release the 20
 - `11:24` agent deployed: rung / 20-worse trait - what distinguishes the 20 worse from the 51 better
 - `12:04` attempt 8 on 18_displacement -> reverted
 - `12:05` agent deployed: 18_displacement / A - does the page-baseline arm separate the 8 fixed from the 6 broken
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `08:31` agent deployed: pending-queue-audit / A - audit 9 unlanded-finding rows vs git log; 5 STALE 2 LANDED 1 genuinely unlanded 
 - `08:32` agent deployed: stage0-regression-diff / B - per-document share5 join RANKING vs RANKING-BASELINE: 84 worse 56 better 103 sam
 - `08:48` attempt 2 on t16_columns -> kept (1/244 moved)
+- `08:52` attempt 3 on t16_columns -> kept (1/244 moved)
 
 ## Where the rest of the state lives
 
