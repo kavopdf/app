@@ -105,3 +105,22 @@ PDF's own text position before anything else), or the page really does draw the 
 `cellBaseY` is measuring a neighbour. The next run should print `cellBaseY`, `rowTopPagePt`,
 `wantPt` and the row's foot for this document's cells and settle which - that is one build, one
 document, and it decides whether build B lands.
+
+## Addendum - the pitch rung `accfd263` is worth ~12 share points on two rows, measured
+
+`pending.py` rows 3 and 4 are `41_coloured_headings_white_bg` (0.00 -> 14.14) and `365_recipe_card`
+(0.02 -> 13.84). The 07 Dec finding attributes both to `accfd263` (04 Dec, "the pitch rung is a
+table-level decision") as a SECOND step. This run measured the parent commit with
+`tools/p2w-bench/probe_at.sh 89263eab`:
+
+| document | 15 Nov baseline | at `89263eab` (parent) | at HEAD | `accfd263` alone |
+|:--|--:|--:|--:|--:|
+| 41_coloured_headings_white_bg | 0.00 | 2.16 | 14.14 | **+11.98** |
+| 365_recipe_card | 0.02 | 1.30 | 13.84 | **+12.54** |
+
+So the two steps are now separated: everything before `accfd263` accounts for 2.16 and 1.30 of the
+two rises, and the pitch rung accounts for the other 11.98 and 12.54. `accfd263` is the dominant
+term on both, and neither document is the cell fill (both are byte-identical under every build in
+this file). The bisect that produced this is three measurements - `ead0d0ef` (0.00 / 0.02, the 15 Nov
+baseline reproduced exactly), `9f0a8207` (0.00), `89263eab` (2.16 / 1.30) - and it is the shape the
+next run should use on row 1, which is still unattributed.
