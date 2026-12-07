@@ -309,7 +309,8 @@ def self_check():
                 for _row in _ap.values():
                     if not isinstance(_row, dict):
                         continue
-                    for _x in (_row.get("history") or []):
+                    _hist = _row.get("history") or []
+                    for _x in _hist:
                         if _x.get("outcome") != "kept":
                             continue
                         try:
@@ -319,6 +320,32 @@ def self_check():
                             continue
                         if _ts >= _lo - 60:
                             _kept += 1
+                    # TWO WRITERS, ONE FILE, TWO SHAPES - AND THIS ONLY EVER READ ONE.
+                    #
+                    # Measured 07 Dec: attempt.py appends to `history` (attempt.py:494, 627, 710), but
+                    # `skip.py --attempt` - which the cron prompt tells the run to use - writes
+                    # {attempts, state, last_attempt} and no history at all. So every attempt recorded through
+                    # skip.py was invisible here, and the check answered "no kept record in the window" on runs
+                    # that had recorded one. A skip.py row carries no outcome, so it counts as an attempt, not a
+                    # kept one - enough for this check's question: did anything in the window get recorded at all?
+                    # An engine commit with no record anywhere is the fault; one whose record lives in the other
+                    # shape is not.
+                    if not _hist:
+                        _la = _row.get("last_attempt")
+                        if _la:
+                                try:
+                                    # skip.py's now() writes '%Y-%m-%dT%H:%MZ' (skip.py:100) - UTC with a T and a Z.
+                                    # attempt.py writes '%Y-%m-%d %H:%M' local. Both are read here, because a parser that
+                                    # knows one shape turns the other writer's records into "no record" - which is the bug
+                                    # this fix is for.
+                                    _ts = time.mktime(time.strptime(str(_la)[:16], "%Y-%m-%dT%H:%M"))
+                                except Exception:
+                                    try:
+                                        _ts = time.mktime(time.strptime(str(_la)[:16], "%Y-%m-%d %H:%M")) - 19800
+                                    except Exception:
+                                        _ts = None
+                                if _ts is not None and _ts >= _lo - 60:
+                                    _kept += 1
             except Exception:
                 _kept = -1
             if _code and _kept == 0:
