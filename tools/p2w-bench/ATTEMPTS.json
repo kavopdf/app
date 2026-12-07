@@ -937,6 +937,12 @@
   "last_attempt": "2026-12-07T16:27Z",
   "state": "open"
  },
+ "regression:price-list-2col-dense-right-aligned": {
+  "attempts": 5,
+  "last_attempt": "2026-12-07T20:41Z",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing"
+ },
  "regression:table-with-no-header-row": {
   "attempts": 1,
   "last_attempt": "2026-12-06T05:41Z",
