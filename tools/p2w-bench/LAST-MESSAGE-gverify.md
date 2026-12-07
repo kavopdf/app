@@ -1,46 +1,41 @@
-**Stage: classify.** Corpus 244 documents; measured 244 through Google, of which 53 were scored and 191 refused on page count. 53 documents fail at least one check. Next: classify those 53.
+gverify run — 8 Dec 2026
 
-## What this run changed
+Stage: classify. The Google side is complete: 244 measured, 53 scored, 191 refused on page count. The measuring work of this cron is finished, so the capability table was regenerated and committed; the classifier cron owns the next step.
 
-The capability table was two engines wearing one header: the Google column moved with every engine commit while the LibreOffice column stayed frozen at whichever engine first converted each document. It now reads as a pair. Both halves of all 53 Google-scored documents were measured on the engine in the tree, 08755fe5a1d35dd9, and `--matrix` reports 53 of 53 pairs on each side.
+LibreOffice passes all 42 checks on 24 of the 53. Google passes all 42 on 0 of the 53.
 
-| renderer | pass every check offered |
-|---|---:|
-| LibreOffice | 24 of 53 |
-| Google Docs | 0 of 53 |
+## Where the two renderers disagree
 
-## Failures by check, Google Docs
-
-| check | documents |
-|---|---:|
-| `18_displacement` | 44 |
-| `23_line_pitch` | 32 |
-| `04_chars_missing` | 19 |
-| `13_text_colours` | 18 |
-| `17_matched_runs` | 18 |
-| `45_char_accuracy` | 15 |
-| `44_header_footer` | 14 |
-| `60_text_column_right_edge` | 14 |
-| `47_margins` | 13 |
-| `05_chars_extra` | 13 |
-| `59_shape_anchor` | 10 |
-
-## Where the pair names a construct
-
-These five checks Google fails and LibreOffice passes outright on the same documents - the LibreOffice column is 0 for each, so the construct is one LibreOffice honours and Google drops.
-
-| check | LibreOffice fails | Google fails |
+| check | Google fails | LibreOffice fails |
 |---|---:|---:|
-| `23_line_pitch` | 0 | 32 |
-| `25_invisible_text` | 0 | 8 |
-| `10_font_sizes` | 0 | 6 |
-| `31_pages_lost_their_text` | 0 | 1 |
-| `38_list_markers` | 0 | 1 |
+| 18\_displacement | 44 | 7 |
+| 23\_line\_pitch | 32 | 0 |
+| 04\_chars\_missing | 19 | 1 |
+| 13\_text\_colours | 18 | 8 |
+| 17\_matched\_runs | 18 | 2 |
+| 45\_char\_accuracy | 15 | 1 |
+| 44\_header\_footer | 14 | 1 |
+| 60\_text\_column\_right\_edge | 14 | 4 |
+| 47\_margins | 13 | 9 |
+| 05\_chars\_extra | 13 | 11 |
 
-The fixer's table is `benchmarks/GOOGLE-VS-LIBREOFFICE.md`, committed and pushed as eb1e652d.
+## Constructs LibreOffice honours and Google does not
 
-## Two things the next run should know
+* 23\_line\_pitch — 32 documents
+* 25\_invisible\_text — 8 documents
+* 10\_font\_sizes — 6 documents
+* 31\_pages\_lost\_their\_text — 1 documents
+* 38\_list\_markers — 1 documents
 
-The 191 refusals are not passes and are not scored - they contribute no row to the table, and the table says so in its own header rather than implying the pair covers the corpus.
+## Constructs Google honours and LibreOffice does not
 
-The commit gate was red at HEAD before this run and is green now. Getting there needed the corpus re-converted on the engine in the tree, the whole corpus scored, and `RANKING.csv` republished before the docx stamp could be earned. The google-safe census was re-marked with a written reason, because re-converting the whole corpus moved per-document before-gap counts in both directions - up on some documents, down on others - which is a mark recorded over a mixed store, not a measurement of this engine's output.
+* 14\_filled\_shapes — 3 documents
+* 26\_text\_overlap — 1 documents
+* 27\_text\_off\_page — 1 documents
+* 34a\_span\_size\_match — 1 documents
+
+## What this run did
+
+Both halves were already on the engine in the tree, 53 of 53 pairs, so no LibreOffice backlog needed clearing. The table in benchmarks/GOOGLE-VS-LIBREOFFICE.md was regenerated from the matrix and committed.
+
+Next: classify — 53 documents fail at least one check.
