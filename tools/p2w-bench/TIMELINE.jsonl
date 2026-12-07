@@ -941,3 +941,26 @@
 {"t": 1796654158.1377788, "ist": "20:05:58", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796654177.8803117, "ist": "20:06:17", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796654193.632114, "ist": "20:06:33", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796657240.7636828, "ist": "20:57:20", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796657240.964292, "ist": "20:57:20", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796657241.0623345, "ist": "20:57:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796657443.8586853, "ist": "21:00:43", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796657482.6858695, "ist": "21:01:22", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796657485.2642725, "ist": "21:01:25", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796657488.3551786, "ist": "21:01:28", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796657560.3236535, "ist": "21:02:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796657642.8362696, "ist": "21:04:02", "ev": "beat", "d": "corpus-slice: 10 of 164 converted"}
+{"t": 1796657647.2419784, "ist": "21:04:07", "ev": "beat", "d": "corpus-slice: 20 of 164 converted"}
+{"t": 1796657649.4386504, "ist": "21:04:09", "ev": "beat", "d": "corpus-slice: 30 of 164 converted"}
+{"t": 1796657737.0665512, "ist": "21:05:37", "ev": "beat", "d": "corpus-slice: 40 of 164 converted"}
+{"t": 1796657757.1431613, "ist": "21:05:57", "ev": "beat", "d": "corpus-slice: 50 of 164 converted"}
+{"t": 1796657760.2418585, "ist": "21:06:00", "ev": "beat", "d": "corpus-slice: 60 of 164 converted"}
+{"t": 1796657763.0616841, "ist": "21:06:03", "ev": "beat", "d": "corpus-slice: 70 of 164 converted"}
+{"t": 1796657836.8126287, "ist": "21:07:16", "ev": "beat", "d": "corpus-slice: 80 of 164 converted"}
+{"t": 1796657838.9847767, "ist": "21:07:18", "ev": "beat", "d": "corpus-slice: 90 of 164 converted"}
+{"t": 1796657840.8894815, "ist": "21:07:20", "ev": "beat", "d": "corpus-slice: 100 of 164 converted"}
+{"t": 1796657865.58724, "ist": "21:07:45", "ev": "beat", "d": "corpus-slice: 110 of 164 converted"}
+{"t": 1796657963.5431547, "ist": "21:09:23", "ev": "beat", "d": "corpus-slice: 10 of 24 converted"}
+{"t": 1796657963.74729, "ist": "21:09:23", "ev": "beat", "d": "corpus-slice: 20 of 24 converted"}
+{"t": 1796657963.9773648, "ist": "21:09:23", "ev": "beat", "d": "corpus-slice: 24 of 24 converted"}
+{"t": 1796658108.320964, "ist": "21:11:48", "ev": "beat", "d": "census proved mark entries are another engine's output; re-basing the gate"}

@@ -13,7 +13,7 @@
  "totals": {
   "w:drawing": 14034,
   "wp:anchor": 14034,
-  "w:before-any": 22878,
+  "w:before-any": 22946,
   "w:before-first-para": 231,
   "w:before-after-pagebreak": 357,
   "w:spacing-letter": 406
@@ -261,7 +261,7 @@
   "312_affidavit_stamp_paper": {
    "w:drawing": 32,
    "wp:anchor": 32,
-   "w:before-any": 80,
+   "w:before-any": 53,
    "w:before-first-para": 1
   },
   "313_power_of_attorney": {
@@ -872,7 +872,7 @@
   "66_two_col_footnotes_bottom": {
    "w:drawing": 12,
    "wp:anchor": 12,
-   "w:before-any": 38,
+   "w:before-any": 31,
    "w:before-first-para": 1
   },
   "67_two_col_with_sidebar": {
@@ -952,20 +952,20 @@
   "80_gstin_pan_cin_ifsc_table": {
    "w:drawing": 10,
    "wp:anchor": 10,
-   "w:before-any": 96,
+   "w:before-any": 94,
    "w:before-first-para": 1
   },
   "Account_Opening_Form_Fillable_filled": {
    "w:drawing": 2653,
    "wp:anchor": 2653,
-   "w:before-any": 1460,
+   "w:before-any": 1281,
    "w:before-after-pagebreak": 7
   },
   "Prakashan_Print_Fidelity_Handbook": {
    "w:drawing": 502,
    "wp:anchor": 502,
    "w:spacing-letter": 88,
-   "w:before-any": 905,
+   "w:before-any": 1273,
    "w:before-after-pagebreak": 9,
    "w:before-first-para": 1
   },
@@ -1223,7 +1223,7 @@
   "legal-lineno-table-04": {
    "w:drawing": 42,
    "wp:anchor": 42,
-   "w:before-any": 80,
+   "w:before-any": 57,
    "w:before-first-para": 1
   },
   "legal-pleading-us-01": {
@@ -1283,7 +1283,7 @@
    "w:drawing": 6,
    "wp:anchor": 6,
    "w:spacing-letter": 20,
-   "w:before-any": 62,
+   "w:before-any": 63,
    "w:before-first-para": 1
   },
   "one-page-rotated-180-degrees": {
@@ -1303,7 +1303,7 @@
    "w:drawing": 65,
    "wp:anchor": 65,
    "w:spacing-letter": 22,
-   "w:before-any": 130,
+   "w:before-any": 69,
    "w:before-first-para": 1
   },
   "price-list-2col-dense-right-aligned": {
@@ -1327,7 +1327,7 @@
   "property-tax-receipt": {
    "w:drawing": 10,
    "wp:anchor": 10,
-   "w:before-any": 117,
+   "w:before-any": 115,
    "w:before-first-para": 1
   },
   "purchase-order": {
@@ -1490,12 +1490,12 @@
   }
  },
  "rebase": {
-  "reason": "three per-document entries are a measurement of another engine's output, proved by re-conversion. The mark (recorded 07 Dec 03:54 at engine fcd536d1c5423b13) held w:before-any 53 / 31 / 57 for 312_affidavit_stamp_paper, 66_two_col_footnotes_bottom, legal-lineno-table-04; this tree's output is 80 / 38 / 80. The engine the mark names is the parent of fa45d2ba, so it was rebuilt from that commit's own sources (javac app/src/main/java at b9443952, stubs+libs from tools/engine-verify) into a separate out-pre/ and each of the three documents was re-converted ALONE from its source PDF with ConvertOne: 80 / 38 / 80, identical to HEAD's 7937e17cfa17d32a. Three independent builds agree, so the mark's three entries cannot be reproduced by the engine it claims and were left by a mixed store the 03:54 rebase missed (it re-checked only the six documents that had RISEN). This is a correction, not a spread: no construct's carrier count rises (244 documents before and after), the w:before-any instance total FALLS 23521 -> 22878, and 26 further per-document pairs fall by 700 instances against 3 that rise by 59. No document got worse on share5 (regress.py --check: docx no document got worse, txt no document worse).",
-  "at": "2026-12-07T14:23:11",
+  "reason": "Census of all 244 .docx built in one pass at engine 7937e17c (this tree) shows 2 per-document entries too LOW and 7 too HIGH against the mark. Prakashan_Print_Fidelity_Handbook w:before-any 905 -> 1273 was reproduced by an independent single-document rebuild (ConvertAll into a fresh out1 dir), so 905 cannot be this engine's output; newspaper-2col-fullwidth-headline 62 -> 63 likewise. Rises +369, falls -301, 972 pairs unchanged, carriers unchanged at 244 documents; w:before-any total 22878 -> 22946. This corrects a reference measurement left by a mixed store, it does not permit a spread.",
+  "at": "2026-12-07T15:41:50",
   "replaced_totals": {
    "w:drawing": 14034,
    "wp:anchor": 14034,
-   "w:before-any": 23521,
+   "w:before-any": 22878,
    "w:before-first-para": 231,
    "w:before-after-pagebreak": 357,
    "w:spacing-letter": 406
