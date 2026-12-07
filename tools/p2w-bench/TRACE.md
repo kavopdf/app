@@ -6,24 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot || 30 Nov 03:29 | fixer | build-engine | started |
-| 04 Dec 10:24 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 04 Dec 10:24 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 04 Dec 10:27 | fixer | attempt | 60_text_column_right_edge -> kept (1/? moved) |
-| 04 Dec 10:54 | fixer | claim | fixer claimed the slot |
-| 04 Dec 11:32 | fixer | attempt | 18_displacement -> partial (1/? moved) |
-| 04 Dec 12:18 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 04 Dec 12:24 | fixer | attempt | 46_text_crossing_rule -> lead (0/? moved) |
-| 04 Dec 13:46 | fixer | attempt | 18_displacement -> lead (0/2 moved) |
-| 04 Dec 13:55 | fixer | claim | fixer claimed the slot |
-| 04 Dec 14:18 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 04 Dec 14:24 | fixer | claim | fixer claimed the slot |
-| 04 Dec 14:59 | fixer | attempt | 18_displacement -> lead (0/12 moved) |
-| 04 Dec 15:23 | fixer | claim | fixer claimed the slot |
-| 04 Dec 15:41 | fixer | attempt | 18_displacement -> lead (1/? moved) |
-| 04 Dec 16:05 | fixer | claim | fixer claimed the slot |
-| 04 Dec 16:23 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 04 Dec 16:37 | fixer | claim | fixer claimed the slot |
-| 04 Dec 16:57 | fixer | claim | fixer claimed the slot |
 | 04 Dec 17:22 | fixer | attempt | t01_word_accuracy -> lead (0/? moved) |
 | 04 Dec 17:43 | fixer | attempt | t01_word_accuracy -> lead (1/? moved) |
 | 04 Dec 17:45 | fixer | attempt | t01_word_accuracy -> lead (1/? moved) |
@@ -406,3 +388,21 @@
 | 07 Dec 21:47 | fixer | build-engine | started |
 | 07 Dec 21:48 | fixer | build-engine | engine built in 58s |
 | 07 Dec 22:20 | fixer | claim | fixer claimed the slot |
+| 07 Dec 23:58 | fixer | claim | fixer claimed the slot |
+| 07 Dec 23:58 | fixer | stale-claim | fixer slot was stale (49 min) - the previous run ended without releasing it |
+| 08 Dec 00:15 | fixer | build-engine | started |
+| 08 Dec 00:15 | fixer | build-engine | engine unchanged, compile skipped |
+| 08 Dec 00:29 | fixer | build-engine | started |
+| 08 Dec 00:29 | fixer | build-engine | engine unchanged, compile skipped |
+| 08 Dec 00:34 | fixer | build-engine | started |
+| 08 Dec 00:34 | fixer | build-engine | engine unchanged, compile skipped |
+| 08 Dec 00:39 | fixer | build-engine | started |
+| 08 Dec 00:39 | fixer | build-engine | engine unchanged, compile skipped |
+| 08 Dec 00:42 | fixer | build-engine | started |
+| 08 Dec 00:42 | fixer | build-engine | engine unchanged, compile skipped |
+| 08 Dec 00:46 | fixer | build-engine | started |
+| 08 Dec 00:46 | fixer | build-engine | engine unchanged, compile skipped |
+| 08 Dec 00:49 | fixer | build-engine | started |
+| 08 Dec 00:49 | fixer | build-engine | engine unchanged, compile skipped |
+| 08 Dec 00:52 | fixer | build-engine | started |
+| 08 Dec 00:52 | fixer | build-engine | engine unchanged, compile skipped |
