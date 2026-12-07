@@ -85,3 +85,40 @@ check are engine work.
         ConvertAll /scratch/work/ab3/in /scratch/work/ab3/zero
     python3 -c "import sys;sys.path.insert(0,'benchmarks');import p2w;print(p2w.measure_doc('/scratch/work/p2w/corpus/71_invoice_space_aligned_no_rules.pdf','/scratch/work/ab3/zero/71_invoice_space_aligned_no_rules.docx')['share5'])"
     # then restore: cp /tmp/DocxWriter.HEAD.java app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+
+## The queue, sorted by the renderer that matters
+
+Every one of the 84 `[regression]` rows in `pending.py` was cross-read against its committed Google
+verdict. None of them is missing a verdict.
+
+    rows in the [regression] family                          84
+    CLEAN in Google (every applicable check passes)           15   <- close by measurement, no attempt
+    failing at least one Google check                         69   <- engine work
+
+The 15 that are clean in Google, and are therefore proxy artefacts rather than damage:
+
+    table-with-no-header-row 47/47        electricity-bill 47/47        salary-slip-factory-wages 47/47
+    mobile-bill 47/47                     insurance-policy-schedule 47/47  purchase-order 47/47
+    invoice-line-items-qty-rate-amount 47/47  price-list-2col-dense-right-aligned 41/42
+    370_offer_letter 47/47                325_demat_holdings_statement 47/47
+    73_marksheet_subject_marks_grade 42/42  36_embedded_subset_font 42/42
+    16_right_aligned_amounts_txtpos 42/42  302_radiology_report 42/42
+    362_price_list_dense 42/42            50_invoice_coloured_total_row 42/42
+
+On the 69 that do fail, the failing checks are not spread evenly:
+
+    18_displacement              59 of 69
+    59_shape_anchor              28
+    04_chars_missing             22
+    60_text_column_right_edge    16
+    47_margins                   14
+    13_text_colours              10
+    45_char_accuracy             10
+
+So the regression queue is not 84 documents with 84 causes. Fifteen of them are not damaged at all, and
+fifty-nine of the remaining sixty-nine are the same construct. The row rung cannot be the answer to
+`18_displacement` here: the rung moves a pitch-bound row DOWN Google's staircase, and every arm this
+project has measured that removes it makes 18_displacement worse in Google, not better.
+
+**The next attempt belongs on `18_displacement` as a construct, measured in Google, on the 59.** The
+LibreOffice share5 of those documents is already the worst in the corpus and is not the number to move.
