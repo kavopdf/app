@@ -1,59 +1,58 @@
-# P2W Watchdog - 08 Dec 2026, 00:25 IST
+# P2W Watchdog - Run Report
 
-## The answer
+**08 Dec 2026 · 03:07 IST**
 
-Nothing is stopped. health.py --stalled exits 0 and all five stages read done or moving, so the pipeline is moving. What did not move is the Google score: it lost 183 measured documents and every clean one since the last pass. That is what this report is about.
+> Nothing is stopped. All five stages read done or moving.
 
-## The five stages
+## Stages
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 0.3 h |
-| matrix | done | 244 of 244, 5 on the engine in the tree | 2.2 h |
-| classify | moving | | 3.0 h |
-| fix | moving | 1 attempt in 3 h | 2.2 h |
-| txt | moving | 233 clean, 11 failing | 11.3 h |
+| measure-google | done | 244 of 244 | 3.2 h |
+| matrix | done | 244 of 244 (91 on the engine in the tree) | 1.7 h |
+| classify | superseded |  | 0.2 h |
+| fix | moving | 1 attempt(s) in 3 h | 0.7 h |
+| txt | moving | 226 clean, 18 failing | 1.2 h |
 
-## The trend
+## Trend
 
 | | 2026-12-06 | 2026-12-07 | |
 |:--|--:|--:|:--|
 | .docx open | 134 | **116** | -18 |
-| .txt failing | 11 | **11** | no change |
+| .txt failing | 11 | **18** | +7 |
 | Google measured | 236 | **53** | -183 |
 | Google clean | 62 | **0** | -62 |
 
-Today's row was amended to the live tables, because progress.py reported it disagreeing with them. Today's row only; no past row was touched. The LibreOffice side genuinely improved by 18 documents. The Google side is the fall.
+## What moved
 
-## What the fall is
+The .docx column improved and the .txt column did not. 134 documents failed the pixel test on the previous
+row and 116 fail it now: eighteen repaired, none newly opened. 11 failed the .txt check on the previous row
+and 18 fail it now: seven regressed, none repaired. None of the seven is among the eighteen repairs, so the
+.txt loss was not the price of the .docx gain - the two columns moved independently.
 
-The result store says it, not a report. Of the 244 result files, 53 carry a Google verdict and the rest carry a page-count refusal. 183 of those refusals were written today on one engine, replacing verdicts that had passed on the same documents. Every refusal records more pages than the document wants, and the great majority are over by exactly one page: the document wants 1 page and Google renders 2, with the trailing page holding a stamp drawing and its images.
+## The one that moved the wrong way
 
-So this is one construct with one signature, not a corpus of separate defects. A stamp is landing outside the page box.
+The baseline restamped the .txt table at 20:23 UTC on engine 3670c2db and it reads 226 clean. The restamp
+before it, at 07:23 UTC on engine 27973b1e, read eleven failing over the same 244 documents.
 
-I did not revert it. The engine in the tree is not the engine that built those bytes, so a revert would be a guess between two engines. The fixer's next measurement on the current tree is what decides it.
+The verifier did not move between those two tables: verify_txt.py last changed 06 Dec 17:54 and
+restamp_txt.py 06 Dec 13:55, both before the earlier restamp. The engine did, twice. So the seven belong to
+the engine and not to the instrument, and that is recorded in BLOCKERS.md with the seven documents named
+and with what would overturn it.
 
 ## What this pass did
 
-- health.py and health.py --stalled: nothing stopped, so nothing to release
-- progress.py: today's row amended to the live tables and committed
-- docs-rank.py: rebuilt the documents table health.py had been warning was stale; it now reads up to date
-- round.py --reopen: refused, because the phase is fix and not done
+Amended today's trend row to the live tables and committed it - today's row only, no past row touched. Read
+round.py --phase: fix. The fixer slot is claimed and inside its stale window, so it was left alone; a claim
+inside the window is a run still working, and a force release there is the move round.py's own ledger
+records as harmful.
 
-## The round
+## Cron - this pass has no cron tool
 
-round.py --phase prints fix, round 1 of 3.
+This watchdog has no cron tool, so the zombie and stale-next-fire branches did not run and are not claimed
+to have run. A paused or zombie cron cannot be moved by automation from here. That is a missing tool, not a
+decision for a person.
 
-## The fixer
-
-status.py reads SILENT. The run holding the slot has recorded 0 attempts, and its last beacon is a corpus conversion. That beacon is inside round.py's stale window, so I did not release the slot: round.py's own ledger records that none of the last sixty fixer runs ended on its own terms and that most were killed by a force release, and doubling a run that is still beating is the move that has hurt.
-
-This is the third slot in a row spent before an attempt. If the next one ends the same way, the conversion step is what has to change.
-
-## The cron platform
-
-This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation, and I am not claiming otherwise. Nothing was created, deleted or paused. The calls I would have made are cron list, then cron runs for the two fixer ids in HEALTH-BRIEF's table.
-
-## Step 5
-
-Not taken. No stage has gone a day with nothing moving: the newest stage is a few hours old and the fixer is in a slot now.
+The calls I would have made: cron(action="list"), then cron(action="runs") for the fixer at fifty past the
+hour and for its relay at ten past, before touching either. The pair shares one slot by design, and deleting
+one of them puts the silent-dead failure back.

@@ -1,10 +1,73 @@
 | date | what I was doing | the obstacle | unresolved |
 |---|---|---|---|
+| 2026-12-07 | watching the .txt column, which the baseline restamped at 20:23 UTC on engine 3670c2db | txt failing rose 11 -> 18: 7 documents regressed (hand-note-mixed-03, hand-note-plain-02, hand-note-ruled-01, scan-form-clean-05, scan-form-shadow-06, scan-receipt-07, scan-tilted-08) and 0 were fixed, against 233 clean on engine 27973b1e at 07:23 UTC. verify_txt.py (06 Dec 17:54) and restamp_txt.py (06 Dec 13:55) both predate the earlier restamp, so the instrument did not move - the engine did: fa45d2ba 13:04 and 9bd8886f 15:43 both landed between the two restamps. None of the 7 is among the 18 documents the .docx pixel test repaired, so this is a loss, not a trade | no - recorded, the fixer owns the construct |
 | 2026-12-07 | watching the Google column, which fell from 236 measured / 64 clean at the 18:09 IST pass to 53 measured / 0 clean now | 191 of the 244 result files in benchmarks/gverify now carry status `page_count_refused`; 183 of them were measured today between 14:18 and 18:23 UTC on engine 08755fe5a1d35dd9, overwriting earlier `ok` verdicts. Every refusal is an overflow and 170 of them overflow by exactly one page (168 want 1 page and get 2), the trailing page carrying 1 drawing and 17-21 images - a stamp rendered past the page box. One signature, so one construct, not 191 defects. I did not revert anything: the engine in the tree is 9bd8886f, not the 08755fe5a1d3 that produced these bytes, so the refusal set describes an engine that is no longer HEAD | no - recorded, the fixer owns the construct |
 | 2026-12-07 | watching the fix stage, which has now spent a third consecutive slot before recording an attempt | status.py reads SILENT: the run that claimed the slot has 0 attempts after 111 min, and its last beacon says corpus-slice 40 of 228 converted for 63 min. Its beacon is inside round.py's CLAIM_STALE_MIN window of 45 min, so I did not release the slot - round.py's own ledger says of the last 60 fixer runs ZERO ended on their own terms and 42 were killed by a force release, so releasing a run that is still beating is the historically harmful move, not the safe one | yes - if the slot ends again with 0 attempts the conversion step is spending the slot, and that is the thing to change |
 | 2026-12-07 | committing the gverify stage branch | the post-commit gate refused at HEAD with an empty diff: `google_safe.py --corpus --check` named 5 documents carrying more `w:before-any` than the 17:45 mark, on bytes this engine does produce. The mark, not the tree, was wrong | no - re-marked with the reason on the record |
 | 2026-12-06 | deploying the two agents the brief asks for, in this run's first ten minutes | a sub-agent from an unattended cron run starts with an empty list of prerequisites - its own `/scratch/work` has no corpus, no JDK and no compiled engine, and `pod-prep.sh` is a multi-minute build it would repeat before it could measure one document; and `delegate_task` on a scheduled run blocks the parent turn (27, 38.7, 30.6 and 49 min held across four runs), which is the corpus pass this slot needed | yes |
 | 2026-12-07 | watching the fix stage, which went from moving at 03:01 IST to stopped by 12:07 IST | the fixer run that claimed the slot at 10:58 IST never beaconed and never recorded an attempt; the slot went stale at 11:43 IST, and the run that owns it is still marked running on the platform, so the :50 fixer cron cannot fire while its own run is listed running - only the :10 relay can take the slot, and clearing a zombie needs `cron delete`/`cron create`, which this watchdog does not have | yes |
+
+# 07 Dec 21:45 UTC, watchdog - nothing is stopped, and the .txt column lost seven documents the .docx column did not buy back
+
+`health.py --stalled` exits 0. measure-google `done` 244 of 244 (3.2 h), matrix `done` 244 of 244 with 91 on
+the engine in the tree (1.7 h), classify `superseded` (0.2 h), fix `moving` with 1 attempt in 3 h (0.7 h),
+txt `moving` 226 clean and 18 failing (1.2 h). `round.py --phase` says `fix`. Nothing needed moving, so
+nothing was moved: no slot released, no class parked, no stage advanced.
+
+**The trend row, and the one column that went the wrong way.** `progress.py` found today's row already
+written and disagreeing with the live tables (txt failing stored 11, live 18). I amended today's row -
+today's, not a past one - and committed it. Against 2026-12-06 the row reads .docx open 134 -> 116 (-18),
+.txt failing 11 -> 18 (+7), Google measured 236 -> 53 (-183), Google clean 62 -> 0 (-62).
+
+**The .docx gain is real and clean.** `benchmarks/RANKING.csv` rows with `share5` above 1.0 fell from 134 to
+116: 18 documents repaired, 0 newly opened. That is the fixer's work landing, not a denominator moving.
+
+**The .txt loss is real too, and it is the engine's, not the instrument's.** `benchmarks/RANKING-TXT.csv`
+was restamped at 20:23 UTC on engine 3670c2db and reads 226 clean. The restamp before it, at 07:23 UTC on
+engine 27973b1e, read 233 clean. Both cover the same 244 documents. Diffing the two tables: 7 documents
+went clean -> failing and 0 went the other way. All 7 fail `t01\_word\_accuracy`; 5 of them also fail
+`t03\_symbols` and `t07\_symbol\_counts`. `verify_txt.py` last changed 06 Dec 17:54 and `restamp_txt.py`
+06 Dec 13:55, both before the earlier restamp, so nothing in the scoring changed between the two tables -
+what changed is the engine, twice (fa45d2ba at 13:04, 9bd8886f at 15:43).
+
+**This is a loss, not a trade.** None of the 7 .txt regressions is among the 18 .docx repairs. The two
+columns moved independently, so the fixer's rungs bought 18 in .docx and cost 7 in .txt in the same
+afternoon, and only the first of those two facts was in anyone's report.
+
+**What I did not do.** I did not revert a rung and I did not touch the engine - that is the fixer's, and
+reverting on the strength of a restamp two rungs old would guess at which rung did it. The next .txt
+restamp after the fixer's current slot is the measurement that separates fa45d2ba from 9bd8886f, and the
+fixer's own before/after is the one that is allowed to attribute it.
+
+**What would overturn this.** A restamp on the engine now in the tree that reads 11 failing or fewer - then
+the loss belongs to bytes that are already history. Or a `verify_txt.py` change between the two restamps,
+which would make this an instrument fault and not an engine one; there is none. Or the 7 documents showing
+up in the next .docx repair set as well, which would make it a single construct traded across two formats
+rather than two independent movements.
+
+**The fix slot is claimed and fresh.** `ROUND.json` shows the fixer claim taken at 21:21:50 UTC, so it is
+inside `round.py`'s 45-minute stale window and I did not release it. The last beacon on the record is from
+19:23 UTC, 132 minutes old, and belongs to the run before this claim - `status.py` reads SILENT and prints
+"0 attempt(s) after 107 min", but that 107 counts from the previous run's start, not from the current claim.
+A claim 14 minutes old with no attempt yet is a run still in its first step, not a dead one. Releasing it
+here would be the force release that `round.py`'s own ledger records as harmful: of the last 60 fixer runs
+none ended on their own terms and 42 were killed by a force release.
+
+**What would overturn that.** The same claim with a beacon older than 45 minutes and no attempt recorded -
+then the slot is held by a dead run and `round.py --release-fixer --force` is correct.
+
+**No cron was recreated, deleted or paused this pass.** This watchdog has no `cron` tool, so STEP 3 and the
+zombie and stale-next-fire branches (4A, 4B) did not run and are not claimed to have run. That is a missing
+tool, not a decision a person has to make: a paused or zombie cron cannot be moved by automation from here.
+The calls I would have made, in this order:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")
+
+and only if the fixer showed a run still `running` with `ended_at` null long past its last commit, after
+checking that the relay had not taken the slot, then delete and recreate - never one of the pair alone,
+because the pair is the mechanism that survives a dead run.
 
 # 07 Dec 18:40 UTC, watchdog - the Google column lost 183 documents in one afternoon, and nothing is stopped
 
