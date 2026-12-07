@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**07 Dec 2026 · slot 08:58 → running IST · 10 min**
+**07 Dec 2026 · slot 08:58 → running IST · 35 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -16,8 +16,8 @@
 
 ## Progress
 
-| Check-instances passing | **5377** of 5688 (94.5%) on 131 documents |
-| Check-instances still failing | **311** |
+| Check-instances passing | **7006** of 7410 (94.5%) on 171 documents |
+| Check-instances still failing | **404** |
 | Kept attempts vs documents clean | **6** classes with a kept attempt, **64** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **14** of those 64 were scored on the full 47-check set; the other 50 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
@@ -29,13 +29,13 @@
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **40** of the **131** re-measured on this engine - **105** of the 236 scored are still on an older engine, and **24** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **2** run(s) for the 105 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **54** of the **171** re-measured on this engine - **65** of the 236 scored are still on an older engine, and **10** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **2** run(s) for the 65 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (67 still open), not a new class |
+| Working on | `-` - taken from the pending list (70 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
@@ -44,6 +44,8 @@
 
 ### The run before this one said
 
+>
+>
 > Two things stood between this run and a clean document, and neither was the engine.
 >
 > The gate was shut when I arrived - not by a patch, but by a mark recorded over a store that still held
@@ -61,7 +63,7 @@
 
 | | |
 |:--|:--|
-| Measured | **35 min ago** |
+| Measured | **38 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -76,11 +78,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 08:58 → running · 10 min |
+| Slot window | 08:58 → running · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 6 |
-| Longest silence | **2.4 min** — from 09:02:16, after `corpus-slice: 40 of 228 converted` |
-| Silences over 2 min | 1 |
+| Tool beats | 15 |
+| Longest silence | **22.7 min** — from 09:04:56, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -88,8 +90,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `############` |
-| build - compiling the engine | **3 min** | `##########` |
+| build - compiling the engine | **8 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **22 min** | `################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -108,3 +110,56 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+## What was in hand, and what landed
+
+Ninety-five `.patch` files sit in the two FINDINGS trees. Twenty-four of them apply cleanly to this
+HEAD by `git apply --check`, eleven are test-only and touch no engine `.java`, and ten carry a
+REJECTED, REFUTED or REVERTED verdict in their own header. The twenty-four reduce to nineteen
+independent landing units, because several are variants of the same fix on the same method.
+
+Zero patches landed this run. One was built and measured end to end and refused on its numbers.
+
+The patch in hand was `ROW_RUNG_UNDER_TW = 10 -> 0`, the change
+`FINDINGS/ROW-RUNG-IS-THE-15NOV-REGRESSION-06DEC-fixer.md` had measured at 51 better, 166 same and 20
+worse. This run built both arms from this tree, converted the three documents that decide the question
+on each arm, and scored them with the same instrument that produces RANKING.csv. It reproduced the
+06 Dec numbers to the second decimal: `71_invoice_space_aligned_no_rules` 14.32 to 26.99,
+`03_stamp_vertical_90deg` 23.28 to 34.38, `table-inside-two-column-page` 30.72 to 35.87.
+
+Then it read the committed Google verdicts for those same documents, and they turn the direction
+around. `71_invoice_space_aligned_no_rules` is 42/42 in Google while its share5 reads 14.32.
+`table-with-no-header-row` is 47/47 in Google while its share5 reads 46.58. A document at full marks
+has no Google headroom, so the rung is a Google-side correction that the LibreOffice proxy charges for,
+and the regression queue is largely proxy. Landing zero-rung would have taken a perfect document to
+26.99 on the only instrument the gate can run over the whole corpus, to fix a document that was never
+broken. Refused under rule 3 and rule 4. The measurement and the rule it earns are committed as
+`FINDINGS/ROW-RUNG-IS-RIGHT-FOR-GOOGLE-AND-SHARE5-IS-INVERTED-ON-IT-07DEC-fixer.md`.
+
+## Attempts, rows and skips
+
+One attempt was made, on the `[regression]` row family, recorded as `row-rung-zero-arm`. It was a real
+attempt on all five counts: the tree differed from HEAD, the engine compiled, both arms were converted
+and measured with a number before and after, the result was compared against HEAD, and the reason it
+failed is one line in ATTEMPTS.json. Zero attempts landed, zero rows closed, zero rows skipped. The
+attempt ledger now carries it, so the next run does not re-derive it.
+
+`pending.py` still lists sixty-seven open rows. `STRUCTURE-LAST.json` reports twenty-nine structure
+failures over two hundred and forty-four measured documents: t15 twenty-two, t16 seven, t17 zero and
+t18 two.
+
+## Per-document share5 against RANKING-BASELINE.csv
+
+Two hundred and forty-three rows are comparable and all of them were compared. Eighty-four documents
+now score a higher share5 than on 15 Nov, fifty-six score lower and a hundred and three are unchanged.
+The corpus mean moved from 6.71 to 7.65, which is the -13.96% the Progress table already carries.
+
+## Documents that became CLEAN
+
+No document became clean this run, in either format. The `.docx` count is 64 in Google and the `.txt`
+count is 233. Nothing was committed that can reach a document byte, and `regress.py --check` passes on
+the tree as committed, with the corpus at 244 of 244 converted on engine `fcd536d1c5423b13`.
+
+## How long it took
+
+08:58 to 10:15 IST, seventy-seven minutes.

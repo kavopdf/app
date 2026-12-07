@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**07 Dec 2026 · slot 08:58 → running IST · 10 min**
+**07 Dec 2026 · slot 08:58 → running IST · 35 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -19,8 +19,8 @@
 
 ## Progress
 
-| Check-instances passing | **5377** of 5688 (94.5%) on 131 documents |
-| Check-instances still failing | **311** |
+| Check-instances passing | **7006** of 7410 (94.5%) on 171 documents |
+| Check-instances still failing | **404** |
 | Kept attempts vs documents clean | **6** classes with a kept attempt, **64** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **14** of those 64 were scored on the full 47-check set; the other 50 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
@@ -32,13 +32,13 @@
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **40** of the **131** re-measured on this engine - **105** of the 236 scored are still on an older engine, and **24** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **2** run(s) for the 105 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **54** of the **171** re-measured on this engine - **65** of the 236 scored are still on an older engine, and **10** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **2** run(s) for the 65 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (67 still open), not a new class |
+| Working on | `-` - taken from the pending list (70 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
@@ -47,6 +47,8 @@
 
 ### The run before this one said
 
+>
+>
 > Two things stood between this run and a clean document, and neither was the engine.
 >
 > The gate was shut when I arrived - not by a patch, but by a mark recorded over a store that still held
@@ -64,7 +66,7 @@
 
 | | |
 |:--|:--|
-| Measured | **35 min ago** |
+| Measured | **38 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -79,11 +81,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 08:58 → running · 10 min |
+| Slot window | 08:58 → running · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 6 |
-| Longest silence | **2.4 min** — from 09:02:16, after `corpus-slice: 40 of 228 converted` |
-| Silences over 2 min | 1 |
+| Tool beats | 15 |
+| Longest silence | **22.7 min** — from 09:04:56, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -91,8 +93,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `############` |
-| build - compiling the engine | **3 min** | `##########` |
+| build - compiling the engine | **8 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **22 min** | `################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
