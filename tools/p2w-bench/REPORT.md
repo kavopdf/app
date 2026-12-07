@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**07 Dec 2026 · slot 13:57 → running IST · 48 min**
+**07 Dec 2026 · slot 13:57 → running IST · 51 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -39,7 +39,7 @@
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | Working on | `-` - taken from the pending list (64 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
-| Committed | **13** files in 1 commit(s) from `3c5955c` — ...-RUNG-GUARD-MEASURED-IN-GOOGLE-REFUTED-fixer.md, ATTEMPTS.json, HANDOFF-ARCHIVE.jsonl, HANDOFF.json, HANDOFF.md, LAST-MESSAGE.md, REPORT.md, ROUND.json, RUN-HISTORY.json, RUN-LOG.md, RUN.json, TIMELINE.jsonl, TRACE.md |
+| Committed | **16** files in 3 commit(s) from `6559564` — ...-RUNG-GUARD-MEASURED-IN-GOOGLE-REFUTED-fixer.md, ...VLSC-HEADER-AT-NEGATIVE-Y-NOT-THE-RUNG-fixer.md, 18_dB-02-DISPLACEMENT-DIAGNOSIS-07DEC.md, ATTEMPTS.json, HANDOFF-ARCHIVE.jsonl, HANDOFF.json, HANDOFF.md, LAST-MESSA |
 
 ## Why nothing moved, in this run's own words
 
@@ -110,8 +110,44 @@
 > fix `very-long-single-column-table` is named — its 96 rows are three stacked ruled tables at one
 > pitch, and a per-row calibration cannot repair a cumulative ramp; the next attempt is a rule that
 > makes the laid pitch equal the page's pitch across the whole ladder.
+>
+>
+> # Why nothing moved this run
+>
+> The run took `pending.py` row 1 — `[regression] very-long-single-column-table` — and the one
+> patch in hand for it (`FINDINGS/0001-rung-only-when-it-moves-googles-laid-height.patch`, form A1,
+> `git apply --check` clean, builds in 44 s).
+>
+> It did the measurement the previous run said was missing: the guard's effect on the two documents
+> it costs, **in Google**, not in LibreOffice. Both were uploaded, converted to a Google Doc,
+> exported to PDF and collected through `gverify.py --collect`.
+>
+> - `table-inside-two-column-page`: 46/47, fails `18_displacement` — **identical before and after**.
+> - `very-long-single-column-table`: 43/47, the same four checks before and after — but page 1 goes
+> from **0 of 181 runs outside tolerance to 68 of 181**, and the document as a whole from 330 to
+> 383 out-runs.
+>
+> So the hypothesis in `07DEC-RUNG-THREE-FORMS-MEASURED-NONE-LANDABLE-fixer.md` — that the
+> LibreOffice rise on this document is proxy damage — is **refuted**. The rung is load-bearing in
+> the renderer the user opens. The patch is a trade: six documents better in LibreOffice, one worse
+> in Google. Under "no document gets worse" it cannot land, and it was reverted rather than kept.
+>
+> A fourth form (keep the rung on a *ladder* of identical rows, where the error compounds) measured
+> identical to A1 on all eight probe documents, because the counter it depends on
+> (`pitchRungRows`) is **zero** on every table in those documents — the rows take the rung through
+> the ordinary `foot-room` path, not the pitch-rung exception. A threshold on `keepRows` alone would
+> separate the two documents (35/35/29 against 26) but it is a tuned constant, not a rule, so it is
+> not offered.
+>
+> Nothing was landed because the only landable candidate was measured, in Google, to make one
+> document worse. That is the run's result: the guard is closed as a fix, and the construct that can
+> fix `very-long-single-column-table` is named — its 96 rows are three stacked ruled tables at one
+> pitch, and a per-row calibration cannot repair a cumulative ramp; the next attempt is a rule that
+> makes the laid pitch equal the page's pitch across the whole ladder.
+>
+> Accounts share 100% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
-Accounts share 100% of their significant words - **the same blocker, named twice** (the cut is 50%).
+Accounts share 94% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 ## The txt
 
@@ -135,11 +171,11 @@ Accounts share 100% of their significant words - **the same blocker, named twice
 
 | | |
 |:--|:--|
-| Slot window | 13:57 → running · 48 min |
+| Slot window | 13:57 → running · 51 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 57 |
 | Longest silence | **13.1 min** — from 14:06:14, after `corpus-slice: 60 of 183 converted` |
-| Silences over 2 min | 6 |
+| Silences over 2 min | 7 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
