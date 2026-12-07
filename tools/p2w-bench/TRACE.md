@@ -6,14 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot || 30 Nov 03:29 | fixer | build-engine | started |
-| 04 Dec 16:57 | fixer | claim | fixer claimed the slot |
-| 04 Dec 17:22 | fixer | attempt | t01_word_accuracy -> lead (0/? moved) |
-| 04 Dec 17:43 | fixer | attempt | t01_word_accuracy -> lead (1/? moved) |
-| 04 Dec 17:45 | fixer | attempt | t01_word_accuracy -> lead (1/? moved) |
-| 04 Dec 17:10 | baseline | claim | baseline claimed the slot |
-| 04 Dec 17:54 | fixer | claim | fixer claimed the slot |
-| 04 Dec 18:17 | fixer | build-engine | started |
-| 04 Dec 18:18 | fixer | build-engine | engine built in 43s |
 | 04 Dec 18:20 | fixer | build-engine | started |
 | 04 Dec 18:21 | fixer | build-engine | engine built in 39s |
 | 04 Dec 18:27 | fixer | build-engine | started |
@@ -406,3 +398,11 @@
 | 08 Dec 00:10 | fixer | build-engine | started |
 | 08 Dec 00:10 | fixer | build-engine | engine built in 41s |
 | 08 Dec 00:21 | fixer | attempt | 360_restaurant_menu -> reverted (24/243 moved) |
+| 08 Dec 01:40 | fixer | build-engine | started |
+| 08 Dec 01:41 | fixer | build-engine | engine built in 38s |
+| 08 Dec 01:43 | fixer | build-engine | started |
+| 08 Dec 01:44 | fixer | build-engine | engine built in 39s |
+| 08 Dec 01:45 | fixer | build-engine | started |
+| 08 Dec 01:46 | fixer | build-engine | engine built in 37s |
+| 08 Dec 01:48 | fixer | build-engine | started |
+| 08 Dec 01:48 | fixer | build-engine | engine built in 35s |
