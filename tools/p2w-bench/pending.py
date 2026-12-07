@@ -717,10 +717,46 @@ def collect():
     #    04 Dec, the two unlanded findings sat at item 102 and 103 of 86 items while the comment above
     #    them still claimed they outranked everything. A comment that disagrees with the order is
     #    worse than no comment, because the run reads the order.
-    for _uf in _unlanded_findings():
+    # A FILE ALREADY INSIDE A TOPIC GROUP IS NOT A SECOND JOB.
+    #
+    # Measured 07 Dec in the audit: `_unlanded_findings()` listed 9 files as "land this first" while
+    # the topic groups already carried all 9 - 18-WHOLE-ROW-CHARGE under text-position and measurement,
+    # TXT-COLUMN-GUARD under column, and so on. The queue then showed 75 rows for 66 jobs, and a fixer
+    # counting rows would think it had more work than it does.
+    #
+    # The priority signal is worth keeping - a proven fix really is the cheapest thing on the list - so
+    # it is not deleted, it is folded into the group it belongs to. Only a finding that no topic covers
+    # gets its own row, because only then is the row the only place it appears.
+    _topic_files = set()
+    try:
+        import importlib.util as _ilu0
+        _spec0 = _ilu0.spec_from_file_location("findings_group0",
+                                               os.path.join(HERE, "findings-group.py"))
+        _fg0 = _ilu0.module_from_spec(_spec0)
+        _spec0.loader.exec_module(_fg0)
+        # THE GROUP'S `files` LIST IS TRUNCATED TO TWELVE FOR DISPLAY, SO IT CANNOT ANSWER "IS THIS
+        # FILE COVERED". Measured 07 Dec: using it left 9 of 9 proven fixes looking uncovered, the
+        # dedupe did nothing, and the queue stayed at 75 rows for 66 jobs. Every file is classified
+        # here directly, which is the same function the group was built from.
+        for _d0, _n0 in _fg0._files():
+            try:
+                _b0 = open(os.path.join(_d0, _n0), encoding="utf-8", errors="replace").read()
+            except Exception:
+                _b0 = ""
+            if _fg0.topic_of(_n0, _b0):
+                _topic_files.add(_n0)
+    except Exception:
+        _topic_files = set()
+    _ufs = _unlanded_findings()
+    _in_topic = sum(1 for _u in _ufs if _u["file"] in _topic_files)
+    for _uf in _ufs:
+        if _uf["file"] in _topic_files:
+            continue
         items.append({"kind": "unlanded-finding", "who": _uf["file"],
                       "what": "land this before taking a new class - it is measured in Google, not a theory",
                       "why": _uf["says"]})
+    if _in_topic:
+        print("  note: %d proven fix(es) are inside a topic group, not listed twice" % _in_topic)
 
     # 0a. REGRESSIONS FIRST. These documents were better on 15 Nov and a change since then made them
     #     worse. Restoring one is worth more than fixing a class that was never right, because it

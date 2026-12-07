@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**07 Dec 2026 · slot 07:52 → running IST · 42 min**
+**07 Dec 2026 · slot 07:52 → running IST · 46 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -26,8 +26,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - run window: RUN.json says this run began at 07:52 vs TIMELINE.jsonl records the claim at 18:17, so the window was reset and the duration is short; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       64 clean of 236 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - .txt age: measured 15.1 h ago vs nothing re-measures it on a schedule; run window: RUN.json says this run began at 07:52 vs TIMELINE.jsonl records the claim at 18:17, so the window was reset and the duration is short; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       64 clean of 236 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -38,35 +38,32 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (254 still open), not a new class |
+| Working on | `-` - taken from the pending list (75 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 08:24 | **reverted** | 0/243 | Bisected the worst regression on the board and proved its commit, then refuted the first fix by measurement. BISECT (one document, engine rebuilt at each commit, share5 via p2w's own position()): ead0 |
 
 ## Why nothing moved, in this run's own words
 
-> Two things stood between this run and a clean document, and neither was the engine.
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
+
+> Two things stood between this run and a clean document, and only one of them was the engine.
 >
-> The gate was shut when I arrived - not by a patch, but by a mark recorded over a store that still held
-> another engine's .docx. Unshutting it took a rebuild of the mark's own engine twice, because the store was
-> still being rebuilt under the first correction. Any run after this one can commit; this one spent its first
-> 45 minutes earning that.
+> The gate was shut. A run that cannot commit cannot land anything, and every hour spent on a class while
+> the gate refuses ends in `GATE-REVERTED.txt`. That is fixed, with a rebuild of the mark's own engine as the
+> proof rather than an argument, and the fix is the reason any run after this one can land a patch at all.
 >
-> The one landable patch in the tree is `TXT-T16-MODAL-EDGE-PROSE-06DEC-agent.patch`, and it is worth up to 7
-> structure rows. It was not landed because a TxtWriter change needs all 244 .txt re-measured before the gate
-> will take it, and I spent the remaining slot on the regression that costs 46 share-points on one document
-> instead. That regression is now bisected to its commit and instrumented on its live path, which nobody had
-> done; the fix is one measurement away.
+> The spacer patch is the other kind of answer. It was structurally the safest change on the board — one
+> line, LibreOffice provably unmoved, a mechanism measured twice — and one Google A/B on the document it
+> moved furthest showed it taking 42/42 to 41/42. That is the falsification set doing exactly its job: twelve
+> named documents, one measured, the patch dead before it could be landed on a LibreOffice pass and blamed on
+> the proxy later. A refuted patch with a number is worth more than a kept one without.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1 min ago** |
+| Measured | **15.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -75,19 +72,16 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `pendA-01` | audit 9 unlanded-finding rows vs git log; 5 STALE 2  | 08:31 | - | - |
-| `stagB-01` | per-document share5 join RANKING vs RANKING-BASELINE | 08:32 | - | - |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 07:52 → running · 42 min |
+| Slot window | 07:52 → running · 46 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 26 |
-| Longest silence | **12.8 min** — from 08:11:46, after `corpus-slice: 40 of 191 converted` |
+| Tool beats | 13 |
+| Longest silence | **17.3 min** — from 08:19:55, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 3 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
@@ -96,10 +90,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **10 min** | `#########` |
-| fix - diagnose and change the engine | **12 min** | `###########` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **37 min** | `#####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -112,7 +104,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 252 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 52 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
