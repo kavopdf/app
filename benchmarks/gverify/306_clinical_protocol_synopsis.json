@@ -2,7 +2,7 @@
  "name": "306_clinical_protocol_synopsis",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-06T18:42:03",
+ "at": "2026-12-07T01:32:05",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -247,6 +247,6 @@
    }
   ]
  },
- "engine": "00af61aaa2cdc786",
- "checks": "409363-1796579897"
+ "engine": "fcd536d1c5423b13",
+ "checks": "410325-1796605064"
 }
