@@ -821,9 +821,10 @@
   "state": "open"
  },
  "row-rung-one-bucket": {
-  "attempts": 1,
-  "last_attempt": "2026-12-06T10:50Z",
-  "state": "open"
+  "attempts": 3,
+  "last_attempt": "2026-12-07T04:40Z",
+  "state": "skipped",
+  "why": "reached 3 attempts without closing"
  },
  "t01_word_accuracy": {
   "attempts": 2,
