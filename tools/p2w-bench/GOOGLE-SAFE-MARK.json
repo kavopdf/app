@@ -13,7 +13,7 @@
  "totals": {
   "w:drawing": 14034,
   "wp:anchor": 14034,
-  "w:before-any": 23124,
+  "w:before-any": 23783,
   "w:before-first-para": 231,
   "w:before-after-pagebreak": 357,
   "w:spacing-letter": 406
@@ -108,13 +108,13 @@
   "14_stamp_chars_positioned_td": {
    "w:drawing": 16,
    "wp:anchor": 16,
-   "w:before-any": 51,
+   "w:before-any": 52,
    "w:before-first-para": 1
   },
   "15_stamp_on_scanned_page": {
    "w:drawing": 2,
    "wp:anchor": 2,
-   "w:before-any": 3
+   "w:before-any": 4
   },
   "16_right_aligned_amounts_txtpos": {
    "w:drawing": 17,
@@ -232,7 +232,7 @@
   "305_vaccination_certificate": {
    "w:drawing": 276,
    "wp:anchor": 276,
-   "w:before-any": 83,
+   "w:before-any": 130,
    "w:before-first-para": 1
   },
   "306_clinical_protocol_synopsis": {
@@ -255,7 +255,7 @@
   "311_fir_police_form": {
    "w:drawing": 65,
    "wp:anchor": 65,
-   "w:before-any": 76,
+   "w:before-any": 78,
    "w:before-first-para": 1
   },
   "312_affidavit_stamp_paper": {
@@ -296,7 +296,7 @@
   "318_court_summons_form": {
    "w:drawing": 51,
    "wp:anchor": 51,
-   "w:before-any": 59,
+   "w:before-any": 89,
    "w:before-first-para": 1
   },
   "31_times_body_arial_headings": {
@@ -326,7 +326,7 @@
   "323_credit_card_statement": {
    "w:drawing": 111,
    "wp:anchor": 111,
-   "w:before-any": 82,
+   "w:before-any": 93,
    "w:before-first-para": 1
   },
   "324_loan_amortisation_schedule": {
@@ -363,7 +363,7 @@
   "331_pid_diagram": {
    "w:drawing": 59,
    "wp:anchor": 59,
-   "w:before-any": 27,
+   "w:before-any": 51,
    "w:before-first-para": 1
   },
   "332_bom_on_drawing": {
@@ -447,7 +447,7 @@
   "352_certificate_ornate_border": {
    "w:drawing": 46,
    "wp:anchor": 46,
-   "w:before-any": 40,
+   "w:before-any": 69,
    "w:before-first-para": 1
   },
   "353_admit_card": {
@@ -471,7 +471,7 @@
   "361_product_catalogue_grid": {
    "w:drawing": 91,
    "wp:anchor": 91,
-   "w:before-any": 34,
+   "w:before-any": 40,
    "w:before-first-para": 1
   },
   "362_price_list_dense": {
@@ -512,7 +512,7 @@
   "371_experience_certificate": {
    "w:drawing": 32,
    "wp:anchor": 32,
-   "w:before-any": 45,
+   "w:before-any": 73,
    "w:before-first-para": 1
   },
   "372_timesheet_grid": {
@@ -836,7 +836,7 @@
   "60_page_border": {
    "w:drawing": 62,
    "wp:anchor": 62,
-   "w:before-any": 63,
+   "w:before-any": 109,
    "w:before-first-para": 1
   },
   "61_two_col_abstract_spanning": {
@@ -866,7 +866,7 @@
   "65_two_col_full_width_figure_caption": {
    "w:drawing": 74,
    "wp:anchor": 74,
-   "w:before-any": 47,
+   "w:before-any": 71,
    "w:before-first-para": 1
   },
   "66_two_col_footnotes_bottom": {
@@ -958,7 +958,7 @@
   "Account_Opening_Form_Fillable_filled": {
    "w:drawing": 2653,
    "wp:anchor": 2653,
-   "w:before-any": 1281,
+   "w:before-any": 1460,
    "w:before-after-pagebreak": 7
   },
   "Prakashan_Print_Fidelity_Handbook": {
@@ -973,7 +973,7 @@
    "w:drawing": 52,
    "wp:anchor": 52,
    "w:spacing-letter": 50,
-   "w:before-any": 139,
+   "w:before-any": 189,
    "w:before-after-pagebreak": 1,
    "w:before-first-para": 1
   },
@@ -986,7 +986,7 @@
   "admit-card": {
    "w:drawing": 14,
    "wp:anchor": 14,
-   "w:before-any": 82,
+   "w:before-any": 85,
    "w:before-first-para": 1
   },
   "annual-review-2col-uneven-columns": {
@@ -1073,7 +1073,7 @@
   "delivery-challan": {
    "w:drawing": 11,
    "wp:anchor": 11,
-   "w:before-any": 80,
+   "w:before-any": 82,
    "w:before-first-para": 1
   },
   "electricity-bill": {
@@ -1086,7 +1086,7 @@
    "w:drawing": 12,
    "wp:anchor": 12,
    "w:spacing-letter": 11,
-   "w:before-any": 45,
+   "w:before-any": 50,
    "w:before-first-para": 1
   },
   "eq-fraction-03": {
@@ -1099,7 +1099,7 @@
    "w:drawing": 15,
    "wp:anchor": 15,
    "w:spacing-letter": 2,
-   "w:before-any": 33,
+   "w:before-any": 42,
    "w:before-first-para": 1
   },
   "eq-integral-04": {
@@ -1113,7 +1113,7 @@
    "w:drawing": 36,
    "wp:anchor": 36,
    "w:spacing-letter": 1,
-   "w:before-any": 172,
+   "w:before-any": 204,
    "w:before-first-para": 1
   },
   "eq-mixed-06": {
@@ -1145,7 +1145,7 @@
   "gst-invoice-horizontal-rules-only": {
    "w:drawing": 21,
    "wp:anchor": 21,
-   "w:before-any": 34,
+   "w:before-any": 38,
    "w:before-first-para": 1
   },
   "gst-invoice-multipage-item-table": {
@@ -1223,7 +1223,7 @@
   "legal-lineno-table-04": {
    "w:drawing": 42,
    "wp:anchor": 42,
-   "w:before-any": 57,
+   "w:before-any": 80,
    "w:before-first-para": 1
   },
   "legal-pleading-us-01": {
@@ -1236,7 +1236,7 @@
   "legal-pleading-us-02": {
    "w:drawing": 11,
    "wp:anchor": 11,
-   "w:before-any": 74,
+   "w:before-any": 76,
    "w:before-after-pagebreak": 1,
    "w:before-first-para": 1
   },
@@ -1244,7 +1244,7 @@
    "w:drawing": 42,
    "wp:anchor": 42,
    "w:spacing-letter": 6,
-   "w:before-any": 44,
+   "w:before-any": 81,
    "w:before-first-para": 1
   },
   "marksheet-subject-left-marks-right": {
@@ -1283,7 +1283,7 @@
    "w:drawing": 6,
    "wp:anchor": 6,
    "w:spacing-letter": 20,
-   "w:before-any": 62,
+   "w:before-any": 63,
    "w:before-first-para": 1
   },
   "one-page-rotated-180-degrees": {
@@ -1303,7 +1303,7 @@
    "w:drawing": 65,
    "wp:anchor": 65,
    "w:spacing-letter": 22,
-   "w:before-any": 69,
+   "w:before-any": 130,
    "w:before-first-para": 1
   },
   "price-list-2col-dense-right-aligned": {
@@ -1327,7 +1327,7 @@
   "property-tax-receipt": {
    "w:drawing": 10,
    "wp:anchor": 10,
-   "w:before-any": 115,
+   "w:before-any": 117,
    "w:before-first-para": 1
   },
   "purchase-order": {
@@ -1490,12 +1490,12 @@
   }
  },
  "rebase": {
-  "reason": "07 Dec 18:16 re-base 8778134f (and the 07 Dec 20:0x classify re-mark eb1e652d) recorded six documents from a corpus that still held the previous engine's .docx - the mixed-store defect google_safe.py:132 documents, one layer out from the score table. Proven on the same engine fingerprint 08755fe5a1d35dd9 that both marks claim: d8b3f356 stamped 041122-Account_Opening_Form at w:before-any 1451, academic-paper-ieee-2col-abstract 139, eq-matrix-05 172, gst-invoice-horizontal-rules-only 34, legal-lineno-table-04 57, legal-pleading-us-02 74 - and the corpus rebuilt from the PDFs matches those six and none of 1272/189/204/38/80/76. 041122 converted twice from its PDF on this engine gives 1451 both times, byte-identical in carrier count. Restored to this engine's own census.",
-  "at": "2026-12-07T20:10:01",
+  "reason": "the measurement corpus is ConvertOne output (p2w.py converts one document per JVM by design); the 18:16 mark was recorded over corpus-slice's ConvertAll output, whose layout carries state between the documents in a shard. Same PDF, same engine classes (PdfToWord.class md5-identical between the two builds): ConvertOne emits w:before-any 50 for eq-display-02, ConvertAll emits 45, and 19 documents rise the same way. The mark must describe the corpus the measurement uses",
+  "at": "2026-12-07T20:22:09",
   "replaced_totals": {
    "w:drawing": 14034,
    "wp:anchor": 14034,
-   "w:before-any": 22625,
+   "w:before-any": 23056,
    "w:before-first-para": 231,
    "w:before-after-pagebreak": 357,
    "w:spacing-letter": 406
