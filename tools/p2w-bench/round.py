@@ -877,6 +877,32 @@ def release(name, force=False):
         if any_open:
             break
 
+    # THE BASELINE COULD CLAIM, DO NOTHING, AND RELEASE - AND THE .txt WENT SIX HOURS STALE.
+    #
+    # Measured 07 Dec: baseline claimed 15:18, released 15:28, and the timeline holds exactly two
+    # events for those ten minutes - the claim and the release. No beat, no tool call, no refresh.
+    # STATE-TXT.json still said at="2026-12-07 09:35" and health.py still said "moving", so the
+    # .txt table was 6.2 h old while the report published it as current.
+    #
+    # BASELINE-BRIEF.md section 0 already asks for this refresh on every non-measure run, and it
+    # says why: a table refreshed only in `measure` cannot stay current through a long `fix` phase,
+    # because the engine and verify_txt.py both move during `fix`. A brief is a promise; this is the
+    # check that makes it one. --force still works, and it writes to RUN-LOG.md, so an honest skip
+    # is visible rather than silent.
+    if name == "baseline" and started and not force:
+        try:
+            _hs = json.loads(__import__("subprocess").run(
+                [sys.executable, os.path.join(HERE, "health.py"), "--json"],
+                capture_output=True, text=True, timeout=60).stdout or "{}")
+            _tstate = (_hs.get("stages", {}).get("txt", {}) or {}).get("state")
+        except Exception:
+            _tstate = None
+        if _tstate and _tstate != "superseded":
+            print("REFUSED: the .txt table is %s, not superseded - this run released without the"
+                  % _tstate)
+            print("         refresh BASELINE-BRIEF.md section 0 asks for. Refresh it and commit only",
+                  " the .txt files, or release with --force and say why.")
+            return 1
     if name == "fixer" and started and s.get("phase") == "fix" and any_open:
         age = claim_age_min(started) or 0.0
         done = _attempts_this_run()
