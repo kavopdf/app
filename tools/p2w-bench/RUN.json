@@ -7,7 +7,9 @@
  "attempts": 0,
  "kept": 0,
  "docs_improved": 0,
- "agents": [],
+ "agents": [
+  "regrA-02"
+ ],
  "obstacles_cleared": 0,
  "needs_human": 0
 }

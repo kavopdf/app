@@ -932,6 +932,11 @@
   "state": "skipped",
   "why": "reached 3 attempts without closing"
  },
+ "regression:360_restaurant_menu": {
+  "attempts": 2,
+  "last_attempt": "2026-12-07T18:39Z",
+  "state": "open"
+ },
  "regression:41_coloured_headings_white_bg": {
   "attempts": 3,
   "last_attempt": "2026-12-07T16:27Z",
