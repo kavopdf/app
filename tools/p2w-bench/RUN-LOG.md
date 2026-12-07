@@ -1,3 +1,5 @@
+| 03 Dec 09:32 | fixer | attempt 47_margins -> lead (0/? moved) |
+| 03 Dec 11:07 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 03 Dec 11:10 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 03 Dec 11:36 | fixer | attempt 45_char_accuracy -> kept (2/? moved) |
 | 03 Dec 11:38 | fixer | slot FORCED released - see INCIDENTS.md for why |
