@@ -336,7 +336,7 @@
   "status": "OPEN"
  },
  "47_margins": {
-  "attempts": 0,
+  "attempts": 1,
   "first_seen": null,
   "history": [
    {
@@ -346,12 +346,33 @@
     "pending_moved": 1,
     "reason": "measured on a dirty tree - not credited; commit and re-record",
     "total": 243
+   },
+   {
+    "at": "2026-12-07 05:46",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "47_margins: a centred line is placed by w:ind, not w:jc, when the reader lacks the face"
+    },
+    "completed": 1,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "a centred line whose face the reader lacks is placed by w:ind at the page's own x instead of by w:jc; DejaVu only, subset tag stripped; 317_rti_response 41/42 -> 42/42 in Google, 313/321/362/394 unmov",
+    "total": 243
    }
   ],
   "last": null,
-  "outcomes": [],
+  "last_engine": "75491a72",
+  "last_moved": 1,
+  "last_moved_from": "google",
+  "last_total": 243,
+  "outcomes": [
+   "kept"
+  ],
   "pending_moved": 1,
-  "reason": "",
+  "reason": "a centred line whose face the reader lacks is placed by w:ind at the page's own x instead of by w:jc; DejaVu only, subset tag stripped; 317_rti_response 41/42 -> 42/42 in Google, 313/321/362/394 unmoved at 42/42",
+  "reasons": [
+   "a centred line whose face the reader lacks is placed by w:ind at the page's own x instead of by w:jc; DejaVu only, subset tag stripped; 317_rti_response 41/42 -> 42/42 in Google, 313/321/362/394 unmoved at 42/42"
+  ],
   "requeues": 0,
   "status": "OPEN"
  },
