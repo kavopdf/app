@@ -893,6 +893,42 @@ def collect():
                               ("deployed %s min ago, expected %s - check FINDINGS/ before you re-deploy"
                                % (age if age is not None else "?", a.get("expected") or "?")))})
 
+    # 3. FINDINGS THE RUN HAS NOT LANDED. THIS BLOCK WAS DEAD CODE.
+    #
+    # `_findings()` existed and was never called, so a finding written into FINDINGS/ was invisible to
+    # this list - the fixer never saw it as work. Measured 07 Dec: 10 findings sat in the directory
+    # (nine content-missing-partly-replaced-* and wrap-charge-corpus-diff) while PENDING printed 1,
+    # and the user's own reading was "un sab pe fixer kaam hee nhi kar Raha hai". They were right.
+    #
+    # A finding is a patch or a measured diagnosis somebody already paid for. It goes ahead of any new
+    # class, because a new class is guesswork and a finding is not.
+    #
+    # Skipped, not deleted, when it is already finished: a title that says FIXED or LANDED is the
+    # author's own verdict, and a body that says "refuted" with no landing instruction is a closed
+    # question. Everything else is work.
+    for _f in sorted(_findings()):
+        try:
+            _txt = open(os.path.join(FINDINGS, _f), encoding="utf-8", errors="replace").read()
+        except Exception:
+            continue
+        _low = _txt.lower()
+        _title = ""
+        for _ln in _txt.splitlines():
+            if _ln.strip().startswith("#"):
+                _title = _ln.strip().lstrip("#").strip().lower()
+                break
+        if _title and ("fixed" in _title or "landed" in _title):
+            continue
+        _landing = ("land this", "apply this", "git apply", "apply the patch", "land the",
+                    "must land", "needs landing", "patch is ready", "patch verified")
+        if "refut" in _low and not any(_l in _low for _l in _landing):
+            continue
+        items.append({"kind": "unlanded-finding", "who": _f,
+                      "what": _title[:120] or _f,
+                      "why": "a finding in FINDINGS/ that no run has landed or refuted. "
+                             "Read it, then land it or record what it proved - ahead of any new class."})
+
+
     # 3. A fix that was kept but never ratcheted at corpus scale.
     att = _load(ATTEMPTS, {})
     # EVIDENCE CLOSES A RATCHET, NOT ONLY A HAND-WRITTEN STAMP. The stamp was the only exit and three runs
