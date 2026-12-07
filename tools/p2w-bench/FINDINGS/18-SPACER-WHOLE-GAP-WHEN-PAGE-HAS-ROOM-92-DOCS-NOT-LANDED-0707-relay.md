@@ -107,3 +107,54 @@ refusal is now gone: this run re-stamped `GOOGLE-SAFE-MARK.json` after proving t
 another engine's output (`FINDINGS/GATE-WAS-SHUT-THE-MARK-DESCRIBED-ANOTHER-ENGINE-0705-relay.md`). The
 04 Dec finding's own conclusion — "do not spend another slot on it unless the `w:before-any` mark is raised
 first" — is now satisfied, and the count of `w:before` instances is unchanged by this patch in any case.
+
+---
+
+# ADDED 07:15 IST — the patch was then Google-measured on its largest clean mover, and it is REFUTED
+
+The 12-document falsification set above was the point of the finding, so this run spent the Google loop on
+the worst member of it rather than leaving the whole set for the next run.
+
+`73_marksheet_subject_marks_grade` — the clean document the patch moves furthest, +100 tw = 5.00 pt — was
+converted by both engines, uploaded, converted to a Google Doc, exported as PDF and scored by
+`verify_google.py --detail`. **Same engine `fcd536d1c5423b13` on both legs**, so the only variable is the
+patch:
+
+| leg | Google verdict |
+|:--|:--|
+| `out/` — HEAD, no patch | **42/42 PASS** |
+| patched — `spendTw = roomTw >= wantTw ? wantTw : 0.70*wantTw` | **41/42 FAIL — `18_displacement`** |
+
+The patch **costs a clean document on the first document it was tested on.**
+
+## What that says about the mechanism, which is the part worth keeping
+
+`roomTw` is `budgetTw − pageInkBottomPt·20 − spacerSplitTw − 15·ruledRows`: the room the **engine's model**
+of the page says is left below the source's lowest ink. On `73` that model says the page can hold the whole
+gap, and Google cannot — so the model is optimistic, not the emission. Spending a gap the model says fits
+therefore overshoots the page in the renderer that counts.
+
+A tightened test — spend the whole gap only when `roomTw − wantTw ≥ 100 tw` (5 pt of room left over after
+the spend) — was built and converted, and it emits **byte-identical `document.xml` on `73`** (checked by
+hash): the document's spare room is already ≥ 100 tw, so no tightening of the room *threshold* reaches this
+failure. The model is wrong by more than a margin, not by a few twips.
+
+**Do not retry this construct as a threshold.** The next attempt at it has to make `roomTw` agree with what
+Google actually draws — which means measuring, on a page the engine thinks is full and a page it thinks has
+room, what Google does with the last block — not moving the number that decides.
+
+## Housekeeping
+
+Four Drive objects were created for this measurement and all four were trashed **by exact id**, never by a
+name query: `1LGb6btHBqBHLnemGRPkAN7BgTftuKVAK` (probe .docx), `1uTg884wuZYi5dc79GT64k8ag3GkvdMcF1PrrkRU5Xy8`
+(its Google Doc), `1uOGPsuFIa2tn1PlK22Lp2bCXiH76IILS` (baseline .docx),
+`16c_dJCSX4_u6lDpLai6tC49wGhf4Eu7cZPRGtzFrVOs` (its Google Doc), and the probe folder
+`1uiDNgKl2hLFQG0x0exxJK4erNXWFNXWe`.
+
+## One thing the loop taught, for the next run
+
+`upload` (platform) → `GOOGLEDRIVE_UPLOAD_FILE` → `COPY_FILE_ADVANCED` → `EXPORT` works, and `EXPORT`
+returns `artifacts[0].workspace_path` as a **local path**, which `gverify.py --collect` accepts. But an
+`upload` s3key used in a program that then does **eleven** more uploads concurrently fails with
+`Failed to retrieve uploaded file content`; the first, done alone, succeeded. Upload one file per program,
+or expect the batch to come back empty.

@@ -381,10 +381,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "00:59",
-   "text": "agent landed: txt-six-regressions / A -> FINDINGS/txt-six-regressions-verdict-191944-cc34.md"
-  },
-  {
    "at": "02:25",
    "text": "agent deployed: One-check clusters: 36 docs fail exactly one check; 18_displacement holds 25 store-wide and 16 on the current engine, the only cluster with a measured Google 42/42 (6 docs); 61_blank_not_filled needs only a re-collect; do not open 60 or 47 /  - "
   },
@@ -619,6 +615,10 @@
   {
    "at": "07:06",
    "text": "attempt 4 on content-present-wholly-displaced -> lead (0/50 moved)"
+  },
+  {
+   "at": "07:14",
+   "text": "attempt 5 on content-present-wholly-displaced -> reverted (0/50 moved)"
   }
  ],
  "plan": "",

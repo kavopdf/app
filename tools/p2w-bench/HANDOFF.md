@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `07:27` agent deployed: 18_displacement / B - What exact procedure gives a trustworthy full-corpus fresh score store, and can 
 - `07:55` agent landed: 18_displacement / A -> (no file)
 - `07:55` attempt 1 on 04_chars_missing -> lead (0/2 moved)
 - `10:40` attempt 1 on t07_symbol_counts -> lead
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `02:23` attempt 15 on 18_displacement -> reverted (0/243 moved)
 - `02:27` attempt 1 on 59_shape_anchor -> reverted
 - `07:06` attempt 4 on content-present-wholly-displaced -> lead (0/50 moved)
+- `07:14` attempt 5 on content-present-wholly-displaced -> reverted (0/50 moved)
 
 ## Where the rest of the state lives
 
