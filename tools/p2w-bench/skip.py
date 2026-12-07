@@ -48,6 +48,10 @@ LIMITS = {
     # User, 07 Dec: "jo kaam bada ho usko 3 attempt mat dena unko 5 attempt dena". Three attempts on a
     # group of twenty or more findings is the same three attempts that already failed - it earns five.
     'defect-group-big': 5,
+    # A CLOSED GROUP IS ONE WHERE EVERY FILE REFUTES AND NONE SAYS TO LAND. It is in the queue so that
+    # nothing is left out (user, 07 Dec: "kuch bhi bachna nhi chahiye"), but the work is to VERIFY the
+    # refutation, not to re-open the question. One attempt is the whole job.
+    'defect-group-closed': 1,
 }
 
 PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ATTEMPTS.json')

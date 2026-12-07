@@ -966,15 +966,22 @@ def collect():
         _fg = _ilu.module_from_spec(_spec)
         _spec.loader.exec_module(_fg)
         for _g in _fg.ranked(_fg.build()):
-            if _g.get("closed"):
-                continue
+            # NOTHING IS LEFT OUT. A closed group is one where every file refutes and none says to land -
+            # the record of what was tried. It is not deleted from the queue; it is listed with one
+            # verification attempt, because a refutation nobody re-checked is a claim, not a result.
+            # User, 07 Dec: "pending me sabhi findings daal dena kuch bhi bachna nhi chahiye".
             # A BIG GROUP IS NOT A SMALL ONE, AND THE ATTEMPT LIMIT SAYS SO.
             #
             # User, 07 Dec: "jo kaam bada ho usko 3 attempt mat dena unko 5 attempt dena". A group holding
             # twenty or more findings is not one defect seen once - it is a defect that has resisted several
             # angles already, and three attempts on it is the same three that already failed. skip.py gives
             # this kind five.
-            _kind = "defect-group-big" if _g["items"] >= BIG_GROUP else "defect-group"
+            if _g.get("closed"):
+                _kind = "defect-group-closed"
+            elif _g["items"] >= BIG_GROUP:
+                _kind = "defect-group-big"
+            else:
+                _kind = "defect-group"
             items.append({"kind": _kind,
                           "who": _g["key"],
                           "what": "%d item(s), %d patch(es), %d doc(s) named"
