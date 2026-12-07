@@ -1,6 +1,6 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: d1b572c1 gverify: 176 of 244 measured through Google (60 this run)
-date:   2026-12-07T16:28Z
+commit: c515de8d gverify: 21 documents re-measured through Google; google-safe mark re-based on 08755fe5a1d35dd9
+date:   2026-12-07T17:45Z
 
   engine fingerprint : 3670c2db2bda7252
   scope of the change: docx, txt   (scope.py: both)
@@ -11,8 +11,10 @@ date:   2026-12-07T16:28Z
         frozen, not forgiven: the table may pay that debt down, never up
   txt : no document worse than baseline
 
-  shown to be a measurement of another engine's output.
-  15_stamp_on_scanned_page: w:before-any 4 now, the mark has 3 for this document
+  312_affidavit_stamp_paper: w:before-any 80 now, the mark has 53 for this document
+  66_two_col_footnotes_bottom: w:before-any 38 now, the mark has 31 for this document
+  eq-inline-01: w:before-any 42 now, the mark has 33 for this document
+  gst-invoice-horizontal-rules-only: w:before-any 38 now, the mark has 34 for this document
   magazine-2col-pullquote-spanning: w:before-any 81 now, the mark has 44 for this document
   policy-2col-spanning-section-heading: w:before-any 130 now, the mark has 69 for this document
   REFUSED. This commit would land a regression or an unmeasured engine.

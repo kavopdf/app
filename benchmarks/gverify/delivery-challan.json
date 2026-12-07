@@ -1,74 +1,19 @@
 {
  "name": "delivery-challan",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T04:18:57",
- "passed": 44,
- "total": 47,
- "failed": [
-  "04_chars_missing",
-  "13_text_colours",
-  "18_displacement"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T17:25:46",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 13,
+   "chars": 65,
+   "drawings": 1,
+   "images": 11
+  }
  ],
- "displacement": {
-  "med_dy": 0.7,
-  "worst_dy": 2.8,
-  "med_dx": 0.1,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 83,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 83,
-    "n_out": 6,
-    "budget": 5,
-    "every_run_out": false,
-    "worst_pt": 2.83,
-    "worst_over_tolerance": 1.26
-   }
-  ],
-  "n_out": 6,
-  "out_runs": [
-   {
-    "abs_pt": 2.83,
-    "dy": 2.83,
-    "size": 6.4,
-    "text": "Delivery challan DPW/DC/26-27/1102  \u00b7  D"
-   },
-   {
-    "abs_pt": 2.83,
-    "dy": 2.83,
-    "size": 6.4,
-    "text": "Page 1 of 1"
-   },
-   {
-    "abs_pt": 2.49,
-    "dy": 2.49,
-    "size": 6.6,
-    "text": "Store in-charge, Deccan Precision Works "
-   },
-   {
-    "abs_pt": 2.49,
-    "dy": 2.49,
-    "size": 6.6,
-    "text": "For Sunrise Industrial Fasteners Pvt. Lt"
-   },
-   {
-    "abs_pt": 2.45,
-    "dy": 2.45,
-    "size": 6.8,
-    "text": "Date of dispatch"
-   },
-   {
-    "abs_pt": 2.45,
-    "dy": 2.45,
-    "size": 6.8,
-    "text": "14 October 2026"
-   }
-  ]
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796615885"
+ "export": "delivery-challan.refused.pdf",
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796662445"
 }

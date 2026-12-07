@@ -1,23 +1,19 @@
 {
  "name": "boq-tender-bill-of-quantities",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T03:33:34",
- "passed": 46,
- "total": 47,
- "failed": [
-  "60_text_column_right_edge"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T17:21:50",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 16,
+   "chars": 53,
+   "drawings": 1,
+   "images": 3
+  }
  ],
- "displacement": {
-  "med_dy": 0.8,
-  "worst_dy": 1.8,
-  "med_dx": -0.2,
-  "bad_pages": [],
-  "runs_matched": 157,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796612313"
+ "export": "boq-tender-bill-of-quantities.refused.pdf",
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796662445"
 }

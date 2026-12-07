@@ -2,19 +2,20 @@
  "name": "gst-invoice-horizontal-rules-only",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-07T04:19:25",
- "passed": 37,
+ "at": "2026-12-07T17:30:00",
+ "passed": 36,
  "total": 42,
  "failed": [
   "04_chars_missing",
   "18_displacement",
+  "23_line_pitch",
   "44_header_footer",
   "45_char_accuracy",
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 4.3,
-  "worst_dy": 6.9,
+  "med_dy": 190.3,
+  "worst_dy": 385.7,
   "med_dx": -0.4,
   "bad_pages": [
    0
@@ -24,257 +25,257 @@
    {
     "page": 1,
     "runs": 80,
-    "n_out": 58,
+    "n_out": 80,
     "budget": 4,
-    "every_run_out": false,
-    "worst_pt": 6.9,
-    "worst_over_tolerance": 2.75
+    "every_run_out": true,
+    "worst_pt": 385.7,
+    "worst_over_tolerance": 153.06
    }
   ],
-  "n_out": 58,
+  "n_out": 80,
   "out_runs": [
    {
-    "abs_pt": 6.9,
-    "dy": 6.9,
-    "size": 7.2,
-    "text": "96.00"
-   },
-   {
-    "abs_pt": 6.9,
-    "dy": 6.9,
-    "size": 7.2,
-    "text": "3,456.00"
-   },
-   {
-    "abs_pt": 6.9,
-    "dy": 6.9,
+    "abs_pt": 385.7,
+    "dy": 385.7,
     "size": 7.2,
     "text": "18"
    },
    {
-    "abs_pt": 6.9,
-    "dy": 6.9,
-    "size": 7.2,
-    "text": "622.08"
-   },
-   {
-    "abs_pt": 6.76,
-    "dy": 6.76,
-    "size": 7.2,
-    "text": "Amount in words: Rupees One Lakh Forty E"
-   },
-   {
-    "abs_pt": 6.74,
-    "dy": 6.74,
-    "size": 7.0,
-    "text": "CGST 9%: 11,348.10   \u00b7   SGST 9%: 11,348"
-   },
-   {
-    "abs_pt": 6.73,
-    "dy": 6.73,
-    "size": 7.0,
-    "text": "Bank: ICICI Bank, Chakan  \u00b7  A/c 0044050"
-   },
-   {
-    "abs_pt": 6.7,
-    "dy": 6.7,
-    "size": 7.2,
-    "text": "Total"
-   },
-   {
-    "abs_pt": 6.7,
-    "dy": 6.7,
-    "size": 7.2,
-    "text": "1,26,090.00"
-   },
-   {
-    "abs_pt": 6.7,
-    "dy": 6.7,
-    "size": 7.2,
-    "text": "22,696.20"
-   },
-   {
-    "abs_pt": 6.29,
-    "dy": 6.29,
-    "size": 7.2,
-    "text": "42.60"
-   },
-   {
-    "abs_pt": 6.29,
-    "dy": 6.29,
-    "size": 7.2,
-    "text": "2,556.00"
-   },
-   {
-    "abs_pt": 6.29,
-    "dy": 6.29,
-    "size": 7.2,
-    "text": "18"
-   },
-   {
-    "abs_pt": 6.29,
-    "dy": 6.29,
-    "size": 7.2,
-    "text": "460.08"
-   },
-   {
-    "abs_pt": 6.09,
-    "dy": 6.09,
-    "size": 7.2,
-    "text": "6"
-   },
-   {
-    "abs_pt": 6.09,
-    "dy": 6.09,
-    "size": 7.2,
-    "text": "Anti-vibration Mount, M8"
-   },
-   {
-    "abs_pt": 6.09,
-    "dy": 6.09,
-    "size": 7.2,
-    "text": "4016"
-   },
-   {
-    "abs_pt": 6.09,
-    "dy": 6.09,
+    "abs_pt": 372.27,
+    "dy": 372.27,
     "size": 7.2,
     "text": "36"
    },
    {
-    "abs_pt": 5.67,
-    "dy": 5.67,
-    "size": 7.2,
-    "text": "318.75"
+    "abs_pt": 330.04,
+    "dy": 330.04,
+    "size": 7.0,
+    "text": "Bank: ICICI Bank, Chakan  \u00b7  A/c 0044050"
    },
    {
-    "abs_pt": 5.67,
-    "dy": 5.67,
-    "size": 7.2,
-    "text": "38,250.00"
-   },
-   {
-    "abs_pt": 5.67,
-    "dy": 5.67,
+    "abs_pt": 323.04,
+    "dy": 323.04,
     "size": 7.2,
     "text": "18"
    },
    {
-    "abs_pt": 5.67,
-    "dy": 5.67,
-    "size": 7.2,
-    "text": "6,885.00"
+    "abs_pt": 322.49,
+    "dy": 322.49,
+    "size": 7.0,
+    "text": "CGST 9%: 11,348.10   \u00b7   SGST 9%: 11,348"
    },
    {
-    "abs_pt": 5.48,
-    "dy": 5.48,
+    "abs_pt": 314.94,
+    "dy": 314.94,
+    "size": 7.2,
+    "text": "Amount in words: Rupees One Lakh Forty E"
+   },
+   {
+    "abs_pt": 306.13,
+    "dy": 306.13,
+    "size": 7.2,
+    "text": "Total"
+   },
+   {
+    "abs_pt": 306.13,
+    "dy": 306.13,
+    "size": 7.2,
+    "text": "1,26,090.00"
+   },
+   {
+    "abs_pt": 306.13,
+    "dy": 306.13,
+    "size": 7.2,
+    "text": "22,696.20"
+   },
+   {
+    "abs_pt": 293.7,
+    "dy": 293.7,
+    "size": 7.2,
+    "text": "96.00"
+   },
+   {
+    "abs_pt": 293.7,
+    "dy": 293.7,
+    "size": 7.2,
+    "text": "3,456.00"
+   },
+   {
+    "abs_pt": 293.7,
+    "dy": 293.7,
+    "size": 7.2,
+    "text": "622.08"
+   },
+   {
+    "abs_pt": 280.27,
+    "dy": 280.27,
+    "size": 7.2,
+    "text": "6"
+   },
+   {
+    "abs_pt": 280.27,
+    "dy": 280.27,
+    "size": 7.2,
+    "text": "Anti-vibration Mount, M8"
+   },
+   {
+    "abs_pt": 280.27,
+    "dy": 280.27,
+    "size": 7.2,
+    "text": "4016"
+   },
+   {
+    "abs_pt": 267.84,
+    "dy": 267.84,
+    "size": 7.2,
+    "text": "42.60"
+   },
+   {
+    "abs_pt": 267.84,
+    "dy": 267.84,
+    "size": 7.2,
+    "text": "2,556.00"
+   },
+   {
+    "abs_pt": 267.84,
+    "dy": 267.84,
+    "size": 7.2,
+    "text": "460.08"
+   },
+   {
+    "abs_pt": 260.39,
+    "dy": 260.39,
+    "size": 7.2,
+    "text": "18"
+   },
+   {
+    "abs_pt": 254.42,
+    "dy": 254.42,
     "size": 7.2,
     "text": "5"
    },
    {
-    "abs_pt": 5.48,
-    "dy": 5.48,
+    "abs_pt": 254.42,
+    "dy": 254.42,
     "size": 7.2,
     "text": "Copper Lug 25 sq mm, crimping"
    },
    {
-    "abs_pt": 5.48,
-    "dy": 5.48,
+    "abs_pt": 254.42,
+    "dy": 254.42,
     "size": 7.2,
     "text": "8536"
    },
    {
-    "abs_pt": 5.48,
-    "dy": 5.48,
+    "abs_pt": 254.42,
+    "dy": 254.42,
     "size": 7.2,
     "text": "60"
    },
    {
-    "abs_pt": 5.06,
-    "dy": 5.06,
+    "abs_pt": 241.99,
+    "dy": 241.99,
     "size": 7.2,
-    "text": "214.50"
+    "text": "318.75"
    },
    {
-    "abs_pt": 5.06,
-    "dy": 5.06,
+    "abs_pt": 241.99,
+    "dy": 241.99,
     "size": 7.2,
-    "text": "5,148.00"
+    "text": "38,250.00"
    },
    {
-    "abs_pt": 5.06,
-    "dy": 5.06,
+    "abs_pt": 241.99,
+    "dy": 241.99,
     "size": 7.2,
-    "text": "18"
+    "text": "6,885.00"
    },
    {
-    "abs_pt": 5.06,
-    "dy": 5.06,
-    "size": 7.2,
-    "text": "926.64"
-   },
-   {
-    "abs_pt": 4.87,
-    "dy": 4.87,
+    "abs_pt": 228.56,
+    "dy": 228.56,
     "size": 7.2,
     "text": "4"
    },
    {
-    "abs_pt": 4.87,
-    "dy": 4.87,
+    "abs_pt": 228.56,
+    "dy": 228.56,
     "size": 7.2,
     "text": "Hydraulic Hose 1/2 inch, per metre"
    },
    {
-    "abs_pt": 4.87,
-    "dy": 4.87,
+    "abs_pt": 228.56,
+    "dy": 228.56,
     "size": 7.2,
     "text": "4009"
    },
    {
-    "abs_pt": 4.87,
-    "dy": 4.87,
+    "abs_pt": 228.56,
+    "dy": 228.56,
     "size": 7.2,
     "text": "120"
    },
    {
-    "abs_pt": 4.45,
-    "dy": 4.45,
+    "abs_pt": 216.13,
+    "dy": 216.13,
     "size": 7.2,
-    "text": "1,385.00"
+    "text": "214.50"
    },
    {
-    "abs_pt": 4.45,
-    "dy": 4.45,
+    "abs_pt": 216.13,
+    "dy": 216.13,
     "size": 7.2,
-    "text": "49,860.00"
+    "text": "5,148.00"
    },
    {
-    "abs_pt": 4.45,
-    "dy": 4.45,
+    "abs_pt": 216.13,
+    "dy": 216.13,
     "size": 7.2,
-    "text": "18"
+    "text": "926.64"
    },
    {
-    "abs_pt": 4.45,
-    "dy": 4.45,
-    "size": 7.2,
-    "text": "8,974.80"
-   },
-   {
-    "abs_pt": 4.26,
-    "dy": 4.26,
+    "abs_pt": 202.7,
+    "dy": 202.7,
     "size": 7.2,
     "text": "3"
    },
    {
-    "abs_pt": 4.26,
-    "dy": 4.26,
+    "abs_pt": 202.7,
+    "dy": 202.7,
     "size": 7.2,
     "text": "V-Belt A-42, wrapped"
+   },
+   {
+    "abs_pt": 202.7,
+    "dy": 202.7,
+    "size": 7.2,
+    "text": "4010"
+   },
+   {
+    "abs_pt": 202.7,
+    "dy": 202.7,
+    "size": 7.2,
+    "text": "24"
+   },
+   {
+    "abs_pt": 197.73,
+    "dy": 197.73,
+    "size": 7.2,
+    "text": "18"
+   },
+   {
+    "abs_pt": 190.28,
+    "dy": 190.28,
+    "size": 7.2,
+    "text": "1,385.00"
+   },
+   {
+    "abs_pt": 190.28,
+    "dy": 190.28,
+    "size": 7.2,
+    "text": "49,860.00"
    }
   ]
  },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796615885"
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796662445"
 }

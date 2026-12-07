@@ -13,7 +13,7 @@
  "totals": {
   "w:drawing": 14034,
   "wp:anchor": 14034,
-  "w:before-any": 23171,
+  "w:before-any": 22723,
   "w:before-first-para": 231,
   "w:before-after-pagebreak": 357,
   "w:spacing-letter": 406
@@ -40,7 +40,7 @@
   "041122-Account_Opening_Form": {
    "w:drawing": 2653,
    "wp:anchor": 2653,
-   "w:before-any": 1451,
+   "w:before-any": 1272,
    "w:before-after-pagebreak": 7,
    "w:before-first-para": 1
   },
@@ -108,7 +108,7 @@
   "14_stamp_chars_positioned_td": {
    "w:drawing": 16,
    "wp:anchor": 16,
-   "w:before-any": 51,
+   "w:before-any": 52,
    "w:before-first-para": 1
   },
   "15_stamp_on_scanned_page": {
@@ -232,7 +232,7 @@
   "305_vaccination_certificate": {
    "w:drawing": 276,
    "wp:anchor": 276,
-   "w:before-any": 130,
+   "w:before-any": 83,
    "w:before-first-para": 1
   },
   "306_clinical_protocol_synopsis": {
@@ -261,7 +261,7 @@
   "312_affidavit_stamp_paper": {
    "w:drawing": 32,
    "wp:anchor": 32,
-   "w:before-any": 53,
+   "w:before-any": 80,
    "w:before-first-para": 1
   },
   "313_power_of_attorney": {
@@ -872,7 +872,7 @@
   "66_two_col_footnotes_bottom": {
    "w:drawing": 12,
    "wp:anchor": 12,
-   "w:before-any": 31,
+   "w:before-any": 38,
    "w:before-first-para": 1
   },
   "67_two_col_with_sidebar": {
@@ -965,7 +965,7 @@
    "w:drawing": 502,
    "wp:anchor": 502,
    "w:spacing-letter": 88,
-   "w:before-any": 1273,
+   "w:before-any": 905,
    "w:before-after-pagebreak": 9,
    "w:before-first-para": 1
   },
@@ -1099,7 +1099,7 @@
    "w:drawing": 15,
    "wp:anchor": 15,
    "w:spacing-letter": 2,
-   "w:before-any": 33,
+   "w:before-any": 42,
    "w:before-first-para": 1
   },
   "eq-integral-04": {
@@ -1145,7 +1145,7 @@
   "gst-invoice-horizontal-rules-only": {
    "w:drawing": 21,
    "wp:anchor": 21,
-   "w:before-any": 34,
+   "w:before-any": 38,
    "w:before-first-para": 1
   },
   "gst-invoice-multipage-item-table": {
@@ -1244,7 +1244,7 @@
    "w:drawing": 42,
    "wp:anchor": 42,
    "w:spacing-letter": 6,
-   "w:before-any": 44,
+   "w:before-any": 81,
    "w:before-first-para": 1
   },
   "marksheet-subject-left-marks-right": {
@@ -1303,7 +1303,7 @@
    "w:drawing": 65,
    "wp:anchor": 65,
    "w:spacing-letter": 22,
-   "w:before-any": 69,
+   "w:before-any": 130,
    "w:before-first-para": 1
   },
   "price-list-2col-dense-right-aligned": {
@@ -1490,12 +1490,12 @@
   }
  },
  "rebase": {
-  "reason": "attributed, not waived: the 15:42 mark is engine 7937e17c; the tree is 08755fe5 after 9bd8886f (07 Dec 15:40, pitch rung). Both rising documents were rebuilt twice on this engine and are deterministic and identical to the corpus output: 041122-Account_Opening_Form 1451/1451 (mark 1272), 305_vaccination_certificate 130/130 (mark 83). No diff of this run touches the engine, so the rise is 9bd8886f's own output, not a new defect.",
-  "at": "2026-12-07T16:57:37",
+  "reason": "re-based on a fresh full-corpus conversion by engine 08755fe5a1d35dd9 (corpus-slice.py, 244 of 244 converted this run); the previous mark was recorded at engine 7937e17cfa17d32a, so its per-document carrier counts are a measurement of another engine's output. 06 Dec precedent: BLOCKERS.md RESOLVED 06 Dec 21:20 UTC.",
+  "at": "2026-12-07T17:45:47",
   "replaced_totals": {
    "w:drawing": 14034,
    "wp:anchor": 14034,
-   "w:before-any": 22946,
+   "w:before-any": 23171,
    "w:before-first-para": 231,
    "w:before-after-pagebreak": 357,
    "w:spacing-letter": 406

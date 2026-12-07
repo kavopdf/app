@@ -1,115 +1,19 @@
 {
  "name": "brochure-3col-with-sidebar-box",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T04:18:27",
- "passed": 40,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "59_shape_anchor"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T17:25:20",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 74,
+   "chars": 305,
+   "drawings": 1,
+   "images": 16
+  }
  ],
- "displacement": {
-  "med_dy": 0.9,
-  "worst_dy": 4.1,
-  "med_dx": -0.2,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 87,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 87,
-    "n_out": 13,
-    "budget": 5,
-    "every_run_out": false,
-    "worst_pt": 4.07,
-    "worst_over_tolerance": 1.76
-   }
-  ],
-  "n_out": 13,
-  "out_runs": [
-   {
-    "abs_pt": 4.07,
-    "dy": 4.07,
-    "size": 6.6,
-    "text": "Kastura Home Products Pvt. Ltd.  \u00b7  Gat "
-   },
-   {
-    "abs_pt": 4.07,
-    "dy": 4.07,
-    "size": 8.0,
-    "text": "1"
-   },
-   {
-    "abs_pt": 3.88,
-    "dy": 3.88,
-    "size": 6.4,
-    "text": "Prices ex-works Pune, exclusive of GST."
-   },
-   {
-    "abs_pt": 3.82,
-    "dy": 3.82,
-    "size": 7.0,
-    "text": "Turnover"
-   },
-   {
-    "abs_pt": 3.82,
-    "dy": 3.82,
-    "size": 7.0,
-    "text": "Rs 124 cr"
-   },
-   {
-    "abs_pt": 3.52,
-    "dy": 3.52,
-    "size": 7.0,
-    "text": "Employees"
-   },
-   {
-    "abs_pt": 3.52,
-    "dy": 3.52,
-    "size": 7.0,
-    "text": "340"
-   },
-   {
-    "abs_pt": 3.21,
-    "dy": 3.21,
-    "size": 7.0,
-    "text": "Exports to"
-   },
-   {
-    "abs_pt": 3.21,
-    "dy": 3.21,
-    "size": 7.0,
-    "text": "9 countries"
-   },
-   {
-    "abs_pt": 2.91,
-    "dy": 2.91,
-    "size": 7.0,
-    "text": "Trade partners"
-   },
-   {
-    "abs_pt": 2.91,
-    "dy": 2.91,
-    "size": 7.0,
-    "text": "612"
-   },
-   {
-    "abs_pt": 2.6,
-    "dy": 2.6,
-    "size": 7.0,
-    "text": "Warranty rate"
-   },
-   {
-    "abs_pt": 2.6,
-    "dy": 2.6,
-    "size": 7.0,
-    "text": "0.4% of units"
-   }
-  ]
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796615885"
+ "export": "brochure-3col-with-sidebar-box.refused.pdf",
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796662445"
 }

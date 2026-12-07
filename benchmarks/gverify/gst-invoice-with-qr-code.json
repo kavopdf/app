@@ -1,30 +1,19 @@
 {
  "name": "gst-invoice-with-qr-code",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T04:19:31",
- "passed": 46,
- "total": 47,
- "failed": [
-  "66_table_cell_width"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T17:30:06",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 16,
+   "chars": 80,
+   "drawings": 1,
+   "images": 20
+  }
  ],
- "displacement": {
-  "med_dy": -0.8,
-  "worst_dy": 3.3,
-  "med_dx": -0.1,
-  "bad_pages": [],
-  "runs_matched": 98,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": [
-   {
-    "abs_pt": 3.35,
-    "dy": 3.35,
-    "size": 5.4,
-    "text": "IRN 6a1f\u2026c902"
-   }
-  ]
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796615885"
+ "export": "gst-invoice-with-qr-code.refused.pdf",
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796662445"
 }
