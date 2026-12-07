@@ -875,7 +875,18 @@ public final class TxtWriter {
                 }
                 if (c2 > bestCount) { bestCount = c2; bestEdge = e2; }
             }
-            if (bestCount < 0.8f * rightParas) return natural;
+            // A PROSE COLUMN HAS FIRST-LINE INDENTS, SO IT HAS MANY EDGES (measured 06 Dec with
+            // p2w.gdbg: magazine-2col-pullquote-spanning rightParas=10 modalEdge=6 (0.60);
+            // 315_gazette_notification rightParas=16 modalEdge=11 (0.69)). Both are genuine
+            // two-column pages whose right column is justified prose with a first-line indent, so
+            // its left edge steps by one indent every paragraph. The 0.8 test was calibrated on a
+            // column with no indents (journal: 14 of 16). The edge test separates a column (one
+            // margin) from a table (a cell per row); running prose is already the opposite of a
+            // table, so when the right side is prose it only has to prove MOST of it shares one
+            // margin, not eight in ten. Landed 06 Dec in 6fc99307, then removed as a side effect
+            // of 74c75c8d (an unrelated gverify time-budget commit); restored 07 Dec.
+            float edgeFrac = rightIsProse(paras, gutter) ? 0.5f : 0.8f;
+            if (bestCount < edgeFrac * rightParas) return natural;
         } else if (sameEdge < 1) {
             return natural;
         }
