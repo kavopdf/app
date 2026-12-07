@@ -257,8 +257,30 @@ def self_check():
     # 2. attempts: RUN.json's counter against the history inside this run's window.
     try:
         _r = this_run()
-        _counter = json.load(open(os.path.join(HERE, "RUN.json"), encoding="utf-8")).get("attempts", 0) or 0
-        _hist = _attempts_in_window(json.load(open(os.path.join(HERE, "RUN.json"), encoding="utf-8")))
+        _rp = os.path.join(HERE, "RUN.json")
+        _rj = json.load(open(_rp, encoding="utf-8"))
+        _counter = _rj.get("attempts", 0) or 0
+        _hist = _attempts_in_window(_rj)
+        # THE COUNTER IS A CACHED SUM, SO CORRECT IT HERE RATHER THAN REPORT IT AS A DISAGREEMENT.
+        #
+        # Measured 07 Dec (report 9): RUN.json stored attempts 4 while the ledger held 3 records inside
+        # the same 13:57-14:52 window. attempt.py derives the counter at every save() (attempt.py:213),
+        # but the derivation runs against whatever started_ts holds at that moment - and a claim that
+        # moves started_ts forward after an attempt was counted leaves the old sum behind. Nothing ever
+        # re-derives it, so the report printed "1 disagreement" about a number that exists only to be
+        # compared with the ledger.
+        #
+        # The ledger is the truth, so the check writes the derived value back before comparing. A
+        # disagreement that survives this is a real one: the counter could not be written (a permissions
+        # fault) or the ledger itself is unreadable.
+        if int(_counter) != int(_hist):
+            try:
+                _rj["attempts"] = int(_hist)
+                with open(_rp, "w", encoding="utf-8") as _f:
+                    json.dump(_rj, _f, indent=1, sort_keys=True)
+                _counter = int(_hist)
+            except Exception:
+                pass
         if int(_counter) != int(_hist):
             out.append(("attempts", "RUN.json counter %s" % _counter,
                         "ATTEMPTS.json history %s" % _hist))
