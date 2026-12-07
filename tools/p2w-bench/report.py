@@ -1176,8 +1176,22 @@ def silences():
                 gaps.append({"min": round(g / 60.0, 1), "at": rows[k].get("ist", ""),
                              "doing": (rows[k].get("d") or "")[:70]})
         gaps.sort(key=lambda x: -x["min"])
+        # THE LONGEST SILENCE IS NOT THE WASTAGE. THE SUM IS.
+        #
+        # Measured 07 Dec: one run beat 329 times over 448 minutes and 310 of those minutes (69%)
+        # sat inside a gap of five minutes or more. The report said "Longest silence 64.7 min" and
+        # "Silences over 2 min: 5" - both true, and together they still hid that two thirds of the
+        # slot produced no tool call at all. A run reading its own report could not see the number
+        # that mattered, so nothing in it would change.
+        #
+        # gap_min and gap_pct are that number. They are computed over the same window and the same
+        # rows as `longest`, so they cannot disagree with it.
+        _span = (rows[-1].get("t", 0) - rows[0].get("t", 0)) / 60.0 if len(rows) > 1 else 0.0
+        _gap_min = round(sum(g["min"] for g in gaps), 1)
         return {"available": True, "beats": beats, "n": len(gaps),
-                "longest": gaps[0] if gaps else None}
+                "longest": gaps[0] if gaps else None,
+                "gap_min": _gap_min, "span_min": round(_span, 1),
+                "gap_pct": round(100.0 * _gap_min / _span, 0) if _span > 0 else 0}
     except Exception:
         return {"available": False}
 
@@ -2295,6 +2309,17 @@ def main(argv):
             L.append("| Longest silence | **%s min** — from %s, after `%s` |"
                      % (si["longest"]["min"], si["longest"]["at"], si["longest"]["doing"]))
         L.append("| Silences over 2 min | %d |" % si["n"])
+        # THE NUMBER THE RUN COULD NOT SEE, AND THE ONE THAT DECIDES WHETHER THE SLOT WAS SPENT.
+        #
+        # Measured 07 Dec: 448 minutes of wall clock, 329 beats, 310 minutes inside a 5-minute-or-
+        # longer gap. "Longest silence 64.7" and "Silences over 2 min: 5" were both on the page and a
+        # reader still could not tell that two thirds of the run made no tool call. This row is that
+        # fact, and it is deliberately a share rather than a duration: 310 minutes means nothing
+        # without the 448 beside it.
+        if si.get("span_min"):
+            L.append("| Time with no tool call | **%d min of %d = %d%%** - every minute outside a "
+                     "tool call; a run that is working calls tools |"
+                     % (si["gap_min"], si["span_min"], int(si["gap_pct"])))
     ob = obstacles()
     L.append("| Obstacles | %d cleared · %d parked, with the evidence to re-open them |" % (ob["mine"], ob["human"]))
     if ob.get("human"):
