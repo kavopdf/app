@@ -87,6 +87,31 @@ public final class DocxWriter {
     private static int laidTw(int declaredTw) {
         return (Math.round(declaredTw / 15f) + 1) * 15;
     }
+    /**
+     * WHETHER THE RUNG IS A REPAIR ON THIS ROW, OR A DRIFT.
+     *
+     * <p>The rung exists to answer a declaration that Google lays ONE BUCKET TOO TALL: the row is
+     * laid a full 15-twip bucket above the page's own pitch, and lowering the declaration by
+     * {@code ROW_RUNG_UNDER_TW} moves the laid height down onto that pitch. On a row that is
+     * ALREADY laid at the pitch the same ten twips "land" nothing - they carry the declaration
+     * across a bucket boundary and the row is laid a full 0.75 pt SHORT, and because every row's
+     * top is the running sum of {@code w:trHeight}, that shortfall accumulates to the foot of the
+     * table. Measured on 41_coloured_headings_white_bg, one page, one table: worst run 3.1 pt and
+     * 42/42 in Google on ffc0602a (no rung on these rows), 8.58 pt and 41/42, {@code
+     * 18_displacement}, on ea8e0248 (rung taken) - the head of the table still inside tolerance,
+     * the foot 8.58 pt out, 20 of the table's 20 runs out.
+     *
+     * <p>So the rung is taken only where the row it is taken on is laid TOO TALL to begin with,
+     * and where the rung brings it to the pitch. A row already at (or under) the pitch can never
+     * qualify: the rung can only make it shorter. This is HEAD's own gate - {@code laidTw(rowH -
+     * ROW_RUNG_UNDER_TW) <= pitchTw} - with that one requirement added, so it can only ever fire
+     * where the unconditional gate fired.
+     */
+    private static boolean rungRepairs(int rowHeightTw, float pitchTw) {
+        if (!(pitchTw > 0f)) return false;
+        return laidTw(rowHeightTw) > pitchTw
+                && laidTw(rowHeightTw - ROW_RUNG_UNDER_TW) <= pitchTw;
+    }
     /** A row gives up a rung only when its own text leaves at least this much below it. */
     private static final int FOOT_ROOM_MIN_TW = 100;
     /**
@@ -6920,7 +6945,7 @@ public final class DocxWriter {
                         <= rowH0 / (float) TWIPS_PER_PT - FOOT_ROOM_MIN_TW / (float) TWIPS_PER_PT;
                 if (foot0) continue;   // the old path takes this row; this count is of the new one
                 if (rowTw0 > 0
-                        && laidTw(rowH0 - ROW_RUNG_UNDER_TW) <= rowTw0
+                        && rungRepairs(rowH0, rowTw0)
                         && (lowest0 - topPt0) <= rowTw0 / (float) TWIPS_PER_PT) {
                     pitchRungRows++;
                 }
@@ -7092,8 +7117,8 @@ public final class DocxWriter {
                     // it and cannot cross the text (which is what 46_text_crossing_rule
                     // punishes, and what refused the blanket foot-room relaxation on
                     // price-list-2col-dense-right-aligned).
-                    if (!footRoom && pitchRungRows > 1 && pitchTwHere > 0
-                            && laidTw(rowHeightTw - ROW_RUNG_UNDER_TW) <= pitchTwHere
+                    if (!footRoom && pitchRungRows > 1
+                            && rungRepairs(rowHeightTw, pitchTwHere)
                             && (lowest - topPtHere) <= pitchTwHere / (float) TWIPS_PER_PT) {
                         footRoom = true;
                         rungToPitch = true;
