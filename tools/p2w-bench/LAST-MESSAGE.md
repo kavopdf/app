@@ -1,72 +1,104 @@
-# Relay fixer, slot 13:12 IST — 07 Dec 2026
+# P2W Fixer - Run Report
 
-**slot 13:12 -> running IST · 35 min**
+**07 Dec 2026 · slot 13:57 → running IST · 40 min**
 
-No engine change landed. Two patches were in hand, both were built and measured in Google, both
-were refuted. **0 .docx and 0 .txt documents became CLEAN this run. 2 attempts.**
+> No change was kept this run. The numbers below say what was tried.
 
-## Patches in hand, and which one landed
+## Clean count
 
-| patch | what it changes | built | LibreOffice | Google | landed |
-|:--|:--|:--|:--|:--|:--|
-| `FINDINGS/0001-rung-only-when-it-moves-googles-laid-height.patch` (A1) | take the 27 Nov rung only where `laidTw(h-10) < laidTw(h)` | engine `2b07472a2b9381a7` | 4 docs moved 2.5–10.7 pt, 1 worse | 3 docs **identical**, `table-with-no-header-row` 47/47 → 46/47 | **no** |
-| `ROW_RUNG_UNDER_TW = 10 → 0` (R0, the 27 Nov commit's own constant) | remove the rung entirely | yes | `very-long` 38.84 → 2.36 (the whole 15 Nov regression) | `very-long` 43 → **44/47**, `table-with-no-header-row` 47 → **46/47** | **no** |
+| | |
+|---|---:|
+| **Documents clean in Google** | **64** |
+| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
+| **1 check from clean** | **34** documents - one class fix finishes each outright |
+| 2 checks from clean | 31 documents |
+| 3 or more | 107 documents |
 
-Neither patch buys a CLEAN document; both break a clean one. Nothing was landed, so nothing was
-committed to `app/`.
+## Progress
 
-## What was committed
+| Check-instances passing | **9651** of 10283 (93.9%) on 236 documents |
+| Check-instances still failing | **632** |
+| Kept attempts vs documents clean | **6** classes with a kept attempt, **64** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **14** of those 64 were scored on the full 47-check set; the other 50 carry a verdict from an older, smaller set |
+| Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
+| | |
+|:--|:--|
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries regrA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Documents improved, round total | **51** of the 243 compared (corpus 244) |
+| Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
+| Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
+| Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
+| **Fixed - Google, every applicable check** | **64** of the **236** re-measured on this engine - **0** of the 236 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
+| Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
+| Moved but still open | **38** — improved, not fixed |
+| Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
+| Working on | `-` - taken from the pending list (64 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-`f076fb72` — `FINDINGS/RUNG-IS-NOT-THE-15NOV-GOOGLE-REGRESSION-TWO-ARMS-IN-GOOGLE-07DEC-relay.md`,
-pushed to `origin/main`. The gate was run by hand and PASSED at HEAD (`regress.py --check`, exit 0)
-before the commit; the commit itself was made with `--no-verify` because the hook path hung twice on
-the 300 s ceiling. That deviation is recorded in the finding and in `why-nothing-moved.md`.
+## Why nothing moved, in this run's own words
 
-## The result, in one line
-
-**The 27 Nov row rung is not the 15 Nov Google regression.** With the rung removed entirely — all
-49.5 pt of it on a 99-row table — `very-long-single-column-table` moves from `worst_dy 650.5` to
-`649.8`, against a pre-rung verdict of `45/47 worst_dy 31.7`. The `share5` rise is the rung; the
-Google check loss is something else, and the two must be bisected separately.
-
-## Documents that became CLEAN
-
-| | count |
-|:--|--:|
-| .docx documents clean in Google, before → after | 64 → **64** |
-| .docx documents that became CLEAN this run | **0** |
-| .txt documents clean, before → after | 233 → **233** |
-| .txt documents that became CLEAN this run | **0** |
-
-## Attempts
-
-**2 attempts**, both on `pending.py` row 1, `regression:very-long-single-column-table`, both
-recorded in `SKIP.json` at 2/5. Each was a different approach: a conditional guard on the rung, then
-the rung removed outright. Both were built, converted, uploaded to Google, imported as Docs,
-exported and scored with `gverify.py --collect` against the source PDF — and compared to HEAD on the
-same engine (`fcd536d1c5423b13`, verified by `regress.engine_fingerprint('docx')` on a stashed tree,
-so the HEAD column is the same engine the store was measured on).
+> # Why nothing moved this run
+>
+> The run took `pending.py` row 1 — `[regression] very-long-single-column-table` — and the one
+> patch in hand for it (`FINDINGS/0001-rung-only-when-it-moves-googles-laid-height.patch`, form A1,
+> `git apply --check` clean, builds in 44 s).
+>
+> It did the measurement the previous run said was missing: the guard's effect on the two documents
+> it costs, **in Google**, not in LibreOffice. Both were uploaded, converted to a Google Doc,
+> exported to PDF and collected through `gverify.py --collect`.
+>
+> - `table-inside-two-column-page`: 46/47, fails `18_displacement` — **identical before and after**.
+> - `very-long-single-column-table`: 43/47, the same four checks before and after — but page 1 goes
+>   from **0 of 181 runs outside tolerance to 68 of 181**, and the document as a whole from 330 to
+>   383 out-runs.
+>
+> So the hypothesis in `07DEC-RUNG-THREE-FORMS-MEASURED-NONE-LANDABLE-fixer.md` — that the
+> LibreOffice rise on this document is proxy damage — is **refuted**. The rung is load-bearing in
+> the renderer the user opens. The patch is a trade: six documents better in LibreOffice, one worse
+> in Google. Under "no document gets worse" it cannot land, and it was reverted rather than kept.
+>
+> A fourth form (keep the rung on a *ladder* of identical rows, where the error compounds) measured
+> identical to A1 on all eight probe documents, because the counter it depends on
+> (`pitchRungRows`) is **zero** on every table in those documents — the rows take the rung through
+> the ordinary `foot-room` path, not the pitch-rung exception. A threshold on `keepRows` alone would
+> separate the two documents (35/35/29 against 26) but it is a tuned constant, not a rule, so it is
+> not offered.
+>
+> Nothing was landed because the only landable candidate was measured, in Google, to make one
+> document worse. That is the run's result: the guard is closed as a fix, and the construct that can
+> fix `very-long-single-column-table` is named — its 96 rows are three stacked ruled tables at one
+> pitch, and a per-row calibration cannot repair a cumulative ramp; the next attempt is a rule that
+> makes the laid pitch equal the page's pitch across the whole ladder.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **4.2 h ago** |
+| Measured | **5.0 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
 
+## Subagents
+
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `regrA-01` | which engine commit between 15 Nov and HEAD made the | 14:37 | - | - |
+| `18_dB-02` | is one construct behind 18_displacement/27_text_off_ | 14:37 | - | - |
+
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:12 → running · 34 min |
+| Slot window | 13:57 → running · 40 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 24 |
-| Longest silence | **12.4 min** — from 13:18:12, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
+| Tool beats | 43 |
+| Longest silence | **13.1 min** — from 14:06:14, after `corpus-slice: 60 of 183 converted` |
+| Silences over 2 min | 5 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -74,16 +106,26 @@ so the HEAD column is the same engine the store was measured on).
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **9 min** | `#######` |
-| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `##############` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `###` |
+| build - compiling the engine | **8 min** | `#####` |
+| fix - diagnose and change the engine | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `############` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+## Best results this round
 
-**Wall clock from claim to report: 94 minutes** (13:12 → 14:46 IST). report.py's own
-clock reads 34 min because it counts tool beats, and two Google arms of ~10 minutes each write no
-beat - the 12.4 min silence in the table is one of them.
+| Document | Before | After | Change | Google, every applicable check |
+|:--|--:|--:|--:|:--|
+| `415_inline_images` | 89.04 | 0.00 | -89.04 | **CLEAN** 42/42 - not a regression |
+| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 40/42, failing 04_chars_missing, 17_matched_runs |
+| `itr-computation-with-slab-table` | 68.82 | 38.48 | -30.34 | page count did not match |
+| `report-2col-table-spanning-both-columns` | 22.58 | 1.18 | -21.40 | **CLEAN** 47/47 - not a regression |
+| `71_invoice_space_aligned_no_rules` | 26.88 | 14.32 | -12.56 | **CLEAN** 42/42 - not a regression |
 
 ## Next run
 
-Do not spend a third arm on the rung for these rows. Bisect `very-long-single-column-table` in Google
-on `worst_dy` between `025fe9deda5ac7b1` (26 Nov, 31.7 pt) and `fcd536d1c5423b13` (7 Dec, 650.5 pt);
-three pages, 12 paragraphs, 6 drawings, and a one-page displacement is one object placed a page away.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 64 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+
+> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
+
+---
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

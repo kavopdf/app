@@ -19,9 +19,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 02:56 |
-| ended | 12:52 |
-| how it ended | forced |
+| started | 13:57 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 63 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 64 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 5T0WWAKNGZ8TX9PPZ8ZA5ZB040 | 59_shape_anchor | 59_shape_anchor | anchored drawing position | 07:50 | what is the mechanism by which an anchored shape lands off its source position, and which documents does it explain? | landed | tools/p2w-bench/FINDINGS/59_shape_anchor-ANCHOR-MECHANISM-021332-219d.md |
-| TXT-A-01 | TXT-SCAN-8 | A | why 8 scan documents have 0 applicable txt checks and whether OCR clos | 09:27 | 08:38 | running |  |
 | VACUA-01 | VACUOUS-PASS | A | how many scored documents pass a check that compared nothing | 09:27 | 08:50 | running |  |
 | 18_dA-03 | 18_displacement | A | 13 documents fail ONLY 18_displacement (52.9 clean docs at stake): wha | 14:27 | expected by 09:50 UTC | landed |  |
 | txt-B-01 | txt-gate | B | the txt table is stamped on engine 6d0837da and the tree is ef0f3dc7:  | 14:27 | expected by 09:50 UTC | landed |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | stagB-01 | stage0-regression-diff | B | per-document share5 join RANKING vs RANKING-BASELINE: 84 worse 56 bett | 08:32 | 08:35 | running |  |
 | ExplA-01 | Explore | A | patch landing map: 131 .patch files triaged against HEAD, 28 apply, 92 | 10:20 | 09:30 | running |  |
 | ExplA-02 | Explore | A | regression suspect map: 88 engine commits since 14 Nov, top-12 regress | 10:20 | 09:35 | running |  |
+| regrA-01 | regression:very-long-single-column-table | A | which engine commit between 15 Nov and HEAD made the worst 14 share5 r | 14:37 | done 14:30 | running |  |
+| 18_dB-02 | 18_displacement | B | is one construct behind 18_displacement/27_text_off_page/04_chars_miss | 14:37 | done 14:35 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `12:05` agent deployed: 18_displacement / A - does the page-baseline arm separate the 8 fixed from the 6 broken
-- `12:05` agent landed: 18_displacement / A -> FINDINGS/18-WHOLE-ROW-CHARGE-PAGE-BASELINE-IS-THE-SAME-LEVER-06DEC-relay.md
 - `14:54` attempt 11 on 18_displacement -> lead (0/14 moved)
 - `15:38` attempt 2 on t07_symbol_counts -> kept (9/244 moved)
 - `16:21` agent deployed: stage0 / A - per-document share5 diff vs 15 Nov baseline: 84 worse 56 better 103 same, mean 6
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `08:52` attempt 3 on t16_columns -> kept (1/244 moved)
 - `10:20` agent deployed: Explore / A - patch landing map: 131 .patch files triaged against HEAD, 28 apply, 92 conflict,
 - `10:20` agent deployed: Explore / A - regression suspect map: 88 engine commits since 14 Nov, top-12 regressions attri
+- `14:37` agent deployed: regression:very-long-single-column-table / A - which engine commit between 15 Nov and HEAD made the worst 14 share5 regressions
+- `14:37` agent deployed: 18_displacement / B - is one construct behind 18_displacement/27_text_off_page/04_chars_missing/44_hea
 
 ## Where the rest of the state lives
 

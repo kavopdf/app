@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "id": "5T0WWAKNGZ8TX9PPZ8ZA5ZB040",
-   "class": "59_shape_anchor",
-   "angle": "59_shape_anchor",
-   "question": "anchored drawing position",
-   "expected": "what is the mechanism by which an anchored shape lands off its source position, and which documents does it explain?",
-   "deployed": "07:50",
-   "status": "landed",
-   "finding": "tools/p2w-bench/FINDINGS/59_shape_anchor-ANCHOR-MECHANISM-021332-219d.md",
-   "deployed_at": "2026-12-05T07:50"
-  },
-  {
-   "id": "TXT-A-01",
-   "class": "TXT-SCAN-8",
-   "angle": "A",
-   "question": "why 8 scan documents have 0 applicable txt checks and whether OCR closes them",
-   "expected": "08:38",
-   "deployed": "09:27",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-05T09:27"
-  },
-  {
    "id": "VACUA-01",
    "class": "VACUOUS-PASS",
    "angle": "A",
@@ -272,6 +250,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-07T10:20"
+  },
+  {
+   "id": "regrA-01",
+   "class": "regression:very-long-single-column-table",
+   "angle": "A",
+   "question": "which engine commit between 15 Nov and HEAD made the worst 14 share5 regressions worse, and is one construct behind them",
+   "expected": "done 14:30",
+   "deployed": "14:37",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-07T14:37"
+  },
+  {
+   "id": "18_dB-02",
+   "class": "18_displacement",
+   "angle": "B",
+   "question": "is one construct behind 18_displacement/27_text_off_page/04_chars_missing/44_header_footer, and which documents are one check from clean",
+   "expected": "done 14:35",
+   "deployed": "14:37",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-07T14:37"
   }
  ],
  "context": "06 Dec 04:24 run: NO engine attempt, and that is the honest state - the gate refused every .docx commit and both refusals were instrument defects, closed this run. (1) GOOGLE-SAFE-MARK.json did not record which engine produced it; five w:before-any rises (policy-2col 69->130, legal-lineno-table-04 57->80, gst-invoice 34->38, delivery-challan 80->82, property-tax-receipt 115->117) were a corpus that still held the previous engine's documents - no engine commit since b27469b4, and the tree's engine emits 130 twice with a byte-identical document.xml. google_safe.py now writes engine_now() into the mark and --check prints ENGINE MOVED; mark re-stamped with that reason. (2) RANKING.csv was stamped 60d23885 = HEAD + the never-landed below-baseline charge patch; re-measured 243/243 on ebbffd9f, rank.py published, regress --stamp, measure_gate READY. Honest corpus vs 15 Nov: 84 worse (unchanged), 56 better (was 52), mean share5 7.6548->7.6515. NEXT RUN CAN LAND AN ENGINE CHANGE - that is the first time in two days. Do not re-measure the docx corpus unless the engine moves.",
@@ -377,17 +377,9 @@
    "plan": ""
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 63 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 64 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.",
  "next_class": "",
  "notes": [
-  {
-   "at": "02:42",
-   "text": "attempt 9 on t13_amount_columns -> error (0/244 moved)"
-  },
-  {
-   "at": "04:44",
-   "text": "attempt 28 on t12_word_invention -> kept (2/244 moved)"
-  },
   {
    "at": "05:51",
    "text": "attempt 10 on t13_amount_columns -> lead"
@@ -619,13 +611,21 @@
   {
    "at": "10:20",
    "text": "agent deployed: Explore / A - regression suspect map: 88 engine commits since 14 Nov, top-12 regressions attri"
+  },
+  {
+   "at": "14:37",
+   "text": "agent deployed: regression:very-long-single-column-table / A - which engine commit between 15 Nov and HEAD made the worst 14 share5 regressions"
+  },
+  {
+   "at": "14:37",
+   "text": "agent deployed: 18_displacement / B - is one construct behind 18_displacement/27_text_off_page/04_chars_missing/44_hea"
   }
  ],
  "plan": "",
  "run": {
-  "started": "02:56",
-  "ended": "12:52",
-  "ended_how": "forced"
+  "started": "13:57",
+  "ended": null,
+  "ended_how": null
  },
  "needs_human": [
   {

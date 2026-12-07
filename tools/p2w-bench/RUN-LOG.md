@@ -1,6 +1,3 @@
-| 03 Dec 06:01 | fixer | slot claimed - fixer running |
-| 03 Dec 06:20 | fixer | attempt 18_displacement -> lead (0/214 moved) |
-| 03 Dec 06:38 | fixer | attempt 18_displacement -> lead (0/214 moved) |
 | 03 Dec 06:43 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 03 Dec 07:19 | fixer | slot claimed - fixer running |
 | 03 Dec 08:01 | fixer | attempt content-present-wholly-displaced -> error (0/43 moved) |
@@ -200,3 +197,4 @@
 | 07 Dec 09:55 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 07 Dec 12:13 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 07 Dec 12:53 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 07 Dec 13:57 | fixer | slot claimed - fixer running |
