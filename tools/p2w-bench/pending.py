@@ -704,6 +704,10 @@ def _txt_regressions():
     return "real", out
 
 
+# A GROUP THIS BIG HAS ALREADY RESISTED SEVERAL ANGLES. skip.py gives it five attempts, not three.
+BIG_GROUP = 20
+
+
 def collect():
     items = []
     now = time.time()
@@ -964,7 +968,14 @@ def collect():
         for _g in _fg.ranked(_fg.build()):
             if _g.get("closed"):
                 continue
-            items.append({"kind": "defect-group",
+            # A BIG GROUP IS NOT A SMALL ONE, AND THE ATTEMPT LIMIT SAYS SO.
+            #
+            # User, 07 Dec: "jo kaam bada ho usko 3 attempt mat dena unko 5 attempt dena". A group holding
+            # twenty or more findings is not one defect seen once - it is a defect that has resisted several
+            # angles already, and three attempts on it is the same three that already failed. skip.py gives
+            # this kind five.
+            _kind = "defect-group-big" if _g["items"] >= BIG_GROUP else "defect-group"
+            items.append({"kind": _kind,
                           "who": _g["key"],
                           "what": "%d item(s), %d patch(es), %d doc(s) named"
                                   % (_g["items"], _g["patches"], len(_g.get("docs") or [])),
