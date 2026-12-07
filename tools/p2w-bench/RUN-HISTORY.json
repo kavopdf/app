@@ -1,17 +1,5 @@
 [
  {
-  "started": "22:59",
-  "started_ts": 1796405372.9589741,
-  "ended": "(never)",
-  "ended_ts": 1796405376.356049,
-  "attempts": 0,
-  "kept": 0,
-  "agents": [],
-  "docs_improved": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat"
- },
- {
   "agents": [
    "reseA-01",
    "reseB-01"
@@ -835,5 +823,21 @@
   "docs_improved": 0,
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat"
+ },
+ {
+  "agents": [
+   "regrA-02"
+  ],
+  "attempts": 1,
+  "class": "360_restaurant_menu",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": null,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "22:20",
+  "started_ts": 1796662243.590513,
+  "ended_how": "killed - slot cleared by a force release"
  }
 ]

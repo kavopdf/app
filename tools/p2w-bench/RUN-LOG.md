@@ -198,3 +198,4 @@
 | 07 Dec 21:17 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 07 Dec 22:20 | fixer | slot claimed - fixer running |
 | 08 Dec 00:21 | fixer | attempt 360_restaurant_menu -> reverted (24/243 moved) |
+| 08 Dec 00:24 | fixer | slot FORCED released - see INCIDENTS.md for why |
