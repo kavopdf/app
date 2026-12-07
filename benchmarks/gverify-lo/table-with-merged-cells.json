@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/table-with-merged-cells.pdf",
-  "render": "/scratch/tmp/lo-one-og6qe2dy/table-with-merged-cells.pdf",
-  "passed": 46,
+  "render": "/scratch/tmp/lo-one-94i42qlr/table-with-merged-cells.pdf",
+  "passed": 47,
   "total": 47,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "ebbffd9f8191d9ca",
-  "ok": false,
+  "failed": [],
+  "engine": "08755fe5a1d35dd9",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,66 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -1.0,
-        "worst_dy": 2.5,
+        "med_dy": 0.5,
+        "worst_dy": 0.6,
         "med_dx": 0.6,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 87,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 87,
-            "n_out": 6,
-            "budget": 5,
-            "every_run_out": false,
-            "worst_pt": 2.51,
-            "worst_over_tolerance": 1.1
-          }
-        ],
-        "n_out": 6,
-        "out_runs": [
-          {
-            "abs_pt": 2.47,
-            "dy": -2.47,
-            "size": 6.4,
-            "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  man"
-          },
-          {
-            "abs_pt": 2.47,
-            "dy": -2.47,
-            "size": 6.4,
-            "text": "Page 1 of 1"
-          },
-          {
-            "abs_pt": 2.41,
-            "dy": -2.41,
-            "size": 6.8,
-            "text": "1.  Headcount includes contract labour d"
-          },
-          {
-            "abs_pt": 2.41,
-            "dy": -2.41,
-            "size": 6.8,
-            "text": "2.  Annual cost includes statutory contr"
-          },
-          {
-            "abs_pt": 2.41,
-            "dy": -2.41,
-            "size": 6.8,
-            "text": "3.  The Q4 figures assume the Chennai se"
-          },
-          {
-            "abs_pt": 2.41,
-            "dy": -2.41,
-            "size": 6.8,
-            "text": "4.  Region totals are merged cells and a"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -330,5 +279,5 @@
   },
   "document": "table-with-merged-cells",
   "source_file": "/scratch/work/p2w/corpus/table-with-merged-cells.pdf",
-  "render_file": "/scratch/tmp/lo-one-og6qe2dy/table-with-merged-cells.pdf"
+  "render_file": "/scratch/tmp/lo-one-94i42qlr/table-with-merged-cells.pdf"
 }

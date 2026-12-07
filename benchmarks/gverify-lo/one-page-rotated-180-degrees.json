@@ -1,17 +1,16 @@
 {
   "source": "/scratch/work/p2w/corpus/one-page-rotated-180-degrees.pdf",
-  "render": "/scratch/tmp/lo-one-v3hugnzk/one-page-rotated-180-degrees.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-pv28mprb/one-page-rotated-180-degrees.pdf",
+  "passed": 42,
   "total": 47,
   "failed": [
-    "18_displacement",
     "43_within_10pt_x",
     "59_shape_anchor",
     "60_text_column_right_edge",
     "62_table_columns",
     "63_table_rows"
   ],
-  "engine": "ebbffd9f8191d9ca",
+  "engine": "08755fe5a1d35dd9",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,173 +55,22 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 4.5,
+        "med_dy": 0.1,
+        "worst_dy": 0.8,
         "med_dx": 0.2,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 122,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 61,
-            "n_out": 23,
-            "budget": 4,
-            "every_run_out": false,
-            "worst_pt": 4.51,
-            "worst_over_tolerance": 2.0
-          }
-        ],
-        "n_out": 23,
-        "out_runs": [
-          {
-            "abs_pt": 4.51,
-            "dy": -4.51,
-            "size": 7.0,
-            "text": "Auditor: S. Kulkarni, internal audit  \u00b7 "
-          },
-          {
-            "abs_pt": 4.47,
-            "dy": -4.47,
-            "size": 6.4,
-            "text": "IA/2026/07  \u00b7  page 1 of 2"
-          },
-          {
-            "abs_pt": 4.47,
-            "dy": -4.47,
-            "size": 6.4,
-            "text": "Page 1 of 2"
-          },
-          {
-            "abs_pt": 4.45,
-            "dy": -4.45,
-            "size": 7.4,
-            "text": "10"
-          },
-          {
-            "abs_pt": 4.45,
-            "dy": -4.45,
-            "size": 7.4,
-            "text": "Housekeeping and aisle clearance"
-          },
-          {
-            "abs_pt": 4.45,
-            "dy": -4.45,
-            "size": 7.4,
-            "text": "SOP-09.3"
-          },
-          {
-            "abs_pt": 4.45,
-            "dy": -4.45,
-            "size": 7.4,
-            "text": "Compliant"
-          },
-          {
-            "abs_pt": 4.45,
-            "dy": -4.45,
-            "size": 7.4,
-            "text": "OK"
-          },
-          {
-            "abs_pt": 3.95,
-            "dy": -3.95,
-            "size": 7.4,
-            "text": "9"
-          },
-          {
-            "abs_pt": 3.95,
-            "dy": -3.95,
-            "size": 7.4,
-            "text": "Fire extinguishers within validity"
-          },
-          {
-            "abs_pt": 3.95,
-            "dy": -3.95,
-            "size": 7.4,
-            "text": "SOP-09.1"
-          },
-          {
-            "abs_pt": 3.95,
-            "dy": -3.95,
-            "size": 7.4,
-            "text": "Two expired"
-          },
-          {
-            "abs_pt": 3.95,
-            "dy": -3.95,
-            "size": 7.4,
-            "text": "Major"
-          },
-          {
-            "abs_pt": 3.45,
-            "dy": -3.45,
-            "size": 7.4,
-            "text": "8"
-          },
-          {
-            "abs_pt": 3.45,
-            "dy": -3.45,
-            "size": 7.4,
-            "text": "E-way bill generated before dispatch"
-          },
-          {
-            "abs_pt": 3.45,
-            "dy": -3.45,
-            "size": 7.4,
-            "text": "SOP-07.6"
-          },
-          {
-            "abs_pt": 3.45,
-            "dy": -3.45,
-            "size": 7.4,
-            "text": "Compliant"
-          },
-          {
-            "abs_pt": 3.45,
-            "dy": -3.45,
-            "size": 7.4,
-            "text": "OK"
-          },
-          {
-            "abs_pt": 2.95,
-            "dy": -2.95,
-            "size": 7.4,
-            "text": "7"
-          },
-          {
-            "abs_pt": 2.95,
-            "dy": -2.95,
-            "size": 7.4,
-            "text": "Vehicle hygiene checklist filled"
-          },
-          {
-            "abs_pt": 2.95,
-            "dy": -2.95,
-            "size": 7.4,
-            "text": "SOP-07.4"
-          },
-          {
-            "abs_pt": 2.95,
-            "dy": -2.95,
-            "size": 7.4,
-            "text": "Not filled for 4 loads"
-          },
-          {
-            "abs_pt": 2.95,
-            "dy": -2.95,
-            "size": 7.4,
-            "text": "Minor"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
       "source": 18.4,
-      "render": 17.9,
+      "render": 18.4,
       "ok": true
     },
     "25_invisible_text": {
@@ -437,5 +285,5 @@
   },
   "document": "one-page-rotated-180-degrees",
   "source_file": "/scratch/work/p2w/corpus/one-page-rotated-180-degrees.pdf",
-  "render_file": "/scratch/tmp/lo-one-v3hugnzk/one-page-rotated-180-degrees.pdf"
+  "render_file": "/scratch/tmp/lo-one-pv28mprb/one-page-rotated-180-degrees.pdf"
 }

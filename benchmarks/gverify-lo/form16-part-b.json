@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/form16-part-b.pdf",
-  "render": "/scratch/tmp/lo-one-kbvr7c_j/form16-part-b.pdf",
-  "passed": 46,
+  "render": "/scratch/tmp/lo-one-thw4vr3k/form16-part-b.pdf",
+  "passed": 47,
   "total": 47,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "fcd536d1c5423b13",
-  "ok": false,
+  "failed": [],
+  "engine": "08755fe5a1d35dd9",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 2,
@@ -51,285 +49,22 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 2,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -2.5,
-        "worst_dy": 7.0,
+        "med_dy": 0.5,
+        "worst_dy": 2.0,
         "med_dx": 0.6,
-        "bad_pages": [
-          0,
-          1
-        ],
+        "bad_pages": [],
         "runs_matched": 114,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 54,
-            "n_out": 22,
-            "budget": 3,
-            "every_run_out": false,
-            "worst_pt": 7.01,
-            "worst_over_tolerance": 3.11
-          },
-          {
-            "page": 2,
-            "runs": 60,
-            "n_out": 34,
-            "budget": 3,
-            "every_run_out": false,
-            "worst_pt": 6.51,
-            "worst_over_tolerance": 2.89
-          }
-        ],
-        "n_out": 56,
-        "out_runs": [
-          {
-            "abs_pt": 7.01,
-            "dy": -7.01,
-            "size": 7.2,
-            "text": "5"
-          },
-          {
-            "abs_pt": 7.01,
-            "dy": -7.01,
-            "size": 7.2,
-            "text": "Income chargeable under the head Salarie"
-          },
-          {
-            "abs_pt": 7.01,
-            "dy": -7.01,
-            "size": 7.2,
-            "text": "3,84,400.00"
-          },
-          {
-            "abs_pt": 6.97,
-            "dy": -6.97,
-            "size": 6.4,
-            "text": "Form 16 Part B  \u00b7  Nirvaan Packaging Ind"
-          },
-          {
-            "abs_pt": 6.97,
-            "dy": -6.97,
-            "size": 6.4,
-            "text": "Page 1 of 2"
-          },
-          {
-            "abs_pt": 6.51,
-            "dy": -6.51,
-            "size": 7.2,
-            "text": "    (c) Professional tax under section 1"
-          },
-          {
-            "abs_pt": 6.51,
-            "dy": -6.51,
-            "size": 7.2,
-            "text": "2,400.00"
-          },
-          {
-            "abs_pt": 6.51,
-            "dy": -6.51,
-            "size": 7.2,
-            "text": "14"
-          },
-          {
-            "abs_pt": 6.51,
-            "dy": -6.51,
-            "size": 7.2,
-            "text": "Balance tax payable / (refundable)"
-          },
-          {
-            "abs_pt": 6.51,
-            "dy": -6.51,
-            "size": 7.2,
-            "text": "0.00"
-          },
-          {
-            "abs_pt": 6.47,
-            "dy": -6.47,
-            "size": 6.4,
-            "text": "Form 16 Part B  \u00b7  Nirvaan Packaging Ind"
-          },
-          {
-            "abs_pt": 6.47,
-            "dy": -6.47,
-            "size": 6.4,
-            "text": "Page 2 of 2"
-          },
-          {
-            "abs_pt": 6.41,
-            "dy": -6.41,
-            "size": 7.0,
-            "text": "For Nirvaan Packaging Industries"
-          },
-          {
-            "abs_pt": 6.41,
-            "dy": -6.41,
-            "size": 6.6,
-            "text": "Authorised signatory  \u00b7  TAN PNEN04412B"
-          },
-          {
-            "abs_pt": 6.41,
-            "dy": -6.41,
-            "size": 7.0,
-            "text": "Verification"
-          },
-          {
-            "abs_pt": 6.41,
-            "dy": -6.41,
-            "size": 7.0,
-            "text": "I, A. Deshpande, do hereby certify that "
-          },
-          {
-            "abs_pt": 6.41,
-            "dy": -6.41,
-            "size": 7.0,
-            "text": "provisions of the Income-tax Act, 1961."
-          },
-          {
-            "abs_pt": 6.41,
-            "dy": -6.41,
-            "size": 7.0,
-            "text": "Place: Pune"
-          },
-          {
-            "abs_pt": 6.41,
-            "dy": -6.41,
-            "size": 7.0,
-            "text": "Date: 31 May 2026"
-          },
-          {
-            "abs_pt": 6.41,
-            "dy": -6.41,
-            "size": 6.6,
-            "text": "Note: this certificate is issued in resp"
-          },
-          {
-            "abs_pt": 6.01,
-            "dy": -6.01,
-            "size": 7.2,
-            "text": "13"
-          },
-          {
-            "abs_pt": 6.01,
-            "dy": -6.01,
-            "size": 7.2,
-            "text": "Tax deducted at source during the year"
-          },
-          {
-            "abs_pt": 6.01,
-            "dy": -6.01,
-            "size": 7.2,
-            "text": "0.00"
-          },
-          {
-            "abs_pt": 6.01,
-            "dy": -6.01,
-            "size": 7.2,
-            "text": "    (b) Entertainment allowance under se"
-          },
-          {
-            "abs_pt": 6.01,
-            "dy": -6.01,
-            "size": 7.2,
-            "text": "0.00"
-          },
-          {
-            "abs_pt": 5.51,
-            "dy": -5.51,
-            "size": 7.2,
-            "text": "    (a) Standard deduction under section"
-          },
-          {
-            "abs_pt": 5.51,
-            "dy": -5.51,
-            "size": 7.2,
-            "text": "50,000.00"
-          },
-          {
-            "abs_pt": 5.51,
-            "dy": -5.51,
-            "size": 7.2,
-            "text": "12"
-          },
-          {
-            "abs_pt": 5.51,
-            "dy": -5.51,
-            "size": 7.2,
-            "text": "Total tax payable"
-          },
-          {
-            "abs_pt": 5.51,
-            "dy": -5.51,
-            "size": 7.2,
-            "text": "0.00"
-          },
-          {
-            "abs_pt": 5.01,
-            "dy": -5.01,
-            "size": 7.2,
-            "text": "11"
-          },
-          {
-            "abs_pt": 5.01,
-            "dy": -5.01,
-            "size": 7.2,
-            "text": "Health and education cess at 4 per cent"
-          },
-          {
-            "abs_pt": 5.01,
-            "dy": -5.01,
-            "size": 7.2,
-            "text": "0.00"
-          },
-          {
-            "abs_pt": 5.01,
-            "dy": -5.01,
-            "size": 7.2,
-            "text": "4"
-          },
-          {
-            "abs_pt": 5.01,
-            "dy": -5.01,
-            "size": 7.2,
-            "text": "Deductions under section 16"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": -4.51,
-            "size": 7.2,
-            "text": "10"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": -4.51,
-            "size": 7.2,
-            "text": "Surcharge"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": -4.51,
-            "size": 7.2,
-            "text": "0.00"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": -4.51,
-            "size": 7.2,
-            "text": "3"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": -4.51,
-            "size": 7.2,
-            "text": "Balance (1 \u2013 2)"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
       "source": 18.4,
-      "render": 17.9,
+      "render": 18.4,
       "ok": true
     },
     "25_invisible_text": {
@@ -544,5 +279,5 @@
   },
   "document": "form16-part-b",
   "source_file": "/scratch/work/p2w/corpus/form16-part-b.pdf",
-  "render_file": "/scratch/tmp/lo-one-kbvr7c_j/form16-part-b.pdf"
+  "render_file": "/scratch/tmp/lo-one-thw4vr3k/form16-part-b.pdf"
 }

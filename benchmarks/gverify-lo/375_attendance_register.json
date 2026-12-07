@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/375_attendance_register.pdf",
-  "render": "/scratch/tmp/lo-one-mj2k410_/375_attendance_register.pdf",
-  "passed": 46,
+  "render": "/scratch/tmp/lo-one-pt3v27gy/375_attendance_register.pdf",
+  "passed": 47,
   "total": 47,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "fcd536d1c5423b13",
-  "ok": false,
+  "failed": [],
+  "engine": "08755fe5a1d35dd9",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,275 +49,22 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -2.6,
-        "worst_dy": 5.7,
+        "med_dy": 0.4,
+        "worst_dy": 0.4,
         "med_dx": 0.4,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 459,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 459,
-            "n_out": 282,
-            "budget": 23,
-            "every_run_out": false,
-            "worst_pt": 5.69,
-            "worst_over_tolerance": 2.86
-          }
-        ],
-        "n_out": 282,
-        "out_runs": [
-          {
-            "abs_pt": 5.69,
-            "dy": -5.69,
-            "size": 6.5,
-            "text": "P = present, A = absent, L = leave, W = "
-          },
-          {
-            "abs_pt": 5.69,
-            "dy": -5.69,
-            "size": 7.0,
-            "text": "Verified by: ____________________   Ware"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "H. Kaur"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "W"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "L"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "L"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "W"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "A"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "W"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "A"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "24"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "2"
-          },
-          {
-            "abs_pt": 5.61,
-            "dy": -5.61,
-            "size": 5.6,
-            "text": "2"
-          },
-          {
-            "abs_pt": 5.11,
-            "dy": -5.11,
-            "size": 5.6,
-            "text": "N. Joshi"
-          },
-          {
-            "abs_pt": 5.11,
-            "dy": -5.11,
-            "size": 5.6,
-            "text": "P"
-          },
-          {
-            "abs_pt": 5.11,
-            "dy": -5.11,
-            "size": 5.6,
-            "text": "P"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
       "source": 16.0,
-      "render": 15.5,
+      "render": 16.0,
       "ok": true
     },
     "25_invisible_text": {
@@ -534,5 +279,5 @@
   },
   "document": "375_attendance_register",
   "source_file": "/scratch/work/p2w/corpus/375_attendance_register.pdf",
-  "render_file": "/scratch/tmp/lo-one-mj2k410_/375_attendance_register.pdf"
+  "render_file": "/scratch/tmp/lo-one-pt3v27gy/375_attendance_register.pdf"
 }

@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/041122-Account_Opening_Form.pdf",
-  "render": "/scratch/tmp/lo-one-b9t6i0d_/041122-Account_Opening_Form.pdf",
+  "render": "/scratch/tmp/lo-one-tj5hh530/041122-Account_Opening_Form.pdf",
   "passed": 27,
   "total": 47,
   "failed": [
@@ -25,7 +25,7 @@
     "65_table_span_down",
     "66_table_cell_width"
   ],
-  "engine": "fcd536d1c5423b13",
+  "engine": "08755fe5a1d35dd9",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -65,7 +65,7 @@
     },
     "17_matched_runs": {
       "source": 1344,
-      "render": 815,
+      "render": 816,
       "ok": false
     },
     "18_displacement": {
@@ -74,7 +74,7 @@
       "ok": false,
       "detail": {
         "med_dy": 1.7,
-        "worst_dy": 587.1,
+        "worst_dy": 583.6,
         "med_dx": 0.1,
         "bad_pages": [
           0,
@@ -85,7 +85,7 @@
           7,
           8
         ],
-        "runs_matched": 815,
+        "runs_matched": 816,
         "pages": [
           {
             "page": 1,
@@ -126,11 +126,11 @@
           {
             "page": 7,
             "runs": 22,
-            "n_out": 22,
+            "n_out": 21,
             "budget": 2,
-            "every_run_out": true,
-            "worst_pt": 414.15,
-            "worst_over_tolerance": 118.33
+            "every_run_out": false,
+            "worst_pt": 413.55,
+            "worst_over_tolerance": 118.16
           },
           {
             "page": 8,
@@ -143,121 +143,121 @@
           },
           {
             "page": 9,
-            "runs": 3,
-            "n_out": 2,
+            "runs": 4,
+            "n_out": 3,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 587.15,
-            "worst_over_tolerance": 167.76
+            "worst_pt": 583.65,
+            "worst_over_tolerance": 166.76
           }
         ],
         "n_out": 382,
         "out_runs": [
           {
-            "abs_pt": 587.15,
-            "dy": -587.15,
+            "abs_pt": 583.65,
+            "dy": -583.65,
             "size": 10.0,
             "text": "9"
           },
           {
-            "abs_pt": 414.15,
-            "dy": -414.15,
+            "abs_pt": 413.55,
+            "dy": -413.55,
             "size": 10.0,
             "text": "7"
           },
           {
-            "abs_pt": 277.02,
-            "dy": -277.02,
+            "abs_pt": 276.82,
+            "dy": -276.82,
             "size": 10.0,
             "text": "number "
           },
           {
-            "abs_pt": 224.68,
-            "dy": 224.68,
+            "abs_pt": 227.48,
+            "dy": 227.48,
             "size": 10.0,
             "text": " identi"
           },
           {
-            "abs_pt": 208.38,
-            "dy": 208.38,
+            "abs_pt": 211.18,
+            "dy": 211.18,
             "size": 10.0,
             "text": "Document "
+          },
+          {
+            "abs_pt": 192.88,
+            "dy": 192.88,
+            "size": 10.0,
+            "text": "8. Town/District/State"
+          },
+          {
+            "abs_pt": 192.68,
+            "dy": 192.68,
+            "size": 10.0,
+            "text": "10 Telephone Number (with STD code)"
+          },
+          {
+            "abs_pt": 192.48,
+            "dy": 192.48,
+            "size": 10.0,
+            "text": "11 Mobile Number"
           },
           {
             "abs_pt": 192.28,
             "dy": 192.28,
             "size": 10.0,
-            "text": "8. Town/District/State"
-          },
-          {
-            "abs_pt": 191.68,
-            "dy": 191.68,
-            "size": 10.0,
-            "text": "10 Telephone Number (with STD code)"
-          },
-          {
-            "abs_pt": 191.18,
-            "dy": 191.18,
-            "size": 10.0,
-            "text": "11 Mobile Number"
-          },
-          {
-            "abs_pt": 190.68,
-            "dy": 190.68,
-            "size": 10.0,
             "text": "12 Amount of Transaction (Rs.)"
           },
           {
-            "abs_pt": 190.18,
-            "dy": 190.18,
+            "abs_pt": 192.08,
+            "dy": 192.08,
             "size": 10.0,
             "text": "13 Date of Transaction"
           },
           {
-            "abs_pt": 188.88,
-            "dy": 188.88,
+            "abs_pt": 191.58,
+            "dy": 191.58,
             "size": 10.0,
             "text": "18 If PAN not applied, "
           },
           {
-            "abs_pt": 188.68,
-            "dy": 188.68,
+            "abs_pt": 191.08,
+            "dy": 191.08,
             "size": 10.0,
             "text": "16 Aadhaar Number issued by UIDAI (if av"
           },
           {
-            "abs_pt": 182.68,
-            "dy": 182.68,
+            "abs_pt": 184.78,
+            "dy": 184.78,
             "size": 10.0,
             "text": "14 In case of transaction in joint names"
           },
           {
-            "abs_pt": 182.68,
-            "dy": 182.68,
+            "abs_pt": 184.78,
+            "dy": 184.78,
             "size": 10.0,
             "text": "number of persons involved in"
           },
           {
-            "abs_pt": 182.68,
-            "dy": 182.68,
+            "abs_pt": 184.78,
+            "dy": 184.78,
             "size": 10.0,
             "text": "the transaction"
           },
           {
-            "abs_pt": 181.28,
-            "dy": 181.28,
+            "abs_pt": 184.08,
+            "dy": 184.08,
             "size": 10.0,
             "text": "19 Details of document being produced in"
           },
           {
-            "abs_pt": 180.78,
-            "dy": 180.78,
+            "abs_pt": 183.58,
+            "dy": 183.58,
             "size": 10.0,
             "text": "20 Details of document being produced in"
           },
           {
-            "abs_pt": 142.18,
-            "dy": 142.18,
+            "abs_pt": 144.98,
+            "dy": 144.98,
             "size": 10.0,
             "text": "identi"
           },
@@ -298,8 +298,8 @@
             "text": "No"
           },
           {
-            "abs_pt": 15.78,
-            "dy": -15.78,
+            "abs_pt": 15.28,
+            "dy": -15.28,
             "size": 6.0,
             "text": "A"
           },
@@ -358,26 +358,26 @@
             "text": "INITIALS "
           },
           {
-            "abs_pt": 10.62,
-            "dy": -10.62,
+            "abs_pt": 10.32,
+            "dy": -10.32,
             "size": 10.0,
             "text": "Income-tax Rules, 1962"
           },
           {
-            "abs_pt": 10.62,
-            "dy": -10.62,
+            "abs_pt": 10.32,
+            "dy": -10.32,
             "size": 10.0,
             "text": "FORM NO.60"
           },
           {
-            "abs_pt": 10.62,
-            "dy": -10.62,
+            "abs_pt": 10.32,
+            "dy": -10.32,
             "size": 10.0,
             "text": "[See second proviso to rule 114B]"
           },
           {
-            "abs_pt": 10.62,
-            "dy": -10.62,
+            "abs_pt": 10.32,
+            "dy": -10.32,
             "size": 10.0,
             "text": "Form for declaration to be "
           },
@@ -640,5 +640,5 @@
   },
   "document": "041122-Account_Opening_Form",
   "source_file": "/scratch/work/p2w/corpus/041122-Account_Opening_Form.pdf",
-  "render_file": "/scratch/tmp/lo-one-b9t6i0d_/041122-Account_Opening_Form.pdf"
+  "render_file": "/scratch/tmp/lo-one-tj5hh530/041122-Account_Opening_Form.pdf"
 }

@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/table-with-rotated-header.pdf",
-  "render": "/scratch/tmp/lo-one-40j4kuwa/table-with-rotated-header.pdf",
-  "passed": 46,
+  "render": "/scratch/tmp/lo-one-9utose0s/table-with-rotated-header.pdf",
+  "passed": 47,
   "total": 47,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "ebbffd9f8191d9ca",
-  "ok": false,
+  "failed": [],
+  "engine": "08755fe5a1d35dd9",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,275 +49,22 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -2.8,
-        "worst_dy": 5.5,
+        "med_dy": 0.5,
+        "worst_dy": 0.9,
         "med_dx": 0.5,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 137,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 126,
-            "n_out": 73,
-            "budget": 7,
-            "every_run_out": false,
-            "worst_pt": 5.51,
-            "worst_over_tolerance": 2.44
-          }
-        ],
-        "n_out": 73,
-        "out_runs": [
-          {
-            "abs_pt": 5.51,
-            "dy": -5.51,
-            "size": 7.0,
-            "text": "Mar 2027"
-          },
-          {
-            "abs_pt": 5.51,
-            "dy": -5.51,
-            "size": 7.0,
-            "text": "52,164"
-          },
-          {
-            "abs_pt": 5.51,
-            "dy": -5.51,
-            "size": 7.0,
-            "text": "49,705"
-          },
-          {
-            "abs_pt": 5.51,
-            "dy": -5.51,
-            "size": 7.0,
-            "text": "585"
-          },
-          {
-            "abs_pt": 5.51,
-            "dy": -5.51,
-            "size": 7.0,
-            "text": "418"
-          },
-          {
-            "abs_pt": 5.51,
-            "dy": -5.51,
-            "size": 7.0,
-            "text": "159"
-          },
-          {
-            "abs_pt": 5.51,
-            "dy": -5.51,
-            "size": 7.0,
-            "text": "98.8"
-          },
-          {
-            "abs_pt": 5.51,
-            "dy": -5.51,
-            "size": 7.0,
-            "text": "64.1"
-          },
-          {
-            "abs_pt": 5.51,
-            "dy": -5.51,
-            "size": 7.0,
-            "text": "23.3"
-          },
-          {
-            "abs_pt": 5.51,
-            "dy": -5.51,
-            "size": 7.0,
-            "text": "55.04"
-          },
-          {
-            "abs_pt": 5.51,
-            "dy": -5.51,
-            "size": 6.8,
-            "text": "Yield is computed as (produced \u2212 rejecte"
-          },
-          {
-            "abs_pt": 5.47,
-            "dy": -5.47,
-            "size": 6.4,
-            "text": "Deccan Precision Works LLP  \u00b7  productio"
-          },
-          {
-            "abs_pt": 5.47,
-            "dy": -5.47,
-            "size": 6.4,
-            "text": "Page 1 of 1"
-          },
-          {
-            "abs_pt": 5.01,
-            "dy": -5.01,
-            "size": 7.0,
-            "text": "Feb 2027"
-          },
-          {
-            "abs_pt": 5.01,
-            "dy": -5.01,
-            "size": 7.0,
-            "text": "49,160"
-          },
-          {
-            "abs_pt": 5.01,
-            "dy": -5.01,
-            "size": 7.0,
-            "text": "47,803"
-          },
-          {
-            "abs_pt": 5.01,
-            "dy": -5.01,
-            "size": 7.0,
-            "text": "1,734"
-          },
-          {
-            "abs_pt": 5.01,
-            "dy": -5.01,
-            "size": 7.0,
-            "text": "355"
-          },
-          {
-            "abs_pt": 5.01,
-            "dy": -5.01,
-            "size": 7.0,
-            "text": "169"
-          },
-          {
-            "abs_pt": 5.01,
-            "dy": -5.01,
-            "size": 7.0,
-            "text": "96.4"
-          },
-          {
-            "abs_pt": 5.01,
-            "dy": -5.01,
-            "size": 7.0,
-            "text": "62.4"
-          },
-          {
-            "abs_pt": 5.01,
-            "dy": -5.01,
-            "size": 7.0,
-            "text": "48.2"
-          },
-          {
-            "abs_pt": 5.01,
-            "dy": -5.01,
-            "size": 7.0,
-            "text": "50.70"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": -4.51,
-            "size": 7.0,
-            "text": "Jan 2027"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": -4.51,
-            "size": 7.0,
-            "text": "43,691"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": -4.51,
-            "size": 7.0,
-            "text": "41,387"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": -4.51,
-            "size": 7.0,
-            "text": "1,118"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": -4.51,
-            "size": 7.0,
-            "text": "193"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": -4.51,
-            "size": 7.0,
-            "text": "292"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": -4.51,
-            "size": 7.0,
-            "text": "97.3"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": -4.51,
-            "size": 7.0,
-            "text": "76.6"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": -4.51,
-            "size": 7.0,
-            "text": "30.0"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": -4.51,
-            "size": 7.0,
-            "text": "46.03"
-          },
-          {
-            "abs_pt": 4.01,
-            "dy": -4.01,
-            "size": 7.0,
-            "text": "Dec 2026"
-          },
-          {
-            "abs_pt": 4.01,
-            "dy": -4.01,
-            "size": 7.0,
-            "text": "42,701"
-          },
-          {
-            "abs_pt": 4.01,
-            "dy": -4.01,
-            "size": 7.0,
-            "text": "41,917"
-          },
-          {
-            "abs_pt": 4.01,
-            "dy": -4.01,
-            "size": 7.0,
-            "text": "1,125"
-          },
-          {
-            "abs_pt": 4.01,
-            "dy": -4.01,
-            "size": 7.0,
-            "text": "225"
-          },
-          {
-            "abs_pt": 4.01,
-            "dy": -4.01,
-            "size": 7.0,
-            "text": "167"
-          },
-          {
-            "abs_pt": 4.01,
-            "dy": -4.01,
-            "size": 7.0,
-            "text": "97.3"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
       "source": 18.4,
-      "render": 17.9,
+      "render": 18.4,
       "ok": true
     },
     "25_invisible_text": {
@@ -534,5 +279,5 @@
   },
   "document": "table-with-rotated-header",
   "source_file": "/scratch/work/p2w/corpus/table-with-rotated-header.pdf",
-  "render_file": "/scratch/tmp/lo-one-40j4kuwa/table-with-rotated-header.pdf"
+  "render_file": "/scratch/tmp/lo-one-9utose0s/table-with-rotated-header.pdf"
 }

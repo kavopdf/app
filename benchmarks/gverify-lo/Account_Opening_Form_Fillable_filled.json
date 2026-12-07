@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/Account_Opening_Form_Fillable_filled.pdf",
-  "render": "/scratch/tmp/lo-one-3pt4mufx/Account_Opening_Form_Fillable_filled.pdf",
+  "render": "/scratch/tmp/lo-one-1bxzx1t_/Account_Opening_Form_Fillable_filled.pdf",
   "passed": 21,
   "total": 47,
   "failed": [
@@ -31,7 +31,7 @@
     "65_table_span_down",
     "66_table_cell_width"
   ],
-  "engine": "ea8e0248e6d72c51",
+  "engine": "08755fe5a1d35dd9",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -80,7 +80,7 @@
       "ok": false,
       "detail": {
         "med_dy": 191.0,
-        "worst_dy": 676.4,
+        "worst_dy": 679.2,
         "med_dx": 0.1,
         "bad_pages": [
           0,
@@ -146,8 +146,8 @@
             "n_out": 9,
             "budget": 2,
             "every_run_out": true,
-            "worst_pt": 676.38,
-            "worst_over_tolerance": 193.25
+            "worst_pt": 679.18,
+            "worst_over_tolerance": 194.05
           },
           {
             "page": 9,
@@ -162,8 +162,8 @@
         "n_out": 276,
         "out_runs": [
           {
-            "abs_pt": 676.38,
-            "dy": 676.38,
+            "abs_pt": 679.18,
+            "dy": 679.18,
             "size": 10.0,
             "text": "Document "
           },
@@ -396,8 +396,8 @@
             "text": "A"
           },
           {
-            "abs_pt": 209.48,
-            "dy": 209.48,
+            "abs_pt": 209.88,
+            "dy": 209.88,
             "size": 10.0,
             "text": "4 "
           }
@@ -658,5 +658,5 @@
   },
   "document": "Account_Opening_Form_Fillable_filled",
   "source_file": "/scratch/work/p2w/corpus/Account_Opening_Form_Fillable_filled.pdf",
-  "render_file": "/scratch/tmp/lo-one-3pt4mufx/Account_Opening_Form_Fillable_filled.pdf"
+  "render_file": "/scratch/tmp/lo-one-1bxzx1t_/Account_Opening_Form_Fillable_filled.pdf"
 }

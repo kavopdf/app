@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/mutual-fund-statement.pdf",
-  "render": "/scratch/tmp/lo-one-4h26t30s/mutual-fund-statement.pdf",
+  "render": "/scratch/tmp/lo-one-pmq3iyi_/mutual-fund-statement.pdf",
   "passed": 44,
   "total": 47,
   "failed": [
@@ -8,7 +8,7 @@
     "59_shape_anchor",
     "66_table_cell_width"
   ],
-  "engine": "00af61aaa2cdc786",
+  "engine": "08755fe5a1d35dd9",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -57,7 +57,7 @@
       "ok": false,
       "detail": {
         "med_dy": -2.5,
-        "worst_dy": 8.5,
+        "worst_dy": 3.0,
         "med_dx": 0.6,
         "bad_pages": [
           0,
@@ -68,11 +68,11 @@
           {
             "page": 1,
             "runs": 164,
-            "n_out": 110,
+            "n_out": 103,
             "budget": 9,
             "every_run_out": false,
-            "worst_pt": 8.48,
-            "worst_over_tolerance": 3.79
+            "worst_pt": 2.98,
+            "worst_over_tolerance": 1.29
           },
           {
             "page": 2,
@@ -84,254 +84,254 @@
             "worst_over_tolerance": 1.33
           }
         ],
-        "n_out": 142,
+        "n_out": 135,
         "out_runs": [
           {
-            "abs_pt": 8.48,
-            "dy": -8.48,
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.0,
+            "text": "Total"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.0,
+            "text": "3,64,000.00"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.0,
+            "text": "4,20,552.00"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.0,
+            "text": "56,552.00"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.2,
+            "text": "Field"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.2,
+            "text": "Value"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.2,
+            "text": "Field"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.2,
+            "text": "Value"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.2,
+            "text": "Bank"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.2,
+            "text": "HDFC Bank, Chakan"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.2,
+            "text": "Account type"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.2,
+            "text": "Mandate status"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.2,
+            "text": "Active"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.2,
+            "text": "Last updated"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.2,
+            "text": "18 April 2026"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.2,
+            "text": "Email"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.2,
+            "text": "sandeep.kulkarni@example.in"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.2,
+            "text": "Mobile"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.2,
+            "text": "+91 98200 44112"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
             "size": 6.6,
-            "text": "28/09/2026"
+            "text": "Mutual fund investments are subject to m"
           },
           {
-            "abs_pt": 8.48,
-            "dy": -8.48,
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.2,
+            "text": "Account number"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.2,
+            "text": "50100234567"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.2,
+            "text": "IFSC"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.2,
+            "text": "HDFC0000123"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
             "size": 6.6,
-            "text": "Kaveri Liquid Fund"
+            "text": "Total"
           },
           {
-            "abs_pt": 8.48,
-            "dy": -8.48,
+            "abs_pt": 2.98,
+            "dy": -2.98,
             "size": 6.6,
-            "text": "Redemption"
+            "text": "7,227.998"
           },
           {
-            "abs_pt": 8.48,
-            "dy": -8.48,
+            "abs_pt": 2.98,
+            "dy": -2.98,
             "size": 6.6,
-            "text": "(60,000.00)"
+            "text": "7,96,318.50"
           },
           {
-            "abs_pt": 8.48,
-            "dy": -8.48,
+            "abs_pt": 2.98,
+            "dy": -2.98,
             "size": 6.6,
-            "text": "(15.442)"
+            "text": "6,87,000.00"
           },
           {
-            "abs_pt": 8.48,
-            "dy": -8.48,
+            "abs_pt": 2.98,
+            "dy": -2.98,
             "size": 6.6,
-            "text": "3,885.1100"
+            "text": "1,09,318.50"
           },
           {
-            "abs_pt": 8.48,
-            "dy": -8.48,
+            "abs_pt": 2.98,
+            "dy": -2.98,
             "size": 6.6,
-            "text": "33.004"
+            "text": "15.91"
           },
           {
-            "abs_pt": 8.48,
-            "dy": -8.48,
-            "size": 6.4,
-            "text": "NAV is as on 30 September 2026. Returns "
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 6.8,
+            "text": "Table 2. Transactions during the period"
           },
           {
-            "abs_pt": 8.48,
-            "dy": -8.48,
-            "size": 6.4,
-            "text": "This statement is generated by KFINTECH "
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 6.8,
+            "text": "Table 5. Bank mandate and contact detail"
           },
           {
-            "abs_pt": 8.47,
-            "dy": -8.47,
+            "abs_pt": 2.97,
+            "dy": -2.97,
             "size": 6.4,
             "text": "Kaveri Asset Management Company  \u00b7  Foli"
           },
           {
-            "abs_pt": 8.47,
-            "dy": -8.47,
+            "abs_pt": 2.97,
+            "dy": -2.97,
             "size": 6.4,
-            "text": "Page 1 of 2"
+            "text": "Page 2 of 2"
           },
           {
-            "abs_pt": 7.98,
-            "dy": -7.98,
+            "abs_pt": 2.48,
+            "dy": -2.48,
             "size": 6.6,
-            "text": "05/09/2026"
+            "text": "Date"
           },
           {
-            "abs_pt": 7.98,
-            "dy": -7.98,
+            "abs_pt": 2.48,
+            "dy": -2.48,
             "size": 6.6,
-            "text": "Kaveri Balanced Advantage"
+            "text": "Scheme"
           },
           {
-            "abs_pt": 7.98,
-            "dy": -7.98,
+            "abs_pt": 2.48,
+            "dy": -2.48,
             "size": 6.6,
-            "text": "SIP purchase"
+            "text": "Description"
           },
           {
-            "abs_pt": 7.98,
-            "dy": -7.98,
+            "abs_pt": 2.48,
+            "dy": -2.48,
             "size": 6.6,
-            "text": "7,500.00"
+            "text": "Amount (Rs)"
           },
           {
-            "abs_pt": 7.98,
-            "dy": -7.98,
+            "abs_pt": 2.48,
+            "dy": -2.48,
             "size": 6.6,
-            "text": "172.440"
+            "text": "Units"
           },
           {
-            "abs_pt": 7.98,
-            "dy": -7.98,
+            "abs_pt": 2.48,
+            "dy": -2.48,
             "size": 6.6,
-            "text": "43.4940"
-          },
-          {
-            "abs_pt": 7.98,
-            "dy": -7.98,
-            "size": 6.6,
-            "text": "3,296.558"
-          },
-          {
-            "abs_pt": 7.48,
-            "dy": -7.48,
-            "size": 6.6,
-            "text": "19/08/2026"
-          },
-          {
-            "abs_pt": 7.48,
-            "dy": -7.48,
-            "size": 6.6,
-            "text": "Kaveri ELSS Tax Saver"
-          },
-          {
-            "abs_pt": 7.48,
-            "dy": -7.48,
-            "size": 6.6,
-            "text": "Purchase (80C)"
-          },
-          {
-            "abs_pt": 7.48,
-            "dy": -7.48,
-            "size": 6.6,
-            "text": "60,000.00"
-          },
-          {
-            "abs_pt": 7.48,
-            "dy": -7.48,
-            "size": 6.6,
-            "text": "742.118"
-          },
-          {
-            "abs_pt": 7.48,
-            "dy": -7.48,
-            "size": 6.6,
-            "text": "80.8490"
-          },
-          {
-            "abs_pt": 7.48,
-            "dy": -7.48,
-            "size": 6.6,
-            "text": "742.118"
-          },
-          {
-            "abs_pt": 6.98,
-            "dy": -6.98,
-            "size": 6.6,
-            "text": "05/08/2026"
-          },
-          {
-            "abs_pt": 6.98,
-            "dy": -6.98,
-            "size": 6.6,
-            "text": "Kaveri Balanced Advantage"
-          },
-          {
-            "abs_pt": 6.98,
-            "dy": -6.98,
-            "size": 6.6,
-            "text": "SIP purchase"
-          },
-          {
-            "abs_pt": 6.98,
-            "dy": -6.98,
-            "size": 6.6,
-            "text": "7,500.00"
-          },
-          {
-            "abs_pt": 6.98,
-            "dy": -6.98,
-            "size": 6.6,
-            "text": "174.220"
-          },
-          {
-            "abs_pt": 6.98,
-            "dy": -6.98,
-            "size": 6.6,
-            "text": "43.0480"
-          },
-          {
-            "abs_pt": 6.98,
-            "dy": -6.98,
-            "size": 6.6,
-            "text": "3,124.118"
-          },
-          {
-            "abs_pt": 6.48,
-            "dy": -6.48,
-            "size": 6.6,
-            "text": "22/07/2026"
-          },
-          {
-            "abs_pt": 6.48,
-            "dy": -6.48,
-            "size": 6.6,
-            "text": "Kaveri Index Fund Nifty 50"
-          },
-          {
-            "abs_pt": 6.48,
-            "dy": -6.48,
-            "size": 6.6,
-            "text": "Purchase"
-          },
-          {
-            "abs_pt": 6.48,
-            "dy": -6.48,
-            "size": 6.6,
-            "text": "30,000.00"
-          },
-          {
-            "abs_pt": 6.48,
-            "dy": -6.48,
-            "size": 6.6,
-            "text": "186.442"
-          },
-          {
-            "abs_pt": 6.48,
-            "dy": -6.48,
-            "size": 6.6,
-            "text": "160.9120"
-          },
-          {
-            "abs_pt": 6.48,
-            "dy": -6.48,
-            "size": 6.6,
-            "text": "1,471.102"
-          },
-          {
-            "abs_pt": 5.98,
-            "dy": -5.98,
-            "size": 6.6,
-            "text": "05/07/2026"
+            "text": "NAV (Rs)"
           }
         ]
       }
     },
     "23_line_pitch": {
       "source": 18.4,
-      "render": 17.9,
+      "render": 18.4,
       "ok": true
     },
     "25_invisible_text": {
@@ -546,5 +546,5 @@
   },
   "document": "mutual-fund-statement",
   "source_file": "/scratch/work/p2w/corpus/mutual-fund-statement.pdf",
-  "render_file": "/scratch/tmp/lo-one-4h26t30s/mutual-fund-statement.pdf"
+  "render_file": "/scratch/tmp/lo-one-pmq3iyi_/mutual-fund-statement.pdf"
 }

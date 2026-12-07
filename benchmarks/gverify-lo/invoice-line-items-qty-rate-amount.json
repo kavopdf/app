@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/invoice-line-items-qty-rate-amount.pdf",
-  "render": "/scratch/tmp/lo-one-620_t3xu/invoice-line-items-qty-rate-amount.pdf",
-  "passed": 46,
+  "render": "/scratch/tmp/lo-one-j0dw_ln3/invoice-line-items-qty-rate-amount.pdf",
+  "passed": 47,
   "total": 47,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "fcd536d1c5423b13",
-  "ok": false,
+  "failed": [],
+  "engine": "08755fe5a1d35dd9",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,203 +49,22 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -1.5,
-        "worst_dy": 5.0,
+        "med_dy": 0.5,
+        "worst_dy": 1.0,
         "med_dx": 0.5,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 87,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 87,
-            "n_out": 28,
-            "budget": 5,
-            "every_run_out": false,
-            "worst_pt": 5.01,
-            "worst_over_tolerance": 2.15
-          }
-        ],
-        "n_out": 28,
-        "out_runs": [
-          {
-            "abs_pt": 5.01,
-            "dy": -5.01,
-            "size": 7.6,
-            "text": "Total"
-          },
-          {
-            "abs_pt": 5.01,
-            "dy": -5.01,
-            "size": 7.6,
-            "text": "4,58,385.74"
-          },
-          {
-            "abs_pt": 5.01,
-            "dy": -5.01,
-            "size": 7.8,
-            "text": "Amount in words: Rupees Four Lakh Fifty "
-          },
-          {
-            "abs_pt": 4.97,
-            "dy": -4.97,
-            "size": 6.6,
-            "text": "This is a computer generated invoice."
-          },
-          {
-            "abs_pt": 4.97,
-            "dy": -4.97,
-            "size": 6.6,
-            "text": "Page 1 of 1"
-          },
-          {
-            "abs_pt": 4.91,
-            "dy": -4.91,
-            "size": 7.0,
-            "text": "HSN/SAC summary: 7318 \u2014 3,88,462.50  \u00b7  "
-          },
-          {
-            "abs_pt": 4.91,
-            "dy": -4.91,
-            "size": 7.2,
-            "text": "Bank: HDFC Bank, Bhosari branch"
-          },
-          {
-            "abs_pt": 4.91,
-            "dy": -4.91,
-            "size": 7.2,
-            "text": "Terms: 30 days. Interest at 18% p.a. on "
-          },
-          {
-            "abs_pt": 4.91,
-            "dy": -4.91,
-            "size": 7.0,
-            "text": "Bank details"
-          },
-          {
-            "abs_pt": 4.91,
-            "dy": -4.91,
-            "size": 7.4,
-            "text": "For Deccan Precision Works LLP"
-          },
-          {
-            "abs_pt": 4.91,
-            "dy": -4.91,
-            "size": 7.2,
-            "text": "A/c no.: 50200041234567  \u00b7  IFSC: HDFC00"
-          },
-          {
-            "abs_pt": 4.91,
-            "dy": -4.91,
-            "size": 7.0,
-            "text": "Authorised signatory"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": -4.51,
-            "size": 7.6,
-            "text": "SGST @ 9%"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": -4.51,
-            "size": 7.6,
-            "text": "34,961.62"
-          },
-          {
-            "abs_pt": 4.01,
-            "dy": -4.01,
-            "size": 7.6,
-            "text": "CGST @ 9%"
-          },
-          {
-            "abs_pt": 4.01,
-            "dy": -4.01,
-            "size": 7.6,
-            "text": "34,961.62"
-          },
-          {
-            "abs_pt": 3.51,
-            "dy": -3.51,
-            "size": 7.6,
-            "text": "8"
-          },
-          {
-            "abs_pt": 3.51,
-            "dy": -3.51,
-            "size": 7.6,
-            "text": "Pressure Gauge 0-16 bar, 63mm dial, 1/4 "
-          },
-          {
-            "abs_pt": 3.51,
-            "dy": -3.51,
-            "size": 7.6,
-            "text": "9026"
-          },
-          {
-            "abs_pt": 3.51,
-            "dy": -3.51,
-            "size": 7.6,
-            "text": "120"
-          },
-          {
-            "abs_pt": 3.51,
-            "dy": -3.51,
-            "size": 7.6,
-            "text": "1,240.00"
-          },
-          {
-            "abs_pt": 3.51,
-            "dy": -3.51,
-            "size": 7.6,
-            "text": "1,48,800.00"
-          },
-          {
-            "abs_pt": 3.01,
-            "dy": -3.01,
-            "size": 7.6,
-            "text": "7"
-          },
-          {
-            "abs_pt": 3.01,
-            "dy": -3.01,
-            "size": 7.6,
-            "text": "Hydraulic Hose 1/2 inch, 2-wire braid, p"
-          },
-          {
-            "abs_pt": 3.01,
-            "dy": -3.01,
-            "size": 7.6,
-            "text": "4009"
-          },
-          {
-            "abs_pt": 3.01,
-            "dy": -3.01,
-            "size": 7.6,
-            "text": "250"
-          },
-          {
-            "abs_pt": 3.01,
-            "dy": -3.01,
-            "size": 7.6,
-            "text": "318.75"
-          },
-          {
-            "abs_pt": 3.01,
-            "dy": -3.01,
-            "size": 7.6,
-            "text": "79,687.50"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
       "source": 18.4,
-      "render": 17.9,
+      "render": 18.4,
       "ok": true
     },
     "25_invisible_text": {
@@ -462,5 +279,5 @@
   },
   "document": "invoice-line-items-qty-rate-amount",
   "source_file": "/scratch/work/p2w/corpus/invoice-line-items-qty-rate-amount.pdf",
-  "render_file": "/scratch/tmp/lo-one-620_t3xu/invoice-line-items-qty-rate-amount.pdf"
+  "render_file": "/scratch/tmp/lo-one-j0dw_ln3/invoice-line-items-qty-rate-amount.pdf"
 }
