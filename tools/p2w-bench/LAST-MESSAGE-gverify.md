@@ -1,21 +1,30 @@
-**gverify — Google side of the corpus**
+# gverify - Google measurement finished, capability table written
 
-Stage: `measure-google`. 179 of 244 documents carry a Google result — 171 scored, 8 refused on page count. The tool's next action is to measure 20 more through Google.
+**Stage: classify.** All 244 documents now carry a Google result: 236 scored, 8 refused on page count. 172 documents fail at least one check, 64 pass every check offered.
 
-Of the scored documents, 54 pass every check offered and 117 fail at least one.
+The corpus was cold at the start of this run, so the .docx set was rebuilt first (244 converted in 2.8 min across 8 workers, engine fcd536d1c5423b13), then every remaining document was staged, converted to a Google Doc, exported and scored. Everything is committed and pushed: the results in `benchmarks/gverify/` and the table in `benchmarks/GOOGLE-VS-LIBREOFFICE.md`.
 
-Top failing checks, by documents failing:
+## Where Google fails most - fix the class, not the document
 
-| check | docs |
+| check | docs failing |
 |---|---:|
-| `18\_displacement` | 81 |
-| `59\_shape\_anchor` | 46 |
-| `04\_chars\_missing` | 43 |
-| `13\_text\_colours` | 29 |
-| `45\_char\_accuracy` | 29 |
+| `18_displacement` | 119 |
+| `04_chars_missing` | 66 |
+| `59_shape_anchor` | 55 |
+| `60_text_column_right_edge` | 42 |
+| `45_char_accuracy` | 42 |
+| `17_matched_runs` | 41 |
+| `13_text_colours` | 40 |
+| `47_margins` | 38 |
+| `44_header_footer` | 22 |
+| `43_within_10pt_x` | 21 |
 
-Where the two renderers disagree — LibreOffice fails / Google fails: `04\_chars\_missing` 5 / 66, `45\_char\_accuracy` 2 / 42, `13\_text\_colours` 7 / 40, `17\_matched\_runs` 9 / 41, `18\_displacement` 95 / 119, `44\_header\_footer` 1 / 22, `59\_shape\_anchor` 36 / 55, `60\_text\_column\_right\_edge` 23 / 42, `27\_text\_off\_page` 2 / 19. Pass rates over the 236 documents: LibreOffice 97, Google 64.
+## The capability table
 
-The pair is not yet trustworthy for most documents. On the engine in the tree, Google is measured for 171 of 236 pairs and LibreOffice for 29 of 236, so only those 29 pairs say which construct Google drops; the rest of the LibreOffice column still describes an older engine's .docx.
+LibreOffice passes 97 of 236; Google passes 64 of 236. On the checks where they disagree, Google is stricter on `04_chars_missing` (66 to 5), `45_char_accuracy` (42 to 2), `13_text_colours` (40 to 7) and `17_matched_runs` (41 to 9); LibreOffice is stricter only on `42_justification_edges` (5 to 2) and `14_filled_shapes` (4 to 0).
 
-One blocker worth recording: `GOOGLEDRIVE_CREATE_FILE` inside `run_program` still fails with "Failed to retrieve uploaded file content" on a staged key — 17 of 17 in one batch. The creates had to be direct tool calls, one document each, which is what sets the pace of this cron.
+One caveat the table states in its own header: only 72 of 236 LibreOffice halves were measured on the engine in the tree, so a row is a construct Google drops only for those pairs. The LibreOffice column is the next thing to fill - that is the matrix stage.
+
+## What is next
+
+Stage is classify: the classifier groups these failures into classes in `benchmarks/DEFECT-CLASSES-GOOGLE.md`. The two known carriers are unchanged - `32_stroke_lines` (a rule emitted as a floating drawing, which Google drops and leaves the anchor) and `05_chars_extra` (that anchor counted as a character). No engine code was touched.
