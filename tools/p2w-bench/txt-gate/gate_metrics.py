@@ -50,7 +50,20 @@ import traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Where verify_txt.py and txt-rows.py live: the tree's own bench directory, or $P2W_BENCH.
-BENCH = os.environ.get("P2W_BENCH", "/scratch/work/repo/tools/p2w-bench")
+#
+# THE DEFAULT WAS A GUESS AND IT WAS WRONG FOR EVERY CALLER. It said /scratch/work/repo, and no
+# clone lives there - the fixer clones to /scratch/work/CS, the relay to /scratch/work/RG. Measured
+# 07 Dec: `bash tools/p2w-bench/txt-gate/regress-txt-gate.sh` converted the corpus twice (82 + 81
+# files, 0 failed) and then died on `ModuleNotFoundError: No module named 'verify_txt'`, and with
+# PYTHONPATH set to the tree it died again on
+# `FileNotFoundError: /scratch/work/repo/tools/p2w-bench/txt-rows.py`. A gate that cannot start
+# reads exactly like a gate that refused, which is the failure regress-txt-gate.sh's own header
+# already records for the shell half of the same bug - the shell half was fixed and this half was
+# not.
+#
+# This file sits at <repo>/tools/p2w-bench/txt-gate/, so the bench directory is its PARENT and does
+# not need to be guessed at all. P2W_BENCH still overrides, for a bench tree checked out elsewhere.
+BENCH = os.environ.get("P2W_BENCH") or os.path.dirname(HERE)
 sys.path.insert(0, BENCH)
 
 import fitz                     # noqa: E402  (the row reader needs the page, not the model)

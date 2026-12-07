@@ -29,6 +29,9 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 # not need to be guessed at all. REPO still overrides, for a checkout somewhere else.
 REPO="${REPO:-$(cd "$HERE/../../.." && pwd)}"
 BENCH="$REPO/tools/p2w-bench"
+# gate_metrics.py reads $P2W_BENCH; give it the tree this script already resolved, so the two
+# halves of the gate cannot disagree about where the bench directory is.
+export P2W_BENCH="$BENCH"
 CORPUS="/scratch/work/p2w/corpus"
 BASELINE="$HERE/baseline.json"
 OUT="/scratch/work/gate-run"
