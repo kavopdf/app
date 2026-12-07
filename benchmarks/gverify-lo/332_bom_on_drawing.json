@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/332_bom_on_drawing.pdf",
-  "render": "/scratch/tmp/lo-one-w5luc2mi/332_bom_on_drawing.pdf",
+  "render": "/scratch/tmp/lo-one-yxsw2jwy/332_bom_on_drawing.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "fcd536d1c5423b13",
+  "engine": "7937e17cfa17d32a",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -384,5 +384,5 @@
   },
   "document": "332_bom_on_drawing",
   "source_file": "/scratch/work/p2w/corpus/332_bom_on_drawing.pdf",
-  "render_file": "/scratch/tmp/lo-one-w5luc2mi/332_bom_on_drawing.pdf"
+  "render_file": "/scratch/tmp/lo-one-yxsw2jwy/332_bom_on_drawing.pdf"
 }
