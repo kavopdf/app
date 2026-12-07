@@ -117,19 +117,31 @@ the writer's `w:ind` against the page's ink x on a leading-whitespace line.
 
 ## 6. Two instrument defects found on the way, neither fixed
 
-1. **`rank.py` refuses on mtime while the score store is fresh by content key.** After a re-conversion
+1. **`rank.py` refuses on mtime while the score store is fresh by content key** —
+   `tools/p2w-bench/rank.py:175`, `if os.path.exists(d) and _mtime(d) > _mtime(f):` inside `check()`.
+   The store it judges is content-keyed (`p2w.py:2022` writes `r["key"]`, whose `docx` field is
+   `_docx_key()`, a sha256 over every zip entry), and nothing on that line consults it — `key` appears
+   in `rank.py` only at line 234 as a `sort` lambda. The smallest fix is to compare `key.docx` against
+   `p2w._docx_key(d)` instead of the mtimes; `test_rank.py:124-128` asserts R3 by `os.utime()`-ing the
+   victim, so that test has to be rewritten to change the file rather than its timestamp. After a re-conversion
    the `.docx` files are newer than their scores even when the content is identical, so `rank.py`
    stops with `243 document(s) carry a score that predates the .docx it describes`. The store keys on
    `key.docx`, a digest over the unpacked entries; all 243 records were verified to match the `.docx`
    on disk by that key before the mtimes were aligned to the score. This is the same defect
    `FINDINGS/18-WHOLE-ROW-CHARGE-PATCH-VERIFIED-AND-THE-SCORE-STORE-MIXES-ENGINES-06DEC-relay.md`
    recorded for the engine mark, still live in `rank.py`.
-2. **`corpus-slice.py` does not re-convert a document whose content key already has a score**, even
-   when the `.docx` on disk is a different engine's output. `eq-matrix-05` sat in `out/` as
-   `5acae622bd769e5b` — the output of a discarded engine — while the tree's engine produces
-   `9bdaf99fc69482f8`, and the scored table therefore described a document this engine never wrote.
-   Regenerating it from the tree's own `ConvertAll` moved it back to 25.79. Any run that reverts an
-   engine change and then re-scores inherits this.
+2. **The conversion cache decides freshness on the `.docx` SIZE, not its bytes** —
+   `tools/p2w-bench/corpus-convert.py:542`,
+   `if k.get("docx") and k.get("docx") != os.path.getsize(docx):` inside `doc_fresh()`, reached from
+   `corpus-slice.py:153`. The key's `docx` field is written as `os.path.getsize(docx)` at
+   `corpus-convert.py:374`, `574` and `642`; the conversion path never hashes the `.docx`. A document
+   whose output was overwritten by another engine's `ConvertAll` while the size happened to match is
+   therefore "fresh". `eq-matrix-05` sat in `out/` as `5acae622bd769e5b` — a discarded engine's output
+   — while the tree's engine produces `9bdaf99fc69482f8`, and the scored table described a document
+   this engine never wrote. Regenerating it from the tree's own `ConvertAll` moved it back to 25.79.
+   `corpus-slice.py --force` does not target this (it selects on `.txt` mtime and is ignored under
+   `--only`); only `corpus-convert.py --force` rebuilds, and it cannot be sliced. The fix is to store
+   the digest `p2w._docx_key()` computes instead of the size, which costs one full rebuild.
 
 ## 7. Corpus evidence
 

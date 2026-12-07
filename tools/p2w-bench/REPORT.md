@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**07 Dec 2026 · slot 04:18 → running IST · 2h 52m**
+**07 Dec 2026 · slot 04:18 → 06:01 IST · 3h 05m**
 
 > **1 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
@@ -26,7 +26,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 12.2 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       63 clean of 236 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 12.5 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       63 clean of 236 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Document-moves this run | **1** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
@@ -57,6 +57,8 @@
 
 >
 >
+>
+>
 > > One patch was in hand and it was the whole job: `patches/whole-row-charge-paid-below-baseline-05dec.patch`,
 > > pending item 3, verified on one document by the 06 Dec run and never landed because the corpus pass it
 > > needed had never been done on a single engine. This run paid that pass: patch applied, engine compiled,
@@ -84,7 +86,7 @@
 
 | | |
 |:--|:--|
-| Measured | **12.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **12.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -99,11 +101,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 04:18 → running · 2h 52m |
+| Slot window | 04:18 → 06:01 · 3h 05m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 229 |
+| Tool beats | 234 |
 | Longest silence | **79.9 min** — from 04:27:54, after `attempt.py: recording an attempt` |
-| Silences over 2 min | 11 |
+| Silences over 2 min | 12 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -111,12 +113,12 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `#` |
-| build - compiling the engine | **35 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **46 min** | `###########` |
-| other - not attributed to a tool | **6 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `#` |
+| build - compiling the engine | **35 min** | `#######` |
+| measure or build - a conversion, screen or compile writes no beacon | **59 min** | `############` |
+| other - not attributed to a tool | **6 min** | `#` |
 
-The unattributed row is 8 distinct beat(s) that matched no phase. They said:
+The unattributed row is 10 distinct beat(s) that matched no phase. They said:
 
 - `gate mark corrected and committed; pushing, then the queue`
 - `score-slice: slice 1 starting, 243 to go`
@@ -133,7 +135,7 @@ The unattributed row is 8 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 54 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 50 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

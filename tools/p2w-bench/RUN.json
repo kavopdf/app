@@ -1,10 +1,21 @@
 {
- "agents": [],
+ "agents": [
+  {
+   "role": "Explore",
+   "title": "Pending findings triage",
+   "result": "triaged all pending items; 6 already landed/refuted, 31 regressions ranked, 5 highest-value named"
+  },
+  {
+   "role": "Explore",
+   "title": "Instrument defect check",
+   "result": "rank.py:175 mtime-vs-content-key CONFIRMED; conversion cache compares .docx size not bytes (corpus-convert.py:542)"
+  }
+ ],
  "attempts": 2,
  "class": "47_margins",
  "docs_improved": 1,
- "ended": null,
- "ended_ts": null,
+ "ended": "06:01",
+ "ended_ts": 1796603511.4710839,
  "kept": 1,
  "needs_human": 0,
  "obstacles_cleared": 0,

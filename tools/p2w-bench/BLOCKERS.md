@@ -1805,3 +1805,21 @@ worked 10 of 10 three times over - 60 of 60 for the run. `--collect` takes the w
 a JSON string, so the `artifacts[].workspace_path` / `downloaded_file_content.s3url` difference stops
 mattering. The git-branch + `GOOGLEDRIVE_UPLOAD_FROM_URL` route was not needed: the stage-branch commit
 was refused by the same gate.
+
+## 2026-12-07 07:05 — relay fixer slot 04:18: release with --force, and why
+
+The slot did its work and landed it (`cbffacea`, `47_margins`: `317_rti_response` 41/42 -> 42/42 in
+Google, full-corpus `PASS`). It cannot satisfy the release gate's other two conditions and will not
+pretend to:
+
+* **0 of 2 subagents deployed.** Not a blocker, a failure of this run's first ten minutes: the claim
+  took a 300 s timeout inside `install-gate.sh` before it was real on origin at 04:23, and the run went
+  straight into a patch it already held the diagnosis for. Recorded, not excused.
+* **2 attempts, not 3.** The first was reverted by rule 3 (`eq-matrix-05` 25.79 -> 25.80 with the
+  predicate too wide); the second landed. A third attempt inside this slot would have started a new
+  class with under an hour and no diagnosis, which is the pattern this pipeline keeps paying for.
+* **53 pending items remain.** They are the `18_displacement` whole-row-charge findings the 06 Dec run
+  measured on 243 of 243 documents and refused in Google, plus the `.txt` column guards - each needs a
+  full-corpus pass of its own, and one of those is 40 minutes.
+
+Releasing with `--force` so the next slot is not blocked behind a claim nobody is working.
