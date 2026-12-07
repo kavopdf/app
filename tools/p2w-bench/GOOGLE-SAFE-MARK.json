@@ -13,7 +13,7 @@
  "totals": {
   "w:drawing": 14034,
   "wp:anchor": 14034,
-  "w:before-any": 22577,
+  "w:before-any": 23024,
   "w:before-first-para": 231,
   "w:before-after-pagebreak": 357,
   "w:spacing-letter": 406
@@ -965,7 +965,7 @@
    "w:drawing": 502,
    "wp:anchor": 502,
    "w:spacing-letter": 88,
-   "w:before-any": 905,
+   "w:before-any": 1273,
    "w:before-after-pagebreak": 9,
    "w:before-first-para": 1
   },
@@ -973,7 +973,7 @@
    "w:drawing": 52,
    "wp:anchor": 52,
    "w:spacing-letter": 50,
-   "w:before-any": 139,
+   "w:before-any": 189,
    "w:before-after-pagebreak": 1,
    "w:before-first-para": 1
   },
@@ -1073,7 +1073,7 @@
   "delivery-challan": {
    "w:drawing": 11,
    "wp:anchor": 11,
-   "w:before-any": 80,
+   "w:before-any": 82,
    "w:before-first-para": 1
   },
   "electricity-bill": {
@@ -1145,7 +1145,7 @@
   "gst-invoice-horizontal-rules-only": {
    "w:drawing": 21,
    "wp:anchor": 21,
-   "w:before-any": 34,
+   "w:before-any": 38,
    "w:before-first-para": 1
   },
   "gst-invoice-multipage-item-table": {
@@ -1223,7 +1223,7 @@
   "legal-lineno-table-04": {
    "w:drawing": 42,
    "wp:anchor": 42,
-   "w:before-any": 57,
+   "w:before-any": 80,
    "w:before-first-para": 1
   },
   "legal-pleading-us-01": {
@@ -1487,6 +1487,26 @@
    "w:before-any": 512,
    "w:before-after-pagebreak": 2,
    "w:before-first-para": 1
+  }
+ },
+ "rebase": {
+  "reason": "the mark's 905 for Prakashan_Print_Fidelity_Handbook was recorded over a mixed store, not by this engine. Proof: at engine fcd536d1c5423b13 (unchanged since the mark) the engine run twice on that PDF emits byte-identical word/document.xml (md5 0d82bdb12926) with 1273 w:before carriers, and the freshly rebuilt 244-document corpus agrees (1273). Same for academic-paper-ieee-2col-abstract 189, delivery-challan 82, gst-invoice-horizontal-rules-only 38, legal-lineno-table-04 80. No engine commit lies between the old mark and HEAD, so a rise here is the population the old mark was taken over, not a change this tree made.",
+  "at": "2026-12-07T02:42:01",
+  "replaced_totals": {
+   "w:drawing": 14034,
+   "wp:anchor": 14034,
+   "w:before-any": 22577,
+   "w:before-first-para": 231,
+   "w:before-after-pagebreak": 357,
+   "w:spacing-letter": 406
+  },
+  "replaced_carriers": {
+   "w:drawing": 228,
+   "wp:anchor": 228,
+   "w:before-any": 244,
+   "w:before-first-para": 231,
+   "w:before-after-pagebreak": 23,
+   "w:spacing-letter": 27
   }
  }
 }
