@@ -64,6 +64,19 @@ def _load(p, default):
         return default
 
 
+def _patches():
+    """Every .patch in both trees, as (dir, name), the same shape _findings() returns."""
+    out = []
+    for d in (FINDINGS, os.path.join(ROOT, "FINDINGS")):
+        try:
+            for f in os.listdir(d):
+                if f.endswith(".patch"):
+                    out.append((os.path.abspath(d), f))
+        except Exception:
+            pass
+    return out
+
+
 def _findings():
     """Every finding .md, from BOTH trees.
 
@@ -906,6 +919,33 @@ def collect():
     # Skipped, not deleted, when it is already finished: a title that says FIXED or LANDED is the
     # author's own verdict, and a body that says "refuted" with no landing instruction is a closed
     # question. Everything else is work.
+    # 3a. PATCHES WITH NO COMPANION .md. 83 OF THEM, AND NOTHING LISTED THEM.
+    #
+    # _findings() filters on ".md", so a .patch was never a queue row. Measured 07 Dec: 95 patch
+    # files across the two trees, and only 12 have a .md beside them - the other 83 are a fix that
+    # somebody built, measured and committed, and that no run will ever open. A patch is the most
+    # landable thing in the repo: it needs `git apply`, not diagnosis.
+    #
+    # A patch that DOES have a .md is left to that .md - the finding carries the reasoning and the
+    # patch is its payload, so listing both would double-count one job.
+    _md_names = set()
+    for _x in _findings():
+        try:
+            _md_names.add((_x[1] if isinstance(_x, (tuple, list)) else _x)[:-3])
+        except Exception:
+            pass
+    for _p in sorted(_patches()):
+        try:
+            _pdir, _pname = _p if isinstance(_p, (tuple, list)) else (FINDINGS, _p)
+        except Exception:
+            continue
+        if _pname[:-6] in _md_names:
+            continue
+        items.append({"kind": "unlanded-patch", "who": _pname,
+                      "what": "a patch with no finding beside it",
+                      "why": "git apply it, run the full-corpus regression, commit or record why it "
+                             "fails. Nobody has opened this patch since it was written."})
+
     for _f in sorted(_findings()):
         # _findings() RETURNS (dir, name) FROM TWO TREES, NOT A NAME FROM ONE.
         #
