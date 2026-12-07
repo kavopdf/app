@@ -17,11 +17,9 @@
       }
     ]
   },
-  "fixer_doing": "gate unshut and pushed (67808ed6); writing the report",
-  "fixer_doing_since": 1796653529.694266,
   "fixer_engine_at_claim": "eeab1df6",
   "fixer_last_beat": 1796653529.694267,
-  "fixer_started": 1796651579.376408,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
