@@ -46,7 +46,7 @@
   "status": "OPEN"
  },
  "18_displacement": {
-  "attempts": 17,
+  "attempts": 18,
   "first_seen": null,
   "history": [
    {
@@ -257,13 +257,25 @@
     "outcome": "reverted",
     "reason": "rung guard A1 (laidTw(h-10)<laidTw(h)) built on engine 2b07472a2b9381a7 and measured in GOOGLE for the first time - table-inside-two-column-page unchanged 46/47 same check; very-long-single-column-tab",
     "total": 8
+   },
+   {
+    "at": "2026-12-07 14:50",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "txt: a prose right column passes the modal-edge test at 0.5, not 0.8 - magazine-2col now p"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "page-by-page read of the source PDF against the Google export of the same .docx: row assignment correct (Google page 2 starts at row 35 as the source does), but the page header on page 2 is laid at y=",
+    "total": 1
    }
   ],
   "last": "2026-12-06 07:40",
   "last_engine": "eeab1df6",
   "last_moved": 0,
   "last_moved_from": "google",
-  "last_total": 8,
+  "last_total": 1,
   "outcomes": [
    "lead",
    "error",
@@ -281,11 +293,12 @@
    "reverted",
    "reverted",
    "reverted",
-   "reverted"
+   "reverted",
+   "lead"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
-  "reason": "rung guard A1 (laidTw(h-10)<laidTw(h)) built on engine 2b07472a2b9381a7 and measured in GOOGLE for the first time - table-inside-two-column-page unchanged 46/47 same check; very-long-single-column-table page 1 0/181 -> 68/181 runs out, net +53 of 511, same 4 checks. LibreOffice: 6 better, 2 worse. Not landed: one document worse in the renderer the user opens. FINDINGS/07DEC-RUNG-GUARD-MEASURED-IN-GOOGLE-REFUTED-fixer.md",
+  "reason": "page-by-page read of the source PDF against the Google export of the same .docx: row assignment correct (Google page 2 starts at row 35 as the source does), but the page header on page 2 is laid at y=-9.0pt in Google against 52.0 in the source, LibreOffice 52.2. Cause in the file: pgMar top=0/header=0/footer=0 and no w:headerReference - the header is a body paragraph carrying w:before=1210, and Google does not clip before-spacing at the text boundary. 18/27/44 on this document are a page-top defect, not a row-height one. FINDINGS/07DEC-VLSC-HEADER-AT-NEGATIVE-Y-NOT-THE-RUNG-fixer.md",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -302,7 +315,8 @@
    "ATTEMPT 2, no corpus pass paid because both named discriminators died on 14 documents. (1) 'deficitTw > rowHeightTw/2' can never fire - the live bound at DocxWriter.java:7414 is deficitTw*4 <= rowHeightTw, a quarter. (2) The fire-point numbers do not separate the 8 fixed from the 6 regressed: deficit/rowH is .10-.24 in both sets, and rowH == page pitch on 5 of 6 regressed and 5 of 8 fixed. Rendered HEAD vs patched for marksheet and 68_journal: patched text moves up by exactly deficit (2.70/3.70 pt). Checked against the page's own baseline (cellY == source origin, verified on two docs): the patch places marksheet at 11.19 pt where the page drew 11.20, and 363_warranty at 8.00 where the page drew 8.00 - EXACT on both, yet marksheet renders 2.70 pt high. The table therefore does not render at rowTopPagePt on marksheet; HEAD's foot-charge was cancelling a TABLE-LEVEL vertical offset. No cell-scope test can separate those. Finding: FINDINGS/18-WHOLE-ROW-CHARGE-ATTEMPT-2-THE-RESIDUAL-IS-THE-TABLE-TOP-06DEC-fixer.md. Tree reverted, engine 00af61aaa2cdc786, corpus 244/244 converted, 237/243 scored.",
    "whole-row-charge below-baseline patch measured on all 243 documents: 40 improved, 6 worse (share5), 27 to share5<1 - but Google 05 Dec says net zero clean with 362_price_list_dense PASS->FAIL. Refuted on the check, not the proxy. Finding: FINDINGS/18-WHOLE-ROW-CHARGE-CORPUS-WIDE-40-IMPROVED-6-WORSE-GOOGLE-STILL-REFUSES-07DEC-relay.md",
    "Bisected the worst regression on the board and proved its commit, then refuted the first fix by measurement. BISECT (one document, engine rebuilt at each commit, share5 via p2w's own position()): ead0d0e 0.61 (the 15 Nov state), 85b8735f 0.61, ee5a00d6 0.61, 8fb4f503 47.48, b78ac1bf 47.48, 89263eab 46.58, HEAD 46.58 - so table-with-no-header-row 0.61 -> 46.58 is caused by 8fb4f503 (27 Nov), the commit that replaced the spacer's room CLAMP with a flat 0.70 * wantTw. STRUCTURE: HEAD emits w:before=172 tw before paragraph 3 where the baseline emitted 0, and 214 paragraphs against 216 - an 8.6 pt downward shift of the whole page. LIVE PATH INSTRUMENTED (printed, not assumed): wantTw=246, roomTw=0, spendTw=172, slackTw=380, rowExcess=390 (26 ruled rows x 15 tw). FIX ATTEMPT 1 (room-aware spend: min(want,room) when room>0, else the 70% fraction): built, converted 7 documents, scored - table-with-no-header-row 46.58, boq-tender 41.48, very-long-single-column 37.08, balance-sheet 34.66, price-list-2col 27.89, mobile-bill 30.09, electricity-bill 36.78. NO document moved: roomTw==0 IS the case the 70% fraction was written for, so the branch never fires where it was needed. Refuted by measurement, not by argument.",
-   "rung guard A1 (laidTw(h-10)<laidTw(h)) built on engine 2b07472a2b9381a7 and measured in GOOGLE for the first time - table-inside-two-column-page unchanged 46/47 same check; very-long-single-column-table page 1 0/181 -> 68/181 runs out, net +53 of 511, same 4 checks. LibreOffice: 6 better, 2 worse. Not landed: one document worse in the renderer the user opens. FINDINGS/07DEC-RUNG-GUARD-MEASURED-IN-GOOGLE-REFUTED-fixer.md"
+   "rung guard A1 (laidTw(h-10)<laidTw(h)) built on engine 2b07472a2b9381a7 and measured in GOOGLE for the first time - table-inside-two-column-page unchanged 46/47 same check; very-long-single-column-table page 1 0/181 -> 68/181 runs out, net +53 of 511, same 4 checks. LibreOffice: 6 better, 2 worse. Not landed: one document worse in the renderer the user opens. FINDINGS/07DEC-RUNG-GUARD-MEASURED-IN-GOOGLE-REFUTED-fixer.md",
+   "page-by-page read of the source PDF against the Google export of the same .docx: row assignment correct (Google page 2 starts at row 35 as the source does), but the page header on page 2 is laid at y=-9.0pt in Google against 52.0 in the source, LibreOffice 52.2. Cause in the file: pgMar top=0/header=0/footer=0 and no w:headerReference - the header is a body paragraph carrying w:before=1210, and Google does not clip before-spacing at the text boundary. 18/27/44 on this document are a page-top defect, not a row-height one. FINDINGS/07DEC-VLSC-HEADER-AT-NEGATIVE-Y-NOT-THE-RUNG-fixer.md"
   ],
   "requeues": 0,
   "skipped_at": "05 Dec 20:28",
