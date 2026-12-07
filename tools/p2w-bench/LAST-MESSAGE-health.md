@@ -1,11 +1,54 @@
-## Watchdog, 07 Dec 06:10 IST
+# P2W Watchdog - Run Report
 
-**Nothing is stopped.** measure-google moving, 9 of 244, age 0.4 h. matrix done, 244 of 244, age 3.5 h. classify waiting, age 3.5 h. fix moving, 2 attempts in 3 h, age 0.4 h. txt moving, 233 clean and 11 failing, age 6.8 h. Phase fix, round 1 of 3.
+**07 Dec 2026 · 09:13 IST**
 
-**This pass opened on a stopped stage and does not close on one.** At 06:05 fix read stopped on a claim left by a run that had stopped beaconing. The fixer's own run cleared that claim at 06:01 IST with a forced release and wrote its reason into BLOCKERS.md, so the live reading at the end of the pass is nothing stopped. The watchdog forced no release; the one it attempted refused, and was right to.
+> Nothing is stopped.
 
-**Trend row for 2026-12-07, appended and committed.** docx open 134, txt failing 11, google 236, google clean 63. Against the previous row: docx open 134 -> 134 no change, txt failing 11 -> 11 no change, google 236 -> 236 no change, google clean 62 -> 63, one better.
+## Stages
 
-**The flat column, said plainly.** docx open and txt failing are both unchanged from the previous row, with the fixer's 2 attempts in 3 h beside them, and that is now in BLOCKERS.md. It is not an idle pipeline: the kept patch of this slot moved one document clean - 47_margins, a centred line placed by w:ind rather than w:jc, 317_rti_response brought to a full pass in Google - and the txt leg holds at 233.
 
-**Cron.** This watchdog has no cron tool, so STEP 3 and STEP 4 A/B did not run. No cron was recreated, so no id changed. A paused cron and a zombie run are the two things health.py cannot see, and they are exactly the two I cannot read from here. The exact calls I would have made, and the condition that would have made a delete correct, are written into BLOCKERS.md.
+| stage | state | progress | age |
+|:--|:--|--:|--:|
+| measure-google | moving | 179 of 244 | 0.1 h |
+| matrix | done | 244 of 244 (30 on the engine in the tree) | 0.3 h |
+| classify | waiting |  | 1.9 h |
+| fix | moving | 5 attempt(s) in 3 h | 0.3 h |
+| txt | moving | 233 clean, 11 failing | 0.1 h |
+
+## Trend
+
+| | 2026-12-06 | 2026-12-07 | |
+|:--|--:|--:|:--|
+| .docx open | 134 | **134** | no change |
+| .txt failing | 11 | **11** | no change |
+| Google measured | 236 | **236** | no change |
+| Google clean | 62 | **64** | +2 |
+
+## The round
+
+Phase fix - the fixer's turn - and the fix stage is moving with 5 attempt(s) in 3 h.
+
+## What this pass did
+
+* Ran health.py and health.py --stalled: exit 0, nothing stopped.
+* Ran progress.py. Today's row already existed and disagreed with the live tables, so it was amended from them, and the amendment names what the row used to say.
+* Ran round.py --phase: fix. Nothing to reopen and no slot to release, so neither was forced.
+* No cron was recreated this pass, so no id changed and HEALTH-BRIEF's table still holds.
+
+## The two flat columns, said out loud
+
+docx open 134 to 134 and txt failing 11 to 11, both unchanged from yesterday's row, recorded in BLOCKERS.md beside the fixer's 5 attempt(s) in 3 h. The docx column has been flat for three rows. It is not idle-flat: kept patches move per-class counts and the txt leg holds at 233 clean, so nothing was parked and no class was exhausted - no class was examined this pass.
+
+## The tool this watchdog does not have
+
+This watchdog has no cron tool, so STEP 3 and STEP 4 A and B did not run and are not claimed to have run. The two things health.py cannot see are exactly the two I cannot read: a next_fire_at in the past, and a cron that is paused. The calls I would have made, in this order:
+
+cron(action="list")
+cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")
+
+Only if the fixer showed a run still running with ended_at null long after its last commit would the zombie branch apply, and only after checking that the relay had not taken the slot - the pair is the mechanism that survives one dead run. No cron was deleted or created.
+
+## What would overturn this
+
+The next pass finding fix stopped with a fresh claim and no attempt or commit behind it: that would mean the fixer is not firing, not that a claim was left behind.

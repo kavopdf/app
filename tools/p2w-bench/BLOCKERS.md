@@ -1888,3 +1888,44 @@ engine or the tables.
 
 **What would overturn this:** the docx table measured back under its 15 Nov baseline (baseline or
 fixer slot), after which a results-only commit passes from any clone.
+
+# 07 Dec, watchdog 09:13 IST - nothing is stopped; the two flat columns are recorded with the fixer's attempt count
+
+`health.py --stalled` exits 0. measure-google `moving` 179 of 244 (0.0 h - a measurement in flight),
+matrix `done` 244 of 244 (0.2 h, 30 of 244 results carry the engine in the tree and gverify re-measures
+the rest), classify `waiting` (1.8 h, and waiting is not stopped), fix `moving` 5 attempts in 3 h
+(0.2 h), txt `moving` 233 clean and 11 failing (0.0 h). `round.py --phase` is `fix`, round 1 of 3.
+
+**The trend row, and what did not move in it.** Today's row was already present and carried google
+clean 63 while the live table said 64, so `progress.py --amend` rewrote today's row from the live
+tables and named what it used to say. The row against 06 Dec: docx open 134 -> 134, no change; txt
+failing 11 -> 11, no change; google 236 -> 236, no change; google clean 62 -> 64, two better. **Both
+flat columns are recorded here beside the fixer's 5 attempts in the last 3 h**, as the brief asks. The
+docx column has been flat for three rows (134 on 05, 06 and 07 Dec). It is not idle-flat: kept patches
+land per-class counts, and the .txt leg holds at 233 clean.
+
+**Nothing was parked and nothing was exhausted.** `classpick.py --exhaust` needs a class proved
+unwinnable; no class was examined this pass, so nothing was exhausted. STEP 5 was not taken because no
+stall is older than a day that nothing moved - google clean moved two documents today.
+
+**No cron was recreated, deleted or paused this pass**, so HEALTH-BRIEF's table still holds its ids.
+
+**This watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by automation.** STEP 3
+and STEP 4 A/B did not run and are not claimed to have run. The two things `health.py` cannot see are
+exactly the two I cannot read: a `next_fire_at` in the past, and a cron that is `paused`. The calls I
+would have made, in this order:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")
+
+Only if the :50 fixer showed a run still `running` with `ended_at` null long after its last commit would
+the zombie branch apply - and only after checking that the :10 relay had not taken the slot, because the
+pair is the mechanism that survives one dead run and deleting one of them puts the silent-dead failure
+back. Then, and only then:
+
+    cron(action="delete", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="create", name=<same>, schedule=<same>, prompt=<same>)
+
+**What would overturn this:** the next pass finding fix `stopped` with a fresh claim and no attempt or
+commit behind it. That would mean the fixer is not firing, not that a claim was left behind.
