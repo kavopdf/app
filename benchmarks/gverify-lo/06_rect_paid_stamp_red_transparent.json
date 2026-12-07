@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/06_rect_paid_stamp_red_transparent.pdf",
-  "render": "/scratch/tmp/lo-one-q7baz4q2/06_rect_paid_stamp_red_transparent.pdf",
+  "render": "/scratch/tmp/lo-one-vg4kpjnb/06_rect_paid_stamp_red_transparent.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -8,7 +8,7 @@
     "35_rotation",
     "59_shape_anchor"
   ],
-  "engine": "00af61aaa2cdc786",
+  "engine": "fcd536d1c5423b13",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -79,6 +79,48 @@
           {
             "abs_pt": 5.49,
             "dy": -5.49,
+            "size": 8.0,
+            "text": "Chandana Medicals  \u2022  Bill CM/25/8842  \u2022"
+          },
+          {
+            "abs_pt": 5.49,
+            "dy": -5.49,
+            "size": 8.0,
+            "text": "Page 1"
+          },
+          {
+            "abs_pt": 5.49,
+            "dy": -5.49,
+            "size": 7.5,
+            "text": "Prescription No. 4471 dt. 02-09-2025 \u2014 D"
+          },
+          {
+            "abs_pt": 5.49,
+            "dy": -5.49,
+            "size": 9.0,
+            "text": "NET AMOUNT"
+          },
+          {
+            "abs_pt": 5.49,
+            "dy": -5.49,
+            "size": 9.5,
+            "text": "1,352.88"
+          },
+          {
+            "abs_pt": 5.49,
+            "dy": -5.49,
+            "size": 8.5,
+            "text": "SGST 6%"
+          },
+          {
+            "abs_pt": 5.49,
+            "dy": -5.49,
+            "size": 8.5,
+            "text": "72.48"
+          },
+          {
+            "abs_pt": 5.49,
+            "dy": -5.49,
             "size": 8.5,
             "text": "Sub Total"
           },
@@ -103,6 +145,18 @@
           {
             "abs_pt": 5.49,
             "dy": -5.49,
+            "size": 8.5,
+            "text": "CGST 6%"
+          },
+          {
+            "abs_pt": 5.49,
+            "dy": -5.49,
+            "size": 8.5,
+            "text": "72.48"
+          },
+          {
+            "abs_pt": 5.49,
+            "dy": -5.49,
             "size": 7.5,
             "text": "Amount in words: Rupees One Thousand Thr"
           },
@@ -113,70 +167,16 @@
             "text": "Pharmacist: K. Ramesh, D.Pharm  \u2022  Reg. "
           },
           {
-            "abs_pt": 5.39,
-            "dy": -5.39,
-            "size": 8.5,
-            "text": "SGST 6%"
-          },
-          {
-            "abs_pt": 5.39,
-            "dy": -5.39,
-            "size": 8.5,
-            "text": "72.48"
-          },
-          {
-            "abs_pt": 5.39,
-            "dy": -5.39,
-            "size": 8.5,
-            "text": "CGST 6%"
-          },
-          {
-            "abs_pt": 5.39,
-            "dy": -5.39,
-            "size": 8.5,
-            "text": "72.48"
-          },
-          {
-            "abs_pt": 5.39,
-            "dy": -5.39,
+            "abs_pt": 5.49,
+            "dy": -5.49,
             "size": 7.5,
             "text": "Store timing: 8:00 AM to 10:00 PM, all d"
           },
           {
             "abs_pt": 5.39,
             "dy": -5.39,
-            "size": 7.5,
-            "text": "Prescription No. 4471 dt. 02-09-2025 \u2014 D"
-          },
-          {
-            "abs_pt": 5.39,
-            "dy": -5.39,
             "size": 7.0,
             "text": "Goods once sold are not returnable. Keep"
-          },
-          {
-            "abs_pt": 5.39,
-            "dy": -5.39,
-            "size": 9.0,
-            "text": "NET AMOUNT"
-          },
-          {
-            "abs_pt": 5.39,
-            "dy": -5.39,
-            "size": 9.5,
-            "text": "1,352.88"
-          },
-          {
-            "abs_pt": 5.39,
-            "dy": -5.39,
-            "size": 8.0,
-            "text": "Chandana Medicals  \u2022  Bill CM/25/8842  \u2022"
-          },
-          {
-            "abs_pt": 5.39,
-            "dy": -5.39,
-            "size": 8.0,
-            "text": "Page 1"
           },
           {
             "abs_pt": 5.04,
@@ -511,5 +511,5 @@
   },
   "document": "06_rect_paid_stamp_red_transparent",
   "source_file": "/scratch/work/p2w/corpus/06_rect_paid_stamp_red_transparent.pdf",
-  "render_file": "/scratch/tmp/lo-one-q7baz4q2/06_rect_paid_stamp_red_transparent.pdf"
+  "render_file": "/scratch/tmp/lo-one-vg4kpjnb/06_rect_paid_stamp_red_transparent.pdf"
 }
