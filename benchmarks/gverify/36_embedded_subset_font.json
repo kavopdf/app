@@ -2,7 +2,7 @@
  "name": "36_embedded_subset_font",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-06T19:19:18",
+ "at": "2026-12-07T02:16:32",
  "passed": 42,
  "total": 42,
  "failed": [],
@@ -29,6 +29,6 @@
    }
   ]
  },
- "engine": "00af61aaa2cdc786",
- "checks": "409363-1796583473"
+ "engine": "fcd536d1c5423b13",
+ "checks": "410325-1796608452"
 }
