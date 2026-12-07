@@ -1,0 +1,28 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 371f564d..61b0d0e4 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -6540,7 +6540,22 @@ public final class DocxWriter {
+             // 74_balance_sheet_indented_subitems unchanged and no page added anywhere
+             // (27 Nov, five documents, exported through Drive). 70 % of a gap Google draws at
+             // 21.6 % adds at most 55 % of the gap, so it can never add the whole of it.
+-            int spendTw = Math.round(SPACER_SPEND_FRAC * wantTw);
++            // THE WHOLE GAP, WHERE THE PAGE HAS THE ROOM FOR IT.
++            //
++            // 70 % is the fraction that keeps mobile-bill and electricity-bill clean, and it is
++            // kept as the floor. But 70 % is only ever right for a page with no room: on a page
++            // whose own ink leaves the whole gap free, Google still draws 0.765 of it and every
++            // block under the spacer sits high by 0.235 * gap. `roomTw` - the space the source
++            // page leaves below its lowest ink, less what this write has already spent - was
++            // computed and dead (04 Dec finding), so the page's own room never reached the
++            // emission. Where roomTw covers wantTw the spacer now takes the whole gap.
++            //
++            // This is MONOTONE and cannot move LibreOffice. `before + line` still equals
++            // spacerTw to the twip, so Word and LibreOffice lay the identical page; only the
++            // split between the two properties changes, and Google is the only renderer that
++            // charges them differently. Every document whose spacers have no room is
++            // byte-identical to the engine before this change.
++            int spendTw = roomTw >= wantTw ? wantTw : Math.round(SPACER_SPEND_FRAC * wantTw);
+             // WHAT THE READER IS CHARGED, AND WHY THE GAP MUST GO IN w:before.
+             //
+             // Google lays an exact line box at 2.5873 * max(L/240, 0.06) pt for a declaration of
