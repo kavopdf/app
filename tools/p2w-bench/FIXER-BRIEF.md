@@ -190,9 +190,18 @@ shown as `8. [regression] boq-tender-bill-of-quantities` is:
 
 **THE LIMITS ARE NOT THE SAME FOR EVERY KIND**, because they are not the same size of problem:
 
-    10 attempts   regression        one document, one check - a second and third angle can crack it
-     5 attempts   page-count        a whole-document reflow, and only two mechanisms behind it
-     3 attempts   everything else   the original limit
+      defect-group-big    10   a construct with 20+ findings - several sub-defects wearing one name
+      defect-group         6   under 20 findings, still one construct
+      regression           5   one document, better on 15 Nov - the row carries its own before/after
+      page-count           5   a whole-document reflow, and only two mechanisms behind it
+      defect-group-closed  1   every file refutes it - verify the refutation, do not re-open it
+      regression-proxy     0   NOT an attempt row. `gverify.py --lo-stale` closes it, never a change
+      measure / ratchet / agent   3   the original limit for everything else
+
+  THESE NUMBERS LIVE IN `skip.py` LIMITS DICT AND THAT IS THE ONLY COPY. This table said
+  "10 regression, 5 page-count, 3 everything else" while the code said 5/5/10/6/1/0 - a brief and a
+  program disagreeing about the one number the whole queue is paced by. Read them, do not recite
+  them: `python3 tools/p2w-bench/skip.py --status` prints each tracked row with its own limit.
 
 **A SKIPPED ROW IS NOT DELETED AND NOT FORGIVEN.** It leaves `pending.py`'s count - so the list can
 actually empty and a new class can be taken - but it stays in `ATTEMPTS.json` and is revisited in the
