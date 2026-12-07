@@ -52,6 +52,13 @@ LIMITS = {
     # nothing is left out (user, 07 Dec: "kuch bhi bachna nhi chahiye"), but the work is to VERIFY the
     # refutation, not to re-open the question. One attempt is the whole job.
     'defect-group-closed': 1,
+    # A MEASUREMENT ROW IS NOT AN ATTEMPT ROW.
+    #
+    # Measured 07 Dec: regression-proxy carried no entry here, so limit_for() fell through to
+    # MAX_ATTEMPTS and `skip.py --status` printed 53 rows at three attempts each - 159 attempts that
+    # would have been spent on rows a single `gverify.py --lo-stale` pass closes. Zero is the honest
+    # number: the work is to re-measure the document, and re-measurement is not an attempt.
+    'regression-proxy': 0,
 }
 
 PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ATTEMPTS.json')
@@ -105,6 +112,11 @@ def cmd_attempt(d, key):
     e = d.setdefault(key, {'attempts': 0, 'state': 'open'})
     if e.get('state') == 'skipped':
         print("  %s is SKIPPED. Reset it first with --reset if you mean to try again." % key)
+        return 1
+    _lim0 = limit_for(key)
+    if _lim0 == 0:
+        print("  %s takes no attempts - it is closed by a measurement, not by a change." % key)
+        print("  Run `python3 tools/p2w-bench/gverify.py --lo-stale` and let the store close it.")
         return 1
     e['attempts'] = e.get('attempts', 0) + 1
     e['last_attempt'] = now()
