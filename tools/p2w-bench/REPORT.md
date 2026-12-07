@@ -54,17 +54,17 @@
 
 ### The run before this one said
 
-> Two things blocked a document from becoming clean and only one of them was mine to choose.
+> Two things stood between this run and a clean document, and only one of them was the engine.
 >
-> The gate was shut, and a run that cannot commit cannot land anything. That took the first half of the slot
-> and is now fixed with a rebuild of the mark's own engine as the proof, not an argument.
+> The gate was shut. A run that cannot commit cannot land anything, and every hour spent on a class while
+> the gate refuses ends in `GATE-REVERTED.txt`. That is fixed, with a rebuild of the mark's own engine as the
+> proof rather than an argument, and the fix is the reason any run after this one can land a patch at all.
 >
-> Then the spacer patch: it is structurally the safest kind of change this pipeline has — one line, no
-> LibreOffice movement by construction, a mechanism measured twice before — and it still could not land,
-> because it moves 92 documents in the renderer that counts and this slot had no way to measure 92. Landing
-> it on the LibreOffice leg alone is exactly the trap `google_safe.py` exists to catch. So it is a lead with
-> its falsification set named, and the next run spends its Google loop on twelve documents rather than
-> rediscovering the mechanism.
+> The spacer patch is the other kind of answer. It was structurally the safest change on the board — one
+> line, LibreOffice provably unmoved, a mechanism measured twice — and one Google A/B on the document it
+> moved furthest showed it taking 42/42 to 41/42. That is the falsification set doing exactly its job: twelve
+> named documents, one measured, the patch dead before it could be landed on a LibreOffice pass and blamed on
+> the proxy later. A refuted patch with a number is worth more than a kept one without.
 
 ## The txt
 

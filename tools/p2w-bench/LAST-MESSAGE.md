@@ -173,3 +173,9 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
   written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+
+**On the release gate.** `round.py --release-fixer` wants three attempts from this run and there are two:
+one `lead` (the 92-document spacer change, held) and one `reverted` (the same patch, refuted in Google). The
+slot is released with `--force` and this line is why — not because the run stopped early, but because a
+third attempt at this construct would have been a variant the refutation above already covers, and feeding
+the counter with one is the thing the brief warns about.
