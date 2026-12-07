@@ -911,7 +911,7 @@
   "status": "OPEN"
  },
  "t16_columns": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-07 08:47",
@@ -924,6 +924,18 @@
     "outcome": "kept",
     "reason": "A prose right column passes the G547 modal-edge test at 0.5 instead of 0.8. This is the change 6fc99307 landed on 06 Dec and 74c75c8d removed as a side effect of an unrelated gverify time-budget commi",
     "total": 244
+   },
+   {
+    "at": "2026-12-07 08:52",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "txt: a prose right column passes the modal-edge test at 0.5, not 0.8 - magazine-2col now p"
+    },
+    "completed": 0,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "engine commit for the t16 modal-edge restoration (the same attempt recorded above; this line carries the COMMIT so round.py --release-fixer can see that the engine in the tree is the one the corpus wa",
+    "total": 244
    }
   ],
   "last": null,
@@ -933,13 +945,17 @@
   "last_moved_from": "proxy",
   "last_total": 244,
   "outcomes": [
+   "kept",
    "kept"
   ],
-  "reason": "A prose right column passes the G547 modal-edge test at 0.5 instead of 0.8. This is the change 6fc99307 landed on 06 Dec and 74c75c8d removed as a side effect of an unrelated gverify time-budget commit; restored here with its own measurement. Measured on the rebuilt 244-document corpus: txt-structure 29 documents failing a structure check -> 28; t16_columns 7 -> 6; magazine-2col-pullquote-spanning now passes (rightParas=10, modalEdge=6 = 0.60 against the 0.8 gate); 315_gazette_notification still fails (16/11 = 0.69) and was not claimed. t15 22, t17 0, t18 2 unchanged, no document newly failing. restamp_txt: 244 scored, 233 clean, 0 newly clean, 0 newly failing, 244 unchanged on t01-t13. regress.py --check PASS on scope.txt; docx out of scope by scope.py; google-safe clean.",
+  "reason": "engine commit for the t16 modal-edge restoration (the same attempt recorded above; this line carries the COMMIT so round.py --release-fixer can see that the engine in the tree is the one the corpus was measured on). txt-structure on the rebuilt 244: 29 -> 28 failing; t16_columns 7 -> 6; magazine-2col-pullquote-spanning passes; restamp_txt 244 scored 233 clean 0 moved; regress.py --check PASS.",
   "reasons": [
-   "A prose right column passes the G547 modal-edge test at 0.5 instead of 0.8. This is the change 6fc99307 landed on 06 Dec and 74c75c8d removed as a side effect of an unrelated gverify time-budget commit; restored here with its own measurement. Measured on the rebuilt 244-document corpus: txt-structure 29 documents failing a structure check -> 28; t16_columns 7 -> 6; magazine-2col-pullquote-spanning now passes (rightParas=10, modalEdge=6 = 0.60 against the 0.8 gate); 315_gazette_notification still fails (16/11 = 0.69) and was not claimed. t15 22, t17 0, t18 2 unchanged, no document newly failing. restamp_txt: 244 scored, 233 clean, 0 newly clean, 0 newly failing, 244 unchanged on t01-t13. regress.py --check PASS on scope.txt; docx out of scope by scope.py; google-safe clean."
+   "A prose right column passes the G547 modal-edge test at 0.5 instead of 0.8. This is the change 6fc99307 landed on 06 Dec and 74c75c8d removed as a side effect of an unrelated gverify time-budget commit; restored here with its own measurement. Measured on the rebuilt 244-document corpus: txt-structure 29 documents failing a structure check -> 28; t16_columns 7 -> 6; magazine-2col-pullquote-spanning now passes (rightParas=10, modalEdge=6 = 0.60 against the 0.8 gate); 315_gazette_notification still fails (16/11 = 0.69) and was not claimed. t15 22, t17 0, t18 2 unchanged, no document newly failing. restamp_txt: 244 scored, 233 clean, 0 newly clean, 0 newly failing, 244 unchanged on t01-t13. regress.py --check PASS on scope.txt; docx out of scope by scope.py; google-safe clean.",
+   "engine commit for the t16 modal-edge restoration (the same attempt recorded above; this line carries the COMMIT so round.py --release-fixer can see that the engine in the tree is the one the corpus was measured on). txt-structure on the rebuilt 244: 29 -> 28 failing; t16_columns 7 -> 6; magazine-2col-pullquote-spanning passes; restamp_txt 244 scored 233 clean 0 moved; regress.py --check PASS."
   ],
-  "state": "open"
+  "skipped_at": "07 Dec 08:52",
+  "state": "skipped",
+  "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "t17_token_split": {
   "attempts": 3,
