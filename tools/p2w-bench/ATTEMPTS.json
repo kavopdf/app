@@ -810,6 +810,11 @@
   "status": "OPEN",
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
+ "regression/row-rung-zero-arm": {
+  "attempts": 1,
+  "last_attempt": "2026-12-07T04:01Z",
+  "state": "open"
+ },
  "regression:table-with-no-header-row": {
   "attempts": 1,
   "last_attempt": "2026-12-06T05:41Z",

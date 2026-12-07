@@ -1,21 +1,11 @@
 {
- "agents": [
-  "pendA-01",
-  "stagB-01"
- ],
- "attempts": 3,
- "class": "t16_columns",
- "counted": [
-  [
-   "t16_columns",
-   1
-  ]
- ],
- "docs_improved": 1,
- "ended": null,
+ "started_ts": 1796614087.3056822,
+ "started": "08:58",
+ "window_for_claim": 1796614087.3056822,
  "ended_ts": null,
- "kept": 2,
- "started": "07:52",
- "started_ts": 1796610133.7045825,
- "attempts_note": "re-derived from the ledger on 07 Dec: the counter had one attempt the ledger never recorded"
+ "ended": null,
+ "attempts": 0,
+ "kept": 0,
+ "agents": [],
+ "docs_improved": 0
 }

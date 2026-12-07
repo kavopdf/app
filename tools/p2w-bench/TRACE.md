@@ -404,5 +404,5 @@
 | 07 Dec 07:14 | fixer | attempt | content-present-wholly-displaced -> reverted (0/50 moved) |
 | 07 Dec 08:48 | baseline | attempt | t16_columns -> kept (1/244 moved) |
 | 07 Dec 08:52 | fixer | attempt | t16_columns -> kept (1/244 moved) |
-| 07 Dec 09:22 | fixer | build-engine | started |
-| 07 Dec 09:23 | fixer | build-engine | engine built in 42s |
+| 07 Dec 09:24 | fixer | build-engine | started |
+| 07 Dec 09:25 | fixer | build-engine | engine built in 38s |
