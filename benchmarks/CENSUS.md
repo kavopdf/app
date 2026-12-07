@@ -51,7 +51,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | marksheet-university-consolidated | 27.14 | 0.0 | 0.0 | 0.0 | 0.0% |
 | 75_merged_header_cell_three_column | 26.77 | 0.0 | 0.0 | 0.0 | 0.0% |
 | form16-part-b | 26.45 | 0.0 | 0.0 | 0.0 | 0.0% |
-| eq-matrix-05 | 25.8 | -1.4 | -0.5 | 3.0 | 6.0% |
+| eq-matrix-05 | 25.79 | -1.4 | -0.5 | 3.0 | 6.0% |
 | 03_stamp_vertical_90deg | 23.28 | 0.0 | 0.0 | 0.0 | 0.0% |
 | two-tables-stacked-with-no-gap | 21.93 | 0.0 | 0.0 | 0.0 | 0.0% |
 
@@ -68,13 +68,13 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 |---|---|---|---|---|---|---|---|---|
 | checkbox-acroform-08 | 59.42 | 1 | 0 | 0 | 635 | 631 | 48 | 0 |
 | checkbox-ticked-06 | 1.02 | 1 | 0 | 0 | 632 | 625 | 30 | 0 |
-| 391_survey_questionnaire_grid | 0.11 | 1 | 0 | 0 | 556 | 892 | 81 | 0 |
+| 391_survey_questionnaire_grid | 0.11 | 1 | 0 | 0 | 556 | 562 | 81 | 0 |
 
 ## text-missing (15 documents)
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
-| eq-matrix-05 | 25.8 | 1 | 0 | 0 | 629 | 369 | 1 | 95 |
+| eq-matrix-05 | 25.79 | 1 | 0 | 0 | 629 | 369 | 1 | 95 |
 | table-with-rotated-header | 9.56 | 1 | 0 | 0 | 1080 | 851 | 30 | 143 |
 | eq-display-02 | 9.54 | 1 | 0 | 0 | 809 | 680 | 6 | 12 |
 | 330_cad_drawing_sheet | 7.63 | 1 | 0 | 0 | 497 | 384 | 113 | 40 |

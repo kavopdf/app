@@ -816,7 +816,8 @@ public final class DocxWriter {
     private static final class Ctx {
         final List<byte[]> media = new ArrayList<>();
         /**
-         * The page's TICKED CHECKBOXES, {@code {x of the box, centre y}}, in points from the
+         * The page's TICKED CHECKBOXES, {@code {x of the box, centre y, 0xRRGGBB of the ink}},
+         * in points from the
          * page's top-left - filled once per page by {@link #tickMarks} and consumed by
          * {@link #tickRuns}. Empty for every page that drew no tick, which is every page of a
          * normal text-layer document, and empty is what keeps this change out of one.
@@ -4741,9 +4742,29 @@ public final class DocxWriter {
         if (p.heading > 0) {
             sb.append("<w:pStyle w:val=\"Heading").append(Math.min(p.heading, 3)).append("\"/>");
         }
+        int pIndentTw = Math.max(0, leftTw - bandLeftTw(ctx, p.column));
+        // THE TICK IS PLACED BY A TAB STOP, NOT BY PADDING SPACES.
+        //
+        // It was placed by padding: `col` spaces, then the X. Measured on
+        // 391_survey_questionnaire_grid, that wrote 383 spaces into the .docx - about 48 for
+        // each of the eight ticks - and every one of them is a BLACK character. The colour
+        // share 13_text_colours reads is a share of CHARACTERS, so those spaces are what moved
+        // it: black 737 of 889 characters in the .docx against 388 of 540 in the source, i.e.
+        // #000000 +11.0 %, #666666 -11.0 % and the document FAILED a check it passed before
+        // the drawn-marks leg. The tick's own colour was never the cause - recolouring the
+        // eight X would have moved the share by 0.1 point, from +11.0 % to +10.1 %, and still
+        // failed.
+        //
+        // A tab stop puts the X at the same x with ONE character instead of forty-eight.
+        // w:pos is measured from the left margin, so it carries the paragraph's own w:ind.
+        int tickStopTw = tickTabTw(b, ctx);
+        if (tickStopTw >= 0) {
+            sb.append("<w:tabs><w:tab w:val=\"left\" w:pos=\"")
+                    .append(pIndentTw + tickStopTw).append("\"/></w:tabs>");
+        }
         sb.append("<w:snapToGrid w:val=\"0\"/>")
                 .append(spacing(beforeTw, lineTw, b.size, autoFlowLines(), ctx.newPage))
-                .append("<w:ind w:left=\"").append(Math.max(0, leftTw - bandLeftTw(ctx, p.column)))
+                .append("<w:ind w:left=\"").append(pIndentTw)
                 .append("\" w:right=\"").append(rightTw).append("\" w:firstLine=\"0\"/>");
         if (p.align == 1 && !placeByIndent) sb.append("<w:jc w:val=\"center\"/>");
         else if (p.align == 2) sb.append("<w:jc w:val=\"right\"/>");
@@ -4753,9 +4774,9 @@ public final class DocxWriter {
             if (run.text.isEmpty()) continue;
             runXml(sb, run, p.heading > 0, spacingTw);
         }
-        // A ticked checkbox the page DREW is written here, as a character at the box's own
-        // column on this row - see tickRuns.
-        tickRuns(sb, b, ctx, p.heading > 0);
+        // A ticked checkbox the page DREW is written here, at the box's own column on this row,
+        // by the tab stop above - see tickRuns.
+        tickRuns(sb, b, ctx, p.heading > 0, tickStopTw >= 0);
         sb.append("</w:p>");
     }
 
@@ -4821,6 +4842,7 @@ public final class DocxWriter {
             }
             if (neigh > TICK_MAX_NEIGHBOURS) continue;   // a QR symbol or a seal
             int marks = 0;
+            int inkRgb = q.lineRgb;
             for (Shape m : small) {
                 if (m == q) continue;
                 float mw = m.wPt, mh = m.hPt;
@@ -4829,10 +4851,14 @@ public final class DocxWriter {
                 float mx = m.xPt + mw / 2f, my = m.topPt + mh / 2f;
                 if (mx < q.xPt - 2f || mx > q.xPt + w + 2f) continue;
                 if (my < q.topPt - 2f || my > q.topPt + h + 2f) continue;
+                if (marks == 0 && m.lineRgb >= 0) inkRgb = m.lineRgb;
                 marks++;
             }
             if (marks < 1 || marks > 4) continue;
-            out.add(new float[]{q.xPt, cy});
+            // The tick's own stroke colour travels with it: the X is the ink, and on
+            // 391_survey_questionnaire_grid that ink is #666666, not the #000000 the writer
+            // used to give every mark. {x of the box, centre y, 0xRRGGBB or -1}.
+            out.add(new float[]{q.xPt, cy, inkRgb});
         }
         return out;
     }
@@ -4925,8 +4951,49 @@ public final class DocxWriter {
         return out == null ? cell : out.toString();
     }
 
-    private static void tickRuns(StringBuilder sb, PdfToWord.Box b, Ctx ctx, boolean styleBold) {
+    private static void tickRuns(StringBuilder sb, PdfToWord.Box b, Ctx ctx, boolean styleBold,
+                                 boolean tabbed) {
         if (ctx.ticks.isEmpty() || b == null) return;
+        float tol = Math.max(4f, b.size * 0.7f);
+        float charW = Math.max(1f, b.size * TICK_CHAR_RATIO);
+        int have = b.text().length();
+        boolean tabSpent = false;
+        for (int i = 0; i < ctx.ticks.size(); i++) {
+            if (ctx.tickUsed[i]) continue;
+            float[] t = ctx.ticks.get(i);
+            if (Math.abs(t[1] - b.y) > tol) continue;
+            int col = Math.round((t[0] - b.x) / charW);
+            // The colour of the ink the page drew the tick in, when the path named one.
+            int rgb = t.length > 2 ? (int) t[2] : -1;
+            if (col > have && tabbed && !tabSpent) {
+                // The stop emitted in the paragraph's own pPr does the placing.
+                tickRunXml(sb, b.size, rgb, styleBold);
+                tabSpent = true;
+            } else {
+                StringBuilder text = new StringBuilder();
+                if (col > have) {
+                    for (int k = have; k < col; k++) text.append(' ');
+                } else {
+                    // The box sits inside or left of the row's own text: the tick goes after it.
+                    text.append(' ');
+                }
+                text.append(TICK_MARK);
+                runXml(sb, new PdfToWord.Run(text.toString(), false, false, b.size, "", rgb),
+                        styleBold, 0);
+            }
+            ctx.tickUsed[i] = true;
+        }
+    }
+
+    /**
+     * The tab stop that puts this line's first tick at its own column, in twips from the line's
+     * own text start, or -1 when the line holds no unwritten tick that a stop can place.
+     *
+     * <p>Only the FIRST tick on a line gets a stop: the pPr carries one tab and one stop, and a
+     * second tick on the same line keeps the old space padding, which is what it had before.
+     */
+    private static int tickTabTw(PdfToWord.Box b, Ctx ctx) {
+        if (ctx.ticks.isEmpty() || b == null) return -1;
         float tol = Math.max(4f, b.size * 0.7f);
         float charW = Math.max(1f, b.size * TICK_CHAR_RATIO);
         int have = b.text().length();
@@ -4934,19 +5001,23 @@ public final class DocxWriter {
             if (ctx.tickUsed[i]) continue;
             float[] t = ctx.ticks.get(i);
             if (Math.abs(t[1] - b.y) > tol) continue;
-            int col = Math.round((t[0] - b.x) / charW);
-            StringBuilder text = new StringBuilder();
-            if (col > have) {
-                for (int k = have; k < col; k++) text.append(' ');
-            } else {
-                // The box sits inside or left of the row's own text: the tick goes after it.
-                text.append(' ');
-            }
-            text.append(TICK_MARK);
-            runXml(sb, new PdfToWord.Run(text.toString(), false, false, b.size, "", -1),
-                    styleBold, 0);
-            ctx.tickUsed[i] = true;
+            if (Math.round((t[0] - b.x) / charW) <= have) return -1;
+            return Math.max(0, (int) Math.round((t[0] - b.x) * TWIPS_PER_PT));
         }
+        return -1;
+    }
+
+    /** One tab, then the tick, in the colour the page drew the stroke in. */
+    private static void tickRunXml(StringBuilder sb, float size, int rgb, boolean styleBold) {
+        sb.append("<w:r><w:rPr>");
+        if (styleBold) sb.append("<w:b w:val=\"0\"/>");
+        if (rgb >= 0) {
+            sb.append(String.format("<w:color w:val=\"%06X\"/>", rgb & 0xFFFFFF));
+        }
+        int half = Math.max(2, halfPointsDown(size));
+        sb.append("<w:sz w:val=\"").append(half).append("\"/><w:szCs w:val=\"")
+                .append(half).append("\"/></w:rPr><w:tab/><w:t>")
+                .append(TICK_MARK).append("</w:t></w:r>");
     }
 
     private static void flowParagraph(StringBuilder sb, PdfToWord.Para p, Ctx ctx) {
