@@ -139,6 +139,14 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
+## A correction to the table above
+
+`report.py` opens "What was tried" with a `04:27 · reverted · textbox hoist` row. **That is not this
+run's attempt.** This slot recorded two: a `lead` at 05:45 (the measurement was taken on a dirty tree
+and not credited, so it was re-recorded) and the `kept` at 05:46. The textbox-hoist row belongs to an
+earlier run today that `report.py` attributed to this slot's clock. Nothing in this run touched the
+textbox hoist.
+
 ## Patches in hand, and which one landed
 
 | Patch | Source | Outcome |

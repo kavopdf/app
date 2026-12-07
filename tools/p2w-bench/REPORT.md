@@ -59,6 +59,8 @@
 >
 >
 >
+>
+>
 > > One patch was in hand and it was the whole job: `patches/whole-row-charge-paid-below-baseline-05dec.patch`,
 > > pending item 3, verified on one document by the 06 Dec run and never landed because the corpus pass it
 > > needed had never been done on a single engine. This run paid that pass: patch applied, engine compiled,
