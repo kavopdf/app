@@ -2043,13 +2043,46 @@ def main(argv):
             _why = 'pending.py printed no PENDING line (exit %d)' % _r.returncode
     except Exception as _e:
         _why = 'pending.py could not be run (%s)' % type(_e).__name__
-    if _pend:
-        _note = ' - taken from the pending list (%d still open), not a new class' % _pend
-    elif _pend == 0:
-        _note = ' - the pending list is empty, so this is a new class'
-    else:
-        _note = ' - **the pending list could not be read**: %s' % _why
-    L.append('| Working on | `%s`%s |' % (working, _note))
+        # "TAKEN FROM THE PENDING LIST" WAS A CLAIM NOTHING CHECKED.
+        #
+        # Measured 07 Dec (report 9): the row said "Working on 18_displacement - taken from the pending
+        # list (64 still open)". 18_displacement is a SKIPPED class and appears nowhere in pending.py's
+        # output - pending row 1 was very-long-single-column-table. The note was written because the list
+        # was non-empty, not because the run was working on anything in it. That is the gate being reported
+        # as honoured while it was bypassed, which is the one claim this row exists to make.
+        #
+        # So the name is looked up in the list. If it is there, the old wording stands. If it is not, the
+        # row says that plainly and names the list's own first item - because "not on the list" is only
+        # useful next to what the list does say.
+        _on_list = False
+        if _pend:
+            try:
+                _names = set()
+                for _ln in (_r.stdout or "").splitlines():
+                    _mm = re.match(r"\s*\d+\. \[([a-z-]+)\] (\S+)", _ln)
+                    if _mm:
+                        _names.add(_mm.group(2))
+                        _names.add("%s:%s" % (_mm.group(1), _mm.group(2)))
+                _on_list = str(working) in _names
+            except Exception:
+                _on_list = False
+        if _pend and _on_list:
+            _note = ' - taken from the pending list (%d still open), not a new class' % _pend
+        elif _pend:
+            _first = ""
+            try:
+                _fm = re.search(r"\s*1\. \[([a-z-]+)\] (\S+)", _r.stdout or "")
+                if _fm:
+                    _first = "%s:%s" % (_fm.group(1), _fm.group(2))
+            except Exception:
+                _first = ""
+            _note = (" - **NOT on the pending list** (%d still open; its first item is `%s`) - this run "
+                     "worked on something the queue does not contain" % (_pend, _first or "?"))
+        elif _pend == 0:
+            _note = ' - the pending list is empty, so this is a new class'
+        else:
+            _note = ' - **the pending list could not be read**: %s' % _why
+        L.append('| Working on | `%s`%s |' % (working, _note))
     # INVESTIGATING IS CHEAPER THAN LANDING, SO IT HAPPENS INSTEAD. 32_stroke_lines has 26
     # findings files and 2 documents still failing it. That is not laziness - writing a finding is
     # one commit and cannot regress anything, while a change must survive the gate and a 54-minute
