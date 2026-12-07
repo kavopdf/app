@@ -1,23 +1,19 @@
 {
  "name": "381_incident_report_timeline",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T02:17:00",
- "passed": 46,
- "total": 47,
- "failed": [
-  "04_chars_missing"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T15:24:58",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 8,
+   "chars": 74,
+   "drawings": 1,
+   "images": 49
+  }
  ],
- "displacement": {
-  "med_dy": -0.2,
-  "worst_dy": 0.9,
-  "med_dx": -0.1,
-  "bad_pages": [],
-  "runs_matched": 63,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796608452"
+ "export": "381_incident_report_timeline.refused.pdf",
+ "engine": "7937e17cfa17d32a",
+ "checks": "410325-1796655423"
 }

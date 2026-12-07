@@ -2,16 +2,17 @@
  "name": "372_timesheet_grid",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-07T02:16:39",
- "passed": 45,
+ "at": "2026-12-07T15:24:51",
+ "passed": 44,
  "total": 47,
  "failed": [
   "18_displacement",
-  "59_shape_anchor"
+  "23_line_pitch",
+  "25_invisible_text"
  ],
  "displacement": {
-  "med_dy": -2.9,
-  "worst_dy": 3.6,
+  "med_dy": 43.6,
+  "worst_dy": 137.2,
   "med_dx": 0.9,
   "bad_pages": [
    0
@@ -21,233 +22,257 @@
    {
     "page": 1,
     "runs": 68,
-    "n_out": 36,
+    "n_out": 67,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 3.63,
-    "worst_over_tolerance": 1.3
+    "worst_pt": 137.23,
+    "worst_over_tolerance": 49.01
    }
   ],
-  "n_out": 36,
+  "n_out": 67,
   "out_runs": [
    {
-    "abs_pt": 3.63,
-    "dy": -3.63,
-    "size": 8.0,
-    "text": "Project / Task"
-   },
-   {
-    "abs_pt": 3.63,
-    "dy": -3.63,
-    "size": 8.0,
-    "text": "Mon 4"
-   },
-   {
-    "abs_pt": 3.63,
-    "dy": -3.63,
-    "size": 8.0,
-    "text": "Tue 5"
-   },
-   {
-    "abs_pt": 3.63,
-    "dy": -3.63,
-    "size": 8.0,
-    "text": "Wed 6"
-   },
-   {
-    "abs_pt": 3.63,
-    "dy": -3.63,
-    "size": 8.0,
-    "text": "Thu 7"
-   },
-   {
-    "abs_pt": 3.63,
-    "dy": -3.63,
-    "size": 8.0,
-    "text": "Fri 8"
-   },
-   {
-    "abs_pt": 3.63,
-    "dy": -3.63,
-    "size": 8.0,
-    "text": "Sat 9"
-   },
-   {
-    "abs_pt": 3.63,
-    "dy": -3.63,
-    "size": 8.0,
-    "text": "Sun 10"
-   },
-   {
-    "abs_pt": 3.63,
-    "dy": -3.63,
-    "size": 8.0,
-    "text": "Total"
-   },
-   {
-    "abs_pt": 3.38,
-    "dy": -3.38,
-    "size": 8.0,
-    "text": "PRJ-118 Warehouse data platform"
-   },
-   {
-    "abs_pt": 3.38,
-    "dy": -3.38,
-    "size": 8.0,
-    "text": "8"
-   },
-   {
-    "abs_pt": 3.38,
-    "dy": -3.38,
-    "size": 8.0,
-    "text": "8"
-   },
-   {
-    "abs_pt": 3.38,
-    "dy": -3.38,
-    "size": 8.0,
-    "text": "7.5"
-   },
-   {
-    "abs_pt": 3.38,
-    "dy": -3.38,
-    "size": 8.0,
-    "text": "8"
-   },
-   {
-    "abs_pt": 3.38,
-    "dy": -3.38,
-    "size": 8.0,
-    "text": "6"
-   },
-   {
-    "abs_pt": 3.38,
-    "dy": -3.38,
-    "size": 8.0,
-    "text": "-"
-   },
-   {
-    "abs_pt": 3.38,
-    "dy": -3.38,
-    "size": 8.0,
-    "text": "-"
-   },
-   {
-    "abs_pt": 3.38,
-    "dy": -3.38,
-    "size": 8.0,
-    "text": "37.5"
-   },
-   {
-    "abs_pt": 3.13,
-    "dy": -3.13,
-    "size": 8.0,
-    "text": "PRJ-124 GL reconciliation"
-   },
-   {
-    "abs_pt": 3.13,
-    "dy": -3.13,
-    "size": 8.0,
-    "text": "-"
-   },
-   {
-    "abs_pt": 3.13,
-    "dy": -3.13,
-    "size": 8.0,
-    "text": "-"
-   },
-   {
-    "abs_pt": 3.13,
-    "dy": -3.13,
-    "size": 8.0,
-    "text": "0.5"
-   },
-   {
-    "abs_pt": 3.13,
-    "dy": -3.13,
-    "size": 8.0,
-    "text": "-"
-   },
-   {
-    "abs_pt": 3.13,
-    "dy": -3.13,
-    "size": 8.0,
-    "text": "2"
-   },
-   {
-    "abs_pt": 3.13,
-    "dy": -3.13,
+    "abs_pt": 137.23,
+    "dy": 137.23,
     "size": 8.0,
     "text": "4"
    },
    {
-    "abs_pt": 3.13,
-    "dy": -3.13,
+    "abs_pt": 134.21,
+    "dy": 134.21,
     "size": 8.0,
     "text": "-"
    },
    {
-    "abs_pt": 3.13,
-    "dy": -3.13,
+    "abs_pt": 134.21,
+    "dy": 134.21,
     "size": 8.0,
-    "text": "6.5"
+    "text": "-"
    },
    {
-    "abs_pt": 2.88,
-    "dy": -2.88,
+    "abs_pt": 117.23,
+    "dy": 117.23,
+    "size": 8.0,
+    "text": "3"
+   },
+   {
+    "abs_pt": 114.21,
+    "dy": 114.21,
+    "size": 8.0,
+    "text": "-"
+   },
+   {
+    "abs_pt": 114.21,
+    "dy": 114.21,
+    "size": 8.0,
+    "text": "-"
+   },
+   {
+    "abs_pt": 114.21,
+    "dy": 114.21,
+    "size": 8.0,
+    "text": "-"
+   },
+   {
+    "abs_pt": 94.21,
+    "dy": 94.21,
+    "size": 8.0,
+    "text": "-"
+   },
+   {
+    "abs_pt": 94.21,
+    "dy": 94.21,
+    "size": 8.0,
+    "text": "-"
+   },
+   {
+    "abs_pt": 81.78,
+    "dy": 81.78,
+    "size": 7.0,
+    "text": "Note: hours are to be entered in increme"
+   },
+   {
+    "abs_pt": 74.21,
+    "dy": 74.21,
+    "size": 8.0,
+    "text": "0"
+   },
+   {
+    "abs_pt": 71.18,
+    "dy": 71.18,
+    "size": 8.0,
+    "text": "-"
+   },
+   {
+    "abs_pt": 71.18,
+    "dy": 71.18,
+    "size": 8.0,
+    "text": "-"
+   },
+   {
+    "abs_pt": 71.18,
+    "dy": 71.18,
+    "size": 8.0,
+    "text": "-"
+   },
+   {
+    "abs_pt": 69.92,
+    "dy": 69.92,
+    "size": 8.0,
+    "text": "Employee signature: ____________________"
+   },
+   {
+    "abs_pt": 60.75,
+    "dy": 60.75,
+    "size": 8.0,
+    "text": "Overtime claimed: 3.5 hrs (Sat) | Comp-o"
+   },
+   {
+    "abs_pt": 57.23,
+    "dy": 57.23,
+    "size": 8.0,
+    "text": "Total hours"
+   },
+   {
+    "abs_pt": 57.23,
+    "dy": 57.23,
+    "size": 8.0,
+    "text": "8"
+   },
+   {
+    "abs_pt": 57.23,
+    "dy": 57.23,
+    "size": 8.0,
+    "text": "8"
+   },
+   {
+    "abs_pt": 57.23,
+    "dy": 57.23,
+    "size": 8.0,
+    "text": "8"
+   },
+   {
+    "abs_pt": 57.23,
+    "dy": 57.23,
+    "size": 8.0,
+    "text": "8"
+   },
+   {
+    "abs_pt": 57.23,
+    "dy": 57.23,
+    "size": 8.0,
+    "text": "8"
+   },
+   {
+    "abs_pt": 57.23,
+    "dy": 57.23,
+    "size": 8.0,
+    "text": "47"
+   },
+   {
+    "abs_pt": 54.21,
+    "dy": 54.21,
+    "size": 8.0,
+    "text": "Leave"
+   },
+   {
+    "abs_pt": 51.18,
+    "dy": 51.18,
+    "size": 8.0,
+    "text": "Internal / training"
+   },
+   {
+    "abs_pt": 51.18,
+    "dy": 51.18,
+    "size": 8.0,
+    "text": "-"
+   },
+   {
+    "abs_pt": 51.18,
+    "dy": 51.18,
+    "size": 8.0,
+    "text": "-"
+   },
+   {
+    "abs_pt": 51.18,
+    "dy": 51.18,
+    "size": 8.0,
+    "text": "-"
+   },
+   {
+    "abs_pt": 48.16,
+    "dy": 48.16,
     "size": 8.0,
     "text": "PRJ-131 Network consolidation"
    },
    {
-    "abs_pt": 2.88,
-    "dy": -2.88,
-    "size": 8.0,
-    "text": "-"
-   },
-   {
-    "abs_pt": 2.88,
-    "dy": -2.88,
-    "size": 8.0,
-    "text": "-"
-   },
-   {
-    "abs_pt": 2.88,
-    "dy": -2.88,
-    "size": 8.0,
-    "text": "-"
-   },
-   {
-    "abs_pt": 2.88,
-    "dy": -2.88,
-    "size": 8.0,
-    "text": "-"
-   },
-   {
-    "abs_pt": 2.88,
-    "dy": -2.88,
-    "size": 8.0,
-    "text": "-"
-   },
-   {
-    "abs_pt": 2.88,
-    "dy": -2.88,
-    "size": 8.0,
-    "text": "-"
-   },
-   {
-    "abs_pt": 2.88,
-    "dy": -2.88,
+    "abs_pt": 48.16,
+    "dy": 48.16,
     "size": 8.0,
     "text": "3"
    },
    {
-    "abs_pt": 2.88,
-    "dy": -2.88,
+    "abs_pt": 45.14,
+    "dy": 45.14,
     "size": 8.0,
-    "text": "3"
+    "text": "PRJ-124 GL reconciliation"
+   },
+   {
+    "abs_pt": 45.14,
+    "dy": 45.14,
+    "size": 8.0,
+    "text": "0.5"
+   },
+   {
+    "abs_pt": 45.14,
+    "dy": 45.14,
+    "size": 8.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 45.14,
+    "dy": 45.14,
+    "size": 8.0,
+    "text": "6.5"
+   },
+   {
+    "abs_pt": 42.12,
+    "dy": 42.12,
+    "size": 8.0,
+    "text": "PRJ-118 Warehouse data platform"
+   },
+   {
+    "abs_pt": 42.12,
+    "dy": 42.12,
+    "size": 8.0,
+    "text": "8"
+   },
+   {
+    "abs_pt": 42.12,
+    "dy": 42.12,
+    "size": 8.0,
+    "text": "8"
+   },
+   {
+    "abs_pt": 42.12,
+    "dy": 42.12,
+    "size": 8.0,
+    "text": "7.5"
+   },
+   {
+    "abs_pt": 42.12,
+    "dy": 42.12,
+    "size": 8.0,
+    "text": "8"
+   },
+   {
+    "abs_pt": 42.12,
+    "dy": 42.12,
+    "size": 8.0,
+    "text": "6"
    }
   ]
  },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796608452"
+ "engine": "7937e17cfa17d32a",
+ "checks": "410325-1796655423"
 }

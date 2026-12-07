@@ -1,25 +1,19 @@
 {
  "name": "40_devanagari_shaping_font",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T02:17:53",
- "passed": 44,
- "total": 47,
- "failed": [
-  "34a_span_size_match",
-  "38_list_markers",
-  "47_margins"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T15:29:52",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 8,
+   "chars": 36,
+   "drawings": 1,
+   "images": 1
+  }
  ],
- "displacement": {
-  "med_dy": -0.4,
-  "worst_dy": 1.5,
-  "med_dx": 0.1,
-  "bad_pages": [],
-  "runs_matched": 59,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796608452"
+ "export": "40_devanagari_shaping_font.refused.pdf",
+ "engine": "7937e17cfa17d32a",
+ "checks": "410325-1796655423"
 }

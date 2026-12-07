@@ -1,21 +1,19 @@
 {
  "name": "382_architecture_diagram",
- "status": "ok",
- "rc": 0,
- "at": "2026-12-07T02:17:04",
- "passed": 42,
- "total": 42,
- "failed": [],
- "displacement": {
-  "med_dy": 0.7,
-  "worst_dy": 2.0,
-  "med_dx": -0.1,
-  "bad_pages": [],
-  "runs_matched": 29,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796608452"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T15:25:03",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 31,
+   "chars": 155,
+   "drawings": 1,
+   "images": 34
+  }
+ ],
+ "export": "382_architecture_diagram.refused.pdf",
+ "engine": "7937e17cfa17d32a",
+ "checks": "410325-1796655423"
 }

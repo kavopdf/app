@@ -1,115 +1,19 @@
 {
  "name": "22_invoice_four_columns_txtpos",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T01:25:47",
- "passed": 40,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "46_text_crossing_rule"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T15:23:09",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 12,
+   "chars": 71,
+   "drawings": 1,
+   "images": 4
+  }
  ],
- "displacement": {
-  "med_dy": -1.1,
-  "worst_dy": 8.0,
-  "med_dx": -0.4,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 71,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 71,
-    "n_out": 13,
-    "budget": 4,
-    "every_run_out": false,
-    "worst_pt": 8.01,
-    "worst_over_tolerance": 2.67
-   }
-  ],
-  "n_out": 13,
-  "out_runs": [
-   {
-    "abs_pt": 8.01,
-    "dy": -8.01,
-    "size": 9.5,
-    "text": "Invoice total"
-   },
-   {
-    "abs_pt": 8.01,
-    "dy": -8.01,
-    "size": 9.5,
-    "text": "2,58,148.60"
-   },
-   {
-    "abs_pt": 7.68,
-    "dy": -7.68,
-    "size": 8.5,
-    "text": "Amount in words: Rupees Two Lakh Seventy"
-   },
-   {
-    "abs_pt": 7.67,
-    "dy": -7.67,
-    "size": 8.5,
-    "text": "Authorised Signatory"
-   },
-   {
-    "abs_pt": 7.67,
-    "dy": -7.67,
-    "size": 9.0,
-    "text": "For DECCAN OFFICE SUPPLIES"
-   },
-   {
-    "abs_pt": 7.47,
-    "dy": -7.47,
-    "size": 8.0,
-    "text": "Deccan Office Supplies  \u2022  Invoice DOS/2"
-   },
-   {
-    "abs_pt": 7.47,
-    "dy": -7.47,
-    "size": 8.0,
-    "text": "Page 1"
-   },
-   {
-    "abs_pt": 6.68,
-    "dy": -6.68,
-    "size": 9.5,
-    "text": "SGST @ 9%"
-   },
-   {
-    "abs_pt": 6.68,
-    "dy": -6.68,
-    "size": 9.5,
-    "text": "19,689.30"
-   },
-   {
-    "abs_pt": 5.93,
-    "dy": -5.93,
-    "size": 9.5,
-    "text": "CGST @ 9%"
-   },
-   {
-    "abs_pt": 5.93,
-    "dy": -5.93,
-    "size": 9.5,
-    "text": "19,689.30"
-   },
-   {
-    "abs_pt": 5.76,
-    "dy": -5.76,
-    "size": 9.5,
-    "text": "Taxable value"
-   },
-   {
-    "abs_pt": 5.76,
-    "dy": -5.76,
-    "size": 9.5,
-    "text": "2,18,770.00"
-   }
-  ]
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796605064"
+ "export": "22_invoice_four_columns_txtpos.refused.pdf",
+ "engine": "7937e17cfa17d32a",
+ "checks": "410325-1796655423"
 }

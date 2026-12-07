@@ -1,113 +1,19 @@
 {
  "name": "318_court_summons_form",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T01:32:26",
- "passed": 41,
- "total": 47,
- "failed": [
-  "04_chars_missing",
-  "13_text_colours",
-  "17_matched_runs",
-  "18_displacement",
-  "45_char_accuracy",
-  "60_text_column_right_edge"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T15:23:35",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 10,
+   "chars": 57,
+   "drawings": 1,
+   "images": 51
+  }
  ],
- "displacement": {
-  "med_dy": -2.1,
-  "worst_dy": 2.6,
-  "med_dx": -0.2,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 26,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 26,
-    "n_out": 12,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 2.64,
-    "worst_over_tolerance": 1.01
-   }
-  ],
-  "n_out": 12,
-  "out_runs": [
-   {
-    "abs_pt": 2.64,
-    "dy": -2.64,
-    "size": 7.5,
-    "text": "Claim amount"
-   },
-   {
-    "abs_pt": 2.64,
-    "dy": -2.64,
-    "size": 7.5,
-    "text": "INR 42,18,400"
-   },
-   {
-    "abs_pt": 2.64,
-    "dy": -2.64,
-    "size": 7.5,
-    "text": "Next hearing"
-   },
-   {
-    "abs_pt": 2.64,
-    "dy": -2.64,
-    "size": 7.5,
-    "text": "18-04-2024 at 11:00 hrs"
-   },
-   {
-    "abs_pt": 2.64,
-    "dy": -2.64,
-    "size": 7.5,
-    "text": "O.S. No."
-   },
-   {
-    "abs_pt": 2.64,
-    "dy": -2.64,
-    "size": 7.5,
-    "text": "4471/2024"
-   },
-   {
-    "abs_pt": 2.64,
-    "dy": -2.64,
-    "size": 7.5,
-    "text": "Date of institution"
-   },
-   {
-    "abs_pt": 2.64,
-    "dy": -2.64,
-    "size": 7.5,
-    "text": "12-01-2024"
-   },
-   {
-    "abs_pt": 2.64,
-    "dy": -2.64,
-    "size": 7.5,
-    "text": "Plaintiff"
-   },
-   {
-    "abs_pt": 2.64,
-    "dy": -2.64,
-    "size": 7.5,
-    "text": "Shreeji Logistics Pvt Ltd"
-   },
-   {
-    "abs_pt": 2.64,
-    "dy": -2.64,
-    "size": 7.5,
-    "text": "Defendant"
-   },
-   {
-    "abs_pt": 2.64,
-    "dy": -2.64,
-    "size": 7.5,
-    "text": "Meridian Consulting Pvt Ltd"
-   }
-  ]
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796605064"
+ "export": "318_court_summons_form.refused.pdf",
+ "engine": "7937e17cfa17d32a",
+ "checks": "410325-1796655423"
 }

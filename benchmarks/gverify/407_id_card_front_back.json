@@ -1,21 +1,128 @@
 {
  "name": "407_id_card_front_back",
  "status": "ok",
- "rc": 0,
- "at": "2026-12-07T02:17:51",
- "passed": 42,
+ "rc": 1,
+ "at": "2026-12-07T15:29:58",
+ "passed": 39,
  "total": 42,
- "failed": [],
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "59_shape_anchor"
+ ],
  "displacement": {
-  "med_dy": 0.2,
-  "worst_dy": 0.5,
+  "med_dy": 60.5,
+  "worst_dy": 110.9,
   "med_dx": -0.6,
-  "bad_pages": [],
+  "bad_pages": [
+   0
+  ],
   "runs_matched": 15,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
+  "pages": [
+   {
+    "page": 1,
+    "runs": 15,
+    "n_out": 15,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 110.87,
+    "worst_over_tolerance": 51.18
+   }
+  ],
+  "n_out": 15,
+  "out_runs": [
+   {
+    "abs_pt": 110.87,
+    "dy": 110.87,
+    "size": 7.0,
+    "text": "Front and back of the same card, printed"
+   },
+   {
+    "abs_pt": 98.52,
+    "dy": 98.52,
+    "size": 5.5,
+    "text": "Valid till 31-03-2026"
+   },
+   {
+    "abs_pt": 92.23,
+    "dy": 92.23,
+    "size": 5.5,
+    "text": "Emergency: +91 20 4123 8890"
+   },
+   {
+    "abs_pt": 85.95,
+    "dy": 85.95,
+    "size": 5.5,
+    "text": "If found, please return to the nearest o"
+   },
+   {
+    "abs_pt": 79.67,
+    "dy": 79.67,
+    "size": 5.5,
+    "text": "Loss must be reported to security immedi"
+   },
+   {
+    "abs_pt": 73.38,
+    "dy": 73.38,
+    "size": 5.5,
+    "text": "It must be carried at all times on premi"
+   },
+   {
+    "abs_pt": 67.1,
+    "dy": 67.1,
+    "size": 5.5,
+    "text": "This card is the property of the company"
+   },
+   {
+    "abs_pt": 60.5,
+    "dy": 60.5,
+    "size": 7.0,
+    "text": "TERMS OF USE"
+   },
+   {
+    "abs_pt": 52.65,
+    "dy": 52.65,
+    "size": 6.0,
+    "text": "Blood group: O+"
+   },
+   {
+    "abs_pt": 45.76,
+    "dy": 45.76,
+    "size": 6.0,
+    "text": "Ops Analytics"
+   },
+   {
+    "abs_pt": 38.76,
+    "dy": 38.76,
+    "size": 6.5,
+    "text": "EMP-2291"
+   },
+   {
+    "abs_pt": 31.42,
+    "dy": 31.42,
+    "size": 6.0,
+    "text": "Senior Data Engineer"
+   },
+   {
+    "abs_pt": 24.16,
+    "dy": 24.16,
+    "size": 8.0,
+    "text": "ANANYA RAO"
+   },
+   {
+    "abs_pt": 15.46,
+    "dy": 15.46,
+    "size": 5.5,
+    "text": "EMPLOYEE IDENTITY CARD"
+   },
+   {
+    "abs_pt": 8.49,
+    "dy": 8.49,
+    "size": 9.0,
+    "text": "SHREEJI LOGISTICS"
+   }
+  ]
  },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796608452"
+ "engine": "7937e17cfa17d32a",
+ "checks": "410325-1796655423"
 }

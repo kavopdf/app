@@ -2,17 +2,19 @@
  "name": "364_event_ticket",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-07T02:16:26",
- "passed": 39,
+ "at": "2026-12-07T15:24:48",
+ "passed": 37,
  "total": 42,
  "failed": [
   "04_chars_missing",
   "18_displacement",
-  "45_char_accuracy"
+  "23_line_pitch",
+  "45_char_accuracy",
+  "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": -1.3,
-  "worst_dy": 3.2,
+  "med_dy": 85.0,
+  "worst_dy": 245.8,
   "med_dx": -0.6,
   "bad_pages": [
    0
@@ -22,41 +24,137 @@
    {
     "page": 1,
     "runs": 20,
-    "n_out": 4,
+    "n_out": 20,
     "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 3.19,
-    "worst_over_tolerance": 1.3
+    "every_run_out": true,
+    "worst_pt": 245.78,
+    "worst_over_tolerance": 82.62
    }
   ],
-  "n_out": 4,
+  "n_out": 20,
   "out_runs": [
    {
-    "abs_pt": 3.19,
-    "dy": -3.19,
-    "size": 7.0,
-    "text": "TEAR-OFF STUB"
+    "abs_pt": 245.78,
+    "dy": 245.78,
+    "size": 8.5,
+    "text": "WS24-4471-0082"
    },
    {
-    "abs_pt": 3.0,
-    "dy": -3.0,
-    "size": 7.5,
-    "text": "ANANYA RAO | DELEGATE | 12-14 SEP 2024"
+    "abs_pt": 148.19,
+    "dy": 148.19,
+    "size": 6.5,
+    "text": "Carry a photo ID. Children below 12 not "
    },
    {
-    "abs_pt": 2.96,
-    "dy": -2.96,
+    "abs_pt": 140.74,
+    "dy": 140.74,
     "size": 6.5,
     "text": "Terms: entry subject to security screeni"
    },
    {
-    "abs_pt": 2.94,
-    "dy": -2.94,
-    "size": 6.5,
-    "text": "Carry a photo ID. Children below 12 not "
+    "abs_pt": 133.08,
+    "dy": 133.08,
+    "size": 7.5,
+    "text": "ANANYA RAO | DELEGATE | 12-14 SEP 2024"
+   },
+   {
+    "abs_pt": 111.86,
+    "dy": 111.86,
+    "size": 7.0,
+    "text": "TEAR-OFF STUB"
+   },
+   {
+    "abs_pt": 106.08,
+    "dy": 106.08,
+    "size": 8.5,
+    "text": "HALL 3 / GA"
+   },
+   {
+    "abs_pt": 96.02,
+    "dy": 96.02,
+    "size": 7.0,
+    "text": "TICKET NO."
+   },
+   {
+    "abs_pt": 96.02,
+    "dy": 96.02,
+    "size": 7.0,
+    "text": "SEAT / ZONE"
+   },
+   {
+    "abs_pt": 91.7,
+    "dy": 91.7,
+    "size": 8.5,
+    "text": "ANANYA RAO"
+   },
+   {
+    "abs_pt": 91.7,
+    "dy": 91.7,
+    "size": 8.5,
+    "text": "DELEGATE - 2 DAY"
+   },
+   {
+    "abs_pt": 78.28,
+    "dy": 78.28,
+    "size": 7.0,
+    "text": "ATTENDEE"
+   },
+   {
+    "abs_pt": 78.28,
+    "dy": 78.28,
+    "size": 7.0,
+    "text": "CATEGORY"
+   },
+   {
+    "abs_pt": 73.96,
+    "dy": 73.96,
+    "size": 8.5,
+    "text": "12-14 September 2024, 09:30 hrs"
+   },
+   {
+    "abs_pt": 73.96,
+    "dy": 73.96,
+    "size": 8.5,
+    "text": "BIEC, Bengaluru"
+   },
+   {
+    "abs_pt": 60.54,
+    "dy": 60.54,
+    "size": 7.0,
+    "text": "DATE & TIME"
+   },
+   {
+    "abs_pt": 60.54,
+    "dy": 60.54,
+    "size": 7.0,
+    "text": "VENUE"
+   },
+   {
+    "abs_pt": 42.74,
+    "dy": 42.74,
+    "size": 8.0,
+    "text": "Two-day conference on warehousing and lo"
+   },
+   {
+    "abs_pt": 31.05,
+    "dy": 31.05,
+    "size": 20.0,
+    "text": "WAREHOUSE SUMMIT 2024"
+   },
+   {
+    "abs_pt": 15.92,
+    "dy": -15.92,
+    "size": 11.0,
+    "text": "WS24-4471-0082"
+   },
+   {
+    "abs_pt": 9.49,
+    "dy": 9.49,
+    "size": 10.0,
+    "text": "MERIDIAN LIVE - WAREHOUSE SUMMIT 2024"
    }
   ]
  },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796608452"
+ "engine": "7937e17cfa17d32a",
+ "checks": "410325-1796655423"
 }

@@ -1,23 +1,19 @@
 {
  "name": "33_sans_nondefault_body",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T02:15:32",
- "passed": 41,
- "total": 42,
- "failed": [
-  "46_text_crossing_rule"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T15:24:21",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 11,
+   "chars": 54,
+   "drawings": 1,
+   "images": 11
+  }
  ],
- "displacement": {
-  "med_dy": 1.7,
-  "worst_dy": 2.8,
-  "med_dx": -0.4,
-  "bad_pages": [],
-  "runs_matched": 35,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796608452"
+ "export": "33_sans_nondefault_body.refused.pdf",
+ "engine": "7937e17cfa17d32a",
+ "checks": "410325-1796655423"
 }

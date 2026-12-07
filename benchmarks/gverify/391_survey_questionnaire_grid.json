@@ -1,23 +1,19 @@
 {
  "name": "391_survey_questionnaire_grid",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T02:17:19",
- "passed": 41,
- "total": 42,
- "failed": [
-  "45_char_accuracy"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T15:25:08",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 18,
+   "chars": 98,
+   "drawings": 1,
+   "images": 81
+  }
  ],
- "displacement": {
-  "med_dy": 0.5,
-  "worst_dy": 1.3,
-  "med_dx": -0.6,
-  "bad_pages": [],
-  "runs_matched": 18,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796608452"
+ "export": "391_survey_questionnaire_grid.refused.pdf",
+ "engine": "7937e17cfa17d32a",
+ "checks": "410325-1796655423"
 }

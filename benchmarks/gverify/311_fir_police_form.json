@@ -2,278 +2,279 @@
  "name": "311_fir_police_form",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-07T01:32:40",
- "passed": 43,
+ "at": "2026-12-07T15:23:29",
+ "passed": 42,
  "total": 47,
  "failed": [
   "04_chars_missing",
   "18_displacement",
+  "23_line_pitch",
   "45_char_accuracy",
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": -3.2,
-  "worst_dy": 4.7,
+  "med_dy": 74.1,
+  "worst_dy": 162.9,
   "med_dx": 0.1,
   "bad_pages": [
    0
   ],
-  "runs_matched": 68,
+  "runs_matched": 67,
   "pages": [
    {
     "page": 1,
-    "runs": 68,
-    "n_out": 50,
+    "runs": 67,
+    "n_out": 67,
     "budget": 4,
-    "every_run_out": false,
-    "worst_pt": 4.66,
-    "worst_over_tolerance": 1.78
+    "every_run_out": true,
+    "worst_pt": 162.9,
+    "worst_over_tolerance": 71.6
    }
   ],
-  "n_out": 50,
+  "n_out": 67,
   "out_runs": [
    {
-    "abs_pt": 4.66,
-    "dy": -4.66,
-    "size": 7.5,
-    "text": "Name"
+    "abs_pt": 162.9,
+    "dy": 162.9,
+    "size": 6.5,
+    "text": "Signature / thumb impression of informan"
    },
    {
-    "abs_pt": 4.66,
-    "dy": -4.66,
-    "size": 7.5,
-    "text": "Ramesh Gupta"
+    "abs_pt": 154.9,
+    "dy": 154.9,
+    "size": 8.0,
+    "text": "available for the period."
    },
    {
-    "abs_pt": 4.66,
-    "dy": -4.66,
-    "size": 7.5,
-    "text": "Father's / Husband's name"
+    "abs_pt": 145.85,
+    "dy": 145.85,
+    "size": 8.0,
+    "text": "morning he found the shutter lock broken"
    },
    {
-    "abs_pt": 4.66,
-    "dy": -4.66,
-    "size": 7.5,
-    "text": "Suresh Gupta"
+    "abs_pt": 136.8,
+    "dy": 136.8,
+    "size": 8.0,
+    "text": "The complainant states that on 17/03/202"
    },
    {
-    "abs_pt": 4.16,
-    "dy": -4.16,
-    "size": 7.5,
-    "text": "Date / Year of birth"
+    "abs_pt": 127.99,
+    "dy": 127.99,
+    "size": 8.0,
+    "text": "7. Brief facts of the case"
    },
    {
-    "abs_pt": 4.16,
-    "dy": -4.16,
-    "size": 7.5,
-    "text": "14-08-1982"
-   },
-   {
-    "abs_pt": 4.16,
-    "dy": -4.16,
-    "size": 7.5,
-    "text": "Nationality"
-   },
-   {
-    "abs_pt": 4.16,
-    "dy": -4.16,
-    "size": 7.5,
-    "text": "Indian"
-   },
-   {
-    "abs_pt": 3.66,
-    "dy": -3.66,
-    "size": 7.5,
-    "text": "Occupation"
-   },
-   {
-    "abs_pt": 3.66,
-    "dy": -3.66,
-    "size": 7.5,
-    "text": "Godown supervisor"
-   },
-   {
-    "abs_pt": 3.66,
-    "dy": -3.66,
-    "size": 7.5,
-    "text": "Caste / Religion"
-   },
-   {
-    "abs_pt": 3.66,
-    "dy": -3.66,
-    "size": 7.5,
-    "text": "General / Hindu"
-   },
-   {
-    "abs_pt": 3.63,
-    "dy": -3.63,
-    "size": 7.5,
-    "text": "1"
-   },
-   {
-    "abs_pt": 3.63,
-    "dy": -3.63,
-    "size": 7.5,
-    "text": "District"
-   },
-   {
-    "abs_pt": 3.63,
-    "dy": -3.63,
-    "size": 7.5,
-    "text": "Bengaluru Urban"
-   },
-   {
-    "abs_pt": 3.63,
-    "dy": -3.63,
-    "size": 7.5,
-    "text": "Police Station"
-   },
-   {
-    "abs_pt": 3.63,
-    "dy": -3.63,
-    "size": 7.5,
-    "text": "Whitefield"
-   },
-   {
-    "abs_pt": 3.63,
-    "dy": -3.63,
-    "size": 7.5,
-    "text": "2"
-   },
-   {
-    "abs_pt": 3.63,
-    "dy": -3.63,
-    "size": 7.5,
-    "text": "FIR No."
-   },
-   {
-    "abs_pt": 3.63,
-    "dy": -3.63,
-    "size": 7.5,
-    "text": "0142/2024"
-   },
-   {
-    "abs_pt": 3.63,
-    "dy": -3.63,
-    "size": 7.5,
-    "text": "Date & Time of report"
-   },
-   {
-    "abs_pt": 3.63,
-    "dy": -3.63,
-    "size": 7.5,
-    "text": "18/03/2024  14:22 hrs"
-   },
-   {
-    "abs_pt": 3.63,
-    "dy": -3.63,
+    "abs_pt": 122.82,
+    "dy": 122.82,
     "size": 7.5,
     "text": "3"
    },
    {
-    "abs_pt": 3.63,
-    "dy": -3.63,
+    "abs_pt": 122.82,
+    "dy": 122.82,
     "size": 7.5,
-    "text": "Act & Sections"
+    "text": "Cash"
    },
    {
-    "abs_pt": 3.63,
-    "dy": -3.63,
+    "abs_pt": 122.82,
+    "dy": 122.82,
     "size": 7.5,
-    "text": "IPC 379, 411"
+    "text": "-"
    },
    {
-    "abs_pt": 3.63,
-    "dy": -3.63,
+    "abs_pt": 122.82,
+    "dy": 122.82,
     "size": 7.5,
-    "text": "Date & Time of occurrence"
+    "text": "-"
    },
    {
-    "abs_pt": 3.63,
-    "dy": -3.63,
+    "abs_pt": 122.82,
+    "dy": 122.82,
     "size": 7.5,
-    "text": "17/03/2024  22:00 - 23:30 hrs"
+    "text": "12,500"
    },
    {
-    "abs_pt": 3.63,
-    "dy": -3.63,
+    "abs_pt": 118.61,
+    "dy": 118.61,
     "size": 7.5,
-    "text": "4"
+    "text": "2"
    },
    {
-    "abs_pt": 3.63,
-    "dy": -3.63,
+    "abs_pt": 118.61,
+    "dy": 118.61,
     "size": 7.5,
-    "text": "Type of information"
+    "text": "Mobile phone"
    },
    {
-    "abs_pt": 3.63,
-    "dy": -3.63,
+    "abs_pt": 118.61,
+    "dy": 118.61,
     "size": 7.5,
-    "text": "Written"
+    "text": "Samsung S23"
    },
    {
-    "abs_pt": 3.63,
-    "dy": -3.63,
+    "abs_pt": 118.61,
+    "dy": 118.61,
     "size": 7.5,
-    "text": "Place of occurrence"
+    "text": "IMEI 351234567890123"
    },
    {
-    "abs_pt": 3.63,
-    "dy": -3.63,
+    "abs_pt": 118.61,
+    "dy": 118.61,
     "size": 7.5,
-    "text": "Godown 4, Chakan Industrial Area"
+    "text": "62,000"
    },
    {
-    "abs_pt": 3.19,
-    "dy": -3.19,
+    "abs_pt": 114.39,
+    "dy": 114.39,
+    "size": 7.5,
+    "text": "1"
+   },
+   {
+    "abs_pt": 114.39,
+    "dy": 114.39,
+    "size": 7.5,
+    "text": "Laptop"
+   },
+   {
+    "abs_pt": 114.39,
+    "dy": 114.39,
+    "size": 7.5,
+    "text": "Dell Latitude 5440"
+   },
+   {
+    "abs_pt": 114.39,
+    "dy": 114.39,
+    "size": 7.5,
+    "text": "SN-4471A91B"
+   },
+   {
+    "abs_pt": 114.39,
+    "dy": 114.39,
+    "size": 7.5,
+    "text": "78,000"
+   },
+   {
+    "abs_pt": 110.18,
+    "dy": 110.18,
     "size": 7.5,
     "text": "Sr."
    },
    {
-    "abs_pt": 3.19,
-    "dy": -3.19,
+    "abs_pt": 110.18,
+    "dy": 110.18,
     "size": 7.5,
     "text": "Description"
    },
    {
-    "abs_pt": 3.19,
-    "dy": -3.19,
+    "abs_pt": 110.18,
+    "dy": 110.18,
     "size": 7.5,
     "text": "Make / Model"
    },
    {
-    "abs_pt": 3.19,
-    "dy": -3.19,
+    "abs_pt": 110.18,
+    "dy": 110.18,
     "size": 7.5,
     "text": "Serial / IMEI"
    },
    {
-    "abs_pt": 3.19,
-    "dy": -3.19,
+    "abs_pt": 110.18,
+    "dy": 110.18,
     "size": 7.5,
     "text": "Value (INR)"
    },
    {
-    "abs_pt": 3.16,
-    "dy": -3.16,
+    "abs_pt": 96.84,
+    "dy": 96.84,
+    "size": 8.0,
+    "text": "6. Details of property stolen"
+   },
+   {
+    "abs_pt": 91.67,
+    "dy": 91.67,
+    "size": 7.5,
+    "text": "ID document"
+   },
+   {
+    "abs_pt": 91.67,
+    "dy": 91.67,
+    "size": 7.5,
+    "text": "Aadhaar ending 4471"
+   },
+   {
+    "abs_pt": 91.67,
+    "dy": 91.67,
+    "size": 7.5,
+    "text": "Passport No."
+   },
+   {
+    "abs_pt": 91.67,
+    "dy": 91.67,
+    "size": 7.5,
+    "text": "-"
+   },
+   {
+    "abs_pt": 78.34,
+    "dy": 78.34,
     "size": 7.5,
     "text": "Address"
    },
    {
-    "abs_pt": 3.16,
-    "dy": -3.16,
-    "size": 7.5,
-    "text": "Mobile"
-   },
-   {
-    "abs_pt": 3.16,
-    "dy": -3.16,
+    "abs_pt": 78.34,
+    "dy": 78.34,
     "size": 7.5,
     "text": "+91 98450 11223"
+   },
+   {
+    "abs_pt": 74.13,
+    "dy": 74.13,
+    "size": 7.5,
+    "text": "Occupation"
+   },
+   {
+    "abs_pt": 74.13,
+    "dy": 74.13,
+    "size": 7.5,
+    "text": "Godown supervisor"
+   },
+   {
+    "abs_pt": 74.13,
+    "dy": 74.13,
+    "size": 7.5,
+    "text": "Caste / Religion"
+   },
+   {
+    "abs_pt": 74.13,
+    "dy": 74.13,
+    "size": 7.5,
+    "text": "General / Hindu"
+   },
+   {
+    "abs_pt": 69.91,
+    "dy": 69.91,
+    "size": 7.5,
+    "text": "Date / Year of birth"
+   },
+   {
+    "abs_pt": 69.91,
+    "dy": 69.91,
+    "size": 7.5,
+    "text": "14-08-1982"
+   },
+   {
+    "abs_pt": 69.91,
+    "dy": 69.91,
+    "size": 7.5,
+    "text": "Nationality"
+   },
+   {
+    "abs_pt": 69.91,
+    "dy": 69.91,
+    "size": 7.5,
+    "text": "Indian"
    }
   ]
  },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796605064"
+ "engine": "7937e17cfa17d32a",
+ "checks": "410325-1796655423"
 }

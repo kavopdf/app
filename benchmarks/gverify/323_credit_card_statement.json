@@ -2,21 +2,25 @@
  "name": "323_credit_card_statement",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-07T01:35:13",
- "passed": 40,
+ "at": "2026-12-07T15:23:48",
+ "passed": 36,
  "total": 47,
  "failed": [
   "04_chars_missing",
   "13_text_colours",
   "17_matched_runs",
   "18_displacement",
+  "23_line_pitch",
+  "25_invisible_text",
+  "43_within_10pt_x",
   "45_char_accuracy",
+  "47_margins",
   "60_text_column_right_edge",
   "66_table_cell_width"
  ],
  "displacement": {
-  "med_dy": 4.4,
-  "worst_dy": 14.3,
+  "med_dy": 98.2,
+  "worst_dy": 274.8,
   "med_dx": 0.1,
   "bad_pages": [
    0
@@ -26,257 +30,257 @@
    {
     "page": 1,
     "runs": 71,
-    "n_out": 42,
+    "n_out": 71,
     "budget": 4,
-    "every_run_out": false,
-    "worst_pt": 14.29,
-    "worst_over_tolerance": 5.44
+    "every_run_out": true,
+    "worst_pt": 274.76,
+    "worst_over_tolerance": 104.67
    }
   ],
-  "n_out": 42,
+  "n_out": 71,
   "out_runs": [
    {
-    "abs_pt": 14.29,
-    "dy": 14.29,
-    "size": 7.5,
-    "text": "Opening points"
-   },
-   {
-    "abs_pt": 14.29,
-    "dy": 14.29,
-    "size": 7.5,
-    "text": "1,240"
-   },
-   {
-    "abs_pt": 12.93,
-    "dy": 12.93,
-    "size": 7.5,
-    "text": "Closing points"
-   },
-   {
-    "abs_pt": 12.93,
-    "dy": 12.93,
-    "size": 7.5,
-    "text": "1,158"
-   },
-   {
-    "abs_pt": 12.43,
-    "dy": 12.43,
-    "size": 7.5,
-    "text": "Earned this cycle"
-   },
-   {
-    "abs_pt": 12.43,
-    "dy": 12.43,
-    "size": 7.5,
-    "text": "418"
-   },
-   {
-    "abs_pt": 12.43,
-    "dy": 12.43,
-    "size": 7.5,
-    "text": "Redeemed"
-   },
-   {
-    "abs_pt": 12.43,
-    "dy": 12.43,
-    "size": 7.5,
-    "text": "(500)"
-   },
-   {
-    "abs_pt": 11.58,
-    "dy": 11.58,
-    "size": 8.0,
-    "text": "REWARDS SUMMARY"
-   },
-   {
-    "abs_pt": 11.58,
-    "dy": 11.58,
-    "size": 8.0,
-    "text": "SPEND BY CATEGORY"
-   },
-   {
-    "abs_pt": 10.44,
-    "dy": 10.44,
-    "size": 7.5,
-    "text": "16-03"
-   },
-   {
-    "abs_pt": 10.44,
-    "dy": 10.44,
-    "size": 7.5,
-    "text": "ZOMATO ORDER"
-   },
-   {
-    "abs_pt": 10.44,
-    "dy": 10.44,
+    "abs_pt": 274.76,
+    "dy": 274.76,
     "size": 7.5,
     "text": "Food"
    },
    {
-    "abs_pt": 10.44,
-    "dy": 10.44,
+    "abs_pt": 188.53,
+    "dy": 188.53,
+    "size": 7.5,
+    "text": "Closing points"
+   },
+   {
+    "abs_pt": 188.53,
+    "dy": 188.53,
+    "size": 7.5,
+    "text": "1,158"
+   },
+   {
+    "abs_pt": 183.81,
+    "dy": 183.81,
+    "size": 7.5,
+    "text": "Redeemed"
+   },
+   {
+    "abs_pt": 183.81,
+    "dy": 183.81,
+    "size": 7.5,
+    "text": "(500)"
+   },
+   {
+    "abs_pt": 179.1,
+    "dy": 179.1,
+    "size": 7.5,
+    "text": "Earned this cycle"
+   },
+   {
+    "abs_pt": 179.1,
+    "dy": 179.1,
+    "size": 7.5,
+    "text": "418"
+   },
+   {
+    "abs_pt": 172.38,
+    "dy": 172.38,
+    "size": 7.5,
+    "text": "Opening points"
+   },
+   {
+    "abs_pt": 172.38,
+    "dy": 172.38,
+    "size": 7.5,
+    "text": "1,240"
+   },
+   {
+    "abs_pt": 143.06,
+    "dy": 143.06,
+    "size": 8.0,
+    "text": "REWARDS SUMMARY"
+   },
+   {
+    "abs_pt": 143.06,
+    "dy": 143.06,
+    "size": 8.0,
+    "text": "SPEND BY CATEGORY"
+   },
+   {
+    "abs_pt": 134.76,
+    "dy": 134.76,
+    "size": 7.5,
+    "text": "16-03"
+   },
+   {
+    "abs_pt": 134.76,
+    "dy": 134.76,
+    "size": 7.5,
+    "text": "ZOMATO ORDER"
+   },
+   {
+    "abs_pt": 134.76,
+    "dy": 134.76,
     "size": 7.5,
     "text": "542.00"
    },
    {
-    "abs_pt": 9.44,
-    "dy": 9.44,
+    "abs_pt": 129.54,
+    "dy": 129.54,
     "size": 7.5,
     "text": "14-03"
    },
    {
-    "abs_pt": 9.44,
-    "dy": 9.44,
+    "abs_pt": 129.54,
+    "dy": 129.54,
     "size": 7.5,
     "text": "PAYMENT RECEIVED - THANK YOU"
    },
    {
-    "abs_pt": 9.44,
-    "dy": 9.44,
+    "abs_pt": 129.54,
+    "dy": 129.54,
     "size": 7.5,
     "text": "Payment"
    },
    {
-    "abs_pt": 9.44,
-    "dy": 9.44,
+    "abs_pt": 129.54,
+    "dy": 129.54,
     "size": 7.5,
     "text": "(2,000.00)"
    },
    {
-    "abs_pt": 8.44,
-    "dy": 8.44,
+    "abs_pt": 124.33,
+    "dy": 124.33,
     "size": 7.5,
     "text": "12-03"
    },
    {
-    "abs_pt": 8.44,
-    "dy": 8.44,
+    "abs_pt": 124.33,
+    "dy": 124.33,
     "size": 7.5,
     "text": "CROMA ELECTRONICS"
    },
    {
-    "abs_pt": 8.44,
-    "dy": 8.44,
-    "size": 7.5,
-    "text": "Shopping"
-   },
-   {
-    "abs_pt": 8.44,
-    "dy": 8.44,
+    "abs_pt": 124.33,
+    "dy": 124.33,
     "size": 7.5,
     "text": "6,412.00"
    },
    {
-    "abs_pt": 7.44,
-    "dy": 7.44,
+    "abs_pt": 119.11,
+    "dy": 119.11,
     "size": 7.5,
     "text": "09-03"
    },
    {
-    "abs_pt": 7.44,
-    "dy": 7.44,
+    "abs_pt": 119.11,
+    "dy": 119.11,
     "size": 7.5,
     "text": "AIRTEL POSTPAID"
    },
    {
-    "abs_pt": 7.44,
-    "dy": 7.44,
+    "abs_pt": 119.11,
+    "dy": 119.11,
     "size": 7.5,
     "text": "Utilities"
    },
    {
-    "abs_pt": 7.44,
-    "dy": 7.44,
+    "abs_pt": 119.11,
+    "dy": 119.11,
     "size": 7.5,
     "text": "999.00"
    },
    {
-    "abs_pt": 6.44,
-    "dy": 6.44,
+    "abs_pt": 113.9,
+    "dy": 113.9,
     "size": 7.5,
     "text": "05-03"
    },
    {
-    "abs_pt": 6.44,
-    "dy": 6.44,
+    "abs_pt": 113.9,
+    "dy": 113.9,
     "size": 7.5,
     "text": "MAKEMYTRIP"
    },
    {
-    "abs_pt": 6.44,
-    "dy": 6.44,
-    "size": 7.5,
-    "text": "Travel"
-   },
-   {
-    "abs_pt": 6.44,
-    "dy": 6.44,
+    "abs_pt": 113.9,
+    "dy": 113.9,
     "size": 7.5,
     "text": "18,420.00"
    },
    {
-    "abs_pt": 5.44,
-    "dy": 5.44,
+    "abs_pt": 108.68,
+    "dy": 108.68,
     "size": 7.5,
     "text": "03-03"
    },
    {
-    "abs_pt": 5.44,
-    "dy": 5.44,
+    "abs_pt": 108.68,
+    "dy": 108.68,
     "size": 7.5,
     "text": "APOLLO PHARMACY"
    },
    {
-    "abs_pt": 5.44,
-    "dy": 5.44,
-    "size": 7.5,
-    "text": "Health"
-   },
-   {
-    "abs_pt": 5.44,
-    "dy": 5.44,
+    "abs_pt": 108.68,
+    "dy": 108.68,
     "size": 7.5,
     "text": "1,284.00"
    },
    {
-    "abs_pt": 4.44,
-    "dy": 4.44,
+    "abs_pt": 103.47,
+    "dy": 103.47,
     "size": 7.5,
     "text": "01-03"
    },
    {
-    "abs_pt": 4.44,
-    "dy": 4.44,
+    "abs_pt": 103.47,
+    "dy": 103.47,
     "size": 7.5,
     "text": "UBER INDIA"
    },
    {
-    "abs_pt": 4.44,
-    "dy": 4.44,
+    "abs_pt": 103.47,
+    "dy": 103.47,
     "size": 7.5,
     "text": "Transport"
    },
    {
-    "abs_pt": 4.44,
-    "dy": 4.44,
+    "abs_pt": 103.47,
+    "dy": 103.47,
     "size": 7.5,
     "text": "412.00"
    },
    {
-    "abs_pt": 3.44,
-    "dy": 3.44,
+    "abs_pt": 98.25,
+    "dy": 98.25,
     "size": 7.5,
     "text": "27-02"
    },
    {
-    "abs_pt": 3.44,
-    "dy": 3.44,
+    "abs_pt": 98.25,
+    "dy": 98.25,
     "size": 7.5,
     "text": "BIGBASKET GROCERY"
+   },
+   {
+    "abs_pt": 98.25,
+    "dy": 98.25,
+    "size": 7.5,
+    "text": "Groceries"
+   },
+   {
+    "abs_pt": 98.25,
+    "dy": 98.25,
+    "size": 7.5,
+    "text": "2,418.90"
+   },
+   {
+    "abs_pt": 93.04,
+    "dy": 93.04,
+    "size": 7.5,
+    "text": "25-02"
    }
   ]
  },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796605064"
+ "engine": "7937e17cfa17d32a",
+ "checks": "410325-1796655423"
 }

@@ -1,73 +1,19 @@
 {
  "name": "42_table_coloured_header_alternating_rows",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T03:07:26",
- "passed": 40,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "59_shape_anchor"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T15:30:10",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 17,
+   "chars": 61,
+   "drawings": 1,
+   "images": 16
+  }
  ],
- "displacement": {
-  "med_dy": 2.1,
-  "worst_dy": 4.1,
-  "med_dx": -0.1,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 61,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 61,
-    "n_out": 6,
-    "budget": 4,
-    "every_run_out": false,
-    "worst_pt": 4.11,
-    "worst_over_tolerance": 1.3
-   }
-  ],
-  "n_out": 6,
-  "out_runs": [
-   {
-    "abs_pt": 4.11,
-    "dy": 4.11,
-    "size": 9.0,
-    "text": "Oct 2025"
-   },
-   {
-    "abs_pt": 4.11,
-    "dy": 4.11,
-    "size": 9.0,
-    "text": "388"
-   },
-   {
-    "abs_pt": 4.11,
-    "dy": 4.11,
-    "size": 9.0,
-    "text": "130.00"
-   },
-   {
-    "abs_pt": 4.11,
-    "dy": 4.11,
-    "size": 9.0,
-    "text": "2,677.20"
-   },
-   {
-    "abs_pt": 4.11,
-    "dy": 4.11,
-    "size": 9.0,
-    "text": "139.90"
-   },
-   {
-    "abs_pt": 4.11,
-    "dy": 4.11,
-    "size": 9.0,
-    "text": "2,947.10"
-   }
-  ]
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796612313"
+ "export": "42_table_coloured_header_alternating_rows.refused.pdf",
+ "engine": "7937e17cfa17d32a",
+ "checks": "410325-1796655423"
 }

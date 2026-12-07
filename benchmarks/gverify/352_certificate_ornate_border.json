@@ -1,26 +1,19 @@
 {
  "name": "352_certificate_ornate_border",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T02:16:05",
- "passed": 38,
- "total": 42,
- "failed": [
-  "04_chars_missing",
-  "13_text_colours",
-  "17_matched_runs",
-  "45_char_accuracy"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T15:24:34",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 13,
+   "chars": 77,
+   "drawings": 1,
+   "images": 45
+  }
  ],
- "displacement": {
-  "med_dy": 1.8,
-  "worst_dy": 2.2,
-  "med_dx": -0.0,
-  "bad_pages": [],
-  "runs_matched": 12,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796608452"
+ "export": "352_certificate_ornate_border.refused.pdf",
+ "engine": "7937e17cfa17d32a",
+ "checks": "410325-1796655423"
 }
