@@ -629,6 +629,27 @@ def _pending():
         def _fixer_can(it):
             why = (it.get("why") or "").lower()
             return not why.startswith("can i fix it: no")
+    # THE GATE COUNTS THE SNAPSHOT, NOT THE LIST, WHEN A SNAPSHOT EXISTS.
+    #
+    # Measured 07 Dec: the queue was 64 at 15:00 and 68 at 17:30 without a row being closed -
+    # every subagent that committed a finding added one. A gate that waits for a list which grows
+    # as fast as it is worked never opens, so the fixer is correct to keep working it and the
+    # corpus is never reached.
+    #
+    # snapshot.py freezes the rows that existed when it was taken. The gate then counts those and
+    # nothing newer. A row added afterwards does not block and does not vanish: pending.py still
+    # prints it and the fixer picks it up once the snapshot is clear.
+    #
+    # A missing or unreadable snapshot is NOT a finished queue - it falls through to the live list,
+    # because a watermark nobody took must not read as "nothing owed".
+    try:
+        import snapshot as _snap
+        _ss = _snap.status()
+        if _ss.get("available"):
+            _frozen = set(_ss.get("open_ids") or [])
+            items = [it for it in items if _snap.row_id(it) in _frozen]
+    except Exception:
+        pass
     act, dec = [], 0
     for it in items:
         if it.get("kind") == "blocker" and not _fixer_can(it):

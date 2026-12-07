@@ -429,6 +429,20 @@ def add(args):
                 capture_output=True, text=True, timeout=180)
             _pd = json.loads(_pj.stdout or "{}")
             _rows = _pd.get("pending") or []
+            # THE SAME WATERMARK THE GATE USES, OR THE TWO DISAGREE.
+            #
+            # Measured 07 Dec: the queue grew 64 -> 68 in two and a half hours without a row closing,
+            # because every committed finding adds one. classpick.py now counts a frozen snapshot;
+            # if this lock counted the live list instead, it would refuse work the gate had just
+            # allowed. One watermark, read by both.
+            try:
+                import snapshot as _snap
+                _ss = _snap.status()
+                if _ss.get("available"):
+                    _frozen = set(_ss.get("open_ids") or [])
+                    _rows = [r for r in _rows if _snap.row_id(r) in _frozen]
+            except Exception:
+                pass
             _n = len(_rows)
         except Exception:
             _rows, _n = [], None
