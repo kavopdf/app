@@ -832,8 +832,8 @@
   "state": "open"
  },
  "regression:very-long-single-column-table": {
-  "attempts": 3,
-  "last_attempt": "2026-12-07T09:06Z",
+  "attempts": 4,
+  "last_attempt": "2026-12-07T09:17Z",
   "state": "open"
  },
  "row-rung-one-bucket": {
