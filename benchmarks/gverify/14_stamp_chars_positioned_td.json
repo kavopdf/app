@@ -2,7 +2,7 @@
  "name": "14_stamp_chars_positioned_td",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-07T01:12:20",
+ "at": "2026-12-07T01:28:49",
  "passed": 36,
  "total": 42,
  "failed": [
@@ -276,6 +276,6 @@
    }
   ]
  },
- "engine": "302f0751525aeb6a",
+ "engine": "fcd536d1c5423b13",
  "checks": "410325-1796605064"
 }

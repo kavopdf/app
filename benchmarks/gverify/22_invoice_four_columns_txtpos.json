@@ -2,7 +2,7 @@
  "name": "22_invoice_four_columns_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-06T18:40:29",
+ "at": "2026-12-07T01:25:47",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -110,6 +110,6 @@
    }
   ]
  },
- "engine": "00af61aaa2cdc786",
- "checks": "409363-1796579897"
+ "engine": "fcd536d1c5423b13",
+ "checks": "410325-1796605064"
 }
