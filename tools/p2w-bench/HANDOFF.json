@@ -277,11 +277,6 @@
  "context": "06 Dec 04:24 run: NO engine attempt, and that is the honest state - the gate refused every .docx commit and both refusals were instrument defects, closed this run. (1) GOOGLE-SAFE-MARK.json did not record which engine produced it; five w:before-any rises (policy-2col 69->130, legal-lineno-table-04 57->80, gst-invoice 34->38, delivery-challan 80->82, property-tax-receipt 115->117) were a corpus that still held the previous engine's documents - no engine commit since b27469b4, and the tree's engine emits 130 twice with a byte-identical document.xml. google_safe.py now writes engine_now() into the mark and --check prints ENGINE MOVED; mark re-stamped with that reason. (2) RANKING.csv was stamped 60d23885 = HEAD + the never-landed below-baseline charge patch; re-measured 243/243 on ebbffd9f, rank.py published, regress --stamp, measure_gate READY. Honest corpus vs 15 Nov: 84 worse (unchanged), 56 better (was 52), mean share5 7.6548->7.6515. NEXT RUN CAN LAND AN ENGINE CHANGE - that is the first time in two days. Do not re-measure the docx corpus unless the engine moves.",
  "history": [
   {
-   "at": "05:10",
-   "how": "forced",
-   "plan": ""
-  },
-  {
    "at": "05:55",
    "how": "forced",
    "plan": ""
@@ -374,6 +369,11 @@
   {
    "at": "09:55",
    "how": "forced",
+   "plan": ""
+  },
+  {
+   "at": "10:21",
+   "how": "released",
    "plan": ""
   }
  ],
@@ -624,8 +624,8 @@
  "plan": "",
  "run": {
   "started": "02:56",
-  "ended": "09:55",
-  "ended_how": "forced"
+  "ended": "10:21",
+  "ended_how": "released"
  },
  "needs_human": [
   {

@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**07 Dec 2026 · slot 08:58 → 09:55 IST · 57 min**
+**07 Dec 2026 · slot 08:58 → 10:21 IST · 1h 23m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -65,34 +65,11 @@
 > What would land it: a Google verdict on those two documents (gverify.py --lo), because both are
 > LibreOffice rises with no Google measurement behind them, and Google is the truth.
 
-### The run before this one said
-
->
->
->
->
->
->
-> Two things stood between this run and a clean document, and neither was the engine.
->
-> The gate was shut when I arrived - not by a patch, but by a mark recorded over a store that still held
-> another engine's .docx. Unshutting it took a rebuild of the mark's own engine twice, because the store was
-> still being rebuilt under the first correction. Any run after this one can commit; this one spent its first
-> 45 minutes earning that.
->
-> The one landable patch in the tree is `TXT-T16-MODAL-EDGE-PROSE-06DEC-agent.patch`, and it is worth up to 7
-> structure rows. It was not landed because a TxtWriter change needs all 244 .txt re-measured before the gate
-> will take it, and I spent the remaining slot on the regression that costs 46 share-points on one document
-> instead. That regression is now bisected to its commit and instrumented on its live path, which nobody had
-> done; the fix is one measurement away.
-
-Accounts share 11% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **46 min ago** |
+| Measured | **47 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -110,11 +87,11 @@ Accounts share 11% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 08:58 → 09:55 · 57 min |
+| Slot window | 08:58 → 10:21 · 1h 23m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 20 |
-| Longest silence | **22.7 min** — from 09:04:56, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
+| Tool beats | 29 |
+| Longest silence | **23.6 min** — from 09:55:54, after `dead claim cleared by force release` |
+| Silences over 2 min | 4 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -122,9 +99,9 @@ Accounts share 11% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
 | build - compiling the engine | **8 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **22 min** | `################` |
+| measure or build - a conversion, screen or compile writes no beacon | **22 min** | `###############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

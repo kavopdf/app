@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**07 Dec 2026 · slot 08:58 → 09:55 IST · 57 min**
+**07 Dec 2026 · slot 08:58 → 10:21 IST · 1h 23m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -62,34 +62,11 @@
 > What would land it: a Google verdict on those two documents (gverify.py --lo), because both are
 > LibreOffice rises with no Google measurement behind them, and Google is the truth.
 
-### The run before this one said
-
->
->
->
->
->
->
-> Two things stood between this run and a clean document, and neither was the engine.
->
-> The gate was shut when I arrived - not by a patch, but by a mark recorded over a store that still held
-> another engine's .docx. Unshutting it took a rebuild of the mark's own engine twice, because the store was
-> still being rebuilt under the first correction. Any run after this one can commit; this one spent its first
-> 45 minutes earning that.
->
-> The one landable patch in the tree is `TXT-T16-MODAL-EDGE-PROSE-06DEC-agent.patch`, and it is worth up to 7
-> structure rows. It was not landed because a TxtWriter change needs all 244 .txt re-measured before the gate
-> will take it, and I spent the remaining slot on the regression that costs 46 share-points on one document
-> instead. That regression is now bisected to its commit and instrumented on its live path, which nobody had
-> done; the fix is one measurement away.
-
-Accounts share 11% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **46 min ago** |
+| Measured | **47 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -107,11 +84,11 @@ Accounts share 11% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 08:58 → 09:55 · 57 min |
+| Slot window | 08:58 → 10:21 · 1h 23m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 20 |
-| Longest silence | **22.7 min** — from 09:04:56, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
+| Tool beats | 29 |
+| Longest silence | **23.6 min** — from 09:55:54, after `dead claim cleared by force release` |
+| Silences over 2 min | 4 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -119,9 +96,9 @@ Accounts share 11% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
 | build - compiling the engine | **8 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **22 min** | `################` |
+| measure or build - a conversion, screen or compile writes no beacon | **22 min** | `###############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -140,59 +117,5 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-## The patch, and what happened to it - this run, 09:12 -> 10:30 IST
 
-| | |
-|:--|:--|
-| **Patches in hand** | **1** - `FINDINGS/0001-rung-only-when-it-moves-googles-laid-height.patch`, `git apply --check` clean |
-| **Landed** | **0** - refused by the corpus rule, not by the gate |
-| **Attempts made** | **3**, each a different approach, each built and measured before and after |
-| **.docx documents made CLEAN** | **0** |
-| **.txt documents made CLEAN** | **0** |
-| **Documents measured** | 15 probe documents x 3 forms; 244 PDFs converted and stamped so the gate could run at all |
-
-`row-rung-one-bucket` is now at 3/3 attempts and SKIPPED. All three forms, measured against HEAD
-with `p2w.py`'s own `measure_doc()` one document at a time, so the score is the document's and not
-its batch's. The harness reproduced `RANKING.csv` to the digit on HEAD before it was used.
-
-| document | HEAD | A1 `laidTw` guard | A2 `+ rungToPitch` | A3 `+ excess on pre-guard height` |
-|---|---:|---:|---:|---:|
-| table-with-no-header-row | 46.58 | **35.87** | 35.87 | **34.10** |
-| boq-tender-bill-of-quantities | 41.48 | **31.47** | 31.47 | **29.77** |
-| very-long-single-column-table | 38.84 | *41.34* | *41.34* | *40.13* |
-| balance-sheet-and-profit-loss | 36.69 | **25.74** | 25.74 | **23.25** |
-| table-across-page-break-repeated-header | 33.52 | **20.84** | 20.84 | **19.24** |
-| electricity-bill | 36.78 | **20.71** | 20.71 | **20.71** |
-| salary-slip-factory-wages | 35.15 | **22.65** | 22.65 | **22.65** |
-| property-tax-receipt | 27.45 | **15.52** | 15.52 | **13.86** |
-| mutual-fund-statement | 27.80 | **11.32** | 11.32 | **11.32** |
-| table-inside-two-column-page | 30.72 | - | *36.86* | *36.86* |
-| mobile-bill | 30.09 | - | **20.48** | **20.48** |
-
-A1: 9 better, 1 worse, 2 unchanged. A2 adds a second worse document and buys nothing -
-`rungToPitch` never fires on these documents. A3 repairs 1.21 of A1's single loss and keeps the
-other. **The rung is load-bearing on `very-long-single-column-table` and
-`table-inside-two-column-page`**, and no guard stated in Google's staircase separates those rows
-from the rows where the rung is pure shrink.
-
-**The gate would not have caught it.** `regress.py --check` and the txt gate both PASS with any of
-the three in the tree - the gate does not re-measure the `.docx` leg on a changed engine. That is
-written into the finding, because it means the only thing between this corpus and a two-document
-regression is the measurement the run makes itself.
-
-## Two subagents, both finished inside the slot
-
-| | |
-|:--|:--|
-| **Patch landing map** | 131 `.patch` files: **28 apply** to HEAD, **92 conflict**, **7 already applied**, **4 malformed**. Every clean patch writes `DocxWriter.java` (92 want it) or `PdfToWord.java` (30), so only **3** can land as one non-interacting batch. 21% of the backlog is still mechanically live; 73% is dead or already in the tree. |
-| **Regression suspect map** | 88 engine commits since 14 Nov, 79 after the baseline. The 84-document queue is **two hunks in `DocxWriter.java`, nine hours apart on 27 Nov** - `8fb4f503` (`ROW_RUNG_UNDER_TW`) explains 9 of the top 12, `33863086` (cell-fill) explains ranks 5, 10, 12. Confirmed against the repo's own rung0 and Arm C CSVs, not accepted from prose. `electricity-bill` (+20.54) and `table-with-no-header-row` (+45.97) are **47/47 clean in Google** on this engine: the biggest rows in the queue are proxy damage on documents that are fine in the product. |
-
-## Committed
-
-`dd83ff2c` - `FINDINGS/07DEC-RUNG-THREE-FORMS-MEASURED-NONE-LANDABLE-fixer.md` plus
-`ATTEMPTS.json` (`row-rung-one-bucket` 3/3, skipped). Pushed to `main`.
-
-## What this run did not do
-
-The full-corpus re-measure a landed engine change needs is ~43 min. Having refused all three forms
-there was nothing to spend it on, so it was not spent.
+**This run took 78 minutes** - claimed 09:12 IST, released 10:30 IST, one slot, three built-and-measured attempts.
