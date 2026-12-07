@@ -53,6 +53,24 @@ public final class DocxWriter {
     /** How far under a pitch-bound row's own pitch w:trHeight is declared (see the row loop). */
     private static final int ROW_RUNG_UNDER_TW = 10;
     /**
+     * HOW MANY ROWS A TABLE MAY HAVE BEFORE THE RUNG IS REFUSED - derived from the tolerance.
+     *
+     * <p>The rung is a DECLARATION trick for Google: Google lays a declared {@code w:trHeight}
+     * at {@code laidTw(d)}, a staircase one bucket above the declaration, so a row the page drew
+     * at its pitch is laid one pixel too tall unless the declaration is lowered into the bucket
+     * below. LibreOffice and Word honour the declaration itself under {@code hRule="atLeast"},
+     * so every runged row is laid {@code ROW_RUNG_UNDER_TW} = 0.5 pt SHORT of the page's pitch
+     * there, and that loss ACCUMULATES down the table.
+     *
+     * <p>The pixel metric scores a text pixel wrong at 5 pt, and 5 pt / 0.5 pt per row is ten
+     * rows. Past ten rows the rung has, by arithmetic, pushed the foot of the table out of
+     * tolerance in the renderer that honours the declaration. Measured on
+     * very-long-single-column-table (99 rows, 3 pages), same document, same instrument:
+     * share5 38.84 with the rung, 2.36 with the constant set to 0. On a table of ten rows or
+     * fewer the loss cannot reach the tolerance, so the rung is free there and is kept.
+     */
+    private static final int ROW_RUNG_MAX_ROWS = 10;
+    /**
      * THE HEIGHT GOOGLE LAYS A DECLARED {@code w:trHeight} AT, in twips.
      *
      * <p>Measured on four tables in three documents and exact to 0.00 pt
@@ -7082,7 +7100,8 @@ public final class DocxWriter {
                     }
                 }
             }
-            if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW) rowHeightTw -= ROW_RUNG_UNDER_TW;
+            if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW
+                    && keepRows <= ROW_RUNG_MAX_ROWS) rowHeightTw -= ROW_RUNG_UNDER_TW;
             // BOUND THE CUMULATIVE ROW EXCESS - DO NOT SHIFT IT.
             //
             // A table whose declared heights alternate between two rungs lays every tall row a

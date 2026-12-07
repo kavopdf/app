@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-07T00:56:19",
- "engine": "8b85bf6b",
+ "ran_at": "2026-12-07T13:01:06",
+ "engine": "eeab1df6+75fb573fde",
  "layers": {
   "ground_truth": {
    "status": "not-run",
@@ -23,8 +23,160 @@
   "baseline_docs": 243,
   "current_docs": 243,
   "regressions": [],
-  "improvements": [],
-  "within_noise": [],
+  "improvements": [
+   {
+    "document": "table-with-no-header-row",
+    "was": 46.58,
+    "now": 0.61,
+    "delta": -45.97
+   },
+   {
+    "document": "boq-tender-bill-of-quantities",
+    "was": 41.48,
+    "now": 0.63,
+    "delta": -40.85
+   },
+   {
+    "document": "very-long-single-column-table",
+    "was": 38.84,
+    "now": 2.36,
+    "delta": -36.48
+   },
+   {
+    "document": "balance-sheet-and-profit-loss",
+    "was": 36.69,
+    "now": 0.21,
+    "delta": -36.48
+   },
+   {
+    "document": "table-across-page-break-repeated-header",
+    "was": 33.52,
+    "now": 0.54,
+    "delta": -32.98
+   },
+   {
+    "document": "electricity-bill",
+    "was": 36.78,
+    "now": 6.32,
+    "delta": -30.46
+   },
+   {
+    "document": "property-tax-receipt",
+    "was": 27.45,
+    "now": 0.98,
+    "delta": -26.47
+   },
+   {
+    "document": "form16-part-b",
+    "was": 26.45,
+    "now": 0.77,
+    "delta": -25.68
+   },
+   {
+    "document": "mutual-fund-statement",
+    "was": 27.8,
+    "now": 4.9,
+    "delta": -22.9
+   },
+   {
+    "document": "insurance-policy-schedule",
+    "was": 22.66,
+    "now": 1.11,
+    "delta": -21.55
+   },
+   {
+    "document": "itr-computation-with-slab-table",
+    "was": 38.48,
+    "now": 17.16,
+    "delta": -21.32
+   },
+   {
+    "document": "two-tables-stacked-with-no-gap",
+    "was": 21.93,
+    "now": 0.77,
+    "delta": -21.16
+   },
+   {
+    "document": "purchase-order",
+    "was": 14.34,
+    "now": 0.92,
+    "delta": -13.42
+   },
+   {
+    "document": "bank-statement-5-pages",
+    "was": 13.97,
+    "now": 0.56,
+    "delta": -13.41
+   },
+   {
+    "document": "invoice-line-items-qty-rate-amount",
+    "was": 12.06,
+    "now": 0.66,
+    "delta": -11.4
+   },
+   {
+    "document": "gst-invoice-multipage-item-table",
+    "was": 11.56,
+    "now": 0.43,
+    "delta": -11.13
+   },
+   {
+    "document": "06_rect_paid_stamp_red_transparent",
+    "was": 10.54,
+    "now": 0.0,
+    "delta": -10.54
+   },
+   {
+    "document": "mobile-bill",
+    "was": 30.09,
+    "now": 20.22,
+    "delta": -9.87
+   },
+   {
+    "document": "table-with-rotated-header",
+    "was": 9.56,
+    "now": 0.12,
+    "delta": -9.44
+   }
+  ],
+  "within_noise": [
+   {
+    "document": "landscape-page-inside-portrait-document",
+    "was": 7.15,
+    "now": 1.02,
+    "delta": -6.13
+   },
+   {
+    "document": "eway-bill",
+    "was": 4.08,
+    "now": 0.11,
+    "delta": -3.97
+   },
+   {
+    "document": "301_lab_report_panel",
+    "was": 3.96,
+    "now": 0.02,
+    "delta": -3.94
+   },
+   {
+    "document": "306_clinical_protocol_synopsis",
+    "was": 1.11,
+    "now": 0.0,
+    "delta": -1.11
+   },
+   {
+    "document": "375_attendance_register",
+    "was": 1.07,
+    "now": 0.01,
+    "delta": -1.06
+   },
+   {
+    "document": "table-with-merged-cells",
+    "was": 1.31,
+    "now": 0.67,
+    "delta": -0.64
+   }
+  ],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
@@ -33,6 +185,6 @@
  "published_by": "tools/p2w-bench/rank.py",
  "publish_notes": [
   "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
-  "corpus stamp engine fcd536d1c5423b13 == tree fcd536d1c5423b13"
+  "corpus stamp engine 7937e17cfa17d32a == tree 7937e17cfa17d32a"
  ]
 }

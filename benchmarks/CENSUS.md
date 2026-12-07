@@ -25,22 +25,22 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 
 | document | share@5 | dx | dy | explains | still >20pt |
 |---|---|---|---|---|---|
-| 041122-Account_Opening_Form | 98.65 | 38.6 | -39.8 | 1.0 | 70.0% |
-| Prakashan_Print_Fidelity_Handbook | 98.19 | -0.1 | 11.5 | 0.0 | 27.0% |
-| Account_Opening_Form_Fillable_fill | 97.62 | 3.1 | -17.8 | 2.0 | 66.0% |
+| 041122-Account_Opening_Form | 98.65 | 38.6 | -39.4 | 1.0 | 70.0% |
+| Prakashan_Print_Fidelity_Handbook | 98.19 | -0.1 | 11.6 | 0.0 | 27.0% |
+| Account_Opening_Form_Fillable_fill | 97.62 | 3.1 | -17.3 | 2.0 | 66.0% |
 | one-page-rotated-180-degrees | 81.64 | 0.0 | 0.0 | 0.0 | 23.0% |
 | checkbox-acroform-08 | 59.42 | 0.0 | 36.0 | 51.0 | 5.0% |
 | 601_fillable_admission_form | 52.39 | 0.0 | 26.9 | 15.0 | 8.0% |
 | 600_reviewed_invoice_with_annotati | 51.25 | 0.0 | 36.5 | 14.0 | 0.0% |
 | 360_restaurant_menu | 50.18 | 0.0 | 0.0 | 0.0 | 16.0% |
 | table-with-no-header-row | 46.58 | 0.0 | 0.0 | 0.0 | 0.0% |
-| boq-tender-bill-of-quantities | 41.48 | 0.5 | 0.0 | 1.0 | 0.0% |
+| boq-tender-bill-of-quantities | 41.48 | 0.5 | 0.5 | 28.0 | 0.0% |
 | very-long-single-column-table | 38.84 | 0.0 | 0.0 | 0.0 | 0.0% |
-| itr-computation-with-slab-table | 38.48 | 0.0 | 0.0 | 0.0 | 0.0% |
-| electricity-bill | 36.78 | 0.0 | -1.4 | 1.0 | 0.0% |
-| balance-sheet-and-profit-loss | 36.69 | 0.0 | 0.0 | 0.0 | 0.0% |
+| itr-computation-with-slab-table | 38.48 | 0.0 | -2.9 | 9.0 | 0.0% |
+| electricity-bill | 36.78 | 0.0 | -2.4 | 7.0 | 0.0% |
+| balance-sheet-and-profit-loss | 36.69 | 0.0 | 0.5 | 2.0 | 0.0% |
 | salary-slip-factory-wages | 35.15 | 0.0 | 0.0 | 0.0 | 0.0% |
-| table-across-page-break-repeated-h | 33.52 | 0.0 | 0.0 | 0.0 | 0.0% |
+| table-across-page-break-repeated-h | 33.52 | 0.0 | 0.4 | 3.0 | 0.0% |
 | eq-fraction-03 | 31.83 | 1.0 | 0.0 | 1.0 | 0.0% |
 | table-inside-two-column-page | 30.72 | 0.0 | 0.0 | 0.0 | 0.0% |
 | mobile-bill | 30.09 | 0.0 | 0.0 | 0.0 | 0.0% |
@@ -50,10 +50,11 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | property-tax-receipt | 27.45 | 0.0 | 0.0 | 0.0 | 0.0% |
 | marksheet-university-consolidated | 27.14 | 0.0 | 0.0 | 0.0 | 0.0% |
 | 75_merged_header_cell_three_column | 26.77 | 0.0 | 0.0 | 0.0 | 0.0% |
-| form16-part-b | 26.45 | 0.0 | 0.0 | 0.0 | 0.0% |
-| eq-matrix-05 | 25.79 | -1.4 | -0.5 | 3.0 | 6.0% |
+| form16-part-b | 26.45 | 0.0 | 0.5 | 4.0 | 0.0% |
+| eq-matrix-05 | 25.8 | -1.4 | -0.5 | 3.0 | 6.0% |
 | 03_stamp_vertical_90deg | 23.28 | 0.0 | 0.0 | 0.0 | 0.0% |
-| two-tables-stacked-with-no-gap | 21.93 | 0.0 | 0.0 | 0.0 | 0.0% |
+| insurance-policy-schedule | 22.66 | 0.5 | 0.0 | 1.0 | 0.0% |
+| two-tables-stacked-with-no-gap | 21.93 | 0.0 | 0.5 | 6.0 | 0.0% |
 
 
 ## images-mostly-missing (1 documents)
@@ -74,7 +75,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
-| eq-matrix-05 | 25.79 | 1 | 0 | 0 | 629 | 369 | 1 | 95 |
+| eq-matrix-05 | 25.8 | 1 | 0 | 0 | 629 | 369 | 1 | 95 |
 | table-with-rotated-header | 9.56 | 1 | 0 | 0 | 1080 | 851 | 30 | 143 |
 | eq-display-02 | 9.54 | 1 | 0 | 0 | 809 | 680 | 6 | 12 |
 | 330_cad_drawing_sheet | 7.63 | 1 | 0 | 0 | 497 | 384 | 113 | 40 |
