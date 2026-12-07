@@ -79,6 +79,14 @@ BACKED_ROWS = (
     "moved but still open",
     "classes solved",
     "committed",
+    # THE SLOT WINDOW WAS THE ONE NUMBER NOBODY CHECKED, AND IT DISAGREED WITH ITSELF.
+    #
+    # Measured 07 Dec on report 6: the header row said "08:58 -> 10:21 - 1h 23m" while the report's own
+    # last line said "This run took 78 minutes - claimed 09:12, released 10:30". Two windows, one
+    # report, and both were written by hand because neither label was on this list - report.py has a
+    # "Slot window" row and this never compared against it. The last line of a report is where a
+    # number is easiest to invent and hardest to notice, which is exactly where the check belongs.
+    "slot window",
 )
 
 _NUM = re.compile(r"-?\d[\d,]*\.?\d*")
