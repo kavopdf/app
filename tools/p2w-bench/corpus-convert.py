@@ -491,6 +491,28 @@ def pdf_sig(path):
         return None
 
 
+def _docx_sig(path):
+    """A content fingerprint of one .docx: sha256 over (entry name + entry bytes), sorted.
+
+    WHY NOT SIZE. Measured 07 Dec (report 1, first instrument defect): the freshness test compared
+    os.path.getsize(docx) against the stored number, so a document whose output was overwritten by
+    another engine's ConvertAll while the byte count happened to match was called "fresh". Report 1's
+    own case: eq-matrix-05 sat in out/ as 5acae622bd769e5b - a discarded engine's output - while the
+    tree's engine produces 9bdaf99fc69482f8, and the two are not the same size, but nothing guaranteed
+    that. Size is a coincidence; bytes are the document.
+    """
+    try:
+        import zipfile
+        h = hashlib.sha256()
+        with zipfile.ZipFile(path) as z:
+            for n in sorted(z.namelist()):
+                h.update(n.encode())
+                h.update(z.read(n))
+        return h.hexdigest()[:16]
+    except Exception:
+        return None
+
+
 def _key_path(stem):
     return os.path.join(KEYS, stem + ".json")
 
@@ -539,8 +561,18 @@ def doc_fresh(stem, src, engine=None, sig=None):
     if not _docx_ok(docx):
         return False
     try:
-        if k.get("docx") and k.get("docx") != os.path.getsize(docx):
-            return False
+        _stored = k.get("docx")
+        if _stored:
+            # OLD KEYS HOLD A SIZE, NEW KEYS HOLD A HASH. Both are honoured, because a warm cache
+            # written before this change must not pay a 16-minute rebuild to satisfy a stricter test -
+            # and a cache that silently accepted everything would be worse than the bug.
+            if isinstance(_stored, int):
+                if _stored != os.path.getsize(docx):
+                    return False
+            else:
+                _now = _docx_sig(docx)
+                if not _now or _stored != _now:
+                    return False
     except Exception:
         return False
     return True

@@ -172,7 +172,29 @@ def check(p2w, regress, expected, exempt):
             partial.append("%s (%s of %s pages)" % (name, r["pages_done"], r["pages_total"]))
             continue
         d = os.path.join(docx_dir, name + ".docx")
-        if os.path.exists(d) and _mtime(d) > _mtime(f):
+        # A SCORE THAT NAMES THIS EXACT .docx IS NOT STALE, WHATEVER THE CLOCK SAYS.
+        #
+        # Measured 07 Dec (report 1, second instrument defect): this line compared mtimes and never read
+        # the content key sitting in the same record. The store is content-keyed - p2w.py:814 writes
+        # r["key"] = {"docx": _docx_key(dx), ...} and _docx_key is a sha256 over every zip entry - so a
+        # record that names this byte-identical .docx describes it exactly, and an mtime newer than the
+        # score file means a re-conversion, not a different document.
+        #
+        # Without this, every run that re-converted the corpus stopped with "N document(s) carry a score
+        # that predates the .docx it describes" and could not commit.
+        #
+        # mtime stays as the fallback, and only the fallback: when the record carries no key, or the key
+        # does not match, the old test stands. A check that cannot read its second source must not become
+        # a check that passes everything.
+        _key = r.get("key") if isinstance(r.get("key"), dict) else {}
+        _named = _key.get("docx")
+        _same = False
+        if _named and os.path.exists(d):
+            try:
+                _same = (_named == p2w._docx_key(d))
+            except Exception:
+                _same = False
+        if not _same and os.path.exists(d) and _mtime(d) > _mtime(f):
             stale.append("%s (.docx newer than its score by %ds)"
                          % (name, int(_mtime(d) - _mtime(f))))
     if errors:
