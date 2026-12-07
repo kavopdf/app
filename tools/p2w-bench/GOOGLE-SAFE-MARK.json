@@ -1,7 +1,7 @@
 {
  "at": "recorded by google_safe.py --mark",
  "corpus_docs": 244,
- "engine": "302f0751525aeb6a",
+ "engine": "fcd536d1c5423b13",
  "carriers": {
   "w:drawing": 228,
   "wp:anchor": 228,
@@ -13,7 +13,7 @@
  "totals": {
   "w:drawing": 14034,
   "wp:anchor": 14034,
-  "w:before-any": 23096,
+  "w:before-any": 22577,
   "w:before-first-para": 231,
   "w:before-after-pagebreak": 357,
   "w:spacing-letter": 406
@@ -965,7 +965,7 @@
    "w:drawing": 502,
    "wp:anchor": 502,
    "w:spacing-letter": 88,
-   "w:before-any": 1273,
+   "w:before-any": 905,
    "w:before-after-pagebreak": 9,
    "w:before-first-para": 1
   },
@@ -973,7 +973,7 @@
    "w:drawing": 52,
    "wp:anchor": 52,
    "w:spacing-letter": 50,
-   "w:before-any": 189,
+   "w:before-any": 139,
    "w:before-after-pagebreak": 1,
    "w:before-first-para": 1
   },
@@ -1073,7 +1073,7 @@
   "delivery-challan": {
    "w:drawing": 11,
    "wp:anchor": 11,
-   "w:before-any": 82,
+   "w:before-any": 80,
    "w:before-first-para": 1
   },
   "electricity-bill": {
@@ -1099,7 +1099,7 @@
    "w:drawing": 15,
    "wp:anchor": 15,
    "w:spacing-letter": 2,
-   "w:before-any": 42,
+   "w:before-any": 33,
    "w:before-first-para": 1
   },
   "eq-integral-04": {
@@ -1145,7 +1145,7 @@
   "gst-invoice-horizontal-rules-only": {
    "w:drawing": 21,
    "wp:anchor": 21,
-   "w:before-any": 38,
+   "w:before-any": 34,
    "w:before-first-para": 1
   },
   "gst-invoice-multipage-item-table": {
@@ -1223,7 +1223,7 @@
   "legal-lineno-table-04": {
    "w:drawing": 42,
    "wp:anchor": 42,
-   "w:before-any": 80,
+   "w:before-any": 57,
    "w:before-first-para": 1
   },
   "legal-pleading-us-01": {
@@ -1303,7 +1303,7 @@
    "w:drawing": 65,
    "wp:anchor": 65,
    "w:spacing-letter": 22,
-   "w:before-any": 130,
+   "w:before-any": 69,
    "w:before-first-para": 1
   },
   "price-list-2col-dense-right-aligned": {
@@ -1327,7 +1327,7 @@
   "property-tax-receipt": {
    "w:drawing": 10,
    "wp:anchor": 10,
-   "w:before-any": 117,
+   "w:before-any": 115,
    "w:before-first-para": 1
   },
   "purchase-order": {
@@ -1487,26 +1487,6 @@
    "w:before-any": 512,
    "w:before-after-pagebreak": 2,
    "w:before-first-para": 1
-  }
- },
- "rebase": {
-  "reason": "Re-measured 07 Dec 06:58 IST. The mark recorded at engine 00af61aaa2cdc786 (commit 53cf3289) does not describe that engine's own output. Proof: rebuilt the tree at 53cf3289 (git checkout 53cf3289 -- app/src/main/java/com/kavopdf/app/engine/, javac, 24 s), converted the six named documents with ConvertOne and counted the mark's own regex <w:spacing[^>]*w:before=\" - academic-paper-ieee-2col-abstract 189, delivery-challan 82, eq-inline-01 42, gst-invoice-horizontal-rules-only 38, legal-lineno-table-04 80, property-tax-receipt 117. Those are exactly the counts regress.py attributes to HEAD's engine 302f0751525aeb6a, against a mark of 139/80/33/34/57/115. So no commit between 53cf3289 and HEAD moves this construct: the mark was recorded over a corpus that still held the previous engine's .docx, the mixed-store failure google_safe.py already documents at lines 150-165 (06 Dec). The mark is corrected to the engine in the tree; it may only fall from here.",
-  "at": "2026-12-07T01:02:56",
-  "replaced_totals": {
-   "w:drawing": 14034,
-   "wp:anchor": 14034,
-   "w:before-any": 23016,
-   "w:before-first-para": 231,
-   "w:before-after-pagebreak": 357,
-   "w:spacing-letter": 406
-  },
-  "replaced_carriers": {
-   "w:drawing": 228,
-   "wp:anchor": 228,
-   "w:before-any": 244,
-   "w:before-first-para": 231,
-   "w:before-after-pagebreak": 23,
-   "w:spacing-letter": 27
   }
  }
 }
