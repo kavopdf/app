@@ -1,14 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/06_rect_paid_stamp_red_transparent.pdf",
-  "render": "/scratch/tmp/lo-one-vg4kpjnb/06_rect_paid_stamp_red_transparent.pdf",
-  "passed": 39,
+  "render": "/scratch/tmp/lo-one-nbgdppvb/06_rect_paid_stamp_red_transparent.pdf",
+  "passed": 41,
   "total": 42,
   "failed": [
-    "18_displacement",
-    "35_rotation",
-    "59_shape_anchor"
+    "35_rotation"
   ],
-  "engine": "fcd536d1c5423b13",
+  "engine": "7937e17cfa17d32a",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -53,275 +51,22 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -3.0,
-        "worst_dy": 5.5,
+        "med_dy": -0.0,
+        "worst_dy": 0.8,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 109,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 108,
-            "n_out": 59,
-            "budget": 6,
-            "every_run_out": false,
-            "worst_pt": 5.49,
-            "worst_over_tolerance": 2.2
-          }
-        ],
-        "n_out": 59,
-        "out_runs": [
-          {
-            "abs_pt": 5.49,
-            "dy": -5.49,
-            "size": 8.0,
-            "text": "Chandana Medicals  \u2022  Bill CM/25/8842  \u2022"
-          },
-          {
-            "abs_pt": 5.49,
-            "dy": -5.49,
-            "size": 8.0,
-            "text": "Page 1"
-          },
-          {
-            "abs_pt": 5.49,
-            "dy": -5.49,
-            "size": 7.5,
-            "text": "Prescription No. 4471 dt. 02-09-2025 \u2014 D"
-          },
-          {
-            "abs_pt": 5.49,
-            "dy": -5.49,
-            "size": 9.0,
-            "text": "NET AMOUNT"
-          },
-          {
-            "abs_pt": 5.49,
-            "dy": -5.49,
-            "size": 9.5,
-            "text": "1,352.88"
-          },
-          {
-            "abs_pt": 5.49,
-            "dy": -5.49,
-            "size": 8.5,
-            "text": "SGST 6%"
-          },
-          {
-            "abs_pt": 5.49,
-            "dy": -5.49,
-            "size": 8.5,
-            "text": "72.48"
-          },
-          {
-            "abs_pt": 5.49,
-            "dy": -5.49,
-            "size": 8.5,
-            "text": "Sub Total"
-          },
-          {
-            "abs_pt": 5.49,
-            "dy": -5.49,
-            "size": 8.5,
-            "text": "1,271.50"
-          },
-          {
-            "abs_pt": 5.49,
-            "dy": -5.49,
-            "size": 8.5,
-            "text": "Discount 5%"
-          },
-          {
-            "abs_pt": 5.49,
-            "dy": -5.49,
-            "size": 8.5,
-            "text": "63.58"
-          },
-          {
-            "abs_pt": 5.49,
-            "dy": -5.49,
-            "size": 8.5,
-            "text": "CGST 6%"
-          },
-          {
-            "abs_pt": 5.49,
-            "dy": -5.49,
-            "size": 8.5,
-            "text": "72.48"
-          },
-          {
-            "abs_pt": 5.49,
-            "dy": -5.49,
-            "size": 7.5,
-            "text": "Amount in words: Rupees One Thousand Thr"
-          },
-          {
-            "abs_pt": 5.49,
-            "dy": -5.49,
-            "size": 8.0,
-            "text": "Pharmacist: K. Ramesh, D.Pharm  \u2022  Reg. "
-          },
-          {
-            "abs_pt": 5.49,
-            "dy": -5.49,
-            "size": 7.5,
-            "text": "Store timing: 8:00 AM to 10:00 PM, all d"
-          },
-          {
-            "abs_pt": 5.39,
-            "dy": -5.39,
-            "size": 7.0,
-            "text": "Goods once sold are not returnable. Keep"
-          },
-          {
-            "abs_pt": 5.04,
-            "dy": -5.04,
-            "size": 8.0,
-            "text": "10"
-          },
-          {
-            "abs_pt": 5.04,
-            "dy": -5.04,
-            "size": 8.0,
-            "text": "Glucometer Test Strips (Pack of 25)"
-          },
-          {
-            "abs_pt": 5.04,
-            "dy": -5.04,
-            "size": 8.0,
-            "text": "GTS-9917"
-          },
-          {
-            "abs_pt": 5.04,
-            "dy": -5.04,
-            "size": 8.0,
-            "text": "10/26"
-          },
-          {
-            "abs_pt": 5.04,
-            "dy": -5.04,
-            "size": 8.0,
-            "text": "1"
-          },
-          {
-            "abs_pt": 5.04,
-            "dy": -5.04,
-            "size": 8.0,
-            "text": "645.00"
-          },
-          {
-            "abs_pt": 5.04,
-            "dy": -5.04,
-            "size": 8.0,
-            "text": "645.00"
-          },
-          {
-            "abs_pt": 4.74,
-            "dy": -4.74,
-            "size": 8.0,
-            "text": "11"
-          },
-          {
-            "abs_pt": 4.74,
-            "dy": -4.74,
-            "size": 8.0,
-            "text": "Face Mask, 3-ply (Pack of 50)"
-          },
-          {
-            "abs_pt": 4.74,
-            "dy": -4.74,
-            "size": 8.0,
-            "text": "FM-2201"
-          },
-          {
-            "abs_pt": 4.74,
-            "dy": -4.74,
-            "size": 8.0,
-            "text": "\u2014"
-          },
-          {
-            "abs_pt": 4.74,
-            "dy": -4.74,
-            "size": 8.0,
-            "text": "1"
-          },
-          {
-            "abs_pt": 4.74,
-            "dy": -4.74,
-            "size": 8.0,
-            "text": "145.00"
-          },
-          {
-            "abs_pt": 4.74,
-            "dy": -4.74,
-            "size": 8.0,
-            "text": "145.00"
-          },
-          {
-            "abs_pt": 4.54,
-            "dy": -4.54,
-            "size": 8.0,
-            "text": "9"
-          },
-          {
-            "abs_pt": 4.54,
-            "dy": -4.54,
-            "size": 8.0,
-            "text": "Tab. Clopidogrel 75 mg (Strip of 15)"
-          },
-          {
-            "abs_pt": 4.54,
-            "dy": -4.54,
-            "size": 8.0,
-            "text": "CLP-7741"
-          },
-          {
-            "abs_pt": 4.54,
-            "dy": -4.54,
-            "size": 8.0,
-            "text": "03/27"
-          },
-          {
-            "abs_pt": 4.54,
-            "dy": -4.54,
-            "size": 8.0,
-            "text": "1"
-          },
-          {
-            "abs_pt": 4.54,
-            "dy": -4.54,
-            "size": 8.0,
-            "text": "112.50"
-          },
-          {
-            "abs_pt": 4.54,
-            "dy": -4.54,
-            "size": 8.0,
-            "text": "112.50"
-          },
-          {
-            "abs_pt": 4.04,
-            "dy": -4.04,
-            "size": 8.0,
-            "text": "8"
-          },
-          {
-            "abs_pt": 4.04,
-            "dy": -4.04,
-            "size": 8.0,
-            "text": "Tab. Atorvastatin 10 mg (Strip of 15)"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
       "source": 16.5,
-      "render": 16.0,
+      "render": 16.5,
       "ok": true
     },
     "25_invisible_text": {
@@ -331,7 +76,7 @@
     },
     "26_text_overlap": {
       "source": 5,
-      "render": 4,
+      "render": 5,
       "ok": true
     },
     "27_text_off_page": {
@@ -487,8 +232,8 @@
     },
     "59_shape_anchor": {
       "source": 91,
-      "render": 50,
-      "ok": false
+      "render": 91,
+      "ok": true
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -511,5 +256,5 @@
   },
   "document": "06_rect_paid_stamp_red_transparent",
   "source_file": "/scratch/work/p2w/corpus/06_rect_paid_stamp_red_transparent.pdf",
-  "render_file": "/scratch/tmp/lo-one-vg4kpjnb/06_rect_paid_stamp_red_transparent.pdf"
+  "render_file": "/scratch/tmp/lo-one-nbgdppvb/06_rect_paid_stamp_red_transparent.pdf"
 }
