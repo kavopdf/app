@@ -719,3 +719,11 @@
 {"t": 1796646625.383977, "ist": "18:00:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796646744.8267424, "ist": "18:02:24", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796646767.4763231, "ist": "18:02:47", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796648008.0841262, "ist": "18:23:28", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796648024.4607635, "ist": "18:23:44", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796648031.9544294, "ist": "18:23:51", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796648047.227427, "ist": "18:24:07", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796648132.9258096, "ist": "18:25:32", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 31 converted"}
+{"t": 1796648186.8136127, "ist": "18:26:26", "ev": "release", "d": "fixer released"}
+{"t": 1796648187.0276537, "ist": "18:26:27", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796648187.24133, "ist": "18:26:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
