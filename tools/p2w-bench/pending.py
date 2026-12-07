@@ -906,79 +906,48 @@ def collect():
                               ("deployed %s min ago, expected %s - check FINDINGS/ before you re-deploy"
                                % (age if age is not None else "?", a.get("expected") or "?")))})
 
-    # 3. FINDINGS THE RUN HAS NOT LANDED. THIS BLOCK WAS DEAD CODE.
+    # 3. THE FINDINGS BACKLOG, AS DEFECT GROUPS - NOT AS 800 FILE ROWS.
     #
-    # `_findings()` existed and was never called, so a finding written into FINDINGS/ was invisible to
-    # this list - the fixer never saw it as work. Measured 07 Dec: 10 findings sat in the directory
-    # (nine content-missing-partly-replaced-* and wrap-charge-corpus-diff) while PENDING printed 1,
-    # and the user's own reading was "un sab pe fixer kaam hee nhi kar Raha hai". They were right.
+    # `_findings()` existed and was never called, so a finding was invisible as work. Wiring it in
+    # then listed 789 rows: 706 findings and 83 patches, each its own line. A fixer that gives each
+    # three attempts spends 2,367 attempts on it, and its own prompt forbids taking a new class until
+    # the list is empty - so the backlog stopped all work instead of feeding it.
     #
-    # A finding is a patch or a measured diagnosis somebody already paid for. It goes ahead of any new
-    # class, because a new class is guesswork and a finding is not.
+    # They are not 789 jobs. They are a few dozen defects attacked from several angles over several
+    # weeks, and findings-group.py says so: 1092 files collapse to 237 groups, and 18_displacement
+    # alone holds 267 items and 21 patches. The queue is the GROUP, and a group is one fix.
     #
-    # Skipped, not deleted, when it is already finished: a title that says FIXED or LANDED is the
-    # author's own verdict, and a body that says "refuted" with no landing instruction is a closed
-    # question. Everything else is work.
-    # 3a. PATCHES WITH NO COMPANION .md. 83 OF THEM, AND NOTHING LISTED THEM.
-    #
-    # _findings() filters on ".md", so a .patch was never a queue row. Measured 07 Dec: 95 patch
-    # files across the two trees, and only 12 have a .md beside them - the other 83 are a fix that
-    # somebody built, measured and committed, and that no run will ever open. A patch is the most
-    # landable thing in the repo: it needs `git apply`, not diagnosis.
-    #
-    # A patch that DOES have a .md is left to that .md - the finding carries the reasoning and the
-    # patch is its payload, so listing both would double-count one job.
-    _md_names = set()
-    for _x in _findings():
-        try:
-            _md_names.add((_x[1] if isinstance(_x, (tuple, list)) else _x)[:-3])
-        except Exception:
-            pass
-    for _p in sorted(_patches()):
-        try:
-            _pdir, _pname = _p if isinstance(_p, (tuple, list)) else (FINDINGS, _p)
-        except Exception:
-            continue
-        if _pname[:-6] in _md_names:
-            continue
-        items.append({"kind": "unlanded-patch", "who": _pname,
-                      "what": "a patch with no finding beside it",
-                      "why": "git apply it, run the full-corpus regression, commit or record why it "
-                             "fails. Nobody has opened this patch since it was written."})
-
-    for _f in sorted(_findings()):
-        # _findings() RETURNS (dir, name) FROM TWO TREES, NOT A NAME FROM ONE.
-        #
-        # It reads the repo-root FINDINGS/ as well as tools/p2w-bench/FINDINGS/ - 621 files in the
-        # first, 182 in the second, measured 07 Dec - and returns the pair so the caller opens the
-        # right file. Joining FINDINGS with a tuple raises, and the `except: continue` above then
-        # swallowed every one of them: 478 findings that should have been work reached the list as 9.
-        # A silent except around a path is how a queue loses 469 items and still prints a number.
-        try:
-            _dir, _name = _f if isinstance(_f, (tuple, list)) else (FINDINGS, _f)
-        except Exception:
-            continue
-        _f = _name
-        try:
-            _txt = open(os.path.join(_dir, _name), encoding="utf-8", errors="replace").read()
-        except Exception:
-            continue
-        _low = _txt.lower()
-        _title = ""
-        for _ln in _txt.splitlines():
-            if _ln.strip().startswith("#"):
-                _title = _ln.strip().lstrip("#").strip().lower()
-                break
-        if _title and ("fixed" in _title or "landed" in _title):
-            continue
-        _landing = ("land this", "apply this", "git apply", "apply the patch", "land the",
-                    "must land", "needs landing", "patch is ready", "patch verified")
-        if "refut" in _low and not any(_l in _low for _l in _landing):
-            continue
-        items.append({"kind": "unlanded-finding", "who": _f,
-                      "what": _title[:120] or _f,
-                      "why": "a finding in FINDINGS/ that no run has landed or refuted. "
-                             "Read it, then land it or record what it proved - ahead of any new class."})
+    # A closed group (every file refutes, none says to land) is not listed at all - it is the record
+    # of what was tried, and the file is still there for anyone who wants it.
+    try:
+        import importlib.util as _ilu
+        _spec = _ilu.spec_from_file_location("findings_group",
+                                             os.path.join(HERE, "findings-group.py"))
+        _fg = _ilu.module_from_spec(_spec)
+        _spec.loader.exec_module(_fg)
+        for _g in _fg.ranked(_fg.build()):
+            if _g.get("closed"):
+                continue
+            items.append({"kind": "defect-group",
+                          "who": _g["key"],
+                          "what": "%d item(s), %d patch(es), %d doc(s) named"
+                                  % (_g["items"], _g["patches"], len(_g.get("docs") or [])),
+                          "why": ("a PATCH is ready in this group - apply it, run the full-corpus "
+                                  "regression, commit. " if _g.get("patches") else
+                                  "measured diagnoses, no patch yet. ")
+                                 + "One fix here serves every item in the group; do not work them "
+                                   "one at a time. Read them together with "
+                                   "`findings-group.py --key %s`." % _g["key"]})
+    except Exception as _e:
+        # A queue that cannot group must still show its work, so fall back to the file rows.
+        for _f in sorted(_findings()):
+            try:
+                _dir, _name = _f if isinstance(_f, (tuple, list)) else (FINDINGS, _f)
+            except Exception:
+                continue
+            items.append({"kind": "unlanded-finding", "who": _name,
+                          "what": "findings-group.py did not load (%s)" % _e.__class__.__name__,
+                          "why": "read it and land it or record what it proved"})
 
 
     # 3. A fix that was kept but never ratcheted at corpus scale.
