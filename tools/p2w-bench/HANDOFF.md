@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 52 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 252 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| rc2A-01 | rc2 | A | find the exception behind error:rc2 on 600_reviewed_invoice_with_annot | 02:41 | 02:10 | running |  |
-| t13A-01 | t13 | A | fix t13_amount_columns on three documents with the page's own per-cell | 02:41 | 02:20 | running |  |
 | t13 -01 | t13 reflow patch: wrote and measured the TxtWriter reflow from the 05:18 description |  |  | 06:55 |  | running |  |
 | 6FVPWECFTV83GVP9N314GQK4P5 | 46_text_crossing_rule | 46_text_crossing_rule | bus-timetable rule crossing | 07:50 | which rule do the 13 runs cross, and where is it drawn in the render vs the source? | landed | tools/p2w-bench/FINDINGS/46_text_crossing_rule-BUS-RULE-POSITION-020005-fb06.md |
 | 5T0WWAKNGZ8TX9PPZ8ZA5ZB040 | 59_shape_anchor | 59_shape_anchor | anchored drawing position | 07:50 | what is the mechanism by which an anchored shape lands off its source position, and which documents does it explain? | landed | tools/p2w-bench/FINDINGS/59_shape_anchor-ANCHOR-MECHANISM-021332-219d.md |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | ROW_B-01 | ROW_RUNG | B | pin the engine commit that regressed very-long-single-column-table | 17:40 | 8fb4f503 ROW_RUNG_UNDER_TW=10 | landed | FINDINGS/ROW-RUNG-8FB4F503-PINNED-AS-REGRESSION-06DEC-agent.md |
 | 47_M-A | 47_margins | A | triage every pending item: patch on disk, already refuted, one measure | 07:10 | a ranked shortlist for the next run | landed |  |
 | 47_M-B | 47_margins | B | confirm rank.py's mtime refusal and the conversion cache's freshness t | 07:24 | file and line for each | landed |  |
+| pendA-01 | pending-queue-audit | A | audit 9 unlanded-finding rows vs git log; 5 STALE 2 LANDED 1 genuinely | 08:31 | 08:20 | running |  |
+| stagB-01 | stage0-regression-diff | B | per-document share5 join RANKING vs RANKING-BASELINE: 84 worse 56 bett | 08:32 | 08:35 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `07:55` agent landed: 18_displacement / A -> (no file)
-- `07:55` attempt 1 on 04_chars_missing -> lead (0/2 moved)
 - `10:40` attempt 1 on t07_symbol_counts -> lead
 - `11:24` agent deployed: rung / one-bucket predicate - does laidTw(decl) - laidTw(pitch) == 15 keep the 51 and release the 20
 - `11:24` agent deployed: rung / 20-worse trait - what distinguishes the 20 worse from the 51 better
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `02:27` attempt 1 on 59_shape_anchor -> reverted
 - `07:06` attempt 4 on content-present-wholly-displaced -> lead (0/50 moved)
 - `07:14` attempt 5 on content-present-wholly-displaced -> reverted (0/50 moved)
+- `08:31` agent deployed: pending-queue-audit / A - audit 9 unlanded-finding rows vs git log; 5 STALE 2 LANDED 1 genuinely unlanded 
+- `08:32` agent deployed: stage0-regression-diff / B - per-document share5 join RANKING vs RANKING-BASELINE: 84 worse 56 better 103 sam
 
 ## Where the rest of the state lives
 

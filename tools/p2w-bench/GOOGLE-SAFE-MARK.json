@@ -13,7 +13,7 @@
  "totals": {
   "w:drawing": 14034,
   "wp:anchor": 14034,
-  "w:before-any": 23024,
+  "w:before-any": 23061,
   "w:before-first-para": 231,
   "w:before-after-pagebreak": 357,
   "w:spacing-letter": 406
@@ -1244,7 +1244,7 @@
    "w:drawing": 42,
    "wp:anchor": 42,
    "w:spacing-letter": 6,
-   "w:before-any": 44,
+   "w:before-any": 81,
    "w:before-first-para": 1
   },
   "marksheet-subject-left-marks-right": {
@@ -1490,12 +1490,12 @@
   }
  },
  "rebase": {
-  "reason": "the mark's 905 for Prakashan_Print_Fidelity_Handbook was recorded over a mixed store, not by this engine. Proof: at engine fcd536d1c5423b13 (unchanged since the mark) the engine run twice on that PDF emits byte-identical word/document.xml (md5 0d82bdb12926) with 1273 w:before carriers, and the freshly rebuilt 244-document corpus agrees (1273). Same for academic-paper-ieee-2col-abstract 189, delivery-challan 82, gst-invoice-horizontal-rules-only 38, legal-lineno-table-04 80. No engine commit lies between the old mark and HEAD, so a rise here is the population the old mark was taken over, not a change this tree made.",
-  "at": "2026-12-07T02:42:01",
+  "reason": "second correction in this run, same cause, one document: magazine-2col-pullquote-spanning was still the previous engine's .docx when the first mark was taken at 02:36 (the file's mtime is 02:56). Proof it is this engine's number: at engine fcd536d1c5423b13 the engine run now emits 81 w:before carriers on that PDF, and the .docx in the store agrees (81). No engine commit lies between the two marks.",
+  "at": "2026-12-07T02:58:00",
   "replaced_totals": {
    "w:drawing": 14034,
    "wp:anchor": 14034,
-   "w:before-any": 22577,
+   "w:before-any": 23024,
    "w:before-first-para": 231,
    "w:before-after-pagebreak": 357,
    "w:spacing-letter": 406

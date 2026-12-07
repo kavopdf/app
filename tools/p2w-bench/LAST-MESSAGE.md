@@ -1,58 +1,8 @@
 # P2W Fixer - Run Report
 
-**07 Dec 2026 · slot 06:21 → running IST · 52 min**
+**07 Dec 2026 · slot 07:52 → running IST · 41 min**
 
 > No change was kept this run. The numbers below say what was tried.
-
-## What landed, and what was in hand
-
-| | |
-|---|---|
-| Patches in hand at the start | **0** |
-| Engine patches built and measured this run | **1**, in two forms (whole-gap spend, then a tightened room test) |
-| Engine patches that landed | **0** — the Google A/B refutes it on the first clean document it touches |
-| Gate corrections that landed | **2** — `GOOGLE-SAFE-MARK.json` re-stamped with proof (`af2994db`), then re-marked on the engine now in the tree (`10f41d7e`) |
-| **.docx documents that became CLEAN this run** | **0** |
-| **.txt documents that became CLEAN this run** | **0** |
-| Attempts recorded | **2** — one `lead`, one `reverted`, both with numbers |
-
-### 1. The commit gate was shut when this run arrived — the mark was the reason
-
-`regress.py --check` refused the tree as it stood, with no patch in it, and the post-commit hook was
-soft-resetting every commit including this run's own claim. `GATE-REVERTED.txt` already carried the same
-fate for `6c38245e` on 06 Dec. Nothing could land: not a patch, not a report, not a measurement.
-
-`measure_gate.py` said `READY` and `corpus-convert.py --status` said `WARM`, so the refusal was not about the
-corpus. The mark said engine `00af61aaa2cdc786`; hashing the engine sources per commit puts that at
-`53cf3289`, one commit below HEAD. **Rebuilding the mark's own engine refuted the obvious reading**: at
-`53cf3289` the six named documents emit 189/82/42/38/80/117 — exactly HEAD's counts, nothing like the mark's
-139/80/33/34/57/115. The mark was taken over a corpus that still held the previous engine's `.docx`, the
-mixed-store failure `google_safe.py:150` documents and the 06 Dec run left in place. Re-stamped with
-`--reason`, the replaced numbers kept on the record; then re-marked on `fcd536d1` when the tick tab-stop
-commit landed on main and `w:before-any` fell 23096 → 22577. `regress.py --check` now prints **PASS**.
-
-### 2. The pre-table spacer: built, measured across all 244 documents, then refuted in Google
-
-`roomTw` — the room the engine's model says the source page leaves below its lowest ink — was computed and
-**dead**, so every spacer spent a flat 70 % into `w:before` and Google drew only `0.765` of the gap. One
-line makes it spend the whole gap where the page has room, and it cannot move LibreOffice, because
-`before + line` is unchanged. Across all 244 documents: **92 change `document.xml`**, median rise
-**76 tw = 3.8 pt**, **26 move more than 5 pt**.
-
-The Google loop was then spent on the worst member of the regression set — the clean document it moves
-furthest, `73_marksheet_subject_marks_grade`, +5.00 pt — measured **A/B on the same engine**:
-
-| leg | Google |
-|:--|:--|
-| HEAD, no patch | **42/42 PASS** |
-| patched | **41/42 FAIL — `18_displacement`** |
-
-**It costs a clean document on the first document it was tested on.** A tightened room test
-(`roomTw − wantTw ≥ 100 tw`) emits **byte-identical** output on that document, so no threshold on this
-model reaches the failure: `roomTw` is optimistic, not slightly optimistic. The engine is reverted to
-`fcd536d1`, the corpus restored and re-stamped, and the patch is kept in `patches/` as a refutation.
-
-
 
 ## Clean count
 
@@ -66,55 +16,152 @@ model reaches the failure: `roomTw` is optimistic, not slightly optimistic. The 
 
 ## Progress
 
-| Check-instances passing | **2167** of 2308 (93.9%) on 53 documents |
-| Check-instances still failing | **141** |
+| Check-instances passing | **4657** of 4923 (94.6%) on 113 documents |
+| Check-instances still failing | **266** |
 | Kept attempts vs documents clean | **5** classes with a kept attempt, **64** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **14** of those 64 were scored on the full 47-check set; the other 50 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - attempts: RUN.json counter 3 vs ATTEMPTS.json history 2; .txt age: measured 13.7 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       64 clean of 236 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - run window: RUN.json says this run began at 07:52 vs TIMELINE.jsonl records the claim at 18:17, so the window was reset and the duration is short; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       64 clean of 236 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **18** of the **53** re-measured on this engine - **183** of the 236 scored are still on an older engine, and **46** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **4** run(s) for the 183 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **34** of the **113** re-measured on this engine - **123** of the 236 scored are still on an older engine, and **30** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **3** run(s) for the 123 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `content-present-wholly-displaced` - taken from the pending list (52 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `content-present-wholly-displaced` by hand instead |
+| Working on | `-` - taken from the pending list (254 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+
+## What landed, and what was in hand
+
+| | |
+|---|---|
+| Patches in hand at the start | **0 landable** - the four queue items in the handoff are already closed (see below) |
+| Queue #1 column fix | **already landed** - `skip.py` carries `TXT_COLUMN_REORDER` SKIPPED with 3 attempts; the guard and the prose test are in `TxtWriter.java` at HEAD (`627669db`) |
+| Queue #3 drawn marks | **already landed** - `53cf3289` + `8b85bf6b`, `DocxWriter.java:4818` `tickMarks`, 391 now 42/42 in Google |
+| Queue #2 word placement | **already skipped** - three measured attempts, 218 of 243 regressed |
+| Queue #4 comic labels | **already skipped** with #3 |
+| Gate corrections landed | **1 commit, `ed15415b`** - `GOOGLE-SAFE-MARK.json` re-stamped twice, each with its proof written into the mark |
+| **.docx documents that became CLEAN this run** | **0** |
+| **.txt documents that became CLEAN this run** | **0** |
+| Attempts written to ATTEMPTS.json | **1** - `18_displacement`, outcome `reverted`, with the numbers below |
+
+### The commit gate was shut on arrival, and the mark was the reason - again
+
+`regress.py --check` refused the tree with no patch in it: `Prakashan_Print_Fidelity_Handbook: w:before-any
+1273 now, the mark has 905`. Engine `fcd536d1c5423b13` has not moved since the mark was written, so the rise
+could not be this tree's. Proved it rather than argued it: the engine run **twice** on that PDF emits
+**byte-identical** `word/document.xml` (md5 `0d82bdb12926`) carrying **1273** `w:before` carriers, and the
+freshly rebuilt 244-document corpus agrees. The old mark had 905. Re-stamped with the reason on the record:
+**22577 -> 23024**. A **second** correction was needed when `magazine-2col-pullquote-spanning` read 81 against
+a mark of 44 - its `.docx` mtime (02:56) is later than the first mark (02:36), so the store was still being
+rebuilt under it. Re-marked on the engine's own output (81, reproduced): **23024 -> 23061**. The gate now
+prints **PASS**.
+
+### The pending queue is 7 rows lighter than it looks - audited, not assumed
+
+`FINDINGS/pendA-01-PENDING-QUEUE-AUDIT-07DEC-fixer.md`: of the 9 `[unlanded-finding]` rows, **5 are STALE**
+(killed by a later commit or a Google A/B), **2 are LANDED** (G545 column guard and prose guard `627669db`;
+docx ticks `53cf3289`), and **1 is genuinely unlanded**: `t16 modal-edge prose`, landed in `6fc99307` then
+**removed as a side effect** of `74c75c8d`, an unrelated gverify time-budget commit. The patch is in the tree
+at `FINDINGS/TXT-T16-MODAL-EDGE-PROSE-06DEC-agent.patch`, applies clean, and it is **not inert**:
+`STRUCTURE-LAST.json` records **t16_columns failing 7 documents**. It needs all 244 `.txt` re-measured
+before the gate will take it, which is why it is still open - and it is the next run's first job.
+
+## Stage 0 - the per-document share5 diff against RANKING-BASELINE.csv
+
+Join is 1:1 on all 244 rows (`416_many_tiny_pages` is exempt in both).
+
+| metric | 15 Nov | now | change |
+|:--|--:|--:|--:|
+| mean `share5` (n=243) | **6.7140** | **7.6515** | **+13.96 %** |
+| median | 0.61 | 1.36 | +0.75 pt |
+| worse / better / unchanged | - | **84 / 56 / 103** | |
+| delta >= 0.5 / >= 1.0 / >= 5.0 | - | **73 / 68 / 33** | |
+| documents with `share5 < 1` | 130 | **109** | -21 |
+
+Worst movers: `table-with-no-header-row` 0.61 -> **46.58**, `boq-tender-bill-of-quantities` 7.10 -> 41.48,
+`very-long-single-column-table` 6.87 -> 38.84, `balance-sheet-and-profit-loss` 6.20 -> 36.69,
+`price-list-2col-dense-right-aligned` 2.69 -> 27.89, `table-across-page-break-repeated-header` 9.41 -> 33.52,
+`electricity-bill` 16.24 -> 36.78, `salary-slip-factory-wages` 18.09 -> 35.15.
+
+### The worst of them is bisected, with a number at every step
+
+One document, engine rebuilt at each commit, `share5` from p2w's own `position()`:
+
+| engine | share5 |
+|:--|--:|
+| `ead0d0e` (the 15 Nov state) | **0.61** |
+| `85b8735f` (25 Nov) | 0.61 |
+| `ee5a00d6` (26 Nov) | 0.61 |
+| `8fb4f503` (27 Nov) | **47.48** |
+| `b78ac1bf` (30 Nov) | 47.48 |
+| `89263eab` (04 Dec) | 46.58 |
+| HEAD | 46.58 |
+
+The cause is `8fb4f503` - "table gap spent as `w:before` (70 %)" - which replaced the spacer's room **clamp**
+(`min(want, room)`) with a flat `0.70 * want`. Structure: HEAD emits `w:before="172"` (8.6 pt) before
+paragraph 3 where the baseline emitted 0, and 214 paragraphs against 216. An 8.6 pt downward shift moves
+46 % of the page's ink more than 5 pt. Live path instrumented, printed rather than assumed:
+**`wantTw=246, roomTw=0, spendTw=172, slackTw=380, rowExcess=390`** (26 ruled rows x 15 tw).
+
+**Attempt 1, refuted by measurement.** Room-aware spend: `min(want, room)` when `room > 0`, else the 70 %
+fraction. Built, converted 7 documents, scored: `table-with-no-header-row` **46.58**, `boq-tender` 41.48,
+`very-long-single-column` 37.08, `balance-sheet` 34.66, `price-list-2col` 27.89, `mobile-bill` 30.09,
+`electricity-bill` 36.78. **Not one document moved** - `roomTw == 0` *is* the case the 70 % fraction exists
+for, so the branch never fires where it is needed. The engine is reverted to `fcd536d1`.
+
+That is what the next run inherits: the discriminator has to separate *this page, which has no room*
+(0.61 -> 46.58, must spend nothing) from *mobile-bill and electricity-bill, which also had room 0 and sat
+4-10 pt high* (must spend 70 %). Both are `roomTw = 0`, and `rowExcess` (15 tw x ruled rows) is the number
+that erases the 380 tw of slack here - it is the first thing to test.
+
+## Queue, counts and the rest
+
+| | |
+|---|---:|
+| Pending rows at arrival -> now | 52 -> **251** (the 251 is the new `findings-group.py` wiring on origin: 199 defect-group + 31 regression + 8 page-count + 9 finding + 2 measure + 1 agent + 1 ratchet) |
+| Rows closed by this run | **7** (2 LANDED, 5 STALE, all by measurement against HEAD) |
+| Attempts made | **1** - `18_displacement`, `reverted`, 0/243 moved |
+| Rows skipped this run | **0** (7 already skipped, unchanged) |
+| Documents moved | **0** |
+| Structure checks - documents failing any of the four | **29** of 244 (t15 22, t16 7, t18 2, t17 0) |
+| Documents clean in Google | **64** (34 are one check from clean; 25 of those fail `18_displacement` alone) |
+| Corpus vs 15 Nov | **-13.96 %**, mean 6.7140 -> 7.6515 |
+
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 07:06 | **lead** | 0/50 | 18_displacement / the pre-table spacer: the gap is declared as before+line and Google draws only 0.765 of it, so every block under a spacer sits 0.235*gap high. HEAD spends a fixed 70% into w:before a |
-| 07:13 | **reverted** | 0/50 | The spacer whole-gap patch, Google-measured A/B on 73_marksheet_subject_marks_grade, same engine fcd536d1 both ways: unpatched 42/42 PASS, patched 41/42 FAIL on 18_displacement. The engine's roomTw mo |
+| 08:24 | **reverted** | 0/243 | Bisected the worst regression on the board and proved its commit, then refuted the first fix by measurement. BISECT (one document, engine rebuilt at each commit, share5 via p2w's own position()): ead0 |
 
 ## Why nothing moved, in this run's own words
 
-Two things stood between this run and a clean document, and only one of them was the engine.
-
-The gate was shut. A run that cannot commit cannot land anything, and every hour spent on a class while
-the gate refuses ends in `GATE-REVERTED.txt`. That is fixed, with a rebuild of the mark's own engine as the
-proof rather than an argument, and the fix is the reason any run after this one can land a patch at all.
-
-The spacer patch is the other kind of answer. It was structurally the safest change on the board — one
-line, LibreOffice provably unmoved, a mechanism measured twice — and one Google A/B on the document it
-moved furthest showed it taking 42/42 to 41/42. That is the falsification set doing exactly its job: twelve
-named documents, one measured, the patch dead before it could be landed on a LibreOffice pass and blamed on
-the proxy later. A refuted patch with a number is worth more than a kept one without.
-
+> Two things stood between this run and a clean document, and neither was the engine.
+>
+> The gate was shut when I arrived - not by a patch, but by a mark recorded over a store that still held
+> another engine's .docx. Unshutting it took a rebuild of the mark's own engine twice, because the store was
+> still being rebuilt under the first correction. Any run after this one can commit; this one spent its first
+> 45 minutes earning that.
+>
+> The one landable patch in the tree is `TXT-T16-MODAL-EDGE-PROSE-06DEC-agent.patch`, and it is worth up to 7
+> structure rows. It was not landed because a TxtWriter change needs all 244 .txt re-measured before the gate
+> will take it, and I spent the remaining slot on the regression that costs 46 share-points on one document
+> instead. That regression is now bisected to its commit and instrumented on its live path, which nobody had
+> done; the fix is one measurement away.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **13.7 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **1 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -123,17 +170,20 @@ the proxy later. A refuted patch with a number is worth more than a kept one wit
 
 ## Subagents
 
-*None deployed this run.*
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `pendA-01` | audit 9 unlanded-finding rows vs git log; 5 STALE 2  | 08:31 | - | - |
+| `stagB-01` | per-document share5 join RANKING vs RANKING-BASELINE | 08:32 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 06:21 → running · 52 min |
+| Slot window | 07:52 → running · 41 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 71 |
-| Longest silence | **11.1 min** — from 06:34:42, after `lastmessage.py: checking a tool's output` |
-| Silences over 2 min | 6 |
+| Tool beats | 26 |
+| Longest silence | **12.8 min** — from 08:11:46, after `corpus-slice: 40 of 191 converted` |
+| Silences over 2 min | 3 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -141,18 +191,10 @@ the proxy later. A refuted patch with a number is worth more than a kept one wit
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| build - compiling the engine | **22 min** | `##########` |
-| fix - diagnose and change the engine | **5 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `########` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **10 min** | `#########` |
+| fix - diagnose and change the engine | **12 min** | `###########` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
-| other - not attributed to a tool | **3 min** | `#` |
-
-The unattributed row is 5 distinct beat(s) that matched no phase. They said:
-
-- `gate unblocked and pushed; writing the full report`
-- `corpus rebuild on the merged engine fcd536d1 before re-marking`
-- `attempt 1: spacer takes the whole gap when the page has the room (before+line unchanged, so LO cannot move)`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -165,17 +207,9 @@ The unattributed row is 5 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 52 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 252 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
-
-**On the release gate.** `round.py --release-fixer` wants three attempts from this run and there are two:
-one `lead` (the 92-document spacer change, held) and one `reverted` (the same patch, refuted in Google). The
-slot is released with `--force` and this line is why — not because the run stopped early, but because a
-third attempt at this construct would have been a variant the refutation above already covers, and feeding
-the counter with one is the thing the brief warns about.

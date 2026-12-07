@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "id": "rc2A-01",
-   "class": "rc2",
-   "angle": "A",
-   "question": "find the exception behind error:rc2 on 600_reviewed_invoice_with_annotations and prove it with a before/after - found KeyError 'by' in verify_txt._src_row_count, one-key fix, 8/8 PASS restored",
-   "expected": "02:10",
-   "deployed": "02:41",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-05T02:41"
-  },
-  {
-   "id": "t13A-01",
-   "class": "t13",
-   "angle": "A",
-   "question": "fix t13_amount_columns on three documents with the page's own per-cell right edge - built a column-edge convergence patch, measured it, refuted it: clears t13 x2 and costs price-list t02 88->82",
-   "expected": "02:20",
-   "deployed": "02:41",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-05T02:41"
-  },
-  {
    "id": "t13 -01",
    "class": "t13 reflow patch: wrote and measured the TxtWriter reflow from the 05:18 description",
    "angle": "",
@@ -272,6 +250,28 @@
    "finding": "",
    "deployed_at": "2026-12-07T07:24",
    "landed_at": "2026-12-07T07:25"
+  },
+  {
+   "id": "pendA-01",
+   "class": "pending-queue-audit",
+   "angle": "A",
+   "question": "audit 9 unlanded-finding rows vs git log; 5 STALE 2 LANDED 1 genuinely unlanded (t16 prose guard removed by 74c75c8d)",
+   "expected": "08:20",
+   "deployed": "08:31",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-07T08:31"
+  },
+  {
+   "id": "stagB-01",
+   "class": "stage0-regression-diff",
+   "angle": "B",
+   "question": "per-document share5 join RANKING vs RANKING-BASELINE: 84 worse 56 better 103 same, mean 6.7140->7.6515",
+   "expected": "08:35",
+   "deployed": "08:32",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-07T08:32"
   }
  ],
  "context": "06 Dec 04:24 run: NO engine attempt, and that is the honest state - the gate refused every .docx commit and both refusals were instrument defects, closed this run. (1) GOOGLE-SAFE-MARK.json did not record which engine produced it; five w:before-any rises (policy-2col 69->130, legal-lineno-table-04 57->80, gst-invoice 34->38, delivery-challan 80->82, property-tax-receipt 115->117) were a corpus that still held the previous engine's documents - no engine commit since b27469b4, and the tree's engine emits 130 twice with a byte-identical document.xml. google_safe.py now writes engine_now() into the mark and --check prints ENGINE MOVED; mark re-stamped with that reason. (2) RANKING.csv was stamped 60d23885 = HEAD + the never-landed below-baseline charge patch; re-measured 243/243 on ebbffd9f, rank.py published, regress --stamp, measure_gate READY. Honest corpus vs 15 Nov: 84 worse (unchanged), 56 better (was 52), mean share5 7.6548->7.6515. NEXT RUN CAN LAND AN ENGINE CHANGE - that is the first time in two days. Do not re-measure the docx corpus unless the engine moves.",
@@ -377,17 +377,9 @@
    "plan": ""
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 52 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 252 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.",
  "next_class": "",
  "notes": [
-  {
-   "at": "02:25",
-   "text": "agent deployed: One-check clusters: 36 docs fail exactly one check; 18_displacement holds 25 store-wide and 16 on the current engine, the only cluster with a measured Google 42/42 (6 docs); 61_blank_not_filled needs only a re-collect; do not open 60 or 47 /  - "
-  },
-  {
-   "at": "02:25",
-   "text": "agent deployed: Txt regressions: all five rows measured; one guard TxtWriter.java:802 'if (col <= end) col = end + 1' produces the three t13 rows and is load-bearing, the fix needs per-cell right edges not a threshold; t12 is the widget /AP state text /  - "
-  },
   {
    "at": "02:40",
    "text": "attempt 5 on t02_position -> kept (4/244 moved)"
@@ -619,6 +611,14 @@
   {
    "at": "07:14",
    "text": "attempt 5 on content-present-wholly-displaced -> reverted (0/50 moved)"
+  },
+  {
+   "at": "08:31",
+   "text": "agent deployed: pending-queue-audit / A - audit 9 unlanded-finding rows vs git log; 5 STALE 2 LANDED 1 genuinely unlanded "
+  },
+  {
+   "at": "08:32",
+   "text": "agent deployed: stage0-regression-diff / B - per-document share5 join RANKING vs RANKING-BASELINE: 84 worse 56 better 103 sam"
   }
  ],
  "plan": "",
