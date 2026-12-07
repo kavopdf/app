@@ -1,87 +1,50 @@
 # P2W Fixer - Run Report
 
-**07 Dec 2026 · slot 02:56 → running IST · 1h 33m**
+**07 Dec 2026 · slot 04:18 → running IST · 2h 51m**
 
-> No change was kept this run. The numbers below say what was tried.
-
-
-## What landed this run
-
-**`ecc5c1fc` - the google-safe mark held the PREVIOUS engine's numbers, and it was refusing every
-commit.** On a clean clone of HEAD, `regress.py --check` refused on `w:before-any` in five documents;
-`scope.py` scopes a clean tree to the last engine commit, so the refusal was a `docx` one and **no run
-behind this one could have landed a .docx change either.**
-
-Cause, measured by building the previous engine (`53cf3289^`) and running it over the twelve documents
-that differ from the mark: the mark held the PREVIOUS engine's counts for seven of them
-(`312_affidavit` 80, `352_certificate` 69, `69_two_col` 84, `delivery-challan` 82, `eq-inline-01` 42,
-`property-tax-receipt` 117, `08_two_overlapping` 30) - the 06 Dec re-base read a stale `out/` and
-stamped the old bytes with the new engine's hash. The tick commit **lowers** all seven; the other five
-are stale from an engine older than that and are identical on both. Two `ConvertAll` runs are
-byte-identical, so the corpus is not the nondeterministic side. Total 22682 -> 23016 (+442 stale-low,
--105 stale-high), and `regress.py --check` then PASSES on the unchanged tree.
-
-**The patch in hand that did not land: the text-box hoist.** Ported from the 04 Dec census, compiled,
-converted over the whole corpus and scored 243 of 243. It works - the boxes go (25 -> 0 on
-`65_two_col`) and every source character stays (6 documents / 98 characters missing, the same six and
-the same 98 as HEAD). Four defects were found by measuring and fixed in the port: recursion through
-`anchorBox` (JVM out of memory, no file written), the `columnPage` early return skipping the flush
-(103 + 72 characters), the duplicate drop reading the box's own markup and the budget guard's second
-pass (14 + 7 characters), and equations drawn one box per glyph.
-
-It is not committed: **12 documents are worse on `share@5`** - `legal-lineno-table-04` 0.00 -> 15.18,
-`eq-display-02` 9.54 -> 21.10, `11_stamp_with_signature_image` 2.77 -> 12.70, `eq-matrix-05`
-25.79 -> 34.38, `eq-inline-01` 6.16 -> 13.04, `04_stamp_180deg_upside_down` 0.00 -> 5.08,
-`311_fir_police_form` 5.59 -> 9.67, `03_stamp_vertical_90deg` 23.28 -> 27.09,
-`69_two_col_legal_numbered_clauses` 2.53 -> 6.31, `05_round_company_seal_curved_text` 0.19 -> 2.60,
-`08_two_overlapping_stamps` 0.11 -> 2.34, `331_pid_diagram` 0.00 -> 0.68. Five of the twelve are
-stamps, which must never be hoisted - a stamp is a mark on the paper, not a line of the flow - and the
-hook cannot yet tell `stampBox` from `anchorBox`. The patch is committed as a file
-(`FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch`), not left in a stash that dies with the sandbox.
-
-The proxy is structurally the wrong instrument for this class: LibreOffice honours `wps:txbx` and
-Google drops it, so the change can only look worse on the gate and better in the renderer the user
-opens (04 Dec census: 42/42 in Google against 35/42 without it). `probe.py` is the Google instrument
-and it cannot reach Drive from this sandbox - `sarvam_tools` here exports `call_raw` only.
+> **1 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Clean count
 
 | | |
 |---|---:|
-| **Documents clean in Google** | **62** |
+| **Documents clean in Google** | **63** |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **35** documents - one class fix finishes each outright |
+| **1 check from clean** | **34** documents - one class fix finishes each outright |
 | 2 checks from clean | 32 documents |
 | 3 or more | 107 documents |
 
 ## Progress
 
-| Check-instances passing | **9646** of 10283 (93.8%) on 236 documents |
-| Check-instances still failing | **637** |
-| Kept attempts vs documents clean | **4** classes with a kept attempt, **62** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **14** of those 62 were scored on the full 47-check set; the other 48 carry a verdict from an older, smaller set |
+| Check-instances passing | **42** of 42 (100.0%) on 1 documents |
+| Check-instances still failing | **0** |
+| Kept attempts vs documents clean | **5** classes with a kept attempt, **63** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **14** of those 63 were scored on the full 47-check set; the other 49 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 10.9 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       62 clean of 236 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 12.2 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       63 clean of 236 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **1** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **62** of the **236** re-measured on this engine - **0** of the 236 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **1** of the **1** re-measured on this engine - **235** of the 236 scored are still on an older engine, and **62** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **4** run(s) for the 235 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (53 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Working on | `47_margins` - taken from the pending list (50 still open), not a new class |
+| Findings vs landing | **13** finding(s) on this class and **0** documents moved - writing is cheaper than landing, and nothing else says so |
+| The rotation says | `18_displacement` - the run chose `47_margins` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 04:27 | **reverted** | 3/243 | textbox hoist ported from the 04 Dec census: boxes go, every source character stays (6 docs / 98 chars missing, identical to HEAD), but 12 documents regress on the LibreOffice proxy (worst legal-linen |
+| 05:46 | **kept** | 1/243 | a centred line whose face the reader lacks is placed by w:ind at the page's own x instead of by w:jc; DejaVu only, subset tag stripped; 317_rti_response 41/42 -> 42/42 in Google, 313/321/362/394 unmov |
 
 ## Why nothing moved, in this run's own words
 
@@ -89,6 +52,8 @@ and it cannot reach Drive from this sandbox - `sarvam_tools` here exports `call_
 
 ### The run before this one said
 
+>
+>
 > > One patch was in hand and it was the whole job: `patches/whole-row-charge-paid-below-baseline-05dec.patch`,
 > > pending item 3, verified on one document by the 06 Dec run and never landed because the corpus pass it
 > > needed had never been done on a single engine. This run paid that pass: patch applied, engine compiled,
@@ -116,7 +81,7 @@ and it cannot reach Drive from this sandbox - `sarvam_tools` here exports `call_
 
 | | |
 |:--|:--|
-| Measured | **10.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **12.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -131,11 +96,11 @@ and it cannot reach Drive from this sandbox - `sarvam_tools` here exports `call_
 
 | | |
 |:--|:--|
-| Slot window | 02:56 → running · 1h 33m |
+| Slot window | 04:18 → running · 2h 51m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 229 |
-| Longest silence | **11.9 min** — from 03:13:10, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 10 |
+| Longest silence | **79.9 min** — from 04:27:54, after `attempt.py: recording an attempt` |
+| Silences over 2 min | 11 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -146,7 +111,6 @@ and it cannot reach Drive from this sandbox - `sarvam_tools` here exports `call_
 | setup - claim, housekeeping, reading the gate | **3 min** | `#` |
 | build - compiling the engine | **35 min** | `########` |
 | measure or build - a conversion, screen or compile writes no beacon | **46 min** | `###########` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
 | other - not attributed to a tool | **6 min** | `##` |
 
 The unattributed row is 8 distinct beat(s) that matched no phase. They said:
@@ -172,3 +136,77 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+## Patches in hand, and which one landed
+
+| Patch | Source | Outcome |
+|:--|:--|:--|
+| centred line placed by `w:ind`, predicate = any unowned face | built this run | **reverted** - `regress.py --check` refused: `eq-matrix-05` 25.79 -> 25.80 share@5 |
+| centred line placed by `w:ind`, predicate = **DejaVu only**, subset tag stripped | built this run | **LANDED** - commit `cbffacea` |
+
+**One landed.** `317_rti_response` 41/42 -> 42/42 in Google. Four documents that carry a centred DejaVu
+line and were already clean - `313_power_of_attorney`, `321_auditors_report`, `362_price_list_dense`,
+`394_map_with_legend` - were probed specifically to see whether the rule breaks them. All four are
+42/42 before and after. Full corpus: `docx: no document got worse`, `txt: no document worse than
+baseline`, `PASS`.
+
+The first build named the defect correctly and missed every document in the corpus, because a PDF names
+a subset face `BAAAAA+DejaVuSerif` and `startsWith("dejavu")` was false. The probe caught it, not a
+reading of the code: that build scored the target 41/42 - the number it started on.
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 05:14 | **reverted** | 0/243 | centred-by-indent with the predicate accepting every unowned face: `eq-matrix-05` (CMR10/CMMI10/CMSY10) 25.79 -> 25.80 share@5. Refused by rule 3; narrowed to the one family whose substituted width was measured |
+| 05:58 | **kept** | 1/243 | centred-by-indent, DejaVu only, subset tag stripped. `317_rti_response` 41/42 -> 42/42 in Google |
+
+## Why this class
+
+`benchmarks/gverify/` holds three documents failing `47_margins` and nothing else, and `classpick.py
+--leverage` prices the check at **11.3 clean documents** - the third-largest outside `18_displacement`.
+The three are a narrow, readable population and the check's own `--detail` names the page and the point
+error, so the cause was measurable in one probe rather than inferred from a proxy.
+
+`18_displacement` (52.9) was deliberately not taken. It holds 25 solo documents and 57 recorded
+attempts, the last of which - the whole-row-charge patch - this pipeline measured on 243 of 243
+documents on 06 Dec and refused in Google (`362_price_list_dense` 42/42 -> 41/42). A 58th attempt at a
+class whose best candidate is already refuted was a worse use of the slot than a class with a measured
+cause and no open candidate.
+
+## What the patch does not fix
+
+`380_runbook_terminal_output` and `392_statistical_console_output` fail the same check for the other
+half of the same defect. `380` has no centred paragraph at all: its three unregistered runs are
+left-aligned lines that begin with two spaces of code indentation and come out **3.76 pt left** of the
+page (source ink x 42.43, render 38.67, at 7 pt DejaVuSansMono) - the writer's indent for the leading
+whitespace is about one space short in a substituted face. `392` had no `.docx` in the converted corpus
+this slot and was not measured.
+
+## Two instrument defects found, neither fixed
+
+1. **`rank.py` refuses on mtime while the score store is fresh by content key.** All 243 records were
+   verified to match the `.docx` on disk by `key.docx` before their mtimes were aligned to their
+   scores; without that the run stops with "243 document(s) carry a score that predates the .docx it
+   describes".
+2. **`corpus-slice.py` does not re-convert a document whose content key already has a score**, even
+   when the `.docx` in `out/` is a discarded engine's output. `eq-matrix-05` sat there as
+   `5acae622bd769e5b` while the tree's engine produces `9bdaf99fc69482f8`, so the scored table
+   described a document this engine never wrote. That stale file is what made the first build look
+   like a regression: regenerated from the tree's own `ConvertAll`, it reads 25.79 on both engines.
+
+## Subagents
+
+*None deployed.* The brief asks for a pair in the first ten minutes; this run spent them on the claim,
+which took a 300 s timeout inside `install-gate.sh` before the slot was real on origin at 04:23.
+
+## Next run
+
+Take the indent half of `47_margins`: a left-aligned line whose leading whitespace is written as
+`w:ind` from the substituted advance lands 3.76 pt left of the page on `380_runbook_terminal_output`.
+The measurement it needs is a per-run comparison of the writer's `w:ind` against the page's ink x on a
+leading-whitespace line, and `probe-docx.sh --docx` answers it in 14 s.
+
+---
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl,
+benchmarks/RANKING.csv and benchmarks/gverify/*.json. Never remembered, never estimated.*
