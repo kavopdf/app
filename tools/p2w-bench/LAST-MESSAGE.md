@@ -105,7 +105,7 @@ and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
 
 # This run, in its own words
 
-**Nothing landed. Five builds were made, converted over the whole 244-document corpus and measured,
+**Run window 23:58 → 02:20 IST, 2 h 22 m. Nothing landed. Five builds were made, converted over the whole 244-document corpus and measured,
 and `regress.py --check` refused every one.** The numbers below are what was tried and what each
 build proved wrong.
 
@@ -147,7 +147,7 @@ discriminator exists in the writer.
 | Documents moved in the committed tree | **0** — the tree is byte-identical to `51bc7087` |
 | Documents that moved in the best build (build 2) | **45** improved for **190.0** share5 points |
 | `.docx` that became CLEAN this run | **0** |
-| `.txt` that became CLEAN this run | **0** (233 of 244 already clean) |
+| `.txt` that became CLEAN this run | **0** (226 of 244 already clean) |
 
 ## Structure
 
