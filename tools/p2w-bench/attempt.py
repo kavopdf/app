@@ -421,7 +421,19 @@ def add(args):
     #
     # The queue empty means everything is allowed again: that is the instruction, and a gate that
     # outlived the queue would block the new work the queue exists to reach.
-    if not getattr(args, "force", False):
+    # A KEPT ATTEMPT IS NOT A NEW ATTEMPT - IT IS THE RECORD OF WORK THAT ALREADY LANDED.
+    #
+    # Measured 07 Dec, report 39: the run landed fa45d2ba (the pitch rung refused on tables longer than
+    # ten rows), 25 documents better and 0 worse, and then could not record it. `attempt.py --class
+    # content-present-wholly-displaced --outcome kept` was refused with "PENDING FIRST - its attempts
+    # are spent", so the report printed "No change was kept this run", "Document-moves: 0 — 0
+    # attempt(s)" and "0 of 236 re-measured" while the corpus had in fact moved 25 documents. The
+    # ledger and the git log disagreed, and the ledger was wrong.
+    #
+    # The gate exists to stop a run spending attempts outside the queue. A `kept` is not an attempt
+    # being spent - it is the evidence that one already paid off, and refusing it makes every landed
+    # change invisible to the report, to the clean count and to the next run. So it is never gated.
+    if getattr(args, "outcome", "") != "kept" and not getattr(args, "force", False):
         _rows, _n = [], None
         try:
             _pj = __import__("subprocess").run(
