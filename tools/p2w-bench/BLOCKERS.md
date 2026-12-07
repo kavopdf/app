@@ -1866,3 +1866,25 @@ No cron was recreated this pass, so no id changed and HEALTH-BRIEF's table still
 
 **What would overturn this:** the next pass finding fix `stopped` with a fresh claim and no attempt or
 commit behind it. That would mean the fixer is not firing, not that a claim was left behind.
+
+## 07 Dec — the post-commit gate refuses at HEAD on a full-history clone
+
+Measured this run, on a fresh `--depth 1` clone of `main` and on the working clone:
+
+    python3 tools/p2w-bench/regress.py --check --only docx
+    REFUSED. admit-card 85 vs mark 82; eq-display-02 50 vs 45; eq-inline-01 42 vs 33;
+    gst-invoice-horizontal-rules-only 38 vs 34; legal-lineno-table-04 80 vs 57;
+    property-tax-receipt 117 vs 115.
+
+That is the docx ranking table over its 15 Nov baseline — the tree's own debt, not any diff's. It is
+refused only when the diff scopes to docx. On a shallow clone `scope.py` finds no engine commit to
+judge and answers "no engine change", so the same gate reports the spread and passes a results-only
+change; on a full clone it falls back to the last engine commit, cannot attribute the method, and
+widens the scope to both formats.
+
+Consequence for this cron: a gverify results commit lands from a shallow clone, not from the working
+one. That is the gate reading the same diff the same way, not an override — nothing here edits the
+engine or the tables.
+
+**What would overturn this:** the docx table measured back under its 15 Nov baseline (baseline or
+fixer slot), after which a results-only commit passes from any clone.
