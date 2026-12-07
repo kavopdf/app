@@ -252,3 +252,23 @@
 {"t": 1796626296.7027714, "ist": "12:21:36", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796626296.8901277, "ist": "12:21:36", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796626334.0738626, "ist": "12:22:14", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796625858.249177, "ist": "12:14:18", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796625909.0451853, "ist": "12:15:09", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796625911.3783593, "ist": "12:15:11", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796625913.8674445, "ist": "12:15:13", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796626044.0584714, "ist": "12:17:24", "ev": "beat", "d": "corpus-slice: 10 of 145 converted"}
+{"t": 1796626051.1466432, "ist": "12:17:31", "ev": "beat", "d": "corpus-slice: 20 of 145 converted"}
+{"t": 1796626076.9744055, "ist": "12:17:56", "ev": "beat", "d": "relay: slot claimed, reading pending list"}
+{"t": 1796626077.1651728, "ist": "12:17:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796626087.890993, "ist": "12:18:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796626098.6480355, "ist": "12:18:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796626109.9589381, "ist": "12:18:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796626674.8863466, "ist": "12:27:54", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796626681.203859, "ist": "12:28:01", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796626687.3876219, "ist": "12:28:07", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796626695.7477024, "ist": "12:28:15", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796626812.4537606, "ist": "12:30:12", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796626819.5792286, "ist": "12:30:19", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796626825.9573312, "ist": "12:30:25", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796626834.7544122, "ist": "12:30:34", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796626886.8077726, "ist": "12:31:26", "ev": "beat", "d": "pending.py: reading the pending gate"}

@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-07 08:58
+# Fixer report - 2026-12-07 12:16
 
 ```
 # P2W Fixer - Run Report
 
-**07 Dec 2026 · slot 08:58 → 10:21 IST · 1h 23m**
+**07 Dec 2026 · slot 12:16 → running IST · 2 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -37,10 +37,14 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (67 still open), not a new class |
+| Working on | `-` - taken from the pending list (66 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > The patch was in hand and it applied cleanly. It did not land because it costs two documents, and
 > that is a measurement, not a judgement.
@@ -69,7 +73,7 @@
 
 | | |
 |:--|:--|
-| Measured | **47 min ago** |
+| Measured | **2.7 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -78,20 +82,16 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `ExplA-01` | patch landing map: 131 .patch files triaged against  | 10:20 | - | - |
-| `ExplA-02` | regression suspect map: 88 engine commits since 14 N | 10:20 | - | - |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 08:58 → 10:21 · 1h 23m |
+| Slot window | 12:16 → running · 2 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 29 |
-| Longest silence | **23.6 min** — from 09:55:54, after `dead claim cleared by force release` |
-| Silences over 2 min | 4 |
+| Tool beats | 7 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -99,9 +99,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **8 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **22 min** | `###############` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `##############` |
+| build - compiling the engine | **0 min** | `########` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
