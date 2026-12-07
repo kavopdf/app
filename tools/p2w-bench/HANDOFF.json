@@ -381,10 +381,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "07:14",
-   "text": "attempt 11 on t13_amount_columns -> lead (0/244 moved)"
-  },
-  {
    "at": "07:50",
    "text": "agent deployed: 6FVPWECFTV83GVP9N314GQK4P5 / 46_text_crossing_rule - bus-timetable rule crossing"
   },
@@ -619,6 +615,10 @@
   {
    "at": "14:50",
    "text": "attempt 17 on 18_displacement -> reverted (0/8 moved)"
+  },
+  {
+   "at": "14:50",
+   "text": "attempt 18 on 18_displacement -> lead (0/1 moved)"
   }
  ],
  "plan": "",
