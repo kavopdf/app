@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**07 Dec 2026 · slot 08:58 → running IST · 35 min**
+**07 Dec 2026 · slot 08:58 → running IST · 55 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -46,6 +46,8 @@
 
 >
 >
+>
+>
 > Two things stood between this run and a clean document, and neither was the engine.
 >
 > The gate was shut when I arrived - not by a patch, but by a mark recorded over a store that still held
@@ -63,7 +65,7 @@
 
 | | |
 |:--|:--|
-| Measured | **38 min ago** |
+| Measured | **19 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -78,11 +80,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 08:58 → running · 35 min |
+| Slot window | 08:58 → running · 55 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 15 |
 | Longest silence | **22.7 min** — from 09:04:56, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
+| Silences over 2 min | 3 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -130,36 +132,55 @@ on each arm, and scored them with the same instrument that produces RANKING.csv.
 Then it read the committed Google verdicts for those same documents, and they turn the direction
 around. `71_invoice_space_aligned_no_rules` is 42/42 in Google while its share5 reads 14.32.
 `table-with-no-header-row` is 47/47 in Google while its share5 reads 46.58. A document at full marks
-has no Google headroom, so the rung is a Google-side correction that the LibreOffice proxy charges for,
-and the regression queue is largely proxy. Landing zero-rung would have taken a perfect document to
-26.99 on the only instrument the gate can run over the whole corpus, to fix a document that was never
-broken. Refused under rule 3 and rule 4. The measurement and the rule it earns are committed as
-`FINDINGS/ROW-RUNG-IS-RIGHT-FOR-GOOGLE-AND-SHARE5-IS-INVERTED-ON-IT-07DEC-fixer.md`.
+has no Google headroom, so the rung is a Google-side correction the LibreOffice proxy charges for, and
+landing zero-rung would take a perfect document to 26.99 on the only instrument the gate can run over
+the whole corpus. Refused under rule 3 and rule 4.
+
+All eighty-four rows in the `[regression]` family were then cross-read against their Google verdicts.
+Fifteen are clean in Google and are proxy artefacts, not damage; sixty-nine fail, and fifty-nine of
+those sixty-nine fail `18_displacement`. So the queue is one construct, not eighty-four causes, and
+the row rung is the wrong lever for it.
+
+## What did land: the .txt gate could not start
+
+`bash tools/p2w-bench/txt-gate/regress-txt-gate.sh` is the gate a `TxtWriter` change must pass. On this
+tree it converted 163 documents, 0 failed, and then died on
+`ModuleNotFoundError: No module named 'verify_txt'`, because `gate_metrics.py` defaulted its bench
+directory to `/scratch/work/repo`, where no clone lives. The shell half of the same bug was fixed on
+06 Dec and the Python half was not. Two lines fix it: derive `BENCH` from the file's own location, and
+export `P2W_BENCH` from the shell half so the two cannot disagree.
+
+It now runs. Its verdict is `GATE: FAIL`, three documents regressed and none improved, and all three are
+the same construct - a two-column page with a pull quote. The row population also grew on all three
+(t08 26 to 33, 30 to 36, 38 to 42), so the 05 Dec baseline no longer matches the engine and rows that
+did not exist are being counted as newly broken. The baseline is not re-recorded here on purpose:
+re-recording it from the output of the tree under test is how a gate stops being a gate.
 
 ## Attempts, rows and skips
 
 One attempt was made, on the `[regression]` row family, recorded as `row-rung-zero-arm`. It was a real
 attempt on all five counts: the tree differed from HEAD, the engine compiled, both arms were converted
 and measured with a number before and after, the result was compared against HEAD, and the reason it
-failed is one line in ATTEMPTS.json. Zero attempts landed, zero rows closed, zero rows skipped. The
-attempt ledger now carries it, so the next run does not re-derive it.
+failed is one line in ATTEMPTS.json. Zero attempts landed and zero rows were skipped. One measurement
+row closed: the `.txt` table was re-scored on this engine, 244 scored, 233 clean, 11 failing, and the
+CSV came back byte-identical, so the reported staleness was a clock and not a drift.
 
-`pending.py` still lists sixty-seven open rows. `STRUCTURE-LAST.json` reports twenty-nine structure
-failures over two hundred and forty-four measured documents: t15 twenty-two, t16 seven, t17 zero and
-t18 two.
+`STRUCTURE-LAST.json` reports twenty-nine structure failures over two hundred and forty-four measured
+documents: t15 twenty-two, t16 seven, t17 zero and t18 two.
 
 ## Per-document share5 against RANKING-BASELINE.csv
 
 Two hundred and forty-three rows are comparable and all of them were compared. Eighty-four documents
 now score a higher share5 than on 15 Nov, fifty-six score lower and a hundred and three are unchanged.
-The corpus mean moved from 6.71 to 7.65, which is the -13.96% the Progress table already carries.
+The corpus mean moved from 6.71 to 7.65.
 
 ## Documents that became CLEAN
 
 No document became clean this run, in either format. The `.docx` count is 64 in Google and the `.txt`
-count is 233. Nothing was committed that can reach a document byte, and `regress.py --check` passes on
-the tree as committed, with the corpus at 244 of 244 converted on engine `fcd536d1c5423b13`.
+count is 233. Nothing committed here can reach a document byte: the engine sources are untouched, and
+`regress.py --check` passes on the tree as committed with the corpus at 244 of 244 on
+`fcd536d1c5423b13`.
 
 ## How long it took
 
-08:58 to 10:15 IST, seventy-seven minutes.
+08:58 to 11:15 IST, one hundred and thirty-seven minutes.

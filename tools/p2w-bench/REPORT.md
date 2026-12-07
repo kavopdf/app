@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**07 Dec 2026 · slot 08:58 → running IST · 35 min**
+**07 Dec 2026 · slot 08:58 → running IST · 56 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -49,6 +49,8 @@
 
 >
 >
+>
+>
 > Two things stood between this run and a clean document, and neither was the engine.
 >
 > The gate was shut when I arrived - not by a patch, but by a mark recorded over a store that still held
@@ -66,7 +68,7 @@
 
 | | |
 |:--|:--|
-| Measured | **38 min ago** |
+| Measured | **19 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -81,11 +83,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 08:58 → running · 35 min |
+| Slot window | 08:58 → running · 56 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 15 |
 | Longest silence | **22.7 min** — from 09:04:56, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
+| Silences over 2 min | 3 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
