@@ -21,6 +21,14 @@ stale window passed at 11:43 IST. A run that beacons every few minutes did not b
 STEP 4 D and needs no `cron` tool. It is not a live run being robbed: the claim had been stale for
 twenty-eight minutes when this pass read it, and round.py would have handed it to the next run anyway.
 
+**And the pipeline freed it a minute before I did, which is recorded rather than smoothed over.** Commit
+c3169c51 "release: fixer frees the slot" landed at 06:43:01 UTC and set `fixer_started` to 0; this pass
+released the same stale claim at 06:44 from a clone that had not yet seen that commit. Both acted on the
+claim of 05:28:42 UTC and neither took a live slot, so nothing was lost - but the release this pass
+claims credit for was the second of the two, not the one that freed it. `status.py` now reads IDLE, "no
+fixer claim - the slot is free", and the stage is still `stopped` on 0 attempt(s) in 3 h because the
+next run has not claimed it yet.
+
 **What I could not do, and why that is a missing tool and not a decision.** The fault underneath is a
 zombie: the platform still lists that run as running, so the :50 fixer cron will not start while its
 own run is marked running. The pair design means the :10 relay can still take the slot, and it is the

@@ -1,54 +1,40 @@
-# P2W Watchdog - Run Report
+# Watchdog - run report
 
-**07 Dec 2026 · 09:13 IST**
-
-> Nothing is stopped.
-
-## Stages
-
+**The pipeline is not moving on fix.** health.py --stalled exits 1 on one row.
 
 | stage | state | progress | age |
-|:--|:--|--:|--:|
-| measure-google | moving | 179 of 244 | 0.1 h |
-| matrix | done | 244 of 244 (30 on the engine in the tree) | 0.3 h |
-| classify | waiting |  | 1.9 h |
-| fix | moving | 5 attempt(s) in 3 h | 0.3 h |
-| txt | moving | 233 clean, 11 failing | 0.1 h |
+|---|---|---|---|
+| measure-google | done | 244 of 244 | 2.4 h |
+| matrix | done | 244 of 244, 74 of them on the engine in the tree | 2.6 h |
+| classify | superseded | - | 2.3 h |
+| fix | stopped | 0 attempt(s) in 3 h | 2.0 h |
+| txt | moving | 233 clean, 11 failing | 3.2 h |
 
-## Trend
+Round: phase fix, round 1 of 3, with the class list still carrying open rows.
 
-| | 2026-12-06 | 2026-12-07 | |
-|:--|--:|--:|:--|
-| .docx open | 134 | **134** | no change |
-| .txt failing | 11 | **11** | no change |
-| Google measured | 236 | **236** | no change |
-| Google clean | 62 | **64** | +2 |
+## What stopped it
 
-## The round
+A fixer run claimed the slot, committed one config change, and then went silent: no beacon, no attempt,
+no release. The claim aged past the stale window, so round.py would have handed the slot to the next run
+anyway. status.py read LIKELY DEAD with 0 attempts and a zero attempt rate, which is a run not making
+attempts rather than a slow one.
 
-Phase fix - the fixer's turn - and the fix stage is moving with 5 attempt(s) in 3 h.
+## What I did about it
 
-## What this pass did
+Released the dead claim with round.py --release-fixer --force, which is STEP 4 D and needs no cron tool.
+A release commit from the pipeline itself landed one minute before mine, so mine was the second of two
+releases of the same stale claim - neither took a live slot. The slot is now free and status.py reads
+IDLE, so the next fixer run claims a clean slot with nothing to wait out.
 
-* Ran health.py and health.py --stalled: exit 0, nothing stopped.
-* Ran progress.py. Today's row already existed and disagreed with the live tables, so it was amended from them, and the amendment names what the row used to say.
-* Ran round.py --phase: fix. Nothing to reopen and no slot to release, so neither was forced.
-* No cron was recreated this pass, so no id changed and HEALTH-BRIEF's table still holds.
+## The trend, against the previous row
 
-## The two flat columns, said out loud
+docx open 134 -> 134, no change. txt failing 11 -> 11, no change. google 236 -> 236, no change. google
+clean 62 -> 64, two better. The .docx column has stood at 134 for three days with 0 attempts in the last
+3 h beside it, and that is written into BLOCKERS.md rather than left in the table.
 
-docx open 134 to 134 and txt failing 11 to 11, both unchanged from yesterday's row, recorded in BLOCKERS.md beside the fixer's 5 attempt(s) in 3 h. The docx column has been flat for three rows. It is not idle-flat: kept patches move per-class counts and the txt leg holds at 233 clean, so nothing was parked and no class was exhausted - no class was examined this pass.
+## What this pass cannot see
 
-## The tool this watchdog does not have
-
-This watchdog has no cron tool, so STEP 3 and STEP 4 A and B did not run and are not claimed to have run. The two things health.py cannot see are exactly the two I cannot read: a next_fire_at in the past, and a cron that is paused. The calls I would have made, in this order:
-
-cron(action="list")
-cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
-cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")
-
-Only if the fixer showed a run still running with ended_at null long after its last commit would the zombie branch apply, and only after checking that the relay had not taken the slot - the pair is the mechanism that survives one dead run. No cron was deleted or created.
-
-## What would overturn this
-
-The next pass finding fix stopped with a fresh claim and no attempt or commit behind it: that would mean the fixer is not firing, not that a claim was left behind.
+This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation, and nothing
+here claims otherwise. The run that died may still be listed running on the platform, which would stop
+its own cron from firing again; only the relay cron takes the slot in that case. The calls that would
+answer it - cron list, then cron runs on the fixer and the relay - are not available to this pass.
