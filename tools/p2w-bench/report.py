@@ -428,7 +428,20 @@ def self_check():
                 _lc = _tv
             elif _ev in ("release", "killed"):
                 _lr = _tv
-        if _rs and _lc and (_lr is None or _lc > _lr) and (_rs - _lc) > 600:
+        # A CLAIM FROM YESTERDAY IS NOT EVIDENCE ABOUT TODAY.
+        #
+        # Measured 07 Dec: this check compared today's RUN.json (07:52) against the newest claim in
+        # TIMELINE.jsonl (18:17, from the previous day) and reported "the window was reset and the
+        # duration is short". Nothing had been reset - a fresh clone simply has no claim event for
+        # today, so the newest one in the file is yesterday's. A difference of a day is not a reset;
+        # it is a different day. Only a claim on the same calendar day says anything about this window.
+        _same_day = False
+        try:
+            _same_day = (time.strftime("%Y-%m-%d", time.gmtime(_rs + 19800))
+                         == time.strftime("%Y-%m-%d", time.gmtime(_lc + 19800)))
+        except Exception:
+            _same_day = False
+        if _rs and _lc and _same_day and (_lr is None or _lc > _lr) and (_rs - _lc) > 600:
             out.append(("run window",
                         "RUN.json says this run began at %s" % time.strftime("%H:%M", time.gmtime(_rs + 19800)),
                         "TIMELINE.jsonl records the claim at %s, so the window was reset and the duration is short"
