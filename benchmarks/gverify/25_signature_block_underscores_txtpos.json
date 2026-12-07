@@ -1,147 +1,19 @@
 {
  "name": "25_signature_block_underscores_txtpos",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T01:31:48",
- "passed": 38,
- "total": 42,
- "failed": [
-  "04_chars_missing",
-  "18_displacement",
-  "45_char_accuracy",
-  "60_text_column_right_edge"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T14:20:36",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 42,
+   "chars": 261,
+   "drawings": 1,
+   "images": 2
+  }
  ],
- "displacement": {
-  "med_dy": -2.8,
-  "worst_dy": 17.4,
-  "med_dx": -0.1,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 37,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 37,
-    "n_out": 18,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 17.44,
-    "worst_over_tolerance": 6.17
-   }
-  ],
-  "n_out": 18,
-  "out_runs": [
-   {
-    "abs_pt": 17.44,
-    "dy": -17.44,
-    "size": 8.5,
-    "text": "Witness: K. Chinnasamy, No. 8, Surampatt"
-   },
-   {
-    "abs_pt": 17.43,
-    "dy": -17.43,
-    "size": 9.0,
-    "text": "______________________________"
-   },
-   {
-    "abs_pt": 17.27,
-    "dy": -17.27,
-    "size": 8.0,
-    "text": "Sri Lakshmi Fabrics  \u2022  Agreement SLF/AG"
-   },
-   {
-    "abs_pt": 17.27,
-    "dy": -17.27,
-    "size": 8.0,
-    "text": "Page 1"
-   },
-   {
-    "abs_pt": 15.54,
-    "dy": -15.54,
-    "size": 8.5,
-    "text": "Name: R. Sundaram"
-   },
-   {
-    "abs_pt": 15.54,
-    "dy": -15.54,
-    "size": 8.5,
-    "text": "Name: S. Prakash"
-   },
-   {
-    "abs_pt": 15.29,
-    "dy": -15.29,
-    "size": 8.5,
-    "text": "Date: 28-08-2025"
-   },
-   {
-    "abs_pt": 15.29,
-    "dy": -15.29,
-    "size": 8.5,
-    "text": "Date: 28-08-2025"
-   },
-   {
-    "abs_pt": 15.04,
-    "dy": -15.04,
-    "size": 8.5,
-    "text": "Place: Erode"
-   },
-   {
-    "abs_pt": 15.04,
-    "dy": -15.04,
-    "size": 8.5,
-    "text": "Place: Coimbatore"
-   },
-   {
-    "abs_pt": 11.54,
-    "dy": -11.54,
-    "size": 8.5,
-    "text": "Authorised Signatory"
-   },
-   {
-    "abs_pt": 11.54,
-    "dy": -11.54,
-    "size": 8.5,
-    "text": "Authorised Signatory"
-   },
-   {
-    "abs_pt": 4.29,
-    "dy": -4.29,
-    "size": 9.5,
-    "text": "Calendering and rolling"
-   },
-   {
-    "abs_pt": 4.29,
-    "dy": -4.29,
-    "size": 9.5,
-    "text": "0.95"
-   },
-   {
-    "abs_pt": 3.95,
-    "dy": -3.95,
-    "size": 9.5,
-    "text": "For SRI LAKSHMI FABRICS"
-   },
-   {
-    "abs_pt": 3.95,
-    "dy": -3.95,
-    "size": 9.5,
-    "text": "For KAVERI TEXTILES"
-   },
-   {
-    "abs_pt": 3.54,
-    "dy": -3.54,
-    "size": 9.5,
-    "text": "Stentering and finishing"
-   },
-   {
-    "abs_pt": 3.54,
-    "dy": -3.54,
-    "size": 9.5,
-    "text": "1.85"
-   }
-  ]
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796605064"
+ "export": "25_signature_block_underscores_txtpos.refused.pdf",
+ "engine": "7937e17cfa17d32a",
+ "checks": "410325-1796652055"
 }

@@ -1,21 +1,19 @@
 {
  "name": "313_power_of_attorney",
- "status": "ok",
- "rc": 0,
- "at": "2026-12-07T01:32:09",
- "passed": 42,
- "total": 42,
- "failed": [],
- "displacement": {
-  "med_dy": 1.2,
-  "worst_dy": 2.2,
-  "med_dx": -0.1,
-  "bad_pages": [],
-  "runs_matched": 30,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796605064"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T14:21:16",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 10,
+   "chars": 113,
+   "drawings": 1,
+   "images": 0
+  }
+ ],
+ "export": "313_power_of_attorney.refused.pdf",
+ "engine": "7937e17cfa17d32a",
+ "checks": "410325-1796652055"
 }

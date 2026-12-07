@@ -2,25 +2,208 @@
  "name": "20_numbered_list_separate_column_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-07T01:31:39",
- "passed": 38,
+ "at": "2026-12-07T14:20:34",
+ "passed": 36,
  "total": 42,
  "failed": [
   "04_chars_missing",
   "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
   "44_header_footer",
   "45_char_accuracy"
  ],
  "displacement": {
-  "med_dy": 0.5,
-  "worst_dy": 0.9,
+  "med_dy": 100.6,
+  "worst_dy": 214.5,
   "med_dx": 0.1,
-  "bad_pages": [],
+  "bad_pages": [
+   0
+  ],
   "runs_matched": 28,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
+  "pages": [
+   {
+    "page": 1,
+    "runs": 28,
+    "n_out": 28,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 214.46,
+    "worst_over_tolerance": 61.27
+   }
+  ],
+  "n_out": 28,
+  "out_runs": [
+   {
+    "abs_pt": 214.46,
+    "dy": 214.46,
+    "size": 10.0,
+    "text": "shall be referred to arbitration as prov"
+   },
+   {
+    "abs_pt": 203.62,
+    "dy": 203.62,
+    "size": 10.0,
+    "text": "All disputes arising out of this scheme "
+   },
+   {
+    "abs_pt": 192.76,
+    "dy": 192.76,
+    "size": 10.0,
+    "text": "payment of a fee of one hundred rupees a"
+   },
+   {
+    "abs_pt": 181.93,
+    "dy": 181.93,
+    "size": 10.0,
+    "text": "Nomination is mandatory at the time of o"
+   },
+   {
+    "abs_pt": 171.07,
+    "dy": 171.07,
+    "size": 10.0,
+    "text": "communicated to the depositor by registe"
+   },
+   {
+    "abs_pt": 160.23,
+    "dy": 160.23,
+    "size": 10.0,
+    "text": "The company reserves the right to alter "
+   },
+   {
+    "abs_pt": 149.37,
+    "dy": 149.37,
+    "size": 10.0,
+    "text": "subject to the production of the passboo"
+   },
+   {
+    "abs_pt": 138.53,
+    "dy": 138.53,
+    "size": 10.0,
+    "text": "Loan against deposit to the extent of se"
+   },
+   {
+    "abs_pt": 127.7,
+    "dy": 127.7,
+    "size": 10.0,
+    "text": "8."
+   },
+   {
+    "abs_pt": 127.67,
+    "dy": 127.67,
+    "size": 10.0,
+    "text": "closure before the said period shall att"
+   },
+   {
+    "abs_pt": 116.85,
+    "dy": 116.85,
+    "size": 10.0,
+    "text": "7."
+   },
+   {
+    "abs_pt": 116.83,
+    "dy": 116.83,
+    "size": 10.0,
+    "text": "The depositor may close the account afte"
+   },
+   {
+    "abs_pt": 106.0,
+    "dy": 106.0,
+    "size": 10.0,
+    "text": "6."
+   },
+   {
+    "abs_pt": 105.97,
+    "dy": 105.97,
+    "size": 10.0,
+    "text": "account may be classified as dormant at "
+   },
+   {
+    "abs_pt": 95.15,
+    "dy": 95.15,
+    "size": 10.0,
+    "text": "5."
+   },
+   {
+    "abs_pt": 95.13,
+    "dy": 95.13,
+    "size": 10.0,
+    "text": "Default in payment of three consecutive "
+   },
+   {
+    "abs_pt": 84.3,
+    "dy": 84.3,
+    "size": 10.0,
+    "text": "4."
+   },
+   {
+    "abs_pt": 84.27,
+    "dy": 84.27,
+    "size": 10.0,
+    "text": "instruction facility or through the NACH"
+   },
+   {
+    "abs_pt": 73.46,
+    "dy": 73.46,
+    "size": 10.0,
+    "text": "3."
+   },
+   {
+    "abs_pt": 73.44,
+    "dy": 73.44,
+    "size": 10.0,
+    "text": "A rebate of five rupees per instalment s"
+   },
+   {
+    "abs_pt": 62.61,
+    "dy": 62.61,
+    "size": 10.0,
+    "text": "2."
+   },
+   {
+    "abs_pt": 62.58,
+    "dy": 62.58,
+    "size": 10.0,
+    "text": "Instalments falling due on a holiday may"
+   },
+   {
+    "abs_pt": 51.76,
+    "dy": 51.76,
+    "size": 10.0,
+    "text": "1."
+   },
+   {
+    "abs_pt": 51.74,
+    "dy": 51.74,
+    "size": 10.0,
+    "text": "The depositor shall remit the monthly in"
+   },
+   {
+    "abs_pt": 41.23,
+    "dy": 41.23,
+    "size": 8.5,
+    "text": "Account opening form \u2014 Annexure II"
+   },
+   {
+    "abs_pt": 31.52,
+    "dy": 31.52,
+    "size": 11.0,
+    "text": "TERMS AND CONDITIONS OF THE RECURRING DE"
+   },
+   {
+    "abs_pt": 20.2,
+    "dy": 20.2,
+    "size": 8.0,
+    "text": "Registered Office: 4th Floor, Sona Tower"
+   },
+   {
+    "abs_pt": 10.71,
+    "dy": 10.71,
+    "size": 12.0,
+    "text": "SOUTH INDIA MUTUAL BENEFIT NIDHI LIMITED"
+   }
+  ]
  },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796605064"
+ "engine": "7937e17cfa17d32a",
+ "checks": "410325-1796652055"
 }

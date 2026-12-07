@@ -2,16 +2,17 @@
  "name": "601_fillable_admission_form",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-07T03:07:42",
- "passed": 39,
+ "at": "2026-12-07T14:23:04",
+ "passed": 38,
  "total": 42,
  "failed": [
   "18_displacement",
+  "23_line_pitch",
   "42_justification_edges",
   "51_field_values"
  ],
  "displacement": {
-  "med_dy": 25.9,
+  "med_dy": 122.8,
   "worst_dy": 238.3,
   "med_dx": -0.5,
   "bad_pages": [
@@ -26,7 +27,7 @@
     "budget": 2,
     "every_run_out": true,
     "worst_pt": 238.32,
-    "worst_over_tolerance": 52.96
+    "worst_over_tolerance": 75.36
    }
   ],
   "n_out": 23,
@@ -38,139 +39,139 @@
     "text": "General"
    },
    {
-    "abs_pt": 48.07,
-    "dy": 48.07,
-    "size": 9.0,
-    "text": "3"
-   },
-   {
-    "abs_pt": 26.55,
-    "dy": 26.55,
+    "abs_pt": 211.0,
+    "dy": 211.0,
     "size": 8.0,
     "text": "Signature of applicant"
    },
    {
-    "abs_pt": 26.55,
-    "dy": 26.55,
+    "abs_pt": 211.0,
+    "dy": 211.0,
     "size": 8.0,
     "text": "Date"
    },
    {
-    "abs_pt": 26.36,
-    "dy": 26.36,
-    "size": 8.0,
-    "text": "I declare that the information given abo"
-   },
-   {
-    "abs_pt": 26.36,
-    "dy": 26.36,
+    "abs_pt": 199.17,
+    "dy": 199.17,
     "size": 8.0,
     "text": "I understand that any false statement ma"
    },
    {
-    "abs_pt": 26.34,
-    "dy": 26.34,
+    "abs_pt": 190.53,
+    "dy": 190.53,
+    "size": 8.0,
+    "text": "I declare that the information given abo"
+   },
+   {
+    "abs_pt": 181.66,
+    "dy": 181.66,
     "size": 9.0,
     "text": "Declaration"
    },
    {
-    "abs_pt": 26.33,
-    "dy": 26.33,
-    "size": 8.0,
-    "text": "Transfer certificate"
+    "abs_pt": 175.57,
+    "dy": 175.57,
+    "size": 9.0,
+    "text": "3"
    },
    {
-    "abs_pt": 26.33,
-    "dy": 26.33,
+    "abs_pt": 172.13,
+    "dy": 172.13,
     "size": 8.0,
     "text": "Caste certificate (if applicable)"
    },
    {
-    "abs_pt": 26.27,
-    "dy": 26.27,
+    "abs_pt": 163.48,
+    "dy": 163.48,
+    "size": 8.0,
+    "text": "Transfer certificate"
+   },
+   {
+    "abs_pt": 153.77,
+    "dy": 153.77,
     "size": 8.0,
     "text": "Class XII marksheet"
    },
    {
-    "abs_pt": 26.06,
-    "dy": 26.06,
+    "abs_pt": 140.95,
+    "dy": 140.95,
     "size": 8.0,
     "text": "Class X marksheet"
    },
    {
-    "abs_pt": 25.92,
-    "dy": 25.92,
-    "size": 8.0,
-    "text": "Address for correspondence"
-   },
-   {
-    "abs_pt": 25.92,
-    "dy": 25.92,
+    "abs_pt": 129.17,
+    "dy": 129.17,
     "size": 8.0,
     "text": "Documents enclosed"
    },
    {
-    "abs_pt": 25.91,
-    "dy": 25.91,
-    "size": 8.0,
-    "text": "Father's / Guardian's name"
+    "abs_pt": 122.75,
+    "dy": 122.75,
+    "size": 9.0,
+    "text": "3"
    },
    {
-    "abs_pt": 25.91,
-    "dy": 25.91,
+    "abs_pt": 120.52,
+    "dy": 120.52,
     "size": 8.0,
-    "text": "Date of birth (DD/MM/YYYY)"
+    "text": "Address for correspondence"
    },
    {
-    "abs_pt": 25.91,
-    "dy": 25.91,
-    "size": 8.0,
-    "text": "Mobile number"
-   },
-   {
-    "abs_pt": 25.91,
-    "dy": 25.91,
-    "size": 8.0,
-    "text": "Email address"
-   },
-   {
-    "abs_pt": 25.91,
-    "dy": 25.91,
+    "abs_pt": 111.87,
+    "dy": 111.87,
     "size": 8.0,
     "text": "Category"
    },
    {
-    "abs_pt": 25.9,
-    "dy": 25.9,
+    "abs_pt": 103.23,
+    "dy": 103.23,
     "size": 8.0,
-    "text": "Academic Year 2026-27        Form No. __"
+    "text": "Email address"
    },
    {
-    "abs_pt": 25.9,
-    "dy": 25.9,
+    "abs_pt": 94.58,
+    "dy": 94.58,
+    "size": 8.0,
+    "text": "Mobile number"
+   },
+   {
+    "abs_pt": 85.93,
+    "dy": 85.93,
+    "size": 8.0,
+    "text": "Date of birth (DD/MM/YYYY)"
+   },
+   {
+    "abs_pt": 77.28,
+    "dy": 77.28,
+    "size": 8.0,
+    "text": "Father's / Guardian's name"
+   },
+   {
+    "abs_pt": 68.63,
+    "dy": 68.63,
     "size": 8.0,
     "text": "Full name of applicant"
    },
    {
-    "abs_pt": 25.88,
-    "dy": 25.88,
+    "abs_pt": 59.98,
+    "dy": 59.98,
+    "size": 8.0,
+    "text": "Academic Year 2026-27        Form No. __"
+   },
+   {
+    "abs_pt": 50.91,
+    "dy": 50.91,
     "size": 10.0,
     "text": "Sunrise Institute of Technology, Pune"
    },
    {
-    "abs_pt": 25.77,
-    "dy": 25.77,
+    "abs_pt": 39.0,
+    "dy": 39.0,
     "size": 15.0,
     "text": "ADMISSION FORM"
-   },
-   {
-    "abs_pt": 7.86,
-    "dy": 7.86,
-    "size": 9.0,
-    "text": "3"
    }
   ]
  },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796612313"
+ "engine": "7937e17cfa17d32a",
+ "checks": "410325-1796652055"
 }

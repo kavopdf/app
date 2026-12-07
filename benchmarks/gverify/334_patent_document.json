@@ -1,21 +1,19 @@
 {
  "name": "334_patent_document",
- "status": "ok",
- "rc": 0,
- "at": "2026-12-07T02:15:27",
- "passed": 42,
- "total": 42,
- "failed": [],
- "displacement": {
-  "med_dy": 0.8,
-  "worst_dy": 1.9,
-  "med_dx": -0.6,
-  "bad_pages": [],
-  "runs_matched": 32,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796608452"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T14:22:16",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 18,
+   "chars": 95,
+   "drawings": 1,
+   "images": 10
+  }
+ ],
+ "export": "334_patent_document.refused.pdf",
+ "engine": "7937e17cfa17d32a",
+ "checks": "410325-1796652055"
 }

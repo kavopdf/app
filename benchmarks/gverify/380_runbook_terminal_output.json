@@ -2,22 +2,158 @@
  "name": "380_runbook_terminal_output",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-07T02:16:57",
- "passed": 41,
+ "at": "2026-12-07T14:22:32",
+ "passed": 38,
  "total": 42,
  "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "25_invisible_text",
   "47_margins"
  ],
  "displacement": {
-  "med_dy": 0.5,
-  "worst_dy": 0.8,
+  "med_dy": 90.1,
+  "worst_dy": 168.8,
   "med_dx": -0.6,
-  "bad_pages": [],
+  "bad_pages": [
+   0
+  ],
   "runs_matched": 20,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
+  "pages": [
+   {
+    "page": 1,
+    "runs": 20,
+    "n_out": 20,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 168.8,
+    "worst_over_tolerance": 72.09
+   }
+  ],
+  "n_out": 20,
+  "out_runs": [
+   {
+    "abs_pt": 168.8,
+    "dy": 168.8,
+    "size": 8.0,
+    "text": "Escalation: if the batch fails again, pa"
+   },
+   {
+    "abs_pt": 156.44,
+    "dy": 156.44,
+    "size": 6.2,
+    "text": "2024-03-18T03:19:02+05:30 INFO  batch 7 "
+   },
+   {
+    "abs_pt": 149.49,
+    "dy": 149.49,
+    "size": 6.5,
+    "text": "$ systemctl restart wms-loader && tail -"
+   },
+   {
+    "abs_pt": 141.67,
+    "dy": 141.67,
+    "size": 8.5,
+    "text": "4. Restart the loader and verify"
+   },
+   {
+    "abs_pt": 132.31,
+    "dy": 132.31,
+    "size": 6.5,
+    "text": "-- expected: DELETE 1"
+   },
+   {
+    "abs_pt": 124.86,
+    "dy": 124.86,
+    "size": 6.5,
+    "text": "  WHERE pallet_id = 'PUN-044711' AND bat"
+   },
+   {
+    "abs_pt": 117.41,
+    "dy": 117.41,
+    "size": 6.5,
+    "text": "psql -h wms-db -U loader -d wms -c \"DELE"
+   },
+   {
+    "abs_pt": 109.59,
+    "dy": 109.59,
+    "size": 8.5,
+    "text": "3. Clear the conflicting rows"
+   },
+   {
+    "abs_pt": 100.34,
+    "dy": 100.34,
+    "size": 6.2,
+    "text": "2024-03-18T03:12:44+05:30 ERROR  batch 7"
+   },
+   {
+    "abs_pt": 93.5,
+    "dy": 93.5,
+    "size": 6.2,
+    "text": "2024-03-18T03:12:44+05:30 ERROR   DETAIL"
+   },
+   {
+    "abs_pt": 86.65,
+    "dy": 86.65,
+    "size": 6.2,
+    "text": "2024-03-18T03:12:44+05:30 ERROR duplicat"
+   },
+   {
+    "abs_pt": 79.81,
+    "dy": 79.81,
+    "size": 6.2,
+    "text": "2024-03-18T03:12:43+05:30 WARN  retry 1 "
+   },
+   {
+    "abs_pt": 72.97,
+    "dy": 72.97,
+    "size": 6.2,
+    "text": "2024-03-18T03:12:41+05:30 INFO  starting"
+   },
+   {
+    "abs_pt": 65.6,
+    "dy": 65.6,
+    "size": 8.5,
+    "text": "2. Inspect the last log lines"
+   },
+   {
+    "abs_pt": 56.14,
+    "dy": 56.14,
+    "size": 7.0,
+    "text": "  Process: 41207 ExecStart=/opt/wms/bin/"
+   },
+   {
+    "abs_pt": 48.13,
+    "dy": 48.13,
+    "size": 7.0,
+    "text": "  Active: failed (Result: exit-code) sin"
+   },
+   {
+    "abs_pt": 40.12,
+    "dy": 40.12,
+    "size": 7.0,
+    "text": "$ systemctl status wms-loader"
+   },
+   {
+    "abs_pt": 31.8,
+    "dy": 31.8,
+    "size": 8.5,
+    "text": "1. Check the loader status"
+   },
+   {
+    "abs_pt": 22.23,
+    "dy": 22.23,
+    "size": 7.5,
+    "text": "Service: wms-loader | Owner: Operations "
+   },
+   {
+    "abs_pt": 12.51,
+    "dy": 12.51,
+    "size": 13.0,
+    "text": "RUNBOOK: WMS BATCH RECOVERY"
+   }
+  ]
  },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796608452"
+ "engine": "7937e17cfa17d32a",
+ "checks": "410325-1796652055"
 }

@@ -2,17 +2,18 @@
  "name": "324_loan_amortisation_schedule",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-07T01:35:38",
- "passed": 44,
+ "at": "2026-12-07T14:22:11",
+ "passed": 43,
  "total": 47,
  "failed": [
   "18_displacement",
-  "27_text_off_page",
-  "59_shape_anchor"
+  "23_line_pitch",
+  "25_invisible_text",
+  "44_header_footer"
  ],
  "displacement": {
-  "med_dy": -2.7,
-  "worst_dy": 275.2,
+  "med_dy": 103.6,
+  "worst_dy": 717.6,
   "med_dx": 0.2,
   "bad_pages": [
    0,
@@ -28,311 +29,311 @@
    {
     "page": 1,
     "runs": 249,
-    "n_out": 187,
+    "n_out": 239,
     "budget": 13,
     "every_run_out": false,
-    "worst_pt": 169.91,
-    "worst_over_tolerance": 71.39
+    "worst_pt": 717.61,
+    "worst_over_tolerance": 301.52
    },
    {
     "page": 2,
     "runs": 249,
-    "n_out": 180,
+    "n_out": 239,
     "budget": 13,
     "every_run_out": false,
-    "worst_pt": 275.24,
-    "worst_over_tolerance": 115.65
+    "worst_pt": 703.02,
+    "worst_over_tolerance": 295.39
    },
    {
     "page": 3,
     "runs": 249,
-    "n_out": 180,
+    "n_out": 239,
     "budget": 13,
     "every_run_out": false,
-    "worst_pt": 275.24,
-    "worst_over_tolerance": 115.65
+    "worst_pt": 703.02,
+    "worst_over_tolerance": 295.39
    },
    {
     "page": 4,
     "runs": 249,
-    "n_out": 180,
+    "n_out": 239,
     "budget": 13,
     "every_run_out": false,
-    "worst_pt": 275.24,
-    "worst_over_tolerance": 115.65
+    "worst_pt": 703.02,
+    "worst_over_tolerance": 295.39
    },
    {
     "page": 5,
     "runs": 249,
-    "n_out": 180,
+    "n_out": 239,
     "budget": 13,
     "every_run_out": false,
-    "worst_pt": 275.24,
-    "worst_over_tolerance": 115.65
+    "worst_pt": 703.02,
+    "worst_over_tolerance": 295.39
    },
    {
     "page": 6,
     "runs": 249,
-    "n_out": 180,
+    "n_out": 239,
     "budget": 13,
     "every_run_out": false,
-    "worst_pt": 275.24,
-    "worst_over_tolerance": 115.65
+    "worst_pt": 703.02,
+    "worst_over_tolerance": 295.39
    },
    {
     "page": 7,
     "runs": 2,
-    "n_out": 2,
+    "n_out": 1,
     "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 11.28,
-    "worst_over_tolerance": 4.2
+    "every_run_out": false,
+    "worst_pt": 13.87,
+    "worst_over_tolerance": 5.28
    }
   ],
-  "n_out": 1089,
+  "n_out": 1435,
   "out_runs": [
    {
-    "abs_pt": 275.24,
-    "dy": -275.24,
+    "abs_pt": 717.61,
+    "dy": 717.61,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 275.24,
-    "dy": -275.24,
+    "abs_pt": 703.02,
+    "dy": 703.02,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 275.24,
-    "dy": -275.24,
+    "abs_pt": 703.02,
+    "dy": 703.02,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 275.24,
-    "dy": -275.24,
+    "abs_pt": 703.02,
+    "dy": 703.02,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 275.24,
-    "dy": -275.24,
+    "abs_pt": 703.02,
+    "dy": 703.02,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 169.91,
-    "dy": 169.91,
+    "abs_pt": 703.02,
+    "dy": 703.02,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 687.41,
+    "dy": 687.41,
     "size": 6.8,
-    "text": "Month"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 672.82,
+    "dy": 672.82,
     "size": 6.8,
-    "text": "Opening balance"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 672.82,
+    "dy": 672.82,
     "size": 6.8,
-    "text": "Interest"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 672.82,
+    "dy": 672.82,
     "size": 6.8,
-    "text": "Principal"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 672.82,
+    "dy": 672.82,
     "size": 6.8,
-    "text": "EMI"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 672.82,
+    "dy": 672.82,
     "size": 6.8,
-    "text": "Closing balance"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 657.21,
+    "dy": 657.21,
     "size": 6.8,
-    "text": "Month"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 629.62,
+    "dy": 629.62,
     "size": 6.8,
-    "text": "Opening balance"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 629.62,
+    "dy": 629.62,
     "size": 6.8,
-    "text": "Interest"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 629.62,
+    "dy": 629.62,
     "size": 6.8,
-    "text": "Principal"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 629.62,
+    "dy": 629.62,
     "size": 6.8,
-    "text": "EMI"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 629.62,
+    "dy": 629.62,
     "size": 6.8,
-    "text": "Closing balance"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 614.01,
+    "dy": 614.01,
     "size": 6.8,
-    "text": "Month"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 560.42,
+    "dy": 560.42,
     "size": 6.8,
-    "text": "Opening balance"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 560.42,
+    "dy": 560.42,
     "size": 6.8,
-    "text": "Interest"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 560.42,
+    "dy": 560.42,
     "size": 6.8,
-    "text": "Principal"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 560.42,
+    "dy": 560.42,
     "size": 6.8,
-    "text": "EMI"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 560.42,
+    "dy": 560.42,
     "size": 6.8,
-    "text": "Closing balance"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 544.81,
+    "dy": 544.81,
     "size": 6.8,
-    "text": "Month"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 491.22,
+    "dy": 491.22,
     "size": 6.8,
-    "text": "Opening balance"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 491.22,
+    "dy": 491.22,
     "size": 6.8,
-    "text": "Interest"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 491.22,
+    "dy": 491.22,
     "size": 6.8,
-    "text": "Principal"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 491.22,
+    "dy": 491.22,
     "size": 6.8,
-    "text": "EMI"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 491.22,
+    "dy": 491.22,
     "size": 6.8,
-    "text": "Closing balance"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 475.61,
+    "dy": 475.61,
     "size": 6.8,
-    "text": "Month"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 422.02,
+    "dy": 422.02,
     "size": 6.8,
-    "text": "Opening balance"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 422.02,
+    "dy": 422.02,
     "size": 6.8,
-    "text": "Interest"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 422.02,
+    "dy": 422.02,
     "size": 6.8,
-    "text": "Principal"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 422.02,
+    "dy": 422.02,
     "size": 6.8,
-    "text": "EMI"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": -15.74,
+    "abs_pt": 422.02,
+    "dy": 422.02,
     "size": 6.8,
-    "text": "Closing balance"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.24,
-    "dy": -15.24,
+    "abs_pt": 406.41,
+    "dy": 406.41,
     "size": 6.8,
-    "text": "41"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.24,
-    "dy": -15.24,
+    "abs_pt": 352.82,
+    "dy": 352.82,
     "size": 6.8,
-    "text": "4,164,306.09"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.24,
-    "dy": -15.24,
+    "abs_pt": 352.82,
+    "dy": 352.82,
     "size": 6.8,
-    "text": "28,976.63"
+    "text": "38,620.00"
    },
    {
-    "abs_pt": 15.24,
-    "dy": -15.24,
+    "abs_pt": 352.82,
+    "dy": 352.82,
     "size": 6.8,
-    "text": "9,643.37"
+    "text": "38,620.00"
    }
   ]
  },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796605064"
+ "engine": "7937e17cfa17d32a",
+ "checks": "410325-1796652055"
 }

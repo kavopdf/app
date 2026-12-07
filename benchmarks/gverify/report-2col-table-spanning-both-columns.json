@@ -1,34 +1,19 @@
 {
  "name": "report-2col-table-spanning-both-columns",
- "status": "ok",
- "rc": 0,
- "at": "2026-12-07T03:08:21",
- "passed": 47,
- "total": 47,
- "failed": [],
- "displacement": {
-  "med_dy": 1.4,
-  "worst_dy": 2.7,
-  "med_dx": -0.1,
-  "bad_pages": [],
-  "runs_matched": 90,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": [
-   {
-    "abs_pt": 2.71,
-    "dy": 2.71,
-    "size": 7.0,
-    "text": "1"
-   },
-   {
-    "abs_pt": 2.71,
-    "dy": 2.71,
-    "size": 7.0,
-    "text": "Deccan Precision Works LLP  \u00b7  Internal"
-   }
-  ]
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796612313"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T14:23:37",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 73,
+   "chars": 304,
+   "drawings": 1,
+   "images": 2
+  }
+ ],
+ "export": "report-2col-table-spanning-both-columns.refused.pdf",
+ "engine": "7937e17cfa17d32a",
+ "checks": "410325-1796652055"
 }

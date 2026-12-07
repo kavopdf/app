@@ -2,30 +2,72 @@
  "name": "magazine-2col-pullquote-spanning",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-07T03:08:09",
- "passed": 33,
+ "at": "2026-12-07T14:23:31",
+ "passed": 34,
  "total": 42,
  "failed": [
   "04_chars_missing",
   "10_font_sizes",
   "13_text_colours",
   "17_matched_runs",
-  "43_within_10pt_x",
+  "18_displacement",
   "44_header_footer",
   "45_char_accuracy",
-  "47_margins",
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 1.2,
-  "worst_dy": 2.2,
+  "med_dy": 64.9,
+  "worst_dy": 89.4,
   "med_dx": -0.7,
-  "bad_pages": [],
-  "runs_matched": 17,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 5,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 5,
+    "n_out": 5,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 89.45,
+    "worst_over_tolerance": 35.5
+   }
+  ],
+  "n_out": 5,
+  "out_runs": [
+   {
+    "abs_pt": 89.45,
+    "dy": 89.45,
+    "size": 7.2,
+    "text": "Words by MEERA NAIR   \u00b7   Photographs by"
+   },
+   {
+    "abs_pt": 81.05,
+    "dy": 81.05,
+    "size": 11.0,
+    "text": "Six days, two passes, and a valley that "
+   },
+   {
+    "abs_pt": 64.94,
+    "dy": 64.94,
+    "size": 30.0,
+    "text": "The slow road to Spiti"
+   },
+   {
+    "abs_pt": 36.05,
+    "dy": 36.05,
+    "size": 7.4,
+    "text": "THE LONG WAY ROUND"
+   },
+   {
+    "abs_pt": 18.11,
+    "dy": 18.11,
+    "size": 20.0,
+    "text": "WANDER"
+   }
+  ]
  },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796612313"
+ "engine": "7937e17cfa17d32a",
+ "checks": "410325-1796652055"
 }
