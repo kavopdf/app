@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-07 08:58
+# Fixer report - 2026-12-07 10:58
 
 ```
 # P2W Fixer - Run Report
 
-**07 Dec 2026 · slot 08:58 → 12:13 IST · 3h 15m**
+**07 Dec 2026 · slot 10:58 → running IST · 1h 51m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -37,21 +37,65 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (63 still open), not a new class |
+| Working on | `-` - taken from the pending list (64 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
 
-> The patch was in hand, was Google-measured at 47/47 on its own document, and did not apply: `89263eab`
-> landed the same lever five days after it was written, so its control arm no longer exists in the tree.
-> Re-implemented against HEAD it costs `very-long-single-column-table` 2.30 share5 (38.84 -> 41.14,
-> exactly the pre-`89263eab` value), and the narrow form that keeps the forward walk is inert on all four
-> documents it was measured on. Both arms were dropped and the tree was returned to HEAD.
+> Three patches were in hand, all three applied cleanly, all three were built and measured, and all
+> three were reverted. This is the run's own account of why.
+>
+> **The patch inventory is not a queue of work, it is a museum.** 210 `.patch` files sit in the tree;
+> 56 still apply to HEAD, and a full audit this run (one sub-agent, every hunk's pre-image matched
+> against the live source) found 6 with a live claim, 55 already refuted in writing, 130 stale, 19 that
+> apply but carry no measurement. The first patch the audit called landable —
+> `patches/whole-row-charge-paid-below-baseline-05dec.patch`, 8 documents improved and 0 worse on its
+> own 12-document sample — turned out to be refuted by its own sibling finding,
+> `FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md`: both arms built and measured in
+> Google, one document fixed, one broken, net zero and a regression. The number in the patch file is
+> real and it is a LibreOffice number; the Google number beside it is the one that decides.
+>
+> **Attempt 1 — `TXT_INDIC-CLUSTER-SPLIT-ATTEMPT2`.** The strongest evidence of the three: the `.txt`
+> gate had already passed on all 244 documents, 1 improved and 0 worse. What was missing was the
+> `.docx` leg. Built it, converted the whole corpus, and a content hash (zip entries, not bytes — the
+> zip clock makes bytes useless) said the change moves exactly 3 of 244 documents. That is a cheap
+> question answered cheaply: screen those three. `script-malayalam-06` 6.54 → 5.34, better.
+> `script-telugu-03` unchanged. `script-tamil-01` 4.04 → 5.24, worse by 1.20. The one document the
+> patch was aimed at is the one it damages. Reverted.
+>
+> **Attempt 2 — `29NOV-PA-FIT-RESERVE`.** The best-evidenced patch in the tree: measured through Drive
+> on 29 Nov, two page-count refusals become verdicts, both confirmed in Google and invisible in
+> LibreOffice. Built it; the content hash said 7 documents move. Screened all 7. Five unchanged, none
+> better, and two much worse — `350_question_paper` 0.11 → 83.51, `itr-computation-with-slab-table`
+> 38.48 → 46.64. The same document whose page count the patch fixes is the document it destroys: the
+> fit reserve now reaches the squeeze, and squeezing a page that LibreOffice was laying correctly costs
+> 83 points. Reverted.
+>
+> **Attempt 3 — `47-margins-cell-border-inset`.** The only patch whose defect is a real page-space
+> number: every digit on `404_sudoku_grid` 2.1 pt right of where the page drew it, because the writer
+> adds a border rule on top of the cell's own inset and a renderer charges both. Built it and checked
+> the emitted XML: `w:ind w:left` 318 → 278 twips on all 30 digits, exactly the 2 pt border. The patch
+> fires. LibreOffice's score for that document did not move by a single point. That is the finding: the
+> defect is Google-side and the proxy is blind to it, so the change is unverifiable with the instrument
+> this slot has. I could not reach a Drive measurement for it here. Not landed, because "no measurement"
+> is not "no regression".
+>
+> **What the three attempts together proved.** Every surviving patch in this tree is one of two things:
+> already refuted in Google, or aimed at a construct LibreOffice cannot see. The second kind is not a
+> patch problem, it is an instrument problem — and the instrument is what has to move before that
+> family of patches can ever be judged. Two of the three attempts also show the same shape: the patch
+> helps the document it was designed for and hurts the same document through a different check. That is
+> not bad luck three times; it is what a per-document calibration applied corpus-wide looks like, and
+> it is the same conclusion the previous run reached from `0001-rung-only-when-it-moves`.
+>
+> **What was actually done, that is not a patch.** The engine was built from a cold pod (JDK fetched,
+> 41 s compile), the corpus was converted and re-verified at 244/244 valid `.docx` with zero truncated
+> outputs, the full-corpus regression gate was run and PASSES at HEAD, and three attempts were recorded
+> in the ledger with their before-and-after numbers. No document became clean, and no number in the
+> tables moved, because nothing landed.
 
 ### The run before this one said
 
->
->
 > The patch was in hand and it applied cleanly. It did not land because it costs two documents, and
 > that is a measurement, not a judgement.
 >
@@ -75,13 +119,13 @@
 > What would land it: a Google verdict on those two documents (gverify.py --lo), because both are
 > LibreOffice rises with no Google measurement behind them, and Google is the truth.
 
-Accounts share 11% of their significant words - a different account (the cut is 50%).
+Accounts share 13% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **3.1 h ago** |
+| Measured | **3.3 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -90,20 +134,17 @@ Accounts share 11% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `ExplA-01` | patch landing map: 131 .patch files triaged against  | 10:20 | - | - |
-| `ExplA-02` | regression suspect map: 88 engine commits since 14 N | 10:20 | - | - |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 08:58 → 12:13 · 3h 15m |
+| Slot window | 10:58 → running · 1h 51m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 33 |
-| Longest silence | **110.2 min** — from 10:22:39, after `lastmessage.py: checking a tool's output` |
-| Silences over 2 min | 5 |
+| Tool beats | 32 |
+| Longest silence | **37.3 min** — from 12:10:16, after `corpus-slice: 90 of 90 converted` |
+| Silences over 2 min | 6 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -111,9 +152,10 @@ Accounts share 11% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| build - compiling the engine | **8 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **2h 12m** | `####################` |
+| build - compiling the engine | **8 min** | `##` |
+| fix - diagnose and change the engine | **37 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 00m** | `############` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -126,7 +168,7 @@ Accounts share 11% of their significant words - a different account (the cut is 
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 65 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 67 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

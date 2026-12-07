@@ -278,3 +278,43 @@
 {"t": 1796627352.7856824, "ist": "12:39:12", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796627355.6241734, "ist": "12:39:15", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796627368.1628284, "ist": "12:39:28", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796621460.501046, "ist": "11:01:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796621474.6310499, "ist": "11:01:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796622098.4825656, "ist": "11:11:38", "ev": "beat", "d": "build ok, testing whole-row-charge patch"}
+{"t": 1796622401.88126, "ist": "11:16:41", "ev": "beat", "d": "auditing patch inventory; whole-row-charge refuted, testing indic cluster-split"}
+{"t": 1796624110.261906, "ist": "11:45:10", "ev": "beat", "d": "p2w.py: scoring script-tamil-01 (2 in this pass)"}
+{"t": 1796624938.88213, "ist": "11:58:58", "ev": "beat", "d": "p2w.py: scoring itr-computation-with-slab-ta (2 in this pass)"}
+{"t": 1796624943.9685328, "ist": "11:59:03", "ev": "beat", "d": "p2w.py: scoring table-inside-two-column-page (4 in this pass)"}
+{"t": 1796624965.9004064, "ist": "11:59:25", "ev": "beat", "d": "p2w.py: scoring Account_Opening_Form_Fillabl (6 in this pass)"}
+{"t": 1796625109.8319883, "ist": "12:01:49", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796625226.142431, "ist": "12:03:46", "ev": "beat", "d": "corpus-slice: 10 of 201 converted"}
+{"t": 1796625229.2588086, "ist": "12:03:49", "ev": "beat", "d": "corpus-slice: 20 of 201 converted"}
+{"t": 1796625270.9503787, "ist": "12:04:30", "ev": "beat", "d": "corpus-slice: 30 of 201 converted"}
+{"t": 1796625279.5432777, "ist": "12:04:39", "ev": "beat", "d": "corpus-slice: 40 of 201 converted"}
+{"t": 1796625324.2413778, "ist": "12:05:24", "ev": "beat", "d": "corpus-slice: 50 of 201 converted"}
+{"t": 1796625403.7309542, "ist": "12:06:43", "ev": "beat", "d": "corpus-slice: 60 of 201 converted"}
+{"t": 1796625405.7477977, "ist": "12:06:45", "ev": "beat", "d": "corpus-slice: 70 of 201 converted"}
+{"t": 1796625408.0542667, "ist": "12:06:48", "ev": "beat", "d": "corpus-slice: 80 of 201 converted"}
+{"t": 1796625410.1465504, "ist": "12:06:50", "ev": "beat", "d": "corpus-slice: 90 of 201 converted"}
+{"t": 1796625439.0456245, "ist": "12:07:19", "ev": "beat", "d": "corpus-slice: 100 of 201 converted"}
+{"t": 1796625441.6416187, "ist": "12:07:21", "ev": "beat", "d": "corpus-slice: 110 of 201 converted"}
+{"t": 1796625496.5331235, "ist": "12:08:16", "ev": "beat", "d": "corpus-slice: 10 of 90 converted"}
+{"t": 1796625545.5419073, "ist": "12:09:05", "ev": "beat", "d": "corpus-slice: 20 of 90 converted"}
+{"t": 1796625547.2478495, "ist": "12:09:07", "ev": "beat", "d": "corpus-slice: 30 of 90 converted"}
+{"t": 1796625582.6478777, "ist": "12:09:42", "ev": "beat", "d": "corpus-slice: 40 of 90 converted"}
+{"t": 1796625585.2370222, "ist": "12:09:45", "ev": "beat", "d": "corpus-slice: 50 of 90 converted"}
+{"t": 1796625598.2330444, "ist": "12:09:58", "ev": "beat", "d": "corpus-slice: 60 of 90 converted"}
+{"t": 1796625612.7436478, "ist": "12:10:12", "ev": "beat", "d": "corpus-slice: 70 of 90 converted"}
+{"t": 1796625616.5955634, "ist": "12:10:16", "ev": "beat", "d": "corpus-slice: 80 of 90 converted"}
+{"t": 1796625616.769883, "ist": "12:10:16", "ev": "beat", "d": "corpus-slice: 90 of 90 converted"}
+{"t": 1796627855.732169, "ist": "12:47:35", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796627859.5548093, "ist": "12:47:39", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796627860.0776286, "ist": "12:47:40", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796627937.958334, "ist": "12:48:57", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796627954.1113899, "ist": "12:49:14", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796627978.0540917, "ist": "12:49:38", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796627993.5446868, "ist": "12:49:53", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796627996.9162564, "ist": "12:49:56", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796628015.8728306, "ist": "12:50:15", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796628041.079022, "ist": "12:50:41", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796628060.5998752, "ist": "12:51:00", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

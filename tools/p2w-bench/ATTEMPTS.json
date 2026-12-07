@@ -296,6 +296,11 @@
   "status": "PARKED",
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
+ "29NOV-PA-FIT-RESERVE": {
+  "attempts": 1,
+  "last_attempt": "2026-12-07T06:40Z",
+  "state": "open"
+ },
  "391_survey_questionnaire_grid": {
   "attempts": 2,
   "first_seen": null,
@@ -350,6 +355,11 @@
   ],
   "requeues": 0,
   "status": "OPEN"
+ },
+ "47-margins-cell-border-inset": {
+  "attempts": 1,
+  "last_attempt": "2026-12-07T07:17Z",
+  "state": "open"
  },
  "47_margins": {
   "attempts": 2,
@@ -585,8 +595,8 @@
   "last_outcome": "kept"
  },
  "TXT_INDIC_CLUSTER_SPLIT": {
-  "attempts": 1,
-  "last_attempt": "2026-12-06T07:23Z",
+  "attempts": 2,
+  "last_attempt": "2026-12-07T06:15Z",
   "state": "open"
  },
  "TXT_PAGE_WIDTH": {
