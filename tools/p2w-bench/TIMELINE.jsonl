@@ -1514,3 +1514,11 @@
 {"t": 1796673298.7514756, "ist": "01:24:58", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796673299.1506858, "ist": "01:24:59", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796673299.728205, "ist": "01:24:59", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796674794.6382985, "ist": "01:49:54", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796674799.1799135, "ist": "01:49:59", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796674801.1073244, "ist": "01:50:01", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796674803.6539826, "ist": "01:50:03", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796674828.8778048, "ist": "01:50:28", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796674838.679559, "ist": "01:50:38", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796674846.8776052, "ist": "01:50:46", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796674856.8726964, "ist": "01:50:56", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

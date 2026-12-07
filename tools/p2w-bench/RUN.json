@@ -2,14 +2,14 @@
  "agents": [
   "regrA-02"
  ],
- "attempts": 1,
- "class": "360_restaurant_menu",
+ "attempts": 0,
+ "class": "regression:price-list-2col-dense-right-aligned",
  "docs_improved": 0,
- "ended": "00:24",
- "ended_ts": 1796669653.1514807,
+ "ended": "01:50",
+ "ended_ts": 1796674807.7386434,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "22:20",
- "started_ts": 1796662243.590513
+ "started": "01:18",
+ "started_ts": 1796672928.7781558
 }
