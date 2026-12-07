@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**07 Dec 2026 · slot 13:57 → running IST · 50 min**
+**07 Dec 2026 · slot 13:57 → 14:52 IST · 54 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -23,8 +23,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - attempts: RUN.json counter 4 vs ATTEMPTS.json history 3 |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -34,9 +34,16 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (64 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
-| Committed | **16** files in 3 commit(s) from `6559564` — ...-RUNG-GUARD-MEASURED-IN-GOOGLE-REFUTED-fixer.md, ...VLSC-HEADER-AT-NEGATIVE-Y-NOT-THE-RUNG-fixer.md, 18_dB-02-DISPLACEMENT-DIAGNOSIS-07DEC.md, ATTEMPTS.json, HANDOFF-ARCHIVE.jsonl, HANDOFF.json, HANDOFF.md, LAST-MESSA |
+| Working on | `18_displacement` - taken from the pending list (64 still open), not a new class |
+| Committed | **16** files in 4 commit(s) from `aa96817` — ...-RUNG-GUARD-MEASURED-IN-GOOGLE-REFUTED-fixer.md, ...VLSC-HEADER-AT-NEGATIVE-Y-NOT-THE-RUNG-fixer.md, 18_dB-02-DISPLACEMENT-DIAGNOSIS-07DEC.md, ATTEMPTS.json, HANDOFF-ARCHIVE.jsonl, HANDOFF.json, HANDOFF.md, LAST-MESSA |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 14:49 | **reverted** | 0/8 | rung guard A1 (laidTw(h-10)<laidTw(h)) built on engine 2b07472a2b9381a7 and measured in GOOGLE for the first time - table-inside-two-column-page unchanged 46/47 same check; very-long-single-column-tab |
+| 14:50 | **lead** | 0/1 | page-by-page read of the source PDF against the Google export of the same .docx: row assignment correct (Google page 2 starts at row 35 as the source does), but the page header on page 2 is laid at y= |
+| 14:51 | **reverted** | 0/1 | header before-spacing experiment, measured in Google without a build: took the HEAD .docx, set the three header paragraphs' w:before 1210 -> 0, uploaded, converted, exported. Result: HEAD page 1 first |
 
 ## Why nothing moved, in this run's own words
 
@@ -142,7 +149,43 @@
 > pitch, and a per-row calibration cannot repair a cumulative ramp; the next attempt is a rule that
 > makes the laid pitch equal the page's pitch across the whole ladder.
 >
+>
+> # Why nothing moved this run
+>
+> The run took `pending.py` row 1 — `[regression] very-long-single-column-table` — and the one
+> patch in hand for it (`FINDINGS/0001-rung-only-when-it-moves-googles-laid-height.patch`, form A1,
+> `git apply --check` clean, builds in 44 s).
+>
+> It did the measurement the previous run said was missing: the guard's effect on the two documents
+> it costs, **in Google**, not in LibreOffice. Both were uploaded, converted to a Google Doc,
+> exported to PDF and collected through `gverify.py --collect`.
+>
+> - `table-inside-two-column-page`: 46/47, fails `18_displacement` — **identical before and after**.
+> - `very-long-single-column-table`: 43/47, the same four checks before and after — but page 1 goes
+> from **0 of 181 runs outside tolerance to 68 of 181**, and the document as a whole from 330 to
+> 383 out-runs.
+>
+> So the hypothesis in `07DEC-RUNG-THREE-FORMS-MEASURED-NONE-LANDABLE-fixer.md` — that the
+> LibreOffice rise on this document is proxy damage — is **refuted**. The rung is load-bearing in
+> the renderer the user opens. The patch is a trade: six documents better in LibreOffice, one worse
+> in Google. Under "no document gets worse" it cannot land, and it was reverted rather than kept.
+>
+> A fourth form (keep the rung on a *ladder* of identical rows, where the error compounds) measured
+> identical to A1 on all eight probe documents, because the counter it depends on
+> (`pitchRungRows`) is **zero** on every table in those documents — the rows take the rung through
+> the ordinary `foot-room` path, not the pitch-rung exception. A threshold on `keepRows` alone would
+> separate the two documents (35/35/29 against 26) but it is a tuned constant, not a rule, so it is
+> not offered.
+>
+> Nothing was landed because the only landable candidate was measured, in Google, to make one
+> document worse. That is the run's result: the guard is closed as a fix, and the construct that can
+> fix `very-long-single-column-table` is named — its 96 rows are three stacked ruled tables at one
+> pitch, and a per-row calibration cannot repair a cumulative ramp; the next attempt is a rule that
+> makes the laid pitch equal the page's pitch across the whole ladder.
+>
 > Accounts share 100% of their significant words - **the same blocker, named twice** (the cut is 50%).
+>
+> Accounts share 94% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 Accounts share 94% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
@@ -150,7 +193,7 @@ Accounts share 94% of their significant words - **the same blocker, named twice*
 
 | | |
 |:--|:--|
-| Measured | **5.2 h ago** |
+| Measured | **5.3 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -168,9 +211,9 @@ Accounts share 94% of their significant words - **the same blocker, named twice*
 
 | | |
 |:--|:--|
-| Slot window | 13:57 → running · 50 min |
+| Slot window | 13:57 → 14:52 · 54 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 57 |
+| Tool beats | 78 |
 | Longest silence | **13.1 min** — from 14:06:14, after `corpus-slice: 60 of 183 converted` |
 | Silences over 2 min | 7 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
@@ -180,11 +223,11 @@ Accounts share 94% of their significant words - **the same blocker, named twice*
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `###` |
 | build - compiling the engine | **14 min** | `#######` |
 | fix - diagnose and change the engine | **2 min** | `#` |
 | measure or build - a conversion, screen or compile writes no beacon | **20 min** | `##########` |
-| record - attempt, handoff, class rows | **2 min** | `#` |
+| record - attempt, handoff, class rows | **3 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -252,12 +295,12 @@ to every multi-page document that repeats a header: `bank-statement-5-pages`, `f
 | | |
 |---|---|
 | Rows closed this run | **0** |
-| Attempts | **2** - both on `pending.py` row 1, `regression:very-long-single-column-table`, skip ledger 2/5 -> **4/5** |
+| Attempts | **3** - two on `pending.py` row 1 `regression:very-long-single-column-table` (skip ledger 2/5 -> **4/5**), one a Google experiment on the header; all three recorded under `18_displacement` in ATTEMPTS.json (17, 18, 19) |
 | Skipped | **0** new |
 | Rows remaining | **64** pending (31 `[regression]`, 33 `[regression-proxy]`); 53 proxy rows are closed by measurement, not by code |
 | .docx became CLEAN | **0** |
 | .txt became CLEAN | **0** |
-| Findings committed | **3** - the rung refutation, the header-at-negative-y diagnosis, and the two subagent reports |
+| Findings committed | **4** - the rung refutation, the header-at-negative-y diagnosis, and the two subagent reports |
 
 ## Per-document share5 against RANKING-BASELINE.csv (15 Nov)
 
@@ -281,3 +324,21 @@ probe measured, with what A1 *would* have done:
 ## Structure
 
 **27 fail of 244 measured** - `t15_page_width` 22, `t16_columns` 5, `t17_token_split` 0, `t18_structure` 2.
+
+## The third attempt: the header is not fixable in the body
+
+No build needed. Took the HEAD `.docx`, set the three header paragraphs' `w:before` from 1210 to 0,
+uploaded, converted, exported, and read the first block's y on every page:
+
+| variant | page 1 | page 2 | page 3 |
+|---|---:|---:|---:|
+| source PDF | 52.5 | 52.5 | 52.5 |
+| HEAD | 51.2 | **-9.3** | **-9.3** |
+| `w:before` 1210 -> 0 | **-9.3** | **-9.3** | **-9.3** |
+
+So `w:before` is not the cause: with it removed the loss simply moves to page 1. **The zero top
+margin is**, and Google lays a page's first line above the page box on every page whose top is not
+page 1. `pgMar` zero is load-bearing for anchored shapes (`sectPrXml`'s own javadoc says so), so the
+fix is not a margin tweak: it is a real `w:headerReference` + `word/headerN.xml`, or nothing.
+Recorded as attempt 19, reverted.
+

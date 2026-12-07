@@ -1063,3 +1063,6 @@
 {"_list": "agents", "_entry": {"id": "5T0WWAKNGZ8TX9PPZ8ZA5ZB040", "class": "59_shape_anchor", "angle": "59_shape_anchor", "question": "anchored drawing position", "expected": "what is the mechanism by which an anchored shape lands off its source position, and which documents does it explain?", "deployed": "07:50", "status": "landed", "finding": "tools/p2w-bench/FINDINGS/59_shape_anchor-ANCHOR-MECHANISM-021332-219d.md", "deployed_at": "2026-12-05T07:50"}}
 {"_list": "notes", "_entry": {"at": "04:44", "text": "attempt 28 on t12_word_invention -> kept (2/244 moved)"}}
 {"_list": "agents", "_entry": {"id": "TXT-A-01", "class": "TXT-SCAN-8", "angle": "A", "question": "why 8 scan documents have 0 applicable txt checks and whether OCR closes them", "expected": "08:38", "deployed": "09:27", "status": "running", "finding": "", "deployed_at": "2026-12-05T09:27"}}
+{"_list": "notes", "_entry": {"at": "05:51", "text": "attempt 10 on t13_amount_columns -> lead"}}
+{"_list": "notes", "_entry": {"at": "07:14", "text": "attempt 11 on t13_amount_columns -> lead (0/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "07:50", "text": "agent deployed: 6FVPWECFTV83GVP9N314GQK4P5 / 46_text_crossing_rule - bus-timetable rule crossing"}}

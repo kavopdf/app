@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 13:57 |
-| ended | still running |
-| how it ended | - |
+| ended | 14:52 |
+| how it ended | forced |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -66,9 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `14:54` attempt 11 on 18_displacement -> lead (0/14 moved)
-- `15:38` attempt 2 on t07_symbol_counts -> kept (9/244 moved)
-- `16:21` agent deployed: stage0 / A - per-document share5 diff vs 15 Nov baseline: 84 worse 56 better 103 same, mean 6
 - `16:21` agent deployed: pending-audit / B - audit of all 48 pending rows: 14 closable by existing measurement, 34 genuinely 
 - `17:40` agent deployed: 18_displacement / A - propose a discriminator for the whole-row-charge patch from code
 - `17:40` agent deployed: ROW_RUNG / B - pin the engine commit that regressed very-long-single-column-table
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `10:20` agent deployed: Explore / A - regression suspect map: 88 engine commits since 14 Nov, top-12 regressions attri
 - `14:37` agent deployed: regression:very-long-single-column-table / A - which engine commit between 15 Nov and HEAD made the worst 14 share5 regressions
 - `14:37` agent deployed: 18_displacement / B - is one construct behind 18_displacement/27_text_off_page/04_chars_missing/44_hea
+- `14:50` attempt 17 on 18_displacement -> reverted (0/8 moved)
+- `14:50` attempt 18 on 18_displacement -> lead (0/1 moved)
+- `14:51` attempt 19 on 18_displacement -> reverted (0/1 moved)
 
 ## Where the rest of the state lives
 

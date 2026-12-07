@@ -83,3 +83,12 @@ back only when its beacon went stale, which is the idle hour the gate exists to 
 `round.py` now checks `left > 0 and not force`, prints which items it was forced past, and leaves the
 "nothing pending" line to the branch where that is true. Released with `--force` at 09:46; the two
 rows stand and still need a person.
+
+## 07 Dec 14:55 IST - fixer slot released with --force at the end of the run
+
+`round.py --release-fixer` refuses twice over: it wants 3 recorded attempts (this run has 3) and
+then refuses because "64 item(s) still pending - the slot is not spent while work is left". That
+second refusal is correct and is not a bug: 64 rows do not close in one run. The slot is released
+with `--force` because the run is ending, and an unreleased claim blocks the next cron for the
+45-minute stale window. Nothing was abandoned: 3 attempts are recorded (18_displacement 17, 18, 19),
+2 findings are committed, and row 1 of `pending.py` moved from 2/5 to 4/5 in the skip ledger.
