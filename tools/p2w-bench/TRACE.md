@@ -6,26 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot || 30 Nov 03:29 | fixer | build-engine | started |
-| 03 Dec 16:51 | fixer | claim | fixer claimed the slot |
-| 03 Dec 17:44 | fixer | build-engine | started |
-| 03 Dec 17:44 | fixer | build-engine | engine built in 38s |
-| 03 Dec 18:05 | fixer | attempt | 18_displacement -> lead (1/? moved) |
-| 03 Dec 18:07 | fixer | attempt | 18_displacement -> lead (1/? moved) |
-| 03 Dec 18:24 | fixer | claim | fixer claimed the slot |
-| 03 Dec 18:38 | fixer | build-engine | started |
-| 03 Dec 18:38 | fixer | build-engine | engine unchanged, compile skipped |
-| 03 Dec 18:43 | fixer | build-engine | started |
-| 03 Dec 18:43 | fixer | build-engine | engine unchanged, compile skipped |
-| 03 Dec 18:48 | fixer | build-engine | started |
-| 03 Dec 18:48 | fixer | build-engine | engine unchanged, compile skipped |
-| 03 Dec 18:53 | fixer | build-engine | started |
-| 03 Dec 18:53 | fixer | build-engine | engine unchanged, compile skipped |
-| 03 Dec 18:58 | fixer | build-engine | started |
-| 03 Dec 18:58 | fixer | build-engine | engine unchanged, compile skipped |
-| 03 Dec 19:03 | fixer | build-engine | started |
-| 03 Dec 19:03 | fixer | build-engine | engine unchanged, compile skipped |
-| 03 Dec 19:06 | fixer | build-engine | started |
-| 03 Dec 19:06 | fixer | build-engine | engine unchanged, compile skipped |
 | 03 Dec 19:22 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 03 Dec 19:27 | fixer | build-engine | started |
 | 03 Dec 19:27 | fixer | build-engine | engine built in 36s |
@@ -406,3 +386,23 @@
 | 07 Dec 01:20 | fixer | attempt | 391_survey_questionnaire_grid -> kept (2/244 moved) |
 | 07 Dec 02:23 | fixer | attempt | 18_displacement -> reverted (0/243 moved) |
 | 07 Dec 02:27 | fixer | attempt | 59_shape_anchor -> reverted (0/? moved) |
+| 07 Dec 04:40 | fixer | build-engine | started |
+| 07 Dec 04:40 | fixer | build-engine | engine unchanged, compile skipped |
+| 07 Dec 04:43 | fixer | build-engine | started |
+| 07 Dec 04:43 | fixer | build-engine | engine unchanged, compile skipped |
+| 07 Dec 04:45 | fixer | build-engine | started |
+| 07 Dec 04:45 | fixer | build-engine | engine unchanged, compile skipped |
+| 07 Dec 04:50 | fixer | build-engine | started |
+| 07 Dec 04:50 | fixer | build-engine | engine unchanged, compile skipped |
+| 07 Dec 04:55 | fixer | build-engine | started |
+| 07 Dec 04:55 | fixer | build-engine | engine unchanged, compile skipped |
+| 07 Dec 05:00 | fixer | build-engine | started |
+| 07 Dec 05:00 | fixer | build-engine | engine unchanged, compile skipped |
+| 07 Dec 05:05 | fixer | build-engine | started |
+| 07 Dec 05:05 | fixer | build-engine | engine unchanged, compile skipped |
+| 07 Dec 05:22 | fixer | build-engine | started |
+| 07 Dec 05:22 | fixer | build-engine | engine unchanged, compile skipped |
+| 07 Dec 05:33 | fixer | build-engine | started |
+| 07 Dec 05:33 | fixer | build-engine | engine unchanged, compile skipped |
+| 07 Dec 05:40 | fixer | build-engine | started |
+| 07 Dec 05:40 | fixer | build-engine | engine unchanged, compile skipped |

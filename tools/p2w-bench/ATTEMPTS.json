@@ -335,6 +335,26 @@
   "requeues": 0,
   "status": "OPEN"
  },
+ "47_margins": {
+  "attempts": 0,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "07 Dec 05:45",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 1,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": 243
+   }
+  ],
+  "last": null,
+  "outcomes": [],
+  "pending_moved": 1,
+  "reason": "",
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "59_shape_anchor": {
   "attempts": 1,
   "first_seen": null,

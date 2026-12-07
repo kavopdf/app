@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-07 01:30
+# Fixer report - 2026-12-07 04:18
 
 ```
 # P2W Fixer - Run Report
 
-**07 Dec 2026 · slot 01:29 → running IST · 59 min**
+**07 Dec 2026 · slot 04:18 → running IST · 2 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -26,8 +26,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 8.9 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       62 clean of 236 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 10.8 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       62 clean of 236 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -36,18 +36,15 @@
 | Fixed - LibreOffice proxy | 13 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
-| Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| Working on | `59_shape_anchor` - taken from the pending list (52 still open), not a new class |
-| The rotation says | `18_displacement` - the run chose `59_shape_anchor` by hand instead |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 02:23 | **reverted** | 0/243 | whole-row-charge below-baseline patch measured on all 243 documents: 40 improved, 6 worse (share5), 27 to share5<1 - but Google 05 Dec says net zero clean with 362_price_list_dense PASS->FAIL. Refuted |
-| 02:27 | **reverted** | 0/None | the _box_in_place acquittal (06 Dec finding) tested against the one 59-only document, 79_inr_indian_digit_grouping_table, in Google: still 41/42 FAIL 59_shape_anchor, source=35 render=26 - a genuine s |
+| Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
+| Working on | `-` - taken from the pending list (54 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > > One patch was in hand and it was the whole job: `patches/whole-row-charge-paid-below-baseline-05dec.patch`,
 > > pending item 3, verified on one document by the 06 Dec run and never landed because the corpus pass it
@@ -76,7 +73,7 @@
 
 | | |
 |:--|:--|
-| Measured | **8.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **10.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -91,9 +88,9 @@
 
 | | |
 |:--|:--|
-| Slot window | 01:29 → running · 59 min |
+| Slot window | 04:18 → running · 2 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 12 |
+| Tool beats | 3 |
 | Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
@@ -102,8 +99,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `######` |
-| record - attempt, handoff, class rows | **2 min** | `#################` |
+| build - compiling the engine | **1 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

@@ -53,7 +53,6 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | form16-part-b | 26.45 | 0.0 | 0.0 | 0.0 | 0.0% |
 | eq-matrix-05 | 25.8 | -1.4 | -0.5 | 3.0 | 6.0% |
 | 03_stamp_vertical_90deg | 23.28 | 0.0 | 0.0 | 0.0 | 0.0% |
-| insurance-policy-schedule | 22.66 | 0.0 | 0.0 | 0.0 | 0.0% |
 | two-tables-stacked-with-no-gap | 21.93 | 0.0 | 0.0 | 0.0 | 0.0% |
 
 

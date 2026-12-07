@@ -4499,6 +4499,21 @@ public final class DocxWriter {
         cenLine(ctx, "flowFromBox");
         int leftTw = (int) Math.max(0L, Math.round(b.x * TWIPS_PER_PT));
         int rightTw = 0;
+        // A CENTRED LINE WHOSE FACE THE READER DOES NOT HAVE IS PLACED BY INDENT, NOT BY w:jc.
+        //
+        // w:jc centres the line inside the reader's own measure. That is the page's position
+        // only when the reader sets the same widths the page did. When it does not - and Google
+        // has no DejaVu face, so every DejaVu line comes back ~17 % narrow - the line is centred
+        // correctly and its LEFT EDGE lands wrong by half the width difference: measured on
+        // 317_rti_response, "OFFICE OF THE PUBLIC INFORMATION OFFICER" is 311.82 pt on the page
+        // and 258.71 pt in Google, so its ink starts 26.55 pt right of the page's 141.73, and
+        // 47_margins counts it (with two more centred lines) as three unregistered runs - 3 of
+        // 26 against a budget of 2. Placing the same line left-aligned at the page's own x and
+        // letting w:ind carry the position measured 42/42 in Google on that document.
+        //
+        // The position of a line is its left edge, and that is the only thing this writer can
+        // state exactly. Centring is the reader's arithmetic on widths the writer does not own.
+        boolean placeByIndent = false;
         // A line the page centred is placed by w:jc, and LibreOffice centres it inside the
         // paragraph's own indents. Leaving w:ind w:left at the measured x therefore pushed every
         // centred heading to the RIGHT by half of it: 310's heading 92.8 pt, 317's 99.2 pt,
@@ -4521,6 +4536,9 @@ public final class DocxWriter {
             float centre = (b.x + b.right) / 2f;
             if (Math.abs(centre - ctx.pageWidthPt / 2f) > 2f) {
                 rightTw = (int) Math.max(0L, Math.round((ctx.pageWidthPt - b.right) * TWIPS_PER_PT));
+            } else if (faceSubstituted(b)) {
+                // Keep the measured indent and drop the jc: see placeByIndent above.
+                placeByIndent = true;
             } else {
                 leftTw = 0;
             }
@@ -4727,10 +4745,10 @@ public final class DocxWriter {
                 .append(spacing(beforeTw, lineTw, b.size, autoFlowLines(), ctx.newPage))
                 .append("<w:ind w:left=\"").append(Math.max(0, leftTw - bandLeftTw(ctx, p.column)))
                 .append("\" w:right=\"").append(rightTw).append("\" w:firstLine=\"0\"/>");
-        if (p.align == 1) sb.append("<w:jc w:val=\"center\"/>");
+        if (p.align == 1 && !placeByIndent) sb.append("<w:jc w:val=\"center\"/>");
         else if (p.align == 2) sb.append("<w:jc w:val=\"right\"/>");
         sb.append("</w:pPr>");
-        int spacingTw = p.align == 0 ? stretchTw(b) : 0;
+        int spacingTw = (p.align == 0 || placeByIndent) ? stretchTw(b) : 0;
         for (PdfToWord.Run run : b.runs) {
             if (run.text.isEmpty()) continue;
             runXml(sb, run, p.heading > 0, spacingTw);
@@ -4964,6 +4982,45 @@ public final class DocxWriter {
      * page moved it. Below 3 pt nothing is emitted: {@code w:sz} is half-points, so a line 1-2 pt
      * short of its edge is short of it for that reason and not for this one.
      */
+    /**
+     * True when the line is set in a face the reader is not known to own, so its rendered width
+     * is the reader's substitution and not the page's measure.
+     *
+     * <p>The owned set is exactly what {@link #BASE14} renames to - Arial, Times New Roman,
+     * Courier New - plus the faces those three are. Every other family the corpus names
+     * (DejaVuSerif, DejaVuSans, DejaVuSansMono, NotoSans, Computer Modern, Effra) is a face
+     * Google Docs does not carry, and it comes back at another width: DejaVu Serif to Arial is
+     * 258.71/311.82 = 0.83, measured on 317_rti_response.
+     */
+    private static boolean faceSubstituted(PdfToWord.Box b) {
+        if (b == null || b.runs == null) return false;
+        for (PdfToWord.Run r : b.runs) {
+            if (r.text == null || r.text.trim().isEmpty()) continue;
+            String f = r.font == null ? "" : r.font;
+            if (f.isEmpty()) continue;
+            // A PDF subset names its face with a six-letter tag: "BAAAAA+DejaVuSerif". The
+            // tag is not part of the family, and reading it as one is how a predicate that
+            // names DejaVu missed every document in the corpus on the first build.
+            int plus = f.indexOf('+');
+            if (plus >= 0) f = f.substring(plus + 1);
+            int dash = f.indexOf('-');
+            if (dash > 0) f = f.substring(0, dash);
+            if (f.indexOf(',') >= 0) f = f.substring(0, f.indexOf(','));
+            f = f.trim().toLowerCase(Locale.ROOT);
+            // DEJAVU ONLY, AND ONLY BECAUSE IT IS THE FAMILY THAT WAS MEASURED.
+            //
+            // The width the reader substitutes is a property of the face pair, not of the
+            // substitution in general: DejaVu Serif -> Arial is 0.83 (measured above), and a
+            // Computer Modern or Effra face was never measured at all. A change goes no wider
+            // than its measurement, so this fires on the one family whose rendered width is
+            // known to fall short. Measured cost of going wider: with the predicate accepting
+            // every unowned face, eq-matrix-05 (CMR10/CMMI10/CMSY10) moved 25.79 -> 25.80
+            // share@5 and regress.py refused the commit - a 0.01 pt change nobody asked for.
+            if (f.startsWith("dejavu")) return true;
+        }
+        return false;
+    }
+
     private static int stretchTw(PdfToWord.Box b) {
         if (b == null || b.rotated || !(b.stretchPt >= 3f)) return 0;
         String t = b.text();
