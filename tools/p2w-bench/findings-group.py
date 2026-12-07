@@ -9,11 +9,21 @@ list is empty. So the backlog stopped all work instead of feeding it.
 THE BACKLOG IS NOT 789 JOBS. It is a few dozen defects that were each attacked from several angles
 over several weeks, and the filenames say so once you strip the bookkeeping.
 
-TWO PASSES, BECAUSE ONE WAS NOT ENOUGH. Normalising the name alone gave 882 groups from 1092 files -
-fragmentation wearing the word grouping. Coarsening the key gave 484, and 385 of those held a single
-file. So a second pass folds anything still small into its AREA (the first token of its key), which is
-what the filenames were always telling us: "02dec_arm", "02dec_t12" and "02dec_joint" are one
-investigation on one day, not three defects.
+THREE RULES, EACH ONE EARNED BY A MEASUREMENT:
+
+  1. STRIP THE BOOKKEEPING - the date, the clock, the short hash, the author role, the status word
+     that was true on the day it was written, a trailing number. What is left is the defect.
+
+  2. KEEP THE CLASS - 18_anything is 18_displacement, 04_anything is 04_chars_missing. A number is
+     the class, not a prefix. Normalising the whole name instead gave 882 groups from 1092 files -
+     fragmentation wearing the word grouping.
+
+  3. FOLD ONLY WHAT HAS NO NAME OF ITS OWN. Coarsening alone gave 484 groups and 385 of them held one
+     file, so a fold was added - but the first fold took ANYTHING small into its area, and "txt_header"
+     went into "txt" and "02dec_t12" into "02dec". That is the failure this file exists to prevent,
+     one level up: a bucket is not a defect. A key is folded ONLY when its second token carries no
+     meaning - "txt_b", "txt_c", "02dec_arm" - and never when it names a defect - "txt_header",
+     "txt_column", "18_displacement".
 
     python3 tools/p2w-bench/findings-group.py              # the groups, ranked
     python3 tools/p2w-bench/findings-group.py --json       # the same, for pending.py
@@ -47,16 +57,12 @@ _NUMBER_ALIAS = {
     "45": "45_char_accuracy", "13": "13_text_colours",
 }
 
-# THE AREAS THAT ARE WORTH KEEPING APART. A key in this set is never bucketed to its first token,
-# because the second token is the defect ("txt_row" and "txt_column" are different bugs; "txt" is not
-# a defect at all). Everything not listed falls back to its area.
-_KEEP_FULL = {
-    "18_displacement", "60_text_column_right_edge", "32_stroke_lines", "47_margins",
-    "59_shape_anchor", "04_chars_missing", "45_char_accuracy", "13_text_colours",
-    "txt_row", "txt_column", "txt_indic", "txt_word", "txt_t16", "txt_header",
-    "txt_residual", "txt_encoding", "txt_symbol", "txt_order", "txt_page",
-    "00_page_count", "row_rung", "annotation_hoist",
-}
+# RULE 3, WRITTEN DOWN: A SECOND TOKEN IS A NAME UNLESS IT IS ONE OF THESE.
+#
+# A one- or two-letter token, a bare number, a date fragment or a run id names nothing - "txt_b" and
+# "02dec_arm" are the same investigation filed twice. Everything else names something and keeps its
+# own group, because folding it would put two defects under one label.
+_NO_NAME = re.compile(r"^(?:[a-z]{1,3}|\d{2,4}|t\d{2}|arm[abc]?|joint|revert|run\d*)$", re.I)
 
 
 def _files():
@@ -111,6 +117,14 @@ def _absorb(tgt, src):
     tgt["files"].extend(src["files"])
 
 
+def _foldable(key):
+    """True when the key has no name of its own and may be folded into its area."""
+    parts = key.split("_")
+    if len(parts) < 2:
+        return False
+    return bool(_NO_NAME.match(parts[1]))
+
+
 def build():
     """{key: {...}} - one entry per defect, with everything its files carry."""
     groups = {}
@@ -134,22 +148,16 @@ def build():
         for m in re.finditer(r"\b(\d{3}_[a-z0-9_]{3,60}|[a-z][a-z0-9]*(?:-[a-z0-9]+){2,})", body):
             g["docs"].add(m.group(1))
 
-    # PASS 2 - FOLD WHAT IS STILL SMALL INTO ITS AREA.
-    #
-    # Measured 07 Dec: pass 1 left 484 groups and 385 of them held one file. They were not new
-    # defects; they were the same investigation filed under a longer name - "02dec_arm",
-    # "02dec_t12", "02dec_joint" are one day's work on one engine, and "txt_b" belongs with "txt".
-    # A queue of 484 is not workable. This pass makes it one.
+    # RULE 3 - FOLD ONLY WHAT HAS NO NAME OF ITS OWN.
     for key in list(groups):
         g = groups[key]
-        if g["items"] >= 5 or key in _KEEP_FULL:
+        if not _foldable(key):
             continue
         area = key.split("_")[0]
         if not area or area == key:
             continue
         tgt = groups.get(area)
         if tgt is None:
-            # The area is not a group yet, so the area BECOMES the group and keeps its evidence.
             groups[area] = {"key": area, "items": 0, "patches": 0, "landable": False,
                             "refuted": True, "docs": set(), "files": []}
             tgt = groups[area]
