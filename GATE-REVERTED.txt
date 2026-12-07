@@ -1,13 +1,13 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: c6323572 engine: a ticked box is placed by a TAB STOP, not by 383 padding spaces (391 41/42 -> 42/42)
-date:   2026-12-07T00:38Z
+commit: 2e19d0d8 measure: the merged engine re-measured - 244 converted, 243 scored on fcd536d1, table identical to HEAD; docx leg stamped and green
+date:   2026-12-07T01:01Z
 
-  engine fingerprint : dbcc49e8f02348cb
+  engine fingerprint : 873037db68cdee80
   scope of the change: docx, txt   (scope.py: both)
-  ENGINE CHANGED (txt): table measured on 0dda24c38a49726c, the tree is dbcc49e8f02348cb
+  ENGINE CHANGED (txt): table measured on dbcc49e8f02348cb, the tree is 873037db68cdee80
              An unmeasured change is not a pass. Re-measure, then --stamp.
   google-leg : BLIND - no Google result is newer than the engine source
-               (newest result 1.1 h older than the newest .java)
+               (newest result 0.0 h older than the newest .java)
                A PASS here covers the LibreOffice leg only. Collect the Google
                results into benchmarks/gverify/ and re-run before believing it.
   lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
