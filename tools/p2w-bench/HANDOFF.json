@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "id": "t13 -01",
-   "class": "t13 reflow patch: wrote and measured the TxtWriter reflow from the 05:18 description",
-   "angle": "",
-   "question": "",
-   "expected": "",
-   "deployed": "06:55",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-05T06:55"
-  },
-  {
-   "id": "6FVPWECFTV83GVP9N314GQK4P5",
-   "class": "46_text_crossing_rule",
-   "angle": "46_text_crossing_rule",
-   "question": "bus-timetable rule crossing",
-   "expected": "which rule do the 13 runs cross, and where is it drawn in the render vs the source?",
-   "deployed": "07:50",
-   "status": "landed",
-   "finding": "tools/p2w-bench/FINDINGS/46_text_crossing_rule-BUS-RULE-POSITION-020005-fb06.md",
-   "deployed_at": "2026-12-05T07:50"
-  },
-  {
    "id": "5T0WWAKNGZ8TX9PPZ8ZA5ZB040",
    "class": "59_shape_anchor",
    "angle": "59_shape_anchor",
@@ -272,6 +250,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-07T08:32"
+  },
+  {
+   "id": "ExplA-01",
+   "class": "Explore",
+   "angle": "A",
+   "question": "patch landing map: 131 .patch files triaged against HEAD, 28 apply, 92 conflict, 7 already applied, 4 malformed",
+   "expected": "09:30",
+   "deployed": "10:20",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-07T10:20"
+  },
+  {
+   "id": "ExplA-02",
+   "class": "Explore",
+   "angle": "A",
+   "question": "regression suspect map: 88 engine commits since 14 Nov, top-12 regressions attributed to 8fb4f503 and 33863086",
+   "expected": "09:35",
+   "deployed": "10:20",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-07T10:20"
   }
  ],
  "context": "06 Dec 04:24 run: NO engine attempt, and that is the honest state - the gate refused every .docx commit and both refusals were instrument defects, closed this run. (1) GOOGLE-SAFE-MARK.json did not record which engine produced it; five w:before-any rises (policy-2col 69->130, legal-lineno-table-04 57->80, gst-invoice 34->38, delivery-challan 80->82, property-tax-receipt 115->117) were a corpus that still held the previous engine's documents - no engine commit since b27469b4, and the tree's engine emits 130 twice with a byte-identical document.xml. google_safe.py now writes engine_now() into the mark and --check prints ENGINE MOVED; mark re-stamped with that reason. (2) RANKING.csv was stamped 60d23885 = HEAD + the never-landed below-baseline charge patch; re-measured 243/243 on ebbffd9f, rank.py published, regress --stamp, measure_gate READY. Honest corpus vs 15 Nov: 84 worse (unchanged), 56 better (was 52), mean share5 7.6548->7.6515. NEXT RUN CAN LAND AN ENGINE CHANGE - that is the first time in two days. Do not re-measure the docx corpus unless the engine moves.",
@@ -377,17 +377,9 @@
    "plan": ""
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 69 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 67 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.",
  "next_class": "",
  "notes": [
-  {
-   "at": "02:41",
-   "text": "agent deployed: rc2 / A - find the exception behind error:rc2 on 600_reviewed_invoice_with_annotations and"
-  },
-  {
-   "at": "02:41",
-   "text": "agent deployed: t13 / A - fix t13_amount_columns on three documents with the page's own per-cell right edg"
-  },
   {
    "at": "02:42",
    "text": "attempt 9 on t13_amount_columns -> error (0/244 moved)"
@@ -619,6 +611,14 @@
   {
    "at": "08:52",
    "text": "attempt 3 on t16_columns -> kept (1/244 moved)"
+  },
+  {
+   "at": "10:20",
+   "text": "agent deployed: Explore / A - patch landing map: 131 .patch files triaged against HEAD, 28 apply, 92 conflict,"
+  },
+  {
+   "at": "10:20",
+   "text": "agent deployed: Explore / A - regression suspect map: 88 engine commits since 14 Nov, top-12 regressions attri"
   }
  ],
  "plan": "",

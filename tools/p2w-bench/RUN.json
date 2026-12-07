@@ -6,6 +6,9 @@
  "ended": "09:55",
  "attempts": 0,
  "kept": 0,
- "agents": [],
+ "agents": [
+  "ExplA-01",
+  "ExplA-02"
+ ],
  "docs_improved": 0
 }
