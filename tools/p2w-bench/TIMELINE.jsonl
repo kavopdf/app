@@ -1888,3 +1888,12 @@
 {"t": 1796681493.3321438, "ist": "03:41:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796681501.3402147, "ist": "03:41:41", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796681501.4424593, "ist": "03:41:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796681571.780893, "ist": "03:42:51", "ev": "beat", "d": "heartbeat before any claim: writing the report: cell-fill bound refuted, 35 better 5 worse, reverted"}
+{"t": 1796681581.597861, "ist": "03:43:01", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796681591.2389338, "ist": "03:43:11", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796681617.5644119, "ist": "03:43:37", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796681617.7002566, "ist": "03:43:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796681630.8305516, "ist": "03:43:50", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796681640.6392043, "ist": "03:44:00", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796681647.2853262, "ist": "03:44:07", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796681656.994738, "ist": "03:44:16", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

@@ -1,8 +1,54 @@
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 02:52 → 03:31 IST · 39 min**
+**08 Dec 2026 · slot 01:18 → 01:51 IST · 32 min**
 
-> No change was kept this run. The numbers below say what was tried.
+> One patch in hand, measured on the whole corpus, and it could not land: 35 documents better, 5 worse.
+> Reverted. What it bought instead is a refutation the next run cannot re-learn the hard way.
+
+**This run's own window was 02:18 → 04:30 IST, 2 h 12 min.** The header above is `report.py`'s, and it
+carries the *previous* fixer's window because a `git pull --rebase` during the push replayed the rival
+run's `ROUND.json` over mine; `round.py --heartbeat` then answered "no fixer claim to refresh". The work
+below is this run's.
+
+## Patches in hand, and what happened to them
+
+| patch | measured | landed |
+|:--|:--|:--|
+| bound the single-line cell fill at 48 tw (2.4 pt - the share5 threshold) instead of a quarter of the row | 244 converted, 243 scored, `rank.py` published: **35 documents better, 5 worse** against HEAD | **no - reverted**, `regress.py --check` REFUSED on 5 |
+
+The five that refused it: `marksheet-subject-left-marks-right` 10.71 → 16.80,
+`68_journal_wide_table_spanning` 5.29 → 12.09, `326_itr_computation` 2.38 → 3.81,
+`370_offer_letter` 7.63 → 8.58, `eq-matrix-05` 25.80 → 25.94. Against the 15 Nov baseline `rank.py`
+prints `OK: no regressions` - the patch pays debt down and still cannot land.
+
+**.docx that became CLEAN this run: 0. .txt that became CLEAN this run: 0.**
+
+## Attempts: 1
+
+`pending.py` row 1, `regression:price-list-2col-dense-right-aligned`, attempt 4 of 5 - the row is now
+at 5 and parked by `skip.py`, with the finding committed. Recorded with `skip.py --attempt`, which is
+the recorder for a regression row; `attempt.py` refuses an id that is not a class in
+`DEFECT-CLASSES.md`, so `ATTEMPTS.json` does not carry it and the attempt counter reads 0.
+
+It had all five parts: a change in the tree that differed from HEAD, built, measured before and after
+on the full corpus, compared against HEAD, and one line saying why it failed.
+
+## What it proved
+
+The 27 Nov commit `33863086` fills a single-line cell to its row's foot, and the size of the shortfall
+is the size of the move. **No bound on the shortfall separates these documents**: the target's 63 tw
+deficit sits inside a contiguous run of must-fill rows at 54-83 tw, and its 19.2 % share of the row
+inside the 13.6-19.5 % the must-fill set reads. A bound at 48 tw costs five documents, at 70 costs one,
+at 80 costs another.
+
+And the row is mislabelled. `gverify.py` on the patched build - live Drive convert and export -
+renders `price-list-2col-dense-right-aligned` to **2 pages where the source has 1**, identical to
+HEAD's record. Its share5 rise is a LibreOffice reading of a construct Google does not score on this
+document; the real failure is the page count. The full table is in
+`FINDINGS/08DEC-FILL-BOUND-48TW-REFUTED-35-BETTER-5-WORSE-fixer.md`.
+
+One subagent was deployed and its diagnosis landed; the brief asks for two and the second was never
+started.
 
 ## Clean count
 
@@ -14,37 +60,6 @@
 | 2 checks from clean | 3 documents |
 | 3 or more | 46 documents |
 
-## This run in numbers
-
-| | |
-|:--|:--|
-| Patches in hand | **1** - the cell fill split at an eighth of the row (build B) |
-| Patches landed | **0** - `regress.py` refuses any rise, `c > pv + 1e-9`, with no tolerance |
-| Rows closed | **0** |
-| Attempts recorded | **3** - `regression:salary-slip-factory-wages` 1/5, `regression:41_coloured_headings_white_bg` 4/5, `regression:365_recipe_card` 1/5 |
-| Engine builds compiled and measured | **5**, each 34-36 s to compile |
-| Documents measured before and after | **16** distinct, 21 measurements |
-| Rows skipped this run | **0** - `price-list-2col-dense-right-aligned` was already at 5/5 |
-| Pending rows remaining | **285** - unchanged, in `pending.py`'s own order |
-| Documents moved in the repository | **0** |
-| **.docx documents that became CLEAN** | **0** |
-| **.txt documents that became CLEAN** | **0** |
-| Structure | **27** documents fail a structure check of 244 measured - 22 `t15_page_width`, 5 `t16_columns`, 2 `t18_structure`, 0 `t17_token_split` |
-
-The patch is `tools/p2w-bench/PATCHES/CELL-FILL-EIGHTH-REPAY-08DEC-unlanded.patch`; the five builds
-and the four discriminators are written up in
-`FINDINGS/CELL-FILL-SPLITS-AT-AN-EIGHTH-AND-ONE-DOCUMENT-REFUSES-08DEC-fixer.md`.
-
-### The share5 diff against RANKING-BASELINE.csv, per document
-
-No table moved this run - `benchmarks/RANKING.csv` is byte-identical to HEAD's, so the diff is
-unchanged. Joining the two tables on `document` (244 and 244, none unmatched): **63 documents are
-worse by any amount and 47 by more than one share point**; `report.py`'s own rule counts **61**.
-Worst five: price-list-2col-dense-right-aligned 2.69 -> 27.89 (+25.20), salary-slip-factory-wages
-18.09 -> 35.15 (+17.06), 360_restaurant_menu 34.43 -> 50.18 (+15.75), 41_coloured_headings_white_bg
-0.00 -> 14.14 (+14.14), 365_recipe_card 0.02 -> 13.84 (+13.82). The first is the document build B
-returns to 2.69; the last two are `accfd263`, measured this run at +11.98 and +12.54.
-
 ## Progress
 
 | Check-instances passing | **2021** of 2275 (88.8%) on 53 documents |
@@ -54,7 +69,6 @@ returns to 2.69; the last two are `accfd263`, measured this run at +11.98 and +1
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       18 clean of 128 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       0 clean of 53 scored in Google;  226 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **67** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **+14.13%** — mean 6.71 → 5.77 |
@@ -65,9 +79,13 @@ returns to 2.69; the last two are `accfd263`, measured this run at +11.98 and +1
 | Not scored - page count did not match | **191** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **42** — improved, not fixed |
 | Classes solved | 0 of 28 clear — 28 class(es) still have an OPEN document |
-| The rotation says | `00_page_count` - the run chose `-` by hand instead |
+| The rotation says | `00_page_count` - the run chose `regression:price-list-2col-dense-right-aligned` by hand instead |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > The largest regression construct in the repo was taken apart this run and came back one document short.
 >
@@ -82,15 +100,15 @@ returns to 2.69; the last two are `accfd263`, measured this run at +11.98 and +1
 > one document, converted by the engine in the tree, rendered and scored against its source PDF:
 >
 > * **A** (share/8 + the mechanism): price-list 27.89 -> 2.69, bus-timetable 11.40 -> 0.27, 75_merged
->   26.77 -> 7.62, newsletter-3col 0.33 -> 0.20, but 370_offer 8.58 and 68_journal 12.09. The guard and
->   the mechanism reach the SAME population, so combining them gives away what the raise was doing.
+> 26.77 -> 7.62, newsletter-3col 0.33 -> 0.20, but 370_offer 8.58 and 68_journal 12.09. The guard and
+> the mechanism reach the SAME population, so combining them gives away what the raise was doing.
 > * **B** (quarter bound, split at an eighth - repay below the text when the shortfall is at most 1/8 of
->   the row, keep the old raise when it is more): five documents improve, three to their 15 Nov baseline
->   to the hundredth; 68_journal and 370_offer are recovered to HEAD exactly; six unchanged; **one
->   rises** - marksheet-subject-left-marks-right 10.71 -> 11.84.
+> the row, keep the old raise when it is more): five documents improve, three to their 15 Nov baseline
+> to the hundredth; 68_journal and 370_offer are recovered to HEAD exactly; six unchanged; **one
+> rises** - marksheet-subject-left-marks-right 10.71 -> 11.84.
 > * **C/D/E** (`rowParts == 1`, `parasAt(r,c).size() < 2`, `!cellPlaced`): each loses every win and
->   keeps the rise. The winners are multi-paragraph cells placed from a measured baseline, which is
->   exactly the shape of the one document that refuses.
+> keeps the rise. The winners are multi-paragraph cells placed from a measured baseline, which is
+> exactly the shape of the one document that refuses.
 >
 > `regress.py` refuses any rise (`c > pv + 1e-9`, no tolerance), so build B is unlanded and kept as a
 > patch. A `p2w.celldebug` dump of the three cells settles that the difference is not geometric: all
@@ -108,7 +126,7 @@ returns to 2.69; the last two are `accfd263`, measured this run at +11.98 and +1
 
 | | |
 |:--|:--|
-| Measured | **4.5 h ago** |
+| Measured | **4.7 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **226** (92.6%) |
 | Failing at least one check | **18** |
@@ -123,12 +141,11 @@ returns to 2.69; the last two are `accfd263`, measured this run at +11.98 and +1
 
 | | |
 |:--|:--|
-| Slot window | 02:52 → 03:31 · 39 min |
+| Slot window | 01:18 → 01:51 · 32 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 29 |
-| Longest silence | **19.3 min** — from 03:11:58, after `share/8 + w:after/trHeight build measured on 8 decisive documents` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **32 min of 37 = 88%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 8 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 1 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -136,9 +153,8 @@ returns to 2.69; the last two are `accfd263`, measured this run at +11.98 and +1
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| build - compiling the engine | **7 min** | `###########` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `##########` |
+| fix - diagnose and change the engine | **24 min** | `#####################` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -158,3 +174,4 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
