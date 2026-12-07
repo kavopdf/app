@@ -473,3 +473,16 @@
 {"t": 1796636640.1966782, "ist": "15:14:00", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796636899.7705016, "ist": "15:18:19", "ev": "claim", "d": "baseline claimed the slot"}
 {"t": 1796637539.17365, "ist": "15:28:59", "ev": "release", "d": "baseline released"}
+{"t": 1796639106.619475, "ist": "15:55:06", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 228 converted"}
+{"t": 1796639156.3098686, "ist": "15:55:56", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 228 converted"}
+{"t": 1796639158.6147559, "ist": "15:55:58", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 228 converted"}
+{"t": 1796639161.313253, "ist": "15:56:01", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 228 converted"}
+{"t": 1796639280.503517, "ist": "15:58:00", "ev": "beat", "d": "corpus-slice: 10 of 158 converted"}
+{"t": 1796639286.598312, "ist": "15:58:06", "ev": "beat", "d": "corpus-slice: 20 of 158 converted"}
+{"t": 1796639330.9951825, "ist": "15:58:50", "ev": "beat", "d": "corpus-slice: 30 of 158 converted"}
+{"t": 1796639335.2173111, "ist": "15:58:55", "ev": "beat", "d": "corpus-slice: 40 of 158 converted"}
+{"t": 1796639382.8011484, "ist": "15:59:42", "ev": "beat", "d": "corpus-slice: 50 of 158 converted"}
+{"t": 1796639385.2921743, "ist": "15:59:45", "ev": "beat", "d": "corpus-slice: 60 of 158 converted"}
+{"t": 1796639422.1103563, "ist": "16:00:22", "ev": "beat", "d": "corpus-slice: 70 of 158 converted"}
+{"t": 1796639425.287785, "ist": "16:00:25", "ev": "beat", "d": "corpus-slice: 80 of 158 converted"}
+{"t": 1796639428.3012595, "ist": "16:00:28", "ev": "beat", "d": "corpus-slice: 90 of 158 converted"}
