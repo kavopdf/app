@@ -39,7 +39,10 @@ MAX_ATTEMPTS = 3
 #
 # Keyed by the item's own `kind` from pending.py. Anything not named here uses MAX_ATTEMPTS.
 LIMITS = {
-    'regression': 10,
+    # User, 07 Dec: "regression ko bhi 5 attempt kar do". It was ten, on the argument that a regression
+    # is a third angle on an already-answered question. Ten attempts on a row that has not moved is not
+    # more evidence, it is a longer queue - and the queue is what stops the next document being fixed.
+    'regression': 5,
     'page-count': 5,
     # A BIG FINDINGS GROUP HAS ALREADY FAILED SEVERAL ANGLES BEFORE IT REACHED THIS LIST.
     # User, 07 Dec: "jo kaam bada ho usko 3 attempt mat dena unko 5 attempt dena". Three attempts on a
