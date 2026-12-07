@@ -2323,6 +2323,18 @@ def main(argv):
     if nxt:
         L.append("## Next run")
         L.append("")
+        # THE NEXT-RUN BLOCK PRINTED HANDOFF'S COUNT VERBATIM, SO THE REPORT CARRIED TWO NUMBERS.
+        #
+        # Measured 07 Dec (report 7): the "Working on" row said "63 still open" - read live from pending.py -
+        # while this block, copied from HANDOFF.json, said "65 item(s) you can close". Both were true when
+        # they were written and neither was true by the time the report was read: pending.py now says 65.
+        # A reader cannot tell which number to believe, so the report has to give one.
+        #
+        # The live count wins. If it could not be read (_pend is None), the text is left exactly as
+        # HANDOFF wrote it - an unreadable count must not become a confident one.
+        if _pend:
+            import re as _re2
+            nxt = _re2.sub(r"\d+(?= item\(s\) you can close)", str(_pend), nxt)
         L.append(nxt)
         L.append("")
 

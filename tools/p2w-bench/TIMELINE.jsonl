@@ -440,3 +440,21 @@
 {"t": 1796635935.2845588, "ist": "15:02:15", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796635935.489583, "ist": "15:02:15", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796635935.903713, "ist": "15:02:15", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796635741.1835558, "ist": "14:59:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796635750.52821, "ist": "14:59:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796635756.672456, "ist": "14:59:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796635853.6408842, "ist": "15:00:53", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 213 converted"}
+{"t": 1796635906.4490414, "ist": "15:01:46", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 213 converted"}
+{"t": 1796635908.6130798, "ist": "15:01:48", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 213 converted"}
+{"t": 1796635911.027362, "ist": "15:01:51", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 213 converted"}
+{"t": 1796635913.4259536, "ist": "15:01:53", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 50 of 213 converted"}
+{"t": 1796635915.5273697, "ist": "15:01:55", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 60 of 213 converted"}
+{"t": 1796635946.3332827, "ist": "15:02:26", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 70 of 213 converted"}
+{"t": 1796635952.041205, "ist": "15:02:32", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 80 of 213 converted"}
+{"t": 1796635954.2208648, "ist": "15:02:34", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 90 of 213 converted"}
+{"t": 1796635974.0094874, "ist": "15:02:54", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 100 of 213 converted"}
+{"t": 1796636001.6119664, "ist": "15:03:21", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 110 of 213 converted"}
+{"t": 1796636004.1405687, "ist": "15:03:24", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 120 of 213 converted"}
+{"t": 1796636044.2366495, "ist": "15:04:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796636052.1464596, "ist": "15:04:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796636142.654126, "ist": "15:05:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
