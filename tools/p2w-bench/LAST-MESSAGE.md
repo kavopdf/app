@@ -1,9 +1,6 @@
-# Fixer report - 2026-12-08 01:18
-
-```
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 01:18 → 01:51 IST · 32 min**
+**08 Dec 2026 · slot 02:52 → running IST · 37 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -16,6 +13,37 @@
 | **1 check from clean** | **4** documents - one class fix finishes each outright |
 | 2 checks from clean | 3 documents |
 | 3 or more | 46 documents |
+
+## This run in numbers
+
+| | |
+|:--|:--|
+| Patches in hand | **1** - the cell fill split at an eighth of the row (build B) |
+| Patches landed | **0** - `regress.py` refuses any rise, `c > pv + 1e-9`, with no tolerance |
+| Rows closed | **0** |
+| Attempts recorded | **1** - `regression:salary-slip-factory-wages`, now 1/5 |
+| Engine builds compiled and measured | **5**, each 34-36 s to compile |
+| Documents measured before and after | **16** distinct, 21 measurements |
+| Rows skipped this run | **0** - `price-list-2col-dense-right-aligned` was already at 5/5 |
+| Pending rows remaining | **285** - unchanged, in `pending.py`'s own order |
+| Documents moved in the repository | **0** |
+| **.docx documents that became CLEAN** | **0** |
+| **.txt documents that became CLEAN** | **0** |
+| Structure | **27** documents fail a structure check of 244 measured - 22 `t15_page_width`, 5 `t16_columns`, 2 `t18_structure`, 0 `t17_token_split` |
+
+The patch is `tools/p2w-bench/PATCHES/CELL-FILL-EIGHTH-REPAY-08DEC-unlanded.patch`; the five builds
+and the four discriminators are written up in
+`FINDINGS/CELL-FILL-SPLITS-AT-AN-EIGHTH-AND-ONE-DOCUMENT-REFUSES-08DEC-fixer.md`.
+
+### The share5 diff against RANKING-BASELINE.csv, per document
+
+No table moved this run - `benchmarks/RANKING.csv` is byte-identical to HEAD's, so the diff is
+unchanged. Joining the two tables on `document` (244 and 244, none unmatched): **63 documents are
+worse by any amount and 47 by more than one share point**; `report.py`'s own rule counts **61**.
+Worst five: price-list-2col-dense-right-aligned 2.69 -> 27.89 (+25.20), salary-slip-factory-wages
+18.09 -> 35.15 (+17.06), 360_restaurant_menu 34.43 -> 50.18 (+15.75), 41_coloured_headings_white_bg
+0.00 -> 14.14 (+14.14), 365_recipe_card 0.02 -> 13.84 (+13.82). The first is the document build B
+returns to 2.69; the last two are `accfd263`, measured this run at +11.98 and +12.54.
 
 ## Progress
 
@@ -36,18 +64,56 @@
 | Fixed - LibreOffice proxy | 25 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **191** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **42** — improved, not fixed |
-| Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `regression:price-list-2col-dense-right-aligned` by hand instead |
+| Classes solved | 0 of 28 clear — 28 class(es) still have an OPEN document |
+| The rotation says | `00_page_count` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The largest regression construct in the repo was taken apart this run and came back one document short.
+>
+> The construct is `33863086`'s cell fill - a single-line cell's `w:before` raised to the row's foot so
+> that Google, which drops `w:trHeight`, lays the row at its declared height. In any renderer that
+> honours `w:trHeight` as a floor the row keeps its height and only the text moves, which is a
+> displacement the page never drew. The 07 Dec finding measured it at 43 documents damaged and 9
+> repaired and handed forward one build: the share/8 guard and the `w:after` + `w:trHeight -= deficit`
+> mechanism together.
+>
+> Five builds, each compiled (34-36 s) and each measured with the new `tools/p2w-bench/measure1.py` -
+> one document, converted by the engine in the tree, rendered and scored against its source PDF:
+>
+> * **A** (share/8 + the mechanism): price-list 27.89 -> 2.69, bus-timetable 11.40 -> 0.27, 75_merged
+>   26.77 -> 7.62, newsletter-3col 0.33 -> 0.20, but 370_offer 8.58 and 68_journal 12.09. The guard and
+>   the mechanism reach the SAME population, so combining them gives away what the raise was doing.
+> * **B** (quarter bound, split at an eighth - repay below the text when the shortfall is at most 1/8 of
+>   the row, keep the old raise when it is more): five documents improve, three to their 15 Nov baseline
+>   to the hundredth; 68_journal and 370_offer are recovered to HEAD exactly; six unchanged; **one
+>   rises** - marksheet-subject-left-marks-right 10.71 -> 11.84.
+> * **C/D/E** (`rowParts == 1`, `parasAt(r,c).size() < 2`, `!cellPlaced`): each loses every win and
+>   keeps the rise. The winners are multi-paragraph cells placed from a measured baseline, which is
+>   exactly the shape of the one document that refuses.
+>
+> `regress.py` refuses any rise (`c > pv + 1e-9`, no tolerance), so build B is unlanded and kept as a
+> patch. A `p2w.celldebug` dump of the three cells settles that the difference is not geometric: all
+> three are single-paragraph, placed, with a deficit between a seventh and a fifth of the row; the raise
+> moves price-list's text 2.0 pt, bus-timetable's 2.9 pt and marksheet's 1.4 pt, and it is right for the
+> smallest move and wrong for the two larger ones. The next attempt is not another guard - it is
+> settling whether `yOf()`'s baseline is right for that document, which is a model question.
+>
+> Two rows were also taken off the construct by measurement: salary-slip-factory-wages (row 1 of
+> `pending.py`, 35.15) and 41_coloured_headings_white_bg (14.14) are identical under every build,
+> including deletion. And rows 3 and 4 now have their cause measured rather than attributed: at
+> `89263eab` they read 2.16 and 1.30, so `accfd263` alone is worth +11.98 and +12.54.
+
+### The run before this one said
+
+
+Accounts share 1% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **3.4 h ago** |
+| Measured | **4.5 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **226** (92.6%) |
 | Failing at least one check | **18** |
@@ -62,11 +128,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 01:18 → 01:51 · 32 min |
+| Slot window | 02:52 → running · 37 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 8 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 1 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 21 |
+| Longest silence | **10.1 min** — from 03:01:50, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **13 min of 17 = 79%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -74,8 +141,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| fix - diagnose and change the engine | **24 min** | `#####################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| build - compiling the engine | **7 min** | `###########` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `###########` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -95,99 +162,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-```
-
-Written by report.py from committed files only. Every number above is read from
-ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
-and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
-
----
-
-# This run, in its own words
-
-**Run window 23:58 → 02:20 IST, 2 h 22 m. Nothing landed. Five builds were made, converted over the whole 244-document corpus and measured,
-and `regress.py --check` refused every one.** The numbers below are what was tried and what each
-build proved wrong.
-
-## Patches in hand, and which one landed
-
-| # | patch | docx improved | docx worse | Σ share5 gained | landed |
-|--:|:--|--:|--:|--:|:--|
-| 1 | deficit paid as the cell's `w:after` | 34 | 5 | — | no |
-| 2 | `w:after` **and** `w:trHeight -= deficit` | **45** | 7 | **190.0** | no |
-| 3 | the fill deleted outright | 43 | 9 | 177.8 | no |
-| 4 | attempt 3, fill only where `!exactRows` | 43 | 9 | 177.8 | no |
-| 5 | the raise bounded by the page's own `cellBaseY` | 43 | 9 | 177.8 | no |
-
-**Patches in hand: 5. Patches landed: 0.** Build 2 is the one worth having — it returns
-`price-list-2col-dense-right-aligned` 27.89 → **2.69**, `price-list-right-aligned-amounts`
-12.37 → **1.79`** and `bus-timetable-station-left-times-right` 11.40 → **0.27**, all three exactly
-their 15 Nov baseline, and `itr-computation-with-slab-table` 17.16 → **2.24**. It is refused because
-seven documents rise, and `newsletter-3col-header-footer` rises 0.33 → **86.30** on a 9781 tw
-full-page row.
-
-Build 3, 4 and 5 produce the identical table to the hundredth: the `!exactRows` guard never fires
-(every affected table is exact) and `yOf` is NaN on the single-line cell path, so neither
-discriminator exists in the writer.
-
-## Rows
-
-| | |
-|---|---:|
-| Rows closed by a patch that landed | **0** |
-| Rows closed by attempt exhaustion | **1** — `regression:price-list-2col-dense-right-aligned`, 5/5, now SKIPPED |
-| Rows still pending | **284** |
-| Attempts made this run | **5**, all on `regression:price-list-2col-dense-right-aligned` |
-| Rows skipped | **1**, and it proved the fill cannot be deleted, cannot be relocated into `w:after`, and cannot be bounded by the row's geometry |
-
-## Documents
-
-| | |
-|---|---:|
-| Documents moved in the committed tree | **0** — the tree is byte-identical to `51bc7087` |
-| Documents that moved in the best build (build 2) | **45** improved for **190.0** share5 points |
-| `.docx` that became CLEAN this run | **0** |
-| `.txt` that became CLEAN this run | **0** (226 of 244 already clean) |
-
-## Structure
-
-`STRUCTURE-LAST.json`: **27** of **244** measured documents fail a structure check
-(`t15_page_width` 22, `t16_columns` 5, `t18_structure` 2, `t17_token_split` 0).
-
-## share5 against `RANKING-BASELINE.csv`, per document
-
-243 of 244 compared (1 exempt). **63 documents are worse than 15 Nov, 72 better** — unchanged from
-HEAD, because nothing landed. The five worst:
-
-| document | 15 Nov baseline | at HEAD and after this run | Δ |
-|:--|--:|--:|--:|
-| price-list-2col-dense-right-aligned | 2.69 | 27.89 | +25.20 |
-| salary-slip-factory-wages | 18.09 | 35.15 | +17.06 |
-| 360_restaurant_menu | 34.43 | 50.18 | +15.75 |
-| 41_coloured_headings_white_bg | 0.00 | 14.14 | +14.14 |
-| 365_recipe_card | 0.02 | 13.84 | +13.82 |
-
-## What this run established
-
-`33863086` (27 Nov, the single-line cell fill) is the culprit for **five of the seven worst
-regressions**, attributed from the committed ranking tables alone before any build:
-`6582e6a7` → `560986db` is exactly two engine commits, `33863086` and `8fb4f503`. The population it
-touches splits cleanly into **43 documents the raise damages** and **9 it repairs**
-(`itr-computation-with-slab-table`, `marksheet-subject-left-marks-right`,
-`68_journal_wide_table_spanning`, `salary-slip-corporate`, `326_itr_computation`,
-`600_reviewed_invoice_with_annotations`, `370_offer_letter`, `gst-invoice-3line-items`,
-`eq-matrix-05`). No number that lives inside the cell can serve both populations.
-
-The relay run at 01:21 IST found the switch that reaches the 43 — `deficitTw * 8 <= rowHeightTw`,
-8 of its 10 decisive documents improved, refused on exactly 2. This run found the mechanism that
-reaches those 2 — `w:after` with `w:trHeight -= deficit`, the only build that moved
-`370_offer_letter` the right way. **The hand-forward is one build carrying both**, and it is written
-into `FINDINGS/CELL-FILL-IS-LOAD-BEARING-ON-NINE-AND-DAMAGING-ON-FORTY-THREE-07DEC-fixer.md`.
-
-## Also committed
-
-The whole corpus re-measured on this tree's engine (`51bc7087`, 243 of 243 scored, `RANKING.csv`
-published and stamped) — the published table had described an engine the tree does not contain, 244
-rows on other engines.
-
-Gate at close: **PASS** — nothing worse in either format, and the table matches this engine.
