@@ -1,5 +1,3 @@
-| 03 Dec 05:11 | fixer | attempt 00_page_count -> lead (0/? moved) |
-| 03 Dec 05:30 | fixer | slot claimed - fixer running |
 | 03 Dec 05:37 | fixer | attempt t06_encoding -> lead (0/? moved) |
 | 03 Dec 05:38 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 03 Dec 06:01 | fixer | slot claimed - fixer running |
@@ -199,3 +197,4 @@
 | 07 Dec 07:06 | fixer | attempt content-present-wholly-displaced -> lead (0/50 moved) |
 | 07 Dec 07:14 | fixer | attempt content-present-wholly-displaced -> reverted (0/50 moved) |
 | 07 Dec 07:16 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 07 Dec 08:48 | fixer | attempt t16_columns -> kept (1/244 moved) |

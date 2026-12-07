@@ -174,3 +174,7 @@
 {"t": 1796612659.3597004, "ist": "08:34:19", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796612670.8334506, "ist": "08:34:30", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796613466.9623947, "ist": "08:47:46", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796613480.5298696, "ist": "08:48:00", "ev": "attempt", "d": "t16_columns -> kept"}
+{"t": 1796613480.7174697, "ist": "08:48:00", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796613480.8720436, "ist": "08:48:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796613490.9942071, "ist": "08:48:10", "ev": "beat", "d": "classrow.py: refreshing the class file"}
