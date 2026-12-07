@@ -1,8 +1,60 @@
 | date | what I was doing | the obstacle | unresolved |
 |---|---|---|---|
+| 2026-12-07 | watching the Google column, which fell from 236 measured / 64 clean at the 18:09 IST pass to 53 measured / 0 clean now | 191 of the 244 result files in benchmarks/gverify now carry status `page_count_refused`; 183 of them were measured today between 14:18 and 18:23 UTC on engine 08755fe5a1d35dd9, overwriting earlier `ok` verdicts. Every refusal is an overflow and 170 of them overflow by exactly one page (168 want 1 page and get 2), the trailing page carrying 1 drawing and 17-21 images - a stamp rendered past the page box. One signature, so one construct, not 191 defects. I did not revert anything: the engine in the tree is 9bd8886f, not the 08755fe5a1d3 that produced these bytes, so the refusal set describes an engine that is no longer HEAD | no - recorded, the fixer owns the construct |
+| 2026-12-07 | watching the fix stage, which has now spent a third consecutive slot before recording an attempt | status.py reads SILENT: the run that claimed the slot has 0 attempts after 111 min, and its last beacon says corpus-slice 40 of 228 converted for 63 min. Its beacon is inside round.py's CLAIM_STALE_MIN window of 45 min, so I did not release the slot - round.py's own ledger says of the last 60 fixer runs ZERO ended on their own terms and 42 were killed by a force release, so releasing a run that is still beating is the historically harmful move, not the safe one | yes - if the slot ends again with 0 attempts the conversion step is spending the slot, and that is the thing to change |
 | 2026-12-07 | committing the gverify stage branch | the post-commit gate refused at HEAD with an empty diff: `google_safe.py --corpus --check` named 5 documents carrying more `w:before-any` than the 17:45 mark, on bytes this engine does produce. The mark, not the tree, was wrong | no - re-marked with the reason on the record |
 | 2026-12-06 | deploying the two agents the brief asks for, in this run's first ten minutes | a sub-agent from an unattended cron run starts with an empty list of prerequisites - its own `/scratch/work` has no corpus, no JDK and no compiled engine, and `pod-prep.sh` is a multi-minute build it would repeat before it could measure one document; and `delegate_task` on a scheduled run blocks the parent turn (27, 38.7, 30.6 and 49 min held across four runs), which is the corpus pass this slot needed | yes |
 | 2026-12-07 | watching the fix stage, which went from moving at 03:01 IST to stopped by 12:07 IST | the fixer run that claimed the slot at 10:58 IST never beaconed and never recorded an attempt; the slot went stale at 11:43 IST, and the run that owns it is still marked running on the platform, so the :50 fixer cron cannot fire while its own run is listed running - only the :10 relay can take the slot, and clearing a zombie needs `cron delete`/`cron create`, which this watchdog does not have | yes |
+
+# 07 Dec 18:40 UTC, watchdog - the Google column lost 183 documents in one afternoon, and nothing is stopped
+
+`health.py --stalled` exits 0. All five rows read done or moving: measure-google `done` 244 of 244
+(age 0.3 h), matrix `done` 244 of 244 (2.2 h, 5 of 244 results carry the engine in the tree), classify
+`moving` (3.0 h), fix `moving` with 1 attempt(s) in 3 h (2.2 h), txt `moving` 233 clean and 11 failing
+(11.3 h). By the health tool's own question the pipeline is moving, and that is what the report says.
+
+**The trend is what moved the wrong way.** `progress.py` read today's row as docx open 134, txt failing
+11, google 236, google clean 64 at the 18:09 IST pass. The live tables now read docx open 116 of 243,
+txt failing 11 of 244, google 53, google clean 0. I amended today's row to the live tables with
+`progress.py --amend` - today's row, not a past one - and committed it. The LibreOffice side genuinely
+improved by 18 documents. The Google side fell 183 measured and 62 clean to zero.
+
+**What produced the fall.** `benchmarks/gverify` holds 244 result files: 53 `ok`, 191
+`page_count_refused`. `docs-rank.py`, which I ran to rebuild the documents table `health.py` had been
+calling stale, prints the same three figures. 183 of the 191 were written today between 14:18 and 18:23
+UTC on engine 08755fe5a1d35dd9, replacing earlier `ok` verdicts on the same documents. Each refusal
+records `pages` greater than `want`, and 170 of them are greater by exactly one page - 168 want 1 page
+and get 2, the extra page carrying 18 words, 1 drawing and 17 to 21 images. A stamp is landing outside
+the page box and Google opens a second page for it. That is one construct with one signature, not 191
+separate defects.
+
+**What I did not do.** I did not revert the construct. The engine in the tree is 9bd8886f; the bytes
+that were refused were built by 08755fe5a1d3, so the refusal set describes an engine that is no longer
+HEAD and the fixer's next measurement is the one that matters. Reverting on a stale hash would be
+guessing at which of two engines produced the fault.
+
+**What would overturn this.** A conversion of those documents on 9bd8886f that does not overflow a page
+- then the refusals are already history and the next gverify pass restores the count on its own. Or a
+refusal whose `want` is wrong rather than its `pages`, which would make this an instrument fault and not
+an engine one.
+
+# 07 Dec, watchdog 18:40 UTC - the fix slot has now been spent three times without an attempt
+
+`status.py` reads SILENT: the run that claimed the slot started at 22:20 IST, has 0 attempt(s) after
+111 minutes, and its last beacon, 14 minutes old, says `corpus-slice: 40 of 228 converted` and has said
+that for 63 minutes. The previous watchdog pass left one condition on the record: if the next slot ended
+the same way, the slot is being spent before any attempt starts.
+
+**I did not release the slot, and that is a decision, not an omission.** The beacon is 14 minutes old
+and `round.py`'s `CLAIM_STALE_MIN["fixer"]` is 45, so the claim is not stale and `--release-fixer`
+would be refusing the tool's own rule. `round.py`'s ledger is explicit about what force release has
+done: of the last 60 fixer runs, ZERO ended on their own terms, 42 were killed by a force release and 18
+never released the slot. A run that is still beating must not be doubled on one tree.
+
+**What would overturn this.** A beacon older than the stale window with no attempt recorded - then the
+slot is held by a dead run and `round.py --release-fixer --force` is correct. Or the next pass finding
+the same `corpus-slice` beacon with still 0 attempts, at which point the conversion step, not the
+release, is what has to change.
 
 # 07 Dec 18:16 UTC, gverify - the gate refused at HEAD, and the mark was the half that was wrong
 

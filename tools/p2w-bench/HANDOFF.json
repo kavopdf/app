@@ -1,17 +1,6 @@
 {
  "agents": [
   {
-   "id": "VACUA-01",
-   "class": "VACUOUS-PASS",
-   "angle": "A",
-   "question": "how many scored documents pass a check that compared nothing",
-   "expected": "08:50",
-   "deployed": "09:27",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-05T09:27"
-  },
-  {
    "id": "18_dA-03",
    "class": "18_displacement",
    "angle": "A",
@@ -272,25 +261,21 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-07T14:37"
+  },
+  {
+   "id": "regrA-02",
+   "class": "regression:360_restaurant_menu",
+   "angle": "A",
+   "question": "bisect which commit moved share5 34.43->50.18 and 41 0.00->14.14",
+   "expected": "measured: 41 pinned to accfd263 (2.16->14.14), 360 bracketed f6ab6874..33863086 (50.18 already at 33863086), lead 8fb4f503",
+   "deployed": "22:53",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-07T22:53"
   }
  ],
  "context": "06 Dec 04:24 run: NO engine attempt, and that is the honest state - the gate refused every .docx commit and both refusals were instrument defects, closed this run. (1) GOOGLE-SAFE-MARK.json did not record which engine produced it; five w:before-any rises (policy-2col 69->130, legal-lineno-table-04 57->80, gst-invoice 34->38, delivery-challan 80->82, property-tax-receipt 115->117) were a corpus that still held the previous engine's documents - no engine commit since b27469b4, and the tree's engine emits 130 twice with a byte-identical document.xml. google_safe.py now writes engine_now() into the mark and --check prints ENGINE MOVED; mark re-stamped with that reason. (2) RANKING.csv was stamped 60d23885 = HEAD + the never-landed below-baseline charge patch; re-measured 243/243 on ebbffd9f, rank.py published, regress --stamp, measure_gate READY. Honest corpus vs 15 Nov: 84 worse (unchanged), 56 better (was 52), mean share5 7.6548->7.6515. NEXT RUN CAN LAND AN ENGINE CHANGE - that is the first time in two days. Do not re-measure the docx corpus unless the engine moves.",
  "history": [
-  {
-   "at": "11:25",
-   "how": "forced",
-   "plan": ""
-  },
-  {
-   "at": "14:27",
-   "how": "forced",
-   "plan": ""
-  },
-  {
-   "at": "14:58",
-   "how": "forced",
-   "plan": ""
-  },
   {
    "at": "16:24",
    "how": "forced",
@@ -375,27 +360,26 @@
    "at": "22:03",
    "how": "released",
    "plan": ""
+  },
+  {
+   "at": "00:23",
+   "how": "released",
+   "plan": ""
+  },
+  {
+   "at": "00:24",
+   "how": "forced",
+   "plan": ""
+  },
+  {
+   "at": "01:51",
+   "how": "forced",
+   "plan": ""
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 280 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.",
  "next_class": "",
  "notes": [
-  {
-   "at": "07:50",
-   "text": "agent deployed: 5T0WWAKNGZ8TX9PPZ8ZA5ZB040 / 59_shape_anchor - anchored drawing position"
-  },
-  {
-   "at": "07:50",
-   "text": "attempt 1 on 27_text_off_page -> lead (0/244 moved)"
-  },
-  {
-   "at": "07:51",
-   "text": "attempt 2 on 27_text_off_page -> lead (0/244 moved)"
-  },
-  {
-   "at": "07:53",
-   "text": "attempt 3 on 27_text_off_page -> lead (0/244 moved)"
-  },
   {
    "at": "09:27",
    "text": "agent deployed: TXT-SCAN-8 / A - why 8 scan documents have 0 applicable txt checks and whether OCR closes them"
@@ -619,6 +603,22 @@
   {
    "at": "14:51",
    "text": "attempt 19 on 18_displacement -> reverted (0/1 moved)"
+  },
+  {
+   "at": "22:53",
+   "text": "agent deployed: regression:360_restaurant_menu / A - bisect which commit moved share5 34.43->50.18 and 41 0.00->14.14"
+  },
+  {
+   "at": "23:24",
+   "text": "relay 22:xx: gate unshut (construct mark re-based on proof, committed d8b3f356). 360_restaurant_menu rise pinned by bisect to 33863086. Attempt 1 (deficitTw<=60 tw bound) improves 16_right 3.83->0, 36_embedded 4.91->0, 360 50.18->43.78, no loss on 5 probes; full-corpus rebuild in progress, engine dirty in working tree."
+  },
+  {
+   "at": "00:10",
+   "text": "row1 360: rise pinned to 33863086 by 6-checkpoint bisect; attempt 2 on the cell-fill bound measured 24 better / 2 worse and was refused on 68+370 - reverted, finding committed. Next: bound at <=84 tw, then the residual 6.4-15.75 on 360 is a different construct."
+  },
+  {
+   "at": "00:21",
+   "text": "attempt 1 on 360_restaurant_menu -> reverted (24/243 moved)"
   }
  ],
  "plan": "",

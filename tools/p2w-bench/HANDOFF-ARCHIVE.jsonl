@@ -1067,3 +1067,8 @@
 {"_list": "notes", "_entry": {"at": "07:14", "text": "attempt 11 on t13_amount_columns -> lead (0/244 moved)"}}
 {"_list": "notes", "_entry": {"at": "07:50", "text": "agent deployed: 6FVPWECFTV83GVP9N314GQK4P5 / 46_text_crossing_rule - bus-timetable rule crossing"}}
 {"_list": "notes", "_entry": {"at": "07:50", "text": "agent deployed: 5T0WWAKNGZ8TX9PPZ8ZA5ZB040 / 59_shape_anchor - anchored drawing position"}}
+{"_list": "notes", "_entry": {"at": "07:50", "text": "agent deployed: 5T0WWAKNGZ8TX9PPZ8ZA5ZB040 / 59_shape_anchor - anchored drawing position"}}
+{"_list": "agents", "_entry": {"id": "VACUA-01", "class": "VACUOUS-PASS", "angle": "A", "question": "how many scored documents pass a check that compared nothing", "expected": "08:50", "deployed": "09:27", "status": "running", "finding": "", "deployed_at": "2026-12-05T09:27"}}
+{"_list": "notes", "_entry": {"at": "07:50", "text": "attempt 1 on 27_text_off_page -> lead (0/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "07:51", "text": "attempt 2 on 27_text_off_page -> lead (0/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "07:53", "text": "attempt 3 on 27_text_off_page -> lead (0/244 moved)"}}

@@ -36,7 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| VACUA-01 | VACUOUS-PASS | A | how many scored documents pass a check that compared nothing | 09:27 | 08:50 | running |  |
 | 18_dA-03 | 18_displacement | A | 13 documents fail ONLY 18_displacement (52.9 clean docs at stake): wha | 14:27 | expected by 09:50 UTC | landed |  |
 | txt-B-01 | txt-gate | B | the txt table is stamped on engine 6d0837da and the tree is ef0f3dc7:  | 14:27 | expected by 09:50 UTC | landed |  |
 | stagA-01 | stage0 | A | per-document share5 diff vs RANKING-BASELINE: 243 compared, 52 better, | 16:48 | 16:05 | running |  |
@@ -60,16 +59,13 @@ unfinished work, not as a result.
 | ExplA-02 | Explore | A | regression suspect map: 88 engine commits since 14 Nov, top-12 regress | 10:20 | 09:35 | running |  |
 | regrA-01 | regression:very-long-single-column-table | A | which engine commit between 15 Nov and HEAD made the worst 14 share5 r | 14:37 | done 14:30 | running |  |
 | 18_dB-02 | 18_displacement | B | is one construct behind 18_displacement/27_text_off_page/04_chars_miss | 14:37 | done 14:35 | running |  |
+| regrA-02 | regression:360_restaurant_menu | A | bisect which commit moved share5 34.43->50.18 and 41 0.00->14.14 | 22:53 | measured: 41 pinned to accfd263 (2.16->14.14), 360 bracketed f6ab6874..33863086 (50.18 already at 33863086), lead 8fb4f503 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `16:21` agent deployed: pending-audit / B - audit of all 48 pending rows: 14 closable by existing measurement, 34 genuinely 
-- `17:40` agent deployed: 18_displacement / A - propose a discriminator for the whole-row-charge patch from code
-- `17:40` agent deployed: ROW_RUNG / B - pin the engine commit that regressed very-long-single-column-table
-- `17:40` agent landed: 18_displacement / A -> FINDINGS/18-WHOLE-ROW-CHARGE-DISCRIMINATOR-IS-SLACK-SIDE-06DEC-agent.md
 - `17:41` agent landed: ROW_RUNG / B -> FINDINGS/ROW-RUNG-8FB4F503-PINNED-AS-REGRESSION-06DEC-agent.md
 - `17:41` agent landed: 18_dA-04 /  -> FINDINGS/18-WHOLE-ROW-CHARGE-DISCRIMINATOR-IS-SLACK-SIDE-06DEC-agent.md
 - `17:42` attempt 12 on 18_displacement -> lead
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `14:50` attempt 17 on 18_displacement -> reverted (0/8 moved)
 - `14:50` attempt 18 on 18_displacement -> lead (0/1 moved)
 - `14:51` attempt 19 on 18_displacement -> reverted (0/1 moved)
+- `22:53` agent deployed: regression:360_restaurant_menu / A - bisect which commit moved share5 34.43->50.18 and 41 0.00->14.14
+- `23:24` relay 22:xx: gate unshut (construct mark re-based on proof, committed d8b3f356). 360_restaurant_menu rise pinned by bisect to 33863086. Attempt 1 (deficitTw<=60 tw bound) improves 16_right 3.83->0, 36_embedded 4.91->0, 360 50.18->43.78, no loss on 5 probes; full-corpus rebuild in progress, engine dirty in working tree.
+- `00:10` row1 360: rise pinned to 33863086 by 6-checkpoint bisect; attempt 2 on the cell-fill bound measured 24 better / 2 worse and was refused on 68+370 - reverted, finding committed. Next: bound at <=84 tw, then the residual 6.4-15.75 on 360 is a different construct.
+- `00:21` attempt 1 on 360_restaurant_menu -> reverted (24/243 moved)
 
 ## Where the rest of the state lives
 

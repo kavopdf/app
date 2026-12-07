@@ -5,9 +5,13 @@
  "ended": null,
  "class": "",
  "attempts": 0,
- "kept": 0,
+ "class": "regression:price-list-2col-dense-right-aligned",
  "docs_improved": 0,
- "agents": [],
+ "ended": "01:51",
+ "ended_ts": 1796674897.8439317,
+ "kept": 0,
+ "needs_human": 0,
  "obstacles_cleared": 0,
- "needs_human": 0
+ "started": "01:18",
+ "started_ts": 1796672928.7781558
 }

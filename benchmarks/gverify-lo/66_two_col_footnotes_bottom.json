@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/66_two_col_footnotes_bottom.pdf",
-  "render": "/scratch/tmp/lo-one-rxr4zs7v/66_two_col_footnotes_bottom.pdf",
+  "render": "/scratch/tmp/lo-one-28v4ncgx/66_two_col_footnotes_bottom.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "fcd536d1c5423b13",
+  "engine": "08755fe5a1d35dd9",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -254,5 +254,5 @@
   },
   "document": "66_two_col_footnotes_bottom",
   "source_file": "/scratch/work/p2w/corpus/66_two_col_footnotes_bottom.pdf",
-  "render_file": "/scratch/tmp/lo-one-rxr4zs7v/66_two_col_footnotes_bottom.pdf"
+  "render_file": "/scratch/tmp/lo-one-28v4ncgx/66_two_col_footnotes_bottom.pdf"
 }
