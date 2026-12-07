@@ -1,13 +1,10 @@
 {
- "agents": [],
- "attempts": 3,
- "class": "content-present-wholly-displaced",
- "docs_improved": 0,
- "ended": "07:16",
- "ended_ts": 1796607963.7456105,
+ "started": "07:52",
+ "started_ts": 1796610133.7045825,
+ "ended": null,
+ "ended_ts": null,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "06:21",
- "started_ts": 1796604695.6405342
+ "agents": [],
+ "docs_improved": 0
 }
