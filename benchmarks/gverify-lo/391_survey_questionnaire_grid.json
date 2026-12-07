@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/391_survey_questionnaire_grid.pdf",
-  "render": "/scratch/tmp/lo-one-eadklm4j/391_survey_questionnaire_grid.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-bpkycvv7/391_survey_questionnaire_grid.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "13_text_colours"
-  ],
-  "engine": "00af61aaa2cdc786",
-  "ok": false,
+  "failed": [],
+  "engine": "fcd536d1c5423b13",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -37,8 +35,7 @@
     "13_text_colours": {
       "source": 2,
       "render": 2,
-      "ok": false,
-      "detail": "the share of the text a colour carries moved: #000000 +11.0 %, #666666 -11.0 %"
+      "ok": true
     },
     "14_filled_shapes": {
       "source": 10670,
@@ -66,8 +63,8 @@
       }
     },
     "23_line_pitch": {
-      "source": 0,
-      "render": 0,
+      "source": 22.0,
+      "render": 22.0,
       "ok": true
     },
     "25_invisible_text": {
@@ -257,5 +254,5 @@
   },
   "document": "391_survey_questionnaire_grid",
   "source_file": "/scratch/work/p2w/corpus/391_survey_questionnaire_grid.pdf",
-  "render_file": "/scratch/tmp/lo-one-eadklm4j/391_survey_questionnaire_grid.pdf"
+  "render_file": "/scratch/tmp/lo-one-bpkycvv7/391_survey_questionnaire_grid.pdf"
 }
