@@ -4,6 +4,30 @@
 |---|---|---|---|
 | 2026-12-06 | deploying the two agents the brief asks for, in this run's first ten minutes | a sub-agent from an unattended cron run starts with an **empty list** of prerequisites - its own `/scratch/work` has no corpus, no JDK and no compiled engine, and `pod-prep.sh` is a multi-minute build it would have to repeat before it could measure one document; and `delegate_task` on a scheduled run blocks the parent turn (27, 38.7, 30.6 and 49 min held across four runs), which is the corpus pass this slot needed | yes |
 | 2026-12-07 | regenerating the Google capability table outside the classify phase (brief section 0) | `regress.py --check` refuses every commit on the tree as pulled, for a construct spread this run did not create: `15_stamp_on_scanned_page: w:before-any 4 now, the mark has 3`, and `lo-leg: BLIND` - no LibreOffice result carries the engine in the tree (244 rows on other engines) | yes |
+| 2026-12-07 07:20 IST | measuring through Google (stage `measure-google`) | the engine moved under the run: the clone was taken at `07897c0a`, the rebase to push brought `fcd536d1c5423b13` in, and every Google result collected before that point carried the older stamp. `--collect` then refused all of them (`out/ was built by engine ..., the tree is ...`), so the corpus had to be re-converted (`pod-prep.sh`, 216 s) and those documents re-measured. The cost is real: a slot that starts at the top of the hour and pushes at the bottom will always cross one fixer commit | yes |
+
+---
+# BLOCKER - 07 Dec, gverify slot 06:26 IST
+
+**The engine changed between the clone and the first push, and the first measurements had to be repeated.**
+
+Measured: the clone was at `07897c0a`; the rebase that let the first commit push brought in the fixer's
+`fcd536d1c5423b13`. Results collected on the older engine were then refused by `--collect` with
+`out/ was built by engine 302f0751525aeb6a, the tree is fcd536d1c5423b13` - correctly, because a score
+computed against another engine's .docx is not a measurement of this one.
+
+**What was done.** `pod-prep.sh` re-converted the corpus to `fcd536d1c5423b13` (216 s for the documents
+that were stale), and every affected document was re-measured through Google. Nothing was skipped and
+nothing was recorded as passing.
+
+**What would overturn this.** A slot that clones, measures and pushes without a rebase landing an engine
+change - possible only if the fixer does not change the engine that hour, or if the measurement is
+pinned to a commit for its whole duration. The second is the real fix and it is not this cron's call:
+`--collect` stamps the engine of `out/` at the moment it runs, so a re-conversion mid-run silently
+invalidates everything before it.
+
+**Not this cron's to fix.** Recorded so the next run budgets for one re-conversion, and so nobody reads
+the repeated names in `--plan` as the planner failing.
 
 ---
 

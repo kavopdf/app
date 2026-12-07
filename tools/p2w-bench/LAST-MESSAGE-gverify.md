@@ -1,36 +1,28 @@
-**gverify — 07 Dec 02:21 IST. Stage moved `classify` → `fix`.**
+**gverify - 61 of 244 measured through Google**
 
-The capability table now exists on the engine in the tree, so the classifier's stage is finished and the
-next slot is the fixer's.
+Stage `measure-google`. Corpus 244 documents; 61 carry a Google result on the engine in the tree (`fcd536d1c5423b13`). Next: measure 20 more.
 
-244 documents measured through Google: 236 scored, 62 pass every check offered, 174 fail at least one,
-8 refused on page count.
+Of the 61: **18** pass every check offered, **35** fail at least one, **8** refused on page count. A refused document is not a pass.
 
-| check | documents |
+| check | documents failing |
 |---|---:|
-| `18_displacement` | 119 |
-| `04_chars_missing` | 66 |
-| `59_shape_anchor` | 55 |
-| `60_text_column_right_edge` | 42 |
-| `13_text_colours` | 41 |
-| `47_margins` | 41 |
-| `17_matched_runs` | 41 |
-| `45_char_accuracy` | 41 |
+| `18_displacement` | 22 |
+| `04_chars_missing` | 20 |
+| `13_text_colours` | 17 |
+| `59_shape_anchor` | 15 |
+| `45_char_accuracy` | 12 |
+| `35_rotation` | 11 |
+| `17_matched_runs` | 10 |
+| `60_text_column_right_edge` | 9 |
+| `43_within_10pt_x` | 4 |
+| `63_table_rows` | 3 |
+| `47_margins` | 3 |
+| `44_header_footer` | 3 |
 
-Both renderers, on the 236 documents that have a pair: LibreOffice passes 97 of 236, Google passes 62 of
-236. Google is measured on the engine in the tree for 236 of 236 pairs; LibreOffice for 208 of 236, so
-the remaining pairs describe a .docx an older engine wrote and the table reads them as such rather than
-averaging them in.
+Everything below that is 2 documents or fewer: `46_text_crossing_rule`, `26_text_overlap`, `27_text_off_page`, and five checks at 1 each.
 
-**The gate passed without a bypass this time.** Last slot recorded a blocker: the commit gate refused
-every commit on a `w:before-any` spread the run did not create, because `ConvertOne` would not start on
-that pod to test it. It starts here, and the answer is that the mark was the stale side, not the corpus:
-a fresh conversion on the engine in the tree reproduces the corpus exactly and exceeds the mark on the
-same documents, while every other construct reproduces the mark exactly and total `w:before-any` falls.
-So the mark was corrected with `--reason`, the evidence is written beside the numbers it replaced, and
-`regress.py --check` answers PASS. `lo-leg : BLIND` is unchanged and is by construction — the gate
-fingerprints every `.java`, the store is stamped over the docx sources only.
+**The engine moved mid-run, and the measurement was restarted on it.** A fixer commit landed while this slot was cloning, so the corpus was re-converted to `fcd536d1c5423b13` and every result measured before that re-conversion was re-measured. That is why the stage still reads `measure-google` with 244 documents behind it rather than finishing.
 
-**Next:** the fixer takes one class at a time, smallest first, starting from `04_chars_missing` and the
-`45_char_accuracy` / `13_text_colours` / `17_matched_runs` group it sits beside — Google fails those and
-LibreOffice nearly passes them, which is what names the construct.
+**The cross-renderer table cannot name a construct yet.** `--matrix` puts Google at 64 of 236 passing every check offered and LibreOffice at 97 of 236, but LibreOffice on this engine is 0 of 236 pairs, so the two halves describe different .docx. Only the Google column is a measurement of the engine in the tree; the disagreement rows are not evidence until the LibreOffice half is re-measured on it.
+
+Results are committed and pushed; `benchmarks/gverify/` carries all 61.
