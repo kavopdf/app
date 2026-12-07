@@ -1,48 +1,21 @@
-## gverify — measure-google
+**gverify — Google side of the corpus**
 
-Stage is **measure-google**: the corpus is 244 documents, 121 have a Google result. This run measured the next batch and committed them.
+Stage: `measure-google`. 179 of 244 documents carry a Google result — 171 scored, 8 refused on page count. The tool's next action is to measure 20 more through Google.
 
-**121 verified | 34 pass every check offered | 79 fail at least one | 8 refused (page count)**
+Of the scored documents, 54 pass every check offered and 117 fail at least one.
 
-A refused document is not a pass: 8 of them came back at the wrong page count and are counted separately.
+Top failing checks, by documents failing:
 
-### Which checks cost the most documents
-
-| check | documents |
+| check | docs |
 |---|---:|
-| `18_displacement` | 53 |
-| `04_chars_missing` | 33 |
-| `59_shape_anchor` | 33 |
-| `13_text_colours` | 22 |
-| `45_char_accuracy` | 20 |
-| `60_text_column_right_edge` | 17 |
-| `47_margins` | 16 |
-| `17_matched_runs` | 16 |
-| `35_rotation` | 11 |
-| `43_within_10pt_x` | 7 |
-| `26_text_overlap` | 6 |
-| `27_text_off_page` | 5 |
-| `44_header_footer` | 5 |
-| `46_text_crossing_rule` | 4 |
-| `66_table_cell_width` | 4 |
-| `63_table_rows` | 3 |
-| `10_font_sizes` | 3 |
-| `23_line_pitch` | 2 |
-| `62_table_columns` | 1 |
-| `05_chars_extra` | 1 |
-| `31_pages_lost_their_text` | 1 |
-| `42_justification_edges` | 1 |
-| `34a_span_size_match` | 1 |
-| `38_list_markers` | 1 |
+| `18\_displacement` | 81 |
+| `59\_shape\_anchor` | 46 |
+| `04\_chars\_missing` | 43 |
+| `13\_text\_colours` | 29 |
+| `45\_char\_accuracy` | 29 |
 
-### Capability table, as it stands
+Where the two renderers disagree — LibreOffice fails / Google fails: `04\_chars\_missing` 5 / 66, `45\_char\_accuracy` 2 / 42, `13\_text\_colours` 7 / 40, `17\_matched\_runs` 9 / 41, `18\_displacement` 95 / 119, `44\_header\_footer` 1 / 22, `59\_shape\_anchor` 36 / 55, `60\_text\_column\_right\_edge` 23 / 42, `27\_text\_off\_page` 2 / 19. Pass rates over the 236 documents: LibreOffice 97, Google 64.
 
-Engine in the tree: `fcd536d1c5423b13`. LibreOffice 97 of 236 pass every check offered; Google Docs 64 of 236. The LibreOffice column is on an older engine — LibreOffice on the tree's engine is 0 of 236 pairs — so read the pair rows as Google-only until the matrix stage refills the LibreOffice half.
+The pair is not yet trustworthy for most documents. On the engine in the tree, Google is measured for 171 of 236 pairs and LibreOffice for 29 of 236, so only those 29 pairs say which construct Google drops; the rest of the LibreOffice column still describes an older engine's .docx.
 
-Google is stricter on the placement and text-fidelity checks (`18_displacement` 119 against 95, `04_chars_missing` 66 against 5, `45_char_accuracy` 42 against 2); the two engines tie on rotation, super/subscript, table geometry and embedded faces.
-
-### Next
-
-Stage says: measure 20 more through Google. The measurement is not the slow part — the per-document upload is — so the next slot should keep taking large batches rather than the planning default.
-
-One blocker worth recording: the post-commit gate refuses a commit at HEAD because the docx ranking table still carries documents above their 15 Nov baseline, and in a full-history clone `scope.py` widens even a results-only diff to both formats. The results were committed from a shallow clone, where the same gate scopes the diff to no engine change and passes. Paying that table debt down is the baseline or fixer slot's work, not this one's.
+One blocker worth recording: `GOOGLEDRIVE_CREATE_FILE` inside `run_program` still fails with "Failed to retrieve uploaded file content" on a staged key — 17 of 17 in one batch. The creates had to be direct tool calls, one document each, which is what sets the pace of this cron.
