@@ -579,16 +579,23 @@ def _pending_fresh():
         items = (_json.loads(r.stdout).get('pending') or [])
     except Exception:
         return 0
-    cut = _time.time() - STALE_DAYS * 86400
+    # NO ITEM AGES OUT OF THIS GATE. THE USER SAID SO, ON 07 DEC.
+    #
+    # "fixer tab tak sirf pending kaam hee kare jab tak sabhi fix ya skip nhi hote aur tab tak koi new
+    # kaam na kar paaye aur jab pending zero ho jaaye tabhi new kaam start ho".
+    #
+    # The STALE_DAYS window was added when the list held 17 items none newer than 23 November and it
+    # refused every class for ever. That was a real problem and the wrong fix: an item three days old is
+    # not less of a job, it is a job nobody did. The right fix is that every item must CLOSE - by an
+    # attempt that lands, or by attempts that prove it cannot - and skip.py already gives each one its
+    # limit. Nothing silently ages out; nothing is ignored.
+    #
+    # So every actionable item counts, whatever its date. The gate opens when pending.py prints zero.
     n = 0
     for it in items:
         if it.get('kind') == 'agent':
             continue          # an agent row carries no date this can read
-        ts = it.get('ts') or 0
-        if ts and ts >= cut:
-            n += 1
-        elif not ts:
-            n += 1            # no date at all: treat as live rather than silently ageing it out
+        n += 1
     return n
 
 
@@ -680,6 +687,19 @@ def decide():
     # So the gate now removes the blocked CLASSES from the ranking and picks among the rest. If every
     # class is blocked, the refusal below still fires and says so.
     _np, _nd, _nw = _pending()
+
+    # PENDING FIRST, AND IT IS A REFUSAL, NOT A WARNING.
+    #
+    # User, 07 Dec: "fixer tab tak sirf pending kaam hee kare jab tak sabhi fix ya skip nhi hote aur
+    # tab tak koi new kaam na kar paaye aur jab pending zero ho jaaye tabhi new kaam start ho".
+    #
+    # The old refusal held the list for ever and was removed; what replaced it let a run take a new
+    # class with 68 items outstanding. skip.py now gives every row its limit, so the gate can be hard
+    # again, and it is.
+    if _np > 0:
+        return None, ("PENDING FIRST: %d item(s) you can close. Take them in the order pending.py "
+                          "gives - nothing new starts until that list prints zero. (%d more need a "
+                          "decision and do not block you.)" % (_np, _nd)), rot
     _blocked = _pending_classes()
     fmt = rot.get("next") or "docx"
     if fmt not in ("docx", "txt"):

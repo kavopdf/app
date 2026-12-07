@@ -760,7 +760,13 @@ def collect():
                       "what": "land this before taking a new class - it is measured in Google, not a theory",
                       "why": _uf["says"]})
     if _in_topic:
-        print("  note: %d proven fix(es) are inside a topic group, not listed twice" % _in_topic)
+        # STDERR, NOT STDOUT. Measured 07 Dec: this line went to stdout, so `pending.py --json`
+        # emitted "  note: 9 proven fix..." before the JSON and every consumer that parses the output
+        # died on char 2. classpick._pending() swallowed the exception and returned (0, 0), which shut
+        # the gate it was supposed to open - the fixer could take a new class with 69 items pending and
+        # nothing would say why. A note is for a human reading the screen; stdout is for the machine.
+        print("  note: %d proven fix(es) are inside a topic group, not listed twice" % _in_topic,
+              file=sys.stderr)
 
     # 0a. REGRESSIONS FIRST. These documents were better on 15 Nov and a change since then made them
     #     worse. Restoring one is worth more than fixing a class that was never right, because it
