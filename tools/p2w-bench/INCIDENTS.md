@@ -6,7 +6,7 @@ never reached.
 
 | time | cron | item | class | what happened |
 |---|---|---|---|---|
-| 08 Dec 01:55 | baseline | slot release | already-done | the .txt table was refreshed and committed (244 scored, 226 clean); health reads `moving` because 18 .txt checks still fail and the state machine answers `superseded` only at zero failures, so the release is FORCED after the refresh, not instead of it |
+| 08 Dec 01:55 | baseline | slot release | already-done | the .txt table was refreshed and committed (244 scored, 226 clean); health reads `moving` because 18 .txt checks still fail and the state machine answers `superseded` only at zero failures, so `--release-baseline` refused twice. The claim is cleared by hand in ROUND.json after the refresh, not instead of it; the refusal is a state `health.py` cannot reach while any .txt check fails |
 
 ## How to add a line
 
