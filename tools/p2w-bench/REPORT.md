@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-08 01:18
+# Fixer report - 2026-12-08 02:52
 
 ```
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 01:18 → 01:51 IST · 32 min**
+**08 Dec 2026 · slot 02:52 → 03:31 IST · 39 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -36,18 +36,51 @@
 | Fixed - LibreOffice proxy | 25 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **191** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **42** — improved, not fixed |
-| Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `regression:price-list-2col-dense-right-aligned` by hand instead |
+| Classes solved | 0 of 28 clear — 28 class(es) still have an OPEN document |
+| The rotation says | `00_page_count` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The largest regression construct in the repo was taken apart this run and came back one document short.
+>
+> The construct is `33863086`'s cell fill - a single-line cell's `w:before` raised to the row's foot so
+> that Google, which drops `w:trHeight`, lays the row at its declared height. In any renderer that
+> honours `w:trHeight` as a floor the row keeps its height and only the text moves, which is a
+> displacement the page never drew. The 07 Dec finding measured it at 43 documents damaged and 9
+> repaired and handed forward one build: the share/8 guard and the `w:after` + `w:trHeight -= deficit`
+> mechanism together.
+>
+> Five builds, each compiled (34-36 s) and each measured with the new `tools/p2w-bench/measure1.py` -
+> one document, converted by the engine in the tree, rendered and scored against its source PDF:
+>
+> * **A** (share/8 + the mechanism): price-list 27.89 -> 2.69, bus-timetable 11.40 -> 0.27, 75_merged
+>   26.77 -> 7.62, newsletter-3col 0.33 -> 0.20, but 370_offer 8.58 and 68_journal 12.09. The guard and
+>   the mechanism reach the SAME population, so combining them gives away what the raise was doing.
+> * **B** (quarter bound, split at an eighth - repay below the text when the shortfall is at most 1/8 of
+>   the row, keep the old raise when it is more): five documents improve, three to their 15 Nov baseline
+>   to the hundredth; 68_journal and 370_offer are recovered to HEAD exactly; six unchanged; **one
+>   rises** - marksheet-subject-left-marks-right 10.71 -> 11.84.
+> * **C/D/E** (`rowParts == 1`, `parasAt(r,c).size() < 2`, `!cellPlaced`): each loses every win and
+>   keeps the rise. The winners are multi-paragraph cells placed from a measured baseline, which is
+>   exactly the shape of the one document that refuses.
+>
+> `regress.py` refuses any rise (`c > pv + 1e-9`, no tolerance), so build B is unlanded and kept as a
+> patch. A `p2w.celldebug` dump of the three cells settles that the difference is not geometric: all
+> three are single-paragraph, placed, with a deficit between a seventh and a fifth of the row; the raise
+> moves price-list's text 2.0 pt, bus-timetable's 2.9 pt and marksheet's 1.4 pt, and it is right for the
+> smallest move and wrong for the two larger ones. The next attempt is not another guard - it is
+> settling whether `yOf()`'s baseline is right for that document, which is a model question.
+>
+> Two rows were also taken off the construct by measurement: salary-slip-factory-wages (row 1 of
+> `pending.py`, 35.15) and 41_coloured_headings_white_bg (14.14) are identical under every build,
+> including deletion. And rows 3 and 4 now have their cause measured rather than attributed: at
+> `89263eab` they read 2.16 and 1.30, so `accfd263` alone is worth +11.98 and +12.54.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **3.4 h ago** |
+| Measured | **4.5 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **226** (92.6%) |
 | Failing at least one check | **18** |
@@ -62,11 +95,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 01:18 → 01:51 · 32 min |
+| Slot window | 02:52 → 03:31 · 39 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 8 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 1 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 29 |
+| Longest silence | **19.3 min** — from 03:11:58, after `share/8 + w:after/trHeight build measured on 8 decisive documents` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **32 min of 37 = 88%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -74,8 +108,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| fix - diagnose and change the engine | **24 min** | `#####################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| build - compiling the engine | **7 min** | `###########` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `##########` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

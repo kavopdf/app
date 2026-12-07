@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 02:52 → running IST · 37 min**
+**08 Dec 2026 · slot 02:52 → 03:31 IST · 39 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -21,7 +21,7 @@
 | Patches in hand | **1** - the cell fill split at an eighth of the row (build B) |
 | Patches landed | **0** - `regress.py` refuses any rise, `c > pv + 1e-9`, with no tolerance |
 | Rows closed | **0** |
-| Attempts recorded | **1** - `regression:salary-slip-factory-wages`, now 1/5 |
+| Attempts recorded | **3** - `regression:salary-slip-factory-wages` 1/5, `regression:41_coloured_headings_white_bg` 4/5, `regression:365_recipe_card` 1/5 |
 | Engine builds compiled and measured | **5**, each 34-36 s to compile |
 | Documents measured before and after | **16** distinct, 21 measurements |
 | Rows skipped this run | **0** - `price-list-2col-dense-right-aligned` was already at 5/5 |
@@ -104,11 +104,6 @@ returns to 2.69; the last two are `accfd263`, measured this run at +11.98 and +1
 > including deletion. And rows 3 and 4 now have their cause measured rather than attributed: at
 > `89263eab` they read 2.16 and 1.30, so `accfd263` alone is worth +11.98 and +12.54.
 
-### The run before this one said
-
-
-Accounts share 1% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -128,12 +123,12 @@ Accounts share 1% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 02:52 → running · 37 min |
+| Slot window | 02:52 → 03:31 · 39 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 21 |
-| Longest silence | **10.1 min** — from 03:01:50, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **13 min of 17 = 79%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 29 |
+| Longest silence | **19.3 min** — from 03:11:58, after `share/8 + w:after/trHeight build measured on 8 decisive documents` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **32 min of 37 = 88%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -141,8 +136,9 @@ Accounts share 1% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
 | build - compiling the engine | **7 min** | `###########` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `###########` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `##########` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
