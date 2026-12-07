@@ -2,25 +2,238 @@
  "name": "script-malayalam-06",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-07T04:23:32",
- "passed": 38,
+ "at": "2026-12-07T18:23:08",
+ "passed": 36,
  "total": 42,
  "failed": [
   "05_chars_extra",
   "17_matched_runs",
+  "18_displacement",
+  "43_within_10pt_x",
   "47_margins",
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 1.1,
-  "worst_dy": 3.7,
+  "med_dy": 78.8,
+  "worst_dy": 531.0,
   "med_dx": -0.2,
-  "bad_pages": [],
-  "runs_matched": 43,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 34,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 34,
+    "n_out": 33,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 531.01,
+    "worst_over_tolerance": 121.37
+   }
+  ],
+  "n_out": 33,
+  "out_runs": [
+   {
+    "abs_pt": 531.01,
+    "dy": 531.01,
+    "size": 12.5,
+    "text": ". "
+   },
+   {
+    "abs_pt": 331.67,
+    "dy": 331.67,
+    "size": 12.5,
+    "text": "."
+   },
+   {
+    "abs_pt": 222.51,
+    "dy": 222.51,
+    "size": 11.0,
+    "text": "\u0d2a\u0d30\u0d3f\u0d2a\u0d3e\u0d1f\u0d3f\u0d15\u0d7e \u0d28\u0d1f\u0d24\u0d4d\u0d24\u0d41\u0d2e\u0d46\u0d28\u0d4d\u0d28\u0d4d \u0d05\u0d35\u0d7c \u0d35\u0d4d\u0d2f\u0d15\u0d4d\u0d24\u0d2e\u0d3e\u0d15\u0d4d\u0d15\u0d3f"
+   },
+   {
+    "abs_pt": 208.15,
+    "dy": 208.15,
+    "size": 11.0,
+    "text": "\u0d35\u0d30\u0d41\u0d02 \u0d26\u0d3f\u0d35\u0d38\u0d19\u0d4d\u0d19\u0d33\u0d3f\u0d7d \u0d38\u0d4d\u0d15\u0d42\u0d33\u0d41\u0d15\u0d33\u0d3f\u0d32\u0d41\u0d02 \u0d06\u0d36\u0d41\u0d2a\u0d24\u0d4d\u0d30"
+   },
+   {
+    "abs_pt": 208.15,
+    "dy": 208.15,
+    "size": 11.0,
+    "text": "\u0d3f \u0d2a\u0d30\u0d3f\u0d38\u0d30\u0d19\u0d4d\u0d19\u0d33\u0d3f\u0d32\u0d41\u0d02 \u0d38\u0d2e\u0d3e\u0d28\u0d2e\u0d3e\u0d2f \u0d36\u0d41\u0d1a\u0d40\u0d15\u0d30\u0d23"
+   },
+   {
+    "abs_pt": 194.51,
+    "dy": 194.51,
+    "size": 11.0,
+    "text": "\u0d35\u0d7c\u0d24\u0d4d\u0d24\u0d15\u0d7c\u0d15\u0d4d\u0d15\u0d4d \u0d2a\u0d1e\u0d4d\u0d1a\u0d3e\u0d2f\u0d24\u0d4d\u0d24\u0d4d \u0d05\u0d27\u0d3f\u0d15\u0d43\u0d24\u0d7c \u0d28\u0d28\u0d4d\u0d26\u0d3f \u0d05\u0d31\u0d3f"
+   },
+   {
+    "abs_pt": 194.51,
+    "dy": 194.51,
+    "size": 12.5,
+    "text": "."
+   },
+   {
+    "abs_pt": 179.57,
+    "dy": 179.57,
+    "size": 11.0,
+    "text": "\u0d05\u0d35\u0d7c \u0d2a\u0d4d\u0d30"
+   },
+   {
+    "abs_pt": 179.57,
+    "dy": 179.57,
+    "size": 11.0,
+    "text": "\u0d24\u0d4d\u0d2f\u0d3e\u0d36 \u0d2a\u0d4d\u0d30"
+   },
+   {
+    "abs_pt": 179.57,
+    "dy": 179.57,
+    "size": 11.0,
+    "text": "\u0d15\u0d1f\u0d3f\u0d2a\u0d4d\u0d2a\u0d3f\u0d1a\u0d4d\u0d1a\u0d41"
+   },
+   {
+    "abs_pt": 164.63,
+    "dy": 164.63,
+    "size": 11.0,
+    "text": "\u0d05\u0d27\u0d3f\u0d15\u0d43\u0d24\u0d7c \u0d05\u0d31\u0d3f\u0d2f\u0d3f\u0d1a\u0d4d\u0d1a\u0d41"
+   },
+   {
+    "abs_pt": 164.63,
+    "dy": 164.63,
+    "size": 11.0,
+    "text": "\u0d2a\u0d2a\u0d4a\u0d24\u0d41\u0d1c\u0d28\u0d19\u0d4d\u0d19\u0d33\u0d41\u0d1f\u0d46 \u0d38\u0d39\u0d15\u0d30\u0d23\u0d02 \u0d09\u0d23\u0d4d\u0d1f\u0d3e\u0d2f\u0d3e\u0d7d \u0d2a\u0d26\u0d4d\u0d27\u0d24\u0d3f \u0d35\u0d3f"
+   },
+   {
+    "abs_pt": 150.27,
+    "dy": 150.27,
+    "size": 11.0,
+    "text": "\u0d19\u0d4d\u0d19\u0d7e \u0d06\u0d30\u0d02\u0d2d\u0d3f\u0d15\u0d4d\u0d15\u0d41\u0d2e\u0d46\u0d28\u0d4d\u0d28\u0d4d"
+   },
+   {
+    "abs_pt": 136.63,
+    "dy": 136.63,
+    "size": 12.5,
+    "text": "."
+   },
+   {
+    "abs_pt": 121.69,
+    "dy": 121.69,
+    "size": 11.0,
+    "text": "\u0d38\u0d28\u0d4d\u0d28\u0d26\u0d4d\u0d27\u0d2a\u0d4d\u0d30"
+   },
+   {
+    "abs_pt": 106.75,
+    "dy": 106.75,
+    "size": 11.0,
+    "text": "\u0d28\u0d7d\u0d15\u0d23\u0d2e\u0d46\u0d28\u0d4d\u0d28\u0d4d"
+   },
+   {
+    "abs_pt": 78.75,
+    "dy": 78.75,
+    "size": 11.0,
+    "text": "\u0d2a\u0d4d\u0d30"
+   },
+   {
+    "abs_pt": 78.75,
+    "dy": 78.75,
+    "size": 12.5,
+    "text": "."
+   },
+   {
+    "abs_pt": 63.81,
+    "dy": 63.81,
+    "size": 11.0,
+    "text": "\u0d2f\u0d1c\u0d4d\u0d1e\u0d02 \u0d38\u0d02\u0d18\u0d1f\u0d3f\u0d2a\u0d4d\u0d2a\u0d3f\u0d1a\u0d4d\u0d1a\u0d41"
+   },
+   {
+    "abs_pt": 63.81,
+    "dy": 63.81,
+    "size": 12.5,
+    "text": ". "
+   },
+   {
+    "abs_pt": 49.45,
+    "dy": 49.45,
+    "size": 11.0,
+    "text": "\u0d3e\u0d2e\u0d2a\u0d1e\u0d4d\u0d1a\u0d3e\u0d2f\u0d24\u0d4d\u0d24\u0d3f\u0d7d \u0d15\u0d34\u0d3f\u0d1e\u0d4d\u0d1e \u0d06\u0d34\u0d4d\u0d1a \u0d12\u0d30\u0d41 \u0d36\u0d41\u0d1a\u0d40\u0d15\u0d30\u0d23"
+   },
+   {
+    "abs_pt": 43.83,
+    "dy": 43.83,
+    "size": 12.5,
+    "text": "."
+   },
+   {
+    "abs_pt": 36.38,
+    "dy": 36.38,
+    "size": 11.0,
+    "text": "\u0d24\u0d3f\u0d30\u0d41\u0d35\u0d28\u0d28\u0d4d\u0d24\u0d2a\u0d41\u0d30\u0d02 "
+   },
+   {
+    "abs_pt": 36.38,
+    "dy": 36.38,
+    "size": 9.5,
+    "text": "\u00b7"
+   },
+   {
+    "abs_pt": 36.38,
+    "dy": 36.38,
+    "size": 11.0,
+    "text": " \u0d2a\u0d4d\u0d30"
+   },
+   {
+    "abs_pt": 36.38,
+    "dy": 36.38,
+    "size": 11.0,
+    "text": "\u0d24\u0d3f\u0d28\u0d3f\u0d27\u0d3f"
+   },
+   {
+    "abs_pt": 22.66,
+    "dy": 22.66,
+    "size": 11.0,
+    "text": "\u0d36\u0d41\u0d1a\u0d40\u0d15\u0d30\u0d23 \u0d2f\u0d1c\u0d4d\u0d1e\u0d02 \u0d35\u0d3f\u0d1c\u0d2f\u0d15\u0d30\u0d2e\u0d3e\u0d2f\u0d3f \u0d2a\u0d42\u0d7c\u0d24\u0d4d\u0d24\u0d3f\u0d2f\u0d3e\u0d2f\u0d3f"
+   },
+   {
+    "abs_pt": 16.05,
+    "dy": -16.05,
+    "size": 12.5,
+    "text": "."
+   },
+   {
+    "abs_pt": 15.75,
+    "dy": -15.75,
+    "size": 12.5,
+    "text": ". "
+   },
+   {
+    "abs_pt": 9.6,
+    "dy": 9.6,
+    "size": 11.0,
+    "text": "\u0d2a\u0d1a\u0d4d\u0d1a\u0d24\u0d4d\u0d24\u0d41\u0d30\u0d41\u0d24\u0d4d\u0d24\u0d4d "
+   },
+   {
+    "abs_pt": 9.6,
+    "dy": 9.6,
+    "size": 9.5,
+    "text": "\u00b7"
+   },
+   {
+    "abs_pt": 9.6,
+    "dy": 9.6,
+    "size": 11.0,
+    "text": " \u0d21\u0d3f\u0d38\u0d02\u0d2c\u0d7c "
+   },
+   {
+    "abs_pt": 9.6,
+    "dy": 9.6,
+    "size": 9.5,
+    "text": "2026"
+   }
+  ]
  },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796615885"
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796666233"
 }

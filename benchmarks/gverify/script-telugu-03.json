@@ -2,34 +2,154 @@
  "name": "script-telugu-03",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-07T04:23:38",
+ "at": "2026-12-07T18:23:13",
  "passed": 36,
  "total": 42,
  "failed": [
   "04_chars_missing",
   "05_chars_extra",
   "17_matched_runs",
-  "34a_span_size_match",
+  "18_displacement",
   "43_within_10pt_x",
   "47_margins"
  ],
  "displacement": {
-  "med_dy": 1.4,
-  "worst_dy": 3.9,
+  "med_dy": 39.3,
+  "worst_dy": 215.8,
   "med_dx": -0.2,
-  "bad_pages": [],
-  "runs_matched": 32,
-  "pages": [],
-  "n_out": 0,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 20,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 20,
+    "n_out": 19,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 215.77,
+    "worst_over_tolerance": 56.04
+   }
+  ],
+  "n_out": 19,
   "out_runs": [
    {
-    "abs_pt": 3.87,
-    "dy": 3.87,
+    "abs_pt": 215.77,
+    "dy": 215.77,
     "size": 11.0,
     "text": "\u0c2a\u0c3e\u0c20\u0c36\u0c3e\u0c32 \u0c06\u0c35\u0c30\u0c23\u0c32\u0c4b \u0c1c\u0c30\u0c41\u0c17\u0c41\u0c24\u0c41\u0c02\u0c26\u0c3f"
+   },
+   {
+    "abs_pt": 215.77,
+    "dy": 215.77,
+    "size": 12.5,
+    "text": "."
+   },
+   {
+    "abs_pt": 128.41,
+    "dy": 128.41,
+    "size": 11.0,
+    "text": "\u0c24\u0c46\u0c32\u0c3f\u0c2a\u0c3e\u0c30\u0c41"
+   },
+   {
+    "abs_pt": 128.41,
+    "dy": 128.41,
+    "size": 12.5,
+    "text": ". "
+   },
+   {
+    "abs_pt": 128.41,
+    "dy": 128.41,
+    "size": 12.5,
+    "text": ", "
+   },
+   {
+    "abs_pt": 128.41,
+    "dy": 128.41,
+    "size": 11.0,
+    "text": "\u0c2a\u0c4d\u0c30\u0c24\u0c3f \u0c35\u0c3f\u0c26\u0c4d\u0c2f\u0c3e\u0c30\u0c4d\u0c25\u0c3f \u0c2a\u0c3e\u0c20\u0c4d\u0c2f\u0c3e\u0c02\u0c36\u0c3e\u0c32\u0c28\u0c41 \u0c2a\u0c42\u0c30\u0c4d\u0c24\u0c3f\u0c17\u0c3e"
+   },
+   {
+    "abs_pt": 68.37,
+    "dy": 68.37,
+    "size": 11.0,
+    "text": "\u0c39\u0c48\u0c26\u0c30\u0c3e\u0c2c\u0c3e\u0c26\u0c41 \u0c28\u0c17\u0c30\u0c02\u0c32\u0c4b\u0c28\u0c3f \u0c12\u0c15 \u0c2a\u0c4d\u0c30\u0c2d\u0c41\u0c24\u0c4d\u0c35 \u0c2a\u0c3e\u0c20\u0c36\u0c3e\u0c32\u0c32\u0c4b "
+   },
+   {
+    "abs_pt": 68.37,
+    "dy": 68.37,
+    "size": 11.0,
+    "text": "\u0c08 \u0c38\u0c2e\u0c3e\u0c35\u0c47\u0c36\u0c02\u0c32\u0c4b"
+   },
+   {
+    "abs_pt": 52.85,
+    "dy": 52.85,
+    "size": 11.0,
+    "text": "\u0c2a\u0c3e\u0c20\u0c36\u0c3e\u0c32\u0c32\u0c4b \u0c09\u0c1a\u0c3f\u0c24 \u0c2a\u0c41\u0c38\u0c4d\u0c24\u0c15\u0c3e\u0c32 \u0c2a\u0c02\u0c2a\u0c3f\u0c23\u0c40"
+   },
+   {
+    "abs_pt": 39.27,
+    "dy": 39.27,
+    "size": 9.0,
+    "text": "\u00b7"
+   },
+   {
+    "abs_pt": 39.27,
+    "dy": 39.27,
+    "size": 11.0,
+    "text": "\u0c21\u0c3f\u0c38\u0c46\u0c02\u0c2c\u0c30\u0c4d "
+   },
+   {
+    "abs_pt": 39.27,
+    "dy": 39.27,
+    "size": 9.0,
+    "text": "2026"
+   },
+   {
+    "abs_pt": 37.17,
+    "dy": 37.17,
+    "size": 12.5,
+    "text": ". "
+   },
+   {
+    "abs_pt": 23.28,
+    "dy": 23.28,
+    "size": 11.0,
+    "text": "\u0c39\u0c48\u0c26\u0c30\u0c3e\u0c2c\u0c3e\u0c26\u0c41 "
+   },
+   {
+    "abs_pt": 23.28,
+    "dy": 23.28,
+    "size": 9.0,
+    "text": "\u00b7"
+   },
+   {
+    "abs_pt": 23.28,
+    "dy": 23.28,
+    "size": 11.0,
+    "text": " \u0c17\u0c41\u0c30\u0c41\u0c35\u0c3e\u0c30\u0c02 "
+   },
+   {
+    "abs_pt": 23.28,
+    "dy": 23.28,
+    "size": 9.0,
+    "text": " 3 "
+   },
+   {
+    "abs_pt": 9.0,
+    "dy": 9.0,
+    "size": 11.0,
+    "text": "\u0c2a\u0c4d\u0c30\u0c2d\u0c3e\u0c24 \u0c35\u0c3e\u0c30\u0c4d\u0c24"
+   },
+   {
+    "abs_pt": 6.35,
+    "dy": 6.35,
+    "size": 12.5,
+    "text": ". "
    }
   ]
  },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796615885"
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796666233"
 }

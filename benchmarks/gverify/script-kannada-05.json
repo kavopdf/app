@@ -1,60 +1,19 @@
 {
  "name": "script-kannada-05",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T04:23:30",
- "passed": 35,
- "total": 42,
- "failed": [
-  "04_chars_missing",
-  "05_chars_extra",
-  "17_matched_runs",
-  "18_displacement",
-  "45_char_accuracy",
-  "47_margins",
-  "59_shape_anchor"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T18:23:05",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 5,
+   "chars": 33,
+   "drawings": 1,
+   "images": 4
+  }
  ],
- "displacement": {
-  "med_dy": 0.9,
-  "worst_dy": 4.9,
-  "med_dx": -0.5,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 33,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 33,
-    "n_out": 3,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 4.85,
-    "worst_over_tolerance": 1.39
-   }
-  ],
-  "n_out": 3,
-  "out_runs": [
-   {
-    "abs_pt": 4.85,
-    "dy": 4.85,
-    "size": 10.0,
-    "text": ", "
-   },
-   {
-    "abs_pt": 4.85,
-    "dy": 4.85,
-    "size": 11.0,
-    "text": "\u0cac\u0cc6\u0c82\u0c97\u0cb3\u0cc2\u0cb0\u0cc1 "
-   },
-   {
-    "abs_pt": 4.85,
-    "dy": 4.85,
-    "size": 10.0,
-    "text": "560041"
-   }
-  ]
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796615885"
+ "export": "script-kannada-05.refused.pdf",
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796666233"
 }

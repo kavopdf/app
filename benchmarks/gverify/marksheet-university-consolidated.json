@@ -1,132 +1,19 @@
 {
  "name": "marksheet-university-consolidated",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T04:21:27",
- "passed": 46,
- "total": 47,
- "failed": [
-  "18_displacement"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T18:21:32",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 13,
+   "chars": 55,
+   "drawings": 1,
+   "images": 5
+  }
  ],
- "displacement": {
-  "med_dy": -0.6,
-  "worst_dy": 2.6,
-  "med_dx": 0.2,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 164,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 164,
-    "n_out": 16,
-    "budget": 9,
-    "every_run_out": false,
-    "worst_pt": 2.56,
-    "worst_over_tolerance": 1.02
-   }
-  ],
-  "n_out": 16,
-  "out_runs": [
-   {
-    "abs_pt": 2.56,
-    "dy": -2.56,
-    "size": 7.2,
-    "text": "Semester"
-   },
-   {
-    "abs_pt": 2.56,
-    "dy": -2.56,
-    "size": 7.2,
-    "text": "Subjects appeared"
-   },
-   {
-    "abs_pt": 2.56,
-    "dy": -2.56,
-    "size": 7.2,
-    "text": "Credits"
-   },
-   {
-    "abs_pt": 2.56,
-    "dy": -2.56,
-    "size": 7.2,
-    "text": "Marks obtained"
-   },
-   {
-    "abs_pt": 2.56,
-    "dy": -2.56,
-    "size": 7.2,
-    "text": "Maximum marks"
-   },
-   {
-    "abs_pt": 2.56,
-    "dy": -2.56,
-    "size": 7.2,
-    "text": "Percentage"
-   },
-   {
-    "abs_pt": 2.56,
-    "dy": -2.56,
-    "size": 7.2,
-    "text": "SGPA"
-   },
-   {
-    "abs_pt": 2.56,
-    "dy": -2.56,
-    "size": 7.2,
-    "text": "Result"
-   },
-   {
-    "abs_pt": 2.54,
-    "dy": -2.54,
-    "size": 7.2,
-    "text": "College"
-   },
-   {
-    "abs_pt": 2.54,
-    "dy": -2.54,
-    "size": 7.2,
-    "text": "Sinhgad Institute of Technology, Lonaval"
-   },
-   {
-    "abs_pt": 2.54,
-    "dy": -2.54,
-    "size": 7.2,
-    "text": "Date of declaration"
-   },
-   {
-    "abs_pt": 2.54,
-    "dy": -2.54,
-    "size": 7.2,
-    "text": "24 June 2026"
-   },
-   {
-    "abs_pt": 2.54,
-    "dy": -2.54,
-    "size": 7.2,
-    "text": "Seat no."
-   },
-   {
-    "abs_pt": 2.54,
-    "dy": -2.54,
-    "size": 7.2,
-    "text": "B190402117"
-   },
-   {
-    "abs_pt": 2.54,
-    "dy": -2.54,
-    "size": 7.2,
-    "text": "Name"
-   },
-   {
-    "abs_pt": 2.54,
-    "dy": -2.54,
-    "size": 7.2,
-    "text": "KAVITA RAMESH JOSHI"
-   }
-  ]
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796615885"
+ "export": "marksheet-university-consolidated.refused.pdf",
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796666233"
 }

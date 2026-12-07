@@ -1,27 +1,19 @@
 {
  "name": "legal-lineno-table-04",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T04:21:18",
- "passed": 42,
- "total": 47,
- "failed": [
-  "04_chars_missing",
-  "17_matched_runs",
-  "45_char_accuracy",
-  "47_margins",
-  "60_text_column_right_edge"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T18:21:20",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 0,
+   "chars": 0,
+   "drawings": 1,
+   "images": 25
+  }
  ],
- "displacement": {
-  "med_dy": 0.5,
-  "worst_dy": 1.9,
-  "med_dx": 0.5,
-  "bad_pages": [],
-  "runs_matched": 32,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796615885"
+ "export": "legal-lineno-table-04.refused.pdf",
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796666233"
 }

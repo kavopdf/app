@@ -1,73 +1,19 @@
 {
  "name": "journal-2col-with-footnotes",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T04:21:12",
- "passed": 40,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "37_super_subscript"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T18:21:18",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 250,
+   "chars": 1280,
+   "drawings": 1,
+   "images": 2
+  }
  ],
- "displacement": {
-  "med_dy": 2.6,
-  "worst_dy": 7.2,
-  "med_dx": -0.6,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 71,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 71,
-    "n_out": 6,
-    "budget": 4,
-    "every_run_out": false,
-    "worst_pt": 7.21,
-    "worst_over_tolerance": 2.9
-   }
-  ],
-  "n_out": 6,
-  "out_runs": [
-   {
-    "abs_pt": 7.21,
-    "dy": 7.21,
-    "size": 7.1,
-    "text": "3"
-   },
-   {
-    "abs_pt": 7.2,
-    "dy": 7.2,
-    "size": 7.1,
-    "text": "2"
-   },
-   {
-    "abs_pt": 6.26,
-    "dy": 6.26,
-    "size": 7.1,
-    "text": "1"
-   },
-   {
-    "abs_pt": 2.59,
-    "dy": 2.59,
-    "size": 6.6,
-    "text": "2"
-   },
-   {
-    "abs_pt": 2.59,
-    "dy": 2.59,
-    "size": 6.6,
-    "text": "1"
-   },
-   {
-    "abs_pt": 2.59,
-    "dy": 2.59,
-    "size": 6.6,
-    "text": "3"
-   }
-  ]
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796615885"
+ "export": "journal-2col-with-footnotes.refused.pdf",
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796666233"
 }

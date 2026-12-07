@@ -1,26 +1,19 @@
 {
  "name": "table-with-rotated-header",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T04:25:51",
- "passed": 43,
- "total": 47,
- "failed": [
-  "04_chars_missing",
-  "45_char_accuracy",
-  "47_margins",
-  "59_shape_anchor"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T18:23:17",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 15,
+   "chars": 59,
+   "drawings": 1,
+   "images": 14
+  }
  ],
- "displacement": {
-  "med_dy": -0.6,
-  "worst_dy": 1.6,
-  "med_dx": 0.6,
-  "bad_pages": [],
-  "runs_matched": 126,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796615885"
+ "export": "table-with-rotated-header.refused.pdf",
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796666233"
 }

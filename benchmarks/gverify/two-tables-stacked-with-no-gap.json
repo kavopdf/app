@@ -1,66 +1,19 @@
 {
  "name": "two-tables-stacked-with-no-gap",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T04:25:55",
- "passed": 46,
- "total": 47,
- "failed": [
-  "18_displacement"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T18:23:18",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 10,
+   "chars": 42,
+   "drawings": 1,
+   "images": 8
+  }
  ],
- "displacement": {
-  "med_dy": -1.2,
-  "worst_dy": 2.9,
-  "med_dx": 0.4,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 72,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 72,
-    "n_out": 5,
-    "budget": 4,
-    "every_run_out": false,
-    "worst_pt": 2.95,
-    "worst_over_tolerance": 1.14
-   }
-  ],
-  "n_out": 5,
-  "out_runs": [
-   {
-    "abs_pt": 2.95,
-    "dy": -2.95,
-    "size": 7.4,
-    "text": "Carton"
-   },
-   {
-    "abs_pt": 2.95,
-    "dy": -2.95,
-    "size": 7.4,
-    "text": "Contents"
-   },
-   {
-    "abs_pt": 2.95,
-    "dy": -2.95,
-    "size": 7.4,
-    "text": "Qty"
-   },
-   {
-    "abs_pt": 2.95,
-    "dy": -2.95,
-    "size": 7.4,
-    "text": "Net weight (kg)"
-   },
-   {
-    "abs_pt": 2.95,
-    "dy": -2.95,
-    "size": 7.4,
-    "text": "Gross weight (kg)"
-   }
-  ]
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796615885"
+ "export": "two-tables-stacked-with-no-gap.refused.pdf",
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796666233"
 }

@@ -1,52 +1,19 @@
 {
  "name": "mobile-bill",
- "status": "ok",
- "rc": 0,
- "at": "2026-12-07T04:21:30",
- "passed": 47,
- "total": 47,
- "failed": [],
- "displacement": {
-  "med_dy": 0.1,
-  "worst_dy": 3.2,
-  "med_dx": -0.1,
-  "bad_pages": [],
-  "runs_matched": 112,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": [
-   {
-    "abs_pt": 3.18,
-    "dy": 3.18,
-    "size": 6.4,
-    "text": "Vistara Telecom  \u00b7  +91 98200 44112  \u00b7  "
-   },
-   {
-    "abs_pt": 3.18,
-    "dy": 3.18,
-    "size": 6.4,
-    "text": "Page 1 of 1"
-   },
-   {
-    "abs_pt": 2.92,
-    "dy": 2.92,
-    "size": 6.8,
-    "text": "SAC 998413  \u00b7  This is a tax invoice und"
-   },
-   {
-    "abs_pt": 2.92,
-    "dy": 2.92,
-    "size": 6.6,
-    "text": "For assistance call 198 from your Vistar"
-   },
-   {
-    "abs_pt": 2.91,
-    "dy": 2.91,
-    "size": 7.2,
-    "text": "Amount in words: Rupees Eight Hundred Se"
-   }
-  ]
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796615885"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T18:21:33",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 14,
+   "chars": 64,
+   "drawings": 1,
+   "images": 15
+  }
+ ],
+ "export": "mobile-bill.refused.pdf",
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796666233"
 }

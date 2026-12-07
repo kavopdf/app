@@ -1,180 +1,33 @@
 {
  "name": "landscape-page-inside-portrait-document",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T04:21:15",
- "passed": 46,
- "total": 47,
- "failed": [
-  "18_displacement"
+ "status": "page_count_refused",
+ "pages": 6,
+ "want": 3,
+ "at": "2026-12-07T18:21:19",
+ "extra_pages": [
+  {
+   "page": 4,
+   "words": 1,
+   "chars": 1,
+   "drawings": 1,
+   "images": 1
+  },
+  {
+   "page": 5,
+   "words": 155,
+   "chars": 817,
+   "drawings": 1,
+   "images": 0
+  },
+  {
+   "page": 6,
+   "words": 11,
+   "chars": 34,
+   "drawings": 1,
+   "images": 3
+  }
  ],
- "displacement": {
-  "med_dy": -1.6,
-  "worst_dy": 3.1,
-  "med_dx": 0.5,
-  "bad_pages": [
-   1
-  ],
-  "runs_matched": 124,
-  "pages": [
-   {
-    "page": 2,
-    "runs": 92,
-    "n_out": 24,
-    "budget": 5,
-    "every_run_out": false,
-    "worst_pt": 3.09,
-    "worst_over_tolerance": 1.19
-   }
-  ],
-  "n_out": 24,
-  "out_runs": [
-   {
-    "abs_pt": 3.09,
-    "dy": -3.09,
-    "size": 7.4,
-    "text": "Sl."
-   },
-   {
-    "abs_pt": 3.09,
-    "dy": -3.09,
-    "size": 7.4,
-    "text": "Location"
-   },
-   {
-    "abs_pt": 3.09,
-    "dy": -3.09,
-    "size": 7.4,
-    "text": "Circuit"
-   },
-   {
-    "abs_pt": 3.09,
-    "dy": -3.09,
-    "size": 7.4,
-    "text": "Cable size"
-   },
-   {
-    "abs_pt": 3.09,
-    "dy": -3.09,
-    "size": 7.4,
-    "text": "Length (m)"
-   },
-   {
-    "abs_pt": 3.09,
-    "dy": -3.09,
-    "size": 7.4,
-    "text": "Voltage drop (V)"
-   },
-   {
-    "abs_pt": 3.09,
-    "dy": -3.09,
-    "size": 7.4,
-    "text": "Load (kW)"
-   },
-   {
-    "abs_pt": 3.09,
-    "dy": -3.09,
-    "size": 7.4,
-    "text": "Remarks"
-   },
-   {
-    "abs_pt": 2.59,
-    "dy": -2.59,
-    "size": 7.4,
-    "text": "1"
-   },
-   {
-    "abs_pt": 2.59,
-    "dy": -2.59,
-    "size": 7.4,
-    "text": "Main panel to LT room"
-   },
-   {
-    "abs_pt": 2.59,
-    "dy": -2.59,
-    "size": 7.4,
-    "text": "Incomer 1"
-   },
-   {
-    "abs_pt": 2.59,
-    "dy": -2.59,
-    "size": 7.4,
-    "text": "4C x 95 sq mm"
-   },
-   {
-    "abs_pt": 2.59,
-    "dy": -2.59,
-    "size": 7.4,
-    "text": "42"
-   },
-   {
-    "abs_pt": 2.59,
-    "dy": -2.59,
-    "size": 7.4,
-    "text": "1.8"
-   },
-   {
-    "abs_pt": 2.59,
-    "dy": -2.59,
-    "size": 7.4,
-    "text": "120"
-   },
-   {
-    "abs_pt": 2.59,
-    "dy": -2.59,
-    "size": 7.4,
-    "text": "Within limit"
-   },
-   {
-    "abs_pt": 2.59,
-    "dy": -2.59,
-    "size": 7.4,
-    "text": "2"
-   },
-   {
-    "abs_pt": 2.59,
-    "dy": -2.59,
-    "size": 7.4,
-    "text": "LT room to press shop"
-   },
-   {
-    "abs_pt": 2.59,
-    "dy": -2.59,
-    "size": 7.4,
-    "text": "Feeder 2"
-   },
-   {
-    "abs_pt": 2.59,
-    "dy": -2.59,
-    "size": 7.4,
-    "text": "4C x 70 sq mm"
-   },
-   {
-    "abs_pt": 2.59,
-    "dy": -2.59,
-    "size": 7.4,
-    "text": "86"
-   },
-   {
-    "abs_pt": 2.59,
-    "dy": -2.59,
-    "size": 7.4,
-    "text": "3.4"
-   },
-   {
-    "abs_pt": 2.59,
-    "dy": -2.59,
-    "size": 7.4,
-    "text": "85"
-   },
-   {
-    "abs_pt": 2.59,
-    "dy": -2.59,
-    "size": 7.4,
-    "text": "Within limit"
-   }
-  ]
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796615885"
+ "export": "landscape-page-inside-portrait-document.refused.pdf",
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796666233"
 }

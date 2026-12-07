@@ -1,21 +1,19 @@
 {
  "name": "table-with-no-header-row",
- "status": "ok",
- "rc": 0,
- "at": "2026-12-07T04:25:48",
- "passed": 47,
- "total": 47,
- "failed": [],
- "displacement": {
-  "med_dy": 0.2,
-  "worst_dy": 1.8,
-  "med_dx": 0.1,
-  "bad_pages": [],
-  "runs_matched": 215,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796615885"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T18:23:16",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 24,
+   "chars": 99,
+   "drawings": 1,
+   "images": 2
+  }
+ ],
+ "export": "table-with-no-header-row.refused.pdf",
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796666233"
 }

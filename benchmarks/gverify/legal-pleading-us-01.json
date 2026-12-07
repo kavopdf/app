@@ -1,118 +1,26 @@
 {
  "name": "legal-pleading-us-01",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T04:21:20",
- "passed": 41,
- "total": 42,
- "failed": [
-  "18_displacement"
+ "status": "page_count_refused",
+ "pages": 4,
+ "want": 2,
+ "at": "2026-12-07T18:21:20",
+ "extra_pages": [
+  {
+   "page": 3,
+   "words": 236,
+   "chars": 1199,
+   "drawings": 1,
+   "images": 0
+  },
+  {
+   "page": 4,
+   "words": 72,
+   "chars": 400,
+   "drawings": 1,
+   "images": 4
+  }
  ],
- "displacement": {
-  "med_dy": 2.0,
-  "worst_dy": 5.4,
-  "med_dx": 0.1,
-  "bad_pages": [
-   0,
-   1
-  ],
-  "runs_matched": 112,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 56,
-    "n_out": 7,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 5.39,
-    "worst_over_tolerance": 1.28
-   },
-   {
-    "page": 2,
-    "runs": 56,
-    "n_out": 5,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 4.98,
-    "worst_over_tolerance": 1.19
-   }
-  ],
-  "n_out": 12,
-  "out_runs": [
-   {
-    "abs_pt": 5.39,
-    "dy": 5.39,
-    "size": 12.0,
-    "text": "3. The true names and capacities of Defe"
-   },
-   {
-    "abs_pt": 5.21,
-    "dy": 5.21,
-    "size": 12.0,
-    "text": "manages, operates and controls the Premi"
-   },
-   {
-    "abs_pt": 5.03,
-    "dy": 5.03,
-    "size": 12.0,
-    "text": "California, with its principal place of "
-   },
-   {
-    "abs_pt": 4.98,
-    "dy": 4.98,
-    "size": 12.0,
-    "text": "Attorney for Plaintiff"
-   },
-   {
-    "abs_pt": 4.86,
-    "dy": 4.86,
-    "size": 12.0,
-    "text": "relevant hereto was, a corporation organ"
-   },
-   {
-    "abs_pt": 4.8,
-    "dy": 4.8,
-    "size": 12.0,
-    "text": "HELEN R. OKONJO (SBN 214877)"
-   },
-   {
-    "abs_pt": 4.68,
-    "dy": 4.68,
-    "size": 12.0,
-    "text": "2. Defendant NORTHGATE PROPERTY MANAGEME"
-   },
-   {
-    "abs_pt": 4.62,
-    "dy": 4.62,
-    "size": 12.0,
-    "text": "______________________________"
-   },
-   {
-    "abs_pt": 4.5,
-    "dy": 4.5,
-    "size": 12.0,
-    "text": "California 90026 (the \"Premises\")."
-   },
-   {
-    "abs_pt": 4.44,
-    "dy": 4.44,
-    "size": 12.0,
-    "text": "Dated: 14 February 2024 Respectfully sub"
-   },
-   {
-    "abs_pt": 4.32,
-    "dy": 4.32,
-    "size": 12.0,
-    "text": "residential premises located at 1428 Wes"
-   },
-   {
-    "abs_pt": 4.26,
-    "dy": 4.26,
-    "size": 12.0,
-    "text": "forth in the prayer attached hereto."
-   }
-  ]
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796615885"
+ "export": "legal-pleading-us-01.refused.pdf",
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796666233"
 }

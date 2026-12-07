@@ -1,46 +1,19 @@
 {
  "name": "table-with-merged-cells",
- "status": "ok",
- "rc": 0,
- "at": "2026-12-07T04:23:50",
- "passed": 47,
- "total": 47,
- "failed": [],
- "displacement": {
-  "med_dy": -0.2,
-  "worst_dy": 5.0,
-  "med_dx": 0.2,
-  "bad_pages": [],
-  "runs_matched": 87,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": [
-   {
-    "abs_pt": 5.01,
-    "dy": -5.01,
-    "size": 7.2,
-    "text": "Region"
-   },
-   {
-    "abs_pt": 5.01,
-    "dy": -5.01,
-    "size": 7.2,
-    "text": "Headcount by quarter"
-   },
-   {
-    "abs_pt": 5.01,
-    "dy": -5.01,
-    "size": 7.2,
-    "text": "Annual cost (Rs)"
-   },
-   {
-    "abs_pt": 5.01,
-    "dy": -5.01,
-    "size": 7.2,
-    "text": "Remarks"
-   }
-  ]
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796615885"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T18:23:16",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 14,
+   "chars": 54,
+   "drawings": 1,
+   "images": 3
+  }
+ ],
+ "export": "table-with-merged-cells.refused.pdf",
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796666233"
 }

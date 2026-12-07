@@ -1,133 +1,19 @@
 {
  "name": "salary-slip-corporate",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T04:22:21",
- "passed": 45,
- "total": 47,
- "failed": [
-  "18_displacement",
-  "53_embedded_faces"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T18:21:42",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 15,
+   "chars": 64,
+   "drawings": 1,
+   "images": 13
+  }
  ],
- "displacement": {
-  "med_dy": 0.5,
-  "worst_dy": 5.0,
-  "med_dx": -0.5,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 155,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 155,
-    "n_out": 16,
-    "budget": 8,
-    "every_run_out": false,
-    "worst_pt": 4.97,
-    "worst_over_tolerance": 1.86
-   }
-  ],
-  "n_out": 16,
-  "out_runs": [
-   {
-    "abs_pt": 4.97,
-    "dy": 4.97,
-    "size": 8.0,
-    "text": "Gross earnings"
-   },
-   {
-    "abs_pt": 4.97,
-    "dy": 4.97,
-    "size": 8.0,
-    "text": "Total deductions"
-   },
-   {
-    "abs_pt": 4.92,
-    "dy": 4.92,
-    "size": 7.7,
-    "text": "\u20b9"
-   },
-   {
-    "abs_pt": 4.92,
-    "dy": 4.92,
-    "size": 8.4,
-    "text": "86,570.00"
-   },
-   {
-    "abs_pt": 4.92,
-    "dy": 4.92,
-    "size": 7.7,
-    "text": "\u20b9"
-   },
-   {
-    "abs_pt": 4.92,
-    "dy": 4.92,
-    "size": 8.4,
-    "text": "21,242.00"
-   },
-   {
-    "abs_pt": 4.82,
-    "dy": 4.82,
-    "size": 7.4,
-    "text": "\u20b9"
-   },
-   {
-    "abs_pt": 4.82,
-    "dy": 4.82,
-    "size": 8.0,
-    "text": "6,400.00"
-   },
-   {
-    "abs_pt": 4.82,
-    "dy": 4.82,
-    "size": 7.4,
-    "text": "\u20b9"
-   },
-   {
-    "abs_pt": 4.82,
-    "dy": 4.82,
-    "size": 8.0,
-    "text": "640.00"
-   },
-   {
-    "abs_pt": 4.8,
-    "dy": 4.8,
-    "size": 7.8,
-    "text": "Performance pay"
-   },
-   {
-    "abs_pt": 4.8,
-    "dy": 4.8,
-    "size": 7.8,
-    "text": "Canteen recovery"
-   },
-   {
-    "abs_pt": 2.85,
-    "dy": 2.85,
-    "size": 6.4,
-    "text": "Meridian Textiles Ltd.  \u00b7  Salary slip O"
-   },
-   {
-    "abs_pt": 2.85,
-    "dy": 2.85,
-    "size": 6.4,
-    "text": "Page 1 of 1"
-   },
-   {
-    "abs_pt": 2.54,
-    "dy": 2.54,
-    "size": 7.0,
-    "text": "Leave balance: earned leave 18.5 days  \u00b7"
-   },
-   {
-    "abs_pt": 2.54,
-    "dy": 2.54,
-    "size": 6.6,
-    "text": "This is a system generated slip. For que"
-   }
-  ]
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796615885"
+ "export": "salary-slip-corporate.refused.pdf",
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796666233"
 }
