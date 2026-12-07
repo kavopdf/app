@@ -1,14 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/306_clinical_protocol_synopsis.pdf",
-  "render": "/scratch/tmp/lo-one-49r6h52a/306_clinical_protocol_synopsis.pdf",
-  "passed": 45,
+  "render": "/scratch/tmp/lo-one-lfp0_cez/306_clinical_protocol_synopsis.pdf",
+  "passed": 47,
   "total": 47,
-  "failed": [
-    "18_displacement",
-    "59_shape_anchor"
-  ],
-  "engine": "fcd536d1c5423b13",
-  "ok": false,
+  "failed": [],
+  "engine": "7937e17cfa17d32a",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -52,275 +49,22 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -4.3,
-        "worst_dy": 4.7,
+        "med_dy": 0.7,
+        "worst_dy": 0.7,
         "med_dx": 0.5,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 75,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 75,
-            "n_out": 61,
-            "budget": 4,
-            "every_run_out": false,
-            "worst_pt": 4.71,
-            "worst_over_tolerance": 1.78
-          }
-        ],
-        "n_out": 61,
-        "out_runs": [
-          {
-            "abs_pt": 4.71,
-            "dy": -4.71,
-            "size": 8.0,
-            "text": "SCHEDULE OF ASSESSMENTS"
-          },
-          {
-            "abs_pt": 4.66,
-            "dy": -4.66,
-            "size": 7.5,
-            "text": "Exclusion criteria"
-          },
-          {
-            "abs_pt": 4.66,
-            "dy": -4.66,
-            "size": 7.5,
-            "text": "Smoking within 6 months; other significa"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "Adverse events"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "X"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "X"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "X"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "X"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "X"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "X"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "Informed consent"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "X"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "Medical history"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "X"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "Visit"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "V1"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "V2"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "V3"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "V4"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "V5"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "V6"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "EOT"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "Week"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "-2"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "0"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "2"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "4"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "8"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "12"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "16"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "Randomisation"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "X"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "FEV1"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "X"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "X"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "X"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "X"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "X"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "X"
-          },
-          {
-            "abs_pt": 4.26,
-            "dy": -4.26,
-            "size": 7.5,
-            "text": "X"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
       "source": 17.0,
-      "render": 16.5,
+      "render": 17.0,
       "ok": true
     },
     "25_invisible_text": {
@@ -486,8 +230,8 @@
     },
     "59_shape_anchor": {
       "source": 74,
-      "render": 67,
-      "ok": false
+      "render": 74,
+      "ok": true
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -535,5 +279,5 @@
   },
   "document": "306_clinical_protocol_synopsis",
   "source_file": "/scratch/work/p2w/corpus/306_clinical_protocol_synopsis.pdf",
-  "render_file": "/scratch/tmp/lo-one-49r6h52a/306_clinical_protocol_synopsis.pdf"
+  "render_file": "/scratch/tmp/lo-one-lfp0_cez/306_clinical_protocol_synopsis.pdf"
 }
