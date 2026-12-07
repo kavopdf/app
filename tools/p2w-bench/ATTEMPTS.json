@@ -933,8 +933,8 @@
   "why": "reached 3 attempts without closing"
  },
  "regression:41_coloured_headings_white_bg": {
-  "attempts": 1,
-  "last_attempt": "2026-12-07T15:40Z",
+  "attempts": 3,
+  "last_attempt": "2026-12-07T16:27Z",
   "state": "open"
  },
  "regression:table-with-no-header-row": {
