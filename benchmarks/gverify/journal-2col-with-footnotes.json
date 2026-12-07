@@ -2,7 +2,7 @@
  "name": "journal-2col-with-footnotes",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-06T19:40:36",
+ "at": "2026-12-07T04:21:12",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -68,6 +68,6 @@
    }
   ]
  },
- "engine": "00af61aaa2cdc786",
- "checks": "409363-1796583473"
+ "engine": "fcd536d1c5423b13",
+ "checks": "410325-1796615885"
 }

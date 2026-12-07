@@ -2,7 +2,7 @@
  "name": "table-with-rotated-header",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-06T19:46:29",
+ "at": "2026-12-07T04:25:51",
  "passed": 43,
  "total": 47,
  "failed": [
@@ -21,6 +21,6 @@
   "n_out": 0,
   "out_runs": []
  },
- "engine": "00af61aaa2cdc786",
- "checks": "409363-1796583473"
+ "engine": "fcd536d1c5423b13",
+ "checks": "410325-1796615885"
 }
