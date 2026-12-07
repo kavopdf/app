@@ -99,3 +99,31 @@ is therefore about twice too generous. Flagged, not changed: it is a separate ro
 `regression:price-list-2col-dense-right-aligned`, 5/5, now SKIPPED by the attempt limit. The row is
 **not closed by an attempt that landed** and it is **not closed by proof that it cannot** — it is
 closed by exhaustion, which is a finding and not a success. The next run inherits items 3 and 4 above.
+
+## Hand-forward: the two halves of the answer are now both measured
+
+This run and the relay run at 01:21 IST 08 Dec measured different halves of the same problem and
+neither has the whole of it.
+
+* **The relay found the right SWITCH.** Tightening the guard from a quarter of the row to an eighth
+  (`deficitTw * 8 <= rowHeightTw`) improves 8 of its 10 decisive documents — price-list-2col-dense
+  27.89 → 6.67, 75_merged_header 26.77 → 7.62, bus-timetable 11.40 → 0.27 — and is refused on
+  exactly two: `68_journal_wide_table_spanning` 5.29 → 12.09 and `370_offer_letter` 7.63 → 8.58.
+  It also settled that an absolute tw bound cannot work: 60, 78 and 84 are all measured, and none
+  separates price-list from 68_journal.
+* **This run found the right MECHANISM for the two it fails on.** Attempt 2 above (the deficit paid
+  as `w:after` with `w:trHeight -= deficit`) is the only build that moved `370_offer_letter` the right
+  way (7.63 → 6.94) and `gst-invoice-3line-items` the right way (1.12 → 0.71), and it took
+  `itr-computation-with-slab-table` 17.16 → 2.24. Its one catastrophic failure was
+  `newsletter-3col-header-footer` 0.33 → 86.30, on a 9781 tw full-page row.
+
+**So the next attempt is one build, not two: the share/8 guard AND the `w:after` + `w:trHeight -=
+deficit` mechanism together.** The share/8 guard is what keeps a 9781 tw row's deficit out of the
+mechanism (a full-page row's shortfall is a large share of nothing that a cell should pay), and the
+mechanism is what reaches `370_offer_letter` and `68_journal` without moving the glyph. Expected on
+the evidence: the eight share/8 already improves, plus 370 and 68 — with newsletter-3col excluded by
+the share bound rather than by name.
+
+Do not spend another attempt on: an absolute tw bound (60/78/84 all measured), `!exactRows` (every
+affected table is exact), or `cellBaseY` as a bound (`yOf` is NaN on the single-line path — populating
+it is a model change, not a writer change, and it is the real fix if the combined build still fails).
