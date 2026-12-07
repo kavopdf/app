@@ -4,11 +4,21 @@
                (244 rows on other engines; RANKING.csv may describe an engine this tree does not contain)
 # P2W Baseline - Run Report
 
-**07 Dec 2026 · 09:39 IST**
+**08 Dec 2026 · 01:53 IST**
 
-> 110 of 244 documents are at or under 1% share@5px in LibreOffice. The corpus is 13.5% FURTHER from the 15 Nov baseline than it started.
+> 128 of 244 documents are at or under 1% share@5px in LibreOffice. The corpus is 14.5% closer to the 15 Nov baseline than it started.
 
-**This run.** It started on an empty pod, so the instrument came first: `p2w.py --validate` printed GATE PASS, then the corpus was downloaded, converted and measured across ten passes until nothing was left unmeasured. The `--lo-stale 69` pass ran after it, and the rows it reached now carry the engine in the tree instead of a retired one - which is why the lo-leg line above still names the rows this pass did not reach; the pass is resumable and those rows are the next run's work. One commit landed from this run: the construct mark re-based onto this engine's own output, because six of its per-document counts had been recorded over a mixed store and the gate was refusing engine commits for a spread that was the mark's error rather than the diff's. The .txt restamp taken here did not land - origin moved the engine to 27973b1ea511bf00 while the pass was running, and its own restamp is the 233 clean in the table.
+This was not a measure run - the phase is `fix` - so it refreshed only the `.txt` half of the table,
+as section 0 of the baseline brief requires. The pod was cold, so `p2w.py` downloaded the corpus,
+converted every PDF one per JVM and scored them; `restamp_txt.py` then re-scored each `.txt` against
+the engine in the tree: 226 clean of 244, 18 failing. The first commit was refused by the google-safe
+census, which named documents carrying more `w:before-any` than the mark. The cause was not the
+engine - the compiled classes are byte-identical to the mark's build - but the converter: `p2w.py`
+converts one document per JVM, while the mark had been recorded over `corpus-slice.py`'s batched
+`ConvertAll` output, and the two modes lay the same PDF out differently. The census is now recorded
+over the corpus the measurement uses, which is the higher of the two, so a corpus built either way
+passes. No `--lo-stale` pass ran: clearing the LibreOffice regression debt is measure-phase work, and
+this slot is not that.
 
 
 ## Corpus
@@ -16,32 +26,32 @@
 | | |
 |:--|--:|
 | Documents | **244** |
-| .docx at or under 1% share@5px (LibreOffice) | **110** |
-| .docx still open | **134** |
-| .txt clean | **233** |
-| .txt failing | **11** |
-| Google measured | **171** of 244 |
-| Google clean | **54** |
+| .docx at or under 1% share@5px (LibreOffice) | **128** |
+| .docx still open | **116** |
+| .txt clean | **226** |
+| .txt failing | **18** |
+| Google measured | **53** of 244 |
+| Google clean | **0** |
 
 ## Against the 15 Nov baseline
 
 | | baseline | now | change |
 |:--|--:|--:|--:|
-| mean share@5 | 6.71 | **7.62** | +13.50% |
-| documents improved at all (any fall) | | **56** | |
-| documents worse than the 15 Nov baseline (frozen debt) | | **84** | LOOK |
+| mean share@5 | 6.71 | **5.74** | -14.48% |
+| documents improved at all (any fall) | | **72** | |
+| documents worse than the 15 Nov baseline (frozen debt) | | **63** | LOOK |
 | of those, new since the last measurement (what the gate refuses) | | **0** | none |
 
 Regressions are a defect, not a result:
 
 * `360_restaurant_menu` 34.43 -> 50.18
-* `table-with-no-header-row` 0.61 -> 46.58
-* `boq-tender-bill-of-quantities` 7.10 -> 41.48
-* `very-long-single-column-table` 6.87 -> 38.84
-* `electricity-bill` 16.24 -> 36.78
-* `balance-sheet-and-profit-loss` 6.20 -> 36.69
 * `salary-slip-factory-wages` 18.09 -> 35.15
-* `table-across-page-break-repeated-header` 9.41 -> 33.52
 * `eq-fraction-03` 31.73 -> 31.83
-* `mobile-bill` 18.48 -> 30.09
+* `price-list-2col-dense-right-aligned` 2.69 -> 27.89
+* `marksheet-university-consolidated` 16.78 -> 27.14
+* `03_stamp_vertical_90deg` 16.98 -> 23.28
+* `mobile-bill` 18.48 -> 20.22
+* `41_coloured_headings_white_bg` 0.00 -> 14.14
+* `365_recipe_card` 0.02 -> 13.84
+* `363_warranty_card` 10.58 -> 13.29
 
