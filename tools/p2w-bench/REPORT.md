@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**07 Dec 2026 · slot 20:57 → running IST · 53 min**
+**07 Dec 2026 · slot 20:57 → 21:17 IST · 20 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -19,26 +19,33 @@
 
 ## Progress
 
-| Check-instances passing | **1213** of 1352 (89.7%) on 31 documents |
-| Check-instances still failing | **139** |
+| Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
+| Check-instances still failing | **unknown** - the same reason |
 | Kept attempts vs documents clean | **6** classes with a kept attempt, **18** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **8** of those 18 were scored on the full 47-check set; the other 10 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 12.3 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       41 clean of 187 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       18 clean of 128 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 12.5 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **67** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **+14.13%** — mean 6.71 → 5.77 |
 | Regressions | **61** — price-list-2col-dense-right-aligned, salary-slip-factory-wages, 360_restaurant_menu |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **0** of the **31** re-measured on this engine - **97** of the 128 scored are still on an older engine, and **18** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **2** run(s) for the 97 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **0** of the **128** scored re-measured on this engine (08755fe5a1d35dd9) - every row was measured on `fcd536d1c5423b13` (97 of 128), newest 2026-12-07T15:31:03. **18** of the 128 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **3** run(s) for the 128 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 25 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **116** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **42** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| Committed | **14** files in 3 commit(s) from `d40cb4b` — ATTEMPTS.json.bak, CLASS-HISTORY.jsonl, DEFECT-CLASSES.md, DocxWriter.java, ENGINE-STAMP.json, HANDOFF-ARCHIVE.jsonl, LAST-MESSAGE.md, REPORT.md, RESTAMP-TXT.jsonl, RUN-LOG.md, RUN.json, STATE-TXT.json, STATE.json, TIMEL |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 21:10 | **reverted** | 17/244 | Attempt 1: guard the pitch rung so it fires only where it moves the laid height closer to the page pitch. Full corpus re-measured on ab454eb0aaf2faa6: 17 improved, 18 worse (itr-computation-with-slab- |
 
 ## Why nothing moved, in this run's own words
 
@@ -48,7 +55,7 @@
 
 | | |
 |:--|:--|
-| Measured | **12.3 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **12.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -63,12 +70,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 20:57 → running · 53 min |
+| Slot window | 20:57 → 21:17 · 20 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 21 |
-| Longest silence | **37.5 min** — from 21:11:48, after `census proved mark entries are another engine's output; re-basing the ` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **39 min of 48 = 82%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 38 |
+| Longest silence | **5.5 min** — from 21:11:48, after `census proved mark entries are another engine's output; re-basing the ` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **5 min of 17 = 32%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -76,9 +83,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| build - compiling the engine | **9 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **37 min** | `#################` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `####` |
+| build - compiling the engine | **7 min** | `#############` |
+| measure or build - a conversion, screen or compile writes no beacon | **1 min** | `###` |
+| record - attempt, handoff, class rows | **1 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
