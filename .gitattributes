@@ -1,0 +1,12 @@
+# RUNTIME LOGS ARE APPEND-ONLY. MERGE THEM BY UNION, NEVER BY PICKING A SIDE.
+#
+# Measured 07 Dec: TIMELINE.jsonl carried 242 events and only 6 claims, and the newest claim was
+# 17 Nov - while the runs on 07 Dec wrote attempts, beats and releases. The claims were written
+# (round.py:699) and then lost, because two crons append to this file and every rebase conflicted,
+# and the resolution took one side. A log that loses its own lines cannot say when a run started.
+#
+# A union merge keeps every line from both sides. That is correct for an append-only event log and
+# wrong for a source file, so the rule is scoped to the files that only ever grow.
+tools/p2w-bench/TIMELINE.jsonl merge=union
+tools/p2w-bench/CLASS-HISTORY.jsonl merge=union
+tools/p2w-bench/RUN-LOG.md merge=union
