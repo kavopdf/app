@@ -471,3 +471,5 @@
 {"t": 1796636597.886743, "ist": "15:13:17", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796636598.113507, "ist": "15:13:18", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796636640.1966782, "ist": "15:14:00", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796636899.7705016, "ist": "15:18:19", "ev": "claim", "d": "baseline claimed the slot"}
+{"t": 1796637539.17365, "ist": "15:28:59", "ev": "release", "d": "baseline released"}
