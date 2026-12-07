@@ -734,7 +734,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "content-present-wholly-displaced": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-05 19:04",
@@ -759,6 +759,18 @@
     "outcome": "lead",
     "reason": "18_displacement / the pre-table spacer: the gap is declared as before+line and Google draws only 0.765 of it, so every block under a spacer sits 0.235*gap high. HEAD spends a fixed 70% into w:before a",
     "total": 50
+   },
+   {
+    "at": "2026-12-07 07:13",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a ticked box is placed by a TAB STOP, not by 383 padding spaces (391 41/42 -> 42/4"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "The spacer whole-gap patch, Google-measured A/B on 73_marksheet_subject_marks_grade, same engine fcd536d1 both ways: unpatched 42/42 PASS, patched 41/42 FAIL on 18_displacement. The engine's roomTw mo",
+    "total": 50
    }
   ],
   "last": null,
@@ -768,12 +780,14 @@
   "last_total": 50,
   "outcomes": [
    "reverted",
-   "lead"
+   "lead",
+   "reverted"
   ],
-  "reason": "18_displacement / the pre-table spacer: the gap is declared as before+line and Google draws only 0.765 of it, so every block under a spacer sits 0.235*gap high. HEAD spends a fixed 70% into w:before and leaves roomTw computed but dead. Patch: spend the whole gap where roomTw >= wantTw. Built (engine 2beef50e), 244 documents converted, 92 change document.xml, median max change 76 tw (3.8 pt), 26 documents move >5 pt. NOT LANDED: a 92-document Google-visible change needs a 92-document Google measurement, which this slot did not have. Falsification set named in the finding: the 12 currently-CLEAN documents the patch moves. Patch saved at patches/18-spacer-takes-whole-gap-when-page-has-room-0707.patch; engine reverted to fcd536d1.",
+  "reason": "The spacer whole-gap patch, Google-measured A/B on 73_marksheet_subject_marks_grade, same engine fcd536d1 both ways: unpatched 42/42 PASS, patched 41/42 FAIL on 18_displacement. The engine's roomTw model overestimates the page's room, so the page the model says has room is a page Google cannot hold. A tightened test (roomTw-wantTw >= 100 tw) emits byte-identical output on this document, so the tightening does not reach it either. Engine reverted to fcd536d1; the patch stays in patches/ as a measured refutation, not a candidate.",
   "reasons": [
    "test",
-   "18_displacement / the pre-table spacer: the gap is declared as before+line and Google draws only 0.765 of it, so every block under a spacer sits 0.235*gap high. HEAD spends a fixed 70% into w:before and leaves roomTw computed but dead. Patch: spend the whole gap where roomTw >= wantTw. Built (engine 2beef50e), 244 documents converted, 92 change document.xml, median max change 76 tw (3.8 pt), 26 documents move >5 pt. NOT LANDED: a 92-document Google-visible change needs a 92-document Google measurement, which this slot did not have. Falsification set named in the finding: the 12 currently-CLEAN documents the patch moves. Patch saved at patches/18-spacer-takes-whole-gap-when-page-has-room-0707.patch; engine reverted to fcd536d1."
+   "18_displacement / the pre-table spacer: the gap is declared as before+line and Google draws only 0.765 of it, so every block under a spacer sits 0.235*gap high. HEAD spends a fixed 70% into w:before and leaves roomTw computed but dead. Patch: spend the whole gap where roomTw >= wantTw. Built (engine 2beef50e), 244 documents converted, 92 change document.xml, median max change 76 tw (3.8 pt), 26 documents move >5 pt. NOT LANDED: a 92-document Google-visible change needs a 92-document Google measurement, which this slot did not have. Falsification set named in the finding: the 12 currently-CLEAN documents the patch moves. Patch saved at patches/18-spacer-takes-whole-gap-when-page-has-room-0707.patch; engine reverted to fcd536d1.",
+   "The spacer whole-gap patch, Google-measured A/B on 73_marksheet_subject_marks_grade, same engine fcd536d1 both ways: unpatched 42/42 PASS, patched 41/42 FAIL on 18_displacement. The engine's roomTw model overestimates the page's room, so the page the model says has room is a page Google cannot hold. A tightened test (roomTw-wantTw >= 100 tw) emits byte-identical output on this document, so the tightening does not reach it either. Engine reverted to fcd536d1; the patch stays in patches/ as a measured refutation, not a candidate."
   ],
   "skipped_at": "05 Dec 19:04",
   "state": "skipped",
