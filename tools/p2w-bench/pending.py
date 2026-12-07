@@ -1453,7 +1453,18 @@ def main(argv):
           % (len(items) - len(_dec) - len(_proxy), len(_dec), len(_proxy)))
     print("")
     for n, it in enumerate(items, 1):
+        # THE ID IS ON THE ROW, BECAUSE THE FIXER WAS INVENTING ITS OWN.
+        #
+        # Measured 07 Dec: ATTEMPTS.json holds two key spaces at once - "regression:very-long-single-
+        # column-table" (4 attempts, the row id this file computes) and "18_displacement" (19 attempts, the
+        # class name the finding files use). Both are real records; neither knows about the other. So the
+        # same work was counted twice under two names, and skip.py could skip one while the other came back.
+        #
+        # A row that prints the id it will be looked up by cannot be mis-keyed: the fixer copies the string
+        # instead of choosing one.
         print("%d. [%s] %s" % (n, it["kind"], it["who"]))
+        print("   id: %s:%s   <- pass this to skip.py --attempt and attempt.py --class"
+              % (it["kind"], it["who"]))
         print("   %s" % it["what"])
         print("   %s" % it["why"])
         print("")
