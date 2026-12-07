@@ -95,3 +95,51 @@ deleted** — the corpus rule is never to delete a Drive file, so their ids are 
 `1gR0LUl3jqP3mKzF1r4mcEYtE2B6hctFO`, `1saTLmUeAUAMUqmLgcqipWjoTIPSDDpmPq1Ui4VTgyNo`.
 
 Engine `fcd536d1c5423b13`. Nothing in `app/` is modified by this commit.
+
+---
+
+## Addendum, same slot: the law is already firing on the whole corpus
+
+The measurement above would be an academic result if the engine did not use the construct. It
+does, on everything. Scanned all 244 cached `.docx` in `/scratch/work/p2w/out`:
+
+    documents scanned            80  (first 80 by name)
+    <w:spacing ... w:line="N"> 7158
+    of those, lineRule="exact" 7158   (100 %)
+    documents emitting it        80 of 80
+
+`DocxWriter.java` writes `w:line="<lineTw>" w:lineRule="exact"` on every paragraph it places
+(`-Dp2w.lineRule` defaults to `exact`), and the cell loop goes through the same path.
+
+**So every line box in the corpus is laid by Google at 97.70 % of what the engine declared.**
+The error is `0.023 x declared`, it has a known sign (the render is always short), and it
+accrues once per line — which is the shape `18_displacement` measures as `RAMP`:
+
+| declared box | Google lays | error per line | over 100 lines |
+|---:|---:|---:|---:|
+| 12 pt (240 tw) | 11.72 pt | −0.28 pt | **−27.6 pt** |
+| 14.4 pt (288 tw) | 14.07 pt | −0.33 pt | **−33.1 pt** |
+| 18 pt (360 tw) | 17.59 pt | −0.41 pt | **−41.5 pt** |
+
+That is the right magnitude for the `RAMP` documents in the 03 Dec appendix (`med_dy` 2–7 pt,
+`worst_dy` 3–10 pt over pages of 30–60 lines) and it is a *constant of the renderer*, not a
+per-document calibration — which is what the rung turned out to be and why the rung could
+never be fixed with one number.
+
+**This is why the class could not be closed by the rung.** The rung subtracted 0.5 pt per row
+to chase a loss of ~0.3 pt per line. It was the right instinct — compensate a per-line
+renderer constant — applied to the wrong constant, at the wrong granularity, in the wrong
+direction (it changed `w:trHeight`, which the record measured inert, rather than the box,
+which is charged).
+
+The untried change is now fully specified:
+
+1. emit `w:line = advance / 0.9770` (i.e. `x 1.0235`) instead of `w:line = advance`;
+2. clamp to `max(declared, natural line height of the run)` — below that the floor binds and
+   `exact` is not honoured at all, so declaring less than the natural line is a no-op that
+   looks like a fix;
+3. re-measure on the `RAMP` population, then the corpus.
+
+It is not in hand this slot: it needs a full-corpus pass (~43 min) and the corpus gate, and
+`18_displacement` is SKIPPED at 3/3 so it needs a `skip.py --reset` first. Recorded here so
+the next run starts from a law instead of a 4x uncertainty.
