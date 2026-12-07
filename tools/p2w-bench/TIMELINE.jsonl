@@ -1480,3 +1480,14 @@
 {"t": 1796669451.2370508, "ist": "00:20:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796669459.4267893, "ist": "00:20:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796669470.4989874, "ist": "00:21:10", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796669480.987857, "ist": "00:21:20", "ev": "attempt", "d": "360_restaurant_menu -> reverted"}
+{"t": 1796669481.1050541, "ist": "00:21:21", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796669481.2555456, "ist": "00:21:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796669490.1975353, "ist": "00:21:30", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796669490.4204445, "ist": "00:21:30", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796669517.730036, "ist": "00:21:57", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796669528.6414459, "ist": "00:22:08", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796669537.9862626, "ist": "00:22:17", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796669550.7846272, "ist": "00:22:30", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796669566.310925, "ist": "00:22:46", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796669579.3987136, "ist": "00:22:59", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

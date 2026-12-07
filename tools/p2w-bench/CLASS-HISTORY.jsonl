@@ -527,3 +527,4 @@
 {"at": "2026-12-07 14:50", "attempt": 18, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-07 14:51", "attempt": 19, "class": "18_displacement", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-07 21:10", "attempt": 20, "class": "18_displacement", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
+{"at": "2026-12-08 00:21", "attempt": 1, "class": "360_restaurant_menu", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
