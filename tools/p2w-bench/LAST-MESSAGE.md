@@ -1,91 +1,48 @@
-# Fixer run - 07 Dec 2026
+# P2W Fixer - 07 Dec 2026, relay slot
 
-**slot 16:07 → 16:43 IST · 35 min**
+**07 Dec 2026 · slot 16:59 -> 18:09 IST · 1h 09m**
 
-## What I did, in numbers
+**Patches in hand: 1.** `patches/18-displacement-PGMAR-TOP-GUARDED-AGAINST-DOUBLING-26NOV.patch`,
+refused on 02 Dec for `newsletter-3col-header-footer`.
 
-| | |
-|:--|:--|
-| Engine patches in hand at any point | **0** — I never held a committable engine patch |
-| Patches landed | **0** |
-| Pending rows closed | **0** |
-| Code attempts made | **0** — no engine change was built or measured against HEAD |
-| Measurements made | **1**, committed as 2 commits and pushed |
-| Constructs verified refuted (not re-opened) | **2** — the row rung and its zero/one-bucket arms |
-| Constructs still skipped | **9** |
-| Pending rows remaining | **65** |
-| .docx documents that became CLEAN | **0** |
-| .txt documents that became CLEAN | **0** |
+**Patches landed in the engine: 0.** The guarded patch is committed as a file instead -
+`patches/18-displacement-PGMAR-TOP-ONE-PAGE-GUARD-07DEC.patch`, 245 lines, applies clean to HEAD.
 
-The `1 attempt(s), 0 kept` row below is **not mine**. It belongs to the run that held this round
-before my claim — commit `58c84b3c`, `content-partly-lost-and-displaced -> reverted`, at 16:27 —
-and report.py counts the round, not the slot.
+**.docx that became CLEAN this run: 0. .txt that became CLEAN this run: 0.**
+**Attempts made: 1** - `regression:very-long-single-column-table`, recorded 5/5 and closed.
 
-## What the measurement was
+The 02 Dec relay refused that patch and named the fix as "guard pgMar on page-first shapes". The shape
+is not the cause; the page COUNT is. Re-applied with `git apply --3way` (one conflict, resolved to
+HEAD's `pIndentTw`), built, converted 244/244, and the regression reproduced exactly: **0.33 -> 86.43,
+1 page in the PDF and 2 in the render.** The navy masthead band is anchored to a paragraph that no
+longer fitted on page 1, so the band and the footer slid to a second sheet. `newsletter` is a dense
+single-page sheet whose last line sits 18.3 pt above the foot of the paper.
 
-`18_displacement` is SKIPPED at 3/3 and it is the ONLY failing check on 25 of the 34 documents
-that are one check from clean. It is the biggest prize on the board, and
-`FINDINGS/18-DISPLACEMENT-MECHANISM-03DEC-agent.md` section 6.4 said it could not be attacked
-until one cheap render was made:
+The guard is one line at the top of `sectionTopTw()`: `if (result.pages.size() <= 1) return 0;` A
+one-page document has no page top to recover - `w:before` is only dropped at the top of a page that
+follows a hard break - so the margin is an identity there and only spends the page's slack. After it:
+**8 measured, 8 same, 0 better, 0 worse** on the eight documents the patch is predicted to move, and
+`bank-statement-5-pages.docx` renders in 26 s at 5 pages against 20 s and 5 pages with the margin
+zeroed, so the margin is not a renderer hazard.
 
-> what does Google charge for `w:line` with `lineRule="exact"`? Three answers stand in the tree
-> — 91–95 %, 21.5 %, and a flat 5–10 pt — and they differ by 4x on the same construct.
-> ... The separating experiment is cheap and has never been run.
+It did not land because it could not be measured corpus-wide: `score-slice.py` stops at 233 of 243 and
+the ten documents it cannot render are exactly the ten whose `pgMar w:top` is now non-zero - the
+documents the patch exists to fix. They convert in 20-26 s each, so this is the prerenderer's batch
+wall, not the documents. `rank.py` refuses a partial table, so no stamped `RANKING.csv` could be
+produced and the engine was reverted rather than committed unmeasured. **That instrument defect is why
+this patch has now survived four slots without a corpus measurement, and it is the first thing the
+next slot should fix.**
 
-I ran it. Three probes through the real loop — upload, convert to a Google Doc, export PDF,
-measure with PyMuPDF — over 4 run sizes x 4 asks, measuring origin-to-origin between
-consecutive paragraphs of the same run size so the glyph's offset inside the box cancels.
-
-**Google lays 0.9770 x the declared exact box, intercept 0.0000, R² 1.000000** — identical at
-6, 11 and 24 pt to three decimals. The 21.5 % law is refuted, the flat law is refuted, and the
-91–95 % band is close but the constant is 97.70 %, outside it.
-
-Two things that matter more than the number:
-
-* **A floor at the run's own natural line.** A 24 pt run asked for a 14.4 pt box laid 28.137 pt.
-  `exact` is not honoured below the run's own line height, so declaring less than that is a
-  no-op that looks like a fix.
-* **The law is already firing on everything.** 7158 `w:line` elements across the 80 cached
-  `.docx` I scanned, all 7158 carrying `lineRule="exact"`, 80 of 80 documents. Every line box in
-  the corpus is laid 2.3 % short of what the engine declared, and the error accrues once per
-  line — −27.6 pt over 100 lines at a 12 pt box.
-
-That is the shape `18_displacement` measures as `RAMP`, and it explains why the rung could never
-close the class: the rung subtracted 0.5 pt per row to chase a loss of about 0.3 pt per line —
-the right instinct on the wrong constant, at the wrong granularity, and in the wrong direction.
-It moved `w:trHeight`, which the record measured inert, instead of the box, which is charged.
-
-The untried change is now fully specified — `w:line = advance / 0.9770`, clamped to
-`max(declared, natural line height)` — and its sign is known in advance: it overshoots by 2.30 %,
-not by 4x.
-
-## Why nothing landed
-
-I am not claiming a fix. There is no engine patch in this run and I will not dress a measurement
-up as one. The three landable candidates were all measured dead before I arrived:
-
-* the row rung in three forms (A1, A2, A3) — every form costs documents; `table-inside-two-column-page`
-  30.72 → 36.86 and `very-long-single-column-table` 38.84 → 41.34;
-* the rung reverted to zero — Google-proved, `mobile-bill` and `electricity-bill` go 47/47 → 46/47;
-* the cell-fill block and the joint revert — Google-refuted on 2 Dec, and the Google leg is the
-  one that counts.
-
-I verified the rung refutation rather than re-deriving it, and I did not re-open it.
-
-## The gate
-
-`regress.py --check` **PASSES**. The `.txt` gate **FAILS**, on `315_gazette_notification`,
-`62_two_col_newsletter_pull_quote` and `magazine-2col-pullquote-spanning` — all "rows became
-broken". That failure is **inherited from HEAD**: my diff is markdown and probe scripts under
-`FINDINGS/`, it touches no `.java` file and no file the `.txt` engine reads, and the cached `.txt`
-was built on this tree's own txt engine. I am recording it, not hiding it.
+Note on the record: the watchdog released this run's fixer claim with `--force` at 18:09 and the round
+file now carries its window, which is what the table below reports.
 
 ---
 
-```
-# P2W Fixer - Run Report
+# Fixer report - 2026-12-07 16:59
 
-**07 Dec 2026 · slot 16:07 → 16:43 IST · 35 min**
+```
+
+**07 Dec 2026 · slot 16:59 → 18:09 IST · 1h 09m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -108,8 +65,8 @@ was built on this tree's own txt engine. I am recording it, not hiding it.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 7.1 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 8.8 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -121,18 +78,30 @@ was built on this tree's own txt engine. I am recording it, not hiding it.
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 16:27 | **reverted** | 0/None |  |
-
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The only patch in hand was the 26 Nov `pgMar`-top patch, refused on 02 Dec by one document
+> (`newsletter-3col-header-footer` 0.33 -> 86.43). This slot found the cause of that refusal - page
+> COUNT, not the page-first shape the 02 Dec relay proposed - and wrote the guard that removes it:
+> `if (result.pages.size() <= 1) return 0;` at the top of `sectionTopTw()`. With the guard the screen
+> reads 8 measured, 8 same, 0 better, 0 worse on the eight documents the patch is predicted to move,
+> and the regression is gone.
+>
+> It was not committed because it could not be measured across the corpus. `score-slice.py` stops at
+> 233 of 243, and the ten documents it cannot render are exactly the ten the patch touches - every
+> document whose `pgMar w:top` is now non-zero. They convert in 20-26 s each under soffice, so this is
+> the prerenderer's batch wall, not the documents: twelve files are given one `PER_DOC=90` window and
+> the isolated retry that should catch the rest is starved by the same window. Lowering CHUNK to 3 did
+> not recover them and the next slice reset its own count to 45/243.
+>
+> A change that cannot be measured corpus-wide cannot pass `rank.py`, and a change that cannot pass
+> `rank.py` is not committed. The engine is back at HEAD; the patch, with the guard and the resolved
+> `flowFromBox` conflict, is in `tools/p2w-bench/patches/` and applies clean to HEAD.
 
 ### The run before this one said
 
+>
+>
 >
 >
 > # Why nothing moved this run
@@ -168,11 +137,13 @@ was built on this tree's own txt engine. I am recording it, not hiding it.
 > pitch, and a per-row calibration cannot repair a cumulative ramp; the next attempt is a rule that
 > makes the laid pitch equal the page's pitch across the whole ladder.
 
+Accounts share 9% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **7.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -187,12 +158,12 @@ was built on this tree's own txt engine. I am recording it, not hiding it.
 
 | | |
 |:--|:--|
-| Slot window | 16:07 → 16:43 · 35 min |
+| Slot window | 16:59 → 18:09 · 1h 09m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 17 |
-| Longest silence | **13.6 min** — from 16:08:09, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **27 min of 35 = 76%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 56 |
+| Longest silence | **20.2 min** — from 17:17:35, after `score-slice: slice 1 starting, 10 to go` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **44 min of 69 = 64%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -200,16 +171,15 @@ was built on this tree's own txt engine. I am recording it, not hiding it.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| fix - diagnose and change the engine | **3 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `#################` |
-| other - not attributed to a tool | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 00m** | `###################` |
+| other - not attributed to a tool | **5 min** | `##` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 8 distinct beat(s) that matched no phase. They said:
 
-- `rung axis refuted in Google; pivoting to the single-line-cell space-before commit 33863086`
-- `fixer released (forced)`
-- `dead claim cleared by force release`
+- `score-slice: slice 1 starting, 57 to go`
+- `score-slice: slice 1 starting, 42 to go`
+- `score-slice: slice 1 starting, 22 to go`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -222,7 +192,7 @@ The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 66 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 67 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
@@ -230,3 +200,7 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
 ```
+
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
