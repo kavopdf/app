@@ -8714,3 +8714,7 @@
 {"t": 1796603571.9749725, "ist": "06:02:51", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796603620.1563916, "ist": "06:03:40", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796603627.0391035, "ist": "06:03:47", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796604085.9820037, "ist": "06:11:25", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 228 converted"}
+{"t": 1796604133.214125, "ist": "06:12:13", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 228 converted"}
+{"t": 1796604135.5843613, "ist": "06:12:15", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 228 converted"}
+{"t": 1796604138.0869787, "ist": "06:12:18", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 228 converted"}
