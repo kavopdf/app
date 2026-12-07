@@ -1,22 +1,21 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 6c38245e classify: regenerate Google defect classes and capability table (244 measured, 236 scored, 8 refused)
-date:   2026-12-06T21:05Z
+commit: 07897c0a claim: fixer takes the slot
+date:   2026-12-07T00:54Z
 
-  engine fingerprint : a78223937c735413
-  scope of the change: docx   (scope.py: scope: docx)
-  txt: out of scope - scope.py proved this change cannot move it
+  engine fingerprint : a73f2ab0f3149e7d
+  scope of the change: docx, txt   (scope.py: both)
   lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
                (244 rows on other engines; RANKING.csv may describe an engine this tree does not contain)
   docx: no document got worse, and no new one joined the debt
   docx: 84 document(s) are still worse than the 15 Nov baseline at HEAD -
         frozen, not forgiven: the table may pay that debt down, never up
-  txt : not re-measured - the tree is the engine the table was measured on (0dda24c38a49726c)
+  txt : no document worse than baseline
 
-  312_affidavit_stamp_paper: w:before-any 80 now, the mark has 53 for this document
-  352_certificate_ornate_border: w:before-any 69 now, the mark has 40 for this document
-  69_two_col_legal_numbered_clauses: w:before-any 84 now, the mark has 49 for this document
+  academic-paper-ieee-2col-abstract: w:before-any 189 now, the mark has 139 for this document
   delivery-challan: w:before-any 82 now, the mark has 80 for this document
   eq-inline-01: w:before-any 42 now, the mark has 33 for this document
+  gst-invoice-horizontal-rules-only: w:before-any 38 now, the mark has 34 for this document
+  legal-lineno-table-04: w:before-any 80 now, the mark has 57 for this document
   property-tax-receipt: w:before-any 117 now, the mark has 115 for this document
   REFUSED. This commit would land a regression or an unmeasured engine.
   There is no override. Fix the change or revert it.
