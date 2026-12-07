@@ -17,9 +17,11 @@
       }
     ]
   },
+  "fixer_doing": "relay: cloned, about to claim",
+  "fixer_doing_since": 1796614921.6632197,
   "fixer_engine_at_claim": "cbffacea",
   "fixer_last_beat": 1796612391.0263202,
-  "fixer_started": 1796614087.3056822,
+  "fixer_started": 1796614925.160821,
   "history": [
     {
       "at": "2026-12-04 22:08",
