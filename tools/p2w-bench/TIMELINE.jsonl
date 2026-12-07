@@ -495,3 +495,12 @@
 {"t": 1796641045.0379622, "ist": "16:27:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796641054.9689634, "ist": "16:27:34", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796641055.1461275, "ist": "16:27:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796639841.657722, "ist": "16:07:21", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796639841.9263654, "ist": "16:07:21", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796639842.092603, "ist": "16:07:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796639870.6254241, "ist": "16:07:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796639889.8223636, "ist": "16:08:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796640708.4368286, "ist": "16:21:48", "ev": "beat", "d": "rung axis refuted in Google; pivoting to the single-line-cell space-before commit 33863086"}
+{"t": 1796640783.1584039, "ist": "16:23:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796640800.8805258, "ist": "16:23:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796640827.68007, "ist": "16:23:47", "ev": "beat", "d": "18_displacement gates 25 one-check documents; reading the joint-revert and cell-box findings"}
