@@ -121,7 +121,21 @@ def _skipped_ids():
 
 
 def _apply_skip(items):
-    """Drop items skip.py has skipped, and report how many went."""
+    """Drop items skip.py has skipped, and report how many went.
+
+    TWO KEY SPACES, AND ONLY ONE OF THEM WAS EVER COMPARED.
+
+    Measured 07 Dec: this built the id as "<kind>:<who>" - regression:very-long-single-column-table -
+    while skip.py keys its records by CLASS: 18_displacement, row-rung-one-bucket, TXT_PAGE_WIDTH.
+    The two strings can never be equal, so _skipped_ids() had nine entries and this dropped nothing:
+    a class could be skipped after five attempts and every document failing it came back in the next
+    queue, for ever. Pending went 63 -> 64 -> 65 across the afternoon while the fixer worked.
+
+    A row now also goes when EVERY check it fails belongs to a skipped class. Partial overlap is not
+    enough - very-long-single-column-table fails 04_chars_missing, 18_displacement, 27_text_off_page
+    and 44_header_footer, so skipping 18_displacement leaves three checks that still need work and
+    the row stays. Dropping it would be the opposite fault: hiding work because a neighbour is done.
+    """
     _sk = _skipped_ids()
     if not _sk:
         return items, 0
@@ -131,10 +145,35 @@ def _apply_skip(items):
         if _id in _sk:
             _gone += 1
             continue
+        # THE CHECKS THIS ROW FAILS, READ FROM ITS OWN `what`. A regression row carries them as
+        # "Google on this engine 43/47, failing 04_chars_missing, 18_displacement, ...".
+        _checks = []
+        _what = str(_i.get("what") or "")
+        if "failing " in _what:
+            _tail = _what.split("failing ", 1)[1]
+            for _c in _tail.replace(";", ",").split(","):
+                _c = _c.strip().strip(".")
+                if _c and not _c[0].isdigit() or (_c and _c[0].isdigit() and "_" in _c):
+                    if _c:
+                        _checks.append(_c)
+        if _checks and all(_c in _sk for _c in _checks):
+            # ANNOTATE, DO NOT DROP. A ROW THAT VANISHES IS A ROW NOBODY RE-OPENS.
+            #
+            # Dropping it would take pending 65 -> 64 and look like progress while the document was
+            # simply hidden - and the user's standing rule is that nothing is left out. Keeping it with
+            # the reason written on it does the two things that matter: the fixer stops spending
+            # attempts on a class that is already skipped, and the row is still on the list for the
+            # day someone unskips it.
+            _i = dict(_i)
+            _i["why"] = ("%s - every check it fails belongs to a skipped class (%s), so no attempt "
+                         "here can land until one of them is unskipped"
+                         % (str(_i.get("why") or "").rstrip("."),
+                            ", ".join(sorted(set(_checks)))[:90]))
+            _i["blocked_by_skip"] = sorted(set(_checks))
+            _keep.append(_i)
+            continue
         _keep.append(_i)
     return _keep, _gone
-
-
 # A PROVEN FIX THAT WAS NEVER LANDED IS OUTSTANDING WORK, AND NOTHING COUNTED IT.
 #
 # Measured 04 Dec: FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md
