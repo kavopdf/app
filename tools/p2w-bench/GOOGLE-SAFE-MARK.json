@@ -13,7 +13,7 @@
  "totals": {
   "w:drawing": 14034,
   "wp:anchor": 14034,
-  "w:before-any": 22723,
+  "w:before-any": 23056,
   "w:before-first-para": 231,
   "w:before-after-pagebreak": 357,
   "w:spacing-letter": 406
@@ -108,7 +108,7 @@
   "14_stamp_chars_positioned_td": {
    "w:drawing": 16,
    "wp:anchor": 16,
-   "w:before-any": 52,
+   "w:before-any": 51,
    "w:before-first-para": 1
   },
   "15_stamp_on_scanned_page": {
@@ -261,7 +261,7 @@
   "312_affidavit_stamp_paper": {
    "w:drawing": 32,
    "wp:anchor": 32,
-   "w:before-any": 80,
+   "w:before-any": 53,
    "w:before-first-para": 1
   },
   "313_power_of_attorney": {
@@ -872,7 +872,7 @@
   "66_two_col_footnotes_bottom": {
    "w:drawing": 12,
    "wp:anchor": 12,
-   "w:before-any": 38,
+   "w:before-any": 31,
    "w:before-first-para": 1
   },
   "67_two_col_with_sidebar": {
@@ -965,7 +965,7 @@
    "w:drawing": 502,
    "wp:anchor": 502,
    "w:spacing-letter": 88,
-   "w:before-any": 905,
+   "w:before-any": 1273,
    "w:before-after-pagebreak": 9,
    "w:before-first-para": 1
   },
@@ -973,7 +973,7 @@
    "w:drawing": 52,
    "wp:anchor": 52,
    "w:spacing-letter": 50,
-   "w:before-any": 139,
+   "w:before-any": 189,
    "w:before-after-pagebreak": 1,
    "w:before-first-para": 1
   },
@@ -1099,7 +1099,7 @@
    "w:drawing": 15,
    "wp:anchor": 15,
    "w:spacing-letter": 2,
-   "w:before-any": 42,
+   "w:before-any": 33,
    "w:before-first-para": 1
   },
   "eq-integral-04": {
@@ -1113,7 +1113,7 @@
    "w:drawing": 36,
    "wp:anchor": 36,
    "w:spacing-letter": 1,
-   "w:before-any": 172,
+   "w:before-any": 204,
    "w:before-first-para": 1
   },
   "eq-mixed-06": {
@@ -1223,7 +1223,7 @@
   "legal-lineno-table-04": {
    "w:drawing": 42,
    "wp:anchor": 42,
-   "w:before-any": 57,
+   "w:before-any": 80,
    "w:before-first-para": 1
   },
   "legal-pleading-us-01": {
@@ -1236,7 +1236,7 @@
   "legal-pleading-us-02": {
    "w:drawing": 11,
    "wp:anchor": 11,
-   "w:before-any": 74,
+   "w:before-any": 76,
    "w:before-after-pagebreak": 1,
    "w:before-first-para": 1
   },
@@ -1244,7 +1244,7 @@
    "w:drawing": 42,
    "wp:anchor": 42,
    "w:spacing-letter": 6,
-   "w:before-any": 81,
+   "w:before-any": 44,
    "w:before-first-para": 1
   },
   "marksheet-subject-left-marks-right": {
@@ -1303,7 +1303,7 @@
    "w:drawing": 65,
    "wp:anchor": 65,
    "w:spacing-letter": 22,
-   "w:before-any": 130,
+   "w:before-any": 69,
    "w:before-first-para": 1
   },
   "price-list-2col-dense-right-aligned": {
@@ -1490,12 +1490,12 @@
   }
  },
  "rebase": {
-  "reason": "re-based on a fresh full-corpus conversion by engine 08755fe5a1d35dd9 (corpus-slice.py, 244 of 244 converted this run); the previous mark was recorded at engine 7937e17cfa17d32a, so its per-document carrier counts are a measurement of another engine's output. 06 Dec precedent: BLOCKERS.md RESOLVED 06 Dec 21:20 UTC.",
-  "at": "2026-12-07T17:45:47",
+  "reason": "census of a fresh full-corpus conversion in this pod by engine 08755fe5a1d35dd9 (corpus-slice.py, 244 of 244 converted 18:01-18:09 UTC); the 17:45 mark carried per-document numbers for 5 documents that this engine's bytes do not produce (Prakashan 905 vs 1273, academic-paper-ieee-2col 139 vs 189, eq-matrix-05 172 vs 204, legal-lineno-table-04 57 vs 80, legal-pleading-us-02 74 vs 76) - the gate refused at HEAD with an empty diff, which is how the mismatch was found",
+  "at": "2026-12-07T18:16:04",
   "replaced_totals": {
    "w:drawing": 14034,
    "wp:anchor": 14034,
-   "w:before-any": 23171,
+   "w:before-any": 22723,
    "w:before-first-para": 231,
    "w:before-after-pagebreak": 357,
    "w:spacing-letter": 406

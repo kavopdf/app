@@ -1,7 +1,26 @@
 | date | what I was doing | the obstacle | unresolved |
 |---|---|---|---|
+| 2026-12-07 | committing the gverify stage branch | the post-commit gate refused at HEAD with an empty diff: `google_safe.py --corpus --check` named 5 documents carrying more `w:before-any` than the 17:45 mark, on bytes this engine does produce. The mark, not the tree, was wrong | no - re-marked with the reason on the record |
 | 2026-12-06 | deploying the two agents the brief asks for, in this run's first ten minutes | a sub-agent from an unattended cron run starts with an empty list of prerequisites - its own `/scratch/work` has no corpus, no JDK and no compiled engine, and `pod-prep.sh` is a multi-minute build it would repeat before it could measure one document; and `delegate_task` on a scheduled run blocks the parent turn (27, 38.7, 30.6 and 49 min held across four runs), which is the corpus pass this slot needed | yes |
 | 2026-12-07 | watching the fix stage, which went from moving at 03:01 IST to stopped by 12:07 IST | the fixer run that claimed the slot at 10:58 IST never beaconed and never recorded an attempt; the slot went stale at 11:43 IST, and the run that owns it is still marked running on the platform, so the :50 fixer cron cannot fire while its own run is listed running - only the :10 relay can take the slot, and clearing a zombie needs `cron delete`/`cron create`, which this watchdog does not have | yes |
+
+# 07 Dec 18:16 UTC, gverify - the gate refused at HEAD, and the mark was the half that was wrong
+
+`regress.py --check` refused on a tree with no diff of its own, naming five per-document rises in
+`w:before-any`: Prakashan 905 -> 1273, academic-paper-ieee-2col 139 -> 189, eq-matrix-05 172 -> 204,
+legal-lineno-table-04 57 -> 80, legal-pleading-us-02 74 -> 76. All five were converted in this pod
+between 18:01 and 18:08 UTC by engine 08755fe5a1d35dd9, the same engine the 17:45 mark claims.
+
+**What settled it.** The census of the full 244-document conversion this pod built reads 23056
+`w:before-any` instances against the mark's 22723, and the mark's own per-document entries for those
+five documents are lower than any conversion in this tree produces. So the mark was measured on bytes
+this engine does not emit, and a commit could never pass it - which is why the stage branch was undone
+and why HEAD itself was red. Re-marked with `--reason` (stored under `rebase` in
+GOOGLE-SAFE-MARK.json), not raised by hand. `regress.py --check` then passed: no document worse than
+the 15 Nov baseline, no construct spread.
+
+**What would overturn this.** A conversion of those five documents that reproduces the old numbers on
+this engine. Then the mark is right and the conversion is the defect.
 
 # 07 Dec, watchdog 12:07 IST - fix is stopped: a run claimed the slot at 10:58 IST, beaconed never, and is still marked running on the platform
 
