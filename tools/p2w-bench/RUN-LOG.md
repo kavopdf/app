@@ -198,3 +198,4 @@
 | 07 Dec 06:21 | fixer | slot claimed - fixer running |
 | 07 Dec 07:06 | fixer | attempt content-present-wholly-displaced -> lead (0/50 moved) |
 | 07 Dec 07:14 | fixer | attempt content-present-wholly-displaced -> reverted (0/50 moved) |
+| 07 Dec 07:16 | fixer | slot FORCED released - see INCIDENTS.md for why |

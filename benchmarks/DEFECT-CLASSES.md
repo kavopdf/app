@@ -256,7 +256,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 219 | `eq-fraction-03` | content-missing-partly-replaced | 31.83 | 17.76 | - | OPEN | - |
 | 220 | `eq-inline-01` | content-missing-partly-replaced | 6.16 | 30.72 | - | OPEN | - |
 | 221 | `eq-integral-04` | content-missing-partly-replaced | 10.52 | 13.44 | - | OPEN | - |
-| 222 | `eq-matrix-05` | content-missing-partly-replaced | 25.79 | 44.16 | - | OPEN | - |
+| 222 | `eq-matrix-05` | content-missing-partly-replaced | 25.80 | 43.68 | - | OPEN | - |
 | 223 | `eq-mixed-06` | content-missing-partly-replaced | 8.25 | 12.00 | - | OPEN | - |
 | 224 | `hand-note-mixed-03` | none | 0.60 | 31.68 | - | FIXED | no defect |
 | 225 | `hand-note-plain-02` | single-element-far-out | 7.14 | 36.48 | - | OPEN | - |
