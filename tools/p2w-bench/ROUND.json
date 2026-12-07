@@ -17,10 +17,10 @@
       }
     ]
   },
-  "fixer_doing": "gate unblocked and pushed; writing the full report",
-  "fixer_doing_since": 1796605442.0303936,
+  "fixer_doing": "corpus-slice: 4 of 4 converted",
+  "fixer_doing_since": 1796607380.869641,
   "fixer_engine_at_claim": "cbffacea",
-  "fixer_last_beat": 1796605442.0303946,
+  "fixer_last_beat": 1796607380.8696418,
   "fixer_started": 1796604559.0678446,
   "history": [
     {

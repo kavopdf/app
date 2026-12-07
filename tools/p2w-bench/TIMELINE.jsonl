@@ -8765,3 +8765,45 @@
 {"t": 1796605462.5480454, "ist": "06:34:22", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796605477.1423464, "ist": "06:34:37", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796605482.792328, "ist": "06:34:42", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796606149.87344, "ist": "06:45:49", "ev": "beat", "d": "corpus rebuild on the merged engine fcd536d1 before re-marking"}
+{"t": 1796606203.2467737, "ist": "06:46:43", "ev": "beat", "d": "attempt 1: spacer takes the whole gap when the page has the room (before+line unchanged, so LO cannot move)"}
+{"t": 1796606314.6276648, "ist": "06:48:34", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796606322.7405667, "ist": "06:48:42", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796606326.9456835, "ist": "06:48:46", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796606389.2316985, "ist": "06:49:49", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796606392.9441237, "ist": "06:49:52", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1796606396.4256098, "ist": "06:49:56", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1796606601.3267107, "ist": "06:53:21", "ev": "beat", "d": "corpus-slice: 10 of 116 converted"}
+{"t": 1796606665.5287669, "ist": "06:54:25", "ev": "beat", "d": "corpus-slice: 20 of 116 converted"}
+{"t": 1796606668.0386012, "ist": "06:54:28", "ev": "beat", "d": "corpus-slice: 30 of 116 converted"}
+{"t": 1796606671.141852, "ist": "06:54:31", "ev": "beat", "d": "corpus-slice: 40 of 116 converted"}
+{"t": 1796606674.7482355, "ist": "06:54:34", "ev": "beat", "d": "corpus-slice: 50 of 116 converted"}
+{"t": 1796606677.7481117, "ist": "06:54:37", "ev": "beat", "d": "corpus-slice: 60 of 116 converted"}
+{"t": 1796606718.5451279, "ist": "06:55:18", "ev": "beat", "d": "corpus-slice: 70 of 116 converted"}
+{"t": 1796606741.7568038, "ist": "06:55:41", "ev": "beat", "d": "corpus-slice: 80 of 116 converted"}
+{"t": 1796606742.229119, "ist": "06:55:42", "ev": "beat", "d": "corpus-slice: 90 of 116 converted"}
+{"t": 1796606742.6329527, "ist": "06:55:42", "ev": "beat", "d": "corpus-slice: 100 of 116 converted"}
+{"t": 1796606746.292914, "ist": "06:55:46", "ev": "beat", "d": "corpus-slice: 110 of 116 converted"}
+{"t": 1796606746.458317, "ist": "06:55:46", "ev": "beat", "d": "corpus-slice: 116 of 116 converted"}
+{"t": 1796606873.5406623, "ist": "06:57:53", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796606917.635078, "ist": "06:58:37", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796606919.8244221, "ist": "06:58:39", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796606922.5473351, "ist": "06:58:42", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796606995.3293133, "ist": "06:59:55", "ev": "beat", "d": "corpus-slice: 10 of 194 converted"}
+{"t": 1796606997.6329882, "ist": "06:59:57", "ev": "beat", "d": "corpus-slice: 20 of 194 converted"}
+{"t": 1796606999.8269153, "ist": "06:59:59", "ev": "beat", "d": "corpus-slice: 30 of 194 converted"}
+{"t": 1796607048.3253703, "ist": "07:00:48", "ev": "beat", "d": "corpus-slice: 40 of 194 converted"}
+{"t": 1796607089.344627, "ist": "07:01:29", "ev": "beat", "d": "corpus-slice: 50 of 194 converted"}
+{"t": 1796607091.928563, "ist": "07:01:31", "ev": "beat", "d": "corpus-slice: 60 of 194 converted"}
+{"t": 1796607133.7357392, "ist": "07:02:13", "ev": "beat", "d": "corpus-slice: 70 of 194 converted"}
+{"t": 1796607200.6270099, "ist": "07:03:20", "ev": "beat", "d": "corpus-slice: 10 of 98 converted"}
+{"t": 1796607292.53341, "ist": "07:04:52", "ev": "beat", "d": "corpus-slice: 20 of 98 converted"}
+{"t": 1796607294.4569254, "ist": "07:04:54", "ev": "beat", "d": "corpus-slice: 30 of 98 converted"}
+{"t": 1796607296.9653292, "ist": "07:04:56", "ev": "beat", "d": "corpus-slice: 40 of 98 converted"}
+{"t": 1796607299.3211358, "ist": "07:04:59", "ev": "beat", "d": "corpus-slice: 50 of 98 converted"}
+{"t": 1796607301.3567061, "ist": "07:05:01", "ev": "beat", "d": "corpus-slice: 60 of 98 converted"}
+{"t": 1796607303.733143, "ist": "07:05:03", "ev": "beat", "d": "corpus-slice: 70 of 98 converted"}
+{"t": 1796607338.6555488, "ist": "07:05:38", "ev": "beat", "d": "corpus-slice: 80 of 98 converted"}
+{"t": 1796607339.0666833, "ist": "07:05:39", "ev": "beat", "d": "corpus-slice: 90 of 98 converted"}
+{"t": 1796607380.8691037, "ist": "07:06:20", "ev": "beat", "d": "corpus-slice: 4 of 4 converted"}
+{"t": 1796607390.3137755, "ist": "07:06:30", "ev": "beat", "d": "attempt.py: recording an attempt"}
