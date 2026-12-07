@@ -1,21 +1,19 @@
 {
  "name": "admission-form-labels-left-boxes-right",
- "status": "ok",
- "rc": 0,
- "at": "2026-12-07T03:33:03",
- "passed": 42,
- "total": 42,
- "failed": [],
- "displacement": {
-  "med_dy": 0.8,
-  "worst_dy": 1.0,
-  "med_dx": -0.7,
-  "bad_pages": [],
-  "runs_matched": 34,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796612313"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T16:26:58",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 73,
+   "chars": 372,
+   "drawings": 1,
+   "images": 26
+  }
+ ],
+ "export": "admission-form-labels-left-boxes-right.refused.pdf",
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796658893"
 }

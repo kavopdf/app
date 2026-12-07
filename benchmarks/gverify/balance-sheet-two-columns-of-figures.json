@@ -1,97 +1,19 @@
 {
  "name": "balance-sheet-two-columns-of-figures",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T03:33:16",
- "passed": 40,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "60_text_column_right_edge"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T16:27:16",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 9,
+   "chars": 41,
+   "drawings": 1,
+   "images": 5
+  }
  ],
- "displacement": {
-  "med_dy": -0.5,
-  "worst_dy": 4.0,
-  "med_dx": -0.2,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 94,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 94,
-    "n_out": 10,
-    "budget": 5,
-    "every_run_out": false,
-    "worst_pt": 4.03,
-    "worst_over_tolerance": 1.69
-   }
-  ],
-  "n_out": 10,
-  "out_runs": [
-   {
-    "abs_pt": 4.03,
-    "dy": 4.03,
-    "size": 6.8,
-    "text": "31.03.2026"
-   },
-   {
-    "abs_pt": 4.03,
-    "dy": 4.03,
-    "size": 6.8,
-    "text": "31.03.2025"
-   },
-   {
-    "abs_pt": 4.03,
-    "dy": 4.03,
-    "size": 6.8,
-    "text": "31.03.2026"
-   },
-   {
-    "abs_pt": 4.03,
-    "dy": 4.03,
-    "size": 6.8,
-    "text": "31.03.2025"
-   },
-   {
-    "abs_pt": 4.01,
-    "dy": 4.01,
-    "size": 7.4,
-    "text": "EQUITY AND LIABILITIES"
-   },
-   {
-    "abs_pt": 4.01,
-    "dy": 4.01,
-    "size": 7.4,
-    "text": "ASSETS"
-   },
-   {
-    "abs_pt": 2.9,
-    "dy": -2.9,
-    "size": 7.0,
-    "text": "As per our report of even date attached."
-   },
-   {
-    "abs_pt": 2.88,
-    "dy": -2.88,
-    "size": 6.8,
-    "text": "Significant accounting policies and note"
-   },
-   {
-    "abs_pt": 2.67,
-    "dy": -2.67,
-    "size": 7.4,
-    "text": "For R. Subramanian & Co."
-   },
-   {
-    "abs_pt": 2.67,
-    "dy": -2.67,
-    "size": 7.4,
-    "text": "For and on behalf of the Board"
-   }
-  ]
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796612313"
+ "export": "balance-sheet-two-columns-of-figures.refused.pdf",
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796658893"
 }

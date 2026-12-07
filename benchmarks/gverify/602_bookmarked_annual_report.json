@@ -2,168 +2,195 @@
  "name": "602_bookmarked_annual_report",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-07T03:28:15",
- "passed": 38,
+ "at": "2026-12-07T16:25:03",
+ "passed": 39,
  "total": 42,
  "failed": [
-  "04_chars_missing",
   "18_displacement",
-  "27_text_off_page",
+  "23_line_pitch",
   "52_outline"
  ],
  "displacement": {
-  "med_dy": -69.2,
-  "worst_dy": 144.1,
+  "med_dy": 1.5,
+  "worst_dy": 57.8,
   "med_dx": -0.5,
   "bad_pages": [
+   0,
    1,
    2
   ],
-  "runs_matched": 24,
+  "runs_matched": 25,
   "pages": [
    {
-    "page": 2,
-    "runs": 9,
-    "n_out": 9,
+    "page": 1,
+    "runs": 4,
+    "n_out": 4,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 69.25,
-    "worst_over_tolerance": 21.98
+    "worst_pt": 44.04,
+    "worst_over_tolerance": 13.98
+   },
+   {
+    "page": 2,
+    "runs": 10,
+    "n_out": 9,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 57.81,
+    "worst_over_tolerance": 15.0
    },
    {
     "page": 3,
     "runs": 11,
-    "n_out": 11,
+    "n_out": 10,
     "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 144.14,
-    "worst_over_tolerance": 45.76
+    "every_run_out": false,
+    "worst_pt": 57.81,
+    "worst_over_tolerance": 15.0
    }
   ],
-  "n_out": 20,
+  "n_out": 23,
   "out_runs": [
    {
-    "abs_pt": 144.14,
-    "dy": -144.14,
-    "size": 9.0,
-    "text": "Total                          2,165.43"
+    "abs_pt": 57.81,
+    "dy": -57.81,
+    "size": 13.0,
+    "text": "Directors' Report"
    },
    {
-    "abs_pt": 69.27,
-    "dy": -69.27,
+    "abs_pt": 57.81,
+    "dy": -57.81,
     "size": 13.0,
     "text": "Financial Statements"
    },
    {
-    "abs_pt": 69.25,
-    "dy": -69.25,
+    "abs_pt": 47.26,
+    "dy": -47.26,
     "size": 9.0,
     "text": "To the Members,"
    },
    {
-    "abs_pt": 69.25,
-    "dy": -69.25,
+    "abs_pt": 47.26,
+    "dy": -47.26,
     "size": 9.0,
     "text": "Balance Sheet as at 31 March 2026"
    },
    {
-    "abs_pt": 69.23,
-    "dy": -69.23,
+    "abs_pt": 44.04,
+    "dy": 44.04,
+    "size": 9.0,
+    "text": "Board's Report and Financial Statements"
+   },
+   {
+    "abs_pt": 40.48,
+    "dy": 40.48,
+    "size": 9.0,
+    "text": "Total                          2,165.43"
+   },
+   {
+    "abs_pt": 37.51,
+    "dy": -37.51,
     "size": 9.0,
     "text": "Your Directors present the Thirty-Fourth"
    },
    {
-    "abs_pt": 69.23,
-    "dy": -69.23,
+    "abs_pt": 37.51,
+    "dy": -37.51,
     "size": 9.0,
     "text": "EQUITY AND LIABILITIES"
    },
    {
-    "abs_pt": 69.2,
-    "dy": -69.2,
+    "abs_pt": 34.29,
+    "dy": 34.29,
     "size": 9.0,
-    "text": "audited financial statements for the yea"
+    "text": "Annual Report 2025-26"
    },
    {
-    "abs_pt": 69.2,
-    "dy": -69.2,
-    "size": 9.0,
-    "text": "Shareholders' funds            1,204.86"
-   },
-   {
-    "abs_pt": 69.18,
-    "dy": -69.18,
-    "size": 9.0,
-    "text": "Financial highlights"
-   },
-   {
-    "abs_pt": 69.18,
-    "dy": -69.18,
-    "size": 9.0,
-    "text": "Non-current liabilities          318.42"
-   },
-   {
-    "abs_pt": 69.16,
-    "dy": -69.16,
-    "size": 9.0,
-    "text": "Revenue from operations rose 11.4 per ce"
-   },
-   {
-    "abs_pt": 69.16,
-    "dy": -69.16,
-    "size": 9.0,
-    "text": "Current liabilities              642.15"
-   },
-   {
-    "abs_pt": 69.14,
-    "dy": -69.14,
-    "size": 9.0,
-    "text": "EBITDA stood at Rs 214.35 crore against "
-   },
-   {
-    "abs_pt": 69.12,
-    "dy": -69.12,
-    "size": 9.0,
-    "text": "Profit after tax was Rs 128.44 crore, up"
-   },
-   {
-    "abs_pt": 69.12,
-    "dy": -69.12,
-    "size": 9.0,
-    "text": "ASSETS"
-   },
-   {
-    "abs_pt": 69.1,
-    "dy": -69.1,
-    "size": 9.0,
-    "text": "Non-current assets               986.24"
-   },
-   {
-    "abs_pt": 69.1,
-    "dy": -69.1,
-    "size": 9.0,
-    "text": "Dividend"
-   },
-   {
-    "abs_pt": 69.08,
-    "dy": -69.08,
+    "abs_pt": 30.73,
+    "dy": 30.73,
     "size": 9.0,
     "text": "The Board recommends a final dividend of"
    },
    {
-    "abs_pt": 69.08,
-    "dy": -69.08,
+    "abs_pt": 30.73,
+    "dy": 30.73,
     "size": 9.0,
     "text": "Current assets                 1,179.19"
    },
    {
-    "abs_pt": 5.94,
-    "dy": 5.94,
+    "abs_pt": 27.76,
+    "dy": -27.76,
     "size": 9.0,
-    "text": "Total                          2,165.43"
+    "text": "audited financial statements for the yea"
+   },
+   {
+    "abs_pt": 27.76,
+    "dy": -27.76,
+    "size": 9.0,
+    "text": "Shareholders' funds            1,204.86"
+   },
+   {
+    "abs_pt": 24.54,
+    "dy": 24.54,
+    "size": 9.0,
+    "text": "Kirloskar Precision Components Limited"
+   },
+   {
+    "abs_pt": 20.98,
+    "dy": 20.98,
+    "size": 9.0,
+    "text": "Dividend"
+   },
+   {
+    "abs_pt": 20.98,
+    "dy": 20.98,
+    "size": 9.0,
+    "text": "Non-current assets               986.24"
+   },
+   {
+    "abs_pt": 18.01,
+    "dy": -18.01,
+    "size": 9.0,
+    "text": "Financial highlights"
+   },
+   {
+    "abs_pt": 18.01,
+    "dy": -18.01,
+    "size": 9.0,
+    "text": "Non-current liabilities          318.42"
+   },
+   {
+    "abs_pt": 13.57,
+    "dy": 13.57,
+    "size": 15.0,
+    "text": "Cover"
+   },
+   {
+    "abs_pt": 11.24,
+    "dy": 11.24,
+    "size": 9.0,
+    "text": "Profit after tax was Rs 128.44 crore, up"
+   },
+   {
+    "abs_pt": 11.24,
+    "dy": 11.24,
+    "size": 9.0,
+    "text": "ASSETS"
+   },
+   {
+    "abs_pt": 8.26,
+    "dy": -8.26,
+    "size": 9.0,
+    "text": "Revenue from operations rose 11.4 per ce"
+   },
+   {
+    "abs_pt": 8.26,
+    "dy": -8.26,
+    "size": 9.0,
+    "text": "Current liabilities              642.15"
    }
   ]
  },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796612313"
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796658893"
 }

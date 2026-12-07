@@ -1,21 +1,19 @@
 {
  "name": "67_two_col_with_sidebar",
- "status": "ok",
- "rc": 0,
- "at": "2026-12-07T03:28:30",
- "passed": 42,
- "total": 42,
- "failed": [],
- "displacement": {
-  "med_dy": 0.1,
-  "worst_dy": 0.2,
-  "med_dx": -0.1,
-  "bad_pages": [],
-  "runs_matched": 47,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796612313"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T16:25:56",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 14,
+   "chars": 51,
+   "drawings": 1,
+   "images": 4
+  }
+ ],
+ "export": "67_two_col_with_sidebar.refused.pdf",
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796658893"
 }

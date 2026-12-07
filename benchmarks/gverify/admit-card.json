@@ -1,50 +1,19 @@
 {
  "name": "admit-card",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-07T03:33:05",
- "passed": 44,
- "total": 47,
- "failed": [
-  "04_chars_missing",
-  "13_text_colours",
-  "45_char_accuracy"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T16:27:07",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 13,
+   "chars": 53,
+   "drawings": 1,
+   "images": 12
+  }
  ],
- "displacement": {
-  "med_dy": 0.8,
-  "worst_dy": 3.0,
-  "med_dx": 0.1,
-  "bad_pages": [],
-  "runs_matched": 70,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": [
-   {
-    "abs_pt": 2.98,
-    "dy": 2.98,
-    "size": 6.4,
-    "text": "Admit card  \u00b7  B190402117  \u00b7  November 2"
-   },
-   {
-    "abs_pt": 2.98,
-    "dy": 2.98,
-    "size": 6.4,
-    "text": "Page 1 of 1"
-   },
-   {
-    "abs_pt": 2.64,
-    "dy": 2.64,
-    "size": 6.6,
-    "text": "Signature of candidate"
-   },
-   {
-    "abs_pt": 2.64,
-    "dy": 2.64,
-    "size": 6.8,
-    "text": "Controller of examinations"
-   }
-  ]
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796612313"
+ "export": "admit-card.refused.pdf",
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796658893"
 }

@@ -1,21 +1,19 @@
 {
  "name": "63_three_column_brochure",
- "status": "ok",
- "rc": 0,
- "at": "2026-12-07T03:28:21",
- "passed": 42,
- "total": 42,
- "failed": [],
- "displacement": {
-  "med_dy": 0.6,
-  "worst_dy": 0.9,
-  "med_dx": -0.0,
-  "bad_pages": [],
-  "runs_matched": 45,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796612313"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T16:25:17",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 98,
+   "chars": 514,
+   "drawings": 1,
+   "images": 7
+  }
+ ],
+ "export": "63_three_column_brochure.refused.pdf",
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796658893"
 }

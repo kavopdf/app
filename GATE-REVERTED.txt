@@ -1,23 +1,20 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 2e19d0d8 measure: the merged engine re-measured - 244 converted, 243 scored on fcd536d1, table identical to HEAD; docx leg stamped and green
-date:   2026-12-07T01:01Z
+commit: d1b572c1 gverify: 176 of 244 measured through Google (60 this run)
+date:   2026-12-07T16:28Z
 
-  engine fingerprint : 873037db68cdee80
+  engine fingerprint : 3670c2db2bda7252
   scope of the change: docx, txt   (scope.py: both)
-  ENGINE CHANGED (txt): table measured on dbcc49e8f02348cb, the tree is 873037db68cdee80
-             An unmeasured change is not a pass. Re-measure, then --stamp.
-  google-leg : BLIND - no Google result is newer than the engine source
-               (newest result 0.0 h older than the newest .java)
-               A PASS here covers the LibreOffice leg only. Collect the Google
-               results into benchmarks/gverify/ and re-run before believing it.
   lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
                (244 rows on other engines; RANKING.csv may describe an engine this tree does not contain)
   docx: no document got worse, and no new one joined the debt
-  docx: 84 document(s) are still worse than the 15 Nov baseline at HEAD -
+  docx: 63 document(s) are still worse than the 15 Nov baseline at HEAD -
         frozen, not forgiven: the table may pay that debt down, never up
   txt : no document worse than baseline
 
-  google-safe : no construct Google ignores has spread
+  shown to be a measurement of another engine's output.
+  15_stamp_on_scanned_page: w:before-any 4 now, the mark has 3 for this document
+  magazine-2col-pullquote-spanning: w:before-any 81 now, the mark has 44 for this document
+  policy-2col-spanning-section-heading: w:before-any 130 now, the mark has 69 for this document
   REFUSED. This commit would land a regression or an unmeasured engine.
   There is no override. Fix the change or revert it.
 

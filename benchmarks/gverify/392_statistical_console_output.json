@@ -2,7 +2,7 @@
  "name": "392_statistical_console_output",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-07T15:25:10",
+ "at": "2026-12-07T16:20:45",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -153,6 +153,6 @@
    }
   ]
  },
- "engine": "7937e17cfa17d32a",
- "checks": "410325-1796655423"
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796658893"
 }

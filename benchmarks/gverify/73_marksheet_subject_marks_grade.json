@@ -1,46 +1,19 @@
 {
  "name": "73_marksheet_subject_marks_grade",
- "status": "ok",
- "rc": 0,
- "at": "2026-12-07T03:32:39",
- "passed": 42,
- "total": 42,
- "failed": [],
- "displacement": {
-  "med_dy": 0.4,
-  "worst_dy": 3.2,
-  "med_dx": -0.1,
-  "bad_pages": [],
-  "runs_matched": 64,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": [
-   {
-    "abs_pt": 3.19,
-    "dy": -3.19,
-    "size": 9.0,
-    "text": "Total: 600 marks      Secured: 436 marks"
-   },
-   {
-    "abs_pt": 3.18,
-    "dy": -3.18,
-    "size": 8.0,
-    "text": "The marksheet has no drawn rules\u037e subjec"
-   },
-   {
-    "abs_pt": 2.83,
-    "dy": -2.83,
-    "size": 8.0,
-    "text": "KSOU  \u2022  Statement of marks  \u2022  June 202"
-   },
-   {
-    "abs_pt": 2.83,
-    "dy": -2.83,
-    "size": 8.0,
-    "text": "Page 1"
-   }
-  ]
- },
- "engine": "fcd536d1c5423b13",
- "checks": "410325-1796612313"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-07T16:26:11",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 14,
+   "chars": 56,
+   "drawings": 1,
+   "images": 2
+  }
+ ],
+ "export": "73_marksheet_subject_marks_grade.refused.pdf",
+ "engine": "08755fe5a1d35dd9",
+ "checks": "410325-1796658893"
 }
