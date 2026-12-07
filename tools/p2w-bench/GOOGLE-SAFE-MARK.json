@@ -13,7 +13,7 @@
  "totals": {
   "w:drawing": 14034,
   "wp:anchor": 14034,
-  "w:before-any": 22625,
+  "w:before-any": 23124,
   "w:before-first-para": 231,
   "w:before-after-pagebreak": 357,
   "w:spacing-letter": 406
@@ -40,7 +40,7 @@
   "041122-Account_Opening_Form": {
    "w:drawing": 2653,
    "wp:anchor": 2653,
-   "w:before-any": 1272,
+   "w:before-any": 1451,
    "w:before-after-pagebreak": 7,
    "w:before-first-para": 1
   },
@@ -965,7 +965,7 @@
    "w:drawing": 502,
    "wp:anchor": 502,
    "w:spacing-letter": 88,
-   "w:before-any": 905,
+   "w:before-any": 1273,
    "w:before-after-pagebreak": 9,
    "w:before-first-para": 1
   },
@@ -1073,7 +1073,7 @@
   "delivery-challan": {
    "w:drawing": 11,
    "wp:anchor": 11,
-   "w:before-any": 82,
+   "w:before-any": 80,
    "w:before-first-para": 1
   },
   "electricity-bill": {
@@ -1099,7 +1099,7 @@
    "w:drawing": 15,
    "wp:anchor": 15,
    "w:spacing-letter": 2,
-   "w:before-any": 42,
+   "w:before-any": 33,
    "w:before-first-para": 1
   },
   "eq-integral-04": {
@@ -1244,7 +1244,7 @@
    "w:drawing": 42,
    "wp:anchor": 42,
    "w:spacing-letter": 6,
-   "w:before-any": 81,
+   "w:before-any": 44,
    "w:before-first-para": 1
   },
   "marksheet-subject-left-marks-right": {
@@ -1490,12 +1490,12 @@
   }
  },
  "rebase": {
-  "reason": "the mark was recorded over a mixed store: re-converting all 244 documents on engine 08755fe5a1d35dd9 moves 9 per-document counts, 5 down and 4 up, so those 9 entries were not taken from this engine's .docx. Every .docx in out/ was written by corpus-convert at 18:55-19:01 today on the engine in the tree.",
-  "at": "2026-12-07T19:53:41",
+  "reason": "07 Dec 18:16 re-base 8778134f (and the 07 Dec 20:0x classify re-mark eb1e652d) recorded six documents from a corpus that still held the previous engine's .docx - the mixed-store defect google_safe.py:132 documents, one layer out from the score table. Proven on the same engine fingerprint 08755fe5a1d35dd9 that both marks claim: d8b3f356 stamped 041122-Account_Opening_Form at w:before-any 1451, academic-paper-ieee-2col-abstract 139, eq-matrix-05 172, gst-invoice-horizontal-rules-only 34, legal-lineno-table-04 57, legal-pleading-us-02 74 - and the corpus rebuilt from the PDFs matches those six and none of 1272/189/204/38/80/76. 041122 converted twice from its PDF on this engine gives 1451 both times, byte-identical in carrier count. Restored to this engine's own census.",
+  "at": "2026-12-07T20:10:01",
   "replaced_totals": {
    "w:drawing": 14034,
    "wp:anchor": 14034,
-   "w:before-any": 23056,
+   "w:before-any": 22625,
    "w:before-first-para": 231,
    "w:before-after-pagebreak": 357,
    "w:spacing-letter": 406
