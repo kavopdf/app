@@ -1,28 +1,13 @@
 {
- "agents": [
-  {
-   "id": "47_M-A",
-   "class": "47_margins",
-   "angle": "A",
-   "question": "pending triage",
-   "status": "landed"
-  },
-  {
-   "id": "47_M-B",
-   "class": "47_margins",
-   "angle": "B",
-   "question": "instrument defect check",
-   "status": "landed"
-  }
- ],
- "attempts": 2,
- "class": "47_margins",
- "docs_improved": 1,
- "ended": "06:01",
- "ended_ts": 1796603511.4710839,
- "kept": 1,
- "needs_human": 0,
+ "started_ts": 1796604695.6405342,
+ "started": "06:21",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
+ "kept": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "04:18",
- "started_ts": 1796592381.1040163
+ "needs_human": 0
 }

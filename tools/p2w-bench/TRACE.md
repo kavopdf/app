@@ -406,3 +406,6 @@
 | 07 Dec 05:40 | fixer | build-engine | engine unchanged, compile skipped |
 | 07 Dec 06:10 | baseline | build-engine | started |
 | 07 Dec 06:10 | baseline | build-engine | engine built in 37s |
+
+| 03 Dec 19:27 | fixer | build-engine | started |
+| 07 Dec 06:21 | fixer | claim | fixer claimed the slot |

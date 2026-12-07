@@ -1,11 +1,11 @@
-# Fixer report - 2026-12-07 02:56
+# Fixer report - 2026-12-07 06:21
 
 ```
 # P2W Fixer - Run Report
 
-**07 Dec 2026 · slot 04:18 → 06:01 IST · 3h 05m**
+**07 Dec 2026 · slot 06:21 → running IST · 13 min**
 
-> **1 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
+> No change was kept this run. The numbers below say what was tried.
 
 ## Clean count
 
@@ -26,8 +26,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - .txt age: measured 12.5 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries 47_M-A, 47_M-B - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       63 clean of 236 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **1** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 13.0 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       71 clean of 236 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       63 clean of 236 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **51** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-13.96%** — mean 6.71 → 7.65 |
 | Regressions | **82** — table-with-no-header-row, boq-tender-bill-of-quantities, very-long-single-column-table |
@@ -38,16 +38,8 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `47_margins` - taken from the pending list (50 still open), not a new class |
-| Findings vs landing | **13** finding(s) on this class and **0** documents moved - writing is cheaper than landing, and nothing else says so |
-| The rotation says | `18_displacement` - the run chose `47_margins` by hand instead |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 04:27 | **reverted** | 3/243 | textbox hoist ported from the 04 Dec census: boxes go, every source character stays (6 docs / 98 chars missing, identical to HEAD), but 12 documents regress on the LibreOffice proxy (worst legal-linen |
-| 05:46 | **kept** | 1/243 | a centred line whose face the reader lacks is placed by w:ind at the page's own x instead of by w:jc; DejaVu only, subset tag stripped; 317_rti_response 41/42 -> 42/42 in Google, 313/321/362/394 unmov |
+| Working on | `-` - taken from the pending list (51 still open), not a new class |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
 
@@ -55,6 +47,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -88,7 +82,7 @@
 
 | | |
 |:--|:--|
-| Measured | **12.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **13.0 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -97,20 +91,17 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `47_M-A` | triage every pending item: patch on disk, already re | 07:10 | 07:20 | 10 min |
-| `47_M-B` | confirm rank.py's mtime refusal and the conversion c | 07:24 | 07:25 | 1 min |
+*None deployed this run.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:18 → 06:01 · 3h 05m |
+| Slot window | 06:21 → running · 13 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 234 |
-| Longest silence | **79.9 min** — from 04:27:54, after `attempt.py: recording an attempt` |
-| Silences over 2 min | 12 |
+| Tool beats | 20 |
+| Longest silence | **6.9 min** — from 06:24:30, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -118,16 +109,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `#` |
-| build - compiling the engine | **35 min** | `#######` |
-| measure or build - a conversion, screen or compile writes no beacon | **59 min** | `############` |
-| other - not attributed to a tool | **6 min** | `#` |
-
-The unattributed row is 10 distinct beat(s) that matched no phase. They said:
-
-- `gate mark corrected and committed; pushing, then the queue`
-- `score-slice: slice 1 starting, 243 to go`
-- `score-slice: slice 1 starting, 183 to go`
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| build - compiling the engine | **4 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `#############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

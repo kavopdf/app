@@ -1,21 +1,5 @@
 [
  {
-  "agents": [
-   "18_dcarrA-02 landing plan-01",
-   "18_dsub-construct split-01"
-  ],
-  "attempts": 3,
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": null,
-  "kept": 0,
-  "started": "12:18",
-  "started_ts": 1796366890.3225484,
-  "window_for_claim": 1796366890.3225484,
-  "class": "46_text_crossing_rule",
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "started": "13:00",
   "started_ts": 1796369439.1780312,
   "ended": "(never)",
@@ -867,5 +851,17 @@
   "started": "04:18",
   "started_ts": 1796592381.1040163,
   "ended_how": "killed - slot cleared by a force release"
+ },
+ {
+  "started": "06:19",
+  "started_ts": 1796604559.0689197,
+  "ended": "(never)",
+  "ended_ts": 1796604670.530399,
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat"
  }
 ]
