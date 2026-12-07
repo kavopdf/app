@@ -46,7 +46,7 @@
   "status": "OPEN"
  },
  "18_displacement": {
-  "attempts": 19,
+  "attempts": 20,
   "first_seen": null,
   "history": [
    {
@@ -281,13 +281,25 @@
     "outcome": "reverted",
     "reason": "header before-spacing experiment, measured in Google without a build: took the HEAD .docx, set the three header paragraphs' w:before 1210 -> 0, uploaded, converted, exported. Result: HEAD page 1 first",
     "total": 1
+   },
+   {
+    "at": "2026-12-07 21:10",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "p2w fixer 07dec: the pitch rung is a repair only where the row is laid too tall"
+    },
+    "completed": 0,
+    "moved": 17,
+    "outcome": "reverted",
+    "reason": "Attempt 1: guard the pitch rung so it fires only where it moves the laid height closer to the page pitch. Full corpus re-measured on ab454eb0aaf2faa6: 17 improved, 18 worse (itr-computation-with-slab-",
+    "total": 244
    }
   ],
   "last": "2026-12-06 07:40",
-  "last_engine": "eeab1df6",
-  "last_moved": 0,
+  "last_engine": "4303f9a1",
+  "last_moved": 17,
   "last_moved_from": "google",
-  "last_total": 1,
+  "last_total": 244,
   "outcomes": [
    "lead",
    "error",
@@ -307,11 +319,14 @@
    "reverted",
    "reverted",
    "lead",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
-  "reason": "header before-spacing experiment, measured in Google without a build: took the HEAD .docx, set the three header paragraphs' w:before 1210 -> 0, uploaded, converted, exported. Result: HEAD page 1 first block y=51.2, pages 2-3 y=-9.3; with before=0 ALL THREE pages y=-9.3; source 52.5 on every page. So w:before is not the cause - the zero top margin is, and Google lays the page's first line above the page box on any page whose top is not page 1. No in-body trick fixes it: the header needs a real w:headerReference part or a real top margin, and pgMar=0 is load-bearing for anchored shapes (sectPrXml javadoc). Reverted.",
+  "ratchet_at": "07 Dec 21:10",
+  "ratchet_docs": 0,
+  "reason": "Attempt 1: guard the pitch rung so it fires only where it moves the laid height closer to the page pitch. Full corpus re-measured on ab454eb0aaf2faa6: 17 improved, 18 worse (itr-computation-with-slab-table 17.16->32.80, marksheet-subject-left-marks-right 10.71->23.23); 41_coloured_headings_white_bg did NOT move (14.14). Gate refused. Attempt 2: narrowed to 'the row is laid a bucket too tall to begin with' - 0 improved, 0 worse, mean 5.765 identical, RANKING.csv byte-identical to HEAD. Refutes the rung as the cause of 41's 2.16->14.14.",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -330,7 +345,8 @@
    "Bisected the worst regression on the board and proved its commit, then refuted the first fix by measurement. BISECT (one document, engine rebuilt at each commit, share5 via p2w's own position()): ead0d0e 0.61 (the 15 Nov state), 85b8735f 0.61, ee5a00d6 0.61, 8fb4f503 47.48, b78ac1bf 47.48, 89263eab 46.58, HEAD 46.58 - so table-with-no-header-row 0.61 -> 46.58 is caused by 8fb4f503 (27 Nov), the commit that replaced the spacer's room CLAMP with a flat 0.70 * wantTw. STRUCTURE: HEAD emits w:before=172 tw before paragraph 3 where the baseline emitted 0, and 214 paragraphs against 216 - an 8.6 pt downward shift of the whole page. LIVE PATH INSTRUMENTED (printed, not assumed): wantTw=246, roomTw=0, spendTw=172, slackTw=380, rowExcess=390 (26 ruled rows x 15 tw). FIX ATTEMPT 1 (room-aware spend: min(want,room) when room>0, else the 70% fraction): built, converted 7 documents, scored - table-with-no-header-row 46.58, boq-tender 41.48, very-long-single-column 37.08, balance-sheet 34.66, price-list-2col 27.89, mobile-bill 30.09, electricity-bill 36.78. NO document moved: roomTw==0 IS the case the 70% fraction was written for, so the branch never fires where it was needed. Refuted by measurement, not by argument.",
    "rung guard A1 (laidTw(h-10)<laidTw(h)) built on engine 2b07472a2b9381a7 and measured in GOOGLE for the first time - table-inside-two-column-page unchanged 46/47 same check; very-long-single-column-table page 1 0/181 -> 68/181 runs out, net +53 of 511, same 4 checks. LibreOffice: 6 better, 2 worse. Not landed: one document worse in the renderer the user opens. FINDINGS/07DEC-RUNG-GUARD-MEASURED-IN-GOOGLE-REFUTED-fixer.md",
    "page-by-page read of the source PDF against the Google export of the same .docx: row assignment correct (Google page 2 starts at row 35 as the source does), but the page header on page 2 is laid at y=-9.0pt in Google against 52.0 in the source, LibreOffice 52.2. Cause in the file: pgMar top=0/header=0/footer=0 and no w:headerReference - the header is a body paragraph carrying w:before=1210, and Google does not clip before-spacing at the text boundary. 18/27/44 on this document are a page-top defect, not a row-height one. FINDINGS/07DEC-VLSC-HEADER-AT-NEGATIVE-Y-NOT-THE-RUNG-fixer.md",
-   "header before-spacing experiment, measured in Google without a build: took the HEAD .docx, set the three header paragraphs' w:before 1210 -> 0, uploaded, converted, exported. Result: HEAD page 1 first block y=51.2, pages 2-3 y=-9.3; with before=0 ALL THREE pages y=-9.3; source 52.5 on every page. So w:before is not the cause - the zero top margin is, and Google lays the page's first line above the page box on any page whose top is not page 1. No in-body trick fixes it: the header needs a real w:headerReference part or a real top margin, and pgMar=0 is load-bearing for anchored shapes (sectPrXml javadoc). Reverted."
+   "header before-spacing experiment, measured in Google without a build: took the HEAD .docx, set the three header paragraphs' w:before 1210 -> 0, uploaded, converted, exported. Result: HEAD page 1 first block y=51.2, pages 2-3 y=-9.3; with before=0 ALL THREE pages y=-9.3; source 52.5 on every page. So w:before is not the cause - the zero top margin is, and Google lays the page's first line above the page box on any page whose top is not page 1. No in-body trick fixes it: the header needs a real w:headerReference part or a real top margin, and pgMar=0 is load-bearing for anchored shapes (sectPrXml javadoc). Reverted.",
+   "Attempt 1: guard the pitch rung so it fires only where it moves the laid height closer to the page pitch. Full corpus re-measured on ab454eb0aaf2faa6: 17 improved, 18 worse (itr-computation-with-slab-table 17.16->32.80, marksheet-subject-left-marks-right 10.71->23.23); 41_coloured_headings_white_bg did NOT move (14.14). Gate refused. Attempt 2: narrowed to 'the row is laid a bucket too tall to begin with' - 0 improved, 0 worse, mean 5.765 identical, RANKING.csv byte-identical to HEAD. Refutes the rung as the cause of 41's 2.16->14.14."
   ],
   "requeues": 0,
   "skipped_at": "05 Dec 20:28",
@@ -901,6 +917,11 @@
   "last_attempt": "2026-12-07T07:02Z",
   "state": "skipped",
   "why": "reached 3 attempts without closing"
+ },
+ "regression:41_coloured_headings_white_bg": {
+  "attempts": 1,
+  "last_attempt": "2026-12-07T15:40Z",
+  "state": "open"
  },
  "regression:table-with-no-header-row": {
   "attempts": 1,
