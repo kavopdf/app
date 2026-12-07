@@ -2040,3 +2040,59 @@ back. Then, and only then:
 
     cron(action="delete", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
     cron(action="create", name=<same>, schedule=<same>, prompt=<same>)
+
+## 07 Dec 18:09 IST, watchdog - fix was stopped by a claim nobody was working, released with --force
+
+`health.py --stalled` named one stage: `fix`, `stopped`, 1 attempt in 3 h, age 1.7 h. The cause was a
+fixer run that claimed the slot at 16:59 and then said nothing for 53 minutes: `status.py` read
+`LIKELY DEAD`, "the run has not refreshed its claim for 53 min, past the 45-min stale window", with
+`doing` stuck at "corpus-slice: 20 of 156 converted" and 0 attempts recorded. `ROUND.json` puts
+`fixer_started` at 16:59 and `fixer_last_beat` 53 minutes before this pass read it.
+
+`round.py --release-fixer --force` was run and printed "fixer: releasing after 68 minute(s) with 0
+attempt(s), FORCED past 66 pending item(s)". The force was for the 0-attempts gate, not for the pending
+queue: a run that has recorded nothing in 68 minutes is not spending the slot. `health.py` read `fix`
+`moving` immediately after, and `status.py` read `IDLE`, "no fixer claim - the slot is free".
+
+**This is the second forced release of the same kind today.** `RUN-LOG.md` carries "07 Dec 16:43 |
+fixer | slot FORCED released" and the 16:59 run that followed it is the one released here. Two
+consecutive fixer slots have each died with 0 attempts, and both were last seen on a corpus conversion
+("20 of 156 converted"), not on an attempt. An attempt costs about seven minutes; neither run produced
+one. That is the thing to watch: if the next slot also ends with 0 attempts and the same doing string,
+the slot is being spent before any attempt starts, and the decision is to stop the fixer opening its
+slot with a conversion it cannot finish - not to keep releasing it every two hours.
+
+**The trend row, and what did not move.** Today's row is 2026-12-07 docx open 134, txt failing 11,
+google 236, google clean 64. Against 2026-12-06: docx open 134 -> 134 no change, txt failing 11 -> 11 no
+change, google 236 -> 236 no change, google clean 62 -> 64. `progress.py` appended nothing, because
+today already had a row; no past row was touched. docx open has now been flat at 134 for three rows
+(12-05, 12-06, 12-07) and txt failing flat at 11 for two, beside the fixer's 1 attempt in 3 h.
+
+**STEP 4 C does not apply.** `round.py --phase` prints `fix`, so `--reopen` has nothing to reopen and
+was not run.
+
+**STEP 5 was not taken.** No stall older than a day has gone with nothing moving: google clean moved
+two documents today, measure-google and matrix are both done, and the previous watchdog's overturn
+condition (docx open flat AND google clean flat) is not met, because google clean moved 62 -> 64.
+**What would overturn this:** the next pass finding docx open still 134, google clean still 64, and the
+fixer at 0 attempts again - then the docx column is not responding to anything the engine emits and the
+question is the instrument, not the engine.
+
+**No cron was recreated, deleted or paused this pass**, so HEALTH-BRIEF's table still holds its ids.
+
+**This watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by automation.** STEP 3
+and STEP 4 A/B did not run and are not claimed to have run. The two things `health.py` cannot see are
+exactly the two I cannot read: a `next_fire_at` in the past, and a cron that is `paused`. The calls I
+would have made, in this order:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")
+
+Only if the :50 fixer showed a run still `running` with `ended_at` null long after its last commit would
+the zombie branch apply - and only after checking that the :10 relay had not taken the slot, because the
+pair is the mechanism that survives one dead run and deleting one of them puts the silent-dead failure
+back. Then, and only then:
+
+    cron(action="delete", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="create", name=<same>, schedule=<same>, prompt=<same>)
