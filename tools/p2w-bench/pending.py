@@ -907,8 +907,20 @@ def collect():
     # author's own verdict, and a body that says "refuted" with no landing instruction is a closed
     # question. Everything else is work.
     for _f in sorted(_findings()):
+        # _findings() RETURNS (dir, name) FROM TWO TREES, NOT A NAME FROM ONE.
+        #
+        # It reads the repo-root FINDINGS/ as well as tools/p2w-bench/FINDINGS/ - 621 files in the
+        # first, 182 in the second, measured 07 Dec - and returns the pair so the caller opens the
+        # right file. Joining FINDINGS with a tuple raises, and the `except: continue` above then
+        # swallowed every one of them: 478 findings that should have been work reached the list as 9.
+        # A silent except around a path is how a queue loses 469 items and still prints a number.
         try:
-            _txt = open(os.path.join(FINDINGS, _f), encoding="utf-8", errors="replace").read()
+            _dir, _name = _f if isinstance(_f, (tuple, list)) else (FINDINGS, _f)
+        except Exception:
+            continue
+        _f = _name
+        try:
+            _txt = open(os.path.join(_dir, _name), encoding="utf-8", errors="replace").read()
         except Exception:
             continue
         _low = _txt.lower()
