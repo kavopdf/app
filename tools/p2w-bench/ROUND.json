@@ -1,23 +1,39 @@
 {
-  "baseline_started": 1796600730.4791934,
-  "classifier_started": 0,
-  "fixer_engine_at_claim": "53cf3289",
-  "fixer_last_beat": 1796600682.8569987,
-  "fixer_started": 0,
-  "history": [
-    {
-      "at": "2026-12-04 22:08",
-      "phase": "measure",
-      "round": 1
-    },
-    {
-      "at": "2026-12-04 23:13",
-      "phase": "classify",
-      "round": 1
-    }
-  ],
-  "phase": "fix",
-  "round": 1,
-  "rounds_total": 3,
-  "started": 1796395645.3263934
+ "baseline_started": 1796600730.4791934,
+ "classifier_started": 0,
+ "fixer_engine_at_claim": "53cf3289",
+ "fixer_last_beat": 1796600682.8569987,
+ "fixer_started": 0,
+ "history": [
+  {
+   "at": "2026-12-04 22:08",
+   "phase": "measure",
+   "round": 1
+  },
+  {
+   "at": "2026-12-04 23:13",
+   "phase": "classify",
+   "round": 1
+  }
+ ],
+ "phase": "fix",
+ "round": 1,
+ "rounds_total": 3,
+ "started": 1796395645.3263934,
+ "fixer": {
+  "agents": [
+   {
+    "role": "Explore",
+    "title": "Pending findings triage",
+    "at": "07:10",
+    "result": "triaged every pending item in pending.py order; 6 of the 9 unlanded findings already landed or refuted; 6 of the 31 regressions were clean in Google before the 27 Nov rung"
+   },
+   {
+    "role": "Explore",
+    "title": "Instrument defect check",
+    "at": "07:24",
+    "result": "rank.py:175 decides the mtime refusal and never reads the content key; corpus-convert.py:542 compares the .docx byte size, not its bytes"
+   }
+  ]
+ }
 }

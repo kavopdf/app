@@ -1,14 +1,18 @@
 {
  "agents": [
   {
-   "role": "Explore",
-   "title": "Pending findings triage",
-   "result": "triaged all pending items; 6 already landed/refuted, 31 regressions ranked, 5 highest-value named"
+   "id": "47_M-A",
+   "class": "47_margins",
+   "angle": "A",
+   "question": "pending triage",
+   "status": "landed"
   },
   {
-   "role": "Explore",
-   "title": "Instrument defect check",
-   "result": "rank.py:175 mtime-vs-content-key CONFIRMED; conversion cache compares .docx size not bytes (corpus-convert.py:542)"
+   "id": "47_M-B",
+   "class": "47_margins",
+   "angle": "B",
+   "question": "instrument defect check",
+   "status": "landed"
   }
  ],
  "attempts": 2,
