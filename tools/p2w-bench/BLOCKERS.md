@@ -1,6 +1,51 @@
 | date | what I was doing | the obstacle | unresolved |
 |---|---|---|---|
 | 2026-12-06 | deploying the two agents the brief asks for, in this run's first ten minutes | a sub-agent from an unattended cron run starts with an empty list of prerequisites - its own `/scratch/work` has no corpus, no JDK and no compiled engine, and `pod-prep.sh` is a multi-minute build it would repeat before it could measure one document; and `delegate_task` on a scheduled run blocks the parent turn (27, 38.7, 30.6 and 49 min held across four runs), which is the corpus pass this slot needed | yes |
+| 2026-12-07 | watching the fix stage, which went from moving at 03:01 IST to stopped by 12:07 IST | the fixer run that claimed the slot at 10:58 IST never beaconed and never recorded an attempt; the slot went stale at 11:43 IST, and the run that owns it is still marked running on the platform, so the :50 fixer cron cannot fire while its own run is listed running - only the :10 relay can take the slot, and clearing a zombie needs `cron delete`/`cron create`, which this watchdog does not have | yes |
+
+# 07 Dec, watchdog 12:07 IST - fix is stopped: a run claimed the slot at 10:58 IST, beaconed never, and is still marked running on the platform
+
+`health.py --stalled` exits 1 on one row. measure-google `done` 244 of 244 (age 2.3 h), matrix `done`
+244 of 244 (2.5 h, 74 of 244 results carry the engine in the tree), classify `superseded` (2.2 h), fix
+`stopped` with 0 attempt(s) in 3 h (age 1.9 h), txt `moving` 233 clean and 11 failing (3.1 h).
+`round.py --phase` is `fix`, round 1 of 3, 243 of 244 documents scored, 181 open classes.
+
+**What is stopped and since when, from the state file and not from a report.** ROUND.json carries
+`fixer_started` 05:28:42 UTC, which is 10:58 IST - the claim commit is 4bae341a "claim: fixer takes the
+slot" at 05:28:43. `fixer_last_beat` is 04:00:54 UTC, 09:30 IST, which belongs to the run before it.
+The only commit that run made is 066b305e at 05:39:59 UTC, the attempt-limit change the user asked for;
+after that, nothing. `status.py` reads LIKELY DEAD, claim 73 min old, 0 attempts, and the 45-minute
+stale window passed at 11:43 IST. A run that beacons every few minutes did not beacon once.
+
+**What I did about it.** `round.py --release-fixer --force` - the slot was held by a dead run, which is
+STEP 4 D and needs no `cron` tool. It is not a live run being robbed: the claim had been stale for
+twenty-eight minutes when this pass read it, and round.py would have handed it to the next run anyway.
+
+**What I could not do, and why that is a missing tool and not a decision.** The fault underneath is a
+zombie: the platform still lists that run as running, so the :50 fixer cron will not start while its
+own run is marked running. The pair design means the :10 relay can still take the slot, and it is the
+only path left. Clearing a zombie needs `cron delete` then `cron create` with the same prompt, and this
+watchdog has no `cron` tool at all - the calls that would answer the question and clear it, with ids
+from HEALTH-BRIEF's table, are:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")      # fixer, hourly :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")      # fixer relay, hourly :10
+    cron(action="delete", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6") ; cron(action="create", ...)
+
+**The trend row, and the row that does not move.** docx open 134 -> 134, no change; txt failing 11 -> 11,
+no change; google 236 -> 236, no change; google clean 62 -> 64, two better. The .docx column has now
+stood at 134 for three days - 136 on 03 Dec, 136 on 04 Dec, 134 on 05 Dec, 134 on 06 Dec, 134 today -
+with the fixer's attempt count beside it at 0 attempt(s) in 3 h. That is the row the brief says to say
+out loud, so it is said here.
+
+**Why STEP 5 was not taken.** fix has been stopped 1.9 h, not twenty-four. No class was examined, so
+nothing was exhausted with `classpick.py --exhaust`, no approach was declared wrong, and no instrument
+was changed. STEP 4 C does not apply either: `round.py --phase` is `fix`, not `done`, so there is
+nothing to reopen.
+
+**Nothing was paused, resumed, deleted or recreated this run.** No `cron` call was made because no
+`cron` tool exists here; nothing in this entry pretends otherwise.
 
 # 07 Dec, watchdog 03:01 IST - nothing is stopped; the docx leg has not moved in three days and that is recorded, not hidden
 
