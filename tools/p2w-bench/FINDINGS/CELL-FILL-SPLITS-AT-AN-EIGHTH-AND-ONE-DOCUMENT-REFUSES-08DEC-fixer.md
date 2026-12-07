@@ -124,3 +124,27 @@ term on both, and neither document is the cell fill (both are byte-identical und
 this file). The bisect that produced this is three measurements - `ead0d0ef` (0.00 / 0.02, the 15 Nov
 baseline reproduced exactly), `9f0a8207` (0.00), `89263eab` (2.16 / 1.30) - and it is the shape the
 next run should use on row 1, which is still unattributed.
+
+## Addendum 2 - `yOf()` is RIGHT on the refusing document, so the refusal is not a measurement error
+
+The section above guessed that `cellBaseY` might be measuring a neighbour. It is not, and this
+corrects it. `marksheet-subject-left-marks-right` page 1, read from the PDF itself with PyMuPDF:
+
+    row 0  cellBaseY 91.35437  rowTopPagePt 81.75437  wantPt 9.599998
+    PDF    span "Name of candidate" origin_y = 91.35   span "KAVITA RAMESH JOSHI" origin_y = 91.35
+    row 1  cellBaseY 103.35437                        PDF origin_y = 103.35
+
+The engine's measured baseline and the page's own text origin agree to the hundredth of a point. So
+placing the text at `wantPt` is placing it exactly where the page drew it - and that scores **11.84**,
+while the raise, which puts it 1.5 pt BELOW the page's own baseline, scores **10.71**.
+
+That is the finding, and it is not a guard problem. On this document `w:before = wantPt -
+LINE_BASE*box` leaves our ink about 1.5 pt above the page's ink, and the raise happens to pay that
+offset back. On `price-list-2col-dense-right-aligned` the same arithmetic leaves the ink where the
+page drew it (27.89 with the raise, 2.69 without) - so the offset is not in the model, it is in the
+renderer's baseline for these glyphs at this size (7.6 pt in a 11.5 pt row, box 0.5 pt, the text
+filling the row). **The next attempt is to measure where our own glyph's ink lands inside the cell
+box** - one document, one build, comparing the rendered ink's top to `w:before + box` - and to decide
+whether `LINE_BASE` is the right fraction for a cell whose text nearly fills its row. That is a
+writer constant question with a number behind it, and it is the last thing between build B and 43
+documents.
