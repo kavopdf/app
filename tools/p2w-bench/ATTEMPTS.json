@@ -359,6 +359,38 @@
   "last_attempt": "2026-12-07T06:40Z",
   "state": "open"
  },
+ "360_restaurant_menu": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-08 00:21",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "p2w fixer 07dec: the pitch rung is a repair only where the row is laid too tall"
+    },
+    "completed": null,
+    "moved": 24,
+    "outcome": "reverted",
+    "reason": "row1 regression:360_restaurant_menu (pending.py row 1 at claim). Bounded the single-line-cell fill rule (33863086) at deficitTw<=60 tw instead of <=1/4 row: 24 documents better, 2 worse; regress.py --",
+    "total": 243
+   }
+  ],
+  "last": null,
+  "last_engine": "9bd8886f",
+  "last_moved": 24,
+  "last_moved_from": "proxy",
+  "last_total": 243,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "row1 regression:360_restaurant_menu (pending.py row 1 at claim). Bounded the single-line-cell fill rule (33863086) at deficitTw<=60 tw instead of <=1/4 row: 24 documents better, 2 worse; regress.py --check refused on 68_journal_wide_table_spanning 5.29->12.09 and 370_offer_letter 7.63->8.58. 68's triggered deficits are 77 tw, so 60 switches off a load-bearing raise; the separating bound is 78-89 tw. Reverted; finding committed dc162bc7.",
+  "reasons": [
+   "row1 regression:360_restaurant_menu (pending.py row 1 at claim). Bounded the single-line-cell fill rule (33863086) at deficitTw<=60 tw instead of <=1/4 row: 24 documents better, 2 worse; regress.py --check refused on 68_journal_wide_table_spanning 5.29->12.09 and 370_offer_letter 7.63->8.58. 68's triggered deficits are 77 tw, so 60 switches off a load-bearing raise; the separating bound is 78-89 tw. Reverted; finding committed dc162bc7."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "391_survey_questionnaire_grid": {
   "attempts": 2,
   "first_seen": null,
