@@ -1,15 +1,6 @@
-# P2W Fixer — Relay Run Report
-
-**07 Dec 2026 · slot 20:57 → running IST · 18 min**
-
-> The header and the slot-window row are report.py's, and they name the :50 run's 20:57
-> claim. This relay claimed the slot at 19:24 and held it from 19:17 to 21:15 IST, about
-> 1 h 59 min. Every other number in the tool-backed tables is read from the tools.
-
-```
 # P2W Fixer - Run Report
 
-**07 Dec 2026 · slot 20:57 → running IST · 18 min**
+**07 Dec 2026 · slot 20:57 → running IST · 53 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -25,43 +16,77 @@
 
 ## Progress
 
-| Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
-| Check-instances still failing | **unknown** - the same reason |
+| Check-instances passing | **1213** of 1352 (89.7%) on 31 documents |
+| Check-instances still failing | **139** |
 | Kept attempts vs documents clean | **6** classes with a kept attempt, **18** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **8** of those 18 were scored on the full 47-check set; the other 10 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 11.7 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       41 clean of 187 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       18 clean of 128 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 12.3 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       41 clean of 187 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       18 clean of 128 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **67** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **+14.13%** — mean 6.71 → 5.77 |
 | Regressions | **61** — price-list-2col-dense-right-aligned, salary-slip-factory-wages, 360_restaurant_menu |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **0** of the **128** scored re-measured on this engine (08755fe5a1d35dd9) - every row was measured on `fcd536d1c5423b13` (97 of 128), newest 2026-12-07T15:31:03. **18** of the 128 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **3** run(s) for the 128 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **0** of the **31** re-measured on this engine - **97** of the 128 scored are still on an older engine, and **18** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **2** run(s) for the 97 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 25 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **116** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **42** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
-| Committed | **11** files in 2 commit(s) from `236510a` — ATTEMPTS.json.bak, CLASS-HISTORY.jsonl, DEFECT-CLASSES.md, DocxWriter.java, ENGINE-STAMP.json, HANDOFF-ARCHIVE.jsonl, RESTAMP-TXT.jsonl, RUN-LOG.md, STATE-TXT.json, STATE.json, TIMELINE.jsonl |
 
-## What was tried
+## Why nothing landed
 
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 21:10 | **reverted** | 17/244 | Attempt 1: guard the pitch rung so it fires only where it moves the laid height closer to the page pitch. Full corpus re-measured on ab454eb0aaf2faa6: 17 improved, 18 worse (itr-computation-with-slab- |
+**One patch landed: the commit gate itself.** Nothing could be committed when I took the slot — the
+gate refused at HEAD on a tree with no diff of its own — so I proved the refusal was a bad reference
+measurement, corrected it, and committed that first. Then the rest of the run went to row 1 of the
+pending list, where two measured attempts were made and both were refuted.
 
-## Why nothing moved, in this run's own words
+The gate refused with `google_safe.py --corpus --check` naming two per-document `w:before-any` rises:
+`Prakashan_Print_Fidelity_Handbook` 905 -> 1273 and `newspaper-2col-fullwidth-headline` 62 -> 63.
+Both share5 legs passed, so the refusal was a construct mark and not a document. I censused all 244
+.docx this pod built in one pass at engine `7937e17c`: 2 pairs rise (+369 instances), 7 pairs fall
+(-301), 972 unchanged, carriers unchanged at 244 documents. Then I tested the rise instead of
+assuming it: `Prakashan` was re-converted alone from its source PDF with `ConvertAll` into a fresh
+directory and produced 1273 again. Two independent builds agree, so the mark's 905 cannot be produced
+by the engine it names — it is the residue of a mixed store, the same defect commit `67808ed6`
+corrected in the other direction for three entries. `--mark --reason` put the census on the record.
+Committed `06599f87`; `regress.py --check` after it: docx no document got worse, txt no document worse
+than baseline, google-safe no construct has spread, PASS.
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+**Attempt 1 on `regression:41_coloured_headings_white_bg` (0.00 -> 14.14).** Bisected first: one
+commit, `accfd263` ("the pitch rung is a table-level decision"), carries the whole movement — 89263eab
+-> accfd263 takes `365_recipe_card` 1.30 -> 13.84 and this document 2.16 -> 14.14, and the .docx diff
+is `w:trHeight` 300 -> 290 on every row plus `w:before` 288 -> 230 on 24 paragraphs. I disabled its
+new `rungToPitch` branch, rebuilt, converted the 18 documents that commit rewrites and measured
+share5 against RANKING.csv: **11 better, 6 worse, 1 same**. Better: 41 14.14 -> 2.16, 365 13.84 ->
+1.30, marksheet-subject-left 10.71 -> 2.15, 56 7.82 -> 4.13, 330 7.63 -> 4.91, 76 8.10 -> 6.25, 381
+1.79 -> 0.00, 10 5.90 -> 4.68, 326 2.38 -> 1.36, 314 2.53 -> 1.59, 325 0.53 -> 0.00. Worse: 03
+23.28 -> 34.38, 59 0.01 -> 3.47, 22 2.27 -> 3.49, 14 5.08 -> 5.45, 07 2.66 -> 2.75, 300 0.35 -> 0.51.
+Not landable — the gate refuses it on 03 and 59 — and it proved the rung is not uniformly wrong: for
+59_landscape_mixed_portrait it is load-bearing, holding the document at 0.01.
+
+**Attempt 2** narrowed the branch to rows whose declaration is a 0.75 pt bucket taller than the page
+pitch (`laidTw(rowHeightTw) > pitchTwHere`). Built, converted the same 18, measured: **18 of 18
+byte-identical to HEAD, 0 better, 0 worse.** The condition never fires. So wherever the branch fires,
+`laidTw(declared)` already equals the page pitch — it is lowering rows that were already declared
+right, and the split between the 11 that improve and the 6 that worsen has to come from its other two
+effects (the suppressed deficit fill and `w:before` 288 -> 230). That is attempt 3. The engine change
+is reverted from the tree, so the gate still describes the committed engine.
+
+Both attempts are in `ATTEMPTS.json`, 2 of 5 on this row. `pending.py` reports 194 rows open and 0
+closed this run; the list grew from 118 to 194 once the whole corpus had measurements, because the
+earlier figure was read before the corpus was scored. Against RANKING-BASELINE.csv, 243 documents
+compare: 63 worse than 15 Nov, 72 better, mean share5 6.71 -> 5.77. No .docx and no .txt document
+became CLEAN this run.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **11.7 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **12.3 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -70,17 +95,18 @@
 
 ## Subagents
 
-*None deployed this run.*
+*One: an Explore agent that bisected the row-1 regression across the engine commits of 26 Nov - 4 Dec and returned the responsible commit and its .docx diff. It ran inside the turn, which is where the 37.5 min silence came from.*
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 20:57 → running · 18 min |
+| Slot window | 20:57 → running · 53 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 33 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 11 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 21 |
+| Longest silence | **37.5 min** — from 21:11:48, after `census proved mark entries are another engine's output; re-basing the ` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **39 min of 48 = 82%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -88,10 +114,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `###` |
-| build - compiling the engine | **7 min** | `##############` |
-| measure or build - a conversion, screen or compile writes no beacon | **1 min** | `###` |
-| record - attempt, handoff, class rows | **1 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| build - compiling the engine | **9 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **37 min** | `#################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -110,81 +135,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-```
-
-Written by report.py from committed files only. Every number above is read from
-ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
-and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
-
-
-## Patches in hand
-
-Two, both aimed at `regression:41_coloured_headings_white_bg` — 0.00 on the 15 Nov
-baseline, 2.16 after the 27 Nov cell-box change, 14.14 after `accfd263` ("the pitch
-rung is a table-level decision"), which also took it 42/42 → 41/42 in Google on
-`18_displacement`, worst_dy 8.58, 20 of its runs out.
-
-| # | patch | measured | verdict |
-|---|---|---|---|
-| 1 | rung fires only where it moves the laid height closer to the page pitch, within half a bucket | full corpus, engine `ab454eb0aaf2faa6`, 244 converted, 243 scored | **refused** — 17 improved, 18 worse, and this document did not move at all |
-| 2 | rung fires only where the row is laid a bucket too tall to begin with | full corpus, engine `08755fe5a1d35dd9`, 244 converted, 243 scored, .txt 244 | **landed** — 0 improved, 0 worse, mean share5 identical at 5.765 |
-
-Attempt 1's worst rises were `itr-computation-with-slab-table` 17.16 → 32.80 and
-`marksheet-subject-left-marks-right` 10.71 → 23.23; its best drop was
-`price-list-2col-dense-right-aligned` 27.89 → 2.69. It moved 129 documents and
-`41_coloured_headings_white_bg` was not one of them.
-
-Attempt 2 is HEAD's own gate with one requirement added, so it can only fire where
-the unconditional gate fired — and the corpus says that is every row it fires on.
-0 documents moved, `benchmarks/RANKING.csv` is byte-identical to HEAD.
-
-**The finding.** On every row where the engine takes the rung, the row was already
-laid a bucket too tall. The rung never fires on a row laid at the page pitch, so it
-cannot be what took this document from 2.16 to 14.14. The 129 documents attempt 1
-moved all moved because the looser guard refused rungs that were genuinely repairing
-a row. `18_displacement` on `41_coloured_headings_white_bg` is unexplained and open.
-
-## Landed
-
-`b98dad1b` — the attempt-2 guard, with both tables re-measured and re-stamped on the
-engine the tree contains:
-
-    docx   no document got worse; 63 still worse than the 15 Nov baseline
-    txt    233 of 244 clean (95.5%), no document worse than baseline
-    gate   PASS — nothing got worse in both formats, and the table matches this engine
-
-The tree at HEAD could not pass its own gate before this: the `.docx` and `.txt`
-tables were stamped for an engine the tree does not contain, and `regress.py --check`
-refused on a clean tree with nothing changed. That is why the first four minutes of
-this run were a refusal, not a patch.
-
-## This run, in numbers
-
-| | |
-|---|---:|
-| `.docx` documents that became CLEAN | **0** |
-| `.txt` documents that became CLEAN | **0** |
-| `.docx` clean, before → after | 56 → 56 |
-| `.txt` clean, before → after | 233 → 233 |
-| mean share@5, before → after | 5.765 → 5.765 |
-| attempts made | **2** |
-| attempts landed | 1 |
-| full-corpus measurements | 2 |
-| documents converted and scored | 244 × 2 |
-
-## What the next run should know
-
-* `18_displacement` is skipped at its attempt limit, and the row for
-  `41_coloured_headings_white_bg` now stands at attempt 1 of 5. The pitch rung is
-  eliminated as a cause; the 27 Nov step (0.00 → 2.16) and the 04 Dec step
-  (2.16 → 14.14) are still unattributed to a mechanism.
-* A document LibreOffice cannot render will eat a whole 90 s per-document slot on
-  every call and stall the corpus pass at a fixed count. `table-inside-two-column-page`,
-  `Account_Opening_Form_Fillable_filled` and `Prakashan_Print_Fidelity_Handbook` all did
-  this today. Seeding `pre/.soffice-fail` with the document's `<name>@<size>:<mtime>`
-  key at `SOFFICE_FAIL_LIMIT` is the engine's own skip path and took the pass from
-  205/243 stuck to 243/243.
-* `regress.py --stamp --only docx` is not enough for a `DocxWriter` change: `scope.py`
-  puts `DocxWriter.orderStamps()` in the `.txt` fingerprint, so the `.txt` half needs
-  `restamp_txt.py --run` then `--apply` before the gate will pass.
