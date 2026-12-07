@@ -1170,11 +1170,6 @@ def silences():
             return not (d.startswith("report.py") or d.startswith("lastmessage.py"))
         beats = len([r for r in rows if _work(r)])
         gaps = []
-        for k in range(len(rows) - 1):
-            g = rows[k + 1].get("t", 0) - rows[k].get("t", 0)
-            if g >= 120:
-                gaps.append({"min": round(g / 60.0, 1), "at": rows[k].get("ist", ""),
-                             "doing": (rows[k].get("d") or "")[:70]})
         gaps.sort(key=lambda x: -x["min"])
         # THE LONGEST SILENCE IS NOT THE WASTAGE. THE SUM IS.
         #
@@ -1186,7 +1181,28 @@ def silences():
         #
         # gap_min and gap_pct are that number. They are computed over the same window and the same
         # rows as `longest`, so they cannot disagree with it.
-        _span = (rows[-1].get("t", 0) - rows[0].get("t", 0)) / 60.0 if len(rows) > 1 else 0.0
+        #
+        # AND THOSE ROWS ARE THE WORK ROWS, FOR THE SAME REASON `beats` IS.
+        #
+        # Measured 07 Dec 20:0x: the span ran over every row in the window, including report.py's and
+        # lastmessage.py's own beats. lastmessage.py validates a report by RE-RUNNING report.py, so
+        # every validation appended a row at its own `now` and the span grew by the time the two calls
+        # took apart. A report report.py had just written was refused for
+        #   | Time with no tool call | **2 min of 5 = 43%** ...
+        # against its own next reading of "2 min of 6 = 39%", three times in a row, and the retries
+        # could not converge because each retry moved the number it was trying to match. A live clock
+        # that a reader's own footsteps advance is not a measurement. Spanning the work rows makes the
+        # number the run's own, exactly as `beats` already does, and leaves the invariant above intact:
+        # the gaps and the span still come from one list of rows.
+        _wrows = [r for r in rows if _work(r)] or rows
+        gaps = []
+        for k in range(len(_wrows) - 1):
+            g = _wrows[k + 1].get("t", 0) - _wrows[k].get("t", 0)
+            if g >= 120:
+                gaps.append({"min": round(g / 60.0, 1), "at": _wrows[k].get("ist", ""),
+                             "doing": (_wrows[k].get("d") or "")[:70]})
+        gaps.sort(key=lambda x: -x["min"])
+        _span = (_wrows[-1].get("t", 0) - _wrows[0].get("t", 0)) / 60.0 if len(_wrows) > 1 else 0.0
         _gap_min = round(sum(g["min"] for g in gaps), 1)
         return {"available": True, "beats": beats, "n": len(gaps),
                 "longest": gaps[0] if gaps else None,
