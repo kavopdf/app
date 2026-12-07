@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-07 10:58
+# Fixer report - 2026-12-07 13:12
 
 ```
 # P2W Fixer - Run Report
 
-**07 Dec 2026 · slot 10:58 → running IST · 1h 51m**
+**07 Dec 2026 · slot 13:12 → running IST · 35 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -37,10 +37,14 @@
 | Not scored - page count did not match | **8** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **38** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| Working on | `-` - taken from the pending list (64 still open), not a new class |
+| Working on | `-` - taken from the pending list (63 still open), not a new class |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Three patches were in hand, all three applied cleanly, all three were built and measured, and all
 > three were reverted. This is the run's own account of why.
@@ -93,9 +97,8 @@
 > outputs, the full-corpus regression gate was run and PASSES at HEAD, and three attempts were recorded
 > in the ledger with their before-and-after numbers. No document became clean, and no number in the
 > tables moved, because nothing landed.
-
-### The run before this one said
-
+>
+>
 > The patch was in hand and it applied cleanly. It did not land because it costs two documents, and
 > that is a measurement, not a judgement.
 >
@@ -118,14 +121,14 @@
 >
 > What would land it: a Google verdict on those two documents (gverify.py --lo), because both are
 > LibreOffice rises with no Google measurement behind them, and Google is the truth.
-
-Accounts share 13% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 13% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **3.3 h ago** |
+| Measured | **4.2 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -140,11 +143,11 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 10:58 → running · 1h 51m |
+| Slot window | 13:12 → running · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 32 |
-| Longest silence | **37.3 min** — from 12:10:16, after `corpus-slice: 90 of 90 converted` |
-| Silences over 2 min | 6 |
+| Tool beats | 24 |
+| Longest silence | **12.4 min** — from 13:18:12, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -152,10 +155,9 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **8 min** | `##` |
-| fix - diagnose and change the engine | **37 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 00m** | `############` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **9 min** | `#######` |
+| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `##############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -168,7 +170,7 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 67 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 63 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
