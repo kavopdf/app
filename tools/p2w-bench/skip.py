@@ -47,7 +47,13 @@ LIMITS = {
     # A BIG FINDINGS GROUP HAS ALREADY FAILED SEVERAL ANGLES BEFORE IT REACHED THIS LIST.
     # User, 07 Dec: "jo kaam bada ho usko 3 attempt mat dena unko 5 attempt dena". Three attempts on a
     # group of twenty or more findings is the same three attempts that already failed - it earns five.
-    'defect-group-big': 5,
+    # User, 07 Dec: "DEFECT-GROUP-BIG ke attempt limit ko double kar do". Five was the argument that
+    # a group of twenty or more findings has already survived several angles. It has - and it is still
+    # open, which is the point: a construct that big is several sub-defects wearing one name, and five
+    # attempts is not enough to find out which one is load-bearing. Ten.
+    'defect-group-big': 10,
+    # Same instruction, same reasoning: three was too few for a construct that no attempt has closed.
+    'defect-group': 6,
     # A CLOSED GROUP IS ONE WHERE EVERY FILE REFUTES AND NONE SAYS TO LAND. It is in the queue so that
     # nothing is left out (user, 07 Dec: "kuch bhi bachna nhi chahiye"), but the work is to VERIFY the
     # refutation, not to re-open the question. One attempt is the whole job.
