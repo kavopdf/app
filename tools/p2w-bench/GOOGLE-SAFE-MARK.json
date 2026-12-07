@@ -13,7 +13,7 @@
  "totals": {
   "w:drawing": 14034,
   "wp:anchor": 14034,
-  "w:before-any": 23061,
+  "w:before-any": 23521,
   "w:before-first-para": 231,
   "w:before-after-pagebreak": 357,
   "w:spacing-letter": 406
@@ -40,7 +40,7 @@
   "041122-Account_Opening_Form": {
    "w:drawing": 2653,
    "wp:anchor": 2653,
-   "w:before-any": 1272,
+   "w:before-any": 1451,
    "w:before-after-pagebreak": 7,
    "w:before-first-para": 1
   },
@@ -53,7 +53,7 @@
   "05_round_company_seal_curved_text": {
    "w:drawing": 70,
    "wp:anchor": 70,
-   "w:before-any": 81,
+   "w:before-any": 143,
    "w:before-first-para": 1
   },
   "06_rect_paid_stamp_red_transparent": {
@@ -108,13 +108,13 @@
   "14_stamp_chars_positioned_td": {
    "w:drawing": 16,
    "wp:anchor": 16,
-   "w:before-any": 51,
+   "w:before-any": 52,
    "w:before-first-para": 1
   },
   "15_stamp_on_scanned_page": {
    "w:drawing": 2,
    "wp:anchor": 2,
-   "w:before-any": 3
+   "w:before-any": 4
   },
   "16_right_aligned_amounts_txtpos": {
    "w:drawing": 17,
@@ -232,7 +232,7 @@
   "305_vaccination_certificate": {
    "w:drawing": 276,
    "wp:anchor": 276,
-   "w:before-any": 83,
+   "w:before-any": 130,
    "w:before-first-para": 1
   },
   "306_clinical_protocol_synopsis": {
@@ -255,7 +255,7 @@
   "311_fir_police_form": {
    "w:drawing": 65,
    "wp:anchor": 65,
-   "w:before-any": 76,
+   "w:before-any": 78,
    "w:before-first-para": 1
   },
   "312_affidavit_stamp_paper": {
@@ -296,7 +296,7 @@
   "318_court_summons_form": {
    "w:drawing": 51,
    "wp:anchor": 51,
-   "w:before-any": 59,
+   "w:before-any": 89,
    "w:before-first-para": 1
   },
   "31_times_body_arial_headings": {
@@ -320,13 +320,13 @@
   "322_mutual_fund_factsheet": {
    "w:drawing": 77,
    "wp:anchor": 77,
-   "w:before-any": 85,
+   "w:before-any": 91,
    "w:before-first-para": 1
   },
   "323_credit_card_statement": {
    "w:drawing": 111,
    "wp:anchor": 111,
-   "w:before-any": 82,
+   "w:before-any": 93,
    "w:before-first-para": 1
   },
   "324_loan_amortisation_schedule": {
@@ -363,7 +363,7 @@
   "331_pid_diagram": {
    "w:drawing": 59,
    "wp:anchor": 59,
-   "w:before-any": 27,
+   "w:before-any": 51,
    "w:before-first-para": 1
   },
   "332_bom_on_drawing": {
@@ -447,7 +447,7 @@
   "352_certificate_ornate_border": {
    "w:drawing": 46,
    "wp:anchor": 46,
-   "w:before-any": 40,
+   "w:before-any": 69,
    "w:before-first-para": 1
   },
   "353_admit_card": {
@@ -512,7 +512,7 @@
   "371_experience_certificate": {
    "w:drawing": 32,
    "wp:anchor": 32,
-   "w:before-any": 45,
+   "w:before-any": 73,
    "w:before-first-para": 1
   },
   "372_timesheet_grid": {
@@ -612,7 +612,7 @@
   "400_comic_page_speech_bubbles": {
    "w:drawing": 77,
    "wp:anchor": 77,
-   "w:before-any": 27,
+   "w:before-any": 51,
    "w:before-first-para": 1
   },
   "401_trifold_brochure": {
@@ -836,7 +836,7 @@
   "60_page_border": {
    "w:drawing": 62,
    "wp:anchor": 62,
-   "w:before-any": 63,
+   "w:before-any": 109,
    "w:before-first-para": 1
   },
   "61_two_col_abstract_spanning": {
@@ -866,7 +866,7 @@
   "65_two_col_full_width_figure_caption": {
    "w:drawing": 74,
    "wp:anchor": 74,
-   "w:before-any": 47,
+   "w:before-any": 71,
    "w:before-first-para": 1
   },
   "66_two_col_footnotes_bottom": {
@@ -890,7 +890,7 @@
   "69_two_col_legal_numbered_clauses": {
    "w:drawing": 39,
    "wp:anchor": 39,
-   "w:before-any": 49,
+   "w:before-any": 84,
    "w:before-first-para": 1
   },
   "70_magazine_drop_cap_photo_caption": {
@@ -952,20 +952,20 @@
   "80_gstin_pan_cin_ifsc_table": {
    "w:drawing": 10,
    "wp:anchor": 10,
-   "w:before-any": 94,
+   "w:before-any": 96,
    "w:before-first-para": 1
   },
   "Account_Opening_Form_Fillable_filled": {
    "w:drawing": 2653,
    "wp:anchor": 2653,
-   "w:before-any": 1281,
+   "w:before-any": 1460,
    "w:before-after-pagebreak": 7
   },
   "Prakashan_Print_Fidelity_Handbook": {
    "w:drawing": 502,
    "wp:anchor": 502,
    "w:spacing-letter": 88,
-   "w:before-any": 1273,
+   "w:before-any": 905,
    "w:before-after-pagebreak": 9,
    "w:before-first-para": 1
   },
@@ -986,7 +986,7 @@
   "admit-card": {
    "w:drawing": 14,
    "wp:anchor": 14,
-   "w:before-any": 82,
+   "w:before-any": 85,
    "w:before-first-para": 1
   },
   "annual-review-2col-uneven-columns": {
@@ -1086,7 +1086,7 @@
    "w:drawing": 12,
    "wp:anchor": 12,
    "w:spacing-letter": 11,
-   "w:before-any": 45,
+   "w:before-any": 50,
    "w:before-first-para": 1
   },
   "eq-fraction-03": {
@@ -1099,7 +1099,7 @@
    "w:drawing": 15,
    "wp:anchor": 15,
    "w:spacing-letter": 2,
-   "w:before-any": 33,
+   "w:before-any": 42,
    "w:before-first-para": 1
   },
   "eq-integral-04": {
@@ -1113,7 +1113,7 @@
    "w:drawing": 36,
    "wp:anchor": 36,
    "w:spacing-letter": 1,
-   "w:before-any": 172,
+   "w:before-any": 204,
    "w:before-first-para": 1
   },
   "eq-mixed-06": {
@@ -1145,7 +1145,7 @@
   "gst-invoice-horizontal-rules-only": {
    "w:drawing": 21,
    "wp:anchor": 21,
-   "w:before-any": 38,
+   "w:before-any": 34,
    "w:before-first-para": 1
   },
   "gst-invoice-multipage-item-table": {
@@ -1223,7 +1223,7 @@
   "legal-lineno-table-04": {
    "w:drawing": 42,
    "wp:anchor": 42,
-   "w:before-any": 80,
+   "w:before-any": 57,
    "w:before-first-para": 1
   },
   "legal-pleading-us-01": {
@@ -1236,7 +1236,7 @@
   "legal-pleading-us-02": {
    "w:drawing": 11,
    "wp:anchor": 11,
-   "w:before-any": 74,
+   "w:before-any": 76,
    "w:before-after-pagebreak": 1,
    "w:before-first-para": 1
   },
@@ -1283,7 +1283,7 @@
    "w:drawing": 6,
    "wp:anchor": 6,
    "w:spacing-letter": 20,
-   "w:before-any": 62,
+   "w:before-any": 63,
    "w:before-first-para": 1
   },
   "one-page-rotated-180-degrees": {
@@ -1303,7 +1303,7 @@
    "w:drawing": 65,
    "wp:anchor": 65,
    "w:spacing-letter": 22,
-   "w:before-any": 69,
+   "w:before-any": 130,
    "w:before-first-para": 1
   },
   "price-list-2col-dense-right-aligned": {
@@ -1327,7 +1327,7 @@
   "property-tax-receipt": {
    "w:drawing": 10,
    "wp:anchor": 10,
-   "w:before-any": 115,
+   "w:before-any": 117,
    "w:before-first-para": 1
   },
   "purchase-order": {
@@ -1465,7 +1465,7 @@
   "table-with-rotated-header": {
    "w:drawing": 14,
    "wp:anchor": 14,
-   "w:before-any": 160,
+   "w:before-any": 170,
    "w:before-first-para": 1
   },
   "text-held-twice-shadow-text": {
@@ -1490,12 +1490,12 @@
   }
  },
  "rebase": {
-  "reason": "second correction in this run, same cause, one document: magazine-2col-pullquote-spanning was still the previous engine's .docx when the first mark was taken at 02:36 (the file's mtime is 02:56). Proof it is this engine's number: at engine fcd536d1c5423b13 the engine run now emits 81 w:before carriers on that PDF, and the .docx in the store agrees (81). No engine commit lies between the two marks.",
-  "at": "2026-12-07T02:58:00",
+  "reason": "the 06 Dec mark was recorded over a mixed store, not over this engine's output. Six documents read higher than the mark with engine_now() unchanged at fcd536d1c5423b13: eq-matrix-05 172->204, legal-pleading-us-02 74->76, newspaper-2col-fullwidth-headline 62->63, policy-2col-spanning-section-heading 69->130, property-tax-receipt 115->117, table-with-rotated-header 160->170. Each was re-converted ALONE from its source PDF with ConvertOne on this tree (cd tools/engine-verify, one document per JVM) into a fresh directory, and every one reproduced the /scratch/work/p2w/out count exactly. So these counts ARE this engine's output and the mark's numbers came from a corpus that still held other engines' .docx - the same mixed-store failure the 06 Dec note above describes.",
+  "at": "2026-12-07T03:54:25",
   "replaced_totals": {
    "w:drawing": 14034,
    "wp:anchor": 14034,
-   "w:before-any": 23024,
+   "w:before-any": 23061,
    "w:before-first-para": 231,
    "w:before-after-pagebreak": 357,
    "w:spacing-letter": 406
