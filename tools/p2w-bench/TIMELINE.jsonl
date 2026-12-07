@@ -902,3 +902,5 @@
 {"t": 1796648009.3378508, "ist": "18:23:29", "ev": "beat", "d": "score-slice: slice 1 starting, 3 to go"}
 {"t": 1796648291.2038927, "ist": "18:28:11", "ev": "beat", "d": "score-slice: slice 1 starting, 3 to go"}
 {"t": 1796648322.534963, "ist": "18:28:42", "ev": "beat", "d": "p2w.py: scoring Account_Opening_Form_Fillabl (2 in this pass)"}
+{"t": 1796648764.1739626, "ist": "18:36:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796648808.419266, "ist": "18:36:48", "ev": "beat", "d": "heartbeat before any claim: landed fa45d2ba, writing findings and report"}

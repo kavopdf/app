@@ -903,10 +903,10 @@
   "state": "open"
  },
  "regression:very-long-single-column-table": {
-  "attempts": 5,
-  "last_attempt": "2026-12-07T12:30Z",
-  "state": "skipped",
-  "why": "reached 5 attempts without closing"
+  "attempts": 3,
+  "last_attempt": "2026-12-07T13:06Z",
+  "reset_at": "2026-12-07T13:05Z",
+  "state": "open"
  },
  "row-rung-one-bucket": {
   "attempts": 3,
