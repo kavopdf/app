@@ -3,7 +3,7 @@
   "pendA-01",
   "stagB-01"
  ],
- "attempts": 4,
+ "attempts": 3,
  "class": "t16_columns",
  "counted": [
   [
@@ -16,5 +16,6 @@
  "ended_ts": null,
  "kept": 2,
  "started": "07:52",
- "started_ts": 1796610133.7045825
+ "started_ts": 1796610133.7045825,
+ "attempts_note": "re-derived from the ledger on 07 Dec: the counter had one attempt the ledger never recorded"
 }
