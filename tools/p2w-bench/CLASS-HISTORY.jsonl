@@ -518,3 +518,4 @@
 {"at": "2026-12-07 01:20", "attempt": 2, "class": "391_survey_questionnaire_grid", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-07 02:23", "attempt": 15, "class": "18_displacement", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-07 02:27", "attempt": 1, "class": "59_shape_anchor", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-07 07:06", "attempt": 4, "class": "content-present-wholly-displaced", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}

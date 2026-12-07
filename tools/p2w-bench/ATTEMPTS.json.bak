@@ -1,6 +1,6 @@
 {
  "04_chars_missing": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -14,18 +14,33 @@
     "outcome": "lead",
     "reason": "U+FFFD census: exactly 2 documents (041122-Account_Opening_Form and its fillable twin) carry U+FFFD - 254 chars in the .txt, 282 in the .docx. PyMuPDF reads the same glyph as U+0124 while the engine w",
     "total": 2
+   },
+   {
+    "at": "2026-12-07 04:27",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a ticked checkbox the page DREW is a run at its own column (391 +8, 318 +1, 0 regr"
+    },
+    "completed": 0,
+    "moved": 3,
+    "outcome": "reverted",
+    "reason": "textbox hoist ported from the 04 Dec census: boxes go, every source character stays (6 docs / 98 chars missing, identical to HEAD), but 12 documents regress on the LibreOffice proxy (worst legal-linen",
+    "total": 243
    }
   ],
   "last": null,
-  "last_engine": "8c2eef47",
-  "last_moved": 0,
-  "last_total": 2,
+  "last_engine": "53cf3289",
+  "last_moved": 3,
+  "last_moved_from": "proxy",
+  "last_total": 243,
   "outcomes": [
-   "lead"
+   "lead",
+   "reverted"
   ],
-  "reason": "U+FFFD census: exactly 2 documents (041122-Account_Opening_Form and its fillable twin) carry U+FFFD - 254 chars in the .txt, 282 in the .docx. PyMuPDF reads the same glyph as U+0124 while the engine writes U+FFFD, so the repair needs the embedded font's glyph name as independent evidence, and it lands in the shared glyph->character path (docx scope) which needs a full re-measure the slot no longer held. FINDINGS/FFFD-CENSUS-IS-TWO-DOCUMENTS-AND-BOTH-READERS-DISAGREE-06DEC-relay.md",
+  "reason": "textbox hoist ported from the 04 Dec census: boxes go, every source character stays (6 docs / 98 chars missing, identical to HEAD), but 12 documents regress on the LibreOffice proxy (worst legal-lineno-table-04 0.00->15.18, fixed to 0.90 by an inColumn guard; then 5 stamps 2.77->12.70, 3 equations, 311_fir, 69_two_col, 331_pid, 20_numbered). Proxy is structurally the wrong instrument: LibreOffice honours wps:txbx, Google drops it, so the change can only look worse on the gate and better in Google (04 Dec census: 42/42 vs 35/42 on 65_two_col). Patch stashed, not deleted. FINDINGS/TXBX-HOIST-PORTED-MEASURED-AND-BLOCKED-BY-THE-PROXY-07DEC-fixer.md",
   "reasons": [
-   "U+FFFD census: exactly 2 documents (041122-Account_Opening_Form and its fillable twin) carry U+FFFD - 254 chars in the .txt, 282 in the .docx. PyMuPDF reads the same glyph as U+0124 while the engine writes U+FFFD, so the repair needs the embedded font's glyph name as independent evidence, and it lands in the shared glyph->character path (docx scope) which needs a full re-measure the slot no longer held. FINDINGS/FFFD-CENSUS-IS-TWO-DOCUMENTS-AND-BOTH-READERS-DISAGREE-06DEC-relay.md"
+   "U+FFFD census: exactly 2 documents (041122-Account_Opening_Form and its fillable twin) carry U+FFFD - 254 chars in the .txt, 282 in the .docx. PyMuPDF reads the same glyph as U+0124 while the engine writes U+FFFD, so the repair needs the embedded font's glyph name as independent evidence, and it lands in the shared glyph->character path (docx scope) which needs a full re-measure the slot no longer held. FINDINGS/FFFD-CENSUS-IS-TWO-DOCUMENTS-AND-BOTH-READERS-DISAGREE-06DEC-relay.md",
+   "textbox hoist ported from the 04 Dec census: boxes go, every source character stays (6 docs / 98 chars missing, identical to HEAD), but 12 documents regress on the LibreOffice proxy (worst legal-lineno-table-04 0.00->15.18, fixed to 0.90 by an inColumn guard; then 5 stamps 2.77->12.70, 3 equations, 311_fir, 69_two_col, 331_pid, 20_numbered). Proxy is structurally the wrong instrument: LibreOffice honours wps:txbx, Google drops it, so the change can only look worse on the gate and better in Google (04 Dec census: 42/42 vs 35/42 on 65_two_col). Patch stashed, not deleted. FINDINGS/TXBX-HOIST-PORTED-MEASURED-AND-BLOCKED-BY-THE-PROXY-07DEC-fixer.md"
   ],
   "requeues": 0,
   "status": "OPEN"
@@ -316,6 +331,76 @@
   "reasons": [
    "MEASURED COST OF THE LANDED DRAWN-MARKS DOCX LEG, found by the 19:20 gverify run: this document went 0 -> 2 failing in Google (05_chars_extra, 13_text_colours) and 318_court_summons_form 8 -> 9 (05_chars_extra new). Cause exact, not inferred: the .docx carries 8 'X' characters the source text layer does not (source 476 chars / 0 X; docx 482 chars / 8 X; EXTRA={'X': 8}). The page drew eight tick strokes as ink, which no extractor can read, so 05_chars_extra counts the faithful representation as invented. The .txt side already settled this shape with t12's _drawn_mark_budget (391 budget 16 / needs 8, 318 1/1, every other document 0). Next: give 05_chars_extra the same bounded carve-out from TxtWriter's own computation, then re-measure 391 and 318 through Google and confirm 2->0 and 9->8. See FINDINGS/391-DRAWN-MARKS-COST-TWO-GOOGLE-CHECKS-EIGHT-X-06DEC-fixer.md. No engine byte changed by this run.",
    "KEPT, commit 42b6dbfb: 05_chars_extra gets the same bounded drawn-mark budget t12_word_invention already has, reused from verify_txt._drawn_mark_budget (verify_txt.py:1215) rather than re-implemented; it can only LOWER a count and only by a surplus of a tick glyph. Measured through GOOGLE on both documents (staged, uploaded, converted, exported, scored with gverify --collect): 391_survey_questionnaire_grid 40/42 -> 41/42, 318_court_summons_form 38/47 -> 39/47 - exactly one check each, the one the budget targets. regress.py --check PASS. Still open on both: 13_text_colours, #000000 +11.1% / #666666 -11.1%; the page's ticks are grey ink and the X runs are black, so the next fix is the tick run's colour in tickRuns (DocxWriter, needs the corpus pass)."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
+ "47_margins": {
+  "attempts": 2,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "07 Dec 05:45",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 1,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": 243
+   },
+   {
+    "at": "2026-12-07 05:46",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "47_margins: a centred line is placed by w:ind, not w:jc, when the reader lacks the face"
+    },
+    "completed": 1,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "a centred line whose face the reader lacks is placed by w:ind at the page's own x instead of by w:jc; DejaVu only, subset tag stripped; 317_rti_response 41/42 -> 42/42 in Google, 313/321/362/394 unmov",
+    "total": 243
+   }
+  ],
+  "last": null,
+  "last_engine": "75491a72",
+  "last_moved": 1,
+  "last_moved_from": "google",
+  "last_total": 243,
+  "outcomes": [
+   "kept"
+  ],
+  "pending_moved": 1,
+  "reason": "a centred line whose face the reader lacks is placed by w:ind at the page's own x instead of by w:jc; DejaVu only, subset tag stripped; 317_rti_response 41/42 -> 42/42 in Google, 313/321/362/394 unmoved at 42/42",
+  "reasons": [
+   "a centred line whose face the reader lacks is placed by w:ind at the page's own x instead of by w:jc; DejaVu only, subset tag stripped; 317_rti_response 41/42 -> 42/42 in Google, 313/321/362/394 unmoved at 42/42"
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
+ "59_shape_anchor": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-07 02:27",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a ticked checkbox the page DREW is a run at its own column (391 +8, 318 +1, 0 regr"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "the _box_in_place acquittal (06 Dec finding) tested against the one 59-only document, 79_inr_indian_digit_grouping_table, in Google: still 41/42 FAIL 59_shape_anchor, source=35 render=26 - a genuine s",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "53cf3289",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "the _box_in_place acquittal (06 Dec finding) tested against the one 59-only document, 79_inr_indian_digit_grouping_table, in Google: still 41/42 FAIL 59_shape_anchor, source=35 render=26 - a genuine size-class conviction, not the in-place false positive. verify_google.py reverted. Finding: FINDINGS/59-SHAPE-ANCHOR-THE-ONE-CHECK-DOCUMENT-IS-NOT-THE-BOX-IN-PLACE-CLASS-07DEC-relay.md",
+  "reasons": [
+   "the _box_in_place acquittal (06 Dec finding) tested against the one 59-only document, 79_inr_indian_digit_grouping_table, in Google: still 41/42 FAIL 59_shape_anchor, source=35 render=26 - a genuine size-class conviction, not the in-place false positive. verify_google.py reverted. Finding: FINDINGS/59-SHAPE-ANCHOR-THE-ONE-CHECK-DOCUMENT-IS-NOT-THE-BOX-IN-PLACE-CLASS-07DEC-relay.md"
   ],
   "requeues": 0,
   "status": "OPEN"

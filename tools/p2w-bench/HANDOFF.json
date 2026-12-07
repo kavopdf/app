@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "id": "One--01",
-   "class": "One-check clusters: 36 docs fail exactly one check; 18_displacement holds 25 store-wide and 16 on the current engine, the only cluster with a measured Google 42/42 (6 docs); 61_blank_not_filled needs only a re-collect; do not open 60 or 47",
-   "angle": "",
-   "question": "",
-   "expected": "",
-   "deployed": "02:25",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-05T02:25"
-  },
-  {
-   "id": "Txt -01",
-   "class": "Txt regressions: all five rows measured; one guard TxtWriter.java:802 'if (col <= end) col = end + 1' produces the three t13 rows and is load-bearing, the fix needs per-cell right edges not a threshold; t12 is the widget /AP state text",
-   "angle": "",
-   "question": "",
-   "expected": "",
-   "deployed": "02:25",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-05T02:25"
-  },
-  {
    "id": "rc2A-01",
    "class": "rc2",
    "angle": "A",
@@ -399,13 +377,9 @@
    "plan": ""
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 50 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 52 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.",
  "next_class": "",
  "notes": [
-  {
-   "at": "00:59",
-   "text": "agent deployed: txt-six-regressions / A - which of the six txt rows are writer damage and which are over-strict checks"
-  },
   {
    "at": "00:59",
    "text": "agent landed: txt-six-regressions / A -> FINDINGS/txt-six-regressions-verdict-191944-cc34.md"
@@ -641,6 +615,10 @@
   {
    "at": "02:27",
    "text": "attempt 1 on 59_shape_anchor -> reverted"
+  },
+  {
+   "at": "07:06",
+   "text": "attempt 4 on content-present-wholly-displaced -> lead (0/50 moved)"
   }
  ],
  "plan": "",
