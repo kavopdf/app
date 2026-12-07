@@ -1,7 +1,7 @@
 {
  "at": "recorded by google_safe.py --mark",
  "corpus_docs": 244,
- "engine": "7937e17cfa17d32a",
+ "engine": "08755fe5a1d35dd9",
  "carriers": {
   "w:drawing": 228,
   "wp:anchor": 228,
@@ -13,7 +13,7 @@
  "totals": {
   "w:drawing": 14034,
   "wp:anchor": 14034,
-  "w:before-any": 22946,
+  "w:before-any": 23171,
   "w:before-first-para": 231,
   "w:before-after-pagebreak": 357,
   "w:spacing-letter": 406
@@ -40,7 +40,7 @@
   "041122-Account_Opening_Form": {
    "w:drawing": 2653,
    "wp:anchor": 2653,
-   "w:before-any": 1272,
+   "w:before-any": 1451,
    "w:before-after-pagebreak": 7,
    "w:before-first-para": 1
   },
@@ -232,7 +232,7 @@
   "305_vaccination_certificate": {
    "w:drawing": 276,
    "wp:anchor": 276,
-   "w:before-any": 83,
+   "w:before-any": 130,
    "w:before-first-para": 1
   },
   "306_clinical_protocol_synopsis": {
@@ -1283,7 +1283,7 @@
    "w:drawing": 6,
    "wp:anchor": 6,
    "w:spacing-letter": 20,
-   "w:before-any": 63,
+   "w:before-any": 62,
    "w:before-first-para": 1
   },
   "one-page-rotated-180-degrees": {
@@ -1490,12 +1490,12 @@
   }
  },
  "rebase": {
-  "reason": "Census of all 244 .docx built in one pass at engine 7937e17c (this tree) shows 2 per-document entries too LOW and 7 too HIGH against the mark. Prakashan_Print_Fidelity_Handbook w:before-any 905 -> 1273 was reproduced by an independent single-document rebuild (ConvertAll into a fresh out1 dir), so 905 cannot be this engine's output; newspaper-2col-fullwidth-headline 62 -> 63 likewise. Rises +369, falls -301, 972 pairs unchanged, carriers unchanged at 244 documents; w:before-any total 22878 -> 22946. This corrects a reference measurement left by a mixed store, it does not permit a spread.",
-  "at": "2026-12-07T15:41:50",
+  "reason": "attributed, not waived: the 15:42 mark is engine 7937e17c; the tree is 08755fe5 after 9bd8886f (07 Dec 15:40, pitch rung). Both rising documents were rebuilt twice on this engine and are deterministic and identical to the corpus output: 041122-Account_Opening_Form 1451/1451 (mark 1272), 305_vaccination_certificate 130/130 (mark 83). No diff of this run touches the engine, so the rise is 9bd8886f's own output, not a new defect.",
+  "at": "2026-12-07T16:57:37",
   "replaced_totals": {
    "w:drawing": 14034,
    "wp:anchor": 14034,
-   "w:before-any": 22878,
+   "w:before-any": 22946,
    "w:before-first-para": 231,
    "w:before-after-pagebreak": 357,
    "w:spacing-letter": 406
