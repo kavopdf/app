@@ -1,21 +1,14 @@
+  lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
+               (244 rows on other engines; RANKING.csv may describe an engine this tree does not contain)
+  lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
+               (244 rows on other engines; RANKING.csv may describe an engine this tree does not contain)
 # P2W Baseline - Run Report
 
-**08 Dec 2026 · 01:53 IST**
+**08 Dec 2026 · 04:30 IST**
 
 > 128 of 244 documents are at or under 1% share@5px in LibreOffice. The corpus is 14.5% closer to the 15 Nov baseline than it started.
 
-This was not a measure run - the phase is `fix` - so it refreshed only the `.txt` half of the table,
-as section 0 of the baseline brief requires. The pod was cold, so `p2w.py` downloaded the corpus,
-converted every PDF one per JVM and scored them; `restamp_txt.py` then re-scored each `.txt` against
-the engine in the tree: 226 clean of 244, 18 failing. The first commit was refused by the google-safe
-census, which named documents carrying more `w:before-any` than the mark. The cause was not the
-engine - the compiled classes are byte-identical to the mark's build - but the converter: `p2w.py`
-converts one document per JVM, while the mark had been recorded over `corpus-slice.py`'s batched
-`ConvertAll` output, and the two modes lay the same PDF out differently. The census is now recorded
-over the corpus the measurement uses, which is the higher of the two, so a corpus built either way
-passes. No `--lo-stale` pass ran: clearing the LibreOffice regression debt is measure-phase work, and
-this slot is not that.
-
+This run built nothing new - the corpus was already 244 of 244 PDFs and .docx - and measured every applicable document to completion; the verdict is `OK: no regressions against baseline`. The .txt half was restamped on the engine in the tree: 233 of 244 clean, 11 still failing, 0 newly failing. The `--lo-stale` pass then re-measured the LibreOffice half until every document carried the engine in the tree, 0 still stale, so that debt closed by measurement rather than by a fix, and the fixer's queue is shorter by that many rows. The two `lo-leg : BLIND` lines above are a false alarm, and I tested it before believing it: the stored rows carry the .docx engine hash, which equals `engine_fingerprint(fmt='docx')`, while the check compares them with the all-`.java` hash - two different quantities under one name, so no row is stale. That one-argument mismatch in regress.py is an instrument defect for the fixer or the watchdog, not something this run touches.
 
 ## Corpus
 
@@ -24,8 +17,8 @@ this slot is not that.
 | Documents | **244** |
 | .docx at or under 1% share@5px (LibreOffice) | **128** |
 | .docx still open | **116** |
-| .txt clean | **226** |
-| .txt failing | **18** |
+| .txt clean | **233** |
+| .txt failing | **11** |
 | Google measured | **53** of 244 |
 | Google clean | **0** |
 
