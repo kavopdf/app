@@ -403,6 +403,80 @@ def add(args):
             print("    %s" % n)
         return 2
 
+    # PENDING FIRST, ENFORCED HERE AND NOT ONLY IN classpick.py.
+    #
+    # Measured 07 Dec: classpick.py refuses a new class with exit 3 while pending.py has rows, and the
+    # fixer walked past it - report 9 recorded three attempts on 18_displacement, a SKIPPED class that
+    # appears nowhere in the queue, and the report row still said "taken from the pending list". A gate
+    # that exists only where the run chooses to look is advice.
+    #
+    # Three things the first version got wrong, each of which made it either useless or harmful:
+    #   1. `pending.py --json` reports `skipped` as a COUNT, not a list - reading it as a list gave an
+    #      empty set and let the skipped class through twice. The ids live in ATTEMPTS.json.
+    #   2. The queue keys on DOCUMENTS (very-long-single-column-table) and this ledger keys on CLASSES
+    #      (content-present-wholly-displaced). Comparing them directly refused every real pending row.
+    #      DEFECT-CLASSES.md's per-document table carries the mapping.
+    #   3. A class named in a row's "failing ..." list is a description of the document, not a licence
+    #      to work that class again - 18_displacement is named by most rows and is skipped.
+    #
+    # The queue empty means everything is allowed again: that is the instruction, and a gate that
+    # outlived the queue would block the new work the queue exists to reach.
+    if not getattr(args, "force", False):
+        _rows, _n = [], None
+        try:
+            _pj = __import__("subprocess").run(
+                [sys.executable, os.path.join(HERE, "pending.py"), "--json"],
+                capture_output=True, text=True, timeout=180)
+            _pd = json.loads(_pj.stdout or "{}")
+            _rows = _pd.get("pending") or []
+            _n = len(_rows)
+        except Exception:
+            _rows, _n = [], None
+        if _n:
+            _skipped = set()
+            try:
+                _ap = json.load(open(os.path.join(HERE, "ATTEMPTS.json"), encoding="utf-8"))
+                _skipped = set(k for k, v in _ap.items()
+                               if isinstance(v, dict) and v.get("state") == "skipped")
+            except Exception:
+                _skipped = set()
+            _allowed = set()
+            for _r in _rows:
+                _w = str(_r.get("who") or "")
+                _k = str(_r.get("kind") or "")
+                _allowed.add(_w)
+                _allowed.add("%s:%s" % (_k, _w))
+            try:
+                _doc_class = {}
+                for _path in (CLASSES, CLASSES_GOOGLE, CLASSES_TXT):
+                    if not os.path.exists(_path):
+                        continue
+                    for _ln in open(_path, encoding="utf-8"):
+                        if not _ln.startswith("| "):
+                            continue
+                        _cells = [c.strip().strip("`").strip()
+                                  for c in _ln.strip().strip("|").split("|")]
+                        if len(_cells) >= 3 and CLASS_RE.match(_cells[2]):
+                            _doc_class[_cells[1]] = _cells[2]
+                for _r in _rows:
+                    _c = _doc_class.get(str(_r.get("who") or ""))
+                    if _c and _c not in _skipped:
+                        _allowed.add(_c)
+            except Exception:
+                pass
+            if name in _skipped:
+                print("refused: PENDING FIRST - %r is SKIPPED (%d row(s) still in the queue)." % (name, _n))
+                print("         Its attempts are spent. Take the queue's first row instead;")
+                print("         skip.py --reset puts this one back if it deserves another look.")
+                return 3
+            if name not in _allowed:
+                print("refused: PENDING FIRST - %d row(s) in the queue and %r is not one of them." % (_n, name))
+                print("         The queue decides the order; take its first row. An attempt recorded")
+                print("         outside it counts against a row nobody is working on and leaves the real")
+                print("         work untouched - which is how the list grew while runs reported progress.")
+                print("         --force records it anyway, and says so in the log.")
+                return 3
+
     outcome = args.outcome or compute(args.moved, args.total, ratchet=args.ratchet is not None,
                          best_drop=getattr(args, "best_drop", None))
 
@@ -921,6 +995,8 @@ def main(argv):
     ap.add_argument("--best-drop", type=float, default=None,
                         help="largest single-document share@5 improvement in this attempt")
     ap.add_argument("--total", type=int, default=None)
+    ap.add_argument("--force", action="store_true",
+                    help="record this attempt even though the pending queue does not contain it")
     ap.add_argument("--engine", default="",
                     help="engine commit hash; derived from git when omitted")
     ap.add_argument("--reason", default="")
