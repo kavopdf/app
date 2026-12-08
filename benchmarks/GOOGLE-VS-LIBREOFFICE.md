@@ -18,13 +18,9 @@ Same source PDF, same instrument. Only the renderer differs.
 ## Which engine each half was measured on
 
     measured on        : 08755fe5a1d35dd9
-    tree now           : e2e92d44fae74de4  <- MOVED: this table is stale, re-run --matrix
-    Google on the tree engine      : 0 of 53 pairs
-    LibreOffice on the tree engine : 0 of 53 pairs
-
-A pair whose two halves were measured on two engines is not a pair: the LibreOffice
-column describes the .docx an older engine wrote. Read a row as a construct Google
-drops only for the 0 pairs where both halves are on the engine above.
+    tree now           : 08755fe5a1d35dd9
+    Google on the tree engine      : 53 of 53 pairs
+    LibreOffice on the tree engine : 53 of 53 pairs
 
 ## Where they disagree
 

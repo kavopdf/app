@@ -170,6 +170,24 @@ def _engine_now():
     # _done() saw 2 of 213 and the next run would have re-measured 211 documents, four hours, for a
     # hash that differed by one file the .docx pipeline never reads. The quantity is the one the store
     # is stamped with, so it is computed the same way: regress.engine_fingerprint("docx").
+    # THE TREE COMES FIRST. THE STAMP IS A BUILD ARTIFACT AND CAN LAG.
+    #
+    # This read /scratch/work/p2w/.stamp before hashing anything, and that file is written by whatever
+    # corpus build last ran on THIS pod - not a property of the commit. Measured 08 Dec: at 01:43 the
+    # stamp still held e2e92d44fae74de4 from an older build while the tree hashed 08755fe5a1d35dd9, so
+    # `--matrix` printed "tree now : e2e92d44 <- MOVED: this table is stale" about a table that was
+    # current. Ten minutes later a rebuild rewrote the stamp and the same tree reported 08755fe5. An id
+    # that changes when a file outside the repository changes is not an id for the tree.
+    #
+    # The fingerprint is the tree, so it is computed first; the stamp stays as the fallback for a pod
+    # with no engine sources to hash.
+    try:
+        import regress as _rg
+        fp = _rg.engine_fingerprint("docx")
+        if fp and fp != "NO-ENGINE-DIR":
+            return fp
+    except Exception:
+        pass
     try:
         return (json.load(open("/scratch/work/p2w/.stamp", encoding="utf-8")).get("engine") or "")[:16]
     except Exception:
