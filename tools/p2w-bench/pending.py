@@ -980,6 +980,35 @@ def collect():
                     "line box closes this class where the document-wide construct could not.",
             "why": "refused on %s - a refusal is a defect, not a pass, and the page the user opens is "
                    "the wrong number of pages" % (_pc["at"] or "an unrecorded date")})
+    # 0d. NOTHING FALLS OFF THE LIST.
+    #
+    # 47 of 244 corpus documents were in no row at all on 08 Dec: 26 clean, and 21 scored and open -
+    # checkbox-acroform-08 at 59.42, 601_fillable_admission_form at 52.39,
+    # 600_reviewed_invoice_with_annotations at 51.25. A document that is scored above the 99 % bar
+    # and carries no row is a document no run will ever fix, which is the failure the user named:
+    # fixing used to happen on every document and it has to keep happening on every document.
+    _covered = set(r.get("who") for r in items if r.get("who"))
+    try:
+        import csv as _csv
+        _cur_rows = list(_csv.DictReader(open(RANKING, encoding="utf-8")))
+    except Exception:
+        _cur_rows = []
+    for _r in _cur_rows:
+        _d = _r.get("document")
+        if not _d or _d in _covered:
+            continue
+        try:
+            _s5 = float(_r.get("share5") or 0)
+        except Exception:
+            _s5 = 0.0
+        if _s5 <= 1.0:
+            continue
+        items.append({
+            "kind": "open",
+            "who": _d,
+            "what": "scored above the 99 % bar and carried by no other row - nothing else in this "
+                    "list reaches it, so no run would ever fix it.",
+            "why": "share5 %.2f on the table in the tree" % _s5})
     for _tu in _txt_unmeasured():
         items.append({
             "kind": "txt-unmeasured", "who": _tu["doc"],
