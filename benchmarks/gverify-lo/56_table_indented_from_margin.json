@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/56_table_indented_from_margin.pdf",
-  "render": "/scratch/tmp/lo-one-ot3ay1e0/56_table_indented_from_margin.pdf",
+  "render": "/scratch/tmp/lo-one-m8kdizd0/56_table_indented_from_margin.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "08755fe5a1d35dd9",
+  "engine": "c2fefda5ae0065bf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,7 @@
       "ok": false,
       "detail": {
         "med_dy": -2.0,
-        "worst_dy": 4.0,
+        "worst_dy": 97.2,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -69,21 +69,21 @@
             "n_out": 21,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 3.99,
-            "worst_over_tolerance": 1.43
+            "worst_pt": 97.19,
+            "worst_over_tolerance": 34.71
           }
         ],
         "n_out": 21,
         "out_runs": [
           {
-            "abs_pt": 3.99,
-            "dy": -3.99,
+            "abs_pt": 97.19,
+            "dy": -97.19,
             "size": 8.0,
             "text": "Sri Lakshmi Fabrics  \u2022  Schedule of rate"
           },
           {
-            "abs_pt": 3.99,
-            "dy": -3.99,
+            "abs_pt": 97.19,
+            "dy": -97.19,
             "size": 8.0,
             "text": "Page 1"
           },
@@ -396,5 +396,5 @@
   },
   "document": "56_table_indented_from_margin",
   "source_file": "/scratch/work/p2w/corpus/56_table_indented_from_margin.pdf",
-  "render_file": "/scratch/tmp/lo-one-ot3ay1e0/56_table_indented_from_margin.pdf"
+  "render_file": "/scratch/tmp/lo-one-m8kdizd0/56_table_indented_from_margin.pdf"
 }

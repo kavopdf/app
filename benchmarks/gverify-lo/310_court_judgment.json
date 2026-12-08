@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/310_court_judgment.pdf",
-  "render": "/scratch/tmp/lo-one-njlz4_1q/310_court_judgment.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-ozlivsi3/310_court_judgment.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "08755fe5a1d35dd9",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "c2fefda5ae0065bf",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,22 +51,215 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": -0.1,
-        "worst_dy": 0.2,
+        "med_dy": -10.4,
+        "worst_dy": 33.0,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 30,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 30,
+            "n_out": 30,
+            "budget": 2,
+            "every_run_out": true,
+            "worst_pt": 32.97,
+            "worst_over_tolerance": 10.47
+          }
+        ],
+        "n_out": 30,
+        "out_runs": [
+          {
+            "abs_pt": 32.97,
+            "dy": -32.97,
+            "size": 9.0,
+            "text": "JUDGE"
+          },
+          {
+            "abs_pt": 20.52,
+            "dy": -20.52,
+            "size": 9.0,
+            "text": "Sd/-"
+          },
+          {
+            "abs_pt": 10.47,
+            "dy": -10.47,
+            "size": 10.0,
+            "text": "The Assistant Commissioner of Commercial"
+          },
+          {
+            "abs_pt": 10.47,
+            "dy": -10.47,
+            "size": 11.0,
+            "text": "JUDGMENT"
+          },
+          {
+            "abs_pt": 10.42,
+            "dy": -10.42,
+            "size": 10.0,
+            "text": "M/s Shreeji Logistics Private Limited, P"
+          },
+          {
+            "abs_pt": 10.42,
+            "dy": -10.42,
+            "size": 9.0,
+            "text": "AND"
+          },
+          {
+            "abs_pt": 10.42,
+            "dy": -10.42,
+            "size": 10.0,
+            "text": "1. This writ petition is directed agains"
+          },
+          {
+            "abs_pt": 10.42,
+            "dy": -10.42,
+            "size": 10.0,
+            "text": "under Section 73 of the Karnataka Goods "
+          },
+          {
+            "abs_pt": 10.42,
+            "dy": -10.42,
+            "size": 10.0,
+            "text": "credit of Rs. 42,18,400 has been denied."
+          },
+          {
+            "abs_pt": 10.42,
+            "dy": -10.42,
+            "size": 10.0,
+            "text": "2. The petitioner is a registered dealer"
+          },
+          {
+            "abs_pt": 10.42,
+            "dy": -10.42,
+            "size": 10.0,
+            "text": "respondent is that the petitioner failed"
+          },
+          {
+            "abs_pt": 10.42,
+            "dy": -10.42,
+            "size": 10.0,
+            "text": "7. Accordingly, the writ petition is all"
+          },
+          {
+            "abs_pt": 10.42,
+            "dy": -10.42,
+            "size": 10.0,
+            "text": "to June 2022."
+          },
+          {
+            "abs_pt": 10.42,
+            "dy": -10.42,
+            "size": 10.0,
+            "text": "3. Learned counsel for the petitioner wo"
+          },
+          {
+            "abs_pt": 10.42,
+            "dy": -10.42,
+            "size": 10.0,
+            "text": "since been rectified. Reliance is placed"
+          },
+          {
+            "abs_pt": 10.42,
+            "dy": -10.42,
+            "size": 10.0,
+            "text": "Bharat Aluminium Co. v. Union of India"
+          },
+          {
+            "abs_pt": 10.42,
+            "dy": -10.42,
+            "size": 10.0,
+            "text": ", (2021) 12"
+          },
+          {
+            "abs_pt": 10.42,
+            "dy": -10.42,
+            "size": 10.0,
+            "text": "4. The respondent has filed a statement "
+          },
+          {
+            "abs_pt": 10.42,
+            "dy": -10.42,
+            "size": 10.0,
+            "text": "the rectification was made after the lim"
+          },
+          {
+            "abs_pt": 10.42,
+            "dy": -10.42,
+            "size": 10.0,
+            "text": "the transactions."
+          },
+          {
+            "abs_pt": 10.42,
+            "dy": -10.42,
+            "size": 10.0,
+            "text": "matter is remitted to the respondent to "
+          },
+          {
+            "abs_pt": 10.42,
+            "dy": -10.42,
+            "size": 10.0,
+            "text": "8. In the circumstances, there shall be "
+          },
+          {
+            "abs_pt": 10.42,
+            "dy": -10.42,
+            "size": 10.0,
+            "text": "5. Heard the learned counsel for the par"
+          },
+          {
+            "abs_pt": 10.42,
+            "dy": -10.42,
+            "size": 10.0,
+            "text": "6. In the considered view of this Court,"
+          },
+          {
+            "abs_pt": 10.42,
+            "dy": -10.42,
+            "size": 10.0,
+            "text": "suppression. The credit was available an"
+          },
+          {
+            "abs_pt": 10.42,
+            "dy": -10.42,
+            "size": 10.0,
+            "text": "SCC 441, where the Court held that a pro"
+          },
+          {
+            "abs_pt": 10.42,
+            "dy": -10.42,
+            "size": 9.0,
+            "text": "WRIT PETITION NO. 4471 OF 2023 (GM-RES)"
+          },
+          {
+            "abs_pt": 10.37,
+            "dy": -10.37,
+            "size": 9.0,
+            "text": "BETWEEN:"
+          },
+          {
+            "abs_pt": 10.37,
+            "dy": -10.37,
+            "size": 9.0,
+            "text": "DATED THIS THE 18TH DAY OF MARCH, 2024"
+          },
+          {
+            "abs_pt": 10.32,
+            "dy": -10.32,
+            "size": 11.0,
+            "text": "IN THE HIGH COURT OF KARNATAKA AT BENGAL"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 16.0,
-      "render": 16.1,
+      "render": 16.0,
       "ok": true
     },
     "25_invisible_text": {
@@ -74,7 +269,7 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 0,
+      "render": 2,
       "ok": true
     },
     "27_text_off_page": {
@@ -254,5 +449,5 @@
   },
   "document": "310_court_judgment",
   "source_file": "/scratch/work/p2w/corpus/310_court_judgment.pdf",
-  "render_file": "/scratch/tmp/lo-one-njlz4_1q/310_court_judgment.pdf"
+  "render_file": "/scratch/tmp/lo-one-ozlivsi3/310_court_judgment.pdf"
 }

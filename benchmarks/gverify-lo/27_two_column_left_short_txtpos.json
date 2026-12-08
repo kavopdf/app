@@ -1,11 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/27_two_column_left_short_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-8j84a7oy/27_two_column_left_short_txtpos.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-8r9gzfrk/27_two_column_left_short_txtpos.pdf",
+  "passed": 40,
   "total": 42,
-  "failed": [],
-  "engine": "08755fe5a1d35dd9",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "26_text_overlap"
+  ],
+  "engine": "c2fefda5ae0065bf",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +52,210 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": -0.0,
-        "worst_dy": 0.3,
+        "med_dy": -16.7,
+        "worst_dy": 41.5,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 33,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 33,
+            "n_out": 30,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 41.49,
+            "worst_over_tolerance": 14.82
+          }
+        ],
+        "n_out": 30,
+        "out_runs": [
+          {
+            "abs_pt": 41.49,
+            "dy": -41.49,
+            "size": 8.0,
+            "text": "The Kunigal Herald  \u2022  14 September 2025"
+          },
+          {
+            "abs_pt": 41.49,
+            "dy": -41.49,
+            "size": 8.0,
+            "text": "Page 1"
+          },
+          {
+            "abs_pt": 16.94,
+            "dy": -16.94,
+            "size": 8.8,
+            "text": "held before the pipeline alignment is fi"
+          },
+          {
+            "abs_pt": 16.89,
+            "dy": -16.89,
+            "size": 8.8,
+            "text": "the contractor has been asked to complet"
+          },
+          {
+            "abs_pt": 16.86,
+            "dy": -16.86,
+            "size": 8.8,
+            "text": "months. The ward councillor said a publi"
+          },
+          {
+            "abs_pt": 16.83,
+            "dy": -16.83,
+            "size": 8.8,
+            "text": "government school, for which land has al"
+          },
+          {
+            "abs_pt": 16.81,
+            "dy": -16.81,
+            "size": 8.8,
+            "text": "Officials said the tender process was co"
+          },
+          {
+            "abs_pt": 16.77,
+            "dy": -16.77,
+            "size": 8.8,
+            "text": "sanctioned in 2023 under the Jal Jeevan "
+          },
+          {
+            "abs_pt": 16.77,
+            "dy": -16.77,
+            "size": 8.8,
+            "text": "day during the summer months. The pancha"
+          },
+          {
+            "abs_pt": 16.75,
+            "dy": -16.75,
+            "size": 8.8,
+            "text": "1.42 crore."
+          },
+          {
+            "abs_pt": 16.75,
+            "dy": -16.75,
+            "size": 8.8,
+            "text": "proposed an overhead tank of 2.5 lakh li"
+          },
+          {
+            "abs_pt": 16.75,
+            "dy": -16.75,
+            "size": 8.8,
+            "text": "begin after the monsoon."
+          },
+          {
+            "abs_pt": 16.72,
+            "dy": -16.72,
+            "size": 8.8,
+            "text": "Nagar will be taken up from the first we"
+          },
+          {
+            "abs_pt": 16.72,
+            "dy": -16.72,
+            "size": 8.8,
+            "text": "borewell located behind the post office "
+          },
+          {
+            "abs_pt": 16.69,
+            "dy": -16.69,
+            "size": 8.0,
+            "text": "By our correspondent"
+          },
+          {
+            "abs_pt": 16.69,
+            "dy": -16.69,
+            "size": 8.8,
+            "text": "to the taluk panchayat executive officer"
+          },
+          {
+            "abs_pt": 16.69,
+            "dy": -16.69,
+            "size": 8.8,
+            "text": "borewell, drilled in 2018, yields water "
+          },
+          {
+            "abs_pt": 16.69,
+            "dy": -16.69,
+            "size": 8.8,
+            "text": "year. The panchayat has been asked to su"
+          },
+          {
+            "abs_pt": 16.69,
+            "dy": -16.69,
+            "size": 9.0,
+            "text": "\u2022  The primary health centre at Kunigal "
+          },
+          {
+            "abs_pt": 16.69,
+            "dy": -16.69,
+            "size": 9.0,
+            "text": "\u2022  The Tumakuru district cooperative mil"
+          },
+          {
+            "abs_pt": 16.69,
+            "dy": -16.69,
+            "size": 9.0,
+            "text": "\u2022  Bus services on the Kunigal to Yediyu"
+          },
+          {
+            "abs_pt": 16.69,
+            "dy": -16.69,
+            "size": 9.0,
+            "text": "\u2022  The horticulture department will dist"
+          },
+          {
+            "abs_pt": 16.69,
+            "dy": -16.69,
+            "size": 7.5,
+            "text": "Published by the Kunigal Herald Trust, 3"
+          },
+          {
+            "abs_pt": 16.67,
+            "dy": -16.67,
+            "size": 8.8,
+            "text": "project report before the end of Novembe"
+          },
+          {
+            "abs_pt": 16.64,
+            "dy": -16.64,
+            "size": 8.8,
+            "text": "A second phase covering Halagere and Yed"
+          },
+          {
+            "abs_pt": 16.64,
+            "dy": -16.64,
+            "size": 8.8,
+            "text": "The long awaited drinking water supply s"
+          },
+          {
+            "abs_pt": 16.64,
+            "dy": -16.64,
+            "size": 8.8,
+            "text": "Residents of the ward have been drawing "
+          },
+          {
+            "abs_pt": 16.62,
+            "dy": -16.62,
+            "size": 8.8,
+            "text": "expected to be included in the district "
+          },
+          {
+            "abs_pt": 16.59,
+            "dy": -16.59,
+            "size": 10.0,
+            "text": "In other news"
+          },
+          {
+            "abs_pt": 16.59,
+            "dy": -16.59,
+            "size": 9.5,
+            "text": "Second phase of the scheme"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -74,8 +270,13 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 3,
+      "ok": false,
+      "detail": {
+        "wrap": 0,
+        "line_on_line": 3,
+        "anchored": 0
+      }
     },
     "27_text_off_page": {
       "source": 0,
@@ -254,5 +455,5 @@
   },
   "document": "27_two_column_left_short_txtpos",
   "source_file": "/scratch/work/p2w/corpus/27_two_column_left_short_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-8j84a7oy/27_two_column_left_short_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-8r9gzfrk/27_two_column_left_short_txtpos.pdf"
 }

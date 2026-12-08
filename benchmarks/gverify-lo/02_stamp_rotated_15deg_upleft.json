@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/02_stamp_rotated_15deg_upleft.pdf",
-  "render": "/scratch/tmp/lo-one-3uf621us/02_stamp_rotated_15deg_upleft.pdf",
+  "render": "/scratch/tmp/lo-one-l13tvggm/02_stamp_rotated_15deg_upleft.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -8,7 +8,7 @@
     "35_rotation",
     "59_shape_anchor"
   ],
-  "engine": "08755fe5a1d35dd9",
+  "engine": "c2fefda5ae0065bf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -57,7 +57,7 @@
       "ok": false,
       "detail": {
         "med_dy": 3.9,
-        "worst_dy": 4.7,
+        "worst_dy": 87.0,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -67,15 +67,27 @@
           {
             "page": 1,
             "runs": 86,
-            "n_out": 57,
+            "n_out": 59,
             "budget": 5,
             "every_run_out": false,
-            "worst_pt": 4.66,
-            "worst_over_tolerance": 1.57
+            "worst_pt": 86.99,
+            "worst_over_tolerance": 31.07
           }
         ],
-        "n_out": 57,
+        "n_out": 59,
         "out_runs": [
+          {
+            "abs_pt": 86.99,
+            "dy": -86.99,
+            "size": 8.0,
+            "text": "Anand Traders  \u2022  Challan AT/DC/2025/090"
+          },
+          {
+            "abs_pt": 86.99,
+            "dy": -86.99,
+            "size": 8.0,
+            "text": "Page 1"
+          },
           {
             "abs_pt": 4.66,
             "dy": 4.66,
@@ -303,18 +315,6 @@
             "dy": 3.86,
             "size": 8.5,
             "text": "4"
-          },
-          {
-            "abs_pt": 3.86,
-            "dy": 3.86,
-            "size": 8.5,
-            "text": "Copper Flexible Wire 2.5 sq mm, 90 m coi"
-          },
-          {
-            "abs_pt": 3.86,
-            "dy": 3.86,
-            "size": 8.5,
-            "text": "Polycab"
           }
         ]
       }
@@ -511,5 +511,5 @@
   },
   "document": "02_stamp_rotated_15deg_upleft",
   "source_file": "/scratch/work/p2w/corpus/02_stamp_rotated_15deg_upleft.pdf",
-  "render_file": "/scratch/tmp/lo-one-3uf621us/02_stamp_rotated_15deg_upleft.pdf"
+  "render_file": "/scratch/tmp/lo-one-l13tvggm/02_stamp_rotated_15deg_upleft.pdf"
 }

@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/320_balance_sheet_statutory.pdf",
-  "render": "/scratch/tmp/lo-one-cuek_6_a/320_balance_sheet_statutory.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-kmjn8or8/320_balance_sheet_statutory.pdf",
+  "passed": 46,
   "total": 47,
-  "failed": [],
-  "engine": "08755fe5a1d35dd9",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "c2fefda5ae0065bf",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +51,60 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
         "med_dy": 0.3,
-        "worst_dy": 0.8,
+        "worst_dy": 14.5,
         "med_dx": 0.5,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 73,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 73,
+            "n_out": 5,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 14.48,
+            "worst_over_tolerance": 5.91
+          }
+        ],
+        "n_out": 5,
+        "out_runs": [
+          {
+            "abs_pt": 14.48,
+            "dy": -14.48,
+            "size": 7.0,
+            "text": "Sd/-  CA R. Iyer, Partner (M.No. 214471)"
+          },
+          {
+            "abs_pt": 14.48,
+            "dy": -14.48,
+            "size": 7.0,
+            "text": "Sd/-  S. Mehta, Director (DIN 04471182)"
+          },
+          {
+            "abs_pt": 4.08,
+            "dy": -4.08,
+            "size": 7.5,
+            "text": "As per our report of even date attached."
+          },
+          {
+            "abs_pt": 4.08,
+            "dy": -4.08,
+            "size": 7.5,
+            "text": "For R. Iyer & Associates, Chartered Acco"
+          },
+          {
+            "abs_pt": 4.08,
+            "dy": -4.08,
+            "size": 7.5,
+            "text": "For and on behalf of the Board"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -279,5 +324,5 @@
   },
   "document": "320_balance_sheet_statutory",
   "source_file": "/scratch/work/p2w/corpus/320_balance_sheet_statutory.pdf",
-  "render_file": "/scratch/tmp/lo-one-cuek_6_a/320_balance_sheet_statutory.pdf"
+  "render_file": "/scratch/tmp/lo-one-kmjn8or8/320_balance_sheet_statutory.pdf"
 }

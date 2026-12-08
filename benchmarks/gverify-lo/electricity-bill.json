@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/electricity-bill.pdf",
-  "render": "/scratch/tmp/lo-one-1v9dk3hr/electricity-bill.pdf",
+  "render": "/scratch/tmp/lo-one-73a85n8d/electricity-bill.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "08755fe5a1d35dd9",
+  "engine": "c2fefda5ae0065bf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,7 @@
       "ok": false,
       "detail": {
         "med_dy": -2.5,
-        "worst_dy": 3.0,
+        "worst_dy": 56.7,
         "med_dx": 0.6,
         "bad_pages": [
           0
@@ -69,12 +69,24 @@
             "n_out": 12,
             "budget": 7,
             "every_run_out": false,
-            "worst_pt": 3.01,
-            "worst_over_tolerance": 1.26
+            "worst_pt": 56.67,
+            "worst_over_tolerance": 25.3
           }
         ],
         "n_out": 12,
         "out_runs": [
+          {
+            "abs_pt": 56.67,
+            "dy": -56.67,
+            "size": 6.4,
+            "text": "MSEDCL  \u00b7  consumer 4411882004  \u00b7  bill "
+          },
+          {
+            "abs_pt": 56.67,
+            "dy": -56.67,
+            "size": 6.4,
+            "text": "Page 1 of 1"
+          },
           {
             "abs_pt": 3.01,
             "dy": -3.01,
@@ -134,18 +146,6 @@
             "dy": -2.51,
             "size": 6.6,
             "text": "If unpaid after the due date, a delayed "
-          },
-          {
-            "abs_pt": 2.47,
-            "dy": -2.47,
-            "size": 6.4,
-            "text": "MSEDCL  \u00b7  consumer 4411882004  \u00b7  bill "
-          },
-          {
-            "abs_pt": 2.47,
-            "dy": -2.47,
-            "size": 6.4,
-            "text": "Page 1 of 1"
           }
         ]
       }
@@ -367,5 +367,5 @@
   },
   "document": "electricity-bill",
   "source_file": "/scratch/work/p2w/corpus/electricity-bill.pdf",
-  "render_file": "/scratch/tmp/lo-one-1v9dk3hr/electricity-bill.pdf"
+  "render_file": "/scratch/tmp/lo-one-73a85n8d/electricity-bill.pdf"
 }

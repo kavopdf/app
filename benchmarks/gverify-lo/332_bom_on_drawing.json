@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/332_bom_on_drawing.pdf",
-  "render": "/scratch/tmp/lo-one-ky8o37wc/332_bom_on_drawing.pdf",
+  "render": "/scratch/tmp/lo-one-jfkth25l/332_bom_on_drawing.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "08755fe5a1d35dd9",
+  "engine": "c2fefda5ae0065bf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": -1.7,
-        "worst_dy": 2.7,
+        "worst_dy": 58.0,
         "med_dx": 0.4,
         "bad_pages": [
           0
@@ -68,12 +68,18 @@
             "n_out": 15,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 2.69,
-            "worst_over_tolerance": 1.4
+            "worst_pt": 57.99,
+            "worst_over_tolerance": 30.12
           }
         ],
         "n_out": 15,
         "out_runs": [
+          {
+            "abs_pt": 57.99,
+            "dy": -57.99,
+            "size": 5.5,
+            "text": "WH/PUN/2024/044 rev A  |  sheet 1 of 1  "
+          },
           {
             "abs_pt": 2.69,
             "dy": -2.69,
@@ -103,12 +109,6 @@
             "dy": -2.69,
             "size": 6.0,
             "text": "5"
-          },
-          {
-            "abs_pt": 2.69,
-            "dy": -2.69,
-            "size": 5.5,
-            "text": "WH/PUN/2024/044 rev A  |  sheet 1 of 1  "
           },
           {
             "abs_pt": 2.66,
@@ -335,7 +335,7 @@
     },
     "59_shape_anchor": {
       "source": 52,
-      "render": 52,
+      "render": 51,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -384,5 +384,5 @@
   },
   "document": "332_bom_on_drawing",
   "source_file": "/scratch/work/p2w/corpus/332_bom_on_drawing.pdf",
-  "render_file": "/scratch/tmp/lo-one-ky8o37wc/332_bom_on_drawing.pdf"
+  "render_file": "/scratch/tmp/lo-one-jfkth25l/332_bom_on_drawing.pdf"
 }

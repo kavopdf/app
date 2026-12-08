@@ -1,13 +1,15 @@
 {
   "source": "/scratch/work/p2w/corpus/21_form_labels_x60_values_x300_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-mxyjz8sd/21_form_labels_x60_values_x300_txtpos.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-vkazo7ew/21_form_labels_x60_values_x300_txtpos.pdf",
+  "passed": 38,
   "total": 42,
   "failed": [
+    "17_matched_runs",
+    "18_displacement",
     "43_within_10pt_x",
     "47_margins"
   ],
-  "engine": "08755fe5a1d35dd9",
+  "engine": "c2fefda5ae0065bf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -47,22 +49,221 @@
     },
     "17_matched_runs": {
       "source": 66,
-      "render": 66,
-      "ok": true
+      "render": 47,
+      "ok": false
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 0.1,
+        "med_dy": -50.0,
+        "worst_dy": 259.2,
         "med_dx": 0.1,
-        "bad_pages": [],
-        "runs_matched": 66,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "bad_pages": [
+          0
+        ],
+        "runs_matched": 47,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 47,
+            "n_out": 31,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 259.19,
+            "worst_over_tolerance": 92.57
+          }
+        ],
+        "n_out": 31,
+        "out_runs": [
+          {
+            "abs_pt": 259.19,
+            "dy": -259.19,
+            "size": 8.0,
+            "text": "EPFO Bengaluru (East)  \u2022  Form 19  \u2022  Cl"
+          },
+          {
+            "abs_pt": 259.19,
+            "dy": -259.19,
+            "size": 8.0,
+            "text": "Page 1"
+          },
+          {
+            "abs_pt": 121.79,
+            "dy": -121.79,
+            "size": 9.0,
+            "text": "Certified that the member has ceased to "
+          },
+          {
+            "abs_pt": 106.39,
+            "dy": -106.39,
+            "size": 9.5,
+            "text": "Certificate of employer"
+          },
+          {
+            "abs_pt": 99.09,
+            "dy": -99.09,
+            "size": 8.0,
+            "text": "Signature / Thumb impression of member"
+          },
+          {
+            "abs_pt": 73.59,
+            "dy": -73.59,
+            "size": 9.0,
+            "text": "Date: 12-08-2025"
+          },
+          {
+            "abs_pt": 58.19,
+            "dy": -58.19,
+            "size": 9.0,
+            "text": "Place: Bengaluru"
+          },
+          {
+            "abs_pt": 50.09,
+            "dy": -50.09,
+            "size": 9.0,
+            "text": "I declare that the particulars given abo"
+          },
+          {
+            "abs_pt": 49.99,
+            "dy": -49.99,
+            "size": 12.0,
+            "text": "EMPLOYEES' PROVIDENT FUND ORGANISATION"
+          },
+          {
+            "abs_pt": 49.99,
+            "dy": -49.99,
+            "size": 8.0,
+            "text": "Regional Office, Bengaluru (East)  \u2022  Bh"
+          },
+          {
+            "abs_pt": 49.99,
+            "dy": -49.99,
+            "size": 11.0,
+            "text": "EMPLOYEE PROVIDENT FUND \u2014 CLAIM FORM 19"
+          },
+          {
+            "abs_pt": 49.99,
+            "dy": -49.99,
+            "size": 8.5,
+            "text": "Form prescribed under paragraph 72(7) of"
+          },
+          {
+            "abs_pt": 49.99,
+            "dy": -49.99,
+            "size": 9.5,
+            "text": "Ananya Rangappa"
+          },
+          {
+            "abs_pt": 49.99,
+            "dy": -49.99,
+            "size": 9.5,
+            "text": "Rangappa Shivanna"
+          },
+          {
+            "abs_pt": 49.99,
+            "dy": -49.99,
+            "size": 9.5,
+            "text": "14-03-2004"
+          },
+          {
+            "abs_pt": 49.99,
+            "dy": -49.99,
+            "size": 9.5,
+            "text": "Female"
+          },
+          {
+            "abs_pt": 49.99,
+            "dy": -49.99,
+            "size": 9.5,
+            "text": "Unmarried"
+          },
+          {
+            "abs_pt": 49.99,
+            "dy": -49.99,
+            "size": 9.5,
+            "text": "101247884471"
+          },
+          {
+            "abs_pt": 49.99,
+            "dy": -49.99,
+            "size": 9.5,
+            "text": "KNBNG00447120000999"
+          },
+          {
+            "abs_pt": 49.99,
+            "dy": -49.99,
+            "size": 9.5,
+            "text": "31-07-2025"
+          },
+          {
+            "abs_pt": 49.99,
+            "dy": -49.99,
+            "size": 9.5,
+            "text": "XXXX XXXX 4471"
+          },
+          {
+            "abs_pt": 49.99,
+            "dy": -49.99,
+            "size": 9.5,
+            "text": "ABCPR4471K"
+          },
+          {
+            "abs_pt": 49.99,
+            "dy": -49.99,
+            "size": 9.5,
+            "text": "018922104471"
+          },
+          {
+            "abs_pt": 49.99,
+            "dy": -49.99,
+            "size": 9.5,
+            "text": "NUCB0000189"
+          },
+          {
+            "abs_pt": 49.99,
+            "dy": -49.99,
+            "size": 9.5,
+            "text": "Nagar Urban Co-operative Bank, Basavanag"
+          },
+          {
+            "abs_pt": 49.99,
+            "dy": -49.99,
+            "size": 9.5,
+            "text": "02-07-2024"
+          },
+          {
+            "abs_pt": 49.99,
+            "dy": -49.99,
+            "size": 9.5,
+            "text": "Resignation \u2014 Form 19 and Form 10C"
+          },
+          {
+            "abs_pt": 49.99,
+            "dy": -49.99,
+            "size": 9.5,
+            "text": "No"
+          },
+          {
+            "abs_pt": 49.99,
+            "dy": -49.99,
+            "size": 9.5,
+            "text": "1 year, 0 months, 29 days"
+          },
+          {
+            "abs_pt": 49.99,
+            "dy": -49.99,
+            "size": 9.5,
+            "text": "48,620.00"
+          },
+          {
+            "abs_pt": 4.19,
+            "dy": -4.19,
+            "size": 9.5,
+            "text": ":"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -77,7 +278,7 @@
     },
     "26_text_overlap": {
       "source": 36,
-      "render": 0,
+      "render": 6,
       "ok": true
     },
     "27_text_off_page": {
@@ -107,7 +308,7 @@
     },
     "34b_span_colour_match": {
       "source": 100,
-      "render": 100,
+      "render": 98,
       "ok": true
     },
     "34c_span_weight_match": {
@@ -155,7 +356,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 73,
+      "render": 64,
       "ok": false
     },
     "44_header_footer": {
@@ -175,7 +376,7 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 18,
+      "render": 17,
       "ok": false
     },
     "48_image_area": {
@@ -250,12 +451,12 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 18,
+      "worst_unregistered": 17,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 18,
+          "unregistered": 17,
           "worst_pt": 130.1
         }
       ]
@@ -263,5 +464,5 @@
   },
   "document": "21_form_labels_x60_values_x300_txtpos",
   "source_file": "/scratch/work/p2w/corpus/21_form_labels_x60_values_x300_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-mxyjz8sd/21_form_labels_x60_values_x300_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-vkazo7ew/21_form_labels_x60_values_x300_txtpos.pdf"
 }

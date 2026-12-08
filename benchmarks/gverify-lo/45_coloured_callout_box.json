@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/45_coloured_callout_box.pdf",
-  "render": "/scratch/tmp/lo-one-xjisv7vf/45_coloured_callout_box.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-4nfm6661/45_coloured_callout_box.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "08755fe5a1d35dd9",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "c2fefda5ae0065bf",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +51,42 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 0.1,
+        "worst_dy": 163.9,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 19,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 19,
+            "n_out": 2,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 163.89,
+            "worst_over_tolerance": 58.53
+          }
+        ],
+        "n_out": 2,
+        "out_runs": [
+          {
+            "abs_pt": 163.89,
+            "dy": -163.89,
+            "size": 8.0,
+            "text": "Department of Horticulture  \u2022  Advisory "
+          },
+          {
+            "abs_pt": 163.89,
+            "dy": -163.89,
+            "size": 8.0,
+            "text": "Page 1"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -254,5 +281,5 @@
   },
   "document": "45_coloured_callout_box",
   "source_file": "/scratch/work/p2w/corpus/45_coloured_callout_box.pdf",
-  "render_file": "/scratch/tmp/lo-one-xjisv7vf/45_coloured_callout_box.pdf"
+  "render_file": "/scratch/tmp/lo-one-4nfm6661/45_coloured_callout_box.pdf"
 }

@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/bus-timetable-station-left-times-right.pdf",
-  "render": "/scratch/tmp/lo-one-nadzn0gz/bus-timetable-station-left-times-right.pdf",
+  "render": "/scratch/tmp/lo-one-6tk8qkob/bus-timetable-station-left-times-right.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "08755fe5a1d35dd9",
+  "engine": "c2fefda5ae0065bf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": 3.2,
-        "worst_dy": 3.2,
+        "worst_dy": 34.2,
         "med_dx": 0.0,
         "bad_pages": [
           0
@@ -65,15 +65,27 @@
           {
             "page": 1,
             "runs": 177,
-            "n_out": 165,
+            "n_out": 167,
             "budget": 9,
             "every_run_out": false,
-            "worst_pt": 3.19,
-            "worst_over_tolerance": 1.42
+            "worst_pt": 34.17,
+            "worst_over_tolerance": 14.79
           }
         ],
-        "n_out": 165,
+        "n_out": 167,
         "out_runs": [
+          {
+            "abs_pt": 34.17,
+            "dy": -34.17,
+            "size": 6.6,
+            "text": "Times are indicative. Services are subje"
+          },
+          {
+            "abs_pt": 34.17,
+            "dy": -34.17,
+            "size": 7.0,
+            "text": "1"
+          },
           {
             "abs_pt": 3.19,
             "dy": 3.19,
@@ -301,18 +313,6 @@
             "dy": 3.19,
             "size": 8.6,
             "text": "11:15"
-          },
-          {
-            "abs_pt": 3.19,
-            "dy": 3.19,
-            "size": 8.6,
-            "text": "7"
-          },
-          {
-            "abs_pt": 3.19,
-            "dy": 3.19,
-            "size": 6.4,
-            "text": "MSRTC"
           }
         ]
       }
@@ -509,5 +509,5 @@
   },
   "document": "bus-timetable-station-left-times-right",
   "source_file": "/scratch/work/p2w/corpus/bus-timetable-station-left-times-right.pdf",
-  "render_file": "/scratch/tmp/lo-one-nadzn0gz/bus-timetable-station-left-times-right.pdf"
+  "render_file": "/scratch/tmp/lo-one-6tk8qkob/bus-timetable-station-left-times-right.pdf"
 }

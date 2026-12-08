@@ -1,12 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/43_red_stamp_over_black_text.pdf",
-  "render": "/scratch/tmp/lo-one-3s2w84hv/43_red_stamp_over_black_text.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-3q9rxjlp/43_red_stamp_over_black_text.pdf",
+  "passed": 40,
   "total": 42,
   "failed": [
+    "18_displacement",
     "35_rotation"
   ],
-  "engine": "08755fe5a1d35dd9",
+  "engine": "c2fefda5ae0065bf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -51,17 +52,96 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 0.1,
+        "med_dy": -0.1,
+        "worst_dy": 190.0,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 26,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 23,
+            "n_out": 11,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 189.99,
+            "worst_over_tolerance": 67.85
+          }
+        ],
+        "n_out": 11,
+        "out_runs": [
+          {
+            "abs_pt": 189.99,
+            "dy": -189.99,
+            "size": 8.0,
+            "text": "Vijaya Prakash and Associates  \u2022  Form 3"
+          },
+          {
+            "abs_pt": 189.99,
+            "dy": -189.99,
+            "size": 8.0,
+            "text": "Page 1"
+          },
+          {
+            "abs_pt": 4.85,
+            "dy": -4.85,
+            "size": 10.5,
+            "text": "The turnover declared in the returns fil"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 10.0,
+            "text": "Date: 30 September 2025"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "Chartered Accountants"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 10.0,
+            "text": "Vijaya Prakash B. R., FCA"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "Membership No. 047712"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 10.0,
+            "text": "Place: Bengaluru"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 10.0,
+            "text": "For Vijaya Prakash and Associates"
+          },
+          {
+            "abs_pt": 4.76,
+            "dy": -4.76,
+            "size": 10.5,
+            "text": "the assessee for the year under referenc"
+          },
+          {
+            "abs_pt": 4.75,
+            "dy": -4.75,
+            "size": 10.5,
+            "text": "the books of account, and no material di"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -232,7 +312,7 @@
     },
     "59_shape_anchor": {
       "source": 5,
-      "render": 5,
+      "render": 3,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -256,5 +336,5 @@
   },
   "document": "43_red_stamp_over_black_text",
   "source_file": "/scratch/work/p2w/corpus/43_red_stamp_over_black_text.pdf",
-  "render_file": "/scratch/tmp/lo-one-3s2w84hv/43_red_stamp_over_black_text.pdf"
+  "render_file": "/scratch/tmp/lo-one-3q9rxjlp/43_red_stamp_over_black_text.pdf"
 }

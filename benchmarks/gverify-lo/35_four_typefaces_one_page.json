@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/35_four_typefaces_one_page.pdf",
-  "render": "/scratch/tmp/lo-one-heu_bflc/35_four_typefaces_one_page.pdf",
+  "render": "/scratch/tmp/lo-one-lm65lams/35_four_typefaces_one_page.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "08755fe5a1d35dd9",
+  "engine": "c2fefda5ae0065bf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,7 @@
       "ok": false,
       "detail": {
         "med_dy": 3.7,
-        "worst_dy": 4.4,
+        "worst_dy": 123.0,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -66,15 +66,27 @@
           {
             "page": 1,
             "runs": 52,
-            "n_out": 35,
+            "n_out": 37,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 4.41,
-            "worst_over_tolerance": 1.4
+            "worst_pt": 122.99,
+            "worst_over_tolerance": 43.93
           }
         ],
-        "n_out": 35,
+        "n_out": 37,
         "out_runs": [
+          {
+            "abs_pt": 122.99,
+            "dy": -122.99,
+            "size": 8.0,
+            "text": "KSOU  \u2022  Provisional statement of marks "
+          },
+          {
+            "abs_pt": 122.99,
+            "dy": -122.99,
+            "size": 8.0,
+            "text": "Page 1"
+          },
           {
             "abs_pt": 4.41,
             "dy": 4.41,
@@ -480,5 +492,5 @@
   },
   "document": "35_four_typefaces_one_page",
   "source_file": "/scratch/work/p2w/corpus/35_four_typefaces_one_page.pdf",
-  "render_file": "/scratch/tmp/lo-one-heu_bflc/35_four_typefaces_one_page.pdf"
+  "render_file": "/scratch/tmp/lo-one-lm65lams/35_four_typefaces_one_page.pdf"
 }

@@ -1,12 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/boq-tender-bill-of-quantities.pdf",
-  "render": "/scratch/tmp/lo-one-sgxsl5us/boq-tender-bill-of-quantities.pdf",
-  "passed": 46,
+  "render": "/scratch/tmp/lo-one-i9y5yybe/boq-tender-bill-of-quantities.pdf",
+  "passed": 45,
   "total": 47,
   "failed": [
+    "18_displacement",
     "60_text_column_right_edge"
   ],
-  "engine": "08755fe5a1d35dd9",
+  "engine": "c2fefda5ae0065bf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -51,17 +52,42 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
         "med_dy": 0.5,
-        "worst_dy": 0.9,
+        "worst_dy": 73.5,
         "med_dx": 0.6,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 157,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 157,
+            "n_out": 2,
+            "budget": 8,
+            "every_run_out": false,
+            "worst_pt": 73.47,
+            "worst_over_tolerance": 32.8
+          }
+        ],
+        "n_out": 2,
+        "out_runs": [
+          {
+            "abs_pt": 73.47,
+            "dy": -73.47,
+            "size": 6.4,
+            "text": "Tender PWD/2026/114  \u00b7  Bill of quantiti"
+          },
+          {
+            "abs_pt": 73.47,
+            "dy": -73.47,
+            "size": 6.4,
+            "text": "Page 1 of 1"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -281,5 +307,5 @@
   },
   "document": "boq-tender-bill-of-quantities",
   "source_file": "/scratch/work/p2w/corpus/boq-tender-bill-of-quantities.pdf",
-  "render_file": "/scratch/tmp/lo-one-sgxsl5us/boq-tender-bill-of-quantities.pdf"
+  "render_file": "/scratch/tmp/lo-one-i9y5yybe/boq-tender-bill-of-quantities.pdf"
 }

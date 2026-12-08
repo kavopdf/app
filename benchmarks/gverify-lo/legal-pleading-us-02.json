@@ -1,11 +1,15 @@
 {
   "source": "/scratch/work/p2w/corpus/legal-pleading-us-02.pdf",
-  "render": "/scratch/tmp/lo-one-ek4nlipj/legal-pleading-us-02.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-1tw9ww7o/legal-pleading-us-02.pdf",
+  "passed": 39,
   "total": 42,
-  "failed": [],
-  "engine": "08755fe5a1d35dd9",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "26_text_overlap",
+    "27_text_off_page"
+  ],
+  "engine": "c2fefda5ae0065bf",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 2,
@@ -44,22 +48,285 @@
     },
     "17_matched_runs": {
       "source": 83,
-      "render": 83,
+      "render": 79,
       "ok": true
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 2,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 0.7,
+        "med_dy": -98.2,
+        "worst_dy": 367.2,
         "med_dx": 0.1,
-        "bad_pages": [],
-        "runs_matched": 83,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "bad_pages": [
+          0,
+          1
+        ],
+        "runs_matched": 79,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 43,
+            "n_out": 43,
+            "budget": 3,
+            "every_run_out": true,
+            "worst_pt": 367.2,
+            "worst_over_tolerance": 104.91
+          },
+          {
+            "page": 2,
+            "runs": 36,
+            "n_out": 33,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 185.4,
+            "worst_over_tolerance": 52.97
+          }
+        ],
+        "n_out": 76,
+        "out_runs": [
+          {
+            "abs_pt": 367.2,
+            "dy": -367.2,
+            "size": 10.0,
+            "text": "25"
+          },
+          {
+            "abs_pt": 366.5,
+            "dy": -366.5,
+            "size": 12.0,
+            "text": "Point Logistics, Inc. from 4 April 2019 "
+          },
+          {
+            "abs_pt": 343.8,
+            "dy": -343.8,
+            "size": 10.0,
+            "text": "24"
+          },
+          {
+            "abs_pt": 343.8,
+            "dy": -343.8,
+            "size": 12.0,
+            "text": "3. Defendant DANA M. KESSLER served as C"
+          },
+          {
+            "abs_pt": 321.1,
+            "dy": -321.1,
+            "size": 10.0,
+            "text": "23"
+          },
+          {
+            "abs_pt": 320.5,
+            "dy": -320.5,
+            "size": 12.0,
+            "text": "substantial part of the events giving ri"
+          },
+          {
+            "abs_pt": 297.8,
+            "dy": -297.8,
+            "size": 10.0,
+            "text": "22"
+          },
+          {
+            "abs_pt": 297.8,
+            "dy": -297.8,
+            "size": 12.0,
+            "text": "2. Venue is proper in this District unde"
+          },
+          {
+            "abs_pt": 275.1,
+            "dy": -275.1,
+            "size": 10.0,
+            "text": "21"
+          },
+          {
+            "abs_pt": 274.4,
+            "dy": -274.4,
+            "size": 12.0,
+            "text": "the parties are citizens of different st"
+          },
+          {
+            "abs_pt": 252.4,
+            "dy": -252.4,
+            "size": 10.0,
+            "text": "20"
+          },
+          {
+            "abs_pt": 251.7,
+            "dy": -251.7,
+            "size": 12.0,
+            "text": "because the amount in controversy exceed"
+          },
+          {
+            "abs_pt": 229.0,
+            "dy": -229.0,
+            "size": 10.0,
+            "text": "19"
+          },
+          {
+            "abs_pt": 229.0,
+            "dy": -229.0,
+            "size": 12.0,
+            "text": "1. This Court has subject matter jurisdi"
+          },
+          {
+            "abs_pt": 206.3,
+            "dy": -206.3,
+            "size": 10.0,
+            "text": "18"
+          },
+          {
+            "abs_pt": 205.7,
+            "dy": -205.7,
+            "size": 12.0,
+            "text": "himself and upon information and belief "
+          },
+          {
+            "abs_pt": 185.4,
+            "dy": -185.4,
+            "size": 10.0,
+            "text": "25"
+          },
+          {
+            "abs_pt": 183.6,
+            "dy": -183.6,
+            "size": 10.0,
+            "text": "17"
+          },
+          {
+            "abs_pt": 183.0,
+            "dy": -183.0,
+            "size": 12.0,
+            "text": "Plaintiff ANTHONY R. VELLA, by his attor"
+          },
+          {
+            "abs_pt": 181.7,
+            "dy": -181.7,
+            "size": 10.0,
+            "text": "16"
+          },
+          {
+            "abs_pt": 181.0,
+            "dy": -181.0,
+            "size": 12.0,
+            "text": "                      Defendants."
+          },
+          {
+            "abs_pt": 168.9,
+            "dy": -168.9,
+            "size": 10.0,
+            "text": "13"
+          },
+          {
+            "abs_pt": 168.9,
+            "dy": -168.9,
+            "size": 10.0,
+            "text": "14"
+          },
+          {
+            "abs_pt": 168.9,
+            "dy": -168.9,
+            "size": 10.0,
+            "text": "15"
+          },
+          {
+            "abs_pt": 168.2,
+            "dy": -168.2,
+            "size": 12.0,
+            "text": "HARBOR POINT LOGISTICS, INC., a Delaware"
+          },
+          {
+            "abs_pt": 168.2,
+            "dy": -168.2,
+            "size": 12.0,
+            "text": "corporation, and DANA M. KESSLER,"
+          },
+          {
+            "abs_pt": 162.0,
+            "dy": -162.0,
+            "size": 10.0,
+            "text": "24"
+          },
+          {
+            "abs_pt": 145.5,
+            "dy": -145.5,
+            "size": 10.0,
+            "text": "11"
+          },
+          {
+            "abs_pt": 145.5,
+            "dy": -145.5,
+            "size": 10.0,
+            "text": "12"
+          },
+          {
+            "abs_pt": 145.5,
+            "dy": -145.5,
+            "size": 12.0,
+            "text": "VERIFIED COMPLAINT"
+          },
+          {
+            "abs_pt": 144.9,
+            "dy": -144.9,
+            "size": 12.0,
+            "text": "        v."
+          },
+          {
+            "abs_pt": 138.7,
+            "dy": -138.7,
+            "size": 10.0,
+            "text": "23"
+          },
+          {
+            "abs_pt": 122.2,
+            "dy": -122.2,
+            "size": 10.0,
+            "text": "10"
+          },
+          {
+            "abs_pt": 121.5,
+            "dy": -121.5,
+            "size": 12.0,
+            "text": "                      Plaintiff,"
+          },
+          {
+            "abs_pt": 115.3,
+            "dy": -115.3,
+            "size": 10.0,
+            "text": "22"
+          },
+          {
+            "abs_pt": 98.8,
+            "dy": -98.8,
+            "size": 10.0,
+            "text": "6"
+          },
+          {
+            "abs_pt": 98.8,
+            "dy": -98.8,
+            "size": 10.0,
+            "text": "7"
+          },
+          {
+            "abs_pt": 98.8,
+            "dy": -98.8,
+            "size": 12.0,
+            "text": "Case No. 1:24-cv-03319"
+          },
+          {
+            "abs_pt": 98.2,
+            "dy": -98.2,
+            "size": 12.0,
+            "text": "ANTHONY R. VELLA, derivatively on behalf"
+          },
+          {
+            "abs_pt": 98.2,
+            "dy": -98.2,
+            "size": 12.0,
+            "text": "of NOMINAL DEFENDANT HARBOR POINT"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -74,13 +341,18 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 28,
+      "ok": false,
+      "detail": {
+        "wrap": 8,
+        "line_on_line": 20,
+        "anchored": 0
+      }
     },
     "27_text_off_page": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 3,
+      "ok": false
     },
     "28_clipped_at_edge": {
       "source": 0,
@@ -119,7 +391,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 2,
       "ok": true
     },
     "37_super_subscript": {
@@ -254,5 +526,5 @@
   },
   "document": "legal-pleading-us-02",
   "source_file": "/scratch/work/p2w/corpus/legal-pleading-us-02.pdf",
-  "render_file": "/scratch/tmp/lo-one-ek4nlipj/legal-pleading-us-02.pdf"
+  "render_file": "/scratch/tmp/lo-one-1tw9ww7o/legal-pleading-us-02.pdf"
 }

@@ -1,11 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/55_sidebar_box_beside_body.pdf",
-  "render": "/scratch/tmp/lo-one-z1e0dkhn/55_sidebar_box_beside_body.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-d0crf7ow/55_sidebar_box_beside_body.pdf",
+  "passed": 40,
   "total": 42,
-  "failed": [],
-  "engine": "08755fe5a1d35dd9",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "59_shape_anchor"
+  ],
+  "engine": "c2fefda5ae0065bf",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +52,138 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 1.4,
+        "worst_dy": 4.9,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 41,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 41,
+            "n_out": 18,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 4.89,
+            "worst_over_tolerance": 1.82
+          }
+        ],
+        "n_out": 18,
+        "out_runs": [
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 9.0,
+            "text": "Bengaluru, 08 September 2025"
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 8.0,
+            "text": "12 months"
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 8.0,
+            "text": "NABARD loan assistance"
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 8.0,
+            "text": "KRUDA  \u2022  Completion report  \u2022  Kunigal "
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 8.0,
+            "text": "Page 1"
+          },
+          {
+            "abs_pt": 4.86,
+            "dy": -4.86,
+            "size": 9.5,
+            "text": "The tank now holds twenty eight million "
+          },
+          {
+            "abs_pt": 4.86,
+            "dy": -4.86,
+            "size": 9.5,
+            "text": "The final bill of the contractor has bee"
+          },
+          {
+            "abs_pt": 4.84,
+            "dy": -4.84,
+            "size": 9.5,
+            "text": "against an estimated capacity of thirty "
+          },
+          {
+            "abs_pt": 4.84,
+            "dy": -4.84,
+            "size": 9.5,
+            "text": "being released after the defect liabilit"
+          },
+          {
+            "abs_pt": 4.81,
+            "dy": -4.81,
+            "size": 9.5,
+            "text": "recorded in the 2019 survey. The ayacutd"
+          },
+          {
+            "abs_pt": 4.81,
+            "dy": -4.81,
+            "size": 9.5,
+            "text": "August 2026. The agency has been request"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.5,
+            "text": "Chief Engineer, KRUDA"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.5,
+            "text": "maintenance of the distributary channels"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 7.5,
+            "text": "Note: this box is a sidebar beside the b"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.5,
+            "text": "register."
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 7.5,
+            "text": "Defect liability"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 7.5,
+            "text": "Funding"
+          },
+          {
+            "abs_pt": 4.76,
+            "dy": -4.76,
+            "size": 9.5,
+            "text": "management programme."
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -74,7 +198,7 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 0,
+      "render": 2,
       "ok": true
     },
     "27_text_off_page": {
@@ -230,8 +354,8 @@
     },
     "59_shape_anchor": {
       "source": 19,
-      "render": 19,
-      "ok": true
+      "render": 15,
+      "ok": false
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -254,5 +378,5 @@
   },
   "document": "55_sidebar_box_beside_body",
   "source_file": "/scratch/work/p2w/corpus/55_sidebar_box_beside_body.pdf",
-  "render_file": "/scratch/tmp/lo-one-z1e0dkhn/55_sidebar_box_beside_body.pdf"
+  "render_file": "/scratch/tmp/lo-one-d0crf7ow/55_sidebar_box_beside_body.pdf"
 }

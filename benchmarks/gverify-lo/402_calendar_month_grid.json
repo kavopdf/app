@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/402_calendar_month_grid.pdf",
-  "render": "/scratch/tmp/lo-one-8soub8fq/402_calendar_month_grid.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-3c7futxl/402_calendar_month_grid.pdf",
+  "passed": 46,
   "total": 47,
-  "failed": [],
-  "engine": "08755fe5a1d35dd9",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "c2fefda5ae0065bf",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +51,36 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
         "med_dy": -0.5,
-        "worst_dy": 2.0,
+        "worst_dy": 10.6,
         "med_dx": 0.6,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 46,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 46,
+            "n_out": 1,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 10.58,
+            "worst_over_tolerance": 4.32
+          }
+        ],
+        "n_out": 1,
+        "out_runs": [
+          {
+            "abs_pt": 10.58,
+            "dy": -10.58,
+            "size": 7.0,
+            "text": "Holidays: 8 (Holi), 29 (Good Friday). Re"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -279,5 +300,5 @@
   },
   "document": "402_calendar_month_grid",
   "source_file": "/scratch/work/p2w/corpus/402_calendar_month_grid.pdf",
-  "render_file": "/scratch/tmp/lo-one-8soub8fq/402_calendar_month_grid.pdf"
+  "render_file": "/scratch/tmp/lo-one-3c7futxl/402_calendar_month_grid.pdf"
 }

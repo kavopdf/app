@@ -2,7 +2,7 @@
  "name": "20_numbered_list_separate_column_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-07T16:17:43",
+ "at": "2026-12-08T05:59:27",
  "passed": 36,
  "total": 42,
  "failed": [
@@ -14,8 +14,8 @@
   "45_char_accuracy"
  ],
  "displacement": {
-  "med_dy": 100.6,
-  "worst_dy": 214.5,
+  "med_dy": 82.8,
+  "worst_dy": 196.7,
   "med_dx": 0.1,
   "bad_pages": [
    0
@@ -28,161 +28,161 @@
     "n_out": 28,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 214.46,
-    "worst_over_tolerance": 61.27
+    "worst_pt": 196.71,
+    "worst_over_tolerance": 56.2
    }
   ],
   "n_out": 28,
   "out_runs": [
    {
-    "abs_pt": 214.46,
-    "dy": 214.46,
+    "abs_pt": 196.71,
+    "dy": 196.71,
     "size": 10.0,
     "text": "shall be referred to arbitration as prov"
    },
    {
-    "abs_pt": 203.62,
-    "dy": 203.62,
+    "abs_pt": 185.87,
+    "dy": 185.87,
     "size": 10.0,
     "text": "All disputes arising out of this scheme "
    },
    {
-    "abs_pt": 192.76,
-    "dy": 192.76,
+    "abs_pt": 175.01,
+    "dy": 175.01,
     "size": 10.0,
     "text": "payment of a fee of one hundred rupees a"
    },
    {
-    "abs_pt": 181.93,
-    "dy": 181.93,
+    "abs_pt": 164.18,
+    "dy": 164.18,
     "size": 10.0,
     "text": "Nomination is mandatory at the time of o"
    },
    {
-    "abs_pt": 171.07,
-    "dy": 171.07,
+    "abs_pt": 153.32,
+    "dy": 153.32,
     "size": 10.0,
     "text": "communicated to the depositor by registe"
    },
    {
-    "abs_pt": 160.23,
-    "dy": 160.23,
+    "abs_pt": 142.48,
+    "dy": 142.48,
     "size": 10.0,
     "text": "The company reserves the right to alter "
    },
    {
-    "abs_pt": 149.37,
-    "dy": 149.37,
+    "abs_pt": 131.62,
+    "dy": 131.62,
     "size": 10.0,
     "text": "subject to the production of the passboo"
    },
    {
-    "abs_pt": 138.53,
-    "dy": 138.53,
+    "abs_pt": 120.78,
+    "dy": 120.78,
     "size": 10.0,
     "text": "Loan against deposit to the extent of se"
    },
    {
-    "abs_pt": 127.7,
-    "dy": 127.7,
-    "size": 10.0,
-    "text": "8."
-   },
-   {
-    "abs_pt": 127.67,
-    "dy": 127.67,
+    "abs_pt": 109.92,
+    "dy": 109.92,
     "size": 10.0,
     "text": "closure before the said period shall att"
    },
    {
-    "abs_pt": 116.85,
-    "dy": 116.85,
+    "abs_pt": 109.9,
+    "dy": 109.9,
     "size": 10.0,
-    "text": "7."
+    "text": "8."
    },
    {
-    "abs_pt": 116.83,
-    "dy": 116.83,
+    "abs_pt": 99.08,
+    "dy": 99.08,
     "size": 10.0,
     "text": "The depositor may close the account afte"
    },
    {
-    "abs_pt": 106.0,
-    "dy": 106.0,
+    "abs_pt": 99.05,
+    "dy": 99.05,
     "size": 10.0,
-    "text": "6."
+    "text": "7."
    },
    {
-    "abs_pt": 105.97,
-    "dy": 105.97,
+    "abs_pt": 88.22,
+    "dy": 88.22,
     "size": 10.0,
     "text": "account may be classified as dormant at "
    },
    {
-    "abs_pt": 95.15,
-    "dy": 95.15,
+    "abs_pt": 88.2,
+    "dy": 88.2,
     "size": 10.0,
-    "text": "5."
+    "text": "6."
    },
    {
-    "abs_pt": 95.13,
-    "dy": 95.13,
+    "abs_pt": 77.38,
+    "dy": 77.38,
     "size": 10.0,
     "text": "Default in payment of three consecutive "
    },
    {
-    "abs_pt": 84.3,
-    "dy": 84.3,
+    "abs_pt": 77.35,
+    "dy": 77.35,
     "size": 10.0,
-    "text": "4."
+    "text": "5."
    },
    {
-    "abs_pt": 84.27,
-    "dy": 84.27,
+    "abs_pt": 66.52,
+    "dy": 66.52,
     "size": 10.0,
     "text": "instruction facility or through the NACH"
    },
    {
-    "abs_pt": 73.46,
-    "dy": 73.46,
+    "abs_pt": 66.5,
+    "dy": 66.5,
     "size": 10.0,
-    "text": "3."
+    "text": "4."
    },
    {
-    "abs_pt": 73.44,
-    "dy": 73.44,
+    "abs_pt": 55.69,
+    "dy": 55.69,
     "size": 10.0,
     "text": "A rebate of five rupees per instalment s"
    },
    {
-    "abs_pt": 62.61,
-    "dy": 62.61,
+    "abs_pt": 55.66,
+    "dy": 55.66,
     "size": 10.0,
-    "text": "2."
+    "text": "3."
    },
    {
-    "abs_pt": 62.58,
-    "dy": 62.58,
+    "abs_pt": 44.83,
+    "dy": 44.83,
     "size": 10.0,
     "text": "Instalments falling due on a holiday may"
    },
    {
-    "abs_pt": 51.76,
-    "dy": 51.76,
+    "abs_pt": 44.81,
+    "dy": 44.81,
     "size": 10.0,
-    "text": "1."
-   },
-   {
-    "abs_pt": 51.74,
-    "dy": 51.74,
-    "size": 10.0,
-    "text": "The depositor shall remit the monthly in"
+    "text": "2."
    },
    {
     "abs_pt": 41.23,
     "dy": 41.23,
     "size": 8.5,
     "text": "Account opening form \u2014 Annexure II"
+   },
+   {
+    "abs_pt": 33.99,
+    "dy": 33.99,
+    "size": 10.0,
+    "text": "The depositor shall remit the monthly in"
+   },
+   {
+    "abs_pt": 33.96,
+    "dy": 33.96,
+    "size": 10.0,
+    "text": "1."
    },
    {
     "abs_pt": 31.52,
@@ -204,6 +204,6 @@
    }
   ]
  },
- "engine": "08755fe5a1d35dd9",
- "checks": "410325-1796658893"
+ "engine": "c2fefda5ae0065bf",
+ "checks": "410325-1796709178"
 }

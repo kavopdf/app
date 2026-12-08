@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/302_radiology_report.pdf",
-  "render": "/scratch/tmp/lo-one-zjl721c2/302_radiology_report.pdf",
+  "render": "/scratch/tmp/lo-one-oyef90lj/302_radiology_report.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "08755fe5a1d35dd9",
+  "engine": "c2fefda5ae0065bf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": 0.2,
-        "worst_dy": 3.9,
+        "worst_dy": 115.4,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -65,15 +65,33 @@
           {
             "page": 1,
             "runs": 33,
-            "n_out": 4,
+            "n_out": 7,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 3.9,
-            "worst_over_tolerance": 1.31
+            "worst_pt": 115.38,
+            "worst_over_tolerance": 50.72
           }
         ],
-        "n_out": 4,
+        "n_out": 7,
         "out_runs": [
+          {
+            "abs_pt": 115.38,
+            "dy": -115.38,
+            "size": 6.5,
+            "text": "This report is based on the images provi"
+          },
+          {
+            "abs_pt": 47.78,
+            "dy": -47.78,
+            "size": 6.5,
+            "text": "Consultant Radiologist - Reg. KMC/28411/"
+          },
+          {
+            "abs_pt": 38.28,
+            "dy": -38.28,
+            "size": 8.0,
+            "text": "Dr. A. Bhat, MD, DNB (Radiodiagnosis)"
+          },
           {
             "abs_pt": 3.9,
             "dy": 3.9,
@@ -113,7 +131,7 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 0,
+      "render": 2,
       "ok": true
     },
     "27_text_off_page": {
@@ -293,5 +311,5 @@
   },
   "document": "302_radiology_report",
   "source_file": "/scratch/work/p2w/corpus/302_radiology_report.pdf",
-  "render_file": "/scratch/tmp/lo-one-zjl721c2/302_radiology_report.pdf"
+  "render_file": "/scratch/tmp/lo-one-oyef90lj/302_radiology_report.pdf"
 }

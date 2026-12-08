@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/marksheet-university-consolidated.pdf",
-  "render": "/scratch/tmp/lo-one-tpgtp6m_/marksheet-university-consolidated.pdf",
+  "render": "/scratch/tmp/lo-one-gv58owjx/marksheet-university-consolidated.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "08755fe5a1d35dd9",
+  "engine": "c2fefda5ae0065bf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": -3.5,
-        "worst_dy": 7.5,
+        "worst_dy": 100.6,
         "med_dx": 0.6,
         "bad_pages": [
           0
@@ -68,12 +68,42 @@
             "n_out": 95,
             "budget": 9,
             "every_run_out": false,
-            "worst_pt": 7.48,
-            "worst_over_tolerance": 3.33
+            "worst_pt": 100.57,
+            "worst_over_tolerance": 44.9
           }
         ],
         "n_out": 95,
         "out_runs": [
+          {
+            "abs_pt": 100.57,
+            "dy": -100.57,
+            "size": 6.4,
+            "text": "Consolidated statement of marks  \u00b7  Seat"
+          },
+          {
+            "abs_pt": 100.57,
+            "dy": -100.57,
+            "size": 6.4,
+            "text": "Page 1 of 1"
+          },
+          {
+            "abs_pt": 12.26,
+            "dy": -12.26,
+            "size": 7.0,
+            "text": "For Savitribai Phule Pune University"
+          },
+          {
+            "abs_pt": 12.26,
+            "dy": -12.26,
+            "size": 7.2,
+            "text": "Dr. S. Bhosale"
+          },
+          {
+            "abs_pt": 12.26,
+            "dy": -12.26,
+            "size": 6.8,
+            "text": "Controller of examinations"
+          },
           {
             "abs_pt": 7.48,
             "dy": -7.48,
@@ -127,36 +157,6 @@
             "dy": -7.48,
             "size": 6.6,
             "text": "This statement is issued provisionally. "
-          },
-          {
-            "abs_pt": 7.47,
-            "dy": -7.47,
-            "size": 6.4,
-            "text": "Consolidated statement of marks  \u00b7  Seat"
-          },
-          {
-            "abs_pt": 7.47,
-            "dy": -7.47,
-            "size": 6.4,
-            "text": "Page 1 of 1"
-          },
-          {
-            "abs_pt": 7.46,
-            "dy": -7.46,
-            "size": 7.0,
-            "text": "For Savitribai Phule Pune University"
-          },
-          {
-            "abs_pt": 7.46,
-            "dy": -7.46,
-            "size": 7.2,
-            "text": "Dr. S. Bhosale"
-          },
-          {
-            "abs_pt": 7.46,
-            "dy": -7.46,
-            "size": 6.8,
-            "text": "Controller of examinations"
           },
           {
             "abs_pt": 6.98,
@@ -374,7 +374,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 1,
       "ok": true
     },
     "37_super_subscript": {
@@ -534,5 +534,5 @@
   },
   "document": "marksheet-university-consolidated",
   "source_file": "/scratch/work/p2w/corpus/marksheet-university-consolidated.pdf",
-  "render_file": "/scratch/tmp/lo-one-tpgtp6m_/marksheet-university-consolidated.pdf"
+  "render_file": "/scratch/tmp/lo-one-gv58owjx/marksheet-university-consolidated.pdf"
 }

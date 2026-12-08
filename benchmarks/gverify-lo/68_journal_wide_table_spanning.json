@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/68_journal_wide_table_spanning.pdf",
-  "render": "/scratch/tmp/lo-one-p7eeugvf/68_journal_wide_table_spanning.pdf",
+  "render": "/scratch/tmp/lo-one-3683zq8r/68_journal_wide_table_spanning.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "08755fe5a1d35dd9",
+  "engine": "c2fefda5ae0065bf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": -0.3,
-        "worst_dy": 3.3,
+        "worst_dy": 124.7,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -68,12 +68,24 @@
             "n_out": 12,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 3.32,
-            "worst_over_tolerance": 1.25
+            "worst_pt": 124.69,
+            "worst_over_tolerance": 47.5
           }
         ],
         "n_out": 12,
         "out_runs": [
+          {
+            "abs_pt": 124.69,
+            "dy": -124.69,
+            "size": 7.5,
+            "text": "Karnataka Journal of Co-operation  \u2022  Vo"
+          },
+          {
+            "abs_pt": 124.69,
+            "dy": -124.69,
+            "size": 7.5,
+            "text": "Page 1"
+          },
           {
             "abs_pt": 3.32,
             "dy": -3.32,
@@ -97,18 +109,6 @@
             "dy": -3.29,
             "size": 8.0,
             "text": "Table 1. Performance indicators of funct"
-          },
-          {
-            "abs_pt": 3.29,
-            "dy": -3.29,
-            "size": 7.5,
-            "text": "Karnataka Journal of Co-operation  \u2022  Vo"
-          },
-          {
-            "abs_pt": 3.29,
-            "dy": -3.29,
-            "size": 7.5,
-            "text": "Page 1"
           },
           {
             "abs_pt": 3.28,
@@ -341,5 +341,5 @@
   },
   "document": "68_journal_wide_table_spanning",
   "source_file": "/scratch/work/p2w/corpus/68_journal_wide_table_spanning.pdf",
-  "render_file": "/scratch/tmp/lo-one-p7eeugvf/68_journal_wide_table_spanning.pdf"
+  "render_file": "/scratch/tmp/lo-one-3683zq8r/68_journal_wide_table_spanning.pdf"
 }

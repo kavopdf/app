@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/363_warranty_card.pdf",
-  "render": "/scratch/tmp/lo-one-zmnct0b7/363_warranty_card.pdf",
+  "render": "/scratch/tmp/lo-one-fsxujq_j/363_warranty_card.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "08755fe5a1d35dd9",
+  "engine": "c2fefda5ae0065bf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,7 @@
       "ok": false,
       "detail": {
         "med_dy": 1.9,
-        "worst_dy": 5.9,
+        "worst_dy": 28.5,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -66,15 +66,57 @@
           {
             "page": 1,
             "runs": 30,
-            "n_out": 11,
+            "n_out": 18,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 5.9,
-            "worst_over_tolerance": 1.98
+            "worst_pt": 28.55,
+            "worst_over_tolerance": 13.6
           }
         ],
-        "n_out": 11,
+        "n_out": 18,
         "out_runs": [
+          {
+            "abs_pt": 28.55,
+            "dy": -28.55,
+            "size": 6.0,
+            "text": "AFFIX SERIAL NUMBER STICKER"
+          },
+          {
+            "abs_pt": 28.55,
+            "dy": -28.55,
+            "size": 6.0,
+            "text": "HERE"
+          },
+          {
+            "abs_pt": 28.55,
+            "dy": -28.55,
+            "size": 7.0,
+            "text": "Scan to register your product online and"
+          },
+          {
+            "abs_pt": 28.55,
+            "dy": -28.55,
+            "size": 7.0,
+            "text": "activate the extended warranty."
+          },
+          {
+            "abs_pt": 28.55,
+            "dy": -28.55,
+            "size": 6.5,
+            "text": "www.meridianappliances.example/register"
+          },
+          {
+            "abs_pt": 28.48,
+            "dy": -28.48,
+            "size": 6.5,
+            "text": "Customer care: 1800-123-4471 (toll free)"
+          },
+          {
+            "abs_pt": 28.48,
+            "dy": -28.48,
+            "size": 6.5,
+            "text": "Registered office: Plot 14, Peenya Indus"
+          },
           {
             "abs_pt": 5.9,
             "dy": 5.9,
@@ -312,7 +354,7 @@
     },
     "59_shape_anchor": {
       "source": 18,
-      "render": 14,
+      "render": 12,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -336,5 +378,5 @@
   },
   "document": "363_warranty_card",
   "source_file": "/scratch/work/p2w/corpus/363_warranty_card.pdf",
-  "render_file": "/scratch/tmp/lo-one-zmnct0b7/363_warranty_card.pdf"
+  "render_file": "/scratch/tmp/lo-one-fsxujq_j/363_warranty_card.pdf"
 }

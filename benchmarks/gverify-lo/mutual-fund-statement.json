@@ -1,14 +1,15 @@
 {
   "source": "/scratch/work/p2w/corpus/mutual-fund-statement.pdf",
-  "render": "/scratch/tmp/lo-one-pmq3iyi_/mutual-fund-statement.pdf",
-  "passed": 44,
+  "render": "/scratch/tmp/lo-one-kjkjo6f4/mutual-fund-statement.pdf",
+  "passed": 43,
   "total": 47,
   "failed": [
     "18_displacement",
+    "44_header_footer",
     "59_shape_anchor",
     "66_table_cell_width"
   ],
-  "engine": "08755fe5a1d35dd9",
+  "engine": "c2fefda5ae0065bf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -57,7 +58,7 @@
       "ok": false,
       "detail": {
         "med_dy": -2.5,
-        "worst_dy": 3.0,
+        "worst_dy": 97.2,
         "med_dx": 0.6,
         "bad_pages": [
           0,
@@ -71,8 +72,8 @@
             "n_out": 103,
             "budget": 9,
             "every_run_out": false,
-            "worst_pt": 2.98,
-            "worst_over_tolerance": 1.29
+            "worst_pt": 54.17,
+            "worst_over_tolerance": 24.18
           },
           {
             "page": 2,
@@ -80,12 +81,36 @@
             "n_out": 32,
             "budget": 5,
             "every_run_out": false,
-            "worst_pt": 2.98,
-            "worst_over_tolerance": 1.33
+            "worst_pt": 97.17,
+            "worst_over_tolerance": 43.38
           }
         ],
         "n_out": 135,
         "out_runs": [
+          {
+            "abs_pt": 97.17,
+            "dy": -97.17,
+            "size": 6.4,
+            "text": "Kaveri Asset Management Company  \u00b7  Foli"
+          },
+          {
+            "abs_pt": 97.17,
+            "dy": -97.17,
+            "size": 6.4,
+            "text": "Page 2 of 2"
+          },
+          {
+            "abs_pt": 54.17,
+            "dy": -54.17,
+            "size": 6.4,
+            "text": "Kaveri Asset Management Company  \u00b7  Foli"
+          },
+          {
+            "abs_pt": 54.17,
+            "dy": -54.17,
+            "size": 6.4,
+            "text": "Page 1 of 2"
+          },
           {
             "abs_pt": 2.98,
             "dy": -2.98,
@@ -279,18 +304,6 @@
             "text": "Table 5. Bank mandate and contact detail"
           },
           {
-            "abs_pt": 2.97,
-            "dy": -2.97,
-            "size": 6.4,
-            "text": "Kaveri Asset Management Company  \u00b7  Foli"
-          },
-          {
-            "abs_pt": 2.97,
-            "dy": -2.97,
-            "size": 6.4,
-            "text": "Page 2 of 2"
-          },
-          {
             "abs_pt": 2.48,
             "dy": -2.48,
             "size": 6.6,
@@ -313,18 +326,6 @@
             "dy": -2.48,
             "size": 6.6,
             "text": "Amount (Rs)"
-          },
-          {
-            "abs_pt": 2.48,
-            "dy": -2.48,
-            "size": 6.6,
-            "text": "Units"
-          },
-          {
-            "abs_pt": 2.48,
-            "dy": -2.48,
-            "size": 6.6,
-            "text": "NAV (Rs)"
           }
         ]
       }
@@ -424,8 +425,8 @@
     },
     "44_header_footer": {
       "source": 14,
-      "render": 14,
-      "ok": true
+      "render": 10,
+      "ok": false
     },
     "45_char_accuracy": {
       "source": 100,
@@ -546,5 +547,5 @@
   },
   "document": "mutual-fund-statement",
   "source_file": "/scratch/work/p2w/corpus/mutual-fund-statement.pdf",
-  "render_file": "/scratch/tmp/lo-one-pmq3iyi_/mutual-fund-statement.pdf"
+  "render_file": "/scratch/tmp/lo-one-kjkjo6f4/mutual-fund-statement.pdf"
 }

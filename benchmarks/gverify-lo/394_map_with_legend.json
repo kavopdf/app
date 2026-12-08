@@ -1,11 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/394_map_with_legend.pdf",
-  "render": "/scratch/tmp/lo-one-8lyju0fv/394_map_with_legend.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-jvyuvkx7/394_map_with_legend.pdf",
+  "passed": 40,
   "total": 42,
-  "failed": [],
-  "engine": "08755fe5a1d35dd9",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "59_shape_anchor"
+  ],
+  "engine": "c2fefda5ae0065bf",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +52,114 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 0.0,
+        "med_dy": -13.2,
+        "worst_dy": 73.3,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 15,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 15,
+            "n_out": 14,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 73.28,
+            "worst_over_tolerance": 38.07
+          }
+        ],
+        "n_out": 14,
+        "out_runs": [
+          {
+            "abs_pt": 73.28,
+            "dy": -73.28,
+            "size": 5.5,
+            "text": "Source: Survey of India toposheet 47/J/6"
+          },
+          {
+            "abs_pt": 63.68,
+            "dy": -63.68,
+            "size": 6.0,
+            "text": "N"
+          },
+          {
+            "abs_pt": 36.08,
+            "dy": -36.08,
+            "size": 6.0,
+            "text": "2 km"
+          },
+          {
+            "abs_pt": 13.18,
+            "dy": -13.18,
+            "size": 6.5,
+            "text": "Warehouse B"
+          },
+          {
+            "abs_pt": 13.18,
+            "dy": -13.18,
+            "size": 6.5,
+            "text": "Toll plaza"
+          },
+          {
+            "abs_pt": 13.18,
+            "dy": -13.18,
+            "size": 6.5,
+            "text": "LEGEND"
+          },
+          {
+            "abs_pt": 13.18,
+            "dy": -13.18,
+            "size": 6.0,
+            "text": "Company facility"
+          },
+          {
+            "abs_pt": 13.18,
+            "dy": -13.18,
+            "size": 6.0,
+            "text": "Utility / landmark"
+          },
+          {
+            "abs_pt": 13.18,
+            "dy": -13.18,
+            "size": 6.0,
+            "text": "State highway"
+          },
+          {
+            "abs_pt": 13.18,
+            "dy": -13.18,
+            "size": 6.0,
+            "text": "River"
+          },
+          {
+            "abs_pt": 13.18,
+            "dy": -13.18,
+            "size": 6.5,
+            "text": "Substation"
+          },
+          {
+            "abs_pt": 13.18,
+            "dy": -13.18,
+            "size": 6.5,
+            "text": "Warehouse A"
+          },
+          {
+            "abs_pt": 13.18,
+            "dy": -13.18,
+            "size": 6.0,
+            "text": "Bhima river"
+          },
+          {
+            "abs_pt": 13.18,
+            "dy": -13.18,
+            "size": 6.5,
+            "text": "Village Chakan"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -74,7 +174,7 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 0,
+      "render": 2,
       "ok": true
     },
     "27_text_off_page": {
@@ -230,8 +330,8 @@
     },
     "59_shape_anchor": {
       "source": 15,
-      "render": 15,
-      "ok": true
+      "render": 1,
+      "ok": false
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -254,5 +354,5 @@
   },
   "document": "394_map_with_legend",
   "source_file": "/scratch/work/p2w/corpus/394_map_with_legend.pdf",
-  "render_file": "/scratch/tmp/lo-one-8lyju0fv/394_map_with_legend.pdf"
+  "render_file": "/scratch/tmp/lo-one-jvyuvkx7/394_map_with_legend.pdf"
 }

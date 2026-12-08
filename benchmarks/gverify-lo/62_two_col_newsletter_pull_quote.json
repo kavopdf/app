@@ -1,11 +1,15 @@
 {
   "source": "/scratch/work/p2w/corpus/62_two_col_newsletter_pull_quote.pdf",
-  "render": "/scratch/tmp/lo-one-6sjers65/62_two_col_newsletter_pull_quote.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-r1ah7ati/62_two_col_newsletter_pull_quote.pdf",
+  "passed": 39,
   "total": 42,
-  "failed": [],
-  "engine": "08755fe5a1d35dd9",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "26_text_overlap",
+    "59_shape_anchor"
+  ],
+  "engine": "c2fefda5ae0065bf",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +53,210 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": -0.1,
-        "worst_dy": 2.0,
+        "med_dy": -18.8,
+        "worst_dy": 19.1,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 36,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 36,
+            "n_out": 30,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 19.13,
+            "worst_over_tolerance": 7.12
+          }
+        ],
+        "n_out": 30,
+        "out_runs": [
+          {
+            "abs_pt": 19.13,
+            "dy": -19.13,
+            "size": 9.0,
+            "text": "season, which is retained for the upkeep"
+          },
+          {
+            "abs_pt": 19.1,
+            "dy": -19.1,
+            "size": 9.0,
+            "text": "a water charge of one hundred and twenty"
+          },
+          {
+            "abs_pt": 19.07,
+            "dy": -19.07,
+            "size": 9.0,
+            "text": "irrigation management programme. The ass"
+          },
+          {
+            "abs_pt": 19.04,
+            "dy": -19.04,
+            "size": 9.0,
+            "text": "channels to the ayacutdars' association "
+          },
+          {
+            "abs_pt": 19.02,
+            "dy": -19.02,
+            "size": 9.0,
+            "text": "The agency has handed over the maintenan"
+          },
+          {
+            "abs_pt": 19.0,
+            "dy": -19.0,
+            "size": 9.0,
+            "text": "years."
+          },
+          {
+            "abs_pt": 18.99,
+            "dy": -18.99,
+            "size": 11.0,
+            "text": "\u201cWe had given up on the second crop."
+          },
+          {
+            "abs_pt": 18.99,
+            "dy": -18.99,
+            "size": 11.0,
+            "text": "This year we have sown ragi on the"
+          },
+          {
+            "abs_pt": 18.99,
+            "dy": -18.99,
+            "size": 11.0,
+            "text": "whole extent again.\u201d"
+          },
+          {
+            "abs_pt": 18.99,
+            "dy": -18.99,
+            "size": 8.0,
+            "text": "\u2014 Rangappa Shivanna, Halagere"
+          },
+          {
+            "abs_pt": 18.97,
+            "dy": -18.97,
+            "size": 9.0,
+            "text": "the second crop had been abandoned in fo"
+          },
+          {
+            "abs_pt": 18.94,
+            "dy": -18.94,
+            "size": 9.0,
+            "text": "supply. The tank had not filled to its f"
+          },
+          {
+            "abs_pt": 18.92,
+            "dy": -18.92,
+            "size": 9.0,
+            "text": "varieties of ragi."
+          },
+          {
+            "abs_pt": 18.91,
+            "dy": -18.91,
+            "size": 9.0,
+            "text": "villages, the completion brings to an en"
+          },
+          {
+            "abs_pt": 18.9,
+            "dy": -18.9,
+            "size": 9.0,
+            "text": "the agriculture department for the subsi"
+          },
+          {
+            "abs_pt": 18.88,
+            "dy": -18.88,
+            "size": 9.0,
+            "text": "For the ayacutdars of Halagere, Yediyur "
+          },
+          {
+            "abs_pt": 18.87,
+            "dy": -18.87,
+            "size": 9.0,
+            "text": "Farmers in the command area have been ad"
+          },
+          {
+            "abs_pt": 18.86,
+            "dy": -18.86,
+            "size": 9.0,
+            "text": "which have not been desilted since 2009."
+          },
+          {
+            "abs_pt": 18.83,
+            "dy": -18.83,
+            "size": 9.0,
+            "text": "executive engineer of the rural infrastr"
+          },
+          {
+            "abs_pt": 18.83,
+            "dy": -18.83,
+            "size": 9.0,
+            "text": "the desilting of the three small tanks i"
+          },
+          {
+            "abs_pt": 18.81,
+            "dy": -18.81,
+            "size": 9.0,
+            "text": "The forum has requested the deputy commi"
+          },
+          {
+            "abs_pt": 18.8,
+            "dy": -18.8,
+            "size": 9.0,
+            "text": "twenty eight million cubic feet of stora"
+          },
+          {
+            "abs_pt": 18.77,
+            "dy": -18.77,
+            "size": 9.0,
+            "text": "end of August. The desilting of the tank"
+          },
+          {
+            "abs_pt": 18.77,
+            "dy": -18.77,
+            "size": 9.0,
+            "text": "report is under preparation."
+          },
+          {
+            "abs_pt": 18.74,
+            "dy": -18.74,
+            "size": 9.0,
+            "text": "cost of eight crore forty two lakh rupee"
+          },
+          {
+            "abs_pt": 18.74,
+            "dy": -18.74,
+            "size": 9.0,
+            "text": "included in the district plan for 2026-2"
+          },
+          {
+            "abs_pt": 18.72,
+            "dy": -18.72,
+            "size": 9.0,
+            "text": "The rehabilitation of the Kunigal tank, "
+          },
+          {
+            "abs_pt": 18.72,
+            "dy": -18.72,
+            "size": 9.0,
+            "text": "A second phase covering the Yediyur tank"
+          },
+          {
+            "abs_pt": 18.69,
+            "dy": -18.69,
+            "size": 7.5,
+            "text": "The Kunigal Herald  \u2022  Issue 47  \u2022  A pu"
+          },
+          {
+            "abs_pt": 18.69,
+            "dy": -18.69,
+            "size": 7.5,
+            "text": "Page 1"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -74,8 +271,13 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 3,
+      "ok": false,
+      "detail": {
+        "wrap": 0,
+        "line_on_line": 3,
+        "anchored": 0
+      }
     },
     "27_text_off_page": {
       "source": 0,
@@ -230,8 +432,8 @@
     },
     "59_shape_anchor": {
       "source": 8,
-      "render": 8,
-      "ok": true
+      "render": 4,
+      "ok": false
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -254,5 +456,5 @@
   },
   "document": "62_two_col_newsletter_pull_quote",
   "source_file": "/scratch/work/p2w/corpus/62_two_col_newsletter_pull_quote.pdf",
-  "render_file": "/scratch/tmp/lo-one-6sjers65/62_two_col_newsletter_pull_quote.pdf"
+  "render_file": "/scratch/tmp/lo-one-r1ah7ati/62_two_col_newsletter_pull_quote.pdf"
 }

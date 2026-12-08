@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/insurance-policy-schedule.pdf",
-  "render": "/scratch/tmp/lo-one-jygv_r42/insurance-policy-schedule.pdf",
+  "render": "/scratch/tmp/lo-one-fcuoay3t/insurance-policy-schedule.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "08755fe5a1d35dd9",
+  "engine": "c2fefda5ae0065bf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": -1.0,
-        "worst_dy": 3.0,
+        "worst_dy": 66.2,
         "med_dx": 0.6,
         "bad_pages": [
           0
@@ -68,12 +68,24 @@
             "n_out": 8,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 3.01,
-            "worst_over_tolerance": 1.33
+            "worst_pt": 66.17,
+            "worst_over_tolerance": 29.54
           }
         ],
         "n_out": 8,
         "out_runs": [
+          {
+            "abs_pt": 66.17,
+            "dy": -66.17,
+            "size": 6.4,
+            "text": "Policy SGI/FIRE/2026/441182  \u00b7  Sahyadri"
+          },
+          {
+            "abs_pt": 66.17,
+            "dy": -66.17,
+            "size": 6.4,
+            "text": "Page 1 of 1"
+          },
           {
             "abs_pt": 3.01,
             "dy": -3.01,
@@ -109,18 +121,6 @@
             "dy": -3.01,
             "size": 6.8,
             "text": "Underwriting department"
-          },
-          {
-            "abs_pt": 2.97,
-            "dy": -2.97,
-            "size": 6.4,
-            "text": "Policy SGI/FIRE/2026/441182  \u00b7  Sahyadri"
-          },
-          {
-            "abs_pt": 2.97,
-            "dy": -2.97,
-            "size": 6.4,
-            "text": "Page 1 of 1"
           }
         ]
       }
@@ -342,5 +342,5 @@
   },
   "document": "insurance-policy-schedule",
   "source_file": "/scratch/work/p2w/corpus/insurance-policy-schedule.pdf",
-  "render_file": "/scratch/tmp/lo-one-jygv_r42/insurance-policy-schedule.pdf"
+  "render_file": "/scratch/tmp/lo-one-fcuoay3t/insurance-policy-schedule.pdf"
 }

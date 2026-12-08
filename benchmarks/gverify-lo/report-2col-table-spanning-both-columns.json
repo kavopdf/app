@@ -1,11 +1,15 @@
 {
   "source": "/scratch/work/p2w/corpus/report-2col-table-spanning-both-columns.pdf",
-  "render": "/scratch/tmp/lo-one-w30tshn8/report-2col-table-spanning-both-columns.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-jkkpkvkz/report-2col-table-spanning-both-columns.pdf",
+  "passed": 44,
   "total": 47,
-  "failed": [],
-  "engine": "08755fe5a1d35dd9",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "26_text_overlap",
+    "27_text_off_page"
+  ],
+  "engine": "c2fefda5ae0065bf",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,35 +53,275 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": -0.5,
-        "worst_dy": 2.5,
+        "med_dy": -49.9,
+        "worst_dy": 357.1,
         "med_dx": 0.5,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 90,
-        "pages": [],
-        "n_out": 0,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 90,
+            "n_out": 90,
+            "budget": 5,
+            "every_run_out": true,
+            "worst_pt": 357.14,
+            "worst_over_tolerance": 145.77
+          }
+        ],
+        "n_out": 90,
         "out_runs": [
           {
-            "abs_pt": 2.54,
-            "dy": -2.54,
+            "abs_pt": 357.14,
+            "dy": -357.14,
             "size": 7.0,
             "text": "1"
           },
           {
-            "abs_pt": 2.54,
-            "dy": -2.54,
+            "abs_pt": 357.14,
+            "dy": -357.14,
             "size": 7.0,
             "text": "Deccan Precision Works LLP  \u00b7  Internal"
+          },
+          {
+            "abs_pt": 141.11,
+            "dy": -141.11,
+            "size": 7.4,
+            "text": "96.0"
+          },
+          {
+            "abs_pt": 122.71,
+            "dy": -122.71,
+            "size": 7.4,
+            "text": "Above"
+          },
+          {
+            "abs_pt": 114.11,
+            "dy": -114.11,
+            "size": 9.0,
+            "text": "to support margin in the third quarter e"
+          },
+          {
+            "abs_pt": 102.31,
+            "dy": -102.31,
+            "size": 9.0,
+            "text": "cent of the order book against 29 per ce"
+          },
+          {
+            "abs_pt": 90.51,
+            "dy": -90.51,
+            "size": 9.0,
+            "text": "the higher-margin precision range, which"
+          },
+          {
+            "abs_pt": 78.71,
+            "dy": -78.71,
+            "size": 9.0,
+            "text": "per cent on the same period last year. T"
+          },
+          {
+            "abs_pt": 69.31,
+            "dy": -69.31,
+            "size": 7.4,
+            "text": "95.0"
+          },
+          {
+            "abs_pt": 68.31,
+            "dy": -68.31,
+            "size": 7.4,
+            "text": "Below"
+          },
+          {
+            "abs_pt": 66.91,
+            "dy": -66.91,
+            "size": 9.0,
+            "text": "The order book at the end of the quarter"
+          },
+          {
+            "abs_pt": 51.91,
+            "dy": -51.91,
+            "size": 7.4,
+            "text": "The two regions below target are both de"
+          },
+          {
+            "abs_pt": 51.91,
+            "dy": -51.91,
+            "size": 7.4,
+            "text": "Total"
+          },
+          {
+            "abs_pt": 51.91,
+            "dy": -51.91,
+            "size": 7.4,
+            "text": "51,175"
+          },
+          {
+            "abs_pt": 51.91,
+            "dy": -51.91,
+            "size": 7.4,
+            "text": "95.9"
+          },
+          {
+            "abs_pt": 51.91,
+            "dy": -51.91,
+            "size": 7.4,
+            "text": "2.0"
+          },
+          {
+            "abs_pt": 51.91,
+            "dy": -51.91,
+            "size": 7.4,
+            "text": "1.0"
+          },
+          {
+            "abs_pt": 51.41,
+            "dy": -51.41,
+            "size": 7.4,
+            "text": "Central \u2014 Nagpur"
+          },
+          {
+            "abs_pt": 51.41,
+            "dy": -51.41,
+            "size": 7.4,
+            "text": "4,880"
+          },
+          {
+            "abs_pt": 51.41,
+            "dy": -51.41,
+            "size": 7.4,
+            "text": "98.2"
+          },
+          {
+            "abs_pt": 51.41,
+            "dy": -51.41,
+            "size": 7.4,
+            "text": "1.4"
+          },
+          {
+            "abs_pt": 51.41,
+            "dy": -51.41,
+            "size": 7.4,
+            "text": "0.6"
+          },
+          {
+            "abs_pt": 50.91,
+            "dy": -50.91,
+            "size": 7.4,
+            "text": "East \u2014 Howrah"
+          },
+          {
+            "abs_pt": 50.91,
+            "dy": -50.91,
+            "size": 7.4,
+            "text": "6,231"
+          },
+          {
+            "abs_pt": 50.91,
+            "dy": -50.91,
+            "size": 7.4,
+            "text": "96.6"
+          },
+          {
+            "abs_pt": 50.91,
+            "dy": -50.91,
+            "size": 7.4,
+            "text": "2.2"
+          },
+          {
+            "abs_pt": 50.91,
+            "dy": -50.91,
+            "size": 7.4,
+            "text": "0.9"
+          },
+          {
+            "abs_pt": 50.41,
+            "dy": -50.41,
+            "size": 7.4,
+            "text": "South \u2014 Chennai"
+          },
+          {
+            "abs_pt": 50.41,
+            "dy": -50.41,
+            "size": 7.4,
+            "text": "9,744"
+          },
+          {
+            "abs_pt": 50.41,
+            "dy": -50.41,
+            "size": 7.4,
+            "text": "91.8"
+          },
+          {
+            "abs_pt": 50.41,
+            "dy": -50.41,
+            "size": 7.4,
+            "text": "2.9"
+          },
+          {
+            "abs_pt": 50.41,
+            "dy": -50.41,
+            "size": 7.4,
+            "text": "1.4"
+          },
+          {
+            "abs_pt": 50.01,
+            "dy": -50.01,
+            "size": 9.0,
+            "text": "budget of 95 crore. The shortfall is tim"
+          },
+          {
+            "abs_pt": 50.01,
+            "dy": -50.01,
+            "size": 9.0,
+            "text": "press installations at Pune have been re"
+          },
+          {
+            "abs_pt": 50.01,
+            "dy": -50.01,
+            "size": 9.0,
+            "text": "in line with forecast."
+          },
+          {
+            "abs_pt": 50.01,
+            "dy": -50.01,
+            "size": 9.0,
+            "text": "production."
+          },
+          {
+            "abs_pt": 50.01,
+            "dy": -50.01,
+            "size": 9.0,
+            "text": "Capital expenditure for the half year st"
+          },
+          {
+            "abs_pt": 50.01,
+            "dy": -50.01,
+            "size": 9.0,
+            "text": "quarter because the civil work took long"
+          },
+          {
+            "abs_pt": 50.01,
+            "dy": -50.01,
+            "size": 9.0,
+            "text": "orders remain committed, and the full-ye"
+          },
+          {
+            "abs_pt": 49.91,
+            "dy": -49.91,
+            "size": 9.0,
+            "text": "We have renegotiated two of the four con"
           }
         ]
       }
     },
     "23_line_pitch": {
       "source": 18.4,
-      "render": 17.5,
+      "render": 12.4,
       "ok": true
     },
     "25_invisible_text": {
@@ -87,13 +331,18 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 6,
+      "ok": false,
+      "detail": {
+        "wrap": 0,
+        "line_on_line": 6,
+        "anchored": 0
+      }
     },
     "27_text_off_page": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 2,
+      "ok": false
     },
     "28_clipped_at_edge": {
       "source": 0,
@@ -122,7 +371,7 @@
     },
     "34c_span_weight_match": {
       "source": 100,
-      "render": 100,
+      "render": 98,
       "ok": true
     },
     "35_rotation": {
@@ -292,5 +541,5 @@
   },
   "document": "report-2col-table-spanning-both-columns",
   "source_file": "/scratch/work/p2w/corpus/report-2col-table-spanning-both-columns.pdf",
-  "render_file": "/scratch/tmp/lo-one-w30tshn8/report-2col-table-spanning-both-columns.pdf"
+  "render_file": "/scratch/tmp/lo-one-jkkpkvkz/report-2col-table-spanning-both-columns.pdf"
 }

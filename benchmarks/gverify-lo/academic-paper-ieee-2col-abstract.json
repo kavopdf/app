@@ -1,11 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/academic-paper-ieee-2col-abstract.pdf",
-  "render": "/scratch/tmp/lo-one-fsyf44tv/academic-paper-ieee-2col-abstract.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-crnv1ob9/academic-paper-ieee-2col-abstract.pdf",
+  "passed": 45,
   "total": 47,
-  "failed": [],
-  "engine": "08755fe5a1d35dd9",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "26_text_overlap"
+  ],
+  "engine": "c2fefda5ae0065bf",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 2,
@@ -49,17 +52,270 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 2.0,
+        "med_dy": -0.1,
+        "worst_dy": 305.1,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          1
+        ],
         "runs_matched": 133,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 2,
+            "runs": 63,
+            "n_out": 63,
+            "budget": 4,
+            "every_run_out": true,
+            "worst_pt": 305.1,
+            "worst_over_tolerance": 108.96
+          }
+        ],
+        "n_out": 63,
+        "out_runs": [
+          {
+            "abs_pt": 305.1,
+            "dy": -305.1,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 101.12,
+            "dy": -101.12,
+            "size": 7.4,
+            "text": "TR-2023-04, Document Engineering Group, "
+          },
+          {
+            "abs_pt": 92.22,
+            "dy": -92.22,
+            "size": 7.4,
+            "text": "[6] P. Nair, \"Line-level reordering for "
+          },
+          {
+            "abs_pt": 80.32,
+            "dy": -80.32,
+            "size": 7.4,
+            "text": "2002, pp. 188\u2013199."
+          },
+          {
+            "abs_pt": 71.42,
+            "dy": -71.42,
+            "size": 7.4,
+            "text": "[5] T. Breuel, \"Two geometric algorithms"
+          },
+          {
+            "abs_pt": 59.52,
+            "dy": -59.52,
+            "size": 7.4,
+            "text": "in Proc. ACL, 2021, pp. 88\u201397."
+          },
+          {
+            "abs_pt": 50.62,
+            "dy": -50.62,
+            "size": 7.4,
+            "text": "Mixed / other"
+          },
+          {
+            "abs_pt": 50.62,
+            "dy": -50.62,
+            "size": 7.4,
+            "text": "55"
+          },
+          {
+            "abs_pt": 50.62,
+            "dy": -50.62,
+            "size": 7.4,
+            "text": "88.2"
+          },
+          {
+            "abs_pt": 50.62,
+            "dy": -50.62,
+            "size": 7.4,
+            "text": "95.0"
+          },
+          {
+            "abs_pt": 50.62,
+            "dy": -50.62,
+            "size": 8.9,
+            "text": "Treating the page as bands rather than c"
+          },
+          {
+            "abs_pt": 50.62,
+            "dy": -50.62,
+            "size": 8.9,
+            "text": "exception to it. The remaining errors ar"
+          },
+          {
+            "abs_pt": 50.62,
+            "dy": -50.62,
+            "size": 8.9,
+            "text": "where the band boundary itself is ambigu"
+          },
+          {
+            "abs_pt": 50.62,
+            "dy": -50.62,
+            "size": 8.9,
+            "text": "cases we intend to address next."
+          },
+          {
+            "abs_pt": 50.62,
+            "dy": -50.62,
+            "size": 9.2,
+            "text": "References"
+          },
+          {
+            "abs_pt": 50.62,
+            "dy": -50.62,
+            "size": 7.4,
+            "text": "[2] A. Antonacopoulos et al., \"ICDAR2017"
+          },
+          {
+            "abs_pt": 50.62,
+            "dy": -50.62,
+            "size": 7.4,
+            "text": "documents with complex layouts,\" in Proc"
+          },
+          {
+            "abs_pt": 50.62,
+            "dy": -50.62,
+            "size": 7.4,
+            "text": "scanned periodicals,\" Int. J. Document A"
+          },
+          {
+            "abs_pt": 50.62,
+            "dy": -50.62,
+            "size": 7.4,
+            "text": "[4] M. Hasan and R. Ghosh, \"Reading orde"
+          },
+          {
+            "abs_pt": 50.62,
+            "dy": -50.62,
+            "size": 9.2,
+            "text": "IV. Conclusion"
+          },
+          {
+            "abs_pt": 50.62,
+            "dy": -50.62,
+            "size": 8.9,
+            "text": "spanning-element case a consequence of t"
+          },
+          {
+            "abs_pt": 50.62,
+            "dy": -50.62,
+            "size": 7.4,
+            "text": "[1] B. Lovegrove and D. Brailsford, \"A m"
+          },
+          {
+            "abs_pt": 50.62,
+            "dy": -50.62,
+            "size": 7.4,
+            "text": "reading order,\" in Proc. ACM Symp. Docum"
+          },
+          {
+            "abs_pt": 50.62,
+            "dy": -50.62,
+            "size": 7.4,
+            "text": "[3] S. Ray and P. Nair, \"Geometric heuri"
+          },
+          {
+            "abs_pt": 50.62,
+            "dy": -50.62,
+            "size": 7.4,
+            "text": "112\u2013121."
+          },
+          {
+            "abs_pt": 50.62,
+            "dy": -50.62,
+            "size": 7.4,
+            "text": "2020."
+          },
+          {
+            "abs_pt": 50.12,
+            "dy": -50.12,
+            "size": 7.4,
+            "text": "Three-column"
+          },
+          {
+            "abs_pt": 50.12,
+            "dy": -50.12,
+            "size": 7.4,
+            "text": "26"
+          },
+          {
+            "abs_pt": 50.12,
+            "dy": -50.12,
+            "size": 7.4,
+            "text": "74.9"
+          },
+          {
+            "abs_pt": 50.12,
+            "dy": -50.12,
+            "size": 7.4,
+            "text": "93.1"
+          },
+          {
+            "abs_pt": 49.62,
+            "dy": -49.62,
+            "size": 7.4,
+            "text": "Two-column, two spans"
+          },
+          {
+            "abs_pt": 49.62,
+            "dy": -49.62,
+            "size": 7.4,
+            "text": "11"
+          },
+          {
+            "abs_pt": 49.62,
+            "dy": -49.62,
+            "size": 7.4,
+            "text": "63.0"
+          },
+          {
+            "abs_pt": 49.62,
+            "dy": -49.62,
+            "size": 7.4,
+            "text": "91.6"
+          },
+          {
+            "abs_pt": 49.12,
+            "dy": -49.12,
+            "size": 7.4,
+            "text": "Two-column, one span"
+          },
+          {
+            "abs_pt": 49.12,
+            "dy": -49.12,
+            "size": 7.4,
+            "text": "39"
+          },
+          {
+            "abs_pt": 49.12,
+            "dy": -49.12,
+            "size": 7.4,
+            "text": "71.4"
+          },
+          {
+            "abs_pt": 49.12,
+            "dy": -49.12,
+            "size": 7.4,
+            "text": "94.2"
+          },
+          {
+            "abs_pt": 48.62,
+            "dy": -48.62,
+            "size": 8.9,
+            "text": "positive rate under three per cent on ou"
+          },
+          {
+            "abs_pt": 48.62,
+            "dy": -48.62,
+            "size": 7.2,
+            "text": "KULKARNI et al.: TEXT LINE ORDERING IN M"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -74,8 +330,13 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 6,
+      "ok": false,
+      "detail": {
+        "wrap": 0,
+        "line_on_line": 0,
+        "anchored": 6
+      }
     },
     "27_text_off_page": {
       "source": 0,
@@ -119,7 +380,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 1,
       "ok": true
     },
     "37_super_subscript": {
@@ -279,5 +540,5 @@
   },
   "document": "academic-paper-ieee-2col-abstract",
   "source_file": "/scratch/work/p2w/corpus/academic-paper-ieee-2col-abstract.pdf",
-  "render_file": "/scratch/tmp/lo-one-fsyf44tv/academic-paper-ieee-2col-abstract.pdf"
+  "render_file": "/scratch/tmp/lo-one-crnv1ob9/academic-paper-ieee-2col-abstract.pdf"
 }

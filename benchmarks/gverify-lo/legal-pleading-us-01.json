@@ -1,11 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/legal-pleading-us-01.pdf",
-  "render": "/scratch/tmp/lo-one-9_zaoqv2/legal-pleading-us-01.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-lzq5fm_4/legal-pleading-us-01.pdf",
+  "passed": 40,
   "total": 42,
-  "failed": [],
-  "engine": "08755fe5a1d35dd9",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "44_header_footer"
+  ],
+  "engine": "c2fefda5ae0065bf",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 2,
@@ -49,17 +52,186 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 0.7,
+        "worst_dy": 14.2,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 112,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 56,
+            "n_out": 26,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 14.2,
+            "worst_over_tolerance": 4.06
+          }
+        ],
+        "n_out": 26,
+        "out_runs": [
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 10.0,
+            "text": "17"
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 10.0,
+            "text": "18"
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 10.0,
+            "text": "19"
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 10.0,
+            "text": "20"
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 12.0,
+            "text": "counsel, and for her causes of action ag"
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 12.0,
+            "text": "MANAGEMENT, INC. and DOES 1 through 20, "
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 12.0,
+            "text": "GENERAL ALLEGATIONS"
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 12.0,
+            "text": "1. Plaintiff MARIA DELGADO is, and at al"
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 10.0,
+            "text": "16"
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 12.0,
+            "text": "COMES NOW Plaintiff MARIA DELGADO, by an"
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 10.0,
+            "text": "21"
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 10.0,
+            "text": "22"
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 10.0,
+            "text": "23"
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 10.0,
+            "text": "24"
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 10.0,
+            "text": "25"
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 10.0,
+            "text": "26"
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 10.0,
+            "text": "27"
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 10.0,
+            "text": "28"
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 12.0,
+            "text": "residing in the County of Los Angeles, S"
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 12.0,
+            "text": "residential premises located at 1428 Wes"
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 12.0,
+            "text": "California 90026 (the \"Premises\")."
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 12.0,
+            "text": "2. Defendant NORTHGATE PROPERTY MANAGEME"
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 12.0,
+            "text": "relevant hereto was, a corporation organ"
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 12.0,
+            "text": "California, with its principal place of "
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 12.0,
+            "text": "manages, operates and controls the Premi"
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": -14.2,
+            "size": 12.0,
+            "text": "3. The true names and capacities of Defe"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -157,8 +329,8 @@
     },
     "44_header_footer": {
       "source": 4,
-      "render": 4,
-      "ok": true
+      "render": 3,
+      "ok": false
     },
     "45_char_accuracy": {
       "source": 100,
@@ -254,5 +426,5 @@
   },
   "document": "legal-pleading-us-01",
   "source_file": "/scratch/work/p2w/corpus/legal-pleading-us-01.pdf",
-  "render_file": "/scratch/tmp/lo-one-9_zaoqv2/legal-pleading-us-01.pdf"
+  "render_file": "/scratch/tmp/lo-one-lzq5fm_4/legal-pleading-us-01.pdf"
 }

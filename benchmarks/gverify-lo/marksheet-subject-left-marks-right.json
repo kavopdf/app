@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/marksheet-subject-left-marks-right.pdf",
-  "render": "/scratch/tmp/lo-one-9q3nie6m/marksheet-subject-left-marks-right.pdf",
+  "render": "/scratch/tmp/lo-one-mtc11m51/marksheet-subject-left-marks-right.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "08755fe5a1d35dd9",
+  "engine": "c2fefda5ae0065bf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": -3.5,
-        "worst_dy": 5.6,
+        "worst_dy": 60.3,
         "med_dx": 0.6,
         "bad_pages": [
           0
@@ -68,12 +68,24 @@
             "n_out": 67,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 5.55,
-            "worst_over_tolerance": 2.21
+            "worst_pt": 60.3,
+            "worst_over_tolerance": 26.1
           }
         ],
         "n_out": 67,
         "out_runs": [
+          {
+            "abs_pt": 60.3,
+            "dy": -60.3,
+            "size": 6.6,
+            "text": "This marksheet is issued provisionally a"
+          },
+          {
+            "abs_pt": 60.3,
+            "dy": -60.3,
+            "size": 6.6,
+            "text": "Page 1 of 1"
+          },
           {
             "abs_pt": 5.55,
             "dy": -5.55,
@@ -187,18 +199,6 @@
             "dy": -5.15,
             "size": 6.8,
             "text": "A candidate must obtain a minimum of 40 "
-          },
-          {
-            "abs_pt": 5.1,
-            "dy": -5.1,
-            "size": 6.6,
-            "text": "This marksheet is issued provisionally a"
-          },
-          {
-            "abs_pt": 5.1,
-            "dy": -5.1,
-            "size": 6.6,
-            "text": "Page 1 of 1"
           },
           {
             "abs_pt": 5.05,
@@ -534,5 +534,5 @@
   },
   "document": "marksheet-subject-left-marks-right",
   "source_file": "/scratch/work/p2w/corpus/marksheet-subject-left-marks-right.pdf",
-  "render_file": "/scratch/tmp/lo-one-9q3nie6m/marksheet-subject-left-marks-right.pdf"
+  "render_file": "/scratch/tmp/lo-one-mtc11m51/marksheet-subject-left-marks-right.pdf"
 }

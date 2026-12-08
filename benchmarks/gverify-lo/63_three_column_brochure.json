@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/63_three_column_brochure.pdf",
-  "render": "/scratch/tmp/lo-one-m7s4wsa0/63_three_column_brochure.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-ku1nphax/63_three_column_brochure.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "08755fe5a1d35dd9",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "c2fefda5ae0065bf",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +51,270 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": -0.0,
-        "worst_dy": 0.2,
+        "med_dy": -31.5,
+        "worst_dy": 31.7,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 45,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 45,
+            "n_out": 41,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 31.68,
+            "worst_over_tolerance": 11.25
+          }
+        ],
+        "n_out": 41,
+        "out_runs": [
+          {
+            "abs_pt": 31.68,
+            "dy": -31.68,
+            "size": 9.0,
+            "text": "and by the native ficus, planted at a sp"
+          },
+          {
+            "abs_pt": 31.68,
+            "dy": -31.68,
+            "size": 9.0,
+            "text": "estate and graded into three screens."
+          },
+          {
+            "abs_pt": 31.68,
+            "dy": -31.68,
+            "size": 9.0,
+            "text": "every consignment."
+          },
+          {
+            "abs_pt": 31.65,
+            "dy": -31.65,
+            "size": 9.0,
+            "text": "robusta at the lower elevation. Shade is"
+          },
+          {
+            "abs_pt": 31.65,
+            "dy": -31.65,
+            "size": 9.0,
+            "text": "beds for eleven days. The cured parchmen"
+          },
+          {
+            "abs_pt": 31.65,
+            "dy": -31.65,
+            "size": 9.0,
+            "text": "free of charge on request, and cupping n"
+          },
+          {
+            "abs_pt": 31.62,
+            "dy": -31.62,
+            "size": 9.0,
+            "text": "of which 61 hectares are in full bearing"
+          },
+          {
+            "abs_pt": 31.62,
+            "dy": -31.62,
+            "size": 9.0,
+            "text": "in tiled tanks, washed in clean spring w"
+          },
+          {
+            "abs_pt": 31.62,
+            "dy": -31.62,
+            "size": 9.0,
+            "text": "handling charge of Rs. 1,200 per lot. Sa"
+          },
+          {
+            "abs_pt": 31.59,
+            "dy": -31.59,
+            "size": 9.0,
+            "text": "1,280 metres. The estate comprises 84 he"
+          },
+          {
+            "abs_pt": 31.59,
+            "dy": -31.59,
+            "size": 9.0,
+            "text": "was pulped on the same day and fermented"
+          },
+          {
+            "abs_pt": 31.59,
+            "dy": -31.59,
+            "size": 9.0,
+            "text": "Rs. 31,200 per bag. Lots of less than tw"
+          },
+          {
+            "abs_pt": 31.56,
+            "dy": -31.56,
+            "size": 9.0,
+            "text": "of the Baba Budan hills, at an elevation"
+          },
+          {
+            "abs_pt": 31.56,
+            "dy": -31.56,
+            "size": 9.0,
+            "text": "February, entirely by hand, in three pic"
+          },
+          {
+            "abs_pt": 31.56,
+            "dy": -31.56,
+            "size": 9.0,
+            "text": "at Rs. 34,500 per bag ex-estate. Screen "
+          },
+          {
+            "abs_pt": 31.53,
+            "dy": -31.53,
+            "size": 9.0,
+            "text": "Malnad Estates was established in 1924 o"
+          },
+          {
+            "abs_pt": 31.53,
+            "dy": -31.53,
+            "size": 9.0,
+            "text": "The 2024-25 crop was harvested between D"
+          },
+          {
+            "abs_pt": 31.53,
+            "dy": -31.53,
+            "size": 9.0,
+            "text": "We offer washed arabica, screen 17 and a"
+          },
+          {
+            "abs_pt": 31.51,
+            "dy": -31.51,
+            "size": 9.0,
+            "text": "THE ESTATE"
+          },
+          {
+            "abs_pt": 31.51,
+            "dy": -31.51,
+            "size": 9.0,
+            "text": "THE CROP"
+          },
+          {
+            "abs_pt": 31.51,
+            "dy": -31.51,
+            "size": 9.0,
+            "text": "THE OFFER"
+          },
+          {
+            "abs_pt": 31.51,
+            "dy": -31.51,
+            "size": 8.5,
+            "text": "Bearing area: 61 ha"
+          },
+          {
+            "abs_pt": 31.51,
+            "dy": -31.51,
+            "size": 8.5,
+            "text": "Elevation: 1,050 to 1,280 m"
+          },
+          {
+            "abs_pt": 31.51,
+            "dy": -31.51,
+            "size": 8.5,
+            "text": "Annual rainfall: 1,840 mm"
+          },
+          {
+            "abs_pt": 31.51,
+            "dy": -31.51,
+            "size": 8.5,
+            "text": "Certification: Rainforest Alliance"
+          },
+          {
+            "abs_pt": 31.51,
+            "dy": -31.51,
+            "size": 8.5,
+            "text": "Acidity: citric, medium high"
+          },
+          {
+            "abs_pt": 31.51,
+            "dy": -31.51,
+            "size": 8.5,
+            "text": "Body: round, syrupy"
+          },
+          {
+            "abs_pt": 31.51,
+            "dy": -31.51,
+            "size": 8.5,
+            "text": "Finish: long, clean"
+          },
+          {
+            "abs_pt": 31.51,
+            "dy": -31.51,
+            "size": 8.5,
+            "text": "Score: 84.5 (SCA, February 2025)"
+          },
+          {
+            "abs_pt": 31.51,
+            "dy": -31.51,
+            "size": 8.5,
+            "text": "Call 08173 244 471 (10 AM to 5 PM)"
+          },
+          {
+            "abs_pt": 31.51,
+            "dy": -31.51,
+            "size": 8.5,
+            "text": "Advance payment by NEFT"
+          },
+          {
+            "abs_pt": 31.51,
+            "dy": -31.51,
+            "size": 8.5,
+            "text": "Dispatch within seven working days"
+          },
+          {
+            "abs_pt": 31.51,
+            "dy": -31.51,
+            "size": 8.5,
+            "text": "GST extra at 5 per cent"
+          },
+          {
+            "abs_pt": 31.51,
+            "dy": -31.51,
+            "size": 8.0,
+            "text": "Malnad Estates Private Limited  \u2022  Sakle"
+          },
+          {
+            "abs_pt": 31.51,
+            "dy": -31.51,
+            "size": 8.0,
+            "text": "Three columns on a landscape page"
+          },
+          {
+            "abs_pt": 31.51,
+            "dy": -31.51,
+            "size": 8.5,
+            "text": "Estate at a glance"
+          },
+          {
+            "abs_pt": 31.51,
+            "dy": -31.51,
+            "size": 8.5,
+            "text": "Area under arabica: 84 ha"
+          },
+          {
+            "abs_pt": 31.51,
+            "dy": -31.51,
+            "size": 8.5,
+            "text": "Cupping profile"
+          },
+          {
+            "abs_pt": 31.51,
+            "dy": -31.51,
+            "size": 8.5,
+            "text": "Aroma: black currant, cocoa nib"
+          },
+          {
+            "abs_pt": 31.51,
+            "dy": -31.51,
+            "size": 8.5,
+            "text": "How to order"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -119,7 +374,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 3,
       "ok": true
     },
     "37_super_subscript": {
@@ -254,5 +509,5 @@
   },
   "document": "63_three_column_brochure",
   "source_file": "/scratch/work/p2w/corpus/63_three_column_brochure.pdf",
-  "render_file": "/scratch/tmp/lo-one-m7s4wsa0/63_three_column_brochure.pdf"
+  "render_file": "/scratch/tmp/lo-one-ku1nphax/63_three_column_brochure.pdf"
 }

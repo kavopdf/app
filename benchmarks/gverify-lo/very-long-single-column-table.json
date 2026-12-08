@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/very-long-single-column-table.pdf",
-  "render": "/scratch/tmp/lo-one-n4gou3k0/very-long-single-column-table.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-gtjh9ush/very-long-single-column-table.pdf",
+  "passed": 46,
   "total": 47,
-  "failed": [],
-  "engine": "08755fe5a1d35dd9",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "c2fefda5ae0065bf",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 3,
@@ -49,17 +51,290 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 3,
+      "ok": false,
       "detail": {
-        "med_dy": 0.3,
-        "worst_dy": 1.5,
+        "med_dy": -4.3,
+        "worst_dy": 39.0,
         "med_dx": 0.6,
-        "bad_pages": [],
+        "bad_pages": [
+          0,
+          1,
+          2
+        ],
         "runs_matched": 513,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 181,
+            "n_out": 181,
+            "budget": 10,
+            "every_run_out": true,
+            "worst_pt": 38.97,
+            "worst_over_tolerance": 17.4
+          },
+          {
+            "page": 2,
+            "runs": 181,
+            "n_out": 181,
+            "budget": 10,
+            "every_run_out": true,
+            "worst_pt": 38.97,
+            "worst_over_tolerance": 17.4
+          },
+          {
+            "page": 3,
+            "runs": 151,
+            "n_out": 2,
+            "budget": 8,
+            "every_run_out": false,
+            "worst_pt": 35.47,
+            "worst_over_tolerance": 15.83
+          }
+        ],
+        "n_out": 364,
+        "out_runs": [
+          {
+            "abs_pt": 38.97,
+            "dy": -38.97,
+            "size": 6.4,
+            "text": "Attendance register, September 2026  \u00b7  "
+          },
+          {
+            "abs_pt": 38.97,
+            "dy": -38.97,
+            "size": 6.4,
+            "text": "Page 1 of 3"
+          },
+          {
+            "abs_pt": 38.97,
+            "dy": -38.97,
+            "size": 6.4,
+            "text": "Attendance register, September 2026  \u00b7  "
+          },
+          {
+            "abs_pt": 38.97,
+            "dy": -38.97,
+            "size": 6.4,
+            "text": "Page 2 of 3"
+          },
+          {
+            "abs_pt": 35.47,
+            "dy": -35.47,
+            "size": 6.4,
+            "text": "Attendance register, September 2026  \u00b7  "
+          },
+          {
+            "abs_pt": 35.47,
+            "dy": -35.47,
+            "size": 6.4,
+            "text": "Page 3 of 3"
+          },
+          {
+            "abs_pt": 6.32,
+            "dy": -6.32,
+            "size": 7.4,
+            "text": "34"
+          },
+          {
+            "abs_pt": 6.32,
+            "dy": -6.32,
+            "size": 7.4,
+            "text": "PRIYA DESHMUKH  (NPI-2033)"
+          },
+          {
+            "abs_pt": 6.32,
+            "dy": -6.32,
+            "size": 7.4,
+            "text": "26"
+          },
+          {
+            "abs_pt": 6.32,
+            "dy": -6.32,
+            "size": 7.4,
+            "text": "0"
+          },
+          {
+            "abs_pt": 6.32,
+            "dy": -6.32,
+            "size": 7.4,
+            "text": "Full attendance"
+          },
+          {
+            "abs_pt": 6.32,
+            "dy": -6.32,
+            "size": 6.8,
+            "text": "One row per employee per month. The tabl"
+          },
+          {
+            "abs_pt": 6.32,
+            "dy": -6.32,
+            "size": 7.4,
+            "text": "68"
+          },
+          {
+            "abs_pt": 6.32,
+            "dy": -6.32,
+            "size": 7.4,
+            "text": "SHRADDHA JOSHI  (NPI-2067)"
+          },
+          {
+            "abs_pt": 6.32,
+            "dy": -6.32,
+            "size": 7.4,
+            "text": "22"
+          },
+          {
+            "abs_pt": 6.32,
+            "dy": -6.32,
+            "size": 7.4,
+            "text": "4"
+          },
+          {
+            "abs_pt": 6.32,
+            "dy": -6.32,
+            "size": 7.4,
+            "text": "Leave"
+          },
+          {
+            "abs_pt": 6.32,
+            "dy": -6.32,
+            "size": 6.8,
+            "text": "One row per employee per month. The tabl"
+          },
+          {
+            "abs_pt": 6.02,
+            "dy": -6.02,
+            "size": 7.4,
+            "text": "32"
+          },
+          {
+            "abs_pt": 6.02,
+            "dy": -6.02,
+            "size": 7.4,
+            "text": "SHRADDHA JOSHI  (NPI-2031)"
+          },
+          {
+            "abs_pt": 6.02,
+            "dy": -6.02,
+            "size": 7.4,
+            "text": "26"
+          },
+          {
+            "abs_pt": 6.02,
+            "dy": -6.02,
+            "size": 7.4,
+            "text": "0"
+          },
+          {
+            "abs_pt": 6.02,
+            "dy": -6.02,
+            "size": 7.4,
+            "text": "Full attendance"
+          },
+          {
+            "abs_pt": 6.02,
+            "dy": -6.02,
+            "size": 7.4,
+            "text": "66"
+          },
+          {
+            "abs_pt": 6.02,
+            "dy": -6.02,
+            "size": 7.4,
+            "text": "ANITA KALE  (NPI-2065)"
+          },
+          {
+            "abs_pt": 6.02,
+            "dy": -6.02,
+            "size": 7.4,
+            "text": "26"
+          },
+          {
+            "abs_pt": 6.02,
+            "dy": -6.02,
+            "size": 7.4,
+            "text": "0"
+          },
+          {
+            "abs_pt": 6.02,
+            "dy": -6.02,
+            "size": 7.4,
+            "text": "Full attendance"
+          },
+          {
+            "abs_pt": 6.02,
+            "dy": -6.02,
+            "size": 7.4,
+            "text": "33"
+          },
+          {
+            "abs_pt": 6.02,
+            "dy": -6.02,
+            "size": 7.4,
+            "text": "SANTOSH WAGH  (NPI-2032)"
+          },
+          {
+            "abs_pt": 6.02,
+            "dy": -6.02,
+            "size": 7.4,
+            "text": "23"
+          },
+          {
+            "abs_pt": 6.02,
+            "dy": -6.02,
+            "size": 7.4,
+            "text": "3"
+          },
+          {
+            "abs_pt": 6.02,
+            "dy": -6.02,
+            "size": 7.4,
+            "text": "Leave"
+          },
+          {
+            "abs_pt": 6.02,
+            "dy": -6.02,
+            "size": 7.4,
+            "text": "67"
+          },
+          {
+            "abs_pt": 6.02,
+            "dy": -6.02,
+            "size": 7.4,
+            "text": "DATTATRAY GHOLAP  (NPI-2066)"
+          },
+          {
+            "abs_pt": 6.02,
+            "dy": -6.02,
+            "size": 7.4,
+            "text": "25"
+          },
+          {
+            "abs_pt": 6.02,
+            "dy": -6.02,
+            "size": 7.4,
+            "text": "1"
+          },
+          {
+            "abs_pt": 6.02,
+            "dy": -6.02,
+            "size": 7.4,
+            "text": "Leave"
+          },
+          {
+            "abs_pt": 5.82,
+            "dy": -5.82,
+            "size": 7.4,
+            "text": "31"
+          },
+          {
+            "abs_pt": 5.82,
+            "dy": -5.82,
+            "size": 7.4,
+            "text": "DATTATRAY GHOLAP  (NPI-2030)"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -279,5 +554,5 @@
   },
   "document": "very-long-single-column-table",
   "source_file": "/scratch/work/p2w/corpus/very-long-single-column-table.pdf",
-  "render_file": "/scratch/tmp/lo-one-n4gou3k0/very-long-single-column-table.pdf"
+  "render_file": "/scratch/tmp/lo-one-gtjh9ush/very-long-single-column-table.pdf"
 }

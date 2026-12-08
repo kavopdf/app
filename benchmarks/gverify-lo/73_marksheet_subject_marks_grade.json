@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/73_marksheet_subject_marks_grade.pdf",
-  "render": "/scratch/tmp/lo-one-vspqa3ha/73_marksheet_subject_marks_grade.pdf",
+  "render": "/scratch/tmp/lo-one-yjq2udsb/73_marksheet_subject_marks_grade.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "08755fe5a1d35dd9",
+  "engine": "c2fefda5ae0065bf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": 3.7,
-        "worst_dy": 3.7,
+        "worst_dy": 50.4,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -65,15 +65,27 @@
           {
             "page": 1,
             "runs": 64,
-            "n_out": 48,
+            "n_out": 50,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 3.71,
-            "worst_over_tolerance": 1.18
+            "worst_pt": 50.39,
+            "worst_over_tolerance": 18.0
           }
         ],
-        "n_out": 48,
+        "n_out": 50,
         "out_runs": [
+          {
+            "abs_pt": 50.39,
+            "dy": -50.39,
+            "size": 8.0,
+            "text": "KSOU  \u2022  Statement of marks  \u2022  June 202"
+          },
+          {
+            "abs_pt": 50.39,
+            "dy": -50.39,
+            "size": 8.0,
+            "text": "Page 1"
+          },
           {
             "abs_pt": 3.71,
             "dy": 3.71,
@@ -301,18 +313,6 @@
             "dy": 3.71,
             "size": 9.0,
             "text": "Business Law"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "100"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "47"
           }
         ]
       }
@@ -509,5 +509,5 @@
   },
   "document": "73_marksheet_subject_marks_grade",
   "source_file": "/scratch/work/p2w/corpus/73_marksheet_subject_marks_grade.pdf",
-  "render_file": "/scratch/tmp/lo-one-vspqa3ha/73_marksheet_subject_marks_grade.pdf"
+  "render_file": "/scratch/tmp/lo-one-yjq2udsb/73_marksheet_subject_marks_grade.pdf"
 }

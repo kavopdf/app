@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/eway-bill.pdf",
-  "render": "/scratch/tmp/lo-one-474bq297/eway-bill.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-y7qfbc26/eway-bill.pdf",
+  "passed": 46,
   "total": 47,
-  "failed": [],
-  "engine": "08755fe5a1d35dd9",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "c2fefda5ae0065bf",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +51,41 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
         "med_dy": 0.5,
-        "worst_dy": 3.6,
+        "worst_dy": 49.0,
         "med_dx": 0.6,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 129,
-        "pages": [],
-        "n_out": 0,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 129,
+            "n_out": 4,
+            "budget": 7,
+            "every_run_out": false,
+            "worst_pt": 48.97,
+            "worst_over_tolerance": 21.86
+          }
+        ],
+        "n_out": 4,
         "out_runs": [
+          {
+            "abs_pt": 48.97,
+            "dy": -48.97,
+            "size": 6.4,
+            "text": "e-Way bill 3410 2288 4471  \u00b7  generated "
+          },
+          {
+            "abs_pt": 48.97,
+            "dy": -48.97,
+            "size": 6.4,
+            "text": "Page 1 of 1"
+          },
           {
             "abs_pt": 3.59,
             "dy": 3.59,
@@ -292,5 +318,5 @@
   },
   "document": "eway-bill",
   "source_file": "/scratch/work/p2w/corpus/eway-bill.pdf",
-  "render_file": "/scratch/tmp/lo-one-474bq297/eway-bill.pdf"
+  "render_file": "/scratch/tmp/lo-one-y7qfbc26/eway-bill.pdf"
 }

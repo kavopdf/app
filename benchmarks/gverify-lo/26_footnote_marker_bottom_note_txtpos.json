@@ -1,11 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/26_footnote_marker_bottom_note_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-qmrawa76/26_footnote_marker_bottom_note_txtpos.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-mm9tr960/26_footnote_marker_bottom_note_txtpos.pdf",
+  "passed": 40,
   "total": 42,
-  "failed": [],
-  "engine": "08755fe5a1d35dd9",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "26_text_overlap"
+  ],
+  "engine": "c2fefda5ae0065bf",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,22 +52,65 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 0.1,
+        "worst_dy": 143.1,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 23,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 23,
+            "n_out": 5,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 143.09,
+            "worst_over_tolerance": 51.1
+          }
+        ],
+        "n_out": 5,
+        "out_runs": [
+          {
+            "abs_pt": 143.09,
+            "dy": -143.09,
+            "size": 8.0,
+            "text": "IJAEPS  \u2022  Volume 12, Number 3  \u2022  July "
+          },
+          {
+            "abs_pt": 143.09,
+            "dy": -143.09,
+            "size": 8.0,
+            "text": "Page 1"
+          },
+          {
+            "abs_pt": 105.59,
+            "dy": -105.59,
+            "size": 7.5,
+            "text": "   during the field work. All errors rem"
+          },
+          {
+            "abs_pt": 96.09,
+            "dy": -96.09,
+            "size": 7.5,
+            "text": "   establishment register, and to the vi"
+          },
+          {
+            "abs_pt": 86.59,
+            "dy": -86.59,
+            "size": 7.5,
+            "text": "1  The authors are grateful to the Distr"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 13.1,
-      "render": 13.2,
+      "render": 12.3,
       "ok": true
     },
     "25_invisible_text": {
@@ -74,8 +120,13 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 4,
+      "ok": false,
+      "detail": {
+        "wrap": 0,
+        "line_on_line": 4,
+        "anchored": 0
+      }
     },
     "27_text_off_page": {
       "source": 0,
@@ -254,5 +305,5 @@
   },
   "document": "26_footnote_marker_bottom_note_txtpos",
   "source_file": "/scratch/work/p2w/corpus/26_footnote_marker_bottom_note_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-qmrawa76/26_footnote_marker_bottom_note_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-mm9tr960/26_footnote_marker_bottom_note_txtpos.pdf"
 }

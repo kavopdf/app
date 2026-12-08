@@ -2,7 +2,7 @@
  "name": "600_reviewed_invoice_with_annotations",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-07T16:24:51",
+ "at": "2026-12-08T05:59:50",
  "passed": 39,
  "total": 44,
  "failed": [
@@ -275,6 +275,6 @@
    }
   ]
  },
- "engine": "08755fe5a1d35dd9",
- "checks": "410325-1796658893"
+ "engine": "c2fefda5ae0065bf",
+ "checks": "410325-1796709178"
 }

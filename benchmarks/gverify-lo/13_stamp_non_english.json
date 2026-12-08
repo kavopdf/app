@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/13_stamp_non_english.pdf",
-  "render": "/scratch/tmp/lo-one-4m3cs0gp/13_stamp_non_english.pdf",
+  "render": "/scratch/tmp/lo-one-0c3qq7ad/13_stamp_non_english.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -8,7 +8,7 @@
     "35_rotation",
     "59_shape_anchor"
   ],
-  "engine": "08755fe5a1d35dd9",
+  "engine": "c2fefda5ae0065bf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -57,7 +57,7 @@
       "ok": false,
       "detail": {
         "med_dy": 0.8,
-        "worst_dy": 4.5,
+        "worst_dy": 90.1,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -67,15 +67,27 @@
           {
             "page": 1,
             "runs": 25,
-            "n_out": 8,
+            "n_out": 10,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 4.46,
-            "worst_over_tolerance": 1.34
+            "worst_pt": 90.09,
+            "worst_over_tolerance": 32.17
           }
         ],
-        "n_out": 8,
+        "n_out": 10,
         "out_runs": [
+          {
+            "abs_pt": 90.09,
+            "dy": -90.09,
+            "size": 8.0,
+            "text": "Karnataka Translation Bureau  \u2022  Certifi"
+          },
+          {
+            "abs_pt": 90.09,
+            "dy": -90.09,
+            "size": 8.0,
+            "text": "Page 1"
+          },
           {
             "abs_pt": 4.46,
             "dy": 4.46,
@@ -319,5 +331,5 @@
   },
   "document": "13_stamp_non_english",
   "source_file": "/scratch/work/p2w/corpus/13_stamp_non_english.pdf",
-  "render_file": "/scratch/tmp/lo-one-4m3cs0gp/13_stamp_non_english.pdf"
+  "render_file": "/scratch/tmp/lo-one-0c3qq7ad/13_stamp_non_english.pdf"
 }

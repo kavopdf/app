@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/18_centred_heading_left_body_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-yasx5hqv/18_centred_heading_left_body_txtpos.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-q3nzryjy/18_centred_heading_left_body_txtpos.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "08755fe5a1d35dd9",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "c2fefda5ae0065bf",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +51,168 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": -0.1,
-        "worst_dy": 0.1,
+        "med_dy": -4.9,
+        "worst_dy": 205.0,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 23,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 23,
+            "n_out": 23,
+            "budget": 2,
+            "every_run_out": true,
+            "worst_pt": 204.99,
+            "worst_over_tolerance": 73.21
+          }
+        ],
+        "n_out": 23,
+        "out_runs": [
+          {
+            "abs_pt": 204.99,
+            "dy": -204.99,
+            "size": 8.0,
+            "text": "Notice DIC/TMK/2025-26/0447  \u2022  District"
+          },
+          {
+            "abs_pt": 204.99,
+            "dy": -204.99,
+            "size": 8.0,
+            "text": "Page 1"
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 10.0,
+            "text": "1. Shed numbers 14, 15 and 18, each meas"
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 8.5,
+            "text": "Copy to: 1. The Director, Industries and"
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 8.5,
+            "text": "2. The Deputy Commissioner, Tumakuru dis"
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 8.5,
+            "text": "3. Notice board \u2014 Office of the Tahsilda"
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 10.0,
+            "text": "2. Applications in the prescribed form a"
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 10.0,
+            "text": "3. The applicant shall deposit the earne"
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 10.0,
+            "text": "4. Allotment shall be made by draw of lo"
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 10.0,
+            "text": "5. Applications received after the last "
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 10.5,
+            "text": "Centre on payment of Rs. 200 by challan,"
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 10.0,
+            "text": "General Manager"
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 9.0,
+            "text": "District Industries Centre, Tumakuru 572"
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 9.0,
+            "text": "Notice No. DIC/TMK/2025-26/0447      Dat"
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 10.5,
+            "text": "Facilitation Council for allotment of in"
+          },
+          {
+            "abs_pt": 4.85,
+            "dy": -4.85,
+            "size": 10.5,
+            "text": "The prescribed form and the detailed ter"
+          },
+          {
+            "abs_pt": 4.85,
+            "dy": -4.85,
+            "size": 10.5,
+            "text": "Applications are invited from entreprene"
+          },
+          {
+            "abs_pt": 4.82,
+            "dy": -4.82,
+            "size": 10.5,
+            "text": "be addressed to the General Manager, Dis"
+          },
+          {
+            "abs_pt": 4.82,
+            "dy": -4.82,
+            "size": 10.5,
+            "text": "are available on a long term lease of th"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 13.0,
+            "text": "GOVERNMENT OF KARNATAKA"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 10.0,
+            "text": "DEPARTMENT OF COMMERCE AND INDUSTRIES"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "DISTRICT INDUSTRIES CENTRE, TUMAKURU"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 11.0,
+            "text": "NOTICE INVITING APPLICATIONS FOR INDUSTR"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -254,5 +407,5 @@
   },
   "document": "18_centred_heading_left_body_txtpos",
   "source_file": "/scratch/work/p2w/corpus/18_centred_heading_left_body_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-yasx5hqv/18_centred_heading_left_body_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-q3nzryjy/18_centred_heading_left_body_txtpos.pdf"
 }

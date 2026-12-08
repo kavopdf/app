@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/salary-slip-corporate.pdf",
-  "render": "/scratch/tmp/lo-one-dw4vcuvj/salary-slip-corporate.pdf",
+  "render": "/scratch/tmp/lo-one-rkw1v01m/salary-slip-corporate.pdf",
   "passed": 44,
   "total": 47,
   "failed": [
@@ -8,7 +8,7 @@
     "53_embedded_faces",
     "59_shape_anchor"
   ],
-  "engine": "08755fe5a1d35dd9",
+  "engine": "c2fefda5ae0065bf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -57,7 +57,7 @@
       "ok": false,
       "detail": {
         "med_dy": -1.9,
-        "worst_dy": 3.8,
+        "worst_dy": 78.5,
         "med_dx": 0.5,
         "bad_pages": [
           0
@@ -70,21 +70,21 @@
             "n_out": 67,
             "budget": 8,
             "every_run_out": false,
-            "worst_pt": 3.77,
-            "worst_over_tolerance": 1.68
+            "worst_pt": 78.47,
+            "worst_over_tolerance": 35.03
           }
         ],
         "n_out": 67,
         "out_runs": [
           {
-            "abs_pt": 3.77,
-            "dy": -3.77,
+            "abs_pt": 78.47,
+            "dy": -78.47,
             "size": 6.4,
             "text": "Meridian Textiles Ltd.  \u00b7  Salary slip O"
           },
           {
-            "abs_pt": 3.77,
-            "dy": -3.77,
+            "abs_pt": 78.47,
+            "dy": -78.47,
             "size": 6.4,
             "text": "Page 1 of 1"
           },
@@ -536,5 +536,5 @@
   },
   "document": "salary-slip-corporate",
   "source_file": "/scratch/work/p2w/corpus/salary-slip-corporate.pdf",
-  "render_file": "/scratch/tmp/lo-one-dw4vcuvj/salary-slip-corporate.pdf"
+  "render_file": "/scratch/tmp/lo-one-rkw1v01m/salary-slip-corporate.pdf"
 }

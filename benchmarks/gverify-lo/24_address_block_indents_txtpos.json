@@ -1,11 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/24_address_block_indents_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-_fci_ne6/24_address_block_indents_txtpos.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-d65r2du2/24_address_block_indents_txtpos.pdf",
+  "passed": 40,
   "total": 42,
-  "failed": [],
-  "engine": "08755fe5a1d35dd9",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "26_text_overlap"
+  ],
+  "engine": "c2fefda5ae0065bf",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +52,204 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 0.2,
+        "med_dy": -29.9,
+        "worst_dy": 261.2,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 29,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 29,
+            "n_out": 29,
+            "budget": 2,
+            "every_run_out": true,
+            "worst_pt": 261.19,
+            "worst_over_tolerance": 93.28
+          }
+        ],
+        "n_out": 29,
+        "out_runs": [
+          {
+            "abs_pt": 261.19,
+            "dy": -261.19,
+            "size": 8.0,
+            "text": "Kaveri Grameena Bank  \u2022  Change of addre"
+          },
+          {
+            "abs_pt": 261.19,
+            "dy": -261.19,
+            "size": 8.0,
+            "text": "Page 1"
+          },
+          {
+            "abs_pt": 83.79,
+            "dy": -83.79,
+            "size": 9.0,
+            "text": "Mobile 98450 22188"
+          },
+          {
+            "abs_pt": 70.39,
+            "dy": -70.39,
+            "size": 9.0,
+            "text": "Account No. 0189 2210 4471"
+          },
+          {
+            "abs_pt": 56.99,
+            "dy": -56.99,
+            "size": 10.5,
+            "text": "Shanthamma Rangappa"
+          },
+          {
+            "abs_pt": 29.99,
+            "dy": -29.99,
+            "size": 9.0,
+            "text": "Enclosures: 1. Copy of Aadhaar card   2."
+          },
+          {
+            "abs_pt": 29.99,
+            "dy": -29.99,
+            "size": 10.5,
+            "text": "Thanking you,"
+          },
+          {
+            "abs_pt": 29.99,
+            "dy": -29.99,
+            "size": 10.5,
+            "text": "Yours faithfully,"
+          },
+          {
+            "abs_pt": 29.96,
+            "dy": -29.96,
+            "size": 10.5,
+            "text": "address."
+          },
+          {
+            "abs_pt": 29.95,
+            "dy": -29.95,
+            "size": 10.5,
+            "text": "Respected Sir, I wish to intimate a chan"
+          },
+          {
+            "abs_pt": 29.95,
+            "dy": -29.95,
+            "size": 10.5,
+            "text": "address is given below for updating in t"
+          },
+          {
+            "abs_pt": 29.89,
+            "dy": -29.89,
+            "size": 10.5,
+            "text": "Kunigal Branch, Near Bus Stand"
+          },
+          {
+            "abs_pt": 29.89,
+            "dy": -29.89,
+            "size": 10.5,
+            "text": "Kunigal Taluk"
+          },
+          {
+            "abs_pt": 29.89,
+            "dy": -29.89,
+            "size": 10.5,
+            "text": "Tumakuru District"
+          },
+          {
+            "abs_pt": 29.89,
+            "dy": -29.89,
+            "size": 10.5,
+            "text": "Karnataka 572 130"
+          },
+          {
+            "abs_pt": 29.89,
+            "dy": -29.89,
+            "size": 10.5,
+            "text": "Vinayaka Nagar, Behind the Post Office"
+          },
+          {
+            "abs_pt": 29.89,
+            "dy": -29.89,
+            "size": 9.5,
+            "text": "NEW ADDRESS"
+          },
+          {
+            "abs_pt": 29.89,
+            "dy": -29.89,
+            "size": 10.5,
+            "text": "House No. 44, 2nd Cross"
+          },
+          {
+            "abs_pt": 29.89,
+            "dy": -29.89,
+            "size": 10.5,
+            "text": "Kunigal Town"
+          },
+          {
+            "abs_pt": 29.89,
+            "dy": -29.89,
+            "size": 10.5,
+            "text": "Tumakuru District"
+          },
+          {
+            "abs_pt": 29.89,
+            "dy": -29.89,
+            "size": 10.5,
+            "text": "Karnataka 572 130"
+          },
+          {
+            "abs_pt": 29.89,
+            "dy": -29.89,
+            "size": 12.0,
+            "text": "KAVERI GRAMEENA BANK"
+          },
+          {
+            "abs_pt": 29.89,
+            "dy": -29.89,
+            "size": 8.0,
+            "text": "Kunigal Branch, Tumakuru District 572 13"
+          },
+          {
+            "abs_pt": 29.89,
+            "dy": -29.89,
+            "size": 11.0,
+            "text": "LETTER OF INTIMATION \u2014 CHANGE OF ADDRESS"
+          },
+          {
+            "abs_pt": 29.89,
+            "dy": -29.89,
+            "size": 9.0,
+            "text": "Ref: KGB/KUN/ADDR/2025/4471"
+          },
+          {
+            "abs_pt": 29.89,
+            "dy": -29.89,
+            "size": 9.0,
+            "text": "Date: 02-09-2025"
+          },
+          {
+            "abs_pt": 29.89,
+            "dy": -29.89,
+            "size": 10.5,
+            "text": "To"
+          },
+          {
+            "abs_pt": 29.89,
+            "dy": -29.89,
+            "size": 10.5,
+            "text": "The Branch Manager"
+          },
+          {
+            "abs_pt": 29.89,
+            "dy": -29.89,
+            "size": 10.5,
+            "text": "Kaveri Grameena Bank"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -74,8 +264,13 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 4,
+      "ok": false,
+      "detail": {
+        "wrap": 0,
+        "line_on_line": 4,
+        "anchored": 0
+      }
     },
     "27_text_off_page": {
       "source": 0,
@@ -254,5 +449,5 @@
   },
   "document": "24_address_block_indents_txtpos",
   "source_file": "/scratch/work/p2w/corpus/24_address_block_indents_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-_fci_ne6/24_address_block_indents_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-d65r2du2/24_address_block_indents_txtpos.pdf"
 }

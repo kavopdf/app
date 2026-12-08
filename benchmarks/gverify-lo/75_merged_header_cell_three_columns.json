@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/75_merged_header_cell_three_columns.pdf",
-  "render": "/scratch/tmp/lo-one-hm3o_3v_/75_merged_header_cell_three_columns.pdf",
+  "render": "/scratch/tmp/lo-one-47ftw0l0/75_merged_header_cell_three_columns.pdf",
   "passed": 43,
   "total": 47,
   "failed": [
@@ -9,7 +9,7 @@
     "64_table_span_across",
     "65_table_span_down"
   ],
-  "engine": "08755fe5a1d35dd9",
+  "engine": "c2fefda5ae0065bf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -58,7 +58,7 @@
       "ok": false,
       "detail": {
         "med_dy": 6.4,
-        "worst_dy": 11.4,
+        "worst_dy": 37.4,
         "med_dx": 0.8,
         "bad_pages": [
           0
@@ -71,12 +71,24 @@
             "n_out": 46,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 11.41,
-            "worst_over_tolerance": 4.07
+            "worst_pt": 37.39,
+            "worst_over_tolerance": 13.35
           }
         ],
         "n_out": 46,
         "out_runs": [
+          {
+            "abs_pt": 37.39,
+            "dy": -37.39,
+            "size": 8.0,
+            "text": "BMTC  \u2022  Depot performance August 2025  "
+          },
+          {
+            "abs_pt": 37.39,
+            "dy": -37.39,
+            "size": 8.0,
+            "text": "Page 1"
+          },
           {
             "abs_pt": 11.41,
             "dy": 11.41,
@@ -304,18 +316,6 @@
             "dy": 5.31,
             "size": 8.5,
             "text": "The header cell marked SCHEDULED spans t"
-          },
-          {
-            "abs_pt": 5.31,
-            "dy": 5.31,
-            "size": 9.0,
-            "text": "Chief Traffic Manager"
-          },
-          {
-            "abs_pt": 5.31,
-            "dy": 5.31,
-            "size": 8.5,
-            "text": "are merged vertically across the two hea"
           }
         ]
       }
@@ -537,5 +537,5 @@
   },
   "document": "75_merged_header_cell_three_columns",
   "source_file": "/scratch/work/p2w/corpus/75_merged_header_cell_three_columns.pdf",
-  "render_file": "/scratch/tmp/lo-one-hm3o_3v_/75_merged_header_cell_three_columns.pdf"
+  "render_file": "/scratch/tmp/lo-one-47ftw0l0/75_merged_header_cell_three_columns.pdf"
 }

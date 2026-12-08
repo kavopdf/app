@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/381_incident_report_timeline.pdf",
-  "render": "/scratch/tmp/lo-one-8xqb5t4n/381_incident_report_timeline.pdf",
+  "render": "/scratch/tmp/lo-one-6c_cl5e6/381_incident_report_timeline.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "08755fe5a1d35dd9",
+  "engine": "c2fefda5ae0065bf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": -2.1,
-        "worst_dy": 4.3,
+        "worst_dy": 68.0,
         "med_dx": 0.5,
         "bad_pages": [
           0
@@ -68,15 +68,15 @@
             "n_out": 25,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 4.28,
-            "worst_over_tolerance": 1.88
+            "worst_pt": 67.98,
+            "worst_over_tolerance": 29.88
           }
         ],
         "n_out": 25,
         "out_runs": [
           {
-            "abs_pt": 4.28,
-            "dy": -4.28,
+            "abs_pt": 67.98,
+            "dy": -67.98,
             "size": 6.5,
             "text": "Distribution: Operations, Engineering, C"
           },
@@ -444,5 +444,5 @@
   },
   "document": "381_incident_report_timeline",
   "source_file": "/scratch/work/p2w/corpus/381_incident_report_timeline.pdf",
-  "render_file": "/scratch/tmp/lo-one-8xqb5t4n/381_incident_report_timeline.pdf"
+  "render_file": "/scratch/tmp/lo-one-6c_cl5e6/381_incident_report_timeline.pdf"
 }

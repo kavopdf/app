@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/303_discharge_summary.pdf",
-  "render": "/scratch/tmp/lo-one-x83p2n2q/303_discharge_summary.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-6c9d3u16/303_discharge_summary.pdf",
+  "passed": 46,
   "total": 47,
-  "failed": [],
-  "engine": "08755fe5a1d35dd9",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "c2fefda5ae0065bf",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +51,42 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 1.7,
+        "worst_dy": 75.6,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 45,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 45,
+            "n_out": 2,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 75.58,
+            "worst_over_tolerance": 30.85
+          }
+        ],
+        "n_out": 2,
+        "out_runs": [
+          {
+            "abs_pt": 75.58,
+            "dy": -75.58,
+            "size": 7.0,
+            "text": "Resident Medical Officer"
+          },
+          {
+            "abs_pt": 75.58,
+            "dy": -75.58,
+            "size": 7.0,
+            "text": "Dr. Meera Krishnan, Consultant"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -279,5 +306,5 @@
   },
   "document": "303_discharge_summary",
   "source_file": "/scratch/work/p2w/corpus/303_discharge_summary.pdf",
-  "render_file": "/scratch/tmp/lo-one-x83p2n2q/303_discharge_summary.pdf"
+  "render_file": "/scratch/tmp/lo-one-6c9d3u16/303_discharge_summary.pdf"
 }

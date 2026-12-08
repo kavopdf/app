@@ -1,12 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/question-paper-marks-right-margin.pdf",
-  "render": "/scratch/tmp/lo-one-3725un0x/question-paper-marks-right-margin.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-lovivovy/question-paper-marks-right-margin.pdf",
+  "passed": 40,
   "total": 42,
   "failed": [
+    "18_displacement",
     "60_text_column_right_edge"
   ],
-  "engine": "08755fe5a1d35dd9",
+  "engine": "c2fefda5ae0065bf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -51,17 +52,270 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 1.7,
+        "med_dy": -4.8,
+        "worst_dy": 229.6,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 65,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 65,
+            "n_out": 51,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 229.56,
+            "worst_over_tolerance": 86.3
+          }
+        ],
+        "n_out": 51,
+        "out_runs": [
+          {
+            "abs_pt": 229.56,
+            "dy": -229.56,
+            "size": 7.6,
+            "text": "*** End of question paper ***"
+          },
+          {
+            "abs_pt": 229.56,
+            "dy": -229.56,
+            "size": 7.6,
+            "text": "Total: 100 marks"
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 9.0,
+            "text": "consequences for work-in-progress invent"
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 9.0,
+            "text": "10."
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 9.0,
+            "text": "A batch of 500 components is to be produ"
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 9.0,
+            "text": "(7)"
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 9.0,
+            "text": "Calculate the total time and the time pe"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 13.0,
+            "text": "SANT TUKARAM INSTITUTE OF TECHNOLOGY, PU"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 8.0,
+            "text": "(An autonomous institute affiliated to S"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 10.0,
+            "text": "END SEMESTER EXAMINATION \u2014 NOVEMBER 2026"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 10.5,
+            "text": "B.E. (Mechanical Engineering) \u2014 Semester"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 8.4,
+            "text": "Subject: Manufacturing Technology (ME-50"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 8.4,
+            "text": "Time: 3 Hours"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 8.4,
+            "text": "Date: 18 November 2026  \u00b7  Session: 10:0"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 8.4,
+            "text": "Maximum Marks: 100"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 8.4,
+            "text": "Instructions to candidates: answer all q"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 8.4,
+            "text": "Page 1 of 2"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "2."
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "A cylindrical mild steel bar of 60 mm di"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "(12)"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "4."
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "Answer any two of the following:"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "(12)"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "(a) Compare TIG and MIG welding with res"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "(6)"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "(c) Describe the principle of resistance"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "(6)"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "5."
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "Discuss the effect of rake angle and rel"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "(10)"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "6."
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "With a neat sketch, explain the working "
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "(10)"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "control with examples."
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "7."
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "Calculate the blank size required for dr"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "(12)"
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "thick aluminium sheet. State the number "
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "1."
+          },
+          {
+            "abs_pt": 4.79,
+            "dy": -4.79,
+            "size": 9.0,
+            "text": "Define machinability. Discuss the four p"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -76,7 +330,7 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 0,
+      "render": 2,
       "ok": true
     },
     "27_text_off_page": {
@@ -256,5 +510,5 @@
   },
   "document": "question-paper-marks-right-margin",
   "source_file": "/scratch/work/p2w/corpus/question-paper-marks-right-margin.pdf",
-  "render_file": "/scratch/tmp/lo-one-3725un0x/question-paper-marks-right-margin.pdf"
+  "render_file": "/scratch/tmp/lo-one-lovivovy/question-paper-marks-right-margin.pdf"
 }

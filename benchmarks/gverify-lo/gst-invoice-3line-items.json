@@ -1,11 +1,15 @@
 {
   "source": "/scratch/work/p2w/corpus/gst-invoice-3line-items.pdf",
-  "render": "/scratch/tmp/lo-one-mketfrrf/gst-invoice-3line-items.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-9dfsf6zm/gst-invoice-3line-items.pdf",
+  "passed": 44,
   "total": 47,
-  "failed": [],
-  "engine": "08755fe5a1d35dd9",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "26_text_overlap",
+    "59_shape_anchor"
+  ],
+  "engine": "c2fefda5ae0065bf",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +53,107 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
         "med_dy": -0.1,
-        "worst_dy": 3.6,
+        "worst_dy": 109.3,
         "med_dx": 0.5,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 106,
-        "pages": [],
-        "n_out": 0,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 106,
+            "n_out": 16,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 109.27,
+            "worst_over_tolerance": 48.78
+          }
+        ],
+        "n_out": 16,
         "out_runs": [
+          {
+            "abs_pt": 109.27,
+            "dy": -109.27,
+            "size": 6.4,
+            "text": "Sunrise Industrial Fasteners Pvt. Ltd.  "
+          },
+          {
+            "abs_pt": 109.27,
+            "dy": -109.27,
+            "size": 6.4,
+            "text": "Page 1 of 1"
+          },
+          {
+            "abs_pt": 32.42,
+            "dy": -32.42,
+            "size": 6.8,
+            "text": "Authorised signatory"
+          },
+          {
+            "abs_pt": 23.92,
+            "dy": -23.92,
+            "size": 7.2,
+            "text": "R. Sharma"
+          },
+          {
+            "abs_pt": 17.12,
+            "dy": -17.12,
+            "size": 6.4,
+            "text": "BANK DETAILS"
+          },
+          {
+            "abs_pt": 17.12,
+            "dy": -17.12,
+            "size": 7.2,
+            "text": "Bank: HDFC Bank, Sector 44, Gurugram"
+          },
+          {
+            "abs_pt": 17.12,
+            "dy": -17.12,
+            "size": 7.2,
+            "text": "A/c no. 50200041234567  \u00b7  IFSC HDFC0000"
+          },
+          {
+            "abs_pt": 17.12,
+            "dy": -17.12,
+            "size": 7.2,
+            "text": "Branch: Gurugram  \u00b7  MICR 110240011"
+          },
+          {
+            "abs_pt": 17.12,
+            "dy": -17.12,
+            "size": 6.4,
+            "text": "Declaration"
+          },
+          {
+            "abs_pt": 17.12,
+            "dy": -17.12,
+            "size": 6.8,
+            "text": "We declare that this invoice shows the a"
+          },
+          {
+            "abs_pt": 17.12,
+            "dy": -17.12,
+            "size": 7.0,
+            "text": "For Sunrise Industrial Fasteners Pvt. Lt"
+          },
+          {
+            "abs_pt": 17.12,
+            "dy": -17.12,
+            "size": 7.2,
+            "text": "Payment terms: 30 days from invoice date"
+          },
+          {
+            "abs_pt": 16.92,
+            "dy": -16.92,
+            "size": 6.8,
+            "text": "goods described and that all particulars"
+          },
           {
             "abs_pt": 3.62,
             "dy": 3.62,
@@ -93,8 +187,13 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 3,
+      "ok": false,
+      "detail": {
+        "wrap": 0,
+        "line_on_line": 3,
+        "anchored": 0
+      }
     },
     "27_text_off_page": {
       "source": 0,
@@ -249,8 +348,8 @@
     },
     "59_shape_anchor": {
       "source": 89,
-      "render": 86,
-      "ok": true
+      "render": 81,
+      "ok": false
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -298,5 +397,5 @@
   },
   "document": "gst-invoice-3line-items",
   "source_file": "/scratch/work/p2w/corpus/gst-invoice-3line-items.pdf",
-  "render_file": "/scratch/tmp/lo-one-mketfrrf/gst-invoice-3line-items.pdf"
+  "render_file": "/scratch/tmp/lo-one-9dfsf6zm/gst-invoice-3line-items.pdf"
 }

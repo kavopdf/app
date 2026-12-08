@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/79_inr_indian_digit_grouping_table.pdf",
-  "render": "/scratch/tmp/lo-one-fr3huk_u/79_inr_indian_digit_grouping_table.pdf",
+  "render": "/scratch/tmp/lo-one-763m9tk2/79_inr_indian_digit_grouping_table.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "08755fe5a1d35dd9",
+  "engine": "c2fefda5ae0065bf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,7 @@
       "ok": false,
       "detail": {
         "med_dy": 3.9,
-        "worst_dy": 4.6,
+        "worst_dy": 86.2,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -66,15 +66,27 @@
           {
             "page": 1,
             "runs": 48,
-            "n_out": 34,
+            "n_out": 36,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 4.61,
-            "worst_over_tolerance": 1.57
+            "worst_pt": 86.19,
+            "worst_over_tolerance": 30.78
           }
         ],
-        "n_out": 34,
+        "n_out": 36,
         "out_runs": [
+          {
+            "abs_pt": 86.19,
+            "dy": -86.19,
+            "size": 8.0,
+            "text": "Sri Lakshmi Fabrics  \u2022  Job work stateme"
+          },
+          {
+            "abs_pt": 86.19,
+            "dy": -86.19,
+            "size": 8.0,
+            "text": "Page 1"
+          },
           {
             "abs_pt": 4.61,
             "dy": 4.61,
@@ -474,5 +486,5 @@
   },
   "document": "79_inr_indian_digit_grouping_table",
   "source_file": "/scratch/work/p2w/corpus/79_inr_indian_digit_grouping_table.pdf",
-  "render_file": "/scratch/tmp/lo-one-fr3huk_u/79_inr_indian_digit_grouping_table.pdf"
+  "render_file": "/scratch/tmp/lo-one-763m9tk2/79_inr_indian_digit_grouping_table.pdf"
 }
