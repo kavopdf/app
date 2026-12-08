@@ -980,9 +980,10 @@
   "state": "open"
  },
  "regression:41_coloured_headings_white_bg": {
-  "attempts": 4,
-  "last_attempt": "2026-12-08T03:35Z",
-  "state": "open"
+  "attempts": 5,
+  "last_attempt": "2026-12-08T07:39Z",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing"
  },
  "regression:79_inr_indian_digit_grouping_table": {
   "attempts": 2,
