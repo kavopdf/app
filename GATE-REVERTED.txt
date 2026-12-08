@@ -1,9 +1,13 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: c515de8d gverify: 21 documents re-measured through Google; google-safe mark re-based on 08755fe5a1d35dd9
-date:   2026-12-07T17:45Z
+commit: 4d1b35e0e row1 salary-slip: the Google page overflow is real at HEAD (10/10), and the auto line box that fixes 2 of 6 costs 141 documents in the proxy - reverted
+date:   2026-12-07T23:50Z
 
   engine fingerprint : 3670c2db2bda7252
   scope of the change: docx, txt   (scope.py: both)
+  google-leg : BLIND - no Google result is newer than the engine source
+               (newest result 1.4 h older than the newest .java)
+               A PASS here covers the LibreOffice leg only. Collect the Google
+               results into benchmarks/gverify/ and re-run before believing it.
   lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
                (244 rows on other engines; RANKING.csv may describe an engine this tree does not contain)
   docx: no document got worse, and no new one joined the debt
@@ -11,12 +15,10 @@ date:   2026-12-07T17:45Z
         frozen, not forgiven: the table may pay that debt down, never up
   txt : no document worse than baseline
 
-  312_affidavit_stamp_paper: w:before-any 80 now, the mark has 53 for this document
-  66_two_col_footnotes_bottom: w:before-any 38 now, the mark has 31 for this document
-  eq-inline-01: w:before-any 42 now, the mark has 33 for this document
-  gst-invoice-horizontal-rules-only: w:before-any 38 now, the mark has 34 for this document
-  magazine-2col-pullquote-spanning: w:before-any 81 now, the mark has 44 for this document
-  policy-2col-spanning-section-heading: w:before-any 130 now, the mark has 69 for this document
+  wp:anchor                 228    14034
+  w:spacing-letter           27      406
+  w:before-after-pagebreak       23      357
+  322_mutual_fund_factsheet: w:before-any 91 now, the mark has 85 for this document
   REFUSED. This commit would land a regression or an unmeasured engine.
   There is no override. Fix the change or revert it.
 

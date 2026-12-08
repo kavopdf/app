@@ -981,8 +981,8 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:salary-slip-factory-wages": {
-  "attempts": 1,
-  "last_attempt": "2026-12-07T21:53Z",
+  "attempts": 2,
+  "last_attempt": "2026-12-07T23:50Z",
   "state": "open"
  },
  "regression:table-with-no-header-row": {
