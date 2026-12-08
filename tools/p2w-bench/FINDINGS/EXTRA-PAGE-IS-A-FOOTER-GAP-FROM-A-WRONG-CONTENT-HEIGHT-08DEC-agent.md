@@ -2149,3 +2149,60 @@ and verify on `newsletter-3col-header-footer` that the counts are `w:drawing=6, 
 
 This is the last step this file can specify. It is one function, three tests, one document, and both
 the input and the expected output are written down.
+
+## The three-test fix was built too, and it also changed nothing - reverted
+
+The previous section specified correcting all three tests in the pinning decision. Written, built
+clean (6 s), measured:
+
+```java
+float lineEm = autoFlowLines() ? AUTO_LINE_EM : LINE_FACTOR;
+float linePt = Math.max(4f, b.size * lineEm);
+top    = Math.min(top, b.y - LINE_BASE * linePt);
+bottom = Math.max(bottom, Math.max(b.bottom, b.y + (1f - LINE_BASE) * linePt));
+```
+
+```
+newsletter-3col-header-footer   pages=1  paragraphs=79
+
+before    w:drawing=8  wps:txbx=4  behindDoc=8
+fix top   w:drawing=8  wps:txbx=4  behindDoc=8
+fix all   w:drawing=8  wps:txbx=4  behindDoc=8
+target    w:drawing=6  wps:txbx=0  behindDoc=6
+```
+
+**Nothing moved, twice.** Reverted (`git checkout`, engine rebuilt, tree clean).
+
+So the pinning decision at `DocxWriter:3643` is not what turns the newsletter's header and footer lines
+into text boxes. Two attempts have now measured that out - one correcting `top`, one correcting all
+three tests - and both were reasoned from the code rather than from a trace.
+
+## What this session actually established, and what it did not
+
+Established, with numbers:
+
+```
+the lever          -Dp2w.lineRule=auto
+its value          23 of 34 refused documents go from two pages to one in Google
+its cost           the newsletter's header and footer lines become anchored wps:txbx
+its cost's price   Google rasterises wps:txbx, so those two lines stop being text
+```
+
+Not established:
+
+- which code path pins those two lines. `spacing()` is out (four sites, draws nothing). The pinning
+  test is out (two fixes, no change). What is left is `pinnedBoxes()` / `shape()` or a decision made
+  earlier than either.
+- whether the 23-of-34 ratio holds at 244.
+
+## The honest lesson, written down because this file earned it
+
+Three engine changes were built this session - the column test, the pinning `top` fix, and the pinning
+three-test fix - and all three were reverted because the measurement did not move. Every one was
+reasoned from reading the code, and every one was wrong.
+
+The two things that DID work were found the other way: `-Dp2w.lineRule=auto` was found by measuring a
+flag that already existed, and `33_sans`'s footer gap was found by bisecting a document. **Read the
+code to name a candidate; never to conclude.** The next run should trace with the document in hand -
+build it with and without the flag and diff - and not write another patch until the diff names the
+line that changed.
