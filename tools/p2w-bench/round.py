@@ -348,6 +348,35 @@ def _pending_count():
         return 0
 
 
+def _snapshot_open():
+    """How many rows the FROZEN backlog still owes, or None when there is no snapshot.
+
+    THE RELEASE GATE ASKED THE WRONG QUESTION.
+
+    `_pending_count()` returns everything pending.py lists, and that list grows every time a
+    finding is written. On 08 Dec it read 276 while the snapshot the queue itself gates on owed
+    62, so `left > 0` was true on every release and every run had to force its way out -
+    measured in RUN-LOG.md: 20:13, 20:21, 21:17 all "slot FORCED released". A gate that can
+    only be passed by --force is not a gate, and a forced release reads in the log as an
+    abnormality that nobody investigates because it happens every time.
+
+    GATE-SNAPSHOT.json exists so that work ADDED after 07 Dec cannot hold the pipeline shut;
+    pending.py and classpick.py already gate on it. This reads the same authority by running
+    snapshot.py rather than re-deriving its rule, for the same reason _pending_count runs
+    pending.py: two answers to one question is how they start to disagree.
+    """
+    try:
+        r = subprocess.run([sys.executable, os.path.join(HERE, "snapshot.py")],
+                           capture_output=True, text=True, timeout=90)
+        for line in (r.stdout or "").split("\n"):
+            m = re.search(r"(\d+) still open", line)
+            if m:
+                return int(m.group(1))
+        return None
+    except Exception:
+        return None
+
+
 def _remote_json():
     """ROUND.json as origin/main has it, or {} when it cannot be read.
 
@@ -1180,7 +1209,11 @@ def release(name, force=False):
         # the slot only came back when its beacon went stale. Measured 20 Nov: two such rows, one
         # attempt, and a finished run that could not hand the slot on.
         left = _pending_count()
-        if left > 0 and not force:
+        # THE SNAPSHOT IS WHAT THE QUEUE GATES ON, SO IT IS WHAT THE RELEASE MUST GATE ON.
+        # A run may hand the slot on once the frozen backlog is clear, even with deferred rows
+        # outstanding - those were added after the freeze and are not what this slot owes.
+        _owed = _snapshot_open()
+        if left > 0 and not force and not (_owed == 0):
             print("refused: %d item(s) still pending. The slot is not spent while work is left." % left)
             print("A run that stops here hands back a slot the scheduler will not fill for up to an")
             print("hour, and the next run pays its setup again before touching the work. Keep going:")
@@ -1189,8 +1222,15 @@ def release(name, force=False):
             print("class list is empty - release with: round.py --release-fixer --force")
             return 1
         if left > 0:
-            print("fixer: releasing after %d minute(s) with %d attempt(s), FORCED past %d pending item(s)"
-                  % (age, done, left))
+            # A FORCED RELEASE NAMES THE BACKLOG IT OWES, NOT THE LIST IT CAN SEE.
+            #
+            # This printed `left` - the whole pending list, 276 on 08 Dec - which is not what the slot
+            # owes and not a number that ever reaches zero. The frozen snapshot is the debt; the rest is
+            # work added since the freeze, and the queue itself defers it. Printing the wrong number here
+            # is how "FORCED" came to look like a fault in the log instead of a number to work down.
+            print("fixer: releasing after %d minute(s) with %d attempt(s), FORCED past %d frozen item(s) (%d in the list, %d deferred)"
+                  % (age, done, _owed if _owed is not None else left, left,
+                     max(0, left - (_owed if _owed is not None else left))))
         else:
             print("fixer: releasing after %d minute(s) with %d attempt(s), nothing pending" % (age, done))
     s["%s_started" % name] = 0
