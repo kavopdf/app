@@ -1,18 +1,10 @@
 {
+ "started": "04:21",
+ "started_ts": 1796770286.797823,
+ "ended": null,
+ "ended_ts": null,
+ "attempts": 0,
+ "kept": 0,
  "agents": [],
- "attempts": 2,
- "class": "t16_columns",
- "counted": [
-  [
-   "t16_columns",
-   3
-  ]
- ],
- "docs_improved": 3,
- "ended": "03:38",
- "ended_ts": 1796767694.736233,
- "kept": 1,
- "started": "03:10",
- "started_ts": 1796766059.1264803,
- "window_for_claim": 1796766059.1264803
+ "docs_improved": 0
 }
