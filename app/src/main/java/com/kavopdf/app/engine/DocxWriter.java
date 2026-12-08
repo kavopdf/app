@@ -3859,6 +3859,19 @@ public final class DocxWriter {
             // in the flow and is counted in zeroGapNoRoom instead.
             float prevBoxTop = flowTopPt(ctx) - ctx.flowBoxPt;
             float thisBoxBottom = first.y + (1f - LINE_BASE) * linePt;
+            // THE FOUR NUMBERS THE TWO TESTS COMPARE. Printed rather than reasoned about, because
+            // five patches written from reading this block all changed nothing. Measured 08 Dec:
+            // -Dp2w.lineRule=auto turns the newsletter header and footer rows into wps:txbx here.
+            if (System.getProperty("p2w.debugZeroGap") != null) {
+                System.err.println("ZEROGAP landY=" + String.format(java.util.Locale.ROOT, "%.2f", landY)
+                        + " y=" + String.format(java.util.Locale.ROOT, "%.2f", first.y)
+                        + " d=" + String.format(java.util.Locale.ROOT, "%.2f", landY - first.y)
+                        + " floor=" + ZERO_GAP_FLOOR_PT
+                        + " boxBottom=" + String.format(java.util.Locale.ROOT, "%.2f", thisBoxBottom)
+                        + " prevTop=" + String.format(java.util.Locale.ROOT, "%.2f", prevBoxTop)
+                        + " lineTw=" + lineTw + " linePt=" + linePt
+                        + " | " + first.text().replace('\n', ' '));
+            }
             if (landY - first.y >= ZERO_GAP_FLOOR_PT && thisBoxBottom <= prevBoxTop) {
                 ctx.zeroGapAnchored++;
                 ctx.cenAnchorRule += cols.size();

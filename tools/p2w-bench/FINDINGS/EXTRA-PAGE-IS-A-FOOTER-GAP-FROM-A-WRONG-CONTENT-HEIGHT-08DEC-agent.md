@@ -2472,3 +2472,62 @@ instrumentation  -Dp2w.debugAnchorSite stays; it is what worked
 The class is not fixed and the flag cannot land. What is better than at the start of the session: the
 lever exists and is valued at 23 of 34, the construct it costs is named, the exact call site is
 measured rather than guessed, and there is a debug flag that answers "which caller fired" in one run.
+
+## THE FOUR NUMBERS: the flow cursor runs 127 pt past the bottom of the page
+
+The print was added (`-Dp2w.debugZeroGap`) and run under both modes. Same document, same footer row:
+
+```
+EXACT  landY=796.30  y=822.05  d=-25.75  boxBottom=822.14  prevTop=795.40   lineTw=10  linePt=0.4830
+AUTO   landY=969.55  y=822.05  d=+147.50 boxBottom=822.14  prevTop=968.65   lineTw=10  linePt=0.4830
+```
+
+Read them against the two tests:
+
+```
+test 1:  landY - first.y >= ZERO_GAP_FLOOR_PT (6.0)
+         EXACT  -25.75 >= 6   FALSE  -> stays in the flow
+         AUTO  +147.50 >= 6   TRUE   -> proceeds to test 2
+test 2:  thisBoxBottom <= prevBoxTop
+         EXACT  822.14 <= 795.40  FALSE
+         AUTO   822.14 <= 968.65  TRUE   -> anchored, becomes wps:txbx
+```
+
+**`prevTop` is 968.65 under `auto` on a page 841.89 pt tall.** The flow's cursor is 126.8 pt below the
+bottom of the sheet. The page drew that line at y=822.05, inside the page; the flow thinks it is at
+969, outside it. So `landY - first.y` becomes +147 instead of -26, and a rule designed to catch a row
+that would land too low fires on a row that would land exactly right.
+
+`lineTw` and `linePt` are identical in both modes (10 and 0.4830), so the line box is not what differs.
+**What differs is `flowTopPt(ctx)` - the flow's own cursor - and it has run off the page.**
+
+That is the real defect, and it is not in the anchor rule at all. The anchor rule is behaving correctly
+on wrong input: it is told the flow is 127 pt below the sheet and it does the sensible thing.
+
+## So the question is now about `flowTopPt`, not about anchoring
+
+The rule's own comment says the anchor exists so a row "the flow cannot put on its own baseline" is
+placed where the page drew it. Here the flow cannot put it anywhere - its cursor is past the paper. So:
+
+1. Why does `flowTopPt(ctx)` reach 968.65 on an 841.89 pt page under `auto`? That is the question, and
+   it is one function.
+2. Does the same overflow happen on the other 10 documents the flag does not improve? If it does, this
+   is the whole residue of the class rather than one document's quirk.
+3. And does it explain the extra pages too? A cursor 127 pt past the bottom is what a second page is
+   made of, and `auto` fixing 23 of 34 page counts while overflowing the cursor here would mean the
+   two effects are the same mechanism seen from two sides.
+
+## What this session leaves behind
+
+```
+lever            -Dp2w.lineRule=auto, 23 of 34 refused documents fixed, 0 worse, 0 of 4 broken
+cost             2 wps:txbx on newsletter-3col-header-footer
+call site        flowRow:3865, ZERO_GAP_ANCHOR block            measured
+four numbers     landY 796.30 -> 969.55, prevTop 795.40 -> 968.65   measured
+root cause       flowTopPt runs 126.8 pt past an 841.89 pt page     measured
+not yet          why flowTopPt overflows; whether it is the same on the other 10
+flags kept       -Dp2w.debugAnchorSite (names the caller), -Dp2w.debugZeroGap (the four numbers)
+```
+
+Five patches were built and reverted; two prints were built and both answered their question in one
+run. That ratio is the lesson, and it is the last thing this file has to say.
