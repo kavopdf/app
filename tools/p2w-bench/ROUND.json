@@ -17,10 +17,10 @@
       }
     ]
   },
-  "fixer_doing": "corpus-slice: 16 of 16 converted",
-  "fixer_doing_since": 1796718888.6730063,
+  "fixer_doing": "classify stage: lo-stale then matrix",
+  "fixer_doing_since": 1796720398.5620236,
   "fixer_engine_at_claim": "5d4d14de0",
-  "fixer_last_beat": 1796718888.6730065,
+  "fixer_last_beat": 1796720398.562024,
   "fixer_started": 1796718429.9504793,
   "history": [
     {
