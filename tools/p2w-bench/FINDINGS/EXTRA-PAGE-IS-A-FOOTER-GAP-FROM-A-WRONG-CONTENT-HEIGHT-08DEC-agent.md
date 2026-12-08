@@ -1290,3 +1290,56 @@ tools built                          1   (span-drift.py)
 The class is not fixed. It is measured: the space-before values are absolute page positions written
 as gaps, they sum above the page height on 43 of 75 refused documents, the engine already has the
 correct `w:line` half behind a flag, and the missing half is the `before` that flag zeroes.
+
+## `-Dp2w.lineRule=auto` FIXES BOTH - measured on four documents
+
+The previous section ended by saying the fix must move the pitch into `w:line` and then place each
+paragraph with a `before` equal to its own offset from the previous line. The engine already
+contains exactly that arithmetic - it is the `auto` branch of `spacing()`:
+
+```java
+int boxTw = (int) Math.round(AUTO_LINE_EM * Math.max(1f, size) * TWIPS_PER_PT);
+long b = (long) beforeTw + lineTw - boxTw;
+```
+
+Selected with `-Dp2w.lineRule=auto` (LINE_MODE 1: auto lines, exact cells). Built four documents
+with it and round-tripped every one through Google:
+
+```
+document              source   as built   auto    footer (source -> auto)
+340_bill_of_lading       1        2         1       807.0 -> 825.7   (+18.7)
+342_packing_list         1        2         1       -
+350_question_paper       1        2         1       -
+353_admit_card           1        2         1       -
+```
+
+Four of four: one page where the engine as built makes two.
+
+And the positions hold, measured with `span-drift.py`:
+
+```
+342_packing_list    matched 51   mean drift   2.81 pt
+353_admit_card      matched 45   mean drift   3.82 pt
+350_question_paper  matched 103  mean drift -26.08 pt
+```
+
+Two documents inside 4 pt, one at 26 pt. Compare that against `pitchinline`, which gave one page and
+put the footer 386 pt out, and against the engine as built, which gives two pages on all four.
+
+**This is the first lever in the whole session that removes the page without destroying the
+layout.** It is not a new idea - the arithmetic was already in the file, with a comment explaining
+why it was needed - but it was behind a flag that was never measured on the corpus in Google, and
+this file's earlier sections spent their time on levers that could not work because the space-before
+sum was above the page height before anything else was tried.
+
+## What the next run must do, and it is a build not a discovery
+
+1. Run the corpus with `-Dp2w.lineRule=auto` and measure all 244 in Google. The expectation, from
+   four of four, is that most of the 75 refusals close.
+2. Watch `350_question_paper`'s -26 pt: that document's drift is the one to explain, and it is the
+   only negative in the four.
+3. Watch the two-column and table documents (`61_two_col_abstract_spanning`,
+   `68_journal_wide_table_spanning`, `42_table_coloured_header_alternating_rows`) because the auto
+   branch changes every paragraph's spacing, and a document that was already correct must not move.
+4. Only then decide whether `auto` becomes LINE_MODE's default. It is a one-flag change and the
+   corpus is the only thing that can decide it.
