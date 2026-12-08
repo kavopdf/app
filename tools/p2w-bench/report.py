@@ -1932,8 +1932,13 @@ def main(argv):
                  % (co["improved"], co.get("compared") or co["docs"], co["docs"]))
         L.append("| Corpus improvement vs 15 Nov | **%+.2f%%** — mean %.2f → %.2f |"
                  % (co["pct"], co["baseline_mean"], co["current_mean"]))
+        # A REGRESSION IS A RISE OVER THE SAME TOLERANCE THE IMPROVEMENT ROW USES, AND THE ROW MUST SAY SO.
+        # corpus() counts improved and regressed at +/- 0.05 on share5 (report.py:979). Printed bare, that
+        # 61 sat beside a prose sentence counting every rise at all, which is 63 - the same word, two
+        # definitions, in one report. A number must say what it counts, so the tolerance goes in the cell
+        # and no reader has to guess which of the two numbers is "real".
         L.append("| Regressions | %s |"
-                 % ("**none**" if not co["regressed"] else "**%d** — %s"
+                 % ("**none**" if not co["regressed"] else "**%d** (a rise over 0.05 on share5) — %s"
                     % (co["regressed"], ", ".join(x["doc"] for x in co.get("worst") or []) or "see RANKING.csv")))
         # "Not measured" was true of one population and false of the other: this document is exempt
         # from the LibreOffice comparison (212 of the 213) and IS in the Google population (190 of
