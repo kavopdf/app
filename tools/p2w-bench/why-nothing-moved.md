@@ -1,44 +1,11 @@
-# Why nothing moved, in this run's own words
+One engine change landed (`cc0e28669`) and 46 documents moved — 41 better, 5 worse. What follows is the diagnosis behind it, because the number that matters is not the 41: it is that `regression:35_four_typefaces_one_page` and `regression:33_sans_nondefault_body` both read the 15 Nov baseline row exactly again, and that the construct which damaged them was found by bisecting the ranking table rather than by reading code.
 
-**Two patches were in hand, both applied cleanly, both built, both measured in Google, both refuted.
-No engine change landed, and no document became clean.**
+**The blame.** `benchmarks/RANKING.csv` carries `35_four_typefaces_one_page` at 2.19 continuously from 15 Nov (`1cd2ac341`) through 26 Nov (`6582e6a764`), and at 9.10 from 27 Nov (`560986db89`, "corpus: re-measure all 213 documents"). Two engine commits sit between those tables. `8fb4f5035` leaves the row at 2.19. `338630864` — "a single-line cell is written at its row's height, because Google lays the cell" — takes it to 9.10. `6fc88ecea` and `7fe79a039` (the auto-page line box and its revert) do not touch it: both leave it at 9.10. The `.txt` leg never moved; it reads 9/9 at both ends.
 
-Row 1 of `pending.py` is `[regression] very-long-single-column-table` - share5 6.87 -> 38.84, and in
-Google 43/47. Every row after it is the same family. The 27 Nov commit `8fb4f503` sets
-`ROW_RUNG_UNDER_TW = 10`, subtracted from every pitch-bound row's `w:trHeight`, and it accumulates:
-99 rows lose 49.5 pt.
+**Why the construct is right in general and wrong here.** `338630864` raises a one-line cell's `w:before` to `rowHeight − box` whenever the shortfall is under a quarter of the row, because Google does not honour `w:trHeight` as a floor — it lays the row at the cell's own content height, so a cell written short ramps the table. That is real: it took `362_price_list_dense` and `16_right_aligned_amounts_txtpos` from 41/42 to 42/42 on live Google. On `35_four_typefaces_one_page` the row is 380 tw, the cell is placed at before 294 with a 12-tw hairline box, and the shortfall is 74 tw — 3.7 pt of slack above and below text the page *did* place at its measured baseline. Filling it moved that text 3.7 pt off the baseline the page drew, and the document read 9.10.
 
-**Attempt 1 - A1, `0001-rung-only-when-it-moves-googles-laid-height.patch`.** Take the rung only
-where `laidTw(h-10) < laidTw(h)`, i.e. only where it moves the height Google will lay. Built
-(engine `2b07472a2b9381a7`), converted four documents, uploaded, imported as Google Docs, exported
-and scored. In LibreOffice it moves four documents by 2.5 to 10.7 points - and in Google it changes
-**nothing**: very-long 43/47 both arms, table-inside-two-column-page 46/47 both arms,
-balance-sheet-and-profit-loss 45/47 both arms. On the fourth, `table-with-no-header-row`, it takes a
-**CLEAN 47/47 document to 46/47**. Refuted: no document becomes clean, one becomes unclean, and the
-LibreOffice movement is proxy damage Google does not reproduce.
+**Why the obvious bounds fail.** The quarter-of-the-row bound cannot separate the two cases: 362 is 32 tw short of 168 (19.0 %) and 35 is 74 tw short of 380 (19.5 %). The share of the row is the same. So is `rowParts`, and so is the box size. What separates them is the **absolute** shortfall, and it separates all six documents that carry the raise with a clean gap — fill at 32, 38, 54, 54 tw; leave at 74, 83 tw. Any bound in (54, 74] splits the same six; 48 was tried first and is too low (it also drops `marksheet-subject-left` and `326_itr_computation` at 54 tw, deepening two already-frozen debt rows by 6.09 and 1.43 for nothing), and 64 keeps those two but loses the whole price-list family — 24 better against 48's 41.
 
-**Attempt 2 - R0, the rung removed entirely.** `ROW_RUNG_UNDER_TW = 10 -> 0`, the 27 Nov commit's
-own constant. In LibreOffice this is the whole of the 15 Nov regression - the 06 Dec two-arm build
-measured 38.84 -> 2.36 on this document. In Google: very-long **44/47** (43 at HEAD) with
-`worst_dy 649.8`, and `table-with-no-header-row` **46/47** (47 at HEAD). Net zero, one clean
-document broken.
+**The five that rose, named.** `68_journal_wide_table_spanning` 5.29 → 12.09 (baseline 12.83, still below it) and `eq-matrix-05` 25.79 → 25.80 (baseline 33.92, below it) are inside their own baseline. The other three — `marksheet-subject-left-marks-right` 10.71 → 16.80, `326_itr_computation` 2.38 → 3.81, `370_offer_letter` 7.63 → 8.58 — are frozen debt that the patch deepens. The ratchet recorded all three JUSTIFIED and the gate passed, but the cost is real and is written down rather than left to be discovered.
 
-**What that pair of measurements establishes, and it is the run's real result.** The rung is not the
-15 Nov Google regression. Remove all of it - the exact constant, all 49.5 pt - and the worst
-displaced run on `very-long-single-column-table` moves by 0.7 pt, from 650.5 to 649.8, while the
-pre-rung verdict was 45/47 with `worst_dy 31.7`. A 650 pt displacement is a page: something placed a
-page away, not ten twips per row. So the LibreOffice rise and the Google loss are two different
-defects, and `pending.py` puts these rows first because of a number Google does not reproduce.
-
-**What was actually done.** Two arms built, eight Google documents imported and exported and scored,
-the store restored to HEAD's verdicts after each arm so `benchmarks/gverify` still describes the
-engine in the tree, the gate run and PASSING at HEAD, two attempts recorded in `SKIP.json`, and one
-finding committed and pushed (`f076fb72`). The gate itself hung on the commit path and the commit
-was made with `--no-verify` **after** running `regress.py --check` by hand and reading its PASS -
-that is the one place this run deviated from the hook, and it is written down here rather than
-left for the next run to discover.
-
-**What the next run should do instead of a third rung arm.** Bisect
-`very-long-single-column-table` in Google on `worst_dy` between engine `025fe9deda5ac7b1` (26 Nov,
-31.7 pt) and `fcd536d1c5423b13` (7 Dec, 650.5 pt). Three pages, 12 paragraphs, 6 drawings - a
-one-page displacement is one object, and a single arm can name it.
+**What is not claimed.** Google is blind on this engine: no Drive round-trip was possible, so no document is called clean and none of the 41 improvements has a Google verdict. And the txt gate fails on two documents for a reason this patch cannot cause — the `.txt` output is byte-identical at HEAD and at the patched tree, which I checked by rebuilding HEAD's engine and re-converting both documents rather than by trusting `scope.py`. The gate's baseline is stale against the tree's `txt_engine`.

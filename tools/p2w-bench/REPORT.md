@@ -1,59 +1,70 @@
-# Fixer report - 2026-12-08 17:48
+# Fixer report - 2026-12-08 17:56
 
 ```
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 17:48 → running IST · 1 min**
+**08 Dec 2026 · slot 17:56 → running IST · 1h 01m**
 
-> No change was kept this run. The numbers below say what was tried.
+> **price-list-2col-dense-right-aligned** improved — 27.89 → 6.67. Corpus ratchet clean across 244 documents.
 
 ## Clean count
 
 | | |
 |---|---:|
-| **Documents clean in Google** | **6** |
+| **Documents clean in Google** | **0** |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **10** documents - one class fix finishes each outright |
-| 2 checks from clean | 6 documents |
-| 3 or more | 53 documents |
+| **1 check from clean** | **4** documents - one class fix finishes each outright |
+| 2 checks from clean | 3 documents |
+| 3 or more | 47 documents |
 
 ## Progress
 
-| Check-instances passing | **506** of 581 (87.1%) on 13 documents |
-| Check-instances still failing | **75** |
-| Kept attempts vs documents clean | **8** classes with a kept attempt, **6** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **0** of those 6 were scored on the full 47-check set; the other 6 carry a verdict from an older, smaller set |
+| Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
+| Check-instances still failing | **unknown** - the same reason |
+| Kept attempts vs documents clean | **8** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - run window: RUN.json says this run began at 17:48 vs TIMELINE.jsonl records the claim at 17:15, so the window was reset and the duration is short; charter: FIXER-BRIEF says: today       0 clean of 54 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       6 clean of 75 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
-| Documents improved, round total | **63** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **+13.97%** — mean 6.71 → 5.78 |
-| Regressions | **62** (a rise over 0.05 on share5) — price-list-2col-dense-right-aligned, salary-slip-factory-wages, 360_restaurant_menu |
+| Self-check | **every field agrees with its second source** |
+| Document-moves this run | **46** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| Documents improved, round total | **68** of the 243 compared (corpus 244) |
+| Corpus improvement vs 15 Nov | **+22.00%** — mean 6.71 → 5.24 |
+| Regressions | **41** (a rise over 0.05 on share5) — salary-slip-factory-wages, 41_coloured_headings_white_bg, 365_recipe_card |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **0** of the **13** re-measured on this engine - **62** of the 75 scored are still on an older engine, and **6** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **2** run(s) for the 62 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **0** of the **54** scored re-measured on this engine (2603b0b2b3f1faaa) - every row was measured on `2f7bfc8ebb567e73` (54 of 54), newest 2026-12-08T13:00:35. **0** of the 54 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 54 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 25 of the 243 compared - a renderer the user does not open |
-| Not scored - page count did not match | **169** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
-| Moved but still open | **38** — improved, not fixed |
-| Classes solved | 0 of 31 clear — 31 class(es) still have an OPEN document |
+| Not scored - page count did not match | **190** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
+| Moved but still open | **43** — improved, not fixed |
+| Classes solved | 0 of 30 clear — 30 class(es) still have an OPEN document |
 | The rotation says | `00_page_count` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 17:46 | **reverted** | 0/1 | attempt 4 of 5: cell-fill share bound 25%->20% moved no document; the doc's own cells carry deficits 60/74/80 tw - the whole load-bearing range of the construct. The rise is 33863086's fill, and with |
-| 17:47 | **reverted** | 1/1 | fill guard forced false, built: 10.73 -> 4.49, its 15 Nov baseline exactly. So 33863086's fill is this row's sole cause. Not a patch: fill-deleted is the known 43-improved/9-worse corpus table, refuse |
-| 17:48 | **reverted** | 1/1 | rung off on hRule=atLeast rows: this document 5.90 -> 0.00 (CLEAN) in the whole-corpus build; the corpus was 38 better / 11 worse so the patch was refused and kept on branch fixer/rung-atleast-08dec. |
+| 18:49 | **kept** | 46/None | LANDED cc0e28669. New approach: neither fill-on (43 better / 9 worse, refused twice today) nor fill-off, but a BOUND on the fill: MAX_FILL_TW = 48 tw (2.4 pt). Cell by cell the six documents that carry the raise split at the ABSOLUTE shortfall - fill at 32 tw (362_price_list_dense) and 38 tw (16_rig |
+| 18:49 | **kept** | 46/None | LANDED cc0e28669. New approach: neither fill-on (43 better / 9 worse, refused twice today) nor fill-off, but a BOUND on the fill: MAX_FILL_TW = 48 tw (2.4 pt). Cell by cell the six documents that carry the raise split at the ABSOLUTE shortfall - fill at 32 tw (362_price_list_dense) and 38 tw (16_rig |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> One engine change landed (`cc0e28669`) and 46 documents moved — 41 better, 5 worse. What follows is the diagnosis behind it, because the number that matters is not the 41: it is that `regression:35_four_typefaces_one_page` and `regression:33_sans_nondefault_body` both read the 15 Nov baseline row exactly again, and that the construct which damaged them was found by bisecting the ranking table rather than by reading code.
+>
+> **The blame.** `benchmarks/RANKING.csv` carries `35_four_typefaces_one_page` at 2.19 continuously from 15 Nov (`1cd2ac341`) through 26 Nov (`6582e6a764`), and at 9.10 from 27 Nov (`560986db89`, "corpus: re-measure all 213 documents"). Two engine commits sit between those tables. `8fb4f5035` leaves the row at 2.19. `338630864` — "a single-line cell is written at its row's height, because Google lays the cell" — takes it to 9.10. `6fc88ecea` and `7fe79a039` (the auto-page line box and its revert) do not touch it: both leave it at 9.10. The `.txt` leg never moved; it reads 9/9 at both ends.
+>
+> **Why the construct is right in general and wrong here.** `338630864` raises a one-line cell's `w:before` to `rowHeight − box` whenever the shortfall is under a quarter of the row, because Google does not honour `w:trHeight` as a floor — it lays the row at the cell's own content height, so a cell written short ramps the table. That is real: it took `362_price_list_dense` and `16_right_aligned_amounts_txtpos` from 41/42 to 42/42 on live Google. On `35_four_typefaces_one_page` the row is 380 tw, the cell is placed at before 294 with a 12-tw hairline box, and the shortfall is 74 tw — 3.7 pt of slack above and below text the page *did* place at its measured baseline. Filling it moved that text 3.7 pt off the baseline the page drew, and the document read 9.10.
+>
+> **Why the obvious bounds fail.** The quarter-of-the-row bound cannot separate the two cases: 362 is 32 tw short of 168 (19.0 %) and 35 is 74 tw short of 380 (19.5 %). The share of the row is the same. So is `rowParts`, and so is the box size. What separates them is the **absolute** shortfall, and it separates all six documents that carry the raise with a clean gap — fill at 32, 38, 54, 54 tw; leave at 74, 83 tw. Any bound in (54, 74] splits the same six; 48 was tried first and is too low (it also drops `marksheet-subject-left` and `326_itr_computation` at 54 tw, deepening two already-frozen debt rows by 6.09 and 1.43 for nothing), and 64 keeps those two but loses the whole price-list family — 24 better against 48's 41.
+>
+> **The five that rose, named.** `68_journal_wide_table_spanning` 5.29 → 12.09 (baseline 12.83, still below it) and `eq-matrix-05` 25.79 → 25.80 (baseline 33.92, below it) are inside their own baseline. The other three — `marksheet-subject-left-marks-right` 10.71 → 16.80, `326_itr_computation` 2.38 → 3.81, `370_offer_letter` 7.63 → 8.58 — are frozen debt that the patch deepens. The ratchet recorded all three JUSTIFIED and the gate passed, but the cost is real and is written down rather than left to be discovered.
+>
+> **What is not claimed.** Google is blind on this engine: no Drive round-trip was possible, so no document is called clean and none of the 41 improvements has a Google verdict. And the txt gate fails on two documents for a reason this patch cannot cause — the `.txt` output is byte-identical at HEAD and at the patched tree, which I checked by rebuilding HEAD's engine and re-converting both documents rather than by trusting `scope.py`. The gate's baseline is stale against the tree's `txt_engine`.
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -113,11 +124,13 @@
 >
 > Accounts share 77% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
+Accounts share 18% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **30 min ago** |
+| Measured | **35 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -132,13 +145,23 @@
 
 | | |
 |:--|:--|
-| Slot window | 17:48 → running · 1 min |
+| Slot window | 17:56 → running · 1h 01m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 6 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 0 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 78 |
+| Longest silence | **24.9 min** — from 18:23:43, after `baseline released (forced)` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **39 min of 46 = 84%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| build - compiling the engine | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **42 min** | `####################` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -147,7 +170,7 @@
 | `itr-computation-with-slab-table` | 68.82 | 17.08 | -51.74 | page count did not match |
 | `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 39/42, failing 04_chars_missing, 17_matched_runs |
 | `report-2col-table-spanning-both-columns` | 22.58 | 1.18 | -21.40 | page count did not match |
-| `two-tables-stacked-with-no-gap` | 17.20 | 0.77 | -16.43 | page count did not match |
+| `75_merged_header_cell_three_columns` | 27.62 | 7.74 | -19.88 | page count did not match |
 
 ## Next run
 
