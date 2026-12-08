@@ -1544,7 +1544,48 @@ def main(argv):
     # evidence is visible, but counting it as work is how a run goes looking for a document that has
     # nothing wrong with it. Measured 04 Dec: 12 of 66.
     _proxy = [i for i in items if i.get("kind") == "regression-proxy"]
+    # A ROW WHOSE DOCUMENT HAS NO GOOGLE VERDICT CANNOT BE CLOSED BY A CODE CHANGE.
+    #
+    # Measured 08 Dec, by the 19:54 run and confirmed here: of 277 rows, 228 point at documents
+    # that are page_count_refused in Google. A refused document is not scored - it has no check to
+    # pass and no share5 to move - so no patch can close its row, and a run sent to one spends its
+    # attempts on a document that cannot report a result. Rows 1 and 2 of the queue were both in
+    # that 228, which is why two attempts died on the fact rather than on their own hypotheses.
+    #
+    # The row stays - a refusal is a defect, not a pass - but it now says which kind it is, and the
+    # ones a patch can actually move are counted separately so a run knows what it is picking up.
+    _gv_status = {}
+    try:
+        import glob as _gl
+        for _f in _gl.glob(os.path.join(ROOT, "benchmarks", "gverify", "*.json")):
+            try:
+                _d = json.load(open(_f, encoding="utf-8"))
+            except Exception:
+                continue
+            _gv_status[os.path.basename(_f)[:-5]] = _d
+    except Exception:
+        pass
+    _closeable = _blocked = _noverdict = 0
+    for _it in items:
+        _v = _gv_status.get(_it.get("who") or "")
+        if not _v:
+            _it["closeable"] = None
+            _noverdict += 1
+        elif _v.get("status") == "page_count_refused":
+            _it["closeable"] = False
+            _blocked += 1
+        else:
+            _it["closeable"] = True
+            _closeable += 1
     print("PENDING (%d) - this is the work. Do not take a new class until it is empty." % (len(items) - len(_proxy)))
+    # THE TWO KINDS OF ROW, COUNTED APART.
+    #
+    # A row a patch can move and a row that is waiting on a Google measurement are not the same
+    # work, and a queue that prints one number for both tells a run nothing about which it holds.
+    print("  of these: %d closeable by a patch (scored, failing a check), %d blocked on a Google"
+          % (_closeable, _blocked))
+    print("            measurement (page_count_refused - no check to pass), %d with no verdict"
+          % _noverdict)
     # THE 190 ARE IN THE LIST ABOVE, NOT IN A NOTE BELOW IT.
     #
     # This block used to print them as a separate paragraph with the reason they were not work.
