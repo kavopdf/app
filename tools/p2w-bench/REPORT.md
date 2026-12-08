@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 13:57 → running IST · 48 min**
+**08 Dec 2026 · slot 13:57 → running IST · 54 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -26,7 +26,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       3 clean of 53 scored in Google (14 of 190 refusals now score);  233 clean of 244 in txt vs the stores say: ['today       0 clean of 54 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       5 clean of 85 scored in Google (31 of 190 refusals now score);  233 clean of 244 in txt vs the stores say: ['today       0 clean of 54 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **64** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **+14.81%** — mean 6.71 → 5.72 |
@@ -44,46 +44,11 @@
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
->
->
-> **One patch was measured, twice, and neither variant could be committed - and the reason is a real
-> construct, not a dead end.**
->
-> The row was `regression:41_coloured_headings_white_bg` (item 1 of `pending.py`, attempt 5 of 5). Its
-> Google state at HEAD was 36/42: `01_page_count` 1->2, `23_line_pitch` 18.0 -> 23.7, plus
-> `18_displacement`, `32_stroke_lines`, `44_header_footer`, `55_orientation_mix`. The running footer sat
-> alone on page 2.
->
-> The construct: `DocxWriter` declares every flowed line as a **hairline** (`HAIRLINE_EM = 0.069`, so
-> `w:line="13"` = 0.65 pt on a 13 pt run) and solves the pitch in that hairline. Google lays the run's
-> own line box - measured on this document, 15.3 pt for a 13 pt run, ~1.18 em. So
-> `LINE_BASE * (real box - hairline)` of every advance is never paid, and it compounds: the drift on
-> this one sheet is +11.7 pt at the first line, +148.4 pt at the last body line, and the footer goes off
-> the paper.
->
-> **Variant A** - declare the line as the box the renderer lays (`LINE_FACTOR` = 1.15 em). Google:
-> **36/42 -> 41/42, page count 2 -> 1**, only `18_displacement` left. The full-corpus gate refused it on
-> `google-safe`, not on `share5`: no document got worse in LibreOffice, but
-> `marksheet-subject-left-marks-right` went 5 -> 9 `w:drawing` and
-> `report-2col-table-spanning-both-columns` 2 -> 35 - overflow discharged as anchored text boxes, a
-> construct Google does not honour. That refusal is correct.
->
-> **Variant B** - keep the hairline declared, use the natural box only in the placement arithmetic.
-> Google: **37/42**, `23_line_pitch` fixed, page count still 2. The page count needs the declaration, not
-> only the arithmetic.
->
-> So the answer this run buys is precise: **the hairline line box is the page-count regression on 41, and
-> the guard that would let it land is in `fitPage` / `BREAK_WHEN_UNFITTABLE`, not in the box.** The two
-> victims are named and the next question is one `-Dp2w.debugFlow` run away. Written up in
-> `tools/p2w-bench/FINDINGS/08DEC-HAIRLINE-LINE-BOX-IS-THE-PAGE-COUNT-REGRESSION-fixer.md`.
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **16 min ago** |
+| Measured | **6 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -98,12 +63,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 13:57 → running · 48 min |
+| Slot window | 13:57 → running · 54 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 275 |
+| Tool beats | 300 |
 | Longest silence | **14.5 min** — from 13:59:18, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **27 min of 46 = 58%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **26 min of 47 = 55%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -111,9 +76,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **9 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **36 min** | `#################` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `###` |
+| build - compiling the engine | **10 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `##############` |
 | other - not attributed to a tool | **0 min** | `#` |
 
 The unattributed row is 3 distinct beat(s) that matched no phase. They said:

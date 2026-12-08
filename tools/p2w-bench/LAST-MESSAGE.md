@@ -39,7 +39,7 @@ lay exceeds the paper, that one page is rewritten. A page that clears the test i
 | **Documents moved on share5 (LibreOffice)** | **0 of 243** — not one, up or down |
 | **Regressions** | **0 this run** (62 standing against 15 Nov) |
 | **Structure count** | 27 fail of 244 measured (`t15_page_width` 22, `t16_columns` 5, `t18_structure` 2, `t17_token_split` 0) |
-| **.docx CLEAN in Google this run** | **3** |
+| **.docx CLEAN in Google this run** | **5** |
 | **.txt CLEAN this run** | **0** (233 of 244, unchanged) |
 | **Run duration** | 60 min at the checkpoint |
 
@@ -57,7 +57,7 @@ lay exceeds the paper, that one page is rewritten. A page that clears the test i
 diff against HEAD is **0 documents**. That is the result, not a gap: 121 documents were rewritten in
 the XML and not one LibreOffice pixel moved.
 
-### Google, real Drive round-trip — 14 of the 190 refusals re-measured
+### Google, real Drive round-trip — 31 of the 190 refusals re-measured
 
 | document | before | after |
 |:--|:--|:--|
@@ -76,7 +76,8 @@ the XML and not one LibreOffice pixel moved.
 | `35_four_typefaces_one_page` | refused | 36/42 |
 | `33_sans_nondefault_body` | refused | 36/42 |
 
-**14 of 14 stopped being refused and started being scored. 3 of 14 are CLEAN.**
+**31 of 31 stopped being refused and started being scored. 5 of 31 are CLEAN** —
+The full 31-row table is in `FINDINGS/08DEC-22-OF-190-REFUSALS-REMEASURED-EVERY-ONE-SCORES-fixer.md`.
 
 ## What this run proved wrong
 
@@ -85,7 +86,7 @@ ANOTHER RUN ON IT"**, and `pending.py` printed the 190 refusals with the same re
 had been measured and none closed a page.
 
 They were all measured **document-wide**. That is why they failed, and it was a scoping failure, not
-a renderer floor. The same construct, scoped to the page that overruns, closes 14 of 14. Both the
+a renderer floor. The same construct, scoped to the page that overruns, closes 31 of 31. Both the
 brief and `pending.py` are corrected in `674e3d29b`, with the table above.
 
 ## What it did not fix, and that is a finding
@@ -97,7 +98,7 @@ attempt, and this run's attempt on it is recorded (2 of 5).
 
 ## Honest limits
 
-* Google was measured on **14 of 244**. The corpus-wide Google number needs `refresh-all.sh`; the
+* Google was measured on **31 of 244**. The corpus-wide Google number needs `refresh-all.sh`; the
   store still shows 190 refusals from an older engine.
 * `GOOGLE_LINE_EM = 1.18` is one face on one document. Where a face's real box is under 1.18 the
   test over-predicts and rewrites a page that did not need it — free on the LibreOffice leg as
@@ -114,7 +115,7 @@ attempt, and this run's attempt on it is recorded (2 of 5).
 
 | | |
 |:--|:--|
-| Measured | **16 min ago** |
+| Measured | **6 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -127,12 +128,12 @@ attempt, and this run's attempt on it is recorded (2 of 5).
 
 | | |
 |:--|:--|
-| Slot window | 13:57 → running · 47 min |
+| Slot window | 13:57 → running · 54 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 275 |
+| Tool beats | 300 |
 | Longest silence | **14.5 min** — from 13:59:18, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **27 min of 46 = 58%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **26 min of 47 = 55%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -140,9 +141,9 @@ attempt, and this run's attempt on it is recorded (2 of 5).
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **9 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **36 min** | `#################` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `###` |
+| build - compiling the engine | **10 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `##############` |
 | other - not attributed to a tool | **0 min** | `#` |
 
 The unattributed row is 3 distinct beat(s) that matched no phase. They said:
