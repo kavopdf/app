@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 19:17 → running IST · 51 min**
+**08 Dec 2026 · slot 19:17 → 20:09 IST · 52 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -79,6 +79,36 @@
 
 ### The run before this one said
 
+> # Why nothing moved: the eq family
+>
+> Row 2 of `pending.py`, `regression:eq-display-02` (share5 4.35 -> 9.45). The commit is `5f025c38`
+> (04 Dec): `attachSuperscripts()` at `PdfToWord.java:4220` folds a raised run into the line it
+> decorates. A `Line` carries one baseline and a `Run` carried no vertical offset, so an exponent is
+> folded onto the baseline and re-flowed: `E = mc²` reaches the .docx as `E = mc 2`.
+>
+> **Attempt 1** - do not fold an exponent (`sameFace()` guard on the fold, because a marker annotates a
+> line in the line's own face and an exponent is set in the formula's face). Restores the construct:
+> eq-display-02 9.45 -> 4.35 and eq-inline-01 6.16 -> 3.36, both exactly their 15 Nov value; nothing in
+> the corpus above noise (eq-matrix-05 +0.79 against a noise floor of 6.80); journal-2col byte-identical.
+> **Refused by `google_safe.py`, not by the LO leg:** unfolding puts the line back inside a floating text
+> box (w:drawing 12 -> 29, wp:anchor 12 -> 29 on eq-display-02) and Google drops a floating drawing. The
+> refusal is correct - on the leg the user opens, the exponent would stop being text.
+>
+> **Attempt 2** - keep the fold, carry the raise on the run: `Glyph.raisePt`/`Run.raisePt`, the raise in
+> the `runsOf()` key so the folded exponent becomes its own run, `<w:position>` before `w:sz` in
+> `runXml()`. eq-display-02 9.45 -> 9.36, eq-inline-01 6.16 -> 6.18, eq-mixed-06 8.25 -> 8.31. **Nothing
+> moved.** The fold loses the exponent in x as well as in y; `w:position` raises a baseline, it does not
+> place a run.
+>
+> **Next:** give the folded run its drawn x - a tab stop or `w:ptab` inside the folded line, or an
+> inline (`wp:inline`) drawing instead of a floating one, which Google keeps. Both patches are on
+> `relay/eq-fold-08dec`; neither is on main.
+>
+> **Also learned:** `5f025c38` landed because the gate tests `delta > 6.80` in absolute points. A
+> doubling from 4.35 to 9.45 is +5.10 and eq-inline-01's 3.36 -> 6.16 is +2.80, so both were invisible
+> to the ratchet by construction - on exactly the documents closest to being fixed.
+>
+>
 >
 >
 > One engine change landed (`cc0e28669`) and 46 documents moved — 41 better, 5 worse. What follows is the diagnosis behind it, because the number that matters is not the 41: it is that `regression:35_four_typefaces_one_page` and `regression:33_sans_nondefault_body` both read the 15 Nov baseline row exactly again, and that the construct which damaged them was found by bisecting the ranking table rather than by reading code.
@@ -156,8 +186,10 @@
 > Accounts share 77% of their significant words - **the same blocker, named twice** (the cut is 50%).
 >
 > Accounts share 18% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 12% of their significant words - a different account (the cut is 50%).
 
-Accounts share 12% of their significant words - a different account (the cut is 50%).
+Accounts share 27% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -181,12 +213,12 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 19:17 → running · 51 min |
+| Slot window | 19:17 → 20:09 · 52 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 215 |
+| Tool beats | 220 |
 | Longest silence | **32.9 min** — from 19:17:17, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **36 min of 50 = 72%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **36 min of 52 = 70%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 

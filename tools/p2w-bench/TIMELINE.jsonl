@@ -3967,3 +3967,5 @@
 {"t": 1796740774.0343845, "ist": "20:09:34", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796740774.0581536, "ist": "20:09:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796740776.3790574, "ist": "20:09:36", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1796740790.9606507, "ist": "20:09:50", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796740793.470033, "ist": "20:09:53", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
