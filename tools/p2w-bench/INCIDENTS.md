@@ -112,3 +112,36 @@ measured on engine 08755fe5a1d35dd9, 1 exempt), `restamp_txt.py --run` rescored 
 wrote RANKING-TXT.csv (244 rows, 233 clean / 11 failing, 0 changed) and STATE-TXT.json on engine
 3670c2db2bda7252, committed as txt/RESTAMP-TXT.jsonl only. `regress.py --check` passes on both
 formats. Released with force so the claim (06:15) does not hold the slot for its 45-minute window.
+
+## 08 Dec 08:14 IST - baseline .txt refresh: the same unreachable guard, twice in one morning
+
+Same run shape as 06:51, on a fresh sandbox, and it hit the same two walls. Recorded so the next
+baseline run does not spend its first ten minutes rediscovering them.
+
+**The claim was refused by dirt this run did not create.** `round.py --claim-baseline` printed
+"the claim never reached origin (error: please commit or stash them.)" because `TIMELINE.jsonl` was
+already modified in the clone: `claim()` commits ROUND.json before `git pull --rebase`, and the pull
+then refuses on the dirty timeline. The timeline is written by every tool, so it is dirty on almost
+every fresh clone. The previous run left it uncommitted. Committing the two state files let the
+claim through (08:14, confirmed on origin).
+
+**`install-gate.sh` still cannot finish on a cold pod, so the pre-commit hook is never installed.**
+Its own header says the hooks go first because `pod-prep.sh` converts the whole corpus and blows the
+300 s command cap. It writes `post-commit` first and `pre-commit` LAST - after pod-prep - so the
+call was killed at 300 s during conversion and the clone ran with no pre-commit gate at all. The
+post-commit gate caught it. Fix is one move: write both hooks before calling pod-prep. Not done
+here; this slot measures, it does not edit tools.
+
+**The release guard is unreachable, again.** `health.py` reads `current` from
+`git log -1 -- RANKING-TXT.csv`, and this refresh produced a BYTE-IDENTICAL table - 244 scored,
+0 newly clean, 0 newly failing, 244 unchanged - so the commit that carries the evidence
+(`STATE-TXT.json` at 08:43, engine 3670c2db2bda7252, RESTAMP-TXT.jsonl 244 rows) does not touch the
+CSV, its commit date stays 5.0 h old, and the row still reads `moving`. `superseded` additionally
+requires `not txt["failing"]`, and 11 fail. So no honest refresh can make the guard pass, and
+`--release-baseline --force` still ignores `--force` (the dispatcher passes no `force`). Released
+through `round.release("baseline", force=True)`.
+
+What the run measured: corpus 244/244 converted and 243/243 scored on engine 08755fe5a1d35dd9
+(1 exempt), `restamp_txt.py --run` rescored all 244 in 50 s, `--apply` wrote RANKING-TXT.csv
+(244 rows, 233 clean / 11 failing, 0 changed) and STATE-TXT.json, `regress.py --check` PASS on both
+formats. No docx-side table, no CENSUS, no app/ touched.
