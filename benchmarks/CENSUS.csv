@@ -1,12 +1,12 @@
 document,problem,share5,max_pt,worst_page,pages,src_chars,docx_chars,src_images,docx_images,src_drawings,docx_tables,docx_cells,src_annots,src_images_any,signal,dx_pt,dy_pt,explains,moved_gt20
 Prakashan_Print_Fidelity_Handbook,content-missing-partly-replaced,100.0,825.6,9,10,23231,10999,300,33,1280,13,316,0,300,images-mostly-missing,0.8,-55.7,0.0,27.0
-041122-Account_Opening_Form,content-missing-partly-replaced,98.65,937.92,9,9,48837,48573,1,1,2534,26,659,0,1,none-identified,38.6,-39.4,1.0,70.0
-Account_Opening_Form_Fillable_filled,content-missing-partly-replaced,97.62,358.08,7,9,48936,48649,1,1,2534,26,659,0,1,none-identified,10.3,-23.4,2.0,69.0
+041122-Account_Opening_Form,content-missing-partly-replaced,98.65,937.92,9,9,48837,48573,1,1,2534,26,659,0,1,none-identified,38.6,-39.5,1.0,70.0
+Account_Opening_Form_Fillable_filled,content-missing-partly-replaced,97.62,358.08,7,9,48936,48649,1,1,2534,26,659,0,1,none-identified,10.3,-23.5,2.0,69.0
 one-page-rotated-180-degrees,content-missing-partly-replaced,81.64,177.6,2,2,1951,1923,0,0,42,2,59,0,0,none-identified,0.0,0.0,0.0,23.0
 checkbox-acroform-08,content-missing-partly-replaced,59.42,58.08,1,1,635,631,0,0,48,0,0,0,0,rules-not-tables,0.0,36.0,51.0,5.0
 601_fillable_admission_form,content-missing-partly-replaced,52.39,27.84,1,1,562,545,0,0,13,0,0,0,0,none-identified,0.0,26.9,15.0,8.0
-600_reviewed_invoice_with_annotations,content-partly-lost-and-displaced,49.97,36.48,1,1,776,730,0,0,23,2,50,6,0,annotations-present,0.0,35.5,10.0,0.0
-360_restaurant_menu,content-partly-lost-and-displaced,43.78,46.08,1,1,1778,2116,0,0,45,2,82,0,0,none-identified,0.0,0.0,0.0,16.0
+600_reviewed_invoice_with_annotations,content-partly-lost-and-displaced,49.97,36.48,1,1,776,730,0,0,23,2,50,6,0,annotations-present,0.0,36.0,12.0,1.0
+360_restaurant_menu,content-partly-lost-and-displaced,43.78,46.08,1,1,1778,2116,0,0,45,2,82,0,0,none-identified,0.0,0.0,0.0,3.0
 salary-slip-factory-wages,content-present-wholly-displaced,35.15,11.52,1,1,1637,1541,0,0,49,3,92,0,0,none-identified,0.0,0.0,0.0,0.0
 eq-fraction-03,content-missing-partly-replaced,31.75,17.76,1,1,824,787,0,0,25,1,9,0,0,none-identified,1.0,0.0,1.0,0.0
 table-inside-two-column-page,content-present-wholly-displaced,30.72,23.52,1,1,2522,2333,0,0,15,1,2,0,0,none-identified,0.0,0.0,0.0,0.0
@@ -16,7 +16,7 @@ eq-matrix-05,content-missing-partly-replaced,25.94,40.8,1,1,629,369,0,0,1,2,95,0
 03_stamp_vertical_90deg,content-present-wholly-displaced,22.32,6.24,1,1,1611,1467,0,0,23,2,108,0,0,none-identified,0.0,0.0,0.0,0.0
 mobile-bill,content-present-wholly-displaced,20.22,16.8,1,1,1659,1553,0,0,221,3,101,0,0,none-identified,0.0,0.0,0.0,0.0
 scan-receipt-07,content-partly-lost-and-displaced,20.0,10.08,1,1,0,336,1,1,0,0,0,0,1,none-identified,0.0,-0.5,47.0,0.0
-itr-computation-with-slab-table,content-present-partly-displaced,17.08,12.48,1,1,2041,1881,0,0,61,4,130,0,0,none-identified,0.0,-2.4,8.0,0.0
+itr-computation-with-slab-table,content-present-partly-displaced,17.08,12.48,1,1,2041,1881,0,0,61,4,130,0,0,none-identified,0.0,-3.4,12.0,0.0
 marksheet-subject-left-marks-right,content-present-wholly-displaced,16.8,7.68,1,1,1294,1221,0,0,24,3,80,0,0,none-identified,0.0,0.0,0.0,0.0
 41_coloured_headings_white_bg,content-present-wholly-displaced,14.14,4.8,1,1,1031,997,0,0,2,3,24,0,0,none-identified,0.0,-3.4,14.0,0.0
 hand-note-ruled-01,content-present-partly-displaced,13.88,19.2,1,1,0,427,1,1,0,0,0,0,1,none-identified,0.0,-0.5,43.0,0.0

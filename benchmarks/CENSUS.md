@@ -26,13 +26,13 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | document | share@5 | dx | dy | explains | still >20pt |
 |---|---|---|---|---|---|
 | Prakashan_Print_Fidelity_Handbook | 100.0 | 0.8 | -55.7 | 0.0 | 27.0% |
-| 041122-Account_Opening_Form | 98.65 | 38.6 | -39.4 | 1.0 | 70.0% |
-| Account_Opening_Form_Fillable_fill | 97.62 | 10.3 | -23.4 | 2.0 | 69.0% |
+| 041122-Account_Opening_Form | 98.65 | 38.6 | -39.5 | 1.0 | 70.0% |
+| Account_Opening_Form_Fillable_fill | 97.62 | 10.3 | -23.5 | 2.0 | 69.0% |
 | one-page-rotated-180-degrees | 81.64 | 0.0 | 0.0 | 0.0 | 23.0% |
 | checkbox-acroform-08 | 59.42 | 0.0 | 36.0 | 51.0 | 5.0% |
 | 601_fillable_admission_form | 52.39 | 0.0 | 26.9 | 15.0 | 8.0% |
-| 600_reviewed_invoice_with_annotati | 49.97 | 0.0 | 35.5 | 10.0 | 0.0% |
-| 360_restaurant_menu | 43.78 | 0.0 | 0.0 | 0.0 | 16.0% |
+| 600_reviewed_invoice_with_annotati | 49.97 | 0.0 | 36.0 | 12.0 | 1.0% |
+| 360_restaurant_menu | 43.78 | 0.0 | 0.0 | 0.0 | 3.0% |
 | salary-slip-factory-wages | 35.15 | 0.0 | 0.0 | 0.0 | 0.0% |
 | eq-fraction-03 | 31.75 | 1.0 | 0.0 | 1.0 | 0.0% |
 | table-inside-two-column-page | 30.72 | 0.0 | 0.0 | 0.0 | 0.0% |
@@ -42,7 +42,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 03_stamp_vertical_90deg | 22.32 | 0.0 | 0.0 | 0.0 | 0.0% |
 | mobile-bill | 20.22 | 0.0 | 0.0 | 0.0 | 0.0% |
 | scan-receipt-07 | 20.0 | 0.0 | -0.5 | 47.0 | 0.0% |
-| itr-computation-with-slab-table | 17.08 | 0.0 | -2.4 | 8.0 | 0.0% |
+| itr-computation-with-slab-table | 17.08 | 0.0 | -3.4 | 12.0 | 0.0% |
 | marksheet-subject-left-marks-right | 16.8 | 0.0 | 0.0 | 0.0 | 0.0% |
 | 41_coloured_headings_white_bg | 14.14 | 0.0 | -3.4 | 14.0 | 0.0% |
 | hand-note-ruled-01 | 13.88 | 0.0 | -0.5 | 43.0 | 0.0% |
