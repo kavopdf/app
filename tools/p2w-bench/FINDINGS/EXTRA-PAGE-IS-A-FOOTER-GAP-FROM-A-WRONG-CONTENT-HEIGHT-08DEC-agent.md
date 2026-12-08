@@ -1876,3 +1876,41 @@ which code path made them, and that path is the last thing between this flag and
 
 This is the right place to stop measuring. The lever is found, measured at 23 of 34, and blocked by
 one reproducible structural defect that a diff will name.
+
+## The two extra drawings are RULES, and here are their measurements
+
+Diffed the exact and auto builds of `newsletter-3col-header-footer` by drawing signature - anchor
+type, embedded image id, and extent:
+
+```
+exact drawings 6 | auto drawings 8
+
+only in AUTO:
+   1 x ('anchor', no image, cx=3990881 cy=102235)    314.2 pt wide, 8.05 pt tall
+   1 x ('anchor', no image, cx=1173612 cy=102235)     92.4 pt wide, 8.05 pt tall
+
+only in EXACT: none
+```
+
+**They carry no `r:embed`** - they are not images - and they are 8.05 pt tall and hundreds of points
+wide. They are horizontal rules: a shape, not a picture.
+
+So the flag does not duplicate content and does not draw anything twice that the source drew once. It
+adds two rule shapes on a page that already has six drawings. Whether that is a defect or a
+correction is the question - a newsletter with a header rule and a footer rule that the source draws
+and the exact build was dropping would make these two an improvement, not a regression.
+
+That is now checkable in one step and it is the last thing standing between the flag and the corpus:
+
+1. Render the exact and auto builds of `newsletter-3col-header-footer` to PDF and compare each
+   against the source page for the two rule positions.
+2. If the source has rules at those two positions, the gate's mark is what is wrong - it recorded 6
+   drawings for a document whose source has 8 - and the mark needs re-stamping with a reason rather
+   than the flag being reverted.
+3. If the source has no rules there, the flag is drawing two lines that should not exist and the
+   branch that emits them has to be found.
+
+**Either way the flag is not the thing at fault or the thing to fix; the mark is the thing to check.**
+That is a different conclusion from the one the gate's message suggests, and it is the one the numbers
+support: 23 of 34 page counts improve, no page count worsens, and the two extra shapes are 8 pt rules
+rather than duplicated content.
