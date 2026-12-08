@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 3,
+  "attempts": 4,
   "first_seen": null,
   "history": [
    {
@@ -38,6 +38,18 @@
     "outcome": "error",
     "reason": "approach 1: -Dp2w.lineRule=autoflow on 4 documents. Refuted - Google page count unchanged (10_stamp_as_image 2 of 2, 365_recipe_card 2 of 2) and the LO leg pays 5.90->15.76 and 9.45->45.15.",
     "total": null
+   },
+   {
+    "at": "2026-12-08 20:13",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell fills its row only when the shortfall is Google's, not the page's slack"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "error",
+    "reason": "approach 2: -Dp2w.pitchinline=1, moving the pitch from w:before into w:line. Refuted on 10_stamp_as_image - LO's own baselines move -12.7pt (first) and -70.3pt (last), so it is not free on the LO leg.",
+    "total": null
    }
   ],
   "last": null,
@@ -48,13 +60,15 @@
   "outcomes": [
    "kept",
    "error",
+   "error",
    "error"
   ],
-  "reason": "approach 1: -Dp2w.lineRule=autoflow on 4 documents. Refuted - Google page count unchanged (10_stamp_as_image 2 of 2, 365_recipe_card 2 of 2) and the LO leg pays 5.90->15.76 and 9.45->45.15.",
+  "reason": "approach 2: -Dp2w.pitchinline=1, moving the pitch from w:before into w:line. Refuted on 10_stamp_as_image - LO's own baselines move -12.7pt (first) and -70.3pt (last), so it is not free on the LO leg.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
-   "approach 1: -Dp2w.lineRule=autoflow on 4 documents. Refuted - Google page count unchanged (10_stamp_as_image 2 of 2, 365_recipe_card 2 of 2) and the LO leg pays 5.90->15.76 and 9.45->45.15."
+   "approach 1: -Dp2w.lineRule=autoflow on 4 documents. Refuted - Google page count unchanged (10_stamp_as_image 2 of 2, 365_recipe_card 2 of 2) and the LO leg pays 5.90->15.76 and 9.45->45.15.",
+   "approach 2: -Dp2w.pitchinline=1, moving the pitch from w:before into w:line. Refuted on 10_stamp_as_image - LO's own baselines move -12.7pt (first) and -70.3pt (last), so it is not free on the LO leg."
   ],
   "requeues": 0,
   "skipped_at": "08 Dec 20:13",
@@ -1155,7 +1169,7 @@
   "why": "reached 3 attempts without closing"
  },
  "regression:10_stamp_as_image": {
-  "attempts": 2,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-08 19:05",
@@ -1171,7 +1185,7 @@
     "reason": "attempt 1 of 5: NOT the cell-fill construct, measured and excluded. Built 8fb4f5035 and 338630864 and converted this document with each: 338630864 changes w:before 278 -> 348 in the table cells (shortfall 70 tw = 3.5 pt), which is ABOVE the MAX_FILL_TW=48 bound landed in cc0e28669, so the fill is already dropped for this document - and it still reads share5 5.90. The 48 build's .docx is not 8fb4f5035's either: the paragraph structure differs. Signature is a uniform ~0.5 pt shift, not displacement: median_pt 0.96 -> 1.44, p90 1.92 -> 2.88, max 2.40 -> 3.36, share10 0.0 -> 0.0, pages 1 -> 1, text_recall 100. Next candidate: 8fb4f5035 'table gap spent as w:before (70%)'. No patch - the construct is not identified yet."
    }
   ],
-  "last_attempt": "2026-12-08T14:37Z",
+  "last_attempt": "2026-12-08T15:44Z",
   "state": "open"
  },
  "regression:33_sans_nondefault_body": {

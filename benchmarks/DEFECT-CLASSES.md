@@ -77,7 +77,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 40 | `mutual-fund-statement` | content-present-wholly-displaced | 4.90 | 5.76 | 1 | OPEN | - |
 | 41 | `property-tax-receipt` | content-present-wholly-displaced | 0.98 | 15.36 | 1 | FIXED | no defect |
 | 42 | `marksheet-university-consolidated` | content-present-wholly-displaced | 27.14 | 8.64 | 1 | OPEN | - |
-| 43 | `71_invoice_space_aligned_no_rules` | content-present-wholly-displaced | 12.53 | 6.24 | 1 | OPEN | - |
+| 43 | `71_invoice_space_aligned_no_rules` | content-present-wholly-displaced | 6.56 | 6.24 | 1 | OPEN | - |
 | 44 | `75_merged_header_cell_three_columns` | content-partly-lost-and-displaced | 7.74 | 17.28 | 1 | OPEN | - |
 | 45 | `form16-part-b` | content-present-wholly-displaced | 0.77 | 5.76 | 2 | FIXED | no defect |
 | 46 | `insurance-policy-schedule` | content-present-partly-displaced | 1.11 | 8.64 | 1 | OPEN | - |

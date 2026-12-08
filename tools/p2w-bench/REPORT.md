@@ -1,11 +1,11 @@
-# Fixer report - 2026-12-08 20:21
+# Fixer report - 2026-12-08 20:54
 
 ```
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 20:21 → running IST · 0 min**
+**08 Dec 2026 · slot 20:54 → running IST · 21 min**
 
-> No change was kept this run. The numbers below say what was tried.
+> **71_invoice_space_aligned_no_rules** improved — 12.53 → 6.56. Corpus ratchet clean across 244 documents.
 
 ## Clean count
 
@@ -19,25 +19,32 @@
 
 ## Progress
 
-| Check-instances passing | **2060** of 2322 (88.7%) on 54 documents |
-| Check-instances still failing | **262** |
-| Kept attempts vs documents clean | **9** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
+| Check-instances still failing | **unknown** - the same reason |
+| Kept attempts vs documents clean | **10** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **1** — 1 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **68** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **+22.00%** — mean 6.71 → 5.24 |
+| Corpus improvement vs 15 Nov | **+22.37%** — mean 6.71 → 5.21 |
 | Regressions | **41** (a rise over 0.05 on share5) — salary-slip-factory-wages, 41_coloured_headings_white_bg, 365_recipe_card |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **0** of the **54** re-measured on this engine - **0** of the 54 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **0** of the **54** scored re-measured on this engine (a0b1b9d305c45a43) - every row was measured on `2603b0b2b3f1faaa` (54 of 54), newest 2026-12-08T14:13:40. **0** of the 54 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 54 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 25 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **190** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **43** — improved, not fixed |
 | Classes solved | 0 of 28 clear — 28 class(es) still have an OPEN document |
-| The rotation says | `00_page_count` - the run chose `-` by hand instead |
+| The rotation says | `00_page_count` - the run chose `18_displacement` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 21:15 | **kept** | 1/243 | table-top deficit: a table whose measured top is ABOVE the flow's cursor (negative spacer gap) is charged that deficit to row 0, in both rowTopPagePt and w:trHeight. 71_invoice_space_aligned_no_rules |
 
 ## Why nothing moved, in this run's own words
 
@@ -45,6 +52,8 @@
 
 ### The run before this one said
 
+>
+>
 > Nothing landed in the engine because the queue is not what the list says it is.
 >
 > `pending.py` orders 276 rows. Cross-reading every one against its committed Google verdict: 228 are
@@ -81,7 +90,7 @@
 
 | | |
 |:--|:--|
-| Measured | **1.1 h ago** |
+| Measured | **55 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -96,13 +105,23 @@
 
 | | |
 |:--|:--|
-| Slot window | 20:21 → running · 0 min |
+| Slot window | 20:54 → running · 21 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 4 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 0 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 107 |
+| Longest silence | **7.8 min** — from 21:03:54, after `p2w.py: scoring 041122-Account_Opening_Form (12 in this pass)` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **10 min of 20 = 52%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| build - compiling the engine | **2 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `##################` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -111,7 +130,7 @@
 | `itr-computation-with-slab-table` | 68.82 | 17.08 | -51.74 | page count did not match |
 | `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 39/42, failing 04_chars_missing, 17_matched_runs |
 | `report-2col-table-spanning-both-columns` | 22.58 | 1.18 | -21.40 | page count did not match |
-| `75_merged_header_cell_three_columns` | 27.62 | 7.74 | -19.88 | page count did not match |
+| `71_invoice_space_aligned_no_rules` | 26.88 | 6.56 | -20.32 | page count did not match |
 
 ## Next run
 

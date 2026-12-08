@@ -4243,3 +4243,11 @@
 {"t": 1796744702.4862962, "ist": "21:15:02", "ev": "beat", "d": "relay: table-top patch landed at 3f6f45a6d, writing report"}
 {"t": 1796744704.144044, "ist": "21:15:04", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796744709.592598, "ist": "21:15:09", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796744713.930996, "ist": "21:15:13", "ev": "attempt", "d": "18_displacement -> kept"}
+{"t": 1796744713.954567, "ist": "21:15:13", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796744713.973551, "ist": "21:15:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796744716.3140585, "ist": "21:15:16", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796744748.714695, "ist": "21:15:48", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796744751.319581, "ist": "21:15:51", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796744753.1878037, "ist": "21:15:53", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796744755.7716436, "ist": "21:15:55", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

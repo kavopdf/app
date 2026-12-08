@@ -380,10 +380,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "03:28",
-   "text": "attempt 6 on 18_displacement -> lead (0/243 moved)"
-  },
-  {
    "at": "04:59",
    "text": "agent deployed: gate / A - attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three "
   },
@@ -618,6 +614,10 @@
   {
    "at": "20:13",
    "text": "attempt 4 on 00_page_count -> error"
+  },
+  {
+   "at": "21:15",
+   "text": "attempt 21 on 18_displacement -> kept (1/243 moved)"
   }
  ],
  "plan": "",
