@@ -734,7 +734,16 @@ def docx_regressions(gbase=None):
     # finished. It can refuse to be silent.
     try:
         _lodir = os.path.join(ROOT, "benchmarks", "gverify-lo")
-        _fp = engine_fingerprint()
+        # THE LIBREOFFICE RECORDS CARRY A .DOCX FINGERPRINT, SO THE CHECK MUST ASK FOR ONE.
+        #
+        # engine_fingerprint() with no argument hashes EVERY .java in the engine directory, docx and
+        # txt together, and returns a value no LibreOffice record can ever hold - those records are
+        # written with the docx-only fingerprint, because a soffice render is a .docx render.
+        # Measured 08 Dec: the bare call returned 7fd7ead1edd4e1ce while engine_fingerprint("docx")
+        # returned 8f71d2d3e9039904, so _e == _fp was false for all 244 rows and the gate printed
+        # "lo-leg: BLIND - no LibreOffice result carries the engine in the tree" on a corpus that
+        # had just been re-measured on exactly that engine.
+        _fp = engine_fingerprint("docx")
         _on, _off = 0, 0
         for _f in os.listdir(_lodir):
             if not _f.endswith(".json"):
