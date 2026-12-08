@@ -4533,3 +4533,4 @@
 {"t": 1796745549.020774, "ist": "21:29:09", "ev": "release", "d": "fixer released"}
 {"t": 1796745549.0396554, "ist": "21:29:09", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796745549.0579474, "ist": "21:29:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796748747.990843, "ist": "22:22:27", "ev": "release", "d": "baseline released (forced)"}
