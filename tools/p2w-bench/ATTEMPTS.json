@@ -1403,6 +1403,11 @@
   "last_attempt": "2026-12-08T14:40Z",
   "state": "open"
  },
+ "regression:eq-inline-01": {
+  "attempts": 2,
+  "last_attempt": "2026-12-08T19:14Z",
+  "state": "open"
+ },
  "regression:price-list-2col-dense-right-aligned": {
   "attempts": 5,
   "last_attempt": "2026-12-07T20:41Z",
