@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-08T17:15:06",
- "engine": "3f6f45a6d+bf7bb05397",
+ "ran_at": "2026-12-08T19:08:04",
+ "engine": "7bcfc6ea9",
  "layers": {
   "ground_truth": {
    "status": "pass",
@@ -33,9 +33,9 @@
   }
  },
  "signatures": [
-  "[17:16:54]   content-loss    16 docs  median share@1px  39.5%",
-  "[17:16:54]   displacement    69 docs  median share@1px  29.0%",
-  "[17:16:54]   clean          143 docs  median share@1px   2.9%"
+  "[19:09:03]   content-loss    16 docs  median share@1px  39.5%",
+  "[19:09:03]   displacement    69 docs  median share@1px  29.0%",
+  "[19:09:03]   clean          143 docs  median share@1px   2.9%"
  ],
  "round": 1,
  "ratchet": {
@@ -43,40 +43,8 @@
   "baseline_docs": 243,
   "current_docs": 243,
   "regressions": [],
-  "improvements": [
-   {
-    "document": "eq-fraction-03",
-    "was": 31.75,
-    "now": 2.75,
-    "delta": -29.0
-   },
-   {
-    "document": "eq-display-02",
-    "was": 9.45,
-    "now": 2.35,
-    "delta": -7.1
-   }
-  ],
-  "within_noise": [
-   {
-    "document": "price-list-2col-dense-right-aligned",
-    "was": 6.67,
-    "now": 2.5,
-    "delta": -4.17
-   },
-   {
-    "document": "374_org_chart",
-    "was": 8.84,
-    "now": 5.82,
-    "delta": -3.02
-   },
-   {
-    "document": "eq-matrix-05",
-    "was": 25.94,
-    "now": 23.67,
-    "delta": -2.27
-   }
-  ],
+  "improvements": [],
+  "within_noise": [],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
