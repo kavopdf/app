@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-08T12:09:34",
+ "at": "2026-12-08T18:19:31",
  "extra_pages": [
   {
    "page": 2,
@@ -14,114 +14,6 @@
   }
  ],
  "export": "361_product_catalogue_grid.refused.pdf",
- "superseded": {
-  "name": "361_product_catalogue_grid",
-  "status": "ok",
-  "rc": 1,
-  "at": "2026-12-08T10:13:37",
-  "passed": 41,
-  "total": 42,
-  "failed": [
-   "18_displacement"
-  ],
-  "displacement": {
-   "med_dy": 2.1,
-   "worst_dy": 3.4,
-   "med_dx": 0.1,
-   "bad_pages": [
-    0
-   ],
-   "runs_matched": 33,
-   "pages": [
-    {
-     "page": 1,
-     "runs": 33,
-     "n_out": 12,
-     "budget": 2,
-     "every_run_out": false,
-     "worst_pt": 3.36,
-     "worst_over_tolerance": 1.48
-    }
-   ],
-   "n_out": 12,
-   "out_runs": [
-    {
-     "abs_pt": 3.36,
-     "dy": 3.36,
-     "size": 6.5,
-     "text": "Min order: 10 units"
-    },
-    {
-     "abs_pt": 3.36,
-     "dy": 3.36,
-     "size": 6.5,
-     "text": "Min order: 10 units"
-    },
-    {
-     "abs_pt": 3.36,
-     "dy": 3.36,
-     "size": 6.5,
-     "text": "Min order: 10 units"
-    },
-    {
-     "abs_pt": 3.31,
-     "dy": 3.31,
-     "size": 6.5,
-     "text": "Min order: 10 units"
-    },
-    {
-     "abs_pt": 3.31,
-     "dy": 3.31,
-     "size": 6.5,
-     "text": "Min order: 10 units"
-    },
-    {
-     "abs_pt": 3.31,
-     "dy": 3.31,
-     "size": 6.5,
-     "text": "Min order: 10 units"
-    },
-    {
-     "abs_pt": 2.91,
-     "dy": 2.91,
-     "size": 6.5,
-     "text": "Code PT-4865"
-    },
-    {
-     "abs_pt": 2.91,
-     "dy": 2.91,
-     "size": 6.5,
-     "text": "Code WP-1210"
-    },
-    {
-     "abs_pt": 2.91,
-     "dy": 2.91,
-     "size": 6.5,
-     "text": "Code PC-1214"
-    },
-    {
-     "abs_pt": 2.86,
-     "dy": 2.86,
-     "size": 6.5,
-     "text": "Code BW-500"
-    },
-    {
-     "abs_pt": 2.86,
-     "dy": 2.86,
-     "size": 6.5,
-     "text": "Code SF-2300"
-    },
-    {
-     "abs_pt": 2.86,
-     "dy": 2.86,
-     "size": 6.5,
-     "text": "Code CC-5440"
-    }
-   ]
-  },
-  "engine": "8f71d2d3e9039904",
-  "checks": "410325-1796723553"
- },
- "engine": "2f7bfc8ebb567e73",
- "checks": "410325-1796730979"
+ "engine": "cf218caa9b1a5164",
+ "checks": "410325-1796748388"
 }
