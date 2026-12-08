@@ -499,6 +499,16 @@ public final class DocxWriter {
      */
     private static final int EMPTY_CELL_LINE_TW = 20;
 
+    /**
+     * The largest shortfall between a one-line cell's written content and its row's
+     * {@code w:trHeight} that the writer may spend by raising {@code w:before} - two points.
+     *
+     * Above it the shortfall is the page's own slack around text the page placed at its
+     * measured baseline, and spending it moves that text off the baseline. See the block
+     * that reads it in the table cell loop for the six documents it was measured on.
+     */
+    private static final int MAX_FILL_TW = 48;
+
     /** The ceiling this page's gaps get - see {@link #GAP_CAP_SPEND_TW}. */
     private static int gapCapTw(Ctx ctx) {
         return ctx.spendGaps ? GAP_CAP_SPEND_TW : GAP_CAP_TW;
@@ -7629,8 +7639,52 @@ public final class DocxWriter {
                 // not carry; filling it would double the row, which is the 402 breakage the
                 // scope was first written for. So the bound is the shortfall's share of the row.
                 int deficitTw = rowHeightTw - cellBeforeTw - cellBoxTw;
+                // A CELL PLACED FROM THE PAGE'S OWN BASELINE IS NOT SHORT - IT IS WHERE THE PAGE
+                // DREW IT. This raise exists for the fallback: the foot-of-row guess
+                // (before = LINE_BASE * (rowLineTw - box)) is a guess, and Google lays the row at
+                // the cell's content height, so a guessed cell is the one that ramps. Where
+                // cellPlaced is true the before/box pair came from a measured baseline inside the
+                // row, and the remaining "deficit" to w:trHeight is the page's own slack above and
+                // below that text, not a shortfall the writer may spend.
+                // MEASURED 08 Dec, regression:35_four_typefaces_one_page: trHeight 380,
+                // placed before 294, hairline box 12 -> deficit 74, 74*4 <= 380, so the raise
+                // fired and wrote before 368. share5 2.19 -> 9.10 (+6.91) against the 15 Nov
+                // baseline; blame bisected to engine 338630864 which introduced this block. With
+                // the guard the pair stays 294/12 and the document reads 2.19, share1 4.42,
+                // median_pt 2.40 - the baseline row exactly.
+                // THE SHORTFALL THAT IS GOOGLE'S ROUNDING, NOT THE PAGE'S SLACK.
+                //
+                // The quarter-of-the-row bound above separates a row that holds SEVERAL lines
+                // (402_calendar_month_grid, 73 %) from a row that is one line measured short.
+                // It does not separate two single-line rows of the same shape at different
+                // sizes, and the corpus holds both: on 08 Dec the raise was measured cell by
+                // cell on the six documents that carry it, and the size of the shortfall in
+                // twips is what splits them, not its share of the row.
+                //
+                //     document                              row  before  box  deficit
+                //     362_price_list_dense                  168     128    8     32   RAISE
+                //     16_right_aligned_amounts_txtpos       380     152  190     38   RAISE
+                //     marksheet-subject-left-marks-right    280     215   11     54   LEAVE
+                //     326_itr_computation                   280     215   11     54   LEAVE
+                //     35_four_typefaces_one_page            380     294   12     74   LEAVE
+                //     370_offer_letter                      610     314  213     83   LEAVE
+                //
+                // A shortfall of two points or less is a row Google lays a hair short and the
+                // cell must fill it - that is what took 362 and 16 from 41/42 to 42/42 on the
+                // live Google set. A shortfall of three points or more is the page's own slack
+                // above and below text that the page DID place at its measured baseline; spending
+                // it moves the text off that baseline, which is what 35 measured as share5
+                // 2.19 -> 9.10 (+6.91) against the 15 Nov baseline, blamed to engine 338630864
+                // which introduced this block. With the bound, 35 reads 2.19, share1 4.42 and
+                // median_pt 2.40 - the baseline row exactly.
+                //
+                // THE BOUND SITS IN A MEASURED GAP, NOT ON A MEASURED POINT: every shortfall
+                // that must be filled is 38 tw or less, every shortfall that is the page's slack
+                // is 54 tw or more. 48 is inside that gap and any value in it separates the same
+                // six documents; it is written down so the next run has a number to argue with.
                 if (vspan <= 1 && !cell.isEmpty() && rowTwHere > 0 && cellBoxTw > 0
-                        && !rungToPitch && deficitTw > 0 && deficitTw * 4 <= rowHeightTw) {
+                        && !rungToPitch && deficitTw > 0 && deficitTw * 4 <= rowHeightTw
+                        && deficitTw <= MAX_FILL_TW) {
                     cellBeforeTw = rowHeightTw - cellBoxTw;
                 }
                 if (cell.isEmpty() && rowTwHere > 0) {
