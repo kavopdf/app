@@ -103,6 +103,16 @@ def sh(cmd, timeout=120):
 # in the txt fingerprint, because DocxWriter.orderStamps() reorders page.blocks and TxtWriter walks
 # them - the one place a docx-side method can move the .txt.
 DOCX_EXCLUDES = ("TxtWriter.java",)
+# THE .TXT FINGERPRINT MUST NOT MOVE WHEN ONLY THE .DOCX WRITER CHANGED.
+#
+# The .docx half already excluded TxtWriter.java, because the .txt writer cannot change a
+# converted .docx byte. The other direction was never written, so DocxWriter.java sat inside the
+# .txt fingerprint and a change to the .docx page model forced a full .txt re-measure of a table
+# that could not possibly have moved. Measured 08 Dec: the txt engine went cc3c64b -> 8feb0bdf
+# when only DocxWriter.java changed, and regress.py --stamp then refused the whole commit with
+# "RANKING-TXT.csv is older than the last engine change" - a stamp block bought with a hash that
+# describes the wrong thing.
+TXT_EXCLUDES = ("DocxWriter.java",)
 
 
 def engine_fingerprint(fmt=None):
@@ -114,6 +124,8 @@ def engine_fingerprint(fmt=None):
         if not name.endswith(".java"):
             continue
         if fmt == "docx" and name in DOCX_EXCLUDES:
+            continue
+        if fmt == "txt" and name in TXT_EXCLUDES:
             continue
         h.update(name.encode())
         with open(os.path.join(ENGINE_DIR, name), "rb") as f:
@@ -510,8 +522,17 @@ def load_stamp():
         return {}
 
 
-def _newer_than_engine(relpath):
-    """True when `relpath` was committed after the last change to the engine sources."""
+def _newer_than_engine(relpath, fmt=None):
+    """True when `relpath` was committed after the last change to the engine sources IT depends on.
+
+    THE WHOLE ENGINE DIRECTORY IS THE WRONG REFERENCE FOR A FORMAT-SPECIFIC TABLE. Measured 08 Dec:
+    a change to DocxWriter.java alone moved this timestamp, so `--stamp` refused RANKING-TXT.csv
+    with "older than the last engine change" for a .txt table the change could not touch - the .txt
+    writer was byte-identical and its table had been measured one second after it last moved.
+
+    `fmt` narrows the reference to the sources that format actually reads, using the same exclude
+    sets the fingerprint uses, so the two instruments agree about what "the engine" means.
+    """
     def _t(p):
         r = sh("git log -1 --format=%%ct -- %s" % p, timeout=30)
         try:
@@ -519,6 +540,16 @@ def _newer_than_engine(relpath):
         except Exception:
             return 0
     eng = _t("app/src/main/java/com/kavopdf/app/engine/")
+    if fmt in ("docx", "txt"):
+        _ex = DOCX_EXCLUDES if fmt == "docx" else TXT_EXCLUDES
+        try:
+            _names = sorted(n for n in os.listdir(ENGINE_DIR)
+                            if n.endswith(".java") and n not in _ex)
+        except Exception:
+            _names = []
+        _times = [t for t in (_t("app/src/main/java/com/kavopdf/app/engine/" + n) for n in _names) if t]
+        if _times:
+            eng = max(_times)
     tbl = _t(relpath)
     return bool(eng and tbl and tbl >= eng)
 
@@ -625,7 +656,7 @@ def stamp(scope):
         # the wrong question: STATE.json is the .docx measurement, so it could never say a .txt table
         # had been measured, and a .txt-only engine change had no evidence path at all.
         _ev_f = _ev if f == "docx" else _txt_measured_on_this_tree()
-        if not _newer_than_engine(_tbl):
+        if not _newer_than_engine(_tbl, f):
             if _ev_f:
                 print("  %s: %s is not committed after the engine, but %s records a "
                       "completed measurement of this exact tree (%s)"
