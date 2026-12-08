@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**09 Dec 2026 · slot 03:10 → running IST · 26 min**
+**09 Dec 2026 · slot 03:10 → 03:38 IST · 27 min**
 
 > **3 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
@@ -48,7 +48,22 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Nothing moved in Google because this run spent its engine time on one document, and that document's
+> remaining defect is not in the construct the model can change.
+>
+> `364_event_ticket` sits at `share5 0.25` in the LibreOffice proxy and 37/42 in Google. Its 5 failures
+> are two constructs: `04_chars_missing` + `45_char_accuracy` from the 52-character rotated sidebar
+> line written as a floating `wps:txbx` that Google rasterises, and `18_displacement` +
+> `23_line_pitch` + `59_shape_anchor` from 44 floating `wp:anchor` drawings. The one construct a
+> `w:before` / `w:line` change can reach is the second, and it was measured twice in LibreOffice
+> (8 table documents, 3 better and 2 worse) and once in Google (37/42, the identical five checks). So
+> the box is not the lever, and the other construct has no representation Google reads at the position
+> the page drew it — that is a renderer limit, not a patch.
+>
+> The run's two landed patches are instruments, not documents: `docpick.py` could not see any of the
+> 244 Google verdicts, and the `.txt` rows gate was red at HEAD. Both now read what they claim to read,
+> which is what lets the next run pick a document that CAN go clean — `docpick.py --next` says
+> `18_displacement` closes 4 documents that fail nothing else.
 
 ### The run before this one said
 
@@ -59,12 +74,16 @@
 >
 >
 >
+>
+>
+
+Accounts share 7% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5 min ago** |
+| Measured | **2 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -79,12 +98,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 03:10 → running · 26 min |
+| Slot window | 03:10 → 03:38 · 27 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 121 |
+| Tool beats | 127 |
 | Longest silence | **5.2 min** — from 03:13:40, after `attempt.py: recording an attempt` |
 | Silences over 2 min | 5 |
-| Time with no tool call | **17 min of 25 = 70%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **17 min of 26 = 68%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -98,7 +117,7 @@
 | measure or build - a conversion, screen or compile writes no beacon | **5 min** | `######` |
 | other - not attributed to a tool | **2 min** | `###` |
 
-The unattributed row is 7 distinct beat(s) that matched no phase. They said:
+The unattributed row is 9 distinct beat(s) that matched no phase. They said:
 
 - `baseline released (forced)`
 - `docpick.py engine key fixed: store had 244 records, tool said empty; committing`
