@@ -4240,3 +4240,6 @@
 {"t": 1796744586.913382, "ist": "21:13:06", "ev": "beat", "d": "corpus-slice: 16 of 16 converted"}
 {"t": 1796744660.7230546, "ist": "21:14:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796744665.7498312, "ist": "21:14:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796744702.4862962, "ist": "21:15:02", "ev": "beat", "d": "relay: table-top patch landed at 3f6f45a6d, writing report"}
+{"t": 1796744704.144044, "ist": "21:15:04", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796744709.592598, "ist": "21:15:09", "ev": "beat", "d": "attempt.py: recording an attempt"}
