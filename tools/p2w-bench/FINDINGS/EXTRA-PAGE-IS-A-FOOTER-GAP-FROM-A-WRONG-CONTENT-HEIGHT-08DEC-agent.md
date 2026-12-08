@@ -89,3 +89,42 @@ footer entirely.
 and Google charges a row's own rule on top of `w:trHeight`, which is a few points per row,
 not 213. So the shortfall is somewhere else and the next run should bisect `flowTw` against
 the render on this one document rather than guess at it.
+
+## THE FIX, PROVEN ON THE REAL RENDERER
+
+Set the footer's `w:before` from 5826 to **1572 twips (78.6 pt)** - the gap that reaches the
+footer's own y - and round-trip through Google:
+
+```
+SOURCE      pages=1   footer y=798.5
+ASLI 5826   pages=2   footer on page 2
+TEST 1572   pages=1   footer y=798.5     <- exact match with the source
+```
+
+One page, and the footer lands where the source drew it, to the tenth of a point. Not a
+document-specific trick: the rule is that the footer's gap must be the distance from the
+content end Google will lay to the footer's own y, and the engine currently computes it from
+a content end 213 pt higher than that.
+
+## A second document behaves differently, and that matters
+
+`340_bill_of_lading`, refused the same way, does not share the shortfall:
+
+```
+body content ends   392.8 pt  ("As agent only")
+footer y            807.0 pt  ("SHJ202400871")
+engine's gap        8402 tw = 420.1 pt   392.8 + 420.1 = 812.9 - essentially correct
+```
+
+Its gap is right to within 6 pt, so its second page comes from the content being laid taller,
+not from the gap. That means the 58 refusals are at least two mechanisms, and the next run
+must not apply the 1572-style correction blindly to all of them:
+
+1. **Gap too large** - `33_sans_nondefault_body`. Fix: compute the gap from the content end
+   the renderer will produce. Proven above.
+2. **Content laid taller** - `340_bill_of_lading`. Fix: the content-height model itself, which
+   is the same `flowTw` shortfall seen from the other side.
+
+Both are the same underlying number. Splitting them is what makes the next measurement cheap:
+for each refused document, compare the engine's gap against `footer_y - content_end` from the
+source, and the two mechanisms separate on that one ratio.
