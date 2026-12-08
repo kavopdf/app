@@ -940,6 +940,25 @@ def report():
     if _g_on != len(done) or _lo_on != _lo_all:
         print("    the two halves are NOT on one engine - a pass-rate that compares them is a"
               " comparison across engines, and the table cannot say which code produced which row")
+    # A ZERO COMPUTED FROM A FIELD THAT IS NOT THERE IS NOT A MEASUREMENT.
+    #
+    # The 19:17 run printed "Page count matches: 0 of the 54 scored documents". Verified 08 Dec:
+    # all 54 `status: ok` records carry NO `pages` and NO `want` field - so the count was taken
+    # over an absence and reported as if 54 documents had failed a comparison. The status IS the
+    # record of the match: --collect writes page_count_refused when the pages differ, and ok when
+    # they do not. Printing 0 there says the opposite of what the record says.
+    _scored = len(full) + len(partial)
+    _with_pages = 0
+    for _n in done:
+        try:
+            _d = json.load(open(os.path.join(RES, _n + ".json"), encoding="utf-8"))
+        except Exception:
+            continue
+        if _d.get("status") == "ok" and (_d.get("pages") is not None or _d.get("want") is not None):
+            _with_pages += 1
+    print("  page count: %d of %d scored carry the numbers; the other %d record the match as"
+          % (_with_pages, _scored, max(0, _scored - _with_pages)))
+    print("              status ok - a zero read off a missing field is not a failed comparison")
     print()
     if fails:
         print("  failures by check - fix the class, not the document:")
