@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-08T12:58:27",
+ "at": "2026-12-08T20:05:18",
  "extra_pages": [
   {
    "page": 2,
@@ -14,70 +14,6 @@
   }
  ],
  "export": "60_page_border.refused.pdf",
- "superseded": {
-  "name": "60_page_border",
-  "status": "ok",
-  "rc": 1,
-  "at": "2026-12-08T10:17:31",
-  "passed": 37,
-  "total": 42,
-  "failed": [
-   "04_chars_missing",
-   "17_matched_runs",
-   "18_displacement",
-   "45_char_accuracy",
-   "59_shape_anchor"
-  ],
-  "displacement": {
-   "med_dy": -1.1,
-   "worst_dy": 5.0,
-   "med_dx": -0.3,
-   "bad_pages": [
-    0
-   ],
-   "runs_matched": 17,
-   "pages": [
-    {
-     "page": 1,
-     "runs": 17,
-     "n_out": 4,
-     "budget": 2,
-     "every_run_out": false,
-     "worst_pt": 4.96,
-     "worst_over_tolerance": 1.89
-    }
-   ],
-   "n_out": 4,
-   "out_runs": [
-    {
-     "abs_pt": 4.96,
-     "dy": 4.96,
-     "size": 7.5,
-     "text": "This page carries a decorative border dr"
-    },
-    {
-     "abs_pt": 4.71,
-     "dy": 4.71,
-     "size": 9.0,
-     "text": "Bengaluru, 22 August 2025"
-    },
-    {
-     "abs_pt": 3.91,
-     "dy": 3.91,
-     "size": 8.5,
-     "text": "Head, Department of CSE"
-    },
-    {
-     "abs_pt": 3.91,
-     "dy": 3.91,
-     "size": 8.5,
-     "text": "Principal"
-    }
-   ]
-  },
-  "engine": "8f71d2d3e9039904",
-  "checks": "410325-1796723553"
- },
- "engine": "2f7bfc8ebb567e73",
- "checks": "410325-1796734328"
+ "engine": "8ed6314ca0c29f8c",
+ "checks": "410325-1796759604"
 }

@@ -3,17 +3,17 @@
  "status": "page_count_refused",
  "pages": 3,
  "want": 2,
- "at": "2026-12-08T07:18:46",
+ "at": "2026-12-08T20:05:22",
  "extra_pages": [
   {
    "page": 3,
    "words": 16,
    "chars": 103,
    "drawings": 1,
-   "images": 1
+   "images": 0
   }
  ],
  "export": "academic-paper-ieee-2col-abstract.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "8ed6314ca0c29f8c",
+ "checks": "410325-1796759604"
 }

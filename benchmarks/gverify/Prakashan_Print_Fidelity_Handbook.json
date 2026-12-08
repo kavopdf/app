@@ -3,14 +3,14 @@
  "status": "page_count_refused",
  "pages": 15,
  "want": 10,
- "at": "2026-12-08T07:18:53",
+ "at": "2026-12-08T20:05:22",
  "extra_pages": [
   {
    "page": 11,
    "words": 121,
    "chars": 586,
    "drawings": 15,
-   "images": 4
+   "images": 0
   },
   {
    "page": 12,
@@ -31,17 +31,17 @@
    "words": 135,
    "chars": 644,
    "drawings": 16,
-   "images": 12
+   "images": 19
   },
   {
    "page": 15,
    "words": 35,
    "chars": 208,
    "drawings": 12,
-   "images": 29
+   "images": 22
   }
  ],
  "export": "Prakashan_Print_Fidelity_Handbook.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "8ed6314ca0c29f8c",
+ "checks": "410325-1796759604"
 }

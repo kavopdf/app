@@ -3,17 +3,17 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-08T07:19:46",
+ "at": "2026-12-08T20:05:24",
  "extra_pages": [
   {
    "page": 2,
-   "words": 85,
-   "chars": 397,
+   "words": 62,
+   "chars": 290,
    "drawings": 1,
-   "images": 36
+   "images": 0
   }
  ],
  "export": "bus-timetable-station-left-times-right.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "8ed6314ca0c29f8c",
+ "checks": "410325-1796759604"
 }

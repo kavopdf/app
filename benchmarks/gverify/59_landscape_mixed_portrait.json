@@ -1,12 +1,19 @@
 {
  "name": "59_landscape_mixed_portrait",
  "status": "page_count_refused",
- "pages": 3,
+ "pages": 4,
  "want": 2,
- "at": "2026-12-08T10:17:27",
+ "at": "2026-12-08T20:05:16",
  "extra_pages": [
   {
    "page": 3,
+   "words": 185,
+   "chars": 753,
+   "drawings": 2,
+   "images": 11
+  },
+  {
+   "page": 4,
    "words": 14,
    "chars": 59,
    "drawings": 1,
@@ -14,6 +21,6 @@
   }
  ],
  "export": "59_landscape_mixed_portrait.refused.pdf",
- "engine": "8f71d2d3e9039904",
- "checks": "410325-1796723553"
+ "engine": "8ed6314ca0c29f8c",
+ "checks": "410325-1796759604"
 }

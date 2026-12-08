@@ -3,24 +3,24 @@
  "status": "page_count_refused",
  "pages": 4,
  "want": 2,
- "at": "2026-12-08T07:19:42",
+ "at": "2026-12-08T20:05:23",
  "extra_pages": [
   {
    "page": 3,
    "words": 212,
    "chars": 1119,
    "drawings": 29,
-   "images": 0
+   "images": 2
   },
   {
    "page": 4,
    "words": 15,
    "chars": 58,
    "drawings": 1,
-   "images": 2
+   "images": 0
   }
  ],
  "export": "balance-sheet-and-profit-loss.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "8ed6314ca0c29f8c",
+ "checks": "410325-1796759604"
 }

@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 4,
  "want": 2,
- "at": "2026-12-08T12:58:25",
+ "at": "2026-12-08T20:05:16",
  "extra_pages": [
   {
    "page": 3,
@@ -21,131 +21,6 @@
   }
  ],
  "export": "58_header_rule_footer_rule.refused.pdf",
- "superseded": {
-  "name": "58_header_rule_footer_rule",
-  "status": "ok",
-  "rc": 1,
-  "at": "2026-12-08T10:17:29",
-  "passed": 40,
-  "total": 42,
-  "failed": [
-   "18_displacement",
-   "44_header_footer"
-  ],
-  "displacement": {
-   "med_dy": -33.2,
-   "worst_dy": 37.4,
-   "med_dx": -0.1,
-   "bad_pages": [
-    0,
-    1
-   ],
-   "runs_matched": 21,
-   "pages": [
-    {
-     "page": 1,
-     "runs": 10,
-     "n_out": 2,
-     "budget": 2,
-     "every_run_out": false,
-     "worst_pt": 5.72,
-     "worst_over_tolerance": 2.04
-    },
-    {
-     "page": 2,
-     "runs": 11,
-     "n_out": 11,
-     "budget": 2,
-     "every_run_out": true,
-     "worst_pt": 37.37,
-     "worst_over_tolerance": 13.35
-    }
-   ],
-   "n_out": 13,
-   "out_runs": [
-    {
-     "abs_pt": 37.37,
-     "dy": -37.37,
-     "size": 8.0,
-     "text": "TUMKURU DISTRICT MILK PRODUCERS' CO-OPER"
-    },
-    {
-     "abs_pt": 37.37,
-     "dy": -37.37,
-     "size": 8.0,
-     "text": "Bye-law 14 \u2014 Register of members"
-    },
-    {
-     "abs_pt": 37.09,
-     "dy": -37.09,
-     "size": 11.5,
-     "text": "BYE-LAW 14 \u2014 REGISTER OF MEMBERS"
-    },
-    {
-     "abs_pt": 36.81,
-     "dy": -36.81,
-     "size": 10.0,
-     "text": "decision of the registrar in the matter "
-    },
-    {
-     "abs_pt": 36.8,
-     "dy": -36.8,
-     "size": 10.0,
-     "text": "removed from membership after an enquiry"
-    },
-    {
-     "abs_pt": 36.8,
-     "dy": -36.8,
-     "size": 10.0,
-     "text": "fee prescribed in the bye-laws is paid."
-    },
-    {
-     "abs_pt": 36.79,
-     "dy": -36.79,
-     "size": 10.0,
-     "text": "Any member who wilfully makes a false en"
-    },
-    {
-     "abs_pt": 36.79,
-     "dy": -36.79,
-     "size": 10.0,
-     "text": "managing committee, and the transferee s"
-    },
-    {
-     "abs_pt": 36.78,
-     "dy": -36.78,
-     "size": 10.0,
-     "text": "Every transfer of shares shall be entere"
-    },
-    {
-     "abs_pt": 33.18,
-     "dy": -33.18,
-     "size": 8.0,
-     "text": "Registered under the Karnataka Co-operat"
-    },
-    {
-     "abs_pt": 33.18,
-     "dy": -33.18,
-     "size": 8.0,
-     "text": "Page 2 of 2"
-    },
-    {
-     "abs_pt": 5.72,
-     "dy": 5.72,
-     "size": 8.0,
-     "text": "Registered under the Karnataka Co-operat"
-    },
-    {
-     "abs_pt": 5.72,
-     "dy": 5.72,
-     "size": 8.0,
-     "text": "Page 1 of 2"
-    }
-   ]
-  },
-  "engine": "8f71d2d3e9039904",
-  "checks": "410325-1796723553"
- },
- "engine": "2f7bfc8ebb567e73",
- "checks": "410325-1796734328"
+ "engine": "8ed6314ca0c29f8c",
+ "checks": "410325-1796759604"
 }

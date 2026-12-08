@@ -3,17 +3,17 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-08T10:17:34",
+ "at": "2026-12-08T20:05:22",
  "extra_pages": [
   {
    "page": 2,
-   "words": 36,
-   "chars": 190,
+   "words": 6,
+   "chars": 52,
    "drawings": 1,
    "images": 3
   }
  ],
  "export": "80_gstin_pan_cin_ifsc_table.refused.pdf",
- "engine": "8f71d2d3e9039904",
- "checks": "410325-1796723553"
+ "engine": "8ed6314ca0c29f8c",
+ "checks": "410325-1796759604"
 }
