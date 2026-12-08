@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/302_radiology_report.pdf",
-  "render": "/scratch/tmp/lo-one-zgfb5gor/302_radiology_report.pdf",
+  "render": "/scratch/tmp/lo-one-acvarn12/302_radiology_report.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "8f71d2d3e9039904",
+  "engine": "2f7bfc8ebb567e73",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +54,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 0.8,
-        "worst_dy": 4.3,
+        "med_dy": 0.2,
+        "worst_dy": 3.9,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -65,57 +65,45 @@
           {
             "page": 1,
             "runs": 33,
-            "n_out": 6,
+            "n_out": 4,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 4.3,
-            "worst_over_tolerance": 1.45
+            "worst_pt": 3.9,
+            "worst_over_tolerance": 1.31
           }
         ],
-        "n_out": 6,
+        "n_out": 4,
         "out_runs": [
           {
-            "abs_pt": 4.3,
-            "dy": 4.3,
+            "abs_pt": 3.9,
+            "dy": 3.9,
             "size": 8.5,
             "text": "ANANYA RAO"
           },
           {
-            "abs_pt": 4.3,
-            "dy": 4.3,
+            "abs_pt": 3.9,
+            "dy": 3.9,
             "size": 8.5,
             "text": "34 / F"
           },
           {
-            "abs_pt": 4.3,
-            "dy": 4.3,
+            "abs_pt": 3.9,
+            "dy": 3.9,
             "size": 8.5,
             "text": "18-03-2024"
           },
           {
-            "abs_pt": 4.3,
-            "dy": 4.3,
+            "abs_pt": 3.9,
+            "dy": 3.9,
             "size": 8.5,
             "text": "RAD-2024-1187"
-          },
-          {
-            "abs_pt": 3.0,
-            "dy": 3.0,
-            "size": 8.5,
-            "text": "Dr. Meera Krishnan"
-          },
-          {
-            "abs_pt": 3.0,
-            "dy": 3.0,
-            "size": 8.5,
-            "text": "T1, T2, FLAIR, DWI"
           }
         ]
       }
     },
     "23_line_pitch": {
       "source": 12.0,
-      "render": 11.9,
+      "render": 12.0,
       "ok": true
     },
     "25_invisible_text": {
@@ -305,5 +293,5 @@
   },
   "document": "302_radiology_report",
   "source_file": "/scratch/work/p2w/corpus/302_radiology_report.pdf",
-  "render_file": "/scratch/tmp/lo-one-zgfb5gor/302_radiology_report.pdf"
+  "render_file": "/scratch/tmp/lo-one-acvarn12/302_radiology_report.pdf"
 }

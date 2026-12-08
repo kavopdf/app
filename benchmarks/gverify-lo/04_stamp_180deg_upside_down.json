@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/04_stamp_180deg_upside_down.pdf",
-  "render": "/scratch/tmp/lo-one-m22ijla0/04_stamp_180deg_upside_down.pdf",
+  "render": "/scratch/tmp/lo-one-6adxffea/04_stamp_180deg_upside_down.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -8,7 +8,7 @@
     "35_rotation",
     "59_shape_anchor"
   ],
-  "engine": "8f71d2d3e9039904",
+  "engine": "2f7bfc8ebb567e73",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,8 +56,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 8.0,
-        "worst_dy": 12.5,
+        "med_dy": -0.1,
+        "worst_dy": 10.9,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -67,69 +67,15 @@
           {
             "page": 1,
             "runs": 50,
-            "n_out": 43,
+            "n_out": 2,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 12.51,
-            "worst_over_tolerance": 4.47
+            "worst_pt": 10.89,
+            "worst_over_tolerance": 2.42
           }
         ],
-        "n_out": 43,
+        "n_out": 2,
         "out_runs": [
-          {
-            "abs_pt": 12.51,
-            "dy": 12.51,
-            "size": 8.0,
-            "text": "Student Name"
-          },
-          {
-            "abs_pt": 12.51,
-            "dy": 12.51,
-            "size": 10.0,
-            "text": "Ms. Ananya Rangappa"
-          },
-          {
-            "abs_pt": 12.51,
-            "dy": 12.51,
-            "size": 8.5,
-            "text": "III Semester, B.E. Computer Science and "
-          },
-          {
-            "abs_pt": 12.51,
-            "dy": 12.51,
-            "size": 8.0,
-            "text": "Semester"
-          },
-          {
-            "abs_pt": 12.51,
-            "dy": 12.51,
-            "size": 9.0,
-            "text": "III"
-          },
-          {
-            "abs_pt": 12.51,
-            "dy": 12.51,
-            "size": 8.0,
-            "text": "Category"
-          },
-          {
-            "abs_pt": 12.51,
-            "dy": 12.51,
-            "size": 9.0,
-            "text": "GM"
-          },
-          {
-            "abs_pt": 12.51,
-            "dy": 12.51,
-            "size": 8.0,
-            "text": "CET Rank"
-          },
-          {
-            "abs_pt": 12.51,
-            "dy": 12.51,
-            "size": 9.0,
-            "text": "14,882"
-          },
           {
             "abs_pt": 10.89,
             "dy": 10.89,
@@ -141,180 +87,6 @@
             "dy": 10.84,
             "size": 17.0,
             "text": "CANCELLED"
-          },
-          {
-            "abs_pt": 9.91,
-            "dy": 9.91,
-            "size": 9.0,
-            "text": "Sl"
-          },
-          {
-            "abs_pt": 9.91,
-            "dy": 9.91,
-            "size": 9.0,
-            "text": "Particulars"
-          },
-          {
-            "abs_pt": 9.91,
-            "dy": 9.91,
-            "size": 9.0,
-            "text": "Amount (Rs.)"
-          },
-          {
-            "abs_pt": 9.31,
-            "dy": 9.31,
-            "size": 9.0,
-            "text": "1"
-          },
-          {
-            "abs_pt": 9.31,
-            "dy": 9.31,
-            "size": 9.0,
-            "text": "Tuition Fee \u2014 III Semester"
-          },
-          {
-            "abs_pt": 9.31,
-            "dy": 9.31,
-            "size": 9.0,
-            "text": "58,750.00"
-          },
-          {
-            "abs_pt": 8.81,
-            "dy": 8.81,
-            "size": 9.0,
-            "text": "2"
-          },
-          {
-            "abs_pt": 8.81,
-            "dy": 8.81,
-            "size": 9.0,
-            "text": "University Fee (VTU)"
-          },
-          {
-            "abs_pt": 8.81,
-            "dy": 8.81,
-            "size": 9.0,
-            "text": "6,120.00"
-          },
-          {
-            "abs_pt": 8.71,
-            "dy": 8.71,
-            "size": 9.0,
-            "text": "SVIT/FEE/25-26/11842"
-          },
-          {
-            "abs_pt": 8.31,
-            "dy": 8.31,
-            "size": 9.0,
-            "text": "3"
-          },
-          {
-            "abs_pt": 8.31,
-            "dy": 8.31,
-            "size": 9.0,
-            "text": "Laboratory and Library Fee"
-          },
-          {
-            "abs_pt": 8.31,
-            "dy": 8.31,
-            "size": 9.0,
-            "text": "8,400.00"
-          },
-          {
-            "abs_pt": 8.01,
-            "dy": 8.01,
-            "size": 8.5,
-            "text": "Date"
-          },
-          {
-            "abs_pt": 8.01,
-            "dy": 8.01,
-            "size": 9.0,
-            "text": "18 July 2025"
-          },
-          {
-            "abs_pt": 8.01,
-            "dy": 8.01,
-            "size": 8.5,
-            "text": "Mode"
-          },
-          {
-            "abs_pt": 8.01,
-            "dy": 8.01,
-            "size": 9.0,
-            "text": "UPI \u2014 4471@nucb"
-          },
-          {
-            "abs_pt": 7.81,
-            "dy": 7.81,
-            "size": 9.0,
-            "text": "4"
-          },
-          {
-            "abs_pt": 7.81,
-            "dy": 7.81,
-            "size": 9.0,
-            "text": "Sports and Cultural Fee"
-          },
-          {
-            "abs_pt": 7.81,
-            "dy": 7.81,
-            "size": 9.0,
-            "text": "1,500.00"
-          },
-          {
-            "abs_pt": 7.31,
-            "dy": 7.31,
-            "size": 9.0,
-            "text": "5"
-          },
-          {
-            "abs_pt": 7.31,
-            "dy": 7.31,
-            "size": 9.0,
-            "text": "Examination Fee \u2014 CIE"
-          },
-          {
-            "abs_pt": 7.31,
-            "dy": 7.31,
-            "size": 9.0,
-            "text": "2,250.00"
-          },
-          {
-            "abs_pt": 5.81,
-            "dy": 5.81,
-            "size": 8.0,
-            "text": "Accounts Officer"
-          },
-          {
-            "abs_pt": 5.81,
-            "dy": 5.81,
-            "size": 8.0,
-            "text": "Counter No. 3   |   Cashier: S. Nagaraj"
-          },
-          {
-            "abs_pt": 5.81,
-            "dy": 5.81,
-            "size": 8.0,
-            "text": "Payment received with thanks. This recei"
-          },
-          {
-            "abs_pt": 5.71,
-            "dy": 5.71,
-            "size": 8.5,
-            "text": "Amount in words: Rupees Seventy Seven Th"
-          },
-          {
-            "abs_pt": 5.71,
-            "dy": 5.71,
-            "size": 8.5,
-            "text": "For SRI VINAYAKA INSTITUTE OF TECHNOLOGY"
-          },
-          {
-            "abs_pt": 5.51,
-            "dy": 5.51,
-            "size": 9.0,
-            "text": "Total"
           }
         ]
       }
@@ -376,7 +148,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 2,
+      "render": 0,
       "ok": true
     },
     "37_super_subscript": {
@@ -487,7 +259,7 @@
     },
     "59_shape_anchor": {
       "source": 32,
-      "render": 3,
+      "render": 23,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -511,5 +283,5 @@
   },
   "document": "04_stamp_180deg_upside_down",
   "source_file": "/scratch/work/p2w/corpus/04_stamp_180deg_upside_down.pdf",
-  "render_file": "/scratch/tmp/lo-one-m22ijla0/04_stamp_180deg_upside_down.pdf"
+  "render_file": "/scratch/tmp/lo-one-6adxffea/04_stamp_180deg_upside_down.pdf"
 }

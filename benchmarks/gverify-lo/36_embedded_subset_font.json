@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/36_embedded_subset_font.pdf",
-  "render": "/scratch/tmp/lo-one-3jgh_99n/36_embedded_subset_font.pdf",
+  "render": "/scratch/tmp/lo-one-vigasp5d/36_embedded_subset_font.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "8f71d2d3e9039904",
+  "engine": "2f7bfc8ebb567e73",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,8 +55,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -0.4,
-        "worst_dy": 5.1,
+        "med_dy": 0.8,
+        "worst_dy": 4.7,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -69,69 +69,69 @@
             "n_out": 10,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 5.06,
-            "worst_over_tolerance": 1.52
+            "worst_pt": 4.66,
+            "worst_over_tolerance": 1.4
           }
         ],
         "n_out": 10,
         "out_runs": [
           {
-            "abs_pt": 5.06,
-            "dy": 5.06,
+            "abs_pt": 4.66,
+            "dy": 4.66,
             "size": 9.5,
             "text": "Invoice"
           },
           {
-            "abs_pt": 5.06,
-            "dy": 5.06,
+            "abs_pt": 4.66,
+            "dy": 4.66,
             "size": 9.5,
             "text": "ME/INV/2025/0884 dated 05-09-2025"
           },
           {
-            "abs_pt": 4.26,
-            "dy": 4.26,
+            "abs_pt": 3.86,
+            "dy": 3.86,
             "size": 9.5,
             "text": "Crop year"
           },
           {
-            "abs_pt": 4.26,
-            "dy": 4.26,
+            "abs_pt": 3.86,
+            "dy": 3.86,
             "size": 9.5,
             "text": "2024-25"
           },
           {
-            "abs_pt": 4.26,
-            "dy": 4.26,
+            "abs_pt": 3.86,
+            "dy": 3.86,
             "size": 9.5,
             "text": "Quantity"
           },
           {
-            "abs_pt": 4.26,
-            "dy": 4.26,
+            "abs_pt": 3.86,
+            "dy": 3.86,
             "size": 9.5,
             "text": "1,240 bags of 60 kg each"
           },
           {
-            "abs_pt": 4.26,
-            "dy": 4.26,
+            "abs_pt": 3.86,
+            "dy": 3.86,
             "size": 9.5,
             "text": "Grower"
           },
           {
-            "abs_pt": 4.26,
-            "dy": 4.26,
+            "abs_pt": 3.86,
+            "dy": 3.86,
             "size": 9.5,
             "text": "Malnad Estates Private Limited"
           },
           {
-            "abs_pt": 4.26,
-            "dy": 4.26,
+            "abs_pt": 3.86,
+            "dy": 3.86,
             "size": 9.5,
             "text": "Registration"
           },
           {
-            "abs_pt": 4.26,
-            "dy": 4.26,
+            "abs_pt": 3.86,
+            "dy": 3.86,
             "size": 9.5,
             "text": "Coffee Board Reg. No. CB/KA/4471/2019"
           }
@@ -140,7 +140,7 @@
     },
     "23_line_pitch": {
       "source": 20.0,
-      "render": 20.5,
+      "render": 20.0,
       "ok": true
     },
     "25_invisible_text": {
@@ -330,5 +330,5 @@
   },
   "document": "36_embedded_subset_font",
   "source_file": "/scratch/work/p2w/corpus/36_embedded_subset_font.pdf",
-  "render_file": "/scratch/tmp/lo-one-3jgh_99n/36_embedded_subset_font.pdf"
+  "render_file": "/scratch/tmp/lo-one-vigasp5d/36_embedded_subset_font.pdf"
 }

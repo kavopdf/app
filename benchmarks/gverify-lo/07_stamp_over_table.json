@@ -1,16 +1,17 @@
 {
   "source": "/scratch/work/p2w/corpus/07_stamp_over_table.pdf",
-  "render": "/scratch/tmp/lo-one-e27du6xm/07_stamp_over_table.pdf",
-  "passed": 37,
+  "render": "/scratch/tmp/lo-one-4l3efmd7/07_stamp_over_table.pdf",
+  "passed": 36,
   "total": 42,
   "failed": [
-    "04_chars_missing",
     "18_displacement",
+    "26_text_overlap",
     "35_rotation",
+    "43_within_10pt_x",
     "47_margins",
     "59_shape_anchor"
   ],
-  "engine": "8f71d2d3e9039904",
+  "engine": "2f7bfc8ebb567e73",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -20,8 +21,8 @@
     },
     "04_chars_missing": {
       "source": 0,
-      "render": 30,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "05_chars_extra": {
       "source": 0,
@@ -35,7 +36,7 @@
     },
     "10_font_sizes": {
       "source": 7,
-      "render": 6,
+      "render": 7,
       "ok": true
     },
     "13_text_colours": {
@@ -50,7 +51,7 @@
     },
     "17_matched_runs": {
       "source": 79,
-      "render": 76,
+      "render": 79,
       "ok": true
     },
     "18_displacement": {
@@ -58,161 +59,149 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -1.8,
-        "worst_dy": 43.8,
+        "med_dy": -1.9,
+        "worst_dy": 4.5,
         "med_dx": 0.1,
         "bad_pages": [
           0
         ],
-        "runs_matched": 76,
+        "runs_matched": 79,
         "pages": [
           {
             "page": 1,
-            "runs": 74,
-            "n_out": 23,
+            "runs": 77,
+            "n_out": 21,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 43.81,
-            "worst_over_tolerance": 14.73
+            "worst_pt": 4.49,
+            "worst_over_tolerance": 1.6
           }
         ],
-        "n_out": 23,
+        "n_out": 21,
         "out_runs": [
           {
-            "abs_pt": 43.81,
-            "dy": 43.81,
-            "size": 8.5,
-            "text": "SGST @ 6%"
-          },
-          {
-            "abs_pt": 30.71,
-            "dy": 30.71,
-            "size": 8.5,
-            "text": "16,867.20"
-          },
-          {
-            "abs_pt": 18.91,
-            "dy": 18.91,
-            "size": 8.5,
-            "text": "2,81,120.00"
-          },
-          {
-            "abs_pt": 18.91,
-            "dy": 18.91,
-            "size": 8.5,
-            "text": "CGST @ 6%"
-          },
-          {
-            "abs_pt": 5.99,
-            "dy": -5.99,
-            "size": 8.5,
-            "text": "For KAVERI TEXTILES"
-          },
-          {
-            "abs_pt": 5.89,
-            "dy": -5.89,
-            "size": 8.0,
-            "text": "Delivery: Ex-factory, Sarcarsamakulam.  "
-          },
-          {
-            "abs_pt": 5.89,
-            "dy": -5.89,
-            "size": 8.5,
-            "text": "Total job work charges"
-          },
-          {
-            "abs_pt": 5.89,
-            "dy": -5.89,
-            "size": 8.0,
-            "text": "E. & O.E.  Job work charges are exclusiv"
-          },
-          {
-            "abs_pt": 5.89,
-            "dy": -5.89,
-            "size": 8.0,
-            "text": "Partner"
-          },
-          {
-            "abs_pt": 5.89,
-            "dy": -5.89,
+            "abs_pt": 4.49,
+            "dy": -4.49,
             "size": 8.0,
             "text": "Kaveri Textiles  \u2022  Invoice KT/JW/2025/2"
           },
           {
-            "abs_pt": 5.89,
-            "dy": -5.89,
+            "abs_pt": 4.49,
+            "dy": -4.49,
             "size": 8.0,
             "text": "Page 1"
           },
           {
-            "abs_pt": 3.34,
-            "dy": -3.34,
+            "abs_pt": 4.49,
+            "dy": -4.49,
+            "size": 8.5,
+            "text": "For KAVERI TEXTILES"
+          },
+          {
+            "abs_pt": 4.49,
+            "dy": -4.49,
+            "size": 8.0,
+            "text": "Delivery: Ex-factory, Sarcarsamakulam.  "
+          },
+          {
+            "abs_pt": 4.49,
+            "dy": -4.49,
+            "size": 8.5,
+            "text": "Total job work charges"
+          },
+          {
+            "abs_pt": 4.49,
+            "dy": -4.49,
+            "size": 8.0,
+            "text": "E. & O.E.  Job work charges are exclusiv"
+          },
+          {
+            "abs_pt": 4.49,
+            "dy": -4.49,
+            "size": 8.0,
+            "text": "Partner"
+          },
+          {
+            "abs_pt": 3.44,
+            "dy": -3.44,
             "size": 8.5,
             "text": "7"
           },
           {
-            "abs_pt": 3.34,
-            "dy": -3.34,
+            "abs_pt": 3.44,
+            "dy": -3.44,
             "size": 8.5,
             "text": "KT-4423"
           },
           {
-            "abs_pt": 3.34,
-            "dy": -3.34,
+            "abs_pt": 3.44,
+            "dy": -3.44,
             "size": 8.5,
             "text": "Packing in HDPE bales of 120 m"
           },
           {
-            "abs_pt": 3.34,
-            "dy": -3.34,
+            "abs_pt": 3.44,
+            "dy": -3.44,
             "size": 8.5,
             "text": "240"
           },
           {
-            "abs_pt": 3.34,
-            "dy": -3.34,
+            "abs_pt": 3.44,
+            "dy": -3.44,
             "size": 8.5,
             "text": "85.00"
           },
           {
-            "abs_pt": 3.34,
-            "dy": -3.34,
+            "abs_pt": 3.44,
+            "dy": -3.44,
             "size": 8.5,
             "text": "20,400.00"
           },
           {
-            "abs_pt": 3.14,
-            "dy": -3.14,
+            "abs_pt": 3.29,
+            "dy": -3.29,
+            "size": 8.5,
+            "text": "2,81,120.00"
+          },
+          {
+            "abs_pt": 3.29,
+            "dy": -3.29,
+            "size": 8.5,
+            "text": "CGST @ 6%"
+          },
+          {
+            "abs_pt": 3.24,
+            "dy": -3.24,
             "size": 8.5,
             "text": "8"
           },
           {
-            "abs_pt": 3.14,
-            "dy": -3.14,
+            "abs_pt": 3.24,
+            "dy": -3.24,
             "size": 8.5,
             "text": "KT-4424"
           },
           {
-            "abs_pt": 3.14,
-            "dy": -3.14,
+            "abs_pt": 3.24,
+            "dy": -3.24,
             "size": 8.5,
             "text": "Godown handling and loading charges"
           },
           {
-            "abs_pt": 3.14,
-            "dy": -3.14,
+            "abs_pt": 3.24,
+            "dy": -3.24,
             "size": 8.5,
             "text": "1"
           },
           {
-            "abs_pt": 3.14,
-            "dy": -3.14,
+            "abs_pt": 3.24,
+            "dy": -3.24,
             "size": 8.5,
             "text": "4,800.00"
           },
           {
-            "abs_pt": 3.14,
-            "dy": -3.14,
+            "abs_pt": 3.24,
+            "dy": -3.24,
             "size": 8.5,
             "text": "4,800.00"
           }
@@ -231,8 +220,13 @@
     },
     "26_text_overlap": {
       "source": 5,
-      "render": 2,
-      "ok": true
+      "render": 10,
+      "ok": false,
+      "detail": {
+        "wrap": 8,
+        "line_on_line": 2,
+        "anchored": 0
+      }
     },
     "27_text_off_page": {
       "source": 0,
@@ -309,8 +303,8 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 97,
-      "ok": true
+      "render": 95,
+      "ok": false
     },
     "44_header_footer": {
       "source": 5,
@@ -319,7 +313,7 @@
     },
     "45_char_accuracy": {
       "source": 100,
-      "render": 97,
+      "render": 100,
       "ok": true
     },
     "46_text_crossing_rule": {
@@ -329,7 +323,7 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 2,
+      "render": 4,
       "ok": false
     },
     "48_image_area": {
@@ -387,7 +381,7 @@
     },
     "59_shape_anchor": {
       "source": 59,
-      "render": 51,
+      "render": 52,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -404,12 +398,12 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 2,
+      "worst_unregistered": 4,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 2,
+          "unregistered": 4,
           "worst_pt": 144.4
         }
       ]
@@ -417,5 +411,5 @@
   },
   "document": "07_stamp_over_table",
   "source_file": "/scratch/work/p2w/corpus/07_stamp_over_table.pdf",
-  "render_file": "/scratch/tmp/lo-one-e27du6xm/07_stamp_over_table.pdf"
+  "render_file": "/scratch/tmp/lo-one-4l3efmd7/07_stamp_over_table.pdf"
 }

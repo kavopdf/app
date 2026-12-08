@@ -1,15 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/checkbox-ticked-06.pdf",
-  "render": "/scratch/tmp/lo-one-mhdcfpwg/checkbox-ticked-06.pdf",
-  "passed": 38,
+  "render": "/scratch/tmp/lo-one-s9hi2j_k/checkbox-ticked-06.pdf",
+  "passed": 41,
   "total": 42,
   "failed": [
-    "18_displacement",
-    "43_within_10pt_x",
-    "47_margins",
     "59_shape_anchor"
   ],
-  "engine": "8f71d2d3e9039904",
+  "engine": "2f7bfc8ebb567e73",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,269 +51,22 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": 33.4,
-        "worst_dy": 182.0,
+        "med_dy": 0.0,
+        "worst_dy": 3.2,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 43,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 43,
-            "n_out": 39,
-            "budget": 3,
-            "every_run_out": false,
-            "worst_pt": 182.02,
-            "worst_over_tolerance": 49.53
-          }
-        ],
-        "n_out": 39,
-        "out_runs": [
-          {
-            "abs_pt": 182.02,
-            "dy": 182.02,
-            "size": 10.5,
-            "text": "Yes"
-          },
-          {
-            "abs_pt": 182.02,
-            "dy": 182.02,
-            "size": 10.5,
-            "text": "No"
-          },
-          {
-            "abs_pt": 98.12,
-            "dy": 98.12,
-            "size": 10.5,
-            "text": "Date: 09 May 2024"
-          },
-          {
-            "abs_pt": 98.12,
-            "dy": 98.12,
-            "size": 7.5,
-            "text": "Received by"
-          },
-          {
-            "abs_pt": 98.12,
-            "dy": 98.12,
-            "size": 7.5,
-            "text": "Verified by"
-          },
-          {
-            "abs_pt": 98.12,
-            "dy": 98.12,
-            "size": 7.5,
-            "text": "Date of receipt"
-          },
-          {
-            "abs_pt": 98.12,
-            "dy": 98.12,
-            "size": 7.5,
-            "text": "Remarks"
-          },
-          {
-            "abs_pt": 98.02,
-            "dy": 98.02,
-            "size": 8.5,
-            "text": "For office use only"
-          },
-          {
-            "abs_pt": 86.22,
-            "dy": 86.22,
-            "size": 9.5,
-            "text": "I declare that the information furnished"
-          },
-          {
-            "abs_pt": 86.02,
-            "dy": 86.02,
-            "size": 10.5,
-            "text": "Signature of applicant: ________________"
-          },
-          {
-            "abs_pt": 71.12,
-            "dy": 71.12,
-            "size": 13.8,
-            "text": "\u2713"
-          },
-          {
-            "abs_pt": 58.82,
-            "dy": 58.82,
-            "size": 10.5,
-            "text": "Demand Draft"
-          },
-          {
-            "abs_pt": 58.82,
-            "dy": 58.82,
-            "size": 10.5,
-            "text": "UPI"
-          },
-          {
-            "abs_pt": 58.22,
-            "dy": 58.22,
-            "size": 10.5,
-            "text": "Consent to verification:"
-          },
-          {
-            "abs_pt": 46.72,
-            "dy": 46.72,
-            "size": 10.5,
-            "text": "Payment mode:"
-          },
-          {
-            "abs_pt": 46.72,
-            "dy": 46.72,
-            "size": 10.5,
-            "text": "Cash"
-          },
-          {
-            "abs_pt": 46.72,
-            "dy": 46.72,
-            "size": 10.5,
-            "text": "Cheque"
-          },
-          {
-            "abs_pt": 45.82,
-            "dy": 45.82,
-            "size": 10.5,
-            "text": "Applied previously:"
-          },
-          {
-            "abs_pt": 45.52,
-            "dy": 45.52,
-            "size": 10.5,
-            "text": "Divorced"
-          },
-          {
-            "abs_pt": 44.32,
-            "dy": 44.32,
-            "size": 10.5,
-            "text": "Valid passport held:"
-          },
-          {
-            "abs_pt": 43.92,
-            "dy": 43.92,
-            "size": 13.8,
-            "text": "\u2713"
-          },
-          {
-            "abs_pt": 33.42,
-            "dy": 33.42,
-            "size": 10.5,
-            "text": "Married"
-          },
-          {
-            "abs_pt": 22.12,
-            "dy": 22.12,
-            "size": 10.5,
-            "text": "Male"
-          },
-          {
-            "abs_pt": 22.12,
-            "dy": 22.12,
-            "size": 10.5,
-            "text": "Female"
-          },
-          {
-            "abs_pt": 22.12,
-            "dy": 22.12,
-            "size": 10.5,
-            "text": "Other"
-          },
-          {
-            "abs_pt": 20.42,
-            "dy": 20.42,
-            "size": 10.5,
-            "text": "Marital status:"
-          },
-          {
-            "abs_pt": 20.42,
-            "dy": 20.42,
-            "size": 10.5,
-            "text": "Single"
-          },
-          {
-            "abs_pt": 18.52,
-            "dy": 18.52,
-            "size": 13.8,
-            "text": "\u2713"
-          },
-          {
-            "abs_pt": 18.18,
-            "dy": -18.18,
-            "size": 10.5,
-            "text": "Yes"
-          },
-          {
-            "abs_pt": 18.18,
-            "dy": -18.18,
-            "size": 10.5,
-            "text": "No"
-          },
-          {
-            "abs_pt": 12.32,
-            "dy": 12.32,
-            "size": 10.5,
-            "text": "Yes"
-          },
-          {
-            "abs_pt": 12.32,
-            "dy": 12.32,
-            "size": 10.5,
-            "text": "No"
-          },
-          {
-            "abs_pt": 10.52,
-            "dy": 10.52,
-            "size": 11.0,
-            "text": "Ananya S. Iyer"
-          },
-          {
-            "abs_pt": 10.02,
-            "dy": 10.02,
-            "size": 10.5,
-            "text": "Gender:"
-          },
-          {
-            "abs_pt": 9.82,
-            "dy": 9.82,
-            "size": 10.5,
-            "text": "Date of birth:"
-          },
-          {
-            "abs_pt": 9.82,
-            "dy": 9.82,
-            "size": 11.0,
-            "text": "14 June 2003"
-          },
-          {
-            "abs_pt": 9.82,
-            "dy": 9.82,
-            "size": 10.5,
-            "text": "Application number:"
-          },
-          {
-            "abs_pt": 9.82,
-            "dy": 9.82,
-            "size": 11.0,
-            "text": "ADM/2024/0731"
-          },
-          {
-            "abs_pt": 9.82,
-            "dy": 9.82,
-            "size": 11.0,
-            "text": "Section 2 - Particulars"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
       "source": 32.0,
-      "render": 33.8,
+      "render": 32.0,
       "ok": true
     },
     "25_invisible_text": {
@@ -371,7 +121,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 1,
+      "render": 7,
       "ok": true
     },
     "37_super_subscript": {
@@ -404,8 +154,8 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 91,
-      "ok": false
+      "render": 100,
+      "ok": true
     },
     "44_header_footer": {
       "source": 3,
@@ -424,8 +174,8 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 6,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "48_image_area": {
       "source": 0,
@@ -482,7 +232,7 @@
     },
     "59_shape_anchor": {
       "source": 8,
-      "render": 0,
+      "render": 3,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -499,18 +249,12 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 6,
+      "worst_unregistered": 0,
       "margin_bad": [],
-      "indent_bad": [
-        {
-          "page": 1,
-          "unregistered": 6,
-          "worst_pt": 20.6
-        }
-      ]
+      "indent_bad": []
     }
   },
   "document": "checkbox-ticked-06",
   "source_file": "/scratch/work/p2w/corpus/checkbox-ticked-06.pdf",
-  "render_file": "/scratch/tmp/lo-one-mhdcfpwg/checkbox-ticked-06.pdf"
+  "render_file": "/scratch/tmp/lo-one-s9hi2j_k/checkbox-ticked-06.pdf"
 }

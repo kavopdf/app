@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/bus-timetable-station-left-times-right.pdf",
-  "render": "/scratch/tmp/lo-one-uhiw073o/bus-timetable-station-left-times-right.pdf",
+  "render": "/scratch/tmp/lo-one-qdep4d3g/bus-timetable-station-left-times-right.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "8f71d2d3e9039904",
+  "engine": "2f7bfc8ebb567e73",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +54,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 9.8,
-        "worst_dy": 534.7,
+        "med_dy": 3.2,
+        "worst_dy": 3.2,
         "med_dx": 0.0,
         "bad_pages": [
           0
@@ -65,254 +65,254 @@
           {
             "page": 1,
             "runs": 177,
-            "n_out": 172,
+            "n_out": 165,
             "budget": 9,
             "every_run_out": false,
-            "worst_pt": 534.69,
-            "worst_over_tolerance": 238.7
+            "worst_pt": 3.19,
+            "worst_over_tolerance": 1.42
           }
         ],
-        "n_out": 172,
+        "n_out": 165,
         "out_runs": [
           {
-            "abs_pt": 534.69,
-            "dy": 534.69,
-            "size": 6.4,
-            "text": "MSRTC"
-          },
-          {
-            "abs_pt": 75.39,
-            "dy": 75.39,
-            "size": 8.6,
-            "text": "4"
-          },
-          {
-            "abs_pt": 26.19,
-            "dy": 26.19,
-            "size": 8.6,
-            "text": "19:15"
-          },
-          {
-            "abs_pt": 26.19,
-            "dy": 26.19,
-            "size": 8.2,
-            "text": "Shivshahi  \u00b7  AC seater"
-          },
-          {
-            "abs_pt": 26.19,
-            "dy": 26.19,
-            "size": 8.6,
-            "text": "4"
-          },
-          {
-            "abs_pt": 23.01,
-            "dy": -23.01,
-            "size": 8.6,
-            "text": "4"
-          },
-          {
-            "abs_pt": 9.79,
-            "dy": 9.79,
-            "size": 8.6,
-            "text": "05:45"
-          },
-          {
-            "abs_pt": 9.79,
-            "dy": 9.79,
-            "size": 8.6,
-            "text": "10:15"
-          },
-          {
-            "abs_pt": 9.79,
-            "dy": 9.79,
+            "abs_pt": 3.19,
+            "dy": 3.19,
             "size": 8.2,
             "text": "Semi-luxury  \u00b7  non-AC"
           },
           {
-            "abs_pt": 9.79,
-            "dy": 9.79,
-            "size": 8.6,
-            "text": "07:15"
-          },
-          {
-            "abs_pt": 9.79,
-            "dy": 9.79,
-            "size": 8.6,
-            "text": "12:30"
-          },
-          {
-            "abs_pt": 9.79,
-            "dy": 9.79,
-            "size": 8.6,
-            "text": "7"
-          },
-          {
-            "abs_pt": 9.79,
-            "dy": 9.79,
-            "size": 8.2,
-            "text": "Shivshahi  \u00b7  AC sleeper"
-          },
-          {
-            "abs_pt": 9.79,
-            "dy": 9.79,
-            "size": 8.6,
-            "text": "08:00"
-          },
-          {
-            "abs_pt": 9.79,
-            "dy": 9.79,
-            "size": 8.6,
-            "text": "12:45"
-          },
-          {
-            "abs_pt": 9.79,
-            "dy": 9.79,
-            "size": 8.6,
-            "text": "4"
-          },
-          {
-            "abs_pt": 9.79,
-            "dy": 9.79,
-            "size": 8.2,
-            "text": "Semi-luxury  \u00b7  non-AC"
-          },
-          {
-            "abs_pt": 9.79,
-            "dy": 9.79,
+            "abs_pt": 3.19,
+            "dy": 3.19,
             "size": 8.6,
             "text": "08:45"
           },
           {
-            "abs_pt": 9.79,
-            "dy": 9.79,
+            "abs_pt": 3.19,
+            "dy": 3.19,
             "size": 8.6,
             "text": "14:00"
           },
           {
-            "abs_pt": 9.79,
-            "dy": 9.79,
+            "abs_pt": 3.19,
+            "dy": 3.19,
             "size": 8.6,
             "text": "7"
           },
           {
-            "abs_pt": 9.79,
-            "dy": 9.79,
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 6.4,
+            "text": "MSRTC"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": 3.19,
             "size": 8.2,
             "text": "Ordinary  \u00b7  via Satara"
           },
           {
-            "abs_pt": 9.79,
-            "dy": 9.79,
-            "size": 8.6,
-            "text": "09:30"
-          },
-          {
-            "abs_pt": 9.79,
-            "dy": 9.79,
-            "size": 8.6,
-            "text": "15:45"
-          },
-          {
-            "abs_pt": 9.79,
-            "dy": 9.79,
-            "size": 8.6,
-            "text": "11"
-          },
-          {
-            "abs_pt": 9.79,
-            "dy": 9.79,
-            "size": 8.2,
-            "text": "Ordinary  \u00b7  via Satara"
-          },
-          {
-            "abs_pt": 9.79,
-            "dy": 9.79,
+            "abs_pt": 3.19,
+            "dy": 3.19,
             "size": 8.6,
             "text": "13:00"
           },
           {
-            "abs_pt": 9.79,
-            "dy": 9.79,
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 8.6,
+            "text": "19:15"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": 3.19,
             "size": 8.6,
             "text": "11"
           },
           {
-            "abs_pt": 9.79,
-            "dy": 9.79,
-            "size": 8.2,
-            "text": "Semi-luxury  \u00b7  non-AC"
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 6.4,
+            "text": "MSRTC"
           },
           {
-            "abs_pt": 9.79,
-            "dy": 9.79,
-            "size": 8.6,
-            "text": "14:00"
-          },
-          {
-            "abs_pt": 9.79,
-            "dy": 9.79,
-            "size": 8.6,
-            "text": "7"
-          },
-          {
-            "abs_pt": 9.79,
-            "dy": 9.79,
+            "abs_pt": 3.19,
+            "dy": 3.19,
             "size": 8.2,
             "text": "Ordinary  \u00b7  night service"
           },
           {
-            "abs_pt": 9.79,
-            "dy": 9.79,
+            "abs_pt": 3.19,
+            "dy": 3.19,
             "size": 8.6,
             "text": "21:45"
           },
           {
-            "abs_pt": 9.79,
-            "dy": 9.79,
+            "abs_pt": 3.19,
+            "dy": 3.19,
             "size": 8.6,
             "text": "04:00"
           },
           {
-            "abs_pt": 9.79,
-            "dy": 9.79,
+            "abs_pt": 3.19,
+            "dy": 3.19,
             "size": 8.6,
             "text": "11"
           },
           {
-            "abs_pt": 9.79,
-            "dy": 9.79,
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 6.4,
+            "text": "MSRTC"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": 3.19,
             "size": 8.2,
-            "text": "Shivshahi  \u00b7  AC seater"
+            "text": "Shivshahi  \u00b7  AC sleeper"
           },
           {
-            "abs_pt": 9.79,
-            "dy": 9.79,
+            "abs_pt": 3.19,
+            "dy": 3.19,
             "size": 8.6,
-            "text": "22:45"
+            "text": "21:00"
           },
           {
-            "abs_pt": 9.79,
-            "dy": 9.79,
+            "abs_pt": 3.19,
+            "dy": 3.19,
             "size": 8.6,
-            "text": "03:15"
+            "text": "01:30"
           },
           {
-            "abs_pt": 9.79,
-            "dy": 9.79,
+            "abs_pt": 3.19,
+            "dy": 3.19,
             "size": 8.6,
             "text": "4"
           },
           {
-            "abs_pt": 9.79,
-            "dy": 9.79,
-            "size": 8.2,
-            "text": "Shivshahi  \u00b7  AC seater"
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 6.4,
+            "text": "MSRTC"
           },
           {
-            "abs_pt": 9.79,
-            "dy": 9.79,
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 8.2,
+            "text": "Ordinary  \u00b7  via Satara"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": 3.19,
             "size": 8.6,
-            "text": "15:00"
+            "text": "15:45"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 8.6,
+            "text": "22:00"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 8.6,
+            "text": "11"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 6.4,
+            "text": "MSRTC"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 8.2,
+            "text": "Shivshahi  \u00b7  AC sleeper"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 8.6,
+            "text": "23:45"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 8.6,
+            "text": "04:15"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 8.6,
+            "text": "4"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 6.4,
+            "text": "MSRTC"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 8.2,
+            "text": "Ordinary  \u00b7  via Satara"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 8.6,
+            "text": "10:45"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 8.6,
+            "text": "17:00"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 8.6,
+            "text": "11"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 6.4,
+            "text": "MSRTC"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 8.2,
+            "text": "Semi-luxury  \u00b7  non-AC"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 8.6,
+            "text": "06:00"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 8.6,
+            "text": "11:15"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 8.6,
+            "text": "7"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": 3.19,
+            "size": 6.4,
+            "text": "MSRTC"
           }
         ]
       }
@@ -374,7 +374,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 165,
+      "render": 0,
       "ok": true
     },
     "37_super_subscript": {
@@ -509,5 +509,5 @@
   },
   "document": "bus-timetable-station-left-times-right",
   "source_file": "/scratch/work/p2w/corpus/bus-timetable-station-left-times-right.pdf",
-  "render_file": "/scratch/tmp/lo-one-uhiw073o/bus-timetable-station-left-times-right.pdf"
+  "render_file": "/scratch/tmp/lo-one-qdep4d3g/bus-timetable-station-left-times-right.pdf"
 }

@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/314_tender_rfp_boq.pdf",
-  "render": "/scratch/tmp/lo-one-s86k0w0g/314_tender_rfp_boq.pdf",
+  "render": "/scratch/tmp/lo-one-bfjbuxu1/314_tender_rfp_boq.pdf",
   "passed": 44,
   "total": 47,
   "failed": [
@@ -8,7 +8,7 @@
     "59_shape_anchor",
     "63_table_rows"
   ],
-  "engine": "8f71d2d3e9039904",
+  "engine": "2f7bfc8ebb567e73",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,8 +56,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -0.4,
-        "worst_dy": 5.1,
+        "med_dy": -1.1,
+        "worst_dy": 4.6,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -67,68 +67,116 @@
           {
             "page": 1,
             "runs": 79,
-            "n_out": 9,
+            "n_out": 17,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 5.05,
-            "worst_over_tolerance": 1.71
+            "worst_pt": 4.6,
+            "worst_over_tolerance": 1.83
           }
         ],
-        "n_out": 9,
+        "n_out": 17,
         "out_runs": [
           {
-            "abs_pt": 5.05,
-            "dy": -5.05,
-            "size": 8.5,
-            "text": "3. INSTRUCTIONS TO BIDDERS"
-          },
-          {
-            "abs_pt": 5.05,
-            "dy": -5.05,
-            "size": 9.0,
-            "text": "Bids must be submitted in two covers. Co"
-          },
-          {
-            "abs_pt": 4.9,
-            "dy": -4.9,
-            "size": 9.0,
-            "text": "Cover 2 shall contain only the priced bi"
-          },
-          {
-            "abs_pt": 4.75,
-            "dy": -4.75,
-            "size": 9.0,
-            "text": "employer reserves the right to accept or"
-          },
-          {
-            "abs_pt": 4.18,
-            "dy": -4.18,
-            "size": 7.0,
-            "text": "Meridian Consulting Pvt Ltd, 14 Residenc"
-          },
-          {
-            "abs_pt": 3.4,
-            "dy": -3.4,
+            "abs_pt": 4.6,
+            "dy": -4.6,
             "size": 7.5,
             "text": "Grand total"
           },
           {
-            "abs_pt": 3.4,
-            "dy": -3.4,
+            "abs_pt": 4.6,
+            "dy": -4.6,
             "size": 7.5,
             "text": "9,90,84,128"
           },
           {
-            "abs_pt": 2.9,
-            "dy": -2.9,
+            "abs_pt": 4.6,
+            "dy": -4.6,
+            "size": 9.0,
+            "text": "Cover 2 shall contain only the priced bi"
+          },
+          {
+            "abs_pt": 4.55,
+            "dy": -4.55,
+            "size": 9.0,
+            "text": "employer reserves the right to accept or"
+          },
+          {
+            "abs_pt": 4.55,
+            "dy": -4.55,
+            "size": 8.5,
+            "text": "3. INSTRUCTIONS TO BIDDERS"
+          },
+          {
+            "abs_pt": 4.55,
+            "dy": -4.55,
+            "size": 9.0,
+            "text": "Bids must be submitted in two covers. Co"
+          },
+          {
+            "abs_pt": 4.48,
+            "dy": -4.48,
+            "size": 7.0,
+            "text": "Meridian Consulting Pvt Ltd, 14 Residenc"
+          },
+          {
+            "abs_pt": 4.1,
+            "dy": -4.1,
             "size": 7.5,
             "text": "GST @ 18%"
           },
           {
-            "abs_pt": 2.9,
-            "dy": -2.9,
+            "abs_pt": 4.1,
+            "dy": -4.1,
             "size": 7.5,
             "text": "1,51,14,528"
+          },
+          {
+            "abs_pt": 3.6,
+            "dy": -3.6,
+            "size": 7.5,
+            "text": "Sub-total"
+          },
+          {
+            "abs_pt": 3.6,
+            "dy": -3.6,
+            "size": 7.5,
+            "text": "8,39,69,600"
+          },
+          {
+            "abs_pt": 3.1,
+            "dy": -3.1,
+            "size": 7.5,
+            "text": "7"
+          },
+          {
+            "abs_pt": 3.1,
+            "dy": -3.1,
+            "size": 7.5,
+            "text": "Electrical: LT panels, cabling, lighting"
+          },
+          {
+            "abs_pt": 3.1,
+            "dy": -3.1,
+            "size": 7.5,
+            "text": "lot"
+          },
+          {
+            "abs_pt": 3.1,
+            "dy": -3.1,
+            "size": 7.5,
+            "text": "1"
+          },
+          {
+            "abs_pt": 3.1,
+            "dy": -3.1,
+            "size": 7.5,
+            "text": "1,18,00,000"
+          },
+          {
+            "abs_pt": 3.1,
+            "dy": -3.1,
+            "size": 7.5,
+            "text": "1,18,00,000"
           }
         ]
       }
@@ -301,7 +349,7 @@
     },
     "59_shape_anchor": {
       "source": 68,
-      "render": 63,
+      "render": 56,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -350,5 +398,5 @@
   },
   "document": "314_tender_rfp_boq",
   "source_file": "/scratch/work/p2w/corpus/314_tender_rfp_boq.pdf",
-  "render_file": "/scratch/tmp/lo-one-s86k0w0g/314_tender_rfp_boq.pdf"
+  "render_file": "/scratch/tmp/lo-one-bfjbuxu1/314_tender_rfp_boq.pdf"
 }

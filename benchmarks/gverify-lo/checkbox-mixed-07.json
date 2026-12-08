@@ -1,15 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/checkbox-mixed-07.pdf",
-  "render": "/scratch/tmp/lo-one-qehe3zg0/checkbox-mixed-07.pdf",
-  "passed": 39,
+  "render": "/scratch/tmp/lo-one-_z4h56e2/checkbox-mixed-07.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement",
-    "47_margins",
-    "59_shape_anchor"
-  ],
-  "engine": "8f71d2d3e9039904",
-  "ok": false,
+  "failed": [],
+  "engine": "2f7bfc8ebb567e73",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -53,221 +49,22 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": 34.2,
-        "worst_dy": 138.1,
+        "med_dy": 0.0,
+        "worst_dy": 0.6,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 37,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 37,
-            "n_out": 31,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 138.12,
-            "worst_over_tolerance": 37.58
-          }
-        ],
-        "n_out": 31,
-        "out_runs": [
-          {
-            "abs_pt": 138.12,
-            "dy": 138.12,
-            "size": 10.5,
-            "text": "Yes"
-          },
-          {
-            "abs_pt": 138.12,
-            "dy": 138.12,
-            "size": 10.5,
-            "text": "No"
-          },
-          {
-            "abs_pt": 74.42,
-            "dy": 74.42,
-            "size": 9.5,
-            "text": "Vikram Nair, Head - Human Resources"
-          },
-          {
-            "abs_pt": 74.42,
-            "dy": 74.42,
-            "size": 9.5,
-            "text": "Date: 27/09/2024"
-          },
-          {
-            "abs_pt": 74.42,
-            "dy": 74.42,
-            "size": 9.5,
-            "text": "Place: Pune"
-          },
-          {
-            "abs_pt": 74.32,
-            "dy": 74.32,
-            "size": 10.0,
-            "text": "Employee served the full notice period. "
-          },
-          {
-            "abs_pt": 74.32,
-            "dy": 74.32,
-            "size": 10.0,
-            "text": "All company property has been returned a"
-          },
-          {
-            "abs_pt": 74.22,
-            "dy": 74.22,
-            "size": 10.5,
-            "text": "PART 4 - AUTHORISATION"
-          },
-          {
-            "abs_pt": 74.22,
-            "dy": 74.22,
-            "size": 10.5,
-            "text": "Signature of authorised signatory:"
-          },
-          {
-            "abs_pt": 74.12,
-            "dy": 74.12,
-            "size": 10.5,
-            "text": "Exit interview conducted:"
-          },
-          {
-            "abs_pt": 74.12,
-            "dy": 74.12,
-            "size": 10.5,
-            "text": "PART 3 - REMARKS"
-          },
-          {
-            "abs_pt": 73.12,
-            "dy": 73.12,
-            "size": 13.8,
-            "text": "\u2713"
-          },
-          {
-            "abs_pt": 60.22,
-            "dy": 60.22,
-            "size": 10.5,
-            "text": "Yes"
-          },
-          {
-            "abs_pt": 60.22,
-            "dy": 60.22,
-            "size": 10.5,
-            "text": "No"
-          },
-          {
-            "abs_pt": 48.12,
-            "dy": 48.12,
-            "size": 10.5,
-            "text": "Re-employment eligible:"
-          },
-          {
-            "abs_pt": 48.12,
-            "dy": 48.12,
-            "size": 10.5,
-            "text": "Background check completed:"
-          },
-          {
-            "abs_pt": 47.12,
-            "dy": 47.12,
-            "size": 13.8,
-            "text": "\u2713"
-          },
-          {
-            "abs_pt": 34.22,
-            "dy": 34.22,
-            "size": 10.5,
-            "text": "Permanent"
-          },
-          {
-            "abs_pt": 34.22,
-            "dy": 34.22,
-            "size": 10.5,
-            "text": "Contract"
-          },
-          {
-            "abs_pt": 34.22,
-            "dy": 34.22,
-            "size": 10.5,
-            "text": "Probation"
-          },
-          {
-            "abs_pt": 22.62,
-            "dy": 22.62,
-            "size": 11.0,
-            "text": "Senior Accounts Officer"
-          },
-          {
-            "abs_pt": 22.12,
-            "dy": 22.12,
-            "size": 10.5,
-            "text": "PART 2 - EMPLOYMENT STATUS"
-          },
-          {
-            "abs_pt": 22.12,
-            "dy": 22.12,
-            "size": 10.5,
-            "text": "Employment type:"
-          },
-          {
-            "abs_pt": 21.92,
-            "dy": 21.92,
-            "size": 10.5,
-            "text": "Last drawn salary (INR):"
-          },
-          {
-            "abs_pt": 21.92,
-            "dy": 21.92,
-            "size": 11.0,
-            "text": "84,500 per month"
-          },
-          {
-            "abs_pt": 15.88,
-            "dy": -15.88,
-            "size": 10.5,
-            "text": "Yes"
-          },
-          {
-            "abs_pt": 15.88,
-            "dy": -15.88,
-            "size": 10.5,
-            "text": "No"
-          },
-          {
-            "abs_pt": 10.52,
-            "dy": 10.52,
-            "size": 11.0,
-            "text": "EMP-2019-4471"
-          },
-          {
-            "abs_pt": 10.02,
-            "dy": 10.02,
-            "size": 10.5,
-            "text": "Designation:"
-          },
-          {
-            "abs_pt": 9.92,
-            "dy": 9.92,
-            "size": 10.5,
-            "text": "Date of joining:"
-          },
-          {
-            "abs_pt": 9.92,
-            "dy": 9.92,
-            "size": 11.0,
-            "text": "12/08/2019"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
       "source": 32.0,
-      "render": 39.5,
+      "render": 32.0,
       "ok": true
     },
     "25_invisible_text": {
@@ -322,7 +119,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 5,
       "ok": true
     },
     "37_super_subscript": {
@@ -375,8 +172,8 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 4,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "48_image_area": {
       "source": 0,
@@ -433,8 +230,8 @@
     },
     "59_shape_anchor": {
       "source": 2,
-      "render": 0,
-      "ok": false
+      "render": 2,
+      "ok": true
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -450,18 +247,12 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 4,
+      "worst_unregistered": 0,
       "margin_bad": [],
-      "indent_bad": [
-        {
-          "page": 1,
-          "unregistered": 4,
-          "worst_pt": 3.7
-        }
-      ]
+      "indent_bad": []
     }
   },
   "document": "checkbox-mixed-07",
   "source_file": "/scratch/work/p2w/corpus/checkbox-mixed-07.pdf",
-  "render_file": "/scratch/tmp/lo-one-qehe3zg0/checkbox-mixed-07.pdf"
+  "render_file": "/scratch/tmp/lo-one-_z4h56e2/checkbox-mixed-07.pdf"
 }

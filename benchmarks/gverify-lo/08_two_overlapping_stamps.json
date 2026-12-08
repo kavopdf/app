@@ -1,13 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/08_two_overlapping_stamps.pdf",
-  "render": "/scratch/tmp/lo-one-t36z44rf/08_two_overlapping_stamps.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-z2fkalpd/08_two_overlapping_stamps.pdf",
+  "passed": 41,
   "total": 42,
   "failed": [
-    "18_displacement",
     "35_rotation"
   ],
-  "engine": "8f71d2d3e9039904",
+  "engine": "2f7bfc8ebb567e73",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -52,66 +51,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -1.7,
-        "worst_dy": 3.5,
+        "med_dy": -0.5,
+        "worst_dy": 2.0,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 29,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 25,
-            "n_out": 6,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 3.49,
-            "worst_over_tolerance": 1.17
-          }
-        ],
-        "n_out": 6,
-        "out_runs": [
-          {
-            "abs_pt": 3.49,
-            "dy": -3.49,
-            "size": 8.5,
-            "text": "Cheque / NEFT details: Nagar Urban Co-op"
-          },
-          {
-            "abs_pt": 3.39,
-            "dy": -3.39,
-            "size": 8.5,
-            "text": "Balance to be settled before 30-09-2025 "
-          },
-          {
-            "abs_pt": 3.39,
-            "dy": -3.39,
-            "size": 8.5,
-            "text": "For SRI LAKSHMI FABRICS"
-          },
-          {
-            "abs_pt": 3.29,
-            "dy": -3.29,
-            "size": 8.0,
-            "text": "Accounts Manager"
-          },
-          {
-            "abs_pt": 3.29,
-            "dy": -3.29,
-            "size": 8.0,
-            "text": "Sri Lakshmi Fabrics  \u2022  Receipt SLF/PR/2"
-          },
-          {
-            "abs_pt": 3.29,
-            "dy": -3.29,
-            "size": 8.0,
-            "text": "Page 1"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -126,7 +76,7 @@
     },
     "26_text_overlap": {
       "source": 6,
-      "render": 5,
+      "render": 6,
       "ok": true
     },
     "27_text_off_page": {
@@ -306,5 +256,5 @@
   },
   "document": "08_two_overlapping_stamps",
   "source_file": "/scratch/work/p2w/corpus/08_two_overlapping_stamps.pdf",
-  "render_file": "/scratch/tmp/lo-one-t36z44rf/08_two_overlapping_stamps.pdf"
+  "render_file": "/scratch/tmp/lo-one-z2fkalpd/08_two_overlapping_stamps.pdf"
 }

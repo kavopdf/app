@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/25_signature_block_underscores_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-qw3l74iw/25_signature_block_underscores_txtpos.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-ijb9cdyl/25_signature_block_underscores_txtpos.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "8f71d2d3e9039904",
-  "ok": false,
+  "failed": [],
+  "engine": "2f7bfc8ebb567e73",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,76 +49,28 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -1.6,
-        "worst_dy": 5.1,
+        "med_dy": 0.0,
+        "worst_dy": 4.7,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 39,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 39,
-            "n_out": 8,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 5.11,
-            "worst_over_tolerance": 1.72
-          }
-        ],
-        "n_out": 8,
+        "pages": [],
+        "n_out": 0,
         "out_runs": [
           {
-            "abs_pt": 5.11,
-            "dy": 5.11,
+            "abs_pt": 4.71,
+            "dy": 4.71,
             "size": 8.5,
             "text": "Authorised Signatory"
           },
           {
-            "abs_pt": 5.11,
-            "dy": 5.11,
+            "abs_pt": 4.71,
+            "dy": 4.71,
             "size": 8.5,
             "text": "Authorised Signatory"
-          },
-          {
-            "abs_pt": 3.49,
-            "dy": -3.49,
-            "size": 9.5,
-            "text": "For SRI LAKSHMI FABRICS"
-          },
-          {
-            "abs_pt": 3.49,
-            "dy": -3.49,
-            "size": 9.5,
-            "text": "For KAVERI TEXTILES"
-          },
-          {
-            "abs_pt": 3.39,
-            "dy": -3.39,
-            "size": 9.0,
-            "text": "______________________________"
-          },
-          {
-            "abs_pt": 3.19,
-            "dy": -3.19,
-            "size": 8.5,
-            "text": "Witness: K. Chinnasamy, No. 8, Surampatt"
-          },
-          {
-            "abs_pt": 3.19,
-            "dy": -3.19,
-            "size": 8.0,
-            "text": "Sri Lakshmi Fabrics  \u2022  Agreement SLF/AG"
-          },
-          {
-            "abs_pt": 3.19,
-            "dy": -3.19,
-            "size": 8.0,
-            "text": "Page 1"
           }
         ]
       }
@@ -317,5 +267,5 @@
   },
   "document": "25_signature_block_underscores_txtpos",
   "source_file": "/scratch/work/p2w/corpus/25_signature_block_underscores_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-qw3l74iw/25_signature_block_underscores_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-ijb9cdyl/25_signature_block_underscores_txtpos.pdf"
 }

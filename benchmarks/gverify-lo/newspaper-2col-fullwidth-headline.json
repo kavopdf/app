@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/newspaper-2col-fullwidth-headline.pdf",
-  "render": "/scratch/tmp/lo-one-db00jj3p/newspaper-2col-fullwidth-headline.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-r_0l1aia/newspaper-2col-fullwidth-headline.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "8f71d2d3e9039904",
-  "ok": false,
+  "failed": [],
+  "engine": "2f7bfc8ebb567e73",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,270 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": 15.2,
-        "worst_dy": 15.7,
+        "med_dy": 0.0,
+        "worst_dy": 0.0,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 62,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 62,
-            "n_out": 58,
-            "budget": 4,
-            "every_run_out": false,
-            "worst_pt": 15.72,
-            "worst_over_tolerance": 6.32
-          }
-        ],
-        "n_out": 58,
-        "out_runs": [
-          {
-            "abs_pt": 15.72,
-            "dy": 15.72,
-            "size": 7.4,
-            "text": "By ANANYA IYER and ROHIT DESHPANDE   \u00b7  "
-          },
-          {
-            "abs_pt": 15.52,
-            "dy": 15.52,
-            "size": 9.6,
-            "text": "Final alignment approved after seven yea"
-          },
-          {
-            "abs_pt": 15.49,
-            "dy": 15.49,
-            "size": 7.0,
-            "text": "The Morning Ledger  \u00b7  Mumbai"
-          },
-          {
-            "abs_pt": 15.49,
-            "dy": 15.49,
-            "size": 8.0,
-            "text": "1"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "expects to float the first civil tender "
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "shopkeeper near the old bus depot. The c"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "surveyed."
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "The corridor is being built on an elevat"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "kilometres and underground for the remai"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "underground section will use a tunnel bo"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "deployed on the western line, which shou"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "an estimated 340 crore. The revised proj"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "8,760 crore."
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "from the National Bank for Infrastructur"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "to the transit oriented development plan"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "cannot begin until the plan is notified."
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "the city each day, the arithmetic is sim"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "between seventy and ninety minutes in pe"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "projected to do the same trip in twenty-"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "first year of operation is the question "
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "willing to answer on record."
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "A separate proposal to extend the corrid"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "kilometres towards the ring road has bee"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "only after the base corridor has run for"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "would be notified in the interim."
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "alignment for the eastern corridor of th"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "if feeder services are ready at the same"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "The state transport department on Monday"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "stretch that will connect the industrial"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "central railway terminus. Officials said"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "stations would begin before the monsoon,"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "clearance, though traders along the mark"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "Independent transport analysts point out"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "extensions opened without their feeder r"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "those stretches is still below half of t"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "a destination,\u201d one planner said. \u201cIt is"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "on the market road and the temporary rel"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "December 2028. The project has been pend"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "is not built, nobody walks through it.\u201d"
-          },
-          {
-            "abs_pt": 15.21,
-            "dy": 15.21,
-            "size": 9.0,
-            "text": "by land acquisition disputes at two inte"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -374,7 +119,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 1,
+      "render": 0,
       "ok": true
     },
     "37_super_subscript": {
@@ -509,5 +254,5 @@
   },
   "document": "newspaper-2col-fullwidth-headline",
   "source_file": "/scratch/work/p2w/corpus/newspaper-2col-fullwidth-headline.pdf",
-  "render_file": "/scratch/tmp/lo-one-db00jj3p/newspaper-2col-fullwidth-headline.pdf"
+  "render_file": "/scratch/tmp/lo-one-r_0l1aia/newspaper-2col-fullwidth-headline.pdf"
 }

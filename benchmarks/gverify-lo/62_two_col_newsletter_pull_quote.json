@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/62_two_col_newsletter_pull_quote.pdf",
-  "render": "/scratch/tmp/lo-one-7_euqjlw/62_two_col_newsletter_pull_quote.pdf",
+  "render": "/scratch/tmp/lo-one-almop17u/62_two_col_newsletter_pull_quote.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "8f71d2d3e9039904",
+  "engine": "2f7bfc8ebb567e73",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -52,21 +52,14 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": -2.0,
-        "worst_dy": 4.1,
+        "med_dy": -0.1,
+        "worst_dy": 2.0,
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 36,
         "pages": [],
         "n_out": 0,
-        "out_runs": [
-          {
-            "abs_pt": 4.09,
-            "dy": -4.09,
-            "size": 9.0,
-            "text": "September 2025"
-          }
-        ]
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -237,7 +230,7 @@
     },
     "59_shape_anchor": {
       "source": 8,
-      "render": 6,
+      "render": 8,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -261,5 +254,5 @@
   },
   "document": "62_two_col_newsletter_pull_quote",
   "source_file": "/scratch/work/p2w/corpus/62_two_col_newsletter_pull_quote.pdf",
-  "render_file": "/scratch/tmp/lo-one-7_euqjlw/62_two_col_newsletter_pull_quote.pdf"
+  "render_file": "/scratch/tmp/lo-one-almop17u/62_two_col_newsletter_pull_quote.pdf"
 }

@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/landscape-page-inside-portrait-document.pdf",
-  "render": "/scratch/tmp/lo-one-n72axm0j/landscape-page-inside-portrait-document.pdf",
-  "passed": 46,
+  "render": "/scratch/tmp/lo-one-in6uxcv5/landscape-page-inside-portrait-document.pdf",
+  "passed": 47,
   "total": 47,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "8f71d2d3e9039904",
-  "ok": false,
+  "failed": [],
+  "engine": "2f7bfc8ebb567e73",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 3,
@@ -51,54 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": 0.5,
-        "worst_dy": 6.1,
+        "worst_dy": 0.8,
         "med_dx": 0.6,
-        "bad_pages": [
-          2
-        ],
+        "bad_pages": [],
         "runs_matched": 124,
-        "pages": [
-          {
-            "page": 3,
-            "runs": 15,
-            "n_out": 2,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 6.07,
-            "worst_over_tolerance": 2.71
-          }
-        ],
-        "n_out": 2,
-        "out_runs": [
-          {
-            "abs_pt": 6.07,
-            "dy": -6.07,
-            "size": 6.4,
-            "text": "SE/SIR/2026/0412  \u00b7  page 3 of 3"
-          },
-          {
-            "abs_pt": 6.07,
-            "dy": -6.07,
-            "size": 6.4,
-            "text": "Page 3 of 3"
-          },
-          {
-            "abs_pt": 2.47,
-            "dy": -2.47,
-            "size": 6.4,
-            "text": "SE/SIR/2026/0412  \u00b7  page 1 of 3"
-          },
-          {
-            "abs_pt": 2.47,
-            "dy": -2.47,
-            "size": 6.4,
-            "text": "Page 1 of 3"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -318,5 +279,5 @@
   },
   "document": "landscape-page-inside-portrait-document",
   "source_file": "/scratch/work/p2w/corpus/landscape-page-inside-portrait-document.pdf",
-  "render_file": "/scratch/tmp/lo-one-n72axm0j/landscape-page-inside-portrait-document.pdf"
+  "render_file": "/scratch/tmp/lo-one-in6uxcv5/landscape-page-inside-portrait-document.pdf"
 }

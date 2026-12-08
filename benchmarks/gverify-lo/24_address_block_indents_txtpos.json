@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/24_address_block_indents_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-f4r9sia6/24_address_block_indents_txtpos.pdf",
+  "render": "/scratch/tmp/lo-one-lve0hkj5/24_address_block_indents_txtpos.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "8f71d2d3e9039904",
+  "engine": "2f7bfc8ebb567e73",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -52,8 +52,8 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": -1.6,
-        "worst_dy": 2.4,
+        "med_dy": 0.0,
+        "worst_dy": 0.2,
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 29,
@@ -64,7 +64,7 @@
     },
     "23_line_pitch": {
       "source": 17.0,
-      "render": 17.2,
+      "render": 17.0,
       "ok": true
     },
     "25_invisible_text": {
@@ -254,5 +254,5 @@
   },
   "document": "24_address_block_indents_txtpos",
   "source_file": "/scratch/work/p2w/corpus/24_address_block_indents_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-f4r9sia6/24_address_block_indents_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-lve0hkj5/24_address_block_indents_txtpos.pdf"
 }

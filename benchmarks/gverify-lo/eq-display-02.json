@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/eq-display-02.pdf",
-  "render": "/scratch/tmp/lo-one-2dh3kq9i/eq-display-02.pdf",
+  "render": "/scratch/tmp/lo-one-dxz1rc1i/eq-display-02.pdf",
   "passed": 31,
   "total": 42,
   "failed": [
@@ -16,7 +16,7 @@
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "8f71d2d3e9039904",
+  "engine": "2f7bfc8ebb567e73",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -446,5 +446,5 @@
   },
   "document": "eq-display-02",
   "source_file": "/scratch/work/p2w/corpus/eq-display-02.pdf",
-  "render_file": "/scratch/tmp/lo-one-2dh3kq9i/eq-display-02.pdf"
+  "render_file": "/scratch/tmp/lo-one-dxz1rc1i/eq-display-02.pdf"
 }

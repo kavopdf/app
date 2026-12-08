@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/legal-pleading-us-02.pdf",
-  "render": "/scratch/tmp/lo-one-54tdn7hz/legal-pleading-us-02.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-eia9u1qo/legal-pleading-us-02.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "8f71d2d3e9039904",
-  "ok": false,
+  "failed": [],
+  "engine": "2f7bfc8ebb567e73",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 2,
@@ -51,192 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": 0.7,
-        "worst_dy": 25.1,
+        "med_dy": 0.0,
+        "worst_dy": 0.7,
         "med_dx": 0.1,
-        "bad_pages": [
-          1
-        ],
+        "bad_pages": [],
         "runs_matched": 83,
-        "pages": [
-          {
-            "page": 2,
-            "runs": 36,
-            "n_out": 27,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 25.1,
-            "worst_over_tolerance": 7.17
-          }
-        ],
-        "n_out": 27,
-        "out_runs": [
-          {
-            "abs_pt": 25.1,
-            "dy": 25.1,
-            "size": 10.0,
-            "text": "11"
-          },
-          {
-            "abs_pt": 25.1,
-            "dy": 25.1,
-            "size": 12.0,
-            "text": "Declarant"
-          },
-          {
-            "abs_pt": 25.0,
-            "dy": 25.0,
-            "size": 10.0,
-            "text": "12"
-          },
-          {
-            "abs_pt": 24.9,
-            "dy": 24.9,
-            "size": 12.0,
-            "text": "alleged on information and belief, and a"
-          },
-          {
-            "abs_pt": 24.8,
-            "dy": 24.8,
-            "size": 10.0,
-            "text": "13"
-          },
-          {
-            "abs_pt": 24.7,
-            "dy": 24.7,
-            "size": 10.0,
-            "text": "10"
-          },
-          {
-            "abs_pt": 24.7,
-            "dy": 24.7,
-            "size": 12.0,
-            "text": "ANTHONY R. VELLA, Plaintiff"
-          },
-          {
-            "abs_pt": 24.7,
-            "dy": 24.7,
-            "size": 10.0,
-            "text": "14"
-          },
-          {
-            "abs_pt": 24.5,
-            "dy": 24.5,
-            "size": 10.0,
-            "text": "15"
-          },
-          {
-            "abs_pt": 24.4,
-            "dy": 24.4,
-            "size": 10.0,
-            "text": "16"
-          },
-          {
-            "abs_pt": 24.3,
-            "dy": 24.3,
-            "size": 10.0,
-            "text": "9"
-          },
-          {
-            "abs_pt": 24.3,
-            "dy": 24.3,
-            "size": 12.0,
-            "text": "_______________________________"
-          },
-          {
-            "abs_pt": 24.2,
-            "dy": 24.2,
-            "size": 10.0,
-            "text": "17"
-          },
-          {
-            "abs_pt": 24.1,
-            "dy": 24.1,
-            "size": 10.0,
-            "text": "7"
-          },
-          {
-            "abs_pt": 24.1,
-            "dy": 24.1,
-            "size": 10.0,
-            "text": "18"
-          },
-          {
-            "abs_pt": 24.1,
-            "dy": 24.1,
-            "size": 12.0,
-            "text": "Executed on 11 March 2024, at Chicago, I"
-          },
-          {
-            "abs_pt": 23.9,
-            "dy": 23.9,
-            "size": 10.0,
-            "text": "8"
-          },
-          {
-            "abs_pt": 23.9,
-            "dy": 23.9,
-            "size": 10.0,
-            "text": "19"
-          },
-          {
-            "abs_pt": 23.8,
-            "dy": 23.8,
-            "size": 10.0,
-            "text": "20"
-          },
-          {
-            "abs_pt": 23.7,
-            "dy": 23.7,
-            "size": 10.0,
-            "text": "6"
-          },
-          {
-            "abs_pt": 23.6,
-            "dy": 23.6,
-            "size": 10.0,
-            "text": "21"
-          },
-          {
-            "abs_pt": 23.5,
-            "dy": 23.5,
-            "size": 10.0,
-            "text": "22"
-          },
-          {
-            "abs_pt": 23.3,
-            "dy": 23.3,
-            "size": 10.0,
-            "text": "23"
-          },
-          {
-            "abs_pt": 23.2,
-            "dy": 23.2,
-            "size": 10.0,
-            "text": "24"
-          },
-          {
-            "abs_pt": 23.0,
-            "dy": 23.0,
-            "size": 10.0,
-            "text": "25"
-          },
-          {
-            "abs_pt": 11.9,
-            "dy": 11.9,
-            "size": 12.0,
-            "text": "true and correct to the best of my knowl"
-          },
-          {
-            "abs_pt": 10.7,
-            "dy": 10.7,
-            "size": 10.0,
-            "text": "5"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -431,5 +254,5 @@
   },
   "document": "legal-pleading-us-02",
   "source_file": "/scratch/work/p2w/corpus/legal-pleading-us-02.pdf",
-  "render_file": "/scratch/tmp/lo-one-54tdn7hz/legal-pleading-us-02.pdf"
+  "render_file": "/scratch/tmp/lo-one-eia9u1qo/legal-pleading-us-02.pdf"
 }

@@ -1,22 +1,16 @@
 {
   "source": "/scratch/work/p2w/corpus/70_magazine_drop_cap_photo_caption.pdf",
-  "render": "/scratch/tmp/lo-one-07_mmjws/70_magazine_drop_cap_photo_caption.pdf",
-  "passed": 37,
+  "render": "/scratch/tmp/lo-one-9w7mzr1o/70_magazine_drop_cap_photo_caption.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "01_page_count",
-    "18_displacement",
-    "39_image_position",
-    "44_header_footer",
-    "55_orientation_mix"
-  ],
-  "engine": "8f71d2d3e9039904",
-  "ok": false,
+  "failed": [],
+  "engine": "2f7bfc8ebb567e73",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
-      "render": 2,
-      "ok": false
+      "render": 1,
+      "ok": true
     },
     "04_chars_missing": {
       "source": 0,
@@ -50,172 +44,27 @@
     },
     "17_matched_runs": {
       "source": 24,
-      "render": 22,
+      "render": 24,
       "ok": true
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": 41.2,
-        "worst_dy": 43.3,
+        "med_dy": 0.1,
+        "worst_dy": 0.6,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
-        "runs_matched": 22,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 22,
-            "n_out": 22,
-            "budget": 2,
-            "every_run_out": true,
-            "worst_pt": 43.3,
-            "worst_over_tolerance": 16.12
-          }
-        ],
-        "n_out": 22,
-        "out_runs": [
-          {
-            "abs_pt": 43.3,
-            "dy": 43.3,
-            "size": 9.2,
-            "text": "list of gangs and the plots assigned to "
-          },
-          {
-            "abs_pt": 43.11,
-            "dy": 43.11,
-            "size": 9.2,
-            "text": "made over each plot, eight days apart, a"
-          },
-          {
-            "abs_pt": 42.81,
-            "dy": 42.81,
-            "size": 9.2,
-            "text": "cherry is taken."
-          },
-          {
-            "abs_pt": 42.61,
-            "dy": 42.61,
-            "size": 9.2,
-            "text": "The pickers are paid by the basket, and "
-          },
-          {
-            "abs_pt": 42.32,
-            "dy": 42.32,
-            "size": 9.2,
-            "text": "count in a notebook that is checked agai"
-          },
-          {
-            "abs_pt": 42.32,
-            "dy": 42.32,
-            "size": 7.5,
-            "text": "Pickers begin at half past five, while t"
-          },
-          {
-            "abs_pt": 42.23,
-            "dy": 42.23,
-            "size": 7.5,
-            "text": "valley and the cherry is firm from the n"
-          },
-          {
-            "abs_pt": 42.13,
-            "dy": 42.13,
-            "size": 9.2,
-            "text": "day."
-          },
-          {
-            "abs_pt": 41.71,
-            "dy": 41.71,
-            "size": 9.2,
-            "text": "The pulping house runs from six in the e"
-          },
-          {
-            "abs_pt": 41.42,
-            "dy": 41.42,
-            "size": 9.2,
-            "text": "light fruit, pulped on the disc pulper, "
-          },
-          {
-            "abs_pt": 41.21,
-            "dy": 41.21,
-            "size": 9.2,
-            "text": "By the middle of January the beds are fu"
-          },
-          {
-            "abs_pt": 41.21,
-            "dy": 41.21,
-            "size": 8.0,
-            "text": "A drop capital opens the article\u037e the ph"
-          },
-          {
-            "abs_pt": 41.21,
-            "dy": 41.21,
-            "size": 8.0,
-            "text": "Malnad Estates  \u2022  Sakleshpur, Hassan di"
-          },
-          {
-            "abs_pt": 41.02,
-            "dy": 41.02,
-            "size": 9.2,
-            "text": "week of February, graded, and sent to th"
-          },
-          {
-            "abs_pt": 38.01,
-            "dy": 38.01,
-            "size": 34.0,
-            "text": "T"
-          },
-          {
-            "abs_pt": 8.61,
-            "dy": 8.61,
-            "size": 9.0,
-            "text": "A quarterly letter from the Baba Budan h"
-          },
-          {
-            "abs_pt": 8.21,
-            "dy": 8.21,
-            "size": 8.0,
-            "text": "Picking on the southern slope, December "
-          },
-          {
-            "abs_pt": 7.81,
-            "dy": 7.81,
-            "size": 9.2,
-            "text": "The season begins not with the first che"
-          },
-          {
-            "abs_pt": 7.5,
-            "dy": 7.5,
-            "size": 9.2,
-            "text": "picker. By the last week of November the"
-          },
-          {
-            "abs_pt": 7.31,
-            "dy": 7.31,
-            "size": 9.2,
-            "text": "curing yard are full again, and the esta"
-          },
-          {
-            "abs_pt": 6.51,
-            "dy": 6.51,
-            "size": 16.0,
-            "text": "The harvest that begins in the dark"
-          },
-          {
-            "abs_pt": 4.99,
-            "dy": -4.99,
-            "size": 24.0,
-            "text": "MALNAD"
-          }
-        ]
+        "bad_pages": [],
+        "runs_matched": 24,
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
       "source": 13.4,
-      "render": 14.4,
+      "render": 13.4,
       "ok": true
     },
     "25_invisible_text": {
@@ -225,7 +74,7 @@
     },
     "26_text_overlap": {
       "source": 2,
-      "render": 0,
+      "render": 2,
       "ok": true
     },
     "27_text_off_page": {
@@ -270,7 +119,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 1,
+      "render": 0,
       "ok": true
     },
     "37_super_subscript": {
@@ -288,8 +137,8 @@
     },
     "39_image_position": {
       "source": 1,
-      "render": 0,
-      "ok": false
+      "render": 1,
+      "ok": true
     },
     "40_link_targets": {
       "source": 0,
@@ -308,8 +157,8 @@
     },
     "44_header_footer": {
       "source": 5,
-      "render": 3,
-      "ok": false
+      "render": 5,
+      "ok": true
     },
     "45_char_accuracy": {
       "source": 100,
@@ -375,9 +224,9 @@
       ],
       "render": [
         0,
-        2
+        1
       ],
-      "ok": false
+      "ok": true
     },
     "59_shape_anchor": {
       "source": 0,
@@ -405,5 +254,5 @@
   },
   "document": "70_magazine_drop_cap_photo_caption",
   "source_file": "/scratch/work/p2w/corpus/70_magazine_drop_cap_photo_caption.pdf",
-  "render_file": "/scratch/tmp/lo-one-07_mmjws/70_magazine_drop_cap_photo_caption.pdf"
+  "render_file": "/scratch/tmp/lo-one-9w7mzr1o/70_magazine_drop_cap_photo_caption.pdf"
 }

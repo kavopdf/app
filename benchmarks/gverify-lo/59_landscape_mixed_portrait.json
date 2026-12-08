@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/59_landscape_mixed_portrait.pdf",
-  "render": "/scratch/tmp/lo-one-5wvt4tz5/59_landscape_mixed_portrait.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-vb9oyhrg/59_landscape_mixed_portrait.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "8f71d2d3e9039904",
-  "ok": false,
+  "failed": [],
+  "engine": "2f7bfc8ebb567e73",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 2,
@@ -51,78 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -1.7,
-        "worst_dy": 4.5,
+        "med_dy": -1.1,
+        "worst_dy": 2.5,
         "med_dx": 0.1,
-        "bad_pages": [
-          1
-        ],
+        "bad_pages": [],
         "runs_matched": 55,
-        "pages": [
-          {
-            "page": 2,
-            "runs": 39,
-            "n_out": 8,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 4.48,
-            "worst_over_tolerance": 1.46
-          }
-        ],
-        "n_out": 8,
-        "out_runs": [
-          {
-            "abs_pt": 4.48,
-            "dy": -4.48,
-            "size": 9.5,
-            "text": "The measured detention times are within "
-          },
-          {
-            "abs_pt": 4.45,
-            "dy": -4.45,
-            "size": 9.5,
-            "text": "cent of its design capacity on the day o"
-          },
-          {
-            "abs_pt": 4.41,
-            "dy": -4.41,
-            "size": 9.5,
-            "text": "Dr. S. Vedavathi"
-          },
-          {
-            "abs_pt": 4.41,
-            "dy": -4.41,
-            "size": 9.5,
-            "text": "Head of Department, Civil"
-          },
-          {
-            "abs_pt": 4.31,
-            "dy": -4.31,
-            "size": 9.0,
-            "text": "This page is landscape\u037e the page before "
-          },
-          {
-            "abs_pt": 4.31,
-            "dy": -4.31,
-            "size": 9.0,
-            "text": "with a single section orientation cannot"
-          },
-          {
-            "abs_pt": 4.09,
-            "dy": -4.09,
-            "size": 8.0,
-            "text": "SVIT Civil Engineering  \u2022  Site visit re"
-          },
-          {
-            "abs_pt": 4.09,
-            "dy": -4.09,
-            "size": 8.0,
-            "text": "Page 2"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -317,5 +254,5 @@
   },
   "document": "59_landscape_mixed_portrait",
   "source_file": "/scratch/work/p2w/corpus/59_landscape_mixed_portrait.pdf",
-  "render_file": "/scratch/tmp/lo-one-5wvt4tz5/59_landscape_mixed_portrait.pdf"
+  "render_file": "/scratch/tmp/lo-one-vb9oyhrg/59_landscape_mixed_portrait.pdf"
 }

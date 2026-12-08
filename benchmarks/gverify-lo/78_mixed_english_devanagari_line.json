@@ -1,25 +1,18 @@
 {
   "source": "/scratch/work/p2w/corpus/78_mixed_english_devanagari_line.pdf",
-  "render": "/scratch/tmp/lo-one-12tzb910/78_mixed_english_devanagari_line.pdf",
-  "passed": 34,
+  "render": "/scratch/tmp/lo-one-0n49tm3g/78_mixed_english_devanagari_line.pdf",
+  "passed": 41,
   "total": 42,
   "failed": [
-    "01_page_count",
-    "17_matched_runs",
-    "18_displacement",
-    "23_line_pitch",
-    "43_within_10pt_x",
-    "47_margins",
-    "55_orientation_mix",
-    "60_text_column_right_edge"
+    "47_margins"
   ],
-  "engine": "8f71d2d3e9039904",
+  "engine": "2f7bfc8ebb567e73",
   "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
-      "render": 2,
-      "ok": false
+      "render": 1,
+      "ok": true
     },
     "04_chars_missing": {
       "source": 0,
@@ -53,215 +46,28 @@
     },
     "17_matched_runs": {
       "source": 43,
-      "render": 33,
-      "ok": false
+      "render": 41,
+      "ok": true
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": 74.3,
-        "worst_dy": 179.6,
+        "med_dy": 0.0,
+        "worst_dy": 2.0,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
-        "runs_matched": 33,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 33,
-            "n_out": 29,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 179.6,
-            "worst_over_tolerance": 46.65
-          }
-        ],
-        "n_out": 29,
-        "out_runs": [
-          {
-            "abs_pt": 179.6,
-            "dy": 179.6,
-            "size": 11.0,
-            "text": "\u0936\u094d\u0930\u0940 \u090f\u091a. \u090f\u0938. \u092a\u094d\u0930\u0915\u093e\u0936, \u092a\u0902\u091c\u0940\u0915\u0943\u0924 \u0905\u0928\u0941\u0935\u093e\u0926\u0915 \u0938\u0902\u0916"
-          },
-          {
-            "abs_pt": 165.3,
-            "dy": 165.3,
-            "size": 11.0,
-            "text": ": "
-          },
-          {
-            "abs_pt": 152.2,
-            "dy": 152.2,
-            "size": 11.0,
-            "text": "Translator"
-          },
-          {
-            "abs_pt": 148.6,
-            "dy": 148.6,
-            "size": 11.0,
-            "text": "\u092f\u0939 \u0905\u0928\u0941\u0935\u093e\u0926 \u092e\u0942\u0932 \u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c \u0915\u0947 \u0905\u0928\u0941\u0930\u0942\u092a \u0939\u0948 \u0914\u0930 \u0907"
-          },
-          {
-            "abs_pt": 146.9,
-            "dy": 146.9,
-            "size": 11.0,
-            "text": "\u0918\u094b\u0937\u0923\u093e"
-          },
-          {
-            "abs_pt": 146.5,
-            "dy": 146.5,
-            "size": 11.0,
-            "text": "\u0926\u093f\u0928\u093e\u0902\u0915 \u0966\u096b \u0938\u093f\u0924\u0902\u092c\u0930 \u0968\u0966\u0968\u096b"
-          },
-          {
-            "abs_pt": 132.1,
-            "dy": 132.1,
-            "size": 11.0,
-            "text": "/8891 "
-          },
-          {
-            "abs_pt": 117.8,
-            "dy": 117.8,
-            "size": 11.0,
-            "text": ". "
-          },
-          {
-            "abs_pt": 111.2,
-            "dy": 111.2,
-            "size": 11.0,
-            "text": "translation Hindi"
-          },
-          {
-            "abs_pt": 111.2,
-            "dy": 111.2,
-            "size": 11.0,
-            "text": " \u092e\u0947\u0902\u0964"
-          },
-          {
-            "abs_pt": 95.0,
-            "dy": 95.0,
-            "size": 11.0,
-            "text": "Original document Kannada"
-          },
-          {
-            "abs_pt": 95.0,
-            "dy": 95.0,
-            "size": 11.0,
-            "text": " \u092e\u0947\u0902 \u0939\u0948, "
-          },
-          {
-            "abs_pt": 91.4,
-            "dy": 91.4,
-            "size": 11.0,
-            "text": "\u0926\u094b\u0928\u094b\u0902 \u092d\u093e\u0937\u093e\u0913\u0902 \u0915\u093e \u092e\u093f\u0936\u094d\u0930\u0923"
-          },
-          {
-            "abs_pt": 89.7,
-            "dy": 89.7,
-            "size": 11.0,
-            "text": "Certified copy"
-          },
-          {
-            "abs_pt": 89.7,
-            "dy": 89.7,
-            "size": 11.0,
-            "text": " \u091c\u093e\u0930\u0940 \u0915\u093f\u092f\u093e \u0917\u092f\u093e"
-          },
-          {
-            "abs_pt": 88.7,
-            "dy": 88.7,
-            "size": 11.0,
-            "text": "\u0915\u0947\u0935\u0932 \u091a\u093e\u0930 \u0939\u091c\u093e\u0930 \u0926\u094b \u0938\u094c \u0930\u0941\u092a\u092f\u0947"
-          },
-          {
-            "abs_pt": 74.3,
-            "dy": 74.3,
-            "size": 11.0,
-            "text": ". 4,200.00 "
-          },
-          {
-            "abs_pt": 61.2,
-            "dy": 61.2,
-            "size": 11.0,
-            "text": "Rs"
-          },
-          {
-            "abs_pt": 45.0,
-            "dy": 45.0,
-            "size": 11.0,
-            "text": ": "
-          },
-          {
-            "abs_pt": 31.9,
-            "dy": 31.9,
-            "size": 11.0,
-            "text": "Amount paid"
-          },
-          {
-            "abs_pt": 28.9,
-            "dy": 28.9,
-            "size": 11.0,
-            "text": "\u0926\u093f\u0928\u093e\u0902\u0915 \u0966\u096b \u0938\u093f\u0924\u0902\u092c\u0930 \u0968\u0966\u0968\u096b"
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": 14.6,
-            "size": 11.0,
-            "text": ". "
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": 14.6,
-            "size": 11.0,
-            "text": "/2025/4471 "
-          },
-          {
-            "abs_pt": 11.0,
-            "dy": 11.0,
-            "size": 11.0,
-            "text": "\u0905\u0902\u0917\u094d\u0930\u0947\u091c\u0940 \u0914\u0930 \u0926\u0947\u0935\u0928\u093e\u0917\u0930\u0940 \u090f\u0915 \u0939\u0940 \u092a\u0902\u0915\u094d\u0924\u093f"
-          },
-          {
-            "abs_pt": 11.0,
-            "dy": 11.0,
-            "size": 11.0,
-            "text": " \u092e\u0947\u0902"
-          },
-          {
-            "abs_pt": 9.3,
-            "dy": 9.3,
-            "size": 11.0,
-            "text": "\u0915\u0941\u0932 \u0930\u093e\u0936\u093f \u091a\u093e\u0930 \u0939\u091c\u093e\u0930 \u0926\u094b \u0938\u094c \u0930\u0941\u092a\u092f\u0947"
-          },
-          {
-            "abs_pt": 7.6,
-            "dy": 7.6,
-            "size": 11.0,
-            "text": "\u092a\u094d\u0930\u092e\u093e\u0923\u0940\u0915\u0930\u0923 \u0936\u0941\u0932\u094d\u0915 \u092a\u093e\u0901\u091a \u0938\u094c \u0930\u0941\u092a\u092f\u0947"
-          },
-          {
-            "abs_pt": 5.9,
-            "dy": 5.9,
-            "size": 11.0,
-            "text": "\u0905\u0928\u0941\u0935\u093e\u0926 \u0936\u0941\u0932\u094d\u0915 \u092c\u093e\u0930\u0939 \u092a\u0943\u0937\u094d\u0920 \u0915\u0947 \u0932\u093f\u090f \u0924\u0940\u0928 \u0939\u091c\u093e\u0930 "
-          },
-          {
-            "abs_pt": 4.2,
-            "dy": 4.2,
-            "size": 11.0,
-            "text": "\u0935\u093f\u0935\u0930\u0923"
-          }
-        ]
+        "bad_pages": [],
+        "runs_matched": 41,
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
       "source": 26.5,
-      "render": 28.2,
-      "ok": false
+      "render": 26.5,
+      "ok": true
     },
     "25_invisible_text": {
       "source": 0,
@@ -270,7 +76,7 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 0,
+      "render": 2,
       "ok": true
     },
     "27_text_off_page": {
@@ -348,8 +154,8 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 91,
-      "ok": false
+      "render": 95,
+      "ok": true
     },
     "44_header_footer": {
       "source": 1,
@@ -368,7 +174,7 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 3,
+      "render": 7,
       "ok": false
     },
     "48_image_area": {
@@ -420,9 +226,9 @@
       ],
       "render": [
         0,
-        2
+        1
       ],
-      "ok": false
+      "ok": true
     },
     "59_shape_anchor": {
       "source": 0,
@@ -431,8 +237,8 @@
     },
     "60_text_column_right_edge": {
       "source": 0,
-      "render": 1,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -443,12 +249,12 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 3,
+      "worst_unregistered": 7,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 3,
+          "unregistered": 7,
           "worst_pt": 36.8
         }
       ]
@@ -456,5 +262,5 @@
   },
   "document": "78_mixed_english_devanagari_line",
   "source_file": "/scratch/work/p2w/corpus/78_mixed_english_devanagari_line.pdf",
-  "render_file": "/scratch/tmp/lo-one-12tzb910/78_mixed_english_devanagari_line.pdf"
+  "render_file": "/scratch/tmp/lo-one-0n49tm3g/78_mixed_english_devanagari_line.pdf"
 }

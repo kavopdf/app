@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/14_stamp_chars_positioned_td.pdf",
-  "render": "/scratch/tmp/lo-one-et871a1b/14_stamp_chars_positioned_td.pdf",
+  "render": "/scratch/tmp/lo-one-ry61qhpf/14_stamp_chars_positioned_td.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "8f71d2d3e9039904",
+  "engine": "2f7bfc8ebb567e73",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +54,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -1.6,
-        "worst_dy": 4.6,
+        "med_dy": -1.5,
+        "worst_dy": 3.0,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -65,56 +65,44 @@
           {
             "page": 1,
             "runs": 49,
-            "n_out": 7,
+            "n_out": 5,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 4.59,
-            "worst_over_tolerance": 1.53
+            "worst_pt": 2.99,
+            "worst_over_tolerance": 1.07
           }
         ],
-        "n_out": 7,
+        "n_out": 5,
         "out_runs": [
           {
-            "abs_pt": 4.59,
-            "dy": -4.59,
-            "size": 9.0,
-            "text": "Batch No. SF/HDG/2025/0821   |   Lot siz"
-          },
-          {
-            "abs_pt": 4.59,
-            "dy": -4.59,
-            "size": 9.0,
-            "text": "The above lot is certified as conforming"
-          },
-          {
-            "abs_pt": 4.49,
-            "dy": -4.49,
-            "size": 8.5,
-            "text": "Inspector: K. Suresh Babu, QA Engineer"
-          },
-          {
-            "abs_pt": 4.39,
-            "dy": -4.39,
-            "size": 8.5,
-            "text": "For SUNRISE FASTENERS PVT LTD"
-          },
-          {
-            "abs_pt": 4.29,
-            "dy": -4.29,
-            "size": 8.0,
-            "text": "Quality Head"
-          },
-          {
-            "abs_pt": 4.29,
-            "dy": -4.29,
+            "abs_pt": 2.99,
+            "dy": -2.99,
             "size": 8.0,
             "text": "Inspection certificate QA/IC/2025/1147  "
           },
           {
-            "abs_pt": 4.29,
-            "dy": -4.29,
+            "abs_pt": 2.99,
+            "dy": -2.99,
             "size": 8.0,
             "text": "Page 1"
+          },
+          {
+            "abs_pt": 2.99,
+            "dy": -2.99,
+            "size": 8.5,
+            "text": "For SUNRISE FASTENERS PVT LTD"
+          },
+          {
+            "abs_pt": 2.99,
+            "dy": -2.99,
+            "size": 8.0,
+            "text": "Quality Head"
+          },
+          {
+            "abs_pt": 2.99,
+            "dy": -2.99,
+            "size": 8.5,
+            "text": "Inspector: K. Suresh Babu, QA Engineer"
           }
         ]
       }
@@ -311,5 +299,5 @@
   },
   "document": "14_stamp_chars_positioned_td",
   "source_file": "/scratch/work/p2w/corpus/14_stamp_chars_positioned_td.pdf",
-  "render_file": "/scratch/tmp/lo-one-et871a1b/14_stamp_chars_positioned_td.pdf"
+  "render_file": "/scratch/tmp/lo-one-ry61qhpf/14_stamp_chars_positioned_td.pdf"
 }
