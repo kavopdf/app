@@ -4,9 +4,9 @@
  "failing": 11,
  "pct": 95.5,
  "docx_rank_sha": "ac0638906fead434",
- "at": "2026-12-08 18:22",
+ "at": "2026-12-08 19:14",
  "docx_moved_during_txt": false,
- "engine": "1b1a088ad55bbced",
+ "engine": "1b11915e86d04a22",
  "not_measured": 0,
  "note": "counted from RANKING-TXT.csv: 244 rows, 0 zero-applicable (not_measured), 233 clean, 11 failing. Written by restamp_txt.py --apply; a document whose applicable count is 0 is not counted clean, because failed==0 is true when nothing ran.",
  "instrument": "48cac55d97742147"
