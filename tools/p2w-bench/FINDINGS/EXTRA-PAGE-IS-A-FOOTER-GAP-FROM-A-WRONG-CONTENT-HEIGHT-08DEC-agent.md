@@ -645,3 +645,44 @@ So the vertical position is a function of `w:before` and the renderer's advance,
 `w:before` values are what accumulate. Turning that into a working rewrite needs the per-paragraph
 advance read from the render rather than assumed from a global difference, and it needs a
 one-paragraph-at-a-time verification rather than a whole-document rewrite.
+
+## The iteration converges to a floor, and the floor explains the class
+
+Instead of a single rewrite, correct the residual each round from the previous render:
+`before_i += (source_y_i - measured_y_i)`, clamped at zero. Three rounds on `340`:
+
+```
+round 0 (ASLI)  2 pages   drift 10.56 .. 57.50   mean 44.87
+round 2         2 pages   drift  8.35 .. 33.07   mean 16.53
+round 3         2 pages   drift  8.35 .. 33.07   mean 16.53   <- identical to round 2
+```
+
+It converges, then **stops at 16.53 pt mean drift and stays there**. Round 3 changed 21
+paragraphs and moved nothing, which means the correction it computed was zero for every one of
+them - and the reason is the clamp: `w:before` cannot go below zero, so any paragraph that
+already sits at `before="0"` and is still too low can never be pulled up by this lever.
+
+**That is the floor.** The remaining 16.5 pt is inside the paragraph's own line box, not in the
+space above it. So:
+
+- `w:before` is the lever for everything that needs MORE space (proven: zeroing all 36 gives
+  1 page, and the footer fix on `33_sans` is the same lever at one paragraph).
+- `w:before` cannot fix a paragraph that needs LESS than zero space, and that is where the
+  residual lives.
+
+## What actually closes the class
+
+The class needs both levers, in this order:
+
+1. **The line box itself.** Google's own advance (9.79, 12.14, 13.43 measured with every
+   `before` at zero) is *smaller* than the source pitch (12, 15), so the paragraphs need space
+   added - which `w:before` can do. But the source also has lines that sit closer together than
+   Google's advance, and those need the line box shortened, which only a line height Google
+   honours can do. `lineRule="exact"` was the engine's attempt and Google discards it.
+2. **The page top.** `render_y = 11.06 + before_pt` exactly, so the first paragraph's `before`
+   must be `source_y - 11.06`. That is a constant of the renderer and can be applied
+   unconditionally.
+
+Until the line-box lever exists, a run that only adjusts `w:before` will get each document from
+"232 pt over" to "16 pt over" and still render two pages. That is real progress - one page of
+drift removed - but it is not the fix, and it should not be reported as one.
