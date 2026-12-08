@@ -12,8 +12,8 @@ outlier pixel dominates it.
 
 | signature | problem | open | fixed |
 |---|---|---|---|
-| content-loss | content-missing-partly-replaced | 20 | 0 |
-| content-loss | content-missing-nothing-in-its-place | 6 | 0 |
+| content-loss | content-missing-partly-replaced | 21 | 0 |
+| content-loss | content-missing-nothing-in-its-place | 5 | 0 |
 | mixed | content-partly-lost-and-displaced | 7 | 2 |
 | mixed | content-partly-lost | 3 | 0 |
 | displacement | content-present-partly-displaced | 41 | 7 |
@@ -35,7 +35,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 
 | # | document | problem | share5 | max_pt | worst_page | status | note |
 |---|---|---|---|---|---|---|---|
-| 1 | `Prakashan_Print_Fidelity_Handbook` | content-missing-nothing-in-its-place | 98.19 | 731.52 | 9 | OPEN | - |
+| 1 | `Prakashan_Print_Fidelity_Handbook` | content-missing-partly-replaced | 100.00 | 825.60 | 9 | OPEN | - |
 | 2 | `69_two_col_legal_numbered_clauses` | content-missing-nothing-in-its-place | 2.53 | 12.48 | 1 | OPEN | - |
 | 3 | `392_statistical_console_output` | content-missing-nothing-in-its-place | 1.61 | 4.32 | 1 | OPEN | - |
 | 4 | `312_affidavit_stamp_paper` | content-missing-nothing-in-its-place | 1.07 | 53.76 | 1 | OPEN | - |
@@ -56,11 +56,11 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 19 | `38_faux_bold_italic_synthesised` | content-missing-partly-replaced | 0.01 | 2.88 | 1 | OPEN | - |
 | 20 | `600_reviewed_invoice_with_annotations` | content-partly-lost-and-displaced | 51.25 | 36.96 | 1 | OPEN | - |
 | 21 | `boq-tender-bill-of-quantities` | content-partly-lost-and-displaced | 0.63 | 12.96 | 1 | FIXED | no defect |
-| 22 | `itr-computation-with-slab-table` | content-present-partly-displaced | 17.16 | 12.48 | 1 | OPEN | - |
+| 22 | `itr-computation-with-slab-table` | content-present-partly-displaced | 17.08 | 12.48 | 1 | OPEN | - |
 | 23 | `balance-sheet-and-profit-loss` | content-partly-lost-and-displaced | 0.21 | 6.72 | 2 | FIXED | no defect |
 | 24 | `bank-statement-5-pages` | content-present-wholly-displaced | 0.56 | 10.08 | 2 | FIXED | no defect |
 | 25 | `332_bom_on_drawing` | content-partly-lost-and-displaced | 2.83 | 14.88 | 1 | OPEN | - |
-| 26 | `07_stamp_over_table` | content-partly-lost-and-displaced | 2.66 | 66.24 | 1 | OPEN | - |
+| 26 | `07_stamp_over_table` | content-partly-lost-and-displaced | 2.70 | 66.24 | 1 | OPEN | - |
 | 27 | `31_times_body_arial_headings` | content-partly-lost-and-displaced | 1.04 | 17.76 | 1 | OPEN | - |
 | 28 | `40_devanagari_shaping_font` | content-present-partly-displaced | 10.09 | 24.00 | 1 | OPEN | - |
 | 29 | `76_devanagari_table` | content-partly-lost | 8.10 | 17.28 | 1 | OPEN | - |
@@ -256,20 +256,20 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 219 | `eq-fraction-03` | content-missing-partly-replaced | 31.83 | 17.76 | - | OPEN | - |
 | 220 | `eq-inline-01` | content-missing-partly-replaced | 6.16 | 30.72 | - | OPEN | - |
 | 221 | `eq-integral-04` | content-missing-partly-replaced | 10.52 | 13.44 | - | OPEN | - |
-| 222 | `eq-matrix-05` | content-missing-partly-replaced | 25.80 | 43.68 | - | OPEN | - |
+| 222 | `eq-matrix-05` | content-missing-partly-replaced | 25.79 | 44.16 | - | OPEN | - |
 | 223 | `eq-mixed-06` | content-missing-partly-replaced | 8.25 | 12.00 | - | OPEN | - |
 | 224 | `hand-note-mixed-03` | none | 0.60 | 31.68 | - | FIXED | no defect |
-| 225 | `hand-note-plain-02` | single-element-far-out | 7.14 | 36.48 | - | OPEN | - |
-| 226 | `hand-note-ruled-01` | content-present-partly-displaced | 13.88 | 19.20 | - | OPEN | - |
+| 225 | `hand-note-plain-02` | single-element-far-out | 7.14 | 63.36 | - | OPEN | - |
+| 226 | `hand-note-ruled-01` | content-present-partly-displaced | 14.23 | 19.20 | - | OPEN | - |
 | 227 | `hand-note-stamp-04` | content-present-partly-displaced | 1.91 | 14.88 | - | OPEN | - |
 | 228 | `legal-indian-court-03` | none | 0.01 | 3.36 | - | FIXED | no defect |
 | 229 | `legal-lineno-table-04` | none | 0.00 | 2.40 | - | FIXED | no defect |
 | 230 | `legal-pleading-us-01` | none | 0.00 | 2.40 | - | FIXED | no defect |
 | 231 | `legal-pleading-us-02` | none | 0.04 | 2.88 | - | FIXED | no defect |
-| 232 | `scan-form-clean-05` | content-partly-lost-and-displaced | 1.06 | 57.60 | - | OPEN | - |
-| 233 | `scan-form-shadow-06` | none | 0.84 | 27.84 | - | FIXED | no defect |
+| 232 | `scan-form-clean-05` | content-partly-lost-and-displaced | 1.39 | 57.60 | - | OPEN | - |
+| 233 | `scan-form-shadow-06` | none | 0.90 | 28.80 | - | FIXED | no defect |
 | 234 | `scan-receipt-07` | content-partly-lost-and-displaced | 20.00 | 10.08 | - | OPEN | - |
-| 235 | `scan-tilted-08` | none | 0.17 | 28.80 | - | FIXED | no defect |
+| 235 | `scan-tilted-08` | none | 0.23 | 28.80 | - | FIXED | no defect |
 | 236 | `script-bengali-02` | content-present-wholly-displaced | 2.84 | 24.48 | - | OPEN | - |
 | 237 | `script-devanagari-heavy-08` | content-present-partly-displaced | 1.70 | 21.12 | - | OPEN | - |
 | 238 | `script-gujarati-04` | none | 0.05 | 2.88 | - | FIXED | no defect |
