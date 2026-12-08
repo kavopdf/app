@@ -234,6 +234,24 @@ public final class DocxWriter {
     /** One paragraph's {@code w:spacing}, in the construct the mode selects. */
     private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst) {
         if (!auto) {
+            // THE PITCH BELONGS IN w:line, NOT IN w:before - GOOGLE CHARGES BOTH.
+            //
+            // The engine writes the pitch as `before` plus a hairline `line`, and LibreOffice
+            // honours lineRule="exact" so the pitch is before+line - correct. Google Docs does not
+            // implement exact: it lays its own full line height and charges before on top, so the
+            // pitch becomes before + r*size. Measured 08 Dec on 19_hanging_indent_txtpos:
+            // 13.15 + 11.5 = 24.65 pt against the 13.80 pt the page drew - 10.85 pt a line, 434 pt
+            // over ~40 lines, one page becomes two. That is 170 of the 191 page-count refusals.
+            //
+            // Moving the whole pitch into w:line and leaving before at zero changes nothing for a
+            // reader that honours exact - the pitch is still before+line, written in one attribute -
+            // and it makes the reader that ignores exact lay a line at its own height instead of
+            // its own height PLUS the whole pitch. Tighter, so content fits; never looser.
+            if ("1".equals(System.getProperty("p2w.pitchinline"))) {
+                return "<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\"0\""
+                        + " w:after=\"0\" w:line=\"" + (beforeTw + lineTw)
+                        + "\" w:lineRule=\"exact\"/>";
+            }
             return "<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\""
                     + beforeTw + "\" w:after=\"0\" w:line=\"" + lineTw
                     + "\" w:lineRule=\"exact\"/>";

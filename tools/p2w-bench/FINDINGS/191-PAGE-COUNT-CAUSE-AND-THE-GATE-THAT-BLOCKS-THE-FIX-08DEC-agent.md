@@ -57,6 +57,30 @@ and the ledger says `flowTw=16116 budgetTw=16836 overTw=-720` — **36 pt of roo
 Google needs 90 pt more on the same page. **The shave can never fire because the ledger is
 wrong before it is consulted.**
 
+## A better fix than autoflow: move the pitch from w:before into w:line
+
+`-Dp2w.pitchinline=1` writes `w:before="0"` and `w:line="before+line"` instead of
+`w:before` plus a hairline. Nothing changes for a reader that honours `exact` - the pitch is
+still `before+line`, now in one attribute - and the reader that ignores `exact` lays a line at
+its own height instead of its own height PLUS the whole pitch. Tighter, so content fits; never
+looser.
+
+Verified through a real Drive round-trip on `19_hanging_indent_txtpos`:
+
+| build | LO pitch | Google pages |
+|---|---|---|
+| HEAD (exact) | 13.80 | 2 |
+| autoflow | 13.80 | 1 |
+| **pitch-in-line** | **13.80** | **1** |
+
+LO ink count is identical (39721 px both); 6.52 % of pixels shift, mean absolute difference
+8.82/255. That is the whole cost, and it still needs a corpus-wide LO score before it lands -
+autoflow's corpus-wide cost was median -4.96 on 183 of 233, and this one has not been measured
+at that scale yet.
+
+The patch is committed behind `p2w.pitchinline` and is **off by default**, so the pipeline is
+byte-identical until somebody turns it on deliberately.
+
 ## The fix, and the one thing blocking it
 
 `autoflow` is the correct construct: `before' = before + line - 1.15*size`, so Google
