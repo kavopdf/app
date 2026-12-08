@@ -1,37 +1,15 @@
-**Nothing is stopped. Five stages read done, moving or waiting, the round is in its fix phase, and the fix slot is claimed and beating.**
+## Watchdog, 08 Dec 21:03 IST — nothing is stopped; the Google column scores 54 documents and 0 are clean
 
-## The five rows
+**The five rows, from health.py.** measure-google done 244 of 244 at 1.3 h; matrix done 244 of 244 at 1.4 h with 244 carrying the engine in the tree; classify superseded at 1.3 h; fix moving, 10 attempt(s) in 3 h, at 0.8 h; txt moving, 233 clean and 11 failing, at 5.8 h. health.py --stalled exits 0: nothing is stopped.
 
-| stage | state | evidence | age |
-|:--|:--|:--|--:|
-| measure-google | moving | 182 of 244 | 0.4 h |
-| matrix | done | 244 of 244 | 2.4 h |
-| classify | waiting | - | 0.2 h |
-| fix | moving | 9 attempt(s) in 3 h | 0.3 h |
-| txt | moving | 233 clean, 11 failing | 2.8 h |
+**The trend, and I repaired today's row before reading it.** progress.py refused to append because today already had a row, and warned that row disagreed with the live tables on docx open, google and google clean. progress.py --amend rewrote today's row and named what it used to say; no past row was touched. 2026-12-07 to 2026-12-08: docx open 116 to 100 (-16), txt failing 18 to 11 (-7), google 53 to 54 (+1), google clean 0 to 0.
 
-`health.py --stalled` exits 0 with "nothing is stopped", so the reopen step does not apply and no slot needed freeing.
+**The Google column, said plainly so the next pass does not misread it.** google is 54 of 244 and google clean is 0. Every other document in the store carries status page_count_refused, which gverify.py treats as a recorded outcome and never re-measures; of the 54 that are scoreable, none passes every check. measure-google reads done because a refusal is a result, not because 244 documents are scored. That is a coverage fact, not a stopped stage.
 
-## The trend
+**Round and slot.** round.py --phase reads fix: round 1 of 3, and open classes remain, so the round cannot close. status.py reads SILENT with the claim 10 min old and the last beacon 10 min ago, doing "corpus-slice: 16 of 16 converted". Ten minutes is not a dead run, and the fixer and the relay share one slot by design, so I pulled no lever and ran no --release-fixer.
 
-Today's row existed and disagreed with the live tables, so `progress.py --amend` rewrote it from them and named what it used to say. Against the previous row: docx open 116 -> 116 **no change**, txt failing 18 -> 11 (-7), google 53 -> 75 (+22), google clean 0 -> 6 (+6). The docx column is flat for a second row with 9 attempt(s) in 3 h beside it, and that is recorded in BLOCKERS.md. It is not a stall: the .txt moved seven documents and the Google count moved twenty-two.
+**STEP 4 C and D did not apply.** The phase is fix, not done, so --reopen was not run; no slot was held by a dead run, so --force was not run.
 
-One number went backwards and is not a loss. The previous pass read measure-google higher than 182 of 244; this pass reads 182. The matrix row says only 0 of 244 results carry the engine in the tree, so the corpus is being rebuilt on the current engine and the cached count clears as it goes.
+**No cron was recreated, deleted or paused.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation: STEP 3 and STEP 4 A/B did not run and are not claimed to have run. The call I would have made, read from HEALTH-BRIEF's table, is cron(action="list"). On this evidence I would have made no other call — no stage is stopped, no run is over an hour old, and the slot is claimed and beating.
 
-## The round
-
-Phase is fix. The fixer runs until no class is open, and `round.py --phase` prints nothing else.
-
-## The slot, which is the thing to watch
-
-`status.py` reads SILENT: claim nine minutes old, last beacon nine minutes ago, doing "relay: rebuilding the corpus on the HEAD engine so the tree and the cache agree" for seventeen minutes, with nothing kept yet. That is the relay inside one long step it did not announce, not a dead run. The two fixer crons share one slot through `--claim-fixer` by design, so the next fixer run takes it if this one wedges. **No lever pulled**: force-releasing a nine-minute silence would put the silent-dead failure back.
-
-## Crons
-
-This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. The platform step and the two cron actions did not run and are not claimed to have run. The calls I would have made, from HEALTH-BRIEF's table:
-
-cron(action="list"), then cron(action="runs", cron_id=...) for the fixer and for the relay.
-
-On this evidence I would have made neither: no stage is stopped, no run is older than an hour, and the slot is claimed and beating.
-
-STEP 5 is not owed. Nothing older than a day has gone with nothing moved - measure-google, fix and txt all sit under 3 h, an attempt was recorded and measured today, and the .txt moved seven documents. It becomes owed if a further row shows docx open 116 with txt failing flat and no attempt of either kind, or if the round reaches no open classes while documents still fail.
+**STEP 5 is not owed.** docx open moved 116 to 100, txt failing moved 18 to 11, and attempts were recorded on 00\_page\_count and on 35\_four\_typefaces today, the last one kept. It becomes owed if a further row shows docx open flat with no attempt recorded, or if the round reaches 0 open classes while documents still fail.

@@ -2488,3 +2488,62 @@ and the .txt column moved seven documents. The overturn condition the previous p
 becomes owed if a further row shows docx open 116 with txt failing flat and no attempt of either kind in
 `ATTEMPTS.json`, or if the round reaches 0 open classes while documents still fail (then `--reopen`, which
 refuses when nothing is failing).
+
+## 08 Dec 21:03 IST, watchdog - nothing stopped; the Google column scores 54 of 244 documents and none of them is clean
+
+**The five rows.** `health.py` and `health.py --stalled` (exit 0, "nothing is stopped"): `measure-google`
+done 244 of 244 at 1.3 h, `matrix` done 244 of 244 at 1.4 h with 244 on the engine in the tree, `classify`
+superseded at 1.3 h, `fix` moving with 10 attempt(s) in 3 h at 0.8 h, `txt` moving 233 clean / 11 failing at
+5.8 h. No stage is stopped, so STEP 4 C (`--reopen`) does not apply - `round.py --phase` is `fix`, not done -
+and no slot needed freeing.
+
+**The trend, and today's row had to be repaired before it could be read.** `progress.py` refused to append
+(today already had a row) and warned that the stored row disagreed with the live tables: docx open stored
+116 against live 100, google stored 75 against live 54, google clean stored 6 against live 0.
+`progress.py --amend` rewrote today's row and named what it used to say; no past row was touched. After the
+amend, `2026-12-07 -> 2026-12-08`: docx open 116 -> 100 (-16), txt failing 18 -> 11 (-7), google 53 -> 54
+(+1), google clean 0 -> 0. Two of the four columns moved, so this is not the "nothing moved" condition.
+
+**The number the next pass must not misread: google clean is 0, and it can only ever be read off 54
+documents this round.** Counted from the store, not from a report: of 244 `benchmarks/gverify/*.json`, 190
+carry `status: page_count_refused` and 54 are scored, and all 54 fail at least one check. The 190 refusals
+are stamped with three engines older than the tree's (`8f71d2d3e9039904` 78, `2f7bfc8ebb567e73` 48,
+`b9590f6595cb44ad` 64; the 54 scored carry the current `2603b0b2b3f1faaa`). `gverify._done()` counts a
+refusal as done on purpose - its docstring says re-running one every hour would loop for ever - so no cron
+re-measures a refused document, and `health.py`'s `measure-google` reads done because a refusal is a result.
+That is a coverage fact and a known design decision, not a stopped stage, and it is recorded here so the
+next watchdog does not read "done 244 of 244" as "244 documents scored".
+
+**The fix slot: claimed, alive, silent ten minutes, and I did not touch it.** `status.py`: verdict SILENT,
+claim 10 min old, last beacon 10 min ago, doing "corpus-slice: 16 of 16 converted", 4 attempt(s) this run,
+0 kept. `ROUND.json` carries `fixer_started` at 15:24 UTC. Ten minutes inside one unannounced step is not a
+dead run; the :50 fixer and the :10 relay share one slot through `--claim-fixer` by design, so a
+`--release-fixer --force` here would put the silent-dead failure back. **No lever pulled.** STEP 4 D is for
+a slot held by a dead run; ten minutes is not dead.
+
+**The attempts this slot did record today, for the record.** `ATTEMPTS.json` on `00_page_count`: 4 attempts,
+the first KEPT (reverting the auto-page construct, 92 documents moved), then three at 20:12-20:13 that ended
+`error` - the refusal is the footer paragraph's `w:before=7027` in body flow, and shaving it by 5/15/30/100 pt
+on seven Google arms still gave 2 pages; `-Dp2w.lineRule=autoflow` refuted too. `35_four_typefaces_one_page`:
+3 attempts, one KEPT (44 better, landed as `cc0e28669`). So the round is spending attempts on the class that
+owns 190 of the 244 documents, and that class is the one that decides whether the Google column can move at
+all this round.
+
+**No cron tool - stated plainly, as the brief requires.** This watchdog has no cron tool, so a paused or
+zombie cron cannot be moved by automation: STEP 3 and STEP 4 A/B did not run and are not claimed to have run.
+The calls I would have made, read from HEALTH-BRIEF's table:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")     # :50 fixer
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")     # :10 relay
+
+On this evidence I would have made neither `runs` call: no stage is stopped, no run is over an hour old, and
+the slot is claimed and beating. This is a missing tool, not a decision a person has to take.
+
+**STEP 5 is not owed this pass, and what would make it owed.** Nothing older than a day has gone with nothing
+moved: `measure-google`, `fix` and `txt` all carry ages under 6 h, attempts were recorded and measured today,
+the .txt column moved seven documents and docx open moved sixteen. It becomes owed if a further row shows
+docx open flat with no attempt of either kind in `ATTEMPTS.json`, or if `00_page_count` stays skipped while
+the 190 refusals stay refused and the Google column has not moved for a day - at which point the decision is
+either that the class is not winnable with what the engine can emit (`classpick.py --exhaust`), or that the
+refusal verdict must be re-measured on a new engine, which is an instrument change and not a fixer change.
