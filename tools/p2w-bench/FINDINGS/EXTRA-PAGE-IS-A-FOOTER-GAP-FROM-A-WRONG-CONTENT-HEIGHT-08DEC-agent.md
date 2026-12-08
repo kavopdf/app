@@ -1786,3 +1786,56 @@ corpus      244
 This is enough evidence to run the corpus build with the flag and let the :20 gverify cron measure it.
 It is not enough to make it the default on a guess: 34 documents is a sample, and the eleven that do
 not move say the class has a second half that the flag does not touch.
+
+## The flag was made the default, and the GATE REFUSED IT - reverted
+
+The evidence was strong enough to try. `lineMode()`'s default was changed from `exact` to `auto`, the
+engine rebuilt (7 s), and the corpus converted under the new default:
+
+```
+244 converted in 1.4 min (4 workers) - cached for engine edba07f3b3266f6d
+```
+
+Then the gate, which is the thing that decides whether a commit is allowed:
+
+```
+debt: JUSTIFIED  326_itr_computation                2.38 -> 3.81    DEEPENED
+debt: JUSTIFIED  370_offer_letter                   7.63 -> 8.58    DEEPENED
+debt: JUSTIFIED  Prakashan_Print_Fidelity_Handbook  98.19 -> 100.00 JOINED
+debt: JUSTIFIED  marksheet-subject-left-marks-right 10.71 -> 16.80  DEEPENED
+debt ratchet: 5 movement(s), every one justified - allowed
+
+newsletter-3col-header-footer: w:drawing 8 now, the mark has 6 for this document
+newsletter-3col-header-footer: wp:anchor 8 now, the mark has 6 for this document
+
+REFUSED. This commit would land a regression or an unmeasured engine.
+There is no override. Fix the change or revert it.
+```
+
+**Two extra `w:drawing` and two extra `wp:anchor` on `newsletter-3col-header-footer`.** The flag
+adds drawings that were not there, which is a structural regression and not a page-count trade.
+
+The change was reverted (`git checkout` on `DocxWriter.java`, engine rebuilt, tree clean). The
+default is still `exact`.
+
+## What that means, and it is the honest end of this line
+
+```
+the flag improves    23 of 34 refused documents in Google
+the flag breaks      0 of 34 on page count, 0 of 4 on passing documents
+the flag also         adds 2 drawings and 2 anchors on newsletter-3col-header-footer
+```
+
+So the page-count ledger is positive and the structural ledger is not. A document that gains two
+drawings has gained content it should not have, whatever its page count does - and the gate is right
+to refuse it.
+
+**The flag cannot be the default until that is explained.** The next run's first question is not
+"does auto help the page count" (measured: yes, 23 of 34) but "why does auto add two drawings on
+`newsletter-3col-header-footer`" - because a spacing mode should not create drawings at all, which
+means something upstream reads the mode and takes a different branch, the same shape as the earlier
+question about `041122` gaining 181 paragraphs.
+
+Both anomalies point at one thing: **`LINE_MODE` reaches further than `spacing()`.** Until that is
+traced, the flag is a measured improvement that cannot land, and this file should not be read as
+recommending it be switched on.
