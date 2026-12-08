@@ -48,6 +48,29 @@ document towards 99% is wasted time however tidy it looks.
 > **0 are scored and clean**, 25 have no verdict. A refused document has no check to pass and no share5
 > to move, so 82 % of the queue cannot be closed by any code change until the refusal is gone. This is
 > the largest single block in the project and it outranks every row the list orders below it.
+>
+> **5. THE QUEUE NOW ORDERS BY WHAT A PATCH CAN MOVE, AND THAT IS NEW (08 Dec, agent).** Counting the
+> two kinds apart changed nothing on its own: the run still took row 1, and row 1 was a refused
+> document. Measured: of the last 8 attempts, 6 were on `page_count_refused` documents, every one
+> reverted within minutes, and half the runs made no attempt at all. Run time fell from a 50-minute
+> median to 43 with short runs of 18-22 minutes, and the cause was not speed - the queue was handing
+> out work that cannot be done.
+>
+> `pending.py` now sorts stably: rows a patch can move first, then rows with no verdict, then rows
+> waiting on a measurement, with the kind order preserved inside each group. Verified the same day:
+> `10_stamp_as_image` moved from row 1 to row 122 and `eq-display-02` from row 2 to row 65. **Row 1 is
+> now a scored document failing checks.** Take the queue's order; it is the work that can be done.
+>
+> **6. A MEASUREMENT IS NOT AN ERROR (08 Dec, agent).** `attempt.py` refuses `--outcome error` when
+> `--moved` is given, because its own definition of error is "no fix was measured at all - no root
+> cause found". Row `00_page_count` carried three attempts recorded as error whose reasons were
+> measurements - the footer paragraph's `w:before=7027` in body flow, `autoflow` refuted with numbers,
+> `pitchinline` refuted with numbers. Three approaches were measured and refuted and the ledger called
+> them errors, so the report read "3 error attempts" for a run that had learned three things.
+>
+> Use `reverted` when the idea was refuted by that measurement, and `lead` when it was measured and the
+> implementation is still pending. A lead outranks a reverted attempt and the rotation must not walk
+> away from it.
 
 **Corrected 08 Dec, 14:55, by measurement.** The section below this one used to say the page-count
 class was a renderer limit and told the fixer not to spend a run on it. That was wrong, and this
