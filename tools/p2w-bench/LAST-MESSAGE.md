@@ -1,58 +1,8 @@
-# P2W fixer — 08 Dec 2026 · slot 11:43 → running IST
+# P2W Fixer - Run Report
 
-**Three patches were in hand this run and all three landed. No pending row was closed, because for
-the first fifty minutes there was no commit that could pass the gate at all.**
+**08 Dec 2026 · slot 12:00 → running IST · 0 min**
 
-`d7449f4a` at 04:19 UTC and `1893242da` at 05:40 UTC both pushed an engine change to main with no
-corpus measurement and no stamp update. The docx stamp said `08755fe5`; the tree hashed to
-`b9590f65`. `regress.py --check` refused every commit, including the slot claim — which is why
-`--claim-fixer` failed twice at 10:54 before any work could start. A run that cannot claim cannot
-work, so opening the gate was the job.
-
-What landed, in two commits:
-
-- **`5d4d14de0`** — reverted `1893242da`'s page-ledger shave (65+/9- in `DocxWriter.fitPage`) and
-  published the docx table re-measured on the restored engine. `1893242da` claimed "82 documents
-  worse and every one of them is a document Google refuses on page count today, so it scores
-  nothing". Measured on a full 244-document conversion and 243 scored: **56 documents worse**, and
-  56 of them were scoring documents. Clean fell from 127 to 81, content-loss rose from 17 to 43,
-  mixed from 13 to 33. `rank.py` refused it by name. With it reverted the table reproduces the
-  07 Dec table exactly — 243 of 243 rows identical, none better, none worse. The change is kept in
-  history at `1893242da` and returns when a Google-side measurement supports it.
-- **`a0ede6413`** — re-measured the .txt table under `bf1f29c62`'s new .txt fingerprint, which now
-  excludes `DocxWriter.java`. 244 scored in 13 s, 233 clean, 0 not measured. Both stamps now name
-  the fingerprint the instrument computes.
-
-Rows closed: **0**. Attempts on pending rows: **0**. Skipped: **0**. The pending list still stands
-at **279** and row 1 is still at four of its five attempts, untouched.
-
-That last number is a choice, not an omission. Row 1, `41_coloured_headings_white_bg` (0.00 to
-14.14), is `page_count_refused` in Google — two pages where one was asked — so its share5 is not the
-construct that matters. The 03:35 UTC run had already built and measured the obvious patch: removing
-`accfd263`'s pitch-rung relaxation drops this document 14.14 to 2.16 and row 2's `365_recipe_card`
-13.84 to 1.30, improves eleven documents, **rises fifteen**, and takes two clean documents dirty.
-Refused, committed as a finding. The discriminator that run identified —
-`lo_per_row_growth_pt` 1.74 for `71_invoice_space_aligned_no_rules` against 0.13 for row 1 — still
-has no engine-side equivalent, and `ROW_RUNG_MAX_ROWS = 10` is a unit error (5 px is 2.4 pt at
-150 DPI, so the budget is four rows) whose correction would refuse the rung on the one document that
-needs it. With one attempt left on the row, a rushed fifth attempt would have spent it on a
-discriminator already shown not to separate the cases. It stands at four of five, deliberately.
-
-Zero documents moved. The published table is the 07 Dec table, byte for byte in its scores, because
-the engine restored is the engine that made it. Against the `c2fefda5` table that landed on main
-mid-run, 56 documents were restored.
-
-Two defects found and not fixed, both worth the next run's first hour:
-
-1. **A push is not a commit.** The gate lives on `pre-commit` and `post-commit`; two engine changes
-   reached main today without either hook ever seeing them. Nothing in the repo checks a push.
-2. **`INCIDENTS.md` and `RUN-LOG.md` lose their first lines on every run.** Found short 27 lines and
-   5 lines, twice, and restored both from HEAD rather than commit the loss. Something is truncating
-   history silently.
-
-Both the LibreOffice leg and the Google leg are blind on this engine — the gate says so itself, and
-`benchmarks/GOOGLE-VS-LIBREOFFICE.md` agrees from the other side: its matrix was measured on
-`7937e17c` and the tree has moved.
+> No change was kept this run. The numbers below say what was tried.
 
 ## Clean count
 
@@ -93,6 +43,8 @@ Both the LibreOffice leg and the Google leg are blind on this engine — the gat
 
 ### The run before this one said
 
+>
+>
 >
 > Row 1 of `pending.py` was worked to its fourth attempt of five, and the patch that fixes it was
 > built, converted over all 244 documents, scored on all 243, compared against HEAD, and refused.
@@ -176,7 +128,7 @@ Both the LibreOffice leg and the Google leg are blind on this engine — the gat
 
 | | |
 |:--|:--|
-| Measured | **3 min ago** |
+| Measured | **19 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -191,19 +143,13 @@ Both the LibreOffice leg and the Google leg are blind on this engine — the gat
 
 | | |
 |:--|:--|
-| Slot window | 11:43 → running · 1 min |
+| Slot window | 12:00 → running · 0 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 5 |
+| Tool beats | 4 |
 | Silences over 2 min | 0 |
 | Time with no tool call | **0 min of 0 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -222,5 +168,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

@@ -964,14 +964,29 @@
   "state": "skipped",
   "why": "reached 3 attempts without closing"
  },
+ "regression:35_four_typefaces_one_page": {
+  "attempts": 1,
+  "last_attempt": "2026-12-08T07:14Z",
+  "state": "open"
+ },
  "regression:360_restaurant_menu": {
   "attempts": 2,
   "last_attempt": "2026-12-07T18:39Z",
   "state": "open"
  },
+ "regression:365_recipe_card": {
+  "attempts": 1,
+  "last_attempt": "2026-12-08T07:14Z",
+  "state": "open"
+ },
  "regression:41_coloured_headings_white_bg": {
   "attempts": 4,
   "last_attempt": "2026-12-08T03:35Z",
+  "state": "open"
+ },
+ "regression:79_inr_indian_digit_grouping_table": {
+  "attempts": 2,
+  "last_attempt": "2026-12-08T07:14Z",
   "state": "open"
  },
  "regression:price-list-2col-dense-right-aligned": {

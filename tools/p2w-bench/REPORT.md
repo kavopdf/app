@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-08 11:43
+# Fixer report - 2026-12-08 12:00
 
 ```
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 11:43 → running IST · 2 min**
+**08 Dec 2026 · slot 12:00 → running IST · 0 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -46,6 +46,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 > Row 1 of `pending.py` was worked to its fourth attempt of five, and the patch that fixes it was
 > built, converted over all 244 documents, scored on all 243, compared against HEAD, and refused.
@@ -129,7 +131,7 @@
 
 | | |
 |:--|:--|
-| Measured | **3 min ago** |
+| Measured | **19 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -144,19 +146,13 @@
 
 | | |
 |:--|:--|
-| Slot window | 11:43 → running · 2 min |
+| Slot window | 12:00 → running · 0 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 5 |
+| Tool beats | 4 |
 | Silences over 2 min | 0 |
 | Time with no tool call | **0 min of 0 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
