@@ -1,37 +1,44 @@
-# P2W Google Verify - Run Report
+**Stage `classify` — the LibreOffice half is now on the same engine as the Google half, and the capability table is committed.**
 
-**08 Dec 2026 · 21:37 IST · stage classify**
+`stage.py` puts this run in `classify`: the Google measurement is complete at 244 of 244 and the table was older than the results. So this run did the one thing `classify` still owes — `gverify.py --lo-stale` until nothing was stale, then `--matrix`, then commit.
 
-> 244 of 244 measured in Google (54 scored, 190 refused on page count). Google passes every check on 0 of the 54 scored; LibreOffice on 0 of the 0 pairs measured on the same engine.
+**Both renderers, same engine**
 
-This run finished the measurement pass: the documents that had no Google result at all were staged from a branch, exported, collected and committed, and every one of them scored rather than refused. The capability table was then regenerated from those results. It also found the corpus is not one engine: the refusals already on file were recorded before the engine in the tree moved, and the instrument counts a refusal as done without asking which engine made it, so the pipeline left the measurement stage on verdicts about older builds. The LibreOffice leg shares none of that engine either, which is why its column reads empty rather than clean. Both are written up in BLOCKERS.md with the measurement; the instrument is not mine to change.
+| | before this run | now |
+|---|---:|---:|
+| pairs on the tree engine | 0 of 54 | 54 of 54 |
 
-| | |
-|:--|--:|
-| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **12 of 54** |
-## Measured
+The tree engine is `a0b1b9d305c45a43`. Every one of the 54 scored documents now carries a LibreOffice result measured on it, so every row of the table is a pair and not two engines read as one.
 
-| | |
-|:--|--:|
-| scored | **54** |
-| refused on page count | **190** |
-| clean in Google | **0** |
-| of those, clean against the full current set | **0** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **0** of 0 |
+**Where the corpus stands**
 
-## Checks Google fails and LibreOffice does not
+| | count |
+|---|---:|
+| documents in the corpus | 244 |
+| measured through Google | 244 |
+| scored | 54 |
+| refused, page count did not match | 190 |
+| fail at least one check | 54 |
+| pass every check offered | 0 |
 
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `18\_displacement` | **45** | 0 |
-| `23\_line\_pitch` | **33** | 0 |
-| `04\_chars\_missing` | **20** | 0 |
-| `17\_matched\_runs` | **19** | 0 |
-| `13\_text\_colours` | **18** | 0 |
-| `45\_char\_accuracy` | **16** | 0 |
-| `60\_text\_column\_right\_edge` | **15** | 0 |
-| `44\_header\_footer` | **14** | 0 |
+LibreOffice passes every check offered on 25 of the 54 scored documents. Google passes every check offered on 0 of them. A refusal is still not a pass.
 
-The first row is the class to take: `18\_displacement`, 45 documents in Google against 0 in LibreOffice.
+**Top five failing checks in Google** (documents, of 54)
 
+| check | LibreOffice fails | Google fails |
+|---|---:|---:|
+| `18\_displacement` | 6 | 45 |
+| `23\_line\_pitch` | 0 | 33 |
+| `04\_chars\_missing` | 1 | 20 |
+| `17\_matched\_runs` | 2 | 19 |
+| `13\_text\_colours` | 8 | 18 |
+
+Five checks Google fails and LibreOffice does not: `23\_line\_pitch` 33 documents, `25\_invisible\_text` 8, `10\_font\_sizes` 6, `31\_pages\_lost\_their\_text` 1, `38\_list\_markers` 1. Those are constructs LibreOffice honours and Google drops, and they are the fixer's list.
+
+**One tool defect found and fixed, no engine code touched**
+
+The regenerated table printed `measured on : 8f71d2d3e9039904` above `Google on the tree engine : 54 of 54 pairs` — a header calling a fresh table stale. The `measured on` line counted every result on disk, and a `page_count_refused` result is not a row of the table: the 190 refusals carry the engine that was in the tree when Google refused each one. The counter now iterates the rows. `measured on` and `tree now` agree. Recorded in `BLOCKERS.md`; no check, verdict or engine source changed.
+
+**Next**
+
+The table is committed for the classifier cron. This run stops here — it does not classify and does not fix.
