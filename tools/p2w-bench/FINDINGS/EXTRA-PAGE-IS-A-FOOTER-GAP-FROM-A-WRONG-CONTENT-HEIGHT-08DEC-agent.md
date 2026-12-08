@@ -2092,3 +2092,60 @@ The class is not fixed and the flag cannot land. But the position is far better 
 started: the lever is found and valued, its cost is one reproducible document with a fingerprint
 (314.2 pt and 92.4 pt, 8.05 pt tall, `wps:txbx`), and two candidate branches have been measured out
 rather than argued out.
+
+## The two paragraphs are named: the newsletter's header and footer lines
+
+Diffed the two builds paragraph by paragraph instead of by drawing - which is what this file should
+have done first - and the answer is immediate:
+
+```
+EXACT   117 text + 1 anchor
+AUTO    115 text + 2 txbx + 1 anchor
+
+the two paragraphs that changed from text to wps:txbx:
+   "Circulation: 4,120 employees a..."
+   "www.meridiantextiles.in"
+```
+
+**They are the newsletter's header line and footer line.** Under `exact` both are ordinary flowed text.
+Under `auto` both become anchored text boxes - the construct Google rasterises - which is why the
+drawing count rose by two and why the gate refused the change.
+
+Both builds have 118 paragraphs, so nothing is added or lost: two paragraphs change kind.
+
+## Why the pinning-test fix did not reach them
+
+The pinning condition at `DocxWriter:3643` has three tests, and the fix changed the arithmetic behind
+only the first:
+
+```java
+if (top >= t.bottom || bottom <= t.rowTopPt) continue;          // the fix moved `top`
+if (lineRight > t.left + 1f && lineLeft < t.right - 1f) continue;
+p.pinned = true;
+```
+
+`top` is what the fix corrected. If these two lines are pinned because of `bottom <= t.rowTopPt` or
+because the "beside the table" test passes differently under a different box height, changing `top`
+alone cannot move them - which is exactly what the measurement showed.
+
+So the fix was too narrow rather than wrong: all three tests read a line box, and only one was
+corrected. A header line and a footer line are the two lines on a page most likely to sit in a band
+with something else, which is why they are the two that flip.
+
+## The exact next change, with its expected result
+
+Correct all three tests to use the mode's box, not just `top`:
+
+```
+lineEm   = autoFlowLines() ? AUTO_LINE_EM : LINE_FACTOR
+linePt   = max(4, b.size * lineEm)
+top      = min(top, b.y - LINE_BASE * linePt)
+bottom   = max(bottom, max(b.bottom, b.y + (1 - LINE_BASE) * linePt))
+```
+
+and verify on `newsletter-3col-header-footer` that the counts are `w:drawing=6, wps:txbx=0`, with
+`Circulation: 4,120 employees` and `www.meridiantextiles.in` back as flowed text. Only then is the
+23-of-34 page-count gain worth re-measuring.
+
+This is the last step this file can specify. It is one function, three tests, one document, and both
+the input and the expected output are written down.
