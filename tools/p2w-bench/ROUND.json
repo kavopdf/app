@@ -17,11 +17,9 @@
       }
     ]
   },
-  "fixer_doing": "gverify: re-measuring LibreOffice half on tree engine",
-  "fixer_doing_since": 1796709699.2015648,
-  "fixer_engine_at_claim": "9bd8886fb",
-  "fixer_last_beat": 1796709699.201565,
-  "fixer_started": 1796710394.4751673,
+  "fixer_engine_at_claim": "5d4d14de0",
+  "fixer_last_beat": 1796710403.626999,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
