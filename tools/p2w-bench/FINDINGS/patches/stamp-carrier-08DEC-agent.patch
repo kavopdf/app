@@ -1,0 +1,59 @@
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -1565,8 +1565,7 @@
+                 continue;
+             }
+             emitBlock(sb, block, ctx);
+-            shapeInsertPt = -1;
+-            if (block instanceof PdfToWord.Para && sb.length() >= 6
++            if (shapeInsertPt < 0 && block instanceof PdfToWord.Para && sb.length() >= 6
+                     && "</w:p>".contentEquals(sb.subSequence(sb.length() - 6, sb.length()))) {
+                 shapeInsertPt = sb.length() - 6;
+                 // Shapes drawn above the page's first line of text had no paragraph to join yet.
+@@ -1577,6 +1576,15 @@
+                     shapeInsertPt += orphanShapeRuns.length();
+                     orphanShapeRuns.setLength(0);
+                 }
++            }
++            // Anything written straight into the carrier - the stamp's box is one, and so is
++            // every shape drawn by a pass that does not go through the block loop - joins the
++            // same paragraph. Left to flushShapes it would be written after the page's last
++            // paragraph, which is exactly where a full page has no room left.
++            if (shapeInsertPt >= 0 && ctx.shapeCarrier.length() > 0) {
++                sb.insert(shapeInsertPt, ctx.shapeCarrier);
++                shapeInsertPt += ctx.shapeCarrier.length();
++                ctx.shapeCarrier.setLength(0);
+             }
+         }
+         if (orphanShapeRuns.length() > 0) {
+@@ -5887,8 +5895,29 @@
+             }
+             inner.append("</w:p>");
+         }
+-        anchorShape(sb, ctx, bx0, by0, 0f, 0f, bw, bh, 0f,
++        // THE BOX IS ONE RUN IN THE PAGE'S SHAPE BLOCK, NOT A PARAGRAPH OF ITS OWN.
++        //
++        // The box is anchored to the PAPER - wp:positionH/V relativeFrom="page" with
++        // wp:wrapNone - so the paragraph it is written in places nothing and is pure overhead.
++        // Google charges it anyway: it lays every paragraph it imports at a line box of its
++        // own, and a paragraph written after the page's last line of text is the first thing
++        // pushed onto the next sheet. On 01_stamp_rotated_15deg_upright the page is flush (the
++        // foot lands at 808.9 pt of 841.9), so a paragraph after the foot has no room and takes
++        // the stamp with it. Written as a run in the page's shape block - which pageBody
++        // attaches to the page's FIRST paragraph - the stamp costs the flow nothing at all and
++        // cannot be the thing that spills.
++        StringBuilder box = new StringBuilder(2048);
++        anchorShape(box, ctx, bx0, by0, 0f, 0f, bw, bh, 0f,
+                 geomXml, lnXml, inner.toString(), 0f, 0f);
++        int runAt = box.indexOf("<w:r>");
++        int runEnd = box.lastIndexOf("</w:r>");
++        if (runAt >= 0 && runEnd > runAt) {
++            // The wrapper's own pPr is SHAPE_PARA_PPR (before=0, line=1 exact, sz=2), which is
++            // exactly what flushShapes writes, so dropping the wrapper loses no property.
++            ctx.shapeCarrier.append(box, runAt, runEnd + 6);
++        } else {
++            sb.append(box);
++        }
+     }
+ 
+     /**

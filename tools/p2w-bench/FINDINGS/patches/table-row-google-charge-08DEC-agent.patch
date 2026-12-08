@@ -1,0 +1,179 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 261c0b8..a701df3 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -87,6 +87,48 @@ public final class DocxWriter {
+     private static int laidTw(int declaredTw) {
+         return (Math.round(declaredTw / 15f) + 1) * 15;
+     }
++    /** The pixel Google lays a {@code w:trHeight} on: 15 twips = 0.75 pt. See {@link #laidTw}. */
++    private static final int ROW_GRID_TW = 15;
++    /**
++     * THE LARGEST DECLARATION GOOGLE LAYS AT OR BELOW {@code targetTw}.
++     *
++     * <p>{@link #laidTw} is a staircase one bucket ABOVE its argument, so a declaration is not a
++     * height: it is the member of a 15-twip bucket. To have Google lay exactly {@code laid} twips
++     * the declaration has to sit in the bucket BELOW {@code laid}, i.e. at {@code laid - 15}. A
++     * declaration that already lays at or below the target is left alone, so this can only ever
++     * shorten a row - never grow one.
++     */
++    private static int declUnderTw(int targetTw) {
++        int laid = ROW_GRID_TW * (targetTw / ROW_GRID_TW);
++        return Math.max(1, laid - ROW_GRID_TW);
++    }
++    /**
++     * THE READER'S OWN LINE HEIGHT, IN EM, FOR THE FACE THE PAGE DREW.
++     *
++     * <p>A cell's line is charged by the reader at the reader's line height for the face it
++     * actually sets, not at the {@code w:line} the file asks for: LibreOffice honours
++     * {@code lineRule="exact"} and charges the box, and Google does not implement exact and
++     * charges its own line (see the {@code spacing} note). The two agree only when the box IS
++     * that line. These are the ratios the bench calibrated against Google's own export
++     * ({@code calibrate.py}: 0.9583 Arial, 1.049 Courier New, 1.170 Times, 1.223 Helvetica,
++     * 1.277 Liberation Serif), and {@link #AUTO_LINE_EM} stands in for a face not in the list.
++     */
++    private static float readerLineEm(String face) {
++        float over = Float.parseFloat(System.getProperty("p2w.cellEm", "0"));
++        if (over > 0f) return over;
++        String f = faceName(face).toLowerCase(java.util.Locale.ROOT);
++        if (f.contains("courier")) return 1.049f;
++        if (f.contains("times")) return 1.170f;
++        if (f.contains("helvetica")) return 1.223f;
++        if (f.contains("liberation")) return 1.277f;
++        if (f.contains("arial")) return 0.9583f;
++        return AUTO_LINE_EM;
++    }
++    /** The reader's own line for this face at this size, in twips. */
++    private static int lineBoxTw(float size, String face) {
++        if (!(size > 0f)) return 1;
++        return Math.max(1, Math.round(readerLineEm(face) * size * TWIPS_PER_PT));
++    }
+     /**
+      * WHETHER THE RUNG IS A REPAIR ON THIS ROW, OR A DRIFT.
+      *
+@@ -7187,6 +7229,33 @@ public final class DocxWriter {
+                     }
+                 }
+             }
++            // THE DECLARATION GOOGLE LAYS, WRITTEN AS THE DECLARATION.
++            //
++            // Google lays a declared w:trHeight at laidTw(d) - one 15-twip bucket ABOVE the
++            // declaration - and charges the row's own rule on top of that box. Declaring the
++            // page's pitch therefore lays the row one bucket too tall before its rule is added,
++            // and the error accumulates: each row's top is the running sum of what the rows
++            // above it laid. The declaration that lands on the pitch is the largest one whose
++            // LAID height is at or below pitch - rule, and it is written here instead.
++            //
++            // ONLY WHERE THE ROW'S OWN CONTENT FILLS IT. A lowered declaration is a lower
++            // FLOOR, and a renderer that honours the declaration lays an unfilled row at the
++            // floor: on a table with empty cells that is 0.5-0.75 pt a row off the page's
++            // pitch, which is the salary-slip drift this repo measured as a 10-row, 8.5 pt
++            // loss. So the lowering is scoped to the rows whose every cell carries one line of
++            // text - the rows the margin below fills to the pitch - where the content, not the
++            // declaration, is what either renderer lays.
++            boolean rowFillable = rowTwHere > 0 && row.size() >= cols;
++            for (int q = 0; q < cols && rowFillable; q++) {
++                String cv = row.get(q);
++                if (cv == null || cv.isEmpty() || t.parasAt(r, q).size() >= 2) rowFillable = false;
++            }
++            if (rowFillable && pitchBinds && ctx.squeeze == 1f) {
++                int targetTw = rowTwHere - ruleTwHere;
++                if (targetTw > 0 && laidTw(rowHeightTw) > targetTw) {
++                    rowHeightTw = Math.max(1, declUnderTw(targetTw));
++                }
++            }
+             // The budget is charged what the renderer will LAY OUT, which is the content plus
+             // the rule - not the content alone. Charging the content alone under-measures every
+             // ruled table by one rule a row, and this is the number the flow after the table is
+@@ -7465,9 +7534,21 @@ public final class DocxWriter {
+                 // The box this cell's lines advance by. One line: the hairline, and the
+                 // baseline is placed at the page's own fraction of the row. Several lines:
+                 // the line advance, and the FIRST line keeps that same placement.
++                int hairBoxTw = (int) Math.max(1L, Math.round(hairlinePt(cellSz) * TWIPS_PER_PT));
++                // THE BOX IS THE LINE THE READER WILL CHARGE, NOT A HAIRLINE.
++                //
++                // A one-line cell was written as a hairline box with the rest of the row in
++                // w:before, which is exact for LibreOffice and NOT for Google: Google does not
++                // implement lineRule="exact" and charges its own line for the paragraph, so the
++                // cell costs before + line(face, size) and the row is laid that much taller
++                // than the pitch the file declared. Writing the box as the reader's own line
++                // makes both renderers charge the same number: LibreOffice charges the box, and
++                // Google charges its line, and they are the same quantity to within the
++                // substitution ratio {@link #readerLineEm} is calibrated from.
+                 int boxHere = rowParts > 1
+                         ? (int) Math.max(1L, Math.round(rowLineTw))
+-                        : (int) Math.max(1L, Math.round(hairlinePt(cellSz) * TWIPS_PER_PT));
++                        : (rowTwHere > 0 && !cell.isEmpty()
++                                ? Math.max(hairBoxTw, lineBoxTw(cellSz, face)) : hairBoxTw);
+                 // WHEN THE WRAP IS WHAT MADE THE ROW MULTI-LINE, the N lines SPLIT the space
+                 // below the row's own first baseline instead of each taking min(pitch, 10 pt).
+                 if (wrapParts > nlParts && wrapParts > 1 && rowTwHere > 0) {
+@@ -7500,6 +7581,15 @@ public final class DocxWriter {
+                         }
+                     }
+                     float roomPt = roomTwHere / (float) TWIPS_PER_PT;
++                    // THE LINE HAS TO FIT ABOVE THE ROW'S FOOT. A box that is the reader's own
++                    // line pushes the baseline up by LINE_BASE of it, so a cell the page drew
++                    // near its row's foot cannot carry that box without its descender crossing
++                    // the row's bottom rule. Such a cell keeps the hairline and keeps the
++                    // over-charge with it - moving its text is the one thing this must not do.
++                    if (boxHere > hairBoxTw
++                            && wantPt + (1f - LINE_BASE) * boxHere / (float) TWIPS_PER_PT > roomPt) {
++                        boxHere = hairBoxTw;
++                    }
+                     if (wantPt >= LINE_BASE * cellSz && wantPt <= roomPt) {
+                         int boxTw = boxHere;
+                         int beforeTw = (int) Math.round(
+@@ -7599,10 +7689,33 @@ public final class DocxWriter {
+                 // that holds several lines and whose row is tall for a reason this paragraph does
+                 // not carry; filling it would double the row, which is the 402 breakage the
+                 // scope was first written for. So the bound is the shortfall's share of the row.
+-                int deficitTw = rowHeightTw - cellBeforeTw - cellBoxTw;
++                // THE TARGET IS THE PAGE'S PITCH, NOT THE DECLARATION. The declaration may
++                // have been lowered onto Google's grid above; the row is still the pitch tall
++                // on the page, and the cell's content is what carries it.
++                int fillTw = Math.max(rowHeightTw, rowTwHere);
++                int deficitTw = fillTw - cellBeforeTw - cellBoxTw;
++                int cellMarBotTw = 0;
++                boolean oneParagraph = t.parasAt(r, c).size() < 2;
+                 if (vspan <= 1 && !cell.isEmpty() && rowTwHere > 0 && cellBoxTw > 0
+-                        && !rungToPitch && deficitTw > 0 && deficitTw * 4 <= rowHeightTw) {
+-                    cellBeforeTw = rowHeightTw - cellBoxTw;
++                        && !rungToPitch && deficitTw > 0 && deficitTw * 4 <= fillTw) {
++                    // THE SLACK GOES UNDER THE LINE, NOT INTO ITS GAP.
++                    //
++                    // This used to be `cellBeforeTw = rowHeightTw - cellBoxTw`, which put the
++                    // whole shortfall in w:before - 1:1 in both renderers - and left the box a
++                    // hairline. That is exact for LibreOffice and wrong for Google by the same
++                    // term as above: the gap is charged, AND Google charges its own line on top
++                    // of it. A bottom cell margin is charged 1:1 by both and moves no text, so
++                    // the cell's content is the row's pitch in both and the gap stays where the
++                    // page put the baseline. Measured: the same content, the same baseline, and
++                    // the row's height no longer depends on which renderer reads the box.
++                    if (oneParagraph) {
++                        cellMarBotTw = deficitTw;
++                    } else {
++                        // A cell of several paragraphs keeps the old fill: its stack is written
++                        // from w:before already (see below) and its boxes are the page's own
++                        // line advances, which both renderers charge the same way.
++                        cellBeforeTw = rowHeightTw - cellBoxTw;
++                    }
+                 }
+                 if (cell.isEmpty() && rowTwHere > 0) {
+                     cellBoxTw = 1;
+@@ -7656,6 +7769,15 @@ public final class DocxWriter {
+                     c += span;
+                     continue;
+                 }
++                // tcMar sits after tcBorders and before vAlign in the OOXML tcPr order, and a
++                // cell-level margin beats the table's own w:tblCellMar.
++                if (cellMarBotTw > 0) {
++                    inner.append("<w:tcMar><w:top w:w=\"0\" w:type=\"dxa\"/>")
++                         .append("<w:left w:w=\"0\" w:type=\"dxa\"/>")
++                         .append("<w:right w:w=\"0\" w:type=\"dxa\"/>")
++                         .append("<w:bottom w:w=\"").append(cellMarBotTw)
++                         .append("\" w:type=\"dxa\"/></w:tcMar>");
++                }
+                 inner.append("</w:tcPr>")
+                         .append("<w:p><w:pPr><w:pStyle w:val=\"TableText\"/>")
+                         .append("<w:snapToGrid w:val=\"0\"/>")
