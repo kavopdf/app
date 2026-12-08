@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 13:57 → running IST · 1h 15m**
+**08 Dec 2026 · slot 13:57 → 15:12 IST · 1h 15m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -63,12 +63,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 13:57 → running · 1h 15m |
+| Slot window | 13:57 → 15:12 · 1h 15m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 413 |
+| Tool beats | 418 |
 | Longest silence | **14.5 min** — from 13:59:18, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 7 |
-| Time with no tool call | **42 min of 74 = 57%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **42 min of 75 = 56%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -81,7 +81,7 @@
 | measure or build - a conversion, screen or compile writes no beacon | **46 min** | `###############` |
 | other - not attributed to a tool | **1 min** | `#` |
 
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 
 - `scoped per-page auto construct built; corpus measuring 192/243`
 - `classify stage: lo-stale then matrix`
