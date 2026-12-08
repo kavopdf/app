@@ -2304,7 +2304,18 @@ def main(argv):
     if not subs:
         L.append("## Subagents")
         L.append("")
-        L.append("*None deployed this run.*")
+        # "NONE DEPLOYED" IS A CLAIM ABOUT REALITY; THIS TOOL ONLY KNOWS WHAT WAS RECORDED.
+        #
+        # subagents() reads RUN.json's agents and HANDOFF's agent rows. Measured on the 08 Dec
+        # 01:18 relay report: its own prose said "One subagent was deployed and its diagnosis
+        # landed", and this section printed "None deployed this run" - because the run never
+        # called handoff.py --agent-add, and RUN.json's agents was []. Both statements were
+        # about the same run and only one of them was true. The tool cannot tell a run that
+        # deployed nothing from a run that deployed something and did not write it down, so it
+        # must say which of those it knows.
+        L.append("*No subagent was recorded this run.* If one worked, it was not recorded with "
+                 "handoff.py --agent-add, so the next run cannot see it and this row cannot "
+                 "count it.")
         L.append("")
     if subs:
         L.append("## Subagents")
