@@ -1128,6 +1128,21 @@ public final class DocxWriter {
         // Enabled with -Dp2w.census=<file>; it writes nothing to the document.
         String docName = "";
         int pageNo;
+        /**
+         * THE PAGE ON WHICH A TABLE LAST TOOK THE PITCH RUNG, or -1.
+         *
+         * <p>The rung is a repair to the PAGE's staircase, not to one table's: it lowers a
+         * row's {@code w:trHeight} by {@link #ROW_RUNG_UNDER_TW} so that Google's staircase
+         * lands the row on the pitch the page drew. Every table on the page is laid from the
+         * same staircase, so a second table on that page taking the same rung again does not
+         * repair a second defect - it re-applies a repair already made, and the page's foot
+         * pays for it a second time. Measured on {@code 41_coloured_headings_white_bg}, one
+         * page, three stacked price tables of 4, 5 and 3 rows: 12 runged rows, 0.5 pt each,
+         * 6.26 pt at the running footer, share@5px 14.14 % and {@code 18_displacement} in
+         * Google. Runging only the first table (4 rows, 2.0 pt) measures share@5px 0.00 % and
+         * problem {@code none}; runging the first two (9 rows, 4.5 pt) measures 7.93 %.
+         */
+        int rungTablePageNo = -1;
         int cenPass;
         int cenFlow;      // lines written by flowFromBox
         int cenRow;       // rows written by flowRow
@@ -6914,6 +6929,10 @@ public final class DocxWriter {
         // it fires on: the absolute foot-room test fails, and the rung would land the row on the
         // page's own pitch with the text still inside it.
         int pitchRungRows = 0;
+        // THIS TABLE MAY TAKE THE RUNG ONLY IF NO OTHER TABLE ON THIS PAGE ALREADY HAS.
+        // Captured before the row loop so that every row of THIS table sees the same answer;
+        // the field is set on the first row that takes it, which is what refuses the next table.
+        boolean rungAllowedHere = ctx.rungTablePageNo != ctx.pageNo;
         if (exactRows && keepRows > 1) {
             for (int r0 = 0; r0 < keepRows; r0++) {
                 float p0 = rowEdge[r0 + 1] - rowEdge[r0];
@@ -7143,8 +7162,11 @@ public final class DocxWriter {
                     }
                 }
             }
-            if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW
-                    && keepRows <= ROW_RUNG_MAX_ROWS) rowHeightTw -= ROW_RUNG_UNDER_TW;
+            if (pitchBinds && footRoom && rungAllowedHere && rowHeightTw > ROW_RUNG_UNDER_TW
+                    && keepRows <= ROW_RUNG_MAX_ROWS) {
+                rowHeightTw -= ROW_RUNG_UNDER_TW;
+                ctx.rungTablePageNo = ctx.pageNo;
+            }
             // BOUND THE CUMULATIVE ROW EXCESS - DO NOT SHIFT IT.
             //
             // A table whose declared heights alternate between two rungs lays every tall row a
