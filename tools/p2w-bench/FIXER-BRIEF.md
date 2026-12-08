@@ -28,6 +28,20 @@ document towards 99% is wasted time however tidy it looks.
 > `GOOGLE_LINE_EM` **do not exist in `DocxWriter.java` today** (`grep -c autoPage` = 0). Do not look for
 > them and do not cite them.
 >
+> **1b. THREE MORE THINGS ARE NOW MEASURED ON THE CORPUS, AND ONE OF THEM WITHDRAWS A FIX.**
+> 94 records on the engine in the tree: 24 scored, 0 clean, **70 refused** - 74 percent of everything
+> measured, across stamps, invoices, grids, forms, typefaces and catalogues, so not a sampling artefact.
+> On `340_bill_of_lading`: zeroing **every** `w:before` (all 36) gives **1 page**, so the space-before is
+> where the height accumulates; `render_y = 11.06 + before_pt` holds exactly on two independent points;
+> `w:line="180" lineRule="exact"` (9 pt asked) moves the drift by **0.5 pt**, so the line box has a floor
+> the .docx cannot go under; and the before-iteration stalls at a **16.5 pt** mean drift because
+> `w:before` cannot go below zero. **The same-baseline merge you might be tempted to build already
+> exists** - `PdfToWord.addRowMates()` writes same-baseline fields as one paragraph with tab stops - so
+> do not build it again. What is left to measure is why `sameRow()` declines the pairs it declines on
+> `340` (`MAX_ROW_FIELDS=9`, `ROW_SIZE_RATIO=2.5`, and the column-gap rule at `across < max(40, size*3)`).
+> See `FINDINGS/EXTRA-PAGE-IS-A-FOOTER-GAP-FROM-A-WRONG-CONTENT-HEIGHT-08DEC-agent.md` - read the whole
+> file, because it corrects itself three times and the corrections are the useful part.
+
 > **2. THE LINE BOX IS NOT THIS CLASS'S LEVER, AND THAT IS NOW MEASURED IN GOOGLE, NOT ARGUED.** Seven
 > arms on `10_stamp_as_image`, each uploaded, converted and exported: `-Dp2w.lineRule=autoflow` leaves
 > the Google page count at **2 of 2** (unchanged) and takes the LO share5 from 5.90 to **15.76**;
