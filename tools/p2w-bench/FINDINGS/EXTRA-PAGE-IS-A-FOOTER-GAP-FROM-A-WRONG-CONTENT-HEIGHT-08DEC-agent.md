@@ -782,3 +782,50 @@ not shrink. So the only way to fit a source pitch smaller than the renderer's ad
 grouping spans on the PDF's own line y before emitting any XML, rather than by rewriting finished
 paragraphs as this session tried. That is an engine change, and it is the one experiment with a
 mechanism behind it.
+
+## Why the merge cannot be done from outside the engine - diagnosed
+
+Retried the merge with whitespace-normalised, case-folded text matching, to fix the text damage
+of the first attempt. It merged the same 3 groups out of 14 candidates, so the matching was
+measured instead of guessed:
+
+```
+docx paragraphs whose text equals a source span:   9
+docx paragraphs whose text equals no source span: 15
+```
+
+**Only 9 of 24 paragraphs can be matched to a PDF span at all.** The rest carry text the PDF
+does not contain in that form - the writer joins, splits and normalises spans as it emits them,
+so a finished paragraph is not a reliable key back to the source line.
+
+That settles the approach: **the merge has to happen in the writer**, where the span-to-paragraph
+mapping exists before any XML is written. Rewriting finished paragraphs from the outside cannot
+be made reliable, and two attempts have now shown it - one damaging seven spans, one merging
+three groups out of fourteen.
+
+## The one engine change this class needs, stated for whoever picks it up
+
+In `DocxWriter`, where a page's text spans are turned into paragraphs: group the spans that share
+the same source baseline `y` into **one paragraph**, separated by `<w:tab/>` at the x of each
+span, instead of one paragraph per span. On `340_bill_of_lading` that turns 36 paragraphs into
+23, which removes 13 line advances the renderer charges and cannot be talked out of.
+
+Everything needed for it is already in the file this session measured:
+
+- the per-span source y and x (the writer already has them, it places each span),
+- the page top constant `11.06 pt`, which the first paragraph's `w:before` must account for,
+- the renderer's advance floor, which is why fewer paragraphs is the only way to go below it.
+
+The verification is also already built: `tools/p2w-bench/span-drift.py` compares a render against
+its source by text and reports per-span drift; the target after the change is a mean drift near
+zero on `340` and one page, then the corpus.
+
+## End of session, this class
+
+```
+88 records on the current engine: 24 scored, 0 clean, 64 refused  (73 percent)
+```
+
+Nothing in this file should be read as a fix that is ready to land except the `33_sans` footer
+result. Everything else is a measured question with the wrong answers eliminated and the right
+one narrowed to a single engine change with a verification already in place.
