@@ -198,3 +198,4 @@
 | 08 Dec 18:09 | baseline | slot claimed - baseline running |
 | 08 Dec 18:23 | baseline | slot FORCED released - see INCIDENTS.md for why |
 | 08 Dec 19:04 | fixer | attempt 35_four_typefaces_one_page -> reverted (11/? moved) |
+| 08 Dec 19:05 | fixer | slot FORCED released - see INCIDENTS.md for why |
