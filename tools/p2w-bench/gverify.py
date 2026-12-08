@@ -280,10 +280,35 @@ def _done():
 
 
 def plan(n):
-    """The next documents that have no Google result yet, oldest work first."""
-    todo = [x for x in _names() if x not in _done()]
+    """The next documents that have no Google result yet, oldest work first.
+
+    THE DENOMINATOR WAS WHATEVER THIS POD HAD BUILT, AND IT SAID SO IN SILENCE.
+
+    `_names()` reads the local .docx output, so a pod that converted 213 of the 244
+    corpus documents got a plan that covered 213 and looked complete. Measured 08 Dec:
+    the plan read "0 of 213 documents have a Google result; 213 to go" while the corpus
+    held 244 and RANKING.csv held 244 rows. A plan that shrinks to the build is a plan
+    that quietly stops measuring 31 documents, which is the 213/244 contradiction the
+    user refused to have.
+    """
+    built = _names()
+    done = _done()
+    todo = [x for x in built if x not in done]
     print("%d of %d documents have a Google result; %d to go"
-          % (len(_done()), len(_names()), len(todo)))
+          % (len(done), len(built), len(todo)))
+    try:
+        corpus = sorted(f[:-4] for f in os.listdir(CORPUS) if f.endswith(".pdf"))
+    except Exception:
+        corpus = []
+    if corpus:
+        missing = [c for c in corpus if c not in set(built)]
+        if missing:
+            print("  WARNING: %d of %d corpus documents have no .docx built on this pod, so they"
+                  % (len(missing), len(corpus)))
+            print("           cannot be measured until corpus-convert builds them: %s"
+                  % ", ".join(missing[:6]))
+        else:
+            print("  all %d corpus documents are built" % len(corpus))
     for x in todo[:n]:
         print(x)
     return 0
