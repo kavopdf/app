@@ -1,12 +1,35 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 02034ccc8 engine: revert the auto-page construct - it cost 92 documents, not zero
-date:   2026-12-08T11:23Z
+commit: 242d7b7c3 rung off on atLeast rows: 38 better / 11 worse / 0 page counts changed - REFUSED by regress.py --check (script-gujarati-04 0.05 -> 0.38). Evidence branch, not a landing. RANKING.csv is the table this patch measured.
+date:   2026-12-08T12:14Z
 
-  conflict markers: 1 tracked file(s) carry a committed merge marker
-    tools/p2w-bench/TRACE.md                             line 9
-             A marker makes a .jsonl invalid and a .json unparseable, and the
-             state files it lands in are what every other tool reads.
-             Resolve the conflict and keep BOTH sides - never pick one.
-  REFUSED. A committed conflict marker is a regression.
+  engine fingerprint : c8980fcf05f259e9
+  scope of the change: docx, txt   (scope.py: both)
+  ENGINE CHANGED (docx): table measured on 2f7bfc8ebb567e73, the tree is e88bbe9aceb68742
+             An unmeasured change is not a pass. Re-measure, then --stamp.
+  google-leg : BLIND - no Google result is newer than the engine source
+               (newest result 0.0 h older than the newest .java)
+               A PASS here covers the LibreOffice leg only. Collect the Google
+               results into benchmarks/gverify/ and re-run before believing it.
+  lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
+               (244 rows on other engines; RANKING.csv may describe an engine this tree does not contain)
+  docx: no document got worse, and no new one joined the debt
+  docx: 63 document(s) are frozen in tools/p2w-bench/DEBT-SNAPSHOT.json as worse than the 15 Nov
+        baseline - frozen, not forgiven: the table may pay that debt down,
+        never up, and the freeze does not move when the table does
+  txt : no document worse than baseline
+  debt ratchet: 63 document(s) frozen in tools/p2w-bench/DEBT-SNAPSHOT.json
+  debt: JUSTIFIED  03_stamp_vertical_90deg            23.28 -> 26.15   DEEPENED   ()
+  debt: JUSTIFIED  25_signature_block_underscores_txt 0.03 -> 0.04   JOINED   ()
+  debt: JUSTIFIED  29_dot_leaders_txtpos              0.00 -> 0.89   JOINED   ()
+  debt: JUSTIFIED  Prakashan_Print_Fidelity_Handbook  98.19 -> 100.00   JOINED   (08 Dec: 85.40 -> 100.00 is NOT caused by this diff. Revertin)
+  debt ratchet: 1 document(s) move the debt and are NOT justified in this commit
+    script-gujarati-04                       JOINED   0.05 -> 0.38
+               A stamp may record a new engine. It may not record a new debt: a
+               document joins the debt only when tools/p2w-bench/DEBT-JUSTIFIED.json names it in THIS
+               commit with the reason, and the level is frozen with --freeze-debt.
+
+  google-safe : no construct Google ignores has spread
+  REFUSED. This commit would land a regression or an unmeasured engine.
+  There is no override. Fix the change or revert it.
 
 The change is still in your working tree (soft reset). Fix it, then commit again.

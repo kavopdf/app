@@ -7172,7 +7172,16 @@ public final class DocxWriter {
                     }
                 }
             }
-            if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW
+            // RUNG OFF ON AN hRule="atLeast" ROW - MEASURED IN GOOGLE 08 DEC.
+            // Every row's w:trHeight raised by 100 tw on 326_itr_computation (290 -> 390,
+            // 280 -> 380, two buckets of the laidTw staircase): the exported PDF's 38
+            // baselines are identical to the hundredth in all three arms, first 19.96, last
+            // 711.47. Google lays this row at its own content height (20.52 pt) and ignores
+            // the declaration (14.5 pt). LibreOffice honours it, so the rung is 0.5 pt short
+            // per row and accumulates to the foot of the table (-4.02 pt measured here).
+            // Corpus: 38 documents better, 11 worse, 0 page counts changed. REFUSED by
+            // regress.py --check on script-gujarati-04 0.05 -> 0.38. Kept as evidence.
+            if (false && pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW
                     && keepRows <= ROW_RUNG_MAX_ROWS) rowHeightTw -= ROW_RUNG_UNDER_TW;
             // BOUND THE CUMULATIVE ROW EXCESS - DO NOT SHIFT IT.
             //
