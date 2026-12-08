@@ -1,7 +1,7 @@
 
 # P2W Fixer - Run Report
 
-**09 Dec 2026 · slot 03:10 → running IST · 17 min**
+**09 Dec 2026 · slot 03:10 → running IST · 22 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -46,12 +46,14 @@
 >
 >
 >
+>
+>
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **12 min ago** |
+| Measured | **1 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -66,12 +68,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 03:10 → running · 17 min |
+| Slot window | 03:10 → running · 22 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 97 |
+| Tool beats | 101 |
 | Longest silence | **5.2 min** — from 03:13:40, after `attempt.py: recording an attempt` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **10 min of 16 = 62%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **10 min of 17 = 59%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -101,7 +103,7 @@ The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 301 item(s) you can close - run pending.py and take them in its order before the class below. Start at pending.py row 1 (still 364_event_ticket, 1 of 3 attempts). Do NOT retry the cell box on it - measured twice, negative. The landable part of that measurement is 362_price_list_dense +0.75 and marksheet-subject-left-marks-right +3.91, blocked only by needing a discriminator that excludes rows with no descender room; rowLineTw < LINE_FACTOR*cellSz*1.1 is the untested candidate. docpick.py --next now works and says 18_displacement closes 4 documents that fail nothing else.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 301 item(s) you can close - run pending.py and take them in its order before the class below. pending.py row 1 is still 364_event_ticket, 2 attempts left. Do NOT touch the cell box again - measured in LibreOffice AND Google, both negative, finding 364_EVENT_TICKET-CELL-BOX-IS-NOT-THE-LEVER-09DEC-fixer.md. Next construct, in order: 59_shape_anchor (where the rotated sidebar's floating shape is anchored), then a SCOPED textbox hoist for 04/45 (single-line, no fill, no border) - the blanket hoist was reverted 07 Dec for regressing 12 documents. The 8-document box measurement also left two landable gains behind (362_price_list_dense +0.75, marksheet-subject-left-marks-right +3.91) that need a discriminator excluding rows with no descender room; the geometric guard did not fire because those cells are not placed from a measured baseline.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
@@ -115,11 +117,12 @@ and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
 
 ## Patches in hand, and which one landed
 
-**One landed. One measured and reverted.**
+**Two landed. One measured and reverted.**
 
 | patch | what it is | verdict |
 |---|---|---|
 | `docpick.py` engine key | the tool answered `git log -1 --format=%h -- engine/` (9 chars) and compared it with `==` against the 16-char source hash in every `benchmarks/gverify/*.json`. The two can never match, so `docpick.py --next` — the tool the fixer brief names for "the one thing to do now" — printed *"no scored documents in benchmarks/gverify - run gverify first"* over **244** scored records and told the run there was no work to pick. | **LANDED** (`5ac413d6c`, pushed). It now reads all 244, reports **0 clean of 244 scored**, and names the top lever: `18_displacement`, 45 documents fail it and 4 fail nothing else (`415_inline_images`, `413_tagged_pdf_actualtext`, `417_rotate180_and_mirrored`, `414_transparency_softmask`). `report.py` had the identical defect and was fixed on 25 Nov; `docpick.py` was not. |
+| `txt` rows gate | the .txt rows gate was **RED at HEAD** and no run had said so: `315_gazette_notification` 12/21 rows intact → 8/21, `62_two_col_newsletter_pull_quote` 28/31 → 26/31, `magazine-2col-pullquote-spanning` 29/35 → 27/35, while `RANKING-TXT.csv` read "0 newly failing, 233 clean". Bisected by building both writers over the whole corpus: `eeab1df6e^` **PASSED** the gate, HEAD **FAILED**, and the .txt clean count is 233 either way — the 0.5 prose-column edge test bought one `t16_columns` pass and cost three documents their row structure. | **LANDED** (`ddcd11a83`, pushed). One hunk reverted to the 0.8 test, then `restamp_txt --run` (244 scored in 12 s), `--apply`, `regress.py --stamp --only txt`, `regress.py --check` PASS, gate GATE PASSED. |
 | one-line table cell box | pending row 1 (`364_event_ticket`): the cell box raised from a hairline to `min(rowLineTw, LINE_FACTOR * cellSz)`, so a renderer with no exact line spacing lays `before + natural` instead of `before + a hairline`. | **REVERTED.** Measured on 8 table documents against HEAD: **3 better** (`362_price_list_dense` 0.82→0.07, `marksheet-subject-left-marks-right` 16.80→12.89, `326_itr_computation` 3.81→2.85), 3 held, **2 worse** (`35_four_typefaces_one_page` 2.19→2.22, `364_event_ticket` 0.25→0.76). `402_calendar_month_grid` read 9.12 on any unbounded box — the documented breaker, reproduced — and held at 0.00 once the box was bounded by the type's natural advance. |
 
 Three sub-variants of the cell-box change were built and measured (unbounded; bounded by the type;
@@ -153,9 +156,14 @@ finding and into `HANDOFF.md --next`.
 
 ## The txt half
 
-Untouched. No table box exists in `TxtWriter`, and the change never left the `.docx` writer, so the
-`.txt` table stands exactly where it did: **233 of 244** pass every applicable `.txt` check, the same
-11 failing `t01_word_accuracy` and its neighbours. No document moved either way.
+The cell-box attempt never left the `.docx` writer — no table box exists in `TxtWriter` — so the
+`.txt` table stands where it did: **233 of 244** pass every applicable `.txt` check. But the `.txt`
+half is not unchanged: its rows gate was red at HEAD and is green now, and that is this run's second
+landed patch. `FINDINGS/TXT-ROWS-GATE-RED-AT-HEAD-EEAB1DF6E-09DEC-fixer.md` carries the bisect, and
+the instrument defect it exposed: `restamp_txt.py` stamps with sha256 over every `engine/*.java`
+**including** `DocxWriter`, while `regress.py`'s txt fingerprint **excludes** it, so `regress.py
+--check` printed `ENGINE CHANGED (txt)` one second after the whole table had been re-measured on that
+very tree.
 
 ## Attempts
 
