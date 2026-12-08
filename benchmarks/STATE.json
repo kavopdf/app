@@ -1,13 +1,10 @@
 {
- "ran_at": "2026-12-08T19:08:04",
- "engine": "7bcfc6ea9",
+ "ran_at": "2026-12-08T22:59:59",
+ "engine": "ddcd11a83+3e3c10c7c1",
  "layers": {
   "ground_truth": {
-   "status": "pass",
-   "exit": 0,
-   "tail": [
-    "  warnings.warn("
-   ]
+   "status": "not-run",
+   "reason": "rank.py publishes a measurement; it does not re-validate the instrument (gate.py:241 runs p2w.py --validate). The measurement it publishes was made by p2w.py, whose ground truth is layer 1 of that run."
   },
   "measurement": {
    "status": "ok",
@@ -16,27 +13,10 @@
    "complete": true
   },
   "txt_checks": {
-   "status": "available",
-   "exit": 0,
-   "note": "named semantic checks; advisory, not a size"
-  },
-  "census": {
-   "status": "ok",
-   "summary": [
-    "  images-mostly-missing    1",
-    "  rules-not-tables         3",
-    "  text-missing             11",
-    "  annotations-present      1",
-    "  none-identified          87",
-    "  warnings.warn("
-   ]
+   "status": "not-run",
+   "reason": "not a .txt measurement; see regress.py txt_regressions"
   }
  },
- "signatures": [
-  "[19:09:03]   content-loss    16 docs  median share@1px  39.5%",
-  "[19:09:03]   displacement    69 docs  median share@1px  29.0%",
-  "[19:09:03]   clean          143 docs  median share@1px   2.9%"
- ],
  "round": 1,
  "ratchet": {
   "status": "compared",
@@ -44,10 +24,28 @@
   "current_docs": 243,
   "regressions": [],
   "improvements": [],
-  "within_noise": [],
+  "within_noise": [
+   {
+    "document": "311_fir_police_form",
+    "was": 5.59,
+    "now": 0.0,
+    "delta": -5.59
+   },
+   {
+    "document": "404_sudoku_grid",
+    "was": 3.63,
+    "now": 0.27,
+    "delta": -3.36
+   }
+  ],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "OK: no regressions against baseline"
+ "verdict": "OK: no regressions against baseline",
+ "published_by": "tools/p2w-bench/rank.py",
+ "publish_notes": [
+  "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
+  "corpus stamp engine dd21d45cfe8859ad == tree dd21d45cfe8859ad"
+ ]
 }

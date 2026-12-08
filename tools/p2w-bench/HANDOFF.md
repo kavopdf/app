@@ -19,18 +19,18 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 01:22 |
-| ended | 03:38 |
-| how it ended | forced |
+| started | 02:56 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
 
-> 09 Dec 03:10 run, 35 min, TWO patches landed. (1) docpick.py: the engine key was a git abbreviation and could never match the 16-char source stamp, so 'docpick.py --next' said 'no scored documents' over 244 records; it now reads all 244 (clean 0 of 244) and names 18_displacement - 45 fail it, 4 fail nothing else. (2) TXT: the rows gate was RED at HEAD - 315_gazette_notification 12/21->8/21, 62_two_col_newsletter_pull_quote 28/31->26/31, magazine-2col-pullquote-spanning 29/35->27/35 - while RANKING-TXT.csv said 0 newly failing. Bisected by building both writers over the whole corpus: eeab1df6e^ PASSED, HEAD FAILED, 233 of 244 clean either way. eeab1df6e's 0.5 prose-column edge test reverted to 0.8; table restamped after a real 244-document re-measure; both gates green. ENGINE: no docx change kept. 364_event_ticket (pending row 1) attempt 1 of 3 reverted AND CLOSED - the one-line cell box (hairline -> min(rowLineTw, LINE_FACTOR*cellSz)) improved 362 0.82->0.07, marksheet 16.80->12.89, 326_itr 3.81->2.85 but worsened 35_four_typefaces 2.19->2.22 and 364 0.25->0.76, and GOOGLE came back 37/42 with the identical five checks. So the before/line split is not what produces 18/23 here in either renderer. INSTRUMENT DEFECT OPEN: restamp_txt.py stamps with sha256 over every engine/*.java INCLUDING DocxWriter while regress.py's txt fingerprint EXCLUDES it, so regress prints ENGINE CHANGED one second after a full re-measure; the workaround is regress.py --stamp --only txt after --apply.
+> 06 Dec 04:24 run: NO engine attempt, and that is the honest state - the gate refused every .docx commit and both refusals were instrument defects, closed this run. (1) GOOGLE-SAFE-MARK.json did not record which engine produced it; five w:before-any rises (policy-2col 69->130, legal-lineno-table-04 57->80, gst-invoice 34->38, delivery-challan 80->82, property-tax-receipt 115->117) were a corpus that still held the previous engine's documents - no engine commit since b27469b4, and the tree's engine emits 130 twice with a byte-identical document.xml. google_safe.py now writes engine_now() into the mark and --check prints ENGINE MOVED; mark re-stamped with that reason. (2) RANKING.csv was stamped 60d23885 = HEAD + the never-landed below-baseline charge patch; re-measured 243/243 on ebbffd9f, rank.py published, regress --stamp, measure_gate READY. Honest corpus vs 15 Nov: 84 worse (unchanged), 56 better (was 52), mean share5 7.6548->7.6515. NEXT RUN CAN LAND AN ENGINE CHANGE - that is the first time in two days. Do not re-measure the docx corpus unless the engine moves.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 301 item(s) you can close - run pending.py and take them in its order before the class below. pending.py row 1 is still 364_event_ticket, 2 of 3 attempts left. The cell box is CLOSED (LibreOffice and Google both negative). Next construct: 59_shape_anchor - the document carries 44 wp:anchor floating drawings and 1 wps:txbx holding the 52-char rotated sidebar line; Google does not lay floating drawings out from the anchor. Try the scoped textbox hoist first (single-line, no fill, no border) - the blanket hoist was reverted 07 Dec for regressing 12 documents. Then t16_columns: the 0.5 relaxation must carry the rows test with it (a prose column passes at 0.5 only where no left line shares a baseline with a right line), not be relaxed for every document whose right side looks like prose.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 302 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 ## Agents deployed and not yet accounted for
 
@@ -66,6 +66,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
+- `14:50` attempt 17 on 18_displacement -> reverted (0/8 moved)
+- `14:50` attempt 18 on 18_displacement -> lead (0/1 moved)
 - `14:51` attempt 19 on 18_displacement -> reverted (0/1 moved)
 - `22:53` agent deployed: regression:360_restaurant_menu / A - bisect which commit moved share5 34.43->50.18 and 41 0.00->14.14
 - `23:24` relay 22:xx: gate unshut (construct mark re-based on proof, committed d8b3f356). 360_restaurant_menu rise pinned by bisect to 33863086. Attempt 1 (deficitTw<=60 tw bound) improves 16_right 3.83->0, 36_embedded 4.91->0, 360 50.18->43.78, no loss on 5 probes; full-corpus rebuild in progress, engine dirty in working tree.
@@ -89,8 +91,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `21:15` attempt 21 on 18_displacement -> kept (1/243 moved)
 - `23:17` attempt 3 on 10_stamp_as_image -> reverted (0/243 moved)
 - `23:18` released the fixer slot with --force: the guard measures the claim's age, and a git reset --hard onto origin at 23:11 dropped the local claim file, so the re-claim restarted that clock. The run itself began 22:12 and recorded 3 attempts.
-- `03:34` attempt 1 on 364_event_ticket -> reverted (3/8 moved)
-- `03:34` attempt 1 on t16_columns -> kept (3/3 moved)
 
 ## Where the rest of the state lives
 

@@ -1,15 +1,13 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: b5f09ec74 PdfToWord: a superscript fold may only take a short marker, not a display-equation fragment
-date:   2026-12-08T19:25Z
+commit: a4043a4f3 p2w fixer 09dec: withdraw the row rung on uniform grids - three documents clean that 15 Nov had clean
+date:   2026-12-08T22:59Z
 
-  engine fingerprint : dc984f57a59ba4b0
+  engine fingerprint : da85a1f7fbb1d85f
   scope of the change: docx, txt   (scope.py: both)
-  ENGINE CHANGED (docx): table measured on cf218caa9b1a5164, the tree is 07f2961867c40f40
-             An unmeasured change is not a pass. Re-measure, then --stamp.
-  ENGINE CHANGED (txt): table measured on c5b81f1d18672a9d, the tree is 822ff2b09923d3b5
+  ENGINE CHANGED (docx): table measured on 8ed6314ca0c29f8c, the tree is dd21d45cfe8859ad
              An unmeasured change is not a pass. Re-measure, then --stamp.
   google-leg : BLIND - no Google result is newer than the engine source
-               (newest result 0.9 h older than the newest .java)
+               (newest result 1.6 h older than the newest .java)
                A PASS here covers the LibreOffice leg only. Collect the Google
                results into benchmarks/gverify/ and re-run before believing it.
   lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
@@ -27,10 +25,7 @@ date:   2026-12-08T19:25Z
   debt: JUSTIFIED  marksheet-subject-left-marks-right 10.71 -> 16.80   DEEPENED   ()
   debt ratchet: 5 movement(s), every one justified in this commit - allowed
 
-  shown to be a measurement of another engine's output.
-  Prakashan_Print_Fidelity_Handbook: w:drawing 503 now, the mark has 502 for this document
-  Prakashan_Print_Fidelity_Handbook: wp:anchor 503 now, the mark has 502 for this document
-  Prakashan_Print_Fidelity_Handbook: w:spacing-letter 93 now, the mark has 88 for this document
+  google-safe : no construct Google ignores has spread
   REFUSED. This commit would land a regression or an unmeasured engine.
   There is no override. Fix the change or revert it.
 

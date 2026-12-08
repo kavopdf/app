@@ -218,7 +218,13 @@ else
   if [ -d /tmp/precommit-out ]; then
     if javac -nowarn -cp "/tmp/precommit-out:$CP" -d /tmp/precommit-out \
           tools/engine-verify/TestPdfToWord.java >/tmp/tj.$$ 2>&1; then
-      if java -cp "/tmp/precommit-out:$CP" TestPdfToWord >/tmp/tp.$$ 2>&1; then
+      # -Dp2w.assets IS NOT OPTIONAL. Without it TestPdfToWord prints "no PDFBox asset
+      # folder - pass -Dp2w.assets=/path/to/libs/aar/assets" and exits non-zero, so tier 2
+      # reported FAIL on every engine commit for a reason that had nothing to do with the
+      # code being judged - measured 09 Dec: the same class prints "TOTAL: 29 passed, 0
+      # failed" with the flag and nothing at all without it, on HEAD and on a patched tree.
+      # A gate that always fails is a gate everybody learns to ignore.
+      if java -Dp2w.assets="$EV/libs/aar/assets" -cp "/tmp/precommit-out:$CP" TestPdfToWord >/tmp/tp.$$ 2>&1; then
         pass "TestPdfToWord: $(grep -o 'TOTAL: [0-9]* passed, [0-9]* failed' /tmp/tp.$$ | tail -1)"
       else
         fail "TestPdfToWord failed"

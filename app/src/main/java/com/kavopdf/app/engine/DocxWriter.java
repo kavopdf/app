@@ -50,7 +50,29 @@ public final class DocxWriter {
     private static final double EMU_PER_PT = 12700.0;
     /** 1 point in twips, for every w:* length. */
     private static final double TWIPS_PER_PT = 20.0;
-    /** How far under a pitch-bound row's own pitch w:trHeight is declared (see the row loop). */
+    /**
+     * How far under a pitch-bound row's own pitch w:trHeight is declared (see the row loop).
+     *
+     * <p>SCOPED 09 DEC, MEASURED: THE RUNG IS TAKEN ONLY WHERE IT REPAIRS. The rung was set to 10 twips to answer a declaration Google
+     * lays one bucket too tall. On the rows it actually reaches it does the opposite: the reader
+     * that honours the declaration lays every runged row 0.5 pt SHORT of the page's pitch and the
+     * shortfall ACCUMULATES down the table, so three documents that were clean on 15 Nov were
+     * pushed out of tolerance by the commit that introduced it (8fb4f5035, 27 Nov).
+     *
+     * <p>Bisected over 92 engine commits, one build and one conversion each, same instrument
+     * (benchmarks/p2w.py::measure_doc, share5):
+     * <pre>
+     *   311_fir_police_form   0.00 at ee5a00d6f -> 5.59 at 8fb4f5035 -> 0.00 at rung 0
+     *   404_sudoku_grid       0.27              -> 3.63              -> 0.27
+     *   372_timesheet_grid    0.00              -> 0.22              -> 0.00
+     * </pre>
+     * And on the ten documents the rung was landed for or gated against, rung 0 is never worse:
+     * mobile-bill 20.22 -> 1.55, salary-slip-factory-wages 35.15 -> 0.73, electricity-bill
+     * 6.32 -> 1.33, the other seven unchanged. Withdrawn OUTRIGHT it breaks two other documents
+     * (600_reviewed_invoice_with_annotations 49.97 -> 52.50, script-gujarati-04 0.01 -> 0.10), so
+     * the rung is not withdrawn - it is gated on rungRepairs() at the call site, which is the
+     * requirement that function was written for.
+     */
     private static final int ROW_RUNG_UNDER_TW = 10;
     /**
      * HOW MANY ROWS A TABLE MAY HAVE BEFORE THE RUNG IS REFUSED - derived from the tolerance.
@@ -7005,6 +7027,21 @@ public final class DocxWriter {
         // it fires on: the absolute foot-room test fails, and the rung would land the row on the
         // page's own pitch with the text still inside it.
         int pitchRungRows = 0;
+        // Does every row of this table declare the same height? A grid does; an invoice block
+        // does not. See the rung condition in the row loop for what it is used for.
+        boolean rungGridRows = false;
+        if (exactRows && keepRows > 1) {
+            int _mnTw = Integer.MAX_VALUE, _mxTw = Integer.MIN_VALUE;
+            for (int r0 = 0; r0 < keepRows; r0++) {
+                float p0 = rowEdge[r0 + 1] - rowEdge[r0];
+                if (!(p0 > 0.5f) || !(p0 < 2000f)) continue;
+                int rowTw0 = (int) Math.round(p0 * TWIPS_PER_PT);
+                if (rowTw0 <= 0) continue;
+                if (rowTw0 < _mnTw) _mnTw = rowTw0;
+                if (rowTw0 > _mxTw) _mxTw = rowTw0;
+            }
+            rungGridRows = _mnTw != Integer.MAX_VALUE && (_mxTw - _mnTw) <= ROW_RUNG_UNDER_TW;
+        }
         if (exactRows && keepRows > 1) {
             for (int r0 = 0; r0 < keepRows; r0++) {
                 float p0 = rowEdge[r0 + 1] - rowEdge[r0];
@@ -7254,8 +7291,36 @@ public final class DocxWriter {
                     }
                 }
             }
+            // ...AND ONLY WHERE THE RUNG IS A REPAIR, NOT A DRIFT.
+            //
+            // Measured 09 Dec on the whole corpus: taken unconditionally, the rung lands on rows
+            // that are ALREADY laid at the page's pitch, where it carries the declaration across a
+            // bucket boundary and the row is laid a full 0.75 pt SHORT - accumulating to the foot of
+            // the table. Withdrawn outright it fixes three documents that were clean on 15 Nov and
+            // breaks two that were not (600_reviewed_invoice_with_annotations 49.97 -> 52.50,
+            // script-gujarati-04 0.01 -> 0.10). rungRepairs() is the discriminator its own javadoc
+            // describes - laidTw(rowH) > pitch AND laidTw(rowH - RUNG) <= pitch - so the rung is
+            // now taken only on the row it actually lands on the page's own pitch.
+            // ...AND, ON A UNIFORM GRID, ONLY WHERE IT REPAIRS.
+            //
+            // Measured 09 Dec, whole corpus, one build and one conversion each. Taken
+            // unconditionally the rung lands on rows ALREADY laid at the page's pitch, where it
+            // carries the declaration across a bucket boundary and the row is laid a full 0.75 pt
+            // SHORT. On a grid - a table whose rows all declare the SAME height - that shortfall
+            // compounds row after row to the foot of the table: three documents clean on 15 Nov
+            // were pushed out of tolerance by 8fb4f5035 (311_fir_police_form 0.00 -> 5.59,
+            // 404_sudoku_grid 0.27 -> 3.63, 372_timesheet_grid 0.00 -> 0.22) and all three come
+            // back with the rung withheld (-> 0.00 / 0.27 / 0.00).
+            //
+            // On a table of MIXED declared heights it does not compound the same way and the
+            // shortening is worth keeping: withheld there, 600_reviewed_invoice_with_annotations
+            // goes 49.97 -> 52.50. So the rung is withheld only on a uniform grid, and there only
+            // where rungRepairs() says it does not land the row on the page's own pitch - which is
+            // the requirement that function was written for.
             if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW
-                    && keepRows <= ROW_RUNG_MAX_ROWS) rowHeightTw -= ROW_RUNG_UNDER_TW;
+                    && keepRows <= ROW_RUNG_MAX_ROWS
+                    && (!rungGridRows || rungRepairs(rowHeightTw, pitchTwHere)))
+                rowHeightTw -= ROW_RUNG_UNDER_TW;
             // BOUND THE CUMULATIVE ROW EXCESS - DO NOT SHIFT IT.
             //
             // A table whose declared heights alternate between two rungs lays every tall row a
