@@ -380,10 +380,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "20:28",
-   "text": "attempt 4 on 18_displacement -> lead (0/1 moved)"
-  },
-  {
    "at": "22:31",
    "text": "agent deployed: TXT_DRAWN_MARKS / paths - are the tick marks separate stroke paths inside the 8x8 squares, and what column"
   },
@@ -618,6 +614,10 @@
   {
    "at": "20:07",
    "text": "agent landed: eq-display-02 / B -> FINDINGS/eq-dB-01-08DEC-EQ-DISPLAY-02-BISECT.md"
+  },
+  {
+   "at": "20:12",
+   "text": "attempt 2 on 00_page_count -> error"
   }
  ],
  "plan": "",
