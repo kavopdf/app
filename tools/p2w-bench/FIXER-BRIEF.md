@@ -186,6 +186,18 @@ shown as `8. [regression] boq-tender-bill-of-quantities` is:
     python3 tools/p2w-bench/skip.py --attempt "regression:boq-tender-bill-of-quantities"
 
 `--status` shows every tracked row and its count. `--skip "<id>" "why"` skips one early.
+
+**THE ATTEMPT MUST BE ON A GATE ROW, AND `skip.py` NOW REFUSES ONE THAT IS NOT.**
+
+`pending.py` lists the gate's rows first. Take its item 1 and record the attempt against that id.
+A row outside the gate is deferred until the gate is clear - that is the rule this pipeline runs on,
+and it is now enforced in the recorder instead of trusted in this file: `skip.py --attempt` exits 3
+with "PENDING FIRST" when the id is not one of the rows the gate is waiting on.
+
+Why it had to become a mechanism: measured 08 Dec, 62 of the 63 rows the gate was waiting on had
+zero attempts while runs spent whole slots on regression rows that were not in the gate at all. The
+gate could not clear because nothing it was waiting for was ever attempted.
+
 `--reset "<id>"` puts a skipped row back with a clean count.
 
 **THE LIMITS ARE NOT THE SAME FOR EVERY KIND**, because they are not the same size of problem:
