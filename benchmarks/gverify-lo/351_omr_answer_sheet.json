@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/351_omr_answer_sheet.pdf",
-  "render": "/scratch/tmp/lo-one-mcijzx0a/351_omr_answer_sheet.pdf",
+  "render": "/scratch/tmp/lo-one-whfkhh8b/351_omr_answer_sheet.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "8f71d2d3e9039904",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +54,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 2.0,
-        "worst_dy": 2.0,
+        "med_dy": 2.4,
+        "worst_dy": 2.4,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -68,251 +68,251 @@
             "n_out": 60,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 2.0,
-            "worst_over_tolerance": 1.04
+            "worst_pt": 2.4,
+            "worst_over_tolerance": 1.25
           }
         ],
         "n_out": 60,
         "out_runs": [
           {
-            "abs_pt": 2.0,
-            "dy": 2.0,
-            "size": 5.5,
-            "text": "1"
-          },
-          {
-            "abs_pt": 2.0,
-            "dy": 2.0,
-            "size": 5.5,
-            "text": "2"
-          },
-          {
-            "abs_pt": 2.0,
-            "dy": 2.0,
-            "size": 5.5,
-            "text": "3"
-          },
-          {
-            "abs_pt": 2.0,
-            "dy": 2.0,
-            "size": 5.5,
-            "text": "4"
-          },
-          {
-            "abs_pt": 2.0,
-            "dy": 2.0,
-            "size": 5.5,
-            "text": "5"
-          },
-          {
-            "abs_pt": 2.0,
-            "dy": 2.0,
-            "size": 5.5,
-            "text": "6"
-          },
-          {
-            "abs_pt": 2.0,
-            "dy": 2.0,
+            "abs_pt": 2.4,
+            "dy": 2.4,
             "size": 5.5,
             "text": "7"
           },
           {
-            "abs_pt": 2.0,
-            "dy": 2.0,
+            "abs_pt": 2.4,
+            "dy": 2.4,
             "size": 5.5,
             "text": "8"
           },
           {
-            "abs_pt": 2.0,
-            "dy": 2.0,
+            "abs_pt": 2.4,
+            "dy": 2.4,
             "size": 5.5,
             "text": "9"
           },
           {
-            "abs_pt": 2.0,
-            "dy": 2.0,
+            "abs_pt": 2.4,
+            "dy": 2.4,
             "size": 5.5,
             "text": "10"
           },
           {
-            "abs_pt": 2.0,
-            "dy": 2.0,
+            "abs_pt": 2.4,
+            "dy": 2.4,
             "size": 5.5,
             "text": "11"
           },
           {
-            "abs_pt": 2.0,
-            "dy": 2.0,
+            "abs_pt": 2.4,
+            "dy": 2.4,
             "size": 5.5,
             "text": "12"
           },
           {
-            "abs_pt": 2.0,
-            "dy": 2.0,
+            "abs_pt": 2.4,
+            "dy": 2.4,
             "size": 5.5,
             "text": "13"
           },
           {
-            "abs_pt": 2.0,
-            "dy": 2.0,
+            "abs_pt": 2.4,
+            "dy": 2.4,
             "size": 5.5,
             "text": "14"
           },
           {
-            "abs_pt": 2.0,
-            "dy": 2.0,
+            "abs_pt": 2.4,
+            "dy": 2.4,
             "size": 5.5,
             "text": "15"
           },
           {
-            "abs_pt": 2.0,
-            "dy": 2.0,
-            "size": 5.5,
-            "text": "16"
-          },
-          {
-            "abs_pt": 2.0,
-            "dy": 2.0,
-            "size": 5.5,
-            "text": "17"
-          },
-          {
-            "abs_pt": 2.0,
-            "dy": 2.0,
-            "size": 5.5,
-            "text": "18"
-          },
-          {
-            "abs_pt": 2.0,
-            "dy": 2.0,
-            "size": 5.5,
-            "text": "19"
-          },
-          {
-            "abs_pt": 2.0,
-            "dy": 2.0,
-            "size": 5.5,
-            "text": "20"
-          },
-          {
-            "abs_pt": 2.0,
-            "dy": 2.0,
-            "size": 5.5,
-            "text": "21"
-          },
-          {
-            "abs_pt": 2.0,
-            "dy": 2.0,
+            "abs_pt": 2.4,
+            "dy": 2.4,
             "size": 5.5,
             "text": "22"
           },
           {
-            "abs_pt": 2.0,
-            "dy": 2.0,
+            "abs_pt": 2.4,
+            "dy": 2.4,
             "size": 5.5,
             "text": "23"
           },
           {
-            "abs_pt": 2.0,
-            "dy": 2.0,
+            "abs_pt": 2.4,
+            "dy": 2.4,
             "size": 5.5,
             "text": "24"
           },
           {
-            "abs_pt": 2.0,
-            "dy": 2.0,
+            "abs_pt": 2.4,
+            "dy": 2.4,
             "size": 5.5,
             "text": "25"
           },
           {
-            "abs_pt": 2.0,
-            "dy": 2.0,
+            "abs_pt": 2.4,
+            "dy": 2.4,
             "size": 5.5,
             "text": "26"
           },
           {
-            "abs_pt": 2.0,
-            "dy": 2.0,
+            "abs_pt": 2.4,
+            "dy": 2.4,
             "size": 5.5,
             "text": "27"
           },
           {
-            "abs_pt": 2.0,
-            "dy": 2.0,
+            "abs_pt": 2.4,
+            "dy": 2.4,
             "size": 5.5,
             "text": "28"
           },
           {
-            "abs_pt": 2.0,
-            "dy": 2.0,
+            "abs_pt": 2.4,
+            "dy": 2.4,
             "size": 5.5,
             "text": "29"
           },
           {
-            "abs_pt": 2.0,
-            "dy": 2.0,
+            "abs_pt": 2.4,
+            "dy": 2.4,
             "size": 5.5,
             "text": "30"
           },
           {
-            "abs_pt": 2.0,
-            "dy": 2.0,
-            "size": 5.5,
-            "text": "31"
-          },
-          {
-            "abs_pt": 2.0,
-            "dy": 2.0,
-            "size": 5.5,
-            "text": "32"
-          },
-          {
-            "abs_pt": 2.0,
-            "dy": 2.0,
-            "size": 5.5,
-            "text": "33"
-          },
-          {
-            "abs_pt": 2.0,
-            "dy": 2.0,
-            "size": 5.5,
-            "text": "34"
-          },
-          {
-            "abs_pt": 2.0,
-            "dy": 2.0,
-            "size": 5.5,
-            "text": "35"
-          },
-          {
-            "abs_pt": 2.0,
-            "dy": 2.0,
-            "size": 5.5,
-            "text": "36"
-          },
-          {
-            "abs_pt": 2.0,
-            "dy": 2.0,
+            "abs_pt": 2.4,
+            "dy": 2.4,
             "size": 5.5,
             "text": "37"
           },
           {
-            "abs_pt": 2.0,
-            "dy": 2.0,
+            "abs_pt": 2.4,
+            "dy": 2.4,
             "size": 5.5,
             "text": "38"
           },
           {
-            "abs_pt": 2.0,
-            "dy": 2.0,
+            "abs_pt": 2.4,
+            "dy": 2.4,
             "size": 5.5,
             "text": "39"
           },
           {
-            "abs_pt": 2.0,
-            "dy": 2.0,
+            "abs_pt": 2.4,
+            "dy": 2.4,
             "size": 5.5,
             "text": "40"
+          },
+          {
+            "abs_pt": 2.4,
+            "dy": 2.4,
+            "size": 5.5,
+            "text": "41"
+          },
+          {
+            "abs_pt": 2.4,
+            "dy": 2.4,
+            "size": 5.5,
+            "text": "42"
+          },
+          {
+            "abs_pt": 2.4,
+            "dy": 2.4,
+            "size": 5.5,
+            "text": "43"
+          },
+          {
+            "abs_pt": 2.4,
+            "dy": 2.4,
+            "size": 5.5,
+            "text": "44"
+          },
+          {
+            "abs_pt": 2.4,
+            "dy": 2.4,
+            "size": 5.5,
+            "text": "45"
+          },
+          {
+            "abs_pt": 2.4,
+            "dy": 2.4,
+            "size": 5.5,
+            "text": "52"
+          },
+          {
+            "abs_pt": 2.4,
+            "dy": 2.4,
+            "size": 5.5,
+            "text": "53"
+          },
+          {
+            "abs_pt": 2.4,
+            "dy": 2.4,
+            "size": 5.5,
+            "text": "54"
+          },
+          {
+            "abs_pt": 2.4,
+            "dy": 2.4,
+            "size": 5.5,
+            "text": "55"
+          },
+          {
+            "abs_pt": 2.4,
+            "dy": 2.4,
+            "size": 5.5,
+            "text": "56"
+          },
+          {
+            "abs_pt": 2.4,
+            "dy": 2.4,
+            "size": 5.5,
+            "text": "57"
+          },
+          {
+            "abs_pt": 2.4,
+            "dy": 2.4,
+            "size": 5.5,
+            "text": "58"
+          },
+          {
+            "abs_pt": 2.4,
+            "dy": 2.4,
+            "size": 5.5,
+            "text": "59"
+          },
+          {
+            "abs_pt": 2.4,
+            "dy": 2.4,
+            "size": 5.5,
+            "text": "60"
+          },
+          {
+            "abs_pt": 2.4,
+            "dy": 2.4,
+            "size": 5.5,
+            "text": "1"
+          },
+          {
+            "abs_pt": 2.4,
+            "dy": 2.4,
+            "size": 5.5,
+            "text": "2"
+          },
+          {
+            "abs_pt": 2.4,
+            "dy": 2.4,
+            "size": 5.5,
+            "text": "3"
+          },
+          {
+            "abs_pt": 2.4,
+            "dy": 2.4,
+            "size": 5.5,
+            "text": "4"
           }
         ]
       }
@@ -509,5 +509,5 @@
   },
   "document": "351_omr_answer_sheet",
   "source_file": "/scratch/work/p2w/corpus/351_omr_answer_sheet.pdf",
-  "render_file": "/scratch/tmp/lo-one-mcijzx0a/351_omr_answer_sheet.pdf"
+  "render_file": "/scratch/tmp/lo-one-whfkhh8b/351_omr_answer_sheet.pdf"
 }

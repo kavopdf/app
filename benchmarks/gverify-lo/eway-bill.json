@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/eway-bill.pdf",
-  "render": "/scratch/tmp/lo-one-8z_dduea/eway-bill.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-ljrr5cxi/eway-bill.pdf",
+  "passed": 46,
   "total": 47,
-  "failed": [],
-  "engine": "2f7bfc8ebb567e73",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "8f71d2d3e9039904",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,28 +51,118 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.5,
-        "worst_dy": 3.6,
+        "med_dy": -0.0,
+        "worst_dy": 4.9,
         "med_dx": 0.6,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 129,
-        "pages": [],
-        "n_out": 0,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 129,
+            "n_out": 15,
+            "budget": 7,
+            "every_run_out": false,
+            "worst_pt": 4.87,
+            "worst_over_tolerance": 2.17
+          }
+        ],
+        "n_out": 15,
         "out_runs": [
           {
-            "abs_pt": 3.59,
-            "dy": 3.59,
+            "abs_pt": 4.87,
+            "dy": -4.87,
+            "size": 6.4,
+            "text": "e-Way bill 3410 2288 4471  \u00b7  generated "
+          },
+          {
+            "abs_pt": 4.87,
+            "dy": -4.87,
+            "size": 6.4,
+            "text": "Page 1 of 1"
+          },
+          {
+            "abs_pt": 4.41,
+            "dy": -4.41,
+            "size": 6.8,
+            "text": "This is a computer generated e-way bill "
+          },
+          {
+            "abs_pt": 4.41,
+            "dy": -4.41,
+            "size": 6.0,
+            "text": "Verify at ewaybillgst.gov.in"
+          },
+          {
+            "abs_pt": 3.39,
+            "dy": 3.39,
             "size": 6.4,
             "text": "FROM (CONSIGNOR)"
           },
           {
-            "abs_pt": 3.59,
-            "dy": 3.59,
+            "abs_pt": 3.39,
+            "dy": 3.39,
             "size": 6.4,
             "text": "TO (CONSIGNEE)"
+          },
+          {
+            "abs_pt": 2.81,
+            "dy": -2.81,
+            "size": 7.0,
+            "text": "6"
+          },
+          {
+            "abs_pt": 2.81,
+            "dy": -2.81,
+            "size": 7.0,
+            "text": "Solenoid Valve 1/2 inch, 24V DC"
+          },
+          {
+            "abs_pt": 2.81,
+            "dy": -2.81,
+            "size": 7.0,
+            "text": "8481"
+          },
+          {
+            "abs_pt": 2.81,
+            "dy": -2.81,
+            "size": 7.0,
+            "text": "20"
+          },
+          {
+            "abs_pt": 2.81,
+            "dy": -2.81,
+            "size": 7.0,
+            "text": "Nos"
+          },
+          {
+            "abs_pt": 2.81,
+            "dy": -2.81,
+            "size": 7.0,
+            "text": "57,500.00"
+          },
+          {
+            "abs_pt": 2.81,
+            "dy": -2.81,
+            "size": 7.0,
+            "text": "18%"
+          },
+          {
+            "abs_pt": 2.81,
+            "dy": -2.81,
+            "size": 7.0,
+            "text": "5,175.00"
+          },
+          {
+            "abs_pt": 2.81,
+            "dy": -2.81,
+            "size": 7.0,
+            "text": "5,175.00"
           }
         ]
       }
@@ -243,7 +335,7 @@
     },
     "59_shape_anchor": {
       "source": 123,
-      "render": 121,
+      "render": 119,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -292,5 +384,5 @@
   },
   "document": "eway-bill",
   "source_file": "/scratch/work/p2w/corpus/eway-bill.pdf",
-  "render_file": "/scratch/tmp/lo-one-8z_dduea/eway-bill.pdf"
+  "render_file": "/scratch/tmp/lo-one-ljrr5cxi/eway-bill.pdf"
 }

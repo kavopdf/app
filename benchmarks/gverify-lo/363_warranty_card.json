@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/363_warranty_card.pdf",
-  "render": "/scratch/tmp/lo-one-7c33yo9i/363_warranty_card.pdf",
+  "render": "/scratch/tmp/lo-one-2okeq2mf/363_warranty_card.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "8f71d2d3e9039904",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,8 +55,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 1.9,
-        "worst_dy": 5.9,
+        "med_dy": 2.5,
+        "worst_dy": 6.4,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -66,87 +66,135 @@
           {
             "page": 1,
             "runs": 30,
-            "n_out": 11,
+            "n_out": 19,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 5.9,
-            "worst_over_tolerance": 1.98
+            "worst_pt": 6.4,
+            "worst_over_tolerance": 2.15
           }
         ],
-        "n_out": 11,
+        "n_out": 19,
         "out_runs": [
           {
-            "abs_pt": 5.9,
-            "dy": 5.9,
+            "abs_pt": 6.4,
+            "dy": 6.4,
             "size": 8.5,
             "text": "MR-540 / SN-4471A91B"
           },
           {
-            "abs_pt": 5.9,
-            "dy": 5.9,
+            "abs_pt": 6.4,
+            "dy": 6.4,
             "size": 8.5,
             "text": "18-03-2024"
           },
           {
-            "abs_pt": 5.9,
-            "dy": 5.9,
+            "abs_pt": 6.4,
+            "dy": 6.4,
             "size": 8.5,
             "text": "Shreeji Electronics, Bengaluru"
           },
           {
-            "abs_pt": 5.9,
-            "dy": 5.9,
+            "abs_pt": 6.4,
+            "dy": 6.4,
             "size": 8.5,
             "text": "SHE/2024/4471"
           },
           {
-            "abs_pt": 4.0,
-            "dy": 4.0,
-            "size": 7.0,
-            "text": "TERMS AND CONDITIONS"
-          },
-          {
-            "abs_pt": 4.0,
-            "dy": 4.0,
+            "abs_pt": 3.48,
+            "dy": 3.48,
             "size": 7.5,
-            "text": "1. This warranty is valid for 24 months "
+            "text": "6. The company's decision on any claim s"
           },
           {
-            "abs_pt": 3.98,
-            "dy": 3.98,
-            "size": 7.5,
-            "text": "2. Warranty is applicable only within th"
-          },
-          {
-            "abs_pt": 3.95,
-            "dy": 3.95,
-            "size": 7.5,
-            "text": "3. Damage caused by voltage fluctuation,"
-          },
-          {
-            "abs_pt": 3.93,
-            "dy": 3.93,
-            "size": 7.5,
-            "text": "4. The warranty card and the original in"
-          },
-          {
-            "abs_pt": 3.9,
-            "dy": 3.9,
+            "abs_pt": 3.4,
+            "dy": 3.4,
             "size": 7.5,
             "text": "5. Consumables such as filters, lamps an"
           },
           {
-            "abs_pt": 3.88,
-            "dy": 3.88,
+            "abs_pt": 3.33,
+            "dy": 3.33,
             "size": 7.5,
-            "text": "6. The company's decision on any claim s"
+            "text": "4. The warranty card and the original in"
+          },
+          {
+            "abs_pt": 3.25,
+            "dy": 3.25,
+            "size": 7.5,
+            "text": "3. Damage caused by voltage fluctuation,"
+          },
+          {
+            "abs_pt": 3.18,
+            "dy": 3.18,
+            "size": 7.5,
+            "text": "2. Warranty is applicable only within th"
+          },
+          {
+            "abs_pt": 3.1,
+            "dy": 3.1,
+            "size": 8.5,
+            "text": "ANANYA RAO"
+          },
+          {
+            "abs_pt": 3.1,
+            "dy": 3.1,
+            "size": 8.5,
+            "text": "+91 98450 11223"
+          },
+          {
+            "abs_pt": 3.1,
+            "dy": 3.1,
+            "size": 7.0,
+            "text": "TERMS AND CONDITIONS"
+          },
+          {
+            "abs_pt": 3.1,
+            "dy": 3.1,
+            "size": 7.5,
+            "text": "1. This warranty is valid for 24 months "
+          },
+          {
+            "abs_pt": 2.5,
+            "dy": 2.5,
+            "size": 7.0,
+            "text": "MODEL / SERIAL NO."
+          },
+          {
+            "abs_pt": 2.5,
+            "dy": 2.5,
+            "size": 7.0,
+            "text": "DATE OF PURCHASE"
+          },
+          {
+            "abs_pt": 2.5,
+            "dy": 2.5,
+            "size": 7.0,
+            "text": "DEALER"
+          },
+          {
+            "abs_pt": 2.5,
+            "dy": 2.5,
+            "size": 7.0,
+            "text": "INVOICE NO."
+          },
+          {
+            "abs_pt": 2.5,
+            "dy": 2.5,
+            "size": 7.0,
+            "text": "CUSTOMER NAME"
+          },
+          {
+            "abs_pt": 2.5,
+            "dy": 2.5,
+            "size": 7.0,
+            "text": "CONTACT"
           }
         ]
       }
     },
     "23_line_pitch": {
       "source": 14.0,
-      "render": 14.0,
+      "render": 13.9,
       "ok": true
     },
     "25_invisible_text": {
@@ -312,7 +360,7 @@
     },
     "59_shape_anchor": {
       "source": 18,
-      "render": 14,
+      "render": 13,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -336,5 +384,5 @@
   },
   "document": "363_warranty_card",
   "source_file": "/scratch/work/p2w/corpus/363_warranty_card.pdf",
-  "render_file": "/scratch/tmp/lo-one-7c33yo9i/363_warranty_card.pdf"
+  "render_file": "/scratch/tmp/lo-one-2okeq2mf/363_warranty_card.pdf"
 }

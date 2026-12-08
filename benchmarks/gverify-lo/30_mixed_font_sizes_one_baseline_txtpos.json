@@ -1,11 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/30_mixed_font_sizes_one_baseline_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-2fm67p9b/30_mixed_font_sizes_one_baseline_txtpos.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-h7kftfql/30_mixed_font_sizes_one_baseline_txtpos.pdf",
+  "passed": 40,
   "total": 42,
-  "failed": [],
-  "engine": "2f7bfc8ebb567e73",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "59_shape_anchor"
+  ],
+  "engine": "8f71d2d3e9039904",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,22 +52,221 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 2.5,
+        "med_dy": 6.8,
+        "worst_dy": 9.8,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 38,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 38,
+            "n_out": 31,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 9.81,
+            "worst_over_tolerance": 3.13
+          }
+        ],
+        "n_out": 31,
+        "out_runs": [
+          {
+            "abs_pt": 9.81,
+            "dy": 9.81,
+            "size": 9.0,
+            "text": "Particulars"
+          },
+          {
+            "abs_pt": 9.81,
+            "dy": 9.81,
+            "size": 9.0,
+            "text": "Amount (Rs.)"
+          },
+          {
+            "abs_pt": 9.21,
+            "dy": 9.21,
+            "size": 9.0,
+            "text": "Tuition fee \u2014 first year"
+          },
+          {
+            "abs_pt": 9.21,
+            "dy": 9.21,
+            "size": 9.0,
+            "text": "58,750.00"
+          },
+          {
+            "abs_pt": 8.71,
+            "dy": 8.71,
+            "size": 9.0,
+            "text": "University fee (VTU)"
+          },
+          {
+            "abs_pt": 8.71,
+            "dy": 8.71,
+            "size": 9.0,
+            "text": "6,120.00"
+          },
+          {
+            "abs_pt": 8.51,
+            "dy": 8.51,
+            "size": 9.0,
+            "text": "B.E. / B.Tech. \u2014 First Year"
+          },
+          {
+            "abs_pt": 8.21,
+            "dy": 8.21,
+            "size": 9.0,
+            "text": "Laboratory and library fee"
+          },
+          {
+            "abs_pt": 8.21,
+            "dy": 8.21,
+            "size": 9.0,
+            "text": "8,400.00"
+          },
+          {
+            "abs_pt": 8.21,
+            "dy": 8.21,
+            "size": 7.5,
+            "text": "Kengeri Campus, Bengaluru 560 060"
+          },
+          {
+            "abs_pt": 8.21,
+            "dy": 8.21,
+            "size": 7.5,
+            "text": "Application No. SVIT/ADM/2025/"
+          },
+          {
+            "abs_pt": 8.01,
+            "dy": 8.01,
+            "size": 9.0,
+            "text": "Refundable caution deposit"
+          },
+          {
+            "abs_pt": 8.01,
+            "dy": 8.01,
+            "size": 9.0,
+            "text": "5,000.00"
+          },
+          {
+            "abs_pt": 7.81,
+            "dy": 7.81,
+            "size": 9.5,
+            "text": "Allotment through CET and COMEDK ranks o"
+          },
+          {
+            "abs_pt": 7.81,
+            "dy": 7.81,
+            "size": 9.5,
+            "text": "SSLC and PUC marks cards, CET or COMEDK "
+          },
+          {
+            "abs_pt": 7.81,
+            "dy": 7.81,
+            "size": 9.5,
+            "text": "migration certificate (for non-Karnataka"
+          },
+          {
+            "abs_pt": 7.81,
+            "dy": 7.81,
+            "size": 9.5,
+            "text": "Aadhaar card, four passport size photogr"
+          },
+          {
+            "abs_pt": 7.71,
+            "dy": 7.71,
+            "size": 9.0,
+            "text": "Sports and cultural fee"
+          },
+          {
+            "abs_pt": 7.71,
+            "dy": 7.71,
+            "size": 9.0,
+            "text": "1,500.00"
+          },
+          {
+            "abs_pt": 5.81,
+            "dy": 5.81,
+            "size": 8.0,
+            "text": "SVIT  \u2022  Admission notification 2025-26 "
+          },
+          {
+            "abs_pt": 5.81,
+            "dy": 5.81,
+            "size": 8.0,
+            "text": "Page 1"
+          },
+          {
+            "abs_pt": 5.71,
+            "dy": 5.71,
+            "size": 8.5,
+            "text": "Sri Vinayaka Institute of Technology, Ke"
+          },
+          {
+            "abs_pt": 5.31,
+            "dy": 5.31,
+            "size": 9.5,
+            "text": "Total payable at the time of admission: "
+          },
+          {
+            "abs_pt": 5.31,
+            "dy": 5.31,
+            "size": 9.5,
+            "text": "Last date for payment of fee: 18 Septemb"
+          },
+          {
+            "abs_pt": 5.31,
+            "dy": 5.31,
+            "size": 10.0,
+            "text": "Registrar"
+          },
+          {
+            "abs_pt": 4.41,
+            "dy": 4.41,
+            "size": 12.0,
+            "text": "Counselling and seat allotment"
+          },
+          {
+            "abs_pt": 4.41,
+            "dy": 4.41,
+            "size": 8.5,
+            "text": "Reporting date: 12 September 2025"
+          },
+          {
+            "abs_pt": 4.41,
+            "dy": 4.41,
+            "size": 12.0,
+            "text": "Documents to be produced"
+          },
+          {
+            "abs_pt": 4.41,
+            "dy": 4.41,
+            "size": 8.5,
+            "text": "Original and two attested copies"
+          },
+          {
+            "abs_pt": 4.41,
+            "dy": 4.41,
+            "size": 12.0,
+            "text": "Fee structure"
+          },
+          {
+            "abs_pt": 4.41,
+            "dy": 4.41,
+            "size": 8.5,
+            "text": "Payable by demand draft or UPI"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 18.0,
-      "render": 18.2,
+      "render": 21.4,
       "ok": true
     },
     "25_invisible_text": {
@@ -119,7 +321,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 2,
+      "render": 4,
       "ok": true
     },
     "37_super_subscript": {
@@ -230,8 +432,8 @@
     },
     "59_shape_anchor": {
       "source": 12,
-      "render": 12,
-      "ok": true
+      "render": 0,
+      "ok": false
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -254,5 +456,5 @@
   },
   "document": "30_mixed_font_sizes_one_baseline_txtpos",
   "source_file": "/scratch/work/p2w/corpus/30_mixed_font_sizes_one_baseline_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-2fm67p9b/30_mixed_font_sizes_one_baseline_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-h7kftfql/30_mixed_font_sizes_one_baseline_txtpos.pdf"
 }

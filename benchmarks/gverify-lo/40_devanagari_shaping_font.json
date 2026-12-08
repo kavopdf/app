@@ -1,15 +1,16 @@
 {
   "source": "/scratch/work/p2w/corpus/40_devanagari_shaping_font.pdf",
-  "render": "/scratch/tmp/lo-one-l30ywqww/40_devanagari_shaping_font.pdf",
-  "passed": 43,
+  "render": "/scratch/tmp/lo-one-85ac8ppf/40_devanagari_shaping_font.pdf",
+  "passed": 42,
   "total": 47,
   "failed": [
-    "34a_span_size_match",
+    "17_matched_runs",
+    "18_displacement",
     "38_list_markers",
     "47_margins",
     "59_shape_anchor"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "8f71d2d3e9039904",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -49,22 +50,173 @@
     },
     "17_matched_runs": {
       "source": 61,
-      "render": 59,
-      "ok": true
+      "render": 35,
+      "ok": false
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": -1.0,
-        "worst_dy": 2.0,
-        "med_dx": 0.6,
-        "bad_pages": [],
-        "runs_matched": 59,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "med_dy": 10.3,
+        "worst_dy": 16.6,
+        "med_dx": 0.1,
+        "bad_pages": [
+          0
+        ],
+        "runs_matched": 35,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 35,
+            "n_out": 23,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 16.62,
+            "worst_over_tolerance": 5.94
+          }
+        ],
+        "n_out": 23,
+        "out_runs": [
+          {
+            "abs_pt": 16.62,
+            "dy": 16.62,
+            "size": 8.0,
+            "text": "\u0905\u0928\u0941\u0935\u093e\u0926 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930"
+          },
+          {
+            "abs_pt": 16.62,
+            "dy": 16.62,
+            "size": 8.0,
+            "text": "KTB/2025/4471"
+          },
+          {
+            "abs_pt": 16.62,
+            "dy": 16.62,
+            "size": 8.0,
+            "text": "Page 1"
+          },
+          {
+            "abs_pt": 13.8,
+            "dy": 13.8,
+            "size": 11.0,
+            "text": "\u0915\u0930\u094d\u0928\u093e\u091f\u0915 \u0930\u093e\u091c\u094d\u092f \u0905\u0928\u0941\u0935\u093e\u0926 \u0935\u093f\u092d\u093e\u0917"
+          },
+          {
+            "abs_pt": 13.8,
+            "dy": 13.8,
+            "size": 9.0,
+            "text": ", "
+          },
+          {
+            "abs_pt": 13.8,
+            "dy": 13.8,
+            "size": 11.0,
+            "text": "\u092c\u0947\u0902\u0917\u0932\u0941\u0930\u0941"
+          },
+          {
+            "abs_pt": 13.7,
+            "dy": 13.7,
+            "size": 11.0,
+            "text": "\u0935\u093f\u0935\u0930\u0923"
+          },
+          {
+            "abs_pt": 13.7,
+            "dy": 13.7,
+            "size": 11.0,
+            "text": "\u091c\u093e\u0928\u0915\u093e\u0930\u0940"
+          },
+          {
+            "abs_pt": 13.2,
+            "dy": 13.2,
+            "size": 11.0,
+            "text": "\u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c"
+          },
+          {
+            "abs_pt": 12.7,
+            "dy": 12.7,
+            "size": 11.0,
+            "text": "\u092e\u0942\u0932 \u092d\u093e\u0937\u093e"
+          },
+          {
+            "abs_pt": 12.7,
+            "dy": 12.7,
+            "size": 11.0,
+            "text": "\u0915\u0928\u094d\u0928\u0921\u093c"
+          },
+          {
+            "abs_pt": 12.2,
+            "dy": 12.2,
+            "size": 11.0,
+            "text": "\u0905\u0928\u0941\u0935\u093e\u0926\u093f\u0924 \u092d\u093e\u0937\u093e"
+          },
+          {
+            "abs_pt": 12.2,
+            "dy": 12.2,
+            "size": 11.0,
+            "text": "\u0939\u093f\u0902\u0926\u0940"
+          },
+          {
+            "abs_pt": 12.2,
+            "dy": 12.2,
+            "size": 11.0,
+            "text": "\u092a\u0943\u0937\u094d\u0920 \u0938\u0902\u0916\u094d\u092f\u093e"
+          },
+          {
+            "abs_pt": 12.0,
+            "dy": 12.0,
+            "size": 11.0,
+            "text": "\u092e\u0941\u0916\u094d\u092f \u0905\u0928\u0941\u0935\u093e\u0926\u0915"
+          },
+          {
+            "abs_pt": 11.7,
+            "dy": 11.7,
+            "size": 11.0,
+            "text": "\u092a\u094d\u0930\u092f\u094b\u091c\u0928"
+          },
+          {
+            "abs_pt": 11.2,
+            "dy": 11.2,
+            "size": 11.0,
+            "text": "\u0936\u0941\u0932\u094d\u0915"
+          },
+          {
+            "abs_pt": 10.3,
+            "dy": 10.3,
+            "size": 11.0,
+            "text": "\u092a\u094d\u0930\u0938\u094d\u0924\u0941\u0924 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0935\u0948\u0927 \u0939\u0948 \u0924\u0925\u093e \u0907\u0938\u0915\u0940 \u0935\u0948\u0927"
+          },
+          {
+            "abs_pt": 8.9,
+            "dy": 8.9,
+            "size": 11.0,
+            "text": "\u092a\u0930\u093f\u0935\u0930\u094d\u0924\u0928 \u0905\u0925\u0935\u093e \u0938\u0902\u0936\u094b\u0927\u0928 \u0928\u0939\u0940\u0902 \u0915\u093f\u092f\u093e \u0917\u092f\u093e \u0939\u0948\u0964"
+          },
+          {
+            "abs_pt": 8.6,
+            "dy": 8.6,
+            "size": 11.0,
+            "text": "\u092f\u0939 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930 \u0935\u093f\u092d\u093e\u0917 \u0915\u0940 \u092e\u0941\u0939\u0930 \u0915\u0947 \u0905\u0927\u0940\u0928 \u091c\u093e\u0930"
+          },
+          {
+            "abs_pt": 7.2,
+            "dy": 7.2,
+            "size": 11.0,
+            "text": "\u0905\u0928\u0941\u0935\u093e\u0926\u0915 \u0926\u094d\u0935\u093e\u0930\u093e \u0915\u093f\u092f\u093e \u0917\u092f\u093e \u0939\u0948 \u0924\u0925\u093e \u0905\u0928\u0941\u0935\u093e\u0926 \u092e\u0942"
+          },
+          {
+            "abs_pt": 5.5,
+            "dy": 5.5,
+            "size": 11.0,
+            "text": "\u092f\u0939 \u092a\u094d\u0930\u092e\u093e\u0923\u093f\u0924 \u0915\u093f\u092f\u093e \u091c\u093e\u0924\u093e \u0939\u0948 \u0915\u093f"
+          },
+          {
+            "abs_pt": 3.8,
+            "dy": 3.8,
+            "size": 10.0,
+            "text": ": "
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -104,8 +256,8 @@
     },
     "34a_span_size_match": {
       "source": 100,
-      "render": 81,
-      "ok": false
+      "render": 97,
+      "ok": true
     },
     "34b_span_colour_match": {
       "source": 100,
@@ -176,8 +328,8 @@
       "ok": true
     },
     "47_margins": {
-      "source": 0.6,
-      "render": 17,
+      "source": 0.1,
+      "render": 5,
       "ok": false
     },
     "48_image_area": {
@@ -276,19 +428,19 @@
   },
   "detail": {
     "47_margins": {
-      "worst_median_pt": 0.6,
-      "worst_unregistered": 17,
+      "worst_median_pt": 0.1,
+      "worst_unregistered": 5,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 17,
-          "worst_pt": 11.6
+          "unregistered": 5,
+          "worst_pt": 70.6
         }
       ]
     }
   },
   "document": "40_devanagari_shaping_font",
   "source_file": "/scratch/work/p2w/corpus/40_devanagari_shaping_font.pdf",
-  "render_file": "/scratch/tmp/lo-one-l30ywqww/40_devanagari_shaping_font.pdf"
+  "render_file": "/scratch/tmp/lo-one-85ac8ppf/40_devanagari_shaping_font.pdf"
 }

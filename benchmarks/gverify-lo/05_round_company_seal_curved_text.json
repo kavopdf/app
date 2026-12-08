@@ -1,12 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/05_round_company_seal_curved_text.pdf",
-  "render": "/scratch/tmp/lo-one-_x7xu2qw/05_round_company_seal_curved_text.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-rtmm4wiu/05_round_company_seal_curved_text.pdf",
+  "passed": 40,
   "total": 42,
   "failed": [
+    "18_displacement",
     "60_text_column_right_edge"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "8f71d2d3e9039904",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -51,17 +52,54 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 1.9,
+        "med_dy": -1.8,
+        "worst_dy": 9.0,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 81,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 24,
+            "n_out": 4,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 9.01,
+            "worst_over_tolerance": 3.22
+          }
+        ],
+        "n_out": 4,
+        "out_runs": [
+          {
+            "abs_pt": 9.01,
+            "dy": 9.01,
+            "size": 8.0,
+            "text": "Sri Vinayaka Institute of Technology  \u2022 "
+          },
+          {
+            "abs_pt": 9.01,
+            "dy": 9.01,
+            "size": 8.0,
+            "text": "Page 1"
+          },
+          {
+            "abs_pt": 8.81,
+            "dy": 8.81,
+            "size": 9.0,
+            "text": "Department of CSE, SVIT Bengaluru"
+          },
+          {
+            "abs_pt": 6.11,
+            "dy": 6.11,
+            "size": 10.5,
+            "text": "Date: 22 August 2025"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -256,5 +294,5 @@
   },
   "document": "05_round_company_seal_curved_text",
   "source_file": "/scratch/work/p2w/corpus/05_round_company_seal_curved_text.pdf",
-  "render_file": "/scratch/tmp/lo-one-_x7xu2qw/05_round_company_seal_curved_text.pdf"
+  "render_file": "/scratch/tmp/lo-one-rtmm4wiu/05_round_company_seal_curved_text.pdf"
 }

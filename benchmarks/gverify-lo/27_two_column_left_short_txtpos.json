@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/27_two_column_left_short_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-x6jptnvv/27_two_column_left_short_txtpos.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-wr_vuevp/27_two_column_left_short_txtpos.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "2f7bfc8ebb567e73",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "8f71d2d3e9039904",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,22 +51,95 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": -0.0,
-        "worst_dy": 0.3,
+        "med_dy": -2.4,
+        "worst_dy": 5.4,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 33,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 33,
+            "n_out": 10,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 5.44,
+            "worst_over_tolerance": 1.77
+          }
+        ],
+        "n_out": 10,
+        "out_runs": [
+          {
+            "abs_pt": 5.44,
+            "dy": -5.44,
+            "size": 8.8,
+            "text": "held before the pipeline alignment is fi"
+          },
+          {
+            "abs_pt": 5.06,
+            "dy": -5.06,
+            "size": 8.8,
+            "text": "months. The ward councillor said a publi"
+          },
+          {
+            "abs_pt": 4.69,
+            "dy": -4.69,
+            "size": 8.8,
+            "text": "the contractor has been asked to complet"
+          },
+          {
+            "abs_pt": 4.31,
+            "dy": -4.31,
+            "size": 8.8,
+            "text": "Officials said the tender process was co"
+          },
+          {
+            "abs_pt": 3.93,
+            "dy": -3.93,
+            "size": 8.8,
+            "text": "government school, for which land has al"
+          },
+          {
+            "abs_pt": 3.55,
+            "dy": -3.55,
+            "size": 8.8,
+            "text": "1.42 crore."
+          },
+          {
+            "abs_pt": 3.55,
+            "dy": -3.55,
+            "size": 8.8,
+            "text": "proposed an overhead tank of 2.5 lakh li"
+          },
+          {
+            "abs_pt": 3.45,
+            "dy": -3.45,
+            "size": 8.8,
+            "text": "begin after the monsoon."
+          },
+          {
+            "abs_pt": 3.17,
+            "dy": -3.17,
+            "size": 8.8,
+            "text": "sanctioned in 2023 under the Jal Jeevan "
+          },
+          {
+            "abs_pt": 3.17,
+            "dy": -3.17,
+            "size": 8.8,
+            "text": "day during the summer months. The pancha"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 11.0,
-      "render": 11.0,
+      "render": 10.6,
       "ok": true
     },
     "25_invisible_text": {
@@ -254,5 +329,5 @@
   },
   "document": "27_two_column_left_short_txtpos",
   "source_file": "/scratch/work/p2w/corpus/27_two_column_left_short_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-x6jptnvv/27_two_column_left_short_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-wr_vuevp/27_two_column_left_short_txtpos.pdf"
 }

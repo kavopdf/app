@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/legal-pleading-us-01.pdf",
-  "render": "/scratch/tmp/lo-one-7nxeepkv/legal-pleading-us-01.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-oipacxmr/legal-pleading-us-01.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "2f7bfc8ebb567e73",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "8f71d2d3e9039904",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 2,
@@ -49,17 +51,174 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 0.7,
+        "med_dy": -1.2,
+        "worst_dy": 7.0,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          1
+        ],
         "runs_matched": 112,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 2,
+            "runs": 56,
+            "n_out": 24,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 7.0,
+            "worst_over_tolerance": 2.0
+          }
+        ],
+        "n_out": 24,
+        "out_runs": [
+          {
+            "abs_pt": 7.0,
+            "dy": -7.0,
+            "size": 10.0,
+            "text": "28"
+          },
+          {
+            "abs_pt": 6.9,
+            "dy": -6.9,
+            "size": 10.0,
+            "text": "27"
+          },
+          {
+            "abs_pt": 6.7,
+            "dy": -6.7,
+            "size": 10.0,
+            "text": "26"
+          },
+          {
+            "abs_pt": 6.6,
+            "dy": -6.6,
+            "size": 10.0,
+            "text": "25"
+          },
+          {
+            "abs_pt": 6.4,
+            "dy": -6.4,
+            "size": 10.0,
+            "text": "24"
+          },
+          {
+            "abs_pt": 6.3,
+            "dy": -6.3,
+            "size": 10.0,
+            "text": "23"
+          },
+          {
+            "abs_pt": 6.1,
+            "dy": -6.1,
+            "size": 10.0,
+            "text": "22"
+          },
+          {
+            "abs_pt": 6.0,
+            "dy": -6.0,
+            "size": 10.0,
+            "text": "21"
+          },
+          {
+            "abs_pt": 5.8,
+            "dy": -5.8,
+            "size": 10.0,
+            "text": "20"
+          },
+          {
+            "abs_pt": 5.7,
+            "dy": -5.7,
+            "size": 10.0,
+            "text": "19"
+          },
+          {
+            "abs_pt": 5.5,
+            "dy": -5.5,
+            "size": 10.0,
+            "text": "18"
+          },
+          {
+            "abs_pt": 5.4,
+            "dy": -5.4,
+            "size": 10.0,
+            "text": "17"
+          },
+          {
+            "abs_pt": 5.2,
+            "dy": -5.2,
+            "size": 10.0,
+            "text": "16"
+          },
+          {
+            "abs_pt": 5.1,
+            "dy": -5.1,
+            "size": 10.0,
+            "text": "15"
+          },
+          {
+            "abs_pt": 4.9,
+            "dy": -4.9,
+            "size": 10.0,
+            "text": "14"
+          },
+          {
+            "abs_pt": 4.8,
+            "dy": -4.8,
+            "size": 10.0,
+            "text": "13"
+          },
+          {
+            "abs_pt": 4.6,
+            "dy": -4.6,
+            "size": 10.0,
+            "text": "12"
+          },
+          {
+            "abs_pt": 4.5,
+            "dy": -4.5,
+            "size": 10.0,
+            "text": "11"
+          },
+          {
+            "abs_pt": 4.3,
+            "dy": -4.3,
+            "size": 10.0,
+            "text": "10"
+          },
+          {
+            "abs_pt": 4.2,
+            "dy": -4.2,
+            "size": 10.0,
+            "text": "9"
+          },
+          {
+            "abs_pt": 4.0,
+            "dy": -4.0,
+            "size": 10.0,
+            "text": "8"
+          },
+          {
+            "abs_pt": 3.9,
+            "dy": -3.9,
+            "size": 10.0,
+            "text": "7"
+          },
+          {
+            "abs_pt": 3.7,
+            "dy": -3.7,
+            "size": 10.0,
+            "text": "6"
+          },
+          {
+            "abs_pt": 3.6,
+            "dy": -3.6,
+            "size": 10.0,
+            "text": "5"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -254,5 +413,5 @@
   },
   "document": "legal-pleading-us-01",
   "source_file": "/scratch/work/p2w/corpus/legal-pleading-us-01.pdf",
-  "render_file": "/scratch/tmp/lo-one-7nxeepkv/legal-pleading-us-01.pdf"
+  "render_file": "/scratch/tmp/lo-one-oipacxmr/legal-pleading-us-01.pdf"
 }

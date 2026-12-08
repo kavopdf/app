@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/315_gazette_notification.pdf",
-  "render": "/scratch/tmp/lo-one-vquqbxu2/315_gazette_notification.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-jqboqrhj/315_gazette_notification.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "2f7bfc8ebb567e73",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "8f71d2d3e9039904",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,22 +51,149 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 0.5,
+        "med_dy": -0.8,
+        "worst_dy": 6.9,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 35,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 35,
+            "n_out": 19,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 6.9,
+            "worst_over_tolerance": 3.03
+          }
+        ],
+        "n_out": 19,
+        "out_runs": [
+          {
+            "abs_pt": 6.9,
+            "dy": 6.9,
+            "size": 6.5,
+            "text": "(3)"
+          },
+          {
+            "abs_pt": 6.2,
+            "dy": 6.2,
+            "size": 6.8,
+            "text": "publication in the Official Gazette. 2. "
+          },
+          {
+            "abs_pt": 6.0,
+            "dy": 6.0,
+            "size": 6.8,
+            "text": "principal rules, in rule 4, after sub-ru"
+          },
+          {
+            "abs_pt": 5.7,
+            "dy": 5.7,
+            "size": 6.8,
+            "text": "following sub-rule shall be inserted, na"
+          },
+          {
+            "abs_pt": 5.5,
+            "dy": 5.5,
+            "size": 6.8,
+            "text": "\"(3) Every warehouse shall maintain a di"
+          },
+          {
+            "abs_pt": 5.2,
+            "dy": 5.2,
+            "size": 6.8,
+            "text": "record of receipts in such form as may b"
+          },
+          {
+            "abs_pt": 5.0,
+            "dy": 5.0,
+            "size": 6.8,
+            "text": "specified by the Authority, and such rec"
+          },
+          {
+            "abs_pt": 4.7,
+            "dy": 4.7,
+            "size": 6.8,
+            "text": "be preserved for a period of not less th"
+          },
+          {
+            "abs_pt": 4.5,
+            "dy": 4.5,
+            "size": 6.8,
+            "text": "years.\" 3. In rule 9, for the words \"thr"
+          },
+          {
+            "abs_pt": 4.2,
+            "dy": 4.2,
+            "size": 6.8,
+            "text": "months\", the words \"one month\" shall be"
+          },
+          {
+            "abs_pt": 4.1,
+            "dy": -4.1,
+            "size": 6.8,
+            "text": "into force on the date of their"
+          },
+          {
+            "abs_pt": 4.0,
+            "dy": 4.0,
+            "size": 6.8,
+            "text": "substituted."
+          },
+          {
+            "abs_pt": 3.9,
+            "dy": -3.9,
+            "size": 6.8,
+            "text": "Amendment Rules, 2024. (2) They shall co"
+          },
+          {
+            "abs_pt": 3.6,
+            "dy": -3.6,
+            "size": 6.8,
+            "text": "Warehousing (Development and Regulation)"
+          },
+          {
+            "abs_pt": 3.4,
+            "dy": -3.4,
+            "size": 6.8,
+            "text": "namely:- 1. (1) These rules may be calle"
+          },
+          {
+            "abs_pt": 3.1,
+            "dy": -3.1,
+            "size": 6.8,
+            "text": "(Development and Regulation) Rules, 2009"
+          },
+          {
+            "abs_pt": 2.9,
+            "dy": -2.9,
+            "size": 6.8,
+            "text": "further to amend the Warehousing"
+          },
+          {
+            "abs_pt": 2.6,
+            "dy": -2.6,
+            "size": 6.8,
+            "text": "Government hereby makes the following ru"
+          },
+          {
+            "abs_pt": 2.4,
+            "dy": -2.4,
+            "size": 6.8,
+            "text": "Regulation Act, 2007 (42 of 2007), the C"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 8.4,
-      "render": 8.4,
+      "render": 8.2,
       "ok": true
     },
     "25_invisible_text": {
@@ -254,5 +383,5 @@
   },
   "document": "315_gazette_notification",
   "source_file": "/scratch/work/p2w/corpus/315_gazette_notification.pdf",
-  "render_file": "/scratch/tmp/lo-one-vquqbxu2/315_gazette_notification.pdf"
+  "render_file": "/scratch/tmp/lo-one-jqboqrhj/315_gazette_notification.pdf"
 }

@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/67_two_col_with_sidebar.pdf",
-  "render": "/scratch/tmp/lo-one-oula_t3i/67_two_col_with_sidebar.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-9nnpaf_x/67_two_col_with_sidebar.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "2f7bfc8ebb567e73",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "8f71d2d3e9039904",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +51,132 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 0.2,
+        "med_dy": -1.6,
+        "worst_dy": 40.6,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 47,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 47,
+            "n_out": 17,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 40.61,
+            "worst_over_tolerance": 13.65
+          }
+        ],
+        "n_out": 17,
+        "out_runs": [
+          {
+            "abs_pt": 40.61,
+            "dy": 40.61,
+            "size": 8.5,
+            "text": "Module 5"
+          },
+          {
+            "abs_pt": 40.61,
+            "dy": 40.61,
+            "size": 8.5,
+            "text": "Assessment"
+          },
+          {
+            "abs_pt": 40.26,
+            "dy": 40.26,
+            "size": 8.8,
+            "text": "Continuous internal evaluation carries f"
+          },
+          {
+            "abs_pt": 39.88,
+            "dy": 39.88,
+            "size": 8.8,
+            "text": "the best two, and a laboratory component"
+          },
+          {
+            "abs_pt": 39.51,
+            "dy": 39.51,
+            "size": 8.8,
+            "text": "hundred marks and is conducted by the un"
+          },
+          {
+            "abs_pt": 32.23,
+            "dy": 32.23,
+            "size": 8.5,
+            "text": "Graphs: representations, traversal, span"
+          },
+          {
+            "abs_pt": 32.21,
+            "dy": 32.21,
+            "size": 8.5,
+            "text": "Module 4"
+          },
+          {
+            "abs_pt": 23.83,
+            "dy": 23.83,
+            "size": 8.5,
+            "text": "Trees: binary trees, traversals, binary "
+          },
+          {
+            "abs_pt": 23.81,
+            "dy": 23.81,
+            "size": 8.5,
+            "text": "Module 3"
+          },
+          {
+            "abs_pt": 15.43,
+            "dy": 15.43,
+            "size": 8.5,
+            "text": "Linked lists: singly, doubly and circula"
+          },
+          {
+            "abs_pt": 15.38,
+            "dy": 15.38,
+            "size": 8.5,
+            "text": "evaluation."
+          },
+          {
+            "abs_pt": 14.11,
+            "dy": 14.11,
+            "size": 8.5,
+            "text": "Module 2"
+          },
+          {
+            "abs_pt": 6.81,
+            "dy": 6.81,
+            "size": 8.0,
+            "text": "Note: the column on the right is a sideb"
+          },
+          {
+            "abs_pt": 6.71,
+            "dy": 6.71,
+            "size": 8.5,
+            "text": "Head of department: Dr. S. Vedavathi"
+          },
+          {
+            "abs_pt": 6.61,
+            "dy": 6.61,
+            "size": 9.0,
+            "text": "Course coordinator: Dr. H. S. Prakash"
+          },
+          {
+            "abs_pt": 5.73,
+            "dy": 5.73,
+            "size": 8.5,
+            "text": "Stacks and queues: array and linked repr"
+          },
+          {
+            "abs_pt": 5.71,
+            "dy": 5.71,
+            "size": 8.5,
+            "text": "Module 1"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -254,5 +371,5 @@
   },
   "document": "67_two_col_with_sidebar",
   "source_file": "/scratch/work/p2w/corpus/67_two_col_with_sidebar.pdf",
-  "render_file": "/scratch/tmp/lo-one-oula_t3i/67_two_col_with_sidebar.pdf"
+  "render_file": "/scratch/tmp/lo-one-9nnpaf_x/67_two_col_with_sidebar.pdf"
 }

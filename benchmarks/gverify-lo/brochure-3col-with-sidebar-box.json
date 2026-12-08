@@ -1,11 +1,15 @@
 {
   "source": "/scratch/work/p2w/corpus/brochure-3col-with-sidebar-box.pdf",
-  "render": "/scratch/tmp/lo-one-7j6wikkj/brochure-3col-with-sidebar-box.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-161ac47v/brochure-3col-with-sidebar-box.pdf",
+  "passed": 39,
   "total": 42,
-  "failed": [],
-  "engine": "2f7bfc8ebb567e73",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "25_invisible_text",
+    "59_shape_anchor"
+  ],
+  "engine": "8f71d2d3e9039904",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,28 +53,281 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": -0.0,
-        "worst_dy": 0.0,
+        "med_dy": 10.4,
+        "worst_dy": 60.9,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 87,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 87,
+            "n_out": 86,
+            "budget": 5,
+            "every_run_out": false,
+            "worst_pt": 60.89,
+            "worst_over_tolerance": 27.09
+          }
+        ],
+        "n_out": 86,
+        "out_runs": [
+          {
+            "abs_pt": 60.89,
+            "dy": 60.89,
+            "size": 7.0,
+            "text": "Founded"
+          },
+          {
+            "abs_pt": 60.89,
+            "dy": 60.89,
+            "size": 7.0,
+            "text": "1994, Pune"
+          },
+          {
+            "abs_pt": 60.89,
+            "dy": 60.89,
+            "size": 7.0,
+            "text": "Range"
+          },
+          {
+            "abs_pt": 60.89,
+            "dy": 60.89,
+            "size": 7.0,
+            "text": "140 items"
+          },
+          {
+            "abs_pt": 60.89,
+            "dy": 60.89,
+            "size": 7.0,
+            "text": "Material"
+          },
+          {
+            "abs_pt": 60.89,
+            "dy": 60.89,
+            "size": 7.0,
+            "text": "SS 304 / 316"
+          },
+          {
+            "abs_pt": 60.89,
+            "dy": 60.89,
+            "size": 7.0,
+            "text": "Warranty"
+          },
+          {
+            "abs_pt": 60.89,
+            "dy": 60.89,
+            "size": 7.0,
+            "text": "10 years, body"
+          },
+          {
+            "abs_pt": 60.89,
+            "dy": 60.89,
+            "size": 7.0,
+            "text": "Mills audited"
+          },
+          {
+            "abs_pt": 60.89,
+            "dy": 60.89,
+            "size": 7.0,
+            "text": "2, since 2011"
+          },
+          {
+            "abs_pt": 60.89,
+            "dy": 60.89,
+            "size": 7.0,
+            "text": "Warranty rate"
+          },
+          {
+            "abs_pt": 60.89,
+            "dy": 60.89,
+            "size": 7.0,
+            "text": "0.4% of units"
+          },
+          {
+            "abs_pt": 60.89,
+            "dy": 60.89,
+            "size": 7.0,
+            "text": "Trade partners"
+          },
+          {
+            "abs_pt": 60.89,
+            "dy": 60.89,
+            "size": 7.0,
+            "text": "612"
+          },
+          {
+            "abs_pt": 60.89,
+            "dy": 60.89,
+            "size": 7.0,
+            "text": "Exports to"
+          },
+          {
+            "abs_pt": 60.89,
+            "dy": 60.89,
+            "size": 7.0,
+            "text": "9 countries"
+          },
+          {
+            "abs_pt": 60.89,
+            "dy": 60.89,
+            "size": 7.4,
+            "text": "AT A GLANCE"
+          },
+          {
+            "abs_pt": 60.89,
+            "dy": 60.89,
+            "size": 7.0,
+            "text": "Employees"
+          },
+          {
+            "abs_pt": 60.89,
+            "dy": 60.89,
+            "size": 7.0,
+            "text": "340"
+          },
+          {
+            "abs_pt": 60.89,
+            "dy": 60.89,
+            "size": 7.0,
+            "text": "Turnover"
+          },
+          {
+            "abs_pt": 60.89,
+            "dy": 60.89,
+            "size": 7.0,
+            "text": "Rs 124 cr"
+          },
+          {
+            "abs_pt": 60.69,
+            "dy": 60.69,
+            "size": 6.4,
+            "text": "Prices ex-works Pune, exclusive of GST."
+          },
+          {
+            "abs_pt": 54.19,
+            "dy": 54.19,
+            "size": 8.8,
+            "text": "food-grade stainless steel sourced from "
+          },
+          {
+            "abs_pt": 53.89,
+            "dy": 53.89,
+            "size": 8.8,
+            "text": "mills in Gujarat, both of which we have"
+          },
+          {
+            "abs_pt": 53.49,
+            "dy": 53.49,
+            "size": 8.8,
+            "text": "audited annually since 2011. The handles"
+          },
+          {
+            "abs_pt": 53.19,
+            "dy": 53.19,
+            "size": 8.8,
+            "text": "pressed, not welded, because a welded jo"
+          },
+          {
+            "abs_pt": 52.79,
+            "dy": 52.79,
+            "size": 8.8,
+            "text": "is where a tool fails first. It costs us"
+          },
+          {
+            "abs_pt": 52.49,
+            "dy": 52.49,
+            "size": 8.8,
+            "text": "is the reason the tools are still in kit"
+          },
+          {
+            "abs_pt": 52.09,
+            "dy": 52.09,
+            "size": 8.8,
+            "text": "bought them in the nineties."
+          },
+          {
+            "abs_pt": 51.79,
+            "dy": 51.79,
+            "size": 8.8,
+            "text": "Our retail partners range from single-co"
+          },
+          {
+            "abs_pt": 51.39,
+            "dy": 51.39,
+            "size": 8.8,
+            "text": "hardware shops in district towns to nati"
+          },
+          {
+            "abs_pt": 51.09,
+            "dy": 51.09,
+            "size": 8.8,
+            "text": "chains. We keep the same margin structur"
+          },
+          {
+            "abs_pt": 50.69,
+            "dy": 50.69,
+            "size": 8.8,
+            "text": "for all of them, and we do not run"
+          },
+          {
+            "abs_pt": 50.39,
+            "dy": 50.39,
+            "size": 8.8,
+            "text": "channel-specific promotions. If a custom"
+          },
+          {
+            "abs_pt": 49.99,
+            "dy": 49.99,
+            "size": 8.8,
+            "text": "finds the same item at a different price"
+          },
+          {
+            "abs_pt": 49.69,
+            "dy": 49.69,
+            "size": 8.8,
+            "text": "shops on the same street, we will hear a"
+          },
+          {
+            "abs_pt": 49.29,
+            "dy": 49.29,
+            "size": 8.8,
+            "text": "it, and we would rather not."
+          },
+          {
+            "abs_pt": 11.59,
+            "dy": 11.59,
+            "size": 6.8,
+            "text": "KITCHEN TOOLS THAT OUTLAST THE KITCHEN"
+          },
+          {
+            "abs_pt": 10.77,
+            "dy": 10.77,
+            "size": 6.6,
+            "text": "Kastura Home Products Pvt. Ltd.  \u00b7  Gat "
+          },
+          {
+            "abs_pt": 10.77,
+            "dy": 10.77,
+            "size": 8.0,
+            "text": "1"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 12.2,
-      "render": 12.2,
+      "render": 11.9,
       "ok": true
     },
     "25_invisible_text": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 1,
+      "ok": false
     },
     "26_text_overlap": {
       "source": 0,
@@ -119,7 +376,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 20,
+      "render": 0,
       "ok": true
     },
     "37_super_subscript": {
@@ -230,8 +487,8 @@
     },
     "59_shape_anchor": {
       "source": 27,
-      "render": 27,
-      "ok": true
+      "render": 0,
+      "ok": false
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -254,5 +511,5 @@
   },
   "document": "brochure-3col-with-sidebar-box",
   "source_file": "/scratch/work/p2w/corpus/brochure-3col-with-sidebar-box.pdf",
-  "render_file": "/scratch/tmp/lo-one-7j6wikkj/brochure-3col-with-sidebar-box.pdf"
+  "render_file": "/scratch/tmp/lo-one-161ac47v/brochure-3col-with-sidebar-box.pdf"
 }

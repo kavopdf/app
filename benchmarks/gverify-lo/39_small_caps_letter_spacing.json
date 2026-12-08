@@ -1,13 +1,15 @@
 {
   "source": "/scratch/work/p2w/corpus/39_small_caps_letter_spacing.pdf",
-  "render": "/scratch/tmp/lo-one-6e63aaex/39_small_caps_letter_spacing.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-xr8zo4a0/39_small_caps_letter_spacing.pdf",
+  "passed": 38,
   "total": 42,
   "failed": [
+    "18_displacement",
+    "25_invisible_text",
     "43_within_10pt_x",
     "47_margins"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "8f71d2d3e9039904",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -52,32 +54,285 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 0.2,
+        "med_dy": 7.6,
+        "worst_dy": 11.5,
         "med_dx": -3.0,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 74,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 74,
+            "n_out": 62,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 11.51,
+            "worst_over_tolerance": 4.7
+          }
+        ],
+        "n_out": 62,
+        "out_runs": [
+          {
+            "abs_pt": 11.51,
+            "dy": 11.51,
+            "size": 7.0,
+            "text": "APPLIED"
+          },
+          {
+            "abs_pt": 11.51,
+            "dy": 11.51,
+            "size": 7.0,
+            "text": "TO"
+          },
+          {
+            "abs_pt": 11.51,
+            "dy": 11.51,
+            "size": 7.0,
+            "text": "EVERY"
+          },
+          {
+            "abs_pt": 11.51,
+            "dy": 11.51,
+            "size": 7.0,
+            "text": "GLYPH"
+          },
+          {
+            "abs_pt": 11.51,
+            "dy": 11.51,
+            "size": 9.0,
+            "text": "\u037e "
+          },
+          {
+            "abs_pt": 11.51,
+            "dy": 11.51,
+            "size": 7.0,
+            "text": "BODY"
+          },
+          {
+            "abs_pt": 11.51,
+            "dy": 11.51,
+            "size": 7.0,
+            "text": "TEXT"
+          },
+          {
+            "abs_pt": 11.51,
+            "dy": 11.51,
+            "size": 7.0,
+            "text": "IS"
+          },
+          {
+            "abs_pt": 11.51,
+            "dy": 11.51,
+            "size": 7.0,
+            "text": "SET"
+          },
+          {
+            "abs_pt": 11.51,
+            "dy": 11.51,
+            "size": 7.0,
+            "text": "NORMALLY"
+          },
+          {
+            "abs_pt": 11.51,
+            "dy": 11.51,
+            "size": 9.0,
+            "text": "Member's copy \u2014 please retain for the an"
+          },
+          {
+            "abs_pt": 11.51,
+            "dy": 11.51,
+            "size": 9.0,
+            "text": "Secretary General"
+          },
+          {
+            "abs_pt": 11.51,
+            "dy": 11.51,
+            "size": 9.0,
+            "text": "Mysuru, 06 September 2025"
+          },
+          {
+            "abs_pt": 11.31,
+            "dy": 11.31,
+            "size": 10.0,
+            "text": "S. Vedavathi"
+          },
+          {
+            "abs_pt": 10.01,
+            "dy": 10.01,
+            "size": 8.0,
+            "text": "Mysore Chamber of Commerce and Industry "
+          },
+          {
+            "abs_pt": 10.01,
+            "dy": 10.01,
+            "size": 8.0,
+            "text": "Page 1"
+          },
+          {
+            "abs_pt": 9.61,
+            "dy": 9.61,
+            "size": 9.0,
+            "text": "H"
+          },
+          {
+            "abs_pt": 9.61,
+            "dy": 9.61,
+            "size": 7.0,
+            "text": "EADINGS"
+          },
+          {
+            "abs_pt": 9.61,
+            "dy": 9.61,
+            "size": 7.0,
+            "text": "ON"
+          },
+          {
+            "abs_pt": 9.61,
+            "dy": 9.61,
+            "size": 7.0,
+            "text": "THIS"
+          },
+          {
+            "abs_pt": 9.61,
+            "dy": 9.61,
+            "size": 7.0,
+            "text": "PAGE"
+          },
+          {
+            "abs_pt": 9.61,
+            "dy": 9.61,
+            "size": 7.0,
+            "text": "ARE"
+          },
+          {
+            "abs_pt": 9.61,
+            "dy": 9.61,
+            "size": 7.0,
+            "text": "SET"
+          },
+          {
+            "abs_pt": 9.61,
+            "dy": 9.61,
+            "size": 7.0,
+            "text": "IN"
+          },
+          {
+            "abs_pt": 9.61,
+            "dy": 9.61,
+            "size": 7.0,
+            "text": "SMALL"
+          },
+          {
+            "abs_pt": 9.61,
+            "dy": 9.61,
+            "size": 7.0,
+            "text": "CAPITALS"
+          },
+          {
+            "abs_pt": 9.61,
+            "dy": 9.61,
+            "size": 7.0,
+            "text": "WITH"
+          },
+          {
+            "abs_pt": 9.61,
+            "dy": 9.61,
+            "size": 7.0,
+            "text": "LETTER"
+          },
+          {
+            "abs_pt": 9.61,
+            "dy": 9.61,
+            "size": 7.0,
+            "text": "SPACING"
+          },
+          {
+            "abs_pt": 7.81,
+            "dy": 7.81,
+            "size": 10.0,
+            "text": "4.  "
+          },
+          {
+            "abs_pt": 7.81,
+            "dy": 7.81,
+            "size": 10.0,
+            "text": "The result will be declared at the annua"
+          },
+          {
+            "abs_pt": 7.71,
+            "dy": 7.71,
+            "size": 10.0,
+            "text": "3.  "
+          },
+          {
+            "abs_pt": 7.71,
+            "dy": 7.71,
+            "size": 10.0,
+            "text": "A candidate must be a member in good sta"
+          },
+          {
+            "abs_pt": 7.71,
+            "dy": 7.71,
+            "size": 10.0,
+            "text": "2.  "
+          },
+          {
+            "abs_pt": 7.71,
+            "dy": 7.71,
+            "size": 10.0,
+            "text": "Duly filled nominations must reach the o"
+          },
+          {
+            "abs_pt": 7.61,
+            "dy": 7.61,
+            "size": 10.0,
+            "text": "1.  "
+          },
+          {
+            "abs_pt": 7.61,
+            "dy": 7.61,
+            "size": 10.0,
+            "text": "Nomination forms may be had from the sec"
+          },
+          {
+            "abs_pt": 7.51,
+            "dy": 7.51,
+            "size": 10.0,
+            "text": "E"
+          },
+          {
+            "abs_pt": 7.51,
+            "dy": 7.51,
+            "size": 7.8,
+            "text": " L E C T I O N"
+          },
+          {
+            "abs_pt": 7.51,
+            "dy": 7.51,
+            "size": 7.8,
+            "text": "O F"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 18.0,
-      "render": 18.0,
+      "render": 18.1,
       "ok": true
     },
     "25_invisible_text": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 1,
+      "ok": false
     },
     "26_text_overlap": {
       "source": 3,
-      "render": 3,
+      "render": 0,
       "ok": true
     },
     "27_text_off_page": {
@@ -263,5 +518,5 @@
   },
   "document": "39_small_caps_letter_spacing",
   "source_file": "/scratch/work/p2w/corpus/39_small_caps_letter_spacing.pdf",
-  "render_file": "/scratch/tmp/lo-one-6e63aaex/39_small_caps_letter_spacing.pdf"
+  "render_file": "/scratch/tmp/lo-one-xr8zo4a0/39_small_caps_letter_spacing.pdf"
 }

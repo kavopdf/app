@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/06_rect_paid_stamp_red_transparent.pdf",
-  "render": "/scratch/tmp/lo-one-wrjstir5/06_rect_paid_stamp_red_transparent.pdf",
+  "render": "/scratch/tmp/lo-one-f4zfco13/06_rect_paid_stamp_red_transparent.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "35_rotation"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "8f71d2d3e9039904",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -256,5 +256,5 @@
   },
   "document": "06_rect_paid_stamp_red_transparent",
   "source_file": "/scratch/work/p2w/corpus/06_rect_paid_stamp_red_transparent.pdf",
-  "render_file": "/scratch/tmp/lo-one-wrjstir5/06_rect_paid_stamp_red_transparent.pdf"
+  "render_file": "/scratch/tmp/lo-one-f4zfco13/06_rect_paid_stamp_red_transparent.pdf"
 }

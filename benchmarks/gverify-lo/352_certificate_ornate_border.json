@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/352_certificate_ornate_border.pdf",
-  "render": "/scratch/tmp/lo-one-911dk9cc/352_certificate_ornate_border.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-3civ6u9k/352_certificate_ornate_border.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "2f7bfc8ebb567e73",
-  "ok": true,
+  "failed": [
+    "59_shape_anchor"
+  ],
+  "engine": "8f71d2d3e9039904",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -52,8 +54,8 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": -0.0,
-        "worst_dy": 0.7,
+        "med_dy": -0.4,
+        "worst_dy": 4.0,
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 39,
@@ -230,8 +232,8 @@
     },
     "59_shape_anchor": {
       "source": 40,
-      "render": 26,
-      "ok": true
+      "render": 23,
+      "ok": false
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -254,5 +256,5 @@
   },
   "document": "352_certificate_ornate_border",
   "source_file": "/scratch/work/p2w/corpus/352_certificate_ornate_border.pdf",
-  "render_file": "/scratch/tmp/lo-one-911dk9cc/352_certificate_ornate_border.pdf"
+  "render_file": "/scratch/tmp/lo-one-3civ6u9k/352_certificate_ornate_border.pdf"
 }

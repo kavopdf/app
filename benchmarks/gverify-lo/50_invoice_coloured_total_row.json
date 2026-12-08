@@ -1,14 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/50_invoice_coloured_total_row.pdf",
-  "render": "/scratch/tmp/lo-one-q1xa3gf5/50_invoice_coloured_total_row.pdf",
-  "passed": 39,
+  "render": "/scratch/tmp/lo-one-1gv53wmm/50_invoice_coloured_total_row.pdf",
+  "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
-    "59_shape_anchor",
-    "60_text_column_right_edge"
+    "59_shape_anchor"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "8f71d2d3e9039904",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,8 +55,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 2.0,
-        "worst_dy": 3.9,
+        "med_dy": 2.1,
+        "worst_dy": 8.5,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -67,15 +66,51 @@
           {
             "page": 1,
             "runs": 53,
-            "n_out": 15,
+            "n_out": 21,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 3.91,
-            "worst_over_tolerance": 1.24
+            "worst_pt": 8.51,
+            "worst_over_tolerance": 2.97
           }
         ],
-        "n_out": 15,
+        "n_out": 21,
         "out_runs": [
+          {
+            "abs_pt": 8.51,
+            "dy": 8.51,
+            "size": 9.5,
+            "text": "TOTAL PAYABLE"
+          },
+          {
+            "abs_pt": 8.51,
+            "dy": 8.51,
+            "size": 10.0,
+            "text": "1,09,043.80"
+          },
+          {
+            "abs_pt": 8.31,
+            "dy": 8.31,
+            "size": 8.0,
+            "text": "Deccan Office Supplies  \u2022  Invoice DOS/2"
+          },
+          {
+            "abs_pt": 8.31,
+            "dy": 8.31,
+            "size": 8.0,
+            "text": "Page 1"
+          },
+          {
+            "abs_pt": 8.21,
+            "dy": 8.21,
+            "size": 8.5,
+            "text": "Authorised Signatory"
+          },
+          {
+            "abs_pt": 8.01,
+            "dy": 8.01,
+            "size": 9.0,
+            "text": "For DECCAN OFFICE SUPPLIES"
+          },
           {
             "abs_pt": 3.91,
             "dy": 3.91,
@@ -171,7 +206,7 @@
     },
     "23_line_pitch": {
       "source": 20.0,
-      "render": 20.0,
+      "render": 20.4,
       "ok": true
     },
     "25_invisible_text": {
@@ -181,7 +216,7 @@
     },
     "26_text_overlap": {
       "source": 2,
-      "render": 2,
+      "render": 0,
       "ok": true
     },
     "27_text_off_page": {
@@ -337,13 +372,13 @@
     },
     "59_shape_anchor": {
       "source": 37,
-      "render": 17,
+      "render": 15,
       "ok": false
     },
     "60_text_column_right_edge": {
-      "source": 1,
+      "source": 0,
       "render": 0,
-      "ok": false
+      "ok": true
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -361,5 +396,5 @@
   },
   "document": "50_invoice_coloured_total_row",
   "source_file": "/scratch/work/p2w/corpus/50_invoice_coloured_total_row.pdf",
-  "render_file": "/scratch/tmp/lo-one-q1xa3gf5/50_invoice_coloured_total_row.pdf"
+  "render_file": "/scratch/tmp/lo-one-1gv53wmm/50_invoice_coloured_total_row.pdf"
 }

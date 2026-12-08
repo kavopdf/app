@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/71_invoice_space_aligned_no_rules.pdf",
-  "render": "/scratch/tmp/lo-one-bx1fstxl/71_invoice_space_aligned_no_rules.pdf",
+  "render": "/scratch/tmp/lo-one-uixy95dk/71_invoice_space_aligned_no_rules.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "8f71d2d3e9039904",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +54,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 1.0,
-        "worst_dy": 6.7,
+        "med_dy": 1.2,
+        "worst_dy": 6.9,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -65,188 +65,152 @@
           {
             "page": 1,
             "runs": 72,
-            "n_out": 29,
+            "n_out": 23,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 6.71,
-            "worst_over_tolerance": 2.13
+            "worst_pt": 6.91,
+            "worst_over_tolerance": 2.19
           }
         ],
-        "n_out": 29,
+        "n_out": 23,
         "out_runs": [
           {
-            "abs_pt": 6.71,
-            "dy": 6.71,
+            "abs_pt": 6.91,
+            "dy": 6.91,
             "size": 9.0,
             "text": "CGST @ 9%"
           },
           {
-            "abs_pt": 6.71,
-            "dy": 6.71,
+            "abs_pt": 6.91,
+            "dy": 6.91,
             "size": 9.0,
             "text": "35,831.52"
           },
           {
-            "abs_pt": 6.71,
-            "dy": 6.71,
+            "abs_pt": 6.91,
+            "dy": 6.91,
             "size": 9.0,
             "text": "SGST @ 9%"
           },
           {
-            "abs_pt": 6.71,
-            "dy": 6.71,
+            "abs_pt": 6.91,
+            "dy": 6.91,
             "size": 9.0,
             "text": "35,831.52"
           },
           {
-            "abs_pt": 5.71,
-            "dy": 5.71,
+            "abs_pt": 5.91,
+            "dy": 5.91,
             "size": 9.0,
             "text": "Cable Gland 25 mm brass, nickel platedCo"
           },
           {
-            "abs_pt": 5.71,
-            "dy": 5.71,
+            "abs_pt": 5.91,
+            "dy": 5.91,
             "size": 9.0,
             "text": "60"
           },
           {
-            "abs_pt": 5.71,
-            "dy": 5.71,
+            "abs_pt": 5.91,
+            "dy": 5.91,
             "size": 9.0,
             "text": "142.00"
           },
           {
-            "abs_pt": 5.71,
-            "dy": 5.71,
+            "abs_pt": 5.91,
+            "dy": 5.91,
             "size": 9.0,
             "text": "8,520.00"
           },
           {
-            "abs_pt": 5.21,
-            "dy": 5.21,
-            "size": 9.0,
-            "text": "Junction Box 4-way, IP65, PVC"
-          },
-          {
-            "abs_pt": 5.21,
-            "dy": 5.21,
-            "size": 9.0,
-            "text": "Legrand"
-          },
-          {
-            "abs_pt": 5.21,
-            "dy": 5.21,
-            "size": 9.0,
-            "text": "36"
-          },
-          {
-            "abs_pt": 5.21,
-            "dy": 5.21,
-            "size": 9.0,
-            "text": "384.00"
-          },
-          {
-            "abs_pt": 5.21,
-            "dy": 5.21,
-            "size": 9.0,
-            "text": "13,824.00"
-          },
-          {
-            "abs_pt": 5.21,
-            "dy": 5.21,
+            "abs_pt": 5.41,
+            "dy": 5.41,
             "size": 9.0,
             "text": "Taxable value"
           },
           {
-            "abs_pt": 5.21,
-            "dy": 5.21,
+            "abs_pt": 5.41,
+            "dy": 5.41,
             "size": 9.0,
             "text": "3,98,128.00"
           },
           {
-            "abs_pt": 5.21,
-            "dy": 5.21,
+            "abs_pt": 5.41,
+            "dy": 5.41,
             "size": 9.0,
             "text": "Total"
           },
           {
-            "abs_pt": 5.21,
-            "dy": 5.21,
+            "abs_pt": 5.41,
+            "dy": 5.41,
             "size": 9.0,
             "text": "4,69,791.04"
           },
           {
-            "abs_pt": 4.71,
-            "dy": 4.71,
+            "abs_pt": 5.41,
+            "dy": 5.41,
+            "size": 9.0,
+            "text": "Junction Box 4-way, IP65, PVC"
+          },
+          {
+            "abs_pt": 5.41,
+            "dy": 5.41,
+            "size": 9.0,
+            "text": "Legrand"
+          },
+          {
+            "abs_pt": 5.41,
+            "dy": 5.41,
+            "size": 9.0,
+            "text": "36"
+          },
+          {
+            "abs_pt": 5.41,
+            "dy": 5.41,
+            "size": 9.0,
+            "text": "384.00"
+          },
+          {
+            "abs_pt": 5.41,
+            "dy": 5.41,
+            "size": 9.0,
+            "text": "13,824.00"
+          },
+          {
+            "abs_pt": 4.91,
+            "dy": 4.91,
             "size": 9.0,
             "text": "GI Pipe 25 mm, class B, 6 m length"
           },
           {
-            "abs_pt": 4.71,
-            "dy": 4.71,
+            "abs_pt": 4.91,
+            "dy": 4.91,
             "size": 9.0,
             "text": "Tata"
           },
           {
-            "abs_pt": 4.71,
-            "dy": 4.71,
+            "abs_pt": 4.91,
+            "dy": 4.91,
             "size": 9.0,
             "text": "24"
           },
           {
-            "abs_pt": 4.71,
-            "dy": 4.71,
+            "abs_pt": 4.91,
+            "dy": 4.91,
             "size": 9.0,
             "text": "1,186.00"
           },
           {
-            "abs_pt": 4.71,
-            "dy": 4.71,
+            "abs_pt": 4.91,
+            "dy": 4.91,
             "size": 9.0,
             "text": "28,464.00"
           },
           {
-            "abs_pt": 4.71,
-            "dy": 4.71,
+            "abs_pt": 3.31,
+            "dy": 3.31,
             "size": 8.0,
             "text": " ---------------------------------------"
-          },
-          {
-            "abs_pt": 3.61,
-            "dy": 3.61,
-            "size": 8.0,
-            "text": "Anand Traders  \u2022  Invoice AT/2025/1188  "
-          },
-          {
-            "abs_pt": 3.61,
-            "dy": 3.61,
-            "size": 8.0,
-            "text": "Page 1"
-          },
-          {
-            "abs_pt": 3.61,
-            "dy": 3.61,
-            "size": 8.5,
-            "text": "Note: this table has no drawn rules. The"
-          },
-          {
-            "abs_pt": 3.61,
-            "dy": 3.61,
-            "size": 8.5,
-            "text": "and a .txt conversion must reproduce the"
-          },
-          {
-            "abs_pt": 3.61,
-            "dy": 3.61,
-            "size": 9.0,
-            "text": "For ANAND TRADERS"
-          },
-          {
-            "abs_pt": 3.61,
-            "dy": 3.61,
-            "size": 8.5,
-            "text": "Authorised Signatory"
           }
         ]
       }
@@ -443,5 +407,5 @@
   },
   "document": "71_invoice_space_aligned_no_rules",
   "source_file": "/scratch/work/p2w/corpus/71_invoice_space_aligned_no_rules.pdf",
-  "render_file": "/scratch/tmp/lo-one-bx1fstxl/71_invoice_space_aligned_no_rules.pdf"
+  "render_file": "/scratch/tmp/lo-one-uixy95dk/71_invoice_space_aligned_no_rules.pdf"
 }

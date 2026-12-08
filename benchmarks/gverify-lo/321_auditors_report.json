@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/321_auditors_report.pdf",
-  "render": "/scratch/tmp/lo-one-c0ty7gov/321_auditors_report.pdf",
+  "render": "/scratch/tmp/lo-one-yt1ftx9e/321_auditors_report.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "8f71d2d3e9039904",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -52,8 +52,8 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": 0.1,
-        "worst_dy": 0.2,
+        "med_dy": 0.3,
+        "worst_dy": 2.2,
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 34,
@@ -64,7 +64,7 @@
     },
     "23_line_pitch": {
       "source": 14.0,
-      "render": 14.0,
+      "render": 14.1,
       "ok": true
     },
     "25_invisible_text": {
@@ -254,5 +254,5 @@
   },
   "document": "321_auditors_report",
   "source_file": "/scratch/work/p2w/corpus/321_auditors_report.pdf",
-  "render_file": "/scratch/tmp/lo-one-c0ty7gov/321_auditors_report.pdf"
+  "render_file": "/scratch/tmp/lo-one-yt1ftx9e/321_auditors_report.pdf"
 }

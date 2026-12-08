@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/02_stamp_rotated_15deg_upleft.pdf",
-  "render": "/scratch/tmp/lo-one-k414e9jt/02_stamp_rotated_15deg_upleft.pdf",
+  "render": "/scratch/tmp/lo-one-wqvqbwif/02_stamp_rotated_15deg_upleft.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -8,7 +8,7 @@
     "35_rotation",
     "59_shape_anchor"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "8f71d2d3e9039904",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,8 +56,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 3.9,
-        "worst_dy": 4.7,
+        "med_dy": 4.1,
+        "worst_dy": 4.8,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -70,251 +70,251 @@
             "n_out": 57,
             "budget": 5,
             "every_run_out": false,
-            "worst_pt": 4.66,
-            "worst_over_tolerance": 1.57
+            "worst_pt": 4.76,
+            "worst_over_tolerance": 1.6
           }
         ],
         "n_out": 57,
         "out_runs": [
           {
-            "abs_pt": 4.66,
-            "dy": 4.66,
+            "abs_pt": 4.76,
+            "dy": 4.76,
             "size": 8.5,
             "text": "10"
           },
           {
-            "abs_pt": 4.66,
-            "dy": 4.66,
+            "abs_pt": 4.76,
+            "dy": 4.76,
             "size": 8.5,
             "text": "GI Pipe 25 mm, class B, 6 m length"
           },
           {
-            "abs_pt": 4.66,
-            "dy": 4.66,
+            "abs_pt": 4.76,
+            "dy": 4.76,
             "size": 8.5,
             "text": "Tata"
           },
           {
-            "abs_pt": 4.66,
-            "dy": 4.66,
+            "abs_pt": 4.76,
+            "dy": 4.76,
             "size": 8.5,
             "text": "24"
           },
           {
-            "abs_pt": 4.66,
-            "dy": 4.66,
+            "abs_pt": 4.76,
+            "dy": 4.76,
             "size": 8.5,
             "text": "Nos"
           },
           {
-            "abs_pt": 4.11,
-            "dy": 4.11,
+            "abs_pt": 4.21,
+            "dy": 4.21,
             "size": 8.0,
             "text": "CONSIGNEE"
           },
           {
-            "abs_pt": 4.11,
-            "dy": 4.11,
+            "abs_pt": 4.21,
+            "dy": 4.21,
             "size": 8.0,
             "text": "DELIVERY ADDRESS"
           },
           {
-            "abs_pt": 3.86,
-            "dy": 3.86,
+            "abs_pt": 4.06,
+            "dy": 4.06,
             "size": 8.5,
             "text": "Sl"
           },
           {
-            "abs_pt": 3.86,
-            "dy": 3.86,
+            "abs_pt": 4.06,
+            "dy": 4.06,
             "size": 8.5,
             "text": "Description"
           },
           {
-            "abs_pt": 3.86,
-            "dy": 3.86,
+            "abs_pt": 4.06,
+            "dy": 4.06,
             "size": 8.5,
             "text": "Make"
           },
           {
-            "abs_pt": 3.86,
-            "dy": 3.86,
+            "abs_pt": 4.06,
+            "dy": 4.06,
             "size": 8.5,
             "text": "Qty"
           },
           {
-            "abs_pt": 3.86,
-            "dy": 3.86,
+            "abs_pt": 4.06,
+            "dy": 4.06,
             "size": 8.5,
             "text": "UOM"
           },
           {
-            "abs_pt": 3.86,
-            "dy": 3.86,
-            "size": 8.5,
-            "text": "9"
-          },
-          {
-            "abs_pt": 3.86,
-            "dy": 3.86,
-            "size": 8.5,
-            "text": "Junction Box 4-way, IP65, PVC"
-          },
-          {
-            "abs_pt": 3.86,
-            "dy": 3.86,
-            "size": 8.5,
-            "text": "Legrand"
-          },
-          {
-            "abs_pt": 3.86,
-            "dy": 3.86,
-            "size": 8.5,
-            "text": "36"
-          },
-          {
-            "abs_pt": 3.86,
-            "dy": 3.86,
-            "size": 8.5,
-            "text": "Nos"
-          },
-          {
-            "abs_pt": 3.86,
-            "dy": 3.86,
-            "size": 8.5,
-            "text": "8"
-          },
-          {
-            "abs_pt": 3.86,
-            "dy": 3.86,
-            "size": 8.5,
-            "text": "Cable Gland 25 mm brass, nickel plated"
-          },
-          {
-            "abs_pt": 3.86,
-            "dy": 3.86,
-            "size": 8.5,
-            "text": "Comet"
-          },
-          {
-            "abs_pt": 3.86,
-            "dy": 3.86,
-            "size": 8.5,
-            "text": "60"
-          },
-          {
-            "abs_pt": 3.86,
-            "dy": 3.86,
-            "size": 8.5,
-            "text": "Nos"
-          },
-          {
-            "abs_pt": 3.86,
-            "dy": 3.86,
+            "abs_pt": 4.06,
+            "dy": 4.06,
             "size": 8.5,
             "text": "1"
           },
           {
-            "abs_pt": 3.86,
-            "dy": 3.86,
+            "abs_pt": 4.06,
+            "dy": 4.06,
             "size": 8.5,
             "text": "MCB DP 32A, 10 kA, C-curve"
           },
           {
-            "abs_pt": 3.86,
-            "dy": 3.86,
+            "abs_pt": 4.06,
+            "dy": 4.06,
             "size": 8.5,
             "text": "Havells"
           },
           {
-            "abs_pt": 3.86,
-            "dy": 3.86,
+            "abs_pt": 4.06,
+            "dy": 4.06,
             "size": 8.5,
             "text": "40"
           },
           {
-            "abs_pt": 3.86,
-            "dy": 3.86,
+            "abs_pt": 4.06,
+            "dy": 4.06,
             "size": 8.5,
             "text": "Nos"
           },
           {
-            "abs_pt": 3.86,
-            "dy": 3.86,
+            "abs_pt": 4.06,
+            "dy": 4.06,
             "size": 8.5,
             "text": "2"
           },
           {
-            "abs_pt": 3.86,
-            "dy": 3.86,
+            "abs_pt": 4.06,
+            "dy": 4.06,
             "size": 8.5,
             "text": "Distribution Board 8-way SPN, IP43"
           },
           {
-            "abs_pt": 3.86,
-            "dy": 3.86,
+            "abs_pt": 4.06,
+            "dy": 4.06,
             "size": 8.5,
             "text": "Legrand"
           },
           {
-            "abs_pt": 3.86,
-            "dy": 3.86,
+            "abs_pt": 4.06,
+            "dy": 4.06,
             "size": 8.5,
             "text": "12"
           },
           {
-            "abs_pt": 3.86,
-            "dy": 3.86,
+            "abs_pt": 4.06,
+            "dy": 4.06,
             "size": 8.5,
             "text": "Nos"
           },
           {
-            "abs_pt": 3.86,
-            "dy": 3.86,
+            "abs_pt": 4.06,
+            "dy": 4.06,
             "size": 8.5,
             "text": "3"
           },
           {
-            "abs_pt": 3.86,
-            "dy": 3.86,
+            "abs_pt": 4.06,
+            "dy": 4.06,
             "size": 8.5,
             "text": "PVC Conduit 25 mm ISI, 3 m length"
           },
           {
-            "abs_pt": 3.86,
-            "dy": 3.86,
+            "abs_pt": 4.06,
+            "dy": 4.06,
             "size": 8.5,
             "text": "Precision"
           },
           {
-            "abs_pt": 3.86,
-            "dy": 3.86,
+            "abs_pt": 4.06,
+            "dy": 4.06,
             "size": 8.5,
             "text": "180"
           },
           {
-            "abs_pt": 3.86,
-            "dy": 3.86,
+            "abs_pt": 4.06,
+            "dy": 4.06,
             "size": 8.5,
             "text": "Nos"
           },
           {
-            "abs_pt": 3.86,
-            "dy": 3.86,
+            "abs_pt": 4.06,
+            "dy": 4.06,
             "size": 8.5,
             "text": "4"
           },
           {
-            "abs_pt": 3.86,
-            "dy": 3.86,
+            "abs_pt": 4.06,
+            "dy": 4.06,
             "size": 8.5,
             "text": "Copper Flexible Wire 2.5 sq mm, 90 m coi"
           },
           {
-            "abs_pt": 3.86,
-            "dy": 3.86,
+            "abs_pt": 4.06,
+            "dy": 4.06,
             "size": 8.5,
             "text": "Polycab"
+          },
+          {
+            "abs_pt": 4.06,
+            "dy": 4.06,
+            "size": 8.5,
+            "text": "24"
+          },
+          {
+            "abs_pt": 4.06,
+            "dy": 4.06,
+            "size": 8.5,
+            "text": "Coil"
+          },
+          {
+            "abs_pt": 4.06,
+            "dy": 4.06,
+            "size": 8.5,
+            "text": "8"
+          },
+          {
+            "abs_pt": 4.06,
+            "dy": 4.06,
+            "size": 8.5,
+            "text": "Cable Gland 25 mm brass, nickel plated"
+          },
+          {
+            "abs_pt": 4.06,
+            "dy": 4.06,
+            "size": 8.5,
+            "text": "Comet"
+          },
+          {
+            "abs_pt": 4.06,
+            "dy": 4.06,
+            "size": 8.5,
+            "text": "60"
+          },
+          {
+            "abs_pt": 4.06,
+            "dy": 4.06,
+            "size": 8.5,
+            "text": "Nos"
+          },
+          {
+            "abs_pt": 4.06,
+            "dy": 4.06,
+            "size": 8.5,
+            "text": "9"
+          },
+          {
+            "abs_pt": 4.06,
+            "dy": 4.06,
+            "size": 8.5,
+            "text": "Junction Box 4-way, IP65, PVC"
+          },
+          {
+            "abs_pt": 4.06,
+            "dy": 4.06,
+            "size": 8.5,
+            "text": "Legrand"
           }
         ]
       }
@@ -511,5 +511,5 @@
   },
   "document": "02_stamp_rotated_15deg_upleft",
   "source_file": "/scratch/work/p2w/corpus/02_stamp_rotated_15deg_upleft.pdf",
-  "render_file": "/scratch/tmp/lo-one-k414e9jt/02_stamp_rotated_15deg_upleft.pdf"
+  "render_file": "/scratch/tmp/lo-one-wqvqbwif/02_stamp_rotated_15deg_upleft.pdf"
 }

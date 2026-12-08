@@ -1,13 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/390_wide_data_appendix.pdf",
-  "render": "/scratch/tmp/lo-one-k662nvsi/390_wide_data_appendix.pdf",
-  "passed": 45,
+  "render": "/scratch/tmp/lo-one-_1zm0n1e/390_wide_data_appendix.pdf",
+  "passed": 44,
   "total": 47,
   "failed": [
     "18_displacement",
+    "59_shape_anchor",
     "66_table_cell_width"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "8f71d2d3e9039904",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,8 +56,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 2.5,
-        "worst_dy": 2.5,
+        "med_dy": 5.6,
+        "worst_dy": 5.6,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -69,249 +70,249 @@
             "n_out": 399,
             "budget": 21,
             "every_run_out": false,
-            "worst_pt": 2.49,
-            "worst_over_tolerance": 1.32
+            "worst_pt": 5.59,
+            "worst_over_tolerance": 2.96
           }
         ],
         "n_out": 399,
         "out_runs": [
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "Sample"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "Batch"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "Temp"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "pH"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "Cond"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "TDS"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "Turb"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "DO"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "BOD"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "COD"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "NO3"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "PO4"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "Cl"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "Na"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "K"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "Ca"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "Mg"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "Fe"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "Zn"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "Cu"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "Mn"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "S01"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "B-201"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "23.30"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "33.80"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "32.70"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "29.58"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "24.32"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "35.85"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "36.16"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "30.25"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "30.10"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "24.72"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "20.06"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "27.42"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "31.71"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "21.39"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "35.88"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "24.65"
           },
           {
-            "abs_pt": 2.49,
-            "dy": 2.49,
+            "abs_pt": 5.59,
+            "dy": 5.59,
             "size": 5.4,
             "text": "24.65"
           }
@@ -486,8 +487,8 @@
     },
     "59_shape_anchor": {
       "source": 401,
-      "render": 401,
-      "ok": true
+      "render": 2,
+      "ok": false
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -535,5 +536,5 @@
   },
   "document": "390_wide_data_appendix",
   "source_file": "/scratch/work/p2w/corpus/390_wide_data_appendix.pdf",
-  "render_file": "/scratch/tmp/lo-one-k662nvsi/390_wide_data_appendix.pdf"
+  "render_file": "/scratch/tmp/lo-one-_1zm0n1e/390_wide_data_appendix.pdf"
 }

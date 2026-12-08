@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/16_right_aligned_amounts_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-1okeq1uz/16_right_aligned_amounts_txtpos.pdf",
+  "render": "/scratch/tmp/lo-one-sr128c4s/16_right_aligned_amounts_txtpos.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "8f71d2d3e9039904",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,7 +54,7 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 1.9,
+        "med_dy": 2.0,
         "worst_dy": 3.7,
         "med_dx": 0.1,
         "bad_pages": [
@@ -224,7 +224,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 55,
+      "render": 50,
       "ok": true
     },
     "37_super_subscript": {
@@ -359,5 +359,5 @@
   },
   "document": "16_right_aligned_amounts_txtpos",
   "source_file": "/scratch/work/p2w/corpus/16_right_aligned_amounts_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-1okeq1uz/16_right_aligned_amounts_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-sr128c4s/16_right_aligned_amounts_txtpos.pdf"
 }

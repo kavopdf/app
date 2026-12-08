@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/annual-review-2col-uneven-columns.pdf",
-  "render": "/scratch/tmp/lo-one-w2daix29/annual-review-2col-uneven-columns.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-_ixh3mpq/annual-review-2col-uneven-columns.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "2f7bfc8ebb567e73",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "8f71d2d3e9039904",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,22 +51,173 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 0.1,
+        "med_dy": 3.6,
+        "worst_dy": 7.1,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 44,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 44,
+            "n_out": 23,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 7.12,
+            "worst_over_tolerance": 2.91
+          }
+        ],
+        "n_out": 23,
+        "out_runs": [
+          {
+            "abs_pt": 7.12,
+            "dy": 7.12,
+            "size": 7.0,
+            "text": "Chairman, Kaveri Mills Limited"
+          },
+          {
+            "abs_pt": 7.05,
+            "dy": 7.05,
+            "size": 7.6,
+            "text": "Annual Review 2025-26  \u00b7  Letter from th"
+          },
+          {
+            "abs_pt": 6.76,
+            "dy": 6.76,
+            "size": 6.8,
+            "text": "Annual Review 2025-26  \u00b7  3"
+          },
+          {
+            "abs_pt": 6.62,
+            "dy": 6.62,
+            "size": 9.0,
+            "text": "V. Ranganathan"
+          },
+          {
+            "abs_pt": 6.45,
+            "dy": 6.45,
+            "size": 9.6,
+            "text": "Chairman\u2019s statement to shareholders, 28"
+          },
+          {
+            "abs_pt": 6.25,
+            "dy": 6.25,
+            "size": 9.3,
+            "text": "The year under review was, in the plaine"
+          },
+          {
+            "abs_pt": 6.25,
+            "dy": 6.25,
+            "size": 9.3,
+            "text": "The year ahead will be harder. Input cos"
+          },
+          {
+            "abs_pt": 5.95,
+            "dy": 5.95,
+            "size": 9.3,
+            "text": "consolidation. We grew more slowly than "
+          },
+          {
+            "abs_pt": 5.95,
+            "dy": 5.95,
+            "size": 9.3,
+            "text": "markets we serve are uncertain, and the "
+          },
+          {
+            "abs_pt": 5.55,
+            "dy": 5.55,
+            "size": 9.3,
+            "text": "considerably more profitably than we exp"
+          },
+          {
+            "abs_pt": 5.55,
+            "dy": 5.55,
+            "size": 9.3,
+            "text": "We have planned for a flat first half an"
+          },
+          {
+            "abs_pt": 5.25,
+            "dy": 5.25,
+            "size": 9.3,
+            "text": "sheet is stronger at the end of it than "
+          },
+          {
+            "abs_pt": 5.25,
+            "dy": 5.25,
+            "size": 9.3,
+            "text": "and we have the balance sheet to absorb "
+          },
+          {
+            "abs_pt": 4.85,
+            "dy": 4.85,
+            "size": 9.3,
+            "text": "rather report that than the reverse."
+          },
+          {
+            "abs_pt": 4.85,
+            "dy": 4.85,
+            "size": 9.3,
+            "text": "timing."
+          },
+          {
+            "abs_pt": 4.55,
+            "dy": 4.55,
+            "size": 9.3,
+            "text": "Revenue rose 9.4 per cent to 1,684 crore"
+          },
+          {
+            "abs_pt": 4.55,
+            "dy": 4.55,
+            "size": 9.3,
+            "text": "Finally, on behalf of the board, thank y"
+          },
+          {
+            "abs_pt": 4.15,
+            "dy": 4.15,
+            "size": 9.3,
+            "text": "expanded by 180 basis points to 16.1 per"
+          },
+          {
+            "abs_pt": 4.15,
+            "dy": 4.15,
+            "size": 9.3,
+            "text": "confidence. We will write to you again a"
+          },
+          {
+            "abs_pt": 3.85,
+            "dy": 3.85,
+            "size": 9.3,
+            "text": "company's history. This was not the resu"
+          },
+          {
+            "abs_pt": 3.85,
+            "dy": 3.85,
+            "size": 9.3,
+            "text": "numbers and, as always, with an honest a"
+          },
+          {
+            "abs_pt": 3.45,
+            "dy": 3.45,
+            "size": 9.3,
+            "text": "but of four years of unglamorous work on"
+          },
+          {
+            "abs_pt": 3.45,
+            "dy": 3.45,
+            "size": 9.3,
+            "text": "wrong as well as what went right."
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 13.0,
-      "render": 13.0,
+      "render": 12.7,
       "ok": true
     },
     "25_invisible_text": {
@@ -254,5 +407,5 @@
   },
   "document": "annual-review-2col-uneven-columns",
   "source_file": "/scratch/work/p2w/corpus/annual-review-2col-uneven-columns.pdf",
-  "render_file": "/scratch/tmp/lo-one-w2daix29/annual-review-2col-uneven-columns.pdf"
+  "render_file": "/scratch/tmp/lo-one-_ixh3mpq/annual-review-2col-uneven-columns.pdf"
 }

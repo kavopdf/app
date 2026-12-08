@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/very-long-single-column-table.pdf",
-  "render": "/scratch/tmp/lo-one-6m0ryf1t/very-long-single-column-table.pdf",
+  "render": "/scratch/tmp/lo-one-u196hg8r/very-long-single-column-table.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "8f71d2d3e9039904",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -53,13 +53,62 @@
       "ok": true,
       "detail": {
         "med_dy": 0.3,
-        "worst_dy": 1.5,
+        "worst_dy": 3.5,
         "med_dx": 0.6,
         "bad_pages": [],
         "runs_matched": 513,
         "pages": [],
         "n_out": 0,
-        "out_runs": []
+        "out_runs": [
+          {
+            "abs_pt": 3.47,
+            "dy": -3.47,
+            "size": 6.4,
+            "text": "Attendance register, September 2026  \u00b7  "
+          },
+          {
+            "abs_pt": 3.47,
+            "dy": -3.47,
+            "size": 6.4,
+            "text": "Page 1 of 3"
+          },
+          {
+            "abs_pt": 3.47,
+            "dy": -3.47,
+            "size": 6.4,
+            "text": "Attendance register, September 2026  \u00b7  "
+          },
+          {
+            "abs_pt": 3.47,
+            "dy": -3.47,
+            "size": 6.4,
+            "text": "Page 2 of 3"
+          },
+          {
+            "abs_pt": 3.12,
+            "dy": -3.12,
+            "size": 6.8,
+            "text": "One row per employee per month. The tabl"
+          },
+          {
+            "abs_pt": 3.12,
+            "dy": -3.12,
+            "size": 6.8,
+            "text": "One row per employee per month. The tabl"
+          },
+          {
+            "abs_pt": 2.67,
+            "dy": -2.67,
+            "size": 6.4,
+            "text": "Attendance register, September 2026  \u00b7  "
+          },
+          {
+            "abs_pt": 2.67,
+            "dy": -2.67,
+            "size": 6.4,
+            "text": "Page 3 of 3"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -279,5 +328,5 @@
   },
   "document": "very-long-single-column-table",
   "source_file": "/scratch/work/p2w/corpus/very-long-single-column-table.pdf",
-  "render_file": "/scratch/tmp/lo-one-6m0ryf1t/very-long-single-column-table.pdf"
+  "render_file": "/scratch/tmp/lo-one-u196hg8r/very-long-single-column-table.pdf"
 }

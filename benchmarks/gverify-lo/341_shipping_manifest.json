@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/341_shipping_manifest.pdf",
-  "render": "/scratch/tmp/lo-one-ec9sbxv4/341_shipping_manifest.pdf",
+  "render": "/scratch/tmp/lo-one-sqhrj4ib/341_shipping_manifest.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "8f71d2d3e9039904",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -52,8 +52,8 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": 0.4,
-        "worst_dy": 0.4,
+        "med_dy": 1.5,
+        "worst_dy": 1.9,
         "med_dx": 0.4,
         "bad_pages": [],
         "runs_matched": 304,
@@ -279,5 +279,5 @@
   },
   "document": "341_shipping_manifest",
   "source_file": "/scratch/work/p2w/corpus/341_shipping_manifest.pdf",
-  "render_file": "/scratch/tmp/lo-one-ec9sbxv4/341_shipping_manifest.pdf"
+  "render_file": "/scratch/tmp/lo-one-sqhrj4ib/341_shipping_manifest.pdf"
 }

@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/29_dot_leaders_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-d9zmmj4q/29_dot_leaders_txtpos.pdf",
+  "render": "/scratch/tmp/lo-one-_4q9qear/29_dot_leaders_txtpos.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "8f71d2d3e9039904",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -52,8 +52,8 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 2.6,
+        "med_dy": -1.7,
+        "worst_dy": 2.9,
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 52,
@@ -254,5 +254,5 @@
   },
   "document": "29_dot_leaders_txtpos",
   "source_file": "/scratch/work/p2w/corpus/29_dot_leaders_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-d9zmmj4q/29_dot_leaders_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-_4q9qear/29_dot_leaders_txtpos.pdf"
 }
