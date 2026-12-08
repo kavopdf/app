@@ -1,52 +1,58 @@
-# P2W Watchdog - Run Report
+# Watchdog - run report
 
-**08 Dec 2026 · 06:10 IST**
+The pipeline is not moving on the one column it exists to move. The fix slot was held by a run that died
+without a single beacon, and no run had fired since to take it back. I freed it. Nothing else is stopped.
 
-> **1 stage(s) stopped: fix**
-fix is stopped on the attempt ledger, not on the slot. No class attempt has been recorded inside the 3 h window, while a fixer run holds the slot and is beaconing inside round.py's own stale window, and a patch was built, measured in Google and reverted shortly before this pass under a regression key that the attempt ledger does not count. The .txt column repaired 7 documents since yesterday's row; the .docx column is unchanged at 116 and Google clean is unchanged at 0.
-
-## Stages
-
+## The picture, from health.py
 
 | stage | state | progress | age |
-|:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 2.5 h |
-| matrix | done | 244 of 244 | 1.7 h |
-| classify | superseded |  | 0.6 h |
-| fix | **stopped** | 0 attempt(s) in 3 h | 0.7 h |
-| txt | moving | 233 clean, 11 failing | 2.4 h |
+|---|---|---|---|
+| measure-google | done | 244 of 244 | 2.1 h |
+| matrix | done | 244 of 244 | 3.1 h |
+| classify | moving | | 3.1 h |
+| fix | stopped | 0 attempt(s) in 3 h | 1.4 h |
+| txt | moving | 233 clean, 11 failing | 3.1 h |
 
-## Trend
+Corpus: 244 documents. Round phase, from round.py: fix.
 
-| | 2026-12-07 | 2026-12-08 | |
-|:--|--:|--:|:--|
-| .docx open | 116 | **116** | no change |
-| .txt failing | 18 | **11** | -7 |
-| Google measured | 53 | **53** | no change |
-| Google clean | 0 | **0** | no change |
+## What was stopped, and what I did
 
-## What this pass did
+The fix claim was written at 02:39 UTC and never beaconed once. The newest beat on disk is from the
+previous claim, four minutes before this one started, so the run announced nothing it did. Its record
+shows 0 attempts, 0 kept and no agents. round.py frees a claim only when a later run asks for it and finds
+it stale; no fixer run has fired since 02:39, so nothing was going to ask.
 
-* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
-* **A stage is stopped** - see BLOCKERS.md.
+I ran round.py --release-fixer --force. It released the slot after 0 attempts on the forced path.
+status.py then read IDLE, the slot free. health.py still prints fix as stopped, 0 attempt(s) in 3 h, and
+that is now honest rather than stale: it is the absence of output, not a held slot. The last attempt the
+fixer recorded today was a rung removal that the gate refused and the run reverted, so it moved nothing.
 
+## The trend, from progress.py
 
-## What moved
+2026-12-08 against 2026-12-07: docx open 116 -> 116, no change. txt failing 18 -> 11. google 53 -> 53, no
+change. google clean 0 -> 0, no change.
 
-The .txt column repaired 7 documents: 18 failing on the previous row, 11 now. The .docx column did not move - 116 open on both rows. Google measured is unchanged at 53 and Google clean unchanged at 0, so the Google half of the picture has not been re-measured since yesterday's restamp.
+docx open is flat at 116 for two rows, and the fixer's attempt count over the last 3 hours is 0. That pair
+of numbers is the signal: the .txt column repaired 7 documents today, and the .docx column - the one the
+whole pipeline is for - did not move while the slot that moves it sat dead.
 
-## The stopped stage, and what was done about it
+## Crons
 
-health.py --stalled names one stage: fix, 0 attempt(s) in 3 h. That is the attempt ledger, not the slot. The newest class attempt in the ledger is from yesterday evening; the fixer has since built a patch, measured it in Google, found the corpus worse, reverted it and committed the finding - recorded under a regression key, which the attempt ledger health.py reads does not count. So the stage is attempting and nothing is landing, which is what 0 attempts in 3 h says.
+No cron was recreated, deleted or paused. This watchdog has no cron tool, so a paused or zombie cron cannot
+be moved by automation: the list and runs steps did not run and are not claimed to have run. The calls I
+would have made are a list, then runs on the fixer and on its relay, read from the ids in HEALTH-BRIEF's
+table. I would not have deleted either of them. The two share one slot, and the relay takes a wedged fixer
+twenty minutes later - deleting one puts the silent-dead failure back. What is missing is a run that fires
+at all, and only the platform can answer that.
 
-The slot is live: status.py reads WORKING with a beacon inside round.py's stale window, so round.py --release-fixer --force was not run. round.py --phase prints fix, so round.py --reopen has nothing to reopen and was not run. Nothing was parked and no class was exhausted - no class was proved unwinnable this pass.
+## Decision
 
-STEP 5 was not taken. Nothing older than a day has gone with nothing moved: the .txt column moved 7 documents today and the fixer recorded attempts of both kinds inside the day. What would overturn it: .docx open still 116 on the next rows with .txt failing also flat and no attempt of either kind recorded, which would make the .docx column the suspect rather than the engine.
+The stall decision is not taken. Nothing older than a day has gone with nothing moved: the .txt column moved 7
+documents, an attempt was measured this morning, and measure-google and matrix are both done. What would
+overturn that is unchanged and has not fired - docx open 116 on the next two rows with txt failing also
+flat and no attempt of either kind recorded. One narrower thing is now one row closer: if the next fixer
+slot that does fire also ends with 0 attempts in the attempt ledger while its work sits only in the
+regression ledger, then health.py is reading the wrong ledger for that kind of attempt, and the repair is
+in the instrument, not in the engine.
 
-## Cron - this pass has no cron tool
-
-This watchdog has no cron tool, so the zombie and stale-next-fire branches did not run and are not claimed to have run. A paused or zombie cron cannot be moved by automation from here. That is a missing tool, not a decision for a person.
-
-The calls I would have made: cron(action="list"), then cron(action="runs") for the fixer at fifty past the hour and for its relay at ten past, before touching either. The pair shares one slot by design, and deleting one of them puts the silent-dead failure back.
-
-No cron was recreated, deleted or paused this pass, so HEALTH-BRIEF's table still holds its ids.
+Recorded in BLOCKERS.md with the evidence and the overturn condition.

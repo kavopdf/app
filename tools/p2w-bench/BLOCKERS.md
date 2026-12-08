@@ -2323,3 +2323,64 @@ claims to generate.
 
 `classify` is the classifier cron's stage: `benchmarks/DEFECT-CLASSES-GOOGLE.md` was committed before
 the results it summarises, and this cron does not classify.
+
+## 08 Dec 03:36 UTC, watchdog - the fix slot was held by a dead run and nothing was going to free it
+
+**What was stopped.** `health.py` at 03:34 UTC read `fix` **stopped**, 0 attempt(s) in 3 h, age 1.4 h, with
+the reason "a run is still marked running but has not beaconed for 56 min". The evidence behind that row,
+read from the files rather than the row:
+
+    ROUND.json  fixer_started        2026-12-08 02:39:31 UTC   (57 min old at the release)
+                fixer_last_beat      2026-12-08 02:35:26 UTC   (61 min old - older than the claim itself)
+                fixer_doing          corpus-slice: 30 of 131 converted
+                fixer_engine_at_claim 9bd8886f
+    RUN.json    started 08:03 IST, ended null, attempts 0, kept 0, agents []
+
+So the claim was written at 02:39 and never beaconed once: the beat on disk is from the previous claim, four
+minutes *before* this one started. `round.py` sets `CLAIM_STALE_MIN["fixer"] = 45`, so the slot was 16 minutes
+past the window the pipeline itself waits for - but nothing frees a claim on a timer. A claim is freed when a
+later run calls `--claim-fixer` and finds it stale, and no fixer run has fired since 02:39.
+
+**What I did.** STEP 4 D, the no-cron lever:
+
+    python3 tools/p2w-bench/round.py --release-fixer --force
+      -> "fixer: releasing after 57 minute(s) with 0 attempt(s), FORCED past 279 pending item(s)"
+      -> "fixer released (forced)"
+
+`status.py --json` immediately after: verdict `IDLE`, "no fixer claim - the slot is free". `TIMELINE.jsonl`
+carries the release at 09:06:58 IST and `killed - dead claim cleared by a force release`. Nothing was
+sacrificed: the dead run held 0 attempts and 0 agents.
+
+**What `health.py` reads now, and why that is honest.** `fix` still prints **stopped**, 0 attempt(s) in 3 h.
+That is not the claim any more - the slot is free. It is the absence of output: the last thing the fixer put
+in `ATTEMPTS.json` today is row1 salary-slip attempt 3, a rung removal measured on the full corpus - 36 better,
+16 newly clean, but 15 worse (itr +22.71) - which the gate refused and the run reverted. A reverted attempt
+moves nothing, so the row is right.
+
+**The trend row, and the number beside it.** 2026-12-08: docx open 116, txt failing 11, google 53, google
+clean 0. Against 2026-12-07: docx open 116 -> 116 no change, txt failing 18 -> 11, google 53 -> 53 no change,
+google clean 0 -> 0 no change. **docx open is flat at 116 for two rows and the fixer's attempt count for the
+last three hours is 0.** The .txt column moved seven documents, so the day was not flat on every axis, but the
+column the whole pipeline exists to move did not move.
+
+**No cron was recreated, deleted or paused.** This watchdog has no `cron` tool, so a paused or zombie cron
+cannot be moved by automation: STEP 3 and STEP 4 A/B did not run and are not claimed to have run. The calls I
+would have made, in this order, read from HEALTH-BRIEF's table:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")     # :50 fixer
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")     # :10 relay
+
+I would not have deleted either fixer on this evidence. The :50/:10 pair shares one slot through
+`--claim-fixer`, so a wedged :50 run is not a stop - the :10 relay takes it twenty minutes later. What is
+missing here is not a cron to delete but a run to fire: between 02:39 and this pass no fixer run claimed the
+slot at all, which is a scheduling question only `cron(action="list")` can answer. Deleting one of the pair
+would put the silent-dead failure back.
+
+**STEP 5 was not taken, and what would overturn that.** The .txt column moved seven documents today, an
+attempt was recorded and measured this morning, and measure-google and matrix are both done - so nothing older
+than a day has gone with nothing moved. The overturn condition the previous pass wrote still stands and has not
+fired: docx open 116 on the next two rows with txt failing also flat and no attempt of either kind recorded.
+One narrower thing to watch, and it is now one row closer: if the next fixer slot that *does* fire also ends
+with 0 attempts in `ATTEMPTS.json` while its work sits only in the regression ledger, then `health.py`'s fix
+row is reading the wrong ledger for that kind of attempt, and the repair is in the instrument.
