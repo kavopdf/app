@@ -115,6 +115,27 @@ def cmd_status(d):
 
 
 def cmd_attempt(d, key):
+    # THE GATE IS ENFORCED HERE TOO, BECAUSE THIS IS THE RECORDER THE RUNS ACTUALLY USE.
+    #
+    # attempt.py refuses a name that is not in the queue, but a regression row is recorded through
+    # THIS tool instead - attempt.py rejects an id that is not a class in DEFECT-CLASSES.md - so the
+    # gate was never consulted for the rows that matter most. Measured 08 Dec: 62 of the 63 rows the
+    # gate was waiting on had zero attempts, while runs spent their whole slot on regression rows that
+    # were not in the gate at all (salary-slip 2, price-list 5). The gate could not clear because
+    # nothing it was waiting for was ever attempted, and no rule in a brief changes that.
+    try:
+        import snapshot as _snap
+        _ss = _snap.status()
+        if _ss.get("available") and _ss.get("open"):
+            _frozen = set(_ss.get("open_ids") or [])
+            if key not in _frozen:
+                print("  refused: PENDING FIRST - %r is not one of the %d rows the gate is waiting on."
+                      % (key, _ss["open"]))
+                print("           Run pending.py and take its first row; a row outside the gate is")
+                print("           deferred until the gate is clear, by the rule this pipeline runs on.")
+                return 3
+    except Exception:
+        pass
     e = d.setdefault(key, {'attempts': 0, 'state': 'open'})
     if e.get('state') == 'skipped':
         print("  %s is SKIPPED. Reset it first with --reset if you mean to try again." % key)
