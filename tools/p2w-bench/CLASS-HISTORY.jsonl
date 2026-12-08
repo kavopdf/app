@@ -533,3 +533,6 @@
 {"at": "2026-12-08 17:47", "attempt": 1, "class": "33_sans_nondefault_body", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-08 17:48", "attempt": 1, "class": "10_stamp_as_image", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-08 19:04", "attempt": 3, "class": "35_four_typefaces_one_page", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-08 20:12", "attempt": 2, "class": "00_page_count", "outcome": "error", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-08 20:13", "attempt": 3, "class": "00_page_count", "outcome": "error", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-08 20:13", "attempt": 4, "class": "00_page_count", "outcome": "error", "requeues": 0, "round": 1, "status": "OPEN"}
