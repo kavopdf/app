@@ -2266,3 +2266,54 @@ Two of the three were not wrong hypotheses - they were patches that could not ch
 did not check the constants before writing them. The lesson is narrower and more useful than the last
 one this file wrote: **before patching an expression, print both sides of it.** `LINE_FACTOR` and
 `AUTO_LINE_EM` being equal is a one-command check that would have saved two builds.
+
+## The branch, traced to the line: `pageFits` -> `spendGaps` -> `gapCapTw` -> `anchorBox`
+
+The pinning path was not the one. Run with `-Dp2w.debugPin` under both modes and **no `PIN` line is
+printed at all**, so `p.pinned` is never set on this document and `pinnedBoxes()` never runs.
+
+The text boxes come from the other `anchorBox` call sites, and the chain is:
+
+```
+:3320   if (ctx.positioned && !anyRotated) { for (Box b : p.boxes) anchorBox(...); return; }
+:3786   if (!ctx.inColumn && extra * TWIPS_PER_PT > gapCapTw(ctx) && !inFootBand(ctx, first.y)) {
+            ctx.positioned = true;  for (Box ab : cols) anchorBox(...);  return;  }
+:513    private static int gapCapTw(Ctx ctx) { return ctx.spendGaps ? GAP_CAP_SPEND_TW : GAP_CAP_TW; }
+:1304   ctx.spendGaps = pageFits(page, ph);
+```
+
+**So: `auto` changes the flow, `pageFits(page, ph)` answers differently, `ctx.spendGaps` flips,
+`gapCapTw` switches between two constants, the header's and footer's gaps now exceed the cap, and the
+rule "a gap wider than the flow may spend is not a gap, it is a position" routes both lines into
+`anchorBox` - which writes them as `wps:txbx`.**
+
+The engine's own comment at `:520` says exactly why that is bad: "Google Docs does not read the text of
+a floating drawing. A `wps:txbx` inside a `wp:anchor` with `behindDoc` comes back from Drive as pixels
+with no text layer, so every character in it is missing from the export." That is the `04_chars_missing`
+class, and it is the same construct the flag trips over here.
+
+## What the next run should do, and it is now a real question with a name
+
+The flag is not wrong about the page count. It changes `pageFits`, which is a *budget* decision, and the
+budget then decides a *construct* decision. The fix is to make `spendGaps` and `gapCapTw` not the thing
+that decides whether a line becomes a text box: a gap too large for the flow should still be a position,
+but written as a flowed paragraph with a large `w:before`, not as an anchored text box that Google
+cannot read.
+
+That is a real design question and it is one function away - and it is the first time this file has been
+able to say which function.
+
+## Final state of this class
+
+```
+the lever        -Dp2w.lineRule=auto
+its value        23 of 34 refused documents improve in Google, 0 worse, 0 of 4 passing broken
+its cost         header and footer lines become wps:txbx on newsletter-3col-header-footer
+the chain        pageFits -> spendGaps -> gapCapTw -> anchorBox -> anchorShape -> wps:txbx
+why it matters   Google rasterises wps:txbx; the engine's own comment says so
+default          unchanged
+```
+
+Four traces, three patches built and reverted (two of them no-ops because `LINE_FACTOR` and
+`AUTO_LINE_EM` are both 1.15), and one complete chain from the flag to the construct. The class is not
+fixed, the flag cannot land, and the next step has a name for the first time.
