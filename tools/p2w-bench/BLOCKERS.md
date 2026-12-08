@@ -2437,3 +2437,51 @@ the next pass does not re-derive it.
 **What would overturn this pass.** `health.py --stalled` exiting non-zero; the 06:30 claim still beating
 nothing when it reaches the window; or a further row with docx open at 116, txt failing flat, and 0 attempts
 of either kind - at which point the fixer's zero is a stall older than a day and STEP 5 is owed.
+
+## 08 Dec 18:05 IST, watchdog - nothing stopped; the relay is rebuilding the corpus and has gone quiet mid-step
+
+**The five rows.** `health.py` and `health.py --stalled` (exit 0, "nothing is stopped") read
+`measure-google` moving 182 of 244 at 0.4 h, `matrix` done 244 of 244 at 2.4 h, `classify` waiting at 0.2 h,
+`fix` moving with 9 attempt(s) in 3 h at 0.3 h, `txt` moving 233 clean / 11 failing at 2.8 h. No stage is
+stopped, so STEP 4 C (`--reopen`) does not apply - `round.py --phase` is `fix`, not done - and no slot needed
+freeing.
+
+**The trend, and I had to repair today's row before reading it.** `progress.py` refused to append (today
+already had a row) and warned that the stored row disagreed with the live tables: google stored 54 against
+live 75, google clean stored 0 against live 6. `progress.py --amend` rewrote today's row and named what it
+used to say; no past row was touched. After the amend, `2026-12-07 -> 2026-12-08`: docx open 116 -> 116 **no
+change**, txt failing 18 -> 11 (-7), google 53 -> 75 (+22), google clean 0 -> 6 (+6). The column the pipeline
+exists to move is flat for a second row with 9 attempt(s) in 3 h beside it - but the .txt moved seven
+documents and the Google count moved twenty-two, so this is not the "nothing moved" condition STEP 5 needs.
+
+**One number that went backwards, and why.** The 06:36 UTC pass read `measure-google` at 191 of 244; this pass
+reads 182 of 244. That is not loss of work: `matrix` reports only 0 of 244 results carry the engine in the
+tree, so every result not on the current engine is being re-measured by `gverify.py --lo-stale`, and the
+rebuild clears the cached count as it goes. Recorded so the next pass does not read 182 as a regression.
+
+**The fix slot: claimed, alive, silent nine minutes, and I did not touch it.** `status.py` at this pass:
+verdict SILENT, claim 9 min old, last beacon 9 min ago, doing "relay: rebuilding the corpus on the HEAD engine
+so the tree and the cache agree" for 17 min, 1 attempt, 0 kept. `ROUND.json` carries `fixer_engine_at_claim
+7fe79a039` and a claim 17 minutes old. This is the :10 relay, not the :50 fixer, and it is inside one long
+step it did not announce. The pair shares one slot through `--claim-fixer` by design, so the next :50 fixer
+takes it if this one wedges - deleting or force-releasing either on a nine-minute silence would put the
+silent-dead failure back. **No lever pulled.** STEP 4 D (`round.py --release-fixer --force`) is for a slot
+held by a dead run; nine minutes is not dead.
+
+**No cron tool - stated plainly, as the brief requires.** This watchdog has no cron tool, so a paused or
+zombie cron cannot be moved by automation: STEP 3 and STEP 4 A/B did not run and are not claimed to have run.
+The calls I would have made, read from HEALTH-BRIEF's table:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")     # :50 fixer
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")     # :10 relay
+
+On this evidence I would have made neither call: no stage is stopped, no run is over an hour old, and the
+slot is claimed and beating.
+
+**STEP 5 is not owed this pass, and what would make it owed.** Nothing older than a day has gone with nothing
+moved: `measure-google`, `fix` and `txt` all carry ages under 3 h, an attempt was recorded and measured today,
+and the .txt column moved seven documents. The overturn condition the previous pass wrote has not fired. It
+becomes owed if a further row shows docx open 116 with txt failing flat and no attempt of either kind in
+`ATTEMPTS.json`, or if the round reaches 0 open classes while documents still fail (then `--reopen`, which
+refuses when nothing is failing).
