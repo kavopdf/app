@@ -1839,3 +1839,40 @@ question about `041122` gaining 181 paragraphs.
 Both anomalies point at one thing: **`LINE_MODE` reaches further than `spacing()`.** Until that is
 traced, the flag is a measured improvement that cannot land, and this file should not be read as
 recommending it be switched on.
+
+## Confirmed: the flag really does add two drawings
+
+The gate's refusal was checked against the engine rather than taken on trust. Same document, same
+source PDF, two builds:
+
+```
+EXACT (reverted engine)   pages=1   paragraphs=79   w:drawing=6   wp:anchor=6
+AUTO                      pages=1   paragraphs=79   w:drawing=8   wp:anchor=8
+```
+
+Same page count, same paragraph count, **two more drawings and two more anchors.** The mark's 6 is
+the exact build's 6, so the mark is not stale and the gate was reading the change correctly.
+
+That settles it: the flag's effect is not confined to `w:spacing`. On this document it duplicates two
+anchored drawings, which is content the source does not have twice. A page-count gain does not pay
+for that, and the gate is right to refuse.
+
+## Where the flag stands, final for this session
+
+```
+page count in Google    23 of 34 refused documents improve, 0 worse, 0 of 4 passing broken
+structure               2 extra drawings and 2 extra anchors on newsletter-3col-header-footer
+default                 NOT changed; the change was made, built, measured and reverted
+```
+
+The flag is a measured, substantial improvement that **cannot land as it is**, because a spacing mode
+that creates drawings is doing something a spacing mode should not do. `spacing()` is called from four
+places and none of them emits a drawing, so the flag is being read somewhere else - or a page that
+fits differently takes a different branch in the writer and that branch draws.
+
+**The next run's question, precisely:** build `newsletter-3col-header-footer` with and without
+`-Dp2w.lineRule=auto` and diff the two `.docx` files. The two extra `<w:drawing>` blocks will say
+which code path made them, and that path is the last thing between this flag and the corpus.
+
+This is the right place to stop measuring. The lever is found, measured at 23 of 34, and blocked by
+one reproducible structural defect that a diff will name.
