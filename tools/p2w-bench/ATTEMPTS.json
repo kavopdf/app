@@ -137,6 +137,13 @@
     "outcome": "reverted",
     "reason": "rung off on hRule=atLeast rows: this document 5.90 -> 0.00 (CLEAN) in the whole-corpus build; the corpus was 38 better / 11 worse so the patch was refused and kept on branch fixer/rung-atleast-08dec. ",
     "total": 1
+   },
+   {
+    "at": "2026-12-08 23:01",
+    "engine": "cf218caa9b1a5164",
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "attempt 5/5: the scoping gate attempt 4 proved was missing - pay the rung shortfall only where the page's own table bottom asks for it, capped by the shortfall. Measured on the 9 documents the unscoped patch moved (10,41,365,marksheet,14,71,03,406,07): every value IDENTICAL to HEAD, 10_stamp_as_image still 5.90 - the gate fires on zero documents. Cause: DocxWriter:7946 sets t.bottom to the last row's BASELINE, one pitch above the box bottom, so t.bottom-writtenBottom is always negative and the cap is always 0. Next run must discriminate on rowEdge[], not t.bottom. Attempts exhausted; row now skipped."
    }
   ],
   "last": null,
@@ -1337,7 +1344,7 @@
   ]
  },
  "regression:eq-display-02": {
-  "attempts": 3,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-08 20:02",
@@ -1352,6 +1359,21 @@
     "moved": 0,
     "outcome": "reverted",
     "reason": "attempt 2: keep the fold and carry the raise on the run (Glyph.raisePt / Run.raisePt, raise in the runsOf key, <w:position> in runXml). eq-display-02 9.45->9.36, eq-inline-01 6.16->6.18, eq-mixed-06 8.25->8.31, journal 6.31->6.34. Nothing moved: the fold loses the exponent in x as well as y and w:position raises a baseline without placing a run. Parked on the same branch."
+   },
+   {
+    "at": "2026-12-08 22:57",
+    "best_drop": 29.0,
+    "engine": "4aa94e96eca2c907",
+    "moved": 6,
+    "outcome": "kept",
+    "reason": "attempt 4: KEPT AND COMMITTED 9f1027b9c. Where the page drew NO rule and its own row pitch is below the 1.25x type floor, the measured pitch is the floor. The floor exists so a RULED row's text never crosses its rule; an unruled display-equation table has no rule to cross and the page draws its rows closer than its type on purpose. eq-display-02 9.45->2.35 (15 Nov baseline 4.35), eq-fraction-03 31.75->2.75, 374_org_chart 8.84->5.82, price-list-2col 6.67->2.50, eq-matrix-05 25.94->23.67, newsletter-3col 0.33->0.05. Full corpus 244 converted / 243 scored: 6 better, 0 worse. regress.py --check PASS both formats. Google: not measured."
+   },
+   {
+    "at": "2026-12-08 23:04",
+    "engine": "555ae96b6a15e835",
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "attempt 5: HARDENING the landed rule with `rowParts == 1`, so an unruled table with a WRAPPED cell could not take the measured pitch (the predicted failure mode). REFUTED - the guard excludes exactly the rows the rule exists for: eq-display-02 2.35 -> 17.58 (worse than HEAD's 9.45), eq-fraction-03 2.75 -> 24.41, eq-matrix-05 23.67 -> 25.44, newsletter-3col 0.05 -> 0.33. The display-equation rows are NOT single-part rows. Reverted; engine back to cf218caa9b1a5164 and eq-display-02 re-measured at 2.35. The wrapped-cell risk the guard was meant to cover is not reachable through rowParts."
    }
   ],
   "last_attempt": "2026-12-08T14:40Z",
