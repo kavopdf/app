@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-07T19:25:11",
- "engine": "9bd8886f",
+ "ran_at": "2026-12-08T06:10:48",
+ "engine": "1893242da+387d586090",
  "layers": {
   "ground_truth": {
    "status": "not-run",
@@ -22,17 +22,518 @@
   "status": "compared",
   "baseline_docs": 243,
   "current_docs": 243,
-  "regressions": [],
-  "improvements": [],
-  "within_noise": [],
+  "regressions": [
+   {
+    "document": "price-list-2col-dense-right-aligned",
+    "was": 5.34,
+    "now": 27.89,
+    "delta": 22.55
+   },
+   {
+    "document": "Prakashan_Print_Fidelity_Handbook",
+    "was": 85.4,
+    "now": 98.19,
+    "delta": 12.79
+   }
+  ],
+  "improvements": [
+   {
+    "document": "script-tamil-01",
+    "was": 91.86,
+    "now": 4.04,
+    "delta": -87.82
+   },
+   {
+    "document": "legal-indian-court-03",
+    "was": 87.01,
+    "now": 0.01,
+    "delta": -87.0
+   },
+   {
+    "document": "350_question_paper",
+    "was": 83.39,
+    "now": 0.11,
+    "delta": -83.28
+   },
+   {
+    "document": "24_address_block_indents_txtpos",
+    "was": 82.48,
+    "now": 0.0,
+    "delta": -82.48
+   },
+   {
+    "document": "eq-integral-04",
+    "was": 91.42,
+    "now": 10.52,
+    "delta": -80.9
+   },
+   {
+    "document": "product-catalogue-code-left-price-right",
+    "was": 79.06,
+    "now": 0.47,
+    "delta": -78.59
+   },
+   {
+    "document": "78_mixed_english_devanagari_line",
+    "was": 79.93,
+    "now": 1.73,
+    "delta": -78.2
+   },
+   {
+    "document": "310_court_judgment",
+    "was": 78.4,
+    "now": 0.85,
+    "delta": -77.55
+   },
+   {
+    "document": "eq-mixed-06",
+    "was": 83.97,
+    "now": 8.25,
+    "delta": -75.72
+   },
+   {
+    "document": "table-of-contents-dot-leaders",
+    "was": 77.15,
+    "now": 4.97,
+    "delta": -72.18
+   },
+   {
+    "document": "itr-computation-with-slab-table",
+    "was": 89.24,
+    "now": 17.16,
+    "delta": -72.08
+   },
+   {
+    "document": "57_centred_title_page_left_body_pages",
+    "was": 70.86,
+    "now": 0.0,
+    "delta": -70.86
+   },
+   {
+    "document": "21_form_labels_x60_values_x300_txtpos",
+    "was": 69.51,
+    "now": 0.0,
+    "delta": -69.51
+   },
+   {
+    "document": "bank-statement-horizontal-rules-only",
+    "was": 67.13,
+    "now": 0.1,
+    "delta": -67.03
+   },
+   {
+    "document": "316_contract_with_schedules",
+    "was": 66.96,
+    "now": 0.26,
+    "delta": -66.7
+   },
+   {
+    "document": "legal-pleading-us-02",
+    "was": 66.59,
+    "now": 0.04,
+    "delta": -66.55
+   },
+   {
+    "document": "journal-2col-with-footnotes",
+    "was": 72.29,
+    "now": 6.31,
+    "delta": -65.98
+   },
+   {
+    "document": "report-2col-table-spanning-both-columns",
+    "was": 63.06,
+    "now": 1.18,
+    "delta": -61.88
+   },
+   {
+    "document": "67_two_col_with_sidebar",
+    "was": 60.65,
+    "now": 0.8,
+    "delta": -59.85
+   },
+   {
+    "document": "321_auditors_report",
+    "was": 59.09,
+    "now": 0.37,
+    "delta": -58.72
+   },
+   {
+    "document": "20_numbered_list_separate_column_txtpos",
+    "was": 57.74,
+    "now": 0.02,
+    "delta": -57.72
+   },
+   {
+    "document": "legal-pleading-us-01",
+    "was": 55.76,
+    "now": 0.0,
+    "delta": -55.76
+   },
+   {
+    "document": "eq-fraction-03",
+    "was": 86.21,
+    "now": 31.83,
+    "delta": -54.38
+   },
+   {
+    "document": "34_monospace_document",
+    "was": 54.72,
+    "now": 0.93,
+    "delta": -53.79
+   },
+   {
+    "document": "very-long-single-column-table",
+    "was": 52.86,
+    "now": 2.36,
+    "delta": -50.5
+   },
+   {
+    "document": "academic-paper-ieee-2col-abstract",
+    "was": 55.12,
+    "now": 5.92,
+    "delta": -49.2
+   },
+   {
+    "document": "77_arabic_rtl_document",
+    "was": 60.75,
+    "now": 11.57,
+    "delta": -49.18
+   },
+   {
+    "document": "18_centred_heading_left_body_txtpos",
+    "was": 42.7,
+    "now": 0.0,
+    "delta": -42.7
+   },
+   {
+    "document": "question-paper-marks-right-margin",
+    "was": 42.08,
+    "now": 0.62,
+    "delta": -41.46
+   },
+   {
+    "document": "30_mixed_font_sizes_one_baseline_txtpos",
+    "was": 40.67,
+    "now": 0.0,
+    "delta": -40.67
+   },
+   {
+    "document": "boq-horizontal-rules-only",
+    "was": 40.03,
+    "now": 0.13,
+    "delta": -39.9
+   },
+   {
+    "document": "checkbox-ticked-06",
+    "was": 39.98,
+    "now": 1.02,
+    "delta": -38.96
+   },
+   {
+    "document": "313_power_of_attorney",
+    "was": 37.88,
+    "now": 0.11,
+    "delta": -37.77
+   },
+   {
+    "document": "23_timetable_grid_txtpos",
+    "was": 42.46,
+    "now": 5.58,
+    "delta": -36.88
+   },
+   {
+    "document": "39_small_caps_letter_spacing",
+    "was": 36.86,
+    "now": 0.7,
+    "delta": -36.16
+   },
+   {
+    "document": "27_two_column_left_short_txtpos",
+    "was": 37.17,
+    "now": 1.62,
+    "delta": -35.55
+   },
+   {
+    "document": "61_two_col_abstract_spanning",
+    "was": 32.01,
+    "now": 2.01,
+    "delta": -30.0
+   },
+   {
+    "document": "46_chart_coloured_labels_body_text",
+    "was": 27.63,
+    "now": 0.01,
+    "delta": -27.62
+   },
+   {
+    "document": "64_newspaper_uneven_columns_ad_boxes",
+    "was": 28.38,
+    "now": 3.0,
+    "delta": -25.38
+   },
+   {
+    "document": "admission-form-labels-left-boxes-right",
+    "was": 24.37,
+    "now": 0.21,
+    "delta": -24.16
+   },
+   {
+    "document": "25_signature_block_underscores_txtpos",
+    "was": 22.61,
+    "now": 0.03,
+    "delta": -22.58
+   },
+   {
+    "document": "newspaper-2col-fullwidth-headline",
+    "was": 21.21,
+    "now": 0.42,
+    "delta": -20.79
+   },
+   {
+    "document": "brochure-3col-with-sidebar-box",
+    "was": 21.24,
+    "now": 2.45,
+    "delta": -18.79
+   },
+   {
+    "document": "annual-review-2col-uneven-columns",
+    "was": 21.45,
+    "now": 3.0,
+    "delta": -18.45
+   },
+   {
+    "document": "55_sidebar_box_beside_body",
+    "was": 17.48,
+    "now": 0.0,
+    "delta": -17.48
+   },
+   {
+    "document": "394_map_with_legend",
+    "was": 15.87,
+    "now": 0.0,
+    "delta": -15.87
+   },
+   {
+    "document": "53_single_space_body_15_headings",
+    "was": 14.45,
+    "now": 0.0,
+    "delta": -14.45
+   },
+   {
+    "document": "315_gazette_notification",
+    "was": 15.24,
+    "now": 1.91,
+    "delta": -13.33
+   },
+   {
+    "document": "12_stamp_across_page_break",
+    "was": 12.92,
+    "now": 0.04,
+    "delta": -12.88
+   },
+   {
+    "document": "43_red_stamp_over_black_text",
+    "was": 11.74,
+    "now": 0.0,
+    "delta": -11.74
+   },
+   {
+    "document": "31_times_body_arial_headings",
+    "was": 12.71,
+    "now": 1.04,
+    "delta": -11.67
+   },
+   {
+    "document": "checkbox-mixed-07",
+    "was": 11.55,
+    "now": 0.0,
+    "delta": -11.55
+   },
+   {
+    "document": "382_architecture_diagram",
+    "was": 9.88,
+    "now": 0.0,
+    "delta": -9.88
+   },
+   {
+    "document": "32_serif_nondefault_body",
+    "was": 8.98,
+    "now": 0.0,
+    "delta": -8.98
+   },
+   {
+    "document": "70_magazine_drop_cap_photo_caption",
+    "was": 9.66,
+    "now": 1.16,
+    "delta": -8.5
+   },
+   {
+    "document": "47_grey_body_black_headings",
+    "was": 8.01,
+    "now": 0.0,
+    "delta": -8.01
+   }
+  ],
+  "within_noise": [
+   {
+    "document": "gst-invoice-3line-items",
+    "was": 7.69,
+    "now": 1.12,
+    "delta": -6.57
+   },
+   {
+    "document": "newsletter-3col-header-footer",
+    "was": 6.84,
+    "now": 0.33,
+    "delta": -6.51
+   },
+   {
+    "document": "302_radiology_report",
+    "was": 7.44,
+    "now": 1.36,
+    "delta": -6.08
+   },
+   {
+    "document": "63_three_column_brochure",
+    "was": 5.49,
+    "now": 0.0,
+    "delta": -5.49
+   },
+   {
+    "document": "361_product_catalogue_grid",
+    "was": 5.12,
+    "now": 0.0,
+    "delta": -5.12
+   },
+   {
+    "document": "62_two_col_newsletter_pull_quote",
+    "was": 4.97,
+    "now": 0.0,
+    "delta": -4.97
+   },
+   {
+    "document": "330_cad_drawing_sheet",
+    "was": 12.24,
+    "now": 7.63,
+    "delta": -4.61
+   },
+   {
+    "document": "54_two_column_body_full_width_header_footer",
+    "was": 3.96,
+    "now": 0.0,
+    "delta": -3.96
+   },
+   {
+    "document": "363_warranty_card",
+    "was": 16.97,
+    "now": 13.29,
+    "delta": -3.68
+   },
+   {
+    "document": "371_experience_certificate",
+    "was": 2.65,
+    "now": 0.0,
+    "delta": -2.65
+   },
+   {
+    "document": "352_certificate_ornate_border",
+    "was": 4.88,
+    "now": 3.0,
+    "delta": -1.88
+   },
+   {
+    "document": "374_org_chart",
+    "was": 7.15,
+    "now": 8.84,
+    "delta": 1.69
+   },
+   {
+    "document": "320_balance_sheet_statutory",
+    "was": 1.65,
+    "now": 0.0,
+    "delta": -1.65
+   },
+   {
+    "document": "341_shipping_manifest",
+    "was": 1.46,
+    "now": 0.0,
+    "delta": -1.46
+   },
+   {
+    "document": "07_stamp_over_table",
+    "was": 3.93,
+    "now": 2.66,
+    "delta": -1.27
+   },
+   {
+    "document": "301_lab_report_panel",
+    "was": 1.11,
+    "now": 0.02,
+    "delta": -1.09
+   },
+   {
+    "document": "312_affidavit_stamp_paper",
+    "was": 2.12,
+    "now": 1.07,
+    "delta": -1.05
+   },
+   {
+    "document": "Account_Opening_Form_Fillable_filled",
+    "was": 98.65,
+    "now": 97.62,
+    "delta": -1.03
+   },
+   {
+    "document": "351_omr_answer_sheet",
+    "was": 0.98,
+    "now": 0.01,
+    "delta": -0.97
+   },
+   {
+    "document": "gst-invoice-with-qr-code",
+    "was": 1.66,
+    "now": 0.86,
+    "delta": -0.8
+   },
+   {
+    "document": "343_air_waybill",
+    "was": 1.0,
+    "now": 0.23,
+    "delta": -0.77
+   },
+   {
+    "document": "49_coloured_background_block_paragraph",
+    "was": 0.73,
+    "now": 0.0,
+    "delta": -0.73
+   },
+   {
+    "document": "purchase-order",
+    "was": 1.62,
+    "now": 0.92,
+    "delta": -0.7
+   },
+   {
+    "document": "340_bill_of_lading",
+    "was": 0.69,
+    "now": 0.07,
+    "delta": -0.62
+   },
+   {
+    "document": "300_prescription_rx",
+    "was": 0.86,
+    "now": 0.35,
+    "delta": -0.51
+   }
+  ],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "OK: no regressions against baseline",
+ "verdict": "REGRESSION: 2 document(s) worse than baseline",
  "published_by": "tools/p2w-bench/rank.py",
  "publish_notes": [
   "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
-  "corpus stamp engine 08755fe5a1d35dd9 == tree 08755fe5a1d35dd9"
+  "corpus stamp engine b9590f6595cb44ad == tree b9590f6595cb44ad"
  ]
 }

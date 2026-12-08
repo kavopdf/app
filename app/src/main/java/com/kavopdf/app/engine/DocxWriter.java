@@ -741,61 +741,25 @@ public final class DocxWriter {
             // Measuring a page: the gap is given up exactly as the old guard gave it up once the
             // budget was spent, but no line is shortened and nothing is broken - the answer this
             // pass exists to produce is how tall the page really is.
-            // THE MEASURING PASS IS THE LEDGER, SO IT MUST CHARGE WHAT THE READER LAYS OUT.
-            //
-            // This charged `lineTw` - the hairline the engine writes under lineRule="exact" - so
-            // the page measured 13.15+0.55 = 13.70 pt a line while Google, which does not
-            // implement exact, laid 13.15+9.2 = 22.35 pt. Measured 08 Dec on
-            // 19_hanging_indent_txtpos: flowTw=12799 against budgetTw=16836 said the page fitted
-            // with 36 pt to spare while Google was 90 pt past the paper, so shaveToFit never ran
-            // and the footer broke the page. Charge max(lineTw, r*size) and the ledger is the
-            // reader's; what is WRITTEN is unchanged, so a page that really fits is byte-identical.
-            int chargeM = lineTw;
-            if (!"0".equals(System.getProperty("p2w.gmodel"))) {
-                int floorM = (int) Math.max(1L, Math.round(AUTO_LINE_EM * Math.max(4f, size) * TWIPS_PER_PT));
-                chargeM = Math.max(lineTw, floorM);
-            }
             int roomM = ctx.budgetTw - ctx.flowTw;
-            int gapM = Math.max(0, Math.min(beforeTw, roomM - chargeM));
-            ctx.flowTw += gapM + chargeM;
+            int gapM = Math.max(0, Math.min(beforeTw, roomM - lineTw));
+            ctx.flowTw += gapM + lineTw;
             return new int[]{gapM, lineTw};
         }
         if (ctx.budgetTw <= 0) {
             ctx.flowTw += beforeTw + lineTw;
             return new int[]{beforeTw, lineTw};
         }
-        // THE LEDGER MUST BE THE READER'S LEDGER, OR THE SHAVE BELOW CAN NEVER FIRE.
-        //
-        // The flow is charged `lineTw`, which is the HAIRLINE the engine writes, because
-        // lineRule="exact" makes LibreOffice lay exactly that. Google does not implement exact:
-        // it lays its own single line height and charges w:before on top. Measured 08 Dec on
-        // 19_hanging_indent_txtpos: the engine charged 13.15+0.65 = 13.80 pt a line while Google
-        // laid 13.15+11.5 = 24.65 pt, and the page's ledger read flowTw=16116 against
-        // budgetTw=16836 - 36 pt of room - while Google was 90 pt past the paper. The model said
-        // the page fitted, so shaveToFit never ran and the last block broke the page.
-        //
-        // Charging max(lineTw, r*size) makes the ledger the reader's. What is WRITTEN does not
-        // change - a page that already fits is byte-identical - so the only pages that move are
-        // the ones that are really over, and they move by having their own gaps shaved instead of
-        // overflowing onto a second sheet.
-        int chargeLine = lineTw;
-        if (!"0".equals(System.getProperty("p2w.gmodel"))) {
-            int floor = (int) Math.max(1L, Math.round(AUTO_LINE_EM * Math.max(4f, size) * TWIPS_PER_PT));
-            chargeLine = Math.max(lineTw, floor);
-            if (System.getProperty("p2w.debugFlow") != null && chargeLine != lineTw) {
-                System.err.println("GMODEL lineTw=" + lineTw + " charge=" + chargeLine + " size=" + size);
-            }
-        }
         int room = ctx.budgetTw - ctx.flowTw;
-        if (beforeTw + chargeLine <= room) {
-            ctx.flowTw += beforeTw + chargeLine;
+        if (beforeTw + lineTw <= room) {
+            ctx.flowTw += beforeTw + lineTw;
             return new int[]{beforeTw, lineTw};
         }
         // 1. the gap goes first.
-        int gap = Math.max(0, Math.min(beforeTw, room - chargeLine));
+        int gap = Math.max(0, Math.min(beforeTw, room - lineTw));
         room = ctx.budgetTw - ctx.flowTw - gap;
-        if (chargeLine <= room) {
-            ctx.flowTw += gap + chargeLine;
+        if (lineTw <= room) {
+            ctx.flowTw += gap + lineTw;
             return new int[]{gap, lineTw};
         }
         // 2. the box is shortened to what is left, down to the ascent but no further.
@@ -1477,33 +1441,13 @@ public final class DocxWriter {
             // render 10 pages, 300 renders 5. So the renderer needs more than 7.2 pt of slack on
             // a sheet the model calls full, and 15 pt is the first value that holds.
             int fitReserveTw = Integer.parseInt(System.getProperty("p2w.fitreserve", "96"));
-            // THE SHAVE MUST SEE THE READER'S TOTAL, NOT THE XML'S OWN SUM.
-            //
-            // This compared `writtenTw` - the sum of the w:before+w:line the file actually
-            // carries - against the budget. Under lineRule="exact" that sum is the hairline
-            // model, so a page Google lays 9 pt per line taller than the file says can read as
-            // comfortably under budget and the shave never runs. Measured 08 Dec on
-            // 19_hanging_indent_txtpos with the ledger corrected: flowTw=17020 against
-            // budgetTw=16836 - 184 twips over, exactly what Google overflowed by - while
-            // writtenTw read 12060, so nothing was shaved and the footer broke the page.
-            // `flowTw` is that corrected ledger; take whichever is larger.
-            // AND ONLY WHEN THE READER'S LEDGER SAYS THE PAGE IS GENUINELY OVER.
-            //
-            // The reserve exists so a renderer that needs slack does not break a page the model
-            // calls full. But shaving a page that FITS costs a lot: measured 08 Dec with the
-            // reserve-based trigger, 20_numbered_list_separate_column_txtpos went 0.02 -> 57.74
-            // on a page that was one page in and one page out either way. The ledger now knows
-            // the reader's charge, so the honest test is "is it actually over", and the reserve
-            // only applies to the written sum it was calibrated against.
-            int seenTw = Math.max(writtenTw, ctx.flowTw);
-            int seenLimit = (ctx.flowTw > pageBudgetTw) ? pageBudgetTw : pageBudgetTw - fitReserveTw;
-            if (seenTw > seenLimit
+            if (writtenTw > pageBudgetTw - fitReserveTw
                     && !"1".equals(System.getProperty("p2w.noshave"))) {
                 // Still over the paper after squeezing: the residue is the part of the flow the
                 // guard could not give up, because it had already spent every gap it was allowed
                 // to. Take it out of the page's own largest gaps instead of letting a renderer
                 // answer with a page break.
-                int over = seenTw - seenLimit;
+                int over = writtenTw - (pageBudgetTw - fitReserveTw);
                 int left = shaveToFit(pg, over);
                 writtenTw = spacingTw(pg);
                 if (System.getProperty("p2w.debugFlow") != null) {
