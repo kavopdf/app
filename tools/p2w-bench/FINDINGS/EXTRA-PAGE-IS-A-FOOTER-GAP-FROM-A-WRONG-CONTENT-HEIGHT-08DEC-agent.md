@@ -129,46 +129,45 @@ Both are the same underlying number. Splitting them is what makes the next measu
 for each refused document, compare the engine's gap against `footer_y - content_end` from the
 source, and the two mechanisms separate on that one ratio.
 
-## The 58 split into two mechanisms, measured
+## The 58 split into two mechanisms - FIRST ATTEMPT WAS WRONG, CORRECTED HERE
 
-For every refused document on the current engine, compare the engine's largest `w:before`
-against `(footer_y - content_end) * 20` taken from the source PDF - the gap the footer
-actually needs. 56 of 58 could be measured (two are multi-page sources and do not fit the
-one-page rule):
+The first pass took each document's largest `w:before` and compared it against
+`(last_text_y - second_last_text_y) * 20`. That produced a tidy table - 22 documents with a
+gap 100 to 486 pt too large, 34 within 20 pt - and it was wrong.
 
-```
-document                              engineTw  needTw  excessPt
-342_packing_list                          9828     106     486.1
-315_gazette_notification                 10164     474     484.5
-405_sheet_music_lyrics                    7268     108     358.0
-406_passport_mrz_page                     7367     340     351.4
-320_balance_sheet_statutory               7010     218     339.6
-300_prescription_rx                       7927    1390     326.9
-302_radiology_report                      7039    1230     290.4
-301_lab_report_panel                      6368     868     275.0
-05_round_company_seal_curved_text         6986    1574     270.6
-26_footnote_marker_bottom_note_txtpos     5329     586     237.2
-341_shipping_manifest                     3918      74     192.2
-312_affidavit_stamp_paper                 4213    1028     159.2
-330_cad_drawing_sheet                     2111     106     100.2
-13_stamp_non_english                      6506    5102      70.2
-```
-
-The split:
+`342_packing_list`, the worst case in that table at 486 pt, refutes it. The paragraph carrying
+`w:before="9828"` is **"For Shreeji Logistics Pvt Ltd"** - the signature block, not a page
+footer. Its numbers:
 
 ```
-gap too large  (>20 pt excess)   22 documents
-content tall   (<=20 pt excess)  34 documents
+"MADE IN INDIA"               y=264.7   <- content end before the block
+"For Shreeji Logistics..."    y=756.2   <- the block the gap belongs to
+engine's gap                  9828 tw = 491.4 pt
+264.7 + 491.4                = 756.1    <- correct to a tenth of a point
 ```
 
-So the class is two, and the numbers say which is which without another build:
+So the engine's gap is right on that document, and its second page is the content being laid
+taller - the other mechanism. The table had it in the wrong half.
 
-- **22 documents** carry a gap that is simply wrong - 100 to 486 pt too much. `33_sans` is in
-  this half and its correction is already proven: 5826 -> 1572 gives one page and an exact
-  footer position.
-- **34 documents** carry a gap within 20 pt of correct and overflow anyway. Their content is
-  laid taller than the source, which is the `flowTw` shortfall seen from the other side.
+The method's flaw: it assumed the last text block is the footer and that the largest gap
+belongs to it. Neither holds. A signature block can carry the largest gap, and the last block
+can be a line of that block.
 
-The next run should fix the 22 with the gap rule first, because it is proven and the change is
-arithmetic on a value the engine already computes. The 34 need the content model and should be
-bisected one document at a time - `340_bill_of_lading` is the worked example in this file.
+**Do not use that split.** The correct method is per-paragraph: take the paragraph that
+carries a large `w:before`, find its own text in the source, and compare the gap against
+`its_y - the_y_of_the_line_before_it`. That is what the worked example below does, and it is
+why `33_sans` and `340` were diagnosed correctly while the corpus-wide table was not.
+
+## The two mechanisms, stated properly
+
+1. **Gap too large for the renderer.** `33_sans_nondefault_body`: footer `w:before="5826"`,
+   content ends at 719.9 in Google, so the footer is laid at 1011.2 pt on an 842 pt sheet.
+   Corrected to 1572 twips it renders one page with the footer at y=798.5, exactly where the
+   source drew it. **Proven on the real renderer.**
+2. **Content laid taller.** `340_bill_of_lading` and `342_packing_list`: the gap is right to
+   within a few points and the page overflows anyway. This is the `flowTw` shortfall - the
+   engine's model of how tall the page is, not where the footer goes.
+
+Which documents are in which half is **not yet known**, and the next run has to measure it
+per paragraph. What is known is that both mechanisms end in the same number, and that fixing
+mechanism 1 is arithmetic the engine already has the inputs for.
