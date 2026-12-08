@@ -399,13 +399,24 @@ def compute():
             pass
         if st.get("verdict") != "IDLE":
             mins = st.get("beacon_age_min") or st.get("claim_age_min")
-            if isinstance(mins, (int, float)) and mins > _limit:
-                hung = round(mins)
+            if isinstance(mins, (int, float)):
+                if mins > _limit:
+                    hung = round(mins)
+                else:
+                    # A RUN INSIDE THE WINDOW IS WORKING, AND THIS ROW MUST NOT CALL IT STOPPED.
+                    # `state` was "stopped" whenever no attempt had been recorded in three hours, and a
+                    # run doing a corpus pass records no attempt for a long stretch: it is converting and
+                    # measuring, not attempting. Measured 08 Dec 07:10 IST - fixer_started 58.8 min old,
+                    # fixer_last_beat 19.7 min old, TIMELINE carrying "corpus-slice: 114 of 114" - and this
+                    # row printed "stopped 0 attempt(s) in 3 h". round.py documents the same trap: a run
+                    # doing a twenty-five minute ratchet looked exactly like one that had died. A live
+                    # beacon inside CLAIM_STALE_MIN is the evidence that it is working; attempts are not.
+                    alive = True
     except Exception:
         pass
     out["stages"]["fix"] = {
         "attempts_3h": recent, "age_h": round(_age(ATTEMPTS), 1),
-        "state": "stopped" if hung else ("moving" if recent else "stopped")}
+        "state": "stopped" if hung else ("moving" if (recent or alive) else "stopped")}
     if hung:
         # THE SLOT IS NOT "FREE" BECAUSE A RUN STOPPED SPEAKING - THAT IS A SECOND FACT, NOT THIS ONE.
         #
