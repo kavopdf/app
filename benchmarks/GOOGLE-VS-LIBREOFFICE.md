@@ -10,6 +10,7 @@ no longer matches the tree, the table describes an engine that has since moved. 
 contribute no row here, and the coverage figure is `gverify.py --report`'s, not one inferred from
 this file.
 
+
 Same source PDF, same instrument. Only the renderer differs.
 
     LibreOffice : 24 of 53 pass every check offered
