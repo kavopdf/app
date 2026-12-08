@@ -4,8 +4,9 @@
 
 ## What this table covers, and what it does not
 
-The corpus is 244 documents. On the engine in the tree, Google scores 53 of them and refuses 191 on
-page count, so the pair table below rests on those 53. A refused document is not a pass: the 191
+The corpus is 244 documents. On the engine this table was measured with, Google scores 53 of them and
+refuses 191 on page count, so the pair table below rests on those 53. That engine is named below; if it
+no longer matches the tree, the table describes an engine that has since moved. A refused document is not a pass: the 191
 contribute no row here, and the coverage figure is `gverify.py --report`'s, not one inferred from
 this file.
 
@@ -16,9 +17,14 @@ Same source PDF, same instrument. Only the renderer differs.
 
 ## Which engine each half was measured on
 
-    engine in the tree : 08755fe5a1d35dd9
-    Google on it       : 53 of 53 pairs
-    LibreOffice on it  : 53 of 53 pairs
+    measured on        : 08755fe5a1d35dd9
+    tree now           : e2e92d44fae74de4  <- MOVED: this table is stale, re-run --matrix
+    Google on the tree engine      : 0 of 53 pairs
+    LibreOffice on the tree engine : 0 of 53 pairs
+
+A pair whose two halves were measured on two engines is not a pair: the LibreOffice
+column describes the .docx an older engine wrote. Read a row as a construct Google
+drops only for the 0 pairs where both halves are on the engine above.
 
 ## Where they disagree
 
