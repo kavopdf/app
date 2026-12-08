@@ -6,25 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot || 30 Nov 03:29 | fixer | build-engine | started |
-| 04 Dec 17:54 | fixer | claim | fixer claimed the slot |
-| 04 Dec 18:17 | fixer | build-engine | started |
-| 04 Dec 18:18 | fixer | build-engine | engine built in 43s |
-| 04 Dec 18:20 | fixer | build-engine | started |
-| 04 Dec 18:21 | fixer | build-engine | engine built in 39s |
-| 04 Dec 18:27 | fixer | build-engine | started |
-| 04 Dec 18:27 | fixer | build-engine | engine built in 49s |
-| 04 Dec 18:30 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 04 Dec 18:33 | fixer | attempt | 60_text_column_right_edge -> reverted (0/? moved) |
-| 04 Dec 18:34 | fixer | attempt | 18_displacement -> reverted (0/? moved) |
-| 04 Dec 20:13 | fixer | attempt | 18_displacement -> kept (3/? moved) |
-| 04 Dec 21:59 | classifier | claim | classifier claimed the slot |
-| 04 Dec 22:34 | classifier | build-engine | started |
-| 04 Dec 22:34 | classifier | build-engine | engine unchanged, compile skipped |
-| 04 Dec 22:37 | classifier | build-engine | started |
-| 04 Dec 22:37 | classifier | build-engine | engine unchanged, compile skipped |
-| 04 Dec 22:38 | classifier | build-engine | started |
-| 04 Dec 22:38 | classifier | build-engine | engine built in 38s |
-| 04 Dec 22:42 | classifier | build-engine | started |
 | 04 Dec 22:42 | classifier | build-engine | engine built in 36s |
 | 04 Dec 22:46 | classifier | attempt | 18_displacement -> lead (0/? moved) |
 | 04 Dec 22:59 | fixer | claim | fixer claimed the slot |
@@ -404,5 +385,24 @@
 | 08 Dec 00:52 | fixer | build-engine | engine unchanged, compile skipped |
 | 08 Dec 06:15 | baseline | claim | baseline claimed the slot |
 | 08 Dec 06:15 | baseline | stale-claim | baseline slot was stale (61 min) - the previous run ended without releasing it |
-| 08 Dec 08:14 | baseline | claim | baseline claimed the slot |
-| 08 Dec 08:14 | baseline | stale-claim | baseline slot was stale (58 min) - the previous run ended without releasing it |
+| 08 Dec 08:09 | fixer | claim | fixer claimed the slot |
+| 08 Dec 08:17 | fixer | build-engine | started |
+| 08 Dec 08:18 | fixer | build-engine | engine built in 39s |
+| 08 Dec 08:20 | fixer | build-engine | started |
+| 08 Dec 08:20 | fixer | build-engine | engine unchanged, compile skipped |
+| 08 Dec 08:20 | fixer | build-engine | started |
+| 08 Dec 08:21 | fixer | build-engine | engine built in 41s |
+| 08 Dec 08:31 | fixer | build-engine | started |
+| 08 Dec 08:31 | fixer | build-engine | engine unchanged, compile skipped |
+| 08 Dec 08:40 | fixer | build-engine | started |
+| 08 Dec 08:40 | fixer | build-engine | engine unchanged, compile skipped |
+| 08 Dec 08:46 | fixer | build-engine | started |
+| 08 Dec 08:46 | fixer | build-engine | engine unchanged, compile skipped |
+| 08 Dec 08:50 | fixer | build-engine | started |
+| 08 Dec 08:50 | fixer | build-engine | engine unchanged, compile skipped |
+| 08 Dec 08:55 | fixer | build-engine | started |
+| 08 Dec 08:55 | fixer | build-engine | engine unchanged, compile skipped |
+| 08 Dec 09:00 | fixer | build-engine | started |
+| 08 Dec 09:00 | fixer | build-engine | engine unchanged, compile skipped |
+| 08 Dec 09:06 | fixer | build-engine | started |
+| 08 Dec 09:07 | fixer | build-engine | engine built in 38s |
