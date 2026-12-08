@@ -17,8 +17,10 @@
       }
     ]
   },
+  "fixer_doing": "corpus-slice: 59 of 59 converted",
+  "fixer_doing_since": 1796723565.2184875,
   "fixer_engine_at_claim": "a41da5c8f",
-  "fixer_last_beat": 1796722910.2195964,
+  "fixer_last_beat": 1796723565.2184877,
   "fixer_started": 1796723534.7342699,
   "history": [
     {
