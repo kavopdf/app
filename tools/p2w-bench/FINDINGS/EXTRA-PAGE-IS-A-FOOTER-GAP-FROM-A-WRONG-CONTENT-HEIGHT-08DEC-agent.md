@@ -1619,3 +1619,53 @@ other way. But it is not urgent, and it is not evidence against the flag.
 **The honest summary is now: `-Dp2w.lineRule=auto` improves 10 of 16 refused documents, breaks none
 of 4 that pass, and makes none worse.** That is a better balance than any other lever this session
 measured, and the sample is still 16 documents against a corpus of 244.
+
+## Six more stamps: 5 fixed, 1 unchanged, 0 worse
+
+Built the remaining stamp documents from the corpus build with `-Dp2w.lineRule=auto` and measured
+each in Google, against both the source and what the engine produces today:
+
+```
+document                            source  exact  AUTO
+06_rect_paid_stamp_red_transparent     1      2     1    MATCH
+07_stamp_over_table                    1      2     2    unchanged
+08_two_overlapping_stamps              1      2     1    MATCH
+09_stamp_font_not_embedded             1      2     1    MATCH
+10_stamp_as_image                      1      2     1    MATCH
+11_stamp_with_signature_image          1      2     1    MATCH
+
+5 fixed | 1 unchanged | 0 worse
+```
+
+**`10_stamp_as_image` renders one page.** That is the document the fixer has spent days on - the one
+whose LO share5 went 0.00 -> 5.90 and which the whole page-count investigation started from. It is
+one page now, with the flag, measured through Google.
+
+Running total across every document measured with the flag:
+
+```
+refused documents improved    15 of 22
+refused documents unchanged    7 of 22
+refused documents made worse   0 of 22
+passing documents broken       0 of 4
+```
+
+## What that changes about the flag
+
+The earlier sections were cautious about `auto` because the first sixteen split 10 to 6. With the
+stamps added the ratio is 15 of 22 and nothing has been made worse anywhere. The stamps - the class
+the fixer has found hardest - are 5 of 6.
+
+That is not yet a corpus result (22 of 244) and it is now strong enough that the next run should
+treat the flag as the leading candidate rather than an experiment:
+
+1. Build the corpus with `P2W_PROPS="-Dp2w.lineRule=auto"` - already done once, 244 of 244, and the
+   command is in this file.
+2. Measure all 244 in Google, as the :20 gverify cron already does.
+3. Compare against the 100 records in the store: how many of the 75 refused close, how many of the
+   25 scored stay clean, how many already-clean move.
+4. If the ratio holds near 15 of 22, make `LINE_MODE`'s default 1 and re-measure.
+
+The one document to keep an eye on is `07_stamp_over_table`, the single stamp the flag does not
+reach - a stamp whose content sits over a table, which is the same "anchored content" shape as the
+two documents that resisted earlier.
