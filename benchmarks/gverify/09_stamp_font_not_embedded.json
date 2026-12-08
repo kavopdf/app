@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-08T12:00:24",
+ "at": "2026-12-08T17:54:52",
  "extra_pages": [
   {
    "page": 2,
@@ -14,45 +14,64 @@
   }
  ],
  "export": "09_stamp_font_not_embedded.refused.pdf",
+ "engine": "cf218caa9b1a5164",
+ "checks": "410325-1796752263",
  "superseded": {
   "name": "09_stamp_font_not_embedded",
-  "status": "ok",
-  "rc": 1,
-  "at": "2026-12-08T10:00:56",
-  "passed": 38,
-  "total": 42,
-  "failed": [
-   "04_chars_missing",
-   "13_text_colours",
-   "35_rotation",
-   "59_shape_anchor"
+  "status": "page_count_refused",
+  "pages": 2,
+  "want": 1,
+  "at": "2026-12-08T12:00:24",
+  "extra_pages": [
+   {
+    "page": 2,
+    "words": 12,
+    "chars": 63,
+    "drawings": 1,
+    "images": 0
+   }
   ],
-  "displacement": {
-   "med_dy": -0.8,
-   "worst_dy": 5.1,
-   "med_dx": -0.1,
-   "bad_pages": [],
-   "runs_matched": 21,
-   "pages": [],
-   "n_out": 0,
-   "out_runs": [
-    {
-     "abs_pt": 5.12,
-     "dy": 5.12,
-     "size": 8.0,
-     "text": "Vijaya Prakash and Associates  \u2022  Charte"
-    },
-    {
-     "abs_pt": 5.12,
-     "dy": 5.12,
-     "size": 8.0,
-     "text": "Page 1"
-    }
-   ]
+  "export": "09_stamp_font_not_embedded.refused.pdf",
+  "superseded": {
+   "name": "09_stamp_font_not_embedded",
+   "status": "ok",
+   "rc": 1,
+   "at": "2026-12-08T10:00:56",
+   "passed": 38,
+   "total": 42,
+   "failed": [
+    "04_chars_missing",
+    "13_text_colours",
+    "35_rotation",
+    "59_shape_anchor"
+   ],
+   "displacement": {
+    "med_dy": -0.8,
+    "worst_dy": 5.1,
+    "med_dx": -0.1,
+    "bad_pages": [],
+    "runs_matched": 21,
+    "pages": [],
+    "n_out": 0,
+    "out_runs": [
+     {
+      "abs_pt": 5.12,
+      "dy": 5.12,
+      "size": 8.0,
+      "text": "Vijaya Prakash and Associates  \u2022  Charte"
+     },
+     {
+      "abs_pt": 5.12,
+      "dy": 5.12,
+      "size": 8.0,
+      "text": "Page 1"
+     }
+    ]
+   },
+   "engine": "8f71d2d3e9039904",
+   "checks": "410325-1796723553"
   },
-  "engine": "8f71d2d3e9039904",
-  "checks": "410325-1796723553"
- },
- "engine": "2f7bfc8ebb567e73",
- "checks": "410325-1796730979"
+  "engine": "2f7bfc8ebb567e73",
+  "checks": "410325-1796730979"
+ }
 }

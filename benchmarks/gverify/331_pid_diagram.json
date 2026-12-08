@@ -2,7 +2,7 @@
  "name": "331_pid_diagram",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-08T16:02:40",
+ "at": "2026-12-08T17:57:35",
  "passed": 33,
  "total": 42,
  "failed": [
@@ -45,6 +45,56 @@
    }
   ]
  },
- "engine": "a0b1b9d305c45a43",
- "checks": "410325-1796745373"
+ "engine": "cf218caa9b1a5164",
+ "checks": "410325-1796752263",
+ "superseded": {
+  "name": "331_pid_diagram",
+  "status": "ok",
+  "rc": 1,
+  "at": "2026-12-08T16:02:40",
+  "passed": 33,
+  "total": 42,
+  "failed": [
+   "04_chars_missing",
+   "10_font_sizes",
+   "13_text_colours",
+   "17_matched_runs",
+   "18_displacement",
+   "44_header_footer",
+   "45_char_accuracy",
+   "47_margins",
+   "59_shape_anchor"
+  ],
+  "displacement": {
+   "med_dy": 12.8,
+   "worst_dy": 12.8,
+   "med_dx": 0.2,
+   "bad_pages": [
+    0
+   ],
+   "runs_matched": 1,
+   "pages": [
+    {
+     "page": 1,
+     "runs": 1,
+     "n_out": 1,
+     "budget": 2,
+     "every_run_out": true,
+     "worst_pt": 12.78,
+     "worst_over_tolerance": 4.56
+    }
+   ],
+   "n_out": 1,
+   "out_runs": [
+    {
+     "abs_pt": 12.78,
+     "dy": 12.78,
+     "size": 8.0,
+     "text": "PIPING AND INSTRUMENTATION DIAGRAM - CHI"
+    }
+   ]
+  },
+  "engine": "a0b1b9d305c45a43",
+  "checks": "410325-1796745373"
+ }
 }

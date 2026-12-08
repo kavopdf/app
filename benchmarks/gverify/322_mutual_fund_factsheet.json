@@ -2,7 +2,7 @@
  "name": "322_mutual_fund_factsheet",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-08T16:02:38",
+ "at": "2026-12-08T17:57:32",
  "passed": 37,
  "total": 47,
  "failed": [
@@ -280,6 +280,291 @@
    }
   ]
  },
- "engine": "a0b1b9d305c45a43",
- "checks": "410325-1796745373"
+ "engine": "cf218caa9b1a5164",
+ "checks": "410325-1796752263",
+ "superseded": {
+  "name": "322_mutual_fund_factsheet",
+  "status": "ok",
+  "rc": 1,
+  "at": "2026-12-08T16:02:38",
+  "passed": 37,
+  "total": 47,
+  "failed": [
+   "04_chars_missing",
+   "13_text_colours",
+   "17_matched_runs",
+   "18_displacement",
+   "23_line_pitch",
+   "25_invisible_text",
+   "44_header_footer",
+   "45_char_accuracy",
+   "59_shape_anchor",
+   "60_text_column_right_edge"
+  ],
+  "displacement": {
+   "med_dy": 147.1,
+   "worst_dy": 301.2,
+   "med_dx": 0.2,
+   "bad_pages": [
+    0
+   ],
+   "runs_matched": 76,
+   "pages": [
+    {
+     "page": 1,
+     "runs": 76,
+     "n_out": 76,
+     "budget": 4,
+     "every_run_out": true,
+     "worst_pt": 301.25,
+     "worst_over_tolerance": 107.59
+    }
+   ],
+   "n_out": 76,
+   "out_runs": [
+    {
+     "abs_pt": 301.25,
+     "dy": 301.25,
+     "size": 8.0,
+     "text": "Financial services"
+    },
+    {
+     "abs_pt": 273.78,
+     "dy": 273.78,
+     "size": 8.0,
+     "text": "Others"
+    },
+    {
+     "abs_pt": 273.78,
+     "dy": 273.78,
+     "size": 8.0,
+     "text": "28.4"
+    },
+    {
+     "abs_pt": 267.26,
+     "dy": 267.26,
+     "size": 8.0,
+     "text": "FMCG"
+    },
+    {
+     "abs_pt": 267.26,
+     "dy": 267.26,
+     "size": 8.0,
+     "text": "9.4"
+    },
+    {
+     "abs_pt": 260.74,
+     "dy": 260.74,
+     "size": 8.0,
+     "text": "Oil and gas"
+    },
+    {
+     "abs_pt": 260.74,
+     "dy": 260.74,
+     "size": 8.0,
+     "text": "11.6"
+    },
+    {
+     "abs_pt": 254.21,
+     "dy": 254.21,
+     "size": 8.0,
+     "text": "IT services"
+    },
+    {
+     "abs_pt": 254.21,
+     "dy": 254.21,
+     "size": 8.0,
+     "text": "18.2"
+    },
+    {
+     "abs_pt": 247.69,
+     "dy": 247.69,
+     "size": 8.0,
+     "text": "Financial services"
+    },
+    {
+     "abs_pt": 247.69,
+     "dy": 247.69,
+     "size": 8.0,
+     "text": "32.4"
+    },
+    {
+     "abs_pt": 231.45,
+     "dy": 231.45,
+     "size": 8.0,
+     "text": "Sector"
+    },
+    {
+     "abs_pt": 213.18,
+     "dy": 213.18,
+     "size": 8.0,
+     "text": "IT services"
+    },
+    {
+     "abs_pt": 203.93,
+     "dy": 203.93,
+     "size": 8.0,
+     "text": "SECTOR ALLOCATION"
+    },
+    {
+     "abs_pt": 203.93,
+     "dy": 203.93,
+     "size": 8.0,
+     "text": "RISKOMETER"
+    },
+    {
+     "abs_pt": 195.27,
+     "dy": 195.27,
+     "size": 8.0,
+     "text": "Maruti Suzuki India Ltd"
+    },
+    {
+     "abs_pt": 195.27,
+     "dy": 195.27,
+     "size": 8.0,
+     "text": "Automobile"
+    },
+    {
+     "abs_pt": 195.27,
+     "dy": 195.27,
+     "size": 8.0,
+     "text": "3.11"
+    },
+    {
+     "abs_pt": 189.25,
+     "dy": 189.25,
+     "size": 8.0,
+     "text": "Axis Bank Ltd"
+    },
+    {
+     "abs_pt": 189.25,
+     "dy": 189.25,
+     "size": 8.0,
+     "text": "3.42"
+    },
+    {
+     "abs_pt": 183.23,
+     "dy": 183.23,
+     "size": 8.0,
+     "text": "ITC Ltd"
+    },
+    {
+     "abs_pt": 183.23,
+     "dy": 183.23,
+     "size": 8.0,
+     "text": "FMCG"
+    },
+    {
+     "abs_pt": 183.23,
+     "dy": 183.23,
+     "size": 8.0,
+     "text": "3.86"
+    },
+    {
+     "abs_pt": 177.21,
+     "dy": 177.21,
+     "size": 8.0,
+     "text": "Bharti Airtel Ltd"
+    },
+    {
+     "abs_pt": 177.21,
+     "dy": 177.21,
+     "size": 8.0,
+     "text": "Telecom"
+    },
+    {
+     "abs_pt": 177.21,
+     "dy": 177.21,
+     "size": 8.0,
+     "text": "4.12"
+    },
+    {
+     "abs_pt": 171.18,
+     "dy": 171.18,
+     "size": 8.0,
+     "text": "Tata Consultancy Services"
+    },
+    {
+     "abs_pt": 171.18,
+     "dy": 171.18,
+     "size": 8.0,
+     "text": "4.88"
+    },
+    {
+     "abs_pt": 165.16,
+     "dy": 165.16,
+     "size": 8.0,
+     "text": "Larsen & Toubro Ltd"
+    },
+    {
+     "abs_pt": 165.16,
+     "dy": 165.16,
+     "size": 8.0,
+     "text": "Construction"
+    },
+    {
+     "abs_pt": 165.16,
+     "dy": 165.16,
+     "size": 8.0,
+     "text": "5.42"
+    },
+    {
+     "abs_pt": 159.14,
+     "dy": 159.14,
+     "size": 8.0,
+     "text": "ICICI Bank Ltd"
+    },
+    {
+     "abs_pt": 159.14,
+     "dy": 159.14,
+     "size": 8.0,
+     "text": "Financial services"
+    },
+    {
+     "abs_pt": 159.14,
+     "dy": 159.14,
+     "size": 8.0,
+     "text": "6.94"
+    },
+    {
+     "abs_pt": 153.12,
+     "dy": 153.12,
+     "size": 8.0,
+     "text": "Infosys Ltd"
+    },
+    {
+     "abs_pt": 153.12,
+     "dy": 153.12,
+     "size": 8.0,
+     "text": "7.28"
+    },
+    {
+     "abs_pt": 147.09,
+     "dy": 147.09,
+     "size": 8.0,
+     "text": "Reliance Industries Ltd"
+    },
+    {
+     "abs_pt": 147.09,
+     "dy": 147.09,
+     "size": 8.0,
+     "text": "Oil and gas"
+    },
+    {
+     "abs_pt": 147.09,
+     "dy": 147.09,
+     "size": 8.0,
+     "text": "8.11"
+    },
+    {
+     "abs_pt": 141.07,
+     "dy": 141.07,
+     "size": 8.0,
+     "text": "HDFC Bank Ltd"
+    }
+   ]
+  },
+  "engine": "a0b1b9d305c45a43",
+  "checks": "410325-1796745373"
+ }
 }

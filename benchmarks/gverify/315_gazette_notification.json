@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-08T12:09:08",
+ "at": "2026-12-08T17:57:08",
  "extra_pages": [
   {
    "page": 2,
@@ -14,234 +14,253 @@
   }
  ],
  "export": "315_gazette_notification.refused.pdf",
+ "engine": "cf218caa9b1a5164",
+ "checks": "410325-1796752263",
  "superseded": {
   "name": "315_gazette_notification",
-  "status": "ok",
-  "rc": 1,
-  "at": "2026-12-08T10:01:12",
-  "passed": 41,
-  "total": 42,
-  "failed": [
-   "18_displacement"
+  "status": "page_count_refused",
+  "pages": 2,
+  "want": 1,
+  "at": "2026-12-08T12:09:08",
+  "extra_pages": [
+   {
+    "page": 2,
+    "words": 22,
+    "chars": 121,
+    "drawings": 1,
+    "images": 5
+   }
   ],
-  "displacement": {
-   "med_dy": 6.0,
-   "worst_dy": 14.1,
-   "med_dx": -0.6,
-   "bad_pages": [
-    0
+  "export": "315_gazette_notification.refused.pdf",
+  "superseded": {
+   "name": "315_gazette_notification",
+   "status": "ok",
+   "rc": 1,
+   "at": "2026-12-08T10:01:12",
+   "passed": 41,
+   "total": 42,
+   "failed": [
+    "18_displacement"
    ],
-   "runs_matched": 35,
-   "pages": [
-    {
-     "page": 1,
-     "runs": 35,
-     "n_out": 32,
-     "budget": 2,
-     "every_run_out": false,
-     "worst_pt": 14.09,
-     "worst_over_tolerance": 6.19
-    }
-   ],
-   "n_out": 32,
-   "out_runs": [
-    {
-     "abs_pt": 14.09,
-     "dy": 14.09,
-     "size": 6.5,
-     "text": "(3)"
-    },
-    {
-     "abs_pt": 13.44,
-     "dy": 13.44,
-     "size": 6.8,
-     "text": "be preserved for a period of not less th"
-    },
-    {
-     "abs_pt": 13.44,
-     "dy": 13.44,
-     "size": 6.8,
-     "text": "publication in the Official Gazette. 2. "
-    },
-    {
-     "abs_pt": 13.44,
-     "dy": 13.44,
-     "size": 6.8,
-     "text": "principal rules, in rule 4, after sub-ru"
-    },
-    {
-     "abs_pt": 13.44,
-     "dy": 13.44,
-     "size": 6.8,
-     "text": "following sub-rule shall be inserted, na"
-    },
-    {
-     "abs_pt": 13.44,
-     "dy": 13.44,
-     "size": 6.8,
-     "text": "\"(3) Every warehouse shall maintain a di"
-    },
-    {
-     "abs_pt": 13.44,
-     "dy": 13.44,
-     "size": 6.8,
-     "text": "record of receipts in such form as may b"
-    },
-    {
-     "abs_pt": 13.44,
-     "dy": 13.44,
-     "size": 6.8,
-     "text": "specified by the Authority, and such rec"
-    },
-    {
-     "abs_pt": 13.44,
-     "dy": 13.44,
-     "size": 6.8,
-     "text": "years.\" 3. In rule 9, for the words \"thr"
-    },
-    {
-     "abs_pt": 13.44,
-     "dy": 13.44,
-     "size": 6.8,
-     "text": "months\", the words \"one month\" shall be"
-    },
-    {
-     "abs_pt": 13.44,
-     "dy": 13.44,
-     "size": 6.8,
-     "text": "substituted."
-    },
-    {
-     "abs_pt": 11.84,
-     "dy": 11.84,
-     "size": 6.0,
-     "text": "Uploaded by Dte. of Printing at Governme"
-    },
-    {
-     "abs_pt": 10.0,
-     "dy": 10.0,
-     "size": 7.0,
-     "text": "[No. 4/2/2024-WDRA]"
-    },
-    {
-     "abs_pt": 10.0,
-     "dy": 10.0,
-     "size": 7.0,
-     "text": "RAJESH KUMAR, Jt. Secy."
-    },
-    {
-     "abs_pt": 6.19,
-     "dy": 6.19,
-     "size": 6.5,
-     "text": "(1)"
-    },
-    {
-     "abs_pt": 6.19,
-     "dy": 6.19,
-     "size": 6.5,
-     "text": "(2)"
-    },
-    {
-     "abs_pt": 6.0,
-     "dy": 6.0,
-     "size": 6.8,
-     "text": "MINISTRY OF COMMERCE AND INDUSTRY"
-    },
-    {
-     "abs_pt": 6.0,
-     "dy": 6.0,
-     "size": 6.8,
-     "text": "(Department of Promotion of Industry and"
-    },
-    {
-     "abs_pt": 6.0,
-     "dy": 6.0,
-     "size": 6.8,
-     "text": "Internal Trade) NOTIFICATION New Delhi, "
-    },
-    {
-     "abs_pt": 6.0,
-     "dy": 6.0,
-     "size": 6.8,
-     "text": "18th March, 2024 G.S.R. 214(E).- In exer"
-    },
-    {
-     "abs_pt": 6.0,
-     "dy": 6.0,
-     "size": 6.8,
-     "text": "the powers conferred by sub-section (1) "
-    },
-    {
-     "abs_pt": 6.0,
-     "dy": 6.0,
-     "size": 6.8,
-     "text": "section 12 of the Warehousing Developmen"
-    },
-    {
-     "abs_pt": 6.0,
-     "dy": 6.0,
-     "size": 6.8,
-     "text": "Regulation Act, 2007 (42 of 2007), the C"
-    },
-    {
-     "abs_pt": 6.0,
-     "dy": 6.0,
-     "size": 6.8,
-     "text": "Government hereby makes the following ru"
-    },
-    {
-     "abs_pt": 6.0,
-     "dy": 6.0,
-     "size": 6.8,
-     "text": "further to amend the Warehousing"
-    },
-    {
-     "abs_pt": 6.0,
-     "dy": 6.0,
-     "size": 6.8,
-     "text": "(Development and Regulation) Rules, 2009"
-    },
-    {
-     "abs_pt": 6.0,
-     "dy": 6.0,
-     "size": 6.8,
-     "text": "namely:- 1. (1) These rules may be calle"
-    },
-    {
-     "abs_pt": 6.0,
-     "dy": 6.0,
-     "size": 6.8,
-     "text": "Warehousing (Development and Regulation)"
-    },
-    {
-     "abs_pt": 6.0,
-     "dy": 6.0,
-     "size": 6.8,
-     "text": "Amendment Rules, 2024. (2) They shall co"
-    },
-    {
-     "abs_pt": 6.0,
-     "dy": 6.0,
-     "size": 6.8,
-     "text": "into force on the date of their"
-    },
-    {
-     "abs_pt": 4.41,
-     "dy": 4.41,
-     "size": 7.0,
-     "text": "PUBLISHED BY AUTHORITY"
-    },
-    {
-     "abs_pt": 4.41,
-     "dy": 4.41,
-     "size": 6.5,
-     "text": "No. 142]  NEW DELHI, MONDAY, MARCH 18, 2"
-    }
-   ]
+   "displacement": {
+    "med_dy": 6.0,
+    "worst_dy": 14.1,
+    "med_dx": -0.6,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 35,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 35,
+      "n_out": 32,
+      "budget": 2,
+      "every_run_out": false,
+      "worst_pt": 14.09,
+      "worst_over_tolerance": 6.19
+     }
+    ],
+    "n_out": 32,
+    "out_runs": [
+     {
+      "abs_pt": 14.09,
+      "dy": 14.09,
+      "size": 6.5,
+      "text": "(3)"
+     },
+     {
+      "abs_pt": 13.44,
+      "dy": 13.44,
+      "size": 6.8,
+      "text": "be preserved for a period of not less th"
+     },
+     {
+      "abs_pt": 13.44,
+      "dy": 13.44,
+      "size": 6.8,
+      "text": "publication in the Official Gazette. 2. "
+     },
+     {
+      "abs_pt": 13.44,
+      "dy": 13.44,
+      "size": 6.8,
+      "text": "principal rules, in rule 4, after sub-ru"
+     },
+     {
+      "abs_pt": 13.44,
+      "dy": 13.44,
+      "size": 6.8,
+      "text": "following sub-rule shall be inserted, na"
+     },
+     {
+      "abs_pt": 13.44,
+      "dy": 13.44,
+      "size": 6.8,
+      "text": "\"(3) Every warehouse shall maintain a di"
+     },
+     {
+      "abs_pt": 13.44,
+      "dy": 13.44,
+      "size": 6.8,
+      "text": "record of receipts in such form as may b"
+     },
+     {
+      "abs_pt": 13.44,
+      "dy": 13.44,
+      "size": 6.8,
+      "text": "specified by the Authority, and such rec"
+     },
+     {
+      "abs_pt": 13.44,
+      "dy": 13.44,
+      "size": 6.8,
+      "text": "years.\" 3. In rule 9, for the words \"thr"
+     },
+     {
+      "abs_pt": 13.44,
+      "dy": 13.44,
+      "size": 6.8,
+      "text": "months\", the words \"one month\" shall be"
+     },
+     {
+      "abs_pt": 13.44,
+      "dy": 13.44,
+      "size": 6.8,
+      "text": "substituted."
+     },
+     {
+      "abs_pt": 11.84,
+      "dy": 11.84,
+      "size": 6.0,
+      "text": "Uploaded by Dte. of Printing at Governme"
+     },
+     {
+      "abs_pt": 10.0,
+      "dy": 10.0,
+      "size": 7.0,
+      "text": "[No. 4/2/2024-WDRA]"
+     },
+     {
+      "abs_pt": 10.0,
+      "dy": 10.0,
+      "size": 7.0,
+      "text": "RAJESH KUMAR, Jt. Secy."
+     },
+     {
+      "abs_pt": 6.19,
+      "dy": 6.19,
+      "size": 6.5,
+      "text": "(1)"
+     },
+     {
+      "abs_pt": 6.19,
+      "dy": 6.19,
+      "size": 6.5,
+      "text": "(2)"
+     },
+     {
+      "abs_pt": 6.0,
+      "dy": 6.0,
+      "size": 6.8,
+      "text": "MINISTRY OF COMMERCE AND INDUSTRY"
+     },
+     {
+      "abs_pt": 6.0,
+      "dy": 6.0,
+      "size": 6.8,
+      "text": "(Department of Promotion of Industry and"
+     },
+     {
+      "abs_pt": 6.0,
+      "dy": 6.0,
+      "size": 6.8,
+      "text": "Internal Trade) NOTIFICATION New Delhi, "
+     },
+     {
+      "abs_pt": 6.0,
+      "dy": 6.0,
+      "size": 6.8,
+      "text": "18th March, 2024 G.S.R. 214(E).- In exer"
+     },
+     {
+      "abs_pt": 6.0,
+      "dy": 6.0,
+      "size": 6.8,
+      "text": "the powers conferred by sub-section (1) "
+     },
+     {
+      "abs_pt": 6.0,
+      "dy": 6.0,
+      "size": 6.8,
+      "text": "section 12 of the Warehousing Developmen"
+     },
+     {
+      "abs_pt": 6.0,
+      "dy": 6.0,
+      "size": 6.8,
+      "text": "Regulation Act, 2007 (42 of 2007), the C"
+     },
+     {
+      "abs_pt": 6.0,
+      "dy": 6.0,
+      "size": 6.8,
+      "text": "Government hereby makes the following ru"
+     },
+     {
+      "abs_pt": 6.0,
+      "dy": 6.0,
+      "size": 6.8,
+      "text": "further to amend the Warehousing"
+     },
+     {
+      "abs_pt": 6.0,
+      "dy": 6.0,
+      "size": 6.8,
+      "text": "(Development and Regulation) Rules, 2009"
+     },
+     {
+      "abs_pt": 6.0,
+      "dy": 6.0,
+      "size": 6.8,
+      "text": "namely:- 1. (1) These rules may be calle"
+     },
+     {
+      "abs_pt": 6.0,
+      "dy": 6.0,
+      "size": 6.8,
+      "text": "Warehousing (Development and Regulation)"
+     },
+     {
+      "abs_pt": 6.0,
+      "dy": 6.0,
+      "size": 6.8,
+      "text": "Amendment Rules, 2024. (2) They shall co"
+     },
+     {
+      "abs_pt": 6.0,
+      "dy": 6.0,
+      "size": 6.8,
+      "text": "into force on the date of their"
+     },
+     {
+      "abs_pt": 4.41,
+      "dy": 4.41,
+      "size": 7.0,
+      "text": "PUBLISHED BY AUTHORITY"
+     },
+     {
+      "abs_pt": 4.41,
+      "dy": 4.41,
+      "size": 6.5,
+      "text": "No. 142]  NEW DELHI, MONDAY, MARCH 18, 2"
+     }
+    ]
+   },
+   "engine": "8f71d2d3e9039904",
+   "checks": "410325-1796723553"
   },
-  "engine": "8f71d2d3e9039904",
-  "checks": "410325-1796723553"
- },
- "engine": "2f7bfc8ebb567e73",
- "checks": "410325-1796730979"
+  "engine": "2f7bfc8ebb567e73",
+  "checks": "410325-1796730979"
+ }
 }
