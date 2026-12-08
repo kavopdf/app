@@ -1,25 +1,12 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 4d1b35e0e row1 salary-slip: the Google page overflow is real at HEAD (10/10), and the auto line box that fixes 2 of 6 costs 141 documents in the proxy - reverted
-date:   2026-12-07T23:50Z
+commit: 02034ccc8 engine: revert the auto-page construct - it cost 92 documents, not zero
+date:   2026-12-08T11:23Z
 
-  engine fingerprint : 3670c2db2bda7252
-  scope of the change: docx, txt   (scope.py: both)
-  google-leg : BLIND - no Google result is newer than the engine source
-               (newest result 1.4 h older than the newest .java)
-               A PASS here covers the LibreOffice leg only. Collect the Google
-               results into benchmarks/gverify/ and re-run before believing it.
-  lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
-               (244 rows on other engines; RANKING.csv may describe an engine this tree does not contain)
-  docx: no document got worse, and no new one joined the debt
-  docx: 63 document(s) are still worse than the 15 Nov baseline at HEAD -
-        frozen, not forgiven: the table may pay that debt down, never up
-  txt : no document worse than baseline
-
-  wp:anchor                 228    14034
-  w:spacing-letter           27      406
-  w:before-after-pagebreak       23      357
-  322_mutual_fund_factsheet: w:before-any 91 now, the mark has 85 for this document
-  REFUSED. This commit would land a regression or an unmeasured engine.
-  There is no override. Fix the change or revert it.
+  conflict markers: 1 tracked file(s) carry a committed merge marker
+    tools/p2w-bench/TRACE.md                             line 9
+             A marker makes a .jsonl invalid and a .json unparseable, and the
+             state files it lands in are what every other tool reads.
+             Resolve the conflict and keep BOTH sides - never pick one.
+  REFUSED. A committed conflict marker is a regression.
 
 The change is still in your working tree (soft reset). Fix it, then commit again.
