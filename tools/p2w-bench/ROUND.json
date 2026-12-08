@@ -17,10 +17,10 @@
       }
     ]
   },
-  "fixer_doing": "corpus-slice: 16 of 16 converted",
-  "fixer_doing_since": 1796726273.3236988,
+  "fixer_doing": "relay: 4 attempts measured and refused, writing the finding",
+  "fixer_doing_since": 1796727946.942016,
   "fixer_engine_at_claim": "6fc88ecea",
-  "fixer_last_beat": 1796726273.323699,
+  "fixer_last_beat": 1796727946.9420164,
   "fixer_started": 1796727088.0561934,
   "history": [
     {
