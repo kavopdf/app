@@ -964,25 +964,30 @@
   "state": "skipped",
   "why": "reached 3 attempts without closing"
  },
- "regression:35_four_typefaces_one_page": {
+ "regression:33_sans_nondefault_body": {
   "attempts": 2,
-  "last_attempt": "2026-12-08T10:08Z",
-  "state": "open",
+  "last_attempt": "2026-12-08T11:05Z",
+  "state": "open"
+ },
+ "regression:35_four_typefaces_one_page": {
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-08 15:42",
-    "moved": 1,
-    "completed": 12,
-    "outcome": "reverted",
-    "reason": "cell fill's OUTER guard tightened from a quarter of the row to an eighth: 35 27.15 -> 9.53, 79 7.75 -> 2.12, but five documents rise - price-list 61.22 -> 74.55, 68_journal 9.60 -> 16.37, marksheet 10.71 -> 16.80, 370_offer_letter 7.63 -> 8.58, gst-invoice 1.12 -> 1.46. A trade, refused.",
     "changed": {
      "files": [
       "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
      ],
      "last_engine_commit": "HEAD 7fd7ead1, measured with measure1.py"
-    }
+    },
+    "completed": 12,
+    "moved": 1,
+    "outcome": "reverted",
+    "reason": "cell fill's OUTER guard tightened from a quarter of the row to an eighth: 35 27.15 -> 9.53, 79 7.75 -> 2.12, but five documents rise - price-list 61.22 -> 74.55, 68_journal 9.60 -> 16.37, marksheet 10.71 -> 16.80, 370_offer_letter 7.63 -> 8.58, gst-invoice 1.12 -> 1.46. A trade, refused."
    }
-  ]
+  ],
+  "last_attempt": "2026-12-08T11:05Z",
+  "state": "open"
  },
  "regression:360_restaurant_menu": {
   "attempts": 2,
@@ -990,37 +995,38 @@
   "state": "open"
  },
  "regression:365_recipe_card": {
-  "attempts": 4,
-  "last_attempt": "2026-12-08T10:08Z",
-  "state": "open",
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-08 15:44",
-    "moved": 4,
-    "completed": 8,
-    "outcome": "reverted",
-    "reason": "ROW_RUNG_MAX_ROWS 10 -> 4: 365 14.75 -> 1.49, 41_coloured 19.72 -> 4.72, 59_landscape 14.67 -> 0.01, 40_devanagari 55.65 -> 50.25; 71_invoice 14.05 -> 24.50, table-inside-2col 30.72 -> 35.87, 300_prescription 3.44 -> 4.05 rise. The row count is not the discriminator.",
     "changed": {
      "files": [
       "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
      ],
      "last_engine_commit": "HEAD 7fd7ead1, measured with measure1.py"
-    }
+    },
+    "completed": 8,
+    "moved": 4,
+    "outcome": "reverted",
+    "reason": "ROW_RUNG_MAX_ROWS 10 -> 4: 365 14.75 -> 1.49, 41_coloured 19.72 -> 4.72, 59_landscape 14.67 -> 0.01, 40_devanagari 55.65 -> 50.25; 71_invoice 14.05 -> 24.50, table-inside-2col 30.72 -> 35.87, 300_prescription 3.44 -> 4.05 rise. The row count is not the discriminator."
    },
    {
     "at": "2026-12-08 15:48",
-    "moved": 4,
-    "completed": 8,
-    "outcome": "reverted",
-    "reason": "rung refused when subtracting it would leave the row off the page's own pitch: 41_coloured 19.72 -> 0.00 CLEAN and 59_landscape 14.67 -> 0.01 CLEAN, 365 14.75 -> 1.49, 40_devanagari 55.65 -> 50.25, and the same three rises. Probe on the engine: 365 (row 300 pitch 300 keepRows 5,7) and 71 (row 360 pitch 360 keepRows 10) carry the same signature and opposite verdicts. PATCHES/RUNG-PITCH-GUARD-08DEC-unlanded.patch",
     "changed": {
      "files": [
       "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
      ],
      "last_engine_commit": "HEAD 7fd7ead1, measured with measure1.py"
-    }
+    },
+    "completed": 8,
+    "moved": 4,
+    "outcome": "reverted",
+    "reason": "rung refused when subtracting it would leave the row off the page's own pitch: 41_coloured 19.72 -> 0.00 CLEAN and 59_landscape 14.67 -> 0.01 CLEAN, 365 14.75 -> 1.49, 40_devanagari 55.65 -> 50.25, and the same three rises. Probe on the engine: 365 (row 300 pitch 300 keepRows 5,7) and 71 (row 360 pitch 360 keepRows 10) carry the same signature and opposite verdicts. PATCHES/RUNG-PITCH-GUARD-08DEC-unlanded.patch"
    }
-  ]
+  ],
+  "last_attempt": "2026-12-08T11:05Z",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing"
  },
  "regression:41_coloured_headings_white_bg": {
   "attempts": 5,
@@ -1030,37 +1036,37 @@
  },
  "regression:79_inr_indian_digit_grouping_table": {
   "attempts": 5,
-  "last_attempt": "2026-12-08T10:08Z",
-  "state": "skipped",
-  "why": "reached 5 attempts without closing",
   "history": [
    {
     "at": "2026-12-08 15:37",
-    "moved": 0,
-    "completed": 12,
-    "outcome": "reverted",
-    "reason": "the saved PATCHES/CELL-FILL-EIGHTH-REPAY-08DEC-unlanded.patch as committed: 12 documents measured, every share5 identical to HEAD to the hundredth. Its repay branch is guarded by !cellPlaced, which is true for every firing cell, so the branch never runs and the patch is the old raise. Inert, not refuted.",
     "changed": {
      "files": [
       "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
      ],
      "last_engine_commit": "HEAD 7fd7ead1, measured with measure1.py"
-    }
+    },
+    "completed": 12,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "the saved PATCHES/CELL-FILL-EIGHTH-REPAY-08DEC-unlanded.patch as committed: 12 documents measured, every share5 identical to HEAD to the hundredth. Its repay branch is guarded by !cellPlaced, which is true for every firing cell, so the branch never runs and the patch is the old raise. Inert, not refuted."
    },
    {
     "at": "2026-12-08 15:40",
-    "moved": 2,
-    "completed": 12,
-    "outcome": "reverted",
-    "reason": "repay without !cellPlaced: price-list-2col-dense-right-aligned 61.22 -> 23.91 and gst-invoice-3line-items 1.12 -> 1.07, but marksheet-subject-left-marks-right 10.71 -> 11.84. 79 itself does not move (7.75 both ways). Refused: one rise. PATCHES/CELL-FILL-REPAY-PLACED-08DEC-unlanded.patch",
     "changed": {
      "files": [
       "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
      ],
      "last_engine_commit": "HEAD 7fd7ead1, measured with measure1.py"
-    }
+    },
+    "completed": 12,
+    "moved": 2,
+    "outcome": "reverted",
+    "reason": "repay without !cellPlaced: price-list-2col-dense-right-aligned 61.22 -> 23.91 and gst-invoice-3line-items 1.12 -> 1.07, but marksheet-subject-left-marks-right 10.71 -> 11.84. 79 itself does not move (7.75 both ways). Refused: one rise. PATCHES/CELL-FILL-REPAY-PLACED-08DEC-unlanded.patch"
    }
-  ]
+  ],
+  "last_attempt": "2026-12-08T10:08Z",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing"
  },
  "regression:price-list-2col-dense-right-aligned": {
   "attempts": 5,
