@@ -2531,3 +2531,73 @@ flags kept       -Dp2w.debugAnchorSite (names the caller), -Dp2w.debugZeroGap (t
 
 Five patches were built and reverted; two prints were built and both answered their question in one
 run. That ratio is the lesson, and it is the last thing this file has to say.
+
+## Where the over-accumulation must live, stated as a question
+
+`flowTopPt` is:
+
+```java
+private static float flowTopPt(Ctx ctx) {
+    if (ctx.newPage || ctx.flowY < 0f) return 0f;
+    return ctx.flowY + (1f - LINE_BASE) * ctx.flowBoxPt;
+}
+```
+
+so `prevTop = flowTopPt - flowBoxPt = flowY - LINE_BASE * flowBoxPt`, and `prevTop = 968.65` means
+`flowY` is around 969 - the flow believes it has written 969 pt of content down an 841.89 pt page.
+
+`flowY` is advanced in exactly two places, and both do the same arithmetic:
+
+```java
+private static void resync(Ctx ctx, float topPt, int beforeTw, int lineTw) {
+    float y = topPt + beforeTw / TWIPS_PER_PT + LINE_BASE * (lineTw / TWIPS_PER_PT);
+    ctx.flowY = y;
+    ctx.flowBoxPt = lineTw / TWIPS_PER_PT;
+}
+
+private static void anchorKeepsFlow(Ctx ctx, float placeTopPt, int beforeTw, int lineTw, String who) {
+    float y = placeTopPt + beforeTw / TWIPS_PER_PT + LINE_BASE * (lineTw / TWIPS_PER_PT);
+    ctx.flowY = y;
+    ctx.flowBoxPt = lineTw / TWIPS_PER_PT;
+}
+```
+
+Both advance the flow by **the nominal `beforeTw` and `lineTw`** - the values passed in, which are the
+hairline model's. But `spacing()` in auto mode does not write those values: it writes
+`before = beforeTw + lineTw - boxTw` and `line = 240`, i.e. a 12 pt line box and a shrunken before.
+
+**So in auto mode the flow advances by a number that was never written to the document.** That is the
+candidate for the 173 pt of over-accumulation, and it is a question for one print, not a conclusion:
+print `beforeTw`, `lineTw` and the resulting `flowY` at `resync` for the first twenty lines under both
+modes and see where the two sequences diverge and by how much per line.
+
+If they diverge by a fixed amount per line, it is this arithmetic. If they diverge only at one or two
+points, it is something else and this note is wrong too - which, given the five patches before it,
+should be assumed until printed.
+
+## What the next run does, in order
+
+1. Print `beforeTw`/`lineTw`/`flowY` at `resync` for the first 20 lines, both modes, this document.
+2. If `flowY` drifts per line, make `resync` and `anchorKeepsFlow` record what `spacing()` writes -
+   which means `spacing()` returning the pair it emitted, not just the XML string.
+3. Re-measure the 34-document sample. The flag's 23-of-34 should hold and the 2 `wps:txbx` should go.
+4. Only then consider the default, with the gate as the judge.
+
+## Final state, end of session
+
+```
+HEAD                    7bcfc6ea9 plus this note
+Google, tree engine     100 records | 25 scored | 0 clean | 75 refused
+txt                     233 clean | 11 failing | 244 total
+the lever               -Dp2w.lineRule=auto, 23 of 34 refused fixed, 0 worse, 0 of 4 broken
+its cost                2 wps:txbx on newsletter-3col-header-footer
+call site               flowRow:3865 ZERO_GAP_ANCHOR              measured
+four numbers            landY 796.30 -> 969.55, prevTop 795.40 -> 968.65   measured
+root cause              flowY over-accumulates ~173 pt under auto         measured
+next question           does resync record what spacing() writes?        to be printed
+patches built/reverted  5
+prints built            2, both answered in one run
+```
+
+The class is not fixed. It is, for the first time, located: not in the anchor rule, not in the pinning
+test, not in `spendGaps`, but in the flow cursor's own accounting under the new line model.
