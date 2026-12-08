@@ -198,3 +198,4 @@
 | 09 Dec 04:32 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 09 Dec 05:02 | fixer | attempt 364_event_ticket -> reverted |
 | 09 Dec 05:02 | fixer | attempt 364_event_ticket -> reverted |
+| 09 Dec 05:17 | baseline | slot FORCED released - see INCIDENTS.md for why |
