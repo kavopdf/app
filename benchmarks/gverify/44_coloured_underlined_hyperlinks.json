@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-08T12:58:24",
+ "at": "2026-12-08T20:02:38",
  "extra_pages": [
   {
    "page": 2,
@@ -14,122 +14,6 @@
   }
  ],
  "export": "44_coloured_underlined_hyperlinks.refused.pdf",
- "superseded": {
-  "name": "44_coloured_underlined_hyperlinks",
-  "status": "ok",
-  "rc": 1,
-  "at": "2026-12-08T10:17:22",
-  "passed": 39,
-  "total": 42,
-  "failed": [
-   "18_displacement",
-   "36_underline_rules",
-   "40_link_targets"
-  ],
-  "displacement": {
-   "med_dy": 4.1,
-   "worst_dy": 12.1,
-   "med_dx": -0.1,
-   "bad_pages": [
-    0
-   ],
-   "runs_matched": 25,
-   "pages": [
-    {
-     "page": 1,
-     "runs": 25,
-     "n_out": 13,
-     "budget": 2,
-     "every_run_out": false,
-     "worst_pt": 12.13,
-     "worst_over_tolerance": 4.33
-    }
-   ],
-   "n_out": 13,
-   "out_runs": [
-    {
-     "abs_pt": 12.13,
-     "dy": 12.13,
-     "size": 8.0,
-     "text": "KSOU  \u2022  Student circular  \u2022  Semester I"
-    },
-    {
-     "abs_pt": 12.13,
-     "dy": 12.13,
-     "size": 8.0,
-     "text": "Page 1"
-    },
-    {
-     "abs_pt": 8.75,
-     "dy": 8.75,
-     "size": 9.0,
-     "text": "Karnataka State Open University, Mysuru"
-    },
-    {
-     "abs_pt": 8.75,
-     "dy": 8.75,
-     "size": 9.0,
-     "text": "Circular No. KSOU/EXAM/2025-26/0447  \u2022  "
-    },
-    {
-     "abs_pt": 8.59,
-     "dy": 8.59,
-     "size": 10.0,
-     "text": "Registrar (Evaluation)"
-    },
-    {
-     "abs_pt": 8.47,
-     "dy": 8.47,
-     "size": 10.5,
-     "text": "enrolment number. Requests received afte"
-    },
-    {
-     "abs_pt": 8.45,
-     "dy": 8.45,
-     "size": 10.5,
-     "text": "For any clarification, candidates may wr"
-    },
-    {
-     "abs_pt": 7.96,
-     "dy": 7.96,
-     "size": 10.0,
-     "text": "Grievance redressal for examination matt"
-    },
-    {
-     "abs_pt": 7.96,
-     "dy": 7.96,
-     "size": 7.0,
-     "text": "ksou.example.ac.in/grievance"
-    },
-    {
-     "abs_pt": 6.03,
-     "dy": 6.03,
-     "size": 10.0,
-     "text": "Revaluation and photocopy of answer scri"
-    },
-    {
-     "abs_pt": 6.03,
-     "dy": 6.03,
-     "size": 7.0,
-     "text": "ksou.example.ac.in/exam/revaluation"
-    },
-    {
-     "abs_pt": 4.1,
-     "dy": 4.1,
-     "size": 10.0,
-     "text": "Fee payment through the state payment ga"
-    },
-    {
-     "abs_pt": 4.1,
-     "dy": 4.1,
-     "size": 7.0,
-     "text": "pay.ksou.example.ac.in/exam-fee"
-    }
-   ]
-  },
-  "engine": "8f71d2d3e9039904",
-  "checks": "410325-1796723553"
- },
- "engine": "2f7bfc8ebb567e73",
- "checks": "410325-1796734328"
+ "engine": "8ed6314ca0c29f8c",
+ "checks": "410325-1796759604"
 }
