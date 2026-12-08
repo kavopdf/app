@@ -128,3 +128,47 @@ must not apply the 1572-style correction blindly to all of them:
 Both are the same underlying number. Splitting them is what makes the next measurement cheap:
 for each refused document, compare the engine's gap against `footer_y - content_end` from the
 source, and the two mechanisms separate on that one ratio.
+
+## The 58 split into two mechanisms, measured
+
+For every refused document on the current engine, compare the engine's largest `w:before`
+against `(footer_y - content_end) * 20` taken from the source PDF - the gap the footer
+actually needs. 56 of 58 could be measured (two are multi-page sources and do not fit the
+one-page rule):
+
+```
+document                              engineTw  needTw  excessPt
+342_packing_list                          9828     106     486.1
+315_gazette_notification                 10164     474     484.5
+405_sheet_music_lyrics                    7268     108     358.0
+406_passport_mrz_page                     7367     340     351.4
+320_balance_sheet_statutory               7010     218     339.6
+300_prescription_rx                       7927    1390     326.9
+302_radiology_report                      7039    1230     290.4
+301_lab_report_panel                      6368     868     275.0
+05_round_company_seal_curved_text         6986    1574     270.6
+26_footnote_marker_bottom_note_txtpos     5329     586     237.2
+341_shipping_manifest                     3918      74     192.2
+312_affidavit_stamp_paper                 4213    1028     159.2
+330_cad_drawing_sheet                     2111     106     100.2
+13_stamp_non_english                      6506    5102      70.2
+```
+
+The split:
+
+```
+gap too large  (>20 pt excess)   22 documents
+content tall   (<=20 pt excess)  34 documents
+```
+
+So the class is two, and the numbers say which is which without another build:
+
+- **22 documents** carry a gap that is simply wrong - 100 to 486 pt too much. `33_sans` is in
+  this half and its correction is already proven: 5826 -> 1572 gives one page and an exact
+  footer position.
+- **34 documents** carry a gap within 20 pt of correct and overflow anyway. Their content is
+  laid taller than the source, which is the `flowTw` shortfall seen from the other side.
+
+The next run should fix the 22 with the gap rule first, because it is proven and the change is
+arithmetic on a value the engine already computes. The 34 need the content model and should be
+bisected one document at a time - `340_bill_of_lading` is the worked example in this file.
