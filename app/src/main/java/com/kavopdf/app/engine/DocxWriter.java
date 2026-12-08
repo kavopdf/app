@@ -2985,6 +2985,18 @@ public final class DocxWriter {
      */
     private static void anchorBox(StringBuilder sb, PdfToWord.Para p, PdfToWord.Box b, Ctx ctx) {
         cenLine(ctx, "anchorBox");
+        // WHICH CALL SITE, NOT JUST THAT ONE FIRED.
+        //
+        // anchorBox has nine callers and they mean different things: ctx.positioned (the flow ran out
+        // of room), pinnedBoxes (the table-band test), the row paths, and flowFromBox's gap rule.
+        // Measured 08 Dec: -Dp2w.lineRule=auto turns the newsletter's header and footer lines into
+        // wps:txbx while exact keeps them as text, and four attempts to name the branch from reading
+        // the code were all wrong. The call site is the one fact that settles it, so print it.
+        if (System.getProperty("p2w.debugAnchorSite") != null) {
+            StackTraceElement[] st = new Throwable().getStackTrace();
+            String site = st.length > 1 ? st[1].toString() : "?";
+            System.err.println("ANCHORSITE " + site + " | " + b.text().replace('\n', ' '));
+        }
         traceLine(ctx, "anchorBox", b.y, 0, 0, ctx.flowY, b.text());
         StringBuilder inner = new StringBuilder(256);
         lineParagraph(inner, p, b);

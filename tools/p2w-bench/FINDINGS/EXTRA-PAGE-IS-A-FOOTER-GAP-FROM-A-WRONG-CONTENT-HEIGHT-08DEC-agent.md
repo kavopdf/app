@@ -2361,3 +2361,62 @@ found by measuring, and neither was predicted by reading.
 
 That is the honest summary of the method that worked and the method that did not, and it is worth more
 to the next run than any of the four wrong claims.
+
+## FOUND BY MEASUREMENT: `flowRow`'s zero-gap anchor rule
+
+Four code-read guesses were wrong. The fifth attempt did not guess - it added one debug print to
+`anchorBox` that names its caller, and the answer arrived in one run:
+
+```
+-Dp2w.debugAnchorSite=1
+
+EXACT   (nothing printed - the two lines flow normally)
+
+AUTO    ANCHORSITE DocxWriter.flowRow(DocxWriter.java:3865) | Circulation: 4,120 employees and channel partners. Editor: Corporate Communications.
+        ANCHORSITE DocxWriter.flowRow(DocxWriter.java:3865) | www.meridiantextiles.in
+```
+
+**The call site is `flowRow`, not `pinnedBoxes` and not `ctx.positioned`.** And the condition there is
+`ZERO_GAP_ANCHOR`:
+
+```java
+if (ZERO_GAP_ANCHOR && !ctx.inColumn && !ctx.newPage) {
+    float topNow  = flowTopPt(ctx) + beforeTw / (float) TWIPS_PER_PT;
+    float landY   = topNow + LINE_BASE * (lineTw / (float) TWIPS_PER_PT);
+    float prevBoxTop    = flowTopPt(ctx) - ctx.flowBoxPt;
+    float thisBoxBottom = first.y + (1f - LINE_BASE) * linePt;
+    if (landY - first.y >= ZERO_GAP_FLOOR_PT && thisBoxBottom <= prevBoxTop) {
+        for (PdfToWord.Box ab : cols) anchorBox(sb, p, ab, ctx);   // <- wps:txbx
+    }
+}
+```
+
+The rule is right in principle and its comment says why it exists: a row the flow cannot put on its
+own baseline is anchored there rather than written 18 pt low. But every term in both tests is a
+function of `lineTw` and `linePt` - the line box - and `auto` changes exactly those. So a rule about
+**position** is being decided by a number about **line height**, and on the newsletter's header and
+footer rows that flips the decision.
+
+That is the same shape as the pinning hypothesis and the same shape as the `spendGaps` hypothesis, and
+this time it is measured rather than read.
+
+## The fix this points at, and it is now specific
+
+`landY` and `thisBoxBottom` are computed from `lineTw`/`linePt`, which are the *flow's* idea of the line
+height. The page's own `first.y` and `first.bottom` are what the test should compare against. So the
+candidate change is to compute both from the page's box rather than the flow's:
+
+```
+landY        = flowTopPt + beforeTw/TWIPS + LINE_BASE * (page box height)
+thisBoxBottom = first.y + (1f - LINE_BASE) * (page box height)
+```
+
+Whether that is right is for the next run to measure - this file has learned not to assert it. What
+this file can assert is where the decision is made, which it now knows: `DocxWriter.flowRow`, the
+`ZERO_GAP_ANCHOR` block, and two tests that read `lineTw` and `linePt`.
+
+## The instrumentation stays, because it is what worked
+
+`anchorBox` now prints its caller under `-Dp2w.debugAnchorSite`. It is six lines, it is behind a flag,
+it costs nothing when the flag is unset, and it answered in one run a question that four code reads got
+wrong. Any future question of the form "which of these nine call sites fired" is now one command.
