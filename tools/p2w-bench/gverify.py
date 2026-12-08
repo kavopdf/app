@@ -252,8 +252,19 @@ def _done():
         except Exception:
             continue
         if d.get("status") == "page_count_refused":
-            out.add(name)          # a recorded outcome, not a missing one
-            continue
+            # A REFUSAL IS A RECORDED OUTCOME - ON THE ENGINE THAT RECORDED IT.
+            #
+            # The rule above is right for one engine: re-running a refusal every hour loops for ever.
+            # It is wrong across an engine change, and that is what it did. Measured 08 Dec: all 190
+            # refusals were left alone while the engine moved three times, so 190 of 244 documents
+            # carried a verdict from code the tree no longer contains - and the fixer was sent to rows
+            # that could not move because their document had no check to pass. cc0e28669 proved the
+            # point from the other side: on that engine 31 of 31 refusals re-measured stopped being
+            # refusals. A refusal is done only while its engine is the engine in the tree.
+            _e = str(d.get("engine") or "")
+            if now and _e and (_e == now or now.startswith(_e) or _e.startswith(now)):
+                out.add(name)
+        continue
         # THE ENGINE ID IS A GIT ABBREVIATION, AND ITS LENGTH IS NOT THE SAME EVERYWHERE.
         #
         # `git log --format=%h` prints 7 characters in a repository that has never needed 8 and 8
