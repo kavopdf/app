@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-08T17:56:42",
+ "at": "2026-12-08T19:59:32",
  "extra_pages": [
   {
    "page": 2,
@@ -14,133 +14,6 @@
   }
  ],
  "export": "27_two_column_left_short_txtpos.refused.pdf",
- "engine": "cf218caa9b1a5164",
- "checks": "410325-1796752263",
- "superseded": {
-  "name": "27_two_column_left_short_txtpos",
-  "status": "page_count_refused",
-  "pages": 2,
-  "want": 1,
-  "at": "2026-12-08T12:04:06",
-  "extra_pages": [
-   {
-    "page": 2,
-    "words": 13,
-    "chars": 44,
-    "drawings": 1,
-    "images": 3
-   }
-  ],
-  "export": "27_two_column_left_short_txtpos.refused.pdf",
-  "superseded": {
-   "name": "27_two_column_left_short_txtpos",
-   "status": "ok",
-   "rc": 1,
-   "at": "2026-12-08T10:01:00",
-   "passed": 41,
-   "total": 42,
-   "failed": [
-    "18_displacement"
-   ],
-   "displacement": {
-    "med_dy": -2.5,
-    "worst_dy": 5.3,
-    "med_dx": 0.1,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 33,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 33,
-      "n_out": 12,
-      "budget": 2,
-      "every_run_out": false,
-      "worst_pt": 5.3,
-      "worst_over_tolerance": 1.72
-     }
-    ],
-    "n_out": 12,
-    "out_runs": [
-     {
-      "abs_pt": 5.3,
-      "dy": -5.3,
-      "size": 8.8,
-      "text": "held before the pipeline alignment is fi"
-     },
-     {
-      "abs_pt": 4.94,
-      "dy": -4.94,
-      "size": 8.8,
-      "text": "months. The ward councillor said a publi"
-     },
-     {
-      "abs_pt": 4.6,
-      "dy": -4.6,
-      "size": 8.8,
-      "text": "the contractor has been asked to complet"
-     },
-     {
-      "abs_pt": 4.24,
-      "dy": -4.24,
-      "size": 8.8,
-      "text": "Officials said the tender process was co"
-     },
-     {
-      "abs_pt": 3.89,
-      "dy": -3.89,
-      "size": 8.8,
-      "text": "government school, for which land has al"
-     },
-     {
-      "abs_pt": 3.86,
-      "dy": -3.86,
-      "size": 8.8,
-      "text": "begin after the monsoon."
-     },
-     {
-      "abs_pt": 3.53,
-      "dy": -3.53,
-      "size": 8.8,
-      "text": "1.42 crore."
-     },
-     {
-      "abs_pt": 3.53,
-      "dy": -3.53,
-      "size": 8.8,
-      "text": "proposed an overhead tank of 2.5 lakh li"
-     },
-     {
-      "abs_pt": 3.5,
-      "dy": -3.5,
-      "size": 8.8,
-      "text": "project report before the end of Novembe"
-     },
-     {
-      "abs_pt": 3.18,
-      "dy": -3.18,
-      "size": 8.8,
-      "text": "sanctioned in 2023 under the Jal Jeevan "
-     },
-     {
-      "abs_pt": 3.18,
-      "dy": -3.18,
-      "size": 8.8,
-      "text": "day during the summer months. The pancha"
-     },
-     {
-      "abs_pt": 3.15,
-      "dy": -3.15,
-      "size": 8.8,
-      "text": "year. The panchayat has been asked to su"
-     }
-    ]
-   },
-   "engine": "8f71d2d3e9039904",
-   "checks": "410325-1796723553"
-  },
-  "engine": "2f7bfc8ebb567e73",
-  "checks": "410325-1796730979"
- }
+ "engine": "8ed6314ca0c29f8c",
+ "checks": "410325-1796759604"
 }

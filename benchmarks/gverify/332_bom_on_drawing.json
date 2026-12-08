@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-08T17:57:35",
+ "at": "2026-12-08T19:59:46",
  "extra_pages": [
   {
    "page": 2,
@@ -14,25 +14,6 @@
   }
  ],
  "export": "332_bom_on_drawing.refused.pdf",
- "engine": "cf218caa9b1a5164",
- "checks": "410325-1796752263",
- "superseded": {
-  "name": "332_bom_on_drawing",
-  "status": "page_count_refused",
-  "pages": 2,
-  "want": 1,
-  "at": "2026-12-08T10:01:15",
-  "extra_pages": [
-   {
-    "page": 2,
-    "words": 11,
-    "chars": 39,
-    "drawings": 1,
-    "images": 0
-   }
-  ],
-  "export": "332_bom_on_drawing.refused.pdf",
-  "engine": "8f71d2d3e9039904",
-  "checks": "410325-1796723553"
- }
+ "engine": "8ed6314ca0c29f8c",
+ "checks": "410325-1796759604"
 }

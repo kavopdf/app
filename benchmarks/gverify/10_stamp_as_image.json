@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-08T17:54:52",
+ "at": "2026-12-08T19:59:25",
  "extra_pages": [
   {
    "page": 2,
@@ -14,25 +14,6 @@
   }
  ],
  "export": "10_stamp_as_image.refused.pdf",
- "engine": "cf218caa9b1a5164",
- "checks": "410325-1796752263",
- "superseded": {
-  "name": "10_stamp_as_image",
-  "status": "page_count_refused",
-  "pages": 2,
-  "want": 1,
-  "at": "2026-12-08T10:00:54",
-  "extra_pages": [
-   {
-    "page": 2,
-    "words": 11,
-    "chars": 64,
-    "drawings": 1,
-    "images": 1
-   }
-  ],
-  "export": "10_stamp_as_image.refused.pdf",
-  "engine": "8f71d2d3e9039904",
-  "checks": "410325-1796723553"
- }
+ "engine": "8ed6314ca0c29f8c",
+ "checks": "410325-1796759604"
 }

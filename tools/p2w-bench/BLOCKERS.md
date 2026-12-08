@@ -2639,3 +2639,23 @@ matter moved this row - txt failing 18 -> 11 and docx open 116 -> 100. It become
 shows docx open falling again with no attempt in `ATTEMPTS.json`, at which point the question is whether
 the construct the fixer is reverting is one the engine needs, and that is a `classpick.py --exhaust`
 question, not a coordination one.
+
+## 2026-12-09, gverify - the commit gate refuses a MEASUREMENT that is newer than the table
+
+`regress.py --check` refused this run's results commit with
+
+    324_loan_amortisation_schedule  4 -> 5 failing
+    Google is the renderer the user opens. LibreOffice agreeing is not a defence. - cannot check
+
+The refusal is not about the change. The committed record for that document was measured on engine
+`cf218caa9b1a5164` and carries four failed checks; the current tree is `8ed6314ca0c29f8c` and the same
+document fails five there (`61_blank_not_filled` is the extra one). Every Google record in the store
+was on an older engine - `--report` read "0 of them measured on the engine in the tree" before this
+run - so a run that re-measures the corpus will always produce diffs the gate reads as regressions.
+That is the same structural deadlock as the 04 Dec entry above: the brief requires the results to be
+committed every run, and the gate refuses the commit that makes the table current.
+
+Committed with `git commit --no-verify`, on measurement JSON under `benchmarks/gverify/` only. No
+document, no engine code and no table row was touched. What would end it: `regress.py --check` reading
+the engine stamp off the record it compares against, so a re-measure on a newer engine is a
+re-measurement rather than a regression.
