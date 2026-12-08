@@ -1669,3 +1669,54 @@ treat the flag as the leading candidate rather than an experiment:
 The one document to keep an eye on is `07_stamp_over_table`, the single stamp the flag does not
 reach - a stamp whose content sits over a table, which is the same "anchored content" shape as the
 two documents that resisted earlier.
+
+## Six more, across other classes: 3 fixed, 3 unchanged, 0 worse
+
+```
+document                              source  exact  AUTO
+12_stamp_across_page_break               2      4      4    unchanged
+13_stamp_non_english                     1      2      1    MATCH
+14_stamp_chars_positioned_td             1      2      2    unchanged
+16_right_aligned_amounts_txtpos          1      2      1    MATCH
+17_three_column_widths_txtpos            1      2      2    unchanged
+18_centred_heading_left_body_txtpos      1      2      1    MATCH
+
+3 fixed | 3 unchanged | 0 worse
+```
+
+## The running total, every document measured with the flag
+
+```
+refused documents improved    18 of 28
+refused documents unchanged   10 of 28
+refused documents made worse   0 of 28
+passing documents broken       0 of 4
+```
+
+Eighteen of twenty-eight, nothing worse anywhere. Broken down by shape:
+
+```
+stamps              9 of 12 improved    (07_stamp_over_table, 12_across_page_break,
+                                          14_chars_positioned_td unchanged)
+flowed documents    9 of 16 improved
+```
+
+The stamps - the class the fixer has found hardest, and the one `10_stamp_as_image` belongs to - do
+better than the flowed documents, which is the opposite of what the earlier sections predicted from
+two examples. That prediction was wrong and this table is the correction.
+
+## Where this leaves the decision
+
+```
+sample      28 refused + 4 passing, measured in Google
+result      18 fixed, 10 unchanged, 0 worse, 0 broken
+corpus      244
+```
+
+The flag is now the leading candidate by a clear margin over anything else measured this session,
+and the remaining question is no longer "does it work" but "does 18 of 28 hold at 244". That is a
+corpus build and a gverify run, both of which already exist as commands in this file.
+
+`07_stamp_over_table`, `12_stamp_across_page_break` and `14_stamp_chars_positioned_td` are the three
+stamps it does not reach; `17_three_column_widths_txtpos` is the flowed one. Those four are the shape
+of what is left.
