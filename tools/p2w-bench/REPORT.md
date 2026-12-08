@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-08 19:17
+# Fixer report - 2026-12-08 20:21
 
 ```
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 19:17 → 20:13 IST · 56 min**
+**08 Dec 2026 · slot 20:21 → running IST · 0 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -27,7 +27,7 @@
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **68** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **+22.00%** — mean 6.71 → 5.24 |
 | Regressions | **41** (a rise over 0.05 on share5) — salary-slip-factory-wages, 41_coloured_headings_white_bg, 365_recipe_card |
@@ -37,18 +37,13 @@
 | Not scored - page count did not match | **190** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **43** — improved, not fixed |
 | Classes solved | 0 of 28 clear — 28 class(es) still have an OPEN document |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 20:02 | **reverted** | 0/None | attempt 1: sameFace() guard on attachSuperscripts so the superscript fold cannot take a formula exponent. eq-display-02 9.45->4.35, eq-inline-01 6.16->3.36, eq-fraction-03 31.75->31.65, eq-integral-04 10.57, eq-mixed-06 11.37, eq-matrix-05 34.71 (+0.79 vs the 15 Nov floor, noise 6.80). REFUSED by go |
-| 20:12 | **error** | 0/None | the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages |
-| 20:13 | **error** | 0/None | approach 1: -Dp2w.lineRule=autoflow on 4 documents. Refuted - Google page count unchanged (10_stamp_as_image 2 of 2, 365_recipe_card 2 of 2) and the LO leg pays 5.90->15.76 and 9.45->45.15. |
-| 20:13 | **error** | 0/None | approach 2: -Dp2w.pitchinline=1, moving the pitch from w:before into w:line. Refuted on 10_stamp_as_image - LO's own baselines move -12.7pt (first) and -70.3pt (last), so it is not free on the LO leg. |
-| 20:15 | **reverted** | 0/None | attempt 2: keep the fold and carry the raise on the run (Glyph.raisePt / Run.raisePt, raise in the runsOf key, <w:position> in runXml). eq-display-02 9.45->9.36, eq-inline-01 6.16->6.18, eq-mixed-06 8.25->8.31, journal 6.31->6.34. Nothing moved: the fold loses the exponent in x as well as y and w:po |
+| The rotation says | `00_page_count` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Nothing landed in the engine because the queue is not what the list says it is.
 >
@@ -86,7 +81,7 @@
 
 | | |
 |:--|:--|
-| Measured | **59 min ago** |
+| Measured | **1.1 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -95,32 +90,19 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `eq-dA-01` | which commit after 15 Nov moved 10_stamp_as_image | 19:55 | 20:06 | 11 min |
-| `eq-dB-01` | which commit after 15 Nov moved eq-display-02 4.35-> | 19:56 | 20:12 | 16 min |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 19:17 → 20:13 · 56 min |
+| Slot window | 20:21 → running · 0 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 280 |
-| Longest silence | **32.9 min** — from 19:17:17, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **36 min of 56 = 64%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 4 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 0 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
-| build - compiling the engine | **5 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **43 min** | `##################` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -133,7 +115,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 276 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 277 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

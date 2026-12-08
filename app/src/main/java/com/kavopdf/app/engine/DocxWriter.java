@@ -6680,6 +6680,33 @@ public final class DocxWriter {
             ctx.flowBoxPt = 0f;
         }
 
+        // THE TABLE'S TOP IS ONE GAP THE FLOW CANNOT OPEN, AND ROW 0 IS WHERE IT IS PAID.
+        //
+        // A table is placed by a spacer paragraph of the measured gap (above). The spacer is a
+        // PARAGRAPH, so it can only ever ADD space: where the page put the table's top ABOVE
+        // where the flow's own cursor has arrived - the gap is negative - there is nothing to
+        // write and the table simply continues the flow. Measured on
+        // 71_invoice_space_aligned_no_rules: rowTopPt 161.6, flowTop 163.1, extraAbs -1.50, so
+        // spacerTw 0 and every row of the table lands 1.50 pt below the y the page drew it at,
+        // for the whole table and everything under it. This is the "table-top offset" D-26.
+        //
+        // The deficit is charged to row 0, in both places row 0 appears: its cells are placed
+        // from the top the flow will really give them rather than from the model's rowTopPt
+        // (so its text lands on the page's baseline), and its w:trHeight gives the same 1.5 pt
+        // up (so rows 1..n, which are stacked from row 0, keep the absolute y the page drew).
+        // Nothing else moves: the table's top edge is invisible, and the first row is the only
+        // row whose position is decided by the flow rather than by its own measured edge.
+        //
+        // It cannot exceed the spacer's own threshold (2 pt), because any gap at or above it is
+        // already spent as a spacer and the deficit is then zero by construction.
+        int rowTopDeficitTw = 0;
+        if (spacerTw == 0 && !ctx.newPage && !ctx.lastWasTable
+                && ctx.flowY >= 0f && !Float.isNaN(t.rowTopPt)) {
+            float defPt = flowTopPt(ctx) - t.rowTopPt;
+            if (defPt > 0.2f && defPt < 2f) {
+                rowTopDeficitTw = Math.min(40, (int) Math.round(defPt * TWIPS_PER_PT));
+            }
+        }
         StringBuilder inner = new StringBuilder(512);
         // The table is a real w:tbl in the flow, not a text box.
         //
@@ -7291,6 +7318,11 @@ public final class DocxWriter {
                 rowTopPagePt = edgePt;
             }
             if (!Float.isNaN(rowTopPagePtHere)) rowTopPagePt = rowTopPagePtHere;
+            // ROW 0 PAYS THE TABLE-TOP DEFICIT (see rowTopDeficitTw above).
+            if (r == 0 && rowTopDeficitTw > 0 && !t.recut && !Float.isNaN(rowTopPagePt)) {
+                rowTopPagePt += rowTopDeficitTw / (float) TWIPS_PER_PT;
+                rowHeightTw = Math.max(1, rowHeightTw - rowTopDeficitTw);
+            }
             // THE ROW SEPARATOR'S OWN STROKE, when the page drew it heavier or darker than the
             // table's insideH stroke. w:tblBorders holds one insideH for the whole table, so a
             // header rule drawn at a different weight is emitted here as a per-cell bottom

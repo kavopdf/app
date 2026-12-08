@@ -1,16 +1,13 @@
 {
- "agents": [
-  "eq-dA-01",
-  "eq-dB-01"
- ],
- "attempts": 4,
- "class": "00_page_count",
- "docs_improved": 0,
- "ended": "20:13",
- "ended_ts": 1796741024.4832425,
+ "started_ts": 1796741470.8741114,
+ "started": "20:21",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "19:17",
- "started_ts": 1796737630.1725385
+ "needs_human": 0
 }

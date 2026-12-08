@@ -15,7 +15,7 @@ that cannot work.
 | rules-not-tables | 3 | 60.6% | checkbox-acroform-08 59.4%@5 p1 |
 | text-missing | 12 | 75.8% | eq-matrix-05 25.9%@5 p1 |
 | annotations-present | 1 | 50.0% | 600_reviewed_invoice_with_annotati 50.0%@5 p1 |
-| none-identified | 86 | 961.0% | 041122-Account_Opening_Form 98.7%@5 p9 |
+| none-identified | 86 | 955.0% | 041122-Account_Opening_Form 98.7%@5 p9 |
 
 ## Where the ink went, in points
 
@@ -47,7 +47,6 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 41_coloured_headings_white_bg | 14.14 | 0.0 | -3.4 | 14.0 | 0.0% |
 | hand-note-ruled-01 | 13.88 | 0.0 | -0.5 | 43.0 | 0.0% |
 | 365_recipe_card | 13.84 | 0.0 | 0.0 | 0.0 | 0.0% |
-| 71_invoice_space_aligned_no_rules | 12.53 | 0.0 | 0.0 | 0.0 | 0.0% |
 | 68_journal_wide_table_spanning | 12.09 | 0.0 | 0.0 | 0.0 | 0.0% |
 | 77_arabic_rtl_document | 11.57 | 0.5 | -1.4 | 9.0 | 2.0% |
 | 363_warranty_card | 10.58 | 0.0 | 0.0 | 0.0 | 0.0% |
@@ -55,6 +54,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 40_devanagari_shaping_font | 10.09 | 0.5 | 0.0 | 0.0 | 0.0% |
 | eq-display-02 | 9.45 | -0.5 | 0.0 | 0.0 | 0.0% |
 | admit-card | 9.31 | 0.0 | 0.0 | 0.0 | 0.0% |
+| 374_org_chart | 8.84 | 0.0 | 0.0 | 0.0 | 0.0% |
 
 
 ## images-mostly-missing (1 documents)
@@ -116,11 +116,11 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 41_coloured_headings_white_bg | 14.14 | 1 | 0 | 0 | 1031 | 997 | 2 | 24 |
 | hand-note-ruled-01 | 13.88 | 1 | 1 | 1 | 0 | 427 | 0 | 0 |
 | 365_recipe_card | 13.84 | 1 | 1 | 1 | 891 | 851 | 1 | 24 |
-| 71_invoice_space_aligned_no_rules | 12.53 | 1 | 0 | 0 | 1441 | 1464 | 2 | 58 |
 | 68_journal_wide_table_spanning | 12.09 | 1 | 0 | 0 | 1779 | 1723 | 14 | 49 |
 | 77_arabic_rtl_document | 11.57 | 1 | 0 | 0 | 681 | 647 | 16 | 25 |
 | 363_warranty_card | 10.58 | 1 | 0 | 0 | 1093 | 1067 | 222 | 16 |
 | eq-integral-04 | 10.52 | 1 | 0 | 0 | 688 | 667 | 7 | 0 |
 | 40_devanagari_shaping_font | 10.09 | 1 | 0 | 0 | 891 | 865 | 12 | 14 |
 | admit-card | 9.31 | 1 | 0 | 0 | 1506 | 1390 | 36 | 60 |
+| 374_org_chart | 8.84 | 1 | 0 | 0 | 335 | 338 | 31 | 12 |
 | ... 61 more | | | | | | | | |

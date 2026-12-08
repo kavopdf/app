@@ -21,7 +21,6 @@ marksheet-subject-left-marks-right,content-present-wholly-displaced,16.8,7.68,1,
 41_coloured_headings_white_bg,content-present-wholly-displaced,14.14,4.8,1,1,1031,997,0,0,2,3,24,0,0,none-identified,0.0,-3.4,14.0,0.0
 hand-note-ruled-01,content-present-partly-displaced,13.88,19.2,1,1,0,427,1,1,0,0,0,0,1,none-identified,0.0,-0.5,43.0,0.0
 365_recipe_card,content-present-wholly-displaced,13.84,5.28,1,1,891,851,1,1,1,2,24,0,1,none-identified,0.0,0.0,0.0,0.0
-71_invoice_space_aligned_no_rules,content-present-wholly-displaced,12.53,6.24,1,1,1441,1464,0,0,2,2,58,0,0,none-identified,0.0,0.0,0.0,0.0
 68_journal_wide_table_spanning,content-present-wholly-displaced,12.09,8.64,1,1,1779,1723,0,0,14,1,49,0,0,none-identified,0.0,0.0,0.0,0.0
 77_arabic_rtl_document,content-missing-partly-replaced,11.57,18.72,1,1,681,647,0,0,16,1,25,0,0,none-identified,0.5,-1.4,9.0,2.0
 363_warranty_card,content-present-wholly-displaced,10.58,4.32,1,1,1093,1067,0,0,222,2,16,0,0,none-identified,0.0,0.0,0.0,0.0
@@ -29,7 +28,7 @@ eq-integral-04,content-missing-partly-replaced,10.52,13.44,1,1,688,667,0,0,7,0,0
 40_devanagari_shaping_font,content-present-partly-displaced,10.09,24.0,1,1,891,865,0,0,12,1,14,0,0,none-identified,0.5,0.0,0.0,0.0
 eq-display-02,content-missing-partly-replaced,9.45,18.24,1,1,809,680,0,0,6,1,12,0,0,text-missing,-0.5,0.0,0.0,0.0
 admit-card,content-present-partly-displaced,9.31,15.36,1,1,1506,1390,0,0,36,2,60,0,0,none-identified,0.0,0.0,0.0,0.0
-374_org_chart,content-present-wholly-displaced,8.84,6.24,1,1,335,338,0,0,31,1,12,0,0,none-identified,,,,
+374_org_chart,content-present-wholly-displaced,8.84,6.24,1,1,335,338,0,0,31,1,12,0,0,none-identified,0.0,0.0,0.0,0.0
 370_offer_letter,content-present-wholly-displaced,8.58,31.2,1,1,1052,1016,0,0,13,1,16,0,0,none-identified,,,,
 eq-mixed-06,content-missing-partly-replaced,8.25,12.0,1,1,826,829,0,0,12,0,0,0,0,none-identified,,,,
 76_devanagari_table,content-partly-lost,8.1,17.28,1,1,919,876,0,0,13,1,30,0,0,none-identified,,,,
@@ -38,6 +37,7 @@ eq-mixed-06,content-missing-partly-replaced,8.25,12.0,1,1,826,829,0,0,12,0,0,0,0
 330_cad_drawing_sheet,content-present-partly-displaced,7.63,14.88,1,1,497,384,0,0,113,2,40,0,0,text-missing,,,,
 hand-note-plain-02,single-element-far-out,7.14,36.48,1,1,0,494,1,1,0,0,0,0,1,none-identified,,,,
 price-list-2col-dense-right-aligned,content-present-partly-displaced,6.67,8.16,1,1,4164,3972,0,0,85,1,246,0,0,none-identified,,,,
+71_invoice_space_aligned_no_rules,content-present-wholly-displaced,6.56,6.24,1,1,1441,1464,0,0,2,2,58,0,0,none-identified,,,,
 script-malayalam-06,content-present-wholly-displaced,6.54,29.76,1,1,941,945,0,0,2,0,0,0,0,none-identified,,,,
 electricity-bill,content-present-partly-displaced,6.32,14.4,1,1,1803,1684,0,0,265,3,120,0,0,none-identified,,,,
 journal-2col-with-footnotes,content-missing-partly-replaced,6.31,35.04,1,1,4346,4311,0,0,2,0,0,0,0,none-identified,,,,

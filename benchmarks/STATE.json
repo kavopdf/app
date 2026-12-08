@@ -1,10 +1,13 @@
 {
- "ran_at": "2026-12-08T13:32:18",
- "engine": "cc0e28669",
+ "ran_at": "2026-12-08T15:39:18",
+ "engine": "cc0e28669+ce24479f43",
  "layers": {
   "ground_truth": {
-   "status": "not-run",
-   "reason": "rank.py publishes a measurement; it does not re-validate the instrument (gate.py:241 runs p2w.py --validate). The measurement it publishes was made by p2w.py, whose ground truth is layer 1 of that run."
+   "status": "pass",
+   "exit": 0,
+   "tail": [
+    "  warnings.warn("
+   ]
   },
   "measurement": {
    "status": "ok",
@@ -13,10 +16,27 @@
    "complete": true
   },
   "txt_checks": {
-   "status": "not-run",
-   "reason": "not a .txt measurement; see regress.py txt_regressions"
+   "status": "available",
+   "exit": 0,
+   "note": "named semantic checks; advisory, not a size"
+  },
+  "census": {
+   "status": "ok",
+   "summary": [
+    "  images-mostly-missing    1",
+    "  rules-not-tables         3",
+    "  text-missing             12",
+    "  annotations-present      1",
+    "  none-identified          86",
+    "  warnings.warn("
+   ]
   }
  },
+ "signatures": [
+  "[15:40:28]   content-loss    18 docs  median share@1px  44.4%",
+  "[15:40:28]   displacement    67 docs  median share@1px  28.1%",
+  "[15:40:28]   clean          143 docs  median share@1px   2.9%"
+ ],
  "round": 1,
  "ratchet": {
   "status": "compared",
@@ -24,15 +44,17 @@
   "current_docs": 243,
   "regressions": [],
   "improvements": [],
-  "within_noise": [],
+  "within_noise": [
+   {
+    "document": "71_invoice_space_aligned_no_rules",
+    "was": 12.53,
+    "now": 6.56,
+    "delta": -5.97
+   }
+  ],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "OK: no regressions against baseline",
- "published_by": "tools/p2w-bench/rank.py",
- "publish_notes": [
-  "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
-  "corpus stamp engine 2603b0b2b3f1faaa == tree 2603b0b2b3f1faaa"
- ]
+ "verdict": "OK: no regressions against baseline"
 }

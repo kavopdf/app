@@ -1169,7 +1169,7 @@
   "why": "reached 3 attempts without closing"
  },
  "regression:10_stamp_as_image": {
-  "attempts": 2,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-08 19:05",
@@ -1185,7 +1185,7 @@
     "reason": "attempt 1 of 5: NOT the cell-fill construct, measured and excluded. Built 8fb4f5035 and 338630864 and converted this document with each: 338630864 changes w:before 278 -> 348 in the table cells (shortfall 70 tw = 3.5 pt), which is ABOVE the MAX_FILL_TW=48 bound landed in cc0e28669, so the fill is already dropped for this document - and it still reads share5 5.90. The 48 build's .docx is not 8fb4f5035's either: the paragraph structure differs. Signature is a uniform ~0.5 pt shift, not displacement: median_pt 0.96 -> 1.44, p90 1.92 -> 2.88, max 2.40 -> 3.36, share10 0.0 -> 0.0, pages 1 -> 1, text_recall 100. Next candidate: 8fb4f5035 'table gap spent as w:before (70%)'. No patch - the construct is not identified yet."
    }
   ],
-  "last_attempt": "2026-12-08T14:37Z",
+  "last_attempt": "2026-12-08T15:44Z",
   "state": "open"
  },
  "regression:33_sans_nondefault_body": {
