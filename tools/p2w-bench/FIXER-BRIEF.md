@@ -109,6 +109,32 @@ If you find a patch that improves Google's page count, it can now land: the page
 is judged on Google, so moving those documents' LibreOffice score no longer refuses the
 commit. What is missing is a patch that improves the page count at all.
 
+### A MEASURED PATCH THAT CANNOT LAND MUST BE PUSHED TO A BRANCH, OR IT IS LOST
+
+Measured 08 Dec, twice in one day. The 12:00 run built a patch that took **15 documents better
+and 1 worse** - `price-list-2col-dense-right-aligned` 27.89 -> 2.69, `bus-timetable-station-left-times-right`
+11.40 -> 0.27, `payslip-label-left-amount-right` 10.47 -> 0.39, `73_marksheet_subject_marks_grade`
+7.95 -> 0.00 and more - and the gate refused it on a single document,
+`68_journal_wide_table_spanning` 5.29 -> 9.60. The run ended, nothing landed, and **the patch
+exists nowhere**: `git ls-remote --heads origin` carries only `relay/08dec-report` and
+`relay/41-rung-per-page`. The next run has to re-derive 15 documents' worth of work from a
+paragraph of prose.
+
+The relay did this right the same morning: its refused patch sits on `relay/41-rung-per-page`
+and the agent re-measured it hours later without rebuilding it. That is the standard.
+
+So, before a run ends, with a patch that was measured and refused:
+
+    git checkout -b fixer/<row-or-topic>-<ddmm>
+    git add -A app/ && git commit -m "<what it measured, what refused it>"
+    git push -u origin fixer/<row-or-topic>-<ddmm>
+    git checkout main
+
+A branch costs one minute and is not a claim that the patch is good - it is the evidence that
+it exists. The finding you write is the argument; the branch is the artefact. A run that writes
+the argument and throws the artefact away has done half the work twice.
+
+
 ### PUSHING: WHAT ACTUALLY BREAKS
 
 The agent pushed continuously today and your commits still landed (`truth-watch: state`,
