@@ -2384,3 +2384,56 @@ fired: docx open 116 on the next two rows with txt failing also flat and no atte
 One narrower thing to watch, and it is now one row closer: if the next fixer slot that *does* fire also ends
 with 0 attempts in `ATTEMPTS.json` while its work sits only in the regression ledger, then `health.py`'s fix
 row is reading the wrong ledger for that kind of attempt, and the repair is in the instrument.
+
+## 08 Dec 06:36 UTC, watchdog - nothing stopped; the fix slot is claimed and has not beaten yet
+
+**What the five rows said.** `health.py` and `health.py --stalled` (exit 0, "nothing is stopped") read
+`measure-google` moving 191 of 244 at 0.4 h, `matrix` done 244 of 244 at 0.4 h, `classify` waiting at 0.2 h,
+`fix` moving with 0 attempt(s) in 3 h at 2.8 h, `txt` moving 233 clean / 11 failing at 0.4 h. No stage is
+stopped, so STEP 4 C (`--reopen`) does not apply - the round phase is `fix`, not done - and no slot needed
+freeing.
+
+**The trend, and the fixer's attempt count beside it.** Today's row already existed, so `progress.py`
+appended nothing and printed `2026-12-07 -> 2026-12-08`: docx open 116 -> 116 **no change**, txt failing
+18 -> 11 (-7), google 53 -> 53 no change, google clean 0 -> 0 no change. The column the pipeline exists to
+move is flat for two rows, with **0 attempt(s) in 3 h** in `ATTEMPTS.json` and round 1 of 3 carrying 155 open
+classes. The last recorded attempt is `360_restaurant_menu` at 08 Dec 00:21 IST, reverted (24/243 moved).
+The .txt column did move seven documents, so this is not the "nothing moved at all" condition STEP 5 needs;
+the overturn condition the 03:36 pass wrote has not fired.
+
+**The fix slot, which is the thing to watch.** `ROUND.json` at this pass:
+
+    fixer_started        2026-12-08 06:30:44 UTC   (committed 8b962f05c "claim: fixer takes the slot")
+    fixer_last_beat      2026-12-08 06:13:23 UTC   (older than the claim - the previous claim's beat)
+    fixer_engine_at_claim 5d4d14de0
+
+That is the same shape as the 02:39 claim this morning: a claim written, no beat of its own. `status.py`
+reads `WORKING`, "beacon 4 min ago", because it takes the claim time as the beacon until the staleness window
+runs out. Two pieces of evidence say this one is alive and I should not touch it: a finding was committed at
+06:30:52 UTC, eight seconds after the claim (`c9c48cc53`, the table patch measured in Google, 36.65 pt
+recovered / 5.2 pt short), and the claim is minutes old rather than an hour. **No lever pulled.** If it
+reaches the window without a beat, the :10 relay or the next :50 fixer frees it through `--claim-fixer`
+stale-taking, which is the mechanism working rather than a stop.
+
+**No cron tool - stated plainly, as the brief requires.** This watchdog has no cron tool, so a paused or
+zombie cron cannot be moved by automation: STEP 3 and STEP 4 A/B did not run and are not claimed to have
+run. The calls I would have made, read from HEALTH-BRIEF's table:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")     # :50 fixer
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")     # :10 relay
+
+I would not have deleted or paused either fixer on this evidence. The pair shares one slot through
+`--claim-fixer` by design, so deleting one puts the silent-dead failure back, and a pause with no resume
+available to me would stop the work outright.
+
+**What the incident log says about this morning, which is not a cron problem.** `RUN-LOG.md` records seven
+FORCED slot releases today (00:24, 01:51, 04:34, 06:51, 08:47, 09:07, 09:22 IST). `INCIDENTS.md` gives the
+cause for the baseline ones: `round.py --release-baseline` advertises `--force` and the dispatcher drops it,
+and the `superseded` guard it waits for is unreachable while 11 documents fail. That is an instrument defect
+in the release path, not a stage that has stopped, and this slot may not edit tools. It is recorded here so
+the next pass does not re-derive it.
+
+**What would overturn this pass.** `health.py --stalled` exiting non-zero; the 06:30 claim still beating
+nothing when it reaches the window; or a further row with docx open at 116, txt failing flat, and 0 attempts
+of either kind - at which point the fixer's zero is a stall older than a day and STEP 5 is owed.
