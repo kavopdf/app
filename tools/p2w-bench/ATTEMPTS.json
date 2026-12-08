@@ -155,21 +155,9 @@
   "status": "OPEN"
  },
  "18_displacement": {
-  "attempts": 21,
+  "attempts": 22,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-05 16:06",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "TxtWriter: line ab page se badi nahi ho sakti - 1,858 chars se 596"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "error",
-    "reason": "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) a",
-    "total": null
-   },
    {
     "at": "2026-12-05 18:50",
     "changed": {
@@ -402,6 +390,18 @@
     "outcome": "kept",
     "reason": "table-top deficit: a table whose measured top is ABOVE the flow's cursor (negative spacer gap) is charged that deficit to row 0, in both rowTopPagePt and w:trHeight. 71_invoice_space_aligned_no_rules ",
     "total": 243
+   },
+   {
+    "at": "2026-12-08 22:50",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a table's negative top gap is charged to its first row"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "error",
+    "reason": "",
+    "total": null
    }
   ],
   "last": "2026-12-06 07:40",
@@ -430,13 +430,14 @@
    "lead",
    "reverted",
    "reverted",
-   "kept"
+   "kept",
+   "error"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "ratchet_at": "07 Dec 21:10",
   "ratchet_docs": 0,
-  "reason": "table-top deficit: a table whose measured top is ABOVE the flow's cursor (negative spacer gap) is charged that deficit to row 0, in both rowTopPagePt and w:trHeight. 71_invoice_space_aligned_no_rules 12.53 -> 6.56; 242 of 243 unchanged, 0 worse. regress.py --check PASS. Guarded to !ctx.lastWasTable (without it salary-slip-corporate 2.38 -> 3.56).",
+  "reason": "(no reason recorded for this attempt)",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -457,7 +458,8 @@
    "page-by-page read of the source PDF against the Google export of the same .docx: row assignment correct (Google page 2 starts at row 35 as the source does), but the page header on page 2 is laid at y=-9.0pt in Google against 52.0 in the source, LibreOffice 52.2. Cause in the file: pgMar top=0/header=0/footer=0 and no w:headerReference - the header is a body paragraph carrying w:before=1210, and Google does not clip before-spacing at the text boundary. 18/27/44 on this document are a page-top defect, not a row-height one. FINDINGS/07DEC-VLSC-HEADER-AT-NEGATIVE-Y-NOT-THE-RUNG-fixer.md",
    "header before-spacing experiment, measured in Google without a build: took the HEAD .docx, set the three header paragraphs' w:before 1210 -> 0, uploaded, converted, exported. Result: HEAD page 1 first block y=51.2, pages 2-3 y=-9.3; with before=0 ALL THREE pages y=-9.3; source 52.5 on every page. So w:before is not the cause - the zero top margin is, and Google lays the page's first line above the page box on any page whose top is not page 1. No in-body trick fixes it: the header needs a real w:headerReference part or a real top margin, and pgMar=0 is load-bearing for anchored shapes (sectPrXml javadoc). Reverted.",
    "Attempt 1: guard the pitch rung so it fires only where it moves the laid height closer to the page pitch. Full corpus re-measured on ab454eb0aaf2faa6: 17 improved, 18 worse (itr-computation-with-slab-table 17.16->32.80, marksheet-subject-left-marks-right 10.71->23.23); 41_coloured_headings_white_bg did NOT move (14.14). Gate refused. Attempt 2: narrowed to 'the row is laid a bucket too tall to begin with' - 0 improved, 0 worse, mean 5.765 identical, RANKING.csv byte-identical to HEAD. Refutes the rung as the cause of 41's 2.16->14.14.",
-   "table-top deficit: a table whose measured top is ABOVE the flow's cursor (negative spacer gap) is charged that deficit to row 0, in both rowTopPagePt and w:trHeight. 71_invoice_space_aligned_no_rules 12.53 -> 6.56; 242 of 243 unchanged, 0 worse. regress.py --check PASS. Guarded to !ctx.lastWasTable (without it salary-slip-corporate 2.38 -> 3.56)."
+   "table-top deficit: a table whose measured top is ABOVE the flow's cursor (negative spacer gap) is charged that deficit to row 0, in both rowTopPagePt and w:trHeight. 71_invoice_space_aligned_no_rules 12.53 -> 6.56; 242 of 243 unchanged, 0 worse. regress.py --check PASS. Guarded to !ctx.lastWasTable (without it salary-slip-corporate 2.38 -> 3.56).",
+   ""
   ],
   "requeues": 0,
   "skipped_at": "05 Dec 20:28",
