@@ -1,0 +1,25 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 37fe7b66e..192aadbdd 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -7276,8 +7276,19 @@ public final class DocxWriter {
+                     }
+                 }
+             }
++            // A RUNG THAT LANDS THE ROW OFF THE PAGE'S OWN PITCH IS NOT A REPAIR.
++            //
++            // 365_recipe_card and 71_invoice_space_aligned_no_rules both arrive here with
++            // rowHeightTw == pitchTwHere (300/300 and 360/360, probed on the engine) and take
++            // the rung, so every row is laid 0.5 pt short of the pitch the page drew and the
++            // shortfall accumulates down the table. On 365 that is the whole 13.8 -> 1.5
++            // share5 move; on 71 the rung is load-bearing and removing it costs 10.5. The
++            // two documents are indistinguishable from this block's own variables, so this
++            // guard is measured REFUTED as a discriminator - kept here as the record of it,
++            // not as a fix. See FINDINGS/RUNG-PITCH-DISCRIMINATOR-REFUTED-08DEC-fixer.md.
+             if (pitchBinds && footRoom && rowHeightTw > ROW_RUNG_UNDER_TW
+-                    && keepRows <= ROW_RUNG_MAX_ROWS) rowHeightTw -= ROW_RUNG_UNDER_TW;
++                    && keepRows <= ROW_RUNG_MAX_ROWS
++                    && Math.abs(rowHeightTw - pitchTwHere) > 1) rowHeightTw -= ROW_RUNG_UNDER_TW;
+             // BOUND THE CUMULATIVE ROW EXCESS - DO NOT SHIFT IT.
+             //
+             // A table whose declared heights alternate between two rungs lays every tall row a

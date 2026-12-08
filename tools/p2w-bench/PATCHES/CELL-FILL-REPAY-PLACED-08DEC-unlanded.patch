@@ -1,0 +1,114 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 37fe7b66e..893e2683e 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -7404,9 +7404,19 @@ public final class DocxWriter {
+                 }
+             }
+             inner.append("<w:tr>");
++            // WHERE THE ROW'S DECLARED HEIGHT WAS WRITTEN, so the single-line cell fill can
++            // take the deficit back out of it (see the cell-fill block below). trPr comes
++            // before the cells in the XML and the deficit is only known once the cell's own
++            // box is, so the declaration is remembered by position and rewritten after the
++            // row is built. Nothing between these two points appends before trPrPos.
++            int trPrPos = -1;
++            String trPrStr = null;
++            int rowAfterTw = 0;
+             if (rowTwHere > 0) {
+-                inner.append("<w:trPr><w:trHeight w:val=\"").append(rowHeightTw)
+-                     .append("\" w:hRule=\"atLeast\"/><w:cantSplit/></w:trPr>");
++                trPrPos = inner.length();
++                trPrStr = "<w:trPr><w:trHeight w:val=\"" + rowHeightTw
++                        + "\" w:hRule=\"atLeast\"/><w:cantSplit/></w:trPr>";
++                inner.append(trPrStr);
+             }
+             int c = 0;
+             while (c < cols) {
+@@ -7595,6 +7605,8 @@ public final class DocxWriter {
+                 boolean cellPlaced = false;
+                 int cellBoxTw = cell.isEmpty() ? EMPTY_CELL_LINE_TW : rowLineTw;
+                 int cellBeforeTw = 0;
++                // The space this cell pays BELOW its text instead of above it - the cell fill.
++                int cellAfterTw = 0;
+                 // The box this cell's lines advance by. One line: the hairline, and the
+                 // baseline is placed at the page's own fraction of the row. Several lines:
+                 // the line advance, and the FIRST line keeps that same placement.
+@@ -7732,10 +7744,42 @@ public final class DocxWriter {
+                 // that holds several lines and whose row is tall for a reason this paragraph does
+                 // not carry; filling it would double the row, which is the 402 breakage the
+                 // scope was first written for. So the bound is the shortfall's share of the row.
++                // THE DEFICIT IS PAID BELOW THE TEXT, NOT ABOVE IT, AND THE ROW GIVES IT BACK.
++                //
++                // The raise above (`cellBeforeTw = rowHeightTw - cellBoxTw`) is right in Google,
++                // which drops w:trHeight and lays the row at the cell's own height - measured
++                // 27 Nov: 362_price_list_dense and 16_right_aligned_amounts_txtpos both went
++                // 41/42 -> 42/42 with n_out 181 -> 0. It is WRONG in any renderer that honours
++                // w:trHeight as a floor (LibreOffice, Word): the row keeps its height and only
++                // the text moves down by the deficit, which is a displacement the page never
++                // drew. Measured 07 Dec on the whole 244-document corpus: 43 documents damaged,
++                // 9 repaired (FINDINGS/CELL-FILL-IS-LOAD-BEARING-ON-NINE-AND-DAMAGING-ON-FORTY-
++                // THREE-07DEC-fixer.md).
++                //
++                // Paid as the cell's w:after with w:trHeight reduced by the same amount, the two
++                // renderers agree: LibreOffice lays the row at max(trHeight - d, content + d)
++                // = the page's own row height with the text where the page drew it, and Google
++                // lays it at content + d = the same height with the text in the same place. The
++                // row is as tall as it was; nothing moves.
++                //
++                // THE BOUND IS AN EIGHTH OF THE ROW. A quarter let a full-page row through:
++                // newsletter-3col-header-footer carries a 9781 tw row and went 0.33 -> 86.30
++                // when its deficit was taken out of w:trHeight (07 Dec, attempt 2). A cell whose
++                // shortfall is an eighth of its row is the same row measured slightly short; a
++                // full-page row's shortfall is a large share of nothing a cell should pay.
+                 int deficitTw = rowHeightTw - cellBeforeTw - cellBoxTw;
+                 if (vspan <= 1 && !cell.isEmpty() && rowTwHere > 0 && cellBoxTw > 0
+                         && !rungToPitch && deficitTw > 0 && deficitTw * 4 <= rowHeightTw) {
+-                    cellBeforeTw = rowHeightTw - cellBoxTw;
++                    // THE PAGE'S OWN MEASUREMENT OUTRANKS THE GUESS. Where yOf() gave this cell a
++                    // baseline, the raise is reproducing a number the page drew and it stays;
++                    // where it did not, `before` above is the fallback LINE_BASE * (rowLine - box)
++                    // and the raise is a synthesis, which is what the 43 damaged documents read.
++                    if (deficitTw * 8 <= rowHeightTw && trPrPos >= 0) {
++                        cellAfterTw = deficitTw;
++                        rowAfterTw = Math.max(rowAfterTw, deficitTw);
++                    } else {
++                        cellBeforeTw = rowHeightTw - cellBoxTw;
++                    }
+                 }
+                 if (cell.isEmpty() && rowTwHere > 0) {
+                     cellBoxTw = 1;
+@@ -7791,8 +7835,14 @@ public final class DocxWriter {
+                 }
+                 inner.append("</w:tcPr>")
+                         .append("<w:p><w:pPr><w:pStyle w:val=\"TableText\"/>")
+-                        .append("<w:snapToGrid w:val=\"0\"/>")
+-                        .append(spacing(cellBeforeTw, cellBoxTw, cellSz, autoCellBoxes(), false));
++                        .append("<w:snapToGrid w:val=\"0\"/>");
++                {
++                    String sp = spacing(cellBeforeTw, cellBoxTw, cellSz, autoCellBoxes(), false);
++                    if (cellAfterTw > 0) {
++                        sp = sp.replace("w:after=\"0\"", "w:after=\"" + cellAfterTw + "\"");
++                    }
++                    inner.append(sp);
++                }
+                 if (insetTw > 0) inner.append("<w:ind w:left=\"").append(insetTw).append("\"/>");
+                 inner.append("</w:pPr>");
+                 if (!cell.isEmpty()) {
+@@ -7885,10 +7935,16 @@ public final class DocxWriter {
+                 if (r == keepRows - 1) {
+                     int lines = Math.max(1, cell.split("\n", -1).length);
+                     lastRowContentTw = Math.max(lastRowContentTw,
+-                            cellBeforeTw + lines * cellBoxTw);
++                            cellBeforeTw + cellAfterTw + lines * cellBoxTw);
+                 }
+                 c += span;
+             }
++            if (rowAfterTw > 0 && trPrPos >= 0 && trPrStr != null) {
++                String newTrPr = "<w:trPr><w:trHeight w:val=\""
++                        + Math.max(1, rowHeightTw - rowAfterTw)
++                        + "\" w:hRule=\"atLeast\"/><w:cantSplit/></w:trPr>";
++                inner.replace(trPrPos, trPrPos + trPrStr.length(), newTrPr);
++            }
+             if (r == keepRows - 1) {
+                 lastRowHeightTw = rowHeightTw;
+                 lastRowTopPagePt = rowTopPagePt;
