@@ -1,13 +1,10 @@
 {
- "agents": [],
- "attempts": 1,
- "class": "10_stamp_as_image",
- "docs_improved": 0,
- "ended": "23:18",
- "ended_ts": 1796752115.6166203,
+ "started": "00:01",
+ "started_ts": 1796754681.3082101,
+ "ended": null,
+ "ended_ts": null,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "23:11",
- "started_ts": 1796751666.8026583
+ "agents": [],
+ "docs_improved": 0
 }
