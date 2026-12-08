@@ -1,19 +1,278 @@
 {
  "name": "375_attendance_register",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-08T07:17:39",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 22,
-   "chars": 113,
-   "drawings": 1,
-   "images": 456
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-08T10:17:23",
+ "passed": 44,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "43_within_10pt_x",
+  "47_margins"
  ],
- "export": "375_attendance_register.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "displacement": {
+  "med_dy": 8.7,
+  "worst_dy": 207.2,
+  "med_dx": 4.6,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 459,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 459,
+    "n_out": 458,
+    "budget": 23,
+    "every_run_out": false,
+    "worst_pt": 207.25,
+    "worst_over_tolerance": 105.74
+   }
+  ],
+  "n_out": 458,
+  "out_runs": [
+   {
+    "abs_pt": 207.25,
+    "dy": 207.25,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 207.25,
+    "dy": 207.25,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 207.25,
+    "dy": 207.25,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 207.25,
+    "dy": 207.25,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 207.25,
+    "dy": 207.25,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 207.25,
+    "dy": 207.25,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 207.25,
+    "dy": 207.25,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 207.25,
+    "dy": 207.25,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 207.25,
+    "dy": 207.25,
+    "size": 5.6,
+    "text": "A"
+   },
+   {
+    "abs_pt": 207.25,
+    "dy": 207.25,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 207.25,
+    "dy": 207.25,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 207.25,
+    "dy": 207.25,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 207.25,
+    "dy": 207.25,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 207.25,
+    "dy": 207.25,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 207.25,
+    "dy": 207.25,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 207.25,
+    "dy": 207.25,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 191.25,
+    "dy": 191.25,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 191.25,
+    "dy": 191.25,
+    "size": 5.6,
+    "text": "W"
+   },
+   {
+    "abs_pt": 191.25,
+    "dy": 191.25,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 191.25,
+    "dy": 191.25,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 191.25,
+    "dy": 191.25,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 191.25,
+    "dy": 191.25,
+    "size": 5.6,
+    "text": "2"
+   },
+   {
+    "abs_pt": 190.32,
+    "dy": 190.32,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 190.32,
+    "dy": 190.32,
+    "size": 5.6,
+    "text": "L"
+   },
+   {
+    "abs_pt": 190.32,
+    "dy": 190.32,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 175.25,
+    "dy": 175.25,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 175.25,
+    "dy": 175.25,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 158.32,
+    "dy": 158.32,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 158.32,
+    "dy": 158.32,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 158.32,
+    "dy": 158.32,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 143.25,
+    "dy": 143.25,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 142.32,
+    "dy": 142.32,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 142.32,
+    "dy": 142.32,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 126.32,
+    "dy": 126.32,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 125.38,
+    "dy": 125.38,
+    "size": 5.6,
+    "text": "L"
+   },
+   {
+    "abs_pt": 111.25,
+    "dy": 111.25,
+    "size": 5.6,
+    "text": "W"
+   },
+   {
+    "abs_pt": 110.32,
+    "dy": 110.32,
+    "size": 5.6,
+    "text": "W"
+   },
+   {
+    "abs_pt": 110.32,
+    "dy": 110.32,
+    "size": 5.6,
+    "text": "W"
+   },
+   {
+    "abs_pt": 94.32,
+    "dy": 94.32,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 94.32,
+    "dy": 94.32,
+    "size": 5.6,
+    "text": "P"
+   }
+  ]
+ },
+ "engine": "8f71d2d3e9039904",
+ "checks": "410325-1796723553"
 }

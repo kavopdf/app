@@ -1,30 +1,30 @@
 {
  "name": "Account_Opening_Form_Fillable_filled",
  "status": "page_count_refused",
- "pages": 17,
+ "pages": 18,
  "want": 9,
- "at": "2026-12-08T07:19:27",
+ "at": "2026-12-08T10:17:34",
  "extra_pages": [
   {
    "page": 10,
-   "words": 81,
-   "chars": 603,
-   "drawings": 1,
-   "images": 55
-  },
-  {
-   "page": 11,
-   "words": 1578,
-   "chars": 8165,
+   "words": 92,
+   "chars": 663,
    "drawings": 1,
    "images": 0
   },
   {
-   "page": 12,
-   "words": 57,
-   "chars": 274,
+   "page": 11,
+   "words": 1566,
+   "chars": 8118,
    "drawings": 1,
    "images": 26
+  },
+  {
+   "page": 12,
+   "words": 69,
+   "chars": 321,
+   "drawings": 1,
+   "images": 0
   },
   {
    "page": 13,
@@ -45,24 +45,31 @@
    "words": 436,
    "chars": 2033,
    "drawings": 44,
-   "images": 0
+   "images": 9
   },
   {
    "page": 16,
    "words": 143,
    "chars": 624,
    "drawings": 5,
-   "images": 9
+   "images": 0
   },
   {
    "page": 17,
    "words": 125,
    "chars": 259,
    "drawings": 142,
-   "images": 680
+   "images": 665
+  },
+  {
+   "page": 18,
+   "words": 0,
+   "chars": 0,
+   "drawings": 1,
+   "images": 15
   }
  ],
  "export": "Account_Opening_Form_Fillable_filled.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "8f71d2d3e9039904",
+ "checks": "410325-1796723553"
 }

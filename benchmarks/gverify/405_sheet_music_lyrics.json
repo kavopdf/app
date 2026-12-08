@@ -1,19 +1,249 @@
 {
  "name": "405_sheet_music_lyrics",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-08T07:18:03",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 19,
-   "chars": 89,
-   "drawings": 1,
-   "images": 144
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-08T10:17:20",
+ "passed": 38,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "45_char_accuracy",
+  "46_text_crossing_rule",
+  "60_text_column_right_edge"
  ],
- "export": "405_sheet_music_lyrics.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "displacement": {
+  "med_dy": 17.8,
+  "worst_dy": 37.5,
+  "med_dx": -0.4,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 37,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 37,
+    "n_out": 35,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 37.5,
+    "worst_over_tolerance": 16.48
+   }
+  ],
+  "n_out": 35,
+  "out_runs": [
+   {
+    "abs_pt": 37.5,
+    "dy": 37.5,
+    "size": 6.5,
+    "text": "(c) 2024 Meridian Music Publishing. All "
+   },
+   {
+    "abs_pt": 36.95,
+    "dy": 36.95,
+    "size": 7.0,
+    "text": "Tempo: 84 bpm, 4/4 | Key: C major | Dura"
+   },
+   {
+    "abs_pt": 35.19,
+    "dy": 35.19,
+    "size": 7.5,
+    "text": "Ev-ery pal-let"
+   },
+   {
+    "abs_pt": 35.19,
+    "dy": 35.19,
+    "size": 7.5,
+    "text": "count-ed, ev-"
+   },
+   {
+    "abs_pt": 35.19,
+    "dy": 35.19,
+    "size": 7.5,
+    "text": "ery cart-on"
+   },
+   {
+    "abs_pt": 35.19,
+    "dy": 35.19,
+    "size": 7.5,
+    "text": "sealed."
+   },
+   {
+    "abs_pt": 29.21,
+    "dy": 29.21,
+    "size": 7.0,
+    "text": "C"
+   },
+   {
+    "abs_pt": 29.21,
+    "dy": 29.21,
+    "size": 7.0,
+    "text": "G"
+   },
+   {
+    "abs_pt": 29.21,
+    "dy": 29.21,
+    "size": 7.0,
+    "text": "Am"
+   },
+   {
+    "abs_pt": 29.21,
+    "dy": 29.21,
+    "size": 7.0,
+    "text": "F"
+   },
+   {
+    "abs_pt": 29.21,
+    "dy": 29.21,
+    "size": 7.0,
+    "text": "C"
+   },
+   {
+    "abs_pt": 29.21,
+    "dy": 29.21,
+    "size": 7.0,
+    "text": "G"
+   },
+   {
+    "abs_pt": 27.45,
+    "dy": 27.45,
+    "size": 24.0,
+    "text": "G"
+   },
+   {
+    "abs_pt": 23.83,
+    "dy": 23.83,
+    "size": 7.5,
+    "text": "and the lights a-"
+   },
+   {
+    "abs_pt": 23.83,
+    "dy": 23.83,
+    "size": 7.5,
+    "text": "long the high-"
+   },
+   {
+    "abs_pt": 23.83,
+    "dy": 23.83,
+    "size": 7.5,
+    "text": "way know my"
+   },
+   {
+    "abs_pt": 23.83,
+    "dy": 23.83,
+    "size": 7.5,
+    "text": "name."
+   },
+   {
+    "abs_pt": 17.85,
+    "dy": 17.85,
+    "size": 7.0,
+    "text": "C"
+   },
+   {
+    "abs_pt": 17.85,
+    "dy": 17.85,
+    "size": 7.0,
+    "text": "G"
+   },
+   {
+    "abs_pt": 17.85,
+    "dy": 17.85,
+    "size": 7.0,
+    "text": "Am"
+   },
+   {
+    "abs_pt": 17.85,
+    "dy": 17.85,
+    "size": 7.0,
+    "text": "F"
+   },
+   {
+    "abs_pt": 17.85,
+    "dy": 17.85,
+    "size": 7.0,
+    "text": "C"
+   },
+   {
+    "abs_pt": 17.85,
+    "dy": 17.85,
+    "size": 7.0,
+    "text": "G"
+   },
+   {
+    "abs_pt": 16.09,
+    "dy": 16.09,
+    "size": 24.0,
+    "text": "G"
+   },
+   {
+    "abs_pt": 12.48,
+    "dy": 12.48,
+    "size": 7.5,
+    "text": "The long road home is call-"
+   },
+   {
+    "abs_pt": 12.48,
+    "dy": 12.48,
+    "size": 7.5,
+    "text": "ing me back,"
+   },
+   {
+    "abs_pt": 12.48,
+    "dy": 12.48,
+    "size": 7.5,
+    "text": "past the ware-"
+   },
+   {
+    "abs_pt": 12.48,
+    "dy": 12.48,
+    "size": 7.5,
+    "text": "house gate"
+   },
+   {
+    "abs_pt": 6.5,
+    "dy": 6.5,
+    "size": 7.0,
+    "text": "C"
+   },
+   {
+    "abs_pt": 6.5,
+    "dy": 6.5,
+    "size": 7.0,
+    "text": "G"
+   },
+   {
+    "abs_pt": 6.5,
+    "dy": 6.5,
+    "size": 7.0,
+    "text": "Am"
+   },
+   {
+    "abs_pt": 6.5,
+    "dy": 6.5,
+    "size": 7.0,
+    "text": "F"
+   },
+   {
+    "abs_pt": 6.5,
+    "dy": 6.5,
+    "size": 7.0,
+    "text": "C"
+   },
+   {
+    "abs_pt": 6.5,
+    "dy": 6.5,
+    "size": 7.0,
+    "text": "G"
+   },
+   {
+    "abs_pt": 4.74,
+    "dy": 4.74,
+    "size": 24.0,
+    "text": "G"
+   }
+  ]
+ },
+ "engine": "8f71d2d3e9039904",
+ "checks": "410325-1796723553"
 }

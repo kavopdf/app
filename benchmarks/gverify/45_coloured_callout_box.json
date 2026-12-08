@@ -1,19 +1,34 @@
 {
  "name": "45_coloured_callout_box",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-08T07:18:06",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 13,
-   "chars": 59,
-   "drawings": 1,
-   "images": 5
-  }
- ],
- "export": "45_coloured_callout_box.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "status": "ok",
+ "rc": 0,
+ "at": "2026-12-08T10:17:23",
+ "passed": 42,
+ "total": 42,
+ "failed": [],
+ "displacement": {
+  "med_dy": -0.0,
+  "worst_dy": 3.6,
+  "med_dx": -0.1,
+  "bad_pages": [],
+  "runs_matched": 19,
+  "pages": [],
+  "n_out": 0,
+  "out_runs": [
+   {
+    "abs_pt": 3.64,
+    "dy": 3.64,
+    "size": 8.0,
+    "text": "Department of Horticulture  \u2022  Advisory "
+   },
+   {
+    "abs_pt": 3.64,
+    "dy": 3.64,
+    "size": 8.0,
+    "text": "Page 1"
+   }
+  ]
+ },
+ "engine": "8f71d2d3e9039904",
+ "checks": "410325-1796723553"
 }

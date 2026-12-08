@@ -3,17 +3,17 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-08T07:18:34",
+ "at": "2026-12-08T10:17:32",
  "extra_pages": [
   {
    "page": 2,
    "words": 14,
    "chars": 56,
    "drawings": 1,
-   "images": 2
+   "images": 0
   }
  ],
  "export": "73_marksheet_subject_marks_grade.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "8f71d2d3e9039904",
+ "checks": "410325-1796723553"
 }

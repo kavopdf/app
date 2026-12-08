@@ -1,19 +1,277 @@
 {
  "name": "64_newspaper_uneven_columns_ad_boxes",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-08T07:18:30",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 18,
-   "chars": 74,
-   "drawings": 1,
-   "images": 3
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-08T10:17:32",
+ "passed": 40,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "59_shape_anchor"
  ],
- "export": "64_newspaper_uneven_columns_ad_boxes.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "displacement": {
+  "med_dy": 4.6,
+  "worst_dy": 7.5,
+  "med_dx": 0.6,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 77,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 77,
+    "n_out": 76,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 7.49,
+    "worst_over_tolerance": 2.85
+   }
+  ],
+  "n_out": 76,
+  "out_runs": [
+   {
+    "abs_pt": 7.49,
+    "dy": 7.49,
+    "size": 7.5,
+    "text": "The Tumakuru Times  \u2022  19 September 2025"
+   },
+   {
+    "abs_pt": 7.49,
+    "dy": 7.49,
+    "size": 7.5,
+    "text": "Page 1"
+   },
+   {
+    "abs_pt": 7.14,
+    "dy": 7.14,
+    "size": 8.4,
+    "text": "June rains."
+   },
+   {
+    "abs_pt": 7.12,
+    "dy": 7.12,
+    "size": 7.2,
+    "text": "Brokers excuse."
+   },
+   {
+    "abs_pt": 7.12,
+    "dy": 7.12,
+    "size": 8.4,
+    "text": "which was damaged during the"
+   },
+   {
+    "abs_pt": 7.1,
+    "dy": 7.1,
+    "size": 8.4,
+    "text": "water drain on the main road,"
+   },
+   {
+    "abs_pt": 7.09,
+    "dy": 7.09,
+    "size": 7.2,
+    "text": "for three years. Kunigal or Yediyur."
+   },
+   {
+    "abs_pt": 7.08,
+    "dy": 7.08,
+    "size": 8.4,
+    "text": "taken up the repair of the storm"
+   },
+   {
+    "abs_pt": 7.06,
+    "dy": 7.06,
+    "size": 7.5,
+    "text": "WANTED"
+   },
+   {
+    "abs_pt": 7.06,
+    "dy": 7.06,
+    "size": 7.2,
+    "text": "Two acres of irrigated land on lease"
+   },
+   {
+    "abs_pt": 7.06,
+    "dy": 7.06,
+    "size": 8.4,
+    "text": "The municipal council has also"
+   },
+   {
+    "abs_pt": 6.36,
+    "dy": 6.36,
+    "size": 7.2,
+    "text": "negotiable. Halagere."
+   },
+   {
+    "abs_pt": 6.33,
+    "dy": 6.33,
+    "size": 7.2,
+    "text": "model, good condition. Rs. 1,15,000"
+   },
+   {
+    "abs_pt": 6.3,
+    "dy": 6.3,
+    "size": 7.2,
+    "text": "Second hand power tiller, 2019"
+   },
+   {
+    "abs_pt": 6.29,
+    "dy": 6.29,
+    "size": 7.5,
+    "text": "FOR SALE"
+   },
+   {
+    "abs_pt": 5.61,
+    "dy": 5.61,
+    "size": 7.2,
+    "text": "town. Call 98450 22188."
+   },
+   {
+    "abs_pt": 5.59,
+    "dy": 5.59,
+    "size": 7.2,
+    "text": "8 to 10. Experienced teacher. Kunigal"
+   },
+   {
+    "abs_pt": 5.56,
+    "dy": 5.56,
+    "size": 7.2,
+    "text": "Mathematics and science for classes"
+   },
+   {
+    "abs_pt": 5.55,
+    "dy": 5.55,
+    "size": 7.5,
+    "text": "TUITION"
+   },
+   {
+    "abs_pt": 5.34,
+    "dy": 5.34,
+    "size": 8.0,
+    "text": "Continued on page 3"
+   },
+   {
+    "abs_pt": 5.02,
+    "dy": 5.02,
+    "size": 8.0,
+    "text": "CLASSIFIEDS"
+   },
+   {
+    "abs_pt": 4.97,
+    "dy": 4.97,
+    "size": 15.0,
+    "text": "Water scheme for Vinayaka Nagar to begin"
+   },
+   {
+    "abs_pt": 4.94,
+    "dy": 4.94,
+    "size": 8.4,
+    "text": "instead."
+   },
+   {
+    "abs_pt": 4.94,
+    "dy": 4.94,
+    "size": 8.4,
+    "text": "panchayat's constitution."
+   },
+   {
+    "abs_pt": 4.92,
+    "dy": 4.92,
+    "size": 8.4,
+    "text": "alignment would follow the old drain"
+   },
+   {
+    "abs_pt": 4.92,
+    "dy": 4.92,
+    "size": 8.4,
+    "text": "October, the anniversary of the gram"
+   },
+   {
+    "abs_pt": 4.9,
+    "dy": 4.9,
+    "size": 8.4,
+    "text": "the main bazaar street, and that the"
+   },
+   {
+    "abs_pt": 4.9,
+    "dy": 4.9,
+    "size": 8.4,
+    "text": "would be formally inaugurated on 2"
+   },
+   {
+    "abs_pt": 4.88,
+    "dy": 4.88,
+    "size": 8.4,
+    "text": "without digging up the newly laid road o"
+   },
+   {
+    "abs_pt": 4.88,
+    "dy": 4.88,
+    "size": 8.4,
+    "text": "The executive officer said the scheme"
+   },
+   {
+    "abs_pt": 4.86,
+    "dy": 4.86,
+    "size": 8.4,
+    "text": "Officials said the work would be taken u"
+   },
+   {
+    "abs_pt": 4.77,
+    "dy": 4.77,
+    "size": 9.0,
+    "text": "Two year delay ends\u037e 412 households to g"
+   },
+   {
+    "abs_pt": 4.69,
+    "dy": 4.69,
+    "size": 8.4,
+    "text": "panchayat office."
+   },
+   {
+    "abs_pt": 4.68,
+    "dy": 4.68,
+    "size": 8.4,
+    "text": "the ward."
+   },
+   {
+    "abs_pt": 4.68,
+    "dy": 4.68,
+    "size": 8.4,
+    "text": "be paid in three instalments at the"
+   },
+   {
+    "abs_pt": 4.66,
+    "dy": -4.66,
+    "size": 22.0,
+    "text": "THE TUMKURU TIMES"
+   },
+   {
+    "abs_pt": 4.66,
+    "dy": 4.66,
+    "size": 8.4,
+    "text": "length of 4.2 km and covers eight street"
+   },
+   {
+    "abs_pt": 4.66,
+    "dy": 4.66,
+    "size": 8.4,
+    "text": "the household connection, which may"
+   },
+   {
+    "abs_pt": 4.64,
+    "dy": 4.64,
+    "size": 8.4,
+    "text": "to the panchayat. The pipeline runs to a"
+   },
+   {
+    "abs_pt": 4.64,
+    "dy": 4.64,
+    "size": 8.4,
+    "text": "one time deposit of Rs. 1,500 towards"
+   }
+  ]
+ },
+ "engine": "8f71d2d3e9039904",
+ "checks": "410325-1796723553"
 }

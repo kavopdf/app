@@ -1,19 +1,52 @@
 {
  "name": "43_red_stamp_over_black_text",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-08T07:18:05",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 13,
-   "chars": 50,
-   "drawings": 1,
-   "images": 2
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-08T10:17:22",
+ "passed": 37,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "13_text_colours",
+  "17_matched_runs",
+  "18_displacement",
+  "35_rotation"
  ],
- "export": "43_red_stamp_over_black_text.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "displacement": {
+  "med_dy": -1.2,
+  "worst_dy": 6.4,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 23,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 23,
+    "n_out": 2,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 6.39,
+    "worst_over_tolerance": 2.28
+   }
+  ],
+  "n_out": 2,
+  "out_runs": [
+   {
+    "abs_pt": 6.39,
+    "dy": 6.39,
+    "size": 8.0,
+    "text": "Vijaya Prakash and Associates  \u2022  Form 3"
+   },
+   {
+    "abs_pt": 6.39,
+    "dy": 6.39,
+    "size": 8.0,
+    "text": "Page 1"
+   }
+  ]
+ },
+ "engine": "8f71d2d3e9039904",
+ "checks": "410325-1796723553"
 }

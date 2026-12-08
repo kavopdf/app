@@ -3,17 +3,17 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-08T07:17:20",
+ "at": "2026-12-08T10:17:12",
  "extra_pages": [
   {
    "page": 2,
    "words": 12,
    "chars": 68,
    "drawings": 1,
-   "images": 11
+   "images": 0
   }
  ],
  "export": "36_embedded_subset_font.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "8f71d2d3e9039904",
+ "checks": "410325-1796723553"
 }
