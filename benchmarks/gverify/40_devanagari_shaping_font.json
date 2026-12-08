@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-07T15:29:52",
+ "at": "2026-12-08T07:18:03",
  "extra_pages": [
   {
    "page": 2,
@@ -14,135 +14,6 @@
   }
  ],
  "export": "40_devanagari_shaping_font.refused.pdf",
- "engine": "7937e17cfa17d32a",
- "checks": "410325-1796655423",
- "superseded": {
-  "name": "40_devanagari_shaping_font",
-  "status": "ok",
-  "rc": 1,
-  "at": "2026-12-04T06:32:20",
-  "passed": 43,
-  "total": 47,
-  "failed": [
-   "18_displacement",
-   "34a_span_size_match",
-   "38_list_markers",
-   "47_margins"
-  ],
-  "displacement": {
-   "med_dy": 0.8,
-   "worst_dy": 5.0,
-   "med_dx": 0.1,
-   "bad_pages": [
-    0
-   ],
-   "runs_matched": 59,
-   "pages": [
-    {
-     "page": 1,
-     "runs": 59,
-     "n_out": 15,
-     "budget": 3,
-     "every_run_out": false,
-     "worst_pt": 4.96,
-     "worst_over_tolerance": 1.77
-    }
-   ],
-   "n_out": 15,
-   "out_runs": [
-    {
-     "abs_pt": 4.96,
-     "dy": 4.96,
-     "size": 8.0,
-     "text": "\u0905\u0928\u0941\u0935\u093e\u0926 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930"
-    },
-    {
-     "abs_pt": 4.96,
-     "dy": 4.96,
-     "size": 8.0,
-     "text": "KTB/2025/4471"
-    },
-    {
-     "abs_pt": 4.96,
-     "dy": 4.96,
-     "size": 8.0,
-     "text": "Page 1"
-    },
-    {
-     "abs_pt": 4.63,
-     "dy": 4.63,
-     "size": 11.0,
-     "text": "\u0915\u0930\u094d\u0928\u093e\u091f\u0915 \u0930\u093e\u091c\u094d\u092f \u0905\u0928\u0941\u0935\u093e\u0926 \u0935\u093f\u092d\u093e\u0917"
-    },
-    {
-     "abs_pt": 4.63,
-     "dy": 4.63,
-     "size": 9.0,
-     "text": ", "
-    },
-    {
-     "abs_pt": 4.63,
-     "dy": 4.63,
-     "size": 11.0,
-     "text": "\u092c\u0947\u0902\u0917\u0932\u0941\u0930\u0941"
-    },
-    {
-     "abs_pt": 4.42,
-     "dy": 4.42,
-     "size": 11.0,
-     "text": "\u092e\u0941\u0916\u094d\u092f \u0905\u0928\u0941\u0935\u093e\u0926\u0915"
-    },
-    {
-     "abs_pt": 4.3,
-     "dy": 4.3,
-     "size": 11.0,
-     "text": "\u092a\u094d\u0930\u092f\u094b\u091c\u0928"
-    },
-    {
-     "abs_pt": 4.3,
-     "dy": 4.3,
-     "size": 11.0,
-     "text": "\u0909\u092a"
-    },
-    {
-     "abs_pt": 4.3,
-     "dy": 4.3,
-     "size": 10.0,
-     "text": "-"
-    },
-    {
-     "abs_pt": 4.3,
-     "dy": 4.3,
-     "size": 11.0,
-     "text": "\u0928\u093f\u092c\u0902\u0927\u0915 \u0915\u093e\u0930\u094d\u092f\u093e\u0932\u092f"
-    },
-    {
-     "abs_pt": 4.3,
-     "dy": 4.3,
-     "size": 10.0,
-     "text": ", "
-    },
-    {
-     "abs_pt": 4.3,
-     "dy": 4.3,
-     "size": 11.0,
-     "text": "\u0915\u0941\u0928\u093f\u0917\u0932 \u0915\u0947 \u0938\u092e\u0915\u094d\u0937 \u092a\u094d\u0930\u0938\u094d\u0924\u0941\u0924\u093f"
-    },
-    {
-     "abs_pt": 4.21,
-     "dy": 4.21,
-     "size": 11.0,
-     "text": "\u092a\u094d\u0930\u0938\u094d\u0924\u0941\u0924 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0935\u0948\u0927 \u0939\u0948 \u0924\u0925\u093e \u0907\u0938\u0915\u0940 \u0935\u0948\u0927"
-    },
-    {
-     "abs_pt": 4.0,
-     "dy": 4.0,
-     "size": 11.0,
-     "text": "\u092f\u0939 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930 \u0935\u093f\u092d\u093e\u0917 \u0915\u0940 \u092e\u0941\u0939\u0930 \u0915\u0947 \u0905\u0927\u0940\u0928 \u091c\u093e\u0930"
-    }
-   ]
-  },
-  "engine": "ffc0602ac3221d26",
-  "checks": "403803-1796363578"
- }
+ "engine": "b9590f6595cb44ad",
+ "checks": "410325-1796713060"
 }

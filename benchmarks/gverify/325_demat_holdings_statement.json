@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-07T14:22:13",
+ "at": "2026-12-08T07:16:50",
  "extra_pages": [
   {
    "page": 2,
@@ -14,34 +14,6 @@
   }
  ],
  "export": "325_demat_holdings_statement.refused.pdf",
- "engine": "7937e17cfa17d32a",
- "checks": "410325-1796652055",
- "superseded": {
-  "name": "325_demat_holdings_statement",
-  "status": "ok",
-  "rc": 0,
-  "at": "2026-12-07T01:35:41",
-  "passed": 47,
-  "total": 47,
-  "failed": [],
-  "displacement": {
-   "med_dy": -1.5,
-   "worst_dy": 2.4,
-   "med_dx": 0.1,
-   "bad_pages": [],
-   "runs_matched": 84,
-   "pages": [],
-   "n_out": 0,
-   "out_runs": [
-    {
-     "abs_pt": 2.39,
-     "dy": 2.39,
-     "size": 6.5,
-     "text": "This statement is generated electronical"
-    }
-   ]
-  },
-  "engine": "fcd536d1c5423b13",
-  "checks": "410325-1796605064"
- }
+ "engine": "b9590f6595cb44ad",
+ "checks": "410325-1796713060"
 }

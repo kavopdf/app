@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-07T15:24:26",
+ "at": "2026-12-08T07:17:06",
  "extra_pages": [
   {
    "page": 2,
@@ -14,90 +14,6 @@
   }
  ],
  "export": "343_air_waybill.refused.pdf",
- "engine": "7937e17cfa17d32a",
- "checks": "410325-1796655423",
- "superseded": {
-  "name": "343_air_waybill",
-  "status": "ok",
-  "rc": 1,
-  "at": "2026-12-04T18:06:15",
-  "passed": 41,
-  "total": 42,
-  "failed": [
-   "18_displacement"
-  ],
-  "displacement": {
-   "med_dy": 0.5,
-   "worst_dy": 3.2,
-   "med_dx": -0.4,
-   "bad_pages": [
-    0
-   ],
-   "runs_matched": 38,
-   "pages": [
-    {
-     "page": 1,
-     "runs": 38,
-     "n_out": 8,
-     "budget": 2,
-     "every_run_out": false,
-     "worst_pt": 3.25,
-     "worst_over_tolerance": 1.69
-    }
-   ],
-   "n_out": 8,
-   "out_runs": [
-    {
-     "abs_pt": 3.25,
-     "dy": 3.25,
-     "size": 5.5,
-     "text": "Declared value"
-    },
-    {
-     "abs_pt": 3.25,
-     "dy": 3.25,
-     "size": 5.5,
-     "text": "Handling information"
-    },
-    {
-     "abs_pt": 3.11,
-     "dy": 3.11,
-     "size": 8.0,
-     "text": "INR"
-    },
-    {
-     "abs_pt": 3.11,
-     "dy": 3.11,
-     "size": 8.0,
-     "text": "42,00,000"
-    },
-    {
-     "abs_pt": 3.11,
-     "dy": 3.11,
-     "size": 6.5,
-     "text": "PRIORITY CARGO - KEEP DRY"
-    },
-    {
-     "abs_pt": 2.45,
-     "dy": 2.45,
-     "size": 5.5,
-     "text": "Airport of departure"
-    },
-    {
-     "abs_pt": 2.45,
-     "dy": 2.45,
-     "size": 5.5,
-     "text": "Airport of destination"
-    },
-    {
-     "abs_pt": 2.45,
-     "dy": 2.45,
-     "size": 5.5,
-     "text": "Currency"
-    }
-   ]
-  },
-  "engine": "ea8e0248e6d72c51",
-  "checks": "409363-1796406670"
- }
+ "engine": "b9590f6595cb44ad",
+ "checks": "410325-1796713060"
 }

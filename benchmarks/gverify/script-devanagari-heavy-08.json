@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-07T18:23:02",
+ "at": "2026-12-08T07:20:40",
  "extra_pages": [
   {
    "page": 2,
@@ -14,6 +14,6 @@
   }
  ],
  "export": "script-devanagari-heavy-08.refused.pdf",
- "engine": "08755fe5a1d35dd9",
- "checks": "410325-1796666233"
+ "engine": "b9590f6595cb44ad",
+ "checks": "410325-1796713060"
 }

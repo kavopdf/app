@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-07T15:25:08",
+ "at": "2026-12-08T07:17:37",
  "extra_pages": [
   {
    "page": 2,
@@ -14,27 +14,6 @@
   }
  ],
  "export": "391_survey_questionnaire_grid.refused.pdf",
- "engine": "7937e17cfa17d32a",
- "checks": "410325-1796655423",
- "superseded": {
-  "name": "391_survey_questionnaire_grid",
-  "status": "ok",
-  "rc": 0,
-  "at": "2026-12-04T18:07:57",
-  "passed": 42,
-  "total": 42,
-  "failed": [],
-  "displacement": {
-   "med_dy": 0.5,
-   "worst_dy": 1.1,
-   "med_dx": -0.6,
-   "bad_pages": [],
-   "runs_matched": 18,
-   "pages": [],
-   "n_out": 0,
-   "out_runs": []
-  },
-  "engine": "ea8e0248e6d72c51",
-  "checks": "409363-1796406670"
- }
+ "engine": "b9590f6595cb44ad",
+ "checks": "410325-1796713060"
 }

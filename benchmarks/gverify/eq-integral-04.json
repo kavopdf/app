@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-07T17:25:57",
+ "at": "2026-12-08T07:19:56",
  "extra_pages": [
   {
    "page": 2,
@@ -14,6 +14,6 @@
   }
  ],
  "export": "eq-integral-04.refused.pdf",
- "engine": "08755fe5a1d35dd9",
- "checks": "410325-1796662445"
+ "engine": "b9590f6595cb44ad",
+ "checks": "410325-1796713060"
 }

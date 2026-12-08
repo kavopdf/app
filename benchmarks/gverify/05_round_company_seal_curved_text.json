@@ -3,17 +3,17 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-03T08:09:37",
+ "at": "2026-12-08T07:15:03",
  "extra_pages": [
   {
    "page": 2,
-   "words": 0,
-   "chars": 0,
+   "words": 14,
+   "chars": 68,
    "drawings": 1,
-   "images": 29
+   "images": 70
   }
  ],
  "export": "05_round_company_seal_curved_text.refused.pdf",
- "engine": "e2e92d44fae74de4",
- "checks": "392329-1796282988"
+ "engine": "b9590f6595cb44ad",
+ "checks": "410325-1796713060"
 }
