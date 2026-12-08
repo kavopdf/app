@@ -110,3 +110,34 @@ credited; (2) put HEAD's `.docx` and variant 3's `.docx` through the Drive loop 
 failing checks; (3) only then decide whether the 1.5 pt baseline move is worth 362's `+0.75` and
 marksheet's `+3.91`. A `.txt` half is untouched by all of this — no table box exists in the txt
 writer.
+
+## THE GOOGLE MEASUREMENT, TAKEN — and it says no
+
+The Google side **was** measured after the revert, once the tree's engine was back to `8ed6314ca0c29f8c`
+(the `a9f6308…` the earlier refusal named was the uncommitted edit, not main). Variant 3's `.docx`
+(`md5 52f89a18…`, `before 39` / `line 161`) went through the whole loop — upload, convert with
+`mimeType=application/vnd.google-apps.document` into `KavoPDF-Verify`, export as PDF, `gverify.py --collect`:
+
+    364_event_ticket   GOOGLE 37/42  fail: 04_chars_missing, 18_displacement, 23_line_pitch,
+                                          45_char_accuracy, 59_shape_anchor
+
+**Identical to HEAD's 37/42 and the identical five checks.** So the cell box is not the lever for this
+document in either renderer: the row total is now exactly `w:trHeight`, the ramp the model predicted
+does not appear, and Google still reports the same five failures. Whatever produces `18` and `23`
+here is not the `before`/`line` split.
+
+**This closes the construct for this document.** Attempt 2 must be a different one. The candidates,
+in the order the evidence favours:
+
+1. **`59_shape_anchor`** — this check is not in the 42-check "everything there, nothing moved" family;
+   it is about where a floating shape is anchored, and the document carries the rotated sidebar.
+2. **`04_chars_missing` / `45_char_accuracy`** — the 52-character rotated line as a floating
+   `wps:txbx` that Google rasterises. The hoist was tried and reverted on 07 Dec (12 documents
+   regressed on the LibreOffice proxy); a *scoped* hoist (only a textbox whose text is a single line
+   with no fill and no border) has not been tried.
+
+The verdict record was restored to HEAD's after this measurement
+(`benchmarks/gverify/364_event_ticket.json`, engine `8ed6314ca0c29f8c`, 37/42): the probe's bytes were
+not produced by that engine hash, and a verdict about them must not be credited to it. Two probe
+Google Docs were created in `KavoPDF-Verify` (`364_event_ticket`, `364_event_ticket_v3`) and are left
+in place — the never-delete rule wins over tidiness.

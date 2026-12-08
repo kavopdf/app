@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**09 Dec 2026 · slot 03:10 → running IST · 15 min**
+**09 Dec 2026 · slot 03:10 → running IST · 18 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -46,12 +46,14 @@
 ### The run before this one said
 
 >
+>
+>
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **9 min ago** |
+| Measured | **12 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -66,12 +68,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 03:10 → running · 15 min |
+| Slot window | 03:10 → running · 18 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 74 |
+| Tool beats | 97 |
 | Longest silence | **5.2 min** — from 03:13:40, after `attempt.py: recording an attempt` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **10 min of 14 = 72%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **10 min of 16 = 62%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -80,8 +82,8 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **1 min** | `##` |
-| build - compiling the engine | **5 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `########` |
+| build - compiling the engine | **7 min** | `##########` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `#######` |
 | other - not attributed to a tool | **2 min** | `####` |
 
 The unattributed row is 4 distinct beat(s) that matched no phase. They said:

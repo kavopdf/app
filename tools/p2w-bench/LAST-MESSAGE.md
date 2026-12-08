@@ -1,7 +1,7 @@
 
 # P2W Fixer - Run Report
 
-**09 Dec 2026 · slot 03:10 → running IST · 15 min**
+**09 Dec 2026 · slot 03:10 → running IST · 17 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -44,12 +44,14 @@
 ### The run before this one said
 
 >
+>
+>
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **9 min ago** |
+| Measured | **12 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -64,12 +66,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 03:10 → running · 15 min |
+| Slot window | 03:10 → running · 17 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 74 |
+| Tool beats | 97 |
 | Longest silence | **5.2 min** — from 03:13:40, after `attempt.py: recording an attempt` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **10 min of 14 = 72%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **10 min of 16 = 62%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -78,8 +80,8 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **1 min** | `##` |
-| build - compiling the engine | **5 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `########` |
+| build - compiling the engine | **7 min** | `##########` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `#######` |
 | other - not attributed to a tool | **2 min** | `####` |
 
 The unattributed row is 4 distinct beat(s) that matched no phase. They said:
@@ -123,6 +125,15 @@ and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
 Three sub-variants of the cell-box change were built and measured (unbounded; bounded by the type;
 bounded plus a baseline-room guard) before it was reverted. Each is a different code path with its
 own number, recorded in `FINDINGS/364_EVENT_TICKET-CELL-BOX-IS-NOT-THE-LEVER-09DEC-fixer.md`.
+
+**The Google side was measured too, and it says no.** The revert put the tree's engine back to
+`8ed6314ca0c29f8c`, so `gverify.py --collect` would credit a verdict again. Variant 3's `.docx`
+(`before 39` / `line 161`, the row total exactly `w:trHeight`) went through the whole loop — upload,
+convert, export, collect — and came back **37/42, failing the identical five checks**
+(`04_chars_missing`, `18_displacement`, `23_line_pitch`, `45_char_accuracy`, `59_shape_anchor`). Same
+as HEAD. So the `before`/`line` split is not what produces `18` and `23` on this document in either
+renderer, and the construct is closed here rather than merely parked. The verdict record was restored
+to HEAD's afterwards: those bytes were not produced by that engine hash.
 
 ## Why the cell box did not land, and the one thing it proved
 
