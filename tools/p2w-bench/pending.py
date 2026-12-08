@@ -997,18 +997,28 @@ def collect():
         _d = _r.get("document")
         if not _d or _d in _covered:
             continue
+        # A BLANK SCORE IS NOT A PASSING SCORE.
+        #
+        # `float(_r.get("share5") or 0)` turned an absent score into 0.0, and the next line
+        # skips anything at or below 1.0 - so an EXEMPT document, whose score is deliberately
+        # blank, read as clean and got no row at all. Measured 08 Dec: 416_many_tiny_pages has
+        # a blank share5 because EXEMPT.json parks it at 300 pages, it fails 3 checks in
+        # Google, and it was in no row, so no run would ever touch it. A document with no
+        # score is unmeasured, and unmeasured is not clean.
         try:
-            _s5 = float(_r.get("share5") or 0)
+            _raw5 = (_r.get("share5") or "").strip()
+            _s5 = float(_raw5) if _raw5 else None
         except Exception:
-            _s5 = 0.0
-        if _s5 <= 1.0:
+            _s5 = None
+        if _s5 is not None and _s5 <= 1.0:
             continue
         items.append({
             "kind": "open",
             "who": _d,
             "what": "scored above the 99 % bar and carried by no other row - nothing else in this "
                     "list reaches it, so no run would ever fix it.",
-            "why": "share5 %.2f on the table in the tree" % _s5})
+            "why": (("share5 %.2f on the table in the tree" % _s5) if _s5 is not None else
+                    "NO SCORE on the table - exempt or never measured, and unmeasured is not a pass")})
     for _tu in _txt_unmeasured():
         items.append({
             "kind": "txt-unmeasured", "who": _tu["doc"],
