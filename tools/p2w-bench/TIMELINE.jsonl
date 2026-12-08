@@ -4798,3 +4798,4 @@
 {"t": 1796752113.1734505, "ist": "23:18:33", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796752113.194407, "ist": "23:18:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796752115.616493, "ist": "23:18:35", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1796752299.219702, "ist": "23:21:39", "ev": "release", "d": "baseline released (forced)"}
