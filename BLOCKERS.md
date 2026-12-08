@@ -551,3 +551,44 @@ no `cron` tool (see item 3).
    evidence that does not support it. The :50 fixer and the :10 relay already cover a run that dies
    holding it. **What would overturn this:** a beat older than the stale window with the claim still
    standing, and no result committed since the claim.
+
+---
+
+# GVERIFY - 08 Dec 21:35 IST (08 Dec 16:05 UTC)
+
+**The measurement pass closed, and it closed onto evidence that is not one engine.**
+
+1. **`_done()` accepts a `page_count_refused` result without checking its engine stamp.** The early
+   return for that status sits above the stamp comparison in `gverify.py:251`, on the stated reasoning
+   that a refusal is "a real, recorded outcome" and re-running it hourly "would loop for ever". That
+   reasoning held when no result carried a stamp. It does not hold now. Every refusal on disk predates
+   the tree's engine:
+
+       engine              status               docs   measured
+       8f71d2d3e9039904    page_count_refused    78   08 Dec 10:00 .. 10:17
+       b9590f6595cb44ad    page_count_refused    64   08 Dec 07:14 .. 07:20
+       2f7bfc8ebb567e73    page_count_refused    48   08 Dec 12:00 .. 12:58
+       a0b1b9d305c45a43    ok                    54   08 Dec 16:02 .. 16:04   <- the tree
+
+   So `--plan` reads 244 of 244 done, `stage.py` leaves `measure-google` and reports `fix`, and the
+   fixer is pointed at a corpus in which the great majority of documents carry no verdict about the
+   engine in the tree. This is the starvation `_done()`'s own docstring was written to prevent, arriving
+   through the one branch that skips the check.
+
+2. **The LibreOffice leg shares nothing with it.** All 244 rows in `benchmarks/gverify-lo/` carry
+   2603b0b2b3f1faaa. `--matrix` prints it without being asked: "LibreOffice on the tree engine : 0 of 54
+   pairs", and "0 of 54 pairs" is why every LibreOffice column in that table reads 0 - the pairs do not
+   exist, the renderer did not pass.
+
+3. **What this run measured, and what it did not conclude.** 54 documents had no Google result at all;
+   all 54 were uploaded from a staged branch, exported, collected, and committed. All 54 scored; none was
+   refused. That is the whole claim. It does NOT follow that the older refusals would score on this
+   engine - they were never measured on it - and no comparison between the two sets is offered.
+
+4. **The repair, stated and not made.** `gverify.py` is the instrument all five crons read; a measure
+   cron that edits its own verdict logic can no longer be trusted to report on it. The one-line change
+   is to move the stamp comparison above the `page_count_refused` early return, so a refusal counts as
+   done only on the engine that produced it. Before it is made, note the cost: it returns the stage to
+   `measure-google` with the refusals to re-measure, and `--matrix` will keep printing 0 pairs until the
+   LibreOffice leg is restamped on the tree engine too. **What would overturn item 1:** a refusal on
+   a0b1b9d305c45a43 - none exists, which is why this is a finding and not a suspicion.
