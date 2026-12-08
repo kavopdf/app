@@ -326,3 +326,41 @@ font.
 growth is measured at 232 pt but its composition is not yet separated into real growth and
 measurement offset. The next run should measure box tops (the engine knows where it placed each
 box) rather than ink tops, and only then decide whether the vertical model needs changing.
+
+## The baseline comparison is also unreliable, for a third reason
+
+Tried baselines instead of ink tops, to remove the ascent artefact:
+
+```
+source spans 50 | render spans 64
+```
+
+The two documents do not have the same number of text spans - the render splits and merges
+spans the source keeps whole - so matching them by index is meaningless. The drift numbers that
+come out of it (10.6, -1.4, 4.8, 31.6) are comparing different pieces of text to each other, and
+a negative drift on line 3 proves it.
+
+**So neither method used in this file can measure the growth yet.** Ink tops are confounded by
+ascent; baselines are confounded by span splitting. The third method - and the only one that
+can work - is to match spans **by their text**, not by their index, and then compare origins.
+That is a small script and it is the first thing the next run should write.
+
+## The honest state of this class, end of session
+
+Proven:
+
+- The extra page on `33_sans_nondefault_body` is the footer's `w:before="5826"`. Corrected to
+  1572 twips it renders one page with the footer at y=798.5, exactly the source's position.
+  Verified through Google's own renderer, twice.
+- 40 of 50 measurable refused documents have a footer gap correct to within 20 pt and overflow
+  anyway, so the gap is not their cause.
+- The body on `340_bill_of_lading` ends 232.2 pt lower in Google than in the source.
+
+Not proven:
+
+- How much of that 232.2 pt is real growth and how much is measurement artefact. Two methods
+  failed on that question today and the failure modes are recorded above.
+- Whether the gap fix generalises beyond the one document it was proven on.
+
+Nothing in this file should be handed to a run as a fix rule yet except the `33_sans` result.
+Everything else is a measured question with the wrong answers already eliminated.
