@@ -114,6 +114,23 @@ def _skip_state():
     return _d if isinstance(_d, dict) else {}
 
 
+def _limit_for(it):
+    """How many attempts this row gets, read from skip.py rather than copied.
+
+    The limit lives in skip.py's LIMITS and is keyed by the kind before the first colon. Copying it
+    here would be a second definition that drifts; loading the file is how health.py already reads
+    round.py's CLAIM_STALE_MIN, for the same reason.
+    """
+    try:
+        import importlib.util as _ilu
+        _spec = _ilu.spec_from_file_location("_skipmod", os.path.join(HERE, "skip.py"))
+        _mod = _ilu.module_from_spec(_spec)
+        _spec.loader.exec_module(_mod)
+        return _mod.limit_for("%s:%s" % (it["kind"], it["who"]))
+    except Exception:
+        return None
+
+
 def _skipped_ids():
     """Ids that skip.py has marked skipped. These are not work any more."""
     return set(k for k, v in _skip_state().items()
@@ -1465,6 +1482,19 @@ def main(argv):
         print("%d. [%s] %s" % (n, it["kind"], it["who"]))
         print("   id: %s:%s   <- pass this to skip.py --attempt and attempt.py --class"
               % (it["kind"], it["who"]))
+        # THE ATTEMPT COUNT IS PRINTED, BECAUSE THE FIXER WAS REMEMBERING IT AND GETTING IT WRONG.
+        #
+        # Measured on the 08 Dec 02:52 slot's report: it claimed "Attempts recorded 3 -
+        # regression:41_coloured_headings_white_bg 4/5 ... regression:365_recipe_card 1/5".
+        # ATTEMPTS.json held 3 for that class, not 4, and had no 365_recipe_card row at all.
+        # No tool printed either number, so both were remembered, and a remembered number is a
+        # guess with a timestamp on it. A row that prints its own count cannot be mis-stated.
+        _st = _skip_state().get("%s:%s" % (it["kind"], it["who"])) or {}
+        _n = _st.get("attempts")
+        _lim = _limit_for(it)
+        if _n is not None or _lim:
+            print("   attempts: %s of %s   <- copied from ATTEMPTS.json, not remembered"
+                  % (_n if _n is not None else 0, _lim if _lim else "?"))
         print("   %s" % it["what"])
         print("   %s" % it["why"])
         print("")
