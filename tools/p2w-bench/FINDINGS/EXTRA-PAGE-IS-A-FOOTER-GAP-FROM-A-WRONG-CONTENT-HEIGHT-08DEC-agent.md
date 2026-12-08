@@ -68,3 +68,24 @@ Google lays that content 213 pt lower, so the same gap overflows.
    document, and that is a bisect on this one document, not a corpus-wide build.
 4. After the fix, re-measure the 58 refused documents. If they share this mechanism, most of
    the 71 percent falls in one pass.
+
+## Two suspects eliminated on the way
+
+**Images are not the missing 213 pt.** The document carries 11 drawings and they are all
+anchored (`<wp:anchor>`), not inline: `inline drawings: 0, anchored: 11`. An anchored picture
+sits in a zero-height carrier by design (`picture()` -> `anchoredPicture()`), so it never
+charges `ctx.flowTw` - and it should not, because it takes no body space.
+
+**The footer clamp exists and did not fire.** `fitPage` already clamps a gap to
+`room - lineTw` when `beforeTw + lineTw` exceeds the room, so 5826 survived only because
+`ctx.budgetTw - ctx.flowTw` was large enough at write time. The clamp is correct; the
+`flowTw` it is measured against is 213 pt short. That is the bug, and it is upstream of the
+footer entirely.
+
+## What is still uncharged
+
+`ctx.flowTw +=` appears at 31 sites. Text lines, spacers and table rows charge it
+(`:787`, `:6674`, `:7926`). The document holds one table of six rows at 380 tw each - 114 pt -
+and Google charges a row's own rule on top of `w:trHeight`, which is a few points per row,
+not 213. So the shortfall is somewhere else and the next run should bisect `flowTw` against
+the render on this one document rather than guess at it.
