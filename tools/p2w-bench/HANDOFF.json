@@ -379,10 +379,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "14:52",
-   "text": "attempt 1 on 18_displacement -> lead"
-  },
-  {
    "at": "16:06",
    "text": "attempt 2 on 18_displacement -> error"
   },
@@ -617,6 +613,10 @@
   {
    "at": "17:48",
    "text": "attempt 1 on 10_stamp_as_image -> reverted (1/1 moved)"
+  },
+  {
+   "at": "19:04",
+   "text": "attempt 3 on 35_four_typefaces_one_page -> reverted"
   }
  ],
  "plan": "",

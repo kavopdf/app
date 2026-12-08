@@ -1,4 +1,3 @@
-| 04 Dec 01:34 | fixer | slot claimed - fixer running |
 | 04 Dec 01:36 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 04 Dec 02:17 | fixer | slot claimed - fixer running |
 | 04 Dec 02:32 | fixer | attempt 18_displacement -> lead (0/? moved) |
@@ -198,3 +197,4 @@
 | 08 Dec 17:51 | classifier | slot claimed - classifier running |
 | 08 Dec 18:09 | baseline | slot claimed - baseline running |
 | 08 Dec 18:23 | baseline | slot FORCED released - see INCIDENTS.md for why |
+| 08 Dec 19:04 | fixer | attempt 35_four_typefaces_one_page -> reverted (11/? moved) |

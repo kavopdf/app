@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `02:23` attempt 15 on 18_displacement -> reverted (0/243 moved)
 - `02:27` attempt 1 on 59_shape_anchor -> reverted
 - `07:06` attempt 4 on content-present-wholly-displaced -> lead (0/50 moved)
 - `07:14` attempt 5 on content-present-wholly-displaced -> reverted (0/50 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:47` attempt 1 on 35_four_typefaces_one_page -> reverted (0/1 moved)
 - `17:48` attempt 1 on 33_sans_nondefault_body -> reverted (1/1 moved)
 - `17:48` attempt 1 on 10_stamp_as_image -> reverted (1/1 moved)
+- `19:04` attempt 3 on 35_four_typefaces_one_page -> reverted
 
 ## Where the rest of the state lives
 
