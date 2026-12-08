@@ -906,11 +906,21 @@ def check(allow_engine_change, only=None):
         print("  REFUSED. This commit would land a regression or an unmeasured engine.")
         print("  There is no override. Fix the change or revert it.")
     else:
-        print("  PASS - nothing got worse in %s, and the table matches this engine."
-              % ("both formats" if (need_docx and need_txt) else
-                 ("the .docx only" if need_docx else "the .txt only")))
+        # A PASS THAT SILENTLY EXCLUDES ONE OF ITS OWN CHECKS IS NOT A PASS.
+        #
+        # The headline said "PASS - nothing got worse in both formats, and the table matches this
+        # engine" whether or not google-safe ran, and the skip was a second line a reader could stop
+        # before. Measured 08 Dec: the 03:52 run reported "the gate is PASS on the unchanged tree"
+        # while google-safe was SKIPPED and asking for --mark, so the construct ratchet this gate
+        # exists to enforce had not been consulted at all.
+        _cov = ("both formats" if (need_docx and need_txt) else
+                ("the .docx only" if need_docx else "the .txt only"))
         if _skipped:
-            print("  CHECKS THAT DID NOT RUN: %s - this PASS covers the rest only." % ", ".join(_skipped))
+            print("  PASS (%d check(s) DID NOT RUN: %s) - nothing got worse in %s, and the table "
+                  "matches this engine." % (len(_skipped), ", ".join(_skipped), _cov))
+            print("  This PASS covers the checks that ran. The ones named above were not consulted.")
+        else:
+            print("  PASS - nothing got worse in %s, and the table matches this engine." % _cov)
     return fail
 
 
