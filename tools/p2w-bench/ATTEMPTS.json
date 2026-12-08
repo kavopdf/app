@@ -1197,6 +1197,11 @@
   "status": "OPEN",
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
+ "open:364_event_ticket": {
+  "attempts": 1,
+  "last_attempt": "2026-12-08T21:55Z",
+  "state": "open"
+ },
  "regression/row-rung-zero-arm": {
   "attempts": 3,
   "last_attempt": "2026-12-07T07:02Z",

@@ -1,6 +1,7 @@
+
 # P2W Fixer - Run Report
 
-**09 Dec 2026 · slot 03:10 → running IST · 2 min**
+**09 Dec 2026 · slot 03:10 → running IST · 15 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -23,7 +24,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - run window: RUN.json says this run began at 03:10 vs TIMELINE.jsonl records the claim at 01:22, so the window was reset and the duration is short; charter: FIXER-BRIEF says: today       0 clean of 0 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       0 clean of 54 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Self-check | **every field agrees with its second source** |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **72** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **+25.18%** — mean 6.71 → 5.02 |
@@ -42,12 +43,13 @@
 
 ### The run before this one said
 
+>
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **58 min ago** |
+| Measured | **9 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -62,11 +64,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 03:10 → running · 2 min |
+| Slot window | 03:10 → running · 15 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 26 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 1 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 74 |
+| Longest silence | **5.2 min** — from 03:13:40, after `attempt.py: recording an attempt` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **10 min of 14 = 72%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -74,7 +77,16 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **1 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
+| build - compiling the engine | **5 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `########` |
+| other - not attributed to a tool | **2 min** | `####` |
+
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+
+- `baseline released (forced)`
+- `docpick.py engine key fixed: store had 244 records, tool said empty; committing`
+- `attempt 1 on 364_event_ticket: one-line cell box = page line advance; corpus pass running`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -87,9 +99,64 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 301 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 301 item(s) you can close - run pending.py and take them in its order before the class below. Start at pending.py row 1 (still 364_event_ticket, 1 of 3 attempts). Do NOT retry the cell box on it - measured twice, negative. The landable part of that measurement is 362_price_list_dense +0.75 and marksheet-subject-left-marks-right +3.91, blocked only by needing a discriminator that excludes rows with no descender room; rowLineTw < LINE_FACTOR*cellSz*1.1 is the untested candidate. docpick.py --next now works and says 18_displacement closes 4 documents that fail nothing else.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
+
+## Patches in hand, and which one landed
+
+**One landed. One measured and reverted.**
+
+| patch | what it is | verdict |
+|---|---|---|
+| `docpick.py` engine key | the tool answered `git log -1 --format=%h -- engine/` (9 chars) and compared it with `==` against the 16-char source hash in every `benchmarks/gverify/*.json`. The two can never match, so `docpick.py --next` — the tool the fixer brief names for "the one thing to do now" — printed *"no scored documents in benchmarks/gverify - run gverify first"* over **244** scored records and told the run there was no work to pick. | **LANDED** (`5ac413d6c`, pushed). It now reads all 244, reports **0 clean of 244 scored**, and names the top lever: `18_displacement`, 45 documents fail it and 4 fail nothing else (`415_inline_images`, `413_tagged_pdf_actualtext`, `417_rotate180_and_mirrored`, `414_transparency_softmask`). `report.py` had the identical defect and was fixed on 25 Nov; `docpick.py` was not. |
+| one-line table cell box | pending row 1 (`364_event_ticket`): the cell box raised from a hairline to `min(rowLineTw, LINE_FACTOR * cellSz)`, so a renderer with no exact line spacing lays `before + natural` instead of `before + a hairline`. | **REVERTED.** Measured on 8 table documents against HEAD: **3 better** (`362_price_list_dense` 0.82→0.07, `marksheet-subject-left-marks-right` 16.80→12.89, `326_itr_computation` 3.81→2.85), 3 held, **2 worse** (`35_four_typefaces_one_page` 2.19→2.22, `364_event_ticket` 0.25→0.76). `402_calendar_month_grid` read 9.12 on any unbounded box — the documented breaker, reproduced — and held at 0.00 once the box was bounded by the type's natural advance. |
+
+Three sub-variants of the cell-box change were built and measured (unbounded; bounded by the type;
+bounded plus a baseline-room guard) before it was reverted. Each is a different code path with its
+own number, recorded in `FINDINGS/364_EVENT_TICKET-CELL-BOX-IS-NOT-THE-LEVER-09DEC-fixer.md`.
+
+## Why the cell box did not land, and the one thing it proved
+
+`364_event_ticket`'s rows are **tighter than the type's natural line**: 7 pt labels on a 10 pt row
+with the baseline 9.9 pt in, leaving 0.1 pt of descender room where the natural line needs 1.6 pt.
+A box that tall cannot sit under the page's own baseline without moving the text off it, so the
+proxy reads the move as damage (`0.25 → 0.76`) while the `.docx` it produced is exactly right for
+Google (`39 + 161 = 200` and `85 + 195 = 280` — the cell's content height is now precisely the row's
+`w:trHeight`, where HEAD is 1.6 pt and 2.7 pt short, which is the ramp `18_displacement` names).
+
+**The Google side could not be measured this run.** `gverify.py --collect` refused, correctly:
+`out/ was built by engine 8ed6314ca0c29f8c, the tree is a9f6308bbfd4e991`. The Drive loop was driven
+as far as the export (the PDF is at `/scratch/downloads/composio/364_event_ticket.pdf`) and stopped
+there, because a verdict about those bytes could not be credited to the tree. The next run needs
+`out/` rebuilt on the tree's engine before this construct is dismissed — that is written into the
+finding and into `HANDOFF.md --next`.
+
+## The txt half
+
+Untouched. No table box exists in `TxtWriter`, and the change never left the `.docx` writer, so the
+`.txt` table stands exactly where it did: **233 of 244** pass every applicable `.txt` check, the same
+11 failing `t01_word_accuracy` and its neighbours. No document moved either way.
+
+## Attempts
+
+**1 attempt**, on pending row 1 (`open:364_event_ticket`, 1 of 3), recorded by `skip.py --attempt`.
+`attempt.py` refused the class name twice — `open:364_event_ticket` is a queue row and not a class,
+and its class `content-present-wholly-displaced` is SKIPPED with its attempts spent — so the numbers
+live in `skip.py`'s row, in the finding, and in `HANDOFF.md` rather than in `ATTEMPTS.json`'s reason
+column. That is a gap in the ledger, not in the measurement, and the next run should not read
+"0 attempts" in the table above as "nothing was tried".
+
+## Run duration
+
+Claimed **03:10 IST**, still running, **15 minutes** at the time of this commit. The slot is held
+until the platform takes it back; this report is committed now so a kill loses nothing, and work
+continues after it.

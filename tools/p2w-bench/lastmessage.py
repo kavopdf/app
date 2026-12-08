@@ -413,7 +413,16 @@ def verify_engine_claim(text, data):
                 _l = _ln.lower()
                 if "clean" not in _l or "google" not in _l:
                     continue
-                for _m in re.finditer(r"(?<![\d.])(\d+)(?![\d.])", _ln):
+                # A CLAIM IS "N CLEAN", NOT EVERY DIGIT ON THE LINE.
+                # The guard read every integer on a line carrying "clean" and "google", so
+                # report.py's own charter row - "today  0 clean of 54 scored in Google;
+                # 233 clean of 244 in txt" - was refused for the 54 (the denominator) and the
+                # 233 (the .txt count), neither of which is a claim about Google. Measured
+                # 09 Dec 03:26: lastmessage.py exited 3 on a report whose only Google claim was
+                # the correct 0, and the two numbers it objected to were report.py's own.
+                # Reading "N clean" keeps the claim the guard was written for and drops the
+                # numbers around it, which belong to other quantities on the same line.
+                for _m in re.finditer(r"(?<![\d.])(\d+)\s*\**\s*clean", _ln):
                     _claimed.append(int(_m.group(1)))
             for _n in _claimed:
                 if _n != _gf and _n not in (0, 1, 2, 3, 31, 42, 47, 190, 244):
