@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-08 08:03
+# Fixer report - 2026-12-08 09:27
 
 ```
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 08:03 → 09:07 IST · 1h 03m**
+**08 Dec 2026 · slot 09:27 → running IST · 1h 48m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -19,20 +19,21 @@
 
 ## Progress
 
-| Check-instances passing | **2021** of 2275 (88.8%) on 53 documents |
-| Check-instances still failing | **254** |
+| Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
+| Check-instances still failing | **unknown** - the same reason |
 | Kept attempts vs documents clean | **7** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - kept change: 1 code commit(s) in this window, first: engine: pitch-in-line, gated and off by default, vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **67** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **+14.13%** — mean 6.71 → 5.77 |
 | Regressions | **61** (a rise over 0.05 on share5) — price-list-2col-dense-right-aligned, salary-slip-factory-wages, 360_restaurant_menu |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **0** of the **53** re-measured on this engine - **0** of the 53 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **0** of the **53** scored re-measured on this engine (b9590f6595cb44ad) - every row was measured on `08755fe5a1d35dd9` (53 of 53), newest 2026-12-07T18:23:13. **0** of the 53 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 53 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 25 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **191** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **42** — improved, not fixed |
@@ -41,10 +42,65 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Row 1 of `pending.py` (`regression:41_coloured_headings_white_bg`, attempt 5 of 5) was worked to a
+> patch that measures clean, and that patch is not on `main`.
+>
+> The cause was measured, not guessed. The page carries three stacked price tables (4, 5, 3 rows) at an
+> 18.00 pt pitch; HEAD declares every row `w:trHeight 350 atLeast`, so every row is laid 17.50 pt, 0.50
+> pt short, and the shortfall is a running sum. Line tops, source vs ours, matched by text: +0.91, +0.41,
+> −0.09, −0.59 … −3.59 at the last price row, −6.26 pt at the running footer. `share@5px` 14.14.
+>
+> Post-processing the docx to change the declaration and nothing else: 12 runged rows → 14.14; 9 → 7.93;
+> 4 → 0.00 with problem `none`; 0 → 0.00 with problem `none`. The loss is linear in the number of runged
+> rows on the PAGE, and four rows on this page is inside the tolerance.
+>
+> So the change is `Ctx.rungTablePageNo`: a table takes the rung only where no other table on the same
+> page already has. `ROW_RUNG_MAX_ROWS` bounds the rung at ten rows of ONE table — every table here is
+> under that (4, 5, 3) while the page carries twelve. Attempts 1 and 2 on this row were per-row guards on
+> `rungRepairs()`; neither asked how many rows on the page are already paying.
+>
+> Full corpus on engine `3f5f2f706bb6d2ce`: 244 converted, 243 scored, .txt restamped 244, improved 1,
+> worse 0, `41` 14.14 → 0.00, mean share@5px 5.765 → 5.707, gate PASS.
+>
+> It did not land because upstream landed `d7449f4a7` mid-run. Rebased, the tree is a new engine
+> (`a47a935001acee74`, docx `3427f0568771c55a`) and 21 documents whose .docx the new base moved would not
+> re-render — `soffice` returns nothing inside its 5 s window for `balance-sheet-two-columns-of-figures.docx`
+> and its neighbours, on every retry and on a fresh profile. Without those rows `rank.py` refuses to publish
+> and the gate cannot be stamped. The patch is on branch `relay/41-rung-per-page`; `main` was reset to
+> `origin/main`. The gate was not bypassed.
 
 ### The run before this one said
 
+>
+> Row 1 of `pending.py` was worked to its fourth attempt of five, and the patch that fixes it was
+> built, converted over all 244 documents, scored on all 243, compared against HEAD, and refused.
+> It is committed as a finding (`9269cb2e1`), not as an engine change. The engine change was
+> reverted; `regress.py --check` passes on the tree as pushed.
+>
+> The patch was the removal of `accfd263`'s pitch-rung relaxation in `DocxWriter.java`. It does
+> exactly what it was aimed at and then some: row 1's document falls 14.14 to 2.16, pending row 2's
+> `365_recipe_card` falls 13.84 to 1.30, `marksheet-subject-left-marks-right` falls 10.71 to 2.15.
+> Eleven documents improve. Fifteen rise, and two of them were **clean** and stopped being clean -
+> `06_rect_paid_stamp_red_transparent` 0.00 to 6.90 and `30_mixed_font_sizes_one_baseline_txtpos`
+> 0.00 to 1.90. `71_invoice_space_aligned_no_rules` rises 14.32 to 26.99. Mean share5 over the 243
+> compared is flat: 5.765 to 5.772.
+>
+> So the relaxation is load-bearing, and there is no discriminator in the code between the ten-row
+> table that needs it and the ten-row table it damages. The instrument already records the quantity
+> that separates them - `benchmarks/DISP-TABLE.csv` `lo_per_row_growth_pt` is 1.74 for
+> `71_invoice_space_aligned_no_rules` and 0.13 for `41_coloured_headings_white_bg` - but the engine
+> has no equivalent input and the next attempt must compute one from `rowEdge`, not from a CSV.
+> `06_rect_paid_stamp_red_transparent` (growth 0.12) is the control that kills a row count as the
+> discriminator.
+>
+> A second, separate defect was proved and not yet tried: `ROW_RUNG_MAX_ROWS = 10` is derived from a
+> unit error. Its docstring says the metric scores a pixel wrong at 5 pt; the tolerance is 5 **px**,
+> which at 150 DPI is 2.4 pt, so the budget is 4 rows, not 10. Ten runged rows accumulate 5.0 pt =
+> 10.4 px at the foot of the table, which is exactly `41`'s `max_pt 4.80` and `365`'s `max_pt 5.28`.
+> Changing the constant was not attempted because it would also refuse the rung on `71`, which this
+> attempt has just shown needs it.
+>
+>
 >
 >
 >
@@ -94,11 +150,13 @@
 > **Row 1 of `pending.py` was worked. One patch was built, measured on the whole corpus, and refused by the
 > gate. Nothing was kept. One finding was committed and pushed (`2856cbe14`).**
 
+Accounts share 14% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **37 min ago** |
+| Measured | **59 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -113,12 +171,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 08:03 → 09:07 · 1h 03m |
+| Slot window | 09:27 → running · 1h 48m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 165 |
-| Longest silence | **15.4 min** — from 08:14:31, after `baseline claimed the slot` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **29 min of 62 = 47%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 15 |
+| Longest silence | **91.7 min** — from 09:37:24, after `corpus-slice: 73 of 73 converted` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **96 min of 99 = 97%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -126,16 +184,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| build - compiling the engine | **9 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **47 min** | `#################` |
-| other - not attributed to a tool | **2 min** | `#` |
-
-The unattributed row is 9 distinct beat(s) that matched no phase. They said:
-
-- `score-slice: slice 1 starting, 243 to go`
-- `score-slice: slice 1 starting, 195 to go`
-- `score-slice: slice 1 starting, 130 to go`
+| build - compiling the engine | **7 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 31m** | `####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -148,7 +198,7 @@ The unattributed row is 9 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 279 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 281 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
