@@ -298,3 +298,31 @@ wrong on its own by 7.9 pt before anything has accumulated.
 
 That first-block error is the cheapest thing to chase and it is the one that has never been
 measured before: it is independent of the rest of the page.
+
+## CAVEAT on the 7.9 pt first-line figure - do not trust it yet
+
+The first block's own numbers say the engine was right:
+
+```
+w:before="870"  = 43.5 pt
+render y0       = 43.5 pt     <- exactly the space-before, no accumulation
+source y0       = 35.6 pt
+```
+
+The engine wrote 43.5 pt and Google laid it at 43.5 pt. The 7.9 pt "drift" on line 1 is the
+difference between the source PDF's **ink top** and the line **box top** - a glyph's bbox starts
+lower than the line box when the ascent is smaller than the box. So the first-block error in the
+table above is probably a measurement artefact, not a defect, and the "even the first line is
+7.9 pt low" conclusion in the previous section should not be acted on until it is re-measured
+against box tops rather than ink tops.
+
+The same caveat applies to every drift figure in that table, and it means the 232 pt total is
+**not yet proven** to be pure line growth: some of it is the ink-versus-box offset accumulating
+per block. The number that is solid is the footer's own position - `33_sans` at 798.5 source
+against 798.5 corrected render - because a footer line's ink and box move together at the same
+font.
+
+**So the honest state is:** the gap mechanism is proven and fixed on one document; the content
+growth is measured at 232 pt but its composition is not yet separated into real growth and
+measurement offset. The next run should measure box tops (the engine knows where it placed each
+box) rather than ink tops, and only then decide whether the vertical model needs changing.
