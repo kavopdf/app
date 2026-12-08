@@ -975,8 +975,8 @@
   "state": "open"
  },
  "regression:365_recipe_card": {
-  "attempts": 1,
-  "last_attempt": "2026-12-08T07:14Z",
+  "attempts": 2,
+  "last_attempt": "2026-12-08T09:08Z",
   "state": "open"
  },
  "regression:41_coloured_headings_white_bg": {

@@ -8,8 +8,8 @@
     "unscored": 0
   },
   "instrument": {
-    "checks": 47,
-    "sha": "97b6067807c2",
+    "checks": 46,
+    "sha": "7afc1dd9528f",
     "tool": "verify_google.py"
   },
   "not_compared": {
@@ -1495,5 +1495,5 @@
   "store": "BASELINE.md",
   "verdict": "UNMEASURED",
   "waived": false,
-  "written_at": "2026-11-24T04:53:05+05:30"
+  "written_at": "2026-12-08T14:39:36+05:30"
 }
