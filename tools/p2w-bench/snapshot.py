@@ -109,10 +109,32 @@ def status():
     frozen = list(d.get("ids") or [])
     rows = _pending_rows()
     live = {row_id(r): r for r in rows}
-    open_ids = [i for i in frozen if i in live]
-    # A frozen row that is no longer in the live queue is CLOSED - landed, skipped, or annotated
-    # blocked_by_skip. All three mean there is nothing left to attempt on it.
-    deferred = [i for i in live if i not in set(frozen)]
+    # A FROZEN ROW WHOSE DOCUMENT IS STILL IN THE QUEUE UNDER ANOTHER KIND IS THE SAME ROW.
+    #
+    # A row no longer in the live queue was treated as CLOSED - landed, skipped, or annotated.
+    # Right when the work is gone, wrong when it was RE-KEYED: when the page-count defect swallowed
+    # a document its row changed from regression:<doc> to page-count:<doc>, and the gate counted it
+    # finished while the document sat open under the new id. Measured 08 Dec: 13 of the 68 frozen ids
+    # were not in the live queue, 8 were the same document re-keyed, and the gate reported 55 open
+    # when 63 were - so those 8 were outside the gate and outside the fixer's reach at once.
+    #
+    # Match on the document, not only on the whole id: a frozen id whose `who` is still queued
+    # resolves to that live id and counts as open; only a document gone from the queue is closed.
+    _by_who = {}
+    for _i in live:
+        _by_who.setdefault(_i.split(":", 1)[1], []).append(_i)
+    open_ids, _rekeyed, _closed = [], [], []
+    for i in frozen:
+        if i in live:
+            open_ids.append(i)
+            continue
+        _cand = _by_who.get(i.split(":", 1)[1]) or []
+        if _cand:
+            open_ids.append(_cand[0])
+            _rekeyed.append((i, _cand[0]))
+        else:
+            _closed.append(i)
+    deferred = [i for i in live if i not in set(open_ids)]
     return {
         "available": True,
         "frozen": len(frozen),
@@ -121,6 +143,8 @@ def status():
         "deferred": len(deferred),
         "deferred_ids": deferred,
         "taken_at": d.get("taken_at"),
+        "rekeyed": _rekeyed,
+        "closed_ids": _closed,
     }
 
 
