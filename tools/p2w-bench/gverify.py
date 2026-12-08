@@ -805,9 +805,26 @@ def matrix():
     print("    LibreOffice : %d of %d pass every check offered" % (lpass, both))
     print("    Google Docs : %d of %d pass every check offered\n" % (gpass, both))
     print("## Which engine each half was measured on\n")
-    print("    engine in the tree : %s" % (now or "unknown"))
-    print("    Google on it       : %d of %d pairs" % (g_on, both))
-    print("    LibreOffice on it  : %d of %d pairs" % (l_on, both))
+    # THE ENGINE LINE MUST NAME THE ENGINE THE RECORDS CARRY, NOT THE ONE IN THE TREE TODAY.
+    #
+    # `now` is _engine_now() - the tree at the moment of writing - and printing it under "engine in the
+    # tree" was true for exactly as long as no engine commit landed. Measured 08 Dec: the committed
+    # table said "engine in the tree : 08755fe5a1d35dd9" while the tree held e2e92d44fae74de4, so a
+    # reader taking it as a statement about HEAD read an old engine as the current one.
+    #
+    # And naming `now` as "measured on" would be the same lie with different words: 0 of 53 pairs were
+    # measured on it. So the line names the engine the pairs actually carry, and says separately
+    # whether the tree still holds it. A snapshot cannot update itself; it can say that it is one.
+    _carried = Counter((json.load(open(os.path.join(RES, n + ".json"), encoding="utf-8")).get("engine") or "")
+                       for n in names)
+    _carried.pop("", None)
+    _on = _carried.most_common(1)[0][0] if _carried else "unknown"
+    print("    measured on        : %s" % _on)
+    print("    tree now           : %s%s"
+          % (now or "unknown",
+             "" if _same_engine(_on, now) else "  <- MOVED: this table is stale, re-run --matrix"))
+    print("    Google on the tree engine      : %d of %d pairs" % (g_on, both))
+    print("    LibreOffice on the tree engine : %d of %d pairs" % (l_on, both))
     print()
     if l_on < both:
         print("A pair whose two halves were measured on two engines is not a pair: the LibreOffice")
