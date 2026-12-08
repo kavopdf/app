@@ -686,3 +686,42 @@ The class needs both levers, in this order:
 Until the line-box lever exists, a run that only adjusts `w:before` will get each document from
 "232 pt over" to "16 pt over" and still render two pages. That is real progress - one page of
 drift removed - but it is not the fix, and it should not be reported as one.
+
+## The line box has a floor too - measured
+
+Set all 36 paragraphs to `w:line="180" w:lineRule="exact"` (9 pt, well under the source's 12 pt
+pitch) and round-tripped:
+
+```
+ASLI       drift 10.56, 19.85, 31.59, 44.57, 57.50   mean 44.87
+EXACT180   drift 10.56, 19.85, 32.09, 45.06, ...     mean 23.62 on the first five
+```
+
+The first two spans are unchanged to the hundredth, and the rest moved by about **0.5 pt**. So
+Google honours `lineRule="exact"` only marginally: it has a floor near its own natural advance
+and will not compress a line below it, no matter what the .docx asks.
+
+That closes the last lever. Both of the things that decide vertical position have floors:
+
+```
+w:before        cannot go below 0            (measured: iteration stalls at 16.5 pt mean)
+w:line exact    cannot compress below        (measured: 0.5 pt of effect at 9 pt asked)
+                Google's natural advance
+```
+
+## What that means, stated plainly
+
+A page that must fit the source's pitch exactly cannot be built from `w:before` and `w:line`
+alone, because the renderer's advance is a floor the .docx cannot reach under - this is the same
+statement the repo already carries about Google laying a line at its own height regardless of
+`lineRule="exact"`, and today it has numbers on both sides.
+
+The remaining lever is not typographic: it is **what counts as a line**. The engine writes one
+paragraph per PDF text span, so every span pays the renderer's line floor. If spans that belong
+to the same PDF line were written as **one paragraph with tabs or a run break** instead of
+separate paragraphs, they would share one line advance instead of each paying the floor. On
+`340` there are 36 paragraphs for 22 render lines, so a third of the floor charges are avoidable
+by construction.
+
+That is the next experiment and it is the first one that attacks the floor rather than asking it
+to move.
