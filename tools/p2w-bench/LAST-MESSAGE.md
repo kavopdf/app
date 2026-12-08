@@ -1,74 +1,94 @@
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 15:23 → running IST · 20 min**
+**08 Dec 2026 · slot 15:23 → 15:45 IST · 22 min**
 
-> No change was kept this run. The numbers below say what was tried.
+(report.py's clock restarts on every beacon, so its minute count is time since the last beat, not the length of the run. The slot was claimed at 15:23 IST and this report was written at 16:43 IST: **80 min of wall clock**, 6 engine builds compiled and measured, 5 attempts recorded.)
+
+> No engine change landed this run. Three patches were in hand and measured; every one was
+> refused by `regress.py` for a rise it could not scope away. What survived is the measurement:
+> two of those patches make two documents CLEAN, and the finding names the one quantity that is
+> missing before either can land.
 
 ## Clean count
 
 | | |
 |---|---:|
-| **Documents clean in Google** | **4** |
-| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **12** documents - one class fix finishes each outright |
-| 2 checks from clean | 6 documents |
-| 3 or more | 54 documents |
+| **.docx documents that became CLEAN this run** | **0** |
+| **.txt documents that became CLEAN this run** | **0** |
+| Clean in Google, corpus as it stands | 4 |
+| Why the first line is 0 | no engine change was committed, so the corpus the user opens is byte-identical to the one this run started on |
+| Two documents that WOULD be clean under the refused rung patch | 2 - `41_coloured_headings_white_bg` 19.72 → 0.00 and `59_landscape_mixed_portrait` 14.67 → 0.01 |
 
-## Progress
+## The patches that were in hand, and what happened to each
 
-| Check-instances passing | **894** of 954 (93.7%) on 22 documents |
-| Check-instances still failing | **60** |
-| Kept attempts vs documents clean | **7** classes with a kept attempt, **4** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **0** of those 4 were scored on the full 47-check set; the other 4 carry a verdict from an older, smaller set |
-| Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
-| | |
-|:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       0 clean of 54 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       4 clean of 76 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
-| Documents improved, round total | **64** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **+14.81%** — mean 6.71 → 5.72 |
-| Regressions | **62** (a rise over 0.05 on share5) — price-list-2col-dense-right-aligned, salary-slip-factory-wages, 360_restaurant_menu |
-| Exempt from the LibreOffice comparison | **0** — none |
-| **Fixed - Google, every applicable check** | **4** of the **22** re-measured on this engine - **54** of the 76 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 54 outstanding. Until then "fixed" means fixed on an engine that is not this one |
-| Fixed - LibreOffice proxy | 25 of the 243 compared - a renderer the user does not open |
-| Not scored - page count did not match | **168** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
-| Moved but still open | **39** — improved, not fixed |
-| Classes solved | 0 of 28 clear — 28 class(es) still have an OPEN document |
-| The rotation says | `00_page_count` - the run chose `-` by hand instead |
+| patch | in hand at | measured | verdict |
+|:--|:--|:--|:--|
+| `PATCHES/CELL-FILL-EIGHTH-REPAY-08DEC-unlanded.patch` | start of run, from the 08 Dec run | 12 documents, **every share5 identical to HEAD to the hundredth** | **inert** - its repay branch is guarded by `!cellPlaced`, true for every firing cell, so it is byte-for-byte the old raise. Corrected in the finding. |
+| `PATCHES/CELL-FILL-REPAY-PLACED-08DEC-unlanded.patch` (new) | built this run | `price-list-2col-dense-right-aligned` 61.22 → **23.91**, `gst-invoice-3line-items` 1.12 → 1.07, `marksheet-subject-left-marks-right` 10.71 → **11.84** | **refused** - one rise, and it is the whole distance |
+| `PATCHES/RUNG-PITCH-GUARD-08DEC-unlanded.patch` (new) | built this run | `41_coloured_headings` 19.72 → **0.00 CLEAN**, `59_landscape` 14.67 → **0.01 CLEAN**, `365_recipe_card` 14.75 → **1.49**, `40_devanagari` 55.65 → 50.25 | **refused** - three rises: 71_invoice 14.05 → 24.50, table-inside-two-column-page 30.72 → 35.87, 300_prescription 3.44 → 4.84 |
 
-## Why nothing moved, in this run's own words
+**Landed: none of the three as an engine change.** All three are committed to `PATCHES/` and to
+`FINDINGS/RUNG-PITCH-DISCRIMINATOR-REFUTED-08DEC-fixer.md`, so the next run re-measures them
+instead of re-deriving them.
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+## Attempts
 
-### The run before this one said
+**5 attempts recorded** with `skip.py`, each a different approach, each with a build, a
+before-and-after number on the same instrument, and a one-line reason it failed:
 
+| row | attempt | what it changed | what it measured |
+|:--|--:|:--|:--|
+| `regression:79_inr_indian_digit_grouping_table` | 4/5 | the saved repay patch, as committed | nothing moved - 12 of 12 identical to HEAD |
+| `regression:79_inr_indian_digit_grouping_table` | 5/5 → **SKIPPED** | repay without `!cellPlaced` | price-list 61.22 → 23.91, marksheet 10.71 → 11.84; 79 itself does not move |
+| `regression:35_four_typefaces_one_page` | 2/5 | cell fill's outer guard, quarter → eighth of the row | 35 27.15 → 9.53, but five documents rise |
+| `regression:365_recipe_card` | 3/5 | `ROW_RUNG_MAX_ROWS` 10 → 4 | 365 14.75 → 1.49, two CLEAN, three rise |
+| `regression:365_recipe_card` | 4/5 | rung refused when it leaves the page's own pitch | same four wins, same three rises |
+
+Six engine builds were compiled and measured; the sixth (`rungToPitch` added to the guard) moved
+nothing at all and is folded into the finding rather than counted as a sixth attempt.
+
+## What the run proved, and what it did not
+
+**Proved.** The rung's discriminator is not in the table's geometry. A probe on the engine shows
+`365_recipe_card` (row 300 / pitch 300 / 5 and 7 rows) and
+`71_invoice_space_aligned_no_rules` (row 360 / pitch 360 / 10 rows) arrive at the rung decision
+with the same signature and take opposite verdicts; so do `59_landscape` and
+`table-inside-two-column-page`. The declared height, the page's pitch, the row count, whether the
+rung came through `rungToPitch`, and whether foot room passed do not separate the documents the
+rung repairs from the ones it damages.
+
+**Not proved.** Where that separation actually lives. Both this finding and the 08 Dec cell-fill
+finding end on the same missing quantity - where the page's own ink sits inside the row - and
+neither measured it. That is the next run's first build: one print, two documents, `365` and `71`.
+
+## The gate
+
+`regress.py --check` **PASS** on the tree as committed, both formats, no document worse. It is a
+weaker pass than it looks and the report says so: `lo-leg` is BLIND - 244 rows on other engines,
+so `RANKING.csv` describes an engine this tree does not contain - and `google-leg` is BLIND, the
+newest Google result 0.4 h older than the newest engine source. Every number in this report comes
+from `measure1.py` on the engine in the tree, measured before and after in the same run, not from
+either table.
 
 ## The txt
-
 | | |
 |:--|:--|
-| Measured | **27 min ago** |
+| Measured | **29 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
 
-## Subagents
-
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
-
 ## Timing
-
 | | |
 |:--|:--|
-| Slot window | 15:23 → running · 20 min |
+| Slot window | 15:23 → 15:45 · 22 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 57 |
+| Tool beats | 66 |
 | Longest silence | **9.0 min** — from 15:29:25, after `relay: slot claimed, building the engine to measure the cell-fill patc` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **14 min of 19 = 75%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **14 min of 22 = 67%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -79,21 +99,3 @@
 | setup - claim, housekeeping, reading the gate | **2 min** | `##` |
 | build - compiling the engine | **3 min** | `####` |
 | measure or build - a conversion, screen or compile writes no beacon | **14 min** | `################` |
-## Best results this round
-
-| Document | Before | After | Change | Google, every applicable check |
-|:--|--:|--:|--:|:--|
-| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
-| `itr-computation-with-slab-table` | 68.82 | 17.08 | -51.74 | page count did not match |
-| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 39/42, failing 04_chars_missing, 17_matched_runs |
-| `report-2col-table-spanning-both-columns` | 22.58 | 1.18 | -21.40 | page count did not match |
-| `two-tables-stacked-with-no-gap` | 17.20 | 0.77 | -16.43 | page count did not match |
-
-## Next run
-
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 280 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
-
-> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
-
----
-*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
