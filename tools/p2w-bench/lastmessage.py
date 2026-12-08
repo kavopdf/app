@@ -779,7 +779,18 @@ def main(argv):
         if i >= len(argv):
             print("--file needs a path")
             return 2
-        text = open(argv[i], encoding="utf-8").read()
+        # A MISSING REPORT IS A MESSAGE, NOT A TRACEBACK.
+        #
+        # This is the last step of every run: the run writes /tmp/report.md, validates it here, then
+        # commits. Measured 08 Dec: pointed at a path that did not exist it died with FileNotFoundError,
+        # so the one tool that can tell a run its report is wrong instead killed the run at the point it
+        # was about to publish. A tool whose failure mode is a traceback cannot report on anything.
+        try:
+            text = open(argv[i], encoding="utf-8").read()
+        except OSError as _e:
+            print("refused: cannot read %s - %s" % (argv[i], _e))
+            print("         Write the report first, then validate it. Nothing was checked.")
+            return 2
     else:
         text = sys.stdin.read()
     if len(text.strip()) < MIN:
