@@ -1,11 +1,13 @@
 # P2W Google Verify - Run Report
 
-**08 Dec 2026 · 21:35 IST · stage classify**
+**08 Dec 2026 · 21:37 IST · stage classify**
 
 > 244 of 244 measured in Google (54 scored, 190 refused on page count). Google passes every check on 0 of the 54 scored; LibreOffice on 0 of the 0 pairs measured on the same engine.
 
-This run finished the measurement pass: the documents that had no Google result at all were staged from a branch, exported, collected and committed, and every one of them scored rather than refused. It then found the corpus is not one engine. The refusals already on file were recorded before the engine in the tree moved, and the stage advanced to fix on them anyway, because the instrument counts a refusal as done without asking which engine made it. The LibreOffice leg shares none of that engine either, which is why its column reads empty rather than clean. Both are written up in BLOCKERS.md with the measurement; the instrument is not mine to change.
+This run finished the measurement pass: the documents that had no Google result at all were staged from a branch, exported, collected and committed, and every one of them scored rather than refused. The capability table was then regenerated from those results. It also found the corpus is not one engine: the refusals already on file were recorded before the engine in the tree moved, and the instrument counts a refusal as done without asking which engine made it, so the pipeline left the measurement stage on verdicts about older builds. The LibreOffice leg shares none of that engine either, which is why its column reads empty rather than clean. Both are written up in BLOCKERS.md with the measurement; the instrument is not mine to change.
 
+| | |
+|:--|--:|
 | checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
 | measured against the current set | **12 of 54** |
 ## Measured
