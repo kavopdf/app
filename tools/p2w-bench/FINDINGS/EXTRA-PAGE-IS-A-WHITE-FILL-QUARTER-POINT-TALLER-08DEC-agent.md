@@ -89,3 +89,23 @@ should be taken on the render rather than inferred from the .docx.
    One quarter point is the whole class.
 3. Re-measure the 58 refused documents after the clamp. If the class is this one rectangle,
    the refusal count should fall by most of 58 in a single pass.
+
+## The measurement that narrows it further
+
+The footer paragraph carries nothing that could add height:
+
+```
+<w:pPr><w:snapToGrid w:val="0"/><w:spacing w:beforeAutospacing="0" w:afterAutospacing="0"
+        w:before="0" w:after="0" w:line="11" w:lineRule="exact"/>
+        <w:ind w:left="1120" w:right="0" w:firstLine="0"/></w:pPr>
+```
+
+before 0, after 0, an 11-twip exact line. And on the render the footer is 12.7 pt tall
+(y 0.7 to 13.4 on page 2). Page 1's lowest body text ends at 705.7 and its lowest image at
+793.9. 793.9 + 12.7 = 806.6, which is 35 pt inside an 842 pt sheet.
+
+**So the footer fits and Google moves it anyway.** That is the fact the next run has to
+explain, and it is not any of the three levers already refused: not the space-before, not
+the body-paragraph footer, not the white rectangle. The two candidates left are the space
+Google reserves after an inline image, and a paragraph between the image and the footer that
+the text extraction does not show because it holds no words.
