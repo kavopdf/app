@@ -725,3 +725,60 @@ by construction.
 
 That is the next experiment and it is the first one that attacks the floor rather than asking it
 to move.
+
+## The merge experiment, attempted and inconclusive
+
+The idea: `340` writes 36 paragraphs for 23 source lines, so 27 spans pay a line floor they
+should not. Merged paragraphs that share a source y into one paragraph with `<w:tab/>` between
+their runs, and round-tripped:
+
+```
+SOURCE 1 page | ASLI 2 pages | MERGE 2 pages
+7 source spans no longer matched by text:
+   "Description of goods", "Gross wt (kg)", "Meas. (cbm)", "8 pallets",
+   "Corrugated cartons, general cargo", "4 pallets", "Machine parts, non-hazardous"
+```
+
+Only 3 groups merged out of 14 candidates, and the merge destroyed 7 spans - the tab join ate
+text that the PDF has. So the result is **inconclusive, not negative**: the page did not change
+because the merge did not happen at the scale it needed to, and the text damage makes this
+version unusable as it stands.
+
+## Where the class stands, end of session - the full tally
+
+Every lever tried on `340_bill_of_lading`, with its measured result:
+
+```
+lever                       result
+footer gap (5826 -> 8283)   no change (gap was already right on this document)
+footer gap on 33_sans       PROVEN: 5826 -> 1572 = 1 page, footer at source y exactly
+lineRule exact -> auto      no change
+w:line 180 exact            0.5 pt of drift - the renderer has a floor
+font size                   identical already
+white page rectangle        refuted - present in a one-page render
+real w:footerReference      no change
+zero every w:before         1 page  <- the extra page is removed
+before-iteration            converges to 16.5 pt mean drift and stalls (before cannot go < 0)
+span merge (tabs)           inconclusive, and it damages text
+```
+
+What is now known for certain:
+
+1. **`w:before` is where the height accumulates.** Zeroing all 36 gives one page.
+2. **`render_y = 11.06 + before_pt` exactly**, on two independent points.
+3. **The renderer's line advance is a floor** the .docx cannot compress below.
+4. **The source pitch (12, 15) is larger than the renderer's advance (9.79, 12.14, 13.43)**, so
+   most lines need space added, not removed - which is why `w:before` gets most of the way.
+
+What is not known: how to get the last 16.5 pt, which needs a lever that reduces a paragraph's
+own line box. Nothing tried so far does that.
+
+## The next run should start here
+
+Not from the footer, not from the line rule, not from the merge. From this: the engine writes
+`w:before` for every paragraph, and the renderer charges it 1:1 on top of a line advance it will
+not shrink. So the only way to fit a source pitch smaller than the renderer's advance is to
+**not have a separate paragraph for every span** - and the merge has to be done in the writer, by
+grouping spans on the PDF's own line y before emitting any XML, rather than by rewriting finished
+paragraphs as this session tried. That is an engine change, and it is the one experiment with a
+mechanism behind it.
