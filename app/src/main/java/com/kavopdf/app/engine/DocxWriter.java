@@ -503,11 +503,42 @@ public final class DocxWriter {
      * The largest shortfall between a one-line cell's written content and its row's
      * {@code w:trHeight} that the writer may spend by raising {@code w:before} - two points.
      *
-     * Above it the shortfall is the page's own slack around text the page placed at its
-     * measured baseline, and spending it moves that text off the baseline. See the block
-     * that reads it in the table cell loop for the six documents it was measured on.
+     * ZERO SINCE 08 DEC, AND THE REASON IS THAT THE FILL'S PREMISE IS GONE.
+     *
+     * This block was written on the belief that Google IGNORES a declared {@code w:trHeight}
+     * and lays a row at its content, so the cell had to be pushed down to make Google lay the
+     * row at its height. That belief was refuted on 04 Dec and the refutation is in this file:
+     * {@link #laidTw} records the measurement that Google lays a declared height at
+     * {@code (round(declared_pt / 0.75) + 1) * 0.75} - a staircase, exact to 0.00 pt on four
+     * tables in three documents. Google honours the declaration. It never needed the cell
+     * filled, and the fill only raised {@code w:before} inside a row whose height the renderer
+     * was already laying correctly.
+     *
+     * MEASURED, WHOLE CORPUS, 08 DEC - AND THIS IS WHY THE PATCH IS ON A BRANCH, NOT ON MAIN:
+     * 244 converted, 243 scored. 29 documents moved: 23 BETTER, 6 WORSE.
+     *   80_gstin_pan_cin_ifsc_table   5.41 -> 2.01  (its exact 15 Nov baseline)
+     *   360_restaurant_menu          43.78 -> 34.43
+     *   03_stamp_vertical_90deg      22.32 -> 14.10
+     *   price-list-2col-dense        6.67 ->  2.69
+     *   374_org_chart                 8.84 ->  5.92
+     *   302_radiology_report          1.36 ->  0.00
+     *   balance-sheet-two-columns     1.61 ->  0.57
+     *   362_price_list_dense          0.82 ->  0.03
+     *   73_marksheet_subject_marks    0.41 ->  0.00
+     * but itr-computation-with-slab-table 17.08 -> 31.23, 600_reviewed_invoice 49.97 -> 52.77,
+     * salary-slip-corporate 2.38 -> 4.04, marksheet-subject-left-marks-right 16.80 -> 18.42,
+     * payslip-label-left-amount-right 4.44 -> 5.59, gst-invoice-3line-items 1.12 -> 1.42.
+     * regress.py --check refuses one document worse, so this cannot land as it stands.
+     *
+     * TWO DISCRIMINATORS WERE TRIED AND BOTH FAILED to restore the six: gating the fill on
+     * {@code !pitchBinds}, and gating it on {@code !cellPlaced} (the guard the comment in the
+     * cell loop CLAIMS exists and does not - {@code cellPlaced} appears at three places in this
+     * file and in none of them in the fill's condition). Both arms reproduce the fill-off
+     * numbers to the hundredth on all six, so the fills that help the six are on cells that are
+     * both pitch-bound and placed: the fill is doing real work exactly where the page measured
+     * the baseline, which is the opposite of what the block was written to do.
      */
-    private static final int MAX_FILL_TW = 48;
+    private static final int MAX_FILL_TW = 0;
 
     /** The ceiling this page's gaps get - see {@link #GAP_CAP_SPEND_TW}. */
     private static int gapCapTw(Ctx ctx) {
