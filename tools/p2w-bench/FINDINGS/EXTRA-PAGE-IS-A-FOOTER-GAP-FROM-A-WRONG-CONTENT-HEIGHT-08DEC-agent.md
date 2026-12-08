@@ -1949,3 +1949,45 @@ test case and the two widths are the fingerprint: 314.2 pt and 92.4 pt on an 8.0
 That is a code question, not a measurement question, and it is where this file stops being useful.
 Everything it can establish from outside the writer has been established: the lever exists, it is worth
 23 of 34, and it is blocked by two shapes whose widths are recorded here.
+
+## They are TEXT BOXES, and that is the worst construct to add
+
+One more comparison settles what the two extra shapes are:
+
+```
+EXACT   behindDoc=6   wps:txbx=0   wp:anchor=6
+AUTO    behindDoc=8   wps:txbx=4   wp:anchor=8
+```
+
+**`wps:txbx` goes from 0 to 4** - two text boxes, each with an open and a close tag - and `behindDoc`
+from 6 to 8. So the flag does not add rules and does not add pictures. It adds **two anchored text
+boxes**, 314.2 pt and 92.4 pt wide, 8.05 pt tall.
+
+That is the worst possible construct to add, for a reason this repo already carries: Google
+**rasterises `wps:txbx`** and every anchored drawing. A text box on a page is turned into a picture by
+the renderer the user opens, so the words inside it stop being text.
+
+So the gate's refusal is not a false positive and the "the mark may be wrong" hope in the previous
+section is dead. The flag helps 23 of 34 page counts and does it partly by emitting text boxes, which
+is the one construct that must never be introduced.
+
+## Final statement of this class, everything measured
+
+```
+the lever          -Dp2w.lineRule=auto (LINE_MODE 2: flow and cells)
+page count         23 of 34 refused documents improve in Google, 0 worse, 0 of 4 passing broken
+what it costs      two anchored wps:txbx text boxes on newsletter-3col-header-footer
+why that blocks it Google rasterises wps:txbx, so the words inside become a picture
+default            unchanged; the change was built, measured and reverted
+```
+
+The flag is a real lever with a real price, and the price is the one construct this project has
+already ruled out. So it cannot land as it is - not because the page count is wrong but because of how
+it gets there.
+
+**The next run's question is now exact:** on `newsletter-3col-header-footer`, why does `LINE_MODE == 2`
+route two paragraphs into the pinned/text-box path when `LINE_MODE == 0` keeps them in the flow? That
+is one branch, one document, and the answer decides whether the flag can be rescued or abandoned.
+
+This file has taken the class as far as measurement from outside the writer can. It has a lever, a
+number for its value (23 of 34), a number for its cost (2 text boxes), and a named branch to inspect.
