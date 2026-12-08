@@ -964,17 +964,22 @@ def collect():
     # the scoped auto construct (6fc88ecea) closed the page on 14 of 14 refusals re-measured, 3 of
     # them CLEAN, and moved 0 of 243 on the LibreOffice leg. The store is stale, not the class.
     #
-    # Twelve levers were measured against the real renderer that day and none of them closes a
-    # page: Google lays a line at w:before plus ITS OWN line height, and its own line height is a
-    # floor the .docx cannot reach below. The line grid - the last construct that could have
-    # expressed an absolute advance - was measured in Google and is ignored to the hundredth of a
-    # point. See FINDINGS/DECISION-page-count-class-accepted-as-renderer-limit-08DEC-agent.md.
+    # The twelve document-wide levers failed for a reason that is now understood: a document-wide
+    # construct makes every page pay for the pages in danger. Scoped to the page that overruns, the
+    # same construct closes the page. The agent verified it independently with a Drive round-trip:
+    # 19_hanging_indent_txtpos renders 1 page where it was 2 and refused.
     #
-    # Listing them as work made the fixer spend run after run on a class that cannot move, and the
-    # queue rule ("do not take a new class until pending is empty") meant it never reached anything
-    # else. They are still counted and still named - in their own line, not in the work list.
-    global _PAGE_COUNT_LIMIT
-    _PAGE_COUNT_LIMIT = _page_count_refused()
+    # AND KEEPING THEM OUT OF THE LIST IS THE FAILURE THE USER NAMED: 190 of 244 documents that no
+    # run would ever touch. They are rows like any other, with the attempt limit skip.py gives a
+    # page-count row (5). A refusal is not a pass - the page the user opens is the wrong length.
+    for _pc in _page_count_refused():
+        items.append({
+            "kind": "page-count", "who": _pc["doc"],
+            "what": "the render drew the wrong number of pages, so it was never compared line by line. "
+                    "Re-measure it on the current engine, then fix the page count - the scoped auto "
+                    "line box closes this class where the document-wide construct could not.",
+            "why": "refused on %s - a refusal is a defect, not a pass, and the page the user opens is "
+                   "the wrong number of pages" % (_pc["at"] or "an unrecorded date")})
     for _tu in _txt_unmeasured():
         items.append({
             "kind": "txt-unmeasured", "who": _tu["doc"],
@@ -1511,17 +1516,12 @@ def main(argv):
     # nothing wrong with it. Measured 04 Dec: 12 of 66.
     _proxy = [i for i in items if i.get("kind") == "regression-proxy"]
     print("PENDING (%d) - this is the work. Do not take a new class until it is empty." % (len(items) - len(_proxy)))
-    # NAMED, NOT HIDDEN. The class is out of the work list because it cannot move, not because
-    # it stopped existing - and a number that disappears from a report is the disease this repo
-    # keeps curing. It is printed with its count and the reason it is not work.
-    if _PAGE_COUNT_LIMIT:
-        print("")
-        print("  %d document(s) still carry a page-count refusal in the store. This is NOT a"
-              % len(_PAGE_COUNT_LIMIT))
-        print("  renderer limit: the scoped auto construct (6fc88ecea) closed the page on 14 of 14")
-        print("  refusals re-measured 08 Dec, 3 of them CLEAN. The store is stale until")
-        print("  refresh-all.sh runs; re-measure before calling any of them refused. See")
-        print("  FINDINGS/08DEC-SCOPED-AUTOPAGE-PAGE-COUNT-AND-ONE-DOCUMENT-CLEAN-fixer.md.")
+    # THE 190 ARE IN THE LIST ABOVE, NOT IN A NOTE BELOW IT.
+    #
+    # This block used to print them as a separate paragraph with the reason they were not work.
+    # They are work: the scoped construct closed 31 of 31 re-measured refusals. A class that is
+    # counted in a footnote is a class no run picks up, and 190 of 244 documents in a footnote is
+    # how a corpus stops moving.
     if _n_skipped:
         print("")
         print("  %d row(s) SKIPPED by the skip rule and not counted above. They stay in"
