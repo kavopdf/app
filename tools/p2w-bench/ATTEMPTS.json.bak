@@ -123,7 +123,7 @@
   "status": "OPEN"
  },
  "10_stamp_as_image": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -149,6 +149,18 @@
     "outcome": "reverted",
     "reason": "approach: gate the row rung on rungRepairs() so it is taken only where it repairs, never where it drifts. Measured on two bases. On 3a070a009 it moved exactly one document (price-list-2col-dense-right",
     "total": 243
+   },
+   {
+    "at": "2026-12-08 23:17",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "fix(docx): unruled table rows closer than their type take the measured pitch, not the type"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "approach: replace the bucket test (rungRepairs) with a DISTANCE test - take the rung only where shortening the declaration moves the laid height NEARER the page's own pitch, whichever laidTw bucket ei",
+    "total": 243
    }
   ],
   "last": null,
@@ -158,15 +170,20 @@
   "last_total": 243,
   "outcomes": [
    "reverted",
+   "reverted",
    "reverted"
   ],
-  "reason": "approach: gate the row rung on rungRepairs() so it is taken only where it repairs, never where it drifts. Measured on two bases. On 3a070a009 it moved exactly one document (price-list-2col-dense-right-aligned 6.67 -> 2.50, 0 worse), then could not be pushed - origin had moved. On the current base (53085d5f3, carrying the unruled-table type-floor change) the SAME patch is 23 better / 6 worse: 311_fir_police_form 5.59 -> 0.00, marksheet-university-consolidated 27.14 -> 4.48, mobile-bill 20.22 -> 6.39, salary-slip 35.15 -> 22.65; but itr-computation-with-slab-table 17.08 -> 45.85 (+28.77), table-inside-two-column-page 30.72 -> 36.86 (+6.14), 600_reviewed_invoice 49.97 -> 52.50, text-held-twice 29.15 -> 29.50, 64_newspaper 3.00 -> 3.46, 77_arabic 11.57 -> 11.89. REFUSED by the no-document-worse rule and reverted; tree left at HEAD. The predicate does not separate the sets: itr-slab and the marksheets are both ruled tables whose runged rows fail rungRepairs. Next approach must key on the table, not the row.",
+  "reason": "approach: replace the bucket test (rungRepairs) with a DISTANCE test - take the rung only where shortening the declaration moves the laid height NEARER the page's own pitch, whichever laidTw bucket either height falls in. Hypothesis: itr-computation-with-slab-table depends on the rung because rungRepairs is false there while the rung was still landing the row nearer the page. Result: INERT. Built and measured the whole corpus (engine 53085d5f3 + gate): 0 documents moved, 0 better, 0 worse, 64 clean before and after, RANKING.csv byte-identical to HEAD. That is the answer, not a failed build: on every row where the rung fires at HEAD, the shortened height is already nearer the measured pitch than the declared one, so a distance test can never remove a rung and the drift the rung-off arm showed is NOT a row-level sign error. Reverted; tree at HEAD.",
   "reasons": [
    "rung off on hRule=atLeast rows: this document 5.90 -> 0.00 (CLEAN) in the whole-corpus build; the corpus was 38 better / 11 worse so the patch was refused and kept on branch fixer/rung-atleast-08dec. The fill is not its construct (5.90 with the fill off too).",
-   "approach: gate the row rung on rungRepairs() so it is taken only where it repairs, never where it drifts. Measured on two bases. On 3a070a009 it moved exactly one document (price-list-2col-dense-right-aligned 6.67 -> 2.50, 0 worse), then could not be pushed - origin had moved. On the current base (53085d5f3, carrying the unruled-table type-floor change) the SAME patch is 23 better / 6 worse: 311_fir_police_form 5.59 -> 0.00, marksheet-university-consolidated 27.14 -> 4.48, mobile-bill 20.22 -> 6.39, salary-slip 35.15 -> 22.65; but itr-computation-with-slab-table 17.08 -> 45.85 (+28.77), table-inside-two-column-page 30.72 -> 36.86 (+6.14), 600_reviewed_invoice 49.97 -> 52.50, text-held-twice 29.15 -> 29.50, 64_newspaper 3.00 -> 3.46, 77_arabic 11.57 -> 11.89. REFUSED by the no-document-worse rule and reverted; tree left at HEAD. The predicate does not separate the sets: itr-slab and the marksheets are both ruled tables whose runged rows fail rungRepairs. Next approach must key on the table, not the row."
+   "approach: gate the row rung on rungRepairs() so it is taken only where it repairs, never where it drifts. Measured on two bases. On 3a070a009 it moved exactly one document (price-list-2col-dense-right-aligned 6.67 -> 2.50, 0 worse), then could not be pushed - origin had moved. On the current base (53085d5f3, carrying the unruled-table type-floor change) the SAME patch is 23 better / 6 worse: 311_fir_police_form 5.59 -> 0.00, marksheet-university-consolidated 27.14 -> 4.48, mobile-bill 20.22 -> 6.39, salary-slip 35.15 -> 22.65; but itr-computation-with-slab-table 17.08 -> 45.85 (+28.77), table-inside-two-column-page 30.72 -> 36.86 (+6.14), 600_reviewed_invoice 49.97 -> 52.50, text-held-twice 29.15 -> 29.50, 64_newspaper 3.00 -> 3.46, 77_arabic 11.57 -> 11.89. REFUSED by the no-document-worse rule and reverted; tree left at HEAD. The predicate does not separate the sets: itr-slab and the marksheets are both ruled tables whose runged rows fail rungRepairs. Next approach must key on the table, not the row.",
+   "approach: replace the bucket test (rungRepairs) with a DISTANCE test - take the rung only where shortening the declaration moves the laid height NEARER the page's own pitch, whichever laidTw bucket either height falls in. Hypothesis: itr-computation-with-slab-table depends on the rung because rungRepairs is false there while the rung was still landing the row nearer the page. Result: INERT. Built and measured the whole corpus (engine 53085d5f3 + gate): 0 documents moved, 0 better, 0 worse, 64 clean before and after, RANKING.csv byte-identical to HEAD. That is the answer, not a failed build: on every row where the rung fires at HEAD, the shortened height is already nearer the measured pitch than the declared one, so a distance test can never remove a rung and the drift the rung-off arm showed is NOT a row-level sign error. Reverted; tree at HEAD."
   ],
   "requeues": 0,
-  "status": "OPEN"
+  "skipped_at": "08 Dec 23:17",
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
   "attempts": 22,
@@ -609,6 +626,38 @@
   "reason": "row1 regression:360_restaurant_menu (pending.py row 1 at claim). Bounded the single-line-cell fill rule (33863086) at deficitTw<=60 tw instead of <=1/4 row: 24 documents better, 2 worse; regress.py --check refused on 68_journal_wide_table_spanning 5.29->12.09 and 370_offer_letter 7.63->8.58. 68's triggered deficits are 77 tw, so 60 switches off a load-bearing raise; the separating bound is 78-89 tw. Reverted; finding committed dc162bc7.",
   "reasons": [
    "row1 regression:360_restaurant_menu (pending.py row 1 at claim). Bounded the single-line-cell fill rule (33863086) at deficitTw<=60 tw instead of <=1/4 row: 24 documents better, 2 worse; regress.py --check refused on 68_journal_wide_table_spanning 5.29->12.09 and 370_offer_letter 7.63->8.58. 68's triggered deficits are 77 tw, so 60 switches off a load-bearing raise; the separating bound is 78-89 tw. Reverted; finding committed dc162bc7."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
+ "364_event_ticket": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-09 03:34",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "txt: revert eeab1df6e's 0.5 edge test - it bought one t16 pass and broke 3 documents' rows"
+    },
+    "completed": null,
+    "moved": 3,
+    "outcome": "reverted",
+    "reason": "one-line table cell box, hairline -> min(rowLineTw, LINE_FACTOR*cellSz), so a renderer with no exact line spacing lays before+natural instead of before+a hairline. 8 table documents vs HEAD: better 36",
+    "total": 8
+   }
+  ],
+  "last": null,
+  "last_engine": "ddcd11a83",
+  "last_moved": 3,
+  "last_moved_from": "proxy",
+  "last_total": 8,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "one-line table cell box, hairline -> min(rowLineTw, LINE_FACTOR*cellSz), so a renderer with no exact line spacing lays before+natural instead of before+a hairline. 8 table documents vs HEAD: better 362_price_list_dense 0.82->0.07, marksheet-subject-left-marks-right 16.80->12.89, 326_itr_computation 3.81->2.85; worse 35_four_typefaces_one_page 2.19->2.22 and 364_event_ticket 0.25->0.76. 402_calendar_month_grid held at 0.00 only when the box was bounded by the type's natural advance (unbounded 9.12). GOOGLE on 364: 37/42 with the identical five failures. Reverted; construct closed.",
+  "reasons": [
+   "one-line table cell box, hairline -> min(rowLineTw, LINE_FACTOR*cellSz), so a renderer with no exact line spacing lays before+natural instead of before+a hairline. 8 table documents vs HEAD: better 362_price_list_dense 0.82->0.07, marksheet-subject-left-marks-right 16.80->12.89, 326_itr_computation 3.81->2.85; worse 35_four_typefaces_one_page 2.19->2.22 and 364_event_ticket 0.25->0.76. 402_calendar_month_grid held at 0.00 only when the box was bounded by the type's natural advance (unbounded 9.12). GOOGLE on 364: 37/42 with the identical five failures. Reverted; construct closed."
   ],
   "requeues": 0,
   "status": "OPEN"
@@ -1180,6 +1229,11 @@
   "status": "OPEN",
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
+ "open:364_event_ticket": {
+  "attempts": 1,
+  "last_attempt": "2026-12-08T21:55Z",
+  "state": "open"
+ },
  "regression/row-rung-zero-arm": {
   "attempts": 3,
   "last_attempt": "2026-12-07T07:02Z",
@@ -1385,6 +1439,12 @@
   ],
   "last_attempt": "2026-12-08T14:40Z",
   "state": "open"
+ },
+ "regression:eq-inline-01": {
+  "attempts": 5,
+  "last_attempt": "2026-12-08T20:33Z",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing"
  },
  "regression:price-list-2col-dense-right-aligned": {
   "attempts": 5,

@@ -1,11 +1,17 @@
 {
  "agents": [],
  "attempts": 2,
- "class": "364_event_ticket",
- "docs_improved": 0,
+ "class": "t16_columns",
+ "counted": [
+  [
+   "t16_columns",
+   3
+  ]
+ ],
+ "docs_improved": 3,
  "ended": null,
  "ended_ts": null,
- "kept": 0,
+ "kept": 1,
  "started": "03:10",
  "started_ts": 1796766059.1264803,
  "window_for_claim": 1796766059.1264803

@@ -538,3 +538,5 @@
 {"at": "2026-12-08 20:13", "attempt": 4, "class": "00_page_count", "outcome": "error", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-08 21:15", "attempt": 21, "class": "18_displacement", "outcome": "kept", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-08 23:17", "attempt": 3, "class": "10_stamp_as_image", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-09 03:34", "attempt": 1, "class": "364_event_ticket", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-09 03:34", "attempt": 1, "class": "t16_columns", "outcome": "kept", "requeues": 0, "round": 1, "status": null}
