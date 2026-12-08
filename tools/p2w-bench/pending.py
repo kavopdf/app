@@ -988,6 +988,28 @@ def collect():
     # and carries no row is a document no run will ever fix, which is the failure the user named:
     # fixing used to happen on every document and it has to keep happening on every document.
     _covered = set(r.get("who") for r in items if r.get("who"))
+    # GOOGLE IS THE AUTHORITY HERE TOO, NOT THE PROXY.
+    #
+    # The user, 08 Dec: "hamara official and primary docx render google ka hee render hai."
+    # This catch-all judged a document by share5, a LibreOffice number, and LibreOffice draws
+    # constructs Google drops - so a document could read clean here while Google failed it.
+    # Google's verdict on the engine in the tree decides; share5 is the stand-in only when
+    # Google has not seen the document, and the row says which one spoke.
+    try:
+        sys.path.insert(0, HERE)
+        import regress as _rg
+        _fp_docx = _rg.engine_fingerprint("docx")
+    except Exception:
+        _fp_docx = ""
+
+    def _google_saw(e):
+        e = str(e or "")
+        return bool(_fp_docx and e and (e == _fp_docx or _fp_docx.startswith(e)
+                                        or e.startswith(_fp_docx)))
+    try:
+        _gstore = _google_store()
+    except Exception:
+        _gstore = {}
     # THE EXEMPTION IS READ, NOT REMEMBERED. EXEMPT.json is the one place that says which
     # documents are parked and why; a name written into this file would drift from it.
     try:
@@ -1019,20 +1041,31 @@ def collect():
         # The two are separated here rather than by a hard-coded name.
         if _d in _exempt_docx:
             continue
-        try:
-            _raw5 = (_r.get("share5") or "").strip()
-            _s5 = float(_raw5) if _raw5 else None
-        except Exception:
-            _s5 = None
-        if _s5 is not None and _s5 <= 1.0:
-            continue
+        _gvv = _gstore.get(_d) or {}
+        if _gvv and _google_saw(_gvv.get("engine")):
+            _fails = _gvv.get("failed") or []
+            if not _fails:
+                continue          # Google passes every check it offers: genuinely clean
+            _why = ("Google fails %d check(s) on the engine in the tree: %s"
+                    % (len(_fails), ", ".join(_fails[:4])))
+        else:
+            try:
+                _raw5 = (_r.get("share5") or "").strip()
+                _s5 = float(_raw5) if _raw5 else None
+            except Exception:
+                _s5 = None
+            if _s5 is not None and _s5 <= 1.0:
+                continue
+            _why = (("share5 %.2f on the LibreOffice proxy - Google has no verdict on this engine, "
+                     "so this is a proxy reading, not the renderer the user opens" % _s5)
+                    if _s5 is not None else
+                    "NO SCORE on the table and no Google verdict - unmeasured is not a pass")
         items.append({
             "kind": "open",
             "who": _d,
-            "what": "scored above the 99 % bar and carried by no other row - nothing else in this "
-                    "list reaches it, so no run would ever fix it.",
-            "why": (("share5 %.2f on the table in the tree" % _s5) if _s5 is not None else
-                    "NO SCORE on the table - exempt or never measured, and unmeasured is not a pass")})
+            "what": "carried by no other row - nothing else in this list reaches it, so no run "
+                    "would ever fix it.",
+            "why": _why})
     for _tu in _txt_unmeasured():
         items.append({
             "kind": "txt-unmeasured", "who": _tu["doc"],
