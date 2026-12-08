@@ -1787,6 +1787,18 @@ def main(argv):
                     continue
                 if not _scored(_r_h):
                     continue
+                # A DISTANCE TO CLEAN IS ONLY A DISTANCE ON THE ENGINE IN THE TREE.
+                #
+                # This counted every scored record whatever engine wrote it. Measured 08 Dec: it printed
+                # "1 check from clean: 4, 2 checks: 3, 3 or more: 47" while engine_now() was cf218caa and 0
+                # of the 244 records carried it - so all 54 counted documents were measured on code the tree
+                # no longer contains, and "one class fix finishes each outright" described documents nothing
+                # had measured on this engine.
+                _now_h = engine_now()
+                _e_h = str(_r_h.get("engine") or "")
+                if _now_h and _e_h and _e_h != _now_h and not (
+                        _now_h.startswith(_e_h) or _e_h.startswith(_now_h)):
+                    continue
                 _nf = len(_r_h.get("failed") or [])
                 if _nf:
                     _dist[_nf] = _dist.get(_nf, 0) + 1
