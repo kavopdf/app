@@ -13,7 +13,7 @@ That is the whole job. Everything below this charter is a means to it, and any m
 document towards 99% is wasted time however tidy it looks.
 
     corpus      244 PDFs
-    today       5 clean of 76 scored in Google (22 of 190 refusals now score);  233 clean of 244 in txt
+    today       5 clean of 85 scored in Google (31 of 190 refusals now score);  233 clean of 244 in txt
     the gap     244 documents, and they are the reason this exists
 
 ## READ THIS FIRST: THE PAGE-COUNT CLASS IS NOT A RENDERER LIMIT. IT WAS CLOSED AND IT IS NOW OPEN.
@@ -41,7 +41,7 @@ docx carrying the construct:  121 of 244
 regress.py --check:           PASS, both formats, no document worse
 ```
 
-Google, real Drive round-trip, **22 refused documents re-measured**
+Google, real Drive round-trip, **31 refused documents re-measured**
 (`FINDINGS/08DEC-22-OF-190-REFUSALS-REMEASURED-EVERY-ONE-SCORES-fixer.md`):
 
 ```
@@ -61,7 +61,7 @@ Google, real Drive round-trip, **22 refused documents re-measured**
 33_sans_nondefault_body             2 pages refused -> 36/42
 ```
 
-**22 of 22 stopped being refused and started being scored. 5 of 22 are CLEAN** - 19_hanging_indent,
+**31 of 31 stopped being refused and started being scored. 5 of 31 are CLEAN** - 19_hanging_indent,
 18_centred_heading, 26_footnote_marker, 304_package_insert, 317_rti_response. A refused document
 scores nothing; a scored one is work that can be finished.
 
@@ -73,7 +73,7 @@ scores nothing; a scored one is work that can be finished.
 * `GOOGLE_LINE_EM = 1.18` is one face on one document. Where a face's real box is under 1.18 the
   test over-predicts and rewrites a page that did not need it - free on the LO leg as measured, not
   free in principle.
-* The corpus-wide Google number still needs `refresh-all.sh`; 22 of 190 are measured here.
+* The corpus-wide Google number still needs `refresh-all.sh`; 31 of 190 are measured here.
 
 ### The levers that WERE measured and are still refused document-wide
 

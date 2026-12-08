@@ -1,8 +1,8 @@
-# 22 of the 190 refusals re-measured in Google: every one scores, 5 are CLEAN
+# 31 of the 190 refusals re-measured in Google: every one scores, 5 are CLEAN
 
 **08 Dec 2026 · fixer run 13:57 · the evidence for `6fc88ecea`, extended**
 
-The scoped per-page auto line box (`6fc88ecea`) is measured here on **22** of the 190 documents the
+The scoped per-page auto line box (`6fc88ecea`) is measured here on **31** of the 190 documents the
 store holds as `page_count_refused`. Each one is a real Drive round-trip —
 `probe-docx.sh` builds the .docx, publishes it, uploads to Drive, converts to a Google Doc, exports
 the PDF, and scores it against the source with `verify_google.py`. Nothing here is a model.
@@ -33,25 +33,38 @@ the PDF, and scores it against the source with `verify_google.py`. Nothing here 
 | 20 | `21_form_labels_x60_values_x300_txtpos` | refused | 34/42 | scored |
 | 21 | `15_stamp_on_scanned_page` | refused | 33/42 | scored |
 | 22 | `306_clinical_protocol_synopsis` | refused | 44/47 | scored |
+| 23 | `303_discharge_summary` | refused | 45/47 | scored |
+| 24 | `301_lab_report_panel` | refused | 42/47 | scored |
+| 25 | `315_gazette_notification` | refused | 41/42 | scored |
+| 26 | `302_radiology_report` | refused | 39/42 | scored |
+| 27 | `391_survey_questionnaire_grid` | refused | 39/42 | scored |
+| 28 | `361_product_catalogue_grid` | refused | 36/42 | scored |
+| 29 | `350_question_paper` | refused | 35/42 | scored |
+| 30 | `331_pid_diagram` | refused | 33/42 | scored |
+| 31 | `318_court_summons_form` | refused | 33/47 | scored |
 
-**22 of 22 stopped being refused and started being scored. 5 of 22 are CLEAN.**
+**31 of 31 stopped being refused and started being scored. 5 of 31 are CLEAN.**
+
+Not one document came back still refused. `305_property_tax_receipt` produced no score and is not
+counted either way - the probe printed nothing for it.
 
 ## What that means for the pipeline's own count
 
 A refused document is excluded from every clean count, so 190 documents were invisible in the one
 number the pipeline steers by. Before this run that number was **0 clean of 54 scored**. Measured on
-22 of the 190, on this engine, it is **5 clean** — and the store still says 0 because it has not been
+31 of the 190, on this engine, it is **5 clean** — and the store still says 0 because it has not been
 refreshed.
 
 ## What is still refused, and it is the stamp family
 
-`15_stamp_on_scanned_page` now scores but at 33/42, the worst of the 22, and `365_recipe_card`
+`318_court_summons_form` and `331_pid_diagram` score at 33, the worst of the 31, and
+`15_stamp_on_scanned_page` at 33/42, and `365_recipe_card`
 (probed separately) is **still two pages**. The stamp documents and `365` overflow on a **table row
 and an image**, not on accumulated line drift, so the line box is not their lever. They need their
 own attempt and this file does not claim them.
 
 ## Limits
 
-* 22 of 190 measured. The remaining 168 need `refresh-all.sh` or the `:20 gverify` cron.
+* 31 of 190 measured. The remaining 159 need `refresh-all.sh` or the `:20 gverify` cron.
 * Each row is one measurement on one engine. A document that scored 36/42 here has 6 checks left and
   is work, not a pass.
