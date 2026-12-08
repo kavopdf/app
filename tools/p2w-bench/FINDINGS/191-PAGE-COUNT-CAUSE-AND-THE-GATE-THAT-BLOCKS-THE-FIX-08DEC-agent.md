@@ -78,8 +78,26 @@ LO ink count is identical (39721 px both); 6.52 % of pixels shift, mean absolute
 autoflow's corpus-wide cost was median -4.96 on 183 of 233, and this one has not been measured
 at that scale yet.
 
-The patch is committed behind `p2w.pitchinline` and is **off by default**, so the pipeline is
-byte-identical until somebody turns it on deliberately.
+**Measured at corpus scale and REFUTED as a default.** With `pitchinline` turned on and the
+whole corpus converted and measured, the first 49 documents compared against the published
+table read **48 worse, 1 unchanged, 0 better — median −25.18, mean −23.98, max −54.07**, while
+LO page counts held at 49 of 49. So it fixes Google's page count and wrecks the LO score, the
+same trade as `autoflow` and a much larger one.
+
+The patch stays committed behind `p2w.pitchinline` and is **off by default**, so the pipeline
+behaves exactly as HEAD until somebody turns it on deliberately.
+
+### What this pair of results actually proves
+
+Both constructs that fix Google (`autoflow` at median −4.96 on 183 of 233, `pitchinline` at
+median −25.18 on 48 of 49) are rejected by the LO score. The engine places a line by
+`w:before`, so any change to the line box moves text in LibreOffice — there is no construct
+that leaves LO pixel-identical and fixes Google, because the two renderers lay the same bytes
+out differently and that is the whole defect.
+
+Therefore **no fix for these 191 documents can ever pass a LibreOffice gate.** The gate has to
+be able to judge this class on Google, or the class stays unfixed by construction. That is the
+single blocking decision, and it is not an engine problem.
 
 ## The fix, and the one thing blocking it
 
