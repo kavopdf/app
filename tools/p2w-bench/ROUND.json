@@ -17,11 +17,9 @@
       }
     ]
   },
-  "fixer_doing": "corpus-slice: 16 of 16 converted",
-  "fixer_doing_since": 1796736786.0309625,
   "fixer_engine_at_claim": "7fe79a039",
   "fixer_last_beat": 1796736786.0309627,
-  "fixer_started": 1796736882.2607613,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
