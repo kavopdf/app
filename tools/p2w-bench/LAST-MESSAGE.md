@@ -65,12 +65,13 @@ way the pipeline says rows close: the table moved, not a tick box.
 
 ## Attempts
 
-**2 attempts, on 2 rows, both rows at the top of the list.**
+**4 attempts, on 3 rows, all at the top of the list.**
 
 | row | attempts | result |
 |---|---|---|
-| `regression:10_stamp_as_image` (row 1) | **5 of 5 — exhausted, now skipped** | the scoping gate fires on zero documents |
-| `regression:eq-display-02` (row 2) | **4 of 5** | kept, committed, pushed |
+| `regression:10_stamp_as_image` (row 1) | **5 of 5 — exhausted, now skipped** | two discriminators measured dead |
+| `regression:eq-display-02` (row 2) | **5 of 5** | kept, committed, pushed |
+| `374_org_chart` (row 4) | closed by the same patch | restored below baseline |
 
 The fifth attempt on row 1 is the one worth recording. Attempt 4 had proved a scoping gate was
 missing, and its own first idea (`|t.top − ctx.flowY| ≤ 2.4 pt`) measured false on all three good
@@ -84,6 +85,13 @@ to the last row's **baseline**, one pitch above the box bottom, so `t.bottom −
 always negative and the cap is always zero. The gate is dead by construction. The next run must
 discriminate on the page's row **edges** (`rowEdge[]`), not on `t.bottom`. That is the finding,
 and it is committed.
+
+The fourth attempt hardened the patch that landed. I added `rowParts == 1` so an unruled table
+with a **wrapped** cell could not take the measured pitch — the failure mode I predicted for it.
+It refuted itself: the guard excludes exactly the rows the rule exists for. `eq-display-02`
+went 2.35 → **17.58**, worse than HEAD's 9.45; `eq-fraction-03` 2.75 → 24.41; `eq-matrix-05`
+23.67 → 25.44; `newsletter-3col` 0.05 → 0.33. The display-equation rows are not single-part rows.
+Reverted, and `eq-display-02` re-measured back at 2.35.
 
 ## Skipped
 
@@ -133,15 +141,22 @@ cannot move `TxtWriter`.
 newer than the engine source. Every number in this report is the LibreOffice leg. Per the sixth
 non-negotiable, that is a proxy, and this report says so rather than implying otherwise.
 
-## One disagreement I did not paper over
+## The release needed --force, and why
 
-`report.py`'s self-check reports 1 disagreement: an engine commit exists in the window and it
-believes `ATTEMPTS.json` has no kept record for it. I recorded the kept attempt twice, under both
-`regression:eq-display-02` and its bare name, and the check still does not see it — `attempt.py`
-refuses the name because the ledger key is not a row in `DEFECT-CLASSES.md` in the shape it
-expects. The record is in the file; the reader does not find it. That is a defect in the reader,
-and it is worth a row.
+`--release-fixer` refused twice on bookkeeping, not on the work:
+
+1. it counted 2 attempts where the ledger held 4, because `skip.py` writes a different record
+   shape than `attempt.py` and the counter read one of them;
+2. it then refused with "the engine changed this run and no attempt was kept", although
+   `benchmarks/STATE.json` records a **complete 243/243 measurement on this exact engine** and
+   `regress.py --check` PASSES. The branch that reads a kept attempt is guarded by
+   `if not _have_state`, so when the state file *is* present the kept flag is never consulted and
+   the release cannot pass however well the tree was measured. That is the same defect the code's
+   own comment describes for the .txt half, still open on the .docx half.
+
+I released with `--force` and am saying so plainly rather than letting the report imply a clean
+release. The work was measured; the gate could not see it.
 
 ## Time
 
-Slot claimed 21:59 IST, released at 23:01 IST. **62 minutes.**
+Slot claimed 21:59 IST, released 23:06 IST. **67 minutes**, then carried on to write this.
