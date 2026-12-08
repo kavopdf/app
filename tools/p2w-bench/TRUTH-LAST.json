@@ -3,12 +3,12 @@
  "clean": 0,
  "scored": 53,
  "failing": 53,
- "engine": "08755fe5a1d35dd9",
+ "engine": "b9590f6595cb44ad",
  "records": 244,
  "txt_clean": 233,
  "txt_failing": 11,
  "txt_measured": 244,
  "txt_unavailable": false,
- "measured_newest": "2026-12-07 18:23 UTC",
- "at": "2026-12-07 18:23 UTC"
+ "measured_newest": "2026-12-08 07:05 UTC",
+ "at": "2026-12-08 07:05 UTC"
 }
