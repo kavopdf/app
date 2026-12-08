@@ -1,33 +1,33 @@
-# Google Docs vs LibreOffice - the 42 checks, 53 documents
+# Google Docs vs LibreOffice - the 42 checks, 54 documents
 
 Same source PDF, same instrument. Only the renderer differs.
 
-    LibreOffice : 23 of 53 pass every check offered
-    Google Docs : 0 of 53 pass every check offered
+    LibreOffice : 25 of 54 pass every check offered
+    Google Docs : 0 of 54 pass every check offered
 
 ## Which engine each half was measured on
 
-    measured on        : 7937e17cfa17d32a
-    tree now           : c2fefda5ae0065bf  <- MOVED: this table is stale, re-run --matrix
-    Google on the tree engine      : 53 of 53 pairs
-    LibreOffice on the tree engine : 53 of 53 pairs
+    measured on        : b9590f6595cb44ad
+    tree now           : b9590f6595cb44ad
+    Google on the tree engine      : 54 of 54 pairs
+    LibreOffice on the tree engine : 54 of 54 pairs
 
 ## Where they disagree
 
 | check | LibreOffice fails | Google fails | who is stricter |
 |---|---:|---:|---|
-| `18_displacement` | 8 | 44 | **Google** |
-| `23_line_pitch` | 0 | 32 | **Google** |
-| `04_chars_missing` | 1 | 19 | **Google** |
-| `17_matched_runs` | 2 | 18 | **Google** |
-| `45_char_accuracy` | 1 | 15 | **Google** |
+| `18_displacement` | 7 | 45 | **Google** |
+| `23_line_pitch` | 0 | 33 | **Google** |
+| `04_chars_missing` | 1 | 20 | **Google** |
+| `17_matched_runs` | 2 | 19 | **Google** |
+| `45_char_accuracy` | 1 | 16 | **Google** |
 | `44_header_footer` | 1 | 14 | **Google** |
+| `60_text_column_right_edge` | 4 | 15 | **Google** |
 | `13_text_colours` | 8 | 18 | **Google** |
-| `60_text_column_right_edge` | 4 | 14 | **Google** |
 | `25_invisible_text` | 0 | 8 | **Google** |
 | `59_shape_anchor` | 4 | 10 | **Google** |
 | `10_font_sizes` | 0 | 6 | **Google** |
-| `47_margins` | 9 | 13 | **Google** |
+| `47_margins` | 9 | 14 | **Google** |
 | `05_chars_extra` | 11 | 13 | **Google** |
 | `43_within_10pt_x` | 6 | 8 | **Google** |
 | `31_pages_lost_their_text` | 0 | 1 | **Google** |
@@ -50,7 +50,7 @@ Same source PDF, same instrument. Only the renderer differs.
 
 ## Constructs LibreOffice honours and Google does not
 
-* `23_line_pitch` - 32 documents
+* `23_line_pitch` - 33 documents
 * `25_invisible_text` - 8 documents
 * `10_font_sizes` - 6 documents
 * `31_pages_lost_their_text` - 1 documents
