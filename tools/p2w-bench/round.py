@@ -1449,7 +1449,12 @@ def main(argv):
         return claim("baseline")
 
     if "--release-baseline" in argv:
-        return release("baseline")
+        # --force was advertised by the guard's own refusal ("release with --force and say why")
+        # and by the commit that added it ("--force abhi bhi kaam karta hai"), but this line never
+        # passed it - so the escape it promised did not exist. Measured 08 Dec: with 11 genuine
+        # .txt failures, `superseded` is unreachable by construction (health.py requires
+        # `not failing`), so every baseline release was refused and the slot was held.
+        return release("baseline", force="--force" in argv)
 
     if "--claim-classifier" in argv:
         return claim("classifier")
