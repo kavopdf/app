@@ -276,11 +276,6 @@
  "context": "09 Dec 03:10 run, 35 min, TWO patches landed. (1) docpick.py: the engine key was a git abbreviation and could never match the 16-char source stamp, so 'docpick.py --next' said 'no scored documents' over 244 records; it now reads all 244 (clean 0 of 244) and names 18_displacement - 45 fail it, 4 fail nothing else. (2) TXT: the rows gate was RED at HEAD - 315_gazette_notification 12/21->8/21, 62_two_col_newsletter_pull_quote 28/31->26/31, magazine-2col-pullquote-spanning 29/35->27/35 - while RANKING-TXT.csv said 0 newly failing. Bisected by building both writers over the whole corpus: eeab1df6e^ PASSED, HEAD FAILED, 233 of 244 clean either way. eeab1df6e's 0.5 prose-column edge test reverted to 0.8; table restamped after a real 244-document re-measure; both gates green. ENGINE: no docx change kept. 364_event_ticket (pending row 1) attempt 1 of 3 reverted AND CLOSED - the one-line cell box (hairline -> min(rowLineTw, LINE_FACTOR*cellSz)) improved 362 0.82->0.07, marksheet 16.80->12.89, 326_itr 3.81->2.85 but worsened 35_four_typefaces 2.19->2.22 and 364 0.25->0.76, and GOOGLE came back 37/42 with the identical five checks. So the before/line split is not what produces 18/23 here in either renderer. INSTRUMENT DEFECT OPEN: restamp_txt.py stamps with sha256 over every engine/*.java INCLUDING DocxWriter while regress.py's txt fingerprint EXCLUDES it, so regress prints ENGINE CHANGED one second after a full re-measure; the workaround is regress.py --stamp --only txt after --apply.",
  "history": [
   {
-   "at": "20:04",
-   "how": "forced",
-   "plan": ""
-  },
-  {
    "at": "21:17",
    "how": "forced",
    "plan": ""
@@ -372,6 +367,11 @@
   },
   {
    "at": "00:49",
+   "how": "forced",
+   "plan": ""
+  },
+  {
+   "at": "03:38",
    "how": "forced",
    "plan": ""
   }
@@ -623,8 +623,8 @@
  "plan": "",
  "run": {
   "started": "01:22",
-  "ended": null,
-  "ended_how": null
+  "ended": "03:38",
+  "ended_how": "forced"
  },
  "needs_human": [
   {
