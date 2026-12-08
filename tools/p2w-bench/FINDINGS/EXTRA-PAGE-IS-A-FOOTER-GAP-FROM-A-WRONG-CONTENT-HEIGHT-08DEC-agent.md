@@ -171,3 +171,50 @@ why `33_sans` and `340` were diagnosed correctly while the corpus-wide table was
 Which documents are in which half is **not yet known**, and the next run has to measure it
 per paragraph. What is known is that both mechanisms end in the same number, and that fixing
 mechanism 1 is arithmetic the engine already has the inputs for.
+
+## The corrected measurement, per paragraph
+
+Method fixed: take the paragraph that carries a large `w:before`, find **its own text** in the
+source, and compare the engine's gap against `its_y - the_y_of_the_line_above_it`. 50 of the 58
+refused documents could be measured this way.
+
+```
+document                              engine    need  excessPt
+342_packing_list                        9828    9690       6.9
+305_vaccination_certificate             9549    9135      20.7
+325_demat_holdings_statement            8831    8792       1.9
+318_court_summons_form                  9150    8682      23.4
+340_bill_of_lading                      8402    8283       5.9
+08_two_overlapping_stamps               7947    7781       8.3
+06_rect_paid_stamp_red_transparent      7507    7345       8.1
+406_passport_mrz_page                   7367    7285       4.1
+17_three_column_widths_txtpos           7387    7218       8.4
+16_right_aligned_amounts_txtpos         7367    7198       8.4
+405_sheet_music_lyrics                  7268    7135       6.6
+320_balance_sheet_statutory             7010    6942       3.4
+
+measured 50 | gap too large (>20 pt) 10 | within 20 pt 40
+```
+
+**Forty of fifty have a gap that is correct to within 20 pt and overflow anyway.** The first
+pass said 22 documents had a gap 100 to 486 pt too large; the corrected pass says 10, and the
+largest excess in the whole set is 23.4 pt. The first table was an artefact of matching the
+wrong paragraph, exactly as the correction above describes.
+
+So the class is overwhelmingly **one** mechanism, not two:
+
+- **content laid taller than the source** - 40 of 50. The footer gap is already right and the
+  page still overflows, so the body itself is taller in Google than in the PDF.
+- **gap too large** - 10 of 50, the worst by 23.4 pt.
+
+`33_sans_nondefault_body`, the document whose gap fix is proven, is the outlier rather than the
+pattern: its gap was 213 pt wrong, which is why correcting it worked so visibly.
+
+## What this changes for the next run
+
+The lever is **`ctx.flowTw` and the vertical model of the body**, not the footer construct. A
+run that spends its time on footer constructs, `w:footerReference`, or the white page
+rectangle will measure the same thing this session did and find nothing. The one question
+worth a build is: why is the body 10 to 20 pt taller in Google than the sum of the line boxes
+the engine wrote, and it should be answered on one document (`340_bill_of_lading`, 5.9 pt) and
+then on `305_vaccination_certificate` (20.7 pt) to see the shape of the growth.
