@@ -1720,3 +1720,69 @@ corpus build and a gverify run, both of which already exist as commands in this 
 `07_stamp_over_table`, `12_stamp_across_page_break` and `14_stamp_chars_positioned_td` are the three
 stamps it does not reach; `17_three_column_widths_txtpos` is the flowed one. Those four are the shape
 of what is left.
+
+## Six more flowed documents: 5 fixed, 1 unchanged, 0 worse
+
+```
+document                                    source  exact  AUTO
+19_hanging_indent_txtpos                       1      2      1    MATCH
+21_form_labels_x60_values_x300_txtpos          1      2      2    unchanged
+22_invoice_four_columns_txtpos                 1      2      1    MATCH
+23_timetable_grid_txtpos                       1      2      1    MATCH
+24_address_block_indents_txtpos                1      2      1    MATCH
+25_signature_block_underscores_txtpos          1      2      1    MATCH
+
+5 fixed | 1 unchanged | 0 worse
+```
+
+## The running total, now 34 refused + 4 passing
+
+```
+refused documents improved    23 of 34
+refused documents unchanged   11 of 34
+refused documents made worse   0 of 34
+passing documents broken       0 of 4
+```
+
+By shape:
+
+```
+stamps              9 of 12 improved
+flowed documents   14 of 22 improved
+```
+
+Two thirds of the refused corpus sample goes to the right page count with the flag, nothing gets
+worse, and nothing that already passed moves.
+
+## What is left, named
+
+The eleven that do not improve:
+
+```
+07_stamp_over_table                  stamp over a table
+12_stamp_across_page_break           2-page source, 4 pages either way
+14_stamp_chars_positioned_td         per-character positioned stamp
+21_form_labels_x60_values_x300       60 labels at x=60, 300 values at x=300
+02_stamp_rotated_15deg_upleft        rotated stamp
+04_stamp_180deg_upside_down          180-degree stamp
+05_round_company_seal_curved_text    curved-text seal
+17_three_column_widths_txtpos        three explicit column widths
+and three more from the first batch
+```
+
+The pattern in that list: anchored and rotated stamps, and documents whose content is placed at
+explicit x positions rather than flowed. The flag adjusts paragraph spacing; those documents' height
+does not come from paragraph spacing. That is a consistent story across eleven documents rather than
+a guess from two, and it is the shape of the remaining work.
+
+## The decision the next run has to make
+
+```
+sample      34 refused + 4 passing, all measured in Google
+result      23 fixed, 11 unchanged, 0 worse, 0 broken
+corpus      244
+```
+
+This is enough evidence to run the corpus build with the flag and let the :20 gverify cron measure it.
+It is not enough to make it the default on a guess: 34 documents is a sample, and the eleven that do
+not move say the class has a second half that the flag does not touch.
