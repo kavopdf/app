@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-08T15:39:18",
- "engine": "cc0e28669+ce24479f43",
+ "ran_at": "2026-12-08T17:15:06",
+ "engine": "3f6f45a6d+bf7bb05397",
  "layers": {
   "ground_truth": {
    "status": "pass",
@@ -25,17 +25,17 @@
    "summary": [
     "  images-mostly-missing    1",
     "  rules-not-tables         3",
-    "  text-missing             12",
+    "  text-missing             11",
     "  annotations-present      1",
-    "  none-identified          86",
+    "  none-identified          87",
     "  warnings.warn("
    ]
   }
  },
  "signatures": [
-  "[15:40:28]   content-loss    18 docs  median share@1px  44.4%",
-  "[15:40:28]   displacement    67 docs  median share@1px  28.1%",
-  "[15:40:28]   clean          143 docs  median share@1px   2.9%"
+  "[17:16:54]   content-loss    16 docs  median share@1px  39.5%",
+  "[17:16:54]   displacement    69 docs  median share@1px  29.0%",
+  "[17:16:54]   clean          143 docs  median share@1px   2.9%"
  ],
  "round": 1,
  "ratchet": {
@@ -43,13 +43,38 @@
   "baseline_docs": 243,
   "current_docs": 243,
   "regressions": [],
-  "improvements": [],
+  "improvements": [
+   {
+    "document": "eq-fraction-03",
+    "was": 31.75,
+    "now": 2.75,
+    "delta": -29.0
+   },
+   {
+    "document": "eq-display-02",
+    "was": 9.45,
+    "now": 2.35,
+    "delta": -7.1
+   }
+  ],
   "within_noise": [
    {
-    "document": "71_invoice_space_aligned_no_rules",
-    "was": 12.53,
-    "now": 6.56,
-    "delta": -5.97
+    "document": "price-list-2col-dense-right-aligned",
+    "was": 6.67,
+    "now": 2.5,
+    "delta": -4.17
+   },
+   {
+    "document": "374_org_chart",
+    "was": 8.84,
+    "now": 5.82,
+    "delta": -3.02
+   },
+   {
+    "document": "eq-matrix-05",
+    "was": 25.94,
+    "now": 23.67,
+    "delta": -2.27
    }
   ],
   "noise_floor": 6.8,

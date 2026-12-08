@@ -13,9 +13,9 @@ that cannot work.
 |---|---|---|---|
 | images-mostly-missing | 1 | 100.0% | Prakashan_Print_Fidelity_Handbook 100.0%@5 p9 |
 | rules-not-tables | 3 | 60.6% | checkbox-acroform-08 59.4%@5 p1 |
-| text-missing | 12 | 75.8% | eq-matrix-05 25.9%@5 p1 |
+| text-missing | 11 | 64.1% | eq-matrix-05 23.7%@5 p1 |
 | annotations-present | 1 | 50.0% | 600_reviewed_invoice_with_annotati 50.0%@5 p1 |
-| none-identified | 86 | 955.0% | 041122-Account_Opening_Form 98.7%@5 p9 |
+| none-identified | 87 | 921.1% | 041122-Account_Opening_Form 98.7%@5 p9 |
 
 ## Where the ink went, in points
 
@@ -26,23 +26,22 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | document | share@5 | dx | dy | explains | still >20pt |
 |---|---|---|---|---|---|
 | Prakashan_Print_Fidelity_Handbook | 100.0 | 0.8 | -55.7 | 0.0 | 27.0% |
-| 041122-Account_Opening_Form | 98.65 | 38.6 | -39.5 | 1.0 | 70.0% |
-| Account_Opening_Form_Fillable_fill | 97.62 | 10.3 | -23.5 | 2.0 | 69.0% |
+| 041122-Account_Opening_Form | 98.65 | 38.6 | -39.4 | 1.0 | 70.0% |
+| Account_Opening_Form_Fillable_fill | 97.62 | 10.3 | -23.4 | 2.0 | 69.0% |
 | one-page-rotated-180-degrees | 81.64 | 0.0 | 0.0 | 0.0 | 23.0% |
 | checkbox-acroform-08 | 59.42 | 0.0 | 36.0 | 51.0 | 5.0% |
 | 601_fillable_admission_form | 52.39 | 0.0 | 26.9 | 15.0 | 8.0% |
-| 600_reviewed_invoice_with_annotati | 49.97 | 0.0 | 36.0 | 12.0 | 1.0% |
-| 360_restaurant_menu | 43.78 | 0.0 | 0.0 | 0.0 | 3.0% |
+| 600_reviewed_invoice_with_annotati | 49.97 | 0.0 | 35.5 | 10.0 | 0.0% |
+| 360_restaurant_menu | 43.78 | 0.0 | 0.0 | 0.0 | 16.0% |
 | salary-slip-factory-wages | 35.15 | 0.0 | 0.0 | 0.0 | 0.0% |
-| eq-fraction-03 | 31.75 | 1.0 | 0.0 | 1.0 | 0.0% |
 | table-inside-two-column-page | 30.72 | 0.0 | 0.0 | 0.0 | 0.0% |
 | text-held-twice-shadow-text | 29.15 | 0.0 | 0.0 | 0.0 | 28.0% |
 | marksheet-university-consolidated | 27.14 | 0.0 | 0.0 | 0.0 | 0.0% |
-| eq-matrix-05 | 25.94 | -1.4 | -0.5 | 3.0 | 6.0% |
+| eq-matrix-05 | 23.67 | -1.4 | -0.5 | 2.0 | 2.0% |
 | 03_stamp_vertical_90deg | 22.32 | 0.0 | 0.0 | 0.0 | 0.0% |
 | mobile-bill | 20.22 | 0.0 | 0.0 | 0.0 | 0.0% |
 | scan-receipt-07 | 20.0 | 0.0 | -0.5 | 47.0 | 0.0% |
-| itr-computation-with-slab-table | 17.08 | 0.0 | -3.4 | 12.0 | 0.0% |
+| itr-computation-with-slab-table | 17.08 | 0.0 | -2.4 | 8.0 | 0.0% |
 | marksheet-subject-left-marks-right | 16.8 | 0.0 | 0.0 | 0.0 | 0.0% |
 | 41_coloured_headings_white_bg | 14.14 | 0.0 | -3.4 | 14.0 | 0.0% |
 | hand-note-ruled-01 | 13.88 | 0.0 | -0.5 | 43.0 | 0.0% |
@@ -52,9 +51,10 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 363_warranty_card | 10.58 | 0.0 | 0.0 | 0.0 | 0.0% |
 | eq-integral-04 | 10.52 | 0.0 | 0.0 | 0.0 | 0.0% |
 | 40_devanagari_shaping_font | 10.09 | 0.5 | 0.0 | 0.0 | 0.0% |
-| eq-display-02 | 9.45 | -0.5 | 0.0 | 0.0 | 0.0% |
 | admit-card | 9.31 | 0.0 | 0.0 | 0.0 | 0.0% |
-| 374_org_chart | 8.84 | 0.0 | 0.0 | 0.0 | 0.0% |
+| 370_offer_letter | 8.58 | 0.0 | 0.0 | 0.0 | 0.0% |
+| eq-mixed-06 | 8.25 | 0.0 | 0.0 | 0.0 | 0.0% |
+| 76_devanagari_table | 8.1 | 0.0 | -1.4 | 13.0 | 0.0% |
 
 
 ## images-mostly-missing (1 documents)
@@ -71,12 +71,11 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | checkbox-ticked-06 | 1.02 | 1 | 0 | 0 | 632 | 625 | 30 | 0 |
 | 391_survey_questionnaire_grid | 0.11 | 1 | 0 | 0 | 556 | 562 | 81 | 0 |
 
-## text-missing (12 documents)
+## text-missing (11 documents)
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
-| eq-matrix-05 | 25.94 | 1 | 0 | 0 | 629 | 369 | 1 | 95 |
-| eq-display-02 | 9.45 | 1 | 0 | 0 | 809 | 680 | 6 | 12 |
+| eq-matrix-05 | 23.67 | 1 | 0 | 0 | 629 | 369 | 1 | 95 |
 | 330_cad_drawing_sheet | 7.63 | 1 | 0 | 0 | 497 | 384 | 113 | 40 |
 | eq-inline-01 | 6.16 | 1 | 0 | 0 | 1191 | 798 | 5 | 0 |
 | academic-paper-ieee-2col-abstract | 5.92 | 2 | 0 | 0 | 6480 | 3410 | 14 | 24 |
@@ -94,7 +93,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 |---|---|---|---|---|---|---|---|---|
 | 600_reviewed_invoice_with_annotati | 49.97 | 1 | 0 | 0 | 776 | 730 | 23 | 50 |
 
-## none-identified (86 documents)
+## none-identified (87 documents)
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
@@ -104,7 +103,6 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 601_fillable_admission_form | 52.39 | 1 | 0 | 0 | 562 | 545 | 13 | 0 |
 | 360_restaurant_menu | 43.78 | 1 | 0 | 0 | 1778 | 2116 | 45 | 82 |
 | salary-slip-factory-wages | 35.15 | 1 | 0 | 0 | 1637 | 1541 | 49 | 92 |
-| eq-fraction-03 | 31.75 | 1 | 0 | 0 | 824 | 787 | 25 | 9 |
 | table-inside-two-column-page | 30.72 | 1 | 0 | 0 | 2522 | 2333 | 15 | 2 |
 | text-held-twice-shadow-text | 29.15 | 1 | 0 | 0 | 2165 | 2122 | 16 | 28 |
 | marksheet-university-consolidated | 27.14 | 1 | 0 | 0 | 1566 | 1404 | 54 | 151 |
@@ -122,5 +120,6 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | eq-integral-04 | 10.52 | 1 | 0 | 0 | 688 | 667 | 7 | 0 |
 | 40_devanagari_shaping_font | 10.09 | 1 | 0 | 0 | 891 | 865 | 12 | 14 |
 | admit-card | 9.31 | 1 | 0 | 0 | 1506 | 1390 | 36 | 60 |
-| 374_org_chart | 8.84 | 1 | 0 | 0 | 335 | 338 | 31 | 12 |
-| ... 61 more | | | | | | | | |
+| 370_offer_letter | 8.58 | 1 | 0 | 0 | 1052 | 1016 | 13 | 16 |
+| eq-mixed-06 | 8.25 | 1 | 0 | 0 | 826 | 829 | 12 | 0 |
+| ... 62 more | | | | | | | | |

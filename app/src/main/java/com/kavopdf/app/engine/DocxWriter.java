@@ -7129,12 +7129,32 @@ public final class DocxWriter {
                         && t.sizes.get(r).get(q) != null ? t.sizes.get(r).get(q) : 0f;
                 if (sz > 0f) rowLineTw = Math.max(rowLineTw, (int) Math.round(sz * 1.25f * TWIPS_PER_PT));
             }
-            // A table is part of the page's height, so a squeezed page squeezes it too - but
-            // never below the type it holds: a row that shrinks past its own text is a row whose
-            // text is clipped, and the reader cannot read the page that was saved. rowLineTw
-            // already carries the type-size floor, so the floor is taken before the scaling and
-            // the scaled row is held at it.
+            // A TABLE WITH NO RULE AND ROWS CLOSER THAN ITS TYPE IS A GRID OF BASELINES, NOT OF
+            // BOXES, AND THE TYPE FLOOR IS THE WRONG FLOOR FOR IT.
+            //
+            // The floor above exists for a RULED table: a row's text must not cross the rule the
+            // row still has to hold, so a row is never shorter than 1.25 x the type it holds. A
+            // table the page drew no rule for holds no rule to cross, and on a display equation
+            // the page draws its own rows closer than its type on purpose - the numerator, the
+            // rule of the fraction and the denominator of eq-display-02 sit on baselines 9.3 pt
+            // and 6.3 pt apart at a 10.5 pt type. The floor then makes every one of those rows
+            // 1.25 x 10.5 = 13.65 pt tall (w:trHeight 273), which is 273 twips of height for a
+            // row the page drew at 156, and because each cell's own w:before is derived from
+            // rowLineTw (cellBeforeTw = LINE_BASE * (rowLineTw - box), below) the over-charge is
+            // written twice: once as the row's height and once as the cell's space-before. The
+            // table then stands 41 pt tall where the page drew 16 pt, and every line under it is
+            // pushed down by the difference - on eq-display-02, 17.1 pt, which is the whole of
+            // that document's regression.
+            //
+            // So where the page drew no rule and its own rows are closer than its type, the
+            // measured pitch is the floor and the type is not. A ruled table is untouched, and so
+            // is any unruled table whose rows are already at or above its type (every form row,
+            // every list of labels) - the branch cannot fire there because rowTwHere >= typeFloor.
             int typeFloorTw = rowLineTw;
+            if (!t.ruled && rowTwHere > 0 && rowTwHere < typeFloorTw) {
+                rowLineTw = Math.max(1, rowTwHere);
+                typeFloorTw = rowLineTw;
+            }
             if (rowCapTw > 0) rowLineTw = Math.min(rowLineTw, Math.max(1, rowCapTw - ruleTwHere));
             // THE PITCH-BOUND ROW IS DECLARED ONE RUNG UNDER, AND ONLY THAT ROW IS.
             //

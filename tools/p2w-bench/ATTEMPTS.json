@@ -1171,7 +1171,7 @@
   "why": "reached 3 attempts without closing"
  },
  "regression:10_stamp_as_image": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-08 19:05",
@@ -1187,7 +1187,7 @@
     "reason": "attempt 1 of 5: NOT the cell-fill construct, measured and excluded. Built 8fb4f5035 and 338630864 and converted this document with each: 338630864 changes w:before 278 -> 348 in the table cells (shortfall 70 tw = 3.5 pt), which is ABOVE the MAX_FILL_TW=48 bound landed in cc0e28669, so the fill is already dropped for this document - and it still reads share5 5.90. The 48 build's .docx is not 8fb4f5035's either: the paragraph structure differs. Signature is a uniform ~0.5 pt shift, not displacement: median_pt 0.96 -> 1.44, p90 1.92 -> 2.88, max 2.40 -> 3.36, share10 0.0 -> 0.0, pages 1 -> 1, text_recall 100. Next candidate: 8fb4f5035 'table gap spent as w:before (70%)'. No patch - the construct is not identified yet."
    }
   ],
-  "last_attempt": "2026-12-08T15:44Z",
+  "last_attempt": "2026-12-08T17:19Z",
   "reason": "attempt 3 of 5 (rung gate): gated the row rung on rungRepairs(rowHeightTw, pitchTwHere) instead of pitchBinds alone, so the rung is taken only where it lands the row on the page's pitch. ONE-DOCUMENT MEASUREMENT: 10_stamp_as_image 5.90 -> 5.90 (unchanged - rungRepairs is TRUE on its rows, so the rung is kept), itr-computation-with-slab-table 17.08 -> 45.85 (much worse; the rung is harmful on rows rungRepairs rejects as well). REFUTED on the tree, reverted. Proves: the rung cannot be scoped by the pitch test, because the LO leg (what share5 measures) honours the declaration exactly while the rung exists for Google's staircase - the trade is LO against Google, not a bug.",
   "reasons": [
    "attempt 3 of 5 (rung gate): gated the row rung on rungRepairs(rowHeightTw, pitchTwHere) instead of pitchBinds alone, so the rung is taken only where it lands the row on the page's pitch. ONE-DOCUMENT MEASUREMENT: 10_stamp_as_image 5.90 -> 5.90 (unchanged - rungRepairs is TRUE on its rows, so the rung is kept), itr-computation-with-slab-table 17.08 -> 45.85 (much worse; the rung is harmful on rows rungRepairs rejects as well). REFUTED on the tree, reverted. Proves: the rung cannot be scoped by the pitch test, because the LO leg (what share5 measures) honours the declaration exactly while the rung exists for Google's staircase - the trade is LO against Google, not a bug."
