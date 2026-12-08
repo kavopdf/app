@@ -329,7 +329,12 @@ def compute():
         out["stages"]["matrix"]["on_engine"] = _lo_on
         if _lo_on < lo:
             out["stages"]["matrix"]["why"] = (
-                "only %d of %d results carry the engine in the tree - the rest are re-measured by "
+                # THE STORE HAS TO BE NAMED. This read "only 160 of 244 results carry the engine in
+                # the tree" and the reader takes it for the Google store, which on 08 Dec held 88 on
+                # that engine while this number is the LibreOffice store's 160. Two stores, two
+                # numbers, one sentence that did not say which - so it now says which.
+                "only %d of %d LIBREOFFICE results (benchmarks/gverify-lo) carry the engine in the "
+                "tree - the Google store is counted separately and the rest here are re-measured by "
                 "gverify.py --lo-stale" % (_lo_on, lo))
 
     # A TABLE NEWER THAN ITS RESULTS IS CURRENT, NOT LATE. The class table is regenerated AFTER new
