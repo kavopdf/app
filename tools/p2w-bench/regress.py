@@ -34,8 +34,22 @@ THE SECOND HALF, WHICH IS EASIER TO FORGET: AN UNMEASURED CHANGE IS NOT A PASS.
 
     python3 tools/p2w-bench/regress.py --check
     python3 tools/p2w-bench/regress.py --check --allow-engine-change   (never for a commit)
+
+THE THIRD HALF, WHICH IS THE ONE THIS FILE GOT WRONG: THE DEBT LEVEL IS RATCHETED TOO.
+
+    "No document got worse than the last commit" is a comparison, and a comparison is only as good
+    as the thing on the left. It was HEAD's table. So a commit that landed a worse table moved the
+    left-hand side and every later run compared the table with itself and answered PASS - 72
+    documents joining the debt, debt 63 -> 135, gate PASS, post-commit hook silent.
+
+    The debt level is now frozen in tools/p2w-bench/DEBT-SNAPSHOT.json, which does not move when a
+    table lands, and the gate compares the tree against it. `--stamp` runs the same check, so a
+    stamp can record a new engine and can never record a new debt. A document may still join the
+    debt, or deepen in it - but only when tools/p2w-bench/DEBT-JUSTIFIED.json names it with a
+    reason IN THE COMMIT BEING JUDGED. There is no flag for it: the justification is a line in the
+    diff, so it is reviewable, and it has to be written again for the next one.
 """
-import argparse, csv, hashlib, json, os, subprocess, sys
+import argparse, csv, hashlib, json, os, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -247,6 +261,241 @@ def previous_table(path):
     return out
 
 
+# ---------------------------------------------------------------------------------------------
+# THE DEBT LEVEL IS A COMMITTED WATERMARK, NOT WHATEVER THE LAST COMMIT HAPPENED TO MEASURE.
+#
+# THE HOLE THIS CLOSES. `previous_table()` reads `git show HEAD:<table>`, so the floor a commit is
+# judged against is the table that commit is about to become. That is correct for the pre-commit
+# hook and useless for the post-commit one - and the post-commit one is the hook the pipeline
+# actually depends on, because `git commit --no-verify` silences pre-commit and every commit in
+# this history was made with it (postcommit-gate.sh says so in its own header). By the time it
+# runs, the table it reads as "the last measurement" IS the table it is judging: every clause
+# compares the table with itself, `debt_head` is recomputed from the new table, and the gate
+# answers PASS.
+#
+# Measured 08 Dec, in a throwaway copy of bf1f29c62: 72 documents were moved from clean to
+# baseline+5.00 (debt 63 -> 135), `--stamp` certified the table, the commit landed, and
+# `regress.py --check` printed "PASS - nothing got worse ... and the table matches this engine"
+# with exit 0. postcommit-gate.sh then exited 0 and left the commit standing. The pre-commit run
+# refused it, which is exactly why the hole survived: the check that fires before the base moves
+# is not the check the pipeline relies on.
+#
+# SO THE DEBT SET IS FROZEN IN A FILE, AND IT MAY ONLY SHRINK.
+#
+#   DEBT-SNAPSHOT.json   {document: share5} for every document in debt when it was last frozen.
+#                        The gate compares the tree against THIS, not against HEAD's table, so
+#                        landing a worse table cannot move the floor it will next be judged by.
+#   DEBT-JUSTIFIED.json  {document: reason}. A document may join the debt, deepen in it, be
+#                        unfrozen, or have its frozen level raised, ONLY when its entry here is
+#                        added or CHANGED by the commit being judged. Not a flag, not an
+#                        environment variable, not a waiver file sitting in the tree from an
+#                        earlier run: a line in this commit's diff, which is a line a reviewer
+#                        sees, and which has to be written again for the next one.
+#
+# A STAMP MAY RECORD A NEW ENGINE. IT MAY NOT RECORD A NEW DEBT. stamp() runs the same check and
+# refuses, so "measure, stamp, commit, PASS" cannot happen at all - the stamp is the step that
+# re-bases what the tables claim, and it is the step that must not be able to re-base the debt.
+DEBT = os.path.join(HERE, "DEBT-SNAPSHOT.json")
+JUSTIFY = os.path.join(HERE, "DEBT-JUSTIFIED.json")
+
+
+def _rel(path):
+    return os.path.relpath(path, ROOT)
+
+
+def _ref_exists(ref):
+    r = sh("git rev-parse --verify --quiet %s^{commit}" % ref, timeout=30)
+    return bool(r is not None and r.returncode == 0 and (r.stdout or "").strip())
+
+
+def _file_at(ref, path):
+    """The text of a tracked file at `ref`, or None when it is not there."""
+    if not ref:
+        return None
+    r = sh("git show %s:%s" % (ref, _rel(path)), timeout=60)
+    if r is None or r.returncode != 0:
+        return None
+    return r.stdout
+
+
+def commit_base():
+    """The commit the change in front of this gate is judged against.
+
+    PRE-COMMIT AND POST-COMMIT ASK THE SAME QUESTION ABOUT DIFFERENT COMMITS, and neither caller
+    can say which it is - both hooks run `regress.py --check` with no arguments. So the base is
+    read from the tree: a tree with tracked changes in it is a commit being prepared (base HEAD);
+    a clean tree is a commit that has just landed (base HEAD~1). It is read FIRST, before any leg
+    of this gate writes a log line into the tree and makes it dirty for the wrong reason.
+
+    When the two orderings disagree - a post-commit run that finds the tree dirty for an unrelated
+    reason - nothing is lost: the pre-commit run of that same commit has already judged it against
+    HEAD, and justified_docs() reads HEAD, HEAD~1 and the base together so the justification leg
+    does not depend on this guess at all.
+    """
+    if not _ref_exists("HEAD"):
+        return None
+    r = sh("git status --porcelain --untracked-files=no", timeout=60)
+    dirty = bool((r.stdout or "").strip()) if (r is not None and r.returncode == 0) else True
+    if dirty:
+        return "HEAD"
+    return "HEAD~1" if _ref_exists("HEAD~1") else "HEAD"
+
+
+def _read_json(path, ref=None):
+    """A JSON object from `ref` (or the working tree), or None when it is not there.
+
+    PRESENT AND EMPTY IS NOT ABSENT. A file that exists and will not parse returns {} - the caller
+    then sees no frozen level and refuses, which is the safe direction. A file that is not there
+    at all returns None, which is the only case that may be treated as a bootstrap.
+    """
+    txt = _file_at(ref, path) if ref else None
+    if txt is None and not ref:
+        try:
+            txt = open(path, encoding="utf-8").read()
+        except Exception:
+            return None
+    if txt is None:
+        return None
+    try:
+        d = json.loads(txt)
+    except Exception:
+        return {}
+    return d if isinstance(d, dict) else {}
+
+
+def load_debt_snapshot(ref=None):
+    """(present, {document: frozen share5}) for the snapshot at `ref`; None = the working tree."""
+    d = _read_json(DEBT, ref)
+    if d is None:
+        return False, {}
+    docs = d.get("documents")
+    out = {}
+    if isinstance(docs, dict):
+        for k, v in docs.items():
+            try:
+                out[str(k)] = float(v)
+            except (TypeError, ValueError):
+                continue
+    return True, out
+
+
+def load_justifications(ref=None):
+    """{document: reason} from DEBT-JUSTIFIED.json at `ref`; None = the working tree."""
+    return _read_json(JUSTIFY, ref) or {}
+
+
+def justified_docs(gbase):
+    """The documents whose justification THIS commit adds or changes.
+
+    AN ENTRY ALREADY IN THE TREE IS NOT A JUSTIFICATION FOR THIS COMMIT. It justified the commit
+    that added it; reusing it is the same trick as reusing a stamp, and one written paragraph must
+    not authorise every later increase of the same document. So the test is a diff against the
+    commit being judged, and nothing else: an entry that is already in that commit's parent is
+    spent, and the next raise has to be written down again.
+
+    THIS IS THE ONE PLACE THAT DEPENDS ON commit_base() GETTING IT RIGHT, and it fails closed when
+    it does not: a post-commit run that finds the tree dirty judges against HEAD, sees the
+    justification already there, and refuses. The pre-commit run of the same commit has already
+    allowed it, so the cost of that mistake is a re-run on a clean tree, not a hole.
+    """
+    now = load_justifications(None)
+    if not now:
+        return set()
+    if not gbase:
+        return {d for d, why in now.items() if str(why or "").strip()}
+    was = load_justifications(gbase)
+    return {d for d, why in now.items()
+            if str(why or "").strip() and was.get(d) != why}
+
+
+def debt_problems(gbase):
+    """(problems, seeded) - every way this change moves the debt ratchet.
+
+    Each problem is (document, before, now, kind, justified). `before` is the frozen level in the
+    commit being judged and never the level in the tree: a snapshot this change rewrites is a
+    PROPOSED level, and only the justification decides whether it may be adopted.
+
+        RAISED    the frozen level itself went up (or a document was frozen for the first time)
+        DEEPENED  a frozen document measured worse than its frozen level
+        JOINED    a document that was not in debt now is
+        UNFROZEN  a frozen document was dropped from the snapshot while still in debt
+    """
+    cur, rbase = read_rank(RANK), read_rank(RANK_BASE)
+    has_before, before_all = load_debt_snapshot(gbase) if gbase else (False, {})
+    has_now, now_all = load_debt_snapshot(None)
+    # A SEED IS THE ONE COMMIT THAT MAY ADOPT ITS OWN NUMBERS, AND IT IS SAID OUT LOUD.
+    #
+    # The first commit that introduces the file has nothing to be compared with. It is allowed,
+    # because the alternative is a gate that cannot be installed - but it is not silent, and it
+    # cannot be reached again: a commit that REMOVES the file is refused below, so "delete it and
+    # re-seed it worse" needs a deletion to land first, and that deletion is the thing this leg
+    # exists to refuse.
+    seeded = bool(has_now and not has_before)
+    if seeded:
+        before_all = dict(now_all)
+    just = justified_docs(gbase)
+    out = []
+    for d in sorted(set(cur) | set(before_all) | set(now_all)):
+        c, before, now = cur.get(d), before_all.get(d), now_all.get(d)
+        j = d in just
+        if not seeded and now is not None and (before is None or now > before + 1e-9):
+            out.append((d, before, now, "RAISED", j))
+        if before is not None and c is not None and c > before + 1e-9:
+            out.append((d, before, c, "DEEPENED", j))
+        if before is None and now is None and c is not None and d in rbase and c > rbase[d] + 1e-9:
+            out.append((d, rbase[d], c, "JOINED", j))
+        if before is not None and now is None and c is not None and c > rbase.get(d, 0.0) + 1e-9:
+            out.append((d, before, c, "UNFROZEN", j))
+    return out, seeded
+
+
+def debt_ratchet(gbase, quiet=False):
+    """Print the debt ratchet, and return how many REFUSALS it produced.
+
+    A justification does not hide the movement: every allowed one is printed with its reason, so a
+    run that raises the debt is visible in the gate's own output and not only in a diff.
+    """
+    has_now, frozen = load_debt_snapshot(None)
+    if not has_now:
+        print("  debt ratchet: UNFROZEN - %s is not there" % _rel(DEBT))
+        print("                There is no debt level to compare against, so \"nothing got worse\"")
+        print("                is a claim about nothing. Restore it from git, or seed it with")
+        print("                regress.py --freeze-debt in a commit that says so.")
+        return 1
+    problems, seeded = debt_problems(gbase)
+    if seeded:
+        print("  debt ratchet: SEEDED by this commit - the level was not frozen before it, and is")
+        print("                frozen now at %d document(s). A seed cannot happen twice: removing"
+              % len(frozen))
+        print("                the file is refused, so it cannot be re-seeded worse.")
+    elif not quiet:
+        print("  debt ratchet: %d document(s) frozen in %s" % (len(frozen), _rel(DEBT)))
+    bad = [p for p in problems if not p[4]]
+    ok = [p for p in problems if p[4]]
+    for d, b, c, kind, _j in ok:
+        print("  debt: JUSTIFIED  %-34s %s -> %.2f   %s   (%s)"
+              % (d[:34], "-" if b is None else "%.2f" % b, c, kind,
+                 (load_justifications(None).get(d) or "")[:60]))
+    if bad:
+        print("  debt ratchet: %d document(s) move the debt and are NOT justified in this commit"
+              % len(bad))
+        for d, b, c, kind, _j in bad[:12]:
+            print("    %-40s %-8s %s -> %s" % (d[:40], kind,
+                                               "-" if b is None else "%.2f" % b, "%.2f" % c))
+        if len(bad) > 12:
+            print("    ... and %d more" % (len(bad) - 12))
+        print("               A stamp may record a new engine. It may not record a new debt: a")
+        print("               document joins the debt only when %s names it in THIS" % _rel(JUSTIFY))
+        print("               commit with the reason, and the level is frozen with --freeze-debt.")
+        return len(bad)
+    if problems:
+        print("  debt ratchet: %d movement(s), every one justified in this commit - allowed"
+              % len(problems))
+    else:
+        print("  debt ratchet: no document joined or deepened the debt")
+    return 0
+
+
 def google_failed_committed():
     """{document: how many of the 42 checks GOOGLE fails}, from the committed gverify results.
 
@@ -312,7 +561,7 @@ def google_failed_now():
 _DEBT_N = 0
 
 
-def docx_regressions():
+def docx_regressions(gbase=None):
     global _DEBT_N
     cur, base = read_rank(RANK), read_rank(RANK_BASE)
     prev = previous_table(RANK)
@@ -344,9 +593,36 @@ def docx_regressions():
     # clause. The debt can only be paid down. Falsified 28 Nov in gate_test.py - a table that moves
     # a clean document up is refused, a debt document moved up is refused, and a debt-only shrink
     # passes.
-    debt_head = {d for d, v in prev.items()
-                 if base.get(d) is not None and v > base[d] + 1e-9}
-    _DEBT_N = len(debt_head)
+    # THE DEBT SET IS THE FROZEN ONE, NOT ONE RE-DERIVED FROM THE TABLE BEING JUDGED.
+    #
+    # This read `{d for d, v in prev.items() if v > base[d]}`. `prev` is HEAD's table, so a commit
+    # that lands a worse table re-derives a larger debt from its own numbers and every later run
+    # judges the table against itself - the hole this file's DEBT-SNAPSHOT.json block describes.
+    # Membership now comes from the frozen snapshot: a document is in the debt because it was
+    # frozen in, and it leaves only by being paid down.
+    _has_frozen, _frozen = load_debt_snapshot(gbase) if gbase else load_debt_snapshot(None)
+    if not _has_frozen:
+        # A SEED ADOPTS ITS OWN NUMBERS, exactly as debt_problems() does, or the commit that
+        # installs the freeze would be refused for the debt it is installing it against.
+        _frozen = load_debt_snapshot(None)[1]
+    # MEMBERSHIP IS THE FREEZE, AND THE HEAD TABLE IS KEPT ONLY AS AN EXEMPTION FROM THE 15 NOV
+    # FLOOR - NEVER AS AN AUTHORITY.
+    #
+    # A document already worse than its baseline at HEAD was in the debt before this change, so the
+    # absolute 15 Nov floor must not be re-applied to it: refusing it would refuse a document that
+    # is only IMPROVING, and the debt could never be paid down. That is all this set does now. It
+    # cannot authorise a join, because a document that joins is in neither half of it, and it
+    # cannot authorise a deepening, because debt_ratchet() measures every one of them against the
+    # frozen level. The freeze is the ratchet; this is the exemption.
+    #
+    # A JUSTIFIED DOCUMENT IS EXEMPT FROM THE TWO TABLE CLAUSES BELOW, AND FROM NOTHING ELSE. It is
+    # not exempt from the gate: debt_ratchet() re-examines it against the frozen level, allows it
+    # only when the justification is in THIS commit, and prints it with its reason, so the movement
+    # is visible rather than merely absent from a list of regressions.
+    _just = justified_docs(gbase)
+    debt_head = set(_frozen) | _just | {d for d, v in prev.items()
+                                        if base.get(d) is not None and v > base[d] + 1e-9}
+    _DEBT_N = len(_frozen) or len(debt_head)
     for d in set(base) | set(prev):
         c = cur.get(d)
         b, pv = base.get(d), prev.get(d)
@@ -357,6 +633,8 @@ def docx_regressions():
                 print("        cannot be measured - not a missing measurement")
                 continue
             worse.append((d, b, None, "MISSING from the current table"))
+            continue
+        if d in _just:
             continue
         if pv is not None and c > pv + 1e-9:
             worse.append((d, pv, c, "share@5 up %.2f -> %.2f vs the last commit" % (pv, c)))
@@ -663,6 +941,23 @@ def stamp(scope):
                       % (f, _tbl, "STATE.json" if f == "docx" else "STATE-TXT.json", _ev_f))
             else:
                 _refused.append((f, _tbl))
+    # A STAMP MAY RECORD A NEW ENGINE. IT MAY NOT RECORD A NEW DEBT.
+    #
+    # This is the step the hole went through. `--stamp` wrote the live fingerprint into the stamp
+    # file, the stamp file went into the same commit as the worse table, and from then on the gate
+    # compared that table with itself. The stamp is the instrument that re-bases what the tables
+    # claim; it must not be able to re-base the debt at the same time, so it asks the same
+    # question --check asks, and refuses on the same terms.
+    _gbase = commit_base()
+    if debt_ratchet(_gbase, quiet=True):
+        print("REFUSED to stamp: the table this stamp would certify moves the debt ratchet, and")
+        print("nothing in this commit justifies it. A stamp records which engine made a table -")
+        print("it is not permission for the table to be worse than the frozen level.")
+        print("Either pay the debt down, or name each document that joins it in %s"
+              % _rel(JUSTIFY))
+        print("with the reason and freeze the level with --freeze-debt, in this same commit.")
+        return 2
+
     if _refused:
         print("REFUSED to stamp: a stamp says a table was measured on this engine, and it was not.")
         for f, t in _refused:
@@ -676,6 +971,62 @@ def stamp(scope):
     os.makedirs(os.path.dirname(STAMP), exist_ok=True)
     json.dump(rec, open(STAMP, "w", encoding="utf-8"), indent=1)
     print("  stamped %s to engine %s" % (", ".join(sorted(scope)), fp))
+    return 0
+
+
+def freeze_debt():
+    """Write DEBT-SNAPSHOT.json from the table, and only where the ratchet already allows it.
+
+    NOT AN OVERRIDE. It cannot raise the frozen level of any document whose justification is not in
+    this commit - debt_problems() refuses first, and the write happens after. It exists because a
+    snapshot that never moves down is a ratchet with a slack rope: a document that improves from
+    27.89 to 0.50 would keep the right to drift back to 27.89, which is the exact failure
+    previous_table() was written to stop. Downward it is free; upward it is the justification, or
+    nothing.
+    """
+    gbase = commit_base()
+    has_now, _frozen = load_debt_snapshot(None)
+    # THE FIRST SEED HAS NOTHING TO RATCHET AGAINST, so it is written and said out loud. It cannot
+    # be reached twice: a commit that removes the file is refused by debt_ratchet(), so "delete it
+    # and re-seed it worse" needs a deletion to land first, and that is the refusal.
+    problems, seeded = ([], True) if not has_now else debt_problems(gbase)
+    bad = [p for p in problems if not p[4]]
+    if bad:
+        print("REFUSED to freeze: %d document(s) would move the debt without a justification in "
+              "this commit" % len(bad))
+        for d, b, c, kind, _j in bad[:12]:
+            print("    %-40s %-8s %s -> %s" % (d[:40], kind,
+                                               "-" if b is None else "%.2f" % b, "%.2f" % c))
+        print("Name them in %s first, in the same commit, then freeze." % _rel(JUSTIFY))
+        return 2
+    cur, rbase = read_rank(RANK), read_rank(RANK_BASE)
+    just = justified_docs(gbase)
+    old = _frozen if has_now else {}
+    docs = {}
+    for d, v in cur.items():
+        in_debt = d in rbase and v > rbase[d] + 1e-9
+        if not in_debt and d not in old:
+            continue
+        if not in_debt:
+            continue                      # paid down: the row leaves the freeze
+        # a justified raise may be adopted; anything else may only tighten
+        docs[d] = round(v, 2) if (d not in old or d in just) else min(round(v, 2), old[d])
+    for d, v in old.items():
+        docs.setdefault(d, v)             # frozen, and not measurable right now: stays frozen
+    rec = {
+        "taken_at": time.strftime("%Y-%m-%d %H:%M", time.gmtime()),
+        "baseline": _rel(RANK_BASE),
+        "count": len(docs),
+        "documents": dict(sorted(docs.items())),
+    }
+    tmp = DEBT + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(rec, f, indent=1, sort_keys=True)
+        f.write("\n")
+    os.replace(tmp, DEBT)
+    print("  froze %d document(s) into %s" % (len(docs), _rel(DEBT)))
+    if seeded:
+        print("  SEEDED: the level was not frozen before this commit")
     return 0
 
 
@@ -695,6 +1046,8 @@ def scope_of_change():
 
 def check(allow_engine_change, only=None):
     fail = 0
+    # THE BASE IS READ BEFORE ANYTHING WRITES TO THE TREE. See commit_base().
+    gbase = commit_base()
     fp = engine_fingerprint()
     scope, why = scope_of_change()
     if only:
@@ -764,7 +1117,7 @@ def check(allow_engine_change, only=None):
     # difference between a ratchet and a table nobody is checking.
     #
     # Reading two CSVs costs milliseconds. It runs every time.
-    d_bad, d_err = docx_regressions()
+    d_bad, d_err = docx_regressions(gbase)
     if not need_docx:
         if d_bad:
             print("  docx: %d REGRESSION(S) in the table even though the engine did not change"
@@ -795,9 +1148,10 @@ def check(allow_engine_change, only=None):
         _debt = _DEBT_N
         if _debt:
             print("  docx: no document got worse, and no new one joined the debt")
-            print("  docx: %d document(s) are still worse than the 15 Nov baseline at HEAD -"
-                  % _debt)
-            print("        frozen, not forgiven: the table may pay that debt down, never up")
+            print("  docx: %d document(s) are frozen in %s as worse than the 15 Nov"
+                  % (_debt, _rel(DEBT)))
+            print("        baseline - frozen, not forgiven: the table may pay that debt down,")
+            print("        never up, and the freeze does not move when the table does")
         else:
             print("  docx: no document worse than baseline")
 
@@ -828,6 +1182,15 @@ def check(allow_engine_change, only=None):
         fail = 1
     else:
         print("  txt : no document worse than baseline")
+
+    # THE DEBT LEVEL IS RATCHETED HERE, AND THIS LEG IS THE ONE THAT SURVIVES A LANDED COMMIT.
+    #
+    # Everything above compares the tree with HEAD's table, so it is silent the moment the table
+    # and HEAD are the same table - which is exactly the state the post-commit hook runs in. This
+    # leg compares the tree with DEBT-SNAPSHOT.json instead, and that file does not move when a
+    # commit lands.
+    if debt_ratchet(gbase):
+        fail = 1
 
     print()
     # A CONSTRUCT GOOGLE IGNORES MUST NOT SPREAD. This is the 3.53.5 lesson as a check instead of a
@@ -961,7 +1324,12 @@ def main(argv):
     ap.add_argument("--stamp", action="store_true")
     ap.add_argument("--allow-engine-change", action="store_true")
     ap.add_argument("--only", default="", help="force the scope: docx, txt, or both")
+    ap.add_argument("--freeze-debt", action="store_true",
+                    help="write DEBT-SNAPSHOT.json from the table - down freely, up only for a "
+                         "document this commit justifies")
     a = ap.parse_args(argv)
+    if a.freeze_debt:
+        return freeze_debt()
     if a.stamp:
         scope, _ = scope_of_change()
         if a.only:
