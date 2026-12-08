@@ -1,4 +1,36 @@
 {
+ "00_page_count": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-08 16:54",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: revert the auto-page construct - it cost 92 documents, not zero"
+    },
+    "completed": 0,
+    "moved": 92,
+    "outcome": "kept",
+    "reason": "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FAC",
+    "total": 243
+   }
+  ],
+  "last": null,
+  "last_engine": "7fe79a039",
+  "last_moved": 92,
+  "last_moved_from": "proxy",
+  "last_total": 243,
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
+  "reasons": [
+   "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "04_chars_missing": {
   "attempts": 2,
   "first_seen": null,

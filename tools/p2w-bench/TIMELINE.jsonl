@@ -3151,3 +3151,8 @@
 {"t": 1796728029.3481348, "ist": "16:37:09", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796728037.4861047, "ist": "16:37:17", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796728040.0303445, "ist": "16:37:20", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796729053.588987, "ist": "16:54:13", "ev": "beat", "d": "heartbeat before any claim: LANDED 7fe79a039: reverted 6fc88ecea, 92 documents restored"}
+{"t": 1796729058.923492, "ist": "16:54:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796729067.7486103, "ist": "16:54:27", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796729070.4424965, "ist": "16:54:30", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796729074.1516733, "ist": "16:54:34", "ev": "beat", "d": "attempt.py: recording an attempt"}
