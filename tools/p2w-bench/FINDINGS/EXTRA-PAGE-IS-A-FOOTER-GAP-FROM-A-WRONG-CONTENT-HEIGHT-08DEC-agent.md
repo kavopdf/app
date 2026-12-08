@@ -2317,3 +2317,47 @@ default          unchanged
 Four traces, three patches built and reverted (two of them no-ops because `LINE_FACTOR` and
 `AUTO_LINE_EM` are both 1.15), and one complete chain from the flag to the construct. The class is not
 fixed, the flag cannot land, and the next step has a name for the first time.
+
+## CORRECTION: `spendGaps` does NOT flip - the chain above is wrong at its first step
+
+The chain the previous section states was verified before being trusted, with the engine's own
+`-Dp2w.debugGaps` trace:
+
+```
+EXACT  GAPS fits=false bands=true spend=false ph=841.8898
+AUTO   GAPS fits=false bands=true spend=false ph=841.8898
+```
+
+**Identical. `spend` is false in both modes, so `gapCapTw()` returns the same constant in both, so the
+cap is not what changes.** The first link of the chain - "`auto` changes `pageFits`, which flips
+`spendGaps`" - is false, and everything written after it in that section is therefore unsupported.
+
+What survives from the trace is the part that was measured rather than reasoned:
+
+- `-Dp2w.debugPin` prints nothing in either mode, so `p.pinned` is never set and `pinnedBoxes()` never
+  runs. That was measured.
+- The two paragraphs reach `anchorBox` through one of its other call sites, and `anchorBox` ->
+  `anchor` -> `anchorShape` -> `wps:txbx` is read from the call graph and confirmed by the output's
+  shape (`wps:wsp` + `wps:txbx`, no `pic:pic`, relHeight 251658240 + id).
+
+What does not survive: which of the four `anchorBox` call sites fires, and what makes it fire under
+`auto` and not under `exact`. Since the cap is the same, the thing that must differ is the **gap
+value** the test compares against it - `extra` or `edgeGap`, both of which are computed from the line
+box the mode changes. That is the next measurement and it needs a print of the gap and the cap
+together, not another reading of the code.
+
+## The tally of my own errors in this file, because it is the useful part
+
+```
+pinning top fix        built, no change        no-op: LINE_FACTOR == AUTO_LINE_EM == 1.15
+pinning all-tests fix  built, no change        no-op: same reason
+"pinning is the path"  wrong                   debugPin prints nothing in either mode
+"spendGaps flips"      wrong                   debugGaps prints spend=false in both
+```
+
+Four claims, each reasoned from the code, each refuted by one command. The two levers that actually
+worked in this session - `-Dp2w.lineRule=auto` at 23 of 34, and `33_sans`'s footer gap - were both
+found by measuring, and neither was predicted by reading.
+
+That is the honest summary of the method that worked and the method that did not, and it is worth more
+to the next run than any of the four wrong claims.
