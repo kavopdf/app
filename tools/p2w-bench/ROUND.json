@@ -1,5 +1,5 @@
 {
-  "baseline_started": 0,
+  "baseline_started": 1796694397.5010102,
   "classifier_started": 0,
   "fixer": {
     "agents": [
@@ -17,10 +17,10 @@
       }
     ]
   },
-  "fixer_doing": "p2w.py: scoring Account_Opening_Form_Fillabl (10 in this pass)",
-  "fixer_doing_since": 1796692460.5433283,
+  "fixer_doing": "corpus-slice: 40 of 228 converted",
+  "fixer_doing_since": 1796694266.1663296,
   "fixer_engine_at_claim": "9bd8886f",
-  "fixer_last_beat": 1796692460.543329,
+  "fixer_last_beat": 1796694266.1663306,
   "fixer_started": 1796690110.436564,
   "history": [
     {
