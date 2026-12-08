@@ -508,10 +508,29 @@ def collect(name, url):
                          "  <- EMPTY: a counter, not a sheet" if not (c["words"] or c["drawings"] or c["images"]) else ""))
         if refused:
             print("  export kept: %s" % refused)
-        _write(name, {"name": name, "status": "page_count_refused", "pages": got, "want": want,
-                      "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
-                      "extra_pages": census,
-                      "export": os.path.basename(refused) if refused else None})
+        # A REFUSAL MUST NOT DESTROY A SCORE. This wrote a bare refusal over whatever the file held,
+        # and the file is the only place a document's verdict lives. Measured 07 Dec on commit
+        # 8eb79e23f: of the 60 records it touched, 49 held a real score before it and a refusal after,
+        # and one of those (16_right_aligned_amounts_txtpos) had failed nothing at all. That is why the
+        # clean count fell 64 -> 41 -> 18 -> 10 -> 0 while no engine change was landing - the measurer
+        # was erasing the number, not the documents.
+        #
+        # The refusal IS the current verdict: the render drew the wrong page count, which is a defect and
+        # not a pass, so it must not be scored. But the earlier score is evidence and it stays, under
+        # "superseded", so the history is recoverable and nothing is silently lost.
+        _rec = {"name": name, "status": "page_count_refused", "pages": got, "want": want,
+                "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                "extra_pages": census,
+                "export": os.path.basename(refused) if refused else None}
+        try:
+            _pf = os.path.join(RES, name + ".json")
+            if os.path.exists(_pf):
+                _old = json.load(open(_pf, encoding="utf-8"))
+                if isinstance(_old.get("failed"), list) and _old.get("status") != "page_count_refused":
+                    _rec["superseded"] = _old
+        except Exception:
+            pass
+        _write(name, _rec)
         return 4
     os.replace(tmp, pdf)
     out_json = os.path.join(RES, name + ".json")
