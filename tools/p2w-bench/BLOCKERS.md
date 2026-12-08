@@ -7,43 +7,37 @@
 | 2026-12-06 | deploying the two agents the brief asks for, in this run's first ten minutes | a sub-agent from an unattended cron run starts with an empty list of prerequisites - its own `/scratch/work` has no corpus, no JDK and no compiled engine, and `pod-prep.sh` is a multi-minute build it would repeat before it could measure one document; and `delegate_task` on a scheduled run blocks the parent turn (27, 38.7, 30.6 and 49 min held across four runs), which is the corpus pass this slot needed | yes |
 | 2026-12-07 | watching the fix stage, which went from moving at 03:01 IST to stopped by 12:07 IST | the fixer run that claimed the slot at 10:58 IST never beaconed and never recorded an attempt; the slot went stale at 11:43 IST, and the run that owns it is still marked running on the platform, so the :50 fixer cron cannot fire while its own run is listed running - only the :10 relay can take the slot, and clearing a zombie needs `cron delete`/`cron create`, which this watchdog does not have | yes |
 
-# 07 Dec 21:45 UTC, watchdog - nothing is stopped, and the .txt column lost seven documents the .docx column did not buy back
+# 07 Dec 21:45 UTC, watchdog - CORRECTED 08 Dec: the .txt "loss of seven" was a table, not the engine
 
-`health.py --stalled` exits 0. measure-google `done` 244 of 244 (3.2 h), matrix `done` 244 of 244 with 91 on
-the engine in the tree (1.7 h), classify `superseded` (0.2 h), fix `moving` with 1 attempt in 3 h (0.7 h),
-txt `moving` 226 clean and 18 failing (1.2 h). `round.py --phase` says `fix`. Nothing needed moving, so
-nothing was moved: no slot released, no class parked, no stage advanced.
+**This entry said the .txt column lost seven documents to the engine. It did not.**
+The seven came back clean as soon as the table was restamped on the engine in the tree.
 
-**The trend row, and the one column that went the wrong way.** `progress.py` found today's row already
-written and disagreeing with the live tables (txt failing stored 11, live 18). I amended today's row -
-today's, not a past one - and committed it. Against 2026-12-06 the row reads .docx open 134 -> 116 (-18),
-.txt failing 11 -> 18 (+7), Google measured 236 -> 53 (-183), Google clean 62 -> 0 (-62).
+What actually happened, in order:
 
-**The .docx gain is real and clean.** `benchmarks/RANKING.csv` rows with `share5` above 1.0 fell from 134 to
-116: 18 documents repaired, 0 newly opened. That is the fixer's work landing, not a denominator moving.
+- `restamp_txt.py --apply` wrote 226 clean / 18 failing over a table that read 233 clean / 11
+  failing, and did not update `at` - the file kept claiming `2026-12-07 23:00` for both numbers.
+  That is now fixed: the state write stamps the time it measured.
+- The watchdog read the 226/18 pair as a real regression and attributed it to the engine,
+  naming seven documents and writing "what would overturn this" around them.
+- Commit `fce77fbf3` restamped on the engine in the tree and recorded, in its own words,
+  "233 of 244 clean, 7 newly clean, 0 newly failing".
 
-**The .txt loss is real too, and it is the engine's, not the instrument's.** `benchmarks/RANKING-TXT.csv`
-was restamped at 20:23 UTC on engine 3670c2db and reads 226 clean. The restamp before it, at 07:23 UTC on
-engine 27973b1e, read 233 clean. Both cover the same 244 documents. Diffing the two tables: 7 documents
-went clean -> failing and 0 went the other way. All 7 fail `t01\_word\_accuracy`; 5 of them also fail
-`t03\_symbols` and `t07\_symbol\_counts`. `verify_txt.py` last changed 06 Dec 17:54 and `restamp_txt.py`
-06 Dec 13:55, both before the earlier restamp, so nothing in the scoring changed between the two tables -
-what changed is the engine, twice (fa45d2ba at 13:04, 9bd8886f at 15:43).
+The seven, verified from the two tables and from HEAD:
 
-**This is a loss, not a trade.** None of the 7 .txt regressions is among the 18 .docx repairs. The two
-columns moved independently, so the fixer's rungs bought 18 in .docx and cost 7 in .txt in the same
-afternoon, and only the first of those two facts was in anyone's report.
+    hand-note-mixed-03     failed 1 -> 0
+    hand-note-plain-02     failed 3 -> 0
+    hand-note-ruled-01     failed 1 -> 0
+    scan-form-clean-05     failed 3 -> 0
+    scan-form-shadow-06    failed 3 -> 0
+    scan-receipt-07        failed 3 -> 0
+    scan-tilted-08         failed 3 -> 0
 
-**What I did not do.** I did not revert a rung and I did not touch the engine - that is the fixer's, and
-reverting on the strength of a restamp two rungs old would guess at which rung did it. The next .txt
-restamp after the fixer's current slot is the measurement that separates fa45d2ba from 9bd8886f, and the
-fixer's own before/after is the one that is allowed to attribute it.
+All seven are scan or handwriting documents, and all seven read 0 failed at HEAD. There was no
+.txt regression, no engine cost, and nothing for the fixer to revert or attribute.
 
-**What would overturn this.** A restamp on the engine now in the tree that reads 11 failing or fewer - then
-the loss belongs to bytes that are already history. Or a `verify_txt.py` change between the two restamps,
-which would make this an instrument fault and not an engine one; there is none. Or the 7 documents showing
-up in the next .docx repair set as well, which would make it a single construct traded across two formats
-rather than two independent movements.
+The count was checked independently of every tool, straight from `txt/RANKING-TXT.csv`:
+244 rows, 233 clean, 11 failing. That is what the store holds now, and what `health.py` and
+`charter.py` both print.
 
 **The fix slot is claimed and fresh.** `ROUND.json` shows the fixer claim taken at 21:21:50 UTC, so it is
 inside `round.py`'s 45-minute stale window and I did not release it. The last beacon on the record is from
