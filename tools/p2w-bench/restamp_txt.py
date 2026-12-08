@@ -391,6 +391,15 @@ def apply():
                 if os.path.exists(_inst) else ""
         except Exception:
             st["instrument"] = ""
+        # THE TIMESTAMP MUST MOVE WHEN THE NUMBERS DO.
+        #
+        # This loaded the previous state and set engine, scored, clean, failing, pct and note - but never
+        # `at`, so the file went on claiming the time of whatever wrote it first. Measured 08 Dec on commit
+        # 155cce5a7: the table changed 233/11 -> 226/18 and `at` stayed "2026-12-07 23:00". The watchdog read
+        # that pair as a real regression and blamed the engine for seven documents that were never failing;
+        # a later write put 233/11 back under the same stamp. A table that can change its numbers while
+        # keeping its measurement time is a table nobody can date.
+        st["at"] = time.strftime("%Y-%m-%d %H:%M", time.gmtime(time.time() + 19800))
         st["scored"] = len(rows)
         st["clean"] = _clean
         st["not_measured"] = _nm
