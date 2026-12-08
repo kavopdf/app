@@ -1,44 +1,44 @@
-# gverify — stage `classify`
+# P2W Google Verify - Run Report
 
-**stage** `classify` · **next** classify 53 failing documents - the table is older than the results
+**08 Dec 2026 · 05:36 IST · stage fix**
 
-The Google leg is complete: 244 documents measured, 53 scored, 191 refused on page count. A refused
-document is not a pass, so the pair table rests on the 53 documents both renderers could score.
+> 244 of 244 measured in Google (53 scored, 191 refused on page count). Google passes every check on 0 of the 53 scored; LibreOffice on 24 of the 53 pairs measured on the same engine.
 
-## The capability table, regenerated this run
+| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **11 of 53** |
+## Measured
 
-Same source PDF, same instrument, only the renderer differs.
+| | |
+|:--|--:|
+| scored | **53** |
+| refused on page count | **191** |
+| clean in Google | **0** |
+| of those, clean against the full current set | **0** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **24** of 53 |
 
-| renderer | pass every check offered |
-|---|---:|
-| LibreOffice | 24 of 53 |
-| Google Docs | 0 of 53 |
+## Checks Google fails and LibreOffice does not
 
-Both halves sit on the engine in the tree, `08755fe5a1d35dd9`: Google 53 of 53 pairs, LibreOffice
-53 of 53 pairs. No LibreOffice backlog to clear.
+| check | Google | LibreOffice |
+|:--|--:|--:|
+| `18\_displacement` | **44** | 7 |
+| `23\_line\_pitch` | **32** | 0 |
+| `04\_chars\_missing` | **19** | 1 |
+| `17\_matched\_runs` | **18** | 2 |
+| `45\_char\_accuracy` | **15** | 1 |
+| `44\_header\_footer` | **14** | 1 |
+| `13\_text\_colours` | **18** | 8 |
+| `60\_text\_column\_right\_edge` | **14** | 4 |
 
-## Where the renderers disagree — the top of the table
+The first row is the class to take: `18\_displacement`, 44 documents in Google against 7 in LibreOffice.
 
-| check | LibreOffice fails | Google fails |
-|---|---:|---:|
-| `18\_displacement` | 7 | 44 |
-| `23\_line\_pitch` | 0 | 32 |
-| `04\_chars\_missing` | 1 | 19 |
-| `13\_text\_colours` | 8 | 18 |
-| `17\_matched\_runs` | 2 | 18 |
-| `45\_char\_accuracy` | 1 | 15 |
-| `44\_header\_footer` | 1 | 14 |
-| `60\_text\_column\_right\_edge` | 4 | 14 |
 
-Each row is a construct LibreOffice honours and Google does not. The table names five of them
-outright as LibreOffice-only: `23_line_pitch` at 32 documents, `25_invisible_text` at 8,
-`10_font_sizes` at 6, `31_pages_lost_their_text` at 1 and `38_list_markers` at 1.
+## This run
 
-## What this run did
+The stage at the start was `classify`: the class table was older than the Google results, so
+`classify_google.py` regenerated `benchmarks/DEFECT-CLASSES-GOOGLE.md` from `benchmarks/gverify/` and
+`benchmarks/gverify-lo/`. The capability table was re-derived from `gverify.py --matrix` and matches
+what is committed. Both are pushed, and the evidence now reads `fix`.
 
-Regenerated `benchmarks/GOOGLE-VS-LIBREOFFICE.md` from `gverify.py --matrix`, kept its coverage note,
-and committed and pushed it. No engine code touched, no document uploaded, no result rewritten.
-
-## What comes next
-
-Classifying the 53 failing documents is the classifier cron's stage. This cron stops here.
+The refused documents are not passes: `00_page_count` holds 191 of them OPEN, and the pair table above
+rests on the 53 that Google scored at the same page count. The fixer's first class is
+`18\_displacement`.
