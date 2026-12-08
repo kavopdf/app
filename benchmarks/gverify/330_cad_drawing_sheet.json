@@ -15,5 +15,236 @@
  ],
  "export": "330_cad_drawing_sheet.refused.pdf",
  "engine": "7937e17cfa17d32a",
- "checks": "410325-1796652055"
+ "checks": "410325-1796652055",
+ "superseded": {
+  "name": "330_cad_drawing_sheet",
+  "status": "ok",
+  "rc": 1,
+  "at": "2026-12-07T02:15:14",
+  "passed": 43,
+  "total": 47,
+  "failed": [
+   "04_chars_missing",
+   "18_displacement",
+   "45_char_accuracy",
+   "47_margins"
+  ],
+  "displacement": {
+   "med_dy": -32.4,
+   "worst_dy": 83.3,
+   "med_dx": 0.8,
+   "bad_pages": [
+    0
+   ],
+   "runs_matched": 38,
+   "pages": [
+    {
+     "page": 1,
+     "runs": 38,
+     "n_out": 32,
+     "budget": 2,
+     "every_run_out": false,
+     "worst_pt": 83.32,
+     "worst_over_tolerance": 43.28
+    }
+   ],
+   "n_out": 32,
+   "out_runs": [
+    {
+     "abs_pt": 83.32,
+     "dy": -83.32,
+     "size": 5.5,
+     "text": "SB"
+    },
+    {
+     "abs_pt": 71.32,
+     "dy": -71.32,
+     "size": 5.5,
+     "text": "Rev"
+    },
+    {
+     "abs_pt": 71.32,
+     "dy": -71.32,
+     "size": 5.5,
+     "text": "Date"
+    },
+    {
+     "abs_pt": 71.32,
+     "dy": -71.32,
+     "size": 5.5,
+     "text": "Description"
+    },
+    {
+     "abs_pt": 71.32,
+     "dy": -71.32,
+     "size": 5.5,
+     "text": "By"
+    },
+    {
+     "abs_pt": 71.32,
+     "dy": -71.32,
+     "size": 5.5,
+     "text": "A"
+    },
+    {
+     "abs_pt": 71.32,
+     "dy": -71.32,
+     "size": 5.5,
+     "text": "02-01-24"
+    },
+    {
+     "abs_pt": 71.32,
+     "dy": -71.32,
+     "size": 5.5,
+     "text": "Issued for review"
+    },
+    {
+     "abs_pt": 70.82,
+     "dy": -70.82,
+     "size": 5.5,
+     "text": "B"
+    },
+    {
+     "abs_pt": 70.82,
+     "dy": -70.82,
+     "size": 5.5,
+     "text": "14-02-24"
+    },
+    {
+     "abs_pt": 70.82,
+     "dy": -70.82,
+     "size": 5.5,
+     "text": "Column grid revised"
+    },
+    {
+     "abs_pt": 69.82,
+     "dy": -69.82,
+     "size": 5.5,
+     "text": "C"
+    },
+    {
+     "abs_pt": 69.82,
+     "dy": -69.82,
+     "size": 5.5,
+     "text": "18-03-24"
+    },
+    {
+     "abs_pt": 69.82,
+     "dy": -69.82,
+     "size": 5.5,
+     "text": "Racking layout updated"
+    },
+    {
+     "abs_pt": 69.82,
+     "dy": -69.82,
+     "size": 5.5,
+     "text": "RI"
+    },
+    {
+     "abs_pt": 58.82,
+     "dy": -58.82,
+     "size": 5.5,
+     "text": "SB"
+    },
+    {
+     "abs_pt": 32.9,
+     "dy": -32.9,
+     "size": 5.5,
+     "text": "PROJECT"
+    },
+    {
+     "abs_pt": 32.89,
+     "dy": -32.89,
+     "size": 6.5,
+     "text": "CHAKAN WAREHOUSE - PHASE II"
+    },
+    {
+     "abs_pt": 32.4,
+     "dy": -32.4,
+     "size": 5.5,
+     "text": "DRAWING TITLE"
+    },
+    {
+     "abs_pt": 32.4,
+     "dy": -32.4,
+     "size": 5.5,
+     "text": "DRAWING NO."
+    },
+    {
+     "abs_pt": 32.4,
+     "dy": -32.4,
+     "size": 5.5,
+     "text": "REVISION"
+    },
+    {
+     "abs_pt": 32.4,
+     "dy": -32.4,
+     "size": 5.5,
+     "text": "SCALE"
+    },
+    {
+     "abs_pt": 32.4,
+     "dy": -32.4,
+     "size": 5.5,
+     "text": "DATE"
+    },
+    {
+     "abs_pt": 32.4,
+     "dy": -32.4,
+     "size": 5.5,
+     "text": "DRAWN BY"
+    },
+    {
+     "abs_pt": 32.4,
+     "dy": -32.4,
+     "size": 5.5,
+     "text": "CHECKED BY"
+    },
+    {
+     "abs_pt": 32.39,
+     "dy": -32.39,
+     "size": 6.5,
+     "text": "GROUND FLOOR PLAN"
+    },
+    {
+     "abs_pt": 32.39,
+     "dy": -32.39,
+     "size": 6.5,
+     "text": "WH/PUN/2024/011"
+    },
+    {
+     "abs_pt": 32.39,
+     "dy": -32.39,
+     "size": 6.5,
+     "text": "C"
+    },
+    {
+     "abs_pt": 32.39,
+     "dy": -32.39,
+     "size": 6.5,
+     "text": "1:200"
+    },
+    {
+     "abs_pt": 32.39,
+     "dy": -32.39,
+     "size": 6.5,
+     "text": "18-03-2024"
+    },
+    {
+     "abs_pt": 32.39,
+     "dy": -32.39,
+     "size": 6.5,
+     "text": "S. BOSE"
+    },
+    {
+     "abs_pt": 32.39,
+     "dy": -32.39,
+     "size": 6.5,
+     "text": "R. IYER"
+    }
+   ]
+  },
+  "engine": "fcd536d1c5423b13",
+  "checks": "410325-1796608452"
+ }
 }

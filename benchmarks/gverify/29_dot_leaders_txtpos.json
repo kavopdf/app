@@ -15,5 +15,89 @@
  ],
  "export": "29_dot_leaders_txtpos.refused.pdf",
  "engine": "7937e17cfa17d32a",
- "checks": "410325-1796652055"
+ "checks": "410325-1796652055",
+ "superseded": {
+  "name": "29_dot_leaders_txtpos",
+  "status": "ok",
+  "rc": 1,
+  "at": "2026-12-07T01:26:06",
+  "passed": 41,
+  "total": 42,
+  "failed": [
+   "18_displacement"
+  ],
+  "displacement": {
+   "med_dy": 0.7,
+   "worst_dy": 4.8,
+   "med_dx": -0.3,
+   "bad_pages": [
+    0
+   ],
+   "runs_matched": 52,
+   "pages": [
+    {
+     "page": 1,
+     "runs": 52,
+     "n_out": 8,
+     "budget": 3,
+     "every_run_out": false,
+     "worst_pt": 4.81,
+     "worst_over_tolerance": 1.45
+    }
+   ],
+   "n_out": 8,
+   "out_runs": [
+    {
+     "abs_pt": 4.81,
+     "dy": -4.81,
+     "size": 9.5,
+     "text": "CGST @ 2.5%"
+    },
+    {
+     "abs_pt": 4.81,
+     "dy": -4.81,
+     "size": 9.5,
+     "text": "24.94"
+    },
+    {
+     "abs_pt": 4.06,
+     "dy": -4.06,
+     "size": 9.5,
+     "text": "Service charge @ 5%"
+    },
+    {
+     "abs_pt": 4.06,
+     "dy": -4.06,
+     "size": 9.5,
+     "text": "47.50"
+    },
+    {
+     "abs_pt": 3.19,
+     "dy": -3.19,
+     "size": 8.5,
+     "text": "Payment by UPI, card and cash accepted. "
+    },
+    {
+     "abs_pt": 3.18,
+     "dy": -3.18,
+     "size": 8.5,
+     "text": "Thank you for dining with us.  GSTIN 29A"
+    },
+    {
+     "abs_pt": 2.99,
+     "dy": -2.99,
+     "size": 8.0,
+     "text": "Hotel Sri Krishna Vilas  \u2022  Bill SKV/202"
+    },
+    {
+     "abs_pt": 2.99,
+     "dy": -2.99,
+     "size": 8.0,
+     "text": "Page 1"
+    }
+   ]
+  },
+  "engine": "fcd536d1c5423b13",
+  "checks": "410325-1796605064"
+ }
 }

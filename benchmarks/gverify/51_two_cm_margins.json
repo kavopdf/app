@@ -15,5 +15,21 @@
  ],
  "export": "51_two_cm_margins.refused.pdf",
  "engine": "7937e17cfa17d32a",
- "checks": "410325-1796655423"
+ "checks": "410325-1796655423",
+ "superseded": {
+  "name": "51_two_cm_margins",
+  "status": "ok",
+  "rc": 0,
+  "passed": 42,
+  "total": 42,
+  "failed": [],
+  "displacement": {
+   "med_dy": 0.4,
+   "worst_dy": 0.7,
+   "med_dx": -0.1,
+   "bad_pages": [],
+   "runs_matched": 19
+  },
+  "engine": "b7699196"
+ }
 }

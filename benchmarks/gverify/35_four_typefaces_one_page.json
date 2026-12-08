@@ -15,5 +15,72 @@
  ],
  "export": "35_four_typefaces_one_page.refused.pdf",
  "engine": "7937e17cfa17d32a",
- "checks": "410325-1796655423"
+ "checks": "410325-1796655423",
+ "superseded": {
+  "name": "35_four_typefaces_one_page",
+  "status": "ok",
+  "rc": 1,
+  "at": "2026-12-04T18:06:43",
+  "passed": 40,
+  "total": 42,
+  "failed": [
+   "18_displacement",
+   "59_shape_anchor"
+  ],
+  "displacement": {
+   "med_dy": 1.8,
+   "worst_dy": 3.3,
+   "med_dx": -0.1,
+   "bad_pages": [
+    0
+   ],
+   "runs_matched": 52,
+   "pages": [
+    {
+     "page": 1,
+     "runs": 52,
+     "n_out": 5,
+     "budget": 3,
+     "every_run_out": false,
+     "worst_pt": 3.26,
+     "worst_over_tolerance": 1.03
+    }
+   ],
+   "n_out": 5,
+   "out_runs": [
+    {
+     "abs_pt": 3.26,
+     "dy": 3.26,
+     "size": 9.0,
+     "text": "BCO-406"
+    },
+    {
+     "abs_pt": 3.26,
+     "dy": 3.26,
+     "size": 9.0,
+     "text": "Computer Applications in Business"
+    },
+    {
+     "abs_pt": 3.26,
+     "dy": 3.26,
+     "size": 9.0,
+     "text": "50"
+    },
+    {
+     "abs_pt": 3.26,
+     "dy": 3.26,
+     "size": 9.0,
+     "text": "39"
+    },
+    {
+     "abs_pt": 3.26,
+     "dy": 3.26,
+     "size": 9.0,
+     "text": "PASS"
+    }
+   ]
+  },
+  "engine": "ea8e0248e6d72c51",
+  "checks": "409363-1796406670"
+ }
 }

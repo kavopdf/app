@@ -15,5 +15,188 @@
  ],
  "export": "406_passport_mrz_page.refused.pdf",
  "engine": "7937e17cfa17d32a",
- "checks": "410325-1796655423"
+ "checks": "410325-1796655423",
+ "superseded": {
+  "name": "406_passport_mrz_page",
+  "status": "ok",
+  "rc": 1,
+  "at": "2026-12-04T05:10:49",
+  "passed": 38,
+  "total": 42,
+  "failed": [
+   "18_displacement",
+   "26_text_overlap",
+   "59_shape_anchor",
+   "60_text_column_right_edge"
+  ],
+  "displacement": {
+   "med_dy": -5.9,
+   "worst_dy": 8.9,
+   "med_dx": -0.6,
+   "bad_pages": [
+    0
+   ],
+   "runs_matched": 30,
+   "pages": [
+    {
+     "page": 1,
+     "runs": 30,
+     "n_out": 24,
+     "budget": 2,
+     "every_run_out": false,
+     "worst_pt": 8.85,
+     "worst_over_tolerance": 4.21
+    }
+   ],
+   "n_out": 24,
+   "out_runs": [
+    {
+     "abs_pt": 8.85,
+     "dy": -8.85,
+     "size": 6.0,
+     "text": "Surname"
+    },
+    {
+     "abs_pt": 8.85,
+     "dy": -8.85,
+     "size": 6.0,
+     "text": "Given names"
+    },
+    {
+     "abs_pt": 8.58,
+     "dy": -8.58,
+     "size": 6.0,
+     "text": "Nationality"
+    },
+    {
+     "abs_pt": 8.58,
+     "dy": -8.58,
+     "size": 6.0,
+     "text": "Date of birth"
+    },
+    {
+     "abs_pt": 7.22,
+     "dy": -7.22,
+     "size": 6.0,
+     "text": "PHOTOGRAPH"
+    },
+    {
+     "abs_pt": 7.06,
+     "dy": -7.06,
+     "size": 8.5,
+     "text": "F"
+    },
+    {
+     "abs_pt": 7.06,
+     "dy": -7.06,
+     "size": 8.5,
+     "text": "BENGALURU"
+    },
+    {
+     "abs_pt": 6.96,
+     "dy": -6.96,
+     "size": 6.0,
+     "text": "This passport is the property of the Rep"
+    },
+    {
+     "abs_pt": 6.91,
+     "dy": -6.91,
+     "size": 9.5,
+     "text": "P<INDRAO<<ANANYA<<<<<<<<<<<<<<<<<<<<<<<<"
+    },
+    {
+     "abs_pt": 6.87,
+     "dy": -6.87,
+     "size": 9.5,
+     "text": "Z44718204IND9007128F3105032<<<<<<<<<<<<<"
+    },
+    {
+     "abs_pt": 6.56,
+     "dy": -6.56,
+     "size": 5.5,
+     "text": "Machine readable zone - do not write bel"
+    },
+    {
+     "abs_pt": 6.26,
+     "dy": -6.26,
+     "size": 6.0,
+     "text": "Date of issue"
+    },
+    {
+     "abs_pt": 6.26,
+     "dy": -6.26,
+     "size": 6.0,
+     "text": "Date of expiry"
+    },
+    {
+     "abs_pt": 5.99,
+     "dy": -5.99,
+     "size": 6.0,
+     "text": "Passport no."
+    },
+    {
+     "abs_pt": 5.99,
+     "dy": -5.99,
+     "size": 6.0,
+     "text": "Place of issue"
+    },
+    {
+     "abs_pt": 5.72,
+     "dy": -5.72,
+     "size": 6.0,
+     "text": "Father's name"
+    },
+    {
+     "abs_pt": 5.72,
+     "dy": -5.72,
+     "size": 6.0,
+     "text": "Mother's name"
+    },
+    {
+     "abs_pt": 5.52,
+     "dy": -5.52,
+     "size": 8.5,
+     "text": "SURESH RAO"
+    },
+    {
+     "abs_pt": 4.65,
+     "dy": -4.65,
+     "size": 8.5,
+     "text": "RAO"
+    },
+    {
+     "abs_pt": 4.65,
+     "dy": -4.65,
+     "size": 8.5,
+     "text": "ANANYA"
+    },
+    {
+     "abs_pt": 4.38,
+     "dy": -4.38,
+     "size": 8.5,
+     "text": "INDIAN"
+    },
+    {
+     "abs_pt": 4.38,
+     "dy": -4.38,
+     "size": 8.5,
+     "text": "12/07/1990"
+    },
+    {
+     "abs_pt": 4.31,
+     "dy": -4.31,
+     "size": 6.0,
+     "text": "Sex"
+    },
+    {
+     "abs_pt": 4.31,
+     "dy": -4.31,
+     "size": 6.0,
+     "text": "Place of birth"
+    }
+   ]
+  },
+  "engine": "ffc0602ac3221d26",
+  "checks": "403803-1796360417"
+ }
 }

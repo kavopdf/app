@@ -15,5 +15,224 @@
  ],
  "export": "373_leave_application_form.refused.pdf",
  "engine": "7937e17cfa17d32a",
- "checks": "410325-1796652055"
+ "checks": "410325-1796652055",
+ "superseded": {
+  "name": "373_leave_application_form",
+  "status": "ok",
+  "rc": 1,
+  "at": "2026-12-07T02:16:42",
+  "passed": 43,
+  "total": 47,
+  "failed": [
+   "18_displacement",
+   "23_line_pitch",
+   "59_shape_anchor",
+   "60_text_column_right_edge"
+  ],
+  "displacement": {
+   "med_dy": -8.4,
+   "worst_dy": 11.3,
+   "med_dx": 0.4,
+   "bad_pages": [
+    0
+   ],
+   "runs_matched": 32,
+   "pages": [
+    {
+     "page": 1,
+     "runs": 32,
+     "n_out": 30,
+     "budget": 2,
+     "every_run_out": false,
+     "worst_pt": 11.34,
+     "worst_over_tolerance": 4.47
+    }
+   ],
+   "n_out": 30,
+   "out_runs": [
+    {
+     "abs_pt": 11.34,
+     "dy": -11.34,
+     "size": 8.0,
+     "text": "Earned"
+    },
+    {
+     "abs_pt": 11.34,
+     "dy": -11.34,
+     "size": 8.0,
+     "text": "22-04-2024"
+    },
+    {
+     "abs_pt": 11.34,
+     "dy": -11.34,
+     "size": 8.0,
+     "text": "26-04-2024"
+    },
+    {
+     "abs_pt": 11.34,
+     "dy": -11.34,
+     "size": 8.0,
+     "text": "5"
+    },
+    {
+     "abs_pt": 11.09,
+     "dy": -11.09,
+     "size": 8.0,
+     "text": "Family function at native place; travel "
+    },
+    {
+     "abs_pt": 9.65,
+     "dy": -9.65,
+     "size": 8.0,
+     "text": "ANANYA RAO"
+    },
+    {
+     "abs_pt": 9.65,
+     "dy": -9.65,
+     "size": 8.0,
+     "text": "EMP-2291"
+    },
+    {
+     "abs_pt": 9.4,
+     "dy": -9.4,
+     "size": 8.0,
+     "text": "Operations Analytics"
+    },
+    {
+     "abs_pt": 9.4,
+     "dy": -9.4,
+     "size": 8.0,
+     "text": "Senior Data Engineer"
+    },
+    {
+     "abs_pt": 9.38,
+     "dy": -9.38,
+     "size": 6.0,
+     "text": "Type of leave"
+    },
+    {
+     "abs_pt": 9.38,
+     "dy": -9.38,
+     "size": 6.0,
+     "text": "From"
+    },
+    {
+     "abs_pt": 9.38,
+     "dy": -9.38,
+     "size": 6.0,
+     "text": "To"
+    },
+    {
+     "abs_pt": 9.38,
+     "dy": -9.38,
+     "size": 6.0,
+     "text": "Days"
+    },
+    {
+     "abs_pt": 9.15,
+     "dy": -9.15,
+     "size": 8.0,
+     "text": "12-04-2021"
+    },
+    {
+     "abs_pt": 9.15,
+     "dy": -9.15,
+     "size": 8.0,
+     "text": "R. Iyer"
+    },
+    {
+     "abs_pt": 9.13,
+     "dy": -9.13,
+     "size": 6.0,
+     "text": "Reason"
+    },
+    {
+     "abs_pt": 7.69,
+     "dy": -7.69,
+     "size": 6.0,
+     "text": "Employee name"
+    },
+    {
+     "abs_pt": 7.69,
+     "dy": -7.69,
+     "size": 6.0,
+     "text": "Employee code"
+    },
+    {
+     "abs_pt": 7.44,
+     "dy": -7.44,
+     "size": 6.0,
+     "text": "Department"
+    },
+    {
+     "abs_pt": 7.44,
+     "dy": -7.44,
+     "size": 6.0,
+     "text": "Designation"
+    },
+    {
+     "abs_pt": 7.19,
+     "dy": -7.19,
+     "size": 6.0,
+     "text": "Date of joining"
+    },
+    {
+     "abs_pt": 7.19,
+     "dy": -7.19,
+     "size": 6.0,
+     "text": "Reporting manager"
+    },
+    {
+     "abs_pt": 5.97,
+     "dy": -5.97,
+     "size": 7.0,
+     "text": "DECLARATION"
+    },
+    {
+     "abs_pt": 5.95,
+     "dy": -5.95,
+     "size": 7.5,
+     "text": "I declare that the particulars furnished"
+    },
+    {
+     "abs_pt": 5.93,
+     "dy": -5.93,
+     "size": 7.5,
+     "text": "applied for."
+    },
+    {
+     "abs_pt": 5.62,
+     "dy": -5.62,
+     "size": 6.0,
+     "text": "Employee signature"
+    },
+    {
+     "abs_pt": 5.62,
+     "dy": -5.62,
+     "size": 6.0,
+     "text": "Manager signature"
+    },
+    {
+     "abs_pt": 5.62,
+     "dy": -5.62,
+     "size": 6.0,
+     "text": "HR use"
+    },
+    {
+     "abs_pt": 5.24,
+     "dy": -5.24,
+     "size": 6.5,
+     "text": "Form HR-04 rev 3 | Leave must be applied"
+    },
+    {
+     "abs_pt": 4.28,
+     "dy": -4.28,
+     "size": 7.0,
+     "text": "LEAVE DETAILS"
+    }
+   ]
+  },
+  "engine": "fcd536d1c5423b13",
+  "checks": "410325-1796608452"
+ }
 }

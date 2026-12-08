@@ -15,5 +15,59 @@
  ],
  "export": "30_mixed_font_sizes_one_baseline_txtpos.refused.pdf",
  "engine": "7937e17cfa17d32a",
- "checks": "410325-1796652055"
+ "checks": "410325-1796652055",
+ "superseded": {
+  "name": "30_mixed_font_sizes_one_baseline_txtpos",
+  "status": "ok",
+  "rc": 1,
+  "at": "2026-12-07T01:32:02",
+  "passed": 41,
+  "total": 42,
+  "failed": [
+   "18_displacement"
+  ],
+  "displacement": {
+   "med_dy": 0.9,
+   "worst_dy": 4.2,
+   "med_dx": -0.2,
+   "bad_pages": [
+    0
+   ],
+   "runs_matched": 38,
+   "pages": [
+    {
+     "page": 1,
+     "runs": 38,
+     "n_out": 3,
+     "budget": 2,
+     "every_run_out": false,
+     "worst_pt": 4.25,
+     "worst_over_tolerance": 1.43
+    }
+   ],
+   "n_out": 3,
+   "out_runs": [
+    {
+     "abs_pt": 4.25,
+     "dy": 4.25,
+     "size": 12.0,
+     "text": "Fee structure"
+    },
+    {
+     "abs_pt": 4.25,
+     "dy": 4.25,
+     "size": 8.5,
+     "text": "Payable by demand draft or UPI"
+    },
+    {
+     "abs_pt": 3.09,
+     "dy": 3.09,
+     "size": 8.5,
+     "text": "Original and two attested copies"
+    }
+   ]
+  },
+  "engine": "fcd536d1c5423b13",
+  "checks": "410325-1796605064"
+ }
 }

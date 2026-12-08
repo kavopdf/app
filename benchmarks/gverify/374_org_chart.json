@@ -15,5 +15,103 @@
  ],
  "export": "374_org_chart.refused.pdf",
  "engine": "7937e17cfa17d32a",
- "checks": "410325-1796652055"
+ "checks": "410325-1796652055",
+ "superseded": {
+  "name": "374_org_chart",
+  "status": "ok",
+  "rc": 1,
+  "at": "2026-12-07T02:16:44",
+  "passed": 39,
+  "total": 42,
+  "failed": [
+   "18_displacement",
+   "26_text_overlap",
+   "59_shape_anchor"
+  ],
+  "displacement": {
+   "med_dy": 0.1,
+   "worst_dy": 11.0,
+   "med_dx": -0.4,
+   "bad_pages": [
+    0
+   ],
+   "runs_matched": 21,
+   "pages": [
+    {
+     "page": 1,
+     "runs": 21,
+     "n_out": 10,
+     "budget": 2,
+     "every_run_out": false,
+     "worst_pt": 11.02,
+     "worst_over_tolerance": 4.5
+    }
+   ],
+   "n_out": 10,
+   "out_runs": [
+    {
+     "abs_pt": 11.02,
+     "dy": -11.02,
+     "size": 7.0,
+     "text": "INBOUND"
+    },
+    {
+     "abs_pt": 11.02,
+     "dy": -11.02,
+     "size": 7.0,
+     "text": "OUTBOUND"
+    },
+    {
+     "abs_pt": 10.91,
+     "dy": -10.91,
+     "size": 7.5,
+     "text": "Total headcount: 68 permanent, 112 contr"
+    },
+    {
+     "abs_pt": 10.68,
+     "dy": -10.68,
+     "size": 7.5,
+     "text": "Vacancies: 2 (Inbound supervisor, Transp"
+    },
+    {
+     "abs_pt": 10.14,
+     "dy": -10.14,
+     "size": 6.5,
+     "text": "P. NAIR"
+    },
+    {
+     "abs_pt": 10.14,
+     "dy": -10.14,
+     "size": 6.5,
+     "text": "S. BOSE"
+    },
+    {
+     "abs_pt": 10.14,
+     "dy": -10.14,
+     "size": 6.5,
+     "text": "T. RAO"
+    },
+    {
+     "abs_pt": 8.16,
+     "dy": -8.16,
+     "size": 5.5,
+     "text": "24 staff"
+    },
+    {
+     "abs_pt": 8.16,
+     "dy": -8.16,
+     "size": 5.5,
+     "text": "31 staff"
+    },
+    {
+     "abs_pt": 8.16,
+     "dy": -8.16,
+     "size": 5.5,
+     "text": "8 staff"
+    }
+   ]
+  },
+  "engine": "fcd536d1c5423b13",
+  "checks": "410325-1796608452"
+ }
 }

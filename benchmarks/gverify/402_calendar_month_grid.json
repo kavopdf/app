@@ -15,5 +15,26 @@
  ],
  "export": "402_calendar_month_grid.refused.pdf",
  "engine": "7937e17cfa17d32a",
- "checks": "410325-1796655423"
+ "checks": "410325-1796655423",
+ "superseded": {
+  "name": "402_calendar_month_grid",
+  "status": "ok",
+  "rc": 0,
+  "at": "2026-12-04T18:08:16",
+  "passed": 47,
+  "total": 47,
+  "failed": [],
+  "displacement": {
+   "med_dy": 0.7,
+   "worst_dy": 2.2,
+   "med_dx": 0.4,
+   "bad_pages": [],
+   "runs_matched": 46,
+   "pages": [],
+   "n_out": 0,
+   "out_runs": []
+  },
+  "engine": "ea8e0248e6d72c51",
+  "checks": "409363-1796406670"
+ }
 }

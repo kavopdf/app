@@ -15,5 +15,278 @@
  ],
  "export": "38_faux_bold_italic_synthesised.refused.pdf",
  "engine": "7937e17cfa17d32a",
- "checks": "410325-1796652055"
+ "checks": "410325-1796652055",
+ "superseded": {
+  "name": "38_faux_bold_italic_synthesised",
+  "status": "ok",
+  "rc": 1,
+  "at": "2026-12-07T02:17:09",
+  "passed": 38,
+  "total": 42,
+  "failed": [
+   "04_chars_missing",
+   "18_displacement",
+   "59_shape_anchor",
+   "60_text_column_right_edge"
+  ],
+  "displacement": {
+   "med_dy": -5.3,
+   "worst_dy": 6.3,
+   "med_dx": -0.6,
+   "bad_pages": [
+    0
+   ],
+   "runs_matched": 44,
+   "pages": [
+    {
+     "page": 1,
+     "runs": 44,
+     "n_out": 39,
+     "budget": 3,
+     "every_run_out": false,
+     "worst_pt": 6.26,
+     "worst_over_tolerance": 2.09
+    }
+   ],
+   "n_out": 39,
+   "out_runs": [
+    {
+     "abs_pt": 6.26,
+     "dy": -6.26,
+     "size": 10.0,
+     "text": "The mixes were prepared with a water to "
+    },
+    {
+     "abs_pt": 6.23,
+     "dy": -6.23,
+     "size": 10.0,
+     "text": "measured by the slump flow test, and all"
+    },
+    {
+     "abs_pt": 6.22,
+     "dy": -6.22,
+     "size": 9.0,
+     "text": "Note on this file: bold and italic on th"
+    },
+    {
+     "abs_pt": 6.2,
+     "dy": -6.2,
+     "size": 9.0,
+     "text": "The bold is a stroke drawn over the fill"
+    },
+    {
+     "abs_pt": 6.17,
+     "dy": -6.17,
+     "size": 9.0,
+     "text": "text matrix. A Word file that names a re"
+    },
+    {
+     "abs_pt": 6.07,
+     "dy": -6.07,
+     "size": 9.5,
+     "text": "Guide: Dr. H. S. Prakash"
+    },
+    {
+     "abs_pt": 6.07,
+     "dy": -6.07,
+     "size": 9.5,
+     "text": "Head of Department: Dr. S. Vedavathi"
+    },
+    {
+     "abs_pt": 6.05,
+     "dy": -6.05,
+     "size": 9.0,
+     "text": "M3"
+    },
+    {
+     "abs_pt": 6.05,
+     "dy": -6.05,
+     "size": 9.0,
+     "text": "420"
+    },
+    {
+     "abs_pt": 6.05,
+     "dy": -6.05,
+     "size": 9.0,
+     "text": "380"
+    },
+    {
+     "abs_pt": 6.05,
+     "dy": -6.05,
+     "size": 9.0,
+     "text": "380"
+    },
+    {
+     "abs_pt": 6.05,
+     "dy": -6.05,
+     "size": 9.0,
+     "text": "186"
+    },
+    {
+     "abs_pt": 6.05,
+     "dy": -6.05,
+     "size": 9.0,
+     "text": "43.8"
+    },
+    {
+     "abs_pt": 6.05,
+     "dy": -6.05,
+     "size": 9.0,
+     "text": "M4"
+    },
+    {
+     "abs_pt": 6.05,
+     "dy": -6.05,
+     "size": 9.0,
+     "text": "420"
+    },
+    {
+     "abs_pt": 6.05,
+     "dy": -6.05,
+     "size": 9.0,
+     "text": "570"
+    },
+    {
+     "abs_pt": 6.05,
+     "dy": -6.05,
+     "size": 9.0,
+     "text": "190"
+    },
+    {
+     "abs_pt": 6.05,
+     "dy": -6.05,
+     "size": 9.0,
+     "text": "186"
+    },
+    {
+     "abs_pt": 6.05,
+     "dy": -6.05,
+     "size": 9.0,
+     "text": "40.1"
+    },
+    {
+     "abs_pt": 5.86,
+     "dy": -5.86,
+     "size": 8.0,
+     "text": "SVIT Civil Engineering  \u2022  Project repor"
+    },
+    {
+     "abs_pt": 5.86,
+     "dy": -5.86,
+     "size": 8.0,
+     "text": "Page 1"
+    },
+    {
+     "abs_pt": 5.3,
+     "dy": -5.3,
+     "size": 9.0,
+     "text": "M2"
+    },
+    {
+     "abs_pt": 5.3,
+     "dy": -5.3,
+     "size": 9.0,
+     "text": "420"
+    },
+    {
+     "abs_pt": 5.3,
+     "dy": -5.3,
+     "size": 9.0,
+     "text": "190"
+    },
+    {
+     "abs_pt": 5.3,
+     "dy": -5.3,
+     "size": 9.0,
+     "text": "570"
+    },
+    {
+     "abs_pt": 5.3,
+     "dy": -5.3,
+     "size": 9.0,
+     "text": "186"
+    },
+    {
+     "abs_pt": 5.3,
+     "dy": -5.3,
+     "size": 9.0,
+     "text": "41.2"
+    },
+    {
+     "abs_pt": 4.7,
+     "dy": -4.7,
+     "size": 9.0,
+     "text": "Mix"
+    },
+    {
+     "abs_pt": 4.7,
+     "dy": -4.7,
+     "size": 9.0,
+     "text": "Cement"
+    },
+    {
+     "abs_pt": 4.7,
+     "dy": -4.7,
+     "size": 9.0,
+     "text": "Quarry dust"
+    },
+    {
+     "abs_pt": 4.7,
+     "dy": -4.7,
+     "size": 9.0,
+     "text": "Fine aggregate"
+    },
+    {
+     "abs_pt": 4.7,
+     "dy": -4.7,
+     "size": 9.0,
+     "text": "Water"
+    },
+    {
+     "abs_pt": 4.7,
+     "dy": -4.7,
+     "size": 9.0,
+     "text": "Strength (MPa)"
+    },
+    {
+     "abs_pt": 4.55,
+     "dy": -4.55,
+     "size": 9.0,
+     "text": "M1"
+    },
+    {
+     "abs_pt": 4.55,
+     "dy": -4.55,
+     "size": 9.0,
+     "text": "420"
+    },
+    {
+     "abs_pt": 4.55,
+     "dy": -4.55,
+     "size": 9.0,
+     "text": "0"
+    },
+    {
+     "abs_pt": 4.55,
+     "dy": -4.55,
+     "size": 9.0,
+     "text": "760"
+    },
+    {
+     "abs_pt": 4.55,
+     "dy": -4.55,
+     "size": 9.0,
+     "text": "186"
+    },
+    {
+     "abs_pt": 4.55,
+     "dy": -4.55,
+     "size": 9.0,
+     "text": "38.4"
+    }
+   ]
+  },
+  "engine": "fcd536d1c5423b13",
+  "checks": "410325-1796608452"
+ }
 }

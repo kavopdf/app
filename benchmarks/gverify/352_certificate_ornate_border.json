@@ -15,5 +15,31 @@
  ],
  "export": "352_certificate_ornate_border.refused.pdf",
  "engine": "7937e17cfa17d32a",
- "checks": "410325-1796655423"
+ "checks": "410325-1796655423",
+ "superseded": {
+  "name": "352_certificate_ornate_border",
+  "status": "ok",
+  "rc": 1,
+  "at": "2026-12-04T18:06:38",
+  "passed": 38,
+  "total": 42,
+  "failed": [
+   "04_chars_missing",
+   "13_text_colours",
+   "17_matched_runs",
+   "45_char_accuracy"
+  ],
+  "displacement": {
+   "med_dy": 1.8,
+   "worst_dy": 2.2,
+   "med_dx": -0.0,
+   "bad_pages": [],
+   "runs_matched": 12,
+   "pages": [],
+   "n_out": 0,
+   "out_runs": []
+  },
+  "engine": "ea8e0248e6d72c51",
+  "checks": "409363-1796406670"
+ }
 }

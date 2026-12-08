@@ -15,5 +15,281 @@
  ],
  "export": "320_balance_sheet_statutory.refused.pdf",
  "engine": "7937e17cfa17d32a",
- "checks": "410325-1796652055"
+ "checks": "410325-1796652055",
+ "superseded": {
+  "name": "320_balance_sheet_statutory",
+  "status": "ok",
+  "rc": 1,
+  "at": "2026-12-07T01:35:07",
+  "passed": 46,
+  "total": 47,
+  "failed": [
+   "18_displacement"
+  ],
+  "displacement": {
+   "med_dy": 7.2,
+   "worst_dy": 16.2,
+   "med_dx": -0.3,
+   "bad_pages": [
+    0
+   ],
+   "runs_matched": 73,
+   "pages": [
+    {
+     "page": 1,
+     "runs": 73,
+     "n_out": 54,
+     "budget": 4,
+     "every_run_out": false,
+     "worst_pt": 16.17,
+     "worst_over_tolerance": 6.6
+    }
+   ],
+   "n_out": 54,
+   "out_runs": [
+    {
+     "abs_pt": 16.17,
+     "dy": 16.17,
+     "size": 7.0,
+     "text": "Sd/-  CA R. Iyer, Partner (M.No. 214471)"
+    },
+    {
+     "abs_pt": 16.17,
+     "dy": 16.17,
+     "size": 7.0,
+     "text": "Sd/-  S. Mehta, Director (DIN 04471182)"
+    },
+    {
+     "abs_pt": 15.87,
+     "dy": 15.87,
+     "size": 7.5,
+     "text": "For R. Iyer & Associates, Chartered Acco"
+    },
+    {
+     "abs_pt": 15.87,
+     "dy": 15.87,
+     "size": 7.5,
+     "text": "For and on behalf of the Board"
+    },
+    {
+     "abs_pt": 15.62,
+     "dy": 15.62,
+     "size": 7.5,
+     "text": "As per our report of even date attached."
+    },
+    {
+     "abs_pt": 15.12,
+     "dy": 15.12,
+     "size": 7.5,
+     "text": "Total"
+    },
+    {
+     "abs_pt": 15.12,
+     "dy": 15.12,
+     "size": 7.5,
+     "text": "1,68,20,450"
+    },
+    {
+     "abs_pt": 14.62,
+     "dy": 14.62,
+     "size": 7.5,
+     "text": "Less: discounts and rebates"
+    },
+    {
+     "abs_pt": 14.62,
+     "dy": 14.62,
+     "size": 7.5,
+     "text": "(1,20,000)"
+    },
+    {
+     "abs_pt": 14.17,
+     "dy": 14.17,
+     "size": 8.0,
+     "text": "Notes to accounts (extract)"
+    },
+    {
+     "abs_pt": 14.12,
+     "dy": 14.12,
+     "size": 7.5,
+     "text": "Handling and value added services"
+    },
+    {
+     "abs_pt": 14.12,
+     "dy": 14.12,
+     "size": 7.5,
+     "text": "25,40,340"
+    },
+    {
+     "abs_pt": 13.62,
+     "dy": 13.62,
+     "size": 7.5,
+     "text": "Warehousing services"
+    },
+    {
+     "abs_pt": 13.62,
+     "dy": 13.62,
+     "size": 7.5,
+     "text": "1,42,80,110"
+    },
+    {
+     "abs_pt": 13.19,
+     "dy": 13.19,
+     "size": 7.5,
+     "text": "X. Earnings per equity share (Rs.)"
+    },
+    {
+     "abs_pt": 13.19,
+     "dy": 13.19,
+     "size": 7.5,
+     "text": "19"
+    },
+    {
+     "abs_pt": 13.19,
+     "dy": 13.19,
+     "size": 7.5,
+     "text": "304.87"
+    },
+    {
+     "abs_pt": 13.19,
+     "dy": 13.19,
+     "size": 7.5,
+     "text": "233.99"
+    },
+    {
+     "abs_pt": 13.12,
+     "dy": 13.12,
+     "size": 7.5,
+     "text": "Note 12 - Revenue from operations"
+    },
+    {
+     "abs_pt": 12.19,
+     "dy": 12.19,
+     "size": 7.5,
+     "text": "IX. Total comprehensive income"
+    },
+    {
+     "abs_pt": 12.19,
+     "dy": 12.19,
+     "size": 7.5,
+     "text": "30,48,715"
+    },
+    {
+     "abs_pt": 12.19,
+     "dy": 12.19,
+     "size": 7.5,
+     "text": "23,39,944"
+    },
+    {
+     "abs_pt": 11.19,
+     "dy": 11.19,
+     "size": 7.5,
+     "text": "VIII. Other comprehensive income"
+    },
+    {
+     "abs_pt": 11.19,
+     "dy": 11.19,
+     "size": 7.5,
+     "text": "-"
+    },
+    {
+     "abs_pt": 11.19,
+     "dy": 11.19,
+     "size": 7.5,
+     "text": "-"
+    },
+    {
+     "abs_pt": 10.19,
+     "dy": 10.19,
+     "size": 7.5,
+     "text": "VII. Profit for the year"
+    },
+    {
+     "abs_pt": 10.19,
+     "dy": 10.19,
+     "size": 7.5,
+     "text": "30,48,715"
+    },
+    {
+     "abs_pt": 10.19,
+     "dy": 10.19,
+     "size": 7.5,
+     "text": "23,39,944"
+    },
+    {
+     "abs_pt": 9.19,
+     "dy": 9.19,
+     "size": 7.5,
+     "text": "VI. Tax expense"
+    },
+    {
+     "abs_pt": 9.19,
+     "dy": 9.19,
+     "size": 7.5,
+     "text": "18"
+    },
+    {
+     "abs_pt": 9.19,
+     "dy": 9.19,
+     "size": 7.5,
+     "text": "10,26,145"
+    },
+    {
+     "abs_pt": 9.19,
+     "dy": 9.19,
+     "size": 7.5,
+     "text": "7,88,056"
+    },
+    {
+     "abs_pt": 8.19,
+     "dy": 8.19,
+     "size": 7.5,
+     "text": "V. Profit before tax"
+    },
+    {
+     "abs_pt": 8.19,
+     "dy": 8.19,
+     "size": 7.5,
+     "text": "40,74,860"
+    },
+    {
+     "abs_pt": 8.19,
+     "dy": 8.19,
+     "size": 7.5,
+     "text": "31,28,000"
+    },
+    {
+     "abs_pt": 7.19,
+     "dy": 7.19,
+     "size": 7.5,
+     "text": "   Total expenses"
+    },
+    {
+     "abs_pt": 7.19,
+     "dy": 7.19,
+     "size": 7.5,
+     "text": "1,31,57,890"
+    },
+    {
+     "abs_pt": 7.19,
+     "dy": 7.19,
+     "size": 7.5,
+     "text": "1,15,41,010"
+    },
+    {
+     "abs_pt": 6.19,
+     "dy": 6.19,
+     "size": 7.5,
+     "text": "   Other expenses"
+    },
+    {
+     "abs_pt": 6.19,
+     "dy": 6.19,
+     "size": 7.5,
+     "text": "17"
+    }
+   ]
+  },
+  "engine": "fcd536d1c5423b13",
+  "checks": "410325-1796605064"
+ }
 }

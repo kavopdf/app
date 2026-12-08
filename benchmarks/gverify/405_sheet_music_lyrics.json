@@ -15,5 +15,146 @@
  ],
  "export": "405_sheet_music_lyrics.refused.pdf",
  "engine": "7937e17cfa17d32a",
- "checks": "410325-1796652055"
+ "checks": "410325-1796652055",
+ "superseded": {
+  "name": "405_sheet_music_lyrics",
+  "status": "ok",
+  "rc": 1,
+  "at": "2026-12-07T02:17:45",
+  "passed": 38,
+  "total": 42,
+  "failed": [
+   "18_displacement",
+   "45_char_accuracy",
+   "46_text_crossing_rule",
+   "60_text_column_right_edge"
+  ],
+  "displacement": {
+   "med_dy": 2.3,
+   "worst_dy": 5.7,
+   "med_dx": -0.4,
+   "bad_pages": [
+    0
+   ],
+   "runs_matched": 37,
+   "pages": [
+    {
+     "page": 1,
+     "runs": 37,
+     "n_out": 17,
+     "budget": 2,
+     "every_run_out": false,
+     "worst_pt": 5.74,
+     "worst_over_tolerance": 2.52
+    }
+   ],
+   "n_out": 17,
+   "out_runs": [
+    {
+     "abs_pt": 5.74,
+     "dy": 5.74,
+     "size": 6.5,
+     "text": "(c) 2024 Meridian Music Publishing. All "
+    },
+    {
+     "abs_pt": 5.46,
+     "dy": 5.46,
+     "size": 7.0,
+     "text": "Tempo: 84 bpm, 4/4 | Key: C major | Dura"
+    },
+    {
+     "abs_pt": 5.35,
+     "dy": 5.35,
+     "size": 7.5,
+     "text": "Ev-ery pal-let"
+    },
+    {
+     "abs_pt": 5.35,
+     "dy": 5.35,
+     "size": 7.5,
+     "text": "count-ed, ev-"
+    },
+    {
+     "abs_pt": 5.35,
+     "dy": 5.35,
+     "size": 7.5,
+     "text": "ery cart-on"
+    },
+    {
+     "abs_pt": 5.35,
+     "dy": 5.35,
+     "size": 7.5,
+     "text": "sealed."
+    },
+    {
+     "abs_pt": 4.92,
+     "dy": 4.92,
+     "size": 24.0,
+     "text": "G"
+    },
+    {
+     "abs_pt": 3.97,
+     "dy": 3.97,
+     "size": 7.0,
+     "text": "C"
+    },
+    {
+     "abs_pt": 3.97,
+     "dy": 3.97,
+     "size": 7.0,
+     "text": "G"
+    },
+    {
+     "abs_pt": 3.97,
+     "dy": 3.97,
+     "size": 7.0,
+     "text": "Am"
+    },
+    {
+     "abs_pt": 3.97,
+     "dy": 3.97,
+     "size": 7.0,
+     "text": "F"
+    },
+    {
+     "abs_pt": 3.97,
+     "dy": 3.97,
+     "size": 7.0,
+     "text": "C"
+    },
+    {
+     "abs_pt": 3.97,
+     "dy": 3.97,
+     "size": 7.0,
+     "text": "G"
+    },
+    {
+     "abs_pt": 3.67,
+     "dy": 3.67,
+     "size": 7.5,
+     "text": "and the lights a-"
+    },
+    {
+     "abs_pt": 3.67,
+     "dy": 3.67,
+     "size": 7.5,
+     "text": "long the high-"
+    },
+    {
+     "abs_pt": 3.67,
+     "dy": 3.67,
+     "size": 7.5,
+     "text": "way know my"
+    },
+    {
+     "abs_pt": 3.67,
+     "dy": 3.67,
+     "size": 7.5,
+     "text": "name."
+    }
+   ]
+  },
+  "engine": "fcd536d1c5423b13",
+  "checks": "410325-1796608452"
+ }
 }
