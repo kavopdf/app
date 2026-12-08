@@ -67,6 +67,6 @@ pair that looks like a duplicate is the mechanism that survives a zombie.
 ## Written down
 
 BLOCKERS.md carries this pass: the shallow-clone blindness with the before-and-after measurement, the
-flat .docx column with the fixer's attempt count beside it, the unbeaten-claim decision and what would
+flat .docx column with the fixer's attempt count beside it, the live-claim decision and what would
 overturn it, and the missing cron tool with the exact calls.
 
