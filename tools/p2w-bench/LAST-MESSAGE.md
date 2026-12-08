@@ -1,8 +1,52 @@
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 01:18 → 01:51 IST · 32 min**
+**08 Dec 2026 · slot 06:05 → running IST · 1h 43m**
 
 > No change was kept this run. The numbers below say what was tried.
+
+## Headline
+
+**One patch in hand (the row rung), measured on the whole corpus and refused - 36 documents better and
+16 newly clean, but 15 worse. Reverted. Nothing landed; the diagnosis is committed as a finding.**
+
+| | |
+|---|---:|
+| Patches in hand | **1** - remove the row rung (`ROW_RUNG_MAX_ROWS = 10 -> 0`) |
+| Patches landed | **0** - the full-corpus check refused 15 documents worse |
+| Rows closed | **0** |
+| Attempts made | **1** - `regression:salary-slip-factory-wages`, now attempt **3/5** |
+| Rows skipped this run | **0** |
+| Pending rows remaining | **278** |
+| Documents moved (net, committed) | **0** |
+| Structure count (STRUCTURE-LAST.json) | **27** checks failing |
+| Regressions vs 15 Nov baseline (committed HEAD) | **61** - unchanged, nothing landed |
+| .docx became CLEAN this run | **0** (the experiment would have made **16** newly clean) |
+| .txt became CLEAN this run | **0** |
+| Run time | **1h 43m** |
+
+## The patch in hand and why it did not land
+
+Row 1 of `pending.py` is `regression:salary-slip-factory-wages`, share5 18.09 (15 Nov) -> 35.15 (HEAD).
+
+1. **The 15 Nov baseline reproduces exactly** on engine `ead0d0e` (share5 18.09, signature
+   content-loss, median line dy +1.0 pt against the source). The regression is real, not a measurement
+   artefact.
+2. **The one difference is the row rung.** HEAD declares each table row's `w:trHeight` at pitch-10 tw
+   (`ROW_RUNG_UNDER_TW`), i.e. 0.5 pt short per row, accumulating to -8.5 pt by the page foot in
+   LibreOffice. `ead0d0e` declared the pitch itself.
+3. **Removing the rung on the whole corpus (243/243, ConvertOne):** salary 35.15 -> **0.73**,
+   marksheet-university 27.14 -> 0.64, mobile-bill 20.22 -> 1.55, 41_coloured -> 0.00, 365_recipe ->
+   0.02, 56_table -> 0.00. **36 better, 16 newly clean, 0 clean lost** - but **15 worse**, worst
+   `itr-computation-with-slab-table` 17.16 -> 39.87, `71_invoice` 14.32 -> 25.27,
+   `table-inside-two-column-page` 30.72 -> 35.87.
+4. `regress.py` refuses any rise, so the blanket removal cannot land. The rung is a repair on those 15
+   (their engine-detected pitch is taller than the source's). The next attempt needs a per-row guard
+   that fires only where the detected pitch equals the source's - not a global constant.
+
+Committed: the finding `FINDINGS/ROW1-SALARY-RUNG-REMOVAL-35-TO-0-73-16DOC-SAMPLE-08DEC-fixer.md`
+(16-doc sample + full-corpus refutation) and attempt 3/5 in ATTEMPTS.json. Engine reverted to HEAD.
+
+
 
 ## Clean count
 
@@ -23,25 +67,28 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - .txt age: measured 6.5 h ago vs nothing re-measures it on a schedule; subagents: 1 deployed vs no FINDINGS filename carries regrA-03 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       18 clean of 128 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       0 clean of 53 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 8.8 h ago vs nothing re-measures it on a schedule |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **67** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **+14.13%** — mean 6.71 → 5.77 |
-| Regressions | **61** — price-list-2col-dense-right-aligned, salary-slip-factory-wages, 360_restaurant_menu |
+| Regressions | **61** (a rise over 0.05 on share5) — price-list-2col-dense-right-aligned, salary-slip-factory-wages, 360_restaurant_menu |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
 | **Fixed - Google, every applicable check** | **0** of the **53** re-measured on this engine - **0** of the 53 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 25 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **191** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **42** — improved, not fixed |
 | Classes solved | 0 of 28 clear — 28 class(es) still have an OPEN document |
-| The rotation says | `00_page_count` - the run chose `regression:price-list-2col-dense-right-aligned` by hand instead |
+| The rotation says | `00_page_count` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
 
-**The patch was built, measured on the whole corpus and refused — see "The patch in hand" below.**
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ### The run before this one said
 
+> **The patch was built, measured on the whole corpus and refused — see "The patch in hand" below.**
+>
+>
 >
 >
 > The largest regression construct in the repo was taken apart this run and came back one document short.
@@ -78,103 +125,17 @@
 > `pending.py`, 35.15) and 41_coloured_headings_white_bg (14.14) are identical under every build,
 > including deletion. And rows 3 and 4 now have their cause measured rather than attributed: at
 > `89263eab` they read 2.16 and 1.30, so `accfd263` alone is worth +11.98 and +12.54.
-
-
-
-**Row 1 of `pending.py` was worked. One patch was built, measured on the whole corpus, and refused by the
-gate. Nothing was kept. One finding was committed and pushed (`2856cbe14`).**
-
-## The short version
-
-| | |
-|:--|--:|
-| Patches in hand | **1** (`DocxWriter.lineMode()` default `exact` → `auto`) |
-| Patches landed | **0** — the gate refused it, 141 documents worse |
-| Findings committed | **1** (`FINDINGS/GOOGLE-IGNORES-EXACT-LINE-RULE-AND-THE-AUTO-BOX-COSTS-141-08DEC-fixer.md`) |
-| Rows closed | **0** — the pending queue still holds 279 rows |
-| Attempts made | **1** — `regression:salary-slip-factory-wages`, now 2/5 |
-| Rows skipped | **0** |
-| Rows remaining | **279** (unchanged) |
-| Documents moved | **0** (the auto arm moved 20 better / 141 worse, reverted) |
-| Documents clean in Google | **0** |
-| .docx became CLEAN this run | **0** |
-| .txt became CLEAN this run | **0** |
-| Structure count | **27 fail of 244 measured** (`STRUCTURE-LAST.json`) |
-
-## The patch in hand, and why it did not land
-
-`salary-slip-factory-wages` is row 1 (share5 18.09 → 35.15). Its Google verdict is
-`page_count_refused`: 2 pages where the source has 1, page 2 holding only the running-foot band.
-
-**The overflow is real at HEAD.** Ten documents whose store verdict is `page_count_refused` were
-converted on HEAD's own bytes, uploaded, converted to a Google Doc and exported: **10 of 10 render 2
-pages**. LibreOffice says 1 page for 42 of 43 of the same corpus. Google rewrites the engine's
-`w:line="10" w:lineRule="exact"` to `240 auto` — it does not implement `exact` — so every flow line is
-laid out a full line height tall while `fitPage` charged the hairline: ~1.1 pt a line, +108.48 pt over
-97 lines, against a foot band with 20.28 pt of headroom.
-
-The engine already ships the construct Google honours: `w:line="240" auto` with the remainder moved
-into `w:before` (`before' = before + line − 1.15 em`). Built as the default and re-measured:
-
-| document | Google pages, exact | Google pages, auto |
-|:--|--:|--:|
-| `salary-slip-factory-wages` | 2 | **1** |
-| `79_inr_indian_digit_grouping_table` | 2 | **1** |
-| `360_restaurant_menu` | 2 | 2 |
-| `table-with-no-header-row` | 2 | 2 |
-| `electricity-bill` | 2 | 2 |
-| `01_stamp_rotated_15deg_upright` | 2 | 2 |
-
-Two of six fit. Then the whole corpus was measured on the auto engine — 243 of 243 scored, engine
-`6d176324f45dd684` — against the committed `RANKING.csv`:
-
-| | documents |
-|:--|--:|
-| share5 **worse** | **141** |
-| share5 better | 20 |
-| unchanged | 82 |
-
-Worst: `product-catalogue-code-left-price-right` 0.47 → 94.79, `legal-pleading-us-01` 0.00 → 91.54.
-The transform is only preserving where the leading is ≥ 1.15 em; below that the subtraction floors at
-zero (`autoFloorHits`) and every line grows by ~1.5 pt. **A trade, not a fix.** Reverted;
-`DocxWriter.java` is byte-identical to HEAD. `regress.py --check` now passes on the unchanged tree.
-
-## Per-document share5 against `RANKING-BASELINE.csv` (15 Nov)
-
-243 rows compared, nothing changed by this run:
-
-| | documents |
-|:--|--:|
-| worse than the 15 Nov baseline at HEAD | **63** |
-| better than it | **72** |
-| unchanged | **108** |
-
-Worst five, unchanged this run: `price-list-2col-dense-right-aligned` +25.20,
-`salary-slip-factory-wages` +17.06, `360_restaurant_menu` +15.75,
-`41_coloured_headings_white_bg` +14.14, `365_recipe_card` +13.82.
-
-## What the run also fixed on the way
-
-`regress.py --check` was **red at HEAD for every run**, refusing on
-`322_mutual_fund_factsheet: w:before-any 91 now, the mark has 85`. That was not the engine: the
-measurement corpus must be `ConvertOne` output (one JVM per document), and a corpus built with
-`ConvertAll` carries layout state between documents in a shard — the mark's own 20:22 re-base says so.
-Rebuilt with `corpus-convert.py --ensure` (244 documents, 1.8 min) and the gate is **PASS** on the
-unchanged tree. Any future run that converts with `ConvertAll` will see the gate go red and mistake it
-for an engine regression.
-
-## What the next run should do with row 1
-
-Four of six documents still overflow at the auto construct, so the line box is one cause and not the
-whole one. Start from what is on page 2 of `360_restaurant_menu` and `electricity-bill` at auto, not
-from the ledger. Do not re-derive the 141/20/82 table: it is the falsifier for the whole line-box
-family.
+>
+>
+>
+> **Row 1 of `pending.py` was worked. One patch was built, measured on the whole corpus, and refused by the
+> gate. Nothing was kept. One finding was committed and pushed (`2856cbe14`).**
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **6.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -183,19 +144,18 @@ family.
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `regrA-03` | which engine commit regressed price-list-2col-dense- | 03:43 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 01:18 → 01:51 · 32 min |
+| Slot window | 06:05 → running · 1h 43m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 8 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 1 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 20 |
+| Longest silence | **91.5 min** — from 06:15:00, after `heartbeat before any claim: corpus-slice: 114 of 114 converted` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **96 min of 100 = 96%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -203,8 +163,9 @@ family.
 
 | Phase | Time | |
 |:--|--:|:--|
-| fix - diagnose and change the engine | **24 min** | `#####################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| build - compiling the engine | **7 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 31m** | `####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
