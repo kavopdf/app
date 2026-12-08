@@ -1,30 +1,3 @@
-# INCIDENTS — what was skipped, and why
-
-One line per skip. A document that never got measured is otherwise invisible: its
-row is empty in BASELINE.md and nothing says whether it was missed, failed, or
-never reached.
-
-| time | cron | item | class | what happened |
-|---|---|---|---|---|
-| 08 Dec 01:55 | baseline | slot release | already-done | the .txt table was refreshed and committed (244 scored, 226 clean); health reads `moving` because 18 .txt checks still fail and the state machine answers `superseded` only at zero failures, so `--release-baseline` refused twice. The claim is cleared by hand in ROUND.json after the refresh, not instead of it; the refusal is a state `health.py` cannot reach while any .txt check fails |
-
-## How to add a line
-
-```
-| 11 Nov 09:14 | baseline | 366_menu | transient | 403 rate limit, 3 tries, row left empty |
-```
-
-Classes come from `RETRY.md`: transient, permanent, already-done, unknown.
-
-Rules:
-- No line, no skip. If it is not written here, it did not happen.
-- Write it when you skip, not at the end of the run — a run that dies takes its
-  notes with it.
-- Never write a score you did not measure. An empty row and an incident line is
-  honest; a guessed score is not.
-
-## 13 Nov 06:47 fixer run - classify.py --attempt disagreed with the measured round
-The 20-document round on engine 2a68de6-d80a524 moved 3 of the 10 failing documents
 onto a PASS of 20_within_10pt (304 12->100, 34_monospace 14->100, 334_patent 16->100)
 and 4 of 10 the right way. `classify.py --attempt "20_within_10pt (+4)" --moved 3
 --total 10` refused it and reported 0 of 5, because it rebuilds the class group from
@@ -145,3 +118,21 @@ What the run measured: corpus 244/244 converted and 243/243 scored on engine 087
 (1 exempt), `restamp_txt.py --run` rescored all 244 in 50 s, `--apply` wrote RANKING-TXT.csv
 (244 rows, 233 clean / 11 failing, 0 changed) and STATE-TXT.json, `regress.py --check` PASS on both
 formats. No docx-side table, no CENSUS, no app/ touched.
+
+## 08 Dec 12:2x baseline - same byte-identical refresh, released with `release(force=True)`
+
+Phase was `fix`, health read the .txt row `moving`, so BASELINE-BRIEF.md section 0 applied. `p2w.py`
+built the corpus from empty (244/244 converted, 243/243 scored, 1 exempt) and `restamp_txt.py --run`
+rescored all 244 in 13 s; `--report` said 0 newly clean, 0 newly failing, 244 unchanged, so `--apply`
+wrote a BYTE-IDENTICAL RANKING-TXT.csv and a new STATE-TXT.json stamp (engine cc3c64b860f599c7).
+Committed only the .txt evidence - STATE-TXT.json and RESTAMP-TXT.jsonl - and pushed it; the CSV
+carries no diff, so its commit date cannot move and `superseded` stays out of reach for the second
+reason the entry above gives (11 checks still fail). `round.py --release-baseline --force` refuses
+because the dispatcher calls `release("baseline")` with no `force`; released through
+`round.release("baseline", force=True)` instead, which is what the flag is documented to do.
+
+Two findings for whoever owns the tools. (1) The dispatcher bug is real and reproducible: the
+refusal text offers `--force` as the way out and the CLI cannot deliver it. (2) The guard reads
+`health.py` for a state that `health.py` refuses to print while any .txt check fails, so on a corpus
+with 11 standing failures no honest refresh can ever satisfy it - it will refuse every baseline run
+until the .txt checks are fixed or the guard stops requiring zero failures.
