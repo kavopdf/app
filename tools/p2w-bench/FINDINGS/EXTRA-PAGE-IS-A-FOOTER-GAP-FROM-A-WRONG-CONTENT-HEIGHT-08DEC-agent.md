@@ -1914,3 +1914,38 @@ That is now checkable in one step and it is the last thing standing between the 
 That is a different conclusion from the one the gate's message suggests, and it is the one the numbers
 support: 23 of 34 page counts improve, no page count worsens, and the two extra shapes are 8 pt rules
 rather than duplicated content.
+
+## The source's own rules, and the two the flag adds do not match them
+
+```
+source page 1, thin wide rules (height < 12 pt, width > 50 pt): 3
+   x0= 42.5  x1=552.8  y=195.9   width 510.2
+   x0= 42.5  x1=552.8  y=667.9   width 510.2
+   x0=  0.0  x1=595.3  y=785.2   width 595.3
+
+the two the flag adds:  width 314.2  and  width 92.4
+```
+
+**Neither 314.2 nor 92.4 matches 510.2 or 595.3**, and their sum (406.6) is not 510.2 either. So the
+two shapes the flag adds are not the source's rules being restored and not a source rule split in
+two. They are shapes the exact build does not draw and the source does not contain at those widths.
+
+That means the flag is not correcting a missing rule and it is not duplicating one. It is emitting two
+shapes of its own on this document, and a spacing mode should not emit shapes at all.
+
+## Where this line ends, with everything measured
+
+```
+page count in Google   23 of 34 refused documents improve, 0 worse, 0 of 4 passing broken
+structure              2 shapes added on newsletter-3col-header-footer, widths 314.2 and 92.4 pt
+                       neither matches a source rule (510.2, 510.2, 595.3)
+verdict                the flag helps the class and adds content of its own; it cannot land
+```
+
+The one thing left to find is the branch that emits those two shapes when `LINE_MODE` is 2. It is not
+`spacing()`, which is called from four places and draws nothing. `newsletter-3col-header-footer` is the
+test case and the two widths are the fingerprint: 314.2 pt and 92.4 pt on an 8.05 pt tall anchor.
+
+That is a code question, not a measurement question, and it is where this file stops being useful.
+Everything it can establish from outside the writer has been established: the lever exists, it is worth
+23 of 34, and it is blocked by two shapes whose widths are recorded here.
