@@ -529,3 +529,6 @@
 {"at": "2026-12-07 21:10", "attempt": 20, "class": "18_displacement", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-08 00:21", "attempt": 1, "class": "360_restaurant_menu", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-08 16:54", "attempt": 1, "class": "00_page_count", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-08 17:46", "attempt": 1, "class": "35_four_typefaces_one_page", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-08 17:47", "attempt": 1, "class": "33_sans_nondefault_body", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-08 17:48", "attempt": 1, "class": "10_stamp_as_image", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}

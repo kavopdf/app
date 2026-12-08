@@ -1,4 +1,36 @@
 {
+ "00_page_count": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-08 16:54",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: revert the auto-page construct - it cost 92 documents, not zero"
+    },
+    "completed": 0,
+    "moved": 92,
+    "outcome": "kept",
+    "reason": "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FAC",
+    "total": 243
+   }
+  ],
+  "last": null,
+  "last_engine": "7fe79a039",
+  "last_moved": 92,
+  "last_moved_from": "proxy",
+  "last_total": 243,
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
+  "reasons": [
+   "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "04_chars_missing": {
   "attempts": 2,
   "first_seen": null,
@@ -358,6 +390,70 @@
   "attempts": 1,
   "last_attempt": "2026-12-07T06:40Z",
   "state": "open"
+ },
+ "33_sans_nondefault_body": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-08 17:47",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: revert the auto-page construct - it cost 92 documents, not zero"
+    },
+    "completed": null,
+    "moved": 1,
+    "outcome": "reverted",
+    "reason": "fill guard forced false, built: 10.73 -> 4.49, its 15 Nov baseline exactly. So 33863086's fill is this row's sole cause. Not a patch: fill-deleted is the known 43-improved/9-worse corpus table, refuse",
+    "total": 1
+   }
+  ],
+  "last": null,
+  "last_engine": "7fe79a039",
+  "last_moved": 1,
+  "last_moved_from": "proxy",
+  "last_total": 1,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "fill guard forced false, built: 10.73 -> 4.49, its 15 Nov baseline exactly. So 33863086's fill is this row's sole cause. Not a patch: fill-deleted is the known 43-improved/9-worse corpus table, refused.",
+  "reasons": [
+   "fill guard forced false, built: 10.73 -> 4.49, its 15 Nov baseline exactly. So 33863086's fill is this row's sole cause. Not a patch: fill-deleted is the known 43-improved/9-worse corpus table, refused."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
+ "35_four_typefaces_one_page": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-08 17:46",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: revert the auto-page construct - it cost 92 documents, not zero"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "attempt 4 of 5: cell-fill share bound 25%->20% moved no document; the doc's own cells carry deficits 60/74/80 tw - the whole load-bearing range of the construct. The rise is 33863086's fill, and with ",
+    "total": 1
+   }
+  ],
+  "last": null,
+  "last_engine": "7fe79a039",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 1,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "attempt 4 of 5: cell-fill share bound 25%->20% moved no document; the doc's own cells carry deficits 60/74/80 tw - the whole load-bearing range of the construct. The rise is 33863086's fill, and with the fill off the document returns to its 2.19 baseline exactly.",
+  "reasons": [
+   "attempt 4 of 5: cell-fill share bound 25%->20% moved no document; the doc's own cells carry deficits 60/74/80 tw - the whole load-bearing range of the construct. The rise is 33863086's fill, and with the fill off the document returns to its 2.19 baseline exactly."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
  },
  "360_restaurant_menu": {
   "attempts": 1,
@@ -965,12 +1061,12 @@
   "why": "reached 3 attempts without closing"
  },
  "regression:33_sans_nondefault_body": {
-  "attempts": 2,
-  "last_attempt": "2026-12-08T11:05Z",
+  "attempts": 3,
+  "last_attempt": "2026-12-08T11:54Z",
   "state": "open"
  },
  "regression:35_four_typefaces_one_page": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-08 15:42",
@@ -986,7 +1082,7 @@
     "reason": "cell fill's OUTER guard tightened from a quarter of the row to an eighth: 35 27.15 -> 9.53, 79 7.75 -> 2.12, but five documents rise - price-list 61.22 -> 74.55, 68_journal 9.60 -> 16.37, marksheet 10.71 -> 16.80, 370_offer_letter 7.63 -> 8.58, gst-invoice 1.12 -> 1.46. A trade, refused."
    }
   ],
-  "last_attempt": "2026-12-08T11:05Z",
+  "last_attempt": "2026-12-08T11:53Z",
   "state": "open"
  },
  "regression:360_restaurant_menu": {

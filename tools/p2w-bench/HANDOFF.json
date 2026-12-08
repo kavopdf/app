@@ -379,10 +379,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "14:50",
-   "text": "agent landed: txt-gate / B -> (no file)"
-  },
-  {
    "at": "14:52",
    "text": "attempt 1 on 18_displacement -> lead"
   },
@@ -617,6 +613,10 @@
   {
    "at": "17:48",
    "text": "attempt 1 on 33_sans_nondefault_body -> reverted (1/1 moved)"
+  },
+  {
+   "at": "17:48",
+   "text": "attempt 1 on 10_stamp_as_image -> reverted (1/1 moved)"
   }
  ],
  "plan": "",
