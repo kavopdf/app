@@ -58,5 +58,6 @@ The first row is the class to take: `18\_displacement`, 45 documents in Google a
 
 ## What is next
 
-Stage is `classify`: classify 54 failing documents - the table is older than the results. That is the
-next run's stage, not this one's.
+Stage is `classify`: classify 54 failing documents - the table is older than the results. The
+deliverable of that stage is the capability table, and it is written and committed above. This run
+stops here.
