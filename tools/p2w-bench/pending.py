@@ -36,6 +36,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 HANDOFF  = os.path.join(HERE, "HANDOFF.json")
 ATTEMPTS = os.path.join(HERE, "ATTEMPTS.json")
+GATE_SNAP = os.path.join(HERE, "GATE-SNAPSHOT.json")
 BLOCKERS = os.path.join(HERE, "BLOCKERS.md")
 RATCHET_GOOGLE = os.path.join(HERE, "RATCHET-GOOGLE.json")
 FINDINGS = os.path.join(HERE, "FINDINGS")
@@ -129,6 +130,46 @@ def _limit_for(it):
         return _mod.limit_for("%s:%s" % (it["kind"], it["who"]))
     except Exception:
         return None
+
+
+def _gate_first(items):
+    """Gate rows first, everything else in the order it already had.
+
+    THE ROW THE RUN IS TOLD TO TAKE MUST BE A ROW IT MAY ATTEMPT. skip.py --attempt refuses an id
+    outside the gate, and this list printed salary-slip first - not in the gate - so "take the
+    queue's first row" pointed at a row that would be refused. Measured 08 Dec: 3 of the first 10
+    rows were gate rows, and 62 of the 63 gate rows had never been attempted.
+
+    READ THE SNAPSHOT FILE, NOT snapshot.status(): that function shells out to `pending.py --json`
+    to learn the queue, so calling it from here is this file spawning itself - measured 08 Dec, the
+    first version of this fix turned a 16-second run into a 290-second timeout.
+
+    The matching rule is the snapshot's own: a frozen id counts as open when the whole id is in the
+    queue, or when its document is (the page-count defect re-keys rows from regression:<doc> to
+    page-count:<doc>, and the document is the same work under a new name).
+    """
+    try:
+        d = _load(GATE_SNAP, {})
+    except Exception:
+        return items
+    frozen = list((d or {}).get("ids") or [])
+    if not frozen:
+        return items
+    have = {("%s:%s" % (it.get("kind"), it.get("who"))): it for it in items}
+    by_who = {}
+    for i in have:
+        by_who.setdefault(i.split(":", 1)[1], []).append(i)
+    open_ids = set()
+    for f in frozen:
+        if f in have:
+            open_ids.add(f)
+        else:
+            c = by_who.get(f.split(":", 1)[1]) or []
+            if c:
+                open_ids.add(c[0])
+    if not open_ids:
+        return items
+    return sorted(items, key=lambda it: 0 if ("%s:%s" % (it.get("kind"), it.get("who"))) in open_ids else 1)
 
 
 def _skipped_ids():
@@ -1388,6 +1429,11 @@ def main(argv):
         # text path dropped a skipped row (96 -> 95) and this path still printed 111 items with the
         # skipped document in it.
         _jitems, _n_skip = _apply_skip(items)
+        _jitems = _gate_first(_jitems)
+        # THE MACHINE READER GETS THE SAME ORDER AS THE HUMAN ONE - gate rows first.
+        #
+        # classpick.py reads this path, and skip.py --attempt now refuses an id outside the gate. If this
+        # list put a non-gate row first, the picker would hand the run a row its own recorder rejects.
         # AND THE SAME SUBTRACTION THE HUMAN PATH MAKES, OR THE TWO READERS DISAGREE.
         # The text path prints len(items) - len(proxy) and calls that the work. This path printed
         # every item, so on 06 Dec it said 104 while the text said 89 - and classpick.py, which
@@ -1435,6 +1481,16 @@ def main(argv):
 
     # A SKIPPED ROW IS NOT WORK. Applied here so every path below sees the same list.
     items, _n_skipped = _apply_skip(items)
+    items = _gate_first(items)
+    
+    # THE ROW THE RUN IS TOLD TO TAKE MUST BE A ROW IT MAY ATTEMPT.
+    #
+    # skip.py --attempt now refuses an id outside the gate, and this list printed salary-slip first -
+    # not in the gate - so "take the queue's first row" pointed at a row that would be refused. Two
+    # tools, one queue, two orders. Measured 08 Dec: only 3 of the first 10 rows were gate rows.
+    #
+    # So gate rows come first, and the rest keep the order they already had: a stable sort on one
+    # bit, so nothing else about the list moves.
 
     if not items:
         print("NOTHING PENDING - a new class may be taken.")
