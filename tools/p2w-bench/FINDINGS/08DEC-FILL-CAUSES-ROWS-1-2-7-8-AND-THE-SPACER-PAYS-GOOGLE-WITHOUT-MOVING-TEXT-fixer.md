@@ -109,3 +109,36 @@ single-line path (`yOf(t, r, c)`).
    fill off. It is untouched work.
 
 Engine reverted. `regress.py --check` on the reverted tree is the state this finding leaves.
+
+## 4. The nine are not a row defect at all - they carry a cumulative vertical drift the fill cancels by accident
+
+Built with the fill off and rendered, then compared line by line against the source PDF (every text
+span matched by its string, `dy` = output top minus source top, positive = drawn low):
+
+| document | first line `dy` | median `dy` | what the fill does there |
+|:--|--:|--:|:--|
+| `326_itr_computation` | -0.50 | **-4.02** | moves cells DOWN 2.7 pt - cancels part of the drift |
+| `68_journal_wide_table_spanning` | +1.05 | **-3.09** | same |
+| `362_price_list_dense` | -0.44 | **+0.01** | moves cells down 1.6 pt - pure damage (0.03 -> 5.29) |
+| `35_four_typefaces_one_page` | +1.30 | ~0 in the table | pure damage (2.19 -> 9.10) |
+
+The page TOP is right on both of the documents the fill helps (-0.50 and +1.05 pt) and the error
+grows to -4.02 and -3.09 pt by the foot of the page. That is a **cumulative upward compression of
+the whole page** - roughly a 0.6 % line-pitch deficit - not a table row that was written short. The
+fill's downward move inside the table happens to cancel a few points of it, which is why deleting
+the fill looks like a regression on exactly those documents.
+
+So the fill is a band-aid on the drift class, and the drift class is `18_displacement`, which is
+**skipped at 3 attempts**. That is the real blocker: fix the drift and the fill can be deleted
+outright, which is 43 documents improved and 0 worse, instead of 43 improved and 9 worse.
+
+## What the next run should do
+
+1. Do not spend another attempt on the fill. Three independent refutations, and now the reason: the
+   nine are drift, not the row.
+2. The drift is the target. `326_itr_computation` and `68_journal_wide_table_spanning` are the two
+   cheapest probes for it - one page each, -4.02 and -3.09 pt at the foot, +0.01 at the top, so the
+   error is a per-line pitch and it is measurable without any Google round trip.
+3. `tools/p2w-bench/spacer-probe.py` is the construct that lands once the drift is gone. It is
+   committed so the next run does not have to re-derive it: measured 2.22 on this document against
+   a 2.19 baseline, with the text left where the page drew it.

@@ -3200,3 +3200,4 @@
 {"t": 1796730328.9648328, "ist": "17:15:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796730794.8313785, "ist": "17:23:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796730806.2202594, "ist": "17:23:26", "ev": "beat", "d": "relay: attempt 4 on row 1 refuted, finding written, committing"}
+{"t": 1796730837.865858, "ist": "17:23:57", "ev": "beat", "d": "pending.py: reading the pending gate"}

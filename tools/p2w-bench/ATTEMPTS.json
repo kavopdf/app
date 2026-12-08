@@ -997,8 +997,8 @@
   "why": "reached 3 attempts without closing"
  },
  "regression:33_sans_nondefault_body": {
-  "attempts": 2,
-  "last_attempt": "2026-12-08T11:05Z",
+  "attempts": 3,
+  "last_attempt": "2026-12-08T11:54Z",
   "state": "open"
  },
  "regression:35_four_typefaces_one_page": {

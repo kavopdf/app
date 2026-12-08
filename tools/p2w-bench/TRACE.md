@@ -6,8 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 05 Dec 22:23 | fixer | build-engine | engine built in 43s |
-| 05 Dec 22:28 | fixer | build-engine | started |
 | 05 Dec 22:28 | fixer | build-engine | engine built in 40s |
 | 05 Dec 22:29 | fixer | build-engine | started |
 | 05 Dec 22:30 | fixer | build-engine | engine built in 53s |
@@ -406,3 +404,5 @@
 | 08 Dec 17:22 | fixer | build-engine | engine built in 7s |
 | 08 Dec 17:23 | fixer | build-engine | started |
 | 08 Dec 17:23 | fixer | build-engine | engine built in 7s |
+| 08 Dec 17:24 | fixer | build-engine | started |
+| 08 Dec 17:24 | fixer | build-engine | engine built in 7s |
