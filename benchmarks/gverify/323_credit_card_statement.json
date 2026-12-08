@@ -2,7 +2,7 @@
  "name": "323_credit_card_statement",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-08T12:09:17",
+ "at": "2026-12-08T14:11:49",
  "passed": 36,
  "total": 47,
  "failed": [
@@ -46,50 +46,50 @@
     "text": "Food"
    },
    {
-    "abs_pt": 192.26,
-    "dy": 192.26,
+    "abs_pt": 189.61,
+    "dy": 189.61,
     "size": 7.5,
     "text": "Closing points"
    },
    {
-    "abs_pt": 192.26,
-    "dy": 192.26,
+    "abs_pt": 189.61,
+    "dy": 189.61,
     "size": 7.5,
     "text": "1,158"
    },
    {
-    "abs_pt": 187.54,
-    "dy": 187.54,
+    "abs_pt": 184.89,
+    "dy": 184.89,
     "size": 7.5,
     "text": "Redeemed"
    },
    {
-    "abs_pt": 187.54,
-    "dy": 187.54,
+    "abs_pt": 184.89,
+    "dy": 184.89,
     "size": 7.5,
     "text": "(500)"
    },
    {
-    "abs_pt": 182.83,
-    "dy": 182.83,
+    "abs_pt": 180.18,
+    "dy": 180.18,
     "size": 7.5,
     "text": "Earned this cycle"
    },
    {
-    "abs_pt": 182.83,
-    "dy": 182.83,
+    "abs_pt": 180.18,
+    "dy": 180.18,
     "size": 7.5,
     "text": "418"
    },
    {
-    "abs_pt": 176.11,
-    "dy": 176.11,
+    "abs_pt": 173.46,
+    "dy": 173.46,
     "size": 7.5,
     "text": "Opening points"
    },
    {
-    "abs_pt": 176.11,
-    "dy": 176.11,
+    "abs_pt": 173.46,
+    "dy": 173.46,
     "size": 7.5,
     "text": "1,240"
    },
@@ -281,6 +281,6 @@
    }
   ]
  },
- "engine": "2f7bfc8ebb567e73",
- "checks": "410325-1796730979"
+ "engine": "2603b0b2b3f1faaa",
+ "checks": "410325-1796738032"
 }

@@ -2,7 +2,7 @@
  "name": "hand-note-ruled-01",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-08T12:59:00",
+ "at": "2026-12-08T14:12:47",
  "passed": 38,
  "total": 41,
  "failed": [
@@ -20,6 +20,6 @@
   "n_out": 0,
   "out_runs": []
  },
- "engine": "2f7bfc8ebb567e73",
- "checks": "410325-1796734328"
+ "engine": "2603b0b2b3f1faaa",
+ "checks": "410325-1796738032"
 }

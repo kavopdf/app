@@ -2,7 +2,7 @@
  "name": "script-gujarati-04",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-08T12:59:51",
+ "at": "2026-12-08T14:13:38",
  "passed": 38,
  "total": 47,
  "failed": [
@@ -18,7 +18,7 @@
  ],
  "displacement": {
   "med_dy": 120.1,
-  "worst_dy": 484.1,
+  "worst_dy": 480.8,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -31,63 +31,63 @@
     "n_out": 60,
     "budget": 3,
     "every_run_out": true,
-    "worst_pt": 484.06,
-    "worst_over_tolerance": 138.3
+    "worst_pt": 480.81,
+    "worst_over_tolerance": 137.37
    }
   ],
   "n_out": 60,
   "out_runs": [
    {
-    "abs_pt": 484.06,
-    "dy": 484.06,
+    "abs_pt": 480.81,
+    "dy": 480.81,
     "size": 10.0,
     "text": ": "
    },
    {
-    "abs_pt": 195.35,
-    "dy": 195.35,
+    "abs_pt": 192.1,
+    "dy": 192.1,
     "size": 11.0,
     "text": "\u0aae\u0abe\u0ab2 \u0aae\u0ab3\u0acd\u0aaf\u0abe\u0aa8\u0ac0 \u0a96\u0abe\u0aa4\u0ab0\u0ac0 \u0aa5\u0a88 \u0a9b\u0ac7"
    },
    {
-    "abs_pt": 195.35,
-    "dy": 195.35,
+    "abs_pt": 192.1,
+    "dy": 192.1,
     "size": 9.0,
     "text": ". "
    },
    {
-    "abs_pt": 195.35,
-    "dy": 195.35,
+    "abs_pt": 192.1,
+    "dy": 192.1,
     "size": 11.0,
     "text": "\u0aac\u0abf\u0ab2\u0aa8\u0ac0 \u0aa8\u0a95\u0ab2 \u0a97\u0acd\u0ab0\u0abe\u0ab9\u0a95\u0aa8\u0ac7 \u0a86\u0aaa\u0ab5\u0abe\u0aae\u0abe\u0a82 \u0a86\u0ab5\u0ac0 \u0a9b\u0ac7"
    },
    {
-    "abs_pt": 195.35,
-    "dy": 195.35,
+    "abs_pt": 192.1,
+    "dy": 192.1,
     "size": 9.0,
     "text": "."
    },
    {
-    "abs_pt": 181.66,
-    "dy": 181.66,
+    "abs_pt": 178.41,
+    "dy": 178.41,
     "size": 11.0,
     "text": "\u0ab6\u0aac\u0acd\u0aa6\u0acb\u0aae\u0abe\u0a82"
    },
    {
-    "abs_pt": 171.22,
-    "dy": 171.22,
+    "abs_pt": 167.97,
+    "dy": 167.97,
     "size": 10.0,
     "text": "\u20b9 2,803.50"
    },
    {
-    "abs_pt": 171.21,
-    "dy": 171.21,
+    "abs_pt": 167.96,
+    "dy": 167.96,
     "size": 11.0,
     "text": "\u0a9a\u0ac2\u0a95\u0ab5\u0ab5\u0abe\u0aa8\u0ac0 \u0ab0\u0a95\u0aae"
    },
    {
-    "abs_pt": 167.57,
-    "dy": 167.57,
+    "abs_pt": 163.42,
+    "dy": 163.42,
     "size": 10.0,
     "text": "\u20b9 133.50"
    },
@@ -279,6 +279,6 @@
    }
   ]
  },
- "engine": "2f7bfc8ebb567e73",
- "checks": "410325-1796734328"
+ "engine": "2603b0b2b3f1faaa",
+ "checks": "410325-1796738032"
 }

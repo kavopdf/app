@@ -2,7 +2,7 @@
  "name": "364_event_ticket",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-08T12:09:38",
+ "at": "2026-12-08T14:11:56",
  "passed": 37,
  "total": 42,
  "failed": [
@@ -13,8 +13,8 @@
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 89.9,
-  "worst_dy": 250.7,
+  "med_dy": 85.9,
+  "worst_dy": 242.8,
   "med_dx": -0.6,
   "bad_pages": [
    0
@@ -27,93 +27,93 @@
     "n_out": 20,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 250.72,
-    "worst_over_tolerance": 84.28
+    "worst_pt": 242.77,
+    "worst_over_tolerance": 81.6
    }
   ],
   "n_out": 20,
   "out_runs": [
    {
-    "abs_pt": 250.72,
-    "dy": 250.72,
+    "abs_pt": 242.77,
+    "dy": 242.77,
     "size": 8.5,
     "text": "WS24-4471-0082"
    },
    {
-    "abs_pt": 153.13,
-    "dy": 153.13,
+    "abs_pt": 145.18,
+    "dy": 145.18,
     "size": 6.5,
     "text": "Carry a photo ID. Children below 12 not "
    },
    {
-    "abs_pt": 145.68,
-    "dy": 145.68,
+    "abs_pt": 137.73,
+    "dy": 137.73,
     "size": 6.5,
     "text": "Terms: entry subject to security screeni"
    },
    {
-    "abs_pt": 138.02,
-    "dy": 138.02,
+    "abs_pt": 130.07,
+    "dy": 130.07,
     "size": 7.5,
     "text": "ANANYA RAO | DELEGATE | 12-14 SEP 2024"
    },
    {
-    "abs_pt": 116.79,
-    "dy": 116.79,
+    "abs_pt": 108.84,
+    "dy": 108.84,
     "size": 7.0,
     "text": "TEAR-OFF STUB"
    },
    {
-    "abs_pt": 111.02,
-    "dy": 111.02,
+    "abs_pt": 103.07,
+    "dy": 103.07,
     "size": 8.5,
     "text": "HALL 3 / GA"
    },
    {
-    "abs_pt": 100.95,
-    "dy": 100.95,
+    "abs_pt": 95.55,
+    "dy": 95.55,
     "size": 7.0,
     "text": "TICKET NO."
    },
    {
-    "abs_pt": 100.95,
-    "dy": 100.95,
+    "abs_pt": 95.55,
+    "dy": 95.55,
     "size": 7.0,
     "text": "SEAT / ZONE"
    },
    {
-    "abs_pt": 96.63,
-    "dy": 96.63,
+    "abs_pt": 91.23,
+    "dy": 91.23,
     "size": 8.5,
     "text": "ANANYA RAO"
    },
    {
-    "abs_pt": 96.63,
-    "dy": 96.63,
+    "abs_pt": 91.23,
+    "dy": 91.23,
     "size": 8.5,
     "text": "DELEGATE - 2 DAY"
    },
    {
-    "abs_pt": 83.22,
-    "dy": 83.22,
+    "abs_pt": 80.52,
+    "dy": 80.52,
     "size": 7.0,
     "text": "ATTENDEE"
    },
    {
-    "abs_pt": 83.22,
-    "dy": 83.22,
+    "abs_pt": 80.52,
+    "dy": 80.52,
     "size": 7.0,
     "text": "CATEGORY"
    },
    {
-    "abs_pt": 78.9,
-    "dy": 78.9,
+    "abs_pt": 76.2,
+    "dy": 76.2,
     "size": 8.5,
     "text": "12-14 September 2024, 09:30 hrs"
    },
    {
-    "abs_pt": 78.9,
-    "dy": 78.9,
+    "abs_pt": 76.2,
+    "dy": 76.2,
     "size": 8.5,
     "text": "BIEC, Bengaluru"
    },
@@ -142,19 +142,19 @@
     "text": "WAREHOUSE SUMMIT 2024"
    },
    {
+    "abs_pt": 18.93,
+    "dy": -18.93,
+    "size": 11.0,
+    "text": "WS24-4471-0082"
+   },
+   {
     "abs_pt": 13.03,
     "dy": 13.03,
     "size": 10.0,
     "text": "MERIDIAN LIVE - WAREHOUSE SUMMIT 2024"
-   },
-   {
-    "abs_pt": 10.98,
-    "dy": -10.98,
-    "size": 11.0,
-    "text": "WS24-4471-0082"
    }
   ]
  },
- "engine": "2f7bfc8ebb567e73",
- "checks": "410325-1796730979"
+ "engine": "2603b0b2b3f1faaa",
+ "checks": "410325-1796738032"
 }
