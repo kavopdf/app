@@ -16,7 +16,7 @@ outlier pixel dominates it.
 | content-loss | content-missing-nothing-in-its-place | 6 | 0 |
 | mixed | content-partly-lost-and-displaced | 9 | 2 |
 | mixed | content-partly-lost | 4 | 0 |
-| displacement | content-present-partly-displaced | 36 | 14 |
+| displacement | content-present-partly-displaced | 34 | 16 |
 | displacement | content-present-wholly-displaced | 25 | 19 |
 | clean | single-element-far-out | 3 | 0 |
 | clean | none | 0 | 106 |
@@ -117,13 +117,13 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 80 | `landscape-page-inside-portrait-document` | content-present-partly-displaced | 1.02 | 14.40 | 2 | OPEN | - |
 | 81 | `06_rect_paid_stamp_red_transparent` | content-present-wholly-displaced | 0.00 | 1.92 | 1 | FIXED | no defect |
 | 82 | `academic-paper-ieee-2col-abstract` | content-present-partly-displaced | 5.92 | 17.28 | 2 | OPEN | - |
-| 83 | `311_fir_police_form` | content-present-partly-displaced | 5.59 | 3.84 | 1 | OPEN | - |
+| 83 | `311_fir_police_form` | content-present-partly-displaced | 0.00 | 2.40 | 1 | FIXED | no defect |
 | 84 | `table-of-contents-dot-leaders` | content-present-partly-displaced | 4.97 | 26.40 | 1 | OPEN | - |
 | 85 | `330_cad_drawing_sheet` | content-present-partly-displaced | 7.63 | 14.88 | 1 | OPEN | - |
 | 86 | `10_stamp_as_image` | content-present-partly-displaced | 5.90 | 3.36 | 1 | OPEN | - |
 | 87 | `56_table_indented_from_margin` | content-present-wholly-displaced | 7.82 | 4.80 | 1 | OPEN | - |
 | 88 | `02_stamp_rotated_15deg_upleft` | content-present-partly-displaced | 0.00 | 2.88 | 1 | FIXED | no defect |
-| 89 | `404_sudoku_grid` | content-present-partly-displaced | 3.63 | 3.36 | 1 | OPEN | - |
+| 89 | `404_sudoku_grid` | content-present-partly-displaced | 0.27 | 3.36 | 1 | FIXED | no defect |
 | 90 | `59_landscape_mixed_portrait` | content-present-partly-displaced | 0.01 | 2.88 | 2 | FIXED | no defect |
 | 91 | `390_wide_data_appendix` | content-present-partly-displaced | 0.03 | 3.36 | 1 | FIXED | no defect |
 | 92 | `delivery-challan` | content-present-partly-displaced | 3.20 | 12.96 | 1 | OPEN | - |
@@ -167,7 +167,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 130 | `317_rti_response` | none | 0.65 | 15.84 | 1 | FIXED | no defect |
 | 131 | `question-paper-marks-right-margin` | none | 0.62 | 14.88 | 1 | FIXED | no defect |
 | 132 | `37_font_not_embedded_substitution` | none | 0.58 | 14.40 | 1 | FIXED | no defect |
-| 133 | `300_prescription_rx` | none | 0.35 | 21.60 | 1 | FIXED | no defect |
+| 133 | `300_prescription_rx` | none | 0.06 | 21.60 | 1 | FIXED | no defect |
 | 134 | `product-catalogue-code-left-price-right` | none | 0.47 | 3.84 | 1 | FIXED | no defect |
 | 135 | `newspaper-2col-fullwidth-headline` | none | 0.42 | 12.00 | 1 | FIXED | no defect |
 | 136 | `403_crossword_puzzle` | none | 0.01 | 3.84 | 1 | FIXED | no defect |
@@ -177,7 +177,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 140 | `newsletter-3col-header-footer` | none | 0.05 | 4.80 | 1 | FIXED | no defect |
 | 141 | `316_contract_with_schedules` | none | 0.26 | 7.20 | 1 | FIXED | no defect |
 | 142 | `343_air_waybill` | none | 0.23 | 15.36 | 1 | FIXED | no defect |
-| 143 | `372_timesheet_grid` | none | 0.22 | 3.36 | 1 | FIXED | no defect |
+| 143 | `372_timesheet_grid` | none | 0.00 | 0.96 | 1 | FIXED | no defect |
 | 144 | `admission-form-labels-left-boxes-right` | none | 0.21 | 4.32 | 1 | FIXED | no defect |
 | 145 | `05_round_company_seal_curved_text` | none | 0.19 | 5.28 | 1 | FIXED | no defect |
 | 146 | `boq-horizontal-rules-only` | none | 0.13 | 8.64 | 1 | FIXED | no defect |
@@ -217,7 +217,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 180 | `334_patent_document` | none | 0.00 | 1.92 | 1 | FIXED | no defect |
 | 181 | `335_msds_safety_data_sheet` | none | 0.00 | 2.88 | 1 | FIXED | no defect |
 | 182 | `341_shipping_manifest` | none | 0.00 | 2.40 | 1 | FIXED | no defect |
-| 183 | `342_packing_list` | none | 0.00 | 2.88 | 1 | FIXED | no defect |
+| 183 | `342_packing_list` | none | 0.00 | 3.36 | 1 | FIXED | no defect |
 | 184 | `353_admit_card` | none | 0.00 | 2.88 | 1 | FIXED | no defect |
 | 185 | `361_product_catalogue_grid` | none | 0.00 | 0.00 | 1 | FIXED | no defect |
 | 186 | `371_experience_certificate` | none | 0.00 | 1.92 | 1 | FIXED | no defect |
@@ -271,7 +271,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 234 | `scan-receipt-07` | content-partly-lost-and-displaced | 20.00 | 10.08 | - | OPEN | - |
 | 235 | `scan-tilted-08` | none | 0.17 | 28.80 | - | FIXED | no defect |
 | 236 | `script-bengali-02` | content-present-wholly-displaced | 2.84 | 24.48 | - | OPEN | - |
-| 237 | `script-devanagari-heavy-08` | content-present-partly-displaced | 1.70 | 21.12 | - | OPEN | - |
+| 237 | `script-devanagari-heavy-08` | content-present-partly-displaced | 1.69 | 21.12 | - | OPEN | - |
 | 238 | `script-gujarati-04` | none | 0.01 | 2.88 | - | FIXED | no defect |
 | 239 | `script-kannada-05` | single-element-far-out | 5.23 | 31.68 | - | OPEN | - |
 | 240 | `script-malayalam-06` | content-present-wholly-displaced | 6.54 | 29.76 | - | OPEN | - |

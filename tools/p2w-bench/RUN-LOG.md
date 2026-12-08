@@ -1,4 +1,3 @@
-| 04 Dec 10:54 | fixer | slot claimed - fixer running |
 | 04 Dec 11:32 | fixer | attempt 18_displacement -> partial (1/? moved) |
 | 04 Dec 12:18 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 04 Dec 12:24 | fixer | attempt 46_text_crossing_rule -> lead (0/? moved) |
@@ -198,3 +197,4 @@
 | 09 Dec 03:34 | fixer | attempt t16_columns -> kept (3/3 moved) |
 | 09 Dec 03:38 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 09 Dec 02:56 | fixer | slot claimed - fixer running |
+| 09 Dec 04:30 | fixer | attempt 18_displacement -> kept (3/244 moved) |
