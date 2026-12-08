@@ -1392,3 +1392,48 @@ anchored ones. The corpus has both. So the next run should:
    a document that is correct now must not move. That is the regression risk and it is larger than
    the gain if it is not checked first.
 3. Only then decide the default. This file has measured the gain; it has not measured the risk.
+
+## The regression risk, measured: 4 of 4 documents that already pass do not move
+
+The previous section named the risk before the gain could be trusted: `auto` changes every
+paragraph's spacing, so a document that is correct today must not move. Built four documents that
+currently render one page - `410_form_xobject_reused`, `413_tagged_pdf_actualtext`,
+`415_inline_images`, `335_msds_safety_data_sheet` - with `-Dp2w.lineRule=auto` and round-tripped
+all four through Google:
+
+```
+document                        source   AUTO
+410_form_xobject_reused            1       1     OK
+413_tagged_pdf_actualtext          1       1     OK
+415_inline_images                  1       1     OK
+335_msds_safety_data_sheet         1       1     OK
+
+no regression: 4 of 4
+```
+
+So the ledger for `-Dp2w.lineRule=auto` on the 14 documents measured in Google:
+
+```
+refused documents fixed     8 of 10    (two anchored documents resist)
+passing documents broken    0 of 4
+```
+
+That is the first lever in this session with a positive balance on both sides. `pitchinline` fixed
+the page and moved the footer 386 pt; the column-test engine change fixed nothing; every footer and
+line-rule lever fixed nothing.
+
+## The honest state of the lever
+
+```
+what is proven    8 of 10 refused -> 1 page; 0 of 4 passing -> broken; drift 2.8-26 pt
+what is not       244 documents; the two anchored documents; the four-column and table classes
+what it is        a FLAG, not the default (LINE_MODE is 0 = exact unless -Dp2w.lineRule=auto)
+```
+
+The next run's job is a corpus build, not a discovery: run all 244 with the flag, measure them in
+Google, and compare against the 100 records already in the store. If the balance holds at corpus
+scale, the flag becomes the default; if it does not, the documents where it breaks are the ones that
+tell us what the remaining lever has to be.
+
+This file has done what it can from outside a full build. It is the right place to stop measuring
+and the right place to hand over.
