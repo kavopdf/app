@@ -501,3 +501,53 @@ prints `MOVED: this table is stale` directly above `Google on the tree engine : 
 modal line counts documents that are not in the table at all. The table was committed as the tool
 prints it, unedited. **To clear it:** `--matrix` should take the mode over the pairs it tabulates, not
 over every record in the store.
+
+---
+
+# WATCHDOG - 08 Dec 15:07 IST (08 Dec 09:37 UTC)
+
+**Nothing is stopped.** measure-google moving 1.4 h (190 of 244), matrix done 1.4 h (244 of 244, 0 of them
+on the engine in the tree), classify waiting 0.4 h, fix moving 0.4 h with 0 attempt(s) in 3 h, txt moving
+0.6 h (233 clean, 11 failing). Every stage is inside its threshold. No cron was touched: this watchdog has
+no `cron` tool (see item 3).
+
+1. **The instrument was blind, and the cause was the clone.** On the clone this pass started with, all five
+   ages printed 0.0 h. `health.py` takes a stage's age from the commit time of its newest file, and the
+   clone was made with `--depth 1`: one commit in history means every path's newest commit is the tip, so
+   every age is the age of the tip. `git fetch --unshallow` on the same tree, same files, gave 1.4 / 1.4 /
+   0.4 / 0.4 / 0.6 h. On a shallow clone **no stage can ever read `stopped`** - the watchdog would report
+   "nothing is stopped" whatever the tree said, which is the exact failure this cron exists to prevent.
+   Fixed at the instrument: HEALTH-BRIEF's clone line now says FULL clone, never `--depth 1`, with the
+   measurement beside it, because the platform's standing advice is `--depth 1` and the next run would
+   otherwise repeat it. **What would overturn this:** an age of 0.0 h on a full clone - then the zero is
+   real and the fault is elsewhere.
+
+2. **The .docx column is flat at 116 across two rows, with the fixer's attempt count beside it: 0
+   attempt(s) in 3 h.** 2026-12-07 and 2026-12-08 both read 116 open; 2026-12-06 read 134. The same two
+   rows moved on other axes - .txt failing 18 -> 11, Google measured 53 -> 54 - so the day is not flat on
+   every axis and no fixer regression is implied. **Not acted on:** the fixer slot is alive (item 4) and
+   the pipeline has no mechanism that turns a flat .docx column into a different class; the rotation
+   already owns which class is next. **What would overturn this:** a third row at 116 with the attempt
+   count still at 0 while the slot is alive - that is a fixer that cannot land a construct, not a slow one,
+   and it becomes the class-choice question, not a watchdog one.
+
+3. **NO CRON TOOL.** This watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by
+   automation. STEP 3 and STEP 4 A/B did not run and are not claimed to have run. The calls it would have
+   made, with the ids read from HEALTH-BRIEF's table and not from memory:
+
+       cron(action="list")
+       cron(action="runs", cron_id="<the :50 fixer>")
+       cron(action="runs", cron_id="<the :10 relay>")
+
+   and, only on a zombie or a stale `next_fire_at`, `cron(action="delete", cron_id=...)` then
+   `cron(action="create", name=<same>, schedule=<same>, prompt=<same>)`, or `cron(action="pause", ...)`
+   then `cron(action="resume", ...)`. None of that can run here. This is a missing tool, not a decision a
+   person has to make.
+
+4. **The fix slot is not force-released.** ROUND.json holds a claim taken at 08:27:09 UTC with a beat at
+   09:14:30 UTC - after the claim, and 21 minutes before this pass read it - and `fixer_doing` reads
+   `corpus-slice: 16 of 16 converted`. A claim whose newest beat is newer than the claim is a live run, not
+   a dead one holding the slot, so `--release-fixer --force` would be the destructive direction on
+   evidence that does not support it. The :50 fixer and the :10 relay already cover a run that dies
+   holding it. **What would overturn this:** a beat older than the stale window with the claim still
+   standing, and no result committed since the claim.

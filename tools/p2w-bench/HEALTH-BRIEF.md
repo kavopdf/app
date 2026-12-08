@@ -7,10 +7,16 @@ Everything else in this repository assumes a person will notice when it stops. O
 will. A run that reports "measured 20 documents" sounds like progress whether or not the number has
 moved since Tuesday, so this cron trusts no report - it reads the evidence.
 
-    git clone https://github.com/kavopdf/app /scratch/work/hc
+    git clone https://github.com/kavopdf/app /scratch/work/hc   # FULL clone - never --depth 1
     cd /scratch/work/hc
     git config user.email "320240581+Onyx-Node@users.noreply.github.com"
     git config user.name "Onyx-Node"
+
+**A SHALLOW CLONE MAKES EVERY AGE READ ZERO, AND THE WATCHDOG CAN THEN NEVER SEE A STOPPED STAGE.**
+`health.py` takes a stage's age from the commit time of its newest file. With `--depth 1` there is one
+commit in the clone's history, so every path's newest commit is the tip and every age is the age of the
+tip. Measured 08 Dec: `--depth 1` gave 0.0 h on all five stages; `git fetch --unshallow` on the same tree
+gave 1.4 / 1.4 / 0.4 / 0.4 / 0.6 h. Clone full, or run `git fetch --unshallow` before STEP 1.
 
 ## STEP 1 — the picture
 
