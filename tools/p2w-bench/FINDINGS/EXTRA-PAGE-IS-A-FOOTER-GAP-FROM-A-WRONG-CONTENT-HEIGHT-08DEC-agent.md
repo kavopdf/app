@@ -921,3 +921,53 @@ elsewhere and the column test is innocent.
 
 That is one script over the PDF's own line boxes, no build, and it is where the next run should
 start.
+
+## The column test is the blocker, and relaxing it would merge 19 of 27 pairs
+
+Ran the check the previous section asks for: for every adjacent pair of spans sharing a baseline
+on `340`, apply `sameRow()`'s own rules **without** the column test in front of them.
+
+```
+pairs the gap rule would ACCEPT        19
+pairs it would still refuse             8   (all: gap_too_narrow)
+```
+
+So the column test is not protecting anything on this page that the gap rule does not already
+protect. Nineteen of twenty-seven pairs are ones `sameRow()` would happily call a row - same
+baseline, no size blowout, a gap wider than `max(40, size*3)` - and the only thing stopping them
+is `if (b.column == a.column) continue;` at a point where `assignSegments()` has put every line
+of the page in the same column.
+
+**That is the fix, and it is now measured rather than argued:** on a page whose `assignSegments()`
+produced a single segment, let the gap rule decide instead of refusing on a column equality that
+carries no information. Nineteen merged pairs on this document is nineteen line advances the
+renderer no longer charges - against a body that is 232 pt over.
+
+The eight refusals that remain are `gap_too_narrow`, which is the rule doing its job: those really
+are two columns of running text, or a label sitting against its value.
+
+## Risk, stated plainly
+
+The column test exists to stop two columns of prose being welded into one row, and the existing
+comment at that line defends it with a measurement ("a gutter between two columns of prose is
+20-30 pt and the line on the left runs right up to it"). The change proposed here is narrow - it
+only applies when the page produced ONE segment, where there is no column structure to preserve -
+but it is an engine change and must be verified on the corpus, not on `340` alone. Two-column
+documents (`61_two_col_abstract_spanning`, `62_two_col_newsletter_pull_quote`,
+`63_three_column_brochure`, `68_journal_wide_table_spanning`) are the ones to watch, because on
+those `assignSegments()` does produce multiple segments and the new branch must not fire.
+
+## End state of this class, for the next run
+
+```
+proven   w:before accumulates; zeroing all 36 on 340 gives 1 page
+proven   render_y = 11.06 + before_pt, exactly, two independent points
+proven   the line box has a floor (0.5 pt of effect at 9 pt asked)
+proven   the same-baseline merge exists (addRowMates) and is never reached on this page
+proven   the blocker is the column test, and 19 of 27 pairs would merge without it
+withdrawn  "build the merge" - it exists
+withdrawn  "the footer gap is the class" - true on 33_sans, not on the corpus
+```
+
+The next run starts from one engine change with a named condition, a measured expectation (19
+merged pairs on `340`, 1 page) and a named set of documents that must not change.
