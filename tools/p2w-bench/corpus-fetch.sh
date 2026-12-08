@@ -37,7 +37,12 @@ while [ $# -gt 0 ]; do
 done
 mkdir -p "$CORPUS" "$CACHE" "$X"
 
-ZIPS="p2w-all-groups p2w-batch-1 pdf-to-word-test-corpus-v3 p2w-round2-additions"
+# THE CORPUS IS 244 DOCUMENTS AND THIS LIST FETCHED 213. Measured 08 Dec: benchmarks/RANKING.csv
+# measured 244 while the corpus held 213, so 31 documents - equations, checkbox/legal, scanned
+# handwriting, regional scripts and the Prakashan handbook - were ranked but never converted. That
+# is why google_safe.py kept answering "Carrier counts are a property of the population": the mark
+# was over 244 and the corpus over 213, so the construct ratchet was SKIPPED on every run.
+ZIPS="p2w-all-groups p2w-batch-1 pdf-to-word-test-corpus-v3 p2w-round2-additions corpus-add-31"
 for z in $ZIPS; do
   if [ ! -s "$CACHE/$z.zip" ]; then
     echo "== $z"
