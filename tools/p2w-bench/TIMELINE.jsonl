@@ -2655,3 +2655,10 @@
 {"t": 1796770945.6310196, "ist": "04:32:25", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796770945.650757, "ist": "04:32:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796770948.041438, "ist": "04:32:28", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1796772707.4829314, "ist": "05:01:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796772709.916109, "ist": "05:01:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796772713.743926, "ist": "05:01:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796772718.63116, "ist": "05:01:58", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796772718.6674435, "ist": "05:01:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796772721.0487554, "ist": "05:02:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796772724.9138868, "ist": "05:02:04", "ev": "beat", "d": "attempt.py: recording an attempt"}

@@ -633,7 +633,7 @@
   "status": "OPEN"
  },
  "364_event_ticket": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -647,19 +647,33 @@
     "outcome": "reverted",
     "reason": "one-line table cell box, hairline -> min(rowLineTw, LINE_FACTOR*cellSz), so a renderer with no exact line spacing lays before+natural instead of before+a hairline. 8 table documents vs HEAD: better 36",
     "total": 8
+   },
+   {
+    "at": "2026-12-09 05:02",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "p2w fixer 09dec: withdraw the row rung on uniform grids - three documents clean that 15 No"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "1.18em exact line box clamped to pitch: 100 docs worse, 20 better, net +749 share5; Google 37/42->38/42 on 364_event_ticket with 23_line_pitch flipping to PASS. Row left the gate's 62 rows when origin",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "ddcd11a83",
+  "last_engine": "5de0d2407",
   "last_moved": 3,
   "last_moved_from": "proxy",
   "last_total": 8,
   "outcomes": [
+   "reverted",
    "reverted"
   ],
-  "reason": "one-line table cell box, hairline -> min(rowLineTw, LINE_FACTOR*cellSz), so a renderer with no exact line spacing lays before+natural instead of before+a hairline. 8 table documents vs HEAD: better 362_price_list_dense 0.82->0.07, marksheet-subject-left-marks-right 16.80->12.89, 326_itr_computation 3.81->2.85; worse 35_four_typefaces_one_page 2.19->2.22 and 364_event_ticket 0.25->0.76. 402_calendar_month_grid held at 0.00 only when the box was bounded by the type's natural advance (unbounded 9.12). GOOGLE on 364: 37/42 with the identical five failures. Reverted; construct closed.",
+  "reason": "1.18em exact line box clamped to pitch: 100 docs worse, 20 better, net +749 share5; Google 37/42->38/42 on 364_event_ticket with 23_line_pitch flipping to PASS. Row left the gate's 62 rows when origin/main advanced during the run.",
   "reasons": [
-   "one-line table cell box, hairline -> min(rowLineTw, LINE_FACTOR*cellSz), so a renderer with no exact line spacing lays before+natural instead of before+a hairline. 8 table documents vs HEAD: better 362_price_list_dense 0.82->0.07, marksheet-subject-left-marks-right 16.80->12.89, 326_itr_computation 3.81->2.85; worse 35_four_typefaces_one_page 2.19->2.22 and 364_event_ticket 0.25->0.76. 402_calendar_month_grid held at 0.00 only when the box was bounded by the type's natural advance (unbounded 9.12). GOOGLE on 364: 37/42 with the identical five failures. Reverted; construct closed."
+   "one-line table cell box, hairline -> min(rowLineTw, LINE_FACTOR*cellSz), so a renderer with no exact line spacing lays before+natural instead of before+a hairline. 8 table documents vs HEAD: better 362_price_list_dense 0.82->0.07, marksheet-subject-left-marks-right 16.80->12.89, 326_itr_computation 3.81->2.85; worse 35_four_typefaces_one_page 2.19->2.22 and 364_event_ticket 0.25->0.76. 402_calendar_month_grid held at 0.00 only when the box was bounded by the type's natural advance (unbounded 9.12). GOOGLE on 364: 37/42 with the identical five failures. Reverted; construct closed.",
+   "1.18em exact line box clamped to pitch: 100 docs worse, 20 better, net +749 share5; Google 37/42->38/42 on 364_event_ticket with 23_line_pitch flipping to PASS. Row left the gate's 62 rows when origin/main advanced during the run."
   ],
   "requeues": 0,
   "status": "OPEN"
