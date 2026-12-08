@@ -357,6 +357,11 @@ def compute():
     #
     # The beacon is the honest signal. status.py already computes it; this reads the same file.
     hung = None
+    # THE COMPANION FLAG MUST EXIST ON EVERY PATH. `alive` was set only inside the branch that had a
+    # beacon age, so a verdict of IDLE - or a status.py that answered without one - reached the state
+    # expression with the name unbound and killed the whole run: measured 08 Dec, health.py died with
+    # UnboundLocalError on line 419, which is the watchdog's only source of stage state.
+    alive = False
     try:
         r = subprocess.run([sys.executable, os.path.join(HERE, "status.py"), "--json"],
                            capture_output=True, text=True, timeout=90)
