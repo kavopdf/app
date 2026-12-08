@@ -456,7 +456,7 @@
   "status": "OPEN"
  },
  "35_four_typefaces_one_page": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -470,19 +470,33 @@
     "outcome": "reverted",
     "reason": "attempt 4 of 5: cell-fill share bound 25%->20% moved no document; the doc's own cells carry deficits 60/74/80 tw - the whole load-bearing range of the construct. The rise is 33863086's fill, and with ",
     "total": 1
+   },
+   {
+    "at": "2026-12-08 18:56",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell fills its row only when the shortfall is Google's, not the page's slack"
+    },
+    "completed": null,
+    "moved": 44,
+    "outcome": "kept",
+    "reason": "row-taller-than-line guard: 44 better / 7 worse, both targets restored to baseline exactly; landed by cc0e28669 as the absolute 48-tw bound, patch on branch fixer/fill-row-taller-than-line-08dec",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "7fe79a039",
+  "last_engine": "cc0e28669",
   "last_moved": 0,
   "last_moved_from": "proxy",
   "last_total": 1,
   "outcomes": [
-   "reverted"
+   "reverted",
+   "kept"
   ],
-  "reason": "attempt 4 of 5: cell-fill share bound 25%->20% moved no document; the doc's own cells carry deficits 60/74/80 tw - the whole load-bearing range of the construct. The rise is 33863086's fill, and with the fill off the document returns to its 2.19 baseline exactly.",
+  "reason": "row-taller-than-line guard: 44 better / 7 worse, both targets restored to baseline exactly; landed by cc0e28669 as the absolute 48-tw bound, patch on branch fixer/fill-row-taller-than-line-08dec",
   "reasons": [
-   "attempt 4 of 5: cell-fill share bound 25%->20% moved no document; the doc's own cells carry deficits 60/74/80 tw - the whole load-bearing range of the construct. The rise is 33863086's fill, and with the fill off the document returns to its 2.19 baseline exactly."
+   "attempt 4 of 5: cell-fill share bound 25%->20% moved no document; the doc's own cells carry deficits 60/74/80 tw - the whole load-bearing range of the construct. The rise is 33863086's fill, and with the fill off the document returns to its 2.19 baseline exactly.",
+   "row-taller-than-line guard: 44 better / 7 worse, both targets restored to baseline exactly; landed by cc0e28669 as the absolute 48-tw bound, patch on branch fixer/fill-row-taller-than-line-08dec"
   ],
   "requeues": 0,
   "status": "OPEN"
