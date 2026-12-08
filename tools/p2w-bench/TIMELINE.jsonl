@@ -2628,3 +2628,12 @@
 {"t": 1796770626.3740487, "ist": "04:27:06", "ev": "beat", "d": "p2w.py: scoring very-long-single-column-tabl (2 in this pass)"}
 {"t": 1796770631.4265304, "ist": "04:27:11", "ev": "beat", "d": "p2w.py: scoring 412_page_labels_roman (4 in this pass)"}
 {"t": 1796770638.349754, "ist": "04:27:18", "ev": "beat", "d": "p2w.py: scoring 324_loan_amortisation_schedu (6 in this pass)"}
+{"t": 1796770814.5884163, "ist": "04:30:14", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796770814.626172, "ist": "04:30:14", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796770814.6647627, "ist": "04:30:14", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796770815.9555025, "ist": "04:30:15", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796770821.2118237, "ist": "04:30:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796770823.6483343, "ist": "04:30:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796770825.992385, "ist": "04:30:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796770829.69284, "ist": "04:30:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796770835.716567, "ist": "04:30:35", "ev": "beat", "d": "attempt.py: recording an attempt"}
