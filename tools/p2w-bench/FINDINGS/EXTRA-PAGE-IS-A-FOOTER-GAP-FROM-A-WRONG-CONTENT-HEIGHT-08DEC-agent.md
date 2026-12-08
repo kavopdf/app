@@ -364,3 +364,65 @@ Not proven:
 
 Nothing in this file should be handed to a run as a fix rule yet except the `33_sans` result.
 Everything else is a measured question with the wrong answers already eliminated.
+
+## THE ROOT CAUSE, measured with text-matched spans
+
+`tools/p2w-bench/span-drift.py` matches spans by their **text** instead of their index, so the
+50-versus-65 span split stops mattering. On `340_bill_of_lading`:
+
+```
+source spans 50 | render spans 65 | matched 50 | unmatched 0
+```
+
+All fifty matched, none dropped, and the drift is monotonic with no negatives:
+
+```
+text                              source   render    drift
+BILL OF LADING                     44.00    54.56    10.56
+Shreeji Logistics Pvt Ltd - NVOCC  56.00    75.85    19.85
+SHIPPER                            71.00   102.59    31.59
+SHREEJI LOGISTICS PVT LTD          82.00   126.57    44.57
+Plot 14, Chakan Industrial Area   108.00   165.50    57.50
+Pune 410501, India                118.00   188.43    70.43
+CONSIGNEE                         131.00   214.46    83.46
+```
+
+Now read the pitches instead of the drift:
+
+```
+source  pitch: 56-44=12.0  71-56=15.0  82-71=11.0  108-82=26.0  118-108=10.0  131-118=13.0
+render  pitch: 75.9-54.6=21.3  102.6-75.9=26.7  126.6-102.6=24.0  165.5-126.6=38.9
+               188.4-165.5=22.9  214.5-188.4=26.1
+```
+
+**Google lays each line at roughly double the source's pitch** - about 24 pt where the source
+advances about 12 pt. The drift is not an artefact and it is not accumulation noise: it is a
+line-height that is twice too tall, and it grows by about 12 pt per line until the body is
+232 pt over and the footer falls off the sheet.
+
+And the engine's own value explains it. The first paragraph carries:
+
+```
+<w:spacing w:before="870" w:after="0" w:line="13" w:lineRule="exact"/>
+```
+
+`w:line="13"` is **0.65 pt** with `lineRule="exact"`. Google does not implement
+`lineRule="exact"` - recorded in this repo's own notes - so it ignores the 0.65 pt and lays its
+own line height, about 24 pt at this font size. The engine is writing a line box Google throws
+away, and everything above assumes Google used it.
+
+**This is the class.** Not the footer, not the gap, not the white rectangle, not the content
+model in the abstract: a line box the renderer discards. Forty of the fifty refused documents
+have a correct footer gap precisely because the gap is computed from the engine's own (wrong)
+line arithmetic, and both errors are consistent with each other until the page overflows.
+
+## What the next run should do
+
+1. Stop using `lineRule="exact"` for the body. Write the line height as an exact multiple of the
+   font size that Google honours (`w:line` with `lineRule="auto"`, or the spacing the renderer
+   actually applies), and derive the page budget from that same number.
+2. Re-run `span-drift.py` on `340_bill_of_lading` after the change. The target is a per-line
+   drift near zero and a source pitch that matches the render pitch; the page count follows.
+3. Then measure the corpus. If the pitch was the only error, most of the 58 refusals close in
+   one build - and this is the first time in this session that the class has a cause that
+   predicts that.
