@@ -1540,3 +1540,45 @@ That is still the best balance of any lever measured this session, and it is not
 run should not make it the default on this evidence: it should first explain the four documents
 where it does not reach and the one where it compounds, because those five are the shape of the
 remaining work.
+
+## Why `041122-Account_Opening_Form` gets worse: the flag adds paragraphs
+
+The document that the flag makes materially worse - 9 source pages, 14 with the flag - was measured
+rather than argued:
+
+```
+                paragraphs   w:before sum   lineRule=auto
+EXACT build         1272        9108.5 pt          0
+AUTO build          1453        5348.1 pt       1039
+```
+
+The flag does cut the space nearly in half, exactly as designed. But it also produces **181 more
+paragraphs** - 1453 against 1272 - and each paragraph pays the renderer's line advance no matter how
+small its `w:before` is. On a nine-page form with 1272 paragraphs, 181 extra line advances cost more
+than the space the flag saves, so the page count goes up instead of down.
+
+That is the same mechanism the whole file has been circling: **the renderer charges per paragraph,
+and the engine's paragraph count is what it is.** `auto` changes the spacing of the paragraphs it is
+given; it does not control how many there are, and on this document it changes that too.
+
+So the flag's balance is not a property of the flag. It is a property of the document's paragraph
+count: documents where the flag reduces space faster than it adds paragraphs get better, documents
+where it adds more than it saves get worse. That is why the sample splits 10 of 16 rather than
+being uniform, and why the stamps - anchored content, few paragraphs - behave differently from a
+1272-paragraph form.
+
+## What that means for the next run, precisely
+
+The remaining work is not "tune the flag". It is:
+
+1. **Why does the flag change the paragraph count at all?** The `auto` branch is a spacing decision
+   inside `spacing()`; it should not group or split paragraphs. 181 extra paragraphs means something
+   upstream is reading the mode, and finding that is the first question.
+2. **Until it does not, the flag cannot be the default**, because a document can go from 9 pages to
+   14 - worse than the defect it was meant to fix.
+3. The five documents where the flag fails (four unchanged, one worse) are the shape of the rest of
+   this class, and they are now named in this file with their numbers.
+
+This is where measurement from outside the engine stops being useful. The next step is inside
+`toParagraphs()` and `spacing()`, with `041122-Account_Opening_Form` as the test case, and the
+question is why 1272 paragraphs become 1453 when only the spacing mode changed.
