@@ -2247,3 +2247,60 @@ corpus cache had to be rebuilt from cold (pod-prep, `corpus-slice.py` twice); th
 first half of the slot, not the Drive calls.
 
 **What would overturn this:** the prompt naming `GOOGLEDRIVE_CREATE_FILE` and the three-call flow.
+
+## 08 Dec 06:20 IST, watchdog - fix reads stopped at 0 attempts in 3 h, with a live claim and a gate-refused patch beside it
+
+`health.py --stalled` named one stage: `fix`, `stopped`, `0 attempt(s) in 3 h`, age 0.6 h. The other four
+read `done` (measure-google 244 of 244, matrix 244 of 244), `superseded` (classify) and `moving` (txt, 233
+clean, 11 failing).
+
+**The cause is the ledger window, not an idle slot.** The newest history stamp in `ATTEMPTS.json` is
+`2026-12-08 00:21` IST, which is 5.8 hours before this pass. Inside that window the fixer did work that the
+ledger does not carry: commit `2856cbe14` at 05:30 IST built the compensated auto line box, measured it in
+Google (141 worse, 20 better, 82 unchanged over 243 scored), reverted it, and recorded it as attempt 2/5 on
+`regression:salary-slip-factory-wages` - a regression-ledger attempt, not an `attempt.py` class attempt.
+So `attempts_3h` is 0 because no class attempt was recorded, while a patch was built, measured and refused
+35 minutes before this pass. Both facts are true and they point in opposite directions; the stage is
+attempting and nothing is landing.
+
+**The slot is live, so STEP 4 D was not run.** `status.py` reads `WORKING`, beacon 5 minutes old, against a
+claim taken at 06:05 IST - inside `round.py`'s `CLAIM_STALE_MIN` window. `round.py --release-fixer --force`
+was not run: a claim that is beaconing is a run working, and the 07 Dec 18:09 entry above records what
+releasing a live claim costs.
+
+**STEP 4 C does not apply.** `round.py --phase` prints `fix`, so `--reopen` has nothing to reopen and was not
+run.
+
+**The trend row and what did not move.** Today's row is 2026-12-08: docx open 116, txt failing 11, google 53,
+google clean 0. Against 2026-12-07: docx open 116 -> 116 no change, txt failing 18 -> 11, google 53 -> 53 no
+change, google clean 0 -> 0 no change. The .txt column repaired seven documents and the .docx column did not
+move, so this is not a flat metric on every axis. docx open has now been flat at 116 for two rows; the row
+before that was amended from 134 to 116, so the flat run is two rows old, not three.
+
+**STEP 5 was not taken.** Nothing older than a day has gone with nothing moved: the .txt column moved seven
+documents today, the fixer recorded a class attempt at 00:21 IST and a regression attempt at 05:30 IST, and
+measure-google and matrix are both complete. **What would overturn this:** docx open still 116 on the next
+two rows with txt failing also flat and no attempt of either kind recorded - then the .docx column is not
+responding to anything the engine emits, and the question becomes the instrument rather than the engine. A
+narrower one to watch: if the next fixer slot also ends at 0 recorded attempts with its work only in the
+regression ledger, then `health.py`'s fix row is measuring the wrong ledger for that kind of attempt and the
+repair is in the instrument, not in a threshold.
+
+**No cron was recreated, deleted or paused this pass**, so HEALTH-BRIEF's table still holds its ids.
+
+**This watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by automation.** STEP 3 and
+STEP 4 A/B did not run and are not claimed to have run. The two things `health.py` cannot see are exactly the
+two I cannot read: a `next_fire_at` in the past, and a cron that is `paused`. The calls I would have made, in
+this order:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")
+
+Only if the :50 fixer showed a run still `running` with `ended_at` null long after its last commit would the
+zombie branch apply - and only after checking that the :10 relay had not taken the slot, because the pair is
+the mechanism that survives one dead run and deleting one of them puts the silent-dead failure back. Then,
+and only then:
+
+    cron(action="delete", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="create", name=<same>, schedule=<same>, prompt=<same>)
