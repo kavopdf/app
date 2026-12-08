@@ -68,6 +68,12 @@ Recorded as attempt 3 and reverted; the tree is at HEAD.
 4. **The txt gate is red on a clean clone.** `magazine-2col-pullquote-spanning` 29/35 -> 27/35 intact
    rows, identical with my change stashed. Pre-existing, and it needs a .txt slot, not this one.
 
+**The clock in this header is not the run's length.** The run claimed the slot at 22:12 IST and worked
+for about 100 minutes; at 23:11 a `git reset --hard` onto origin left the local claim file behind and
+the re-claim restarted the slot clock, so `report.py` now measures from 23:11. The 6 min in the Timing
+table is that restart, not the work - the two corpus passes, two builds and the subagent round are
+behind it.
+
 ## Numbers
 
 | | |
@@ -100,7 +106,7 @@ Recorded as attempt 3 and reverted; the tree is at HEAD.
 
 | | |
 |:--|:--|
-| Measured | **56 min ago** |
+| Measured | **57 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
