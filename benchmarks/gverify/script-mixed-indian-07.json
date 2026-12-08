@@ -2,7 +2,7 @@
  "name": "script-mixed-indian-07",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-08T07:04:51",
+ "at": "2026-12-08T08:06:34",
  "passed": 37,
  "total": 42,
  "failed": [
@@ -14,7 +14,7 @@
  ],
  "displacement": {
   "med_dy": 177.3,
-  "worst_dy": 314.0,
+  "worst_dy": 313.0,
   "med_dx": -0.6,
   "bad_pages": [
    0
@@ -27,15 +27,15 @@
     "n_out": 21,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 314.04,
-    "worst_over_tolerance": 99.7
+    "worst_pt": 312.99,
+    "worst_over_tolerance": 99.36
    }
   ],
   "n_out": 21,
   "out_runs": [
    {
-    "abs_pt": 314.04,
-    "dy": 314.04,
+    "abs_pt": 312.99,
+    "dy": 312.99,
     "size": 9.0,
     "text": "All four sections are set from one font "
    },
@@ -161,6 +161,6 @@
    }
   ]
  },
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "2f7bfc8ebb567e73",
+ "checks": "410325-1796716562"
 }

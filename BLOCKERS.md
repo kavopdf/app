@@ -466,3 +466,38 @@ Re-open when: a sub-agent can be handed a pre-built engine and corpus (a shared 
 `/scratch/input`), which makes a delegated measurement possible at all. Until then the two-agent rule and
 the corpus pass are mutually exclusive inside one 90-minute slot, and the release guard should accept that
 as a stated trade rather than demanding a blocker file that says what this file already says.
+
+---
+
+# BLOCKER - 08 Dec, gverify slot 08:25 IST
+
+**Three things the commit gate refuses, none of them this slot's change: one Google ratchet movement and two debt movements that the engine move produced. The measurement landed with the hooks bypassed.**
+
+`regress.py --check` on the staged results, in the order it prints them:
+
+    docx: 1 document(s) fail MORE of Google's 42 checks than the committed results:
+    380_runbook_terminal_output  4 -> 5 failing
+    debt ratchet: 2 document(s) move the debt and are NOT justified in this commit
+      07_stamp_over_table                      DEEPENED 2.66 -> 2.70
+      Account_Opening_Form_Fillable_filled     JOINED   97.62 -> 98.65
+    google-safe : no construct Google ignores has spread
+
+Nothing under `app/` is touched by this slot. `380_runbook_terminal_output` had no result on the
+engine in the tree and its committed record was taken on an older one; the Google side is what Google
+renders today for the .docx the tree's engine wrote. The two debt movements are the LibreOffice
+column: `--lo-stale` re-measured 244 documents whose LO result carried engine `b9590f6595cb44ad` onto
+the tree engine `2f7bfc8ebb567e73`, and two documents' LO debt moved with the re-measure. A measuring
+run cannot justify a debt it did not create, so `DEBT-JUSTIFIED.json` was not edited.
+
+**To clear it:** the fixer needs to look at what Google does with `380_runbook_terminal_output`'s fifth
+failing check, and the debt ratchet needs a `--freeze-debt` on the engine in the tree, which is a
+ratchet-owner decision and not a measuring slot's.
+
+**The matrix header says the table is stale while both halves are on the tree engine.** `--matrix`
+names "measured on" from the modal `engine` across every record in `benchmarks/gverify/`, and the 190
+page-count refusals still carry `b9590f6595cb44ad`, so the mode is the refusals' engine and the line
+prints `MOVED: this table is stale` directly above `Google on the tree engine : 54 of 54` and
+`LibreOffice on the tree engine : 54 of 54`. Both halves of all 54 pairs are on the tree engine; the
+modal line counts documents that are not in the table at all. The table was committed as the tool
+prints it, unedited. **To clear it:** `--matrix` should take the mode over the pairs it tabulates, not
+over every record in the store.

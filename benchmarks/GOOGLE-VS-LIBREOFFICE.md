@@ -8,7 +8,7 @@ Same source PDF, same instrument. Only the renderer differs.
 ## Which engine each half was measured on
 
     measured on        : b9590f6595cb44ad
-    tree now           : b9590f6595cb44ad
+    tree now           : 2f7bfc8ebb567e73  <- MOVED: this table is stale, re-run --matrix
     Google on the tree engine      : 54 of 54 pairs
     LibreOffice on the tree engine : 54 of 54 pairs
 
@@ -25,7 +25,7 @@ Same source PDF, same instrument. Only the renderer differs.
 | `60_text_column_right_edge` | 4 | 15 | **Google** |
 | `13_text_colours` | 8 | 18 | **Google** |
 | `25_invisible_text` | 0 | 8 | **Google** |
-| `59_shape_anchor` | 4 | 10 | **Google** |
+| `59_shape_anchor` | 4 | 11 | **Google** |
 | `10_font_sizes` | 0 | 6 | **Google** |
 | `47_margins` | 9 | 14 | **Google** |
 | `05_chars_extra` | 11 | 13 | **Google** |

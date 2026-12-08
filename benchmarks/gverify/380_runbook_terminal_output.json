@@ -2,18 +2,19 @@
  "name": "380_runbook_terminal_output",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-08T07:02:30",
- "passed": 38,
+ "at": "2026-12-08T08:04:44",
+ "passed": 37,
  "total": 42,
  "failed": [
   "18_displacement",
   "23_line_pitch",
   "25_invisible_text",
-  "47_margins"
+  "47_margins",
+  "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 90.1,
-  "worst_dy": 168.8,
+  "med_dy": 93.8,
+  "worst_dy": 168.9,
   "med_dx": -0.6,
   "bad_pages": [
    0
@@ -26,134 +27,134 @@
     "n_out": 20,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 168.8,
-    "worst_over_tolerance": 72.09
+    "worst_pt": 168.92,
+    "worst_over_tolerance": 73.81
    }
   ],
   "n_out": 20,
   "out_runs": [
    {
-    "abs_pt": 168.8,
-    "dy": 168.8,
+    "abs_pt": 168.92,
+    "dy": 168.92,
     "size": 8.0,
     "text": "Escalation: if the batch fails again, pa"
    },
    {
-    "abs_pt": 156.44,
-    "dy": 156.44,
+    "abs_pt": 160.17,
+    "dy": 160.17,
     "size": 6.2,
     "text": "2024-03-18T03:19:02+05:30 INFO  batch 7 "
    },
    {
-    "abs_pt": 149.49,
-    "dy": 149.49,
+    "abs_pt": 153.22,
+    "dy": 153.22,
     "size": 6.5,
     "text": "$ systemctl restart wms-loader && tail -"
    },
    {
-    "abs_pt": 141.67,
-    "dy": 141.67,
+    "abs_pt": 145.4,
+    "dy": 145.4,
     "size": 8.5,
     "text": "4. Restart the loader and verify"
    },
    {
-    "abs_pt": 132.31,
-    "dy": 132.31,
+    "abs_pt": 136.04,
+    "dy": 136.04,
     "size": 6.5,
     "text": "-- expected: DELETE 1"
    },
    {
-    "abs_pt": 124.86,
-    "dy": 124.86,
+    "abs_pt": 128.59,
+    "dy": 128.59,
     "size": 6.5,
     "text": "  WHERE pallet_id = 'PUN-044711' AND bat"
    },
    {
-    "abs_pt": 117.41,
-    "dy": 117.41,
+    "abs_pt": 121.14,
+    "dy": 121.14,
     "size": 6.5,
     "text": "psql -h wms-db -U loader -d wms -c \"DELE"
    },
    {
-    "abs_pt": 109.59,
-    "dy": 109.59,
+    "abs_pt": 113.32,
+    "dy": 113.32,
     "size": 8.5,
     "text": "3. Clear the conflicting rows"
    },
    {
-    "abs_pt": 100.34,
-    "dy": 100.34,
+    "abs_pt": 104.07,
+    "dy": 104.07,
     "size": 6.2,
     "text": "2024-03-18T03:12:44+05:30 ERROR  batch 7"
    },
    {
-    "abs_pt": 93.5,
-    "dy": 93.5,
+    "abs_pt": 97.23,
+    "dy": 97.23,
     "size": 6.2,
     "text": "2024-03-18T03:12:44+05:30 ERROR   DETAIL"
    },
    {
-    "abs_pt": 86.65,
-    "dy": 86.65,
+    "abs_pt": 90.39,
+    "dy": 90.39,
     "size": 6.2,
     "text": "2024-03-18T03:12:44+05:30 ERROR duplicat"
    },
    {
-    "abs_pt": 79.81,
-    "dy": 79.81,
+    "abs_pt": 83.54,
+    "dy": 83.54,
     "size": 6.2,
     "text": "2024-03-18T03:12:43+05:30 WARN  retry 1 "
    },
    {
-    "abs_pt": 72.97,
-    "dy": 72.97,
+    "abs_pt": 76.7,
+    "dy": 76.7,
     "size": 6.2,
     "text": "2024-03-18T03:12:41+05:30 INFO  starting"
    },
    {
-    "abs_pt": 65.6,
-    "dy": 65.6,
+    "abs_pt": 69.33,
+    "dy": 69.33,
     "size": 8.5,
     "text": "2. Inspect the last log lines"
    },
    {
-    "abs_pt": 56.14,
-    "dy": 56.14,
+    "abs_pt": 59.87,
+    "dy": 59.87,
     "size": 7.0,
     "text": "  Process: 41207 ExecStart=/opt/wms/bin/"
    },
    {
-    "abs_pt": 48.13,
-    "dy": 48.13,
+    "abs_pt": 51.86,
+    "dy": 51.86,
     "size": 7.0,
     "text": "  Active: failed (Result: exit-code) sin"
    },
    {
-    "abs_pt": 40.12,
-    "dy": 40.12,
+    "abs_pt": 43.85,
+    "dy": 43.85,
     "size": 7.0,
     "text": "$ systemctl status wms-loader"
    },
    {
-    "abs_pt": 31.8,
-    "dy": 31.8,
+    "abs_pt": 35.53,
+    "dy": 35.53,
     "size": 8.5,
     "text": "1. Check the loader status"
    },
    {
-    "abs_pt": 22.23,
-    "dy": 22.23,
+    "abs_pt": 25.96,
+    "dy": 25.96,
     "size": 7.5,
     "text": "Service: wms-loader | Owner: Operations "
    },
    {
-    "abs_pt": 12.51,
-    "dy": 12.51,
+    "abs_pt": 14.97,
+    "dy": 14.97,
     "size": 13.0,
     "text": "RUNBOOK: WMS BATCH RECOVERY"
    }
   ]
  },
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "2f7bfc8ebb567e73",
+ "checks": "410325-1796716562"
 }

@@ -2,7 +2,7 @@
  "name": "322_mutual_fund_factsheet",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-08T07:02:15",
+ "at": "2026-12-08T08:04:40",
  "passed": 37,
  "total": 47,
  "failed": [
@@ -18,8 +18,8 @@
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 143.4,
-  "worst_dy": 297.5,
+  "med_dy": 147.1,
+  "worst_dy": 301.2,
   "med_dx": 0.2,
   "bad_pages": [
    0
@@ -32,254 +32,254 @@
     "n_out": 76,
     "budget": 4,
     "every_run_out": true,
-    "worst_pt": 297.52,
-    "worst_over_tolerance": 106.26
+    "worst_pt": 301.25,
+    "worst_over_tolerance": 107.59
    }
   ],
   "n_out": 76,
   "out_runs": [
    {
-    "abs_pt": 297.52,
-    "dy": 297.52,
+    "abs_pt": 301.25,
+    "dy": 301.25,
     "size": 8.0,
     "text": "Financial services"
    },
    {
-    "abs_pt": 270.05,
-    "dy": 270.05,
+    "abs_pt": 273.78,
+    "dy": 273.78,
     "size": 8.0,
     "text": "Others"
    },
    {
-    "abs_pt": 270.05,
-    "dy": 270.05,
+    "abs_pt": 273.78,
+    "dy": 273.78,
     "size": 8.0,
     "text": "28.4"
    },
    {
-    "abs_pt": 263.53,
-    "dy": 263.53,
+    "abs_pt": 267.26,
+    "dy": 267.26,
     "size": 8.0,
     "text": "FMCG"
    },
    {
-    "abs_pt": 263.53,
-    "dy": 263.53,
+    "abs_pt": 267.26,
+    "dy": 267.26,
     "size": 8.0,
     "text": "9.4"
    },
    {
-    "abs_pt": 257.0,
-    "dy": 257.0,
+    "abs_pt": 260.74,
+    "dy": 260.74,
     "size": 8.0,
     "text": "Oil and gas"
    },
    {
-    "abs_pt": 257.0,
-    "dy": 257.0,
+    "abs_pt": 260.74,
+    "dy": 260.74,
     "size": 8.0,
     "text": "11.6"
    },
    {
-    "abs_pt": 250.48,
-    "dy": 250.48,
+    "abs_pt": 254.21,
+    "dy": 254.21,
     "size": 8.0,
     "text": "IT services"
    },
    {
-    "abs_pt": 250.48,
-    "dy": 250.48,
+    "abs_pt": 254.21,
+    "dy": 254.21,
     "size": 8.0,
     "text": "18.2"
    },
    {
-    "abs_pt": 243.96,
-    "dy": 243.96,
+    "abs_pt": 247.69,
+    "dy": 247.69,
     "size": 8.0,
     "text": "Financial services"
    },
    {
-    "abs_pt": 243.96,
-    "dy": 243.96,
+    "abs_pt": 247.69,
+    "dy": 247.69,
     "size": 8.0,
     "text": "32.4"
    },
    {
-    "abs_pt": 227.71,
-    "dy": 227.71,
+    "abs_pt": 231.45,
+    "dy": 231.45,
     "size": 8.0,
     "text": "Sector"
    },
    {
-    "abs_pt": 209.45,
-    "dy": 209.45,
+    "abs_pt": 213.18,
+    "dy": 213.18,
     "size": 8.0,
     "text": "IT services"
    },
    {
-    "abs_pt": 200.2,
-    "dy": 200.2,
+    "abs_pt": 203.93,
+    "dy": 203.93,
     "size": 8.0,
     "text": "SECTOR ALLOCATION"
    },
    {
-    "abs_pt": 200.2,
-    "dy": 200.2,
+    "abs_pt": 203.93,
+    "dy": 203.93,
     "size": 8.0,
     "text": "RISKOMETER"
    },
    {
-    "abs_pt": 191.54,
-    "dy": 191.54,
+    "abs_pt": 195.27,
+    "dy": 195.27,
     "size": 8.0,
     "text": "Maruti Suzuki India Ltd"
    },
    {
-    "abs_pt": 191.54,
-    "dy": 191.54,
+    "abs_pt": 195.27,
+    "dy": 195.27,
     "size": 8.0,
     "text": "Automobile"
    },
    {
-    "abs_pt": 191.54,
-    "dy": 191.54,
+    "abs_pt": 195.27,
+    "dy": 195.27,
     "size": 8.0,
     "text": "3.11"
    },
    {
-    "abs_pt": 185.52,
-    "dy": 185.52,
+    "abs_pt": 189.25,
+    "dy": 189.25,
     "size": 8.0,
     "text": "Axis Bank Ltd"
    },
    {
-    "abs_pt": 185.52,
-    "dy": 185.52,
+    "abs_pt": 189.25,
+    "dy": 189.25,
     "size": 8.0,
     "text": "3.42"
    },
    {
-    "abs_pt": 179.5,
-    "dy": 179.5,
+    "abs_pt": 183.23,
+    "dy": 183.23,
     "size": 8.0,
     "text": "ITC Ltd"
    },
    {
-    "abs_pt": 179.5,
-    "dy": 179.5,
+    "abs_pt": 183.23,
+    "dy": 183.23,
     "size": 8.0,
     "text": "FMCG"
    },
    {
-    "abs_pt": 179.5,
-    "dy": 179.5,
+    "abs_pt": 183.23,
+    "dy": 183.23,
     "size": 8.0,
     "text": "3.86"
    },
    {
-    "abs_pt": 173.47,
-    "dy": 173.47,
+    "abs_pt": 177.21,
+    "dy": 177.21,
     "size": 8.0,
     "text": "Bharti Airtel Ltd"
    },
    {
-    "abs_pt": 173.47,
-    "dy": 173.47,
+    "abs_pt": 177.21,
+    "dy": 177.21,
     "size": 8.0,
     "text": "Telecom"
    },
    {
-    "abs_pt": 173.47,
-    "dy": 173.47,
+    "abs_pt": 177.21,
+    "dy": 177.21,
     "size": 8.0,
     "text": "4.12"
    },
    {
-    "abs_pt": 167.45,
-    "dy": 167.45,
+    "abs_pt": 171.18,
+    "dy": 171.18,
     "size": 8.0,
     "text": "Tata Consultancy Services"
    },
    {
-    "abs_pt": 167.45,
-    "dy": 167.45,
+    "abs_pt": 171.18,
+    "dy": 171.18,
     "size": 8.0,
     "text": "4.88"
    },
    {
-    "abs_pt": 161.43,
-    "dy": 161.43,
+    "abs_pt": 165.16,
+    "dy": 165.16,
     "size": 8.0,
     "text": "Larsen & Toubro Ltd"
    },
    {
-    "abs_pt": 161.43,
-    "dy": 161.43,
+    "abs_pt": 165.16,
+    "dy": 165.16,
     "size": 8.0,
     "text": "Construction"
    },
    {
-    "abs_pt": 161.43,
-    "dy": 161.43,
+    "abs_pt": 165.16,
+    "dy": 165.16,
     "size": 8.0,
     "text": "5.42"
    },
    {
-    "abs_pt": 155.41,
-    "dy": 155.41,
+    "abs_pt": 159.14,
+    "dy": 159.14,
     "size": 8.0,
     "text": "ICICI Bank Ltd"
    },
    {
-    "abs_pt": 155.41,
-    "dy": 155.41,
+    "abs_pt": 159.14,
+    "dy": 159.14,
     "size": 8.0,
     "text": "Financial services"
    },
    {
-    "abs_pt": 155.41,
-    "dy": 155.41,
+    "abs_pt": 159.14,
+    "dy": 159.14,
     "size": 8.0,
     "text": "6.94"
    },
    {
-    "abs_pt": 149.38,
-    "dy": 149.38,
+    "abs_pt": 153.12,
+    "dy": 153.12,
     "size": 8.0,
     "text": "Infosys Ltd"
    },
    {
-    "abs_pt": 149.38,
-    "dy": 149.38,
+    "abs_pt": 153.12,
+    "dy": 153.12,
     "size": 8.0,
     "text": "7.28"
    },
    {
-    "abs_pt": 143.36,
-    "dy": 143.36,
+    "abs_pt": 147.09,
+    "dy": 147.09,
     "size": 8.0,
     "text": "Reliance Industries Ltd"
    },
    {
-    "abs_pt": 143.36,
-    "dy": 143.36,
+    "abs_pt": 147.09,
+    "dy": 147.09,
     "size": 8.0,
     "text": "Oil and gas"
    },
    {
-    "abs_pt": 143.36,
-    "dy": 143.36,
+    "abs_pt": 147.09,
+    "dy": 147.09,
     "size": 8.0,
     "text": "8.11"
    },
    {
-    "abs_pt": 137.34,
-    "dy": 137.34,
+    "abs_pt": 141.07,
+    "dy": 141.07,
     "size": 8.0,
     "text": "HDFC Bank Ltd"
    }
   ]
  },
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "2f7bfc8ebb567e73",
+ "checks": "410325-1796716562"
 }

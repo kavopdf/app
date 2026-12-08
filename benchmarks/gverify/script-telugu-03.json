@@ -2,7 +2,7 @@
  "name": "script-telugu-03",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-08T07:04:54",
+ "at": "2026-12-08T08:06:35",
  "passed": 36,
  "total": 42,
  "failed": [
@@ -14,8 +14,8 @@
   "47_margins"
  ],
  "displacement": {
-  "med_dy": 39.3,
-  "worst_dy": 215.8,
+  "med_dy": 40.4,
+  "worst_dy": 216.9,
   "med_dx": -0.2,
   "bad_pages": [
    0
@@ -28,128 +28,128 @@
     "n_out": 19,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 215.77,
-    "worst_over_tolerance": 56.04
+    "worst_pt": 216.88,
+    "worst_over_tolerance": 56.33
    }
   ],
   "n_out": 19,
   "out_runs": [
    {
-    "abs_pt": 215.77,
-    "dy": 215.77,
+    "abs_pt": 216.88,
+    "dy": 216.88,
     "size": 11.0,
     "text": "\u0c2a\u0c3e\u0c20\u0c36\u0c3e\u0c32 \u0c06\u0c35\u0c30\u0c23\u0c32\u0c4b \u0c1c\u0c30\u0c41\u0c17\u0c41\u0c24\u0c41\u0c02\u0c26\u0c3f"
    },
    {
-    "abs_pt": 215.77,
-    "dy": 215.77,
+    "abs_pt": 216.88,
+    "dy": 216.88,
     "size": 12.5,
     "text": "."
    },
    {
-    "abs_pt": 128.41,
-    "dy": 128.41,
+    "abs_pt": 129.52,
+    "dy": 129.52,
     "size": 11.0,
     "text": "\u0c24\u0c46\u0c32\u0c3f\u0c2a\u0c3e\u0c30\u0c41"
    },
    {
-    "abs_pt": 128.41,
-    "dy": 128.41,
+    "abs_pt": 129.52,
+    "dy": 129.52,
     "size": 12.5,
     "text": ". "
    },
    {
-    "abs_pt": 128.41,
-    "dy": 128.41,
+    "abs_pt": 129.52,
+    "dy": 129.52,
     "size": 12.5,
     "text": ", "
    },
    {
-    "abs_pt": 128.41,
-    "dy": 128.41,
+    "abs_pt": 129.52,
+    "dy": 129.52,
     "size": 11.0,
     "text": "\u0c2a\u0c4d\u0c30\u0c24\u0c3f \u0c35\u0c3f\u0c26\u0c4d\u0c2f\u0c3e\u0c30\u0c4d\u0c25\u0c3f \u0c2a\u0c3e\u0c20\u0c4d\u0c2f\u0c3e\u0c02\u0c36\u0c3e\u0c32\u0c28\u0c41 \u0c2a\u0c42\u0c30\u0c4d\u0c24\u0c3f\u0c17\u0c3e"
    },
    {
-    "abs_pt": 68.37,
-    "dy": 68.37,
+    "abs_pt": 69.49,
+    "dy": 69.49,
     "size": 11.0,
     "text": "\u0c39\u0c48\u0c26\u0c30\u0c3e\u0c2c\u0c3e\u0c26\u0c41 \u0c28\u0c17\u0c30\u0c02\u0c32\u0c4b\u0c28\u0c3f \u0c12\u0c15 \u0c2a\u0c4d\u0c30\u0c2d\u0c41\u0c24\u0c4d\u0c35 \u0c2a\u0c3e\u0c20\u0c36\u0c3e\u0c32\u0c32\u0c4b "
    },
    {
-    "abs_pt": 68.37,
-    "dy": 68.37,
+    "abs_pt": 69.49,
+    "dy": 69.49,
     "size": 11.0,
     "text": "\u0c08 \u0c38\u0c2e\u0c3e\u0c35\u0c47\u0c36\u0c02\u0c32\u0c4b"
    },
    {
-    "abs_pt": 52.85,
-    "dy": 52.85,
+    "abs_pt": 53.96,
+    "dy": 53.96,
     "size": 11.0,
     "text": "\u0c2a\u0c3e\u0c20\u0c36\u0c3e\u0c32\u0c32\u0c4b \u0c09\u0c1a\u0c3f\u0c24 \u0c2a\u0c41\u0c38\u0c4d\u0c24\u0c15\u0c3e\u0c32 \u0c2a\u0c02\u0c2a\u0c3f\u0c23\u0c40"
    },
    {
-    "abs_pt": 39.27,
-    "dy": 39.27,
+    "abs_pt": 40.39,
+    "dy": 40.39,
     "size": 9.0,
     "text": "\u00b7"
    },
    {
-    "abs_pt": 39.27,
-    "dy": 39.27,
+    "abs_pt": 40.39,
+    "dy": 40.39,
     "size": 11.0,
     "text": "\u0c21\u0c3f\u0c38\u0c46\u0c02\u0c2c\u0c30\u0c4d "
    },
    {
-    "abs_pt": 39.27,
-    "dy": 39.27,
+    "abs_pt": 40.39,
+    "dy": 40.39,
     "size": 9.0,
     "text": "2026"
    },
    {
-    "abs_pt": 37.17,
-    "dy": 37.17,
+    "abs_pt": 38.29,
+    "dy": 38.29,
     "size": 12.5,
     "text": ". "
    },
    {
-    "abs_pt": 23.28,
-    "dy": 23.28,
+    "abs_pt": 24.4,
+    "dy": 24.4,
     "size": 11.0,
     "text": "\u0c39\u0c48\u0c26\u0c30\u0c3e\u0c2c\u0c3e\u0c26\u0c41 "
    },
    {
-    "abs_pt": 23.28,
-    "dy": 23.28,
+    "abs_pt": 24.4,
+    "dy": 24.4,
     "size": 9.0,
     "text": "\u00b7"
    },
    {
-    "abs_pt": 23.28,
-    "dy": 23.28,
+    "abs_pt": 24.4,
+    "dy": 24.4,
     "size": 11.0,
     "text": " \u0c17\u0c41\u0c30\u0c41\u0c35\u0c3e\u0c30\u0c02 "
    },
    {
-    "abs_pt": 23.28,
-    "dy": 23.28,
+    "abs_pt": 24.4,
+    "dy": 24.4,
     "size": 9.0,
     "text": " 3 "
    },
    {
-    "abs_pt": 9.0,
-    "dy": 9.0,
+    "abs_pt": 10.12,
+    "dy": 10.12,
     "size": 11.0,
     "text": "\u0c2a\u0c4d\u0c30\u0c2d\u0c3e\u0c24 \u0c35\u0c3e\u0c30\u0c4d\u0c24"
    },
    {
-    "abs_pt": 6.35,
-    "dy": 6.35,
+    "abs_pt": 7.47,
+    "dy": 7.47,
     "size": 12.5,
     "text": ". "
    }
   ]
  },
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "2f7bfc8ebb567e73",
+ "checks": "410325-1796716562"
 }

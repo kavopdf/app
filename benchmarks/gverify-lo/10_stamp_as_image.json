@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/10_stamp_as_image.pdf",
-  "render": "/scratch/tmp/lo-one-tyhl7f3a/10_stamp_as_image.pdf",
+  "render": "/scratch/tmp/lo-one-oel1feaq/10_stamp_as_image.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "b9590f6595cb44ad",
+  "engine": "2f7bfc8ebb567e73",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -311,5 +311,5 @@
   },
   "document": "10_stamp_as_image",
   "source_file": "/scratch/work/p2w/corpus/10_stamp_as_image.pdf",
-  "render_file": "/scratch/tmp/lo-one-tyhl7f3a/10_stamp_as_image.pdf"
+  "render_file": "/scratch/tmp/lo-one-oel1feaq/10_stamp_as_image.pdf"
 }

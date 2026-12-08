@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/itr-computation-with-slab-table.pdf",
-  "render": "/scratch/tmp/lo-one-4dzzrf6t/itr-computation-with-slab-table.pdf",
+  "render": "/scratch/tmp/lo-one-tv07ufm8/itr-computation-with-slab-table.pdf",
   "passed": 44,
   "total": 47,
   "failed": [
@@ -8,7 +8,7 @@
     "32_stroke_lines",
     "63_table_rows"
   ],
-  "engine": "b9590f6595cb44ad",
+  "engine": "2f7bfc8ebb567e73",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -101,38 +101,38 @@
             "text": "13,427.20"
           },
           {
-            "abs_pt": 4.75,
-            "dy": -4.75,
+            "abs_pt": 4.65,
+            "dy": -4.65,
             "size": 7.4,
             "text": "Total tax liability"
           },
           {
-            "abs_pt": 4.75,
-            "dy": -4.75,
+            "abs_pt": 4.65,
+            "dy": -4.65,
             "size": 7.4,
             "text": "3,83,427.20"
           },
           {
-            "abs_pt": 4.25,
-            "dy": -4.25,
+            "abs_pt": 4.15,
+            "dy": -4.15,
             "size": 7.4,
             "text": "Add: health and education cess at 4 per "
           },
           {
-            "abs_pt": 4.25,
-            "dy": -4.25,
+            "abs_pt": 4.15,
+            "dy": -4.15,
             "size": 7.4,
             "text": "14,747.20"
           },
           {
-            "abs_pt": 3.75,
-            "dy": -3.75,
+            "abs_pt": 3.65,
+            "dy": -3.65,
             "size": 7.4,
             "text": "Add: surcharge (not applicable up to Rs "
           },
           {
-            "abs_pt": 3.75,
-            "dy": -3.75,
+            "abs_pt": 3.65,
+            "dy": -3.65,
             "size": 7.4,
             "text": "0.00"
           },
@@ -179,20 +179,20 @@
             "text": "Table 2. Computation of total income"
           },
           {
-            "abs_pt": 3.25,
-            "dy": -3.25,
+            "abs_pt": 3.15,
+            "dy": -3.15,
             "size": 7.2,
             "text": "Total income"
           },
           {
-            "abs_pt": 3.25,
-            "dy": -3.25,
+            "abs_pt": 3.15,
+            "dy": -3.15,
             "size": 7.2,
             "text": "24,95,600.00"
           },
           {
-            "abs_pt": 3.25,
-            "dy": -3.25,
+            "abs_pt": 3.15,
+            "dy": -3.15,
             "size": 7.0,
             "text": "Table 3. Computation of tax liability"
           },
@@ -321,7 +321,7 @@
     },
     "23_line_pitch": {
       "source": 18.4,
-      "render": 18.2,
+      "render": 18.3,
       "ok": true
     },
     "25_invisible_text": {
@@ -536,5 +536,5 @@
   },
   "document": "itr-computation-with-slab-table",
   "source_file": "/scratch/work/p2w/corpus/itr-computation-with-slab-table.pdf",
-  "render_file": "/scratch/tmp/lo-one-4dzzrf6t/itr-computation-with-slab-table.pdf"
+  "render_file": "/scratch/tmp/lo-one-tv07ufm8/itr-computation-with-slab-table.pdf"
 }

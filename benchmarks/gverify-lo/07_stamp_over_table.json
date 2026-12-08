@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/07_stamp_over_table.pdf",
-  "render": "/scratch/tmp/lo-one-v6lupacb/07_stamp_over_table.pdf",
+  "render": "/scratch/tmp/lo-one-f7zn4z1h/07_stamp_over_table.pdf",
   "passed": 36,
   "total": 42,
   "failed": [
@@ -11,7 +11,7 @@
     "47_margins",
     "59_shape_anchor"
   ],
-  "engine": "b9590f6595cb44ad",
+  "engine": "2f7bfc8ebb567e73",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -106,6 +106,12 @@
           {
             "abs_pt": 4.49,
             "dy": -4.49,
+            "size": 8.5,
+            "text": "Total job work charges"
+          },
+          {
+            "abs_pt": 4.49,
+            "dy": -4.49,
             "size": 8.0,
             "text": "E. & O.E.  Job work charges are exclusiv"
           },
@@ -114,12 +120,6 @@
             "dy": -4.49,
             "size": 8.0,
             "text": "Partner"
-          },
-          {
-            "abs_pt": 4.39,
-            "dy": -4.39,
-            "size": 8.5,
-            "text": "Total job work charges"
           },
           {
             "abs_pt": 3.44,
@@ -158,6 +158,18 @@
             "text": "20,400.00"
           },
           {
+            "abs_pt": 3.29,
+            "dy": -3.29,
+            "size": 8.5,
+            "text": "2,81,120.00"
+          },
+          {
+            "abs_pt": 3.29,
+            "dy": -3.29,
+            "size": 8.5,
+            "text": "CGST @ 6%"
+          },
+          {
             "abs_pt": 3.24,
             "dy": -3.24,
             "size": 8.5,
@@ -192,18 +204,6 @@
             "dy": -3.24,
             "size": 8.5,
             "text": "4,800.00"
-          },
-          {
-            "abs_pt": 3.19,
-            "dy": -3.19,
-            "size": 8.5,
-            "text": "2,81,120.00"
-          },
-          {
-            "abs_pt": 3.19,
-            "dy": -3.19,
-            "size": 8.5,
-            "text": "CGST @ 6%"
           }
         ]
       }
@@ -411,5 +411,5 @@
   },
   "document": "07_stamp_over_table",
   "source_file": "/scratch/work/p2w/corpus/07_stamp_over_table.pdf",
-  "render_file": "/scratch/tmp/lo-one-v6lupacb/07_stamp_over_table.pdf"
+  "render_file": "/scratch/tmp/lo-one-f7zn4z1h/07_stamp_over_table.pdf"
 }

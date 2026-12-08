@@ -2,7 +2,7 @@
  "name": "65_two_col_full_width_figure_caption",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-08T07:03:25",
+ "at": "2026-12-08T08:05:10",
  "passed": 33,
  "total": 42,
  "failed": [
@@ -17,8 +17,8 @@
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 112.0,
-  "worst_dy": 202.3,
+  "med_dy": 114.0,
+  "worst_dy": 204.3,
   "med_dx": -0.2,
   "bad_pages": [
    0
@@ -31,146 +31,146 @@
     "n_out": 22,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 202.28,
-    "worst_over_tolerance": 65.68
+    "worst_pt": 204.28,
+    "worst_over_tolerance": 66.32
    }
   ],
   "n_out": 22,
   "out_runs": [
    {
-    "abs_pt": 202.28,
-    "dy": 202.28,
+    "abs_pt": 204.28,
+    "dy": 204.28,
     "size": 8.8,
     "text": "forty trees. Yield was recorded for five"
    },
    {
-    "abs_pt": 193.14,
-    "dy": 193.14,
+    "abs_pt": 195.14,
+    "dy": 195.14,
     "size": 8.8,
     "text": "replicated four times in a randomised bl"
    },
    {
-    "abs_pt": 183.98,
-    "dy": 183.98,
+    "abs_pt": 185.98,
+    "dy": 185.98,
     "size": 8.8,
     "text": "cent, and removal of seventy five per ce"
    },
    {
-    "abs_pt": 174.83,
-    "dy": 174.83,
+    "abs_pt": 176.83,
+    "dy": 176.83,
     "size": 8.8,
     "text": "twenty five per cent of the shade canopy"
    },
    {
-    "abs_pt": 165.68,
-    "dy": 165.68,
+    "abs_pt": 167.67,
+    "dy": 167.67,
     "size": 8.8,
     "text": "Four treatments were compared: no shade "
    },
    {
-    "abs_pt": 156.52,
-    "dy": 156.52,
+    "abs_pt": 158.52,
+    "dy": 158.52,
     "size": 8.8,
     "text": "plots from the third year onwards."
    },
    {
-    "abs_pt": 146.46,
-    "dy": 146.46,
+    "abs_pt": 148.45,
+    "dy": 148.45,
     "size": 8.8,
     "text": "uniform age and planting material."
    },
    {
-    "abs_pt": 146.46,
-    "dy": 146.46,
+    "abs_pt": 148.45,
+    "dy": 148.45,
     "size": 8.8,
     "text": "which rose sharply in the fifty and seve"
    },
    {
-    "abs_pt": 135.17,
-    "dy": 135.17,
+    "abs_pt": 137.17,
+    "dy": 137.17,
     "size": 8.8,
     "text": "response appears to be mediated by the i"
    },
    {
-    "abs_pt": 125.39,
-    "dy": 125.39,
+    "abs_pt": 127.39,
+    "dy": 127.39,
     "size": 8.8,
     "text": "Baba Budan hills, at an elevation of 1,1"
    },
    {
-    "abs_pt": 116.84,
-    "dy": 116.84,
+    "abs_pt": 118.84,
+    "dy": 118.84,
     "size": 8.8,
     "text": "heavier removal depressed yield after th"
    },
    {
-    "abs_pt": 107.07,
-    "dy": 107.07,
+    "abs_pt": 109.07,
+    "dy": 109.07,
     "size": 8.8,
     "text": "reported here was established in 2019 on"
    },
    {
-    "abs_pt": 98.51,
-    "dy": 98.51,
+    "abs_pt": 100.51,
+    "dy": 100.51,
     "size": 8.8,
     "text": "mean of eleven per cent over the unthinn"
    },
    {
-    "abs_pt": 88.74,
-    "dy": 88.74,
+    "abs_pt": 90.74,
+    "dy": 90.74,
     "size": 8.8,
     "text": "yet the quantitative evidence on its eff"
    },
    {
-    "abs_pt": 80.18,
-    "dy": 80.18,
+    "abs_pt": 82.18,
+    "dy": 82.18,
     "size": 8.8,
     "text": "twenty five per cent of the shade canopy"
    },
    {
-    "abs_pt": 70.41,
-    "dy": 70.41,
+    "abs_pt": 72.41,
+    "dy": 72.41,
     "size": 8.8,
     "text": "available to the coffee planter in the t"
    },
    {
-    "abs_pt": 61.86,
-    "dy": 61.86,
+    "abs_pt": 63.86,
+    "dy": 63.86,
     "size": 8.8,
     "text": "The results, presented in Figure 1, show"
    },
    {
-    "abs_pt": 52.08,
-    "dy": 52.08,
+    "abs_pt": 54.08,
+    "dy": 54.08,
     "size": 8.8,
     "text": "Shade regulation is the oldest instrumen"
    },
    {
-    "abs_pt": 42.69,
-    "dy": 42.69,
+    "abs_pt": 44.69,
+    "dy": 44.69,
     "size": 9.5,
     "text": "H. S. Prakash, K. R. Gowda and Ananya Ra"
    },
    {
-    "abs_pt": 31.77,
-    "dy": 31.77,
+    "abs_pt": 33.77,
+    "dy": 33.77,
     "size": 12.5,
     "text": "Canopy management and yield in shaded ar"
    },
    {
-    "abs_pt": 19.02,
-    "dy": 19.02,
+    "abs_pt": 21.02,
+    "dy": 21.02,
     "size": 8.0,
     "text": "Volume 41  \u2022  Number 2  \u2022  April to June"
    },
    {
-    "abs_pt": 9.72,
-    "dy": 9.72,
+    "abs_pt": 11.1,
+    "dy": 11.1,
     "size": 11.0,
     "text": "JOURNAL OF PLANTATION SCIENCE"
    }
   ]
  },
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "2f7bfc8ebb567e73",
+ "checks": "410325-1796716562"
 }

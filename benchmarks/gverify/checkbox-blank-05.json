@@ -2,7 +2,7 @@
  "name": "checkbox-blank-05",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-08T07:03:26",
+ "at": "2026-12-08T08:05:12",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -11,8 +11,8 @@
   "47_margins"
  ],
  "displacement": {
-  "med_dy": 115.0,
-  "worst_dy": 204.9,
+  "med_dy": 115.3,
+  "worst_dy": 205.3,
   "med_dx": -0.6,
   "bad_pages": [
    0
@@ -25,207 +25,207 @@
     "n_out": 34,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 204.95,
-    "worst_over_tolerance": 78.08
+    "worst_pt": 205.27,
+    "worst_over_tolerance": 78.2
    }
   ],
   "n_out": 34,
   "out_runs": [
    {
-    "abs_pt": 204.95,
-    "dy": 204.95,
+    "abs_pt": 205.27,
+    "dy": 205.27,
     "size": 7.5,
     "text": "Verified by"
    },
    {
-    "abs_pt": 204.95,
-    "dy": 204.95,
+    "abs_pt": 205.27,
+    "dy": 205.27,
     "size": 7.5,
     "text": "Remarks"
    },
    {
-    "abs_pt": 192.02,
-    "dy": 192.02,
+    "abs_pt": 192.34,
+    "dy": 192.34,
     "size": 7.5,
     "text": "Received by"
    },
    {
-    "abs_pt": 192.02,
-    "dy": 192.02,
+    "abs_pt": 192.34,
+    "dy": 192.34,
     "size": 7.5,
     "text": "Date of receipt"
    },
    {
-    "abs_pt": 180.09,
-    "dy": 180.09,
+    "abs_pt": 180.41,
+    "dy": 180.41,
     "size": 8.5,
     "text": "For office use only"
    },
    {
-    "abs_pt": 169.97,
-    "dy": 169.97,
+    "abs_pt": 170.29,
+    "dy": 170.29,
     "size": 10.5,
     "text": "Signature of applicant: ________________"
    },
    {
-    "abs_pt": 169.97,
-    "dy": 169.97,
+    "abs_pt": 170.29,
+    "dy": 170.29,
     "size": 10.5,
     "text": "Date: ______________"
    },
    {
-    "abs_pt": 166.14,
-    "dy": 166.14,
+    "abs_pt": 166.46,
+    "dy": 166.46,
     "size": 10.5,
     "text": "Yes"
    },
    {
-    "abs_pt": 166.14,
-    "dy": 166.14,
+    "abs_pt": 166.46,
+    "dy": 166.46,
     "size": 10.5,
     "text": "No"
    },
    {
-    "abs_pt": 157.93,
-    "dy": 157.93,
+    "abs_pt": 158.25,
+    "dy": 158.25,
     "size": 9.5,
     "text": "I declare that the information furnished"
    },
    {
-    "abs_pt": 146.92,
-    "dy": 146.92,
+    "abs_pt": 147.24,
+    "dy": 147.24,
     "size": 10.5,
     "text": "Payment mode:"
    },
    {
-    "abs_pt": 146.92,
-    "dy": 146.92,
+    "abs_pt": 147.24,
+    "dy": 147.24,
     "size": 10.5,
     "text": "Cash"
    },
    {
-    "abs_pt": 146.92,
-    "dy": 146.92,
+    "abs_pt": 147.24,
+    "dy": 147.24,
     "size": 10.5,
     "text": "Cheque"
    },
    {
-    "abs_pt": 146.92,
-    "dy": 146.92,
+    "abs_pt": 147.24,
+    "dy": 147.24,
     "size": 10.5,
     "text": "Demand Draft"
    },
    {
-    "abs_pt": 146.92,
-    "dy": 146.92,
+    "abs_pt": 147.24,
+    "dy": 147.24,
     "size": 10.5,
     "text": "UPI"
    },
    {
-    "abs_pt": 134.14,
-    "dy": 134.14,
+    "abs_pt": 134.46,
+    "dy": 134.46,
     "size": 10.5,
     "text": "Applied previously:"
    },
    {
-    "abs_pt": 121.36,
-    "dy": 121.36,
+    "abs_pt": 121.68,
+    "dy": 121.68,
     "size": 10.5,
     "text": "Valid passport held:"
    },
    {
-    "abs_pt": 108.58,
-    "dy": 108.58,
+    "abs_pt": 108.9,
+    "dy": 108.9,
     "size": 10.5,
     "text": "Marital status:"
    },
    {
-    "abs_pt": 108.58,
-    "dy": 108.58,
+    "abs_pt": 108.9,
+    "dy": 108.9,
     "size": 10.5,
     "text": "Single"
    },
    {
-    "abs_pt": 108.58,
-    "dy": 108.58,
+    "abs_pt": 108.9,
+    "dy": 108.9,
     "size": 10.5,
     "text": "Married"
    },
    {
-    "abs_pt": 108.58,
-    "dy": 108.58,
+    "abs_pt": 108.9,
+    "dy": 108.9,
     "size": 10.5,
     "text": "Divorced"
    },
    {
-    "abs_pt": 95.81,
-    "dy": 95.81,
+    "abs_pt": 96.13,
+    "dy": 96.13,
     "size": 10.5,
     "text": "Gender:"
    },
    {
-    "abs_pt": 95.81,
-    "dy": 95.81,
+    "abs_pt": 96.13,
+    "dy": 96.13,
     "size": 10.5,
     "text": "Male"
    },
    {
-    "abs_pt": 95.81,
-    "dy": 95.81,
+    "abs_pt": 96.13,
+    "dy": 96.13,
     "size": 10.5,
     "text": "Female"
    },
    {
-    "abs_pt": 95.81,
-    "dy": 95.81,
+    "abs_pt": 96.13,
+    "dy": 96.13,
     "size": 10.5,
     "text": "Other"
    },
    {
-    "abs_pt": 89.36,
-    "dy": 89.36,
+    "abs_pt": 89.68,
+    "dy": 89.68,
     "size": 10.5,
     "text": "Yes"
    },
    {
-    "abs_pt": 89.36,
-    "dy": 89.36,
+    "abs_pt": 89.68,
+    "dy": 89.68,
     "size": 10.5,
     "text": "No"
    },
    {
-    "abs_pt": 83.45,
-    "dy": 83.45,
+    "abs_pt": 83.77,
+    "dy": 83.77,
     "size": 11.0,
     "text": "Section 2 - Particulars"
    },
    {
-    "abs_pt": 71.55,
-    "dy": 71.55,
+    "abs_pt": 71.87,
+    "dy": 71.87,
     "size": 10.5,
     "text": "Application number:"
    },
    {
-    "abs_pt": 60.13,
-    "dy": 60.13,
+    "abs_pt": 60.45,
+    "dy": 60.45,
     "size": 10.5,
     "text": "Date of birth:"
    },
    {
-    "abs_pt": 48.71,
-    "dy": 48.71,
+    "abs_pt": 49.03,
+    "dy": 49.03,
     "size": 10.5,
     "text": "Full name:"
    },
    {
-    "abs_pt": 37.18,
-    "dy": 37.18,
+    "abs_pt": 37.5,
+    "dy": 37.5,
     "size": 11.0,
     "text": "Section 1 - Applicant details"
    },
    {
-    "abs_pt": 25.39,
-    "dy": 25.39,
+    "abs_pt": 25.71,
+    "dy": 25.71,
     "size": 10.0,
     "text": "Form ADM/PA/2024   |   Office use only: "
    },
@@ -237,6 +237,6 @@
    }
   ]
  },
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "2f7bfc8ebb567e73",
+ "checks": "410325-1796716562"
 }

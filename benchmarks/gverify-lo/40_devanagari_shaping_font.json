@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/40_devanagari_shaping_font.pdf",
-  "render": "/scratch/tmp/lo-one-wixn4j6a/40_devanagari_shaping_font.pdf",
+  "render": "/scratch/tmp/lo-one-l30ywqww/40_devanagari_shaping_font.pdf",
   "passed": 43,
   "total": 47,
   "failed": [
@@ -9,7 +9,7 @@
     "47_margins",
     "59_shape_anchor"
   ],
-  "engine": "b9590f6595cb44ad",
+  "engine": "2f7bfc8ebb567e73",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -290,5 +290,5 @@
   },
   "document": "40_devanagari_shaping_font",
   "source_file": "/scratch/work/p2w/corpus/40_devanagari_shaping_font.pdf",
-  "render_file": "/scratch/tmp/lo-one-wixn4j6a/40_devanagari_shaping_font.pdf"
+  "render_file": "/scratch/tmp/lo-one-l30ywqww/40_devanagari_shaping_font.pdf"
 }

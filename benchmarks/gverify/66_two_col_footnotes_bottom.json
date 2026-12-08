@@ -2,7 +2,7 @@
  "name": "66_two_col_footnotes_bottom",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-08T07:03:22",
+ "at": "2026-12-08T08:05:10",
  "passed": 35,
  "total": 42,
  "failed": [
@@ -15,8 +15,8 @@
   "45_char_accuracy"
  ],
  "displacement": {
-  "med_dy": 114.0,
-  "worst_dy": 209.3,
+  "med_dy": 116.0,
+  "worst_dy": 211.3,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -29,152 +29,152 @@
     "n_out": 23,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 209.29,
-    "worst_over_tolerance": 67.95
+    "worst_pt": 211.29,
+    "worst_over_tolerance": 68.6
    }
   ],
   "n_out": 23,
   "out_runs": [
    {
-    "abs_pt": 209.29,
-    "dy": 209.29,
+    "abs_pt": 211.29,
+    "dy": 211.29,
     "size": 8.8,
     "text": "per cent of the samples below the minimu"
    },
    {
-    "abs_pt": 200.12,
-    "dy": 200.12,
+    "abs_pt": 202.12,
+    "dy": 202.12,
     "size": 8.8,
     "text": "dispersion across societies. Ten societi"
    },
    {
-    "abs_pt": 191.57,
-    "dy": 191.57,
+    "abs_pt": 193.57,
+    "dy": 193.57,
     "size": 8.8,
     "text": "outcome."
    },
    {
-    "abs_pt": 181.79,
-    "dy": 181.79,
+    "abs_pt": 183.79,
+    "dy": 183.79,
     "size": 8.8,
     "text": "standard deviation of 0.61 percentage po"
    },
    {
-    "abs_pt": 173.23,
-    "dy": 173.23,
+    "abs_pt": 175.23,
+    "dy": 175.23,
     "size": 8.8,
     "text": "has suspended procurement from one of th"
    },
    {
-    "abs_pt": 163.46,
-    "dy": 163.46,
+    "abs_pt": 165.45,
+    "dy": 165.45,
     "size": 8.8,
     "text": "minimum of 4.0 per cent prescribed for c"
    },
    {
-    "abs_pt": 153.39,
-    "dy": 153.39,
+    "abs_pt": 155.39,
+    "dy": 155.39,
     "size": 8.8,
     "text": "Fat content averaged 4.12 per cent, marg"
    },
    {
-    "abs_pt": 153.39,
-    "dy": 153.39,
+    "abs_pt": 155.39,
+    "dy": 155.39,
     "size": 8.8,
     "text": "societies concerned have been asked to i"
    },
    {
-    "abs_pt": 141.48,
-    "dy": 141.48,
+    "abs_pt": 143.48,
+    "dy": 143.48,
     "size": 8.8,
     "text": "Two samples tested positive for starch a"
    },
    {
-    "abs_pt": 132.33,
-    "dy": 132.33,
+    "abs_pt": 134.33,
+    "dy": 134.33,
     "size": 8.8,
     "text": "procurement price mechanism."
    },
    {
-    "abs_pt": 123.77,
-    "dy": 123.77,
+    "abs_pt": 125.76,
+    "dy": 125.76,
     "size": 8.8,
     "text": "against two hours and twenty minutes for"
    },
    {
-    "abs_pt": 113.99,
-    "dy": 113.99,
+    "abs_pt": 115.99,
+    "dy": 115.99,
     "size": 8.8,
     "text": "results are summarised below and are dis"
    },
    {
-    "abs_pt": 105.44,
-    "dy": 105.44,
+    "abs_pt": 107.44,
+    "dy": 107.44,
     "size": 8.8,
     "text": "interval for the affected samples was fo"
    },
    {
-    "abs_pt": 95.66,
-    "dy": 95.66,
+    "abs_pt": 97.66,
+    "dy": 97.66,
     "size": 8.8,
     "text": "adulterants, following the methods presc"
    },
    {
-    "abs_pt": 87.1,
-    "dy": 87.1,
+    "abs_pt": 89.1,
+    "dy": 89.1,
     "size": 8.8,
     "text": "time elapsed between milking and receipt"
    },
    {
-    "abs_pt": 77.32,
-    "dy": 77.32,
+    "abs_pt": 79.32,
+    "dy": 79.32,
     "size": 8.8,
     "text": "June 2025. Samples were tested for fat, "
    },
    {
-    "abs_pt": 68.77,
-    "dy": 68.77,
+    "abs_pt": 70.77,
+    "dy": 70.77,
     "size": 8.8,
     "text": "afternoon collection. The association be"
    },
    {
-    "abs_pt": 59.0,
-    "dy": 59.0,
+    "abs_pt": 61.0,
+    "dy": 61.0,
     "size": 8.8,
     "text": "fourteen chilling centres of the distric"
    },
    {
-    "abs_pt": 50.43,
-    "dy": 50.43,
+    "abs_pt": 52.43,
+    "dy": 52.43,
     "size": 8.8,
     "text": "Acidity exceeded the limit in nineteen s"
    },
    {
-    "abs_pt": 40.66,
-    "dy": 40.66,
+    "abs_pt": 42.66,
+    "dy": 42.66,
     "size": 8.8,
     "text": "The audit covered four hundred and twelv"
    },
    {
-    "abs_pt": 30.83,
-    "dy": 30.83,
+    "abs_pt": 32.83,
+    "dy": 32.83,
     "size": 11.5,
     "text": "Quality of milk received at the chilling"
    },
    {
-    "abs_pt": 19.05,
-    "dy": 19.05,
+    "abs_pt": 21.05,
+    "dy": 21.05,
     "size": 8.0,
     "text": "Technical report  \u2022  Procurement quality"
    },
    {
-    "abs_pt": 9.77,
-    "dy": 9.77,
+    "abs_pt": 11.1,
+    "dy": 11.1,
     "size": 11.0,
     "text": "KARNATAKA CO-OPERATIVE MILK PRODUCERS' F"
    }
   ]
  },
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "2f7bfc8ebb567e73",
+ "checks": "410325-1796716562"
 }
