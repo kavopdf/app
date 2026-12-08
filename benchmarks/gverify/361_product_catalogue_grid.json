@@ -1,19 +1,108 @@
 {
  "name": "361_product_catalogue_grid",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-08T07:17:21",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 11,
-   "chars": 79,
-   "drawings": 1,
-   "images": 86
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-08T10:13:37",
+ "passed": 41,
+ "total": 42,
+ "failed": [
+  "18_displacement"
  ],
- "export": "361_product_catalogue_grid.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "displacement": {
+  "med_dy": 2.1,
+  "worst_dy": 3.4,
+  "med_dx": 0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 33,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 33,
+    "n_out": 12,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 3.36,
+    "worst_over_tolerance": 1.48
+   }
+  ],
+  "n_out": 12,
+  "out_runs": [
+   {
+    "abs_pt": 3.36,
+    "dy": 3.36,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 3.36,
+    "dy": 3.36,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 3.36,
+    "dy": 3.36,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 3.31,
+    "dy": 3.31,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 3.31,
+    "dy": 3.31,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 3.31,
+    "dy": 3.31,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": 2.91,
+    "size": 6.5,
+    "text": "Code PT-4865"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": 2.91,
+    "size": 6.5,
+    "text": "Code WP-1210"
+   },
+   {
+    "abs_pt": 2.91,
+    "dy": 2.91,
+    "size": 6.5,
+    "text": "Code PC-1214"
+   },
+   {
+    "abs_pt": 2.86,
+    "dy": 2.86,
+    "size": 6.5,
+    "text": "Code BW-500"
+   },
+   {
+    "abs_pt": 2.86,
+    "dy": 2.86,
+    "size": 6.5,
+    "text": "Code SF-2300"
+   },
+   {
+    "abs_pt": 2.86,
+    "dy": 2.86,
+    "size": 6.5,
+    "text": "Code CC-5440"
+   }
+  ]
+ },
+ "engine": "8f71d2d3e9039904",
+ "checks": "410325-1796723553"
 }
