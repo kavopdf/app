@@ -73,6 +73,19 @@ BLOCK = re.compile(
 
 def google():
     """(clean, scored, refused, total) from the committed Google store."""
+    # A GOOGLE COUNT IS ONLY THIS ENGINE'S IF THE RECORD WAS WRITTEN ON THIS ENGINE.
+    #
+    # This counted every record whatever engine wrote it, so the charter read "0 clean of 54
+    # scored in Google" on 08 Dec while the tree engine was cf218caa and 0 of the 244 records
+    # carried it. The 54 were measured on code the tree no longer contains, and a charter that
+    # says 54 scored plans differently from one that says 0.
+    try:
+        import sys as _sys
+        _sys.path.insert(0, HERE)
+        import regress as _rg
+        _now = _rg.engine_fingerprint("docx")
+    except Exception:
+        _now = ""
     scored = clean = refused = 0
     names = set()
     for f in glob.glob(os.path.join(GV, "*.json")):
@@ -93,6 +106,9 @@ def google():
         if not isinstance(d.get("failed"), list):
             refused += 1
             continue
+        _e = str(d.get("engine") or "")
+        if _now and _e and _e != _now and not (_now.startswith(_e) or _e.startswith(_now)):
+            continue          # a verdict from an older engine is not this engine's
         scored += 1
         if not d.get("failed"):
             clean += 1
