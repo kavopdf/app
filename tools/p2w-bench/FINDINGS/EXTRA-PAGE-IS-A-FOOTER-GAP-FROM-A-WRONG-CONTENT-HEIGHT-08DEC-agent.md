@@ -1,0 +1,70 @@
+# The extra page: the footer gap is computed from a content height Google does not produce
+
+08 Dec 2026 · agent · measured on the engine in the tree (cf218caa), Google round-trip
+Document: `33_sans_nondefault_body` (1 page in the source, 2 pages in Google)
+
+## The class
+
+82 records on the current engine: 24 scored, 0 clean, **58 refused** - 71 percent refused for
+page count. This is the largest defect in the tool.
+
+## The lever, found on the right paragraph this time
+
+The document carries two paragraphs containing `BMR/SIG/DSN/2025/0447`:
+
+```
+occ 1  before=0     "Document No. BMR/SIG/DSN/2025/0447  Revision C  Issued ..."   body header
+occ 2  before=5826  "BMR/SIG/DSN/2025/0447 Rev C · Bengaluru Metro Phase III · Page 1"  page footer
+```
+
+The page footer is **occurrence 2, with `w:before="5826"` = 291.3 pt**. An earlier test in this
+session edited occurrence 1 and concluded the gap was not the lever - that test was on the
+wrong paragraph and its conclusion was wrong. Corrected here.
+
+Set occurrence 2's `w:before` to 0 and round-tripped through Google:
+
+```
+ASLI  before=5826   -> 2 pages, footer on page 2
+TEST  before=0      -> 1 page,  footer on page 1
+```
+
+**The gap is the lever.** 5826 twips of space-before is what puts the footer on page 2.
+
+## But zero is not the fix
+
+Footer position, source against the one-page render:
+
+```
+SOURCE     footer y0=798.5  y1=807.8
+before=0   footer y0=719.9  y1=732.6
+```
+
+Zeroing the gap pulls the footer **78.6 pt too high**. The footer must sit at 798.5, so the
+gap has to be small enough to fit and large enough to reach the bottom.
+
+## Why 5826 is wrong, in numbers
+
+With `before=0` the footer lands at 719.9, so Google ends the body content there. The engine
+wrote 291.3 pt of space-before, which puts the footer at 719.9 + 291.3 = **1011.2 pt on an
+842 pt sheet** - 169 pt past the foot, so Google moves the paragraph to the next page.
+
+For the footer to land at 798.5 the gap should have been 798.5 - 719.9 = **78.6 pt = 1572
+twips**, not 5826. The engine is computing the gap from a content end near 507 pt
+(507 + 291 = 798), while Google actually ends the content at 719.9. **The content is about
+213 pt taller in Google than the engine's model says.**
+
+So this class is not a footer-construct problem at all. It is the content-height model: the
+engine places the footer at the right distance below the content it *thinks* it wrote, and
+Google lays that content 213 pt lower, so the same gap overflows.
+
+## What the next run should do
+
+1. Do not retry `before=0` as the fix. It gives one page and a footer 78.6 pt too high.
+2. Do not chase `w:footerReference`, the white page rectangle, or a `w:before` clamp applied
+   blindly. All three are recorded here or in the sibling finding with numbers.
+3. The fix is to make the gap a function of the height Google will actually lay, or to clamp
+   it to `page_height - content_end - footer_height` at write time. The engine already knows
+   where it placed every line; the question is why that number is 213 pt short for this
+   document, and that is a bisect on this one document, not a corpus-wide build.
+4. After the fix, re-measure the 58 refused documents. If they share this mechanism, most of
+   the 71 percent falls in one pass.
