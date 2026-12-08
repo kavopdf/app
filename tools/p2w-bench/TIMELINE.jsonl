@@ -2165,3 +2165,14 @@
 {"t": 1796702844.1641188, "ist": "09:37:24", "ev": "beat", "d": "corpus-slice: 60 of 73 converted"}
 {"t": 1796702844.3479345, "ist": "09:37:24", "ev": "beat", "d": "corpus-slice: 70 of 73 converted"}
 {"t": 1796702844.5484724, "ist": "09:37:24", "ev": "beat", "d": "corpus-slice: 73 of 73 converted"}
+{"t": 1796709351.5167289, "ist": "11:25:51", "ev": "beat", "d": "gverify: measuring 53 remaining docs through Google (batch)"}
+{"t": 1796709461.831522, "ist": "11:27:41", "ev": "beat", "d": "gverify: batch upload-from-url + export for 52 docs"}
+{"t": 1796709699.2014756, "ist": "11:31:39", "ev": "beat", "d": "gverify: re-measuring LibreOffice half on tree engine"}
+{"t": 1796710194.4207857, "ist": "11:39:54", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796710194.5889804, "ist": "11:39:54", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796710194.6353257, "ist": "11:39:54", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796710194.6891634, "ist": "11:39:54", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796710194.7382102, "ist": "11:39:54", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796710194.8654351, "ist": "11:39:54", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796710194.9121685, "ist": "11:39:54", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796710194.966866, "ist": "11:39:54", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
