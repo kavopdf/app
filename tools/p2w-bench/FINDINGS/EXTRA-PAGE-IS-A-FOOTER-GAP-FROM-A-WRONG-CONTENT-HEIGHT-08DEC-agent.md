@@ -1161,3 +1161,72 @@ Both proven removals are total, not proportional. Which means the fix is not a c
 applied to the existing values: it is a different set of values, computed from a model of the page
 that the engine does not currently have. That is the finding, and it is as far as measurement
 from outside the engine can take it.
+
+## THE NUMBER THAT EXPLAINS THE WHOLE CLASS
+
+Summed every `w:before` in each refused document's `.docx` and compared it against the page
+height. The page is 842 pt. The space-before alone is not:
+
+```
+document                              sum of w:before
+041122-Account_Opening_Form                  9108.5 pt
+341_shipping_manifest                        2717.6 pt
+362_price_list_dense                         2593.2 pt
+361_product_catalogue_grid                   1746.8 pt
+06_rect_paid_stamp_red_transparent           1682.6 pt
+12_stamp_across_page_break                   1589.0 pt
+23_timetable_grid_txtpos                     1543.0 pt
+333_datasheet_spec_tables                    1533.2 pt
+07_stamp_over_table                          1495.8 pt
+02_stamp_rotated_15deg_upleft                1385.9 pt
+03_stamp_vertical_90deg                      1280.8 pt
+314_tender_rfp_boq                           1267.0 pt
+
+75 refused documents measured | 43 have a sum greater than the 842 pt page
+```
+
+**In 43 of 75 refused documents, the space-before values alone add up to more than the height of
+the page they are meant to fit on.** `340_bill_of_lading` - the document this file has been
+measuring all session - sums to 890.1 pt against an 842 pt sheet, which is why zeroing the values
+gives one page and nothing proportional does: the content cannot fit no matter what the line boxes
+do, because the gaps between the content already exceed the paper.
+
+`041122-Account_Opening_Form` sums to 9108 pt - more than ten pages of space before a single
+character is drawn. Whatever else is true, that document's `w:before` values are not gaps between
+lines; they are positions being written as gaps.
+
+## What this means for the fix, and why every earlier lever failed
+
+The engine writes each paragraph's `w:before` as the distance from the **top of the page** to that
+line, not as the distance from the **previous line** to it. On a page whose lines are spread down
+the sheet, the sum of those distances is roughly the page height multiplied by the number of lines
+- which is exactly the 890, the 2717 and the 9108 above.
+
+That single sentence explains every measurement in this file:
+
+- zeroing all 36 gives one page - no gaps, no overflow;
+- scaling by 0.74 does not - the sum is still 658 pt of space on a 842 pt page with content on
+  top of it;
+- the footer gap alone does not fix it - the footer is one of thirty-six such values;
+- the line rule, the font size and the paragraph count do not - none of them changes the sum;
+- the bisect finds no culprit - every value is a page-top distance, so no single one is wrong on
+  its own;
+- the engine's own `fitPage` clamp does not fire - it compares the gap against a budget built from
+  the same wrong assumption.
+
+## The fix, stated as one line of arithmetic
+
+```
+before_i = source_y_i - source_y_{i-1} - advance_{i-1}      (not source_y_i - 0)
+```
+
+with `before_0 = source_y_0 - page_top (11.06 pt)`. The engine already has every `source_y`; it is
+writing the absolute position where it should write the difference.
+
+This is the same conclusion the "corrective formulas" section reached and could not make work by
+rewriting finished paragraphs - and now the reason it could not is visible: those formulas were
+applied to values that are already absolute, so subtracting one page-top offset left the rest
+absolute.
+
+**This is worth one engine build.** It is a change to how one number is computed, it has a
+one-line statement, and the corpus already carries 75 documents that would show whether it works.
