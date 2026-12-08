@@ -1404,9 +1404,10 @@
   "state": "open"
  },
  "regression:eq-inline-01": {
-  "attempts": 2,
-  "last_attempt": "2026-12-08T19:14Z",
-  "state": "open"
+  "attempts": 5,
+  "last_attempt": "2026-12-08T20:33Z",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing"
  },
  "regression:price-list-2col-dense-right-aligned": {
   "attempts": 5,

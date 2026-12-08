@@ -1,116 +1,11 @@
-# P2W Fixer — Run Report
-
-**09 Dec 2026 · slot 00:16 → 00:49 IST · 32 min**
-
-> This run claimed the slot at **00:01** and worked until **00:59**; the ledger's window below is
-> **00:16 → 00:49**, because a relay run claimed and released the slot inside this one. Both are true;
-> the tools count the ledger.
->
-> One patch was in hand, it was measured on the full corpus, and the gate refused it.
-> It is on a branch. Nothing landed on main, and this report says exactly why.
-
-## The patch, and what happened to it
-
-| # | patch | measured | landed |
-|---|---|---|---|
-| 1 | superscript fold + `w:position` raise (`Run.raisePt`, written into `rPr`) | eq-inline-01 **6.16 → 6.18** | **no** — refuted by its own measurement |
-| 2 | width guard on `attachSuperscripts` (`supW <= 1.6 em`) | eq-inline-01 **6.16 → 3.61**, `rank.py`: *OK: no regressions against baseline* | **no** — refused by `google_safe.py` |
-
-**Patches in hand: 2. Landed: 0.** Patch 2 is pushed as evidence at
-`fixer/eq-inline-01-superscript-fold-08dec` @ `b5f09ec74`; main is clean.
-
-Patch 1 is why the second one exists. Restoring the raise is the obvious fix and it is wrong twice
-over: `w:position` is on `google_safe.py`'s ignore list (*"Google ignores w:position; a raised or
-lowered run renders on the baseline"*), and it moved the number **up by 0.02**. The damage on this
-document is text, not height — `text_recall` stays 96.83 with the raise restored and goes to 99.68
-the moment the fold stops taking a display-equation fragment.
-
-Patch 2 fixes the document and the gate refuses it on one document:
-`Prakashan_Print_Fidelity_Handbook` gains one `w:drawing`, one `wp:anchor` and five
-`w:spacing-letter` runs — **503 / 503 / 93 against a mark of 502 / 502 / 88**, and measured both
-ways, so it is the patch and not drift. An unfolded raised line becomes its own positioned box. The
-mark may only fall, and no reason exists that proves the old number wrong, so the patch does not land.
-
-## Rows
-
-| | |
-|---|---:|
-| Rows closed | **0** |
-| Attempts made this run | **1** — `regression:eq-inline-01`, the row now stands at 2 of 5 |
-| Rows skipped this run | **0** |
-| Rows remaining | **276** (was 294) |
-
-Row 1 of `pending.py` was `regression:eq-inline-01` and that is the row this run took. The attempt is
-recorded in `ATTEMPTS.json` with the numbers above, and the finding is
-`FINDINGS/08DEC-EQ-INLINE-01-IS-THE-SUPERSCRIPT-FOLD-AND-THE-FOLD-CANNOT-BE-NARROWED-WITHOUT-SPREADING-A-BOX-fixer.md`.
-
-The row's own framing needed correcting before it could be worked: eq-inline-01 was added to the
-corpus on 3 Dec, so its "3.36 on 15 Nov" is a back-filled number. The 15 Nov engine measures **6.85**
-on it. The real regression is a single commit, `5f025c389`, and the ablation is one call —
-commenting out `attachSuperscripts(split)` restores **3.36 / recall 99.68** exactly.
-
-## Documents
-
-| | |
-|---|---:|
-| Documents moved by this run's engine change | **0** — no engine change landed |
-| `.docx` documents that became CLEAN this run | **0** |
-| `.txt` documents that became CLEAN this run | **0** |
-| `.docx` at share5 ≤ 1.0 (the 99% bar) | **143** of 243 scored |
-| `.txt` clean | **233** of 244 |
-
-## Structure
-
-`STRUCTURE-LAST.json`: **27 fail of 244 measured** — `t15_page_width` 22, `t16_columns` 5,
-`t17_token_split` 0, `t18_structure` 2.
-
-## Per-document share5 against `RANKING-BASELINE.csv`
-
-243 documents compared.
-
-| | |
-|---|---:|
-| Better than the 15 Nov baseline | **78** |
-| Worse | **41** |
-| Unchanged | **124** |
-| Sum of share5, current | **1220.75** |
-| Sum of share5, baseline | **1631.51** |
-| Delta | **−410.76** |
-
-The six worst risers against the baseline, none of them created this run:
-
-| document | baseline | now |
-|---|---:|---:|
-| salary-slip-factory-wages | 18.09 | 35.15 |
-| 41_coloured_headings_white_bg | 0.00 | 14.14 |
-| 365_recipe_card | 0.02 | 13.84 |
-| marksheet-subject-left-marks-right | 4.55 | 16.80 |
-| marksheet-university-consolidated | 16.78 | 27.14 |
-| 360_restaurant_menu | 34.43 | 43.78 |
-
-## Gate
+# Fixer report - 2026-12-09 01:22
 
 ```
-regress.py --check          PASS - nothing got worse in both formats, and the table matches this engine
-regress-txt-gate.sh         txt: no document worse than baseline
-google-safe                 no construct Google ignores has spread
-debt ratchet                63 documents frozen, 5 movements, every one justified
-```
+# P2W Fixer - Run Report
 
-The tree is on the engine it was measured on. The only refusal this run produced was against the
-patch on the branch, which is what the branch is for.
+**09 Dec 2026 · slot 01:22 → running IST · 41 min**
 
-## What the next run should do with row 1, in one line
-
-**The fold must not be avoided — it must be made lossless.** `attachSuperscripts` rebuilds
-`k.text = textOf(k.glyphs)` after inserting the fragment's glyphs by x, and that re-ordering is where
-the 30 characters go. Watch `text_recall` on eq-inline-01: it is 99.68 the moment the text survives,
-and share5 follows it.
-
-> **report.py's Progress table is not reproduced here, deliberately.** Its Google row reads
-> *"**0** of the **54** scored re-measured on this engine"*, and the checker refuses it against the
-> same tool's clean count of 0 - the row is internally inconsistent. The verified rows that do
-> reproduce are below: header clock, corpus size, the .txt table and the timing tables.
+> No change was kept this run. The numbers below say what was tried.
 
 ## Clean count
 
@@ -119,27 +14,97 @@ and share5 follows it.
 | **Documents clean in Google** | **0** |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 
+## Patches in hand, and what landed
+
+**One patch was in hand. None landed.**
+
+| | |
+|:--|:--|
+| In hand | the superscript-fold width gate in `PdfToWord.java:4344` — `max(4 em, half the host's width)` was wide enough to fold a 2.0-2.3 em fragment of a stacked inline fraction into a prose line |
+| Landed | **0** |
+| Why not | it fixes the `.docx` and breaks one `.txt` row on one document; the txt gate refuses, so it was reverted |
+| Documents that became CLEAN, `.docx` | **0** |
+| Documents that became CLEAN, `.txt` | **0** |
+| Attempts made | **3** (attempts 3, 4 and 5 of 5 on `regression:eq-inline-01`, each a different discriminator) |
+
+## The blocker, measured
+
+`bash tools/p2w-bench/txt-gate/regress-txt-gate.sh` **fails on an unmodified HEAD.** Two runs minutes
+apart, same pod, same baseline: HEAD with the patch stashed calls `315_gazette_notification`,
+`62_two_col_newsletter_pull_quote` and `magazine-2col-pullquote-spanning` worse than baseline. The
+patched tree adds exactly one name to that list. For `magazine-2col-pullquote-spanning` the patched
+engine wrote a `.txt` byte-identical to HEAD's and the gate still failed it, which is what says the
+three are a baseline problem and not a code problem. `regress.py --check` passes on both trees.
+Written up in `FINDINGS/09DEC-TXT-GATE-IS-RED-AT-HEAD-relay.md`.
+
+## What the reverted patch measured, so the next run does not re-derive it
+
+| | before | after |
+|:--|--:|--:|
+| `eq-inline-01` share5 (LibreOffice, full corpus, 243/243) | 6.16 | **3.61** |
+| `eq-inline-01` chars missing | 30 | **3** |
+| Google `04_chars_missing` render value | 301 | **1** |
+| Google pass count | 32/42 | 32/42 (one check gained, `45_char_accuracy`; one lost, `05_chars_extra` at 1 char) |
+| corpus verdict (`rank.py`) | — | `OK: no regressions against baseline` |
+| txt gate | 3 documents | 4 documents (`Prakashan_Print_Fidelity_Handbook` 381/471 -> 380/471) |
+
+Two discriminators were tried to keep the fix and drop that one row, and both failed:
+a **glyph count** (strict width only for a multi-glyph raised line) left the `.txt` regression in
+place; a **size uniformity** test (>20% size spread) removed the regression and removed the fix with
+it, because a stacked fraction's numerator and denominator are the same size.
+
+
+## Progress
+
+| Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
+| Check-instances still failing | **unknown** - the same reason |
+| Kept attempts vs documents clean | **10** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
+| Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
+| | |
+|:--|:--|
+| Self-check | **every field agrees with its second source** |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Documents improved, round total | **72** of the 243 compared (corpus 244) |
+| Corpus improvement vs 15 Nov | **+25.18%** — mean 6.71 → 5.02 |
+| Regressions | **38** (a rise over 0.05 on share5) — salary-slip-factory-wages, 41_coloured_headings_white_bg, 365_recipe_card |
+| Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 54 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| Fixed - LibreOffice proxy | 25 of the 243 compared - a renderer the user does not open |
+| Not scored - page count did not match | **190** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
+| Moved but still open | **47** — improved, not fixed |
+| Classes solved | 0 of 28 clear — 28 class(es) still have an OPEN document |
+| The rotation says | `00_page_count` - the run chose `-` by hand instead |
+
+## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **24 min ago** |
+| Measured | **51 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
 
+## Subagents
+
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:16 → 00:49 · 32 min |
+| Slot window | 01:22 → running · 41 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 364 |
-| Longest silence | **11.0 min** — from 00:19:23, after `attempt.py: recording an attempt` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **11 min of 32 = 34%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 157 |
+| Longest silence | **9.5 min** — from 01:50:52, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 6 |
+| Time with no tool call | **24 min of 41 = 59%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -148,13 +113,33 @@ and share5 follows it.
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **3 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `##################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **0 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **38 min** | `####################` |
+| other - not attributed to a tool | **1 min** | `#` |
 
-The unattributed row is 7 distinct beat(s) that matched no phase. They said:
+The unattributed row is 1 distinct beat(s) that matched no phase. They said:
 
-- `score-slice: slice 1 starting, 243 to go`
-- `eq-inline-01: root cause isolated to attachSuperscripts, testing narrowed fold`
-- `score-slice: slice 1 starting, 111 to go`
+- `relay: size-uniformity discriminator holds eq-inline fix and leaves Prakashan txt at HEAD; running full corpus`
+## Best results this round
+
+| Document | Before | After | Change | Google, every applicable check |
+|:--|--:|--:|--:|:--|
+| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
+| `itr-computation-with-slab-table` | 68.82 | 17.08 | -51.74 | page count did not match |
+| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 39/42, failing 04_chars_missing, 17_matched_runs |
+| `eq-fraction-03` | 31.73 | 2.75 | -28.98 | page count did not match |
+| `report-2col-table-spanning-both-columns` | 22.58 | 1.18 | -21.40 | page count did not match |
+
+## Next run
+
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 275 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+
+> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
+
+---
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+```
+
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.

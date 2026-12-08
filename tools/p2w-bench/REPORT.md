@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-09 00:16
+# Fixer report - 2026-12-09 01:22
 
 ```
 # P2W Fixer - Run Report
 
-**09 Dec 2026 · slot 00:16 → 00:49 IST · 32 min**
+**09 Dec 2026 · slot 01:22 → running IST · 41 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -39,36 +39,13 @@
 
 ## Why nothing moved, in this run's own words
 
-> Row 1 was `regression:eq-inline-01`, and the run did not land it. Two attempts, both measured
-> on the full corpus, and the second is the reason this is not a blank run: suppressing the cut
-> that puts a clause on its own row moves eq-inline-01 6.16 -> 4.86 and eq-display-02 2.35 -> 1.66,
-> with nothing else outside +0.06 and regress.py --check passing both formats.
->
-> It did not land because Google refuses the page it makes. With the clause back in its line the
-> writer takes the page's positioned path and writes 23 anchored text boxes - w:drawing and wp:anchor
-> 15 -> 28 on that one document - and Google does not read the text of a floating drawing. The
-> LibreOffice gate cannot see this: share5 improved by 1.30. That gap between the proxy and the
-> renderer the user opens is exactly what google_safe.py exists to catch, and it caught it.
->
-> So the row is not "cannot be fixed" - it is "this construct fixes the layout and breaks the
-> container". The next attempt has one question to answer and it is not about the cut at all:
-> why does the merged paragraph trip the writer's positioned path on this page. That is in
-> FINDINGS/09DEC-EQ-INLINE-01-THE-CUT-NOT-THE-FOLD-fixer.md, with the numbers a later run needs.
->
-> The 23 minutes of "measure or build" are the honest cost of one full-corpus measurement:
-> 244 converted in 1.3 min, then 243 scored in three slices, then rank.py. No document became
-> CLEAN in Google this run, in either format, because no patch landed.
-
-### The run before this one said
-
-
-Accounts share 4% of their significant words - a different account (the cut is 50%).
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **13 min ago** |
+| Measured | **51 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -83,12 +60,12 @@ Accounts share 4% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 00:16 → 00:49 · 32 min |
+| Slot window | 01:22 → running · 41 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 198 |
-| Longest silence | **11.0 min** — from 00:19:23, after `attempt.py: recording an attempt` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **13 min of 32 = 43%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 157 |
+| Longest silence | **9.5 min** — from 01:50:52, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 6 |
+| Time with no tool call | **24 min of 41 = 59%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -96,17 +73,13 @@ Accounts share 4% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| build - compiling the engine | **2 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `#################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **38 min** | `####################` |
 | other - not attributed to a tool | **1 min** | `#` |
 
-The unattributed row is 5 distinct beat(s) that matched no phase. They said:
+The unattributed row is 1 distinct beat(s) that matched no phase. They said:
 
-- `score-slice: slice 1 starting, 243 to go`
-- `score-slice: slice 1 starting, 111 to go`
-- `score-slice: slice 1 starting, 3 to go`
+- `relay: size-uniformity discriminator holds eq-inline fix and leaves Prakashan txt at HEAD; running full corpus`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -119,7 +92,7 @@ The unattributed row is 5 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 276 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 275 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
