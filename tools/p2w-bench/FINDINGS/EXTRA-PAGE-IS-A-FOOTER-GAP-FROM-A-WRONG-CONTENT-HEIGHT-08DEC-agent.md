@@ -1083,3 +1083,49 @@ on several documents first - which is exactly what `span-drift.py` is for.
 The honest summary of this file: it eliminates eleven wrong answers with numbers, proves two
 partial ones (`33_sans` footer, zero-everything), and narrows the fix to a single sentence about
 the engine's height model. It does not land that fix.
+
+## The model's error, measured across 41 documents
+
+`span-drift.py` run over every source/render pair this session produced, matching spans by text:
+
+```
+document                          matched   mean drift
+eq-inline-01                          43      183.18
+335_msds_safety_data_sheet            47      177.82
+600_reviewed_invoice_with_annotations 56      145.59
+01_stamp_rotated_15deg_upright        81      131.54
+02_stamp_rotated_15deg_upleft         86      129.66
+362_price_list_dense                 257      129.00
+checkbox-acroform-08                  32      124.11
+601_fillable_admission_form           23      117.75
+340_bill_of_lading                    50      116.05
+353_admit_card                        44      114.49
+
+41 documents | mean of means 69.04 pt | worst 183.18 | best -72.24
+```
+
+Two facts worth carrying forward:
+
+1. **The error is positive on almost every document** - the body is laid LOWER in Google than in
+   the source, by 114 to 183 pt on the worst ten. That is consistent with `w:before` being too
+   large everywhere, which is the accumulation the bisect proved.
+2. **One document is negative at -72.24.** So the error is not a single multiplier: some documents
+   are laid too HIGH. A fix that scales every `w:before` down would break that one. Whatever the
+   engine's height model becomes, it has to be able to go both ways.
+
+This is the input the fix needs, and it is now on record rather than inferred from one document.
+
+## Session close, this class
+
+```
+records on the engine in the tree   94   (24 scored, 0 clean, 70 refused - 74 percent)
+levers measured and refused         11
+levers proven                       2   (33_sans footer gap; zeroing every w:before on 340)
+engine changes built and reverted    1   (column test: 20 paragraphs, still 2 pages)
+tool built                          1   (span-drift.py, matches spans by text)
+```
+
+The class is not fixed. It is, for the first time, measured on the renderer the user opens, on the
+engine in the tree, with a named mechanism (accumulation in `w:before`), two named floors
+(`w:before >= 0`, the renderer's line advance), and eleven recorded dead ends so the next run does
+not spend its time on them.
