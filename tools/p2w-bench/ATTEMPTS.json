@@ -1124,7 +1124,7 @@
   "why": "reached 3 attempts without closing"
  },
  "regression:10_stamp_as_image": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-08 19:05",
@@ -1140,7 +1140,7 @@
     "reason": "attempt 1 of 5: NOT the cell-fill construct, measured and excluded. Built 8fb4f5035 and 338630864 and converted this document with each: 338630864 changes w:before 278 -> 348 in the table cells (shortfall 70 tw = 3.5 pt), which is ABOVE the MAX_FILL_TW=48 bound landed in cc0e28669, so the fill is already dropped for this document - and it still reads share5 5.90. The 48 build's .docx is not 8fb4f5035's either: the paragraph structure differs. Signature is a uniform ~0.5 pt shift, not displacement: median_pt 0.96 -> 1.44, p90 1.92 -> 2.88, max 2.40 -> 3.36, share10 0.0 -> 0.0, pages 1 -> 1, text_recall 100. Next candidate: 8fb4f5035 'table gap spent as w:before (70%)'. No patch - the construct is not identified yet."
    }
   ],
-  "last_attempt": "2026-12-08T13:35Z",
+  "last_attempt": "2026-12-08T14:37Z",
   "state": "open"
  },
  "regression:33_sans_nondefault_body": {
@@ -1276,25 +1276,25 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:eq-display-02": {
-  "attempts": 2,
-  "last_attempt": "2026-12-08T14:34Z",
-  "state": "open",
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-08 20:02",
-    "outcome": "reverted",
-    "moved": 0,
     "engine": "bcb180d4d4e834ff",
+    "moved": 0,
+    "outcome": "reverted",
     "reason": "attempt 1: sameFace() guard on attachSuperscripts so the superscript fold cannot take a formula exponent. eq-display-02 9.45->4.35, eq-inline-01 6.16->3.36, eq-fraction-03 31.75->31.65, eq-integral-04 10.57, eq-mixed-06 11.37, eq-matrix-05 34.71 (+0.79 vs the 15 Nov floor, noise 6.80). REFUSED by google_safe.py: w:drawing 12->29 and wp:anchor 12->29 on eq-display-02 - unfolding re-floats the line and Google drops a floating drawing. Parked on branch relay/eq-fold-08dec."
    },
    {
     "at": "2026-12-08 20:15",
-    "outcome": "reverted",
-    "moved": 0,
     "engine": "bcb180d4d4e834ff",
+    "moved": 0,
+    "outcome": "reverted",
     "reason": "attempt 2: keep the fold and carry the raise on the run (Glyph.raisePt / Run.raisePt, raise in the runsOf key, <w:position> in runXml). eq-display-02 9.45->9.36, eq-inline-01 6.16->6.18, eq-mixed-06 8.25->8.31, journal 6.31->6.34. Nothing moved: the fold loses the exponent in x as well as y and w:position raises a baseline without placing a run. Parked on the same branch."
    }
-  ]
+  ],
+  "last_attempt": "2026-12-08T14:40Z",
+  "state": "open"
  },
  "regression:price-list-2col-dense-right-aligned": {
   "attempts": 5,

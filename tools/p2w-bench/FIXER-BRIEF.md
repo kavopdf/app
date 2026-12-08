@@ -18,6 +18,37 @@ document towards 99% is wasted time however tidy it looks.
 
 ## READ THIS FIRST: THE PAGE-COUNT CLASS IS NOT A RENDERER LIMIT. IT WAS CLOSED AND IT IS NOW OPEN.
 
+> **CORRECTED AGAIN 08 DEC 20:20 — THE SECTION BELOW IS STALE IN TWO WAYS, AND BOTH WOULD COST A RUN.**
+>
+> **1. `6fc88ecea` DID NOT STAY LANDED. IT WAS REVERTED AT 11:24 THE SAME DAY, AT `7fe79a039`.** The
+> text below says the auto line box "landed" and reports `share5 moved 0 of 243`. Both are false on the
+> tree: the construct cost **92 documents worse, 14 better**, because the corpus was never reconverted —
+> p2w's staleness test compares `.docx` mtime against the compiled class, and the class was newer than
+> the `.docx` it was about to describe. `ctx.autoPage` / `ctx.googleExtraTw` / `googleLineExcessTw` /
+> `GOOGLE_LINE_EM` **do not exist in `DocxWriter.java` today** (`grep -c autoPage` = 0). Do not look for
+> them and do not cite them.
+>
+> **2. THE LINE BOX IS NOT THIS CLASS'S LEVER, AND THAT IS NOW MEASURED IN GOOGLE, NOT ARGUED.** Seven
+> arms on `10_stamp_as_image`, each uploaded, converted and exported: `-Dp2w.lineRule=autoflow` leaves
+> the Google page count at **2 of 2** (unchanged) and takes the LO share5 from 5.90 to **15.76**;
+> `365_recipe_card` likewise stays 2 pages at 13.84 -> 14.75. `-Dp2w.pitchinline=1` moves LO's own
+> baselines by up to **−70.3 pt**. See
+> `FINDINGS/08DEC-PAGECOUNT-IS-THE-FOOTER-BEFORE-MEASURED-IN-GOOGLE-7-ARMS-fixer.md`.
+>
+> **3. WHAT THE REFUSAL ACTUALLY IS, ON THE ONE DOCUMENT MEASURED.** The engine writes the page footer as
+> a BODY paragraph whose distance to the foot of the sheet is `w:before="7027"` (351.35 pt). LibreOffice
+> lets a space-before that overflows the sheet overflow; Google moves the paragraph to the next page.
+> Remove that paragraph and the document is **1 page in Google**; keep it and shave its `w:before` by
+> 5, 15, 30 or 100 pt and it is still **2**. The body ends at 631.7 pt of an 842 pt sheet, so 210.3 pt
+> remains and 250 pt of space-before already overflows. **Any construction whose correctness depends on
+> space-before being allowed to overflow is one-legged, and the footer is that construction.**
+>
+> **4. THE SIZE OF WHAT IS BLOCKED.** Cross-reading all 277 `pending.py` rows against their committed
+> Google verdicts: **228 are `page_count_refused` and are scored on nothing**, 24 are scored and failing,
+> **0 are scored and clean**, 25 have no verdict. A refused document has no check to pass and no share5
+> to move, so 82 % of the queue cannot be closed by any code change until the refusal is gone. This is
+> the largest single block in the project and it outranks every row the list orders below it.
+
 **Corrected 08 Dec, 14:55, by measurement.** The section below this one used to say the page-count
 class was a renderer limit and told the fixer not to spend a run on it. That was wrong, and this
 run measured it wrong.
