@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/checkbox-ticked-06.pdf",
-  "render": "/scratch/tmp/lo-one-ee39uj99/checkbox-ticked-06.pdf",
+  "render": "/scratch/tmp/lo-one-ejhz5kmk/checkbox-ticked-06.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "59_shape_anchor"
   ],
-  "engine": "2603b0b2b3f1faaa",
+  "engine": "a0b1b9d305c45a43",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -256,5 +256,5 @@
   },
   "document": "checkbox-ticked-06",
   "source_file": "/scratch/work/p2w/corpus/checkbox-ticked-06.pdf",
-  "render_file": "/scratch/tmp/lo-one-ee39uj99/checkbox-ticked-06.pdf"
+  "render_file": "/scratch/tmp/lo-one-ejhz5kmk/checkbox-ticked-06.pdf"
 }

@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/price-list-2col-dense-right-aligned.pdf",
-  "render": "/scratch/tmp/lo-one-wxwsqpua/price-list-2col-dense-right-aligned.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-xy64jbkb/price-list-2col-dense-right-aligned.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "2603b0b2b3f1faaa",
-  "ok": false,
+  "failed": [],
+  "engine": "a0b1b9d305c45a43",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,270 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": 1.2,
-        "worst_dy": 2.9,
+        "med_dy": 0.0,
+        "worst_dy": 1.6,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 253,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 253,
-            "n_out": 77,
-            "budget": 13,
-            "every_run_out": false,
-            "worst_pt": 2.92,
-            "worst_over_tolerance": 1.13
-          }
-        ],
-        "n_out": 77,
-        "out_runs": [
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.8,
-            "text": "Cable Gland 20mm ID, hot dip galvanised"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.4,
-            "text": "Box of 50"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 8.0,
-            "text": "2,759.15"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.8,
-            "text": "Cable Gland 25mm ID, hot dip galvanised"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.4,
-            "text": "Mtr"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 8.0,
-            "text": "1,092.46"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.8,
-            "text": "Cable Gland 3/4 inch BSP, hot dip galvan"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 8.0,
-            "text": "1,174.82"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.8,
-            "text": "Gasket Sheet 6205 ZZ, zinc plated"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.4,
-            "text": "Nos"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 8.0,
-            "text": "2,638.01"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.8,
-            "text": "Grease Nipple 63A, SS 304"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.4,
-            "text": "Pack of 10"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 8.0,
-            "text": "616.18"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.8,
-            "text": "Hex Nut 20mm ID, black oxide"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.4,
-            "text": "Box of 100"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 8.0,
-            "text": "1,180.62"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.8,
-            "text": "MCB DIN 933, black oxide"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.4,
-            "text": "Nos"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 8.0,
-            "text": "3,469.80"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.8,
-            "text": "Machine Screw BS 3692, SS 304"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.4,
-            "text": "Mtr"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 8.0,
-            "text": "875.45"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.8,
-            "text": "Machine Screw DIN 933, SS 304"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.4,
-            "text": "Pack of 25"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 8.0,
-            "text": "2,494.34"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.8,
-            "text": "Spring Washer IP68, hot dip galvanised"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.4,
-            "text": "Mtr"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 8.0,
-            "text": "303.25"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.8,
-            "text": "Sprocket M8 x 40mm, hot dip galvanised"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.4,
-            "text": "Box of 100"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 8.0,
-            "text": "3,454.30"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.8,
-            "text": "Timing Belt IS 1367 Gr 8.8, black oxide"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.4,
-            "text": "Nos"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 8.0,
-            "text": "3,880.95"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.8,
-            "text": "Dowel Pin 32mm ID, nylon"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.4,
-            "text": "Mtr"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 8.0,
-            "text": "3,913.47"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.8,
-            "text": "Dowel Pin A-38, nylon"
-          },
-          {
-            "abs_pt": 2.92,
-            "dy": 2.92,
-            "size": 7.4,
-            "text": "Pack of 10"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -374,7 +119,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 6,
+      "render": 0,
       "ok": true
     },
     "37_super_subscript": {
@@ -509,5 +254,5 @@
   },
   "document": "price-list-2col-dense-right-aligned",
   "source_file": "/scratch/work/p2w/corpus/price-list-2col-dense-right-aligned.pdf",
-  "render_file": "/scratch/tmp/lo-one-wxwsqpua/price-list-2col-dense-right-aligned.pdf"
+  "render_file": "/scratch/tmp/lo-one-xy64jbkb/price-list-2col-dense-right-aligned.pdf"
 }

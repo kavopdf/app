@@ -801,6 +801,7 @@ def matrix():
     gf, lf = Counter(), Counter()
     both = gpass = lpass = 0
     g_on = l_on = 0
+    rows = []
     for n in names:
         g = json.load(open(os.path.join(RES, n + ".json"), encoding="utf-8"))
         if g.get("status") == "page_count_refused":
@@ -810,6 +811,7 @@ def matrix():
             continue
         l = json.load(open(lo_path, encoding="utf-8"))
         both += 1
+        rows.append(n)
         # WHICH ENGINE EACH HALF WAS MEASURED ON, because a pair on two engines is not a pair.
         # The header used to say "same engine" for every table ever printed, and on 23 and 26 Nov
         # that was false: the LibreOffice half is written once per document by collect_lo() and is
@@ -844,8 +846,14 @@ def matrix():
     # And naming `now` as "measured on" would be the same lie with different words: 0 of 53 pairs were
     # measured on it. So the line names the engine the pairs actually carry, and says separately
     # whether the tree still holds it. A snapshot cannot update itself; it can say that it is one.
+    # COUNTED OVER THE ROWS OF THIS TABLE, NOT OVER EVERY RESULT ON DISK. A `page_count_refused`
+    # result is not a row: it has no checks and no LibreOffice partner, and it keeps the stamp of
+    # whatever engine was in the tree when Google refused it. Measured 08 Dec: all 54 scored
+    # documents carried a0b1b9d305c45a43 - the tree - while 190 refusals carried 8f71d2d3e9039904 and
+    # two older stamps, so the most common stamp over `names` was a refusal's and the header printed
+    # "MOVED: this table is stale" above a table whose every row was on the tree engine.
     _carried = Counter((json.load(open(os.path.join(RES, n + ".json"), encoding="utf-8")).get("engine") or "")
-                       for n in names)
+                       for n in rows)
     _carried.pop("", None)
     _on = _carried.most_common(1)[0][0] if _carried else "unknown"
     print("    measured on        : %s" % _on)

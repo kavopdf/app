@@ -2547,3 +2547,22 @@ docx open flat with no attempt of either kind in `ATTEMPTS.json`, or if `00_page
 the 190 refusals stay refused and the Google column has not moved for a day - at which point the decision is
 either that the class is not winnable with what the engine can emit (`classpick.py --exhaust`), or that the
 refusal verdict must be re-measured on a new engine, which is an instrument change and not a fixer change.
+
+## 08 Dec - the matrix header counted refusals, so it called a fresh table stale
+
+`--matrix` printed `measured on : 8f71d2d3e9039904` / `tree now : a0b1b9d305c45a43  <- MOVED: this table is
+stale` directly above `Google on the tree engine : 54 of 54 pairs` and `LibreOffice on the tree engine : 54 of
+54 pairs`. Both statements cannot be true, and the second is the measured one.
+
+Cause: the `_carried` counter behind the `measured on` line iterated `names` - every result on disk - and a
+`page_count_refused` result is not a row of the table. The 54 scored documents all carry `a0b1b9d305c45a43`;
+the 190 refusals carry `8f71d2d3e9039904` (78), `b9590f6595cb44ad` (64) and `2f7bfc8ebb567e73` (48), each the
+engine that was in the tree when Google refused that document. The most common stamp over `names` was
+therefore a refusal's, and the header named it as the engine the table was measured on.
+
+Fix: the counter now iterates the documents that are rows of the table. `measured on` and `tree now` agree at
+`a0b1b9d305c45a43` and the two coverage lines read 54 of 54. No check, no verdict and no engine source was
+touched - this is the header of the table describing the table's own rows.
+
+Overturned by: a run that finds `measured on` disagreeing with both coverage lines again, which would mean
+the rows themselves are on two engines and the table genuinely is stale.
