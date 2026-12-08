@@ -1991,3 +1991,50 @@ is one branch, one document, and the answer decides whether the flag can be resc
 
 This file has taken the class as far as measurement from outside the writer can. It has a lever, a
 number for its value (23 of 34), a number for its cost (2 text boxes), and a named branch to inspect.
+
+## The branch, found: the pinning test reads the line box the mode changes
+
+The last question was why `LINE_MODE == 2` routes two paragraphs into the text-box path. The answer is
+in `DocxWriter` at the pinning decision, and it is one line of arithmetic:
+
+```java
+float linePt = Math.max(4f, b.size * LINE_FACTOR);
+top    = Math.min(top, b.y - LINE_BASE * linePt);
+bottom = Math.max(bottom, Math.max(b.bottom, b.y));
+...
+if (top >= t.bottom || bottom <= t.rowTopPt) continue;   // not in the table's band
+if (lineRight > t.left + 1f && lineLeft < t.right - 1f) continue;  // over the table, not beside it
+p.pinned = true;
+```
+
+A paragraph is pinned - and therefore written as an anchored `wps:txbx` - when its **line box** starts
+inside the vertical band of a table that follows it and sits **beside** that table rather than over it.
+The box's top is computed as `b.y - LINE_BASE * linePt`, and `linePt` is `size * LINE_FACTOR` - the
+hairline box.
+
+`LINE_MODE == 2` replaces that hairline with a 1.15 em box. A taller box starts higher, so `top` moves
+up, and a line that failed `top >= t.bottom` under `exact` can pass it under `auto`. That is the whole
+mechanism: **the spacing mode changes the box the pinning test measures, so it changes which paragraphs
+get pinned, so it changes how many text boxes the page gets.**
+
+This is not a bug in `spacing()`. It is a test that assumes one line model being asked to answer for
+another. That is the defect to fix, and it is narrow: the pinning test should measure the box the mode
+will actually write, exactly as its own comment says it does ("measured exactly as the writer will
+measure it") - which is true under `exact` and false under `auto`.
+
+## So the flag is rescuable, and this is how
+
+```
+change LINE_MODE to 2           23 of 34 page counts improve, 0 worse
+it also changes the line box     so the pinning test pins 2 more paragraphs
+those become wps:txbx           which Google rasterises
+fix: make the pinning test use  then the flag's page-count gain survives without the text boxes
+     the box the mode writes
+```
+
+That is one arithmetic change in one test, with `newsletter-3col-header-footer` as the test case and
+the expected result already known: 6 drawings, 0 `wps:txbx`, one page, and the 23-of-34 page-count
+gain intact.
+
+This is the end of what this file can establish. The class has a lever, a value, a cost, the branch
+that causes the cost, and the one-line correction that would remove it.
