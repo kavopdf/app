@@ -829,3 +829,47 @@ zero on `340` and one page, then the corpus.
 Nothing in this file should be read as a fix that is ready to land except the `33_sans` footer
 result. Everything else is a measured question with the wrong answers eliminated and the right
 one narrowed to a single engine change with a verification already in place.
+
+## The merge I proposed ALREADY EXISTS in the engine - do not build it again
+
+Before writing any code, the writer was read. `PdfToWord.toParagraphs()` already groups fields
+that share a baseline, and `addRowMates(group, line)` is the function that does it:
+
+```java
+private static void addRowMates(List<Line> group, Line line) {
+    if (group.size() != 1 || line.rowMates == null) return;
+    ...
+    for (Line m : mates) { m.mate = true; group.add(m); }
+}
+```
+
+with the comment above it: "Puts the fields standing on {@code line}'s baseline into the
+paragraph it starts ... they stay separate lines of one group, so buildPara sorts them by x and
+the writer sets each at its own measured x with a tab stop."
+
+So the engine already writes same-baseline fields as one paragraph with tab stops - exactly the
+change this file spent two experiments trying to do from the outside, and exactly the change the
+previous section recommends. **It is already there and the documents still overflow.**
+
+Two consequences, both important:
+
+1. **The recommendation at the end of the previous section is withdrawn.** Building the merge
+   again would be building something that exists. That is why the outside-the-document attempts
+   could not reproduce it: the engine's own merge is conditional (`group.size() != 1` returns
+   early, and it needs `rowMates` from `sameRow()`), and a finished .docx cannot show which
+   paragraphs the condition accepted.
+2. **The 36-paragraphs-for-23-lines count does not mean what it looked like.** Some of those
+   paragraphs are already merged rows and some are single fields the predicate refused. So the
+   "27 spans could be merged" estimate at the top of the merge section is not a saving that is
+   available - part of it is already taken, and the rest was refused by `sameRow()` for a reason.
+
+## So what is left for the class
+
+The two floors stand (measured), and the merge is already done (read). What has NOT been measured
+is **why `sameRow()` refuses the pairs it refuses on `340`** - each refusal is a field left as its
+own paragraph, paying a line advance the renderer will not shrink. That is the next question, it
+is answerable from the code and one document, and it is not a rewrite.
+
+This is the state the next run should start from, and it is narrower than where this file began:
+not "the engine needs to merge fields", but "the predicate that merges them declines some pairs,
+and each decline costs a line".
