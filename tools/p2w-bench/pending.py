@@ -1577,6 +1577,20 @@ def main(argv):
         else:
             _it["closeable"] = True
             _closeable += 1
+
+            # THE ORDER IS THE FIX, NOT THE LABEL.
+            #
+            # Counting the two kinds apart and leaving the order alone changed nothing: the run still
+            # picked row 1, and row 1 was a refused document. Measured 08 Dec - of the last 8 attempts, 6
+            # were on page_count_refused documents, every one reverted within minutes, and half the runs
+            # made no attempt at all because there was nothing a patch could move. Runs fell from a 50-minute
+            # median to 43 and the short ones to 18-22 minutes, and the cause was not speed: it was that the
+            # queue handed out work that cannot be done.
+            #
+            # A stable sort, so the deliberate kind order inside each group is untouched: rows a patch can
+            # move come first, then the ones with no verdict yet, then the ones waiting on a measurement.
+            _rank = {True: 0, None: 1, False: 2}
+            items = sorted(items, key=lambda _i: _rank.get(_i.get("closeable"), 1))
     print("PENDING (%d) - this is the work. Do not take a new class until it is empty." % (len(items) - len(_proxy)))
     # THE TWO KINDS OF ROW, COUNTED APART.
     #

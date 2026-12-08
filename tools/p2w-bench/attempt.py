@@ -529,6 +529,22 @@ def add(args):
     if outcome == "kept" and not (args.moved or 0):
         print("REFUSED: outcome=kept with moved=0. A kept fix must have moved a document; record it as a lead or a finding if the work is real but nothing moved.")
         return 2
+    # AN ERROR WITH A MEASUREMENT IN IT IS A REFUTATION, NOT AN ERROR.
+    #
+    # The docstring at the top of this file is explicit: error means "no fix was measured at all -
+    # no root cause found". Measured 08 Dec: row 00_page_count carried three attempts recorded as
+    # error whose reasons were measurements - "the refusal is the footer paragraph's w:before=7027
+    # (351.35pt) sitting in body flow", "-Dp2w.lineRule=autoflow ... Google page count unchanged
+    # ... the LO leg pays 5.90->15.76", "-Dp2w.pitchinline=1 ... LO's own baselines move -12.7pt
+    # (first) and -70.3pt (last)". Three approaches were measured and refuted, and the ledger
+    # called them errors, so the report read "3 error attempts" for a run that had learned three
+    # things. A run that supplies --moved has measured a population: 0 moved is reverted.
+    if outcome == "error" and args.moved is not None:
+        print("REFUSED: outcome=error with --moved given. error means no fix was measured at all;"
+              " you measured a population and moved %d of %s. Record it as reverted (the idea was"
+              " refuted by that measurement) or as lead (it was measured and the implementation is"
+              " pending)." % (args.moved or 0, args.total if args.total else "an unstated total"))
+        return 2
     if outcome not in OUTCOMES:
         print("refused: outcome must be one of %s, or give --moved/--total so it is "
               "computed." % ", ".join(OUTCOMES))
