@@ -1,108 +1,127 @@
 {
  "name": "31_times_body_arial_headings",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-08T10:01:14",
- "passed": 41,
- "total": 42,
- "failed": [
-  "18_displacement"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-08T12:09:12",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 32,
+   "chars": 147,
+   "drawings": 1,
+   "images": 0
+  }
  ],
- "displacement": {
-  "med_dy": 2.5,
-  "worst_dy": 8.2,
-  "med_dx": -0.1,
-  "bad_pages": [
-   0
+ "export": "31_times_body_arial_headings.refused.pdf",
+ "superseded": {
+  "name": "31_times_body_arial_headings",
+  "status": "ok",
+  "rc": 1,
+  "at": "2026-12-08T10:01:14",
+  "passed": 41,
+  "total": 42,
+  "failed": [
+   "18_displacement"
   ],
-  "runs_matched": 29,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 29,
-    "n_out": 12,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 8.19,
-    "worst_over_tolerance": 2.92
-   }
-  ],
-  "n_out": 12,
-  "out_runs": [
-   {
-    "abs_pt": 8.19,
-    "dy": 8.19,
-    "size": 8.0,
-    "text": "United Coffee Estates Company Limited  \u00b7"
-   },
-   {
-    "abs_pt": 8.19,
-    "dy": 8.19,
-    "size": 8.0,
-    "text": "Page 1"
-   },
-   {
-    "abs_pt": 4.82,
-    "dy": 4.82,
-    "size": 9.0,
-    "text": "Note: Members are requested to bring the"
-   },
-   {
-    "abs_pt": 4.66,
-    "dy": 4.66,
-    "size": 10.0,
-    "text": "Company Secretary"
-   },
-   {
-    "abs_pt": 4.65,
-    "dy": 4.65,
-    "size": 10.0,
-    "text": "Bengaluru, 28 August 2025"
-   },
-   {
-    "abs_pt": 4.55,
-    "dy": 4.55,
-    "size": 10.5,
-    "text": "S. Vedavathi"
-   },
-   {
-    "abs_pt": 4.52,
-    "dy": 4.52,
-    "size": 10.5,
-    "text": "By order of the Board"
-   },
-   {
-    "abs_pt": 4.48,
-    "dy": 4.48,
-    "size": 10.5,
-    "text": "commencement of the meeting."
-   },
-   {
-    "abs_pt": 4.45,
-    "dy": 4.45,
-    "size": 10.5,
-    "text": "stamped and signed, must be deposited at"
-   },
-   {
-    "abs_pt": 4.4,
-    "dy": 4.4,
-    "size": 10.5,
-    "text": "himself, and such proxy need not be a me"
-   },
-   {
-    "abs_pt": 4.37,
-    "dy": 4.37,
-    "size": 10.5,
-    "text": "A member entitled to attend and vote at "
-   },
-   {
-    "abs_pt": 3.88,
-    "dy": 3.88,
-    "size": 10.5,
-    "text": "4."
-   }
-  ]
+  "displacement": {
+   "med_dy": 2.5,
+   "worst_dy": 8.2,
+   "med_dx": -0.1,
+   "bad_pages": [
+    0
+   ],
+   "runs_matched": 29,
+   "pages": [
+    {
+     "page": 1,
+     "runs": 29,
+     "n_out": 12,
+     "budget": 2,
+     "every_run_out": false,
+     "worst_pt": 8.19,
+     "worst_over_tolerance": 2.92
+    }
+   ],
+   "n_out": 12,
+   "out_runs": [
+    {
+     "abs_pt": 8.19,
+     "dy": 8.19,
+     "size": 8.0,
+     "text": "United Coffee Estates Company Limited  \u00b7"
+    },
+    {
+     "abs_pt": 8.19,
+     "dy": 8.19,
+     "size": 8.0,
+     "text": "Page 1"
+    },
+    {
+     "abs_pt": 4.82,
+     "dy": 4.82,
+     "size": 9.0,
+     "text": "Note: Members are requested to bring the"
+    },
+    {
+     "abs_pt": 4.66,
+     "dy": 4.66,
+     "size": 10.0,
+     "text": "Company Secretary"
+    },
+    {
+     "abs_pt": 4.65,
+     "dy": 4.65,
+     "size": 10.0,
+     "text": "Bengaluru, 28 August 2025"
+    },
+    {
+     "abs_pt": 4.55,
+     "dy": 4.55,
+     "size": 10.5,
+     "text": "S. Vedavathi"
+    },
+    {
+     "abs_pt": 4.52,
+     "dy": 4.52,
+     "size": 10.5,
+     "text": "By order of the Board"
+    },
+    {
+     "abs_pt": 4.48,
+     "dy": 4.48,
+     "size": 10.5,
+     "text": "commencement of the meeting."
+    },
+    {
+     "abs_pt": 4.45,
+     "dy": 4.45,
+     "size": 10.5,
+     "text": "stamped and signed, must be deposited at"
+    },
+    {
+     "abs_pt": 4.4,
+     "dy": 4.4,
+     "size": 10.5,
+     "text": "himself, and such proxy need not be a me"
+    },
+    {
+     "abs_pt": 4.37,
+     "dy": 4.37,
+     "size": 10.5,
+     "text": "A member entitled to attend and vote at "
+    },
+    {
+     "abs_pt": 3.88,
+     "dy": 3.88,
+     "size": 10.5,
+     "text": "4."
+    }
+   ]
+  },
+  "engine": "8f71d2d3e9039904",
+  "checks": "410325-1796723553"
  },
- "engine": "8f71d2d3e9039904",
- "checks": "410325-1796723553"
+ "engine": "2f7bfc8ebb567e73",
+ "checks": "410325-1796730979"
 }
