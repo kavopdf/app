@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-08T11:17:13",
- "engine": "6fc88ecea+3f78dfde1a",
+ "ran_at": "2026-12-08T13:17:02",
+ "engine": "7fe79a039+5d36cc086f",
  "layers": {
   "ground_truth": {
    "status": "pass",
@@ -25,17 +25,17 @@
    "summary": [
     "  images-mostly-missing    1",
     "  rules-not-tables         3",
-    "  text-missing             13",
+    "  text-missing             12",
     "  annotations-present      1",
-    "  none-identified          100",
+    "  none-identified          84",
     "  warnings.warn("
    ]
   }
  },
  "signatures": [
-  "[11:18:01]   content-loss    17 docs  median share@1px  44.4%",
-  "[11:18:01]   displacement    86 docs  median share@1px  27.0%",
-  "[11:18:01]   clean          127 docs  median share@1px   2.9%"
+  "[13:20:40]   content-loss    18 docs  median share@1px  44.4%",
+  "[13:20:40]   displacement    67 docs  median share@1px  27.6%",
+  "[13:20:40]   clean          144 docs  median share@1px   2.8%"
  ],
  "round": 1,
  "ratchet": {
@@ -44,24 +44,84 @@
   "current_docs": 243,
   "regressions": [
    {
-    "document": "Prakashan_Print_Fidelity_Handbook",
-    "was": 85.4,
-    "now": 100.0,
-    "delta": 14.6
+    "document": "75_merged_header_cell_three_columns",
+    "was": 7.74,
+    "now": 26.77,
+    "delta": 19.03
+   },
+   {
+    "document": "itr-computation-with-slab-table",
+    "was": 17.08,
+    "now": 27.96,
+    "delta": 10.88
    }
   ],
   "improvements": [],
   "within_noise": [
    {
-    "document": "Account_Opening_Form_Fillable_filled",
-    "was": 98.65,
-    "now": 97.62,
-    "delta": -1.03
+    "document": "360_restaurant_menu",
+    "was": 43.78,
+    "now": 47.23,
+    "delta": 3.45
+   },
+   {
+    "document": "salary-slip-corporate",
+    "was": 2.38,
+    "now": 4.04,
+    "delta": 1.66
+   },
+   {
+    "document": "79_inr_indian_digit_grouping_table",
+    "was": 0.74,
+    "now": 2.31,
+    "delta": 1.57
+   },
+   {
+    "document": "302_radiology_report",
+    "was": 1.36,
+    "now": 0.0,
+    "delta": -1.36
+   },
+   {
+    "document": "payslip-label-left-amount-right",
+    "was": 4.44,
+    "now": 5.59,
+    "delta": 1.15
+   },
+   {
+    "document": "balance-sheet-two-columns-of-figures",
+    "was": 1.61,
+    "now": 0.57,
+    "delta": -1.04
+   },
+   {
+    "document": "370_offer_letter",
+    "was": 8.58,
+    "now": 7.63,
+    "delta": -0.95
+   },
+   {
+    "document": "600_reviewed_invoice_with_annotations",
+    "was": 49.97,
+    "now": 50.84,
+    "delta": 0.87
+   },
+   {
+    "document": "374_org_chart",
+    "was": 8.84,
+    "now": 8.02,
+    "delta": -0.82
+   },
+   {
+    "document": "362_price_list_dense",
+    "was": 0.82,
+    "now": 0.03,
+    "delta": -0.79
    }
   ],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "REGRESSION: 1 document(s) worse than baseline"
+ "verdict": "REGRESSION: 2 document(s) worse than baseline"
 }

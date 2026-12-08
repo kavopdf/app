@@ -1,20 +1,5 @@
 [
  {
-  "agents": [
-   "18_dA-03",
-   "txt-B-01"
-  ],
-  "attempts": 2,
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": null,
-  "kept": 0,
-  "started": "14:25",
-  "started_ts": 1796460949.8872688,
-  "class": "18_displacement",
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "started": "15:57",
   "started_ts": 1796466434.7006445,
   "ended": "(never)",
@@ -807,6 +792,18 @@
   "started_ts": 1796730319.539165,
   "ended": "(never)",
   "ended_ts": 1796730324.64581,
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat"
+ },
+ {
+  "started": "18:21",
+  "started_ts": 1796734297.2843723,
+  "ended": "(never)",
+  "ended_ts": 1796734302.398949,
   "attempts": 0,
   "kept": 0,
   "agents": [],

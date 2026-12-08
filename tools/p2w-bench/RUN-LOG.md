@@ -1,5 +1,3 @@
-| 04 Dec 00:59 | fixer | slot claimed - fixer running |
-| 04 Dec 01:30 | fixer | attempt 04_chars_missing -> lead (0/? moved) |
 | 04 Dec 01:32 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 04 Dec 01:34 | fixer | slot claimed - fixer running |
 | 04 Dec 01:36 | fixer | slot FORCED released - see INCIDENTS.md for why |
@@ -199,3 +197,4 @@
 | 08 Dec 17:48 | fixer | attempt 33_sans_nondefault_body -> reverted (1/1 moved) |
 | 08 Dec 17:48 | fixer | attempt 10_stamp_as_image -> reverted (1/1 moved) |
 | 08 Dec 17:51 | classifier | slot claimed - classifier running |
+| 08 Dec 18:21 | fixer | slot claimed - fixer running |

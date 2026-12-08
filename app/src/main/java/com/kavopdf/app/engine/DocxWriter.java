@@ -7628,9 +7628,22 @@ public final class DocxWriter {
                 // that holds several lines and whose row is tall for a reason this paragraph does
                 // not carry; filling it would double the row, which is the 402 breakage the
                 // scope was first written for. So the bound is the shortfall's share of the row.
+                // THE FILL PAYS A ROW THAT IS TALLER THAN THE LINE IT HOLDS. NOTHING ELSE.
+                //
+                // The shortfall this construct pays is trHeight minus the cell's content, and
+                // trHeight is atLeast: Google drops it and lays the row at the content, so the
+                // content has to sum to the row the page drew. That is a real debt only when the
+                // page's row is TALLER than one line of the text inside it.
+                //
+                // Where the row is exactly one pitch tall there is no debt to pay, and the
+                // subtraction is measuring the hairline box rather than a shortfall: a 9 pt cell
+                // writes a 12 tw box inside a 380 tw pitch and reads "74 tw short" while the page
+                // put its text at the foot of that pitch, which is where the branch above already
+                // put it. Filling it moves the whole row down by the hairline's complement.
                 int deficitTw = rowHeightTw - cellBeforeTw - cellBoxTw;
                 if (vspan <= 1 && !cell.isEmpty() && rowTwHere > 0 && cellBoxTw > 0
-                        && !rungToPitch && deficitTw > 0 && deficitTw * 4 <= rowHeightTw) {
+                        && !rungToPitch && rowHeightTw > rowLineTw
+                        && deficitTw > 0 && deficitTw * 4 <= rowHeightTw) {
                     cellBeforeTw = rowHeightTw - cellBoxTw;
                 }
                 if (cell.isEmpty() && rowTwHere > 0) {

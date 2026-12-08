@@ -17,10 +17,10 @@
       }
     ]
   },
-  "fixer_doing": "corpus-slice: 16 of 16 converted",
-  "fixer_doing_since": 1796733535.9459004,
+  "fixer_doing": "p2w.py: scoring Prakashan_Print_Fidelity_Han (12 in this pass)",
+  "fixer_doing_since": 1796735988.1719177,
   "fixer_engine_at_claim": "7fe79a039",
-  "fixer_last_beat": 1796733535.945901,
+  "fixer_last_beat": 1796735988.171918,
   "fixer_started": 1796734297.284193,
   "history": [
     {

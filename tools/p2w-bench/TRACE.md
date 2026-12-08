@@ -6,13 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 06 Dec 02:25 | fixer | build-engine | engine unchanged, compile skipped |
-| 06 Dec 02:30 | fixer | build-engine | started |
-| 06 Dec 02:30 | fixer | build-engine | engine unchanged, compile skipped |
-| 06 Dec 02:35 | fixer | build-engine | started |
-| 06 Dec 02:35 | fixer | build-engine | engine unchanged, compile skipped |
-| 06 Dec 02:40 | fixer | build-engine | started |
-| 06 Dec 02:40 | fixer | build-engine | engine unchanged, compile skipped |
 | 06 Dec 02:45 | fixer | build-engine | started |
 | 06 Dec 02:45 | fixer | build-engine | engine unchanged, compile skipped |
 | 06 Dec 02:50 | fixer | build-engine | started |
@@ -406,3 +399,10 @@
 | 08 Dec 17:48 | fixer | attempt | 33_sans_nondefault_body -> reverted (1/1 moved) |
 | 08 Dec 17:48 | fixer | attempt | 10_stamp_as_image -> reverted (1/1 moved) |
 | 08 Dec 17:51 | classifier | claim | classifier claimed the slot |
+| 08 Dec 18:21 | fixer | claim | fixer claimed the slot |
+| 08 Dec 18:31 | fixer | build-engine | started |
+| 08 Dec 18:31 | fixer | build-engine | engine built in 7s |
+| 08 Dec 18:43 | fixer | build-engine | started |
+| 08 Dec 18:43 | fixer | build-engine | engine built in 7s |
+| 08 Dec 18:45 | fixer | build-engine | started |
+| 08 Dec 18:45 | fixer | build-engine | engine built in 6s |
