@@ -1491,3 +1491,52 @@ tools built                              1   (span-drift.py)
 
 The class is not closed. It is measured, it has one lever with a positive balance, and the corpus
 build with that lever is one command away.
+
+## The sample, completed: 10 of 16, not 8 of 10
+
+Six more refused documents built from the corpus build with `-Dp2w.lineRule=auto` and measured in
+Google:
+
+```
+01_stamp_rotated_15deg_upright      source 1  AUTO 1   OK
+02_stamp_rotated_15deg_upleft       source 1  AUTO 2   still two
+03_stamp_vertical_90deg             source 1  AUTO 1   OK
+041122-Account_Opening_Form         source 9  AUTO 14  WORSE - 9 pages became 14
+04_stamp_180deg_upside_down         source 1  AUTO 2   still two
+05_round_company_seal_curved_text   source 1  AUTO 2   still two
+
+match 2 of 6
+```
+
+So the full sample is:
+
+```
+refused documents fixed      10 of 16
+passing documents broken      0 of 4
+one document made WORSE       041122-Account_Opening_Form, 9 pages -> 14
+```
+
+**The "8 of 10" in the previous section was the first ten documents and it does not hold.** The
+honest number is 10 of 16 - a real improvement, and far from the whole class. And there is one
+document that the flag makes materially worse, which no earlier lever did.
+
+## What the stamps say, and it is a pattern
+
+Of the six stamp documents measured with the flag, three go to one page and three stay at two. The
+stamps are the documents whose content is anchored rather than flowed, so the flag reaches half of
+them - which is what the earlier section predicted from two examples and now has six.
+
+`041122-Account_Opening_Form` going from 9 pages to 14 is the more serious result: the flag changes
+every paragraph's spacing, and on a nine-page form the change compounds instead of cancelling. Any
+decision to make it the default has to explain that document first.
+
+## So the lever is real but not sufficient, and the sample says so
+
+```
+lineRule=auto   10 of 16 refused fixed, 0 of 4 passing broken, 1 of 16 made worse
+```
+
+That is still the best balance of any lever measured this session, and it is not a fix. The next
+run should not make it the default on this evidence: it should first explain the four documents
+where it does not reach and the one where it compounds, because those five are the shape of the
+remaining work.
