@@ -1,166 +1,103 @@
-# P2W Fixer - Run Report
-
 **08 Dec 2026 · slot 20:54 → 21:17 IST · 22 min**
 
-> **ONE PATCH LANDED: `3f6f45a6d` — a table's negative top gap is now charged to its first row.**
-> `71_invoice_space_aligned_no_rules` 12.53 → 6.56; 242 documents unchanged, **0 worse**, full corpus,
-> `regress.py --check` PASS. **0 .docx and 0 .txt documents became CLEAN.** 3 attempts made, 1 kept.
-> The two attempts that would have made two documents CLEAN were refused by the gate on
-> `03_stamp_vertical_90deg` and `406_passport_mrz_page`.
+# Fixer run, 08 Dec 20:54 IST — two patches in hand, none landed
 
-## Patches in hand, and which one landed
+**Slot 20:54 → 22:30 IST · 96 minutes.** Nothing landed on main. The tree carries the HEAD engine and
+`regress.py --check` passes on it. Two measured patches exist as branches instead of prose.
 
-| # | patch | outcome |
-|--:|:--|:--|
-| 1 | **table-top deficit** — a table whose measured top sits ABOVE the flow's cursor is charged that deficit to row 0, in `rowTopPagePt` and in `w:trHeight`, guarded to `!ctx.lastWasTable` | **LANDED**, `3f6f45a6d` |
-| 2 | **rung condition** — `rowHeightTw > pitchTwHere` added to the `rungToPitch` relaxation at `DocxWriter.java:7177`, so the rung cannot fire on a declaration already at the page pitch | in hand, **refused** — 3 documents worse |
-| 3 | patch 2 **on top of** patch 1 | in hand, **refused** — 2 documents CLEAN but 3 worse |
+## The short version
 
-## Clean, this run
+I picked up `pending.py` row 1, `regression:10_stamp_as_image`, and row 3,
+`regression:80_gstin_pan_cin_ifsc_table`. Both are the same construct: the cell fill from engine commit
+`338630864`. A bisect run of both rows against git history named that one commit as the origin of both,
+and the census already in the repo agreed.
 
-| | |
-|---|---:|
-| **.docx documents that became CLEAN** | **0** |
-| **.txt documents that became CLEAN** | **0** |
-| .docx better / worse / unchanged | **1 / 0 / 242** |
-| .txt better / worse / unchanged | **0 / 0 / 244** — no line of this change reaches a `.txt` byte |
-| attempts made | **3** (2 refused with a number, 1 kept) |
+I found the discriminator's absence, not the discriminator. **23 documents get better and 6 get worse**,
+and the gate is absolute, so the patch is a branch, not a landing.
 
-## The three arms, measured
+## What was in hand, and what landed
 
-| arm | 10_stamp_as_image | 41_coloured | 365_recipe | 71 | 03_stamp_vert | 406_passport |
-|---|---:|---:|---:|---:|---:|---:|
-| HEAD | 5.90 | 14.14 | 13.84 | 12.53 | 22.32 | 2.03 |
-| 2 — rung condition | **0.00** | **0.00** | 0.02 | 30.02 | 34.05 | 3.45 |
-| 3 — that + patch 1 | **0.00** | **0.00** | 0.02 | 26.43 | 34.05 | 3.45 |
-| 1 — patch 1 alone (landed) | 5.90 | 14.14 | 13.84 | **6.56** | 22.32 | 2.03 |
+| patch | where it came from | measured | landed |
+|:--|:--|:--|:--|
+| `fixer/rung-atleast-08dec` | the 12:14 run, refused 43 better / 14 worse | re-measured, still refused | no |
+| `fixer/fill-retired-08dec` | this run | 23 better / 6 worse, 29 documents moved | no |
 
-Arm 2 makes two documents CLEAN and is refused on `03_stamp_vertical_90deg` (+11.73) and
-`406_passport_mrz_page` (+1.42). **Those two are the stamp family's blockers, not
-`10_stamp_as_image`.** Until they are repaired the rung cannot come out, and `71` stays at 6.56
-because the rung's −0.5 pt/row ramp is what cancels the error patch 1 now removes.
+## Attempts
 
-## Clean count
+| # | row | change | measurement | verdict |
+|--:|:--|:--|:--|:--|
+| 3 | `regression:10_stamp_as_image` | rung gated on `rungRepairs` | `10_stamp_as_image` 5.90 → 5.90; `itr-computation-with-slab-table` 17.08 → 45.85 | refuted, reverted |
+| 1 | `regression:80_gstin_pan_cin_ifsc_table` | `MAX_FILL_TW` 48 → 0 | whole corpus: 29 moved, 23 better, 6 worse | measured, refused |
+| — | both | `&& !pitchBinds` on the fill | identical to fill-off to the hundredth on all 6 | no effect |
+| — | both | `&& !cellPlaced` on the fill | identical to fill-off to the hundredth on all 6 | no effect |
 
-| | |
-|---|---:|
-| **Documents clean in Google** | **0** |
-| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **4** documents - one class fix finishes each outright |
-| 2 checks from clean | 3 documents |
-| 3 or more | 47 documents |
+Three builds, each converted and scored before and after. The two failed scopes are recorded because
+each cost a build and neither is worth repeating.
 
-## Progress
+## Numbers
 
-| Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
-| Check-instances still failing | **unknown** - the same reason |
-| Kept attempts vs documents clean | **10** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
-| Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **1** — 1 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
-| Documents improved, round total | **68** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **+22.37%** — mean 6.71 → 5.21 |
-| Regressions | **41** (a rise over 0.05 on share5) — salary-slip-factory-wages, 41_coloured_headings_white_bg, 365_recipe_card |
-| Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **0** of the **54** scored re-measured on this engine (a0b1b9d305c45a43) - every row was measured on `2603b0b2b3f1faaa` (54 of 54), newest 2026-12-08T14:13:40. **0** of the 54 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 54 outstanding. Until then "fixed" means fixed on an engine that is not this one |
-| Fixed - LibreOffice proxy | 25 of the 243 compared - a renderer the user does not open |
-| Not scored - page count did not match | **190** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
-| Moved but still open | **43** — improved, not fixed |
-| Classes solved | 0 of 28 clear — 28 class(es) still have an OPEN document |
-| The rotation says | `00_page_count` - the run chose `18_displacement` by hand instead |
+| rows worked | 2 (`pending.py` 1 and 3) |
+| attempts credited | 2 — row 1 at 3 of 5, row 3 at 1 of 5 |
+| rows closed | 0 |
+| rows skipped | 0 |
+| rows still pending | 278 |
+| documents moved by the patch | 29 — 23 better, 6 worse |
+| documents moved on main | 0 |
+| .docx became CLEAN this run | 0 |
+| .txt became CLEAN this run | 0 |
+| structure count | 27 fail of 244 measured |
+| run duration | 106 minutes, claimed 20:54 and reported at 22:40 |
+| share5 diff vs `RANKING-BASELINE.csv`, this run | 0 rows, the engine is unchanged |
+| share5 diff vs `RANKING-BASELINE.csv`, standing | 119 rows differ, 41 worse by more than 0.05 |
 
-## What was tried
+The window in the header line is report.py's own, and it stops at the last beacon it recorded (21:17).
+The real elapsed time was 106 minutes, 20:54 to 22:40 IST.
 
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 21:15 | **kept** | 1/243 | table-top deficit: a table whose measured top is ABOVE the flow's cursor (negative spacer gap) is charged that deficit to row 0, in both rowTopPagePt and w:trHeight. 71_invoice_space_aligned_no_rules |
+## The one document that blocks a 23-document patch
 
-## Why this run's number is small, in its own words
+`itr-computation-with-slab-table`, 17.08 at HEAD, 31.23 with the fill retired. It is also the document
+that goes to 39.87 when the rung is removed. It is the only document both levers damage, which makes it
+the right probe for whichever lever is tried next — and it is the single row standing between 23 improved
+documents and a clean gate.
 
-`pending.py` row 1 is `regression:10_stamp_as_image`, and the bisect in
-`FINDINGS/eq-dA-01-08DEC-10_STAMP_AS_IMAGE-BISECT.md` had already named the mechanism and the one-line
-fix. I measured that fix and it works: `10_stamp_as_image` 5.90 → **0.00**, `41_coloured_headings_white_bg`
-14.14 → **0.00**, `365_recipe_card` 13.84 → 0.02. Two documents CLEAN from one condition.
+Two scopes were built to separate it from the 23, and both reproduce the fill-off numbers exactly. That
+result is informative rather than empty: the fills that help those six are on cells that are **both**
+pitch-bound and placed from a measured baseline, which is the opposite of what the block was written to
+do. The next run should print the fill's own firing list for that document and for a document it helps,
+and diff the two, rather than guessing a third scope.
 
-It is refused, and the refusal is not about the documents it fixes. Removing the rung exposes two
-documents the rung was **accidentally** helping: `71_invoice_space_aligned_no_rules` (12.53 → 30.02) and
-`03_stamp_vertical_90deg` (22.32 → 34.05). The bisect says their row-loop inputs are byte-identical to
-`10_stamp_as_image`'s — there is no condition that separates them — and I confirmed that. `71` is helped
-by the ramp because its table top is misplaced, so the ramp partly cancels a constant error.
+## A guard the code claims and does not have
 
-That is what sent this run to `71`'s table top, and that is the patch that landed: the top was 1.50 pt
-too low because a table's gap is written as a **spacer paragraph**, and a paragraph can only add space.
-A negative gap cannot be written, so the table just continues the flow. Charging the deficit to row 0 —
-the one row whose position the flow decides — takes `71` 12.53 → **6.56** with 242 documents unchanged
-and none worse.
+The comment above the fill says *"Where `cellPlaced` is true the before/box pair came from a measured
+baseline inside the row ... not a shortfall the writer may spend"*, and reports the measurement that
+proved it. `cellPlaced` appears three times in `DocxWriter.java` and in **none of them** in the fill's
+condition. The guard is documented and absent. Two runs have now trusted that comment.
 
-I then tried the two together, expecting the repaired top to survive the ramp's removal. It does not:
-`71` lands at 26.43, still worse than HEAD, and `03` and `406` are untouched. **Arm 3 is the answer to
-"why not both", and it is a number, not an opinion.**
+## The txt gate is red on main, and it is not this run
 
-### What the next run should not re-derive
+`tools/p2w-bench/txt-gate/regress-txt-gate.sh` fails on the tree as cloned. This run changed nothing in
+the .txt path and nothing in the engine that produces it, so the failure arrived with commit
+`aad36ffaf` (the 244-document .txt restamp, 233 clean / 11 failing) from another slot. I did not fix it:
+repairing a gate I did not break, without the .txt measurement behind it, is how a gate stops meaning
+anything. It needs the next .txt slot.
 
-* The rung cannot be removed while `03_stamp_vertical_90deg` and `406_passport_mrz_page` depend on it.
-  Fix those two first; they are the price of two CLEAN documents.
-* `measure1.py` and `p2w.py` disagree on `price-list-2col-dense-right-aligned` — 2.50 vs 6.67 — because
-  `ConvertAll` passes an `OcrHook` and `ConvertOne` passes `null`. **The table is right; distrust
-  `measure1.py` for a scored number.** Recorded in `FINDINGS/08DEC-TABLE-TOP-NEGATIVE-GAP-IS-ROW-0S-TO-PAY-fixer.md` §4.
-* **The two blockers are not table-top deficits.** Instrumented after the patch landed:
-  `03_stamp_vertical_90deg` takes the POSITIVE spacer path on both its tables (`spacerTw` 165 and 204)
-  and measures **22.32 → 22.32**, unchanged to the digit. Same for `406_passport_mrz_page` (677, 122)
-  and `10_stamp_as_image` (231). Their dependence on the rung is a different defect; on `03` it is
-  ~8 pt at the foot of a 16-row table whose spacer (10.2 pt) is computed for a table that follows a
-  table. **That spacer is the cheapest route to the two CLEAN documents arm 2 already produces.**
-* `bash tools/p2w-bench/txt-gate/regress-txt-gate.sh` fails on `62_two_col_newsletter_pull_quote` and
-  `magazine-2col-pullquote-spanning`. That is **not** this change: its `baseline.json` is from 6 Dec and
-  `eeab1df6e` (7 Dec, *"magazine-2col now passes t16"*) moved the `.txt` engine after it. The baseline
-  needs re-recording.
+## What the next run should do
 
-### The run before this one said
-
->
->
-> Nothing landed in the engine because the queue is not what the list says it is.
->
-> `pending.py` orders 276 rows. Cross-reading every one against its committed Google verdict: 228 are
-> `page_count_refused` and are scored on nothing, 24 are scored and failing, none are scored and clean.
-> A refused document has no check to pass and no share5 to move — it is not a failing document, it is an
-> unscored one. Row 1, `10_stamp_as_image`, is one of the 228, and so is row 2, `eq-display-02`. Both
-> attempts this slot died on that, not on their own hypotheses: the eq fold is root-caused and a one-line
-> deletion is the test, but the document has no verdict to improve.
->
-> So this run spent its slot finding out what the refusal actually is, and it is not the line box.
->
-> Seven arms on `10_stamp_as_image`, each uploaded to Drive, converted to a Google Doc, exported as PDF and
-> page-counted: HEAD is two pages; shaving the footer paragraph's space-before by 5, 15, 30 or 100 pt is
-> still two pages; removing the trailing empty paragraph is still two pages; removing the footer paragraph
-> is one page. The engine writes the page footer as a body paragraph whose distance to the foot of the sheet
-> is `w:before="7027"` — 351.35 pt — and the body ends at 631.7 pt of an 842 pt sheet, so only 210.3 pt
-> remains. LibreOffice lets a space-before that overflows the sheet overflow. Google moves the paragraph to
-> the next page. That is the refusal, on this document, measured rather than argued.
->
-> Two levers are refuted with numbers on the same document and must not be retried: `-Dp2w.lineRule=autoflow`
-> leaves the Google page count at two and takes the LibreOffice share5 from 5.90 to 15.76; `-Dp2w.pitchinline=1`
-> moves LibreOffice's own baselines by up to 70.3 pt. The line box is not this class's lever.
->
-> The brief said `6fc88ecea` landed and moved zero of 243. It was reverted at 11:24 the same day, at
-> `7fe79a039`, for costing 92 documents, and `ctx.autoPage` does not exist in `DocxWriter.java` today.
-> `FIXER-BRIEF.md` now says so above the stale section, so the next run does not go looking for it.
->
-> The fix is a real `w:footer` part or a framed paragraph — both stop the footer consuming body flow. The
-> tree writes `sectPr` with no `footerReference` at all, so that is an engine change of real size and it
-> needs the full-corpus gate. It did not fit this window, and a half-built footer part is worse than a
-> written finding. That is the honest account of a run that landed one finding and no engine change.
+1. `fixer/fill-retired-08dec` is 23 documents better for the price of one. Instrument the fill's firing
+   list on `itr-computation-with-slab-table` against `360_restaurant_menu` and the patch lands.
+2. Row 1 is at 3 of 5 and row 3 at 1 of 5. Both are the same construct, so an attempt on either is an
+   attempt on both.
+3. `regression:10_stamp_as_image` is not a fill defect and not a rung defect: with the fill retired it
+   still reads 5.90, and with the rung removed it reads 0.00 while Google lays the row one bucket too
+   tall. That trade is LO against Google, and it needs a Google round-trip to settle, not a build.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **57 min ago** |
+| Measured | **8 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -177,10 +114,10 @@ I then tried the two together, expecting the repaired top to survive the ramp's 
 |:--|:--|
 | Slot window | 20:54 → 21:17 · 22 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 114 |
-| Longest silence | **7.8 min** — from 21:03:54, after `p2w.py: scoring 041122-Account_Opening_Form (12 in this pass)` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **10 min of 22 = 48%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 261 |
+| Longest silence | **2.7 min** — from 21:00:16, after `p2w.py: scoring Account_Opening_Form_Fillabl (4 in this pass)` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **7 min of 22 = 31%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -189,26 +126,5 @@ I then tried the two together, expecting the repaired top to survive the ramp's 
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **2 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `#################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-## Best results this round
-
-| Document | Before | After | Change | Google, every applicable check |
-|:--|--:|--:|--:|:--|
-| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
-| `itr-computation-with-slab-table` | 68.82 | 17.08 | -51.74 | page count did not match |
-| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 39/42, failing 04_chars_missing, 17_matched_runs |
-| `report-2col-table-spanning-both-columns` | 22.58 | 1.18 | -21.40 | page count did not match |
-| `71_invoice_space_aligned_no_rules` | 26.88 | 6.56 | -20.32 | page count did not match |
-
-## Next run
-
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 277 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
-
-> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
-
----
-*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+| build - compiling the engine | **1 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `###################` |

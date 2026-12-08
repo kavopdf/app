@@ -4495,3 +4495,36 @@
 {"t": 1796745301.2182066, "ist": "21:25:01", "ev": "beat", "d": "corpus-slice: 210 of 228 converted"}
 {"t": 1796745301.2480264, "ist": "21:25:01", "ev": "beat", "d": "corpus-slice: 220 of 228 converted"}
 {"t": 1796745301.281292, "ist": "21:25:01", "ev": "beat", "d": "corpus-slice: 228 of 228 converted"}
+{"t": 1796745350.5553403, "ist": "21:25:50", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 228 converted"}
+{"t": 1796745362.4269514, "ist": "21:26:02", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 228 converted"}
+{"t": 1796745362.660291, "ist": "21:26:02", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 228 converted"}
+{"t": 1796745363.0187495, "ist": "21:26:03", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 228 converted"}
+{"t": 1796745380.4733486, "ist": "21:26:20", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 50 of 228 converted"}
+{"t": 1796745380.7939801, "ist": "21:26:20", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 60 of 228 converted"}
+{"t": 1796745381.0410583, "ist": "21:26:21", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 70 of 228 converted"}
+{"t": 1796745381.3081338, "ist": "21:26:21", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 80 of 228 converted"}
+{"t": 1796745381.643486, "ist": "21:26:21", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 90 of 228 converted"}
+{"t": 1796745382.0066485, "ist": "21:26:22", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 100 of 228 converted"}
+{"t": 1796745382.380911, "ist": "21:26:22", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 110 of 228 converted"}
+{"t": 1796745382.668347, "ist": "21:26:22", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 120 of 228 converted"}
+{"t": 1796745383.103343, "ist": "21:26:23", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 130 of 228 converted"}
+{"t": 1796745392.3332462, "ist": "21:26:32", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 140 of 228 converted"}
+{"t": 1796745392.5846796, "ist": "21:26:32", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 150 of 228 converted"}
+{"t": 1796745395.9331093, "ist": "21:26:35", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 160 of 228 converted"}
+{"t": 1796745398.506087, "ist": "21:26:38", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 170 of 228 converted"}
+{"t": 1796745414.794632, "ist": "21:26:54", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 180 of 228 converted"}
+{"t": 1796745414.8976, "ist": "21:26:54", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 190 of 228 converted"}
+{"t": 1796745414.961651, "ist": "21:26:54", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 200 of 228 converted"}
+{"t": 1796745415.4322321, "ist": "21:26:55", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 210 of 228 converted"}
+{"t": 1796745415.4629354, "ist": "21:26:55", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 220 of 228 converted"}
+{"t": 1796745415.4948766, "ist": "21:26:55", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 228 of 228 converted"}
+{"t": 1796745472.9856272, "ist": "21:27:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796745502.828985, "ist": "21:28:22", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796745505.4507751, "ist": "21:28:25", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796745507.0666041, "ist": "21:28:27", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796745509.638542, "ist": "21:28:29", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796745514.1358905, "ist": "21:28:34", "ev": "beat", "d": "heartbeat before any claim: report: assembling the final message"}
+{"t": 1796745526.3710585, "ist": "21:28:46", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796745528.9320285, "ist": "21:28:48", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796745531.173704, "ist": "21:28:51", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796745533.8068082, "ist": "21:28:53", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
