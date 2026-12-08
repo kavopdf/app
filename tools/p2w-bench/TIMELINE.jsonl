@@ -4013,3 +4013,8 @@
 {"t": 1796740908.215088, "ist": "20:11:48", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796740913.3152113, "ist": "20:11:53", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796740915.8878415, "ist": "20:11:55", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796740962.98348, "ist": "20:12:42", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796740965.9005973, "ist": "20:12:45", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796740968.5753655, "ist": "20:12:48", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796740970.053999, "ist": "20:12:50", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796740972.2517622, "ist": "20:12:52", "ev": "beat", "d": "attempt.py: recording an attempt"}
