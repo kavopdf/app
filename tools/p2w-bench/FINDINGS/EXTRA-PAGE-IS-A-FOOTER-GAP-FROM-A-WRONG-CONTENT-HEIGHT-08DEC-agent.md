@@ -1034,3 +1034,52 @@ every partial correction fails is still unexplained. That is the question the ne
 attack, and it should start by zeroing `w:before` on **one paragraph at a time** on `340` and
 bisecting which single value removes the page - a bisect that needs no engine build, only the
 docx and the Google round-trip, and that has not been done.
+
+## The bisect: there is no single culprit, the overflow is a SUM
+
+The next step this file asked for was to zero `w:before` one paragraph at a time on `340` and find
+which single value removes the page. Done, by halves, each round a real Google round-trip:
+
+```
+SOURCE           1 page
+ASLI             2 pages
+paragraphs 1-9   zeroed   2 pages
+paragraphs 10-18 zeroed   2 pages
+paragraphs 1-18  zeroed   1 page     <- both halves together
+paragraphs 1-36  zeroed   1 page
+```
+
+**Neither half alone removes the page, and both together do.** So the bisect terminates without a
+culprit: there is no single `w:before` to fix. The page overflows because the values **add up** -
+each one a few points larger than the source needs, thirty-six of them, 232 pt in total. That is
+the same conclusion the drift measurement reached from the other side, and the bisect confirms it
+from the lever's side.
+
+The first nine paragraphs, for the record, carry `before` 870, 230, 292, 211, 510, 190, 252, 211,
+510 - and the second nine 190, 252, 211, 555, 192, 192, 192, 192, 192. None of them is absurd on
+its own. The sum is what is wrong.
+
+## What that settles, and what it does not
+
+Settled:
+
+- the class is **accumulation**, not one bad paragraph - a per-paragraph fix cannot close it,
+- every individual lever measured this session (footer gap, line rule, font size, white rectangle,
+  real footer part, paragraph merge, column test) leaves the page at two,
+- only removing the accumulation wholesale - zeroing all 36 - gives one page.
+
+Not settled: what the correct value of each `w:before` is, given that the renderer's advance is a
+floor the .docx cannot compress under. The engine writes the source gap measured from its own
+model's line bottom; Google's line bottom is lower; so every value is a few points too large and
+the error compounds.
+
+## The shape of the real fix, after everything measured
+
+Not a paragraph fix and not a line-box fix. The engine needs its **own model of the page's height
+in the renderer**, and the `w:before` of every paragraph computed from that model rather than from
+its own. That is a bigger change than anything tried today and it needs the model's error measured
+on several documents first - which is exactly what `span-drift.py` is for.
+
+The honest summary of this file: it eliminates eleven wrong answers with numbers, proves two
+partial ones (`33_sans` footer, zero-everything), and narrows the fix to a single sentence about
+the engine's height model. It does not land that fix.
