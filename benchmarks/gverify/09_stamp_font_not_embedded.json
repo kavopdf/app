@@ -1,19 +1,39 @@
 {
  "name": "09_stamp_font_not_embedded",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-08T07:15:06",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 12,
-   "chars": 63,
-   "drawings": 1,
-   "images": 3
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-08T10:00:56",
+ "passed": 38,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "13_text_colours",
+  "35_rotation",
+  "59_shape_anchor"
  ],
- "export": "09_stamp_font_not_embedded.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "displacement": {
+  "med_dy": -0.8,
+  "worst_dy": 5.1,
+  "med_dx": -0.1,
+  "bad_pages": [],
+  "runs_matched": 21,
+  "pages": [],
+  "n_out": 0,
+  "out_runs": [
+   {
+    "abs_pt": 5.12,
+    "dy": 5.12,
+    "size": 8.0,
+    "text": "Vijaya Prakash and Associates  \u2022  Charte"
+   },
+   {
+    "abs_pt": 5.12,
+    "dy": 5.12,
+    "size": 8.0,
+    "text": "Page 1"
+   }
+  ]
+ },
+ "engine": "8f71d2d3e9039904",
+ "checks": "410325-1796723553"
 }

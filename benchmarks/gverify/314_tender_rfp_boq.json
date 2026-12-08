@@ -3,17 +3,17 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-08T07:16:47",
+ "at": "2026-12-08T10:01:09",
  "extra_pages": [
   {
    "page": 2,
    "words": 11,
    "chars": 81,
    "drawings": 1,
-   "images": 79
+   "images": 0
   }
  ],
  "export": "314_tender_rfp_boq.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "8f71d2d3e9039904",
+ "checks": "410325-1796723553"
 }

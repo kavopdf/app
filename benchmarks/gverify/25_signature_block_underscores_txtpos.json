@@ -3,17 +3,17 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-08T07:15:27",
+ "at": "2026-12-08T10:00:58",
  "extra_pages": [
   {
    "page": 2,
-   "words": 42,
-   "chars": 261,
+   "words": 14,
+   "chars": 59,
    "drawings": 1,
-   "images": 2
+   "images": 0
   }
  ],
  "export": "25_signature_block_underscores_txtpos.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "8f71d2d3e9039904",
+ "checks": "410325-1796723553"
 }

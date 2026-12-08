@@ -3,17 +3,17 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-08T07:17:06",
+ "at": "2026-12-08T10:01:17",
  "extra_pages": [
   {
    "page": 2,
    "words": 11,
    "chars": 73,
    "drawings": 1,
-   "images": 58
+   "images": 1
   }
  ],
  "export": "344_customs_declaration.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "8f71d2d3e9039904",
+ "checks": "410325-1796723553"
 }

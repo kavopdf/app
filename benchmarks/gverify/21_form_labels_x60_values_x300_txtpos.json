@@ -3,17 +3,17 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-08T07:15:18",
+ "at": "2026-12-08T10:00:56",
  "extra_pages": [
   {
    "page": 2,
    "words": 64,
    "chars": 311,
    "drawings": 1,
-   "images": 21
+   "images": 0
   }
  ],
  "export": "21_form_labels_x60_values_x300_txtpos.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "8f71d2d3e9039904",
+ "checks": "410325-1796723553"
 }

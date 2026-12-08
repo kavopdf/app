@@ -1,19 +1,277 @@
 {
  "name": "23_timetable_grid_txtpos",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-08T07:15:19",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 15,
-   "chars": 61,
-   "drawings": 1,
-   "images": 11
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-08T10:01:00",
+ "passed": 45,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "59_shape_anchor"
  ],
- "export": "23_timetable_grid_txtpos.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "displacement": {
+  "med_dy": 21.9,
+  "worst_dy": 61.9,
+  "med_dx": 0.5,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 66,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 66,
+    "n_out": 62,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 61.91,
+    "worst_over_tolerance": 19.65
+   }
+  ],
+  "n_out": 62,
+  "out_runs": [
+   {
+    "abs_pt": 61.91,
+    "dy": 61.91,
+    "size": 9.0,
+    "text": "DS"
+   },
+   {
+    "abs_pt": 23.91,
+    "dy": 23.91,
+    "size": 9.0,
+    "text": "M-III"
+   },
+   {
+    "abs_pt": 23.91,
+    "dy": 23.91,
+    "size": 9.0,
+    "text": "DS"
+   },
+   {
+    "abs_pt": 23.91,
+    "dy": 23.91,
+    "size": 9.0,
+    "text": "DE"
+   },
+   {
+    "abs_pt": 23.91,
+    "dy": 23.91,
+    "size": 9.0,
+    "text": "CO"
+   },
+   {
+    "abs_pt": 23.91,
+    "dy": 23.91,
+    "size": 9.0,
+    "text": "DS"
+   },
+   {
+    "abs_pt": 23.91,
+    "dy": 23.91,
+    "size": 9.0,
+    "text": "\u2014"
+   },
+   {
+    "abs_pt": 23.91,
+    "dy": 23.91,
+    "size": 9.0,
+    "text": "\u2014"
+   },
+   {
+    "abs_pt": 23.41,
+    "dy": 23.41,
+    "size": 9.0,
+    "text": "DS"
+   },
+   {
+    "abs_pt": 23.41,
+    "dy": 23.41,
+    "size": 9.0,
+    "text": "DE"
+   },
+   {
+    "abs_pt": 23.41,
+    "dy": 23.41,
+    "size": 9.0,
+    "text": "CO"
+   },
+   {
+    "abs_pt": 23.41,
+    "dy": 23.41,
+    "size": 9.0,
+    "text": "M-III"
+   },
+   {
+    "abs_pt": 23.41,
+    "dy": 23.41,
+    "size": 9.0,
+    "text": "CO"
+   },
+   {
+    "abs_pt": 23.41,
+    "dy": 23.41,
+    "size": 9.0,
+    "text": "OE"
+   },
+   {
+    "abs_pt": 23.41,
+    "dy": 23.41,
+    "size": 9.0,
+    "text": "OE"
+   },
+   {
+    "abs_pt": 23.06,
+    "dy": 23.06,
+    "size": 8.0,
+    "text": "SAT"
+   },
+   {
+    "abs_pt": 22.91,
+    "dy": 22.91,
+    "size": 9.0,
+    "text": "DE"
+   },
+   {
+    "abs_pt": 22.91,
+    "dy": 22.91,
+    "size": 9.0,
+    "text": "CO"
+   },
+   {
+    "abs_pt": 22.91,
+    "dy": 22.91,
+    "size": 9.0,
+    "text": "M-III"
+   },
+   {
+    "abs_pt": 22.91,
+    "dy": 22.91,
+    "size": 9.0,
+    "text": "DS"
+   },
+   {
+    "abs_pt": 22.91,
+    "dy": 22.91,
+    "size": 9.0,
+    "text": "DS"
+   },
+   {
+    "abs_pt": 22.91,
+    "dy": 22.91,
+    "size": 9.0,
+    "text": "LAB-C"
+   },
+   {
+    "abs_pt": 22.91,
+    "dy": 22.91,
+    "size": 9.0,
+    "text": "LAB-C"
+   },
+   {
+    "abs_pt": 22.56,
+    "dy": 22.56,
+    "size": 8.0,
+    "text": "FRI"
+   },
+   {
+    "abs_pt": 22.41,
+    "dy": 22.41,
+    "size": 9.0,
+    "text": "CO"
+   },
+   {
+    "abs_pt": 22.41,
+    "dy": 22.41,
+    "size": 9.0,
+    "text": "M-III"
+   },
+   {
+    "abs_pt": 22.41,
+    "dy": 22.41,
+    "size": 9.0,
+    "text": "DS"
+   },
+   {
+    "abs_pt": 22.41,
+    "dy": 22.41,
+    "size": 9.0,
+    "text": "DE"
+   },
+   {
+    "abs_pt": 22.41,
+    "dy": 22.41,
+    "size": 9.0,
+    "text": "M-III"
+   },
+   {
+    "abs_pt": 22.41,
+    "dy": 22.41,
+    "size": 9.0,
+    "text": "OE"
+   },
+   {
+    "abs_pt": 22.41,
+    "dy": 22.41,
+    "size": 9.0,
+    "text": "OE"
+   },
+   {
+    "abs_pt": 22.06,
+    "dy": 22.06,
+    "size": 8.0,
+    "text": "THU"
+   },
+   {
+    "abs_pt": 21.91,
+    "dy": 21.91,
+    "size": 9.0,
+    "text": "M-III"
+   },
+   {
+    "abs_pt": 21.91,
+    "dy": 21.91,
+    "size": 9.0,
+    "text": "DE"
+   },
+   {
+    "abs_pt": 21.91,
+    "dy": 21.91,
+    "size": 9.0,
+    "text": "CO"
+   },
+   {
+    "abs_pt": 21.91,
+    "dy": 21.91,
+    "size": 9.0,
+    "text": "CO"
+   },
+   {
+    "abs_pt": 21.91,
+    "dy": 21.91,
+    "size": 9.0,
+    "text": "LAB-B"
+   },
+   {
+    "abs_pt": 21.91,
+    "dy": 21.91,
+    "size": 9.0,
+    "text": "LAB-B"
+   },
+   {
+    "abs_pt": 21.73,
+    "dy": 21.73,
+    "size": 8.0,
+    "text": "SVIT CSE  \u2022  Timetable III semester sect"
+   },
+   {
+    "abs_pt": 21.73,
+    "dy": 21.73,
+    "size": 8.0,
+    "text": "Page 1"
+   }
+  ]
+ },
+ "engine": "8f71d2d3e9039904",
+ "checks": "410325-1796723553"
 }

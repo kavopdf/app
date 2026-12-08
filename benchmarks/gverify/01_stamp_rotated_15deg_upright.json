@@ -3,17 +3,17 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-08T07:15:03",
+ "at": "2026-12-08T10:00:43",
  "extra_pages": [
   {
    "page": 2,
    "words": 18,
    "chars": 96,
    "drawings": 1,
-   "images": 17
+   "images": 0
   }
  ],
  "export": "01_stamp_rotated_15deg_upright.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "8f71d2d3e9039904",
+ "checks": "410325-1796723553"
 }
