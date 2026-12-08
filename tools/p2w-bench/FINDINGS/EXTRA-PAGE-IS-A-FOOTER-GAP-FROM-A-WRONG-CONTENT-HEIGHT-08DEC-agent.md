@@ -1582,3 +1582,40 @@ The remaining work is not "tune the flag". It is:
 This is where measurement from outside the engine stops being useful. The next step is inside
 `toParagraphs()` and `spacing()`, with `041122-Account_Opening_Form` as the test case, and the
 question is why 1272 paragraphs become 1453 when only the spacing mode changed.
+
+## CORRECTION: `041122-Account_Opening_Form` is BETTER with the flag, not worse
+
+The two sections above call this document "WORSE - 9 pages became 14" and build a whole explanation
+on it. That comparison was against the **source**, not against what the engine currently produces.
+Read from the store:
+
+```
+EXACT build (in the tree)   17 pages   want 9   status page_count_refused
+AUTO  build                 14 pages
+SOURCE                       9 pages
+```
+
+**14 is an improvement on 17.** The flag takes this document three pages closer to its source; it
+does not make it worse. The "worse" claim was mine, it was wrong, and the paragraph-count reasoning
+that followed it was reasoning about a defect that does not exist.
+
+Corrected ledger for the sample:
+
+```
+refused documents improved    10 of 16   (one of them, 041122, 17 -> 14 pages)
+refused documents unchanged    6 of 16
+refused documents made worse   0 of 16
+passing documents broken       0 of 4
+```
+
+## What that leaves as the real question
+
+Not "why does the flag add paragraphs" - the paragraph count did rise (1272 -> 1453) and the page
+count still fell, so the extra paragraphs cost less than the space saved and the arithmetic works
+out. The real question is why 1272 becomes 1453 at all when `LINE_MODE` only reaches `spacing()`,
+and that is worth answering because on a document where the margin is thinner it could tip the
+other way. But it is not urgent, and it is not evidence against the flag.
+
+**The honest summary is now: `-Dp2w.lineRule=auto` improves 10 of 16 refused documents, breaks none
+of 4 that pass, and makes none worse.** That is a better balance than any other lever this session
+measured, and the sample is still 16 documents against a corpus of 244.
