@@ -903,6 +903,43 @@ def report():
             full.append(n)
     print("  %d verified | %d pass every check offered | %d fail at least one | %d refused (page count)"
           % (len(done), len(full), len(partial), len(refused)))
+
+    # THE ENGINE SPLIT IS A NUMBER, AND IT WAS NOT PRINTED.
+    #
+    # A run reported "the LibreOffice half was re-measured so both columns sit on the same
+    # engine". Measured 08 Dec: gverify-lo held 244 records all on 2603b0b2b3f1faaa and none on
+    # the docx fingerprint in the tree, while gverify held 54 of 244 on it - so both halves sat
+    # on engines the tree does not contain, and no tool printed a number that contradicted the
+    # sentence. A claim about engines is worth exactly as much as the line that measures it.
+    _fp = _engine_now()
+    _g_on = 0
+    for _n in done:
+        try:
+            if (json.load(open(os.path.join(RES, _n + ".json"), encoding="utf-8"))
+                    .get("engine") or "") == _fp:
+                _g_on += 1
+        except Exception:
+            pass
+    _lo_dir = os.path.join(ROOT, "benchmarks", "gverify-lo")
+    _lo_on = _lo_all = 0
+    try:
+        for _f in os.listdir(_lo_dir):
+            if not _f.endswith(".json"):
+                continue
+            _lo_all += 1
+            try:
+                if (json.load(open(os.path.join(_lo_dir, _f), encoding="utf-8"))
+                        .get("engine") or "") == _fp:
+                    _lo_on += 1
+            except Exception:
+                pass
+    except Exception:
+        pass
+    print("  on the engine in the tree (%s): google %d of %d, libreoffice %d of %d"
+          % (_fp[:16], _g_on, len(done), _lo_on, _lo_all))
+    if _g_on != len(done) or _lo_on != _lo_all:
+        print("    the two halves are NOT on one engine - a pass-rate that compares them is a"
+              " comparison across engines, and the table cannot say which code produced which row")
     print()
     if fails:
         print("  failures by check - fix the class, not the document:")
