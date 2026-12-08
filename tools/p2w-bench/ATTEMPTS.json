@@ -1123,6 +1123,26 @@
   "state": "skipped",
   "why": "reached 3 attempts without closing"
  },
+ "regression:10_stamp_as_image": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-08 19:05",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
+     ],
+     "last_engine_commit": "cc0e28669"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "attempt 1 of 5: NOT the cell-fill construct, measured and excluded. Built 8fb4f5035 and 338630864 and converted this document with each: 338630864 changes w:before 278 -> 348 in the table cells (shortfall 70 tw = 3.5 pt), which is ABOVE the MAX_FILL_TW=48 bound landed in cc0e28669, so the fill is already dropped for this document - and it still reads share5 5.90. The 48 build's .docx is not 8fb4f5035's either: the paragraph structure differs. Signature is a uniform ~0.5 pt shift, not displacement: median_pt 0.96 -> 1.44, p90 1.92 -> 2.88, max 2.40 -> 3.36, share10 0.0 -> 0.0, pages 1 -> 1, text_recall 100. Next candidate: 8fb4f5035 'table gap spent as w:before (70%)'. No patch - the construct is not identified yet."
+   }
+  ],
+  "last_attempt": "2026-12-08T13:35Z",
+  "state": "open"
+ },
  "regression:33_sans_nondefault_body": {
   "attempts": 4,
   "history": [
@@ -1254,6 +1274,11 @@
   "last_attempt": "2026-12-08T10:08Z",
   "state": "skipped",
   "why": "reached 5 attempts without closing"
+ },
+ "regression:eq-display-02": {
+  "attempts": 2,
+  "last_attempt": "2026-12-08T14:34Z",
+  "state": "open"
  },
  "regression:price-list-2col-dense-right-aligned": {
   "attempts": 5,
@@ -1427,25 +1452,5 @@
   "last_attempt": "2026-12-06T14:07Z",
   "state": "closed",
   "why": "CLOSED, not skipped: attempt 3 succeeded. TxtWriter.mergeBareDelims() welds a lone /:-., back onto a line ending in a letter or digit. Structure t17 3 -> 0, corpus 29 -> 27 fail, 0 newly failing on verify_txt."
- },
- "regression:10_stamp_as_image": {
-  "attempts": 1,
-  "history": [
-   {
-    "at": "2026-12-08 19:05",
-    "changed": {
-     "files": [
-      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
-     ],
-     "last_engine_commit": "cc0e28669"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "attempt 1 of 5: NOT the cell-fill construct, measured and excluded. Built 8fb4f5035 and 338630864 and converted this document with each: 338630864 changes w:before 278 -> 348 in the table cells (shortfall 70 tw = 3.5 pt), which is ABOVE the MAX_FILL_TW=48 bound landed in cc0e28669, so the fill is already dropped for this document - and it still reads share5 5.90. The 48 build's .docx is not 8fb4f5035's either: the paragraph structure differs. Signature is a uniform ~0.5 pt shift, not displacement: median_pt 0.96 -> 1.44, p90 1.92 -> 2.88, max 2.40 -> 3.36, share10 0.0 -> 0.0, pages 1 -> 1, text_recall 100. Next candidate: 8fb4f5035 'table gap spent as w:before (70%)'. No patch - the construct is not identified yet."
-   }
-  ],
-  "last_attempt": "2026-12-08T13:35Z",
-  "state": "open"
  }
 }

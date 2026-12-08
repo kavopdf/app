@@ -1081,3 +1081,6 @@
 {"_list": "notes", "_entry": {"at": "14:50", "text": "agent landed: 18_displacement / A -> (no file)"}}
 {"_list": "notes", "_entry": {"at": "14:50", "text": "agent landed: txt-gate / B -> (no file)"}}
 {"_list": "notes", "_entry": {"at": "14:52", "text": "attempt 1 on 18_displacement -> lead"}}
+{"_list": "notes", "_entry": {"at": "16:06", "text": "attempt 2 on 18_displacement -> error"}}
+{"_list": "agents", "_entry": {"id": "stagA-01", "class": "stage0", "angle": "A", "question": "per-document share5 diff vs RANKING-BASELINE: 243 compared, 52 better, 107 same, 84 worse, +14.01%", "expected": "16:05", "deployed": "16:48", "status": "running", "finding": "", "deployed_at": "2026-12-05T16:48"}}
+{"_list": "notes", "_entry": {"at": "16:48", "text": "agent deployed: stage0 / A - per-document share5 diff vs RANKING-BASELINE: 243 compared, 52 better, 107 same,"}}
