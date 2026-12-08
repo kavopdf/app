@@ -293,20 +293,40 @@ def plan(n):
     """
     built = _names()
     done = _done()
-    todo = [x for x in built if x not in done]
-    print("%d of %d documents have a Google result; %d to go"
-          % (len(done), len(built), len(todo)))
     try:
         corpus = sorted(f[:-4] for f in os.listdir(CORPUS) if f.endswith(".pdf"))
     except Exception:
         corpus = []
+    # A PLAN THAT CANNOT RUN ON AN INCOMPLETE BUILD MUST COMPLETE THE BUILD.
+    #
+    # Warning about 31 unbuilt documents is honest but it is not automation: the run still
+    # has to notice the warning, find corpus-convert.py and run it. The plan builds what is
+    # missing itself, so measuring 244 documents does not depend on a run remembering a step.
+    # Bounded, because a full rebuild does not fit in one call and a partial build is still
+    # progress - the count below says exactly how much is left either way.
     if corpus:
         missing = [c for c in corpus if c not in set(built)]
         if missing:
-            print("  WARNING: %d of %d corpus documents have no .docx built on this pod, so they"
+            print("  building %d of %d corpus documents that have no .docx yet"
                   % (len(missing), len(corpus)))
-            print("           cannot be measured until corpus-convert builds them: %s"
-                  % ", ".join(missing[:6]))
+            try:
+                import subprocess as _sp
+                _sp.run([sys.executable, os.path.join(HERE, "corpus-convert.py"), "--ensure"],
+                        cwd=ROOT, timeout=240,
+                        stdout=_sp.DEVNULL, stderr=_sp.DEVNULL)
+            except Exception as e:
+                print("  build did not finish (%s) - the plan below covers what exists"
+                      % type(e).__name__)
+            built = _names()
+            done = _done()
+    todo = [x for x in built if x not in done]
+    print("%d of %d documents have a Google result; %d to go"
+          % (len(done), len(built), len(todo)))
+    if corpus:
+        still = [c for c in corpus if c not in set(built)]
+        if still:
+            print("  STILL MISSING %d of %d after the build: %s"
+                  % (len(still), len(corpus), ", ".join(still[:6])))
         else:
             print("  all %d corpus documents are built" % len(corpus))
     for x in todo[:n]:
