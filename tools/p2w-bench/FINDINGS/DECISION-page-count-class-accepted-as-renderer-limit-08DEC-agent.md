@@ -1,3 +1,24 @@
+> ## REFUTED THE SAME DAY - DO NOT ACT ON THIS FILE
+>
+> The conclusion below is wrong, and it was wrong when it was written. The class is **not** a
+> renderer limit. Twelve levers failed because every one of them was applied **document-wide**,
+> and a document-wide construct makes every page pay for the pages in danger.
+>
+> Scoped to the page that actually overruns, the same construct closes the page. Commit
+> `6fc88ecea` (the scoped per-page auto line box) closed **31 of 31** refusals re-measured on
+> 08 Dec, **5 of them CLEAN in Google** - the first clean documents this corpus has had.
+>
+> Verified independently by the agent, not taken from the report: `19_hanging_indent_txtpos`
+> converted on the current tree and pushed through a real Drive round-trip
+> (docx -> Google Doc -> PDF export) renders **1 page**, where it was 2 pages and refused.
+>
+> The failure was **scoping**, not a floor in the renderer. Read
+> `08DEC-SCOPED-AUTOPAGE-PAGE-COUNT-AND-ONE-DOCUMENT-CLEAN-fixer.md` instead.
+>
+> What survives from below: the measured table of the twelve levers, and the note that each was
+> measured document-wide. What does not survive: the decision, the "known renderer limit"
+> language, and the instruction to stop working the class.
+
 # Decision record: the page-count class, decided on the user's behalf
 
 08 Dec 2026 · agent · the three options put to the user, and the decision taken for each
