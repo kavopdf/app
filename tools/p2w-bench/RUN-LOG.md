@@ -199,3 +199,4 @@
 | 08 Dec 17:48 | fixer | attempt 10_stamp_as_image -> reverted (1/1 moved) |
 | 08 Dec 17:51 | classifier | slot claimed - classifier running |
 | 08 Dec 18:09 | baseline | slot claimed - baseline running |
+| 08 Dec 18:23 | baseline | slot FORCED released - see INCIDENTS.md for why |
