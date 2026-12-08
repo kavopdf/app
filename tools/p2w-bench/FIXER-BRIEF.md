@@ -16,6 +16,70 @@ document towards 99% is wasted time however tidy it looks.
     today       0 clean of 53 scored in Google;  233 clean of 244 in txt
     the gap     244 documents, and they are the reason this exists
 
+## READ THIS FIRST: WHAT WAS MEASURED ON 08 DEC, SO YOU DO NOT REPEAT IT
+
+The agent spent 08 Dec measuring the page-count class against the real renderer. Twelve
+levers were tried and every one was measured, most of them through a real Drive round-trip
+(docx -> Google Doc -> PDF export -> page count). **None of them closes a page.** Read
+`FINDINGS/DECISION-page-count-class-accepted-as-renderer-limit-08DEC-agent.md` before you
+touch `w:before`, `w:line`, `docGrid`, `w:trHeight` or the page scale.
+
+**THE CLASS IS ACCEPTED AS A RENDERER LIMIT. DO NOT SPEND ANOTHER RUN ON IT.**
+
+Why, in one line: Google lays a line at `w:before` plus **its own** line height, and its own
+line height is a floor the .docx cannot reach below. The source draws a pitch tighter than
+that floor on these documents, so the page cannot be the same height in Google at any setting.
+
+What was tried, and what Google did with it:
+
+- `w:line` exact with a real value - ignored, it lays its own line height
+- `w:line` auto / a multiple - a multiple of its own face metric, not ours
+- `w:line` raised toward natural - pays back 12.3 pt of 48.1
+- `w:before` removed by the shave - 0 pt of 48.1, measured -3.3 (the page moved the wrong way)
+- `docGrid type="lines"` - **ignored, output identical to the hundredth of a point**
+- `w:trHeight` - stored, not honoured as a height
+- anchored shapes - rasterised and painted at their coordinates
+- whole-page scale x0.95 and x0.93 - 23.85 pt and 30 pt of the 124 pt needed
+- footer gap corrected by the measured drift - still two pages
+
+The ledger work is done and it is honest: the measuring pass now charges the reader's line
+height and reports the real overflow (`overTw=866` on `16_right_aligned_amounts_txtpos`,
+against the 838 twips Google actually overflows by). The shave then fires and removes 962
+twips. Google's page does not move. That is the measurement, not an opinion.
+
+### What landed on 08 Dec, and what it cost
+
+| change | commit | cost |
+|---|---|---|
+| anchor carrier fold (407 carrier paragraphs folded) | `a41da5c8f` | none: 217 of 219 documents unchanged, debt 63 -> 63, LO page counts 219/219 |
+| debt ratchet: a stamp may not re-base the debt | `0687bb435` | tools only, 13 of 13 tests |
+| page-count class judged on Google in the gate | `13382dbd2` | tools only |
+
+The debt ratchet refused a stamp on its first day and named two documents. That is it working.
+`DEBT-JUSTIFIED.json` is the sanctioned path: a document may join the debt only when that
+commit names it with a reason.
+
+### THE GATE AND YOUR PATCHES
+
+Your run on 08 Dec found the same construct the agent did - the hairline box - and your two
+patches were refused by `google-safe`, not by the LibreOffice leg. That refusal was correct
+and it is not the reason you landed nothing: **the reason is that the construct cannot work**,
+for the arithmetic above. Do not re-derive it.
+
+If you find a patch that improves Google's page count, it can now land: the page-count class
+is judged on Google, so moving those documents' LibreOffice score no longer refuses the
+commit. What is missing is a patch that improves the page count at all.
+
+### PUSHING: WHAT ACTUALLY BREAKS
+
+The agent pushed continuously today and your commits still landed (`truth-watch: state`,
+`gverify: 244 of 244 measured`, `baseline: refresh the .txt table`), so a busy remote is not
+what stopped you. What DOES break a run is leaving unstaged changes in the tree: `git pull
+--rebase` then refuses with "cannot pull with rebase: You have unstaged changes" and the
+commit cannot be pushed. The agent hit it twice today. Commit or discard before you pull, and
+never leave `RUN-LOG.md`/`TRACE.md` dirty across a pull.
+
+
 ## WHAT DONE LOOKS LIKE
 
 > **THE NUMBER IS NOT 42.** `all_check_ids()` knows 47 checks, and the store is a mix: on 24 Nov, 126

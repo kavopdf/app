@@ -960,14 +960,19 @@ def collect():
     # 0c. THE DOCUMENTS NOBODY CAN SEE. A page-count refusal is excluded from every clean count, so
     #     it is invisible in the one number the pipeline steers by; a .txt with no applicable check is
     #     the same. Together they are 16 documents that no other section of this list reaches.
-    for _pc in _page_count_refused():
-        items.append({
-            "kind": "page-count", "who": _pc["doc"],
-            "what": "the render drew the wrong number of pages, so it was never compared line by "
-                    "line and it is excluded from every clean count. Re-measure it, or fix the page "
-                    "count in the engine.",
-            "why": "refused on %s - a refusal is a defect, not a pass, and it is invisible in the "
-                   "clean count" % (_pc["at"] or "an unrecorded date")})
+    # THE PAGE-COUNT CLASS IS A RENDERER LIMIT, NOT WORK. Decided 08 Dec.
+    #
+    # Twelve levers were measured against the real renderer that day and none of them closes a
+    # page: Google lays a line at w:before plus ITS OWN line height, and its own line height is a
+    # floor the .docx cannot reach below. The line grid - the last construct that could have
+    # expressed an absolute advance - was measured in Google and is ignored to the hundredth of a
+    # point. See FINDINGS/DECISION-page-count-class-accepted-as-renderer-limit-08DEC-agent.md.
+    #
+    # Listing them as work made the fixer spend run after run on a class that cannot move, and the
+    # queue rule ("do not take a new class until pending is empty") meant it never reached anything
+    # else. They are still counted and still named - in their own line, not in the work list.
+    global _PAGE_COUNT_LIMIT
+    _PAGE_COUNT_LIMIT = _page_count_refused()
     for _tu in _txt_unmeasured():
         items.append({
             "kind": "txt-unmeasured", "who": _tu["doc"],
@@ -1504,6 +1509,16 @@ def main(argv):
     # nothing wrong with it. Measured 04 Dec: 12 of 66.
     _proxy = [i for i in items if i.get("kind") == "regression-proxy"]
     print("PENDING (%d) - this is the work. Do not take a new class until it is empty." % (len(items) - len(_proxy)))
+    # NAMED, NOT HIDDEN. The class is out of the work list because it cannot move, not because
+    # it stopped existing - and a number that disappears from a report is the disease this repo
+    # keeps curing. It is printed with its count and the reason it is not work.
+    if _PAGE_COUNT_LIMIT:
+        print("")
+        print("  %d document(s) are page-count refusals - a RENDERER LIMIT, not work. Google lays a"
+              % len(_PAGE_COUNT_LIMIT))
+        print("  line at w:before plus its own line height, and that height is a floor the .docx")
+        print("  cannot reach below. Twelve levers measured 08 Dec, none closes a page. See")
+        print("  FINDINGS/DECISION-page-count-class-accepted-as-renderer-limit-08DEC-agent.md.")
     if _n_skipped:
         print("")
         print("  %d row(s) SKIPPED by the skip rule and not counted above. They stay in"
