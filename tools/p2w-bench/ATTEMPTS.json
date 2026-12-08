@@ -123,7 +123,7 @@
   "status": "OPEN"
  },
  "10_stamp_as_image": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -139,24 +139,31 @@
     "total": 1
    },
    {
-    "at": "2026-12-08 23:01",
-    "engine": "cf218caa9b1a5164",
+    "at": "2026-12-08 23:07",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "fix(docx): unruled table rows closer than their type take the measured pitch, not the type"
+    },
+    "completed": 0,
     "moved": 0,
     "outcome": "reverted",
-    "reason": "attempt 5/5: the scoping gate attempt 4 proved was missing - pay the rung shortfall only where the page's own table bottom asks for it, capped by the shortfall. Measured on the 9 documents the unscoped patch moved (10,41,365,marksheet,14,71,03,406,07): every value IDENTICAL to HEAD, 10_stamp_as_image still 5.90 - the gate fires on zero documents. Cause: DocxWriter:7946 sets t.bottom to the last row's BASELINE, one pitch above the box bottom, so t.bottom-writtenBottom is always negative and the cap is always 0. Next run must discriminate on rowEdge[], not t.bottom. Attempts exhausted; row now skipped."
+    "reason": "approach: gate the row rung on rungRepairs() so it is taken only where it repairs, never where it drifts. Measured on two bases. On 3a070a009 it moved exactly one document (price-list-2col-dense-right",
+    "total": 243
    }
   ],
   "last": null,
-  "last_engine": "7fe79a039",
-  "last_moved": 1,
+  "last_engine": "9f1027b9c",
+  "last_moved": 0,
   "last_moved_from": "proxy",
-  "last_total": 1,
+  "last_total": 243,
   "outcomes": [
+   "reverted",
    "reverted"
   ],
-  "reason": "rung off on hRule=atLeast rows: this document 5.90 -> 0.00 (CLEAN) in the whole-corpus build; the corpus was 38 better / 11 worse so the patch was refused and kept on branch fixer/rung-atleast-08dec. The fill is not its construct (5.90 with the fill off too).",
+  "reason": "approach: gate the row rung on rungRepairs() so it is taken only where it repairs, never where it drifts. Measured on two bases. On 3a070a009 it moved exactly one document (price-list-2col-dense-right-aligned 6.67 -> 2.50, 0 worse), then could not be pushed - origin had moved. On the current base (53085d5f3, carrying the unruled-table type-floor change) the SAME patch is 23 better / 6 worse: 311_fir_police_form 5.59 -> 0.00, marksheet-university-consolidated 27.14 -> 4.48, mobile-bill 20.22 -> 6.39, salary-slip 35.15 -> 22.65; but itr-computation-with-slab-table 17.08 -> 45.85 (+28.77), table-inside-two-column-page 30.72 -> 36.86 (+6.14), 600_reviewed_invoice 49.97 -> 52.50, text-held-twice 29.15 -> 29.50, 64_newspaper 3.00 -> 3.46, 77_arabic 11.57 -> 11.89. REFUSED by the no-document-worse rule and reverted; tree left at HEAD. The predicate does not separate the sets: itr-slab and the marksheets are both ruled tables whose runged rows fail rungRepairs. Next approach must key on the table, not the row.",
   "reasons": [
-   "rung off on hRule=atLeast rows: this document 5.90 -> 0.00 (CLEAN) in the whole-corpus build; the corpus was 38 better / 11 worse so the patch was refused and kept on branch fixer/rung-atleast-08dec. The fill is not its construct (5.90 with the fill off too)."
+   "rung off on hRule=atLeast rows: this document 5.90 -> 0.00 (CLEAN) in the whole-corpus build; the corpus was 38 better / 11 worse so the patch was refused and kept on branch fixer/rung-atleast-08dec. The fill is not its construct (5.90 with the fill off too).",
+   "approach: gate the row rung on rungRepairs() so it is taken only where it repairs, never where it drifts. Measured on two bases. On 3a070a009 it moved exactly one document (price-list-2col-dense-right-aligned 6.67 -> 2.50, 0 worse), then could not be pushed - origin had moved. On the current base (53085d5f3, carrying the unruled-table type-floor change) the SAME patch is 23 better / 6 worse: 311_fir_police_form 5.59 -> 0.00, marksheet-university-consolidated 27.14 -> 4.48, mobile-bill 20.22 -> 6.39, salary-slip 35.15 -> 22.65; but itr-computation-with-slab-table 17.08 -> 45.85 (+28.77), table-inside-two-column-page 30.72 -> 36.86 (+6.14), 600_reviewed_invoice 49.97 -> 52.50, text-held-twice 29.15 -> 29.50, 64_newspaper 3.00 -> 3.46, 77_arabic 11.57 -> 11.89. REFUSED by the no-document-worse rule and reverted; tree left at HEAD. The predicate does not separate the sets: itr-slab and the marksheets are both ruled tables whose runged rows fail rungRepairs. Next approach must key on the table, not the row."
   ],
   "requeues": 0,
   "status": "OPEN"
