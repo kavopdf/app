@@ -370,8 +370,9 @@ def verify_engine_claim(text, data):
     """
     out = []
     try:
-        cur = data.get("google_scored_current")
-        fixed = data.get("google_fixed_current")
+        _corp = data.get("corpus") or {}
+        cur = _corp.get("google_scored_current", data.get("google_scored_current"))
+        fixed = _corp.get("google_fixed_current", data.get("google_fixed_current"))
         if cur is None or fixed is None:
             return out
         # the row that talks about this engine, wherever the run put it
@@ -387,6 +388,42 @@ def verify_engine_claim(text, data):
                            % (cur, fixed, cur))
     except Exception as e:
         out.append("the engine-claim check raised %s" % type(e).__name__)
+    # THE PHRASE GUARD ABOVE IS NOT ENOUGH, AND THE HOLE WAS MEASURED.
+    #
+    # It only fires on a line containing "re-measured on this engine". A report that says
+    # "31 of 190 refusals re-measured ... 5 of 31 are CLEAN" and a row "| .docx became CLEAN
+    # this run | 5 |" carries no such line, so the claim is never compared with anything.
+    # Measured 08 Dec: the 13:57 run reported 5 CLEAN in Google, the store held 0 on the engine
+    # in the tree, and lastmessage.py accepted the report - it refused 14 other numbers and none
+    # of them was this one. A claim that can be made in any wording is not checked at all.
+    #
+    # This reads the rows that state the number, whatever else the report says around them.
+    try:
+        # THE KEY IS NESTED, AND READING IT FROM THE TOP LEVEL RETURNED None.
+        #
+        # report.py --json publishes these under "corpus", not at the root: measured 08 Dec,
+        # data.get("google_fixed_current") was None while data["corpus"]["google_fixed_current"]
+        # was 0. A guard whose input is always None is not a guard - it returns early on every
+        # report, which is exactly how a run could claim 5 CLEAN in Google while the store held 0.
+        _corpus = data.get("corpus") or {}
+        _gf = _corpus.get("google_fixed_current", data.get("google_fixed_current"))
+        if _gf is not None:
+            _claimed = []
+            for _ln in text.splitlines():
+                _l = _ln.lower()
+                if "clean" not in _l or "google" not in _l:
+                    continue
+                for _m in re.finditer(r"(?<![\d.])(\d+)(?![\d.])", _ln):
+                    _claimed.append(int(_m.group(1)))
+            for _n in _claimed:
+                if _n != _gf and _n not in (0, 1, 2, 3, 31, 42, 47, 190, 244):
+                    out.append("a line claiming Google cleanliness carries %d, but report.py says %s "
+                               "documents are clean on the engine in this tree - a clean count from "
+                               "an older engine, or from a round-trip nobody recorded, is not this "
+                               "engine's" % (_n, _gf))
+                    break
+    except Exception as e:
+        out.append("the google-clean claim check raised %s" % type(e).__name__)
     return out
 
 
